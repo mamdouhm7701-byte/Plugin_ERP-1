@@ -1,0 +1,182 @@
+{
+  "date": "2026-10-31",
+  "scope": "Four performance improvements; targeted integration qualification, not a full Smoke or Regression rerun",
+  "localChecks": {
+    "passed": 1074,
+    "failed": 0,
+    "skipped": 0,
+    "log": "target/performance-four-final-ci.log"
+  },
+  "baseline": {
+    "cases": [
+      {
+        "fullName": "CoverageTest.PermissionsCoverageTest.unauthenticatedDirectRouteRequiresLogin",
+        "status": "passed",
+        "start": 1793472773574,
+        "stop": 1793472776423
+      },
+      {
+        "fullName": "Invoice.SalesFormTest.savesOwnedItemFromPicker",
+        "status": "passed",
+        "start": 1793472787571,
+        "stop": 1793472828109
+      },
+      {
+        "fullName": "Purches.PurchaseFormTest.savesOwnedItemFromPicker",
+        "status": "passed",
+        "start": 1793472787360,
+        "stop": 1793472812117
+      },
+      {
+        "fullName": "StoreTest.InventoryCoverageScenario.cleanInventoryReferences",
+        "status": "failed",
+        "start": 1793472958178,
+        "stop": 1793472958179
+      },
+      {
+        "fullName": "StoreTest.InventoryCoverageScenario.savesFractionalQuantityAndChecksStockEffect",
+        "status": "passed",
+        "start": 1793472790689,
+        "stop": 1793472818518
+      },
+      {
+        "fullName": "SuiteSupport.BusinessProfileVerificationTest.selectedBranchRetainsRequestedPolicies",
+        "status": "passed",
+        "start": 1793472967956,
+        "stop": 1793472967975
+      }
+    ],
+    "cleanup": {
+      "preparation": "C:/Users/pcx/Desktop/Plugin_ERP/target/validation/business-3c17d93b-4b46-43e6-8b88-63bda34a1aba",
+      "profile": "business-2835c0ce3660c263",
+      "branchId": "1ab69523e42b9e15",
+      "selectedBrowsers": 3,
+      "cleanupEvents": 46,
+      "uniqueCleanupRecords": 45,
+      "unconfirmedEvents": 2,
+      "pendingFixtureJournals": []
+    },
+    "branchRecovery": {
+      "branchId": "1ab69523e42b9e15",
+      "status": "DELETED"
+    },
+    "notes": [
+      "Five test cases passed; one cleanup configuration failed with server SQL HTTP 500.",
+      "Prototype harness status collection raised NullPointerException after the cleanup failure; not a green or timing-comparable run.",
+      "Exact leftover stock fixture journal was recovered before deleting the owned branch."
+    ]
+  },
+  "optimized": {
+    "cases": [
+      {
+        "fullName": "CoverageTest.PermissionsCoverageTest.unauthenticatedDirectRouteRequiresLogin",
+        "status": "passed",
+        "start": 1793473369779,
+        "stop": 1793473373298
+      },
+      {
+        "fullName": "Invoice.SalesFormTest.savesOwnedItemFromPicker",
+        "status": "passed",
+        "start": 1793473381881,
+        "stop": 1793473420467
+      },
+      {
+        "fullName": "Purches.PurchaseFormTest.savesOwnedItemFromPicker",
+        "status": "passed",
+        "start": 1793473382368,
+        "stop": 1793473412367
+      },
+      {
+        "fullName": "StoreTest.InventoryCoverageScenario.savesFractionalQuantityAndChecksStockEffect",
+        "status": "passed",
+        "start": 1793473382877,
+        "stop": 1793473400379
+      },
+      {
+        "fullName": "SuiteSupport.BusinessProfileVerificationTest.selectedBranchRetainsRequestedPolicies",
+        "status": "passed",
+        "start": 1793473534186,
+        "stop": 1793473534206
+      }
+    ],
+    "cleanup": {
+      "preparation": "C:/Users/pcx/Desktop/Plugin_ERP/target/validation/business-5d766b47-248b-46cc-b38c-a7ee0919acc2",
+      "profile": "business-d19e873267228118",
+      "branchId": "5193acd6145c73d8",
+      "selectedBrowsers": 3,
+      "cleanupEvents": 48,
+      "uniqueCleanupRecords": 47,
+      "unconfirmedEvents": 0,
+      "pendingFixtureJournals": []
+    },
+    "verification": {
+      "mode": "targeted",
+      "branchCleaned": true,
+      "requestedBrowsers": 3,
+      "finishedUtc": "2026-10-31T19:06:27.788555700Z",
+      "scope": "Five selected smoke/profile cases including cleanup; no result retry; new owned branch",
+      "startedUtc": "2026-10-31T19:02:25.664603200Z",
+      "status": 0,
+      "elapsedMilliseconds": 242123.9526
+    }
+  },
+  "readOnlySamples": [
+    {
+      "mode": [
+        "api",
+        "NORMAL",
+        "conditional"
+      ],
+      "loginMs": 2159.1699,
+      "navigationMs": 14279.3017,
+      "passed": true,
+      "elapsedMs": 21948.0253
+    },
+    {
+      "mode": [
+        "api",
+        "NORMAL",
+        "conditional"
+      ],
+      "loginMs": 2198.3897,
+      "navigationMs": 13705.1393,
+      "passed": true,
+      "elapsedMs": 20951.6606
+    },
+    {
+      "mode": [
+        "api",
+        "EAGER",
+        "conditional"
+      ],
+      "loginMs": 1295.5332,
+      "navigationMs": 13293.0434,
+      "passed": true,
+      "elapsedMs": 17285.1371
+    }
+  ],
+  "limitations": [
+    "SQL server root cause remains unproven and is not fixed by this test framework.",
+    "Account deletion serialization is a JVM-local contention guard; it does not increase retries or bypass ownership checks.",
+    "Read-only timings are small samples before the final pre-open session optimization. No whole-suite speedup percentage is claimed.",
+    "Test environment UI baseline timed out; live qualification here covers Demo Cloud."
+  ],
+  "mailIncident": "The first prototype run used local automatic mail settings and sent a report; subsequent experiments explicitly used REPORT_MAIL_ENABLED=false.",
+  "sourceHashes": {
+    "src/main/java/Plugin_ERP/Util/ApiLoginSession.java": "aec4f96ed78380c0cc082466381c7eb855d619e12124fbc42e74767cffc33305",
+    "src/main/java/Plugin_ERP/Util/NavigationRefresh.java": "e1b814ce2d63b69c784d3891fac1ef0892450ca297feedbb6e28392eb1467186",
+    "src/main/java/Plugin_ERP/System_Modules/Login/PageNavigation.java": "e7530249e78d3e4e8a778f85849ad13ef052490f63720318b6c2f4c02f7e3f04",
+    "src/main/java/Plugin_ERP/Drivers/Chrome.java": "53ee2f4a6c887aabdfa81dcf6dad06079f84acc4f1c034817d79bd70a9391c7b",
+    "src/test/java/SuiteSupport/ClassTimingOrder.java": "ed30c2e64aa473861562effcd8a1a8b978e4b4c558c9e25b92c6e099897a0ec3",
+    "src/test/java/TestSupport/FixtureRecordDeletion.java": "bac30e4be096ee6aa7040d28947692f3b375ad62344b637e7e1e213e8777bf67",
+    "src/main/resources/performance.properties": "bcd8a215b79322cbe63be41e07439c5ec4012b14b9f501dce09e7721c69a4f0d"
+  },
+  "focusedRecheck": {
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0,
+    "testLog": "target/performance-four-final-focused.log",
+    "formatCheckLog": "target/performance-four-format.log",
+    "note": "Focused tests passed. A formatter check first requested line wrapping after the lock-finally adjustment; spotless:apply and spotless:check then succeeded."
+  }
+}

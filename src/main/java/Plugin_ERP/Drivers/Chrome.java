@@ -45,7 +45,12 @@ public class Chrome extends AbstractDriver {
             options.addArguments("--window-size=1920,1080");
         }
         options.setAcceptInsecureCerts(true);
-        options.setPageLoadStrategy(PageLoadStrategy.NORMAL);
+        String strategy = PropertyReader.getProperty("chrome.pageLoadStrategy");
+        options.setPageLoadStrategy(
+                strategy == null
+                        ? PageLoadStrategy.EAGER
+                        : PageLoadStrategy.valueOf(
+                                strategy.trim().toUpperCase(java.util.Locale.ROOT)));
 
         return options;
     }

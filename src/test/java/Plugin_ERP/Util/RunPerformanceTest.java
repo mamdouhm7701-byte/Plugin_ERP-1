@@ -15,6 +15,14 @@ public class RunPerformanceTest {
             System.setProperty(key, root.resolve("ITEM_BASED").toString());
             RunPerformance.stage("setup", "second-policy", 20, false);
             RunPerformance.write();
+            Assert.assertFalse(
+                    java.nio.file.Files.exists(
+                            root.resolve("NET_BASED/performance-completed.json")));
+            RunPerformance.complete();
+            Assert.assertEquals(
+                    java.nio.file.Files.readString(
+                            root.resolve("NET_BASED/performance-completed.json")),
+                    java.nio.file.Files.readString(root.resolve("NET_BASED/performance.json")));
             var first = java.nio.file.Files.readString(root.resolve("NET_BASED/performance.json"));
             var second =
                     java.nio.file.Files.readString(root.resolve("ITEM_BASED/performance.json"));

@@ -130,6 +130,7 @@ public final class ParallelSuitePlanner {
             throw new IllegalArgumentException(
                     "Checkpoint includes cases outside the source suite");
         }
+        ClassTimingOrder.sort(parallelSuite.getTests().getFirst().getXmlClasses());
         Files.createDirectories(outputDirectory);
         Files.writeString(
                 outputDirectory.resolve("parallel.xml"),

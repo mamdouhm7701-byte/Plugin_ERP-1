@@ -9,7 +9,31 @@ import java.util.function.*;
 public final class FixtureRecordDeletion {
     private FixtureRecordDeletion() {}
 
+    private static final java.util.concurrent.locks.ReentrantLock ACCOUNT_DELETION =
+            new java.util.concurrent.locks.ReentrantLock(true);
+
     public static <R extends OwnedFixtureRecord> void delete(
+            R record,
+            Function<R, Map<String, Object>> read,
+            BiPredicate<R, Map<String, Object>> owns,
+            Consumer<R> remove) {
+        if ("Accounts".equalsIgnoreCase(record.endpoint())
+                && !"false"
+                        .equalsIgnoreCase(
+                                System.getProperty("fixture.accounts.serializeCleanup"))) {
+            long started = System.nanoTime();
+            ACCOUNT_DELETION.lock();
+            try {
+                Plugin_ERP.Util.RunPerformance.lockWait(
+                        "account-cleanup", System.nanoTime() - started);
+                deleteVerified(record, read, owns, remove);
+            } finally {
+                ACCOUNT_DELETION.unlock();
+            }
+        } else deleteVerified(record, read, owns, remove);
+    }
+
+    private static <R extends OwnedFixtureRecord> void deleteVerified(
             R record,
             Function<R, Map<String, Object>> read,
             BiPredicate<R, Map<String, Object>> owns,

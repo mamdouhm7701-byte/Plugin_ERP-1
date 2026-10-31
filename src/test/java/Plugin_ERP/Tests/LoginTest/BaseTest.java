@@ -59,7 +59,15 @@ public class BaseTest implements Plugin_ERP.Util.RunEnvironmentGate.ProtectedSce
             }
             driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(60));
             wait = new WebDriverWait(driver, Duration.ofSeconds(15));
-            driver.get(PropertyReader.getApplicationUrl().replaceAll("/+$", "") + "/#/login");
+            boolean restored =
+                    "api".equalsIgnoreCase(PropertyReader.getProperty("login.mode"))
+                            && Plugin_ERP.Util.ApiLoginSession.restoreBeforeOpening(
+                                    driver,
+                                    PropertyReader.getApplicationUrl(),
+                                    PropertyReader.getValidUsername(),
+                                    PropertyReader.getValidPassword());
+            if (!restored)
+                driver.get(PropertyReader.getApplicationUrl().replaceAll("/+$", "") + "/#/login");
             login();
             if (branchProfile != null) {
                 if (Boolean.parseBoolean(PropertyReader.getProperty("branch.profile.select")))
@@ -127,7 +135,12 @@ public class BaseTest implements Plugin_ERP.Util.RunEnvironmentGate.ProtectedSce
 
         LoginPage loginPage = new LoginPage(driver);
 
-        loginPage.Login(PropertyReader.getValidUsername(), PropertyReader.getValidPassword());
+        if ("api".equalsIgnoreCase(PropertyReader.getProperty("login.mode"))) {
+            Plugin_ERP.Util.ApiLoginSession.login(
+                    driver, PropertyReader.getValidUsername(), PropertyReader.getValidPassword());
+        } else {
+            loginPage.Login(PropertyReader.getValidUsername(), PropertyReader.getValidPassword());
+        }
         loginPage.AssertLoginPageTitle();
     }
 

@@ -89,7 +89,9 @@ public final class RunPerformance {
                 .record(
                         phase(result.getMethod()),
                         "invocation",
-                        result.getMethod().getQualifiedName(),
+                        result.getInstance().getClass().getName()
+                                + "."
+                                + result.getMethod().getMethodName(),
                         System.nanoTime() - start,
                         result.getThrowable() != null);
     }
@@ -124,6 +126,23 @@ public final class RunPerformance {
 
     public static synchronized void write() {
         for (var entry : COLLECTORS.entrySet()) write(entry.getKey(), entry.getValue());
+    }
+
+    public static synchronized void complete() {
+        write();
+        for (Path output : COLLECTORS.keySet()) {
+            try {
+                if (Files.isRegularFile(output))
+                    Files.copy(
+                            output,
+                            output.resolveSibling("performance-completed.json"),
+                            StandardCopyOption.REPLACE_EXISTING);
+            } catch (java.io.IOException failure) {
+                Plugin_ERP.Bots.LogUtils.warn(
+                        "Completed timing history unavailable: "
+                                + failure.getClass().getSimpleName());
+            }
+        }
     }
 
     private static void write(Path output, Collector collector) {

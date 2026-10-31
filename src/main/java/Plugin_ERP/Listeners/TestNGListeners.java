@@ -153,7 +153,7 @@ public class TestNGListeners
 
     @Override
     public void onExecutionFinish() {
-        Plugin_ERP.Util.RunPerformance.write();
+        Plugin_ERP.Util.RunPerformance.complete();
         System.out.println(">>> Execution Finished");
         Plugin_ERP.Util.Allur.RunFailureOverview.generate();
 

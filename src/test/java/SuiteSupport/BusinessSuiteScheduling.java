@@ -24,6 +24,7 @@ final class BusinessSuiteScheduling {
                         independent.add(type);
                     else exclusive.add(type);
                 }
+            ClassTimingOrder.sort(independent);
             add(result, suite.getName() + " / verify", verification, 1);
             add(result, suite.getName() + " / owned parallel", independent, workers);
             add(result, suite.getName() + " / exclusive", exclusive, 1);

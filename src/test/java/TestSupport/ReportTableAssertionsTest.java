@@ -10,6 +10,142 @@ import java.util.*;
 
 public final class ReportTableAssertionsTest {
     @Test
+    public void groupedDebitCannotComeFromAnotherBalanceGroup() {
+        var cells =
+                List.of(
+                        new Cell("الرصيد الحالي", 0, 20, 160, 20, "page1"),
+                        new Cell("الرصيد السابق", 200, 20, 160, 20, "page1"),
+                        cell("دائن", 0, 45),
+                        cell("مدين", 80, 45),
+                        cell("دائن", 200, 45),
+                        cell("مدين", 280, 45),
+                        cell("الحساب", 400, 80),
+                        cell("0", 0, 80),
+                        cell("345", 80, 80),
+                        cell("0", 200, 80),
+                        cell("115", 280, 80));
+        var row = cells.get(6);
+        ReportTableAssertions.groupedAmount(cells, row, "الرصيد الحالي", "مدين", "345");
+        Assert.expectThrows(
+                AssertionError.class,
+                () ->
+                        ReportTableAssertions.groupedAmount(
+                                cells, row, "الرصيد الحالي", "مدين", "115"));
+    }
+
+    @Test
+    public void narrowRightAlignedTotalBelongsToItsContainingColumnOnly() {
+        var cells =
+                List.of(
+                        new Cell("الرصيد الحالي", 537, 30, 127, 23, "page1"),
+                        new Cell("الصافي", 670, 30, 127, 23, "page1"),
+                        new Cell("الإجمالي", 1000, 90, 80, 23, "page1"),
+                        new Cell("997.00", 604, 90, 39, 23, "page1"),
+                        new Cell("-300", 671, 90, 127, 23, "page1"));
+        ReportTableAssertions.total(cells, "الإجمالي", "الرصيد الحالي", "997");
+        Assert.expectThrows(
+                AssertionError.class,
+                () -> ReportTableAssertions.total(cells, "الإجمالي", "الصافي", "997"));
+    }
+
+    @Test
+    public void followingRowUsesTheSameColumnAndPageAndRequiresARealNextValue() {
+        var cells =
+                List.of(
+                        cell("كمية المبيعات", 100, 30),
+                        cell("الصنف", 200, 30),
+                        cell("صنف التجربة", 200, 60),
+                        cell("3", 100, 60),
+                        cell("999", 200, 90),
+                        cell("3", 100, 100),
+                        new Cell("40", 100, 80, 70, 20, "other-page"));
+        var row = ReportTableAssertions.row(cells, "صنف التجربة", "الصنف");
+        Assert.assertEquals(
+                ReportTableAssertions.nextRow(cells, row, "كمية المبيعات"), cells.get(5));
+        Assert.expectThrows(
+                AssertionError.class,
+                () -> ReportTableAssertions.nextRow(cells.subList(0, 4), row, "كمية المبيعات"));
+    }
+
+    @Test
+    public void wrappedBarcodeFromThePreviousRowCannotReplaceTheCurrentBarcode() {
+        var cells =
+                List.of(
+                        cell("الصنف", 200, 30),
+                        cell("الباركود", 100, 30),
+                        cell("صنف سابق", 200, 60),
+                        new Cell("OLD-BARCODE", 100, 60, 70, 70, "page1"),
+                        cell("الصنف المطلوب", 200, 110),
+                        new Cell("CURRENT-BARCODE", 100, 110, 70, 70, "page1"));
+        var row = ReportTableAssertions.row(cells, "الصنف المطلوب", "الصنف");
+        ReportTableAssertions.text(cells, row, "الباركود", "CURRENT-BARCODE");
+        Assert.expectThrows(
+                AssertionError.class,
+                () -> ReportTableAssertions.text(cells, row, "الباركود", "OLD-BARCODE"));
+    }
+
+    @Test
+    public void repeatedValueHeadersRequireAnExplicitNeighbour() {
+        var cells =
+                List.of(
+                        cell("رصيد اول الفترة", 300, 30),
+                        cell("القيمة", 200, 30),
+                        cell("رصيد اخر الفترة", 100, 30),
+                        cell("القيمة", 0, 30),
+                        cell("1000", 300, 60),
+                        cell("100000", 200, 60),
+                        cell("900", 100, 60),
+                        cell("90000", 0, 60));
+        var row = cells.get(4);
+        ReportTableAssertions.amountLeftOf(cells, row, "القيمة", "رصيد اول الفترة", "100000");
+        ReportTableAssertions.amountLeftOf(cells, row, "القيمة", "رصيد اخر الفترة", "90000");
+        Assert.expectThrows(
+                AssertionError.class,
+                () ->
+                        ReportTableAssertions.amountLeftOf(
+                                cells, row, "القيمة", "رصيد اخر الفترة", "100000"));
+    }
+
+    @Test
+    public void ArabicHeadingElongationDoesNotHideTheActualColumn() {
+        var cells =
+                List.of(
+                        cell("الصنــــف", 200, 30),
+                        cell("الرصيد", 100, 30),
+                        cell("صنف التجربة", 200, 60),
+                        cell("1000", 100, 60));
+        var row = ReportTableAssertions.row(cells, "صنف التجربة", "الصنف");
+        ReportTableAssertions.amount(cells, row, "الرصيد", "1000");
+    }
+
+    @Test
+    public void groupIdentityMustBeBesideItsLabelOnTheSamePage() {
+        var cells = List.of(cell("الصنف", 200, 30), cell("صنف التجربة", 100, 30));
+        ReportTableAssertions.labeledText(cells, "الصنف", "صنف التجربة");
+        Assert.expectThrows(
+                AssertionError.class,
+                () -> ReportTableAssertions.labeledText(cells, "الصنف", "صنف آخر"));
+    }
+
+    @Test
+    public void groupLabelCannotReplaceTheActualTableHeading() {
+        var cells =
+                List.of(
+                        cell("الملاحظات", 200, 30),
+                        cell("نوع الدفع", 100, 30),
+                        cell("نوع الدفع", 300, 50),
+                        cell("ملاحظات السند", 200, 80),
+                        cell("دفع التجربة", 100, 80),
+                        cell("قيمة أخرى", 300, 80));
+        var row = ReportTableAssertions.row(cells, "ملاحظات السند", "الملاحظات");
+        Assert.assertEquals(
+                ReportTableAssertions.column(cells, row, "نوع الدفع", "الملاحظات"), "دفع التجربة");
+        Assert.expectThrows(
+                AssertionError.class,
+                () -> ReportTableAssertions.column(cells, row, "نوع الدفع", "عنوان غير موجود"));
+    }
+
+    @Test
     public void verticallyCentredShortCellsMatchTheirWrappedNeighbourWithoutTakingTheNextRow() {
         var cells =
                 List.of(

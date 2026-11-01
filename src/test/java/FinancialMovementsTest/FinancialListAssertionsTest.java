@@ -1,11 +1,95 @@
 /* شرح الملف: يرفض غياب عمود السند أو رجوع اسم مندوب أو طريقة دفع من سند آخر. */
 package FinancialMovementsTest;
 
-import java.util.Map;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import java.util.Map;
+
 public final class FinancialListAssertionsTest {
+    @Test
+    public void incomeUsesItsOwnTypeHeadingAndKeepsDirectAccountSeparate() {
+        FinancialListAssertions.typedMovement(
+                Map.of("أنواع الإيرادات", "إيراد التجربة", "اسم الحساب", "", "طريقة الدفع", "آخرى"),
+                "إيراد التجربة",
+                "آخرى",
+                "",
+                false,
+                "أنواع الإيرادات");
+        Assert.expectThrows(
+                AssertionError.class,
+                () ->
+                        FinancialListAssertions.typedMovement(
+                                Map.of(
+                                        "أنواع المصروفات",
+                                        "إيراد التجربة",
+                                        "اسم الحساب",
+                                        "",
+                                        "طريقة الدفع",
+                                        "آخرى"),
+                                "إيراد التجربة",
+                                "آخرى",
+                                "",
+                                false,
+                                "أنواع الإيرادات"));
+    }
+
+    @Test
+    public void expenseChecksItsActualTypeAccountAndPaymentColumnsWithoutInventingNotesColumn() {
+        FinancialListAssertions.expense(
+                Map.of(
+                        "أنواع المصروفات",
+                        "مصروف التجربة",
+                        "اسم الحساب",
+                        "",
+                        "طريقة الدفع",
+                        "دفع التجربة"),
+                "مصروف التجربة",
+                "دفع التجربة",
+                "",
+                false);
+        FinancialListAssertions.expense(
+                Map.of("اسم الحساب", "حساب مباشر", "طريقة الدفع", "دفع التجربة"),
+                "حساب مباشر",
+                "دفع التجربة",
+                "حساب مباشر",
+                true);
+    }
+
+    @Test
+    public void expenseCannotPassWhenTypeOrPaymentComesFromAnotherRecord() {
+        Assert.expectThrows(
+                AssertionError.class,
+                () ->
+                        FinancialListAssertions.expense(
+                                Map.of(
+                                        "أنواع المصروفات",
+                                        "مصروف آخر",
+                                        "اسم الحساب",
+                                        "حساب التجربة",
+                                        "طريقة الدفع",
+                                        "دفع التجربة"),
+                                "مصروف التجربة",
+                                "دفع التجربة",
+                                "حساب التجربة",
+                                false));
+        Assert.expectThrows(
+                AssertionError.class,
+                () ->
+                        FinancialListAssertions.expense(
+                                Map.of(
+                                        "أنواع المصروفات",
+                                        "مصروف التجربة",
+                                        "اسم الحساب",
+                                        "حساب التجربة",
+                                        "طريقة الدفع",
+                                        "دفع آخر"),
+                                "مصروف التجربة",
+                                "دفع التجربة",
+                                "حساب التجربة",
+                                false));
+    }
+
     @Test
     public void exactExpectedValuePasses() {
         TestSupport.DisplayedRowAssertions.text(

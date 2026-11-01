@@ -5,6 +5,7 @@ package Purches;
 import static Purches.PurchaseTestData.fields;
 
 import Purches.PurchaseTestData.Record;
+
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -345,7 +346,7 @@ final class PurchaseFixtureDefinitions {
 
     Record discountType() {
         return data.fixture(
-                "discount-type", "DiscountTypes", fields("accountId", account("discount").id()));
+                "discount-type", "DiscountTypes", TestSupport.DiscountTypeFixtureValues.defaults());
     }
 
     Record priceList() {

@@ -27,6 +27,8 @@ public final class DealerListValuesTest extends DealerScenarioTest {
 
     @Test(dataProvider = "lists")
     public void ownedDealerNameAndCodeAppearUnderTheirColumns(Pages route, String nameColumn) {
+        String phone = uniquePhone();
+        String taxNumber = uniqueTaxNumber();
         var record =
                 switch (route) {
                     case CUSTOMERS ->
@@ -48,6 +50,10 @@ public final class DealerListValuesTest extends DealerScenarioTest {
                                                     true,
                                                     "creditLimit",
                                                     2500,
+                                                    "phone",
+                                                    phone,
+                                                    "taxNumber",
+                                                    taxNumber,
                                                     "accountId",
                                                     data().account().id()));
                     case SUPPLIERS ->
@@ -67,6 +73,8 @@ public final class DealerListValuesTest extends DealerScenarioTest {
                                                     true,
                                                     "creditPurchase",
                                                     true,
+                                                    "phone",
+                                                    phone,
                                                     "accountId",
                                                     data().account().id()));
                     case AGENTS -> data().agent("Sales");
@@ -85,7 +93,17 @@ public final class DealerListValuesTest extends DealerScenarioTest {
         var row = page.displayedDealerRow(nameColumn, record.name());
         text(row, record.name(), nameColumn);
         text(row, stored.get("code").toString(), "الكود");
-        if (route == Pages.CUSTOMERS) amount(row, "2500", "الحد الائتماني");
+        if (route == Pages.CUSTOMERS) {
+            Assert.assertEquals(stored.get("phone"), phone, "رقم جوال عميل التجربة محفوظ");
+            Assert.assertEquals(stored.get("taxNumber"), taxNumber, "رقم ضريبة عميل التجربة محفوظ");
+            text(row, phone, "جوال العميل");
+            text(row, taxNumber, "الرقم الضريبي");
+            amount(row, "2500", "الحد الائتماني");
+        }
+        if (route == Pages.SUPPLIERS) {
+            Assert.assertEquals(stored.get("phone"), phone, "رقم جوال مورد التجربة محفوظ");
+            text(row, phone, "جوال المورد");
+        }
         if (route == Pages.MAINDEALERS) text(row, "العملاء", "النوع");
     }
 }

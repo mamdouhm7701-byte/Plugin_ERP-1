@@ -1,0 +1,239 @@
+{
+  "completeCoverage": false,
+  "scope": "Five independent purchase content cases on UI-saved untaxable purchases, and five dealer list cases; Public NetBased Demo",
+  "counts": {
+    "passed": 9,
+    "failed": 1
+  },
+  "results": [
+    {
+      "name": "ownedDealerNameAndCodeAppearUnderTheirColumns",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg1",
+          "value": "اسم التصنيف"
+        },
+        {
+          "name": "arg0",
+          "value": "CUSTOMERCLASS"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "message": ""
+    },
+    {
+      "name": "filteredReportMatchesSavedUntaxablePurchaseAndExcludesOtherSupplier",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير المشتريات — استعراض"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير المشتريات — استعراض"
+        }
+      ],
+      "message": ""
+    },
+    {
+      "name": "ownedDealerNameAndCodeAppearUnderTheirColumns",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg1",
+          "value": "مندوب"
+        },
+        {
+          "name": "arg0",
+          "value": "AGENTS"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "message": ""
+    },
+    {
+      "name": "ownedDealerNameAndCodeAppearUnderTheirColumns",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg1",
+          "value": "اسم العميل"
+        },
+        {
+          "name": "arg0",
+          "value": "CUSTOMERS"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "message": ""
+    },
+    {
+      "name": "filteredReportMatchesSavedUntaxablePurchaseAndExcludesOtherSupplier",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير المشتريات — استعراض اجمالي"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير المشتريات — استعراض اجمالي"
+        }
+      ],
+      "message": ""
+    },
+    {
+      "name": "ownedDealerNameAndCodeAppearUnderTheirColumns",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg1",
+          "value": "اسم المتعامل الرئيسي"
+        },
+        {
+          "name": "arg0",
+          "value": "MAINDEALERS"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "message": ""
+    },
+    {
+      "name": "filteredReportMatchesSavedUntaxablePurchaseAndExcludesOtherSupplier",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير المشتريات بطرق الدفع — استعراض المشتريات بطرق الدفع"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير المشتريات بطرق الدفع — استعراض المشتريات بطرق الدفع"
+        }
+      ],
+      "message": ""
+    },
+    {
+      "name": "ownedDealerNameAndCodeAppearUnderTheirColumns",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg1",
+          "value": "اسم المورد"
+        },
+        {
+          "name": "arg0",
+          "value": "SUPPLIERS"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "message": ""
+    },
+    {
+      "name": "filteredReportMatchesSavedUntaxablePurchaseAndExcludesOtherSupplier",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير مشتريات الموردين — استعراض"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير مشتريات الموردين — استعراض"
+        }
+      ],
+      "message": ""
+    },
+    {
+      "name": "filteredReportMatchesSavedUntaxablePurchaseAndExcludesOtherSupplier",
+      "status": "failed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير مشتريات الأصناف — استعراض"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير مشتريات الأصناف — استعراض"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "message": "المبلغ غير مطابق: المتوقع 0، الفعلي 45.00؛ السماح للعشري ±0.3، والمبلغ الصحيح مطابق تمامًا expected [true] but found [false]\nOUTCOME:NEEDS_REVIEW"
+    }
+  ],
+  "branchCleanup": {
+    "branchId": "cbafc4e60a08550e",
+    "status": "DELETED",
+    "retained": false,
+    "deletedUtc": "2026-11-01T20:32:08.386841Z"
+  },
+  "outcome": {
+    "elapsedMillis": 432758,
+    "status": 1
+  },
+  "diagnosis": {
+    "applicationDefect": "PURCH-REPORT-001: item purchase report shows VAT45/net345 versus saved tax0/net300; four other purchase reports pass",
+    "testDefects": [],
+    "skippedCases": 0
+  },
+  "limits": [
+    "Only stated report recipes and customer/supplier filter isolation qualified. Other filters, policies and activities remain open.",
+    "Dealer checks qualify code/name and customer credit limit, not phone or tax-number columns yet."
+  ]
+}

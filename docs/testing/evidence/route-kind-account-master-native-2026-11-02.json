@@ -1,0 +1,115 @@
+{
+  "completeCoverage": false,
+  "scope": "Two route-status document-type cases passed; account-group columns and accounting enum choices observed only.",
+  "results": [
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.RouteStatusListValuesTest.listShowsSavedDocumentTypeForExactOwnedStatus",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تحصيل"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "نوع المستند",
+          "value": "تحصيل"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountingMasterFormProbe.inspectOwnedGroupRowAndAccountFormChoices",
+      "parameters": [
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.RouteStatusListValuesTest.listShowsSavedDocumentTypeForExactOwnedStatus",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "فاتورة"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "نوع المستند",
+          "value": "فاتورة"
+        }
+      ],
+      "status": "passed"
+    }
+  ],
+  "accountingForm": {
+    "groupRow": {
+      "الكود": "1",
+      "اسم المجموعة": "QA-BD-case-1-group-columns-81b842ed-c18"
+    },
+    "groupCode": "1",
+    "accountChoices": [
+      {
+        "label": "",
+        "options": [
+          {
+            "arabicName": "رئيسى",
+            "id": "Main"
+          },
+          {
+            "arabicName": "فرعي",
+            "id": "Sub"
+          }
+        ]
+      },
+      {
+        "label": "",
+        "options": [
+          {
+            "arabicName": "مدين",
+            "id": "Debit"
+          },
+          {
+            "arabicName": "دائن",
+            "id": "Credit"
+          }
+        ]
+      },
+      {
+        "label": "",
+        "options": [
+          {
+            "arabicName": "قائمة دخل",
+            "id": "IncomeList"
+          },
+          {
+            "arabicName": "ميزانيه",
+            "id": "Budget"
+          }
+        ]
+      }
+    ]
+  },
+  "branchCleanup": {
+    "profile": "business-14782253dccd55b6",
+    "status": "DELETED"
+  },
+  "verifiedDocumentKinds": {
+    "فاتورة": "Invoice",
+    "تحصيل": "Collection"
+  },
+  "limits": "Other route-status filters/permissions/operational behavior remain separate."
+}

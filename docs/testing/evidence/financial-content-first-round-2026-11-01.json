@@ -1,0 +1,156 @@
+{
+  "completeCoverage": false,
+  "scope": "Public NetBased owned Demo branch",
+  "interpretation": "Five content cases passed. Receipt control customer leaked; native request shape investigation remains pending. Expense common list case passed after correcting its observed columns.",
+  "counts": {
+    "passed": 6,
+    "failed": 1
+  },
+  "results": [
+    {
+      "name": "filteredFinancialReportMatchesSavedMovementAndExcludesControl",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير حركة المصروفات — استعراض اجمالي"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير حركة المصروفات — استعراض اجمالي"
+        }
+      ],
+      "message": ""
+    },
+    {
+      "name": "filteredFinancialReportMatchesSavedMovementAndExcludesControl",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير سند صرف مورد — استعراض"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير سند صرف مورد — استعراض"
+        }
+      ],
+      "message": ""
+    },
+    {
+      "name": "filteredFinancialReportMatchesSavedMovementAndExcludesControl",
+      "status": "failed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير سند قبض عميل — استعراض"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير سند قبض عميل — استعراض"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "message": "ظهر سجل مقارنة خارج الفلتر في التقرير: QA-FM-case-2-customer-1-9bc163c8-fcf expected [false] but found [true]\nOUTCOME:NEEDS_REVIEW"
+    },
+    {
+      "name": "حركة المصروفات — بنية قائمة الحركات وبيانات التجربة",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "message": ""
+    },
+    {
+      "name": "filteredFinancialReportMatchesSavedMovementAndExcludesControl",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير حركة المصروفات — استعراض تفصيلي"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير حركة المصروفات — استعراض تفصيلي"
+        }
+      ],
+      "message": ""
+    },
+    {
+      "name": "filteredFinancialReportMatchesSavedMovementAndExcludesControl",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير حركة الايرادات — استعراض تفصيلي"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير حركة الايرادات — استعراض تفصيلي"
+        }
+      ],
+      "message": ""
+    },
+    {
+      "name": "filteredFinancialReportMatchesSavedMovementAndExcludesControl",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير حركة الايرادات — استعراض اجمالي"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير حركة الايرادات — استعراض اجمالي"
+        }
+      ],
+      "message": ""
+    }
+  ],
+  "branchCleanup": {
+    "branchId": "80ecdd99e3a22970",
+    "status": "DELETED",
+    "retained": false,
+    "deletedUtc": "2026-11-01T20:45:43.142544300Z"
+  }
+}

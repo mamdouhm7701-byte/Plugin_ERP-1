@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: ثماني حالات مستقلة لأرقام رصيد وتقييم المخزن وأسعار الأصناف، برصيد 1000 وسعر بيع100 وتكلفة80، وصنف مقارنة في مخزن آخر، وحالتان لحركة بيع3 ورصيد متبقٍ997. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Stock reports - balances valuation and store isolation" parallel="none" configfailurepolicy="continue">
+  <test name="Owned stock report values and totals" preserve-order="true">
+    <classes>
+      <class name="Invoice.StockReportContentTest"/>
+      <class name="Invoice.StockMovementReportContentTest"/>
+    </classes>
+  </test>
+</suite>

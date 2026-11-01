@@ -9,14 +9,48 @@ ACTIVITY = ROOT / "docs/testing/ACTIVITY_SCREEN_COVERAGE.csv"
 OUT = ROOT / "docs/testing/SCREEN_DEPTH_AUDIT.csv"
 # Verified against each class's current screen/kind, not inferred from its name.
 CLASS_ROUTE_CORRECTIONS = {
+    **{route: {"remove": set(), "add": {"Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest"}}
+       for route in ("#/areas", "#/safes", "#/warehouses", "#/exchange-destinations")},
+    "#/agent-itineraries-status": {"remove": set(), "add": {"Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest", "Plugin_ERP.Tests.LoginTest.BasicDataTest.RouteStatusListValuesTest"}},
+    "#/accountGroups": {"remove": set(), "add": {"CoverageTest.AccountGroupListValuesTest"}},
+    "#/discount-types": {"remove": set(), "add": {"Plugin_ERP.Tests.LoginTest.BasicDataTest.DiscountTypeListValuesTest"}},
+    **{route: {"remove": set(), "add": {"Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest"}}
+       for route in ("#/payment-methods", "#/expense-type", "#/income-type")},
     **{route: {"remove": set(), "add": {"DealerModelTest.DealerListValuesTest"}}
        for route in ("#/customers", "#/suppliers", "#/agents", "#/dealersClassification", "#/mainDealer")},
+    "#/banks": {"remove": set(), "add": {"Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest", "Plugin_ERP.Tests.LoginTest.BasicDataTest.BankListFilterValuesTest"}},
     "#/sales-reports": {"remove": set(), "add": {"Invoice.SalesReportContentTest"}},
+    "#/purchase-reports": {"remove": set(), "add": {"Purches.PurchaseReportContentTest"}},
+    "#/items-reports": {"remove": set(), "add": {"Invoice.StockReportContentTest", "Invoice.StockMovementReportContentTest"}},
+    **{route: {"remove": set(), "add": {"FinancialMovementsTest.FinancialReportContentTest"}}
+       for route in ("#/accounts-reports", "#/customers-and-suppliers")},
+    "#/accounts-reports": {"remove": set(), "add": {"FinancialMovementsTest.FinancialReportContentTest", "Invoice.AccountingReportContentTest"}},
     "#/Items": {"remove": {"ProductsTest.ProductListTest"}, "add": set()},
     "#/contracts/new": {"remove": set(), "add": {
         "Invoice.ConstructionContractConversionTest",
         "Invoice.ConstructionContractLifecycleTest",
     }},
+}
+
+
+# These qualify only named recipes; no route is promoted to complete coverage.
+NATIVE_PARTIAL_QUALIFICATIONS = {
+    **{route: ("basic-nine-posting-first-round-2026-11-02.json", "مطابقة الاسم والكود ورقم الحساب حيث يعرض؛ حالات الاستعراض التسع نجحت، وباقي الفلاتر والبيزنس منفصلة")
+       for route in ("#/areas", "#/safes", "#/warehouses", "#/exchange-destinations")},
+    "#/agent-itineraries-status": ("route-kind-account-master-native-2026-11-02.json", "مطابقة الاسم والكود ونوع المستند فاتورة وتحصيل في حالتين مستقلتين؛ باقي الفلاتر والبيزنس منفصلة"),
+    "#/post-vouchers": ("basic-nine-posting-first-round-2026-11-02.json", "ترحيل كود فاتورة واحد دون المقارنة ثم إلغاءه وتنظيف قيده الملغى؛ اختبار الترحيل القديم نجح بعد تجهيز الربط المحاسبي المملوك"),
+    "#/discount-types": ("discount-fixtures-list-native-2026-11-01.json", "أربع حالات استعراض تطابق الاسم والكود والتفعيل وتأثير الفواتير المعلقة؛ صلاحيات وتطبيق الخصم المالي وباقي البيزنس منفصلة"),
+    **{route: ("basic-master-item-stock-native-2026-11-01.json", "مطابقة الاسم والكود ورقم الحساب حيث يظهر؛ طريقة الدفع كود واسم فقط مع تحقق الربط المحفوظ؛ بقية الفلاتر والبيزنس مفتوحة", "نشاط عام/على الأصناف فقط")
+       for route in ("#/payment-methods", "#/expense-type", "#/income-type")},
+    "#/banks": ("bank-filter-values-native-2026-11-01.json", "مطابقة الكود والاسم ورقم الحساب؛ بحث الاسم والنتيجة الخالية ومسح البحث ناجحة؛ بقية البيزنس مفتوحة"),
+    "#/sales-reports": ("sales-report-product-native-2026-11-01.json", "ست حالات محتوى بيع وأرباح فقط؛ إجمالي المبيعات وباقي الفلاتر والتركيبات مفتوحة"),
+    "#/purchase-reports": ("purchase-dealer-native-2026-11-01.json", "أربع حالات محتوى ناجحة؛ مشتريات الأصناف تفشل بالعيب PURCH-REPORT-001"),
+    "#/items-reports": ("stock-eight-content-native-2026-11-01.json", "ست حالات رصيد وتقييم وأسعار وحالتا حركة بيع ناجحة؛ بقية أنواع الحركات والفلاتر مفتوحة"),
+    "#/accounts-reports": ("financial-content-replay-2026-11-01.json", "تفصيلي وإجمالي المصروفات والإيرادات فقط؛ التقارير المحاسبية المرحلة لم تؤهل هنا"),
+    "#/customers-and-suppliers": ("financial-content-replay-2026-11-01.json", "محتوى سند الصرف ناجح؛ فلتر عميل سند القبض يفشل FIN-REPORT-001؛ باقي التقارير مفتوحة"),
+    **{route: ("financial-dealer-followup-2026-11-01.json", "استعراض الاسم والكود؛ جوال العميل والمورد ورقم ضريبة العميل وحده الائتماني حيث ينطبق؛ باقي الفلاتر والبيزنس مفتوحة")
+       for route in ("#/customers", "#/suppliers", "#/agents", "#/dealersClassification", "#/mainDealer")},
+    "#/Items": ("sales-report-product-native-2026-11-01.json", "استعراض اسم الصنف وباركوده وسعره وفئته ورصيده فقط؛ باقي الفلاتر والبيزنس مفتوحة"),
 }
 
 
@@ -49,6 +83,7 @@ def audit():
         names = set(original.get("classes", "").split(";"))
         for row in related:
             names.update(row.get("existing_test_classes", "").split(";"))
+        names = {name.strip() for name in names if name.strip()}
         correction = CLASS_ROUTE_CORRECTIONS.get(route, {"remove": set(), "add": set()})
         misassigned = sorted(names & correction["remove"])
         names.difference_update(correction["remove"])
@@ -60,6 +95,12 @@ def audit():
         implemented = sorted(set(existing) - set(access))
         live = sorted({row["activity"] for row in related if row.get("activity_business_validation") == "PARTIAL"})
         live = sorted(set(live) | qualified_lists.get(route, set()))
+        native = NATIVE_PARTIAL_QUALIFICATIONS.get(route)
+        if native and (ROOT / "docs/testing/evidence" / native[0]).is_file():
+            live = sorted(set(live) | {"Public"})
+            qualification = native[1] + "; دليل: evidence/" + native[0] + "; " + (native[2] if len(native) > 2 else "نشاط عام/على الصافي فقط")
+        else:
+            qualification = "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس"
         excluded = "خارج النطاق" in original.get("coverage", "") or route.endswith("-dashboard")
         status = "خارج النطاق السابق" if excluded else "دليل حي جزئي" if live else "كود يحتاج مراجعة عمق وتنفيذ" if implemented else "فتح أو طلب تقرير فقط" if access else "لا يوجد كلاس مثبت في الحصر"
         if route == "#/logs":
@@ -74,7 +115,7 @@ def audit():
                      "access_only_classes": "; ".join(access), "partial_live_activities": "; ".join(live),
                      "required_review": required,
                      "list_assertions": "المندوب؛ طريقة الدفع؛ العميل أو المورد؛ القيمة؛ الملاحظات بعد الإضافة والتعديل" if route in ("#/collection-transactions", "#/payment-transactions") else "تحديد أعمدة الشاشة ومطابقتها بالقيم المدخلة، لا بقيم API المتوقعة من نفس التطبيق",
-                     "qualification": "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس"})
+                     "qualification": qualification})
     return sorted(rows, key=lambda row: row["route"])
 
 

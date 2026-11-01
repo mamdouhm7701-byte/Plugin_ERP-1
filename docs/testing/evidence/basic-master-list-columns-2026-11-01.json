@@ -1,0 +1,96 @@
+{
+  "completeCoverage": false,
+  "scope": "Owned column inspection only, not full business test coverage.",
+  "layouts": [
+    {
+      "screen": "BANK",
+      "ownedName": "QA-BD-case-1-bank-1-e6c9ee57-318",
+      "saved": {
+        "code": "52",
+        "arabicName": "QA-BD-case-1-bank-1-e6c9ee57-318",
+        "englishName": "QA-BD-case-1-bank-1-e6c9ee57-318",
+        "notes": "QA-BD-case-1-bank-1-e6c9ee57-318",
+        "accountId": "ae4281fb4d7b22f1"
+      },
+      "row": {
+        "الكود": "52",
+        "اسم البنك": "QA-BD-case-1-bank-1-e6c9ee57-318",
+        "رقم الحساب": "5906487501"
+      },
+      "expectedAccountName": "QA-BD-case-1-account-sub-bank-1-e6c9ee57-318",
+      "expectedAccountCode": "5906487501"
+    },
+    {
+      "screen": "PAYMENT",
+      "ownedName": "QA-BD-case-1-list-payment-e6c9ee57-318",
+      "saved": {
+        "code": "1",
+        "arabicName": "QA-BD-case-1-list-payment-e6c9ee57-318",
+        "englishName": "QA-BD-case-1-list-payment-e6c9ee57-318",
+        "notes": "QA-BD-case-1-list-payment-e6c9ee57-318",
+        "bankId": "f6f9c8293b975b12"
+      },
+      "row": {
+        "الكود": "1",
+        "طريقة الدفع": "QA-BD-case-1-list-payment-e6c9ee57-318"
+      },
+      "expectedBankName": "QA-BD-case-1-bank-1-e6c9ee57-318"
+    },
+    {
+      "screen": "EXPENSES",
+      "ownedName": "QA-BD-case-1-list-expense-e6c9ee57-318",
+      "saved": {
+        "code": "1",
+        "arabicName": "QA-BD-case-1-list-expense-e6c9ee57-318",
+        "englishName": "QA-BD-case-1-list-expense-e6c9ee57-318",
+        "notes": "QA-BD-case-1-list-expense-e6c9ee57-318",
+        "accountId": "2e086a29ab50c04e"
+      },
+      "row": {
+        "الكود": "1",
+        "اسم المصروف": "QA-BD-case-1-list-expense-e6c9ee57-318",
+        "رقم الحساب": "8016736601"
+      },
+      "expectedAccountName": "QA-BD-case-1-account-sub-list-expense-e6c9ee57-318",
+      "expectedAccountCode": "8016736601"
+    },
+    {
+      "screen": "REVENUES",
+      "ownedName": "QA-BD-case-1-list-income-e6c9ee57-318",
+      "saved": {
+        "code": "1",
+        "arabicName": "QA-BD-case-1-list-income-e6c9ee57-318",
+        "englishName": "QA-BD-case-1-list-income-e6c9ee57-318",
+        "notes": "QA-BD-case-1-list-income-e6c9ee57-318",
+        "accountId": "8f331c49378d9f4c"
+      },
+      "row": {
+        "الكود": "1",
+        "اسم الايراد": "QA-BD-case-1-list-income-e6c9ee57-318",
+        "رقم الحساب": "7088185801"
+      },
+      "expectedAccountName": "QA-BD-case-1-account-sub-list-income-e6c9ee57-318",
+      "expectedAccountCode": "7088185801"
+    },
+    {
+      "screen": "DISCONTTAYPES",
+      "ownedName": "QA-BD-case-1-list-discount-e6c9ee57-318",
+      "saved": {
+        "code": "1",
+        "arabicName": "QA-BD-case-1-list-discount-e6c9ee57-318",
+        "englishName": "QA-BD-case-1-list-discount-e6c9ee57-318",
+        "notes": "QA-BD-case-1-list-discount-e6c9ee57-318"
+      },
+      "row": {
+        "الكود": "1",
+        "نوع الخصم": "QA-BD-case-1-list-discount-e6c9ee57-318",
+        "الحالة": "غير مفعل",
+        "التأثير في الفواتير المعلقة": "لا يطبق"
+      }
+    }
+  ],
+  "branchCleanup": {
+    "profile": "business-e62fe6fd696a7eac",
+    "status": "DELETED"
+  }
+}

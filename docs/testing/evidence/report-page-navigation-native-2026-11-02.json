@@ -1,0 +1,15 @@
+{
+  "completeCoverage": false,
+  "scope": "Native report page-number input navigation from1 to2 and back to1 verified against rendered footer, not input value. This qualifies pagination helper, not accounting report balances.",
+  "results": [
+    {
+      "method": "CoverageTest.ReportViewerControlsProbe.inspectNativeReportPaginationControls",
+      "status": "passed"
+    }
+  ],
+  "branchCleanup": {
+    "profile": "business-09d4ae89060bbf91",
+    "status": "DELETED"
+  },
+  "reused": "ReportCataloguePage and PrintedInvoiceAssertions; no automatic exhaustive paging enabled for existing invoice cases."
+}

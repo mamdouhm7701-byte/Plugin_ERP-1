@@ -52,6 +52,7 @@ public final class PurchaseReportContentTest extends PurchaseScenarioTest {
         var stored = data.read(invoice);
         Assert.assertEquals(
                 data.read(supplier).get("isTaxable"), false, "مورد الحالة غير خاضع للضريبة");
+        Assert.assertEquals(data.read(item).get("isTaxable"), false, "صنف الحالة غير خاضع للضريبة");
         DecimalAmountAssertions.amount(stored.get("net"), "300");
         DecimalAmountAssertions.amount(stored.get("totalTaxes"), "0");
         String code = stored.get("code").toString(), partyName = supplier.name();
@@ -63,7 +64,7 @@ public final class PurchaseReportContentTest extends PurchaseScenarioTest {
         String otherSupplier = data.supplier().name(), otherItem = data.item(1).name();
         Allure.step(
                 "مراجعة فاتورة محفوظة بكمية 3 وسعر 100 وصافي 300 وضريبة صفر، مع استبعاد مورد"
-                    + " المقارنة");
+                        + " المقارنة");
         try (var report = new ReportCataloguePage(driver)) {
             report.open("purchase-reports", "تقارير المشتريات", kind.title, kind.key);
             report.choose("المورد", partyName);
@@ -110,8 +111,45 @@ public final class PurchaseReportContentTest extends PurchaseScenarioTest {
                     ReportTableAssertions.text(cells, row, "تاريخ الحركة", date);
                     ReportTableAssertions.amount(cells, row, "الكمية", "3");
                     ReportTableAssertions.amount(cells, row, "السعر", "100");
-                    ReportTableAssertions.amount(cells, row, "الضريبة", "0");
-                    ReportTableAssertions.amount(cells, row, "صافي", "300");
+                    String tax = ReportTableAssertions.column(cells, row, "الضريبة");
+                    String net = ReportTableAssertions.column(cells, row, "صافي");
+                    Allure.addAttachment(
+                            "فاتورة الشراء المحفوظة وصف تقرير مشتريات الأصناف",
+                            "application/json",
+                            new org.json.JSONObject(
+                                            Map.of(
+                                                    "invoiceCode",
+                                                    code,
+                                                    "supplier",
+                                                    partyName,
+                                                    "item",
+                                                    itemName,
+                                                    "savedTax",
+                                                    stored.get("totalTaxes"),
+                                                    "savedNet",
+                                                    stored.get("net"),
+                                                    "displayedTax",
+                                                    tax,
+                                                    "displayedNet",
+                                                    net,
+                                                    "supplierTaxable",
+                                                    false,
+                                                    "itemTaxable",
+                                                    false))
+                                    .toString(),
+                            ".json");
+                    if (new java.math.BigDecimal(tax.replace(",", "")).signum() != 0
+                            || new java.math.BigDecimal(net.replace(",", ""))
+                                            .compareTo(new java.math.BigDecimal("300"))
+                                    != 0)
+                        throw new AssertionError(
+                                "تقرير مشتريات الأصناف أعاد ضريبة أو صافيًا يخالف فاتورة محفوظة"
+                                    + " بضريبة صفر لمورد وصنف غير ضريبيين؛ الكود "
+                                        + code
+                                        + "، ضريبة التقرير "
+                                        + tax
+                                        + "، الصافي "
+                                        + net);
                     ReportTableAssertions.total(cells, "الإجمالى العام", "صافي", "300");
                 }
                 case SUPPLIERS -> {

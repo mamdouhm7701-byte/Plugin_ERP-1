@@ -3,10 +3,11 @@
  */
 package Plugin_ERP.System_Modules.Login.BasicData;
 
-import java.time.Duration;
-import java.util.Locale;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
+import java.util.Locale;
 
 final class GridProviderWait {
     private final WebDriver driver;
@@ -44,7 +45,7 @@ final class GridProviderWait {
                     });
                     if(!(table&&loaded&&!table.computedBusy&&Array.isArray(table.localItems)))return null;
                     return JSON.stringify(table.localItems);
-                    """,
+""",
                                             resource);
                             if (!(signature instanceof String current)) {
                                 previous[0] = null;
@@ -56,16 +57,28 @@ final class GridProviderWait {
                         });
     }
 
+    int editableRows() {
+        awaitReady();
+        return ((Number)
+                        Plugin_ERP.Util.VueComponentAccess.execute(
+                                driver,
+                                """
+                                return [...document.querySelectorAll('#mainTable tbody tr[role="row"]')]
+                                  .filter(row=>row.getClientRects().length&&row.querySelector('button[data-action-type="edit"]')).length;
+                                """))
+                .intValue();
+    }
+
     int exactMatches(String name) {
         awaitReady();
         return ((Number)
                         Plugin_ERP.Util.VueComponentAccess.execute(
                                 driver,
                                 """
-            return [...document.querySelectorAll('#mainTable tbody tr[role="row"]')]
-              .filter(r=>r.getClientRects().length&&[...r.querySelectorAll('td')]
-                .some(c=>c.innerText.trim()===arguments[0])).length;
-            """,
+                                return [...document.querySelectorAll('#mainTable tbody tr[role="row"]')]
+                                  .filter(r=>r.getClientRects().length&&[...r.querySelectorAll('td')]
+                                    .some(c=>c.innerText.trim()===arguments[0])).length;
+                                """,
                                 name))
                 .intValue();
     }

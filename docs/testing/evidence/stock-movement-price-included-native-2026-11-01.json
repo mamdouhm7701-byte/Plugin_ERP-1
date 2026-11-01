@@ -1,0 +1,32 @@
+{
+  "completeCoverage": false,
+  "taxPolicy": "PriceIncluded",
+  "activity": "Public",
+  "stockMovementCases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+  },
+  "results": [
+    {
+      "method": "Invoice.StockMovementReportContentTest.stockMovementReportMatchesSavedSaleAndKnownRemainingBalance",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "Invoice.StockMovementReportContentTest.stockMovementReportMatchesSavedSaleAndKnownRemainingBalance",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "CoverageTest.DiscountFormFieldsProbe.inspectDiscountFormFieldNamesWithoutSaving",
+      "status": "broken",
+      "message": "Expected condition failed: Native click unavailable: By.xpath: //button[normalize-space()='إغلاق'] (tried for 30 second(s) with 500 milliseconds interval)"
+    }
+  ],
+  "diagnosticLimitation": "Separate discount form probe mistakenly expected a close button on a full-page form; it failed as probe code, not application behavior. It does not qualify discount form contents.",
+  "branchCleanup": {
+    "profile": "business-ef3d7a8a9fba9cec",
+    "status": "DELETED"
+  }
+}

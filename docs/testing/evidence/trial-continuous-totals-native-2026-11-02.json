@@ -1,0 +1,46 @@
+{
+  "completeCoverage": false,
+  "activity": "Public",
+  "taxPolicy": "NetBased",
+  "stocktaking": "Continuous",
+  "results": [
+    {
+      "method": "Invoice.AccountingReportContentTest.ledgerIncludesPostedInvoiceAndExcludesUnpostedInvoiceOnSameAccount",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "ميزان المراجعة"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "التقرير",
+          "value": "ميزان المراجعة"
+        }
+      ],
+      "status": "passed"
+    }
+  ],
+  "expected": {
+    "postedInvoice": 345,
+    "unpostedSameAccountInvoice": 115,
+    "soldQuantity": 3,
+    "costPerUnit": 80,
+    "postedCost": 240,
+    "customerDebit": 345,
+    "trialDebitTotal": 585,
+    "trialCreditTotal": 585,
+    "previousDebit": 0,
+    "previousCredit": 0
+  },
+  "scope": "Customer row debit/credit and all trial balance grouped totals, including last report page, matched independent inputs. Same-account unposted control excluded by totals.",
+  "selectionLimitation": "Temporary trial-only data-provider interceptor excluded the route-status provider in this round. Route cases not executed and not counted as passes. Harness scoping fixed; route replay is separate.",
+  "branchCleanup": {
+    "profile": "business-166c5d54d2ddd741",
+    "status": "DELETED"
+  }
+}

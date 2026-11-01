@@ -19,7 +19,8 @@
 
 
 
-        </classes>
+            <class name="FinancialMovementsTest.FinancialReportContentTest"><methods><include name="filteredFinancialReportMatchesSavedMovementAndExcludesControl"/></methods></class>
+  </classes>
     </test>
 
 </suite>

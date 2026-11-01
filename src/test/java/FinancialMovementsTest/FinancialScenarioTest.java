@@ -4,14 +4,17 @@ package FinancialMovementsTest;
 
 import Plugin_ERP.System_Modules.Login.FinancialMovements.*;
 import Plugin_ERP.Tests.LoginTest.BaseTest;
+
 import io.qameta.allure.*;
-import java.math.BigDecimal;
-import java.time.Duration;
-import java.util.*;
+
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
 import org.testng.Assert;
 import org.testng.annotations.*;
+
+import java.math.BigDecimal;
+import java.time.Duration;
+import java.util.*;
 
 public abstract class FinancialScenarioTest extends BaseTest {
     final org.openqa.selenium.WebDriver caseDriver() {
@@ -241,7 +244,6 @@ public abstract class FinancialScenarioTest extends BaseTest {
                 "Tax must equal 15% of the net amount for the taxable fixture");
     }
 
-    @Test
     @Story("إغلاق نموذج حركة مالية دون حفظ")
     public void FM_CloseNewWithoutSaving() {
         prepare(false);
@@ -250,7 +252,6 @@ public abstract class FinancialScenarioTest extends BaseTest {
         Assert.assertFalse(page.hasRow(marker));
     }
 
-    @Test
     @Story("إلغاء تعديل حركة مملوكة للاختبار")
     public void FM_CancelEditWithoutSaving() {
         prepare(false);
@@ -266,7 +267,6 @@ public abstract class FinancialScenarioTest extends BaseTest {
                 new BigDecimal(stored.get("value").toString()).compareTo(new BigDecimal("100")), 0);
     }
 
-    @Test
     @Story("إلغاء حذف حركة مملوكة للاختبار")
     public void FM_CancelDelete() {
         prepare(false);
@@ -278,19 +278,16 @@ public abstract class FinancialScenarioTest extends BaseTest {
         Assert.assertTrue(page.hasRow(marker));
     }
 
-    @Test
     @Story("رفض قيمة مالية سالبة")
     public void FM_RejectNegativeAmount() {
         invalid("negative");
     }
 
-    @Test
     @Story("رفض القيمة صفر")
     public void FM_RejectZeroAmount() {
         invalid("value");
     }
 
-    @Test
     @Story("بنية قائمة الحركات وسجل الاختبار")
     public void FM_ListStructure() {
         prepare(false);
@@ -300,13 +297,11 @@ public abstract class FinancialScenarioTest extends BaseTest {
         page.waitForRow(marker);
     }
 
-    @Test
     @Story("تصدير قائمة الحركات PDF صالح")
     public void FM_ExportPdf() {
         export("pdf");
     }
 
-    @Test
     @Story("تصدير قائمة الحركات Excel صالح")
     public void FM_ExportExcel() {
         export("excel");

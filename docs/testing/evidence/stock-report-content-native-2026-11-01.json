@@ -1,0 +1,23 @@
+{
+  "source": "target/coverage-stock-replay-live-2026-11-01",
+  "activity": "Public",
+  "taxPolicy": "NetBased",
+  "stocktaking": "Periodic",
+  "cases": {
+    "stockReportContent": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "receiptFilterDiagnostic": {
+      "passed": 0,
+      "failed": 1,
+      "issue": "FIN-REPORT-001"
+    }
+  },
+  "cleanup": {
+    "branchProfile": "business-f550df8f91cb7c97",
+    "status": "DELETED"
+  },
+  "limits": "Six specified report recipes only; movement report contents and further policy/activity combinations remain unqualified."
+}

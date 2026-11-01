@@ -660,5 +660,35 @@
     "notes": "جولة تغطية 1 نوفمبر: حفظ السند وقراءة ملاحظاته نجحا، والكود في الصف مطابق، لكن خلية الملاحظات فارغة. لا يشمل غياب العمود في الأذون والتحويلات، ولا أخطاء التجهيز. الدليل target/coverage-resumption-live-2026-11-01؛ إعادة التحقق مطلوبة بعد إصلاح التطبيق.",
     "kind": "APPLICATION_DEFECT",
     "confirmed": true
+  },
+  {
+    "id": "PURCH-REPORT-001",
+    "method": "Purches.PurchaseReportContentTest.filteredReportMatchesSavedUntaxablePurchaseAndExcludesOtherSupplier",
+    "failureContains": [
+      "تقرير مشتريات الأصناف أعاد ضريبة أو صافيًا يخالف فاتورة محفوظة بضريبة صفر لمورد وصنف غير ضريبيين"
+    ],
+    "rule": "تقرير مشتريات الأصناف يطابق ضرائب وصافي الفاتورة المحفوظة، ولا يضيف ضريبة على مستند مورد وصنف غير ضريبيين.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "جولة Public NetBased 1 نوفمبر: فاتورة محفوظة من الواجهة بكمية3 وسعر100، net300 وtotalTaxes0؛ صف نفس الكود7 ونفس المورد والصنف في التقرير يعرض VAT45 وصافي345. باقي تقارير الشراء الأربعة طابقت300 وصفر. الدليل docs/testing/evidence/purchase-item-report-tax-2026-11-01.json.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "FIN-REPORT-001",
+    "method": "FinancialMovementsTest.FinancialReportContentTest.filteredFinancialReportMatchesSavedMovementAndExcludesControl",
+    "failureContains": [
+      "تقرير سند القبض تجاهل العميل الظاهر في الفلتر وأرسل dealerId=null ثم عرض عميل المقارنة"
+    ],
+    "rule": "تقرير سند القبض يعرض سندات العميل المختار فقط وإجماليها الصحيح.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "تكرر في فروع تجريبية مستقلة: الاختيار ظاهر قبل العرض، لكن معامل dealerId فارغ وظهر عميل المقارنة. الدليل docs/testing/evidence/receipt-report-customer-filter-2026-11-01.json.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
   }
 ]

@@ -6,6 +6,10 @@
         <classes>
             <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.AreaTest"/>
             <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.BankTest"/>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest"/>
+      <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.RouteStatusListValuesTest"/>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.BankListFilterValuesTest"/>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.DiscountTypeListValuesTest"/>
             <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.CashTest"/>
             <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.DisEntTest"/>
             <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.ExpensesTest"/>

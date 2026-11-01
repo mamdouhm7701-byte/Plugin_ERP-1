@@ -1,0 +1,30 @@
+[
+  {
+    "worker": 2,
+    "millis": 6333,
+    "error": "",
+    "cycle": 1,
+    "status": "PASS"
+  },
+  {
+    "worker": 1,
+    "millis": 6983,
+    "error": "",
+    "cycle": 1,
+    "status": "PASS"
+  },
+  {
+    "worker": 2,
+    "millis": 3855,
+    "error": "",
+    "cycle": 2,
+    "status": "PASS"
+  },
+  {
+    "worker": 1,
+    "millis": 3936,
+    "error": "",
+    "cycle": 2,
+    "status": "PASS"
+  }
+]

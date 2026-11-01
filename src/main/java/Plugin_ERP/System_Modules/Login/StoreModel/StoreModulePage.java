@@ -6,11 +6,14 @@ package Plugin_ERP.System_Modules.Login.StoreModel;
 import Plugin_ERP.System_Modules.Login.AbstractForStore;
 import Plugin_ERP.Util.FormInteractions;
 import Plugin_ERP.Util.PropertyReader;
+
 import io.qameta.allure.Step;
-import java.time.Duration;
-import java.util.*;
+
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
+
+import java.time.Duration;
+import java.util.*;
 
 public class StoreModulePage extends AbstractForStore {
     private final StoreRecordList records;
@@ -45,7 +48,8 @@ public class StoreModulePage extends AbstractForStore {
                                 !d.getCurrentUrl().contains("/login")
                                         && Boolean.TRUE.equals(
                                                 js(
-                                                        "return Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)")));
+                                                        "return"
+                                                            + " Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)")));
     }
 
     protected Object js(String script, Object... args) {
@@ -62,7 +66,8 @@ public class StoreModulePage extends AbstractForStore {
                         d
                                 .findElements(
                                         By.cssSelector(
-                                                "form button[data-action-type='save'],button[data-action-type='new'],table thead th"))
+                                                "form button[data-action-type='save'],button[data-action-type='new'],table"
+                                                    + " thead th"))
                                 .stream()
                                 .anyMatch(WebElement::isDisplayed));
         smDismiss();
@@ -99,7 +104,9 @@ public class StoreModulePage extends AbstractForStore {
                                     By.xpath(
                                             "//*[self::label or self::legend][normalize-space()='"
                                                     + label
-                                                    + "']/following::div[contains(concat(' ',normalize-space(@class),' '),' v-select ')][1]"))) {
+                                                    + "']/following::div[contains(concat('"
+                                                    + " ',normalize-space(@class),' '),' v-select"
+                                                    + " ')][1]"))) {
                         if (dropdown.findElements(By.cssSelector(".vs__selected")).isEmpty())
                             return true;
                         for (WebElement button :
@@ -120,9 +127,27 @@ public class StoreModulePage extends AbstractForStore {
                         By.xpath(
                                 "//*[self::label or self::legend][normalize-space()='"
                                         + label
-                                        + "']/following::div[contains(concat(' ',normalize-space(@class),' '),' v-select ')][1]"));
+                                        + "']/following::div[contains(concat('"
+                                        + " ',normalize-space(@class),' '),' v-select ')][1]"));
         return !dropdowns.isEmpty()
                 && dropdowns.get(0).findElements(By.cssSelector(".vs__selected")).isEmpty();
+    }
+
+    public boolean smChoiceSelected(String label, String name) {
+        return driver
+                .findElements(
+                        By.xpath(
+                                "//*[self::label or self::legend][normalize-space()='"
+                                        + label
+                                        + "']/following::div[contains(concat('"
+                                        + " ',normalize-space(@class),' '),' v-select"
+                                        + " ')][1]//span[contains(@class,'vs__selected')]"))
+                .stream()
+                .filter(WebElement::isDisplayed)
+                .anyMatch(
+                        element ->
+                                FormInteractions.OptionMatch.NAME_AT_EDGE.matches(
+                                        element.getText(), name));
     }
 
     @Step("إدخال ملاحظات السند: {note}")
@@ -188,7 +213,8 @@ public class StoreModulePage extends AbstractForStore {
                     for (WebElement input :
                             d.findElements(
                                     By.cssSelector(
-                                            "form input.is-invalid,form input[aria-invalid='true']"))) {
+                                            "form input.is-invalid,form"
+                                                + " input[aria-invalid='true']"))) {
                         if (!input.isDisplayed()) continue;
                         js("arguments[0].scrollIntoView({block:'center',inline:'center'})", input);
                         new org.openqa.selenium.interactions.Actions(d)
@@ -197,11 +223,11 @@ public class StoreModulePage extends AbstractForStore {
                         Object field =
                                 js(
                                         """
-                            const e=arguments[0],cell=e.closest('td'),table=e.closest('table');
-                            const col=cell?.getAttribute('aria-colindex');
-                            return (col&&table?.querySelector('th[aria-colindex="'+col+'"]')?.innerText)
-                                ||e.getAttribute('placeholder')||e.name||'input';
-                            """,
+                                        const e=arguments[0],cell=e.closest('td'),table=e.closest('table');
+                                        const col=cell?.getAttribute('aria-colindex');
+                                        return (col&&table?.querySelector('th[aria-colindex="'+col+'"]')?.innerText)
+                                            ||e.getAttribute('placeholder')||e.name||'input';
+                                        """,
                                         input);
                         for (WebElement tip : d.findElements(By.cssSelector(".tooltip-inner")))
                             if (tip.isDisplayed() && !tip.getText().isBlank())
@@ -214,11 +240,11 @@ public class StoreModulePage extends AbstractForStore {
                             Object label =
                                     js(
                                             """
-                                const e=arguments[0],cell=e.closest('td'),table=e.closest('table');
-                                const col=cell?.getAttribute('aria-colindex');
-                                const header=col&&table?.querySelector('th[aria-colindex="'+col+'"]');
-                                return header?.innerText||e.getAttribute('placeholder')||e.name||'input';
-                                """,
+                                            const e=arguments[0],cell=e.closest('td'),table=e.closest('table');
+                                            const col=cell?.getAttribute('aria-colindex');
+                                            const header=col&&table?.querySelector('th[aria-colindex="'+col+'"]');
+                                            return header?.innerText||e.getAttribute('placeholder')||e.name||'input';
+                                            """,
                                             input);
                             out.add(label + ": " + nativeMessage);
                         }

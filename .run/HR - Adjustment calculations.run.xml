@@ -1,0 +1,13 @@
+<!-- شرح الملف: تشغيل أمثلة حساب الاستحقاق والاستقطاع لأساسي 5000 من IntelliJ، بحالات مستقلة وبيانات تجربة تنظف بعد انتهائها. -->
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="HR - Adjustment calculations" type="TestNG" factoryName="TestNG" singleton="true">
+    <module name="POM" />
+    <option name="SUITE_NAME" value="$PROJECT_DIR$/src/test/resources/hr-adjustment-calculation-testng.xml" />
+    <option name="TEST_OBJECT" value="SUITE" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <option name="VM_PARAMETERS" value="-Dfile.encoding=UTF-8 -DExecutionType=Local" />
+    <shortenClasspath name="ARGS_FILE" />
+    <envs><env name="REPORT_MAIL_ENABLED" value="false" /></envs>
+    <method v="2"><option name="Make" enabled="true" /></method>
+  </configuration>
+</component>

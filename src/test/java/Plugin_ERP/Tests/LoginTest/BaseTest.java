@@ -6,12 +6,15 @@ import Plugin_ERP.Drivers.WebDriverFactory;
 import Plugin_ERP.Listeners.TestNGListeners;
 import Plugin_ERP.System_Modules.Login.Login.LoginPage;
 import Plugin_ERP.Util.PropertyReader;
+
 import io.qameta.allure.Step;
 import io.qameta.allure.testng.AllureTestNg;
-import java.time.Duration;
+
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.*;
+
+import java.time.Duration;
 
 @Listeners({AllureTestNg.class, TestNGListeners.class})
 public class BaseTest implements Plugin_ERP.Util.RunEnvironmentGate.ProtectedScenario {
@@ -21,6 +24,7 @@ public class BaseTest implements Plugin_ERP.Util.RunEnvironmentGate.ProtectedSce
     private Throwable setupFailure;
     private Plugin_ERP.BranchProfiles.BranchProfile branchProfile;
     private Plugin_ERP.BranchProfiles.BranchProfileScope profileScope;
+    private TestSupport.WorkerStoreRuntime.Lease storeLease;
 
     protected final void requirePreparedSession() {
         Plugin_ERP.Util.BrowserSessionHealth.require(driver);
@@ -32,7 +36,8 @@ public class BaseTest implements Plugin_ERP.Util.RunEnvironmentGate.ProtectedSce
                     setupFailure);
         if (setupFailure != null)
             throw new org.testng.SkipException(
-                    "Scenario preparation skipped because base login/setup failed; see the setup result",
+                    "Scenario preparation skipped because base login/setup failed; see the setup"
+                            + " result",
                     setupFailure);
         if (driver == null)
             throw new IllegalStateException(
@@ -74,6 +79,7 @@ public class BaseTest implements Plugin_ERP.Util.RunEnvironmentGate.ProtectedSce
                     Plugin_ERP.BranchProfiles.BranchSessionSelector.select(driver, branchProfile);
                 verifySelectedBranchProfile();
             }
+            storeLease = TestSupport.WorkerStoreRuntime.open(driver, getClass().getName());
         } catch (Exception | AssertionError | LinkageError failure) {
             setupFailure = failure;
             if (driver instanceof TakesScreenshot) {
@@ -150,7 +156,12 @@ public class BaseTest implements Plugin_ERP.Util.RunEnvironmentGate.ProtectedSce
 
         try {
 
-            if (driver != null) WebDriverFactory.quitDriver(driver);
+            try {
+                if (storeLease != null) storeLease.close();
+            } finally {
+                storeLease = null;
+                if (driver != null) WebDriverFactory.quitDriver(driver);
+            }
         } finally {
             driver = null;
             wait = null;

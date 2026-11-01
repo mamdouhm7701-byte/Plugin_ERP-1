@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: يراجع أمثلة الاستحقاق والاستقطاع لموظف أساسيه 5000: نسبة 10% = 500، ويوم = 164.38، وأربع ساعات = 82.19. كل مثال ونوع حالة مستقلة، مع مراجعة المبلغ في الشاشة وبعد الحفظ وتنظيف بيانات التجربة. لا يشغل حزم ERP. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="HR confirmed adjustment calculations" parallel="none" configfailurepolicy="continue">
+    <test name="Basic 5000 confirmed earning and deduction examples">
+        <classes>
+            <class name="HumanResourcesTest.HrAdjustmentLifecycleTest">
+                <methods>
+                    <include name="tenPercentOfFiveThousandIsFiveHundred"/>
+                    <include name="oneDayOfFiveThousandUsesAverageMonth"/>
+                    <include name="fourHoursOfFiveThousandEqualHalfDay"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

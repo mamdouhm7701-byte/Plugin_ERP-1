@@ -33,8 +33,7 @@ public final class HrEmployeeSalaryItemsTest extends HrCaseTest {
                                 new BigDecimal("3000"),
                                 HrSalaryExpectation.ItemNature.valueOf(
                                         nature.toUpperCase(Locale.ROOT)),
-                                new BigDecimal(value),
-                                new BigDecimal("8")))
+                                new BigDecimal(value)))
                 .toPlainString();
     }
 

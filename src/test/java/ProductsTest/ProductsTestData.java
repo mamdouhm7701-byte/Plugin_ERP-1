@@ -3,14 +3,16 @@
 package ProductsTest;
 
 import ProductsTest.ProductsFixtureApi.ApiFailure;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 final class ProductsTestData implements AutoCloseable {
 
@@ -43,7 +45,8 @@ final class ProductsTestData implements AutoCloseable {
                         d ->
                                 Plugin_ERP.Util.VueComponentAccess.execute(
                                         d,
-                                        "return Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)"));
+                                        "return"
+                                            + " Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)"));
         Object currentOrigin =
                 Plugin_ERP.Util.VueComponentAccess.execute(driver, "return location.origin");
         origin = currentOrigin instanceof String value ? value : "offline";
@@ -71,7 +74,6 @@ final class ProductsTestData implements AutoCloseable {
                 : scenarioScope + key;
     }
 
-    @SuppressWarnings("unchecked")
     static ProductsTestData resume(WebDriver driver, String suffix) throws java.io.IOException {
         if (!suffix.matches("[a-f0-9]{8}-[a-f0-9]{3}"))
             throw new IllegalArgumentException("Invalid fixture journal ID");
@@ -118,9 +120,7 @@ final class ProductsTestData implements AutoCloseable {
     }
 
     static Map<String, Object> fields(Object... pairs) {
-        Map<String, Object> values = new LinkedHashMap<>();
-        for (int i = 0; i < pairs.length; i += 2) values.put((String) pairs[i], pairs[i + 1]);
-        return values;
+        return TestSupport.FixtureFields.of(pairs);
     }
 
     Record account(String key) {
@@ -140,6 +140,9 @@ final class ProductsTestData implements AutoCloseable {
     }
 
     Record store(int index) {
+        var borrowed = TestSupport.WorkerStoreRuntime.borrow(driver, index);
+        if (borrowed != null)
+            return new Record("Stores", borrowed.id(), borrowed.name(), borrowed.values());
         synchronized (TestSupport.BranchMutationLock.monitor()) {
             Record store =
                     fixture(
@@ -182,7 +185,8 @@ final class ProductsTestData implements AutoCloseable {
                 branch ->
                         Plugin_ERP.Util.VueComponentAccess.execute(
                                 driver,
-                                "const root=erpVue.root();if(root.$store.getters['app/currentBranch']?.id===arguments[0].id)root.$store.commit('app/setCurrentBranch',arguments[0])",
+                                "const"
+                                    + " root=erpVue.root();if(root.$store.getters['app/currentBranch']?.id===arguments[0].id)root.$store.commit('app/setCurrentBranch',arguments[0])",
                                 branch));
     }
 
@@ -327,7 +331,6 @@ final class ProductsTestData implements AutoCloseable {
         pendingWrites.committed(endpoint, note);
     }
 
-    @SuppressWarnings("unchecked")
     void rememberAttempts(List<Map<String, Object>> attempts, String marker) {
         for (var attempt : attempts) {
             var values = (Map<String, Object>) attempt.get("values");

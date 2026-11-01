@@ -1,0 +1,44 @@
+# Project overview
+
+Knowledge base version: 1.0.3. Initial analysis: 2026-11-01 (Africa/Cairo). Scope: the current working tree on branch `TestCodeex`, based on commit `a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a`, including local HR changes. Exact state: [SYNC_STATE.json](SYNC_STATE.json).
+
+User language preference: User Stories and Manual Test Cases are written in professional Arabic, including requirements, acceptance criteria, execution steps and expected results. Other technical documentation, code and identifiers remain in English; discussion is in Egyptian Arabic. See [AGENTS.md](../../AGENTS.md) and the [feature workflow](../features/README.md).
+
+## What this repository is
+
+Current workflow: routine authorized improvements/fixes proceed autonomously; a requested User Story is the only routine approval gate. Manual tests, plans and implementation refinements do not require separate approval. Include local/live verification boundaries in the Story or user authorization; clarify missing live environment/data scope without inventing permission or requesting redundant approval. Reusable entry prompt: [ERP_PARTNER_PROMPT.md](ERP_PARTNER_PROMPT.md).
+
+Plugin ERP is an automated QA client for an external ERP application, with an additional HR workspace. Java source under `src/main` contains test infrastructure, browser Page Objects, calculation oracles and reporting; it is not evidence of the ERP server's implementation. Maven identifies the artifact as `org.example:POM:1.0-SNAPSHOT`, targets Java 21, and integrates Selenium, TestNG, REST Assured and Allure. Sources: [pom.xml](../../pom.xml), [BaseTest](../../src/test/java/Plugin_ERP/Tests/LoginTest/BaseTest.java), [HrBaseTest](../../src/test/java/HumanResourcesTest/HrBaseTest.java).
+
+## Knowledge navigation
+
+| Question | Read |
+| --- | --- |
+| Structure, evidence labels and future synchronization | [ARCHITECTURE.md](ARCHITECTURE.md) |
+| Modules, entities, permissions and dependencies | [MODULE_MAP.md](MODULE_MAP.md) |
+| Existing expectations and uncertain business rules | [BUSINESS_RULES.md](BUSINESS_RULES.md) |
+| Browser, POM, fixture, runner and reporting flow | [AUTOMATION_ARCHITECTURE.md](AUTOMATION_ARCHITECTURE.md) |
+| Coding and automation constraints | [AUTOMATION_STANDARDS.md](AUTOMATION_STANDARDS.md) |
+| Verified reusable components and locations | [REUSABLE_COMPONENTS.md](REUSABLE_COMPONENTS.md) |
+| Coverage and evidence limitations | [TEST_COVERAGE.md](TEST_COVERAGE.md) |
+| Declared dependencies, configuration and tooling | [DEPENDENCIES.md](DEPENDENCIES.md) |
+| Decisions, risks and unresolved questions | [DECISION_LOG.md](DECISION_LOG.md) |
+| Documentation changes and baseline | [CHANGELOG.md](CHANGELOG.md), [SYNC_STATE.json](SYNC_STATE.json) |
+| Feature deliverables and mandatory gates | [Feature workflow](../features/README.md), [AGENTS.md](../../AGENTS.md) |
+
+## Initial findings
+
+- Static inventory found 296 main Java files and 570 test Java files. Many test-side files are fixture, orchestration or assertion helpers, not test classes. The companion [source manifest](SOURCE_BASELINE.json) records hashes, Java type relationships, imports and annotation counts for incremental review.
+- Core domains include master data, products, dealers, warehouse movements, purchasing, sales, financial movements, journals/accounting, permissions and reporting. Specialized activity policies cover Public, Restaurant, Construction, Concrete and CarShowroom. HR uses its own entry/setup and suites.
+- Page Objects combine inheritance with small delegated components. Fixture ownership, context guards, durable journals and cleanup order are established architecture, not optional conveniences.
+- Default suites are sequential. Selected launchers/planners support class-level parallelism with a reviewed allowlist and exclusive classes. A thread-local driver does not make all suites safe in parallel.
+- Existing documentation is extensive but contains historical counts and dated results. This index reuses those documents rather than replacing their case catalogues or evidence.
+- Current readiness is **STATICALLY REVIEWED / NOT EXECUTED DURING ONBOARDING**. No new feature or approval record was created. Live behavior and current pass/fail status were not reverified.
+
+## Current feature after onboarding
+
+[PERF-STORE-001](../features/PERF-STORE-001/AUTOMATION_REPORT.md) implements opt-in owned store reuse for six ERP classes. One native representative method from each class passed on Demo Cloud. One complete three-case comparison measured 307.924s in class mode versus 226.113s in worker mode (26.57% in that pair). Actual two-worker round: 2 cases passed, 2 skipped due to Chrome renderer setup navigation timeouts; full parallel qualification remains incomplete. All six task-created branches are confirmed deleted and task pool journals empty. Final local CI: 1,134 passed, zero failures/skips. The user subsequently requested automatic enablement: worker scope is now the configured default for the same six exact classes in registry-verified run-owned branches; reference/manual branches retain legacy behavior. An unintended local-CI mail delivery exposed an ignored disable flag; guard corrected and final CI delivery disabled. See the report/evidence for limits and preserved historical trials.
+
+## Existing documentation to retain
+
+[Learning guide](../learning/README_AR.md) and its [source atlas](../learning/atlas/README_AR.md) describe the earlier architecture in depth; their snapshot is dated 2026-10-24 and must be checked against current source. [Testing documentation](../testing/TEST_LEVELS_AR.md), [sales](../sales/README.md), [purchasing](../purchases/README.md), [HR](../hr/README_AR.md), and per-module `src/test/resources/Test-Data` coverage documents remain the detailed references. Historical evidence is retained under `docs/testing/evidence` and `docs/hr/evidence`; ignored generated reports and `target` files may be machine-local or from a different revision.

@@ -4,14 +4,15 @@ package Purches;
 
 import static Purches.PurchaseFixtureEndpoints.*;
 
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 final class PurchaseTestData implements AutoCloseable {
     record Record(String endpoint, Object id, String name, Map<String, Object> values)
@@ -68,7 +69,8 @@ final class PurchaseTestData implements AutoCloseable {
                         d ->
                                 Plugin_ERP.Util.VueComponentAccess.execute(
                                         d,
-                                        "return Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)"));
+                                        "return"
+                                            + " Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)"));
         Object currentOrigin =
                 Plugin_ERP.Util.VueComponentAccess.execute(driver, "return location.origin");
         origin = currentOrigin instanceof String value ? value : "offline";
@@ -128,15 +130,10 @@ final class PurchaseTestData implements AutoCloseable {
     }
 
     Record store(int index) {
+        var borrowed = TestSupport.WorkerStoreRuntime.borrow(driver, index);
+        if (borrowed != null)
+            return new Record("Stores", borrowed.id(), borrowed.name(), borrowed.values());
         return branchStores().store(index);
-    }
-
-    private Map<String, Object> branchFor(Record link) {
-        return branchStores().branchFor(link);
-    }
-
-    private boolean containsStore(Map<String, Object> branch, Object storeId) {
-        return branchStores().containsStore(branch, storeId);
     }
 
     private void changeBranchStore(Record link, boolean add) {
@@ -341,7 +338,7 @@ final class PurchaseTestData implements AutoCloseable {
                                 found.id(),
                                 name,
                                 fields("branchId", sessionBranchId, "storeId", found.id()));
-                if (containsStore(branchFor(link), found.id()))
+                if (branchStores().containsStore(branchStores().branchFor(link), found.id()))
                     track(BRANCH_STORE_LINK, found.id(), name, link.values());
             }
         }

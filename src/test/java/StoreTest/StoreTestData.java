@@ -4,14 +4,15 @@ package StoreTest;
 
 import static StoreTest.StoreFixtureEndpoints.*;
 
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 final class StoreTestData implements AutoCloseable {
     record Record(String endpoint, Object id, String name, Map<String, Object> values)
@@ -42,7 +43,8 @@ final class StoreTestData implements AutoCloseable {
                         d ->
                                 Plugin_ERP.Util.VueComponentAccess.execute(
                                         d,
-                                        "return Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)"));
+                                        "return"
+                                            + " Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)"));
         Object currentOrigin =
                 Plugin_ERP.Util.VueComponentAccess.execute(driver, "return location.origin");
         origin = currentOrigin instanceof String value ? value : "offline";
@@ -123,6 +125,9 @@ final class StoreTestData implements AutoCloseable {
     }
 
     Record store(int index) {
+        var borrowed = TestSupport.WorkerStoreRuntime.borrow(driver, index);
+        if (borrowed != null)
+            return new Record("Stores", borrowed.id(), borrowed.name(), borrowed.values());
         return branchStores().store(index);
     }
 
@@ -195,11 +200,13 @@ final class StoreTestData implements AutoCloseable {
                             Object branch =
                                     Plugin_ERP.Util.VueComponentAccess.execute(
                                             d,
-                                            "return erpVue.root()?.$store?.getters['app/currentBranch']?.id");
+                                            "return"
+                                                + " erpVue.root()?.$store?.getters['app/currentBranch']?.id");
                             if (!origin.equals(actualOrigin)
                                     || (branch != null && !sessionBranchId.equals(branch)))
                                 throw new AssertionError(
-                                        "Warehouse fixture origin or branch changed; refusing access");
+                                        "Warehouse fixture origin or branch changed; refusing"
+                                                + " access");
                             return sessionBranchId.equals(branch);
                         });
     }
@@ -227,19 +234,7 @@ final class StoreTestData implements AutoCloseable {
     @SuppressWarnings("unchecked")
     Map<String, Object> read(Record record) {
         if (record.endpoint().equals(BRANCH_STORE_LINK)) {
-            if (!containsStore(branchFor(record), record.values().get("storeId"))) return null;
-            Map<String, Object> store =
-                    read(
-                            new Record(
-                                    "Stores",
-                                    record.values().get("storeId"),
-                                    record.name(),
-                                    fields()));
-            if (store == null
-                    || (!record.name().equals(store.get("arabicName"))
-                            && !record.name().equals(store.get("englishName"))))
-                throw new AssertionError("Cannot verify owned store membership identity");
-            return store;
+            return branchStores().readMembership(record);
         }
         return new TestSupport.FixtureRecordReader(
                         (url, query) -> call("get", url, query), java.util.Set.of("Customers"))

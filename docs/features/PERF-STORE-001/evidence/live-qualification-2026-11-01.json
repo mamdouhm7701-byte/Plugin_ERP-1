@@ -1,0 +1,87 @@
+{
+  "date": "2026-11-01",
+  "feature": "PERF-STORE-001",
+  "environment": "Demo Cloud",
+  "activity": "Restaurant",
+  "tax": "PriceIncluded",
+  "additionalTaxEnabled": true,
+  "inventory": "Periodic",
+  "workers": 1,
+  "browser": "Chrome headless",
+  "comparison": "One sequential off/on pair; fresh owned branch per run; final cleanup included",
+  "classMode": {
+    "mode": "class",
+    "elapsedMillis": 307924,
+    "status": 0,
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "branchDeleted": true
+  },
+  "workerMode": {
+    "mode": "worker",
+    "elapsedMillis": 226113,
+    "status": 0,
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "branchDeleted": true
+  },
+  "baselineStoresDeleted": 5,
+  "workerScopes": [
+    {
+      "storesCreated": 2,
+      "storesRemoved": 2,
+      "refusals": 0,
+      "scope": "cf13c276-00d",
+      "cleaned": true,
+      "worker": 1,
+      "reuseChecks": 3
+    }
+  ],
+  "savedMilliseconds": 81811,
+  "savedPercent": 26.57,
+  "scope": "3 native cases from products/sales/purchasing only; not a regression-wide speed claim",
+  "remaining": "Broader Smoke/Regression/policy-round and fully successful multi-worker qualification remain pending; default class scope preserved.",
+  "remainingClasses": {
+    "selected": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "workers": 1,
+    "branchDeleted": true,
+    "scopeCleaned": true,
+    "note": "Directory was initially named parallel but its native XML uses one worker; not parallel evidence."
+  },
+  "twoWorkerQualification": {
+    "selectedNativeCases": 4,
+    "nativePassed": 2,
+    "nativeSkipped": 2,
+    "nativeFailed": 0,
+    "setupFailures": 2,
+    "reason": "Chrome renderer navigation timed out before the two later classes acquired a pool lease",
+    "parallelProof": {
+      "workersWithOwnedStores": 2,
+      "observedStoreIdentities": 4,
+      "uniqueStoreIdentities": 4
+    },
+    "qualified": false,
+    "recovery": "Completed with visible Chrome/NONE navigation and existing explicit readiness/ownership guards; no global browser option changed",
+    "branchDeleted": true,
+    "pendingScopeJournals": 0
+  },
+  "cleanupAudit": {
+    "branchesCreated": 6,
+    "branchesDeleted": 6,
+    "remainingOwnedBranches": 0
+  },
+  "deliveryIncident": {
+    "status": "UNINTENDED_LOCAL_CI_DELIVERY_DETECTED",
+    "evidence": "Earlier isolated local CI logs contain SMTP accepted; actual enabled configuration ignored the system-property disable",
+    "fix": "ReportMail.enabled now honors explicit -Dreport.mail.enabled=false; environment plus temporary config disabled for repeat verification",
+    "livePilotDelivery": "disabled by environment throughout",
+    "userPrivateConfigurationModified": false
+  }
+}

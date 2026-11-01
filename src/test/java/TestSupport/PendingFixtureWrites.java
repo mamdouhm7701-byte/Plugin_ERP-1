@@ -18,6 +18,7 @@ public final class PendingFixtureWrites {
     public PendingFixtureWrites(FixtureSession session, String folder, String suffix) {
         this.session = session;
         path = Path.of("target", folder + "-attempts", suffix + ".json");
+        WorkerStoreRuntime.register(Path.of("target"), folder, suffix);
     }
 
     private void persist() {

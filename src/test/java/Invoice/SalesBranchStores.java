@@ -6,8 +6,10 @@ package Invoice;
 import static Invoice.SalesTestData.fields;
 
 import Invoice.SalesTestData.Record;
-import java.util.*;
+
 import org.openqa.selenium.WebDriver;
+
+import java.util.*;
 
 final class SalesBranchStores {
     private static final String BRANCH_STORE_LINK = "SalesBranchStoreMembership";
@@ -73,7 +75,8 @@ final class SalesBranchStores {
                 branch ->
                         Plugin_ERP.Util.VueComponentAccess.execute(
                                 driver,
-                                "const root=erpVue.root();if(root.$store.getters['app/currentBranch']?.id===arguments[0].id)root.$store.commit('app/setCurrentBranch',arguments[0])",
+                                "const"
+                                    + " root=erpVue.root();if(root.$store.getters['app/currentBranch']?.id===arguments[0].id)root.$store.commit('app/setCurrentBranch',arguments[0])",
                                 branch));
     }
 
@@ -87,5 +90,18 @@ final class SalesBranchStores {
 
     void changeBranchStore(Record link, boolean add) {
         branchMembership().change(link.values().get("branchId"), link.values().get("storeId"), add);
+    }
+
+    Map<String, Object> readMembership(Record record) {
+        if (!containsStore(branchFor(record), record.values().get("storeId"))) return null;
+        var store =
+                data.read(
+                        new Record(
+                                "Stores", record.values().get("storeId"), record.name(), fields()));
+        if (store == null
+                || (!record.name().equals(store.get("arabicName"))
+                        && !record.name().equals(store.get("englishName"))))
+            throw new AssertionError("Cannot verify owned store membership identity");
+        return store;
     }
 }

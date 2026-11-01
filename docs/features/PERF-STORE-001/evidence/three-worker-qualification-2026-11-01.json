@@ -1,0 +1,101 @@
+{
+  "date": "2026-11-01",
+  "firstThreeWorkerTrial": {
+    "selected": 6,
+    "passed": 5,
+    "failed": 1,
+    "issue": "Transfer source dropdown cleared; barcode field disabled",
+    "cleanup": "Branch deleted and all worker scope resources cleaned"
+  },
+  "correction": "Reconfirm exact owned source/destination selections after destination hydration before any item is added; source-only re-selection limited to unsaved form",
+  "localContracts": {
+    "passed": 64,
+    "failed": 0,
+    "skipped": 0
+  },
+  "threeWorkerRepeat": {
+    "selected": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "workers": 3,
+    "elapsedMillis": 324495,
+    "branchDeleted": true,
+    "poolScopes": [
+      {
+        "storesCreated": 2,
+        "storesRemoved": 2,
+        "scope": "23b879f8-6d4",
+        "refusals": 0,
+        "cleaned": true,
+        "worker": 62,
+        "reuseChecks": 2
+      },
+      {
+        "storesCreated": 2,
+        "storesRemoved": 2,
+        "scope": "cfabb9a0-827",
+        "refusals": 0,
+        "cleaned": true,
+        "worker": 63,
+        "reuseChecks": 2
+      },
+      {
+        "storesCreated": 2,
+        "storesRemoved": 2,
+        "scope": "ecbb4889-d65",
+        "refusals": 0,
+        "cleaned": true,
+        "worker": 64,
+        "reuseChecks": 1
+      }
+    ]
+  },
+  "fullSmokeThreeWorkers": {
+    "selected": 20,
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0,
+    "status": 0,
+    "workers": 3,
+    "elapsedMillis": 963932,
+    "branchDeleted": true,
+    "scopes": [
+      {
+        "storesCreated": 2,
+        "storesRemoved": 2,
+        "refusals": 0,
+        "scope": "ab870a18-930",
+        "cleaned": true,
+        "worker": 64,
+        "reuseChecks": 2
+      },
+      {
+        "storesCreated": 2,
+        "storesRemoved": 2,
+        "refusals": 0,
+        "scope": "b9b831c4-adb",
+        "cleaned": true,
+        "worker": 65,
+        "reuseChecks": 2
+      },
+      {
+        "storesCreated": 2,
+        "storesRemoved": 2,
+        "refusals": 0,
+        "scope": "7d239246-d23",
+        "cleaned": true,
+        "worker": 66,
+        "reuseChecks": 2
+      }
+    ],
+    "scope": "Complete native Restaurant Smoke plus selected activity/policy/additional-tax additions",
+    "performanceLimit": "No matched three-worker class-mode full Smoke baseline executed; no suite-wide speed gain claimed"
+  },
+  "taskOwnedBranchesCreated": 10,
+  "taskOwnedBranchesDeleted": 10,
+  "changedFilesSha256": {
+    "src/main/java/Plugin_ERP/System_Modules/Login/StoreModel/StoreModulePage.java": "f996ee09ec619877032d95a99d0318e2eeead1d72367013cdb025f9126ec20c7",
+    "src/test/java/StoreTest/StorePreparationSteps.java": "8afea881fc4b802d13f6fadf346b81d24499dea559f984c10dd8f993a807c447"
+  }
+}

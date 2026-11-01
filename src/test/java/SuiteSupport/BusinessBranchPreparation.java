@@ -7,11 +7,13 @@ import Plugin_ERP.Drivers.WebDriverFactory;
 import Plugin_ERP.System_Modules.Login.Coverage.ScreenPage;
 import Plugin_ERP.System_Modules.Login.Login.LoginPage;
 import Plugin_ERP.Util.*;
+
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
 import java.nio.file.*;
 import java.time.Duration;
 import java.util.*;
-import org.openqa.selenium.*;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 public final class BusinessBranchPreparation {
     private BusinessBranchPreparation() {}
@@ -34,7 +36,8 @@ public final class BusinessBranchPreparation {
         var requested = java.net.URI.create(requestedUrl).resolve("/");
         if (!actual.equals(requested))
             throw new IllegalStateException(
-                    "Authenticated origin differs from the selected target; branch creation refused");
+                    "Authenticated origin differs from the selected target; branch creation"
+                        + " refused");
     }
 
     static String activityLabel(List<? extends Map<String, ?>> options, String activity) {
@@ -68,7 +71,12 @@ public final class BusinessBranchPreparation {
         try {
             driver.get(PropertyReader.getApplicationUrl().replaceAll("/+$", "") + "/#/login");
             var login = new LoginPage(driver);
-            login.Login(PropertyReader.getValidUsername(), PropertyReader.getValidPassword());
+            if ("api".equalsIgnoreCase(PropertyReader.getProperty("login.mode")))
+                ApiLoginSession.login(
+                        driver,
+                        PropertyReader.getValidUsername(),
+                        PropertyReader.getValidPassword());
+            else login.Login(PropertyReader.getValidUsername(), PropertyReader.getValidPassword());
             login.AssertLoginPageTitle();
             var original = BranchProfileReader.capture(driver, Duration.ofSeconds(30));
             verifyCreationOrigin(original.origin(), PropertyReader.getApplicationUrl());
@@ -201,9 +209,9 @@ public final class BusinessBranchPreparation {
                                         VueComponentAccess.execute(
                                                 d,
                                                 """
-                const vm=erpVue.root()?.$router?.currentRoute?.matched?.at(-1)?.instances?.default;
-                return Array.isArray(vm?.activites)&&vm.activites.length?vm.activites:null;
-                """));
+                                                const vm=erpVue.root()?.$router?.currentRoute?.matched?.at(-1)?.instances?.default;
+                                                return Array.isArray(vm?.activites)&&vm.activites.length?vm.activites:null;
+                                                """));
         page.choose("نوع النشاط", activityLabel(activities, request.activity().code()));
         @SuppressWarnings("unchecked")
         Map<String, Object> defaults =
@@ -213,11 +221,11 @@ public final class BusinessBranchPreparation {
                                         VueComponentAccess.execute(
                                                 d,
                                                 """
-            const r=erpVue.root()?.$router?.currentRoute,vm=r?.matched?.at(-1)?.instances?.default;
-            const value=vm?.selectedItem;
-            return r?.path==='/branches/new'&&value&&!value.id&&
-              ['discountLevel','taxPolicy','stocktakingMethod','accounts','stores','scalesNature'].every(k=>k in value)&&value.accounts&&'salesAccountId' in value.accounts?JSON.parse(JSON.stringify(value)):null;
-            """));
+                                                const r=erpVue.root()?.$router?.currentRoute,vm=r?.matched?.at(-1)?.instances?.default;
+                                                const value=vm?.selectedItem;
+                                                return r?.path==='/branches/new'&&value&&!value.id&&
+                                                  ['discountLevel','taxPolicy','stocktakingMethod','accounts','stores','scalesNature'].every(k=>k in value)&&value.accounts&&'salesAccountId' in value.accounts?JSON.parse(JSON.stringify(value)):null;
+                                                """));
         var payload = ownedBranchPayload(defaults, name, request);
         var ownership =
                 new org.json.JSONObject(
@@ -247,12 +255,12 @@ public final class BusinessBranchPreparation {
                         VueComponentAccess.executeAsync(
                                 driver,
                                 """
-            const done=arguments[arguments.length-1];
-            erpVue.root().$store.dispatch('app/create',{url:'Branches',data:arguments[0]}).then(result=>{
-              const value=result?.data||result;
-              done({id:value?.id||(typeof value==='string'||typeof value==='number'?value:null)});
-            },error=>done({error:JSON.stringify(error?.response?.data||error?.data||{status:error?.status,message:error?.message,errors:error?.errors})}));
-            """,
+                                const done=arguments[arguments.length-1];
+                                erpVue.root().$store.dispatch('app/create',{url:'Branches',data:arguments[0]}).then(result=>{
+                                  const value=result?.data||result;
+                                  done({id:value?.id||(typeof value==='string'||typeof value==='number'?value:null)});
+                                },error=>done({error:JSON.stringify(error?.response?.data||error?.data||{status:error?.status,message:error?.message,errors:error?.errors})}));
+                                """,
                                 payload);
         Files.writeString(
                 output.resolve("create-response.json"),
@@ -321,9 +329,9 @@ public final class BusinessBranchPreparation {
                         VueComponentAccess.executeAsync(
                                 driver,
                                 """
-            const done=arguments[arguments.length-1];erpVue.root().$store.dispatch('app/get',{url:'Branches',id:arguments[0]})
-              .then(value=>done({value:value?.data||value}),error=>done({error:String(error)}));
-            """,
+                                const done=arguments[arguments.length-1];erpVue.root().$store.dispatch('app/get',{url:'Branches',id:arguments[0]})
+                                  .then(value=>done({value:value?.data||value}),error=>done({error:String(error)}));
+                                """,
                                 id);
         if (!(result.get("value") instanceof Map<?, ?>))
             throw new IllegalStateException("Cannot read selected branch " + id);

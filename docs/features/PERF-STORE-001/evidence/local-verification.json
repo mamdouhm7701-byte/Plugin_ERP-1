@@ -1,0 +1,88 @@
+{
+  "date": "2026-11-01",
+  "feature": "PERF-STORE-001",
+  "commit": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+  "working_tree_changes": true,
+  "verification_environment": "isolated temporary project copy; no live ERP qualification",
+  "local_regression": {
+    "tests": 1130,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "local-ci.log"
+  },
+  "focused_lifecycle": {
+    "tests": 205,
+    "failures": 0,
+    "skipped": 0
+  },
+  "separate_runtime": {
+    "tests": 2,
+    "failures": 0,
+    "skipped": 0
+  },
+  "maintainability": {
+    "new_violations": 0,
+    "unchanged_baseline_violations": 8,
+    "java_above_400_lines": 0
+  },
+  "live_cases_executed": "See live-qualification-2026-11-01.json for successful representative coverage and separately retained incomplete trials",
+  "native_speed_benchmark": "Completed one three-case class/worker pair on Demo Cloud",
+  "default_scope": "class",
+  "java_sha256": {
+    "src/test/java/Invoice/SalesBranchStores.java": "6ffc83ce8c31fd3b83825e9501941faa91d01bb207578528feec83f826dd8f79",
+    "src/test/java/Invoice/SalesTestData.java": "6319eae02b47060e6e653a748e12d982a307240087c246614f55c94ec4bd644b",
+    "src/test/java/Plugin_ERP/Tests/LoginTest/BaseTest.java": "cb99b45e0bdc6e4c0c705272efbf2366ce8b7f4a87996cb82042ec123185e772",
+    "src/test/java/ProductsTest/ProductsTestData.java": "6007761d895ef1719e25dbc33017ee075adafd4019ed4e5e0014c7e26cebaba2",
+    "src/test/java/Purches/PurchaseTestData.java": "a8d9290965f5783c96b6daccf4ad3d4134e58e69e8bdcfcd5ed5e1d732e0f8be",
+    "src/test/java/StoreTest/StoreBranchStores.java": "70129c25e02aa43b35367b288fc1632dc7f43b62de8e11c94b41ac2332dccd77",
+    "src/test/java/StoreTest/StoreTestData.java": "1349131d0a32902b6ec426875a895ec7c22f5ab305446acbae1cc96a2c755a6e",
+    "src/test/java/SuiteSupport/BusinessRunListener.java": "0a97cabaa49064e029aa0f507d7880308e19edfeae825585e723b9dd42380de5",
+    "src/test/java/SuiteSupport/CleanupRunCatalog.java": "5bb388c7ecf768d2dd414a4deb1e4c615e824b0cc4ff3fcc0899b9bd1c8f8a60",
+    "src/test/java/SuiteSupport/CleanupRunExecution.java": "486ed0ec6980db76e4930eb4aef52bc66b46f508f650cea540a6598bd9505472",
+    "src/test/java/TestSupport/FixtureOwnership.java": "4d5b4c035579fb0ea7775a9091ce9cefcacda7caa0b83c7ed9eaed84f7464228",
+    "src/test/java/TestSupport/FixtureRecoveryJournal.java": "58fe8a86e35740ab94bcb5b0dad88a7ec80e420793a572b4b69f580f358b3f4b",
+    "src/test/java/TestSupport/PendingFixtureWrites.java": "c442b054ebca3616700eb4926534c3d2049ddbd626677c61ec7b5565b280dfc1",
+    "src/test/java/Invoice/WorkerStoreProvider.java": "8143d9c5ee43619aea6965d1de965aa4620c22d15041bf6d90d943d1353baea8",
+    "src/test/java/TestSupport/WorkerStoreHealth.java": "96691e098c8ab4d07358d4b18ea1ded668a5c8cabc305d3de578865d3f657e92",
+    "src/test/java/TestSupport/WorkerStoreHealthTest.java": "c3487914663ed51540937625a82b3743e0d6cff3bf9c38a7a35dff9159eb84c3",
+    "src/test/java/TestSupport/WorkerStoreJournal.java": "ee4dde8b444e802571f1dd719ce85774f5f0560afdb914739adaf44d2b79498b",
+    "src/test/java/TestSupport/WorkerStorePool.java": "37285380a0db42577083b96ac71cc9b8cad4f421f6b7de74d73f512eecd52315",
+    "src/test/java/TestSupport/WorkerStorePoolTest.java": "269848e0201ebff56778828ae844486ae883c3ae13b5fd0732d25adda79b786b",
+    "src/test/java/TestSupport/WorkerStoreRecovery.java": "4e262aca0733363865c2b066d4dbed9083d60b0434f173610e84e6506eadc599",
+    "src/test/java/TestSupport/WorkerStoreReferences.java": "acf8b2a7148eeb8998480f09735ad020a6237dfa585f869862944196c17b9dd3",
+    "src/test/java/TestSupport/WorkerStoreRuntime.java": "9f3540c28b57435cce62e291c8ee87ae6c11907d397f5d6cdfb162ca3574cb18",
+    "src/test/java/TestSupport/WorkerStoreRuntimeTest.java": "01c182536ac938a871370adeb62c6f5072b1f4fd5e0769a5fa76888c29c89904",
+    "src/test/java/TestSupport/WorkerStoreTestData.java": "04a45fb8d3a0661c3052b488f7297c8a981b5ecad2fd46f686566a48e9e627bf",
+    "src/test/java/Invoice/SalesRecordDeletion.java": "93e3da2922f4809956927082e0af8f74c56b562a9cdc95d9fb302aff2c18cdab",
+    "src/test/java/SuiteSupport/BusinessBranchPreparation.java": "a1e77674c55c31ab948c4b21904ddd2abd262e5559cf5823594a859cec470ad6",
+    "src/main/java/Plugin_ERP/Util/Allur/ReportMail.java": "df066e711b99d233aaccf68382029459dec18673819be7a7e96787adb6e014f9",
+    "src/test/java/Plugin_ERP/Util/Allur/ReportMailTest.java": "d990e18baf36249007350ae6d266c158ce45f275372dd121b2d59cd52314c782"
+  },
+  "final_formatted_worker_contracts": {
+    "tests": 19,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "followup_contracts": {
+    "tests": 21,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "purpose": "Confirm store absence before discarding recovery and refuse invalid journal paths"
+  },
+  "final_local_ci": {
+    "tests": 1134,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "final-ci-no-delivery.log",
+    "smtp_acceptance_messages": 0
+  },
+  "live_mapping_local_contracts": {
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0
+  }
+}

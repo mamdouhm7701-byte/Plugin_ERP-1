@@ -18,6 +18,7 @@
             <class name="Plugin_ERP.Util.Allur.HrScenarioDescriptionTest"/>
             <class name="HumanResourcesTest.HrReportAssertionsTest"/>
             <class name="Plugin_ERP.Util.DisplayedTableRowTest"/>
+            <class name="TestSupport.ReportTableAssertionsTest"/>
             <class name="FinancialMovementsTest.FinancialListAssertionsTest"/>
             <class name="TestSupport.AccountCleanupSchedulingTest"/>
             <class name="Plugin_ERP.Util.ApiLoginSessionTest"/>

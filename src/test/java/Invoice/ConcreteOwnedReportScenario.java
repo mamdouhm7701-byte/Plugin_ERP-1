@@ -6,15 +6,15 @@ import Plugin_ERP.BranchProfiles.*;
 import Plugin_ERP.BranchProfiles.BranchPolicies.*;
 import Plugin_ERP.System_Modules.Login.Invoice.SalesModulePage;
 import Plugin_ERP.Util.PrintedInvoiceAssertions.Cell;
-import Plugin_ERP.Util.VueComponentAccess;
-import io.qameta.allure.Allure;
-import java.math.BigDecimal;
-import java.time.Duration;
-import java.util.*;
+
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.*;
+
+import java.math.BigDecimal;
+import java.time.Duration;
+import java.util.*;
 
 abstract class ConcreteOwnedReportScenario extends SalesScenarioTest {
     protected static final String ENDPOINT = "ItemTransactions-Reservations";
@@ -65,7 +65,8 @@ abstract class ConcreteOwnedReportScenario extends SalesScenarioTest {
                                 By.xpath(
                                         "//tr[td[contains(.,'"
                                                 + item.name()
-                                                + "')]]//input[@type='number' and not(@disabled)]")))
+                                                + "')]]//input[@type='number' and"
+                                                + " not(@disabled)]")))
                 .sendKeys(Keys.chord(Keys.CONTROL, "a"), "1", Keys.TAB);
         selectDeliveryReferences();
         page.slNotes(marker);
@@ -129,38 +130,8 @@ abstract class ConcreteOwnedReportScenario extends SalesScenarioTest {
         return saved;
     }
 
-    @SuppressWarnings("unchecked")
     protected List<Cell> renderedCells() {
-        var raw =
-                (List<Map<String, Object>>)
-                        VueComponentAccess.execute(
-                                driver,
-                                """
-            return [...document.querySelectorAll('.e-reportviewer-paragrap,.e-reportviewer-paragrap *')]
-              .filter(e=>!e.children.length&&e.getClientRects().length&&e.innerText.trim())
-              .map(e=>{let r=e.getBoundingClientRect();return {text:e.innerText.trim(),x:r.x,y:r.y,
-                width:r.width,height:r.height,page:e.closest('[id*="_pageDiv"],[id*="_pageContainer"]')?.id||'document'};});
-            """);
-        Allure.addAttachment(
-                "Rendered owned reservation report cells",
-                "application/json",
-                org.json.simple.JSONValue.toJSONString(raw),
-                ".json");
-        return raw.stream()
-                .map(
-                        c ->
-                                new Cell(
-                                        c.get("text").toString(),
-                                        coordinate(c, "x"),
-                                        coordinate(c, "y"),
-                                        coordinate(c, "width"),
-                                        coordinate(c, "height"),
-                                        c.get("page").toString()))
-                .toList();
-    }
-
-    private static double coordinate(Map<String, Object> cell, String key) {
-        return ((Number) cell.get(key)).doubleValue();
+        return Plugin_ERP.Util.PrintedInvoiceAssertions.readCells(driver);
     }
 
     @Override

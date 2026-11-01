@@ -3,8 +3,10 @@
 package Invoice;
 
 import Plugin_ERP.System_Modules.Login.Invoice.InvoicListPage;
-import java.util.*;
+
 import org.testng.Assert;
+
+import java.util.*;
 
 public abstract class SalesListActions extends SalesScenarioTest {
     protected String seedDate;
@@ -14,31 +16,18 @@ public abstract class SalesListActions extends SalesScenarioTest {
         var b = seed(2);
         page.slListScope(data.customer().name());
         page.slWaitListIds(Set.of(a.id(), b.id()));
+        verifyDisplayed(a, "0");
+        verifyDisplayed(b, "0");
         Assert.assertEquals(page.slListRows().size(), 2);
     }
 
     protected void exactCodeFilterFindsOwnedDocument() {
         var a = seed(1);
         seed(2);
-        var stored = data.read(a);
         page.slListScope(data.customer().name());
-        page.slListText("filteredCode", stored.get("code").toString());
+        page.slListText("filteredCode", data.read(a).get("code").toString());
         page.slWaitListIds(Set.of(a.id()));
-        var policy =
-                Plugin_ERP.BranchProfiles.BranchProfileReader.capture(
-                                driver, java.time.Duration.ofSeconds(30))
-                        .taxPolicy();
-        var expectedNet =
-                new TestSupport.SalesTaxProfile(
-                                policy.code(), List.of(new java.math.BigDecimal("15")))
-                        .net("100", true);
-        var displayed =
-                Plugin_ERP.Util.DisplayedTableRow.findByCode(driver, stored.get("code").toString());
-        TestSupport.DisplayedRowAssertions.text(displayed, data.customer().name(), "المتعامل");
-        TestSupport.DisplayedRowAssertions.text(displayed, seedDate, "تاريخ الحركة");
-        TestSupport.DisplayedRowAssertions.amount(displayed, expectedNet, "الصافي", "الصافى");
-        TestSupport.DisplayedRowAssertions.amount(displayed, "0", "المدفوع");
-        TestSupport.DisplayedRowAssertions.amount(displayed, expectedNet, "الباقي", "المتبقي");
+        verifyDisplayed(a, "0");
     }
 
     protected void notesFilterFindsOwnedDocument() {
@@ -47,6 +36,7 @@ public abstract class SalesListActions extends SalesScenarioTest {
         page.slListScope(data.customer().name());
         page.slListText("notes", a.name());
         page.slWaitListIds(Set.of(a.id()));
+        verifyDisplayed(a, "0");
     }
 
     protected void unmatchedCodeShowsNoOwnDocuments() {
@@ -66,9 +56,13 @@ public abstract class SalesListActions extends SalesScenarioTest {
         var b = seed(2);
         page.slListScope(data.customer().name());
         page.slWaitListIds(Set.of(a.id(), b.id()));
+        verifyDisplayed(a, "0");
+        verifyDisplayed(b, "0");
         var list = new InvoicListPage(driver);
         list.setInvoicePageSize(size);
         page.slWaitListIds(Set.of(a.id(), b.id()));
+        verifyDisplayed(a, "0");
+        verifyDisplayed(b, "0");
         Assert.assertEquals(list.getInvoicePageSize(), size);
     }
 
@@ -104,13 +98,19 @@ public abstract class SalesListActions extends SalesScenarioTest {
         var b = seed(2);
         page.slListScope(data.customer().name());
         page.slWaitListIds(Set.of(a.id(), b.id()));
+        verifyDisplayed(a, "0");
+        verifyDisplayed(b, "0");
         var list = new InvoicListPage(driver);
         list.sortInvoiceColumn("الكود", true);
         Assert.assertTrue(list.isInvoiceColumnSorted("الكود", true));
         page.slWaitListIds(Set.of(a.id(), b.id()));
+        verifyDisplayed(a, "0");
+        verifyDisplayed(b, "0");
         list.sortInvoiceColumn("الكود", false);
         Assert.assertTrue(list.isInvoiceColumnSorted("الكود", false));
         page.slWaitListIds(Set.of(a.id(), b.id()));
+        verifyDisplayed(a, "0");
+        verifyDisplayed(b, "0");
     }
 
     protected void clearingCodeRestoresOwnCustomerScope() {
@@ -118,10 +118,14 @@ public abstract class SalesListActions extends SalesScenarioTest {
         var b = seed(2);
         page.slListScope(data.customer().name());
         page.slWaitListIds(Set.of(a.id(), b.id()));
+        verifyDisplayed(a, "0");
+        verifyDisplayed(b, "0");
         page.slListText("filteredCode", data.read(a).get("code").toString());
         page.slWaitListIds(Set.of(a.id()));
         page.slListText("filteredCode", "");
         page.slWaitListIds(Set.of(a.id(), b.id()));
+        verifyDisplayed(a, "0");
+        verifyDisplayed(b, "0");
     }
 
     protected void exportsOwnFilteredListToExcel() {
@@ -137,8 +141,11 @@ public abstract class SalesListActions extends SalesScenarioTest {
         var b = data.seedInvoice(2, "Sales", seedDate, "1", "0", data.otherSalesAgent());
         page.slListScope(data.customer().name());
         page.slWaitListIds(Set.of(a.id(), b.id()));
+        verifyDisplayed(a, "0");
+        verifyDisplayed(b, "0");
         page.slChoose("مندوب", data.agent().name());
         page.slWaitListIds(Set.of(a.id()));
+        verifyDisplayed(a, "0");
     }
 
     protected void paymentStatusesMatchOwnedAmounts() {
@@ -176,10 +183,13 @@ public abstract class SalesListActions extends SalesScenarioTest {
         page.slWaitListIds(all);
         page.slListRadio("status", "2");
         page.slWaitListIds(Set.of(paid.id()));
+        verifyDisplayed(paid, fullAmount);
         page.slListRadio("status", "0");
         page.slWaitListIds(Set.of(unpaid.id()));
+        verifyDisplayed(unpaid, "0");
         page.slListRadio("status", "1");
         page.slWaitListIds(Set.of(partial.id()));
+        verifyDisplayed(partial, "40");
         page.slListRadio("status", "");
         page.slWaitListIds(all);
     }
@@ -192,8 +202,10 @@ public abstract class SalesListActions extends SalesScenarioTest {
         page.slWaitListIds(all);
         page.slListRadio("type", "salesOrder");
         page.slWaitListIds(Set.of(order.id()));
+        verifyDisplayed(order, "0");
         page.slListRadio("type", "sales");
         page.slWaitListIds(Set.of(invoice.id()));
+        verifyDisplayed(invoice, "0");
         page.slListRadio("type", "");
         page.slWaitListIds(all);
     }
@@ -202,10 +214,12 @@ public abstract class SalesListActions extends SalesScenarioTest {
         var a = seed(1);
         page.slListScope(data.customer().name());
         page.slWaitListIds(Set.of(a.id()));
+        verifyDisplayed(a, "0");
         var list = new InvoicListPage(driver);
         list.setInvoiceTextFilter("من تاريخ", seedDate);
         list.setInvoiceTextFilter("الي تاريخ", seedDate);
         page.slWaitListIds(Set.of(a.id()));
+        verifyDisplayed(a, "0");
     }
 
     protected void dateRangeWithoutOwnRecordsClearsStaleRows() {
@@ -224,6 +238,31 @@ public abstract class SalesListActions extends SalesScenarioTest {
         page.slListScope(data.customer().name());
         page.slWaitListIds(Set.of(a.id()));
         SalesExportAssertions.assertExportDownloaded(driver, () -> page.slExport(format), format);
+    }
+
+    private void verifyDisplayed(SalesTestData.Record record, String paid) {
+        var policy =
+                Plugin_ERP.BranchProfiles.BranchProfileReader.capture(
+                                driver, java.time.Duration.ofSeconds(30))
+                        .taxPolicy();
+        var expectedNet =
+                new TestSupport.SalesTaxProfile(
+                                policy.code(), List.of(new java.math.BigDecimal("15")))
+                        .net("100", true);
+        var displayed =
+                Plugin_ERP.Util.DisplayedTableRow.findByCode(
+                        driver, data.read(record).get("code").toString());
+        TestSupport.DisplayedRowAssertions.text(displayed, data.customer().name(), "المتعامل");
+        TestSupport.DisplayedRowAssertions.text(displayed, seedDate, "تاريخ الحركة");
+        TestSupport.DisplayedRowAssertions.amount(displayed, expectedNet, "الصافي", "الصافى");
+        TestSupport.DisplayedRowAssertions.amount(displayed, paid, "المدفوع");
+        TestSupport.DisplayedRowAssertions.amount(
+                displayed,
+                new java.math.BigDecimal(expectedNet)
+                        .subtract(new java.math.BigDecimal(paid))
+                        .toPlainString(),
+                "الباقي",
+                "المتبقي");
     }
 
     protected Set<Object> ids() {

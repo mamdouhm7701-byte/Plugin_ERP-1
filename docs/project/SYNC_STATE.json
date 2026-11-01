@@ -604,5 +604,12 @@
     ],
     "reason": "Changed independently during prompt maintenance; values not copied or modified; old successful source baseline retained.",
     "baseline_advanced": false
+  },
+  "coverage_resumption": {
+    "date": "2026-11-01",
+    "status": "IMPLEMENTED_LOCAL_CHECKS_PASSED_LIVE_PENDING",
+    "complete": false,
+    "evidence": "docs/testing/evidence/coverage-resumption-2026-11-01.json",
+    "baseline_advanced": false
   }
 }

@@ -61,3 +61,10 @@ XML counts below are structural declarations, not resolved/executed cases. All 8
 | [Known business issues](../testing/KNOWN_BUSINESS_ISSUES.md), [HR known issues](../hr/KNOWN_ISSUES_AR.md) | Dated application discrepancies and separate test/environment diagnoses. | Reproduction and defect resolution remain unverified for the current live application. Evidence under ignored `target` may be unavailable on another machine. |
 
 Future reports must distinguish Designed / Implemented / Executed / Passed / Failed / Blocked at scenario level and keep setup/cleanup failures, skips and data-provider invocations visible. No current feature is marked VERIFIED by onboarding.
+
+
+## Authorized coverage continuation — 2026-11-01
+
+Expanded rendered-row assertions across existing sales and purchase filters, plus warehouse document code/notes. Filter waits now reconcile rendered codes with provider identities, including empty results. `list-data-depth-testng.xml` selects these checks and the existing receipt/payment list checks; it remains outside HR. Existing module suites inherit the changes without duplicate case selections.
+
+Local CI in an isolated copy: 1138 passed, zero failures/errors/skips, with mail disabled. This does not qualify live ERP coverage. The existing IntelliJ run was left active; native verification of these additions and remaining report/screen depth are still pending. Evidence: [coverage resumption](../testing/evidence/coverage-resumption-2026-11-01.json). The successful onboarding source baseline is unchanged.

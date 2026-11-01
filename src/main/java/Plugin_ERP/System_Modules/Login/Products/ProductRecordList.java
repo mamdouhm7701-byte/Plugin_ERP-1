@@ -3,9 +3,10 @@
  */
 package Plugin_ERP.System_Modules.Login.Products;
 
-import java.util.*;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
+
+import java.util.*;
 
 final class ProductRecordList {
     private final ProductsModulePage owner;
@@ -29,7 +30,11 @@ final class ProductRecordList {
     void prSearch(String name) {
         By locator =
                 By.xpath(
-                        "//input[@id='arabicName' or @name='arabicNamePart' or contains(@placeholder,'بحث') or (@type='search' and not(contains(@class,'vs__search')))] | //*[self::label or self::legend][normalize-space()='الاسم العربي']/following::input[1]");
+                        "//input[@id='arabicName' or @name='arabicNamePart' or"
+                            + " contains(@placeholder,'بحث') or (@type='search' and"
+                            + " not(contains(@class,'vs__search')))] | //*[self::label or"
+                            + " self::legend][normalize-space()='الاسم"
+                            + " العربي']/following::input[1]");
         ready.until(
                 d -> {
                     if (d.findElements(locator).stream().anyMatch(WebElement::isDisplayed))
@@ -65,6 +70,21 @@ final class ProductRecordList {
 
     void prWaitRow(String name) {
         ready.until(d -> owner.prHasRow(name));
+    }
+
+    List<String> headers() {
+        return driver.findElements(By.cssSelector("thead th")).stream()
+                .filter(WebElement::isDisplayed)
+                .map(WebElement::getText)
+                .toList();
+    }
+
+    void export(String format) {
+        prClick(
+                By.cssSelector(
+                        "button:has(img[src*='"
+                                + (format.equals("pdf") ? "pdf." : "xls.")
+                                + "'])"));
     }
 
     void prEdit(String name) {

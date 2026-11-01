@@ -2,11 +2,33 @@
 package Plugin_ERP.Util.Allur;
 
 import io.qameta.allure.model.*;
-import java.util.*;
+
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import java.util.*;
+
 public class ReportResultMetadataTest {
+    @Test
+    public void damageListIssueRequiresItsSpecificPersistedButEmptyNotesEvidence() {
+        var issue =
+                ReportResultMetadata.knownIssue(
+                        "StoreTest.StoreScenarioTest.SM_ListStructure",
+                        "استعراض تسوية التالف يعرض ملاحظات فارغة رغم حفظها وقراءتها صحيحة لنفس كود"
+                            + " السند");
+        Assert.assertNotNull(issue);
+        Assert.assertEquals(issue.getString("id"), "STORE-LIST-001");
+        Assert.assertNull(
+                ReportResultMetadata.knownIssue(
+                        "StoreTest.StoreScenarioTest.SM_ListStructure",
+                        "يجب ظهور عمود واحد واضح باسم الملاحظات"));
+        Assert.assertNull(
+                ReportResultMetadata.knownIssue(
+                        "other.method",
+                        "استعراض تسوية التالف يعرض ملاحظات فارغة رغم حفظها وقراءتها صحيحة لنفس كود"
+                            + " السند"));
+    }
+
     private TestResult result(String policy) {
         return new TestResult()
                 .setHistoryId("same-method-and-arguments")
@@ -66,7 +88,8 @@ public class ReportResultMetadataTest {
                         .setStatusDetails(
                                 new StatusDetails()
                                         .setMessage(
-                                                "صافي الفاتورة غير مطابق: المتوقع 230.00، الفعلي 200"));
+                                                "صافي الفاتورة غير مطابق: المتوقع 230.00، الفعلي"
+                                                    + " 200"));
         new ReportResultMetadata().beforeTestWrite(test);
         Assert.assertTrue(
                 test.getStatusDetails()

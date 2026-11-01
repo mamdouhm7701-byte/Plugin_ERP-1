@@ -9,6 +9,7 @@
   <class name="Invoice.SalesReturnTest"/>
   <class name="Invoice.LinkedSalesReturnTest"/>
   <class name="Invoice.SalesListCoverageTest"/>
+  <class name="Invoice.SalesReportContentTest"/>
 
 
 

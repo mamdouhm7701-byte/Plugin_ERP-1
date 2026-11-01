@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: ست حالات مستقلة تطابق صفوف وأرقام تقارير المبيعات مع فاتورة معلومة، وتتحقق أن فلتر العميل يستبعد فاتورة عميل آخر. لا يشمل إجمالي المبيعات الذي لم يكتمل تحميله في الفحص الأول. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Sales reports - owned data and independent totals" parallel="none" configfailurepolicy="continue">
+  <test name="Sales report data and customer isolation" preserve-order="true">
+    <classes><class name="Invoice.SalesReportContentTest"/></classes>
+  </test>
+</suite>

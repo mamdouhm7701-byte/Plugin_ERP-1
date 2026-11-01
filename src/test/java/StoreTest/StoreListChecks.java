@@ -3,13 +3,16 @@
 package StoreTest;
 
 import Plugin_ERP.System_Modules.Login.StoreModel.*;
+
 import io.qameta.allure.*;
-import java.time.Duration;
-import java.util.*;
+
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.*;
+
+import java.time.Duration;
+import java.util.*;
 
 final class StoreListChecks {
     private final StoreScenarioTest owner;
@@ -21,7 +24,40 @@ final class StoreListChecks {
     void SM_ListStructure() {
         var record = owner.create(owner.baselineMode(), false, owner.defaultParty());
         owner.find(record);
-        Assert.assertTrue(owner.page.smHeaders().size() >= 3);
+        var row = owner.page.smDisplayedOwnedRow(owner.marker);
+        TestSupport.DisplayedRowAssertions.text(
+                row, owner.data.read(record).get("code").toString(), "الكود");
+        if (owner.kind().party()) {
+            TestSupport.DisplayedRowAssertions.text(row, owner.selectedParty.name(), "المتعامل");
+            TestSupport.DisplayedRowAssertions.amount(row, "3", "الكمية");
+        } else if (owner.kind() == StoreMovementKind.TRANSFER) {
+            TestSupport.DisplayedRowAssertions.text(row, owner.data.store(1).name(), "من مخزن");
+            TestSupport.DisplayedRowAssertions.text(row, owner.data.store(2).name(), "الي مخزن");
+        } else if (owner.kind() != StoreMovementKind.MANUFACTURING) {
+            var stored = owner.data.read(record);
+            if (owner.kind() == StoreMovementKind.DAMAGE
+                    && owner.marker.equals(stored.get("notes"))
+                    && TestSupport.DisplayedRowAssertions.column(row, "الملاحظات", "ملاحظات")
+                            .isBlank()) {
+                Allure.addAttachment(
+                        "بيانات تسوية التالف المحفوظة وصفها الظاهر",
+                        "application/json",
+                        new org.json.JSONObject(
+                                        Map.of(
+                                                "code",
+                                                stored.get("code"),
+                                                "expectedNotes",
+                                                owner.marker,
+                                                "displayedRow",
+                                                row))
+                                .toString(),
+                        ".json");
+                throw new AssertionError(
+                        "استعراض تسوية التالف يعرض ملاحظات فارغة رغم حفظها وقراءتها صحيحة لنفس كود"
+                            + " السند");
+            }
+            TestSupport.DisplayedRowAssertions.text(row, owner.marker, "الملاحظات", "ملاحظات");
+        }
     }
 
     void SM_ExportPdf() {
@@ -53,7 +89,8 @@ final class StoreListChecks {
             Allure.addAttachment(
                     "Damage list search capability",
                     "text/plain",
-                    "No search control is exposed; verified list reopening, not text-search coverage.");
+                    "No search control is exposed; verified list reopening, not text-search"
+                            + " coverage.");
             return;
         }
         Assert.assertTrue(owner.page.smHasListSearch());

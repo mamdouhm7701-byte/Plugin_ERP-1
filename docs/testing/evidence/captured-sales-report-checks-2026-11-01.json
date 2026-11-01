@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "report": "invoiceReport",
+      "status": "PASSED"
+    },
+    {
+      "report": "invoiceByDueDateReport",
+      "status": "PASSED"
+    },
+    {
+      "report": "invoiceDetailsReport",
+      "status": "PASSED"
+    },
+    {
+      "report": "invoiceProfitReport",
+      "status": "PASSED"
+    },
+    {
+      "report": "itemProfitReport",
+      "status": "PASSED"
+    },
+    {
+      "report": "customerProfitReport",
+      "status": "PASSED"
+    }
+  ],
+  "scope": "Assertions against captured native owned report cells; no control-record isolation or new-case execution claim"
+}

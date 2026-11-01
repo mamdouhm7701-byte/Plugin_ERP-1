@@ -1,0 +1,230 @@
+{
+  "completeCoverage": false,
+  "scope": "Six sales report cases with control customer, four product list cases and purchase layout/empty dealer form inspection",
+  "counts": {
+    "passed": 11,
+    "broken": 1
+  },
+  "results": [
+    {
+      "name": "filteredReportMatchesOwnedInvoiceAndIndependentTotals",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير الارباح للأصناف — استعراض"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير الارباح للأصناف — استعراض"
+        }
+      ],
+      "message": ""
+    },
+    {
+      "name": "filteredReportMatchesOwnedInvoiceAndIndependentTotals",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير الارباح للعملاء — استعراض"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير الارباح للعملاء — استعراض"
+        }
+      ],
+      "message": ""
+    },
+    {
+      "name": "filteredReportMatchesOwnedInvoiceAndIndependentTotals",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير المبيعات بطرق الدفع — استعراض المبيعات بطرق الدفع"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير المبيعات بطرق الدفع — استعراض المبيعات بطرق الدفع"
+        }
+      ],
+      "message": ""
+    },
+    {
+      "name": "filteredReportMatchesOwnedInvoiceAndIndependentTotals",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير المبيعات بتاريخ الاستحقاق — استعراض"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير المبيعات بتاريخ الاستحقاق — استعراض"
+        }
+      ],
+      "message": ""
+    },
+    {
+      "name": "الوحدات — أعمدة القائمة وبيانات التجربة",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "message": ""
+    },
+    {
+      "name": "inspectOwnedPurchaseReportRows",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "message": ""
+    },
+    {
+      "name": "filteredReportMatchesOwnedInvoiceAndIndependentTotals",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير المبيعات — استعراض تفصيلي"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير المبيعات — استعراض تفصيلي"
+        }
+      ],
+      "message": ""
+    },
+    {
+      "name": "inspectEmptyDealerFormFieldNamesWithoutSaving",
+      "status": "broken",
+      "parameters": [
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "message": "no such element: Unable to locate element: {\"method\":\"xpath\",\"selector\":\"//fieldset[.//legend[contains(normalize-space(),'عميل نقدي')]]\"}\n  (Session info: chrome=156.0.8078.79)\nFor documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: org.openqa.selenium.chrome.ChromeDriver\nCommand: [167d196cc7cfa927019012823dae6070, findElement {value=//fieldset"
+    },
+    {
+      "name": "فئات الأصناف — أعمدة القائمة وبيانات التجربة",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "message": ""
+    },
+    {
+      "name": "قوائم الأسعار — أعمدة القائمة وبيانات التجربة",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "message": ""
+    },
+    {
+      "name": "الأصناف — أعمدة القائمة وبيانات التجربة",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "message": ""
+    },
+    {
+      "name": "filteredReportMatchesOwnedInvoiceAndIndependentTotals",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير الارباح للفواتير — استعراض"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير الارباح للفواتير — استعراض"
+        }
+      ],
+      "message": ""
+    }
+  ],
+  "branchCleanup": {
+    "branchId": "ae95fe1705faf142",
+    "status": "DELETED",
+    "retained": false,
+    "deletedUtc": "2026-11-01T20:04:33.951586300Z"
+  },
+  "outcome": {
+    "elapsedMillis": 723723,
+    "status": 1
+  },
+  "limits": [
+    "Six sales content cases passed under Public NetBased only; other policies/activities remain unqualified.",
+    "Four product/master list cases passed with actual displayed values.",
+    "Empty dealer form inspection failed on a customer-specific checkbox locator when navigating another dealer screen; this is a diagnostic probe failure, not an application defect or passed dealer business coverage.",
+    "Purchase report layouts observed; content cases on saved UI invoices are running separately."
+  ]
+}

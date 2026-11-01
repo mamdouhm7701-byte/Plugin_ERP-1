@@ -6,9 +6,11 @@
 package Purches;
 
 import io.qameta.allure.*;
-import java.util.*;
+
 import org.testng.Assert;
 import org.testng.annotations.*;
+
+import java.util.*;
 
 @Epic("Web Cloud")
 @Feature("قائمة المشتريات")
@@ -42,6 +44,8 @@ public final class PurchaseListCoverageTest extends PurchaseScenarioTest {
         var b = seed(2);
         scope(a, b);
         Assert.assertEquals(page.puListRows().size(), 2);
+        verifyDisplayed(a);
+        verifyDisplayed(b);
     }
 
     @Test
@@ -52,16 +56,7 @@ public final class PurchaseListCoverageTest extends PurchaseScenarioTest {
         scope(a, b);
         page.puListText("filteredCode", data.read(a).get("code").toString());
         page.puWaitListIds(Set.of(a.id()));
-        var displayed =
-                Plugin_ERP.Util.DisplayedTableRow.findByCode(
-                        driver, data.read(a).get("code").toString());
-        TestSupport.DisplayedRowAssertions.text(displayed, data.supplier().name(), "المتعامل");
-        TestSupport.DisplayedRowAssertions.text(displayed, date, "تاريخ الحركة");
-        TestSupport.DisplayedRowAssertions.amount(
-                displayed, a.values().get("net").toString(), "الصافي", "الصافى");
-        TestSupport.DisplayedRowAssertions.amount(displayed, "0", "المدفوع");
-        TestSupport.DisplayedRowAssertions.amount(
-                displayed, a.values().get("net").toString(), "الباقي", "المتبقي");
+        verifyDisplayed(a);
     }
 
     @Test
@@ -72,6 +67,7 @@ public final class PurchaseListCoverageTest extends PurchaseScenarioTest {
         scope(a, b);
         page.puListText("reference", a.values().get("referenceNumber").toString());
         page.puWaitListIds(Set.of(a.id()));
+        verifyDisplayed(a);
     }
 
     @Test
@@ -91,8 +87,11 @@ public final class PurchaseListCoverageTest extends PurchaseScenarioTest {
         scope(a, b);
         page.puListText("filteredCode", data.read(a).get("code").toString());
         page.puWaitListIds(Set.of(a.id()));
+        verifyDisplayed(a);
         page.puListText("filteredCode", "");
         page.puWaitListIds(Set.of(a.id(), b.id()));
+        verifyDisplayed(a);
+        verifyDisplayed(b);
     }
 
     @DataProvider
@@ -108,6 +107,8 @@ public final class PurchaseListCoverageTest extends PurchaseScenarioTest {
         scope(a, b);
         page.puPageSize(size);
         page.puWaitListIds(Set.of(a.id(), b.id()));
+        verifyDisplayed(a);
+        verifyDisplayed(b);
     }
 
     @Test
@@ -118,8 +119,12 @@ public final class PurchaseListCoverageTest extends PurchaseScenarioTest {
         scope(a, b);
         page.puSort("الكود");
         page.puWaitListIds(Set.of(a.id(), b.id()));
+        verifyDisplayed(a);
+        verifyDisplayed(b);
         page.puSort("الكود");
         page.puWaitListIds(Set.of(a.id(), b.id()));
+        verifyDisplayed(a);
+        verifyDisplayed(b);
     }
 
     @Test
@@ -141,6 +146,7 @@ public final class PurchaseListCoverageTest extends PurchaseScenarioTest {
         page.puListText("fromDate", date);
         page.puListText("toDate", date);
         page.puWaitListIds(Set.of(a.id()));
+        verifyDisplayed(a);
         String before = java.time.LocalDate.parse(date).minusDays(1).toString();
         page.puListText("fromDate", before);
         page.puListText("toDate", before);
@@ -157,6 +163,19 @@ public final class PurchaseListCoverageTest extends PurchaseScenarioTest {
     @Story("تصدير فواتير مورد الاختبار إلى ملف Excel فعلي")
     public void exportsExcel() {
         export("excel");
+    }
+
+    private void verifyDisplayed(PurchaseTestData.Record record) {
+        var displayed =
+                Plugin_ERP.Util.DisplayedTableRow.findByCode(
+                        driver, data.read(record).get("code").toString());
+        TestSupport.DisplayedRowAssertions.text(displayed, data.supplier().name(), "المتعامل");
+        TestSupport.DisplayedRowAssertions.text(displayed, date, "تاريخ الحركة");
+        TestSupport.DisplayedRowAssertions.amount(
+                displayed, record.values().get("net").toString(), "الصافي", "الصافى");
+        TestSupport.DisplayedRowAssertions.amount(displayed, "0", "المدفوع");
+        TestSupport.DisplayedRowAssertions.amount(
+                displayed, record.values().get("net").toString(), "الباقي", "المتبقي");
     }
 
     private void export(String format) {

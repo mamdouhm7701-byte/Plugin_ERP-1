@@ -1,0 +1,88 @@
+{
+  "scope": "Replay of purchase/list test fixes plus native report layout inspection on a fresh owned Public Demo branch",
+  "completeCoverage": false,
+  "resultCounts": {
+    "passed": 8,
+    "failed": 1
+  },
+  "outcome": {
+    "elapsedMillis": 1017444,
+    "status": 1
+  },
+  "branchCleanup": {
+    "branchId": "d5f99905cf8f8c68",
+    "status": "DELETED",
+    "retained": false,
+    "deletedUtc": "2026-11-01T19:51:45.925041100Z"
+  },
+  "results": [
+    {
+      "name": "إذن الإضافة — مطابقة بيانات السند في الاستعراض",
+      "fullName": "StoreTest.StoreScenarioTest.SM_ListStructure",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "تسوية التالف — مطابقة بيانات السند في الاستعراض",
+      "fullName": "StoreTest.StoreScenarioTest.SM_ListStructure",
+      "status": "failed",
+      "message": "KNOWN_BUG:STORE-LIST-001 — استعراض تسوية التالف يعرض ملاحظات فارغة رغم حفظها وقراءتها صحيحة لنفس كود السند\nOUTCOME:APPLICATION_DEFECT"
+    },
+    {
+      "name": "inspectReportControlsWithoutSavingData",
+      "fullName": "CoverageTest.ReportFormsCoverageProbe.inspectReportControlsWithoutSavingData",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "inspectOwnedSalesReportRows",
+      "fullName": "Invoice.SalesReportLayoutProbe.inspectOwnedSalesReportRows",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "التحويل بين المخازن — مطابقة بيانات السند في الاستعراض",
+      "fullName": "StoreTest.StoreScenarioTest.SM_ListStructure",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "inspectMasterColumns",
+      "fullName": "CoverageTest.ListColumnsCoverageProbe.inspectMasterColumns",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "استعراض المشتريات — البحث بالمرجع يعرض فاتورة الاختبار المطابقة فقط",
+      "fullName": "Purches.PurchaseListCoverageTest.referenceFilter",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "إذن الصرف — مطابقة بيانات السند في الاستعراض",
+      "fullName": "StoreTest.StoreScenarioTest.SM_ListStructure",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "استعراض المشتريات — دمج فلاتر الكود والمرجع المتعارضة يعرض قائمة فارغة",
+      "fullName": "Purches.PurchaseListCoverageTest.conflictingFiltersAreEmpty",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "qualification": {
+    "passedBusinessChecks": [
+      "Purchase reference filter with rendered values",
+      "Purchase conflicting filters with empty rendered results",
+      "Addition order displayed code/party/quantity",
+      "Exchange order displayed code/party/quantity",
+      "Store transfer displayed code/source/destination"
+    ],
+    "preservedApplicationDefect": "STORE-LIST-001: damage notes remain empty in rendered list after confirmed save/readback",
+    "reportInspection": "Six captured sales report layouts reconciled offline with independent fixture constants. Actual new cases with a separate control customer are running in a subsequent round.",
+    "unresolvedSalesTotalPreview": "The sales total preview did not become ready within 60 seconds; the inspection method caught it to continue other layouts. Its method pass must not be interpreted as that report succeeding.",
+    "formInspection": "Five prior generic inspection timeouts were caused by preview buttons using other labels; form controls now observed for all 69 nondeferred links.",
+    "nextNativeOutput": "target/coverage-report-cases-live-2026-11-01"
+  }
+}

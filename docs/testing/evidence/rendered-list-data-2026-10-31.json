@@ -1,0 +1,78 @@
+{
+  "scope": "Rendered list columns for sales, purchases, customer receipts and supplier payments; owned fixture comparisons",
+  "fullBusinessCoverage": false,
+  "cases": [
+    {
+      "fullName": "Invoice.SalesListCoverageTest.exactCodeFilterFindsOwnedDocument",
+      "status": "passed",
+      "start": 1793477694058,
+      "stop": 1793477712773
+    },
+    {
+      "fullName": "Purches.PurchaseListCoverageTest.exactCodeFilter",
+      "status": "passed",
+      "start": 1793477828107,
+      "stop": 1793477852061
+    },
+    {
+      "fullName": "FinancialMovementsTest.SupplierBillOfExchangeTest.AddSupplierBillWithSaveTest",
+      "status": "passed",
+      "start": 1793477743692,
+      "stop": 1793477756133
+    },
+    {
+      "fullName": "FinancialMovementsTest.CustomerReceiptTest.EditeAfterReportTest",
+      "status": "passed",
+      "start": 1793477704128,
+      "stop": 1793477735505
+    },
+    {
+      "fullName": "SuiteSupport.BusinessProfileVerificationTest.selectedBranchRetainsRequestedPolicies",
+      "status": "passed",
+      "start": 1793477858683,
+      "stop": 1793477858699
+    },
+    {
+      "fullName": "FinancialMovementsTest.CustomerReceiptTest.AddResetWithSaveTest",
+      "status": "passed",
+      "start": 1793477693556,
+      "stop": 1793477704034
+    },
+    {
+      "fullName": "FinancialMovementsTest.SupplierBillOfExchangeTest.EditSupplierBillAfterReport",
+      "status": "passed",
+      "start": 1793477756236,
+      "stop": 1793477778615
+    }
+  ],
+  "selectedBrowsers": 3,
+  "branchProfile": {
+    "name": "business-19a26882f0c6eaa5",
+    "fingerprint": "b0494cda458f3a63cf6a6634e33f70be5f900133b4ab81e717c817b3f5362f13",
+    "expected": {
+      "origin": "https://rawdadonia.plugin-erp.com",
+      "branchId": "c74d24ed66059462",
+      "activityType": "Restaurant",
+      "discountLevel": "Transaction",
+      "taxPolicy": "NetBased",
+      "stocktakingMethod": "Periodic"
+    }
+  },
+  "branchDeleted": true,
+  "cleanupEvents": 68,
+  "uniqueCleanupRecords": 68,
+  "unconfirmedCleanupEvents": 0,
+  "pendingFixtureJournals": [],
+  "localChecks": {
+    "passed": 1080,
+    "failed": 0,
+    "skipped": 0,
+    "log": "target/coverage-release-ci.log"
+  },
+  "sourceLog": "target/rendered-list-final.log",
+  "excludedClaims": [
+    "No claim of full business coverage for the other screens or report contents",
+    "Invoice list seed/filter tests do not qualify purchase tax calculation",
+    "Historical prototypes had incorrect column labels and an uninitialized tax helper; these were test defects, corrected before this qualification"
+  ]
+}

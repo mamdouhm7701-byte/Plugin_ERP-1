@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: مراجعة أعداد الموظفين في الإحصائيات داخل إدارة تجربة معزولة، وكل بطاقة حالة مستقلة. بطاقات مبالغ الرواتب والحركات لم تغط هنا بعد. -->
+<!DOCTYPE suite
+  SYSTEM 'https://testng.org/testng-1.0.dtd'>
+<suite name="HR employee dashboard counts review" parallel="none">
+  <test name="Independent dashboard employee counts">
+    <classes>
+      <class name="HumanResourcesTest.HrDashboardTest"/>
+      <class name="HumanResourcesTest.HrDashboardFinancialTest"/>
+    </classes>
+  </test>
+</suite>

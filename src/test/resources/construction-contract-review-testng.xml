@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: مراجعة حفظ العقد وتحويله جزئيًا وكليًا وبنوده الإضافية، وحذف غير المرتبط وتعديل المرتبط مع ثبات الفواتير والمخزون ورصيد العميل. يستخدم مع نشاط المقاولات. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Construction contracts business review" parallel="none" configfailurepolicy="continue">
+ <test name="Contract persistence conversion and lifecycle" preserve-order="true"><classes>
+  <class name="Invoice.ConstructionContractTest"/>
+  <class name="Invoice.ConstructionContractConversionTest"/>
+  <class name="Invoice.ConstructionContractLifecycleTest"/>
+ </classes></test>
+</suite>

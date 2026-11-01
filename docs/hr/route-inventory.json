@@ -1,0 +1,165 @@
+{
+  "capturedDate": "2026-11-01",
+  "entryOrigin": "http://109.205.177.74:1113",
+  "hrOrigin": "http://109.205.177.74:1011",
+  "scope": "Read-only route inventory after authenticated host navigation; not business coverage",
+  "routes": [
+    {
+      "children": [
+        {
+          "name": "employees-list",
+          "path": ""
+        },
+        {
+          "name": "employee-new",
+          "path": "new"
+        },
+        {
+          "name": "employee-edit",
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/employees"
+    },
+    {
+      "name": "marital-status",
+      "path": "/marital-status"
+    },
+    {
+      "name": "salary-items",
+      "path": "/salary-items"
+    },
+    {
+      "name": "qualification",
+      "path": "/qualification"
+    },
+    {
+      "name": "sections",
+      "path": "/sections"
+    },
+    {
+      "name": "jop-title",
+      "path": "/jop-title"
+    },
+    {
+      "name": "mangement",
+      "path": "/mangement"
+    },
+    {
+      "name": "religion",
+      "path": "/religion"
+    },
+    {
+      "name": "typeVacations",
+      "path": "/typeVacations"
+    },
+    {
+      "children": [
+        {
+          "name": "vacationRequest",
+          "path": ""
+        },
+        {
+          "name": "newVacationRequest",
+          "path": "new"
+        },
+        {
+          "name": "editVacationRequest",
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/vacationRequest"
+    },
+    {
+      "children": [
+        {
+          "name": "benefitsAndDeductions",
+          "path": ""
+        },
+        {
+          "name": "benefitsAndDeductionsNew",
+          "path": "new"
+        },
+        {
+          "name": "benefitsAndDeductionsEdit",
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/benefitsAndDeductions"
+    },
+    {
+      "children": [
+        {
+          "name": "employeeAdvancePayment",
+          "path": ""
+        },
+        {
+          "name": "employeeAdvancePayment-new",
+          "path": "new"
+        },
+        {
+          "name": "employeeAdvancePayment-edit",
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/employeeAdvancePayment"
+    },
+    {
+      "name": "calculateSalary",
+      "path": "/calculateSalary"
+    },
+    {
+      "children": [
+        {
+          "name": "salary",
+          "path": ""
+        },
+        {
+          "name": "salaryEdit",
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/salary"
+    },
+    {
+      "children": [
+        {
+          "name": "employeesDashboard",
+          "path": ""
+        }
+      ],
+      "path": "/employees-dashboard"
+    },
+    {
+      "name": "nationalties",
+      "path": "/nationalties"
+    },
+    {
+      "name": "home",
+      "path": "/"
+    },
+    {
+      "name": "employees-reports",
+      "path": "/employees-reports"
+    },
+    {
+      "name": "login",
+      "path": "/login"
+    },
+    {
+      "name": "change-password",
+      "path": "/change-password"
+    },
+    {
+      "name": "forget-password",
+      "path": "/ForgetPassword"
+    },
+    {
+      "name": "error-404",
+      "path": "/error-404"
+    },
+    {
+      "path": "*"
+    }
+  ]
+}

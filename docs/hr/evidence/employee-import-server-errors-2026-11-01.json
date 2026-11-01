@@ -1,0 +1,146 @@
+[
+  {
+    "case": "HumanResourcesTest.HrEmployeeImportTest.rejectsInvalidEmployeeWorkbook",
+    "status": "failed",
+    "invalidField": [
+      "hireDate"
+    ],
+    "serviceResponse": {
+      "action": "app/create",
+      "endpoint": "employees/data-migration",
+      "httpStatus": 500,
+      "reason": "The string 'not-a-date' was not recognized as a valid DateTime. There is an unknown word starting at index '0'.",
+      "status": "FAILED",
+      "values": {
+        "fileName": "owned-employees-15670105816696395886.xlsx",
+        "names": [
+          "QA-HR-ecf234ef-0cc-case-7-EMP"
+        ],
+        "size": 12888
+      }
+    }
+  },
+  {
+    "case": "HumanResourcesTest.HrEmployeeImportTest.importsOneOwnedEmployee",
+    "status": "failed",
+    "serviceResponse": {
+      "action": "app/create",
+      "endpoint": "employees/data-migration",
+      "httpStatus": 500,
+      "reason": "The given key 'ar' was not present in the dictionary.",
+      "status": "FAILED",
+      "values": {
+        "fileName": "owned-employees-10332207719186963448.xlsx",
+        "names": [
+          "QA-HR-ecf234ef-0cc-case-2-EMP"
+        ],
+        "size": 12910
+      }
+    }
+  },
+  {
+    "case": "HumanResourcesTest.HrEmployeeImportTest.rejectsInvalidEmployeeWorkbook",
+    "status": "failed",
+    "invalidField": [
+      "arabicName"
+    ],
+    "serviceResponse": {
+      "action": "app/create",
+      "endpoint": "employees/data-migration",
+      "httpStatus": 500,
+      "reason": "The given key 'ar' was not present in the dictionary.",
+      "status": "FAILED",
+      "values": {
+        "fileName": "owned-employees-3046872620457283698.xlsx",
+        "names": [
+          "QA-HR-ecf234ef-0cc-case-5-EMP"
+        ],
+        "size": 12909
+      }
+    }
+  },
+  {
+    "case": "HumanResourcesTest.HrEmployeeImportTest.rejectsInvalidEmployeeWorkbook",
+    "status": "failed",
+    "invalidField": [
+      "basicSalary"
+    ],
+    "serviceResponse": {
+      "action": "app/create",
+      "endpoint": "employees/data-migration",
+      "httpStatus": 500,
+      "reason": "The given key 'ar' was not present in the dictionary.",
+      "status": "FAILED",
+      "values": {
+        "fileName": "owned-employees-13939456091986823979.xlsx",
+        "names": [
+          "QA-HR-ecf234ef-0cc-case-6-EMP"
+        ],
+        "size": 12902
+      }
+    }
+  },
+  {
+    "case": "HumanResourcesTest.HrEmployeeImportTest.rejectsInvalidEmployeeWorkbook",
+    "status": "failed",
+    "invalidField": [
+      "department"
+    ],
+    "serviceResponse": {
+      "action": "app/create",
+      "endpoint": "employees/data-migration",
+      "httpStatus": 500,
+      "reason": "The given key 'ar' was not present in the dictionary.",
+      "status": "FAILED",
+      "values": {
+        "fileName": "owned-employees-1178512907228360068.xlsx",
+        "names": [
+          "QA-HR-ecf234ef-0cc-case-9-EMP"
+        ],
+        "size": 12921
+      }
+    }
+  },
+  {
+    "case": "HumanResourcesTest.HrEmployeeImportTest.rejectsInvalidEmployeeWorkbook",
+    "status": "failed",
+    "invalidField": [
+      "email"
+    ],
+    "serviceResponse": {
+      "action": "app/create",
+      "endpoint": "employees/data-migration",
+      "httpStatus": 500,
+      "reason": "The given key 'ar' was not present in the dictionary.",
+      "status": "FAILED",
+      "values": {
+        "fileName": "owned-employees-9197307371195832545.xlsx",
+        "names": [
+          "QA-HR-ecf234ef-0cc-case-8-EMP"
+        ],
+        "size": 12905
+      }
+    }
+  },
+  {
+    "case": "HumanResourcesTest.HrEmployeeImportTest.rejectsInvalidEmployeeWorkbook",
+    "status": "failed",
+    "invalidField": [
+      "mobile"
+    ],
+    "serviceResponse": {
+      "action": "app/create",
+      "endpoint": "employees/data-migration",
+      "httpStatus": 500,
+      "reason": "The given key 'ar' was not present in the dictionary.",
+      "status": "FAILED",
+      "values": {
+        "fileName": "owned-employees-9228580001452092131.xlsx",
+        "names": [
+          "QA-HR-ecf234ef-0cc-case-4-EMP"
+        ],
+        "size": 12910
+      }
+    }
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "status": "SAVED",
+    "employeeId": 332,
+    "employeeName": "QA-HR-a0acdcb3-a7f-case-7-EMP-8",
+    "balances": [
+      {
+        "actualValue": "-1",
+        "availableValue": "-1",
+        "consumedValue": 0,
+        "lineSerial": 1,
+        "vacationId": 36,
+        "vacationName": "QA-HR-a0acdcb3-a7f-case-7-definition-7"
+      }
+    ]
+  },
+  {
+    "status": "SAVED",
+    "employeeId": 331,
+    "employeeName": "QA-HR-a0acdcb3-a7f-case-6-EMP-8",
+    "balances": [
+      {
+        "actualValue": "0",
+        "availableValue": "0",
+        "consumedValue": 0,
+        "lineSerial": 1,
+        "vacationId": 35,
+        "vacationName": "QA-HR-a0acdcb3-a7f-case-6-definition-7"
+      }
+    ]
+  }
+]

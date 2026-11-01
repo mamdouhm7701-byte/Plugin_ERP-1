@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: مرفقات حركات الموظف؛ الحفظ والإلغاء ورفض الصيغة والحجم حالات مستقلة لكل حركة. -->
+<!DOCTYPE suite
+  SYSTEM 'https://testng.org/testng-1.0.dtd'>
+<suite name="HR movement attachments review" parallel="none">
+  <test name="Each movement attachment behavior">
+    <classes>
+      <class name="HumanResourcesTest.HrMovementDocumentsTest"/>
+    </classes>
+  </test>
+</suite>

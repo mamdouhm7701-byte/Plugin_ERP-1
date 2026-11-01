@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: HR فقط: حالات منفصلة لإضافة وتعديل واستعراض وحذف وإلغاء حذف الاستحقاقات والاستقطاعات بالقيمة والنسبة والأيام والساعات، ومراجعة الحساب والاستعراض. يوم العمل ثابت 8 ساعات حسب تأكيد صاحب المشروع. -->
+<!DOCTYPE suite
+  SYSTEM 'https://testng.org/testng-1.0.dtd'>
+<suite name="HR independent adjustments review" parallel="none">
+  <test name="Earnings and deductions calculations and lifecycle">
+    <classes>
+      <class name="HumanResourcesTest.HrAdjustmentLifecycleTest"/>
+    </classes>
+  </test>
+</suite>

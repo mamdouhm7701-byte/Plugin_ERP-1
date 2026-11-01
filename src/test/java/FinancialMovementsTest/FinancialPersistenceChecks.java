@@ -43,7 +43,7 @@ final class FinancialPersistenceChecks {
         Map<String, Object> stored = owner.data.read(record);
         Assert.assertNotNull(stored, "Movement was not persisted");
         owner.page.identifyMovement(owner.marker, stored.get("code"));
-        Assert.assertEquals(stored.get("notes"), owner.marker, "مطابقة الملاحظات");
+        Assert.assertEquals(stored.get("notes"), owner.expectedNotes, "مطابقة الملاحظات");
         Assert.assertEquals(
                 new BigDecimal(stored.get("value").toString()).compareTo(new BigDecimal(amount)),
                 0,
@@ -104,6 +104,7 @@ final class FinancialPersistenceChecks {
             }
         }
         owner.page.waitForList();
+        FinancialListAssertions.verify(owner, amount);
         return record;
     }
 

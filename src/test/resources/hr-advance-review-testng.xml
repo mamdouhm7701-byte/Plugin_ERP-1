@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: تجارب سلف منفصلة للإضافة والتعديل والاستعراض والحذف وإلغاء الحذف ورفض القيم الصفرية وسنة نهاية الأقساط، بموظفين تجريبيين مستقلين وتنظيف بالخدمة. -->
+<!DOCTYPE suite
+  SYSTEM 'https://testng.org/testng-1.0.dtd'>
+<suite name="HR owned advance review" parallel="none">
+  <test name="Advance installments and displayed employee">
+    <classes>
+      <class name="HumanResourcesTest.HrAdvancePaymentTest"/>
+    </classes>
+  </test>
+</suite>

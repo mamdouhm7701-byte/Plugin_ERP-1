@@ -32,6 +32,7 @@ final class BusinessLevelContracts {
                     "Invoice.SelectedBranchSalesPolicyTest",
                     "SpecialSalesTest.SelectedRestaurantPolicyTest",
                     "Invoice.ConstructionContractConversionTest",
+                    "Invoice.ConstructionContractLifecycleTest",
                     "Invoice.CarShowroomSalesTest",
                     "Invoice.ConcreteStockJourneyTest",
                     "Invoice.ConcreteReservationReportTest",

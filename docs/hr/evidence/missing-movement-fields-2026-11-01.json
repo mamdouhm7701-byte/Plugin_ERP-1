@@ -1,0 +1,162 @@
+{
+  "run": "hr-qualified-v5",
+  "results": [
+    {
+      "case": "HumanResourcesTest.HrMovementRequiredFieldsTest.rejectsMissingRequiredChoice",
+      "parameters": {
+        "arg1": "employee",
+        "arg0": "ADVANCE"
+      },
+      "message": "لم يظهر رفض واضح لترك الحقل المطلوب فارغًا: الموظف\nOUTCOME:NEEDS_REVIEW",
+      "evidence": {
+        "attempts": [
+          {
+            "action": "app/create",
+            "endpoint": "employees",
+            "id": 449,
+            "status": "SAVED",
+            "values": {
+              "affiliateInformations": [],
+              "arabicName": "QA-HR-5b94a293-935-case-5-EMP-7",
+              "basicSalary": 3000,
+              "branchId": 3273,
+              "departmentId": 172,
+              "divisionId": 148,
+              "englishName": "QA-HR-5b94a293-935-case-5-EMP-7-en",
+              "gender": "male",
+              "hireDate": "2026-01-01",
+              "jobId": 139,
+              "maritalStatusId": 136,
+              "nationalityId": 137,
+              "qualificationId": 136,
+              "religionId": 135,
+              "salaryItems": [],
+              "transactionDate": "2026-01-01",
+              "vacationsBalances": []
+            }
+          }
+        ],
+        "field": "employee",
+        "messages": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "route": "/employeeAdvancePayment/new"
+      }
+    },
+    {
+      "case": "HumanResourcesTest.HrMovementRequiredFieldsTest.rejectsMissingRequiredChoice",
+      "parameters": {
+        "arg1": "adoptedFrom",
+        "arg0": "VACATION"
+      },
+      "message": "لم يظهر رفض واضح لترك الحقل المطلوب فارغًا: معتمد من\nOUTCOME:NEEDS_REVIEW",
+      "evidence": {
+        "attempts": [
+          {
+            "action": "app/create",
+            "endpoint": "TypesVacations",
+            "id": 93,
+            "status": "SAVED",
+            "values": {
+              "arabicName": "QA-HR-5b94a293-935-case-18-definition-7",
+              "branchId": 3273,
+              "englishName": "QA-HR-5b94a293-935-case-18-definition-7-en"
+            }
+          },
+          {
+            "action": "app/create",
+            "endpoint": "employees",
+            "id": 464,
+            "status": "SAVED",
+            "values": {
+              "affiliateInformations": [],
+              "arabicName": "QA-HR-5b94a293-935-case-18-EMP-8",
+              "basicSalary": 3000,
+              "branchId": 3273,
+              "departmentId": 172,
+              "divisionId": 148,
+              "englishName": "QA-HR-5b94a293-935-case-18-EMP-8-en",
+              "gender": "male",
+              "hireDate": "2026-01-01",
+              "isDepartment": true,
+              "jobId": 139,
+              "maritalStatusId": 136,
+              "nationalityId": 137,
+              "qualificationId": 136,
+              "religionId": 135,
+              "salaryItems": [],
+              "transactionDate": "2026-01-01",
+              "vacationsBalances": []
+            }
+          },
+          {
+            "action": "app/create",
+            "endpoint": "employees",
+            "id": 465,
+            "status": "SAVED",
+            "values": {
+              "affiliateInformations": [],
+              "arabicName": "QA-HR-5b94a293-935-case-18-EMP-9",
+              "basicSalary": 3000,
+              "branchId": 3273,
+              "departmentId": 172,
+              "divisionId": 148,
+              "englishName": "QA-HR-5b94a293-935-case-18-EMP-9-en",
+              "gender": "male",
+              "hireDate": "2026-01-01",
+              "jobId": 139,
+              "maritalStatusId": 136,
+              "nationalityId": 137,
+              "qualificationId": 136,
+              "religionId": 135,
+              "salaryItems": [],
+              "transactionDate": "2026-01-01",
+              "vacationsBalances": [
+                {
+                  "actualValue": 10,
+                  "availableValue": 10,
+                  "consumedValue": 0,
+                  "lineSerial": 1,
+                  "vacationId": 93,
+                  "vacationName": "QA-HR-5b94a293-935-case-18-definition-7"
+                }
+              ]
+            }
+          },
+          {
+            "action": "app/create",
+            "endpoint": "RequestVacation",
+            "httpStatus": 0,
+            "status": "FAILED",
+            "values": {
+              "adoptedFromId": null,
+              "branchId": 3273,
+              "employeeId": 465,
+              "endDate": "2026-11-02",
+              "startDate": "2026-11-01",
+              "transactionDate": "2026-11-01",
+              "typeVacationId": 93
+            }
+          }
+        ],
+        "field": "adoptedFrom",
+        "messages": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "route": "/vacationRequest/new"
+      }
+    }
+  ]
+}

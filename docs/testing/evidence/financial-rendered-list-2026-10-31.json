@@ -1,0 +1,43 @@
+{
+  "scope": "Customer receipt and supplier payment: creation/edit displayed values, including changed notes",
+  "tests": [
+    {
+      "fullName": "FinancialMovementsTest.SupplierBillOfExchangeTest.EditSupplierBillAfterReport",
+      "status": "passed",
+      "start": 1793475781811,
+      "stop": 1793475808721
+    },
+    {
+      "fullName": "FinancialMovementsTest.CustomerReceiptTest.AddResetWithSaveTest",
+      "status": "passed",
+      "start": 1793475819740,
+      "stop": 1793475830572
+    },
+    {
+      "fullName": "SuiteSupport.BusinessProfileVerificationTest.selectedBranchRetainsRequestedPolicies",
+      "status": "passed",
+      "start": 1793475766581,
+      "stop": 1793475766669
+    },
+    {
+      "fullName": "FinancialMovementsTest.SupplierBillOfExchangeTest.AddSupplierBillWithSaveTest",
+      "status": "passed",
+      "start": 1793475773289,
+      "stop": 1793475781665
+    },
+    {
+      "fullName": "FinancialMovementsTest.CustomerReceiptTest.EditeAfterReportTest",
+      "status": "passed",
+      "start": 1793475830644,
+      "stop": 1793475854300
+    }
+  ],
+  "status": 0,
+  "branchCleaned": true,
+  "cleanupEvents": 32,
+  "unconfirmedCleanupEvents": 0,
+  "selectedBrowsers": 3,
+  "classConcurrency": "Existing exclusive financial class policy retained",
+  "fullCoverage": false,
+  "notes": "Header-sort accessibility suffix caused initial implementation failures; fixed and requalified, not logged as application defects."
+}

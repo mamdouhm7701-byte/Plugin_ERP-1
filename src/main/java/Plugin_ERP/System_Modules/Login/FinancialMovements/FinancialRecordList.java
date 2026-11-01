@@ -68,6 +68,26 @@ final class FinancialRecordList {
                 .anyMatch(c -> c.getDomProperty("textContent").trim().equals(note));
     }
 
+    Map<String, String> displayedValues(String note) {
+        return ready.ignoring(StaleElementReferenceException.class)
+                .until(
+                        d -> {
+                            if (d
+                                    .findElements(
+                                            By.cssSelector(
+                                                    ".b-overlay,table[aria-busy='true'],.b-table-busy-slot"))
+                                    .stream()
+                                    .anyMatch(WebElement::isDisplayed)) return null;
+                            WebElement selected = row(note);
+                            try {
+                                var values = Plugin_ERP.Util.DisplayedTableRow.values(selected);
+                                return values.isEmpty() ? null : values;
+                            } catch (IllegalArgumentException loadingRow) {
+                                return null;
+                            }
+                        });
+    }
+
     boolean hasRow(String note) {
         return driver.findElements(By.cssSelector("tbody tr")).stream()
                 .filter(WebElement::isDisplayed)

@@ -25,6 +25,7 @@ public abstract class FinancialScenarioTest extends BaseTest {
     protected FinancialTestData data;
     protected FinancialMovementPage page;
     protected String marker, mainWindow;
+    String expectedNotes;
     private final List<FinancialTestData> pending = new ArrayList<>();
     FinancialTestData.Record party;
     String fromType = "Safe", toType = "Bank";
@@ -34,6 +35,7 @@ public abstract class FinancialScenarioTest extends BaseTest {
     public void newFinancialScenario() {
         requirePreparedSession();
         marker = "QA-FM-" + UUID.randomUUID().toString().substring(0, 12);
+        expectedNotes = marker;
         if (data == null) {
             data = new FinancialTestData(driver);
             pending.add(data);
@@ -100,7 +102,7 @@ public abstract class FinancialScenarioTest extends BaseTest {
             }
         }
         page.amount(amount);
-        page.notes(marker);
+        page.notes(expectedNotes);
         if (kind() == FinancialMovementKind.EXPENSE) page.taxable(tax);
     }
 
@@ -155,6 +157,8 @@ public abstract class FinancialScenarioTest extends BaseTest {
         page.editOwned(marker);
         page.captureSaves(marker);
         page.amount("200.25");
+        expectedNotes = marker + "-updated";
+        page.notes(expectedNotes);
         if (kind() == FinancialMovementKind.TRANSFER) {
             fromType = "Bank";
             toType = "Safe";
@@ -241,7 +245,7 @@ public abstract class FinancialScenarioTest extends BaseTest {
     @Story("إغلاق نموذج حركة مالية دون حفظ")
     public void FM_CloseNewWithoutSaving() {
         prepare(false);
-        page.notes(marker);
+        page.notes(expectedNotes);
         page.closeWithoutSaving();
         Assert.assertFalse(page.hasRow(marker));
     }

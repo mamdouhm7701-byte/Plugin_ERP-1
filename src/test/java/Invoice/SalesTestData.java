@@ -48,6 +48,7 @@ final class SalesTestData implements AutoCloseable {
                 key.startsWith("store-")
                         || key.startsWith("unit-")
                         || key.equals("category-main")
+                        || TestSupport.FixtureReferenceReuse.sharedCategory(key)
                         || key.startsWith("account-main-pool-")
                         || key.startsWith("account-main-store-")
                         || key.startsWith("account-sub-store-");

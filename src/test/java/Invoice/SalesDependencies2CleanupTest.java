@@ -14,12 +14,17 @@ public class SalesDependencies2CleanupTest {
         data.beginScenario();
         var stable = data.unit(1);
         var first = data.item(1);
+        Object category = first.values().get("categoryId");
         var bank = data.bank();
         var safe = data.safe();
         var payment = data.payment();
         data.beginScenario();
         var second = data.item(1);
         Assert.assertNotEquals(first.id(), second.id());
+        Assert.assertEquals(
+                second.values().get("categoryId"),
+                category,
+                "The read-only item category is reused; item balances remain isolated");
         Assert.assertNotEquals(bank.id(), data.bank().id());
         Assert.assertNotEquals(
                 bank.values().get("accountId"), data.bank().values().get("accountId"));

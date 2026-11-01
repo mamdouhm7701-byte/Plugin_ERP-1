@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-01",
+  "scope": "HR only",
+  "regression": {
+    "passed": 506,
+    "failed": 53
+  },
+  "e2e": {
+    "passed": 3
+  },
+  "unresolvedTestCodeFailures": 0,
+  "skipped": 0,
+  "localChecks": {
+    "passed": 1100,
+    "failed": 0,
+    "skipped": 0
+  },
+  "cleanupJournalsRemaining": 0,
+  "applicationIssues": {
+    "HR-ADJ-001": 1,
+    "HR-ADV-001": 1,
+    "HR-DOC-001": 1,
+    "HR-EXP-001": 1,
+    "HR-EXP-002": 2,
+    "HR-EXP-003": 1,
+    "HR-FILTER-001": 2,
+    "HR-FILTER-002": 1,
+    "HR-IMP-001": 1,
+    "HR-IMP-002": 6,
+    "HR-PAY-001": 1,
+    "HR-RPT-001": 3,
+    "HR-RPT-002": 3,
+    "HR-RPT-003": 2,
+    "HR-RPT-004": 1,
+    "HR-RPT-005": 4,
+    "HR-RPT-006": 6,
+    "HR-RPT-007": 4,
+    "HR-RPT-008": 1,
+    "HR-RPT-009": 1,
+    "HR-SEARCH-001": 1,
+    "HR-SEARCH-002": 1,
+    "HR-SEARCH-003": 1,
+    "HR-UI-001": 2,
+    "HR-VAC-001": 2,
+    "HR-VAL-001": 1,
+    "HR-VAL-002": 1,
+    "HR-VAL-003": 1
+  },
+  "sources": [
+    "hr-qualified-v8",
+    "hr-qualified-v9",
+    "hr-qualified-v10",
+    "hr-complete-v7"
+  ],
+  "note": "Latest verified attempt per original case; original attempts remain retained. No observed failure was changed to passed without an actual passing verification."
+}

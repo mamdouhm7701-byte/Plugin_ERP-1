@@ -48,6 +48,7 @@ final class PurchaseTestData implements AutoCloseable {
                 key.startsWith("store-")
                         || key.startsWith("unit-")
                         || key.equals("category-main")
+                        || TestSupport.FixtureReferenceReuse.sharedCategory(key)
                         || key.startsWith("agent-")
                         || key.startsWith("account-main-pool-")
                         || key.startsWith("account-main-store-")

@@ -164,4 +164,23 @@ public class PurchaseDependenciesCleanupTest {
                 api.deletes.indexOf(movement.id()) < api.deletes.indexOf(replacement.id()));
         Assert.assertTrue(api.records.isEmpty());
     }
+
+    @Test
+    public void readOnlyCategoryIsReusedWithoutSharingItemOrSupplierBalances() {
+        var api = new PurchaseFixtureApiStub();
+        try (var data = new PurchaseTestData(api.driver())) {
+            data.beginScenario();
+            var first = data.item(1);
+            var supplier = data.supplier();
+            data.beginScenario();
+            var second = data.item(1);
+            Assert.assertEquals(
+                    first.values().get("categoryId"), second.values().get("categoryId"));
+            Assert.assertNotEquals(first.id(), second.id());
+            Assert.assertNotEquals(supplier.id(), data.supplier().id());
+            Assert.assertNotEquals(
+                    supplier.values().get("accountId"), data.supplier().values().get("accountId"));
+        }
+        Assert.assertTrue(api.records.isEmpty());
+    }
 }

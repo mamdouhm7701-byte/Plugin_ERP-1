@@ -67,7 +67,6 @@ public abstract class ProductScenarioTest extends BaseTest {
             case ITEM -> {
                 data.category();
                 data.unit(1);
-                data.unit(2);
                 data.store(1);
             }
             case PRICE -> data.item(1);

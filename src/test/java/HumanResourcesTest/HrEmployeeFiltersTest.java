@@ -66,7 +66,31 @@ public final class HrEmployeeFiltersTest extends HrCaseTest {
                                             .readId(expected.id())
                                             .get(key + "Id")));
         }
-        var rows = new HrTablePage(driver).awaitName(expected.name());
+        java.util.List<java.util.Map<String, String>> rows;
+        try {
+            rows = new HrTablePage(driver).awaitName(expected.name());
+        } catch (org.openqa.selenium.TimeoutException failure) {
+            page.attachFilterEvidence();
+            io.qameta.allure.Allure.addAttachment(
+                    "صفوف الموظفين بعد الفلتر",
+                    "application/json",
+                    org.json.simple.JSONValue.toJSONString(new HrTablePage(driver).rows()),
+                    ".json");
+            String parameter =
+                    switch (key) {
+                        case "code" -> "employeeCode";
+                        case "mobile" -> "mobileNumber";
+                        case "department", "division", "job", "nationality" -> key + "Id";
+                        default -> key;
+                    };
+            if (page.returnedMatchingEmployee(parameter, expected.id()))
+                throw new AssertionError(
+                        "استعراض الموظفين لا يطابق نتيجة الفلتر المكتملة رغم رجوع الموظف الصحيح: "
+                                + label,
+                        failure);
+            throw new AssertionError(
+                    "فلتر الموظفين لم يعرض الموظف المطابق وحده: " + label, failure);
+        }
         Assert.assertEquals(rows.size(), 1);
         TestSupport.DisplayedRowAssertions.text(rows.getFirst(), expected.code(), "الكود");
     }
@@ -104,7 +128,16 @@ public final class HrEmployeeFiltersTest extends HrCaseTest {
         page.text("employeeName", data.name("not-found"));
         new HrTablePage(driver).awaitEmpty();
         page.hideFilters();
-        Assert.assertNotNull(new HrEmployeePage(driver).displayed(employee.code()));
+        try {
+            Assert.assertNotNull(new HrEmployeePage(driver).displayed(employee.code()));
+        } catch (org.openqa.selenium.TimeoutException failure) {
+            page.attachFilterEvidence();
+            if (page.returnedMatchingEmployee(null, employee.id()))
+                throw new AssertionError(
+                        "استعراض الموظفين لم يواكب مسح الفلاتر رغم رجوع بيانات الموظف", failure);
+            throw new AssertionError(
+                    "إخفاء فلاتر الموظفين لم يعد موظف التجربة إلى الاستعراض", failure);
+        }
         page.showFilters();
         Assert.assertEquals(page.value("employeeName"), "");
     }

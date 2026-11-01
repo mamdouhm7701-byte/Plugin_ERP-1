@@ -77,6 +77,8 @@ public class FinancialDependenciesCleanupTest {
                                 "Collections", "business-collection", "Business record", Map.of()));
         data.beginScenario();
         var stable = data.fixture("invoice-unit", "Units", FinancialTestData.fields());
+        var category =
+                data.fixture("invoice-category", "ItemCategories", FinancialTestData.fields());
         var first = data.customer(1);
         var bank = data.bank(1);
         var safe = data.safe(1);
@@ -91,6 +93,9 @@ public class FinancialDependenciesCleanupTest {
         Assert.assertEquals(
                 data.fixture("invoice-unit", "Units", FinancialTestData.fields()).id(),
                 stable.id());
+        Assert.assertEquals(
+                data.fixture("invoice-category", "ItemCategories", FinancialTestData.fields()).id(),
+                category.id());
         Assert.assertTrue(api.records.containsKey(first.id()));
         Assert.assertTrue(api.deletes.isEmpty());
         data.close();

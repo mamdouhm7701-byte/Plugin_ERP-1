@@ -1,0 +1,16 @@
+{
+  "status": "2026-11-01T04:47:52.728195700Z SMTP accepted; reports=complete",
+  "attachments": [
+    {
+      "name": "allure-report.zip",
+      "bytes": 10905689,
+      "sha256": "63dfab03060441b79eaa80df4305ab41ce99410ab0fc3a05ec8c1b692b88a513"
+    },
+    {
+      "name": "testng-report.zip",
+      "bytes": 46519,
+      "sha256": "08e629cd30ded2cff6f6d263f3348b62436076d1950748052f1f2508e9a5b5a1"
+    }
+  ],
+  "bundle": "target/hr-final-delivery-20261101-v2/mail-bundle"
+}

@@ -98,22 +98,21 @@ public class ProductsModulePage extends Abstract {
 
     @Step("فتح سجل جديد")
     public void prNew() {
-        String before = driver.getCurrentUrl();
-        ready.until(
-                d -> {
-                    if (prFormVisible()) return true;
-                    if (!before.equals(d.getCurrentUrl())) return false;
-                    List<WebElement> buttons =
-                            d.findElements(
-                                    By.xpath(
-                                            "//button[@data-action-type='new' and normalize-space()='جديد']"));
-                    for (WebElement b : buttons)
-                        if (b.isDisplayed()) {
-                            b.click();
-                            break;
-                        }
-                    return false;
-                });
+        if (prFormVisible()) return;
+        String list = driver.getCurrentUrl();
+        for (int attempt = 1; attempt <= 3; attempt++) {
+            prClick(By.xpath("//button[@data-action-type='new' and normalize-space()='جديد']"));
+            try {
+                new WebDriverWait(driver, Duration.ofSeconds(5)).until(d -> prFormVisible());
+                return;
+            } catch (TimeoutException notOpened) {
+                // Retry only an unchanged list; never click New again during form navigation.
+                if (!list.equals(driver.getCurrentUrl()) || attempt == 3) {
+                    ready.until(d -> prFormVisible());
+                    return;
+                }
+            }
+        }
     }
 
     public boolean prFormVisible() {

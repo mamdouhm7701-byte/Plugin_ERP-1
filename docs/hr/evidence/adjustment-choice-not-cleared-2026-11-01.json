@@ -1,0 +1,23 @@
+{
+  "run": "hr-qualified-v6",
+  "results": [
+    {
+      "case": "HumanResourcesTest.HrMovementRequiredFieldsTest.rejectsMissingRequiredChoice",
+      "message": "زر مسح الاختيار لم يفرغ الحقل: استقطاعات\nOUTCOME:NEEDS_REVIEW",
+      "parameters": {
+        "arg1": "deductions",
+        "arg0": "deduction"
+      },
+      "visibleSelectionAfterClick": "استقطاعات: [QA-HR-e857a02c-947-case-13-definition-8]"
+    },
+    {
+      "case": "HumanResourcesTest.HrMovementRequiredFieldsTest.rejectsMissingRequiredChoice",
+      "message": "زر مسح الاختيار لم يفرغ الحقل: استحقاقات\nOUTCOME:NEEDS_REVIEW",
+      "parameters": {
+        "arg1": "benfits",
+        "arg0": "earning"
+      },
+      "visibleSelectionAfterClick": "استحقاقات: [QA-HR-e857a02c-947-case-8-definition-8]"
+    }
+  ]
+}

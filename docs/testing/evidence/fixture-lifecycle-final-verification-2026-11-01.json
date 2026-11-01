@@ -1,0 +1,95 @@
+{
+  "date": "2026-11-01",
+  "scope": "Current fixture-lifecycle speed task only; no general deletion of other tenants or user data",
+  "localCi": {
+    "ignored": "0",
+    "total": "1104",
+    "passed": "1104",
+    "failed": "0",
+    "skipped": "0"
+  },
+  "smoke": {
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0,
+    "branchCleaned": true,
+    "elapsedMilliseconds": 1373818.6217,
+    "workers": 1
+  },
+  "ownedBranches": [
+    {
+      "variant": "baseline",
+      "profile": "business-619a953326a38144",
+      "branchId": "c069c7c35cf51bf7",
+      "status": "DELETED",
+      "deletedUtc": "2026-11-01T12:48:32.653701Z"
+    },
+    {
+      "variant": "baseline-v2",
+      "profile": "business-9b2268e4743e39b8",
+      "branchId": "ae32edc81d31c029",
+      "status": "DELETED",
+      "deletedUtc": "2026-11-01T12:55:03.107841300Z"
+    },
+    {
+      "variant": "optimized",
+      "profile": "business-02ae9dc579e73f5e",
+      "branchId": "d343c9cec0ed5ad8",
+      "status": "DELETED",
+      "deletedUtc": "2026-11-01T13:01:39.544774900Z"
+    },
+    {
+      "variant": "ui-qualified",
+      "profile": "business-545acdd058305d01",
+      "branchId": "5a1638ec9382c17f",
+      "status": "DELETED",
+      "deletedUtc": "2026-11-01T13:10:34.318217600Z"
+    },
+    {
+      "variant": "ui-safe",
+      "profile": "business-78f60e59aaaa11ac",
+      "branchId": "5c63d96a7ad5013a",
+      "status": "DELETED",
+      "deletedUtc": "2026-11-01T13:18:51.152678700Z"
+    },
+    {
+      "variant": "products-fixed",
+      "profile": "business-495dbeaca30a26e3",
+      "branchId": "5e939b42747f89a1",
+      "status": "DELETED",
+      "deletedUtc": "2026-11-01T13:23:48.050735500Z"
+    },
+    {
+      "variant": "products-stable",
+      "profile": "business-a3ca2e9f565ddf3b",
+      "branchId": "9e53bd724f4da586",
+      "status": "DELETED",
+      "deletedUtc": "2026-11-01T13:26:56.024050400Z"
+    },
+    {
+      "variant": "smoke-safe",
+      "profile": "business-5d04dd8c98390c9f",
+      "branchId": "e409e561367e8640",
+      "status": "DELETED",
+      "deletedUtc": "2026-11-01T13:49:50.062078500Z"
+    },
+    {
+      "variant": "masters-paired",
+      "profile": "business-3ec8ec4bb05112c6",
+      "branchId": "1db6b44bee09407b",
+      "status": "DELETED",
+      "deletedUtc": "2026-11-01T13:53:20.827209600Z"
+    }
+  ],
+  "ownedBranchCount": 9,
+  "pendingJournalsForTheseBranches": [],
+  "decision": "Keep stable-category reuse, minimal unit setup and bounded New form opening; discard concurrent cleanup after real HTTP 500 failures; original sequential cleanup and recovery restored.",
+  "note": "The Smoke ran before experimental batch code removal but all 227 cleanup-record rows used batch size one; the discarded code path was not executed in that Smoke. Full local CI was repeated after removal. The 13 removed local test invocations belonged to the discarded batch pilot, not business coverage.",
+  "report": "outputs\\run-baselines\\2026-11-01_restaurant_smoke_fixture_lifecycle\\portable\\index.html",
+  "sourceDigests": {
+    "src\\main\\java\\Plugin_ERP\\System_Modules\\Login\\Products\\ProductsModulePage.java": "82769beeba6c3f905888874c39410d4cfd06af3fcb5c3f31c8fd1ebf530d948a",
+    "src\\test\\java\\TestSupport\\FixtureReferenceReuse.java": "bbc78b94bf470bc3602f8c1ad41af304eda775ba71d8c15ad8706a30a506c095",
+    "src\\test\\java\\TestSupport\\FixtureCleanup.java": "5ccc51189e696c388c468a7c81dbc3d1d87404b4dcc2eae2a93c7d8f4933b469",
+    "src\\test\\java\\TestSupport\\FixtureCleanupTiming.java": "891c34d55353b76638109bdd25d687f4b7dc2aab87231e8a4f95739bdb7486f1"
+  }
+}

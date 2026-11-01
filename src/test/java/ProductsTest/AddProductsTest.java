@@ -25,6 +25,7 @@ public class AddProductsTest extends ProductScenarioTest {
     @Test(groups = "products")
     @Story("إضافة صنف بالمخزن ووحدة فرعية")
     public void addNewProductWithValidData() {
+        data.unit(2);
         openNew();
         fill(null);
         ((AddProductsPage) page)

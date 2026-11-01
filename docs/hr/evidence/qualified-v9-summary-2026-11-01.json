@@ -1,0 +1,8 @@
+{
+  "run": "hr-qualified-v9",
+  "results": {
+    "passed": 10,
+    "failed": 3
+  },
+  "cleanupJournalsAtCompletion": 0
+}

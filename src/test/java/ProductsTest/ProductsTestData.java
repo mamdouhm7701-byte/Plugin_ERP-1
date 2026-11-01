@@ -63,6 +63,7 @@ final class ProductsTestData implements AutoCloseable {
         return key.startsWith("QA-PR-")
                         || key.startsWith("unit-")
                         || key.equals("category-main")
+                        || TestSupport.FixtureReferenceReuse.sharedCategory(key)
                         || key.startsWith("store-")
                         || key.startsWith("account-main-store-")
                         || key.startsWith("account-sub-store-")

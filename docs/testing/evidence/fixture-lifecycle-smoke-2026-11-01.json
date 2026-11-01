@@ -1,0 +1,377 @@
+{
+  "date": "2026-11-01",
+  "scope": "Full selected restaurant Smoke with net-based tax, transaction discount, periodic inventory and additional tax; one headless browser",
+  "completed": true,
+  "counts": {
+    "passed": 20
+  },
+  "elapsedMilliseconds": 1373818.6217,
+  "branchCleaned": true,
+  "phaseInvocations": {
+    "setup": {
+      "invocations": 68,
+      "milliseconds": 167074.0593,
+      "failedCalls": 0
+    },
+    "execution": {
+      "invocations": 20,
+      "milliseconds": 202069.7002,
+      "failedCalls": 0
+    },
+    "cleanup": {
+      "invocations": 72,
+      "milliseconds": 948386.5176,
+      "failedCalls": 0
+    }
+  },
+  "branchLifecycle": [
+    {
+      "failedCalls": 0,
+      "target": "owned-branch",
+      "totalMilliseconds": 31443.1197,
+      "operation": "branch-lifecycle",
+      "maxMilliseconds": 31443.1197,
+      "calls": 1,
+      "phase": "cleanup"
+    },
+    {
+      "failedCalls": 0,
+      "target": "owned-branch",
+      "totalMilliseconds": 19156.8448,
+      "operation": "branch-lifecycle",
+      "maxMilliseconds": 19156.8448,
+      "calls": 1,
+      "phase": "setup"
+    }
+  ],
+  "cleanup": {
+    "records": 227,
+    "failedRecords": 0,
+    "pairedRecords": 0,
+    "endpoints": [
+      {
+        "endpoint": "Stores",
+        "records": 21,
+        "removed": 21,
+        "milliseconds": 427172
+      },
+      {
+        "endpoint": "Accounts",
+        "records": 76,
+        "removed": 76,
+        "milliseconds": 119278
+      },
+      {
+        "endpoint": "Items",
+        "records": 22,
+        "removed": 22,
+        "milliseconds": 109388
+      },
+      {
+        "endpoint": "Units",
+        "records": 12,
+        "removed": 12,
+        "milliseconds": 83668
+      },
+      {
+        "endpoint": "ItemTransactions-RestaurantSales",
+        "records": 5,
+        "removed": 5,
+        "milliseconds": 35778
+      },
+      {
+        "endpoint": "Customers",
+        "records": 11,
+        "removed": 11,
+        "milliseconds": 27903
+      },
+      {
+        "endpoint": "ItemCategories",
+        "records": 22,
+        "removed": 22,
+        "milliseconds": 21582
+      },
+      {
+        "endpoint": "Agents",
+        "records": 4,
+        "removed": 4,
+        "milliseconds": 20814
+      },
+      {
+        "endpoint": "SpecialSalesBranchStoreMembership",
+        "records": 10,
+        "removed": 10,
+        "milliseconds": 10127
+      },
+      {
+        "endpoint": "ItemTransactions-storageTransfer",
+        "records": 1,
+        "removed": 1,
+        "milliseconds": 9816
+      },
+      {
+        "endpoint": "UnderReviews",
+        "records": 1,
+        "removed": 1,
+        "milliseconds": 7059
+      },
+      {
+        "endpoint": "PaymentMethods",
+        "records": 7,
+        "removed": 7,
+        "milliseconds": 7033
+      },
+      {
+        "endpoint": "Banks",
+        "records": 7,
+        "removed": 7,
+        "milliseconds": 6572
+      },
+      {
+        "endpoint": "ItemTransactions-PointOfSales",
+        "records": 1,
+        "removed": 1,
+        "milliseconds": 6376
+      },
+      {
+        "endpoint": "ItemTransactions-Sales",
+        "records": 1,
+        "removed": 1,
+        "milliseconds": 5922
+      },
+      {
+        "endpoint": "Stocktakings",
+        "records": 2,
+        "removed": 2,
+        "milliseconds": 5052
+      },
+      {
+        "endpoint": "SpecialSalesBranchDefaults",
+        "records": 8,
+        "removed": 8,
+        "milliseconds": 5042
+      },
+      {
+        "endpoint": "Purchases",
+        "records": 1,
+        "removed": 1,
+        "milliseconds": 4902
+      },
+      {
+        "endpoint": "StoreBranchStoreMembership",
+        "records": 4,
+        "removed": 4,
+        "milliseconds": 4108
+      },
+      {
+        "endpoint": "DiscountTypes",
+        "records": 1,
+        "removed": 1,
+        "milliseconds": 4082
+      },
+      {
+        "endpoint": "SalesBranchStoreMembership",
+        "records": 4,
+        "removed": 4,
+        "milliseconds": 3921
+      },
+      {
+        "endpoint": "Collections",
+        "records": 1,
+        "removed": 1,
+        "milliseconds": 3449
+      },
+      {
+        "endpoint": "Tables",
+        "records": 1,
+        "removed": 1,
+        "milliseconds": 3383
+      },
+      {
+        "endpoint": "Suppliers",
+        "records": 1,
+        "removed": 1,
+        "milliseconds": 2284
+      },
+      {
+        "endpoint": "PurchaseBranchStoreMembership",
+        "records": 2,
+        "removed": 2,
+        "milliseconds": 1982
+      },
+      {
+        "endpoint": "ProductBranchStoreMembership",
+        "records": 1,
+        "removed": 1,
+        "milliseconds": 683
+      }
+    ]
+  },
+  "target": {
+    "execution": "LocalHeadless",
+    "requestedBrowsers": 1,
+    "selectedBrowsers": 1,
+    "target": {
+      "environment": "Cloud",
+      "tenant": "Demo",
+      "url": "https://rawdadonia.plugin-erp.com"
+    }
+  },
+  "business": {
+    "stocktakingMethod": "Periodic",
+    "discountLevel": "Transaction",
+    "enableAdditionalTax": true,
+    "additionalTaxPercentage": 100,
+    "activityType": "Restaurant",
+    "taxPolicy": "NetBased"
+  },
+  "caseResults": [
+    {
+      "case": "SpecialSalesTest.RestaurantAdditionalTaxSmokeTest.discountPrecedesAdditionalTax",
+      "status": "passed",
+      "parameters": []
+    },
+    {
+      "case": "SpecialSalesTest.RestaurantMinimumAdditionalTaxTest.savesMinimumAdditionalTaxPerUnitBeforeQuantity",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "case": "FinancialMovementsTest.CustomerReceiptTest.AddResetWithSaveTest",
+      "status": "passed",
+      "parameters": []
+    },
+    {
+      "case": "StoreTest.InventoryCoverageScenario.savesFractionalQuantityAndChecksStockEffect",
+      "status": "passed",
+      "parameters": []
+    },
+    {
+      "case": "ProductsTest.AddProductsTest.PR_SimpleProduct",
+      "status": "passed",
+      "parameters": []
+    },
+    {
+      "case": "DealerModelTest.CustomersTest.CU_001_CustomerListStructure",
+      "status": "passed",
+      "parameters": []
+    },
+    {
+      "case": "SpecialSalesTest.RestaurantAdditionalTaxSmokeTest.subjectItemAdditionalTaxMatchesIndependentOracle",
+      "status": "passed",
+      "parameters": []
+    },
+    {
+      "case": "SpecialSalesTest.SelectedRestaurantPolicyTest.selectedVatPolicySavesTaxableItemsAndSupportedExemptions",
+      "status": "passed",
+      "parameters": []
+    },
+    {
+      "case": "ProductsTest.UnitTest.AddNewUnite",
+      "status": "passed",
+      "parameters": []
+    },
+    {
+      "case": "SpecialSalesTest.PointOfSaleTest.savesCashWithOwnedPayment",
+      "status": "passed",
+      "parameters": []
+    },
+    {
+      "case": "CoverageTest.MasterCoverageScenario.createsAndReadsBackExactOwnedRecord",
+      "status": "passed",
+      "parameters": []
+    },
+    {
+      "case": "Invoice.SalesFormTest.savesOwnedItemFromPicker",
+      "status": "passed",
+      "parameters": []
+    },
+    {
+      "case": "SpecialSalesTest.RestaurantAdditionalTaxSmokeTest.mixedItemsExcludeNonSubjectItemFromAdditionalTax",
+      "status": "passed",
+      "parameters": []
+    },
+    {
+      "case": "SpecialSalesTest.RestaurantInvoiceTest.savesPaidExternalOrder",
+      "status": "passed",
+      "parameters": []
+    },
+    {
+      "case": "SpecialSalesTest.RestaurantMinimumAdditionalTaxTest.savesMinimumAdditionalTaxPerUnitBeforeQuantity",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "case": "StoreTest.StoreScenarioTest.SM_DecimalQuantity",
+      "status": "passed",
+      "parameters": []
+    },
+    {
+      "case": "Purches.PurchaseFormTest.savesOwnedItemFromPicker",
+      "status": "passed",
+      "parameters": []
+    },
+    {
+      "case": "CoverageTest.PermissionsCoverageTest.unauthenticatedDirectRouteRequiresLogin",
+      "status": "passed",
+      "parameters": []
+    },
+    {
+      "case": "SuiteSupport.BusinessProfileVerificationTest.selectedBranchRetainsRequestedPolicies",
+      "status": "passed",
+      "parameters": []
+    },
+    {
+      "case": "Invoice.UnderReviewCoverageTest.savesUnderReviewWithoutPostingInventory",
+      "status": "passed",
+      "parameters": []
+    }
+  ],
+  "evidenceDirectory": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\validation\\business-1d21fe78-243e-4824-b170-87360c731f27",
+  "archiveDirectory": "outputs\\run-baselines\\2026-11-01_restaurant_smoke_fixture_lifecycle",
+  "limitations": [
+    "One headless browser, 20 selected restaurant Smoke cases including business additions; not a full Regression, Sanity, E2E or all three tax policies.",
+    "No controlled full-Smoke baseline with identical settings; no speedup percentage claimed. A local CI build overlapped the initial part of this run.",
+    "The early 12.7% A/B result used concurrent Item deletion, which was later removed; it is not a final-version performance claim.",
+    "Invocation timings include nested API and UI waits; do not add nested timings. This run used one browser; parallel-run totals elsewhere are cumulative.",
+    "There were no eligible two-record cleanup cohorts in this Smoke: all cleanup-record batch sizes were one. A separate real master-data pair pilot validates that transport."
+  ],
+  "finalCleanupDecision": "The experimental batch implementation was discarded after the later master pilot. This Smoke had zero batch cleanup cohorts; its actual cleanup path is the same sequential path retained in final source.",
+  "experimentalSettingsDuringSmoke": {
+    "fixture.references.reuse": true,
+    "fixture.cleanup.batchSize": 2,
+    "defaultCleanupBatchSize": 1,
+    "itemsExcludedFromPairs": true
+  },
+  "localCiBeforeDiscardingBatchPilot": {
+    "ignored": "0",
+    "total": "1117",
+    "passed": "1117",
+    "failed": "0",
+    "skipped": "0"
+  },
+  "localCi": {
+    "ignored": "0",
+    "total": "1104",
+    "passed": "1104",
+    "failed": "0",
+    "skipped": "0"
+  },
+  "finalImplementation": {
+    "sharedCategoryPerClass": true,
+    "unusedSecondUnitAvoided": true,
+    "boundedNewFormNavigation": true,
+    "cleanup": "original sequential implementation",
+    "batchDeletionRemoved": true
+  }
+}

@@ -79,7 +79,18 @@ public final class HrMovementSearchTest extends HrCaseTest {
         var table = open(scenario);
         Allure.step("البحث في " + title(screen) + " باسم الموظف " + scenario.employee().name());
         table.search(scenario.employee().name());
-        var rows = table.awaitName(scenario.employee().name());
+        java.util.List<java.util.Map<String, String>> rows;
+        try {
+            rows = table.awaitName(scenario.employee().name());
+        } catch (org.openqa.selenium.TimeoutException failure) {
+            Allure.addAttachment(
+                    "صفوف الاستعراض بعد البحث بالموظف",
+                    "application/json",
+                    org.json.simple.JSONValue.toJSONString(table.rows()),
+                    ".json");
+            throw new AssertionError(
+                    "البحث في " + title(screen) + " باسم الموظف لم يعرض حركته وحدها", failure);
+        }
         Assert.assertEquals(rows.size(), 1, "بحث الموظف لم يرجع حركته وحدها");
         Assert.assertTrue(
                 rows.getFirst().containsValue(scenario.code()), "رقم الحركة في البحث غير صحيح");

@@ -9,6 +9,7 @@
     </listeners>
     <test name="Configuration, arithmetic and owned fixture recovery" preserve-order="true">
         <classes>
+            <class name="Plugin_ERP.System_Modules.Login.Products.ProductNewFormTest"/>
             <class name="Plugin_ERP.Business.HumanResources.HrSalaryExpectationTest"/>
             <class name="Plugin_ERP.Util.HrWorkspaceContractTest"/>
             <class name="Plugin_ERP.Util.Allur.HrScenarioDescriptionTest"/>
@@ -145,6 +146,7 @@
             <class name="Invoice.SalesCalculationTest"/>
             <class name="Purches.PurchaseCalculationTest"/>
             <class name="Invoice.SalesCleanupTest"/>
+            <class name="Invoice.FixtureReferenceReuseTest"/>
 <class name="Invoice.SalesCore2CleanupTest"/>
 <class name="Invoice.SalesOwnershipCleanupTest"/>
 <class name="Invoice.SalesRecoveryCleanupTest"/>

@@ -18,7 +18,7 @@ public final class HrEmployeePersonalFieldsTest extends HrCaseTest {
         var employee = data.employee(Map.of("gender", initial));
         var page = new HrEmployeePersonalPage(driver);
         page.open(employee.id());
-        String label = new HrTablePage(driver).label(expected);
+        String label = page.genderLabel(expected);
         Allure.step(
                 "تغيير جنس الموظف " + employee.name() + " إلى " + label + " ثم حفظه وإعادة فتحه");
         page.choose("gender", label);

@@ -1,0 +1,13 @@
+{
+  "run": "hr-complete-v7",
+  "results": {
+    "passed": 510,
+    "failed": 49,
+    "broken": 3
+  },
+  "note": "Original full combined run before final correction verification; not the final accepted result.",
+  "cleanupJournalsAtCompletion": 0,
+  "e2e": {
+    "passed": 3
+  }
+}

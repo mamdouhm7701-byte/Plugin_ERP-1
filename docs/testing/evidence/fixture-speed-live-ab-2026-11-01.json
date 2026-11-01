@@ -1,0 +1,29 @@
+{
+  "scope": "One live A/B pair, same nine fixture-preparation and stored-balance cases, one browser; not full Smoke or Regression",
+  "variants": {
+    "baseline-v2": {
+      "variant": "baseline-v2",
+      "testngStatus": 0,
+      "branchCleaned": true,
+      "elapsedMilliseconds": 361669.8381,
+      "scope": "Same nine fixture preparation and stored-balance verification cases; no full business suite claim; dedicated owned restaurant branch",
+      "evidenceDirectory": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\validation\\business-5d5a3a0a-5178-44ab-9894-4eaf723f9908",
+      "cleanupRecords": 48,
+      "batchRecords": 0,
+      "failedCleanupRecords": 0
+    },
+    "optimized": {
+      "variant": "optimized",
+      "testngStatus": 0,
+      "branchCleaned": true,
+      "elapsedMilliseconds": 315612.6929,
+      "scope": "Same nine fixture preparation and stored-balance verification cases; no full business suite claim; dedicated owned restaurant branch",
+      "evidenceDirectory": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\validation\\business-3d3d7f2c-2c1e-4e81-bc1d-59bcea1388bc",
+      "cleanupRecords": 42,
+      "batchRecords": 6,
+      "failedCleanupRecords": 0
+    }
+  },
+  "observedWallTimeReductionPercent": 12.734582856551446,
+  "supersededBySafetyChange": "The optimized variant included concurrent Items deletion. Later UI qualification observed HTTP 500 on one Item delete; exact sequential recovery succeeded and Items were excluded. The observed 12.7% is not a final-version runtime claim."
+}

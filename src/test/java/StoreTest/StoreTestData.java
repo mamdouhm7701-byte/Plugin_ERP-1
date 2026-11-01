@@ -14,7 +14,6 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 final class StoreTestData implements AutoCloseable {
-
     record Record(String endpoint, Object id, String name, Map<String, Object> values)
             implements TestSupport.OwnedFixtureRecord {}
 
@@ -90,6 +89,7 @@ final class StoreTestData implements AutoCloseable {
     String fixtureKey(String key) {
         return key.startsWith("unit-")
                         || key.equals("category-main")
+                        || TestSupport.FixtureReferenceReuse.sharedCategory(key)
                         || key.startsWith("store-")
                         || key.startsWith("account-main-pool-")
                         || key.startsWith("account-main-store-")

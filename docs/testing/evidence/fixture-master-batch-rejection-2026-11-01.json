@@ -1,0 +1,60 @@
+{
+  "variant": "masters-paired",
+  "testngStatus": 2,
+  "branchCleaned": false,
+  "elapsedMilliseconds": 50924.658899,
+  "scope": "Live cleanup of two independent Units and two sibling ItemCategories, with parent sequential; no items, accounts, stores or movements; all five IDs read absent after cleanup",
+  "cleanupRecords": [
+    {
+      "milliseconds": 5184,
+      "endpoint": "ItemCategories",
+      "removed": false,
+      "groupId": "23148:4268311280500",
+      "name": "QA-SL-batch-leaf-b-761f4038-42b",
+      "id": "eb24462b54ce88ec",
+      "batchSize": 2
+    },
+    {
+      "milliseconds": 5187,
+      "endpoint": "ItemCategories",
+      "removed": true,
+      "groupId": "23148:4268311280500",
+      "name": "QA-SL-batch-leaf-a-761f4038-42b",
+      "id": "4cf0901998dc824a",
+      "batchSize": 2
+    },
+    {
+      "milliseconds": 14501,
+      "endpoint": "Units",
+      "removed": true,
+      "groupId": "23148:4273498938500",
+      "name": "QA-SL-unit-2-761f4038-42b",
+      "id": "31fa12f2887ed35c",
+      "batchSize": 2
+    },
+    {
+      "milliseconds": 14503,
+      "endpoint": "Units",
+      "removed": true,
+      "groupId": "23148:4273498938500",
+      "name": "QA-SL-unit-1-761f4038-42b",
+      "id": "dda6111f5baa975a",
+      "batchSize": 2
+    }
+  ],
+  "recovery": {
+    "branchId": "1db6b44bee09407b",
+    "profile": "business-3ec8ec4bb05112c6",
+    "origin": "https://rawdadonia.plugin-erp.com",
+    "dataCleaned": true,
+    "branchDeleted": true,
+    "branchDeletionRequested": true,
+    "remaining": [],
+    "target": {
+      "tenant": "Demo",
+      "url": "https://rawdadonia.plugin-erp.com",
+      "environment": "Cloud"
+    }
+  },
+  "decision": "Discard all batch deletion code and adapters. Keep original sequential cleanup, ownership guards and recovery tests. ItemCategories returned HTTP 500 for one child; sequential exact recovery confirmed all remaining data and branch deleted. Units both deleted in approximately 14.5 seconds without demonstrated latency advantage. Root cause of server HTTP 500 is not established."
+}

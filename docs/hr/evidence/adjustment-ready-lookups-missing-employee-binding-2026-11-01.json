@@ -1,0 +1,29 @@
+{
+  "run": "hr-qualified-v10",
+  "results": [
+    {
+      "case": "HumanResourcesTest.HrAdjustmentLifecycleTest.updatesAdjustmentValue",
+      "message": "KNOWN_BUG:HR-ADJ-001 — إجمالي البند المتوقع 12.33، والمعروض 24.66\nOUTCOME:APPLICATION_DEFECT",
+      "calculationState": {
+        "basicSalary": null,
+        "calculationNature": "hours",
+        "employeeLookupLoaded": true,
+        "form": {
+          "employeeId": 982,
+          "fromMonth": 1,
+          "fromYear": 2026,
+          "id": 306,
+          "itemType": "earning",
+          "nature": "hours",
+          "salaryItemId": 422,
+          "toMonth": 1,
+          "toYear": 2026,
+          "total": 24.66,
+          "value": "1"
+        },
+        "lookupBasicSalary": 3000,
+        "salaryItemLookupLoaded": true
+      }
+    }
+  ]
+}

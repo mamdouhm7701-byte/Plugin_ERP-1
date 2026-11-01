@@ -1,0 +1,809 @@
+{
+  "run": "hr-qualified-v8",
+  "results": [
+    {
+      "case": "HumanResourcesTest.HrEmployeeFiltersTest.hidingFiltersResetsTheirValues",
+      "message": "إخفاء فلاتر الموظفين لم يعد موظف التجربة إلى الاستعراض\nOUTCOME:NEEDS_REVIEW",
+      "اختيارات فلاتر الموظفين والسجلات الراجعة": [
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-10-not-found",
+            "isSuspended": "false"
+          },
+          "ids": [],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "isSuspended": "false"
+          },
+          "ids": [
+            912
+          ],
+          "status": "DONE"
+        }
+      ]
+    },
+    {
+      "case": "HumanResourcesTest.HrEmployeeFiltersTest.filterReturnsMatchingEmployee",
+      "message": "فلتر الموظفين لم يعرض الموظف المطابق وحده: الجنسية\nOUTCOME:NEEDS_REVIEW",
+      "اختيارات فلاتر الموظفين والسجلات الراجعة": [
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false"
+          },
+          "ids": [
+            907,
+            906
+          ],
+          "status": "DONE"
+        },
+        {
+          "filters": {
+            "employeeName": "QA-HR-dd8b5af6-788-case-7-EMP",
+            "isSuspended": "false",
+            "nationalityId": "244"
+          },
+          "ids": [
+            906
+          ],
+          "status": "DONE"
+        }
+      ],
+      "صفوف الموظفين بعد الفلتر": [
+        {
+          "الكود": "2",
+          "الاسم": "QA-HR-dd8b5af6-788-case-7-EMP-9",
+          "الإدارة": "QA-HR-dd8b5af6-788-reference-departments",
+          "القسم": "QA-HR-dd8b5af6-788-reference-divisions",
+          "الوظيفة": "QA-HR-dd8b5af6-788-reference-jobs",
+          "رقم الجوال": "0500000002"
+        },
+        {
+          "الكود": "1",
+          "الاسم": "QA-HR-dd8b5af6-788-case-7-EMP-8",
+          "الإدارة": "QA-HR-dd8b5af6-788-reference-departments",
+          "القسم": "QA-HR-dd8b5af6-788-reference-divisions",
+          "الوظيفة": "QA-HR-dd8b5af6-788-reference-jobs",
+          "رقم الجوال": "0500000001"
+        }
+      ]
+    }
+  ]
+}

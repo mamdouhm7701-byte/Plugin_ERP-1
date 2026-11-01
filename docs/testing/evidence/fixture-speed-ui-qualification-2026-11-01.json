@@ -1,0 +1,157 @@
+{
+  "scope": "Live qualification after fixture speed changes; attempts retained individually, no merging failures into passes",
+  "runs": {
+    "ui-qualified": {
+      "variant": "ui-qualified",
+      "testngStatus": 2,
+      "branchCleaned": false,
+      "elapsedMilliseconds": 393312.0874,
+      "scope": "Seven selected UI cases: sales invoice, purchase invoice, stocktaking, simple product, subunit product, invalid subunit rate and same-unit rejection; dedicated owned restaurant branch; not a full Smoke or Regression",
+      "cases": [
+        {
+          "case": "ProductsTest.AddProductsTest.addNewProductWithValidData",
+          "status": "passed",
+          "message": null
+        },
+        {
+          "case": "StoreTest.InventoryCoverageScenario.savesFractionalQuantityAndChecksStockEffect",
+          "status": "passed",
+          "message": null
+        },
+        {
+          "case": "ProductsTest.AddProductsTest.AddProductWithSameUnit",
+          "status": "passed",
+          "message": null
+        },
+        {
+          "case": "ProductsTest.ProductScenarioTest.retryProductCleanup",
+          "status": "failed",
+          "message": "java.lang.AssertionError: Fixture cleanup failed: QA-PR-c343ce89-1c8 [Items/b23a351ae0e1313d]: لم يتأكد حذف سجل التجربة: Items/b23a351ae0e1313d؛ الخدمة رفضت الحذف؛ HTTP 500; QA-PR-store-1-2f16a6e0-ddf [ProductBranchStoreMembership/fc276711fb60f3a7]: waiting for dependent fixture cleanup; QA-PR-store-1-2f16a6e0-ddf [Stores/fc276711fb60f3a7]: waiting for dependent fixture cleanup; QA-PR-account-sub-store-1-2f16a6e0-ddf [Accounts/acdd4a7afc6967f1]: waiting for dependent fixture cleanup; QA-PR-account-main-store-1-2f16a6e0-ddf [Accounts/6f7adfb05dad4b66]: waiting for dependent fixture cleanup; QA-PR-unit-1-2f16a6e0-ddf [Units/9eb3f5e5620aea62]: waiting for dependent fixture cleanup; QA-PR-category-2f16a6e0-ddf [ItemCategories/537af3f8132d4d02]: waiting for dependent fixture cleanup; QA-PR-category-main-2f16a6e0-ddf [ItemCategories/915dd1b85d45161a]: waiting for dependent fixture cleanup\nOUTCOME:NEEDS_REVIEW"
+        },
+        {
+          "case": "Invoice.SalesFormTest.savesOwnedItemFromPicker",
+          "status": "passed",
+          "message": null
+        },
+        {
+          "case": "ProductsTest.AddProductsTest.PR_SimpleProduct",
+          "status": "passed",
+          "message": null
+        },
+        {
+          "case": "ProductsTest.AddProductsTest.AddProductWithNoTransUnit",
+          "status": "passed",
+          "message": null
+        },
+        {
+          "case": "Purches.PurchaseFormTest.savesOwnedItemFromPicker",
+          "status": "passed",
+          "message": null
+        }
+      ]
+    },
+    "ui-safe": {
+      "variant": "ui-safe",
+      "testngStatus": 1,
+      "branchCleaned": true,
+      "elapsedMilliseconds": 471347.6962,
+      "scope": "Seven selected UI cases: sales invoice, purchase invoice, stocktaking, simple product, subunit product, invalid subunit rate and same-unit rejection; dedicated owned restaurant branch; not a full Smoke or Regression",
+      "cases": [
+        {
+          "case": "ProductsTest.AddProductsTest.PR_SimpleProduct",
+          "status": "passed",
+          "message": null
+        },
+        {
+          "case": "ProductsTest.AddProductsTest.AddProductWithSameUnit",
+          "status": "passed",
+          "message": null
+        },
+        {
+          "case": "ProductsTest.AddProductsTest.AddProductWithNoTransUnit",
+          "status": "passed",
+          "message": null
+        },
+        {
+          "case": "Invoice.SalesFormTest.savesOwnedItemFromPicker",
+          "status": "passed",
+          "message": null
+        },
+        {
+          "case": "Purches.PurchaseFormTest.savesOwnedItemFromPicker",
+          "status": "passed",
+          "message": null
+        },
+        {
+          "case": "ProductsTest.AddProductsTest.addNewProductWithValidData",
+          "status": "failed",
+          "message": "Product save failed: []\nOUTCOME:NEEDS_REVIEW"
+        },
+        {
+          "case": "StoreTest.InventoryCoverageScenario.savesFractionalQuantityAndChecksStockEffect",
+          "status": "passed",
+          "message": null
+        }
+      ]
+    },
+    "products-fixed": {
+      "variant": "products-fixed",
+      "testngStatus": 1,
+      "branchCleaned": true,
+      "elapsedMilliseconds": 185311.3233,
+      "scope": "Four Product UI cases after single New click correction; independent owned branch and cleanup; not a full Smoke",
+      "cases": [
+        {
+          "case": "ProductsTest.AddProductsTest.AddProductWithSameUnit",
+          "status": "passed",
+          "message": null
+        },
+        {
+          "case": "ProductsTest.AddProductsTest.AddProductWithNoTransUnit",
+          "status": "passed",
+          "message": null
+        },
+        {
+          "case": "ProductsTest.AddProductsTest.PR_SimpleProduct",
+          "status": "broken",
+          "message": "Expected condition failed: waiting for Plugin_ERP.System_Modules.Login.Products.ProductsModulePage$$Lambda/0x000001943c44b238@1700d089 (tried for 30 second(s) with 200 milliseconds interval)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: jdk.proxy4.$Proxy56\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 156.0.8078.79, chrome: {chromedriverVersion: 156.0.8078.80 (fb096c0011f9..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:63920}, goog:processID: 1152, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:63920/devtoo..., se:cdpVersion: 156.0.8078.79, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: 8ac659e1fe53e80f827649310df37586\nOUTCOME:NEEDS_REVIEW"
+        },
+        {
+          "case": "ProductsTest.AddProductsTest.addNewProductWithValidData",
+          "status": "passed",
+          "message": null
+        }
+      ]
+    },
+    "products-stable": {
+      "variant": "products-stable",
+      "testngStatus": 0,
+      "branchCleaned": true,
+      "scope": "Four Product UI cases after single New click correction; independent owned branch and cleanup; not a full Smoke",
+      "elapsedMilliseconds": 150258.9064,
+      "cases": [
+        {
+          "case": "ProductsTest.AddProductsTest.AddProductWithNoTransUnit",
+          "status": "passed",
+          "message": null
+        },
+        {
+          "case": "ProductsTest.AddProductsTest.PR_SimpleProduct",
+          "status": "passed",
+          "message": null
+        },
+        {
+          "case": "ProductsTest.AddProductsTest.addNewProductWithValidData",
+          "status": "passed",
+          "message": null
+        },
+        {
+          "case": "ProductsTest.AddProductsTest.AddProductWithSameUnit",
+          "status": "passed",
+          "message": null
+        }
+      ]
+    }
+  },
+  "interpretation": "First run: seven business cases passed, Item batch cleanup failed HTTP 500. Exact sequential recovery confirmed data and branch removed. Items excluded from concurrency. Next run: six passed, one Product save failed with empty name and no request; branch cleaned. Single-click trial: three passed, one New click ignored; branch cleaned. Final bounded New navigation retry: all four affected Product cases passed and branch cleanup confirmed. Sales/Purchase/Stocktaking previously passed with the same restricted deletion allowlist."
+}

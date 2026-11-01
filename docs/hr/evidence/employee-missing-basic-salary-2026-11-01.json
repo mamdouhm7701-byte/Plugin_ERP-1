@@ -1,0 +1,94 @@
+{
+  "run": "hr-complete-v7",
+  "results": [
+    {
+      "case": "HumanResourcesTest.HrEmployeeLifecycleTest.rejectsMissingRequiredField",
+      "message": "لم يظهر رفض واضح لترك الحقل المطلوب فارغًا: الراتب الأساسى\nOUTCOME:NEEDS_REVIEW",
+      "evidence": {
+        "attempts": [
+          {
+            "action": "app/create",
+            "endpoint": "employees",
+            "httpStatus": 0,
+            "status": "FAILED",
+            "values": {
+              "affiliateInformations": [],
+              "arabicName": "QA-HR-c7ef5618-06f-case-7-EMP",
+              "basicSalary": "",
+              "code": "",
+              "departmentArabicName": null,
+              "departmentCode": null,
+              "departmentEnglishName": null,
+              "departmentId": 251,
+              "divisionArabicName": null,
+              "divisionCode": null,
+              "divisionEnglishName": null,
+              "divisionId": 226,
+              "email": "",
+              "englishName": "QA-HR-c7ef5618-06f-case-7-EMP-en",
+              "gender": "male",
+              "hireDate": "2026-11-01",
+              "isCustodyResponsible": false,
+              "isShared": false,
+              "isSuspended": false,
+              "jobArabicName": "",
+              "jobCode": 0,
+              "jobEnglishName": "",
+              "jobId": 213,
+              "jobNumber": null,
+              "maritalStatusArabicName": null,
+              "maritalStatusCode": null,
+              "maritalStatusEnglishName": null,
+              "maritalStatusId": 207,
+              "mobileNumber": "",
+              "nationalityArabicName": null,
+              "nationalityCode": null,
+              "nationalityEnglishName": null,
+              "nationalityId": 208,
+              "passportExpirationDate": null,
+              "passportNumber": "",
+              "qualificationArabicName": null,
+              "qualificationCode": null,
+              "qualificationEnglishName": null,
+              "qualificationId": 207,
+              "religionArabicName": null,
+              "religionCode": null,
+              "religionEnglishName": null,
+              "religionId": 206,
+              "residenceExpirationDate": null,
+              "residenceNumber": "",
+              "salaryItems": [],
+              "transactionDate": "2026-11-01",
+              "vacationsBalances": []
+            }
+          }
+        ],
+        "field": "basicSalary",
+        "messages": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "movementWrite": {
+          "httpStatus": null,
+          "status": "NOT_OBSERVED"
+        },
+        "route": "/employees/new"
+      }
+    }
+  ]
+}

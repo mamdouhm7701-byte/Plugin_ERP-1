@@ -1,0 +1,35 @@
+{
+  "run": "hr-qualified-v6",
+  "results": {
+    "failed": 8,
+    "passed": 101,
+    "broken": 1
+  },
+  "cleanupJournalsRemaining": 0,
+  "byClass": {
+    "HrCalculatedMovementProtectionTest": {
+      "passed": 5
+    },
+    "HrEmployeeAccountingLinkTest": {
+      "passed": 3
+    },
+    "HrEmployeeDocumentsTest": {
+      "passed": 1
+    },
+    "HrMovementRequiredFieldsTest": {
+      "failed": 4,
+      "passed": 14
+    },
+    "HrMovementSearchTest": {
+      "failed": 2,
+      "passed": 13,
+      "broken": 1
+    },
+    "HrPayrollOutputTest": {
+      "failed": 2
+    },
+    "HrReportParameterFiltersTest": {
+      "passed": 65
+    }
+  }
+}

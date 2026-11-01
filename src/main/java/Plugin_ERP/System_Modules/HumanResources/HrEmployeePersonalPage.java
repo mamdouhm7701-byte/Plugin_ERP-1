@@ -28,6 +28,23 @@ public final class HrEmployeePersonalPage {
         new HrFormFields(driver).choose(key, value);
     }
 
+    public String genderLabel(String code) {
+        if (!java.util.Set.of("male", "female").contains(code))
+            throw new IllegalArgumentException("جنس الموظف غير معروف");
+        return new WebDriverWait(driver, Duration.ofSeconds(15))
+                .until(
+                        d -> {
+                            Object label =
+                                    Plugin_ERP.Util.VueComponentAccess.execute(
+                                            d,
+                                            "const view=erpVue.root().$router.currentRoute.matched.at(-1)?.instances?.default;const option=view?.genders?.find(g=>g.id===arguments[0]);return option?(view.isRight?option.arabicName:option.englishName):null;",
+                                            code);
+                            return label instanceof String text && !text.isBlank()
+                                    ? text.strip()
+                                    : null;
+                        });
+    }
+
     public void clearChoice(String key) {
         new HrFormFields(driver).clearChoice(key);
     }

@@ -15,6 +15,7 @@ final class ProductInputValidationChecks {
     }
 
     void subunitInvalid(String reason) {
+        if (!reason.equals("same")) owner.data.unit(2);
         owner.openNew();
         owner.fill(null);
         String barcode = "PR" + UUID.randomUUID().toString().replace("-", "");

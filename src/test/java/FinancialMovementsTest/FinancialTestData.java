@@ -58,6 +58,7 @@ final class FinancialTestData implements AutoCloseable {
         return key.startsWith("QA-FM-")
                         || key.equals("invoice-unit")
                         || key.equals("invoice-category-main")
+                        || TestSupport.FixtureReferenceReuse.sharedCategory(key)
                         || key.equals("invoice-store")
                         || key.startsWith("account-main-pool-")
                         || key.equals("account-main-store")

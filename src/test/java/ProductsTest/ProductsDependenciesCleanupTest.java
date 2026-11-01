@@ -98,10 +98,15 @@ public class ProductsDependenciesCleanupTest {
         data.beginScenario();
         var stable = data.unit(1);
         var first = data.item(1);
+        Object category = first.values().get("categoryId");
         var firstStore = data.store(1);
         data.beginScenario();
         var second = data.item(1);
         Assert.assertNotEquals(first.id(), second.id());
+        Assert.assertEquals(
+                second.values().get("categoryId"),
+                category,
+                "Read-only category is shared while items remain independent");
         Assert.assertNotEquals(
                 first.values().get("mainUnitBarcode"), second.values().get("mainUnitBarcode"));
         Assert.assertEquals(data.unit(1).id(), stable.id());

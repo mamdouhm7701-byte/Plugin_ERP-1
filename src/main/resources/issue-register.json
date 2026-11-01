@@ -524,5 +524,126 @@
     "notes": "النموذج أرسل RequestVacation بقيمة adoptedFromId=null، ثم فشل الطلب دون تنبيه مطلوب واضح. الدليل docs/hr/evidence/missing-movement-fields-2026-11-01.json.",
     "kind": "APPLICATION_DEFECT",
     "confirmed": true
+  },
+  {
+    "id": "HR-RPT-008",
+    "method": "HumanResourcesTest.HrPayrollOutputTest.printsExactEmployeePayrollFromItsRow",
+    "failureContains": [
+      "طباعة صف الراتب لا تعرض بيانات موظف التجربة"
+    ],
+    "rule": "طباعة صف راتب الموظف يجب أن تعرض بياناته وقيمة راتبه.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "النافذة فتحت بنفس الموظف والشهر والسنة، لكن المستند لا يعرض بيانات موظف التجربة. الدليل docs/hr/evidence/payroll-output-defects-2026-11-01.json.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "HR-EXP-003",
+    "method": "HumanResourcesTest.HrPayrollOutputTest.payrollExcelMatchesEveryDisplayedColumn",
+    "failureContains": [
+      "قيمة العمود في الإكسيل لا تطابق بيانات التجربة: ترحيل الحسابات"
+    ],
+    "rule": "حالة ترحيل الراتب في ملف الإكسيل يجب أن تكون مفهومة وتطابق الاستعراض.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "الشاشة تعرض لم يتم الترحيل وملف الإكسيل يعرض FALSE؛ اختلاف عرض حالة وليس إثبات ترحيل الراتب. الدليل docs/hr/evidence/payroll-output-defects-2026-11-01.json.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "HR-RPT-009",
+    "method": "HumanResourcesTest.HrAnnualSalaryReportTest.annualReportSeparatesMonthsAndSumsEmployeeSalary",
+    "failureContains": [
+      "جدول التقرير خالٍ من صف بيانات واحد للموظف"
+    ],
+    "rule": "تقرير الرواتب السنوي يجب أن يعرض موظف التجربة ورواتب يناير وفبراير 3000 لكل منهما وإجمالي 6000.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "احتُسب راتبا الموظف، وفتح تقرير سنة 2026 دون صفه. الدليل docs/hr/evidence/annual-salary-empty-data-2026-11-01.json.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "HR-UI-001",
+    "method": "HumanResourcesTest.HrMovementRequiredFieldsTest.rejectsMissingRequiredChoice",
+    "failureContains": [
+      "زر مسح الاختيار لم يفرغ الحقل: استحقاقات",
+      "زر مسح الاختيار لم يفرغ الحقل: استقطاعات"
+    ],
+    "rule": "زر مسح البند المختار يجب أن يفرغ حقل الاستحقاق أو الاستقطاع ويتيح إظهار تنبيه الحقل المطلوب عند محاولة الحفظ.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "تكرر في المحاولتين الخامسة والسادسة. بعد نقرة فعلية واحدة على زر المسح بقي اسم بند التجربة ظاهرًا. نموذج الشاشة يستدعي updateNature(v) التي تقرأ v.nature دون فحص القيمة الفارغة. لا نعتمد سبب الاستثناء وحده؛ الدليل الفعلي هو بقاء الاختيار بعد الضغط. الدليل docs/hr/evidence/adjustment-choice-not-cleared-2026-11-01.json.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "HR-VAL-003",
+    "method": "HumanResourcesTest.HrEmployeeLifecycleTest.rejectsMissingRequiredField",
+    "failureContains": [
+      "لم يظهر رفض واضح لترك الحقل المطلوب فارغًا: الراتب الأساسى"
+    ],
+    "rule": "عند ترك الراتب الأساسي فارغًا يجب توضيح أنه مطلوب قبل إرسال حفظ الموظف.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "النموذج يعلن basicSalary حقلًا مطلوبًا، لكنه أرسل موظف التجربة بقيمة راتب فارغة ثم فشل الطلب دون تنبيه حقل ظاهر. الدليل docs/hr/evidence/employee-missing-basic-salary-2026-11-01.json.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "HR-SEARCH-003",
+    "method": "HumanResourcesTest.HrMovementSearchTest.searchesMovementByEmployee",
+    "failureContains": [
+      "البحث في السلف باسم الموظف لم يعرض حركته وحدها"
+    ],
+    "rule": "البحث باسم موظف محدد في السلف يجب أن يعرض حركة الموظف المطابق ويستبعد سلفة الموظف المختلف.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "تكرر في المحاولة السادسة والحزمة المجمعة. مزود بيانات السلف لا يمرر نص البحث إلى الخدمة، والاستعراض أبقى سلفتين لموظفين مختلفين. الدليل docs/hr/evidence/advance-employee-search-2026-11-01.json.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "HR-FILTER-001",
+    "method": "HumanResourcesTest.HrEmployeeFiltersTest.filterReturnsMatchingEmployee",
+    "failureContains": [
+      "استعراض الموظفين لا يطابق نتيجة الفلتر المكتملة رغم رجوع الموظف الصحيح"
+    ],
+    "rule": "الاستعراض يجب أن يطابق نتيجة آخر فلتر بعد اكتمال طلباته، دون أن تطغى عليه استجابة قراءة أقدم.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "التصنيف مقيد بشرط تشخيصي: كل القراءات مكتملة، والطلب الأخير مطابق لشروط الشاشة وأعاد الموظف الصحيح، لكن الجدول ظل مخالفًا 30 ثانية. لا يصنف أي انتهاء مهلة عام كعيب تطبيق. دليل المحاولة الثامنة docs/hr/evidence/employee-filter-stale-display-2026-11-01.json.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "HR-FILTER-002",
+    "method": "HumanResourcesTest.HrEmployeeFiltersTest.hidingFiltersResetsTheirValues",
+    "failureContains": [
+      "استعراض الموظفين لم يواكب مسح الفلاتر رغم رجوع بيانات الموظف"
+    ],
+    "rule": "بعد إخفاء الفلاتر ومسح شروطها يجب أن يعود موظف التجربة للاستعراض عندما يرجع ضمن نتيجة الخدمة.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "التصنيف مقيد بشرط تشخيصي: كل القراءات مكتملة، والطلب الأخير مطابق لشروط الشاشة وأعاد الموظف الصحيح، لكن الجدول ظل مخالفًا 30 ثانية. لا يصنف أي انتهاء مهلة عام كعيب تطبيق. دليل المحاولة الثامنة docs/hr/evidence/employee-filter-stale-display-2026-11-01.json.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
   }
 ]

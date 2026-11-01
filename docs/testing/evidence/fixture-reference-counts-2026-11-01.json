@@ -1,0 +1,129 @@
+{
+  "modules": [
+    {
+      "optimized": {
+        "independentItems": 3,
+        "byEndpoint": {
+          "Items": 3,
+          "ItemCategories": 2,
+          "Stores": 2,
+          "Accounts": 4,
+          "Units": 1
+        },
+        "deleted": 12,
+        "created": 12,
+        "remaining": 0,
+        "categoryCount": 1
+      },
+      "module": "Invoice",
+      "baseline": {
+        "independentItems": 3,
+        "byEndpoint": {
+          "Items": 3,
+          "ItemCategories": 4,
+          "Stores": 2,
+          "Accounts": 4,
+          "Units": 1
+        },
+        "deleted": 14,
+        "created": 14,
+        "remaining": 0,
+        "categoryCount": 3
+      }
+    },
+    {
+      "optimized": {
+        "independentItems": 3,
+        "byEndpoint": {
+          "Items": 3,
+          "ItemCategories": 2,
+          "Stores": 2,
+          "Accounts": 4,
+          "Units": 1
+        },
+        "deleted": 12,
+        "created": 12,
+        "remaining": 0,
+        "categoryCount": 1
+      },
+      "module": "Purches",
+      "baseline": {
+        "independentItems": 3,
+        "byEndpoint": {
+          "Items": 3,
+          "ItemCategories": 4,
+          "Stores": 2,
+          "Accounts": 4,
+          "Units": 1
+        },
+        "deleted": 14,
+        "created": 14,
+        "remaining": 0,
+        "categoryCount": 3
+      }
+    },
+    {
+      "optimized": {
+        "independentItems": 3,
+        "byEndpoint": {
+          "Items": 3,
+          "ItemCategories": 2,
+          "Stores": 2,
+          "Accounts": 4,
+          "Units": 1
+        },
+        "deleted": 12,
+        "created": 12,
+        "remaining": 0,
+        "categoryCount": 1
+      },
+      "module": "StoreTest",
+      "baseline": {
+        "independentItems": 3,
+        "byEndpoint": {
+          "Items": 3,
+          "ItemCategories": 4,
+          "Stores": 2,
+          "Accounts": 4,
+          "Units": 1
+        },
+        "deleted": 14,
+        "created": 14,
+        "remaining": 0,
+        "categoryCount": 3
+      }
+    },
+    {
+      "optimized": {
+        "independentItems": 3,
+        "byEndpoint": {
+          "Items": 3,
+          "ItemCategories": 2,
+          "Stores": 1,
+          "Accounts": 2,
+          "Units": 1
+        },
+        "deleted": 9,
+        "created": 9,
+        "remaining": 0,
+        "categoryCount": 1
+      },
+      "module": "ProductsTest",
+      "baseline": {
+        "independentItems": 3,
+        "byEndpoint": {
+          "Items": 3,
+          "ItemCategories": 4,
+          "Stores": 1,
+          "Accounts": 2,
+          "Units": 1
+        },
+        "deleted": 11,
+        "created": 11,
+        "remaining": 0,
+        "categoryCount": 3
+      }
+    }
+  ],
+  "scope": "Same three isolated item scenarios per module using simulated ERP responses and real fixture owners; record counts, not server duration; independent items and empty database verified after cleanup."
+}

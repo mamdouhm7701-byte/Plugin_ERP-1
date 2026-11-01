@@ -38,11 +38,14 @@ public final class HrAdjustmentPage {
                                         VueComponentAccess.execute(
                                                 d,
                                                 """
-                    const queue=[erpVue.root()];while(queue.length){const v=queue.shift();
-                    if(String(v.selectedItem?.id)===String(arguments[0]))return true;
-                    queue.push(...erpVue.children(v));}return false;
+                    const view=erpVue.root().$router.currentRoute.matched.at(-1)?.instances?.default;
+                    const form=view?.selectedItem;
+                    return String(form?.id)===String(arguments[0])
+                      &&view.employees?.some(e=>String(e.id)===String(arguments[1]))
+                      &&view.salaryItems?.some(item=>String(item.id)===String(form.salaryItemId));
                     """,
-                                                movementId)));
+                                                movementId,
+                                                employeeId)));
         write = new HrMovementWrite(driver, employeeId, HrMovementRecords.Kind.ADJUSTMENT);
     }
 
@@ -75,7 +78,10 @@ public final class HrAdjustmentPage {
                const view=erpVue.root().$router.currentRoute.matched.at(-1)?.instances?.default;
                const form=view?.selectedItem;
                return {form:form?Object.fromEntries(['id','employeeId','salaryItemId','itemType','nature','value','total','fromMonth','toMonth','fromYear','toYear'].map(k=>[k,form[k]])):null,
-                  calculationNature:view?.benefitAndDeductionObject?.nature,basicSalary:view?.employeeObject?.basicSalary};
+                  calculationNature:view?.benefitAndDeductionObject?.nature,basicSalary:view?.employeeObject?.basicSalary,
+                  employeeLookupLoaded:view?.employees?.some(e=>String(e.id)===String(form?.employeeId)),
+                  lookupBasicSalary:view?.employees?.find(e=>String(e.id)===String(form?.employeeId))?.basicSalary,
+                  salaryItemLookupLoaded:view?.salaryItems?.some(item=>String(item.id)===String(form?.salaryItemId))};
                """);
             io.qameta.allure.Allure.addAttachment(
                     "مراجعة حساب بند الموظف قبل الحفظ",

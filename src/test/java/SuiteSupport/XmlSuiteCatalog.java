@@ -34,7 +34,8 @@ final class XmlSuiteCatalog {
     }
 
     private static boolean selectable(String path) {
-        return !path.contains("/internal/")
+        return !path.startsWith("hr-")
+                && !path.contains("/internal/")
                 && !path.contains("/legacy/")
                 && !path.contains("interactive")
                 && !path.equals("ci-testng.xml")
@@ -44,6 +45,12 @@ final class XmlSuiteCatalog {
     }
 
     private static String describe(Path file, String path) {
+        if (path.equals("construction-contract-review-testng.xml"))
+            return "للمقاولات: حفظ العقد وتحويله جزئيًا وكليًا، والبنود الإضافية، وحذف العقد غير المرتبط وتعديل المرتبط دون تغيير الفاتورة السابقة أو الأرصدة.";
+        if (path.equals("list-data-review-testng.xml"))
+            return "مطابقة بيانات صف الفاتورة في استعراض المبيعات والمشتريات، ثم إضافة وتعديل سند قبض وصرف ومراجعة المتعامل والمندوب وطريقة الدفع والقيمة والملاحظات. لا يعد فتح القائمة وحده نجاحًا.";
+        if (path.equals("financial-list-review-testng.xml"))
+            return "إضافة وتعديل سند قبض وسند صرف، ثم مطابقة العميل أو المورد والمندوب وطريقة الدفع والقيمة والملاحظات في الاستعراض. ينظف بياناته بعد الانتهاء.";
         if (path.equals(INVOICE_REVIEW))
             return "مراجعة فواتير المبيعات ونقاط البيع والمطعم والمشتريات: إضافة وتعديل وحذف وطباعة ومقارنة الضريبة والصافي. المبيعات العادية: التحقق من منع التعديل والحذف بعد الحفظ وفق السلوك الحالي. يعمل تلقائيًا على السياسات الثلاث، بفرع مطاعم جديد لكل سياسة. يراجع الإعفاء تحت ضريبة الأصناف. الإضافية حسب اختيارك. التشغيل متتابع لحماية إعدادات الفرع.";
         try {

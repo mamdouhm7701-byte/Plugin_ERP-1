@@ -1,0 +1,217 @@
+{
+  "results": [
+    {
+      "name": "deletesUnusedEmployee",
+      "fullName": "HumanResourcesTest.HrEmployeeLifecycleTest.deletesUnusedEmployee",
+      "status": "passed",
+      "start": 1793489385753,
+      "stop": 1793489389586
+    },
+    {
+      "name": "createsDefinition",
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.createsDefinition",
+      "status": "passed",
+      "start": 1793489259080,
+      "stop": 1793489262262
+    },
+    {
+      "name": "deletesUnusedDefinition",
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.deletesUnusedDefinition",
+      "status": "passed",
+      "start": 1793489274665,
+      "stop": 1793489277512
+    },
+    {
+      "name": "updatesDefinition",
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.updatesDefinition",
+      "status": "passed",
+      "start": 1793489314897,
+      "stop": 1793489318221
+    },
+    {
+      "name": "updatesDefinition",
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.updatesDefinition",
+      "status": "passed",
+      "start": 1793489306483,
+      "stop": 1793489309850
+    },
+    {
+      "name": "deletesUnusedDefinition",
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.deletesUnusedDefinition",
+      "status": "passed",
+      "start": 1793489290310,
+      "stop": 1793489293090
+    },
+    {
+      "name": "createsDefinition",
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.createsDefinition",
+      "status": "passed",
+      "start": 1793489255267,
+      "stop": 1793489258473
+    },
+    {
+      "name": "updatesEmployeeBasicSalary",
+      "fullName": "HumanResourcesTest.HrEmployeeLifecycleTest.updatesEmployeeBasicSalary",
+      "status": "broken",
+      "start": 1793489393871,
+      "stop": 1793489426860
+    },
+    {
+      "name": "deletesUnusedDefinition",
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.deletesUnusedDefinition",
+      "status": "passed",
+      "start": 1793489277611,
+      "stop": 1793489280938
+    },
+    {
+      "name": "deletesUnusedDefinition",
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.deletesUnusedDefinition",
+      "status": "passed",
+      "start": 1793489281063,
+      "stop": 1793489284398
+    },
+    {
+      "name": "updatesDefinition",
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.updatesDefinition",
+      "status": "passed",
+      "start": 1793489334828,
+      "stop": 1793489338226
+    },
+    {
+      "name": "createsDefinition",
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.createsDefinition",
+      "status": "passed",
+      "start": 1793489243860,
+      "stop": 1793489247055
+    },
+    {
+      "name": "deletesUnusedDefinition",
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.deletesUnusedDefinition",
+      "status": "passed",
+      "start": 1793489284494,
+      "stop": 1793489287313
+    },
+    {
+      "name": "createsDefinition",
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.createsDefinition",
+      "status": "passed",
+      "start": 1793489251400,
+      "stop": 1793489254641
+    },
+    {
+      "name": "createsDefinition",
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.createsDefinition",
+      "status": "passed",
+      "start": 1793489270250,
+      "stop": 1793489274066
+    },
+    {
+      "name": "createsDefinition",
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.createsDefinition",
+      "status": "passed",
+      "start": 1793489247639,
+      "stop": 1793489250830
+    },
+    {
+      "name": "deletesUnusedDefinition",
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.deletesUnusedDefinition",
+      "status": "passed",
+      "start": 1793489287411,
+      "stop": 1793489290213
+    },
+    {
+      "name": "updatesDefinition",
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.updatesDefinition",
+      "status": "passed",
+      "start": 1793489330836,
+      "stop": 1793489334175
+    },
+    {
+      "name": "updatesDefinition",
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.updatesDefinition",
+      "status": "passed",
+      "start": 1793489310513,
+      "stop": 1793489313855
+    },
+    {
+      "name": "createsDefinition",
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.createsDefinition",
+      "status": "passed",
+      "start": 1793489239924,
+      "stop": 1793489243234
+    },
+    {
+      "name": "createsEmployeeWithSelectedReferences",
+      "fullName": "HumanResourcesTest.HrEmployeeLifecycleTest.createsEmployeeWithSelectedReferences",
+      "status": "passed",
+      "start": 1793489371393,
+      "stop": 1793489381061
+    },
+    {
+      "name": "deletesUnusedDefinition",
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.deletesUnusedDefinition",
+      "status": "passed",
+      "start": 1793489293187,
+      "stop": 1793489296523
+    },
+    {
+      "name": "updatesDefinition",
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.updatesDefinition",
+      "status": "passed",
+      "start": 1793489322848,
+      "stop": 1793489326181
+    },
+    {
+      "name": "deletesUnusedDefinition",
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.deletesUnusedDefinition",
+      "status": "passed",
+      "start": 1793489296627,
+      "stop": 1793489299416
+    },
+    {
+      "name": "updatesDefinition",
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.updatesDefinition",
+      "status": "passed",
+      "start": 1793489318864,
+      "stop": 1793489322210
+    },
+    {
+      "name": "deletesUnusedDefinition",
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.deletesUnusedDefinition",
+      "status": "passed",
+      "start": 1793489299518,
+      "stop": 1793489302304
+    },
+    {
+      "name": "updatesDefinition",
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.updatesDefinition",
+      "status": "passed",
+      "start": 1793489302402,
+      "stop": 1793489305834
+    },
+    {
+      "name": "createsDefinition",
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.createsDefinition",
+      "status": "passed",
+      "start": 1793489266546,
+      "stop": 1793489269674
+    },
+    {
+      "name": "updatesDefinition",
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.updatesDefinition",
+      "status": "passed",
+      "start": 1793489326828,
+      "stop": 1793489330173
+    },
+    {
+      "name": "createsDefinition",
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.createsDefinition",
+      "status": "passed",
+      "start": 1793489262815,
+      "stop": 1793489265945
+    }
+  ],
+  "sourceResults": "target/hr-separate-pilot/allure-results",
+  "scope": "تشغيل تحقق جزئي؛ لا يعني اكتمال الموديول",
+  "credentialsIncluded": false
+}

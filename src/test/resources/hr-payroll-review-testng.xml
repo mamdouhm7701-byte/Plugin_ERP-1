@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: مراجعة رواتب HR بحالات مستقلة للشهر الكامل وأول شهر وأثر الاستحقاق والاستقطاع والسلفة، وتفاصيل واستعراض وحذف الراتب غير المرحل، وحماية الحركات بعد الاحتساب. بيانات كل حالة تنظف بالخدمة؛ لا يصرف أو يرحل راتبًا. -->
+<!DOCTYPE suite
+  SYSTEM 'https://testng.org/testng-1.0.dtd'>
+<suite name="HR first-month salary review" parallel="none">
+  <test name="Hire date and annual daily rate">
+    <classes>
+      <class name="HumanResourcesTest.HrPayrollHireDateTest"/>
+      <class name="HumanResourcesTest.HrPayrollCasesTest"/>
+      <class name="HumanResourcesTest.HrCalculatedMovementProtectionTest"/>
+    </classes>
+  </test>
+</suite>

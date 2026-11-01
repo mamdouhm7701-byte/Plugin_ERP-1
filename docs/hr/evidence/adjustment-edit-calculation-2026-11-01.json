@@ -1,0 +1,57 @@
+{
+  "evidence": [
+    {
+      "basicSalary": null,
+      "calculationNature": "hours",
+      "form": {
+        "employeeId": 242,
+        "fromMonth": 1,
+        "fromYear": 2026,
+        "id": 89,
+        "itemType": "earning",
+        "nature": "hours",
+        "salaryItemId": 100,
+        "toMonth": 1,
+        "toYear": 2026,
+        "total": 24.66,
+        "value": "1"
+      }
+    },
+    {
+      "basicSalary": null,
+      "calculationNature": "hours",
+      "form": {
+        "employeeId": 246,
+        "fromMonth": 1,
+        "fromYear": 2026,
+        "id": 93,
+        "itemType": "deduction",
+        "nature": "hours",
+        "salaryItemId": 104,
+        "toMonth": 1,
+        "toYear": 2026,
+        "total": 24.66,
+        "value": "1"
+      }
+    },
+    {
+      "basicSalary": null,
+      "calculationNature": "percentage",
+      "form": {
+        "employeeId": 240,
+        "fromMonth": 1,
+        "fromYear": 2026,
+        "id": 87,
+        "itemType": "earning",
+        "nature": "percentage",
+        "salaryItemId": 98,
+        "toMonth": 1,
+        "toYear": 2026,
+        "total": 300,
+        "value": "5"
+      }
+    }
+  ],
+  "source": "target\\hr-corrected-business\\allure-results",
+  "interpretation": "تغيرت قيمة النموذج وبقي الإجمالي السابق؛ بيانات الأساسي غير محملة. أكد صاحب المشروع أن اليوم 8 ساعات، لذلك توقع النسبة والساعات معتمدان."
+}

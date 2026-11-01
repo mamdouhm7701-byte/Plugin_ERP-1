@@ -1,0 +1,45 @@
+{
+  "run": "hr-qualified-v4",
+  "total": 168,
+  "passed": 127,
+  "failed": 31,
+  "broken": 10,
+  "classes": {
+    "HumanResourcesTest.HrDashboardFinancialTest": {
+      "passed": 8,
+      "broken": 1
+    },
+    "HumanResourcesTest.HrEmployeeDocumentsTest": {
+      "broken": 1,
+      "passed": 3
+    },
+    "HumanResourcesTest.HrEmployeeImportTest": {
+      "failed": 7,
+      "passed": 3
+    },
+    "HumanResourcesTest.HrEmployeeReportFiltersTest": {
+      "failed": 10
+    },
+    "HumanResourcesTest.HrMasterFieldsTest": {
+      "passed": 25,
+      "broken": 2
+    },
+    "HumanResourcesTest.HrMasterTableTest": {
+      "passed": 35,
+      "broken": 1
+    },
+    "HumanResourcesTest.HrMovementReportsTest": {
+      "failed": 6
+    },
+    "HumanResourcesTest.HrReportParameterFiltersTest": {
+      "passed": 52,
+      "broken": 5,
+      "failed": 8
+    },
+    "HumanResourcesTest.HrVacationPayrollEndToEndTest": {
+      "passed": 1
+    }
+  },
+  "cleanupJournalsRemaining": 0,
+  "note": "Some failures came from test steps corrected after this run; this is not the final regression result."
+}

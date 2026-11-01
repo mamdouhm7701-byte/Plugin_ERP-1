@@ -137,6 +137,7 @@ final class BusinessRunSuites {
                 classes.add(new XmlClass("Invoice.SelectedBranchSalesPolicyTest"));
                 classes.add(new XmlClass("Invoice.ConstructionContractTest"));
                 classes.add(new XmlClass("Invoice.ConstructionContractConversionTest"));
+                classes.add(new XmlClass("Invoice.ConstructionContractLifecycleTest"));
             }
             case CAR_SHOWROOM -> {
                 classes.add(new XmlClass("CoverageTest.ActivitySpecificScreenAccessTest"));

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: مراجعة استيراد الموظفين بحالات مستقلة وبيانات تجربة فقط وتنظيفها بعد كل حالة. -->
+<!DOCTYPE suite
+  SYSTEM 'https://testng.org/testng-1.0.dtd'>
+<suite name="HR employee import review" parallel="none">
+  <test name="Employee import">
+    <classes>
+      <class name="HumanResourcesTest.HrEmployeeImportTest"/>
+    </classes>
+  </test>
+</suite>

@@ -1,0 +1,97 @@
+{
+  "date": "2026-11-01",
+  "origin": "http://109.205.177.74:1011",
+  "entryOrigin": "http://109.205.177.74:1113",
+  "scope": "Eight basic employee definitions: create, rendered name/code, reopen English name, edit same identity/code, reopen edited English name, delete and API-confirm absence",
+  "cases": [
+    {
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.createReadEditDeleteOwnedDefinition",
+      "name": "createReadEditDeleteOwnedDefinition",
+      "status": "passed",
+      "start": 1793485248378,
+      "stop": 1793485258284,
+      "screenParameters": [
+        "NATIONALITIES"
+      ]
+    },
+    {
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.createReadEditDeleteOwnedDefinition",
+      "name": "createReadEditDeleteOwnedDefinition",
+      "status": "passed",
+      "start": 1793485228525,
+      "stop": 1793485238379,
+      "screenParameters": [
+        "DEPARTMENTS"
+      ]
+    },
+    {
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.createReadEditDeleteOwnedDefinition",
+      "name": "createReadEditDeleteOwnedDefinition",
+      "status": "passed",
+      "start": 1793485238383,
+      "stop": 1793485248374,
+      "screenParameters": [
+        "RELIGIONS"
+      ]
+    },
+    {
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.createReadEditDeleteOwnedDefinition",
+      "name": "createReadEditDeleteOwnedDefinition",
+      "status": "passed",
+      "start": 1793485258287,
+      "stop": 1793485268119,
+      "screenParameters": [
+        "VACATION_TYPES"
+      ]
+    },
+    {
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.createReadEditDeleteOwnedDefinition",
+      "name": "createReadEditDeleteOwnedDefinition",
+      "status": "passed",
+      "start": 1793485219722,
+      "stop": 1793485228520,
+      "screenParameters": [
+        "JOBS"
+      ]
+    },
+    {
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.createReadEditDeleteOwnedDefinition",
+      "name": "createReadEditDeleteOwnedDefinition",
+      "status": "passed",
+      "start": 1793485190465,
+      "stop": 1793485200715,
+      "screenParameters": [
+        "MARITAL_STATUS"
+      ]
+    },
+    {
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.createReadEditDeleteOwnedDefinition",
+      "name": "createReadEditDeleteOwnedDefinition",
+      "status": "passed",
+      "start": 1793485200769,
+      "stop": 1793485210751,
+      "screenParameters": [
+        "QUALIFICATIONS"
+      ]
+    },
+    {
+      "fullName": "HumanResourcesTest.HrMasterLifecycleTest.createReadEditDeleteOwnedDefinition",
+      "name": "createReadEditDeleteOwnedDefinition",
+      "status": "passed",
+      "start": 1793485210757,
+      "stop": 1793485219717,
+      "screenParameters": [
+        "DIVISIONS"
+      ]
+    }
+  ],
+  "completion": {
+    "status": 0
+  },
+  "cleanupVerifiedAtRoundCompletion": true,
+  "liveLog": "target/hr-master-live.log",
+  "limitations": [
+    "Not employee records, payroll items, movements, salary calculations or reports",
+    "Subsequent employee pilot has separate evidence and is not implied successful here"
+  ]
+}

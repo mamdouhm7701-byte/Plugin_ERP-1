@@ -1,0 +1,105 @@
+{
+  "results": [
+    {
+      "name": "addsDependent",
+      "fullName": "HumanResourcesTest.HrEmployeeDependentsTest.addsDependent",
+      "status": "passed",
+      "start": 1793490744742,
+      "stop": 1793490749277
+    },
+    {
+      "name": "addsSalaryItemToEmployee",
+      "fullName": "HumanResourcesTest.HrEmployeeSalaryItemsTest.addsSalaryItemToEmployee",
+      "status": "passed",
+      "start": 1793490839944,
+      "stop": 1793490843356
+    },
+    {
+      "name": "addsDependent",
+      "fullName": "HumanResourcesTest.HrEmployeeDependentsTest.addsDependent",
+      "status": "passed",
+      "start": 1793490725994,
+      "stop": 1793490733562
+    },
+    {
+      "name": "addsSalaryItemToEmployee",
+      "fullName": "HumanResourcesTest.HrEmployeeSalaryItemsTest.addsSalaryItemToEmployee",
+      "status": "passed",
+      "start": 1793490853015,
+      "stop": 1793490856620
+    },
+    {
+      "name": "addsSalaryItemToEmployee",
+      "fullName": "HumanResourcesTest.HrEmployeeSalaryItemsTest.addsSalaryItemToEmployee",
+      "status": "passed",
+      "start": 1793490844364,
+      "stop": 1793490847667
+    },
+    {
+      "name": "addsSalaryItemToEmployee",
+      "fullName": "HumanResourcesTest.HrEmployeeSalaryItemsTest.addsSalaryItemToEmployee",
+      "status": "passed",
+      "start": 1793490848675,
+      "stop": 1793490852025
+    },
+    {
+      "name": "addsSalaryItemToEmployee",
+      "fullName": "HumanResourcesTest.HrEmployeeSalaryItemsTest.addsSalaryItemToEmployee",
+      "status": "passed",
+      "start": 1793490835628,
+      "stop": 1793490838975
+    },
+    {
+      "name": "addsDependent",
+      "fullName": "HumanResourcesTest.HrEmployeeDependentsTest.addsDependent",
+      "status": "passed",
+      "start": 1793490749802,
+      "stop": 1793490754566
+    },
+    {
+      "name": "addsDependent",
+      "fullName": "HumanResourcesTest.HrEmployeeDependentsTest.addsDependent",
+      "status": "passed",
+      "start": 1793490739998,
+      "stop": 1793490744272
+    },
+    {
+      "name": "addsSalaryItemToEmployee",
+      "fullName": "HumanResourcesTest.HrEmployeeSalaryItemsTest.addsSalaryItemToEmployee",
+      "status": "passed",
+      "start": 1793490831292,
+      "stop": 1793490834663
+    },
+    {
+      "name": "addsVacationBalance",
+      "fullName": "HumanResourcesTest.HrEmployeeVacationBalanceTest.addsVacationBalance",
+      "status": "passed",
+      "start": 1793490775794,
+      "stop": 1793490783410
+    },
+    {
+      "name": "addsDependent",
+      "fullName": "HumanResourcesTest.HrEmployeeDependentsTest.addsDependent",
+      "status": "passed",
+      "start": 1793490734380,
+      "stop": 1793490739470
+    },
+    {
+      "name": "addsSalaryItemToEmployee",
+      "fullName": "HumanResourcesTest.HrEmployeeSalaryItemsTest.addsSalaryItemToEmployee",
+      "status": "passed",
+      "start": 1793490826981,
+      "stop": 1793490830293
+    },
+    {
+      "name": "addsSalaryItemToEmployee",
+      "fullName": "HumanResourcesTest.HrEmployeeSalaryItemsTest.addsSalaryItemToEmployee",
+      "status": "passed",
+      "start": 1793490820409,
+      "stop": 1793490825934
+    }
+  ],
+  "sourceResults": "target/hr-tabs-pilot/allure-results",
+  "scope": "تشغيل تحقق جزئي؛ لا يعني اكتمال الموديول",
+  "credentialsIncluded": false
+}

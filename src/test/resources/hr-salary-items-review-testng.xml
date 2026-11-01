@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: HR فقط: استحقاقات واستقطاعات بكل طبيعة: نسبة وقيمة وأيام وساعات. يراجع حفظ النوع والطبيعة وتعديل الاسم والاستعراض والحذف، دون احتساب رواتب. -->
+<!DOCTYPE suite
+  SYSTEM 'https://testng.org/testng-1.0.dtd'>
+<suite name="HR salary item definitions" parallel="none">
+  <test name="All salary item type and nature combinations">
+    <classes>
+      <class name="HumanResourcesTest.HrSalaryItemLifecycleTest"/>
+    </classes>
+  </test>
+</suite>

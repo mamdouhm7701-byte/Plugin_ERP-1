@@ -1,0 +1,62 @@
+{
+  "activity": "Restaurant",
+  "route": "#/collection-transactions",
+  "status": "PASSED",
+  "cleanupVerified": true,
+  "coverage": "PARTIAL",
+  "origin": "https://rawdadonia.plugin-erp.com",
+  "branchId": "68bbc4242d4504af",
+  "profileFingerprint": "9ca966912bd228b6bcae63f48bc3e0f4033765c43d6a1e79f29d94df542ba76a",
+  "caseClass": "FinancialMovementsTest.CustomerReceiptTest",
+  "evidenceLog": "target/coverage-depth-edited-notes.log",
+  "journeys": [
+    "Create and compare rendered party, agent, payment method, value and notes with entered fixture values",
+    "Edit amount and notes and compare updated rendered list row"
+  ],
+  "limits": [
+    "Does not qualify all seven financial screens or other activities",
+    "Does not qualify accounting report contents"
+  ],
+  "cases": [
+    {
+      "fullName": "FinancialMovementsTest.SupplierBillOfExchangeTest.EditSupplierBillAfterReport",
+      "status": "passed",
+      "start": 1793475781811,
+      "stop": 1793475808721
+    },
+    {
+      "fullName": "FinancialMovementsTest.CustomerReceiptTest.AddResetWithSaveTest",
+      "status": "passed",
+      "start": 1793475819740,
+      "stop": 1793475830572
+    },
+    {
+      "fullName": "SuiteSupport.BusinessProfileVerificationTest.selectedBranchRetainsRequestedPolicies",
+      "status": "passed",
+      "start": 1793475766581,
+      "stop": 1793475766669
+    },
+    {
+      "fullName": "FinancialMovementsTest.SupplierBillOfExchangeTest.AddSupplierBillWithSaveTest",
+      "status": "passed",
+      "start": 1793475773289,
+      "stop": 1793475781665
+    },
+    {
+      "fullName": "FinancialMovementsTest.CustomerReceiptTest.EditeAfterReportTest",
+      "status": "passed",
+      "start": 1793475830644,
+      "stop": 1793475854300
+    }
+  ],
+  "verification": {
+    "mode": "targeted",
+    "branchCleaned": true,
+    "requestedBrowsers": 3,
+    "finishedUtc": "2026-10-31T19:45:05.113635700Z",
+    "scope": "Financial receipt/payment create and edit with displayed list assertions plus profile guard; owned cleanup",
+    "startedUtc": "2026-10-31T19:42:22.764981100Z",
+    "status": 0,
+    "elapsedMilliseconds": 162348.524
+  }
+}

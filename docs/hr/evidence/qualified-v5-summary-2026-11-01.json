@@ -1,0 +1,11 @@
+{
+  "run": "hr-qualified-v5",
+  "results": {
+    "broken": 6,
+    "passed": 69,
+    "skipped": 81,
+    "failed": 12
+  },
+  "note": "81 cases not executed after HR entry returned an unauthenticated session; counts exclude configuration results.",
+  "remainingRecoveryJournals": 0
+}

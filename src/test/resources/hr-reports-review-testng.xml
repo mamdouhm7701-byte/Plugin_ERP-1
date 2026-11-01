@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: مراجعة محتوى تقارير HR التسعة وفلاترها، وتقرير الرواتب السنوي، وطباعة الحركات والراتب من صفوفها. وصول الفلتر يراجع منفصلًا عن صحة صفوف البيانات والأرقام؛ العيوب الحالية موثقة في docs/hr. -->
+<!DOCTYPE suite
+  SYSTEM 'https://testng.org/testng-1.0.dtd'>
+<suite name="HR employee report content review" parallel="none">
+  <test name="Employee report content and employee filter">
+    <classes>
+      <class name="HumanResourcesTest.HrReportsTest"/>
+      <class name="HumanResourcesTest.HrMovementReportsTest"/>
+      <class name="HumanResourcesTest.HrEmployeeReportFiltersTest"/>
+      <class name="HumanResourcesTest.HrReportParameterFiltersTest"/>
+    </classes>
+  </test>
+  <test name="Annual employee salary contents">
+    <classes>
+      <class name="HumanResourcesTest.HrAnnualSalaryReportTest"/>
+    </classes>
+  </test>
+  <test name="Print each owned movement">
+    <classes>
+      <class name="HumanResourcesTest.HrMovementPrintingTest"/>
+    </classes>
+  </test>
+  <test name="Payroll output - printsExactEmployeePayrollFromItsRow">
+    <classes>
+      <class name="HumanResourcesTest.HrPayrollOutputTest">
+        <methods>
+          <include name="printsExactEmployeePayrollFromItsRow"/>
+        </methods>
+      </class>
+    </classes>
+  </test>
+</suite>

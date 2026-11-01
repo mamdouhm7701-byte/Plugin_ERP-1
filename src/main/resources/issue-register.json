@@ -223,5 +223,306 @@
     "notes": "أعيد التحقق 30 أكتوبر على Restaurant/NetBased/Transaction/Periodic مع الإضافية. ملاحظات DTO المحفوظ تطابق المطلوب، وبعد استرجاع نفس invoiceId ظلت notes فارغة بعد انتظار 15 ثانية. لا يطابق فشل التحقق من الحفظ السابق للاسترجاع.",
     "kind": "APPLICATION_DEFECT",
     "confirmed": true
+  },
+  {
+    "id": "HR-PAY-001",
+    "method": "HumanResourcesTest.HrPayrollHireDateTest.partialFirstMonthMatchesIndependentAnnualDailyRate",
+    "failureContains": [
+      "المتوقع 1676.71، الفعلي 1645.16"
+    ],
+    "rule": "سعر اليوم لاستحقاق أول شهر = الأساسي الشهري × 12 ÷ 365؛ موظف تعيّن 15 يناير يستحق 17 يومًا في هذه الحالة.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "HR التجريبي 1 نوفمبر 2026: الأساسي 3000، وتاريخ التعيين المحفوظ 15 يناير 2026. الخدمة حفظت 1645.16، المطابق لـ3000÷31×17، بينما المرجع المؤكد من صاحب المشروع 1676.71. لم نغير سماح الكسور. بيانات التجربة نُظفت.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "HR-ADV-001",
+    "method": "HumanResourcesTest.HrAdvancePaymentTest.twoInstallmentsKeepTheCorrectEndYear",
+    "failureContains": [
+      "نهاية السلفة المتوقعة"
+    ],
+    "rule": "قسطان يبدأان في نوفمبر 2026 ينتهيان في ديسمبر 2026، ولا يعود تاريخ النهاية إلى السنة السابقة.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "تأكد من النص الظاهر في إعادة التحقق: بداية 2026-11-01 والنهاية المعروضة 2025-12-01 بدل 2026-12-01. الحالة تتحقق قبل الحفظ ولم تنشئ حركة. المصدر target/hr-corrected-business/allure-results.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "HR-ADJ-001",
+    "method": "HumanResourcesTest.HrAdjustmentLifecycleTest.updatesAdjustmentValue",
+    "failureContains": [
+      "إجمالي البند المتوقع 150.00، والمعروض 300",
+      "إجمالي البند المتوقع 12.33، والمعروض 24.66"
+    ],
+    "rule": "تعديل استحقاق النسبة من 10% إلى 5% لموظف أساسيه 3000 يعيد الإجمالي من 300 إلى 150 قبل الحفظ.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "بيانات الأساسي غير محملة في نموذج التعديل، وظل الإجمالي القديم رغم تغير القيمة والانتظار. الدليل docs/hr/evidence/adjustment-edit-calculation-2026-11-01.json. صاحب المشروع أكد يومًا ثابتًا من 8 ساعات، فحالة الساعة الواحدة متوقعها 12.33.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "HR-RPT-001",
+    "method": "HumanResourcesTest.HrReportsTest.employeeReportHonoursSelectedEmployee",
+    "failureContains": [
+      "جدول التقرير لم يعرض صفًا واحدًا فعليًا للموظف"
+    ],
+    "rule": "تقرير الموظف المختار يجب أن يعرض صف بياناته داخل الجدول؛ اسمه في عنوان الفلتر لا يكفي.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "تقارير قائمة الموظفين وبيانات الموظفين والإقامات عرضت العناوين دون صف الموظف. تمت المقارنة بموظف مجهز بالخدمة وآخر أضيف من الواجهة، والجدول فارغ في الحالتين. الدليل docs/hr/evidence/employee-report-empty-data-2026-11-01.json. لم نعمم التصنيف على بقية التقارير دون تحقق مستقل.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "HR-VAC-001",
+    "method": "HumanResourcesTest.HrEmployeeVacationBalanceTest.rejectsNonPositiveBalance",
+    "failureContains": [
+      "لا يجب حفظ رصيد فعلي صفر أو سالب"
+    ],
+    "rule": "الرصيد الجديد للإجازة يجب أن يكون موجبًا، ولا يسمح حفظه صفرًا أو بالسالب.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "في التحقق الحي حُفظ actualValue وavailableValue بصفر ثم -1. تم التأكد بقراءة الموظف بعد حفظه، وليس من شكل حقل الإدخال فقط. الدليل docs/hr/evidence/nonpositive-balance-saved-2026-11-01.json. الملحوظة الأقدم عن تطبيع العرض إلى 1 لا تمثل القيم المحفوظة.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "HR-DOC-001",
+    "method": "HumanResourcesTest.HrEmployeeDocumentsTest.savesEmployeeAttachment",
+    "failureContains": [
+      "حفظ الموظف نجح لكن رابط مرفقه لم يرجع"
+    ],
+    "rule": "حفظ مرفق الموظف المدعوم يجب أن يعيد رابط الملف عند فتح الموظف مرة أخرى.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "تكرر غياب attachmentUrl بعد حفظ PNG مدعوم وإعادة القراءة 10 ثوان. الصورة الشخصية بنفس الملف حفظت في حالة منفصلة. الدليل docs/hr/evidence/employee-attachment-not-persisted-2026-11-01.json.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "HR-IMP-001",
+    "method": "HumanResourcesTest.HrEmployeeImportTest.importsOneOwnedEmployee",
+    "failureContains": [
+      "تعذر استيراد الملف؛ حالة الخدمة 500"
+    ],
+    "rule": "استيراد موظف من قالب البرنامج يجب أن يحفظ البيانات أو يعرض سبب رفض مفهوم دون خطأ داخلي.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "قالب البرنامج نفسه، موظف واحد وتعريفات التجربة، رد 500: missing dictionary key ar. جُرّبت خلايا تاريخ وأكواد أصلية بإكسيل. لم نعتبر قواعد الاستيراد ناجحة. الدليل docs/hr/evidence/employee-import-server-errors-2026-11-01.json.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "HR-IMP-002",
+    "method": "HumanResourcesTest.HrEmployeeImportTest.rejectsInvalidEmployeeWorkbook",
+    "failureContains": [
+      "تعذر استيراد الملف؛ حالة الخدمة 500"
+    ],
+    "rule": "البيانات غير الصحيحة في ملف الاستيراد يجب رفضها برسالة واضحة، دون خطأ داخلي للخدمة.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "كل حقل ناقص أو غير صالح جُرّب منفردًا؛ الرد 500 بدل رسالة تحقق. التاريخ غير الصالح أعاد استثناء DateTime، والبقية missing dictionary key ar. الدليل docs/hr/evidence/employee-import-server-errors-2026-11-01.json.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "HR-SEARCH-001",
+    "method": "HumanResourcesTest.HrMovementSearchTest.unmatchedMovementSearchIsEmpty",
+    "failureContains": [
+      "البحث في السلف بقيمة غير موجودة أبقى سجلات ظاهرة"
+    ],
+    "rule": "البحث في السلف بقيمة غير مطابقة يجب أن يعرض استعراضًا فارغًا.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "ظهر في qualified-v3؛ مزود بيانات استعراض السلف لا يمرر نص البحث إلى الخدمة. المطابقة مقيدة بالسلف ولا تشمل أخطاء البحث في باقي الشاشات.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "HR-SEARCH-002",
+    "method": "HumanResourcesTest.HrMovementSearchTest.clearingMovementSearchRestoresRow",
+    "failureContains": [
+      "البحث في السلف بقيمة غير موجودة أبقى سجلات ظاهرة"
+    ],
+    "rule": "قبل مسح بحث السلف غير المطابق يجب أن يكون الاستعراض فارغًا، ثم تعود السجلات بعد المسح.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "نفس HR-SEARCH-001 ظهر في حالة مسح البحث؛ لم نخْفِ فشل الخطوة الأولى باعتبار ظهور الصف بعد المسح نجاحًا.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "HR-RPT-002",
+    "method": "HumanResourcesTest.HrMovementReportsTest.movementReportContainsOwnedAmount",
+    "failureContains": [
+      "جدول التقرير خالٍ من صف بيانات واحد للموظف"
+    ],
+    "rule": "تقرير الاستحقاق أو الاستقطاع أو السلفة يجب أن يعرض صف الموظف وقيمة حركته المحفوظة في الفترة المختارة.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "النافذة فتحت والفلاتر ظهرت لكن جدول البيانات لم يعرض صف الموظف المعروف. الدليل docs/hr/evidence/additional-report-empty-data-2026-11-01.json. الحالة لا تعتمد مجرد ظهور الاسم في عنوان الفلتر. السبب التفصيلي داخل خدمة التقارير يحتاج إصلاح التطبيق أو إعداد خدمته.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "HR-RPT-003",
+    "method": "HumanResourcesTest.HrMovementReportsTest.payrollReportContainsCalculatedSalary",
+    "failureContains": [
+      "جدول التقرير خالٍ من صف بيانات واحد للموظف"
+    ],
+    "rule": "طباعة راتب الموظف المحتسب للشهر المختار يجب أن تعرض صف راتبه في التفصيلي والإجمالي.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "النافذة فتحت والفلاتر ظهرت لكن جدول البيانات لم يعرض صف الموظف المعروف. الدليل docs/hr/evidence/additional-report-empty-data-2026-11-01.json. الحالة لا تعتمد مجرد ظهور الاسم في عنوان الفلتر. السبب التفصيلي داخل خدمة التقارير يحتاج إصلاح التطبيق أو إعداد خدمته.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "HR-RPT-004",
+    "method": "HumanResourcesTest.HrMovementReportsTest.vacationReportContainsEmployeeBalance",
+    "failureContains": [
+      "جدول التقرير خالٍ من صف بيانات واحد للموظف"
+    ],
+    "rule": "تقرير الإجازات يجب أن يعرض أرصدة موظف التجربة داخل الجدول.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "النافذة فتحت والفلاتر ظهرت لكن جدول البيانات لم يعرض صف الموظف المعروف. الدليل docs/hr/evidence/additional-report-empty-data-2026-11-01.json. الحالة لا تعتمد مجرد ظهور الاسم في عنوان الفلتر. السبب التفصيلي داخل خدمة التقارير يحتاج إصلاح التطبيق أو إعداد خدمته.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "HR-RPT-005",
+    "method": "HumanResourcesTest.HrEmployeeReportFiltersTest.referenceFilterIncludesOnlyItsEmployee",
+    "failureContains": [
+      "جدول التقرير خالٍ من صف بيانات واحد للموظف"
+    ],
+    "rule": "تصفية تقرير الموظفين بالإدارة أو القسم يجب أن تعرض الموظف المطابق في جدول البيانات.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "النافذة فتحت والفلاتر ظهرت لكن جدول البيانات لم يعرض صف الموظف المعروف. الدليل docs/hr/evidence/additional-report-empty-data-2026-11-01.json. الحالة لا تعتمد مجرد ظهور الاسم في عنوان الفلتر. السبب التفصيلي داخل خدمة التقارير يحتاج إصلاح التطبيق أو إعداد خدمته.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "HR-RPT-006",
+    "method": "HumanResourcesTest.HrEmployeeReportFiltersTest.statusFilterMatchesEmployeeWorkStatus",
+    "failureContains": [
+      "جدول التقرير خالٍ من صف بيانات واحد للموظف"
+    ],
+    "rule": "تقرير الموظفين حسب موقف العمل يجب أن يعرض الموظف الذي تنطبق عليه الحالة المختارة.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "النافذة فتحت والفلاتر ظهرت لكن جدول البيانات لم يعرض صف الموظف المعروف. الدليل docs/hr/evidence/additional-report-empty-data-2026-11-01.json. الحالة لا تعتمد مجرد ظهور الاسم في عنوان الفلتر. السبب التفصيلي داخل خدمة التقارير يحتاج إصلاح التطبيق أو إعداد خدمته.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "HR-RPT-007",
+    "method": "HumanResourcesTest.HrMovementPrintingTest.printedMovementContainsSavedEmployeeAndValues",
+    "failureContains": [
+      "المستند المطبوع لا يعرض موظف الحركة"
+    ],
+    "rule": "طباعة الحركة المحددة يجب أن تعرض الموظف ورقم الحركة وقيمتها المحفوظة.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "أربع حركات مستقلة: سلفة واستحقاق واستقطاع وإجازة. وصل معرف الحركة الصحيح إلى نافذة الطباعة، لكن المستند يعرض عناوين وخانات بلا بيانات. الدليل docs/hr/evidence/movement-printing-empty-data-2026-11-01.json.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "HR-EXP-001",
+    "method": "HumanResourcesTest.HrMovementExportTest.movementExcelMatchesEveryDisplayedColumn",
+    "failureContains": [
+      "vm.data.map is not a function"
+    ],
+    "rule": "زر تصدير السلف يجب أن ينتج ملف إكسيل قابلًا للقراءة.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "صف السلفة ظاهر بقيمه الصحيحة، لكن زر الإكسيل يرمي خطأ في المتصفح ولا ينتج ملفًا. الدليل docs/hr/evidence/movement-export-defects-2026-11-01.json.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "HR-EXP-002",
+    "method": "HumanResourcesTest.HrMovementExportTest.movementExcelMatchesEveryDisplayedColumn",
+    "failureContains": [
+      "قيمة العمود في الإكسيل لا تطابق بيانات التجربة: النوع"
+    ],
+    "rule": "ملف استعراض الاستحقاقات والاستقطاعات يجب أن يعرض نوع الحركة بنفس اللغة والمعنى الواضح في الاستعراض.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "النوع معروض استحقاق أو استقطاع بالشاشة، لكنه earning أو deduction في الإكسيل. عيب عرض في التصدير، ولا يعني اختلاف قيمة الحركة المالية. الدليل docs/hr/evidence/movement-export-defects-2026-11-01.json.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "HR-VAL-001",
+    "method": "HumanResourcesTest.HrMovementRequiredFieldsTest.rejectsMissingRequiredChoice",
+    "failureContains": [
+      "لم يظهر رفض واضح لترك الحقل المطلوب فارغًا: الموظف"
+    ],
+    "rule": "عند ترك الموظف فارغًا في السلفة يجب توضيح البيان الناقص.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "محاولة حفظ السلفة بلا موظف لا تعرض تنبيه الحقل المطلوب؛ النموذج يخرج بصمت. مصدر الشاشة يعلن الحقل مطلوبًا لكنه يستدعي الحفظ مباشرة. الدليل docs/hr/evidence/missing-movement-fields-2026-11-01.json.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "HR-VAL-002",
+    "method": "HumanResourcesTest.HrMovementRequiredFieldsTest.rejectsMissingRequiredChoice",
+    "failureContains": [
+      "لم يظهر رفض واضح لترك الحقل المطلوب فارغًا: معتمد من"
+    ],
+    "rule": "طلب الإجازة بلا معتمد يجب رفضه قبل إرسال الحفظ مع توضيح الحقل الناقص.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "النموذج أرسل RequestVacation بقيمة adoptedFromId=null، ثم فشل الطلب دون تنبيه مطلوب واضح. الدليل docs/hr/evidence/missing-movement-fields-2026-11-01.json.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
   }
 ]

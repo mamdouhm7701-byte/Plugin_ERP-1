@@ -1,0 +1,1234 @@
+{
+  "capturedUtc": "2026-10-31T19:47:13.250504400Z",
+  "evidence": {
+    "navigationLinks": [
+      {
+        "label": "الصفحة الرئيسية",
+        "route": "#/",
+        "visible": true
+      },
+      {
+        "label": "إحصائيات الفروع",
+        "route": "#/branches-dashboard",
+        "visible": false
+      },
+      {
+        "label": "إحصائيات المستخدمين",
+        "route": "#/usersAndAgents-dashboard",
+        "visible": false
+      },
+      {
+        "label": "إحصائيات المبيعات",
+        "route": "#/sales-dashboard",
+        "visible": false
+      },
+      {
+        "label": "إحصائيات المشتريات",
+        "route": "#/purchase-dashboard",
+        "visible": false
+      },
+      {
+        "label": "الخزن",
+        "route": "#/safes",
+        "visible": false
+      },
+      {
+        "label": "البنوك",
+        "route": "#/banks",
+        "visible": false
+      },
+      {
+        "label": "طرق الدفع",
+        "route": "#/payment-methods",
+        "visible": false
+      },
+      {
+        "label": "قائمة المخازن",
+        "route": "#/warehouses",
+        "visible": false
+      },
+      {
+        "label": "المناطق",
+        "route": "#/areas",
+        "visible": false
+      },
+      {
+        "label": "حالة خط السير new",
+        "route": "#/agent-itineraries-status",
+        "visible": false
+      },
+      {
+        "label": "أنواع الإيرادات",
+        "route": "#/income-type",
+        "visible": false
+      },
+      {
+        "label": "أنواع المصروفات",
+        "route": "#/expense-type",
+        "visible": false
+      },
+      {
+        "label": "انوع الخصومات",
+        "route": "#/discount-types/",
+        "visible": false
+      },
+      {
+        "label": "إستلام الخزينة",
+        "route": "#/safe-transaction/",
+        "visible": false
+      },
+      {
+        "label": "جهات الصرف",
+        "route": "#/exchange-destinations",
+        "visible": false
+      },
+      {
+        "label": "الوحدات",
+        "route": "#/units/",
+        "visible": false
+      },
+      {
+        "label": "فئات الأصناف",
+        "route": "#/items-category",
+        "visible": false
+      },
+      {
+        "label": "قوائم الأسعار",
+        "route": "#/price-list/",
+        "visible": false
+      },
+      {
+        "label": "قائمة الاصناف",
+        "route": "#/Items/",
+        "visible": false
+      },
+      {
+        "label": "العملاء",
+        "route": "#/customers/",
+        "visible": false
+      },
+      {
+        "label": "الموردين",
+        "route": "#/suppliers/",
+        "visible": false
+      },
+      {
+        "label": "المناديب",
+        "route": "#/agents/",
+        "visible": false
+      },
+      {
+        "label": "خط السير",
+        "route": "#/agentItinerary",
+        "visible": false
+      },
+      {
+        "label": "تصنيف المتعاملين",
+        "route": "#/dealersClassification/",
+        "visible": false
+      },
+      {
+        "label": "المتعامل الرئيسي",
+        "route": "#/mainDealer/",
+        "visible": false
+      },
+      {
+        "label": "استعراض المبيعات",
+        "route": "#/invoice-list",
+        "visible": false
+      },
+      {
+        "label": "عرض سعر",
+        "route": "#/quotation/new",
+        "visible": false
+      },
+      {
+        "label": "امر بيع",
+        "route": "#/sales-order/new",
+        "visible": false
+      },
+      {
+        "label": "فاتورة تحت الأجراء new",
+        "route": "#/underReview/new",
+        "visible": false
+      },
+      {
+        "label": "إنشاء العقود",
+        "route": "#/contracts/new",
+        "visible": false
+      },
+      {
+        "label": "فاتورة مبيعات",
+        "route": "#/invoice/new",
+        "visible": false
+      },
+      {
+        "label": "مرتجع مبيعات",
+        "route": "#/return-sales/new",
+        "visible": false
+      },
+      {
+        "label": "فاتورة نقاط بيع",
+        "route": "#/point-of-sale",
+        "visible": false
+      },
+      {
+        "label": "استعراض المشتريات",
+        "route": "#/purch-invoice-list",
+        "visible": false
+      },
+      {
+        "label": "امر شراء",
+        "route": "#/purchOrder/new",
+        "visible": false
+      },
+      {
+        "label": "فاتورة مشتريات",
+        "route": "#/purch-invoice/new",
+        "visible": false
+      },
+      {
+        "label": "مرتجع مشتريات",
+        "route": "#/return-purch/new",
+        "visible": false
+      },
+      {
+        "label": "استعراض الأذونات",
+        "route": "#/orders/",
+        "visible": false
+      },
+      {
+        "label": "إذن صرف",
+        "route": "#/exchange-order/new",
+        "visible": false
+      },
+      {
+        "label": "اذن استلام",
+        "route": "#/addition-order/new",
+        "visible": false
+      },
+      {
+        "label": "إذن تصنيع",
+        "route": "#/manufacturing-order/new",
+        "visible": false
+      },
+      {
+        "label": "التحويل بين المخازن",
+        "route": "#/storage-transfer/",
+        "visible": false
+      },
+      {
+        "label": "تسوية التوالف",
+        "route": "#/damage-adjustment/",
+        "visible": false
+      },
+      {
+        "label": "محضر الجرد",
+        "route": "#/inventory/",
+        "visible": false
+      },
+      {
+        "label": "تسوية العجز",
+        "route": "#/shortage-adjustment/",
+        "visible": false
+      },
+      {
+        "label": "تسوية الفائض",
+        "route": "#/overflow-adjustment/",
+        "visible": false
+      },
+      {
+        "label": "سند قبض عميل",
+        "route": "#/collection-transactions/",
+        "visible": false
+      },
+      {
+        "label": "اشعار خصم عميل",
+        "route": "#/customer-discount/",
+        "visible": false
+      },
+      {
+        "label": "سند صرف مورد",
+        "route": "#/payment-transactions/",
+        "visible": false
+      },
+      {
+        "label": "اشعار خصم مورد",
+        "route": "#/supplier-discount/",
+        "visible": false
+      },
+      {
+        "label": "حركة المصروفات",
+        "route": "#/expense-transactions/",
+        "visible": false
+      },
+      {
+        "label": "حركة الايرادات",
+        "route": "#/income-transactions/",
+        "visible": false
+      },
+      {
+        "label": "تحويلات وتسويات",
+        "route": "#/transfers-and-settlements/",
+        "visible": false
+      },
+      {
+        "label": "دليل الحسابات",
+        "route": "#/chart-of-account",
+        "visible": false
+      },
+      {
+        "label": "مجموعات الحسابات",
+        "route": "#/accountGroups",
+        "visible": false
+      },
+      {
+        "label": "مراكز التكلفة",
+        "route": "#/cost-center",
+        "visible": false
+      },
+      {
+        "label": "الترحيل الي الحسابات",
+        "route": "#/post-vouchers",
+        "visible": false
+      },
+      {
+        "label": "الفواتير المجمعه",
+        "route": "#/bulk-invoices",
+        "visible": false
+      },
+      {
+        "label": "قيود اليومية",
+        "route": "#/vouchers/",
+        "visible": false
+      },
+      {
+        "label": "اعدادات الشركة",
+        "route": "#/company",
+        "visible": false
+      },
+      {
+        "label": "الفروع",
+        "route": "#/branches/",
+        "visible": false
+      },
+      {
+        "label": "المستخدمين",
+        "route": "#/users/",
+        "visible": false
+      },
+      {
+        "label": "الاجراءات",
+        "route": "#/actions",
+        "visible": false
+      },
+      {
+        "label": "تقارير المبيعات",
+        "route": "#/sales-reports",
+        "visible": false
+      },
+      {
+        "label": "تقارير المشتريات",
+        "route": "#/purchase-reports",
+        "visible": false
+      },
+      {
+        "label": "تقارير الأصناف",
+        "route": "#/items-reports",
+        "visible": false
+      },
+      {
+        "label": "تقارير العملاء والموردين",
+        "route": "#/customers-and-suppliers",
+        "visible": false
+      },
+      {
+        "label": "تقارير الحسابات",
+        "route": "#/accounts-reports",
+        "visible": false
+      },
+      {
+        "label": "بيانات الإشتراك",
+        "route": "#/subscription-data",
+        "visible": true
+      }
+    ],
+    "registeredRoutes": [
+      {
+        "name": "expense-type",
+        "path": "/expense-type"
+      },
+      {
+        "name": "income-type",
+        "path": "/income-type"
+      },
+      {
+        "name": "banks",
+        "path": "/banks"
+      },
+      {
+        "name": "safes",
+        "path": "/safes"
+      },
+      {
+        "name": "areas",
+        "path": "/areas"
+      },
+      {
+        "name": "agent-itineraries-status",
+        "path": "/agent-itineraries-status"
+      },
+      {
+        "name": "car-colors",
+        "path": "/car-colors"
+      },
+      {
+        "name": "tables",
+        "path": "/tables"
+      },
+      {
+        "path": "/cars"
+      },
+      {
+        "name": "cars",
+        "path": "/cars/"
+      },
+      {
+        "name": "new-car",
+        "path": "/cars/new"
+      },
+      {
+        "name": "edit-car",
+        "path": "/cars/edit/:id"
+      },
+      {
+        "path": "/drivers"
+      },
+      {
+        "name": "drivers",
+        "path": "/drivers/"
+      },
+      {
+        "name": "new-driver",
+        "path": "/drivers/new"
+      },
+      {
+        "name": "edit-driver",
+        "path": "/drivers/edit/:id"
+      },
+      {
+        "name": "cars-types",
+        "path": "/cars-types"
+      },
+      {
+        "path": "/discount-types"
+      },
+      {
+        "name": "discount-types",
+        "path": "/discount-types/"
+      },
+      {
+        "name": "new-discount-types",
+        "path": "/discount-types/new"
+      },
+      {
+        "name": "edit-discount-types",
+        "path": "/discount-types/edit/:id"
+      },
+      {
+        "name": "payment-methods",
+        "path": "/payment-methods"
+      },
+      {
+        "name": "projects",
+        "path": "/projects"
+      },
+      {
+        "name": "account-groups",
+        "path": "/accountGroups"
+      },
+      {
+        "path": "/safe-transaction"
+      },
+      {
+        "name": "safe-transaction",
+        "path": "/safe-transaction/"
+      },
+      {
+        "name": "safe-transaction-close",
+        "path": "/safe-transaction/close/:id"
+      },
+      {
+        "name": "exchange-destinations",
+        "path": "/exchange-destinations"
+      },
+      {
+        "path": "/customer-discount"
+      },
+      {
+        "name": "customer-discount",
+        "path": "/customer-discount/"
+      },
+      {
+        "name": "customer-discount-new",
+        "path": "/customer-discount/new"
+      },
+      {
+        "name": "customer-discount-edit",
+        "path": "/customer-discount/edit/:id"
+      },
+      {
+        "path": "/supplier-discount"
+      },
+      {
+        "name": "supplier-discount",
+        "path": "/supplier-discount/"
+      },
+      {
+        "name": "supplier-discount-new",
+        "path": "/supplier-discount/new"
+      },
+      {
+        "name": "supplier-discount-edit",
+        "path": "/supplier-discount/edit/:id"
+      },
+      {
+        "path": "/collection-transactions"
+      },
+      {
+        "name": "collection-transactions",
+        "path": "/collection-transactions/"
+      },
+      {
+        "name": "collection-transactions-new",
+        "path": "/collection-transactions/new"
+      },
+      {
+        "name": "collection-transactions-edit",
+        "path": "/collection-transactions/edit/:id"
+      },
+      {
+        "name": "payment-transactions",
+        "path": "/payment-transactions"
+      },
+      {
+        "name": "payment-transactions",
+        "path": "/payment-transactions/"
+      },
+      {
+        "name": "payment-transactions-new",
+        "path": "/payment-transactions/new"
+      },
+      {
+        "name": "payment-transactions-edit",
+        "path": "/payment-transactions/edit/:id"
+      },
+      {
+        "path": "/income-transactions"
+      },
+      {
+        "name": "income-transactions",
+        "path": "/income-transactions/"
+      },
+      {
+        "name": "income-transactions-new",
+        "path": "/income-transactions/new"
+      },
+      {
+        "name": "income-transactions-edit",
+        "path": "/income-transactions/edit/:id"
+      },
+      {
+        "path": "/expense-transactions"
+      },
+      {
+        "name": "expense-transactions",
+        "path": "/expense-transactions/"
+      },
+      {
+        "name": "expense-transactions-new",
+        "path": "/expense-transactions/new"
+      },
+      {
+        "name": "expense-transactions-edit",
+        "path": "/expense-transactions/edit/:id"
+      },
+      {
+        "path": "/transfers-and-settlements"
+      },
+      {
+        "name": "transfers-and-settlements",
+        "path": "/transfers-and-settlements/"
+      },
+      {
+        "name": "transfers-and-settlements-new",
+        "path": "/transfers-and-settlements/new"
+      },
+      {
+        "name": "transfers-and-settlements-edit",
+        "path": "/transfers-and-settlements/edit/:id"
+      },
+      {
+        "path": "/shortage-adjustment"
+      },
+      {
+        "name": "shortage-adjustment",
+        "path": "/shortage-adjustment/"
+      },
+      {
+        "name": "shortage-adjustment-new",
+        "path": "/shortage-adjustment/new"
+      },
+      {
+        "name": "shortage-adjustment-edit",
+        "path": "/shortage-adjustment/edit/:id"
+      },
+      {
+        "path": "/orders"
+      },
+      {
+        "name": "orders",
+        "path": "/orders/"
+      },
+      {
+        "path": "/storage-transfer"
+      },
+      {
+        "name": "storage-transfer",
+        "path": "/storage-transfer/"
+      },
+      {
+        "name": "storage-transfer-new",
+        "path": "/storage-transfer/new"
+      },
+      {
+        "name": "storage-transfer-edit",
+        "path": "/storage-transfer/edit/:id"
+      },
+      {
+        "path": "/storage-transfer-acceptance"
+      },
+      {
+        "name": "storage-transfer-acceptance",
+        "path": "/storage-transfer-acceptance/"
+      },
+      {
+        "name": "storage-transfer-acceptance-edit",
+        "path": "/storage-transfer-acceptance/edit/:id"
+      },
+      {
+        "path": "/damage-adjustment"
+      },
+      {
+        "name": "damage-adjustment",
+        "path": "/damage-adjustment/"
+      },
+      {
+        "name": "damage-adjustment-new",
+        "path": "/damage-adjustment/new"
+      },
+      {
+        "name": "damage-adjustment-edit",
+        "path": "/damage-adjustment/edit/:id"
+      },
+      {
+        "path": "/overflow-adjustment"
+      },
+      {
+        "name": "overflow-adjustment",
+        "path": "/overflow-adjustment/"
+      },
+      {
+        "name": "overflow-adjustment-new",
+        "path": "/overflow-adjustment/new"
+      },
+      {
+        "name": "overflow-adjustment-edit",
+        "path": "/overflow-adjustment/edit/:id"
+      },
+      {
+        "path": "/underReview"
+      },
+      {
+        "name": "underReview-new",
+        "path": "/underReview/new"
+      },
+      {
+        "name": "underReview-edit",
+        "path": "/underReview/edit/:id"
+      },
+      {
+        "path": "/concrete-under-review"
+      },
+      {
+        "name": "concrete-under-review-new",
+        "path": "/concrete-under-review/new"
+      },
+      {
+        "name": "concrete-under-review-edit",
+        "path": "/concrete-under-review/edit/:id"
+      },
+      {
+        "path": "/sales-order"
+      },
+      {
+        "name": "sales-order-new",
+        "path": "/sales-order/new"
+      },
+      {
+        "name": "sales-order-edit",
+        "path": "/sales-order/edit/:id"
+      },
+      {
+        "path": "/reservations"
+      },
+      {
+        "name": "reservations-new",
+        "path": "/reservations/new"
+      },
+      {
+        "name": "reservations-edit",
+        "path": "/reservations/edit/:id"
+      },
+      {
+        "path": "/contracts"
+      },
+      {
+        "name": "contracts-new",
+        "path": "/contracts/new"
+      },
+      {
+        "name": "contracts-edit",
+        "path": "/contracts/edit/:id"
+      },
+      {
+        "name": "restaurant-menu",
+        "path": "/restaurant-menu"
+      },
+      {
+        "name": "point-of-sale",
+        "path": "/point-of-sale"
+      },
+      {
+        "name": "point-of-sale-v2",
+        "path": "/point-of-sale-v2"
+      },
+      {
+        "name": "invoice-dashboard",
+        "path": "/sales-dashboard"
+      },
+      {
+        "name": "invoice-list",
+        "path": "/invoice-list"
+      },
+      {
+        "path": "/invoice"
+      },
+      {
+        "name": "pos-invoice",
+        "path": "/invoice/new"
+      },
+      {
+        "name": "pos-invoice-edit",
+        "path": "/invoice/edit/:id"
+      },
+      {
+        "path": "/concrete-sales-invoice"
+      },
+      {
+        "name": "concrete-sales-invoice",
+        "path": "/concrete-sales-invoice/new"
+      },
+      {
+        "name": "concrete-sales-invoice-edit",
+        "path": "/concrete-sales-invoice/edit/:id"
+      },
+      {
+        "path": "/quotation"
+      },
+      {
+        "name": "pos-quotation",
+        "path": "/quotation/new"
+      },
+      {
+        "name": "pos-quotation-edit",
+        "path": "/quotation/edit/:id"
+      },
+      {
+        "path": "/exchange-order"
+      },
+      {
+        "name": "exchange-order-new",
+        "path": "/exchange-order/new"
+      },
+      {
+        "name": "exchange-order-edit",
+        "path": "/exchange-order/edit/:id"
+      },
+      {
+        "path": "/concrete-exchange-order"
+      },
+      {
+        "name": "concrete-exchange-order-new",
+        "path": "/concrete-exchange-order/new"
+      },
+      {
+        "name": "concrete-exchange-order-edit",
+        "path": "/concrete-exchange-order/edit/:id"
+      },
+      {
+        "path": "/return-sales"
+      },
+      {
+        "name": "return-sales-new",
+        "path": "/return-sales/new"
+      },
+      {
+        "name": "return-sales-edit",
+        "path": "/return-sales/edit/:id"
+      },
+      {
+        "name": "purchInvoice-list",
+        "path": "/purch-invoice-list"
+      },
+      {
+        "path": "/purch-invoice"
+      },
+      {
+        "name": "purchInvoice",
+        "path": "/purch-invoice/new"
+      },
+      {
+        "name": "purchInvoice-edit",
+        "path": "/purch-invoice/edit/:id"
+      },
+      {
+        "name": "purchase-dashboard",
+        "path": "/purchase-dashboard"
+      },
+      {
+        "path": "/purchOrder"
+      },
+      {
+        "name": "purchOrder",
+        "path": "/purchOrder/new"
+      },
+      {
+        "name": "purchOrder-edit",
+        "path": "/purchOrder/edit/:id"
+      },
+      {
+        "path": "/return-purch"
+      },
+      {
+        "name": "return-purch-new",
+        "path": "/return-purch/new"
+      },
+      {
+        "name": "return-purch-edit",
+        "path": "/return-purch/edit/:id"
+      },
+      {
+        "name": "home",
+        "path": "/"
+      },
+      {
+        "name": "restaurantDashboard",
+        "path": "/restaurant-dashboard"
+      },
+      {
+        "name": "branchesDashboard",
+        "path": "/branches-dashboard"
+      },
+      {
+        "name": "usersAndAgentsDashboard",
+        "path": "/usersAndAgents-dashboard"
+      },
+      {
+        "name": "concreteDashboard",
+        "path": "/concrete-dashboard"
+      },
+      {
+        "name": "agentItinerary",
+        "path": "/agentItinerary"
+      },
+      {
+        "name": "cementTypes",
+        "path": "/cementTypes"
+      },
+      {
+        "name": "castingTypes",
+        "path": "/castingTypes"
+      },
+      {
+        "name": "maxTemperature",
+        "path": "/maxTemperature"
+      },
+      {
+        "name": "subscriptionData",
+        "path": "/subscription-data"
+      },
+      {
+        "name": "posConfigurations",
+        "path": "/posConfigurations"
+      },
+      {
+        "name": "snaPos-payment-methods",
+        "path": "/snaPos-payment-methods"
+      },
+      {
+        "name": "actions",
+        "path": "/actions"
+      },
+      {
+        "name": "second-page",
+        "path": "/second-page"
+      },
+      {
+        "path": "/agents"
+      },
+      {
+        "name": "agents",
+        "path": "/agents/"
+      },
+      {
+        "name": "new-agent",
+        "path": "/agents/new"
+      },
+      {
+        "name": "edit-agents",
+        "path": "/agents/edit/:id"
+      },
+      {
+        "name": "warehouses",
+        "path": "/warehouses"
+      },
+      {
+        "name": "items-category",
+        "path": "/items-category"
+      },
+      {
+        "path": "/units"
+      },
+      {
+        "name": "units",
+        "path": "/units/"
+      },
+      {
+        "name": "new-units",
+        "path": "/units/new"
+      },
+      {
+        "name": "edit-units",
+        "path": "/units/edit/:id"
+      },
+      {
+        "name": "taxs",
+        "path": "/taxs"
+      },
+      {
+        "path": "/users"
+      },
+      {
+        "name": "users",
+        "path": "/users/"
+      },
+      {
+        "name": "new-users",
+        "path": "/users/new"
+      },
+      {
+        "name": "edit-users",
+        "path": "/users/edit/:id"
+      },
+      {
+        "path": "/customers"
+      },
+      {
+        "name": "customers",
+        "path": "/customers/"
+      },
+      {
+        "name": "add-customer",
+        "path": "/customers/new"
+      },
+      {
+        "name": "edit-customer",
+        "path": "/customers/edit/:id"
+      },
+      {
+        "path": "/dealersClassification"
+      },
+      {
+        "name": "dealersClassification",
+        "path": "/dealersClassification/"
+      },
+      {
+        "name": "add-dealers-classification",
+        "path": "/dealersClassification/new"
+      },
+      {
+        "name": "edit-dealer-classification",
+        "path": "/dealersClassification/edit/:id"
+      },
+      {
+        "path": "/mediatorSystem"
+      },
+      {
+        "name": "mediatorSystem",
+        "path": "/mediatorSystem/"
+      },
+      {
+        "name": "add-mediator-system",
+        "path": "/mediatorSystem/new"
+      },
+      {
+        "name": "edit-mediator-system",
+        "path": "/mediatorSystem/edit/:id"
+      },
+      {
+        "path": "/mainDealer"
+      },
+      {
+        "name": "mainDealer",
+        "path": "/mainDealer/"
+      },
+      {
+        "name": "add-main-dealer",
+        "path": "/mainDealer/new"
+      },
+      {
+        "name": "edit-main-dealer",
+        "path": "/mainDealer/edit/:id"
+      },
+      {
+        "name": "company",
+        "path": "/company"
+      },
+      {
+        "name": "loyalty-points",
+        "path": "/loyalty-points"
+      },
+      {
+        "name": "support-tickets",
+        "path": "/support-tickets"
+      },
+      {
+        "name": "restaurant-orders",
+        "path": "/restaurant-orders"
+      },
+      {
+        "path": "/branches"
+      },
+      {
+        "name": "branches",
+        "path": "/branches/"
+      },
+      {
+        "name": "branch-new",
+        "path": "/branches/new"
+      },
+      {
+        "name": "branch-edit",
+        "path": "/branches/edit/:id"
+      },
+      {
+        "name": "startUp-branch-edit",
+        "path": "/branches/startUp/:id"
+      },
+      {
+        "path": "/suppliers"
+      },
+      {
+        "name": "suppliers",
+        "path": "/suppliers/"
+      },
+      {
+        "name": "add-supplier",
+        "path": "/suppliers/new"
+      },
+      {
+        "name": "edit-supplier",
+        "path": "/suppliers/edit/:id"
+      },
+      {
+        "path": "/price-list"
+      },
+      {
+        "name": "priceLists",
+        "path": "/price-list/"
+      },
+      {
+        "name": "add-priceList",
+        "path": "/price-list/new"
+      },
+      {
+        "name": "edit-priceList",
+        "path": "/price-list/edit/:id"
+      },
+      {
+        "path": "/Items"
+      },
+      {
+        "name": "items",
+        "path": "/Items/"
+      },
+      {
+        "name": "add-item",
+        "path": "/Items/new"
+      },
+      {
+        "name": "edit-item",
+        "path": "/Items/edit/:id"
+      },
+      {
+        "name": "chartOfAccount",
+        "path": "/chart-of-account"
+      },
+      {
+        "name": "costCenter",
+        "path": "/cost-center"
+      },
+      {
+        "name": "post-vouchers",
+        "path": "/post-vouchers"
+      },
+      {
+        "name": "bulk-invoices",
+        "path": "/bulk-invoices"
+      },
+      {
+        "name": "sendInvoiceToZatca",
+        "path": "/sendInvoiceToZatca"
+      },
+      {
+        "path": "/vouchers"
+      },
+      {
+        "name": "vouchers",
+        "path": "/vouchers/"
+      },
+      {
+        "name": "vouchers-new",
+        "path": "/vouchers/new"
+      },
+      {
+        "name": "closedVoucher-new",
+        "path": "/vouchers/closedVoucher"
+      },
+      {
+        "name": "vouchers-edit",
+        "path": "/vouchers/edit/:id"
+      },
+      {
+        "name": "closedVoucher-edit",
+        "path": "/vouchers/closedVoucherEdit/:id"
+      },
+      {
+        "path": "/addition-order"
+      },
+      {
+        "name": "addition-order-new",
+        "path": "/addition-order/new"
+      },
+      {
+        "name": "addition-order-edit",
+        "path": "/addition-order/edit/:id"
+      },
+      {
+        "path": "/manufacturing-order"
+      },
+      {
+        "name": "manufacturing-order-new",
+        "path": "/manufacturing-order/new"
+      },
+      {
+        "name": "manufacturing-order-edit",
+        "path": "/manufacturing-order/edit/:id"
+      },
+      {
+        "name": "manufacturingExchangeOrder",
+        "path": "/view/:id"
+      },
+      {
+        "path": "/inventory"
+      },
+      {
+        "name": "inventory",
+        "path": "/inventory/"
+      },
+      {
+        "name": "inventory-new",
+        "path": "/inventory/new"
+      },
+      {
+        "name": "inventory-edit",
+        "path": "/inventory/edit/:id"
+      },
+      {
+        "name": "change-password",
+        "path": "/change-password"
+      },
+      {
+        "name": "accounts-reports",
+        "path": "/accounts-reports"
+      },
+      {
+        "name": "sales-reports",
+        "path": "/sales-reports"
+      },
+      {
+        "name": "purchase-reports",
+        "path": "/purchase-reports"
+      },
+      {
+        "name": "customers-and-suppliers",
+        "path": "/customers-and-suppliers"
+      },
+      {
+        "name": "concrete-reports",
+        "path": "/concrete-reports"
+      },
+      {
+        "name": "items-reports",
+        "path": "/items-reports"
+      },
+      {
+        "name": "logs",
+        "path": "/logs"
+      },
+      {
+        "name": "login",
+        "path": "/login"
+      },
+      {
+        "name": "shareInvoice",
+        "path": "/shareInvoice/:id?"
+      },
+      {
+        "name": "SmartMenu",
+        "path": "/SmartMenu/:id?"
+      },
+      {
+        "name": "forget-password",
+        "path": "/ForgetPassword"
+      },
+      {
+        "name": "error-404",
+        "path": "/error-404"
+      },
+      {
+        "path": "/*"
+      }
+    ]
+  },
+  "branch": {
+    "stocktakingMethod": "Periodic",
+    "branchId": "de676e9527c8e92b",
+    "discountLevel": "Transaction",
+    "activityType": "Construction",
+    "origin": "https://rawdadonia.plugin-erp.com",
+    "taxPolicy": "NetBased"
+  },
+  "interpretation": "Menu presence and route registration only; permissions and business behavior unverified"
+}

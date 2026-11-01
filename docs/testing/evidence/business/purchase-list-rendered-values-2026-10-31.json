@@ -1,0 +1,16 @@
+{
+  "activity": "Restaurant",
+  "route": "#/purch-invoice-list",
+  "status": "PASSED",
+  "cleanupVerified": true,
+  "coverage": "PARTIAL",
+  "origin": "https://rawdadonia.plugin-erp.com",
+  "branchId": "c74d24ed66059462",
+  "profileFingerprint": "b0494cda458f3a63cf6a6634e33f70be5f900133b4ab81e717c817b3f5362f13",
+  "caseClass": "Purches.PurchaseListCoverageTest",
+  "evidenceLog": "target/rendered-list-final.log",
+  "journeys": [
+    "Exact code filtering and independent rendered party name, date, net, paid and outstanding column comparisons"
+  ],
+  "qualificationEvidence": "docs/testing/evidence/rendered-list-data-2026-10-31.json"
+}

@@ -24,6 +24,21 @@ public abstract class SalesListActions extends SalesScenarioTest {
         page.slListScope(data.customer().name());
         page.slListText("filteredCode", stored.get("code").toString());
         page.slWaitListIds(Set.of(a.id()));
+        var policy =
+                Plugin_ERP.BranchProfiles.BranchProfileReader.capture(
+                                driver, java.time.Duration.ofSeconds(30))
+                        .taxPolicy();
+        var expectedNet =
+                new TestSupport.SalesTaxProfile(
+                                policy.code(), List.of(new java.math.BigDecimal("15")))
+                        .net("100", true);
+        var displayed =
+                Plugin_ERP.Util.DisplayedTableRow.findByCode(driver, stored.get("code").toString());
+        TestSupport.DisplayedRowAssertions.text(displayed, data.customer().name(), "المتعامل");
+        TestSupport.DisplayedRowAssertions.text(displayed, seedDate, "تاريخ الحركة");
+        TestSupport.DisplayedRowAssertions.amount(displayed, expectedNet, "الصافي", "الصافى");
+        TestSupport.DisplayedRowAssertions.amount(displayed, "0", "المدفوع");
+        TestSupport.DisplayedRowAssertions.amount(displayed, expectedNet, "الباقي", "المتبقي");
     }
 
     protected void notesFilterFindsOwnedDocument() {

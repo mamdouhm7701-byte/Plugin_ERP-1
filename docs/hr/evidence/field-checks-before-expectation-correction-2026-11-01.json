@@ -1,0 +1,27 @@
+{
+  "results": [
+    {
+      "name": "rejectsNonPositiveBalance",
+      "fullName": "HumanResourcesTest.HrEmployeeVacationBalanceTest.rejectsNonPositiveBalance",
+      "status": "failed",
+      "start": 1793493655380,
+      "stop": 1793493657811
+    },
+    {
+      "name": "rejectsNonPositiveBalance",
+      "fullName": "HumanResourcesTest.HrEmployeeVacationBalanceTest.rejectsNonPositiveBalance",
+      "status": "failed",
+      "start": 1793493649868,
+      "stop": 1793493654190
+    },
+    {
+      "name": "createsEmployeeWithoutOptionalGender",
+      "fullName": "HumanResourcesTest.HrEmployeeLifecycleTest.createsEmployeeWithoutOptionalGender",
+      "status": "failed",
+      "start": 1793493621184,
+      "stop": 1793493631225
+    }
+  ],
+  "interpretation": "كل النتائج هنا قبل تصحيح توقع الجنس الاختياري وحدود إدخال رصيد الإجازة؛ لا تعتبر عيوب تطبيق معتمدة. نتيجة الحفظ دون تحديد جنس صحيحة، والتحقق من قيمة الجنس الافتراضية لم يعتمد كقاعدة.",
+  "source": "target/hr-field-checks/allure-results"
+}

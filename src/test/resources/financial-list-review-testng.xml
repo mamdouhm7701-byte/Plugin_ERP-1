@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: يضيف ويعدل سند قبض وسند صرف، ويقارن العميل أو المورد والمندوب وطريقة الدفع والقيمة والملاحظات في صف الاستعراض مع القيم المدخلة. التنظيف يزيل بيانات التجربة فقط. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Financial list contents - owned receipts and payments" parallel="none" configfailurepolicy="continue">
+ <test name="Create and edit then verify displayed values" preserve-order="true"><classes>
+  <class name="FinancialMovementsTest.CustomerReceiptTest"><methods><include name="AddResetWithSaveTest"/><include name="EditeAfterReportTest"/></methods></class>
+  <class name="FinancialMovementsTest.SupplierBillOfExchangeTest"><methods><include name="AddSupplierBillWithSaveTest"/><include name="EditSupplierBillAfterReport"/></methods></class>
+ </classes></test>
+</suite>

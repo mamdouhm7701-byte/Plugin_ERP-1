@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: الحزمة الموسعة الخاصة بشئون الموظفين فقط: عمليات مستقلة وفلاتر واستعراضات وتقارير وإحصائيات ورحلات كاملة. وجود الحالة في الملف لا يعني اعتماد نجاحها؛ حالات التحقق والنواقص في docs/hr. لا يشغل ريجريشن ERP. -->
+<!DOCTYPE suite
+  SYSTEM 'https://testng.org/testng-1.0.dtd'>
+<suite name="HR independent regression" parallel="none">
+  <suite-files>
+    <suite-file path="hr-review-testng.xml"/>
+    <suite-file path="hr-e2e-testng.xml"/>
+  </suite-files>
+</suite>

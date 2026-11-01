@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: شاشات تعريفات الموظفين التسع؛ كل إضافة وقراءة وتعديل وحذف وإلغاء حذف ورفض اسم فارغ وبحث حالة مستقلة ببيانات تجربة مخصصة. -->
+<!DOCTYPE suite
+  SYSTEM 'https://testng.org/testng-1.0.dtd'>
+<suite name="HR - owned master lifecycle" parallel="none" configfailurepolicy="continue">
+  <test name="HR master business">
+    <classes>
+      <class name="HumanResourcesTest.HrMasterLifecycleTest"/>
+      <class name="HumanResourcesTest.HrMasterFieldsTest"/>
+      <class name="HumanResourcesTest.HrMasterTableTest"/>
+    </classes>
+  </test>
+</suite>

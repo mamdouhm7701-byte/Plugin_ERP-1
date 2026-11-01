@@ -1,0 +1,29 @@
+{
+  "run": "hr-qualified-v5",
+  "results": [
+    {
+      "case": "HumanResourcesTest.HrMovementExportTest.movementExcelMatchesEveryDisplayedColumn",
+      "status": "passed",
+      "movement": "VACATION",
+      "message": ""
+    },
+    {
+      "case": "HumanResourcesTest.HrMovementExportTest.movementExcelMatchesEveryDisplayedColumn",
+      "status": "failed",
+      "movement": "ADVANCE",
+      "message": "لم ينتج تصدير excel ملفًا؛ أخطاء المتصفح: [[Vue warn]: Error in v-on handler: \"TypeError: vm.data.map is not a function\"\n\nfound in\n\n---> <VueExcelXlsx> at node_modules/vue-excel-xlsx/VueExcelXlsx.vue\n       <GTable> at src/pages/Shared/Table.vue\n         <List> at src/pages/EmployeeMovement/AdvancePayment/List.vue\n           <NavigationIndex> at src/layouts/navigationIndex.vue\n             <LayoutContentRendererDefault> at src/@core/layouts/components/layout-content-renderer/LayoutContentRendererDefault.vue\n               <LayoutVertical> at src/@core/layouts/layout-vertical/LayoutVertical.vue\n                 <LayoutVertical> at src/layouts/vertical/LayoutVertical.vue\n                   <App> at src/App.vue\n                     <Root>, vm.data.map is not a function]"
+    },
+    {
+      "case": "HumanResourcesTest.HrMovementExportTest.movementExcelMatchesEveryDisplayedColumn",
+      "status": "failed",
+      "movement": "earning",
+      "message": "قيمة العمود في الإكسيل لا تطابق بيانات التجربة: النوع expected [استحقاق] but found [earning]"
+    },
+    {
+      "case": "HumanResourcesTest.HrMovementExportTest.movementExcelMatchesEveryDisplayedColumn",
+      "status": "failed",
+      "movement": "deduction",
+      "message": "قيمة العمود في الإكسيل لا تطابق بيانات التجربة: النوع expected [استقطاع] but found [deduction]"
+    }
+  ]
+}

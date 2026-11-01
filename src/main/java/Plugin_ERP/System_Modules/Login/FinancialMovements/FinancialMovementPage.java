@@ -237,6 +237,11 @@ public class FinancialMovementPage extends Abstract {
         return !driver.findElements(By.cssSelector("input[name='value']")).isEmpty();
     }
 
+    @Step("قراءة بيانات السند المحفوظ من صفه في الاستعراض")
+    public Map<String, String> displayedMovement(String note) {
+        return records.displayedValues(note);
+    }
+
     public void identifyMovement(String note, Object code) {
         records.identifyMovement(note, code);
     }

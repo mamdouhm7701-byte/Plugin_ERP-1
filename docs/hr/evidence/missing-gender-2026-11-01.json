@@ -1,0 +1,69 @@
+{
+  "evidence": [
+    {
+      "attempts": [
+        {
+          "action": "app/create",
+          "endpoint": "employees",
+          "id": 132,
+          "status": "SAVED",
+          "values": {
+            "affiliateInformations": [],
+            "arabicName": "QA-HR-8d11060d-89a-case-2-EMP",
+            "basicSalary": "3000",
+            "code": "",
+            "departmentArabicName": null,
+            "departmentCode": null,
+            "departmentEnglishName": null,
+            "departmentId": 51,
+            "divisionArabicName": null,
+            "divisionCode": null,
+            "divisionEnglishName": null,
+            "divisionId": 51,
+            "email": "",
+            "englishName": "QA-HR-8d11060d-89a-case-2-EMP-en",
+            "hireDate": "2026-11-01",
+            "isCustodyResponsible": false,
+            "isShared": false,
+            "isSuspended": false,
+            "jobArabicName": "",
+            "jobCode": 0,
+            "jobEnglishName": "",
+            "jobId": 49,
+            "jobNumber": null,
+            "maritalStatusArabicName": null,
+            "maritalStatusCode": null,
+            "maritalStatusEnglishName": null,
+            "maritalStatusId": 50,
+            "mobileNumber": "",
+            "nationalityArabicName": null,
+            "nationalityCode": null,
+            "nationalityEnglishName": null,
+            "nationalityId": 50,
+            "passportExpirationDate": null,
+            "passportNumber": "",
+            "qualificationArabicName": null,
+            "qualificationCode": null,
+            "qualificationEnglishName": null,
+            "qualificationId": 50,
+            "religionArabicName": null,
+            "religionCode": null,
+            "religionEnglishName": null,
+            "religionId": 49,
+            "residenceExpirationDate": null,
+            "residenceNumber": "",
+            "salaryItems": [],
+            "transactionDate": "2026-11-01",
+            "vacationsBalances": []
+          }
+        }
+      ],
+      "field": "gender",
+      "messages": [],
+      "route": "/employees/"
+    }
+  ],
+  "source": "target\\hr-focused-verification\\allure-results",
+  "cleanup": "تتحقق آلية تنظيف الحالة من نفس اسم الموظف ومعرفه قبل الحذف",
+  "interpretation": "سلوك صحيح بعد توضيح صاحب المشروع: الجنس اختياري. التصنيف السابق كعيب تطبيق أُلغي."
+}

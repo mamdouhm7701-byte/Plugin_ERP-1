@@ -1,0 +1,47 @@
+[
+  {
+    "activity": "CarShowroom",
+    "branchId": "166404810806de56",
+    "navigationLinks": 70,
+    "selectedBrowsers": 1,
+    "branchCleaned": true,
+    "scope": "Live menu/route inventory only, not a business coverage pass",
+    "source": "target/coverage-current-inventory/CAR_SHOWROOM"
+  },
+  {
+    "activity": "Concrete",
+    "branchId": "d96a85ada4c87e14",
+    "navigationLinks": 79,
+    "selectedBrowsers": 1,
+    "branchCleaned": true,
+    "scope": "Live menu/route inventory only, not a business coverage pass",
+    "source": "target/coverage-current-inventory/CONCRETE"
+  },
+  {
+    "activity": "Construction",
+    "branchId": "de676e9527c8e92b",
+    "navigationLinks": 70,
+    "selectedBrowsers": 1,
+    "branchCleaned": true,
+    "scope": "Live menu/route inventory only, not a business coverage pass",
+    "source": "target/coverage-current-inventory/CONSTRUCTION"
+  },
+  {
+    "activity": "Public",
+    "branchId": "3f6e42ba2254dc11",
+    "navigationLinks": 69,
+    "selectedBrowsers": 1,
+    "branchCleaned": true,
+    "scope": "Live menu/route inventory only, not a business coverage pass",
+    "source": "target/coverage-current-inventory/PUBLIC"
+  },
+  {
+    "activity": "Restaurant",
+    "branchId": "aa94902a09527e25",
+    "navigationLinks": 73,
+    "selectedBrowsers": 1,
+    "branchCleaned": true,
+    "scope": "Live menu/route inventory only, not a business coverage pass",
+    "source": "target/coverage-current-inventory/RESTAURANT"
+  }
+]

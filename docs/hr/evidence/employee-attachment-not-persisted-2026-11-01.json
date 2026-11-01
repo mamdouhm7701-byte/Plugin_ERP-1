@@ -1,0 +1,12 @@
+{
+  "case": "HumanResourcesTest.HrEmployeeDocumentsTest.savesEmployeeAttachment",
+  "savedMetadata": [
+    {
+      "attachmentFileExtension": "",
+      "employeeId": 357,
+      "attachmentUrl": ""
+    }
+  ],
+  "recheckSeconds": 10,
+  "result": "No attachmentUrl returned; photo using the same PNG saved successfully in a separate case."
+}

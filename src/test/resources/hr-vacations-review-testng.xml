@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: طلبات الإجازات فقط؛ حالات مستقلة للإضافة والتعديل والحذف وإلغاء الحذف والاستعراض والرصيد ورفض التواريخ الخاطئة أو تجاوز الرصيد. -->
+<!DOCTYPE suite
+  SYSTEM 'https://testng.org/testng-1.0.dtd'>
+<suite name="HR vacation requests review" parallel="none">
+  <test name="Vacation requests and balances">
+    <classes>
+      <class name="HumanResourcesTest.HrVacationRequestTest"/>
+    </classes>
+  </test>
+</suite>

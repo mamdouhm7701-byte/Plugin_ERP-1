@@ -9,6 +9,12 @@
     </listeners>
     <test name="Configuration, arithmetic and owned fixture recovery" preserve-order="true">
         <classes>
+            <class name="Plugin_ERP.Business.HumanResources.HrSalaryExpectationTest"/>
+            <class name="Plugin_ERP.Util.HrWorkspaceContractTest"/>
+            <class name="Plugin_ERP.Util.Allur.HrScenarioDescriptionTest"/>
+            <class name="HumanResourcesTest.HrReportAssertionsTest"/>
+            <class name="Plugin_ERP.Util.DisplayedTableRowTest"/>
+            <class name="FinancialMovementsTest.FinancialListAssertionsTest"/>
             <class name="TestSupport.AccountCleanupSchedulingTest"/>
             <class name="Plugin_ERP.Util.ApiLoginSessionTest"/>
             <class name="SuiteSupport.ClassTimingOrderTest"/>

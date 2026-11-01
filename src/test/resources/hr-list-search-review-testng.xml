@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: مراجعة البحث في استعراض كل نوع من حركات الموظفين بنتائج معروفة ورفض البحث غير المطابق. -->
+<!DOCTYPE suite
+  SYSTEM 'https://testng.org/testng-1.0.dtd'>
+<suite name="HR movement list search" parallel="none">
+  <test name="Movement list search">
+    <classes>
+      <class name="HumanResourcesTest.HrMovementSearchTest"/>
+    </classes>
+  </test>
+</suite>

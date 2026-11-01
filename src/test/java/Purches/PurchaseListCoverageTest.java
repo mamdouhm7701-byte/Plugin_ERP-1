@@ -52,6 +52,16 @@ public final class PurchaseListCoverageTest extends PurchaseScenarioTest {
         scope(a, b);
         page.puListText("filteredCode", data.read(a).get("code").toString());
         page.puWaitListIds(Set.of(a.id()));
+        var displayed =
+                Plugin_ERP.Util.DisplayedTableRow.findByCode(
+                        driver, data.read(a).get("code").toString());
+        TestSupport.DisplayedRowAssertions.text(displayed, data.supplier().name(), "المتعامل");
+        TestSupport.DisplayedRowAssertions.text(displayed, date, "تاريخ الحركة");
+        TestSupport.DisplayedRowAssertions.amount(
+                displayed, a.values().get("net").toString(), "الصافي", "الصافى");
+        TestSupport.DisplayedRowAssertions.amount(displayed, "0", "المدفوع");
+        TestSupport.DisplayedRowAssertions.amount(
+                displayed, a.values().get("net").toString(), "الباقي", "المتبقي");
     }
 
     @Test

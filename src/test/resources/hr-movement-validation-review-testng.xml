@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: ترك كل حقل مطلوب من حركات الموظف فارغًا وحده، ومراجعة التنبيه وعدم حفظ حركة ناقصة. -->
+<!DOCTYPE suite
+  SYSTEM 'https://testng.org/testng-1.0.dtd'>
+<suite name="HR movement required fields review" parallel="none">
+  <test name="Each required movement field">
+    <classes>
+      <class name="HumanResourcesTest.HrMovementRequiredFieldsTest"/>
+    </classes>
+  </test>
+</suite>

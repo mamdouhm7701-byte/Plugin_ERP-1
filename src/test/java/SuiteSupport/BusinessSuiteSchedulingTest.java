@@ -96,10 +96,10 @@ public final class BusinessSuiteSchedulingTest {
         Assert.assertEquals(parallel.getDataProviderThreadCount(), 1);
         Assert.assertEquals(parallel.getTests().getFirst().getXmlClasses().size(), 2);
         Assert.assertEquals(
-                parallel.getTests()
-                        .getFirst()
-                        .getXmlClasses()
-                        .getFirst()
+                parallel.getTests().getFirst().getXmlClasses().stream()
+                        .filter(c -> c.getName().equals("CoverageTest.TablesCoverageTest"))
+                        .findFirst()
+                        .orElseThrow()
                         .getIncludedMethods()
                         .getFirst()
                         .getName(),

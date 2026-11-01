@@ -1,0 +1,285 @@
+[
+  {
+    "case": "HumanResourcesTest.HrEmployeeReportFiltersTest.statusFilterMatchesEmployeeWorkStatus",
+    "status": "failed",
+    "reason": "جدول التقرير خالٍ من صف بيانات واحد للموظف QA-HR-4e6cbe91-78b-case-9-EMP-9؛ عنوان الفلتر ليس صف بيانات",
+    "visibleCellCount": 30,
+    "testEmployeeCells": [
+      {
+        "text": "QA-HR-4e6cbe91-78b-case-9-definition-7",
+        "y": 321.7882080078125,
+        "page": "document"
+      }
+    ]
+  },
+  {
+    "case": "HumanResourcesTest.HrMovementReportsTest.vacationReportContainsEmployeeBalance",
+    "status": "failed",
+    "reason": "جدول التقرير خالٍ من صف بيانات واحد للموظف QA-HR-477af0f7-814-case-6-EMP-8؛ عنوان الفلتر ليس صف بيانات",
+    "visibleCellCount": 33,
+    "testEmployeeCells": [
+      {
+        "text": "QA-HR-477af0f7-814-reference-divisions",
+        "y": 321.7882080078125,
+        "page": "document"
+      },
+      {
+        "text": "QA-HR-477af0f7-814-reference-departments",
+        "y": 321.7882080078125,
+        "page": "document"
+      },
+      {
+        "text": "QA-HR-477af0f7-814-case-6-EMP-8",
+        "y": 324.1840515136719,
+        "page": "document"
+      }
+    ]
+  },
+  {
+    "case": "HumanResourcesTest.HrEmployeeReportFiltersTest.statusFilterMatchesEmployeeWorkStatus",
+    "status": "failed",
+    "reason": "جدول التقرير خالٍ من صف بيانات واحد للموظف QA-HR-4e6cbe91-78b-case-10-EMP-8؛ عنوان الفلتر ليس صف بيانات",
+    "visibleCellCount": 30,
+    "testEmployeeCells": [
+      {
+        "text": "QA-HR-4e6cbe91-78b-case-10-definition-7",
+        "y": 321.7882080078125,
+        "page": "document"
+      }
+    ]
+  },
+  {
+    "case": "HumanResourcesTest.HrEmployeeReportFiltersTest.referenceFilterIncludesOnlyItsEmployee",
+    "status": "failed",
+    "reason": "جدول التقرير خالٍ من صف بيانات واحد للموظف QA-HR-4e6cbe91-78b-case-3-EMP-8؛ عنوان الفلتر ليس صف بيانات",
+    "visibleCellCount": 30,
+    "testEmployeeCells": [
+      {
+        "text": "QA-HR-4e6cbe91-78b-case-3-definition-7",
+        "y": 321.7882080078125,
+        "page": "document"
+      }
+    ]
+  },
+  {
+    "case": "HumanResourcesTest.HrEmployeeReportFiltersTest.statusFilterMatchesEmployeeWorkStatus",
+    "status": "failed",
+    "reason": "جدول التقرير خالٍ من صف بيانات واحد للموظف QA-HR-4e6cbe91-78b-case-7-EMP-8؛ عنوان الفلتر ليس صف بيانات",
+    "visibleCellCount": 38,
+    "testEmployeeCells": [
+      {
+        "text": "QA-HR-4e6cbe91-78b-case-7-definition-7",
+        "y": 362.76043701171875,
+        "page": "document"
+      }
+    ]
+  },
+  {
+    "case": "HumanResourcesTest.HrMovementReportsTest.movementReportContainsOwnedAmount",
+    "status": "failed",
+    "reason": "جدول التقرير خالٍ من صف بيانات واحد للموظف QA-HR-477af0f7-814-case-3-EMP-7؛ عنوان الفلتر ليس صف بيانات",
+    "visibleCellCount": 32,
+    "testEmployeeCells": [
+      {
+        "text": "QA-HR-477af0f7-814-case-3-EMP-7",
+        "y": 361.2153015136719,
+        "page": "document"
+      },
+      {
+        "text": "QA-HR-477af0f7-814-reference-departments",
+        "y": 361.2153015136719,
+        "page": "document"
+      },
+      {
+        "text": "QA-HR-477af0f7-814-reference-divisions",
+        "y": 400.88543701171875,
+        "page": "document"
+      },
+      {
+        "text": "QA-HR-477af0f7-814-reference-jobs",
+        "y": 400.88543701171875,
+        "page": "document"
+      }
+    ]
+  },
+  {
+    "case": "HumanResourcesTest.HrEmployeeReportFiltersTest.referenceFilterIncludesOnlyItsEmployee",
+    "status": "failed",
+    "reason": "جدول التقرير خالٍ من صف بيانات واحد للموظف QA-HR-4e6cbe91-78b-case-4-EMP-8؛ عنوان الفلتر ليس صف بيانات",
+    "visibleCellCount": 30,
+    "testEmployeeCells": [
+      {
+        "text": "QA-HR-4e6cbe91-78b-case-4-definition-7",
+        "y": 321.7882080078125,
+        "page": "document"
+      }
+    ]
+  },
+  {
+    "case": "HumanResourcesTest.HrEmployeeReportFiltersTest.statusFilterMatchesEmployeeWorkStatus",
+    "status": "failed",
+    "reason": "جدول التقرير خالٍ من صف بيانات واحد للموظف QA-HR-4e6cbe91-78b-case-8-EMP-8؛ عنوان الفلتر ليس صف بيانات",
+    "visibleCellCount": 30,
+    "testEmployeeCells": [
+      {
+        "text": "QA-HR-4e6cbe91-78b-case-8-definition-7",
+        "y": 321.7882080078125,
+        "page": "document"
+      }
+    ]
+  },
+  {
+    "case": "HumanResourcesTest.HrEmployeeReportFiltersTest.statusFilterMatchesEmployeeWorkStatus",
+    "status": "failed",
+    "reason": "جدول التقرير خالٍ من صف بيانات واحد للموظف QA-HR-4e6cbe91-78b-case-5-EMP-8؛ عنوان الفلتر ليس صف بيانات",
+    "visibleCellCount": 38,
+    "testEmployeeCells": [
+      {
+        "text": "QA-HR-4e6cbe91-78b-case-5-definition-7",
+        "y": 362.76043701171875,
+        "page": "document"
+      }
+    ]
+  },
+  {
+    "case": "HumanResourcesTest.HrEmployeeReportFiltersTest.referenceFilterIncludesOnlyItsEmployee",
+    "status": "failed",
+    "reason": "جدول التقرير خالٍ من صف بيانات واحد للموظف QA-HR-4e6cbe91-78b-case-1-EMP-8؛ عنوان الفلتر ليس صف بيانات",
+    "visibleCellCount": 38,
+    "testEmployeeCells": [
+      {
+        "text": "QA-HR-4e6cbe91-78b-case-1-definition-0",
+        "y": 362.76043701171875,
+        "page": "document"
+      }
+    ]
+  },
+  {
+    "case": "HumanResourcesTest.HrMovementReportsTest.movementReportContainsOwnedAmount",
+    "status": "failed",
+    "reason": "جدول التقرير خالٍ من صف بيانات واحد للموظف QA-HR-477af0f7-814-case-1-EMP-7؛ عنوان الفلتر ليس صف بيانات",
+    "visibleCellCount": 32,
+    "testEmployeeCells": [
+      {
+        "text": "QA-HR-477af0f7-814-reference-departments",
+        "y": 361.2153015136719,
+        "page": "document"
+      },
+      {
+        "text": "QA-HR-477af0f7-814-case-1-EMP-7",
+        "y": 361.2153015136719,
+        "page": "document"
+      },
+      {
+        "text": "QA-HR-477af0f7-814-reference-jobs",
+        "y": 400.88543701171875,
+        "page": "document"
+      },
+      {
+        "text": "QA-HR-477af0f7-814-reference-divisions",
+        "y": 400.88543701171875,
+        "page": "document"
+      }
+    ]
+  },
+  {
+    "case": "HumanResourcesTest.HrMovementReportsTest.movementReportContainsOwnedAmount",
+    "status": "failed",
+    "reason": "جدول التقرير خالٍ من صف بيانات واحد للموظف QA-HR-477af0f7-814-case-2-EMP-7؛ عنوان الفلتر ليس صف بيانات",
+    "visibleCellCount": 32,
+    "testEmployeeCells": [
+      {
+        "text": "QA-HR-477af0f7-814-reference-departments",
+        "y": 354.2361145019531,
+        "page": "document"
+      },
+      {
+        "text": "QA-HR-477af0f7-814-case-2-EMP-7",
+        "y": 354.2361145019531,
+        "page": "document"
+      },
+      {
+        "text": "QA-HR-477af0f7-814-reference-jobs",
+        "y": 393.9062805175781,
+        "page": "document"
+      },
+      {
+        "text": "QA-HR-477af0f7-814-reference-divisions",
+        "y": 393.9062805175781,
+        "page": "document"
+      }
+    ]
+  },
+  {
+    "case": "HumanResourcesTest.HrEmployeeReportFiltersTest.referenceFilterIncludesOnlyItsEmployee",
+    "status": "failed",
+    "reason": "جدول التقرير خالٍ من صف بيانات واحد للموظف QA-HR-4e6cbe91-78b-case-2-EMP-8؛ عنوان الفلتر ليس صف بيانات",
+    "visibleCellCount": 38,
+    "testEmployeeCells": [
+      {
+        "text": "QA-HR-4e6cbe91-78b-case-2-definition-7",
+        "y": 362.76043701171875,
+        "page": "document"
+      }
+    ]
+  },
+  {
+    "case": "HumanResourcesTest.HrEmployeeReportFiltersTest.statusFilterMatchesEmployeeWorkStatus",
+    "status": "failed",
+    "reason": "جدول التقرير خالٍ من صف بيانات واحد للموظف QA-HR-4e6cbe91-78b-case-6-EMP-9؛ عنوان الفلتر ليس صف بيانات",
+    "visibleCellCount": 38,
+    "testEmployeeCells": [
+      {
+        "text": "QA-HR-4e6cbe91-78b-case-6-definition-7",
+        "y": 362.76043701171875,
+        "page": "document"
+      }
+    ]
+  },
+  {
+    "case": "HumanResourcesTest.HrMovementReportsTest.payrollReportContainsCalculatedSalary",
+    "status": "failed",
+    "reason": "جدول التقرير خالٍ من صف بيانات واحد للموظف QA-HR-477af0f7-814-case-5-EMP-7؛ عنوان الفلتر ليس صف بيانات",
+    "visibleCellCount": 28,
+    "testEmployeeCells": [
+      {
+        "text": "QA-HR-477af0f7-814-reference-divisions",
+        "y": 336.076416015625,
+        "page": "document"
+      },
+      {
+        "text": "QA-HR-477af0f7-814-reference-departments",
+        "y": 336.076416015625,
+        "page": "document"
+      },
+      {
+        "text": "QA-HR-477af0f7-814-case-5-EMP-7",
+        "y": 336.076416015625,
+        "page": "document"
+      }
+    ]
+  },
+  {
+    "case": "HumanResourcesTest.HrMovementReportsTest.payrollReportContainsCalculatedSalary",
+    "status": "failed",
+    "reason": "جدول التقرير خالٍ من صف بيانات واحد للموظف QA-HR-477af0f7-814-case-4-EMP-7؛ عنوان الفلتر ليس صف بيانات",
+    "visibleCellCount": 34,
+    "testEmployeeCells": [
+      {
+        "text": "QA-HR-477af0f7-814-reference-divisions",
+        "y": 329.3750305175781,
+        "page": "document"
+      },
+      {
+        "text": "QA-HR-477af0f7-814-reference-departments",
+        "y": 329.3750305175781,
+        "page": "document"
+      },
+      {
+        "text": "QA-HR-477af0f7-814-case-4-EMP-7",
+        "y": 377.5694580078125,
+        "page": "document"
+      }
+    ]
+  }
+]

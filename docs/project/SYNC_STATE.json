@@ -1,0 +1,608 @@
+{
+  "schema_version": 1,
+  "knowledge_base_version": "1.0.3",
+  "initial_analysis_date": "2026-11-01",
+  "analysis_timezone": "Africa/Cairo",
+  "last_successful_analysis": {
+    "analyzed_at_utc": "2026-11-01T16:04:41+00:00",
+    "branch": "TestCodeex",
+    "commit": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+    "analysis_type": "INITIAL_STATIC_ONBOARDING",
+    "status": "COMPLETE",
+    "baseline_kind": "git_head_plus_analyzed_dirty_working_tree",
+    "structural_inventory_complete": true,
+    "semantic_review_scope": "Shared architecture, configuration, lifecycle, fixtures, scheduling, reporting, calculation oracles and representative domain workflows; existing detailed docs cross-referenced. Not a line-by-line behavioral certification.",
+    "working_tree_clean": false,
+    "previous_analyzed_commit": null
+  },
+  "working_tree_manifest": {
+    "path": "docs/project/SOURCE_BASELINE.json",
+    "sha256": "c7596567872e9aa7038eda1a26662b187959de632204b1672240fbe6b869a492",
+    "hash_algorithm": "SHA-256 raw bytes",
+    "includes_preexisting_uncommitted_changes": true,
+    "excludes_knowledge_files_to_avoid_circular_hashes": true
+  },
+  "initially_observed_user_changes": [
+    {
+      "status": " M",
+      "path": "docs/hr/BUSINESS_RULES_AR.md"
+    },
+    {
+      "status": " M",
+      "path": "src/main/java/Plugin_ERP/Business/HumanResources/HrSalaryExpectation.java"
+    },
+    {
+      "status": " M",
+      "path": "src/test/java/HumanResourcesTest/HrAdjustmentLifecycleTest.java"
+    },
+    {
+      "status": " M",
+      "path": "src/test/java/HumanResourcesTest/HrEmployeeSalaryItemsTest.java"
+    },
+    {
+      "status": " M",
+      "path": "src/test/java/Plugin_ERP/Business/HumanResources/HrSalaryExpectationTest.java"
+    },
+    {
+      "status": "??",
+      "path": "src/test/resources/hr-adjustment-calculation-testng.xml"
+    }
+  ],
+  "analyzed_user_changes_at_completion": [
+    {
+      "status": " M",
+      "path": "docs/hr/BUSINESS_RULES_AR.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/hr/CASE_CATALOG_AR.csv"
+    },
+    {
+      "status": " M",
+      "path": "docs/hr/README_AR.md"
+    },
+    {
+      "status": " M",
+      "path": "src/main/java/Plugin_ERP/Business/HumanResources/HrSalaryExpectation.java"
+    },
+    {
+      "status": " M",
+      "path": "src/main/resources/allure-case-descriptions-supplement.json"
+    },
+    {
+      "status": " M",
+      "path": "src/test/java/HumanResourcesTest/HrAdjustmentLifecycleTest.java"
+    },
+    {
+      "status": " M",
+      "path": "src/test/java/HumanResourcesTest/HrEmployeeSalaryItemsTest.java"
+    },
+    {
+      "status": " M",
+      "path": "src/test/java/Plugin_ERP/Business/HumanResources/HrSalaryExpectationTest.java"
+    },
+    {
+      "status": "??",
+      "path": ".run/HR - Adjustment calculations.run.xml"
+    },
+    {
+      "status": "??",
+      "path": "docs/hr/evidence/confirmed-adjustment-calculations-2026-11-01.json"
+    },
+    {
+      "status": "??",
+      "path": "src/test/resources/hr-adjustment-calculation-testng.xml"
+    }
+  ],
+  "concurrent_change_note": "HR catalogue, report descriptions, README, IntelliJ runner and focused result evidence were added/updated independently during onboarding and statically reviewed before capture. No such implementation or execution was performed by this task.",
+  "knowledge_files_created": [
+    "AGENTS.md",
+    "docs/features/README.md",
+    "docs/project/ARCHITECTURE.md",
+    "docs/project/AUTOMATION_ARCHITECTURE.md",
+    "docs/project/AUTOMATION_STANDARDS.md",
+    "docs/project/BUSINESS_RULES.md",
+    "docs/project/CHANGELOG.md",
+    "docs/project/DECISION_LOG.md",
+    "docs/project/DEPENDENCIES.md",
+    "docs/project/MODULE_MAP.md",
+    "docs/project/PROJECT_OVERVIEW.md",
+    "docs/project/REUSABLE_COMPONENTS.md",
+    "docs/project/SOURCE_BASELINE.json",
+    "docs/project/SYNC_STATE.json",
+    "docs/project/TEST_COVERAGE.md"
+  ],
+  "inventory": {
+    "main_java_files": 296,
+    "test_java_files": 570,
+    "test_annotation_occurrences": 1777,
+    "test_resource_xml_files": 89,
+    "testng_suite_xml_files": 89,
+    "manifest_files": 1369
+  },
+  "authorization": {
+    "scope": "Initial onboarding, static inspection and knowledge-base creation only",
+    "new_feature_created": false,
+    "implementation_modified_by_onboarding": false,
+    "tests_executed_by_onboarding": false,
+    "browsers_launched_by_onboarding": false,
+    "live_application_access_by_onboarding": false,
+    "external_data_mutated_by_onboarding": false,
+    "messages_or_reports_sent_by_onboarding": false,
+    "committed": false,
+    "pushed": false
+  },
+  "static_document_validation": {
+    "local_markdown_links": "VALID",
+    "manifest_inputs_stable_during_capture": true,
+    "json_serialization": "VALID",
+    "production_and_automation_edits_by_onboarding": 0,
+    "project_test_or_validation_scripts_run": false
+  },
+  "synchronization_report": {
+    "previous_analyzed_commit": null,
+    "current_commit": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+    "current_branch": "TestCodeex",
+    "changed_modules_since_previous_baseline": [
+      "Initial baseline: all represented modules inventoried",
+      "HR local calculation/test/catalogue/runner/evidence changes included"
+    ],
+    "impacted_components": [
+      "HrSalaryExpectation",
+      "HrAdjustmentLifecycleTest",
+      "HrEmployeeSalaryItemsTest",
+      "HrSalaryExpectationTest",
+      "Allure supplemental case descriptions",
+      "HR case catalogue and targeted suite/IntelliJ runner"
+    ],
+    "updated_knowledge_files": [
+      "AGENTS.md",
+      "docs/features/README.md",
+      "docs/project/ARCHITECTURE.md",
+      "docs/project/AUTOMATION_ARCHITECTURE.md",
+      "docs/project/AUTOMATION_STANDARDS.md",
+      "docs/project/BUSINESS_RULES.md",
+      "docs/project/CHANGELOG.md",
+      "docs/project/DECISION_LOG.md",
+      "docs/project/DEPENDENCIES.md",
+      "docs/project/MODULE_MAP.md",
+      "docs/project/PROJECT_OVERVIEW.md",
+      "docs/project/REUSABLE_COMPONENTS.md",
+      "docs/project/SOURCE_BASELINE.json",
+      "docs/project/SYNC_STATE.json",
+      "docs/project/TEST_COVERAGE.md"
+    ],
+    "unresolved_issues": [
+      "R-001: fractional monetary tolerance policy",
+      "R-002: historical count drift; no resolved runtime inventory",
+      "R-003: pre-existing local changes remain uncommitted",
+      "R-004 to R-012: documented architecture/business/evidence limits; see DECISION_LOG.md"
+    ],
+    "broader_review_required_now": false,
+    "broader_review_note": "Initial architecture onboarding complete. Focused business questions and live qualification remain deferred until a relevant feature and explicit execution authorization."
+  },
+  "next_session": {
+    "mode": "incremental",
+    "read_first": [
+      "AGENTS.md",
+      "docs/project/PROJECT_OVERVIEW.md",
+      "docs/project/SYNC_STATE.json"
+    ],
+    "procedure": "docs/project/ARCHITECTURE.md#incremental-synchronization-procedure",
+    "do_not_advance_baseline_if_analysis_incomplete": true,
+    "pending_feature_request": false,
+    "active_feature_id": "PERF-STORE-001",
+    "next_action": "Worker stores now enabled automatically by checked-in settings for six classes in verified run-owned branches. Full local CI 1134 passed after default change; 3-browser native six-class/full Smoke evidence retained. Broader Regression/policy/repeatability remain unverified; no live process active."
+  },
+  "deliverable_language_policy": {
+    "discussion": "Egyptian Arabic",
+    "user_story": "Professional Arabic, including headings, requirements, business rules and acceptance criteria",
+    "manual_test_cases": "Professional Arabic, including headings, steps and expected results",
+    "other_technical_documentation": "English",
+    "code_identifiers_and_file_names": "English",
+    "source": "Explicit user correction, 2026-11-01",
+    "decision": "DEC-009"
+  },
+  "documentation_updates": [
+    {
+      "date": "2026-11-01",
+      "recorded_at_utc": "2026-11-01T16:10:13+00:00",
+      "version": "1.0.1",
+      "scope": "Persist Arabic User Story and Manual Test Case preference",
+      "previous_commit": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+      "current_commit": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+      "branch": "TestCodeex",
+      "source_manifest_inputs_changed": [],
+      "source_baseline_advanced": false,
+      "updated_files": [
+        "AGENTS.md",
+        "docs/features/README.md",
+        "docs/project/AUTOMATION_STANDARDS.md",
+        "docs/project/PROJECT_OVERVIEW.md",
+        "docs/project/CHANGELOG.md",
+        "docs/project/DECISION_LOG.md",
+        "docs/project/SYNC_STATE.json"
+      ],
+      "implementation_modules_changed": [],
+      "approval_rules_changed": false,
+      "unresolved_issues": "No new issue; existing onboarding risks remain recorded.",
+      "broader_review_required": false
+    },
+    {
+      "date": "2026-11-01",
+      "recorded_at_utc": "2026-11-01T16:34:57+00:00",
+      "version": "1.0.2",
+      "scope": "PERF-STORE-001 focused static performance analysis and approval package",
+      "previous_commit": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+      "current_commit": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+      "branch": "TestCodeex",
+      "source_manifest_files_checked": 1369,
+      "source_manifest_inputs_changed": [],
+      "source_baseline_advanced": false,
+      "updated_files": [
+        "docs/features/PERF-STORE-001/APPROVAL.md",
+        "docs/features/PERF-STORE-001/AUTOMATION_PLAN.md",
+        "docs/features/PERF-STORE-001/IMPACT_ANALYSIS.md",
+        "docs/features/PERF-STORE-001/MANUAL_TEST_CASES.md",
+        "docs/features/PERF-STORE-001/README.md",
+        "docs/features/PERF-STORE-001/TRACEABILITY_MATRIX.md",
+        "docs/features/PERF-STORE-001/USER_STORY.md",
+        "docs/project/PROJECT_OVERVIEW.md",
+        "docs/project/DECISION_LOG.md",
+        "docs/project/CHANGELOG.md",
+        "docs/project/SYNC_STATE.json"
+      ],
+      "implementation_modules_changed": [],
+      "approval_rules_changed": false,
+      "tests_or_live_operations_performed": false,
+      "unresolved_issues": [
+        "Revision-specific User Story r1 and Manual Test Cases r1 approval pending",
+        "Worker/stage binding, complete dependency ownership, account readback fields and profile cleanup boundary remain preparation dependencies",
+        "Separate execution authorization not requested; implementation not prepared"
+      ],
+      "broader_review_required": false
+    },
+    {
+      "date": "2026-11-01",
+      "recorded_at_utc": "2026-11-01T16:46:58+00:00",
+      "version": "1.0.3",
+      "scope": "Reusable prompt and single-Story approval policy; align pending feature governance only",
+      "previous_commit": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+      "current_commit": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+      "branch": "TestCodeex",
+      "source_manifest_files_checked": 1369,
+      "source_manifest_inputs_changed": [
+        "config/report-mail.properties"
+      ],
+      "source_baseline_advanced": false,
+      "updated_files": [
+        "AGENTS.md",
+        "docs/features/README.md",
+        "docs/features/PERF-STORE-001/APPROVAL.md",
+        "docs/features/PERF-STORE-001/AUTOMATION_PLAN.md",
+        "docs/features/PERF-STORE-001/README.md",
+        "docs/features/PERF-STORE-001/USER_STORY.md",
+        "docs/features/PERF-STORE-001/MANUAL_TEST_CASES.md",
+        "docs/features/PERF-STORE-001/TRACEABILITY_MATRIX.md",
+        "docs/project/ERP_PARTNER_PROMPT.md",
+        "docs/project/AUTOMATION_STANDARDS.md",
+        "docs/project/PROJECT_OVERVIEW.md",
+        "docs/project/CHANGELOG.md",
+        "docs/project/DECISION_LOG.md",
+        "docs/project/SYNC_STATE.json"
+      ],
+      "implementation_modules_changed_by_this_task": [],
+      "approval_rules_changed": true,
+      "feature_approvals_granted": false,
+      "tests_or_live_operations_performed": false,
+      "unresolved_issues": [
+        "Pending Story approval and unspecified live environment/data scope",
+        "External configuration changes detected during documentation work are not incorporated into source baseline; inspect before dependent execution"
+      ],
+      "broader_review_required": false
+    }
+  ],
+  "latest_feature_analysis": {
+    "feature_id": "PERF-STORE-001",
+    "analyzed_at_utc": "2026-11-01T16:34:57+00:00",
+    "status": "THREE_WORKER_NATIVE_SIX_CLASS_AND_FULL_SMOKE_PASSED_CLEANUP_COMPLETE",
+    "previous_analyzed_commit": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+    "current_commit": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+    "branch": "TestCodeex",
+    "source_manifest_sha256": "c7596567872e9aa7038eda1a26662b187959de632204b1672240fbe6b869a492",
+    "source_manifest_files_unchanged": 1369,
+    "unmanifested_service_descriptors": {
+      "count": 3,
+      "result": "Existing HEAD content matches after CRLF normalization; no source change."
+    },
+    "impacted_modules": [
+      "ERP sales/purchasing/store/products fixture ownership",
+      "TestSupport shared lifecycle/guards/journals/recovery",
+      "SuiteSupport worker/profile/root cleanup and cleanup catalogue"
+    ],
+    "changed_implementation_files": [
+      "src/test/java/Invoice/SalesBranchStores.java",
+      "src/test/java/Invoice/SalesTestData.java",
+      "src/test/java/Plugin_ERP/Tests/LoginTest/BaseTest.java",
+      "src/test/java/ProductsTest/ProductsTestData.java",
+      "src/test/java/Purches/PurchaseTestData.java",
+      "src/test/java/StoreTest/StoreBranchStores.java",
+      "src/test/java/StoreTest/StoreTestData.java",
+      "src/test/java/SuiteSupport/BusinessRunListener.java",
+      "src/test/java/SuiteSupport/CleanupRunCatalog.java",
+      "src/test/java/SuiteSupport/CleanupRunExecution.java",
+      "src/test/java/TestSupport/FixtureOwnership.java",
+      "src/test/java/TestSupport/FixtureRecoveryJournal.java",
+      "src/test/java/TestSupport/PendingFixtureWrites.java",
+      "src/test/java/Invoice/WorkerStoreProvider.java",
+      "src/test/java/TestSupport/WorkerStoreHealth.java",
+      "src/test/java/TestSupport/WorkerStoreHealthTest.java",
+      "src/test/java/TestSupport/WorkerStoreJournal.java",
+      "src/test/java/TestSupport/WorkerStorePool.java",
+      "src/test/java/TestSupport/WorkerStorePoolTest.java",
+      "src/test/java/TestSupport/WorkerStoreRecovery.java",
+      "src/test/java/TestSupport/WorkerStoreReferences.java",
+      "src/test/java/TestSupport/WorkerStoreRuntime.java",
+      "src/test/java/TestSupport/WorkerStoreRuntimeTest.java",
+      "src/test/java/TestSupport/WorkerStoreTestData.java",
+      "src/test/java/Invoice/SalesRecordDeletion.java",
+      "src/test/java/SuiteSupport/BusinessBranchPreparation.java",
+      "src/main/java/Plugin_ERP/Util/Allur/ReportMail.java",
+      "src/test/java/Plugin_ERP/Util/Allur/ReportMailTest.java",
+      "src/main/resources/performance.properties",
+      "src/test/resources/ci-testng.xml",
+      "src/test/resources/additional/standalone/fixture-lifecycle-testng.xml"
+    ],
+    "documents": [
+      "docs/features/PERF-STORE-001/APPROVAL.md",
+      "docs/features/PERF-STORE-001/AUTOMATION_PLAN.md",
+      "docs/features/PERF-STORE-001/IMPACT_ANALYSIS.md",
+      "docs/features/PERF-STORE-001/MANUAL_TEST_CASES.md",
+      "docs/features/PERF-STORE-001/README.md",
+      "docs/features/PERF-STORE-001/TRACEABILITY_MATRIX.md",
+      "docs/features/PERF-STORE-001/USER_STORY.md",
+      "docs/project/PROJECT_OVERVIEW.md",
+      "docs/project/DECISION_LOG.md",
+      "docs/project/CHANGELOG.md",
+      "docs/project/SYNC_STATE.json"
+    ],
+    "document_approval": {
+      "user_story": {
+        "revision": "r2",
+        "sha256": "d1ef43fa460b59ed636298d24edc5025631506d3e4f58c130b4e938f1643a5eb",
+        "status": "PENDING"
+      },
+      "manual_test_cases": {
+        "revision": "r2",
+        "sha256": "50363d04de2df037c7bc47f33d4f51d4cbdbd0bb4019744ff3d4946a08b8c36e",
+        "status": "NOT_REQUIRED"
+      }
+    },
+    "implementation_status": "IMPLEMENTED_OPT_IN",
+    "execution_status": "DEMO_NATIVE_SINGLE_WORKER_PASSED_PARALLEL_SETUP_BLOCKED_RECOVERY_COMPLETE",
+    "local_markdown_links_checked": 63,
+    "local_markdown_links": "VALID",
+    "requirements": 12,
+    "acceptance_criteria": 10,
+    "manual_cases_designed": 20,
+    "manual_cases_executed": 0,
+    "baseline_advanced": false,
+    "governance_update": {
+      "date": "2026-11-01",
+      "policy": "Story-only approval; ordinary tests/plans/refinements have no separate approval gate",
+      "business_requirements_changed": false,
+      "acceptance_criteria_changed": false,
+      "test_scenarios_changed": false,
+      "execution_scope": "Live environment/data scope not specified by this policy update; no execution performed"
+    },
+    "document_gate": "NOT_REQUIRED_FOR_THIS_ROUTINE_IMPROVEMENT_BY_EXPLICIT_USER_CORRECTION",
+    "local_verification": {
+      "tests": 1134,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "log": "final-ci-no-delivery.log",
+      "smtp_acceptance_messages": 0
+    },
+    "remaining_verification": [
+      "Broader Regression and policy-round combinations",
+      "Repeated stability and matched complete three-worker class/worker benchmark"
+    ],
+    "unrelated_concurrent_change_preserved": "config/report-mail.properties differs from analyzed baseline; not edited by this performance task",
+    "latest_reviewed_at_utc": "2026-11-01T18:08:02+00:00",
+    "native_unique_methods_verified": 6,
+    "comparison": {
+      "classMillis": 307924,
+      "workerMillis": 226113,
+      "savedPercent": 26.57,
+      "repeatPairs": 1,
+      "includesFinalCleanup": true
+    },
+    "two_worker_round": {
+      "selected": 4,
+      "passed": 2,
+      "skipped": 2,
+      "setup_failures": 2,
+      "qualified": false,
+      "cleanup": "Recovered; scopes empty; branch DELETED"
+    },
+    "owned_cleanup_audit": {
+      "branchesCreated": 10,
+      "branchesDeleted": 10,
+      "remaining": 0
+    },
+    "delivery_incident": "Earlier local CI unexpectedly sent mail because run disable was ignored; guard corrected; final CI explicitly disabled with no acceptance log. User private config unchanged.",
+    "two_worker_repeat": {
+      "selected": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "workers": 2,
+      "status": 0,
+      "elapsedMillis": 267122,
+      "scopes": [
+        {
+          "storesCreated": 2,
+          "storesRemoved": 2,
+          "scope": "38e31b3c-7bf",
+          "refusals": 0,
+          "cleaned": true,
+          "worker": 58,
+          "reuseChecks": 2
+        },
+        {
+          "storesCreated": 2,
+          "storesRemoved": 2,
+          "scope": "06baeb85-600",
+          "refusals": 0,
+          "cleaned": true,
+          "worker": 59,
+          "reuseChecks": 2
+        }
+      ],
+      "branchDeleted": true,
+      "navigationProbe": {
+        "workers": 2,
+        "cyclesPerWorker": 2,
+        "passed": 4,
+        "strategy": "EAGER"
+      },
+      "cause": "Previous renderer loading failure did not reproduce; no code fix or permanent resolution claimed",
+      "taskOwnedBranchesCreated": 7,
+      "taskOwnedBranchesDeleted": 7
+    },
+    "three_worker_qualification": {
+      "date": "2026-11-01",
+      "firstThreeWorkerTrial": {
+        "selected": 6,
+        "passed": 5,
+        "failed": 1,
+        "issue": "Transfer source dropdown cleared; barcode field disabled",
+        "cleanup": "Branch deleted and all worker scope resources cleaned"
+      },
+      "correction": "Reconfirm exact owned source/destination selections after destination hydration before any item is added; source-only re-selection limited to unsaved form",
+      "localContracts": {
+        "passed": 64,
+        "failed": 0,
+        "skipped": 0
+      },
+      "threeWorkerRepeat": {
+        "selected": 6,
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0,
+        "workers": 3,
+        "elapsedMillis": 324495,
+        "branchDeleted": true,
+        "poolScopes": [
+          {
+            "storesCreated": 2,
+            "storesRemoved": 2,
+            "scope": "23b879f8-6d4",
+            "refusals": 0,
+            "cleaned": true,
+            "worker": 62,
+            "reuseChecks": 2
+          },
+          {
+            "storesCreated": 2,
+            "storesRemoved": 2,
+            "scope": "cfabb9a0-827",
+            "refusals": 0,
+            "cleaned": true,
+            "worker": 63,
+            "reuseChecks": 2
+          },
+          {
+            "storesCreated": 2,
+            "storesRemoved": 2,
+            "scope": "ecbb4889-d65",
+            "refusals": 0,
+            "cleaned": true,
+            "worker": 64,
+            "reuseChecks": 1
+          }
+        ]
+      },
+      "fullSmokeThreeWorkers": {
+        "selected": 20,
+        "passed": 20,
+        "failed": 0,
+        "skipped": 0,
+        "status": 0,
+        "workers": 3,
+        "elapsedMillis": 963932,
+        "branchDeleted": true,
+        "scopes": [
+          {
+            "storesCreated": 2,
+            "storesRemoved": 2,
+            "refusals": 0,
+            "scope": "ab870a18-930",
+            "cleaned": true,
+            "worker": 64,
+            "reuseChecks": 2
+          },
+          {
+            "storesCreated": 2,
+            "storesRemoved": 2,
+            "refusals": 0,
+            "scope": "b9b831c4-adb",
+            "cleaned": true,
+            "worker": 65,
+            "reuseChecks": 2
+          },
+          {
+            "storesCreated": 2,
+            "storesRemoved": 2,
+            "refusals": 0,
+            "scope": "7d239246-d23",
+            "cleaned": true,
+            "worker": 66,
+            "reuseChecks": 2
+          }
+        ],
+        "scope": "Complete native Restaurant Smoke plus selected activity/policy/additional-tax additions",
+        "performanceLimit": "No matched three-worker class-mode full Smoke baseline executed; no suite-wide speed gain claimed"
+      },
+      "taskOwnedBranchesCreated": 10,
+      "taskOwnedBranchesDeleted": 10,
+      "changedFilesSha256": {
+        "src/main/java/Plugin_ERP/System_Modules/Login/StoreModel/StoreModulePage.java": "f996ee09ec619877032d95a99d0318e2eeead1d72367013cdb025f9126ec20c7",
+        "src/test/java/StoreTest/StorePreparationSteps.java": "8afea881fc4b802d13f6fadf346b81d24499dea559f984c10dd8f993a807c447"
+      }
+    },
+    "default_enablement": {
+      "scope": "worker",
+      "source": "src/main/resources/performance.properties",
+      "reason": "Explicit user request to activate automatically after completed 3-browser representative and full Smoke qualification",
+      "eligible_classes_expanded": false,
+      "nonowned_reference_profiles": "legacy class lifecycle",
+      "validation": {
+        "tests": 1134,
+        "failed": 0,
+        "skipped": 0,
+        "evidence": "docs/features/PERF-STORE-001/evidence/default-enablement-2026-11-01.json"
+      }
+    }
+  },
+  "approval_policy": {
+    "effective_date": "2026-11-01",
+    "decision": "DEC-011",
+    "requested_story_workflow_gate": "User Story only, identified feature/revision",
+    "manual_test_case_approval_required": false,
+    "routine_fix_improvement_document_gate_required": false,
+    "ordinary_design_code_refinements_require_approval": false,
+    "new_story_approval_trigger": "Material change to approved business behavior, accounting/security rules or scope",
+    "execution": "Continue within Story/task-authorized scope; clarify missing live environment/selections/data limits, without redundant approval for already authorized scope",
+    "policy_change_approves_pending_features": false,
+    "policy_change_authorizes_tests": false
+  },
+  "pending_incremental_analysis": {
+    "paths": [
+      "config/report-mail.properties"
+    ],
+    "reason": "Changed independently during prompt maintenance; values not copied or modified; old successful source baseline retained.",
+    "baseline_advanced": false
+  }
+}

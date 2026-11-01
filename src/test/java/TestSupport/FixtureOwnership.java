@@ -22,11 +22,13 @@ public final class FixtureOwnership {
                 || !java.util.Objects.equals(record.values().get("storeId"), stored.get("storeId")))
             return false;
         if (created.stream()
-                .noneMatch(
-                        r ->
-                                r.endpoint().equals("Stores")
-                                        && r.id().equals(stored.get("storeId"))
-                                        && r.name().startsWith(prefix))) return false;
+                        .noneMatch(
+                                r ->
+                                        r.endpoint().equals("Stores")
+                                                && r.id().equals(stored.get("storeId"))
+                                                && r.name().startsWith(prefix))
+                && !WorkerStoreReferences.ownsStore(prefix, stored.get("storeId"), created))
+            return false;
         if (!(stored.get("lines") instanceof List<?> lines)
                 || lines.isEmpty()
                 || !(record.values().get("lines") instanceof List<?> expected)) return false;

@@ -1,4 +1,4 @@
-/* شرح الملف: يراجع حساب أيام التعيين وفبراير والسنة الكبيسة، ويثبت أساس 365 والنسبة من الأساسي دون نسخ أرقام التطبيق. */
+/* شرح الملف: يثبت أمثلة الاستحقاق والاستقطاع من أساسي 5000: نسبة 10% = 500، ويوم = 164.38، وأربع ساعات = 82.19. يراجع التقريب في نهاية الحساب، مع بقاء اختبارات أول راتب والتقويم مستقلة. */
 package Plugin_ERP.Business.HumanResources;
 
 import java.math.*;
@@ -82,10 +82,30 @@ public final class HrSalaryExpectationTest {
         Assert.assertEquals(
                 HrSalaryExpectation.finalAmount(
                         HrSalaryExpectation.itemTotal(
-                                new BigDecimal("3000"),
-                                nature,
-                                new BigDecimal(value),
-                                new BigDecimal("8"))),
+                                new BigDecimal("3000"), nature, new BigDecimal(value))),
+                new BigDecimal(expected));
+    }
+
+    @DataProvider
+    public Object[][] confirmedFiveThousandExamples() {
+        return new Object[][] {
+            {HrSalaryExpectation.ItemNature.PERCENTAGE, "10", "500.00"},
+            {HrSalaryExpectation.ItemNature.DAYS, "1", "164.38"},
+            {HrSalaryExpectation.ItemNature.DAYS, "2", "328.77"},
+            {HrSalaryExpectation.ItemNature.DAYS, "1.5", "246.58"},
+            {HrSalaryExpectation.ItemNature.HOURS, "4", "82.19"},
+            {HrSalaryExpectation.ItemNature.HOURS, "8", "164.38"},
+            {HrSalaryExpectation.ItemNature.HOURS, "0.5", "10.27"}
+        };
+    }
+
+    @Test(dataProvider = "confirmedFiveThousandExamples")
+    public void itemUsesConfirmedMonthlyBasicAndRoundsOnlyTheFinalTotal(
+            HrSalaryExpectation.ItemNature nature, String quantity, String expected) {
+        Assert.assertEquals(
+                HrSalaryExpectation.finalAmount(
+                        HrSalaryExpectation.itemTotal(
+                                new BigDecimal("5000"), nature, new BigDecimal(quantity))),
                 new BigDecimal(expected));
     }
 
@@ -113,14 +133,14 @@ public final class HrSalaryExpectationTest {
     }
 
     @Test
-    public void hoursNeedAnExplicitPositiveWorkdayLength() {
-        Assert.expectThrows(
-                IllegalArgumentException.class,
-                () ->
-                        HrSalaryExpectation.itemTotal(
-                                new BigDecimal("3000"),
-                                HrSalaryExpectation.ItemNature.HOURS,
-                                BigDecimal.ONE,
-                                BigDecimal.ZERO));
+    public void missingOrNegativeItemValuesCannotProduceAnAmount() {
+        for (BigDecimal value : new BigDecimal[] {null, new BigDecimal("-1")})
+            Assert.expectThrows(
+                    IllegalArgumentException.class,
+                    () ->
+                            HrSalaryExpectation.itemTotal(
+                                    new BigDecimal("3000"),
+                                    HrSalaryExpectation.ItemNature.HOURS,
+                                    value));
     }
 }

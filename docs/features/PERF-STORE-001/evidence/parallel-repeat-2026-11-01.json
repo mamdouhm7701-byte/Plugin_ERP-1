@@ -1,0 +1,39 @@
+{
+  "selected": 4,
+  "passed": 4,
+  "failed": 0,
+  "skipped": 0,
+  "workers": 2,
+  "status": 0,
+  "elapsedMillis": 267122,
+  "scopes": [
+    {
+      "storesCreated": 2,
+      "storesRemoved": 2,
+      "scope": "38e31b3c-7bf",
+      "refusals": 0,
+      "cleaned": true,
+      "worker": 58,
+      "reuseChecks": 2
+    },
+    {
+      "storesCreated": 2,
+      "storesRemoved": 2,
+      "scope": "06baeb85-600",
+      "refusals": 0,
+      "cleaned": true,
+      "worker": 59,
+      "reuseChecks": 2
+    }
+  ],
+  "branchDeleted": true,
+  "navigationProbe": {
+    "workers": 2,
+    "cyclesPerWorker": 2,
+    "passed": 4,
+    "strategy": "EAGER"
+  },
+  "cause": "Previous renderer loading failure did not reproduce; no code fix or permanent resolution claimed",
+  "taskOwnedBranchesCreated": 7,
+  "taskOwnedBranchesDeleted": 7
+}

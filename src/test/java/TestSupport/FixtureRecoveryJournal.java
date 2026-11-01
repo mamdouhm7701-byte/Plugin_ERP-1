@@ -44,6 +44,7 @@ public final class FixtureRecoveryJournal<R extends OwnedFixtureRecord> {
         this.records = records;
         this.attempts = attempts;
         this.factory = factory;
+        WorkerStoreRuntime.register(location.root(), location.folder(), location.suffix());
     }
 
     public void persistRecords() {

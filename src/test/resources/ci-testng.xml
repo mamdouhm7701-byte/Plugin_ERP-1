@@ -9,6 +9,9 @@
     </listeners>
     <test name="Configuration, arithmetic and owned fixture recovery" preserve-order="true">
         <classes>
+            <class name="TestSupport.WorkerStorePoolTest"/>
+            <class name="TestSupport.WorkerStoreHealthTest"/>
+            <class name="TestSupport.WorkerStoreRuntimeTest"/>
             <class name="Plugin_ERP.System_Modules.Login.Products.ProductNewFormTest"/>
             <class name="Plugin_ERP.Business.HumanResources.HrSalaryExpectationTest"/>
             <class name="Plugin_ERP.Util.HrWorkspaceContractTest"/>

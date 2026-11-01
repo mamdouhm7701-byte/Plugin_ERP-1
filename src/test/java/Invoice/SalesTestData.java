@@ -4,14 +4,15 @@ package Invoice;
 
 import static Invoice.SalesFixtureEndpoints.*;
 
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 final class SalesTestData implements AutoCloseable {
     record Record(String endpoint, Object id, String name, Map<String, Object> values)
@@ -60,6 +61,10 @@ final class SalesTestData implements AutoCloseable {
     }
 
     private SalesTestData(WebDriver driver, String suffix) {
+        this(driver, suffix, "sales");
+    }
+
+    SalesTestData(WebDriver driver, String suffix, String folder) {
         this.suffix = suffix;
         this.driver = driver;
         new WebDriverWait(driver, Duration.ofSeconds(30))
@@ -67,7 +72,8 @@ final class SalesTestData implements AutoCloseable {
                         d ->
                                 Plugin_ERP.Util.VueComponentAccess.execute(
                                         d,
-                                        "return Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)"));
+                                        "return"
+                                            + " Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)"));
         Object currentOrigin =
                 Plugin_ERP.Util.VueComponentAccess.execute(driver, "return location.origin");
         origin = currentOrigin instanceof String value ? value : "offline";
@@ -79,7 +85,7 @@ final class SalesTestData implements AutoCloseable {
                 new TestSupport.OwnedFixtureState<>(
                         new TestSupport.FixtureRecoveryJournal.Location(
                                 java.nio.file.Path.of("target"),
-                                "sales",
+                                folder,
                                 suffix,
                                 origin,
                                 sessionBranchId,
@@ -95,9 +101,14 @@ final class SalesTestData implements AutoCloseable {
     /** Resume only an explicitly chosen journal, in its original tenant and branch. */
     @SuppressWarnings("unchecked")
     static SalesTestData resume(WebDriver driver, String suffix) throws java.io.IOException {
+        return resume(driver, suffix, "sales");
+    }
+
+    static SalesTestData resume(WebDriver driver, String suffix, String folder)
+            throws java.io.IOException {
         if (!suffix.matches("[a-f0-9]{8}-[a-f0-9]{3}"))
             throw new IllegalArgumentException("Invalid sales journal ID");
-        SalesTestData data = new SalesTestData(driver, suffix);
+        SalesTestData data = new SalesTestData(driver, suffix, folder);
         data.state.resume();
         return data;
     }
@@ -127,6 +138,13 @@ final class SalesTestData implements AutoCloseable {
     }
 
     Record store(int index) {
+        var borrowed = TestSupport.WorkerStoreRuntime.borrow(driver, index);
+        if (borrowed != null)
+            return new Record("Stores", borrowed.id(), borrowed.name(), borrowed.values());
+        return branchStores().store(index);
+    }
+
+    Record provisionStore(int index) {
         return branchStores().store(index);
     }
 
@@ -258,19 +276,7 @@ final class SalesTestData implements AutoCloseable {
     @SuppressWarnings("unchecked")
     Map<String, Object> read(Record record) {
         if (record.endpoint().equals(BRANCH_STORE_LINK)) {
-            if (!containsStore(branchFor(record), record.values().get("storeId"))) return null;
-            Map<String, Object> store =
-                    read(
-                            new Record(
-                                    "Stores",
-                                    record.values().get("storeId"),
-                                    record.name(),
-                                    fields()));
-            if (store == null
-                    || (!record.name().equals(store.get("arabicName"))
-                            && !record.name().equals(store.get("englishName"))))
-                throw new AssertionError("Cannot verify owned store membership identity");
-            return store;
+            return branchStores().readMembership(record);
         }
         return new TestSupport.FixtureRecordReader(
                         (url, query) -> call("get", url, query), java.util.Set.of("Customers"))
@@ -362,26 +368,7 @@ final class SalesTestData implements AutoCloseable {
     }
 
     private void deleteRecord(Record record) {
-        if (record.endpoint().equals(BRANCH_STORE_LINK)
-                && read(
-                                new Record(
-                                        "Stores",
-                                        record.values().get("storeId"),
-                                        record.name(),
-                                        fields()))
-                        == null) {
-            // The owned store may already be gone; remove only its journaled membership ID.
-            changeBranchStore(record, false);
-            return;
-        }
-        TestSupport.FixtureRecordDeletion.delete(
-                record,
-                this::read,
-                this::owns,
-                owned -> {
-                    if (owned.endpoint().equals(BRANCH_STORE_LINK)) changeBranchStore(owned, false);
-                    else call("delete", owned.endpoint(), fields("id", owned.id()));
-                });
+        new SalesRecordDeletion(this, branchStores()).remove(record);
     }
 
     @Override

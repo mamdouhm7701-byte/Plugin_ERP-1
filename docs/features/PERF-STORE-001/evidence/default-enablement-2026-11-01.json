@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-01",
+  "configuredDefault": "worker",
+  "scope": "Six exact eligible classes inside registry-verified run-owned business branches",
+  "nonownedProfiles": "legacy lifecycle",
+  "tests": 1134,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "log": "default-worker-ci.log",
+  "sourceHashes": {
+    "src/main/resources/performance.properties": "3be6c9a565f33da717ab6a25f3d857cf91ab6c837d89e83f28036b0e35a25af4",
+    "src/test/java/TestSupport/WorkerStoreRuntime.java": "41fda9b3b2ee52f80b2a518e94b85a50865b56deb74c3709b7a971a6232263ae"
+  }
+}

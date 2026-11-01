@@ -1,0 +1,51 @@
+# Decisions, risks and open questions
+
+Revision 3, 2026-11-01. Decisions are chronological; later explicit user preferences supersede earlier approval rules. Recommendations are not approved implementation scope.
+
+## Decisions
+
+| ID | Decision | Basis |
+| --- | --- | --- |
+| DEC-001 | Perform initial onboarding through static inspection and documentation only. No feature, code change, test run, browser, live data operation, commit, push or report delivery. | User's onboarding-only instruction and separate execution/implementation approval rules. |
+| DEC-002 | Add a concise English project index and permanent AGENTS.md; preserve existing detailed Arabic/module documentation and evidence. | Existing `docs/learning`, `docs/testing`, `docs/hr`, `docs/sales`, `docs/purchases` cover details but do not provide this persistent approval/sync contract. No prior AGENTS.md found. |
+| DEC-003 | Baseline both Git HEAD and analyzed dirty content, without committing. | HR calculation changes already existed; additional HR catalogue/description/runner changes appeared while reviewing. A clean-HEAD-only baseline would misrepresent current source. |
+| DEC-004 | Separate source/test/document/live/unknown evidence; do not relabel historical successes or known application failures. | Existing README/catalogues contain multiple dates/counts and limited live qualification. |
+| DEC-005 | Retain architecture, fixtures, component delegation, separate HR setup and conditional parallel scheduling. No refactor implemented. | Current source reviewed in [AUTOMATION_ARCHITECTURE.md](AUTOMATION_ARCHITECTURE.md). |
+| DEC-006 | Record current local HR item formula independently from first-salary formula; preserve existing modifications. | Current `HrSalaryExpectation` and dirty HR rules/tests use `/30.4167/8` for items while first-salary proration retains annual `/365`. |
+| DEC-007 | Create only the feature workflow README; do not fabricate a feature, user story, approval or result. | User requested onboarding only and asked to wait for first feature request. |
+| DEC-008 | Treat the focused HR result document added during onboarding as DOC evidence from an independent activity, not execution performed or authorized by this task. | `docs/hr/evidence/confirmed-adjustment-calculations-2026-11-01.json` reports 6 live passes and 1,111 local passes. Read and cross-referenced; underlying run was not reproduced. |
+| DEC-009 | Write User Stories and Manual Test Cases in professional Arabic throughout, including requirements, business rules, acceptance criteria, steps and expected results. Keep other technical documentation, code, identifiers and file/class/method names in English. | Explicit user correction on 2026-11-01; supersedes the initial English-only rule for these two deliverables. Approval and execution gates remain unchanged. |
+| DEC-010 | Open PERF-STORE-001 as a reviewable, opt-in worker-store proposal for six explicitly listed ERP classes. Keep class mode as default; require complete mutable-data cleanup, store/account baseline checks, sequential final cleanup and exact recovery. This is a design decision, not implementation approval. | User requested continuation of performance improvement. Dated Smoke cleanup/store timings justify investigation; actual cross-class safety and speed remain unverified. [Feature package](../features/PERF-STORE-001/README.md); both r1 document approvals and later separate execution approval are pending. |
+
+## Risks and documentation gaps
+
+DEC-011 (2026-11-01): User Story approval is the only routine approval gate in a requested Story workflow. Manual tests, plans, code readiness and ordinary refinements need no separate approval; routine authorized improvements/fixes need no forced Story. Continue verification within task/Story-authorized environment/data scope without redundant execution approval; clarify missing live scope. Only material business/rule/scope changes need renewed Story approval. This supersedes earlier dual-document and routine execution-gate statements, including DEC-010's historical pending-gate wording. It does not approve PERF-STORE-001 or authorize execution. The reusable [master prompt](ERP_PARTNER_PROMPT.md) consolidates these rules.
+
+| ID / scope | Finding and evidence | Recommendation / status |
+| --- | --- | --- |
+| R-001 / financial assertions | SRC: [DecimalAmountComparison](../../src/main/java/Plugin_ERP/Util/DecimalAmountComparison.java) defaults to 0.3 for fractional monetary expectations. A caller can accept a small real discrepancy; integer expectations remain exact. | Review call-site suitability and approved financial tolerance before changing it. OPEN; no policy change authorized. |
+| R-002 / knowledge drift | DOC: README and 2026-10-24 learning snapshot report older source/test counts. Current structural inventory has 866 Java files. | Use current manifest/source and incremental sync; retain dated evidence. Current resolved TestNG invocation count remains unmeasured. |
+| R-003 / local work | Git: analyzed HEAD does not include current HR oracle/test/document/catalogue changes and new runner/XML. | Manifest and explicit dirty paths recorded. No commit/formatting of those files. Their compile/runtime correctness is unverified. |
+| R-004 / parallel isolation | SRC: thread-local drivers plus allowlist/JVM locks and some checkout file locks coexist. Chrome export directory and some reports/journals are shared paths; settings/global system properties can be process-wide. | Keep supported scheduling only. Inspect callers before expanding workers/allowlist; separate-process/shared-branch concurrency is not generally qualified. No concurrency refactor authorized. |
+| R-005 / backend coupling | SRC: fixtures/capture depend on authenticated Vue/store state and specific API shapes through VueComponentAccess. | Recheck bridge and adapters after app UI/API changes. Do not duplicate traversal or count fixture readback as a native UI save. |
+| R-006 / incomplete permission/approval/audit knowledge | TEST covers selected denied routes/API and document states; DOC says former audit/history screen was removed. | Full role matrices, approval transitions and backend audit retention are OPEN. Do not invent them or reintroduce removed screen coverage. |
+| R-007 / reporting fidelity | DOC-known HR empty reports and export/output defects; catalogue navigation is shallower than financial reconciliation. | Preserve failures and scope. Empty data cannot prove totals, and historical reports cannot certify current deployment. |
+| R-008 / delivery side effects | SRC: listeners can generate/open reports and optionally email/upload them; CI accepts optional delivery credentials. | Execution approval must account for flags and any requested delivery. No delivery authorized in onboarding. |
+| R-009 / recovery durability | SRC/DOC: journals often live under ignored `target`; branch state is intentionally durable under config; interrupted writes may leave owned external records. | Preserve recovery state. Do not run clean/delete/recovery as part of documentation or synchronization. |
+| R-010 / misleading utility names | SRC: CSVReader/ExcelReader empty; InvoiceValidation comment-only; Varification entirely commented. | Do not reuse by name without code inspection. No replacement framework/helper authorized. |
+| R-011 / financial contract limits | SRC: branch oracle hardcodes 15% VAT and restaurant minimum 25; rounding APIs differ and some mixed allocations are unsupported. | Validate intended business examples per feature, including jurisdiction/policy applicability. No general tax/legal conclusion. |
+| R-012 / HR gate differences | SRC: HrBaseTest is separate from core BaseTest and ProtectedScenario marker. | Do not assume profile/capacity behavior is identical. Any alignment requires separate impact review and approval. |
+
+## Performance observations
+
+**Source observations:** class-level browser lifecycle, group-stable fixtures, API login, conditional refresh, faster optional polling, cleanup journaling and longest-first scheduling already exist. Direct waits are spread across pages. The three Thread.sleep calls found in Java source are upload/journal retry backoff; blanket removal as UI sleeps would be incorrect.
+
+**Historical measurements (DOC):** [framework speed report](../testing/FRAMEWORK_SPEED_IMPROVEMENTS_AR.md), [run performance](../testing/RUN_PERFORMANCE_AR.md), [fixture lifecycle speed](../testing/FIXTURE_LIFECYCLE_SPEED_AR.md) and archived JSON contain dated comparisons/proofs. They are not measurements taken during this onboarding.
+
+**Suspected bottlenecks, not measured here:** repeated live branch/profile/API readback, report rendering, mutable fixture creation/cleanup, exclusive groups, and server latency. Reuse existing RunPerformance/cleanup timing evidence during a separately authorized representative run before recommending a specific optimization or promising savings. No runtime reduction estimate or implementation is approved.
+
+**Next proposal, not current source:** [PERF-STORE-001](../features/PERF-STORE-001/README.md) targets repeated prerequisite-store lifecycles. Its Arabic User Story r1 and Manual Test Cases r1 are ready for review. Initial scope excludes posting/accounting, store CRUD, absolute store reports, POS/restaurant settings changes, HR and unlisted classes. Recovery, worker identity, composite owners and backing-account readback are explicit dependencies. The previously rejected concurrent-delete path stays excluded. No tests or live operations were performed for this proposal.
+
+## Questions deferred until materially relevant
+
+No answer is required to complete static onboarding. For the first affected feature establish the intended role/approval matrix, accounting/tax/rounding examples, definitive hire-date inclusion if relevant, and authorized environment/data/execution scope. Existing DOC statements of owner approval are historical provenance, not new revision-specific automation approvals in this workflow.

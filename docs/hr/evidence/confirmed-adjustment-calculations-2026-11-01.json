@@ -1,0 +1,111 @@
+{
+  "date": "2026-11-01",
+  "scope": "Confirmed salary-item arithmetic and six live earning/deduction examples; no complete HR regression rerun",
+  "rules": {
+    "basicSalary": "5000",
+    "percentage": {
+      "quantity": "10",
+      "expected": "500.00"
+    },
+    "days": {
+      "quantity": "1",
+      "monthlyDivisor": "30.4167",
+      "expected": "164.38"
+    },
+    "hours": {
+      "quantity": "4",
+      "hoursPerDay": 8,
+      "expected": "82.19"
+    },
+    "rounding": "HALF_UP to two decimals only after the full calculation"
+  },
+  "localCi": {
+    "ignored": "0",
+    "total": "1111",
+    "passed": "1111",
+    "failed": "0",
+    "skipped": "0"
+  },
+  "liveCounts": {
+    "passed": 6
+  },
+  "cases": [
+    {
+      "method": "HumanResourcesTest.HrAdjustmentLifecycleTest.oneDayOfFiveThousandUsesAverageMonth",
+      "type": "earning",
+      "status": "passed"
+    },
+    {
+      "method": "HumanResourcesTest.HrAdjustmentLifecycleTest.fourHoursOfFiveThousandEqualHalfDay",
+      "type": "deduction",
+      "status": "passed"
+    },
+    {
+      "method": "HumanResourcesTest.HrAdjustmentLifecycleTest.tenPercentOfFiveThousandIsFiveHundred",
+      "type": "earning",
+      "status": "passed"
+    },
+    {
+      "method": "HumanResourcesTest.HrAdjustmentLifecycleTest.tenPercentOfFiveThousandIsFiveHundred",
+      "type": "deduction",
+      "status": "passed"
+    },
+    {
+      "method": "HumanResourcesTest.HrAdjustmentLifecycleTest.oneDayOfFiveThousandUsesAverageMonth",
+      "type": "deduction",
+      "status": "passed"
+    },
+    {
+      "method": "HumanResourcesTest.HrAdjustmentLifecycleTest.fourHoursOfFiveThousandEqualHalfDay",
+      "type": "earning",
+      "status": "passed"
+    }
+  ],
+  "cleanupConfigurations": [
+    {
+      "method": "cleanupCaseData",
+      "status": "passed"
+    },
+    {
+      "method": "cleanupCaseData",
+      "status": "passed"
+    },
+    {
+      "method": "cleanupCaseData",
+      "status": "passed"
+    },
+    {
+      "method": "cleanupCaseData",
+      "status": "passed"
+    },
+    {
+      "method": "cleanupStableReferences",
+      "status": "passed"
+    },
+    {
+      "method": "stopHr",
+      "status": "passed"
+    },
+    {
+      "method": "cleanupCaseData",
+      "status": "passed"
+    },
+    {
+      "method": "cleanupCaseData",
+      "status": "passed"
+    }
+  ],
+  "ownedMarkers": [
+    "QA-HR-85008069-440"
+  ],
+  "pendingJournals": [],
+  "evidenceDirectory": "target\\hr-adjustment-confirmed-live-20261101",
+  "launch": "HR - Adjustment calculations / src/test/resources/hr-adjustment-calculation-testng.xml",
+  "scopeNotes": [
+    "The six cases verify displayed total before save and the saved record identity, type, nature, entered value and total.",
+    "Existing default-3000 adjustment and employee salary-item expectations now call the same updated calculator.",
+    "Calendar and hire-date prorating keep their previously confirmed annual/365 rule.",
+    "The focused XML selects three methods with two type variants each; the other methods in that class are outside this focused selection, not skipped business cases.",
+    "No existing employee or posted payroll was recalculated or edited."
+  ]
+}

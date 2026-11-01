@@ -9,6 +9,7 @@ import jakarta.mail.internet.InternetAddress;
 import jakarta.mail.internet.MimeBodyPart;
 import jakarta.mail.internet.MimeMessage;
 import jakarta.mail.internet.MimeMultipart;
+
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
@@ -52,6 +53,7 @@ public final class ReportMail {
     }
 
     public static boolean enabled() {
+        if ("false".equalsIgnoreCase(System.getProperty("report.mail.enabled"))) return false;
         try {
             return enabled(configuration());
         } catch (Exception failure) {

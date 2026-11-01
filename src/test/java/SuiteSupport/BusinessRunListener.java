@@ -3,9 +3,11 @@
 package SuiteSupport;
 
 import Plugin_ERP.BranchProfiles.*;
+
+import org.testng.xml.XmlSuite;
+
 import java.nio.file.*;
 import java.util.*;
-import org.testng.xml.XmlSuite;
 
 public class BusinessRunListener extends NativeInteractiveSuiteListener {
     private BranchProfile ownedProfile;
@@ -77,6 +79,7 @@ public class BusinessRunListener extends NativeInteractiveSuiteListener {
             }
             Path project = Path.of(System.getProperty("user.dir")).toAbsolutePath().normalize();
             acquire(project);
+            TestSupport.WorkerStoreRuntime.workerMode();
             set("ExecutionType", choice.execution());
             try {
                 choice.target().settings().forEach(this::set);
@@ -128,7 +131,8 @@ public class BusinessRunListener extends NativeInteractiveSuiteListener {
                                                 "selectedBrowsers",
                                                 workers,
                                                 "reason",
-                                                "Available store headroom limits concurrent fixture setup"))
+                                                "Available store headroom limits concurrent fixture"
+                                                        + " setup"))
                                 .toString(2));
                 System.out.println(
                         "Browser limit reduced to " + workers + " by available store capacity.");
@@ -142,6 +146,8 @@ public class BusinessRunListener extends NativeInteractiveSuiteListener {
                     project.resolve("config/branch-profiles"),
                     output.resolve("branch-profile.json"),
                     profile.fingerprint());
+            TestSupport.WorkerStoreRuntime.startRun(
+                    output.getFileName().toString(), profile, project, output);
             var planned =
                     plan(
                             project,
@@ -183,6 +189,7 @@ public class BusinessRunListener extends NativeInteractiveSuiteListener {
                 var profile = ownedProfile;
                 ownedProfile = null;
                 try {
+                    TestSupport.WorkerStoreRuntime.finishRun();
                     cleanupOwnedBranch(profile, runOutput);
                 } catch (Exception | AssertionError failure) {
                     throw new IllegalStateException(

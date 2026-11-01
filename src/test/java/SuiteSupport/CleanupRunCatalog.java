@@ -2,9 +2,11 @@
 package SuiteSupport;
 
 import Plugin_ERP.BranchProfiles.*;
+
+import org.json.*;
+
 import java.nio.file.*;
 import java.util.*;
-import org.json.*;
 
 final class CleanupRunCatalog {
     record Journal(
@@ -55,7 +57,9 @@ final class CleanupRunCatalog {
                             target.getOrDefault(
                                     "tenant", "غير متاح؛ حدده من إعدادات الدخول أدناه"));
             text.append(
-                    "\n\nهذه سجلات محلية؛ سيتم التحقق من الملكية والوجود داخل البرنامج أثناء التنظيف.\n");
+                    "\n\n"
+                            + "هذه سجلات محلية؛ سيتم التحقق من الملكية والوجود داخل البرنامج أثناء"
+                            + " التنظيف.\n");
             if (journals.isEmpty())
                 text.append("لا توجد بيانات متبقية مسجلة. يمكن محاولة حذف فرع التجربة فقط.\n");
             for (var journal : journals) {
@@ -91,7 +95,9 @@ final class CleanupRunCatalog {
                     "dealer-page-records",
                     "dealer",
                     "products",
-                    "basic-data");
+                    "basic-data",
+                    "worker-store-lease",
+                    "worker-store");
 
     private CleanupRunCatalog() {}
 
@@ -230,6 +236,14 @@ final class CleanupRunCatalog {
                                 && profile.expected().branchId().equals(row.optString("branchId"));
                 matches |= same;
                 mixed |= !same;
+                if (folder.equals("worker-store-lease-fixtures")
+                        && (!"WorkerStoreScope".equals(row.optString("endpoint"))
+                                || row.optJSONObject("values") == null
+                                || row.getJSONObject("values").optInt("version", -1) != 1
+                                || !profile.fingerprint()
+                                        .equals(
+                                                row.getJSONObject("values")
+                                                        .optString("fingerprint")))) mixed = true;
                 if (same && description.size() < 12)
                     description.add(
                             endpointLabel(row.optString("endpoint", "سجل"))
@@ -344,6 +358,8 @@ final class CleanupRunCatalog {
             case "dealer", "dealer-page-records" -> "العملاء والموردون";
             case "products" -> "الأصناف";
             case "basic-data" -> "البيانات الأساسية";
+            case "worker-store-lease" -> "ملكية مخازن التجهيز المشتركة";
+            case "worker-store" -> "مخازن التجهيز وحساباتها";
             default -> "سجل يحتاج مراجعة: " + module;
         };
     }

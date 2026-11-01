@@ -2,12 +2,25 @@
  */
 package Plugin_ERP.Util.Allur;
 
-import java.nio.file.Files;
-import java.util.zip.ZipFile;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import java.nio.file.Files;
+import java.util.zip.ZipFile;
+
 public class ReportMailTest {
+    @Test
+    public void explicitRunDisablePreventsMailRegardlessOfSavedConfiguration() {
+        String previous = System.getProperty("report.mail.enabled");
+        try {
+            System.setProperty("report.mail.enabled", "false");
+            Assert.assertFalse(ReportMail.enabled());
+        } finally {
+            if (previous == null) System.clearProperty("report.mail.enabled");
+            else System.setProperty("report.mail.enabled", previous);
+        }
+    }
+
     @Test
     public void acceptsMultipleRecipientsAndRejectsMalformedAddresses() throws Exception {
         Assert.assertEquals(ReportMail.recipients("one@gmail.com, two@gmail.com").length, 2);

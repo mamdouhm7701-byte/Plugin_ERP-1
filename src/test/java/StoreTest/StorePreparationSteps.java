@@ -3,11 +3,14 @@
 package StoreTest;
 
 import Plugin_ERP.System_Modules.Login.StoreModel.*;
+
 import io.qameta.allure.*;
-import java.math.BigDecimal;
-import java.util.*;
+
 import org.openqa.selenium.*;
 import org.testng.annotations.*;
+
+import java.math.BigDecimal;
+import java.util.*;
 
 final class StorePreparationSteps {
     private final StoreScenarioTest owner;
@@ -65,8 +68,25 @@ final class StorePreparationSteps {
                     owner.kind() == StoreMovementKind.TRANSFER ? "من مخزن" : "المخزن",
                     owner.data.store(1).name());
         else if (owner.kind() != StoreMovementKind.TRANSFER) owner.page.smClearChoice("المخزن");
-        if (owner.kind() == StoreMovementKind.TRANSFER && !"destination".equals(omitted))
+        if (owner.kind() == StoreMovementKind.TRANSFER && !"destination".equals(omitted)) {
             owner.page.smChoose("الي مخزن", owner.data.store(2).name());
+            if (!"store".equals(omitted)) {
+                String source = owner.data.store(1).name(),
+                        destination = owner.data.store(2).name();
+                // Destination hydration may redraw/clear the source. Restore only this unsaved
+                // form choice, then require both exact owned selections before adding any item.
+                if (!owner.page.smChoiceSelected("من مخزن", source))
+                    owner.page.smChoose("من مخزن", source);
+                new org.openqa.selenium.support.ui.WebDriverWait(
+                                owner.caseDriver(), java.time.Duration.ofSeconds(15))
+                        .withMessage("لم يثبت اختيار مخزن المصدر والوجهة؛ لم تبدأ إضافة الصنف")
+                        .until(
+                                d ->
+                                        owner.page.smChoiceSelected("من مخزن", source)
+                                                && owner.page.smChoiceSelected(
+                                                        "الي مخزن", destination));
+            }
+        }
         if (owner.kind().party() && !"type".equals(omitted)) {
             owner.page.smChoose("نوع البند", partyLabel(partyType));
             if (!"party".equals(omitted))

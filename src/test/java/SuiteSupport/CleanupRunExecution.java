@@ -2,10 +2,12 @@
 package SuiteSupport;
 
 import Plugin_ERP.BranchProfiles.BranchProfile;
+
+import org.json.JSONObject;
+
 import java.nio.file.*;
 import java.util.*;
 import java.util.function.Consumer;
-import org.json.JSONObject;
 
 class CleanupRunExecution {
     record Result(
@@ -25,6 +27,9 @@ class CleanupRunExecution {
             case "financial" -> FinancialMovementsTest.FinancialFixtureRecovery.main(args);
             case "products" -> ProductsTest.ProductsFixtureRecovery.main(args);
             case "basic-data" -> TestSupport.BasicDataFixturesRecovery.main(args);
+            case "worker-store", "worker-store-lease" ->
+                    TestSupport.WorkerStoreRecovery.main(
+                            new String[] {journal.module(), journal.suffix()});
             case "dealer" ->
                     DealerModelTest.DealerFixtureRecovery.main(
                             new String[] {"fixtures", journal.suffix()});

@@ -1,4 +1,4 @@
-/* شرح الملف: كل إضافة أو تعديل أو استعراض أو حذف للاستحقاق والاستقطاع حالة مستقلة. الموظف والبند والحركة السابقة تُجهز عبر خدمة البرنامج، والحساب المتوقع مستقل من الأساسي 3000. */
+/* شرح الملف: كل إضافة أو تعديل أو استعراض أو حذف للاستحقاق والاستقطاع حالة مستقلة. يراجع الحساب من الأساسي، ومنها أمثلة أساسي 5000 للنسبة واليوم والأربع ساعات، ويتأكد من المبلغ في الشاشة وبعد الحفظ. بيانات كل حالة تُجهز وتُنظف عبر خدمة البرنامج. */
 package HumanResourcesTest;
 
 import Plugin_ERP.Business.HumanResources.HrSalaryExpectation;
@@ -52,8 +52,7 @@ public final class HrAdjustmentLifecycleTest extends HrCaseTest {
                                 new BigDecimal("3000"),
                                 HrSalaryExpectation.ItemNature.valueOf(
                                         nature.toUpperCase(Locale.ROOT)),
-                                new BigDecimal(value),
-                                new BigDecimal("8")))
+                                new BigDecimal(value)))
                 .toPlainString();
     }
 
@@ -62,6 +61,54 @@ public final class HrAdjustmentLifecycleTest extends HrCaseTest {
                 HrSalaryExpectation.finalAmount(new BigDecimal(actual.toString())),
                 new BigDecimal(expected).setScale(2),
                 "قيمة البند لا تطابق الحساب المستقل");
+    }
+
+    @Test(dataProvider = "types")
+    @Story("أساسي 5000: نسبة 10% تساوي 500 للاستحقاق والاستقطاع")
+    public void tenPercentOfFiveThousandIsFiveHundred(String type) throws Exception {
+        confirmedExample(type, "percentage", "10", "500.00", "نسبة 10% من الأساسي 5000");
+    }
+
+    @Test(dataProvider = "types")
+    @Story("أساسي 5000: يوم واحد يساوي 164.38 بقسمة الراتب على 30.4167")
+    public void oneDayOfFiveThousandUsesAverageMonth(String type) throws Exception {
+        confirmedExample(type, "days", "1", "164.38", "يوم واحد: 5000 ÷ 30.4167");
+    }
+
+    @Test(dataProvider = "types")
+    @Story("أساسي 5000: أربع ساعات تساوي 82.19 واليوم 8 ساعات")
+    public void fourHoursOfFiveThousandEqualHalfDay(String type) throws Exception {
+        confirmedExample(type, "hours", "4", "82.19", "4 ساعات: 5000 ÷ 30.4167 ÷ 8 × 4");
+    }
+
+    private void confirmedExample(
+            String type, String nature, String value, String expected, String calculation)
+            throws Exception {
+        var employee = data.employee(Map.of("basicSalary", 5000));
+        exact(employee.values().get("basicSalary"), "5000");
+        var item = item(type, nature);
+        Allure.step(
+                "موظف التجربة " + employee.name() + "؛ الأساسي المحفوظ 5000؛ بند " + item.name());
+        Allure.step(
+                (type.equals("earning") ? "استحقاق " : "استقطاع ")
+                        + calculation
+                        + "؛ المبلغ المتوقع بعد التقريب "
+                        + expected);
+        data.movements().expect(HrMovementRecords.Kind.ADJUSTMENT, employee);
+        var page = new HrAdjustmentPage(driver);
+        page.open(employee.id(), employee.name(), type, item.name());
+        page.value(value);
+        page.awaitTotal(expected);
+        exact(page.total(), expected);
+        page.save();
+        var saved = records().awaitSaved(employee.id());
+        Assert.assertEquals(saved.get("salaryItemId"), item.id(), "البند المحفوظ هو بند التجربة");
+        Assert.assertEquals(
+                saved.get("itemType"), type, "نوع البند مطابق للاستحقاق أو الاستقطاع المختار");
+        Assert.assertEquals(
+                saved.get("nature"), nature, "طبيعة البند مطابقة للنسبة أو الأيام أو الساعات");
+        exact(saved.get("value"), value);
+        exact(saved.get("total"), expected);
     }
 
     @Test(dataProvider = "items")

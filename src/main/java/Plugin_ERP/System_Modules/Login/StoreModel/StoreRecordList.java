@@ -3,9 +3,10 @@
  */
 package Plugin_ERP.System_Modules.Login.StoreModel;
 
-import java.util.*;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
+
+import java.util.*;
 
 final class StoreRecordList {
     private final StoreModulePage owner;
@@ -42,7 +43,8 @@ final class StoreRecordList {
                             d
                                     .findElements(
                                             By.cssSelector(
-                                                    "tbody tr[data-pk],tbody tr[id*='__row_'],tbody tr:has([id*='invoice-row-'])"))
+                                                    "tbody tr[data-pk],tbody tr[id*='__row_'],tbody"
+                                                        + " tr:has([id*='invoice-row-'])"))
                                     .stream()
                                     .anyMatch(WebElement::isDisplayed));
             while (!smHasDocument(marker)) {
@@ -57,7 +59,8 @@ final class StoreRecordList {
                                     d
                                             .findElements(
                                                     By.cssSelector(
-                                                            ".pagination .page-item:last-child button"))
+                                                            ".pagination .page-item:last-child"
+                                                                + " button"))
                                             .stream()
                                             .filter(WebElement::isDisplayed)
                                             .filter(WebElement::isEnabled)
@@ -65,7 +68,8 @@ final class StoreRecordList {
                                             .orElseThrow(
                                                     () ->
                                                             new AssertionError(
-                                                                    "Owned damage document not found: "
+                                                                    "Owned damage document not"
+                                                                        + " found: "
                                                                             + id));
                             next.click();
                             return true;
@@ -165,6 +169,27 @@ final class StoreRecordList {
                 .filter(WebElement::isDisplayed)
                 .map(WebElement::getText)
                 .toList();
+    }
+
+    Map<String, String> displayedOwnedRow(String marker) {
+        if (!marker.equals(ownedMarker) || ownedId == null)
+            throw new AssertionError("Refuse reading an unrelated warehouse row");
+        return ready.ignoring(StaleElementReferenceException.class)
+                .withMessage("لم يظهر صف السند المخزني المطلوب: " + marker)
+                .until(
+                        d -> {
+                            if (d
+                                    .findElements(
+                                            By.cssSelector(
+                                                    ".b-overlay,.b-table-busy-slot,table[aria-busy='true']"))
+                                    .stream()
+                                    .anyMatch(WebElement::isDisplayed)) return null;
+                            for (var row : d.findElements(ownedRow())) {
+                                if (row.isDisplayed())
+                                    return Plugin_ERP.Util.DisplayedTableRow.values(row);
+                            }
+                            return null;
+                        });
     }
 
     void smExport(String format) {

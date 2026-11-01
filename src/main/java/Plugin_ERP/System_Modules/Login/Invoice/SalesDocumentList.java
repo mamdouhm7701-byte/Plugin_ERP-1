@@ -3,9 +3,10 @@
  */
 package Plugin_ERP.System_Modules.Login.Invoice;
 
-import java.util.*;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
+
+import java.util.*;
 
 final class SalesDocumentList {
     private final SalesModulePage page;
@@ -36,7 +37,11 @@ final class SalesDocumentList {
     private boolean slListReady() {
         return Boolean.TRUE.equals(
                 page.js(
-                        "const q=[erpVue.root()];let table,owner;while(q.length){const v=q.shift();q.push(...(erpVue.children(v)||[]));if(v.$options.methods?.invoiceProvider)owner=v;if(v.$options.name==='BTable'&&v.$el?.getClientRects().length&&v.$el.closest('.ps-list-page'))table=v;}return Boolean(table&&owner&&!table.computedBusy&&!owner.isTableBusy&&performance.getEntriesByType('resource').some(r=>{try{return /\\/SalesTransactions$/i.test(new URL(r.name).pathname)}catch(e){return false}}))"));
+                        "const q=[erpVue.root()];let table,owner;while(q.length){const"
+                            + " v=q.shift();q.push(...(erpVue.children(v)||[]));if(v.$options.methods?.invoiceProvider)owner=v;if(v.$options.name==='BTable'&&v.$el?.getClientRects().length&&v.$el.closest('.ps-list-page'))table=v;}return"
+                            + " Boolean(table&&owner&&!table.computedBusy&&!owner.isTableBusy&&performance.getEntriesByType('resource').some(r=>{try{return"
+                            + " /\\/SalesTransactions$/i.test(new"
+                            + " URL(r.name).pathname)}catch(e){return false}}))"));
     }
 
     void slApplyListFilters() {
@@ -75,17 +80,31 @@ final class SalesDocumentList {
     List<Map<String, Object>> slListRows() {
         return (List<Map<String, Object>>)
                 page.js(
-                        "const q=[erpVue.root()];while(q.length){const v=q.shift();q.push(...(erpVue.children(v)||[]));if(v.$options.name==='BTable'&&v.$el?.getClientRects().length&&v.$el.closest('.ps-list-page')&&Array.isArray(v.$data.localItems))return JSON.parse(JSON.stringify(v.$data.localItems));}return []");
+                        "const q=[erpVue.root()];while(q.length){const"
+                            + " v=q.shift();q.push(...(erpVue.children(v)||[]));if(v.$options.name==='BTable'&&v.$el?.getClientRects().length&&v.$el.closest('.ps-list-page')&&Array.isArray(v.$data.localItems))return"
+                            + " JSON.parse(JSON.stringify(v.$data.localItems));}return []");
     }
 
     void slWaitListIds(Set<Object> expected) {
-        ready.until(
-                d -> {
-                    if (!slListReady()) return false;
-                    var actual = new HashSet<Object>();
-                    for (var row : slListRows()) actual.add(row.get("id"));
-                    return actual.equals(expected);
-                });
+        ready.ignoring(StaleElementReferenceException.class)
+                .withMessage("لم تتطابق المستندات الظاهرة مع نتائج فلتر المبيعات المطلوبة")
+                .until(
+                        d -> {
+                            if (!slListReady()) return false;
+                            var actual = new HashSet<Object>();
+                            var rows = slListRows();
+                            for (var row : rows) actual.add(row.get("id"));
+                            return actual.size() == rows.size()
+                                    && actual.equals(expected)
+                                    && Plugin_ERP.Util.DisplayedTableRow.hasExactCodes(
+                                            driver,
+                                            rows.stream()
+                                                    .map(
+                                                            row ->
+                                                                    Objects.toString(
+                                                                            row.get("code"), ""))
+                                                    .toList());
+                        });
     }
 
     void slListText(String name, String text) {

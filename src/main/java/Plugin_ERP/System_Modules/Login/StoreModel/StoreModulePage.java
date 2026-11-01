@@ -214,7 +214,7 @@ public class StoreModulePage extends AbstractForStore {
                             d.findElements(
                                     By.cssSelector(
                                             "form input.is-invalid,form"
-                                                + " input[aria-invalid='true']"))) {
+                                                    + " input[aria-invalid='true']"))) {
                         if (!input.isDisplayed()) continue;
                         js("arguments[0].scrollIntoView({block:'center',inline:'center'})", input);
                         new org.openqa.selenium.interactions.Actions(d)
@@ -364,6 +364,11 @@ public class StoreModulePage extends AbstractForStore {
 
     public List<String> smHeaders() {
         return records.smHeaders();
+    }
+
+    @Step("قراءة بيانات السند المخزني الذي أنشأناه من صفه في الاستعراض")
+    public Map<String, String> smDisplayedOwnedRow(String marker) {
+        return records.displayedOwnedRow(marker);
     }
 
     @Step("تصدير القائمة بصيغة {format}")

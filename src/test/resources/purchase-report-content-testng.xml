@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: خمس حالات مستقلة لمطابقة صفوف وأرقام تقارير المشتريات مع فاتورة محفوظة من الشاشة، والتحقق من استبعاد فاتورة مورد المقارنة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Purchase reports - saved invoice data and totals" parallel="none" configfailurepolicy="continue">
+  <test name="Purchase report values and supplier isolation" preserve-order="true">
+    <classes><class name="Purches.PurchaseReportContentTest"/></classes>
+  </test>
+</suite>

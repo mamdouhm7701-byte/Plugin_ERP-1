@@ -7,11 +7,14 @@ import Plugin_ERP.Enums.Pages;
 import Plugin_ERP.System_Modules.Login.Abstract;
 import Plugin_ERP.Util.FormInteractions;
 import Plugin_ERP.Util.PropertyReader;
+
 import io.qameta.allure.Step;
-import java.time.Duration;
-import java.util.*;
+
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
+
+import java.time.Duration;
+import java.util.*;
 
 public class ProductsModulePage extends Abstract {
     private final ProductValidationFeedback validationFeedback;
@@ -57,7 +60,8 @@ public class ProductsModulePage extends Abstract {
                                 && Boolean.TRUE.equals(
                                         Plugin_ERP.Util.VueComponentAccess.execute(
                                                 d,
-                                                "return Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)"));
+                                                "return"
+                                                    + " Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)"));
         try {
             new WebDriverWait(driver, Duration.ofSeconds(45)).until(authenticated);
         } catch (TimeoutException first) {
@@ -72,7 +76,8 @@ public class ProductsModulePage extends Abstract {
                                 for (WebElement b :
                                         d.findElements(
                                                 By.xpath(
-                                                        "//button[contains(normalize-space(),'تسجيل الدخول')]")))
+                                                        "//button[contains(normalize-space(),'تسجيل"
+                                                                + " الدخول')]")))
                                     if (b.isDisplayed() && b.isEnabled()) {
                                         b.click();
                                         return true;
@@ -165,7 +170,8 @@ public class ProductsModulePage extends Abstract {
     public String prEnglishValue() {
         return visible(
                         By.cssSelector(
-                                "form input[name='englishName'],form [data-title='الاسم الإنجليزي'] input"))
+                                "form input[name='englishName'],form [data-title='الاسم الإنجليزي']"
+                                        + " input"))
                 .getDomProperty("value");
     }
 
@@ -214,7 +220,8 @@ public class ProductsModulePage extends Abstract {
                 By.xpath(
                         "//label[normalize-space()='"
                                 + label
-                                + "']/preceding-sibling::input[@type='checkbox'] | //label[normalize-space()='"
+                                + "']/preceding-sibling::input[@type='checkbox'] |"
+                                + " //label[normalize-space()='"
                                 + label
                                 + "']/following::input[@type='checkbox'][1]");
         WebElement input =
@@ -301,10 +308,6 @@ public class ProductsModulePage extends Abstract {
         records.prDelete(name);
     }
 
-    private void prRowAction(String name, String action) {
-        records.prRowAction(name, action);
-    }
-
     @Step("تأكيد الإجراء أو إلغاؤه: {confirm}")
     public void prConfirm(boolean confirm) {
         prClick(By.cssSelector(confirm ? "button.swal2-confirm" : "button.swal2-cancel"));
@@ -315,18 +318,15 @@ public class ProductsModulePage extends Abstract {
 
     @Step("تصدير القائمة بصيغة {format}")
     public void prExport(String format) {
-        prClick(
-                By.cssSelector(
-                        "button:has(img[src*='"
-                                + (format.equals("pdf") ? "pdf." : "xls.")
-                                + "'])"));
+        records.export(format);
     }
 
     public List<String> prHeaders() {
-        return driver.findElements(By.cssSelector("thead th")).stream()
-                .filter(WebElement::isDisplayed)
-                .map(WebElement::getText)
-                .toList();
+        return records.headers();
+    }
+
+    public Map<String, String> prDisplayedRow(String nameHeading, String name) {
+        return Plugin_ERP.Util.DisplayedTableRow.findByText(driver, nameHeading, name);
     }
 
     public void prCapture(String marker) {
@@ -367,7 +367,8 @@ public class ProductsModulePage extends Abstract {
                 name);
         prClick(
                 By.xpath(
-                        "//div[contains(@class,'modal') and contains(@class,'show')]//tr[.//td[normalize-space()='"
+                        "//div[contains(@class,'modal') and"
+                                + " contains(@class,'show')]//tr[.//td[normalize-space()='"
                                 + name
                                 + "']]//button[contains(@class,'btn-outline-primary')]"));
     }
@@ -376,7 +377,8 @@ public class ProductsModulePage extends Abstract {
     public void prClosePicker() {
         prClick(
                 By.xpath(
-                        "//div[contains(@class,'modal') and contains(@class,'show')]//button[normalize-space()='إغلاق']"));
+                        "//div[contains(@class,'modal') and"
+                                + " contains(@class,'show')]//button[normalize-space()='إغلاق']"));
         ready.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(".modal.show")));
     }
 

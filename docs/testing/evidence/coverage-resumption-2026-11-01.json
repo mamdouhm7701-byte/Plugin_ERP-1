@@ -1,0 +1,81 @@
+{
+  "recordedAtUtc": "2026-11-01T19:08:14.336655+00:00",
+  "task": "Resume ERP coverage from the verified stopping point",
+  "status": "IMPLEMENTED_LOCAL_CHECKS_PASSED_LIVE_PENDING",
+  "coverageComplete": false,
+  "localVerification": {
+    "command": "mvn --batch-mode --no-transfer-progress -Pci -Dreport.mail.enabled=false test",
+    "checkout": "isolated temporary copy",
+    "mailDisabled": true,
+    "tests": 1138,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "nativeVerification": {
+    "status": "NOT_RUN",
+    "reason": "Existing IntelliJ ERP run active; no overlapping ERP run started",
+    "fixturesCreated": 0
+  },
+  "knownStaticFindings": {
+    "preExistingSilentCatchWarnings": 8,
+    "newMaintainabilityViolations": 0
+  },
+  "sourceHashes": {
+    "src/main/java/Plugin_ERP/Util/DisplayedTableRow.java": "b92b66f28e8417ec6a62ab63e8defccf458356458f64f524b8184ad7429a3a2a",
+    "src/main/java/Plugin_ERP/System_Modules/Login/Invoice/SalesDocumentList.java": "b625db0dba287ca24919de41c1f414fa95425a9d4d727eaaed3362fb85efc46e",
+    "src/main/java/Plugin_ERP/System_Modules/Login/purches/PurchaseDocumentList.java": "19c0236e9464e65f12fc2b13cf8b051920bdf185edabe297981fceeb51fc7006",
+    "src/main/java/Plugin_ERP/System_Modules/Login/StoreModel/StoreRecordList.java": "3fa8dc8f48501044b61b4e702a08c8aed137875f88369767e7661bc26d36061b",
+    "src/main/java/Plugin_ERP/System_Modules/Login/StoreModel/StoreModulePage.java": "de9ded525166f485eb8e8505412fc6ade239a75b6588c54e0a7bdbddfe3575e8",
+    "src/test/java/Invoice/SalesListActions.java": "096e47b8c5738fb6894dbfb5c5d2162fbb37fca7876044dd6f6ff1d12397d9d6",
+    "src/test/java/Purches/PurchaseListCoverageTest.java": "dede0b836f618e621f1c800c6531d6c8e1642416d53e8161f5483ee9231796f8",
+    "src/test/java/StoreTest/StoreListChecks.java": "6881324296abafe95eeee437a2652b9d6b3bf2572859ce2f65ca043d1fcf5d95",
+    "src/test/java/StoreTest/StoreScenarioTest.java": "c05f8abca8cd4fd4aced5ee2390d314ce646dcc3b4fc6f7b4c6cd68b2ea9a51e",
+    "src/test/java/Plugin_ERP/Util/DisplayedTableRowTest.java": "5acf599079d80e27f5f981f67733d301113aa9829a0bd6b1160d1dab3efcc837",
+    "src/test/java/SuiteSupport/XmlSuiteCatalog.java": "a8d2d3ea33d49c479f77c442bfe1e8a3197b2ef7c06db8849da97f9d49239610",
+    "src/test/java/SuiteSupport/XmlSuiteCatalogTest.java": "6b0528e32b0d4dd8ae24b747f7ce39354466503ad4159ae2de2a8f6a5f1f2913",
+    "src/test/resources/list-data-depth-testng.xml": "aea63b48bb64dac161da87598d9933f328c70a939fc90693e6b20b135aee0575",
+    "src/main/resources/allure-case-descriptions-remaining.json": "0d904cd994e9007ee99e696f9fb8498f524292f1494e87504645406eaa4fbc9f",
+    "src/main/resources/allure-case-descriptions-supplement.json": "5028042e4db5735e0ee58fb21444487037d412efbc5972201b2dd6922f1de56f",
+    "scripts/audit_screen_depth.py": "8c6f9b5dff957717aeb48a622e80c1ff68e8c44e44349843eb4e6b3a1c995a4a"
+  },
+  "remaining": [
+    "Native verification of expanded list checks and exact cleanup",
+    "Remaining screen columns, filters and business effects from SCREEN_DEPTH_AUDIT.csv",
+    "Owned report data, totals and filters from REPORT_CONTENT_GAPS.csv, excluding deferred commissions"
+  ],
+  "baselineAdvanced": false,
+  "followUp": {
+    "status": "IN_PROGRESS",
+    "localReportAssertions": {
+      "tests": 1143,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "log": "isolated temporary checkout/coverage-report-local.log"
+    },
+    "nativeRound": {
+      "output": "target/coverage-resumption-live-2026-11-01",
+      "state": "RUNNING_CLEANUP_AND_REMAINING_CLASSES",
+      "passedSoFar": [
+        "Report controls inventory only",
+        "Sales notes filter with rendered values",
+        "Sales unmatched code with empty rendered results",
+        "Sales payment statuses with rendered amounts",
+        "Manufacturing list code"
+      ],
+      "diagnosedTestDefects": [
+        "Purchase setup class loading failed because the temporary compiled checkout was rebuilt during the native run; replay from an immutable compiled snapshot is required.",
+        "Addition/exchange/transfer list assertions incorrectly required notes columns that their actual lists do not expose. Assertions now target their observed business columns; replay pending."
+      ],
+      "reportInventory": {
+        "formsObserved": 64,
+        "formsToInvestigate": 5,
+        "commissionReportsDeferred": 2,
+        "contentVerified": false
+      },
+      "branchCleanup": "PENDING_RUN_FINISH",
+      "completionClaim": false
+    }
+  }
+}

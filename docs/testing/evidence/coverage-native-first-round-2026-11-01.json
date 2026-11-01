@@ -1,0 +1,123 @@
+{
+  "scope": "Fresh owned Public Demo branch; report forms and list depth checks",
+  "completeCoverage": false,
+  "resultCounts": {
+    "failed": 4,
+    "passed": 5,
+    "broken": 2,
+    "skipped": 2
+  },
+  "outcome": {
+    "elapsedMillis": 1011894,
+    "status": 3
+  },
+  "branchCleanup": {
+    "branchId": "c19368c38c5582bd",
+    "status": "DELETED",
+    "retained": false,
+    "deletedUtc": "2026-11-01T19:34:16.575321500Z"
+  },
+  "results": [
+    {
+      "name": "إذن الصرف — مطابقة بيانات السند في الاستعراض",
+      "fullName": "StoreTest.StoreScenarioTest.SM_ListStructure",
+      "status": "failed",
+      "message": "يجب ظهور عمود واحد واضح باسم [الملاحظات, ملاحظات]؛ الأعمدة الموجودة: [الكود, نوع الحركة, تاريخ الحركة, نوع البند, المتعامل, الكمية, الحالة, الربط مع فاتورة] expected [1] but found [0]\nOUTCOME:NEEDS_REVIEW",
+      "source": "target/coverage-resumption-live-2026-11-01/allure-results/1614ff9d-5da3-4c9b-9292-c1af17316de0-result.json"
+    },
+    {
+      "name": "inspectReportControlsWithoutSavingData",
+      "fullName": "CoverageTest.ReportFormsCoverageProbe.inspectReportControlsWithoutSavingData",
+      "status": "passed",
+      "message": "",
+      "source": "target/coverage-resumption-live-2026-11-01/allure-results/232b4cef-5c73-433e-9454-578ba058d0db-result.json"
+    },
+    {
+      "name": "أمر التصنيع — مطابقة بيانات السند في الاستعراض",
+      "fullName": "StoreTest.StoreScenarioTest.SM_ListStructure",
+      "status": "passed",
+      "message": "",
+      "source": "target/coverage-resumption-live-2026-11-01/allure-results/25a621ae-8c0d-4d33-869b-55fd3ff19b25-result.json"
+    },
+    {
+      "name": "تسوية التالف — مطابقة بيانات السند في الاستعراض",
+      "fullName": "StoreTest.StoreScenarioTest.SM_ListStructure",
+      "status": "failed",
+      "message": "القيمة المعروضة في عمود الملاحظات لا تطابق القيمة المدخلة expected [QA-ST-d023690e-f69] but found []\nOUTCOME:NEEDS_REVIEW",
+      "source": "target/coverage-resumption-live-2026-11-01/allure-results/2e37a197-eabc-4e9b-a43f-85012d2b90b1-result.json"
+    },
+    {
+      "name": "beginPurchaseScenario",
+      "fullName": "Purches.PurchaseScenarioTest.beginPurchaseScenario",
+      "status": "broken",
+      "message": "Purches/PurchaseTestData\nOUTCOME:TEST_DEFECT",
+      "source": "target/coverage-resumption-live-2026-11-01/allure-results/32a545d2-8bfa-4941-b1b2-fd587cf7c8b0-result.json"
+    },
+    {
+      "name": "التحويل بين المخازن — مطابقة بيانات السند في الاستعراض",
+      "fullName": "StoreTest.StoreScenarioTest.SM_ListStructure",
+      "status": "failed",
+      "message": "يجب ظهور عمود واحد واضح باسم [الملاحظات, ملاحظات]؛ الأعمدة الموجودة: [الكود, تاريخ الحركة, من مخزن, الي مخزن, حالة الترحيل] expected [1] but found [0]\nOUTCOME:NEEDS_REVIEW",
+      "source": "target/coverage-resumption-live-2026-11-01/allure-results/33ed057c-5073-47d6-a95e-ec9c44152449-result.json"
+    },
+    {
+      "name": "استعراض المبيعات — البحث بكود غير موجود يعرض قائمة فارغة",
+      "fullName": "Invoice.SalesListCoverageTest.unmatchedCodeShowsNoOwnDocuments",
+      "status": "passed",
+      "message": "",
+      "source": "target/coverage-resumption-live-2026-11-01/allure-results/348e3cd4-4d3e-425d-8c68-923d49287056-result.json"
+    },
+    {
+      "name": "استعراض المشتريات — البحث بالمرجع يعرض فاتورة الاختبار المطابقة فقط",
+      "fullName": "Purches.PurchaseListCoverageTest.referenceFilter",
+      "status": "skipped",
+      "message": "Purches/PurchaseTestData",
+      "source": "target/coverage-resumption-live-2026-11-01/allure-results/5a214d29-72eb-48be-8959-dcaa162255d6-result.json"
+    },
+    {
+      "name": "استعراض المبيعات — فلاتر حالة الدفع تطابق المستندات المدفوعة والجزئية وغير المدفوعة",
+      "fullName": "Invoice.SalesListCoverageTest.paymentStatusesMatchOwnedAmounts",
+      "status": "passed",
+      "message": "",
+      "source": "target/coverage-resumption-live-2026-11-01/allure-results/6d6e6152-bd24-4a25-a1a1-ec79cbc05330-result.json"
+    },
+    {
+      "name": "استعراض المبيعات — البحث بالملاحظات يعرض مستند الاختبار المطابق",
+      "fullName": "Invoice.SalesListCoverageTest.notesFilterFindsOwnedDocument",
+      "status": "passed",
+      "message": "",
+      "source": "target/coverage-resumption-live-2026-11-01/allure-results/861f6fc0-3862-42db-80f7-93ee818e89be-result.json"
+    },
+    {
+      "name": "beginPurchaseScenario",
+      "fullName": "Purches.PurchaseScenarioTest.beginPurchaseScenario",
+      "status": "broken",
+      "message": "Purches/PurchaseTestData\nOUTCOME:TEST_DEFECT",
+      "source": "target/coverage-resumption-live-2026-11-01/allure-results/937049d7-061c-4825-a974-b01aec3e1b6b-result.json"
+    },
+    {
+      "name": "استعراض المشتريات — دمج فلاتر الكود والمرجع المتعارضة يعرض قائمة فارغة",
+      "fullName": "Purches.PurchaseListCoverageTest.conflictingFiltersAreEmpty",
+      "status": "skipped",
+      "message": "Purches/PurchaseTestData",
+      "source": "target/coverage-resumption-live-2026-11-01/allure-results/e5d7fe53-f2d8-4447-9054-c713a538351c-result.json"
+    },
+    {
+      "name": "إذن الإضافة — مطابقة بيانات السند في الاستعراض",
+      "fullName": "StoreTest.StoreScenarioTest.SM_ListStructure",
+      "status": "failed",
+      "message": "يجب ظهور عمود واحد واضح باسم [الملاحظات, ملاحظات]؛ الأعمدة الموجودة: [الكود, نوع الحركة, تاريخ الحركة, نوع البند, المتعامل, الكمية, الحالة, الربط مع فاتورة] expected [1] but found [0]\nOUTCOME:NEEDS_REVIEW",
+      "source": "target/coverage-resumption-live-2026-11-01/allure-results/f49c0713-a4ef-4ec9-bbd6-f4fd835d8c82-result.json"
+    }
+  ],
+  "diagnosis": {
+    "testDefects": [
+      "Purchase setup could not load a class because the temporary build directory was rebuilt during the native run. Both cases skipped before business execution.",
+      "Addition/exchange/transfer lists do not expose notes. Assertions updated to actual party/quantity and source/destination columns, with replay pending."
+    ],
+    "applicationDiscrepancy": [
+      "Damage notes persisted/read back correctly but displayed empty under the matched document code. STORE-LIST-001 remains a failing expectation."
+    ],
+    "reportForms": "64 observed, five require separate investigation; two commissions deferred. Form inventory is not content qualification."
+  }
+}

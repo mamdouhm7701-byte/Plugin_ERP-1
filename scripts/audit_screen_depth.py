@@ -7,6 +7,17 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "docs/testing/SCREEN_COVERAGE_2026_10_27.csv"
 ACTIVITY = ROOT / "docs/testing/ACTIVITY_SCREEN_COVERAGE.csv"
 OUT = ROOT / "docs/testing/SCREEN_DEPTH_AUDIT.csv"
+# Verified against each class's current screen/kind, not inferred from its name.
+CLASS_ROUTE_CORRECTIONS = {
+    **{route: {"remove": set(), "add": {"DealerModelTest.DealerListValuesTest"}}
+       for route in ("#/customers", "#/suppliers", "#/agents", "#/dealersClassification", "#/mainDealer")},
+    "#/sales-reports": {"remove": set(), "add": {"Invoice.SalesReportContentTest"}},
+    "#/Items": {"remove": {"ProductsTest.ProductListTest"}, "add": set()},
+    "#/contracts/new": {"remove": set(), "add": {
+        "Invoice.ConstructionContractConversionTest",
+        "Invoice.ConstructionContractLifecycleTest",
+    }},
+}
 
 
 def audit():
@@ -38,6 +49,10 @@ def audit():
         names = set(original.get("classes", "").split(";"))
         for row in related:
             names.update(row.get("existing_test_classes", "").split(";"))
+        correction = CLASS_ROUTE_CORRECTIONS.get(route, {"remove": set(), "add": set()})
+        misassigned = sorted(names & correction["remove"])
+        names.difference_update(correction["remove"])
+        names.update(correction["add"])
         names = sorted(name.strip() for name in names if name.strip())
         existing = [name for name in names if (ROOT / "src/test/java" / (name.replace(".", "/") + ".java")).is_file()]
         missing = sorted(set(names) - set(existing))
@@ -55,6 +70,7 @@ def audit():
                      "rendered_list_qualified_activities": "; ".join(sorted(qualified_lists.get(route, set()))),
                      "observed_in_current_activity_menus": "; ".join(sorted(current.get(route, set()))),
                      "classes_found": "; ".join(existing), "stale_class_references": "; ".join(missing),
+                     "misassigned_class_references": "; ".join(misassigned),
                      "access_only_classes": "; ".join(access), "partial_live_activities": "; ".join(live),
                      "required_review": required,
                      "list_assertions": "المندوب؛ طريقة الدفع؛ العميل أو المورد؛ القيمة؛ الملاحظات بعد الإضافة والتعديل" if route in ("#/collection-transactions", "#/payment-transactions") else "تحديد أعمدة الشاشة ومطابقتها بالقيم المدخلة، لا بقيم API المتوقعة من نفس التطبيق",

@@ -6,25 +6,46 @@ package Invoice;
 import Plugin_ERP.BranchProfiles.*;
 import Plugin_ERP.System_Modules.Login.Coverage.ScreenPage;
 import Plugin_ERP.Util.VueComponentAccess;
+
 import TestSupport.BasicDataFixtures;
 import TestSupport.ConcreteOperationalReportAssertions;
 import TestSupport.ConcreteOperationalReportAssertions.Kind;
 import TestSupport.FixtureSession;
+
 import io.qameta.allure.Allure;
-import java.math.BigDecimal;
-import java.time.*;
-import java.util.*;
+
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.*;
 
+import java.math.BigDecimal;
+import java.time.*;
+import java.util.*;
+
 public final class ConcreteOperationalReportTest extends ConcreteOwnedReportScenario {
     private BasicDataFixtures masters;
+    private final List<BasicDataFixtures> ownedMasters = new ArrayList<>();
     private BasicDataFixtures.Record project, mixer, car;
 
-    @Test
-    public void ownedDeliveryReportsKeepQuantityIdentityAndCountsAfterBilling() {
+    @DataProvider
+    public Object[][] operationalReports() {
+        return Arrays.stream(Kind.values())
+                .map(kind -> new Object[] {kind})
+                .toArray(Object[][]::new);
+    }
+
+    @Test(dataProvider = "operationalReports")
+    public void ownedDeliveryReportsKeepQuantityIdentityAndCountsAfterBilling(Kind reportKind) {
+        String reportName =
+                switch (reportKind) {
+                    case CARS -> "تقرير حركة السيارات";
+                    case DRIVERS -> "تقرير حركة السائقين";
+                    case PROJECT_DETAIL -> "تقرير مشاريع العملاء التفصيلي";
+                    case PROJECT_TOTAL -> "تقرير مشاريع العملاء الإجمالي";
+                };
+        Allure.parameter("التقرير المطلوب مراجعته", reportName);
+        Allure.step("مراجعة بيانات " + reportName + " وإجمالياته بإذن تسليم واحد وكمية 1");
         var profile = BranchProfiles.selected().orElseThrow();
         Assert.assertEquals(
                 profile.expected().activityType(), BranchPolicies.ActivityType.CONCRETE);
@@ -33,6 +54,7 @@ public final class ConcreteOperationalReportTest extends ConcreteOwnedReportScen
                 profile.name().matches("business-[a-f0-9]{16}"),
                 "Aggregate report checks require a fresh Business run branch");
         masters = new BasicDataFixtures(driver);
+        ownedMasters.add(masters);
         project = masters.fixture("operational-project", "Projects", Map.of());
         String serial = Long.toString(System.nanoTime());
         car =
@@ -104,16 +126,7 @@ public final class ConcreteOperationalReportTest extends ConcreteOwnedReportScen
                                         customer.name()))
                         .toString(2),
                 ".json");
-        var failures = new ArrayList<String>();
-        for (Kind kind : Kind.values()) {
-            try {
-                verifyPreview(kind, expected);
-            } catch (RuntimeException | AssertionError failure) {
-                failures.add(kind + ": " + failure.getMessage());
-                Allure.addAttachment("Operational report failure " + kind, failure.toString());
-            }
-        }
-        if (!failures.isEmpty()) throw new AssertionError(String.join("\n", failures));
+        verifyPreview(reportKind, expected);
         sameNumber(data.balance(item, 1), "999");
     }
 
@@ -230,7 +243,8 @@ public final class ConcreteOperationalReportTest extends ConcreteOwnedReportScen
             ConcreteOperationalReportAssertions.verify(kind, cells, expected);
             Allure.addAttachment(
                     "Operational report accepted " + kind,
-                    "Owned row, delivered quantity1 and applicable totals/counts reconciled independently.");
+                    "Owned row, delivered quantity1 and applicable totals/counts reconciled"
+                            + " independently.");
         } finally {
             for (String window : new HashSet<>(driver.getWindowHandles()))
                 if (!handles.contains(window)) {
@@ -243,9 +257,19 @@ public final class ConcreteOperationalReportTest extends ConcreteOwnedReportScen
 
     @AfterClass(alwaysRun = true)
     public void cleanupOperationalMasters() {
-        if (masters != null) {
-            if (data != null) data.close();
-            masters.close();
+        if (data != null) data.close();
+        var failures = new ArrayList<Throwable>();
+        for (var context : new ArrayList<>(ownedMasters).reversed())
+            try {
+                context.close();
+                ownedMasters.remove(context);
+            } catch (RuntimeException | AssertionError failure) {
+                failures.add(failure);
+            }
+        if (!failures.isEmpty()) {
+            var failure = new AssertionError("لم يكتمل تنظيف البيانات الأساسية لتقارير الخرسانة");
+            failures.forEach(failure::addSuppressed);
+            throw failure;
         }
     }
 }

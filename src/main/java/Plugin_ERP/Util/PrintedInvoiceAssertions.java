@@ -2,9 +2,10 @@
  */
 package Plugin_ERP.Util;
 
+import org.openqa.selenium.*;
+
 import java.math.BigDecimal;
 import java.util.*;
-import org.openqa.selenium.*;
 
 public final class PrintedInvoiceAssertions {
     public record Cell(String text, double x, double y, double width, double height, String page) {}
@@ -13,37 +14,39 @@ public final class PrintedInvoiceAssertions {
 
     private PrintedInvoiceAssertions() {}
 
-    @SuppressWarnings("unchecked")
     public static void invoice(
             WebDriver driver, String code, String party, List<Line> lines, BigDecimal net) {
+        verify(readCells(driver), code, party, lines, net);
+    }
+
+    @SuppressWarnings("unchecked")
+    public static List<Cell> readCells(WebDriver driver) {
         List<Map<String, Object>> raw =
                 (List<Map<String, Object>>)
                         ((JavascriptExecutor) driver)
                                 .executeScript(
                                         """
-            return [...document.querySelectorAll('.e-reportviewer-paragrap,.e-reportviewer-paragrap *')]
-              .filter(e=>e.children.length===0&&e.getClientRects().length&&e.innerText.trim())
-              .map(e=>{const r=e.getBoundingClientRect();return {text:e.innerText.trim(),x:r.x,y:r.y,
-                width:r.width,height:r.height,page:e.closest('[id*="_pageDiv"],[id*="_pageContainer"]')?.id||'document'};});
-            """);
+                                        return [...document.querySelectorAll('.e-reportviewer-paragrap,.e-reportviewer-paragrap *')]
+                                          .filter(e=>e.children.length===0&&e.getClientRects().length&&e.innerText.trim())
+                                          .map(e=>{const r=e.getBoundingClientRect();return {text:e.innerText.trim(),x:r.x,y:r.y,
+                                            width:r.width,height:r.height,page:e.closest('[id*="_pageDiv"],[id*="_pageContainer"]')?.id||'document'};});
+                                        """);
         io.qameta.allure.Allure.addAttachment(
                 "Printed invoice cells",
                 "application/json",
                 org.json.simple.JSONValue.toJSONString(raw),
                 ".json");
-        var cells =
-                raw.stream()
-                        .map(
-                                c ->
-                                        new Cell(
-                                                c.get("text").toString(),
-                                                number(c, "x"),
-                                                number(c, "y"),
-                                                number(c, "width"),
-                                                number(c, "height"),
-                                                c.get("page").toString()))
-                        .toList();
-        verify(cells, code, party, lines, net);
+        return raw.stream()
+                .map(
+                        c ->
+                                new Cell(
+                                        c.get("text").toString(),
+                                        number(c, "x"),
+                                        number(c, "y"),
+                                        number(c, "width"),
+                                        number(c, "height"),
+                                        c.get("page").toString()))
+                .toList();
     }
 
     private static double number(Map<String, Object> row, String key) {

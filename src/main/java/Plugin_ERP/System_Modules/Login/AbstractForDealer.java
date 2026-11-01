@@ -3,12 +3,15 @@
 package Plugin_ERP.System_Modules.Login;
 
 import Plugin_ERP.Bots.LogUtils;
+
 import io.qameta.allure.Step;
-import java.time.Duration;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+
+import java.time.Duration;
 
 public class AbstractForDealer extends Abstract {
     private final DealerFormControls form;
@@ -51,10 +54,12 @@ public class AbstractForDealer extends Abstract {
 
     private By AssertTaxNumber =
             By.xpath(
-                    "//small[contains(text(),'الحقل رقم المبني يجب ان يحتوي على 4 حروف على الأقل')]");
+                    "//small[contains(text(),'الحقل رقم المبني يجب ان يحتوي على 4 حروف على"
+                        + " الأقل')]");
     private By AssertPostNumber =
             By.xpath(
-                    "//small[contains(text(),'الحقل الرمز البريدي يجب ان يحتوي على 5 حروف على الأقل')]");
+                    "//small[contains(text(),'الحقل الرمز البريدي يجب ان يحتوي على 5 حروف على"
+                        + " الأقل')]");
 
     private By AssertAdress = By.xpath("//small[contains(text(),'عنوان العميل مطلوب')]");
     private By AssertAgentNatural = By.xpath("//small[contains(text(),'طبيعه المندوب مطلوب')]");
@@ -282,6 +287,10 @@ public class AbstractForDealer extends Abstract {
         return listQueries.getVisibleDealerRowCount();
     }
 
+    public java.util.Map<String, String> displayedDealerRow(String heading, String name) {
+        return Plugin_ERP.Util.DisplayedTableRow.findByText(driver, heading, name);
+    }
+
     @Step("التحقق من ظهور نموذج إنشاء المتعامل")
     public boolean isDealerCreationFormDisplayed() {
         return form.isDealerCreationFormDisplayed();
@@ -357,14 +366,6 @@ public class AbstractForDealer extends Abstract {
         recordActions.confirmDealerDeleteByName(arabicName);
     }
 
-    private boolean isVisible(By locator) {
-        return form.isVisible(locator);
-    }
-
-    private boolean isElementDisplayed(WebElement element) {
-        return listQueries.isElementDisplayed(element);
-    }
-
     @Step("الاختيار بالأزرار: {option}")
     public void SelectByKeysForDealers(String option) {
         actions.sendKeys(Keys.TAB)
@@ -382,11 +383,11 @@ public class AbstractForDealer extends Abstract {
     }
 
     boolean dealerElementDisplayed(WebElement element) {
-        return isElementDisplayed(element);
+        return listQueries.isElementDisplayed(element);
     }
 
     boolean dealerControlVisible(By locator) {
-        return isVisible(locator);
+        return form.isVisible(locator);
     }
 
     void showDealerBasicData() {

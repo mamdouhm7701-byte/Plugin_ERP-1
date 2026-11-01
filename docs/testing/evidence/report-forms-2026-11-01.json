@@ -1,0 +1,3397 @@
+{
+  "scope": "Five ERP report catalogues on a fresh owned Public Demo branch",
+  "contentVerified": false,
+  "interpretation": "69 report forms observed including five reviewed forms with different preview button labels; two commission reports deferred. No report content correctness claim.",
+  "reports": [
+    {
+      "report": "تقرير المبيعات",
+      "controls": {
+        "buttons": [
+          "استعراض تفصيلي",
+          "استعراض اجمالي"
+        ],
+        "inputs": [
+          {
+            "name": "code",
+            "id": "code",
+            "label": "code",
+            "placeholder": "",
+            "type": "number"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "invoiceReport",
+        "labels": [
+          "الكود",
+          "من تاريخ",
+          "الي تاريخ",
+          "العميل",
+          "مندوب",
+          "المخزن",
+          "الوحدة",
+          "الفئة (تفصيلى فقط)",
+          "المشروع",
+          "نوع الحركة",
+          "تجميع علي",
+          "المتعامل الرئيسي",
+          "توزيع مراكز التكلفة"
+        ]
+      },
+      "catalogue": "sales-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير المبيعات بتاريخ الاستحقاق",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "code",
+            "id": "code",
+            "label": "code",
+            "placeholder": "",
+            "type": "number"
+          }
+        ],
+        "key": "invoiceByDueDateReport",
+        "labels": [
+          "من تاريخ",
+          "الى تاريخ",
+          "من تاريخ الاستحقاق",
+          "الى تاريخ الاستحقاق",
+          "العميل",
+          "مندوب",
+          "الكود"
+        ]
+      },
+      "catalogue": "sales-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير أعمار ديون الفواتير",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "invoiceDebtAgingReport",
+        "labels": [
+          "من تاريخ",
+          "الى تاريخ",
+          "من تاريخ الاستحقاق",
+          "الى تاريخ الاستحقاق",
+          "العميل",
+          "مندوب",
+          "المناطق",
+          "تصنيف المتعاملين",
+          "المتعامل الرئيسي"
+        ]
+      },
+      "catalogue": "sales-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير المبيعات بطرق الدفع",
+      "controls": {
+        "buttons": [
+          "مبيعات المستخدمين",
+          "استعراض المبيعات بطرق الدفع"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "invoiceDetailsReport",
+        "labels": [
+          "من تاريخ",
+          "الي تاريخ",
+          "العميل",
+          "مندوب",
+          "المستخدم",
+          "نوع السداد"
+        ]
+      },
+      "catalogue": "sales-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير مبيعات وتحصيل المندوبين",
+      "catalogue": "sales-reports",
+      "status": "FORM_OBSERVED_ON_REVIEW",
+      "originalProbeStatus": "FAILED",
+      "controls": {
+        "messages": [],
+        "buttons": [
+          "اضافة صنف",
+          "اجماليات المندوبين",
+          "تقارير المندوبين اجمالي (مبيعات - تحصيل )",
+          "مبيعات المندوبين تفصيلي بالأصناف",
+          "مبيعات المندوبين اجمالي بالأصناف"
+        ],
+        "key": "salesAndAgentCollectionReport",
+        "labels": [
+          "من تاريخ",
+          "الي تاريخ",
+          "العميل",
+          "مندوب",
+          "نوع الحركة",
+          "المخزن",
+          "تصنيف العميل",
+          "الفئة",
+          "طريقة الدفع",
+          "المستخدم"
+        ]
+      },
+      "reviewExplanation": "The generic inspection expected a button containing استعراض. The actual form uses its own preview labels; no application failure established."
+    },
+    {
+      "report": "تقرير خصومات المطاعم",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "restaurantReport",
+        "labels": [
+          "من تاريخ",
+          "الي تاريخ",
+          "العميل",
+          "نوع الخصم",
+          "نوع الفاتورة"
+        ]
+      },
+      "catalogue": "sales-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير مبيعات الأصناف",
+      "controls": {
+        "buttons": [
+          "اضافة صنف",
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "salesItemByCustomerReport",
+        "labels": [
+          "المخزن",
+          "من تاريخ",
+          "الي تاريخ",
+          "العميل",
+          "مندوب"
+        ]
+      },
+      "catalogue": "sales-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير الارباح للفواتير",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "invoiceProfitReport",
+        "labels": [
+          "من تاريخ",
+          "الي تاريخ",
+          "العميل",
+          "مندوب",
+          "نوع الحركة"
+        ]
+      },
+      "catalogue": "sales-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير الارباح للأصناف",
+      "controls": {
+        "buttons": [
+          "اضافة صنف",
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "itemProfitReport",
+        "labels": [
+          "من تاريخ",
+          "الي تاريخ",
+          "العميل",
+          "مندوب",
+          "نوع الحركة",
+          "المخزن",
+          "الفئة"
+        ]
+      },
+      "catalogue": "sales-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير الارباح للعملاء",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "customerProfitReport",
+        "labels": [
+          "من تاريخ",
+          "الي تاريخ",
+          "العميل",
+          "مندوب",
+          "نوع الحركة"
+        ]
+      },
+      "catalogue": "sales-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير عروض الاسعار المحولة لفاتورة",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "code",
+            "id": "code",
+            "label": "code",
+            "placeholder": "",
+            "type": "number"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "quotesConvertedToInvoiceReport",
+        "labels": [
+          "الكود",
+          "من تاريخ",
+          "الي تاريخ",
+          "العميل",
+          "مندوب"
+        ]
+      },
+      "catalogue": "sales-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير لاوامر البيع والمنفذ منها",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "code",
+            "id": "code",
+            "label": "code",
+            "placeholder": "",
+            "type": "number"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "salesOrdersAndTheExecutionReport",
+        "labels": [
+          "الكود",
+          "من تاريخ",
+          "الي تاريخ",
+          "مندوب"
+        ]
+      },
+      "catalogue": "sales-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير المندوبين",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "__BVID__1172",
+            "type": "checkbox"
+          }
+        ],
+        "key": "agentsReport",
+        "labels": [
+          "من تاريخ",
+          "الى تاريخ",
+          "الفروع",
+          "عرض جميع الفروع",
+          ""
+        ]
+      },
+      "catalogue": "sales-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير عمولات الاصناف للمندوبين",
+      "catalogue": "sales-reports",
+      "status": "DEFERRED_BY_USER"
+    },
+    {
+      "report": "تقرير العمولات الإجمالي للمندوب",
+      "catalogue": "sales-reports",
+      "status": "DEFERRED_BY_USER"
+    },
+    {
+      "report": "تقرير استهلاك الدفعة المقدمة",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "advancePaymentConsumptionReport",
+        "labels": [
+          "من تاريخ",
+          "الى تاريخ",
+          "العميل"
+        ]
+      },
+      "catalogue": "sales-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير الحجوزات والمنفذ منها",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "code",
+            "id": "code",
+            "label": "code",
+            "placeholder": "",
+            "type": "number"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "reservationDetailsReport",
+        "labels": [
+          "الكود",
+          "من تاريخ",
+          "الي تاريخ",
+          "العميل",
+          "مندوب",
+          "المشروع"
+        ]
+      },
+      "catalogue": "sales-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير المبيعات بنوع الدفع",
+      "controls": {
+        "buttons": [
+          "استعراض",
+          "استعراض اجمالي"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "code",
+            "id": "code",
+            "label": "code",
+            "placeholder": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "radios-btn-default",
+            "id": "__BVID__1279_BV_option_0",
+            "type": "radio",
+            "radioValue": "2"
+          },
+          {
+            "name": "radios-btn-default",
+            "id": "__BVID__1279_BV_option_1",
+            "type": "radio",
+            "radioValue": "0"
+          },
+          {
+            "name": "radios-btn-default",
+            "id": "__BVID__1279_BV_option_2",
+            "type": "radio",
+            "radioValue": "1"
+          },
+          {
+            "name": "radios-btn-default",
+            "id": "__BVID__1279_BV_option_3",
+            "type": "radio",
+            "radioValue": ""
+          },
+          {
+            "name": "",
+            "id": "__BVID__1285",
+            "type": "checkbox"
+          }
+        ],
+        "key": "salesWithPaymentTypesReport",
+        "labels": [
+          "من تاريخ",
+          "الى تاريخ",
+          "طريقة الدفع",
+          "الكود",
+          "العميل",
+          "مندوب",
+          "مدفوع",
+          "غير مدفوع",
+          "مدفوع جزء",
+          "الكل",
+          "عرض جميع الفروع",
+          ""
+        ]
+      },
+      "catalogue": "sales-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير حركة مبيعات السيارات",
+      "controls": {
+        "buttons": [
+          "اضافة صنف",
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "carsSalesTransactionsReport",
+        "labels": [
+          "من تاريخ",
+          "الى تاريخ",
+          "المخزن",
+          "الفئة"
+        ]
+      },
+      "catalogue": "sales-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير للفواتير المرحلة والفواتير الغير مرحلة للهيئة",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "code",
+            "id": "code",
+            "label": "code",
+            "placeholder": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "postedAndUnpostedTransactionsReport",
+        "labels": [
+          "من تاريخ",
+          "الى تاريخ",
+          "الكود",
+          "العميل",
+          "الحالة"
+        ]
+      },
+      "catalogue": "sales-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير المشتريات",
+      "controls": {
+        "buttons": [
+          "استعراض",
+          "استعراض اجمالي"
+        ],
+        "inputs": [
+          {
+            "name": "code",
+            "id": "code",
+            "label": "code",
+            "placeholder": "",
+            "type": "number"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "purchaseReport",
+        "labels": [
+          "الكود",
+          "من تاريخ",
+          "الي تاريخ",
+          "المورد",
+          "مندوب",
+          "المخزن",
+          "الوحدة",
+          "الفئة",
+          "نوع الحركة",
+          "تجميع علي",
+          "المتعامل الرئيسي",
+          "توزيع مراكز التكلفة"
+        ]
+      },
+      "catalogue": "purchase-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير المشتريات بطرق الدفع",
+      "controls": {
+        "buttons": [
+          "استعراض المشتريات بطرق الدفع"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "purchaseDetailsReport",
+        "labels": [
+          "من تاريخ",
+          "الي تاريخ",
+          "المورد",
+          "مندوب",
+          "المستخدم",
+          "نوع السداد"
+        ]
+      },
+      "catalogue": "purchase-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير مشتريات الأصناف",
+      "controls": {
+        "buttons": [
+          "اضافة صنف",
+          "استعراض",
+          "استعراض اجمالي"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "purchItemBySupplierReport",
+        "labels": [
+          "المخزن",
+          "من تاريخ",
+          "الي تاريخ",
+          "المورد",
+          "مندوب",
+          "الفئة",
+          "الوحدة",
+          "نوع الحركة"
+        ]
+      },
+      "catalogue": "purchase-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير مشتريات الموردين",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "code",
+            "id": "code",
+            "label": "code",
+            "placeholder": "",
+            "type": "number"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "supplierPurchaseReport",
+        "labels": [
+          "الكود",
+          "من تاريخ",
+          "الي تاريخ",
+          "المورد",
+          "مندوب",
+          "المخزن",
+          "نوع الحركة"
+        ]
+      },
+      "catalogue": "purchase-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير اجمالي سعر الصنف",
+      "controls": {
+        "buttons": [
+          "اضافة صنف",
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "itemPriceOverallReport",
+        "labels": [
+          "المخزن",
+          "الفئة"
+        ]
+      },
+      "catalogue": "items-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير الحد الأدني للأصناف",
+      "controls": {
+        "buttons": [
+          "اضافة صنف",
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "itemsMinimumReport",
+        "labels": [
+          "المخزن",
+          "الفئة"
+        ]
+      },
+      "catalogue": "items-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير الأصناف التي تعدت الحد الأدني",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "itemsWithLimitExceededReport",
+        "labels": [
+          "المخزن",
+          "الفئة"
+        ]
+      },
+      "catalogue": "items-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير اجمالي الحركات علي الأصناف",
+      "controls": {
+        "buttons": [
+          "اضافة صنف",
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "radios-btn-default",
+            "id": "__BVID__1801_BV_option_0",
+            "type": "radio",
+            "radioValue": "1"
+          },
+          {
+            "name": "radios-btn-default",
+            "id": "__BVID__1801_BV_option_1",
+            "type": "radio",
+            "radioValue": "-1"
+          },
+          {
+            "name": "radios-btn-default",
+            "id": "__BVID__1801_BV_option_2",
+            "type": "radio",
+            "radioValue": "0"
+          },
+          {
+            "name": "radios-btn-default",
+            "id": "__BVID__1801_BV_option_3",
+            "type": "radio",
+            "radioValue": ""
+          }
+        ],
+        "key": "itemTransactionsTotalsReport",
+        "labels": [
+          "المخزن",
+          "من تاريخ",
+          "الي تاريخ",
+          "الفئة",
+          "اصناف موجبة",
+          "اصناف سالبة",
+          "اصناف صفرية",
+          "الكل"
+        ]
+      },
+      "catalogue": "items-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير حركة الأصناف تفصيلي",
+      "controls": {
+        "buttons": [
+          "اضافة صنف",
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "itemTransactionsDetailsReport",
+        "labels": [
+          "من تاريخ",
+          "الي تاريخ",
+          "المخزن",
+          "الفئة",
+          "العميل",
+          "المورد"
+        ]
+      },
+      "catalogue": "items-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير التحويلات المخزنية",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "storeTransfersReport",
+        "labels": [
+          "من تاريخ",
+          "الى تاريخ",
+          "المخزن",
+          "المخزن"
+        ]
+      },
+      "catalogue": "items-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير باركود الأصناف",
+      "controls": {
+        "buttons": [
+          "اضافة صنف",
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "itemBarCodeReport",
+        "labels": [
+          "المخزن"
+        ]
+      },
+      "catalogue": "items-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير رصيد المخزن",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "__BVID__1987",
+            "type": "checkbox"
+          }
+        ],
+        "key": "storeBalanceReport",
+        "labels": [
+          "المخزن",
+          "من تاريخ",
+          "الي تاريخ",
+          "اخفاء الارصدة الصفرية",
+          ""
+        ]
+      },
+      "catalogue": "items-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير تقييم المخزن",
+      "controls": {
+        "buttons": [
+          "اضافة صنف",
+          "استعراض",
+          "استعراض تقييم المخزن بسعر البيع",
+          "استعراض تقييم المخزن بسعر التكلفة"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "__BVID__2028",
+            "type": "checkbox"
+          }
+        ],
+        "key": "storeEvalutionReport",
+        "labels": [
+          "التاريخ",
+          "من تاريخ",
+          "الى تاريخ",
+          "المخزن",
+          "الفئة",
+          "اخفاء الارصدة الصفرية",
+          ""
+        ]
+      },
+      "catalogue": "items-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير اذن الاستلام",
+      "controls": {
+        "buttons": [
+          "اضافة صنف",
+          "استعراض تفصيلي",
+          "استعراض اجمالي"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "code",
+            "id": "code",
+            "label": "code",
+            "placeholder": "",
+            "type": "number"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "additionOrderReport",
+        "labels": [
+          "من تاريخ",
+          "الي تاريخ",
+          "الكود",
+          "المخزن",
+          "الفئة",
+          "نوع البند"
+        ]
+      },
+      "catalogue": "items-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير اجمالي ارصدة الأصناف بالمخزن",
+      "controls": {
+        "buttons": [
+          "اضافة صنف",
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "__BVID__2150",
+            "type": "checkbox"
+          },
+          {
+            "name": "",
+            "id": "__BVID__2152",
+            "type": "checkbox"
+          }
+        ],
+        "key": "StoreItemsTotalBalanceReport",
+        "labels": [
+          "من تاريخ",
+          "الى تاريخ",
+          "المخزن",
+          "الفئة",
+          "اخفاء الارصدة الصفرية",
+          "",
+          "استعراض من بداية الفترة",
+          ""
+        ]
+      },
+      "catalogue": "items-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير جهات الصرف",
+      "controls": {
+        "buttons": [
+          "استعراض تفصيلي",
+          "استعراض اجمالي"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "exchangeDestinationsReport",
+        "labels": [
+          "من تاريخ",
+          "الي تاريخ",
+          "المخزن",
+          "نوع البند"
+        ]
+      },
+      "catalogue": "items-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير QR كود الطاولات",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "qrCodeInvoiceReport",
+        "labels": [
+          "رقم الطاولة"
+        ]
+      },
+      "catalogue": "items-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير الجرد",
+      "catalogue": "items-reports",
+      "status": "FORM_OBSERVED_ON_REVIEW",
+      "originalProbeStatus": "FAILED",
+      "controls": {
+        "messages": [],
+        "buttons": [
+          "اضافة صنف",
+          "تقرير العجز والفائض",
+          "تقرير العجز والفائض بسعر البيع",
+          "تقرير العجز والفائض بسعر التكلفة"
+        ],
+        "key": "inventoryReport",
+        "labels": [
+          "من تاريخ",
+          "الي تاريخ",
+          "الكود",
+          "المخزن"
+        ]
+      },
+      "reviewExplanation": "The generic inspection expected a button containing استعراض. The actual form uses its own preview labels; no application failure established."
+    },
+    {
+      "report": "تقرير تسوية التوالف",
+      "controls": {
+        "buttons": [
+          "اضافة صنف",
+          "استعراض تفصيلي",
+          "استعراض اجمالي"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "damageAdjustmentReport",
+        "labels": [
+          "من تاريخ",
+          "الى تاريخ",
+          "المخزن"
+        ]
+      },
+      "catalogue": "items-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير ركود الاصناف",
+      "controls": {
+        "buttons": [
+          "اضافة صنف",
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "__BVID__2346",
+            "type": "checkbox"
+          },
+          {
+            "name": "",
+            "id": "__BVID__2348",
+            "type": "checkbox"
+          }
+        ],
+        "key": "itemStagnationReport",
+        "labels": [
+          "من تاريخ",
+          "الى تاريخ",
+          "العميل",
+          "مندوب",
+          "المخزن",
+          "عرض جميع الفروع",
+          "",
+          "اظهار جميع الاصناف",
+          ""
+        ]
+      },
+      "catalogue": "items-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير الاصناف",
+      "controls": {
+        "buttons": [
+          "اضافة صنف",
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "itemReport",
+        "labels": [
+          "المخزن",
+          "الفئة"
+        ]
+      },
+      "catalogue": "items-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير كشف حساب العملاء",
+      "catalogue": "customers-and-suppliers",
+      "status": "FORM_OBSERVED_ON_REVIEW",
+      "originalProbeStatus": "FAILED",
+      "controls": {
+        "messages": [],
+        "buttons": [
+          "تفصيلي",
+          "إجمالي"
+        ],
+        "key": "customerAccountStatement",
+        "labels": [
+          "من تاريخ",
+          "الي تاريخ",
+          "العميل",
+          "مندوب",
+          "حسب الفواتير",
+          "",
+          "المناطق",
+          "الفروع",
+          "المتعامل الرئيسي",
+          "عرض جميع الفروع",
+          "",
+          "اخفاء الارصدة الصفرية",
+          ""
+        ]
+      },
+      "reviewExplanation": "The generic inspection expected a button containing استعراض. The actual form uses its own preview labels; no application failure established."
+    },
+    {
+      "report": "تقرير كشف حساب الموردين",
+      "catalogue": "customers-and-suppliers",
+      "status": "FORM_OBSERVED_ON_REVIEW",
+      "originalProbeStatus": "FAILED",
+      "controls": {
+        "messages": [],
+        "buttons": [
+          "تفصيلي",
+          "إجمالي"
+        ],
+        "key": "supplierAccountStatement",
+        "labels": [
+          "من تاريخ",
+          "الي تاريخ",
+          "المورد",
+          "مندوب",
+          "المناطق",
+          "الفروع",
+          "المتعامل الرئيسي",
+          "عرض جميع الفروع",
+          "",
+          "اخفاء الارصدة الصفرية",
+          ""
+        ]
+      },
+      "reviewExplanation": "The generic inspection expected a button containing استعراض. The actual form uses its own preview labels; no application failure established."
+    },
+    {
+      "report": "تقرير أعمار ديون العملاء",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "customerDebtAgingReport",
+        "labels": [
+          "الي تاريخ",
+          "العميل",
+          "مندوب",
+          "المناطق"
+        ]
+      },
+      "catalogue": "customers-and-suppliers",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير أعمار ديون الموردين",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "supplierDebtAgingReport",
+        "labels": [
+          "الي تاريخ",
+          "المورد",
+          "مندوب",
+          "المناطق"
+        ]
+      },
+      "catalogue": "customers-and-suppliers",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "العملاء اللذين تعدو الحد الإئتماني",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "customersWithLimitExceededReport",
+        "labels": [
+          "مندوب"
+        ]
+      },
+      "catalogue": "customers-and-suppliers",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير سند قبض عميل",
+      "controls": {
+        "buttons": [
+          "استعراض",
+          "إستعراض الخصومات"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "collectionTransactionsReport",
+        "labels": [
+          "من تاريخ",
+          "الي تاريخ",
+          "العميل",
+          "مندوب",
+          "تصنيف العميل",
+          "طريقة الدفع"
+        ]
+      },
+      "catalogue": "customers-and-suppliers",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير سند صرف مورد",
+      "controls": {
+        "buttons": [
+          "استعراض",
+          "إستعراض الخصومات"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "paymentTransactionsReport",
+        "labels": [
+          "من تاريخ",
+          "الي تاريخ",
+          "المورد",
+          "مندوب",
+          "طريقة الدفع"
+        ]
+      },
+      "catalogue": "customers-and-suppliers",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير سندات القبض المخصصة",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "collectionAllocationReport",
+        "labels": [
+          "من تاريخ",
+          "الي تاريخ",
+          "العميل",
+          "مندوب"
+        ]
+      },
+      "catalogue": "customers-and-suppliers",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير سندات الصرف المخصصة",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "paymentAllocationReport",
+        "labels": [
+          "من تاريخ",
+          "الي تاريخ",
+          "المورد",
+          "مندوب"
+        ]
+      },
+      "catalogue": "customers-and-suppliers",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير المبيعات المخصصة",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "__BVID__2651",
+            "type": "checkbox"
+          },
+          {
+            "name": "",
+            "id": "__BVID__2653",
+            "type": "checkbox"
+          },
+          {
+            "name": "",
+            "id": "__BVID__2655",
+            "type": "checkbox"
+          }
+        ],
+        "key": "allocatedSalesReport",
+        "labels": [
+          "من تاريخ",
+          "الي تاريخ",
+          "العميل",
+          "مندوب",
+          "مخصصة كليا",
+          "",
+          "مخصصة جزء",
+          "",
+          "لم يتم تخصيصها",
+          ""
+        ]
+      },
+      "catalogue": "customers-and-suppliers",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير المشتريات المخصصة",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "__BVID__2651",
+            "type": "checkbox"
+          },
+          {
+            "name": "",
+            "id": "__BVID__2653",
+            "type": "checkbox"
+          },
+          {
+            "name": "",
+            "id": "__BVID__2655",
+            "type": "checkbox"
+          }
+        ],
+        "key": "allocatedPurchReport",
+        "labels": [
+          "من تاريخ",
+          "الي تاريخ",
+          "المورد",
+          "مندوب",
+          "مخصصة كليا",
+          "",
+          "مخصصة جزء",
+          "",
+          "لم يتم تخصيصها",
+          ""
+        ]
+      },
+      "catalogue": "customers-and-suppliers",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "كشف حساب نقاط ولاء",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "dealerPhone",
+            "id": "dealerPhone",
+            "label": "dealerPhone",
+            "placeholder": "",
+            "type": "text"
+          },
+          {
+            "name": "transactionCode",
+            "id": "transactionCode",
+            "label": "transactionCode",
+            "placeholder": "",
+            "type": "text"
+          }
+        ],
+        "key": "loyaltyAccountStatementReport",
+        "labels": [
+          "من تاريخ",
+          "الى تاريخ",
+          "هاتف العميل",
+          "كود الحركة"
+        ]
+      },
+      "catalogue": "customers-and-suppliers",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "بيانات العملاء المضافة بفاتورة نقاط بيع",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "code",
+            "id": "__BVID__2687",
+            "label": "code",
+            "placeholder": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "customer",
+            "id": "__BVID__2713",
+            "label": "customer",
+            "placeholder": "",
+            "type": "text"
+          },
+          {
+            "name": "dealerPhone",
+            "id": "__BVID__2718",
+            "label": "dealerPhone",
+            "placeholder": "",
+            "type": "text"
+          }
+        ],
+        "key": "salesPointsDealerDataReport",
+        "labels": [
+          "الكود",
+          "من تاريخ",
+          "الى تاريخ",
+          "مندوب",
+          "العميل",
+          "هاتف العميل"
+        ]
+      },
+      "catalogue": "customers-and-suppliers",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير ركود العملاء",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "__BVID__2754",
+            "type": "checkbox"
+          },
+          {
+            "name": "",
+            "id": "__BVID__2756",
+            "type": "checkbox"
+          }
+        ],
+        "key": "customerStagnationReport",
+        "labels": [
+          "من تاريخ",
+          "الى تاريخ",
+          "العميل",
+          "مندوب",
+          "عرض جميع الفروع",
+          "",
+          "اظهار جميع العملاء",
+          ""
+        ]
+      },
+      "catalogue": "customers-and-suppliers",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير كشف حساب العملاء تفصيلي بالاصناف",
+      "catalogue": "customers-and-suppliers",
+      "status": "FORM_OBSERVED_ON_REVIEW",
+      "originalProbeStatus": "FAILED",
+      "controls": {
+        "messages": [],
+        "buttons": [
+          "تفصيلي"
+        ],
+        "key": "dealerAccountStatementWithItemsReport",
+        "labels": [
+          "من تاريخ",
+          "الي تاريخ",
+          "العميل",
+          "مندوب",
+          "حسب الفواتير",
+          "",
+          "المناطق",
+          "الفروع",
+          "المتعامل الرئيسي",
+          "عرض جميع الفروع",
+          "",
+          "اخفاء الارصدة الصفرية",
+          ""
+        ]
+      },
+      "reviewExplanation": "The generic inspection expected a button containing استعراض. The actual form uses its own preview labels; no application failure established."
+    },
+    {
+      "report": "تقرير خطوط السير",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          }
+        ],
+        "key": "agentItinerariesReport",
+        "labels": [
+          "مسمى خط السير",
+          "مندوب",
+          "من تاريخ",
+          "الي تاريخ"
+        ]
+      },
+      "catalogue": "customers-and-suppliers",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير مبيعات العملاء بالشهور",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "customerMonthlySalesReport",
+        "labels": [
+          "من تاريخ",
+          "الي تاريخ",
+          "العميل",
+          "مندوب",
+          "المخزن",
+          "نوع الحركة",
+          "المتعامل الرئيسي"
+        ]
+      },
+      "catalogue": "customers-and-suppliers",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير الضرائب",
+      "controls": {
+        "buttons": [
+          "استعراض تفصيلي",
+          "الاقرار الضريبي"
+        ],
+        "inputs": [
+          {
+            "name": "code",
+            "id": "code",
+            "label": "code",
+            "placeholder": "",
+            "type": "number"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "__BVID__2951",
+            "type": "checkbox"
+          }
+        ],
+        "key": "taxesReport",
+        "labels": [
+          "الكود",
+          "من تاريخ",
+          "الي تاريخ",
+          "نوع الحركة",
+          "الفروع",
+          "عرض جميع الفروع",
+          ""
+        ]
+      },
+      "catalogue": "accounts-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير كشف حساب الأستاذ",
+      "controls": {
+        "buttons": [
+          "استعراض تفصيلي",
+          "استعراض اجمالي"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "__BVID__2969",
+            "type": "checkbox"
+          },
+          {
+            "name": "",
+            "id": "__BVID__2971",
+            "type": "checkbox"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "__BVID__2999",
+            "type": "checkbox"
+          }
+        ],
+        "key": "accountStatementDetails",
+        "labels": [
+          "من تاريخ",
+          "الي تاريخ",
+          "اخفاء الارصدة الصفرية",
+          "",
+          "العرض حسب ترتيب الدليل",
+          "",
+          "مجموعات الحسابات",
+          "اسم الحساب",
+          "الفروع",
+          "عرض جميع الفروع",
+          ""
+        ]
+      },
+      "catalogue": "accounts-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير كشف حساب الاستاذ بالرئيسي",
+      "controls": {
+        "buttons": [
+          "استعراض تفصيلي",
+          "استعراض اجمالي"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "__BVID__3016",
+            "type": "checkbox"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "__BVID__3044",
+            "type": "checkbox"
+          }
+        ],
+        "key": "accountStatementMain",
+        "labels": [
+          "من تاريخ",
+          "الي تاريخ",
+          "اخفاء الارصدة الصفرية",
+          "",
+          "مجموعات الحسابات",
+          "اسم الحساب",
+          "الفروع",
+          "عرض جميع الفروع",
+          ""
+        ]
+      },
+      "catalogue": "accounts-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير حساب الخزن",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "__BVID__3079",
+            "type": "checkbox"
+          }
+        ],
+        "key": "safeBalanceReport",
+        "labels": [
+          "من تاريخ",
+          "الي تاريخ",
+          "خزينة",
+          "الفروع",
+          "عرض جميع الفروع",
+          ""
+        ]
+      },
+      "catalogue": "accounts-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير حساب البنوك",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "__BVID__3079",
+            "type": "checkbox"
+          }
+        ],
+        "key": "bankBalanceReport",
+        "labels": [
+          "من تاريخ",
+          "الي تاريخ",
+          "البنك",
+          "الفروع",
+          "عرض جميع الفروع",
+          ""
+        ]
+      },
+      "catalogue": "accounts-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير ميزان المراجعة",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "__BVID__3096",
+            "type": "checkbox"
+          },
+          {
+            "name": "",
+            "id": "__BVID__3098",
+            "type": "checkbox"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "__BVID__3108",
+            "type": "checkbox"
+          }
+        ],
+        "key": "trialBalance",
+        "labels": [
+          "من تاريخ",
+          "الي تاريخ",
+          "اخفاء الارصدة الصفرية",
+          "",
+          "العرض حسب ترتيب الدليل",
+          "",
+          "أقصي مستوي للحساب",
+          "عرض جميع الفروع",
+          ""
+        ]
+      },
+      "catalogue": "accounts-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير مراكز التكلفة",
+      "controls": {
+        "buttons": [
+          "استعراض تفصيلي",
+          "استعراض اجمالي"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "costCenterReport",
+        "labels": [
+          "من تاريخ",
+          "الي تاريخ",
+          "اسم الحساب",
+          "مراكز التكلفة",
+          "تجميع علي"
+        ]
+      },
+      "catalogue": "accounts-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير حركة الايرادات",
+      "controls": {
+        "buttons": [
+          "استعراض تفصيلي",
+          "استعراض اجمالي"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "incomesReport",
+        "labels": [
+          "من تاريخ",
+          "الي تاريخ",
+          "أنواع الإيرادات",
+          "طريقة الدفع"
+        ]
+      },
+      "catalogue": "accounts-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير حركة المصروفات",
+      "controls": {
+        "buttons": [
+          "استعراض تفصيلي",
+          "استعراض اجمالي"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          }
+        ],
+        "key": "expensesReport",
+        "labels": [
+          "من تاريخ",
+          "الي تاريخ",
+          "أنواع المصروفات",
+          "الربط الضريبي",
+          "طريقة الدفع",
+          "النوع"
+        ]
+      },
+      "catalogue": "accounts-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير التحويلات والتسويات",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "code",
+            "id": "__BVID__3213",
+            "label": "code",
+            "placeholder": "",
+            "type": "number"
+          },
+          {
+            "name": "reference",
+            "id": "__BVID__3218",
+            "label": "reference",
+            "placeholder": "",
+            "type": "number"
+          },
+          {
+            "name": "__BVID__3220",
+            "id": "__BVID__3220_BV_option_0",
+            "type": "radio",
+            "radioValue": "Safe"
+          },
+          {
+            "name": "__BVID__3220",
+            "id": "__BVID__3220_BV_option_1",
+            "type": "radio",
+            "radioValue": "Bank"
+          },
+          {
+            "name": "__BVID__3220",
+            "id": "__BVID__3220_BV_option_2",
+            "type": "radio",
+            "radioValue": "Customer"
+          },
+          {
+            "name": "__BVID__3220",
+            "id": "__BVID__3220_BV_option_3",
+            "type": "radio",
+            "radioValue": "Supplier"
+          },
+          {
+            "name": "__BVID__3220",
+            "id": "__BVID__3220_BV_option_4",
+            "type": "radio",
+            "radioValue": ""
+          },
+          {
+            "name": "__BVID__3226",
+            "id": "__BVID__3226_BV_option_0",
+            "type": "radio",
+            "radioValue": "Safe"
+          },
+          {
+            "name": "__BVID__3226",
+            "id": "__BVID__3226_BV_option_1",
+            "type": "radio",
+            "radioValue": "Bank"
+          },
+          {
+            "name": "__BVID__3226",
+            "id": "__BVID__3226_BV_option_2",
+            "type": "radio",
+            "radioValue": "Customer"
+          },
+          {
+            "name": "__BVID__3226",
+            "id": "__BVID__3226_BV_option_3",
+            "type": "radio",
+            "radioValue": "Supplier"
+          },
+          {
+            "name": "__BVID__3226",
+            "id": "__BVID__3226_BV_option_4",
+            "type": "radio",
+            "radioValue": ""
+          }
+        ],
+        "key": "transfersAndSettlementsReport",
+        "labels": [
+          "من تاريخ",
+          "1‏/1‏/2026",
+          "الي تاريخ",
+          "31‏/12‏/2026",
+          "الكود",
+          "المرجع",
+          "من(دائن)",
+          "خزينة",
+          "البنك",
+          "العميل",
+          "المورد",
+          "الكل",
+          "الى(مدين)",
+          "خزينة",
+          "البنك",
+          "العميل",
+          "المورد",
+          "الكل"
+        ]
+      },
+      "catalogue": "accounts-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير قائمة الدخل",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "__BVID__3248",
+            "type": "checkbox"
+          },
+          {
+            "name": "",
+            "id": "",
+            "type": "search"
+          },
+          {
+            "name": "",
+            "id": "__BVID__3259",
+            "type": "checkbox"
+          }
+        ],
+        "key": "incomeStatementReport",
+        "labels": [
+          "من تاريخ",
+          "الي تاريخ",
+          "اخفاء الارصدة الصفرية",
+          "",
+          "الفروع",
+          "عرض جميع الفروع",
+          ""
+        ]
+      },
+      "catalogue": "accounts-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير الميزانية العمومية",
+      "controls": {
+        "buttons": [
+          "استعراض طولي",
+          "استعراض عرضي"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "__BVID__3276",
+            "type": "checkbox"
+          },
+          {
+            "name": "",
+            "id": "__BVID__3278",
+            "type": "checkbox"
+          }
+        ],
+        "key": "balanceSheetReport",
+        "labels": [
+          "من تاريخ",
+          "الي تاريخ",
+          "اخفاء الارصدة الصفرية",
+          "",
+          "عرض جميع الفروع",
+          ""
+        ]
+      },
+      "catalogue": "accounts-reports",
+      "status": "FORM_OBSERVED"
+    },
+    {
+      "report": "تقرير القيود اليومية",
+      "controls": {
+        "buttons": [
+          "استعراض"
+        ],
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "VoucherCode",
+            "id": "__BVID__3297",
+            "label": "VoucherCode",
+            "placeholder": "",
+            "type": "text"
+          }
+        ],
+        "key": "voucherDetailsReport",
+        "labels": [
+          "من تاريخ",
+          "الى تاريخ",
+          "رقم القيد"
+        ]
+      },
+      "catalogue": "accounts-reports",
+      "status": "FORM_OBSERVED"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "issueId": "STORE-LIST-001",
+  "observation": "Saved/read-back notes match the owned marker; matching rendered code has an empty notes cell",
+  "data": {
+    "displayedRow": {
+      "الكود": "1",
+      "توقيت الحركة": "21:48:56",
+      "الملاحظات": "",
+      "تاريخ الحركة": "2026-11-01",
+      "الحالة": "",
+      "اسم المخزن": "QA-ST-store-1-259069f5-927"
+    },
+    "expectedNotes": "QA-ST-5b49faa9-249",
+    "code": "1"
+  },
+  "source": "target/coverage-resumption-replay-2026-11-01/allure-results/f50db4ac-8f43-4122-9ef3-185c8fdc5fbf-attachment.json"
+}

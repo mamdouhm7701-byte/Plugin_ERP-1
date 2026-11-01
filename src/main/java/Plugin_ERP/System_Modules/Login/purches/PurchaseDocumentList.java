@@ -3,9 +3,10 @@
  */
 package Plugin_ERP.System_Modules.Login.purches;
 
-import java.util.*;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
+
+import java.util.*;
 
 final class PurchaseDocumentList {
     private final PurchaseListPage page;
@@ -33,7 +34,11 @@ final class PurchaseDocumentList {
     private boolean puListReady() {
         return Boolean.TRUE.equals(
                 page.js(
-                        "const q=[erpVue.root()];let table,owner;while(q.length){const v=q.shift();q.push(...(erpVue.children(v)||[]));if(v.$options.methods?.invoiceProvider)owner=v;if(v.$options.name==='BTable'&&v.$el?.getClientRects().length&&v.$el.closest('.ps-list-page'))table=v;}return Boolean(table&&owner&&!table.computedBusy&&!owner.isTableBusy&&performance.getEntriesByType('resource').some(r=>{try{return /\\/PurchaseLists$/i.test(new URL(r.name).pathname)}catch(e){return false}}))"));
+                        "const q=[erpVue.root()];let table,owner;while(q.length){const"
+                            + " v=q.shift();q.push(...(erpVue.children(v)||[]));if(v.$options.methods?.invoiceProvider)owner=v;if(v.$options.name==='BTable'&&v.$el?.getClientRects().length&&v.$el.closest('.ps-list-page'))table=v;}return"
+                            + " Boolean(table&&owner&&!table.computedBusy&&!owner.isTableBusy&&performance.getEntriesByType('resource').some(r=>{try{return"
+                            + " /\\/PurchaseLists$/i.test(new URL(r.name).pathname)}catch(e){return"
+                            + " false}}))"));
     }
 
     void puApplyListFilters() {
@@ -79,17 +84,31 @@ final class PurchaseDocumentList {
     List<Map<String, Object>> puListRows() {
         return (List<Map<String, Object>>)
                 page.js(
-                        "const q=[erpVue.root()];while(q.length){const v=q.shift();q.push(...(erpVue.children(v)||[]));if(v.$options.name==='BTable'&&v.$el?.getClientRects().length&&v.$el.closest('.ps-list-page')&&Array.isArray(v.$data.localItems))return JSON.parse(JSON.stringify(v.$data.localItems));}return []");
+                        "const q=[erpVue.root()];while(q.length){const"
+                            + " v=q.shift();q.push(...(erpVue.children(v)||[]));if(v.$options.name==='BTable'&&v.$el?.getClientRects().length&&v.$el.closest('.ps-list-page')&&Array.isArray(v.$data.localItems))return"
+                            + " JSON.parse(JSON.stringify(v.$data.localItems));}return []");
     }
 
     void puWaitListIds(Set<Object> expected) {
-        ready.until(
-                d -> {
-                    if (!puListReady()) return false;
-                    var actual = new HashSet<Object>();
-                    for (var row : puListRows()) actual.add(row.get("id"));
-                    return actual.equals(expected);
-                });
+        ready.ignoring(StaleElementReferenceException.class)
+                .withMessage("لم تتطابق المستندات الظاهرة مع نتائج فلتر المشتريات المطلوبة")
+                .until(
+                        d -> {
+                            if (!puListReady()) return false;
+                            var actual = new HashSet<Object>();
+                            var rows = puListRows();
+                            for (var row : rows) actual.add(row.get("id"));
+                            return actual.size() == rows.size()
+                                    && actual.equals(expected)
+                                    && Plugin_ERP.Util.DisplayedTableRow.hasExactCodes(
+                                            driver,
+                                            rows.stream()
+                                                    .map(
+                                                            row ->
+                                                                    Objects.toString(
+                                                                            row.get("code"), ""))
+                                                    .toList());
+                        });
     }
 
     void puListText(String name, String text) {
@@ -150,13 +169,15 @@ final class PurchaseDocumentList {
     void puNextPage() {
         page.puClick(
                 By.cssSelector(
-                        "button.page-link[aria-label='Go to next page'],a.page-link[aria-label='Go to next page']"));
+                        "button.page-link[aria-label='Go to next page'],a.page-link[aria-label='Go"
+                            + " to next page']"));
     }
 
     void puFirstPage() {
         page.puClick(
                 By.cssSelector(
-                        "button.page-link[aria-label='Go to first page'],a.page-link[aria-label='Go to first page']"));
+                        "button.page-link[aria-label='Go to first page'],a.page-link[aria-label='Go"
+                            + " to first page']"));
     }
 
     void puSort(String label) {

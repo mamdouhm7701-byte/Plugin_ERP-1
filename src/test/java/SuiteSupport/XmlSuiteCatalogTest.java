@@ -2,12 +2,74 @@
 package SuiteSupport;
 
 import Plugin_ERP.BranchProfiles.BranchPolicies.TaxPolicy;
-import java.nio.file.*;
-import java.util.List;
+
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import java.nio.file.*;
+import java.util.List;
+
 public final class XmlSuiteCatalogTest {
+    @Test
+    public void contentSuitesSelectIndependentReportCasesWithoutHrOrNavigationOnlyTests()
+            throws Exception {
+        for (var entry :
+                java.util.Map.of(
+                                "sales-report-content-testng.xml", "Invoice.SalesReportContentTest",
+                                "purchase-report-content-testng.xml",
+                                        "Purches.PurchaseReportContentTest")
+                        .entrySet()) {
+            var suites =
+                    XmlSuiteCatalog.plan(
+                            Path.of(""),
+                            entry.getKey(),
+                            3,
+                            Files.createTempDirectory("content-suite-"));
+            Assert.assertEquals(suites.size(), 1);
+            var suite = suites.getFirst();
+            Assert.assertEquals(suite.getParallel(), org.testng.xml.XmlSuite.ParallelMode.NONE);
+            Assert.assertTrue(suite.getChildSuites().isEmpty());
+            var classes =
+                    suite.getTests().stream()
+                            .flatMap(t -> t.getXmlClasses().stream())
+                            .map(org.testng.xml.XmlClass::getName)
+                            .toList();
+            Assert.assertEquals(classes, List.of(entry.getValue()));
+        }
+    }
+
+    @Test
+    public void listDepthReviewKeepsWarehouseSelectionNarrowAndHrSeparate() throws Exception {
+        var suite =
+                XmlSuiteCatalog.plan(
+                                Path.of(""),
+                                "list-data-depth-testng.xml",
+                                3,
+                                Files.createTempDirectory("list-depth-plan-"))
+                        .getFirst();
+        Assert.assertEquals(suite.getParallel(), org.testng.xml.XmlSuite.ParallelMode.NONE);
+        var warehouses = suite.getTests().get(1).getXmlClasses();
+        Assert.assertEquals(warehouses.size(), 5);
+        for (var type : warehouses) {
+            Assert.assertTrue(type.getName().startsWith("StoreTest."));
+            Assert.assertEquals(
+                    type.getIncludedMethods().stream()
+                            .map(org.testng.xml.XmlInclude::getName)
+                            .toList(),
+                    List.of("SM_ListStructure"));
+            Assert.assertTrue(BusinessLevelContracts.methods(type).contains("SM_ListStructure"));
+        }
+        Assert.assertTrue(
+                suite.getTests().stream()
+                        .flatMap(t -> t.getXmlClasses().stream())
+                        .noneMatch(c -> c.getName().startsWith("HumanResourcesTest.")));
+        Assert.assertEquals(suite.getChildSuites().size(), 1);
+        Assert.assertTrue(
+                suite.getChildSuites().getFirst().getTests().stream()
+                        .flatMap(t -> t.getXmlClasses().stream())
+                        .allMatch(c -> c.getName().startsWith("FinancialMovementsTest.")));
+    }
+
     @Test
     public void parallelInvoiceReviewKeepsPoliciesAndExclusiveCashierStagesSeparated()
             throws Exception {
@@ -69,10 +131,10 @@ public final class XmlSuiteCatalogTest {
         Files.writeString(
                 resources.resolve("sample-testng.xml"),
                 """
-            <suite name="Selected" parallel="classes"><parameter name="recipe" value="tax"/>
-            <listeners><listener class-name="SuiteSupport.BranchIsolationListener"/></listeners>
-            <test name="Only selected"><classes><class name="Invoice.SalesInvoiceTaxReviewTest"><methods><include name="reviewSalesInvoice"/></methods></class></classes></test></suite>
-            """);
+                <suite name="Selected" parallel="classes"><parameter name="recipe" value="tax"/>
+                <listeners><listener class-name="SuiteSupport.BranchIsolationListener"/></listeners>
+                <test name="Only selected"><classes><class name="Invoice.SalesInvoiceTaxReviewTest"><methods><include name="reviewSalesInvoice"/></methods></class></classes></test></suite>
+                """);
         var suites = XmlSuiteCatalog.plan(root, "sample-testng.xml", 4, root.resolve("output"));
         Assert.assertEquals(suites.getFirst().getParameter("recipe"), "tax");
         Assert.assertEquals(

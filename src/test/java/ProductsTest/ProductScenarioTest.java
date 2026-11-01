@@ -5,13 +5,15 @@ package ProductsTest;
 import Plugin_ERP.Enums.Pages;
 import Plugin_ERP.System_Modules.Login.Products.*;
 import Plugin_ERP.Tests.LoginTest.BaseTest;
-import java.math.BigDecimal;
-import java.time.Duration;
-import java.util.*;
+
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.*;
+
+import java.math.BigDecimal;
+import java.time.Duration;
+import java.util.*;
 
 public abstract class ProductScenarioTest extends BaseTest {
     final org.openqa.selenium.WebDriver caseDriver() {
@@ -295,8 +297,7 @@ public abstract class ProductScenarioTest extends BaseTest {
     protected void commonList() {
         ProductsTestData.Record record = seed();
         locate(record);
-        Assert.assertTrue(page.prHeaders().size() >= 2);
-        Assert.assertTrue(page.prHasRow(marker));
+        new ProductListAssertions(this).verifySeed(record);
     }
 
     protected void commonExport(String format) {

@@ -10,6 +10,7 @@
       <class name="DealerModelTest.MainDealerTest"/>
             <class name="DealerModelTest.RoutLineTest"/>
       <class name="DealerModelTest.SupplierTest"/>
+      <class name="DealerModelTest.DealerListValuesTest"/>
     </classes>
   </test>
 </suite>

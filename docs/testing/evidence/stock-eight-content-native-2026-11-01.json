@@ -1,0 +1,189 @@
+{
+  "completeCoverage": false,
+  "source": "target\\coverage-stock-movement-replay-live-2026-11-01",
+  "activity": "Public",
+  "taxPolicy": "NetBased",
+  "stocktaking": "Periodic",
+  "counts": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0
+  },
+  "results": [
+    {
+      "method": "Invoice.StockReportContentTest.stockReportMatchesKnownBalanceAndValuationAndExcludesOtherStore",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير اجمالي سعر الصنف — استعراض"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير اجمالي سعر الصنف — استعراض"
+        }
+      ]
+    },
+    {
+      "method": "Invoice.StockReportContentTest.stockReportMatchesKnownBalanceAndValuationAndExcludesOtherStore",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير تقييم المخزن — استعراض تقييم المخزن بسعر البيع"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير تقييم المخزن — استعراض تقييم المخزن بسعر البيع"
+        }
+      ]
+    },
+    {
+      "method": "Invoice.StockMovementReportContentTest.stockMovementReportMatchesSavedSaleAndKnownRemainingBalance",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير حركة الأصناف تفصيلي"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير حركة الأصناف تفصيلي"
+        }
+      ]
+    },
+    {
+      "method": "Invoice.StockMovementReportContentTest.stockMovementReportMatchesSavedSaleAndKnownRemainingBalance",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير اجمالي الحركات علي الأصناف"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير اجمالي الحركات علي الأصناف"
+        }
+      ]
+    },
+    {
+      "method": "Invoice.StockReportContentTest.stockReportMatchesKnownBalanceAndValuationAndExcludesOtherStore",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير تقييم المخزن — استعراض"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير تقييم المخزن — استعراض"
+        }
+      ]
+    },
+    {
+      "method": "Invoice.StockReportContentTest.stockReportMatchesKnownBalanceAndValuationAndExcludesOtherStore",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير اجمالي ارصدة الأصناف بالمخزن — استعراض"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير اجمالي ارصدة الأصناف بالمخزن — استعراض"
+        }
+      ]
+    },
+    {
+      "method": "Invoice.StockReportContentTest.stockReportMatchesKnownBalanceAndValuationAndExcludesOtherStore",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير رصيد المخزن — استعراض"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير رصيد المخزن — استعراض"
+        }
+      ]
+    },
+    {
+      "method": "Invoice.StockReportContentTest.stockReportMatchesKnownBalanceAndValuationAndExcludesOtherStore",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير تقييم المخزن — استعراض تقييم المخزن بسعر التكلفة"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير تقييم المخزن — استعراض تقييم المخزن بسعر التكلفة"
+        }
+      ]
+    }
+  ],
+  "branchCleanup": {
+    "profile": "business-83ac5451c9af03b2",
+    "status": "DELETED"
+  },
+  "limitations": [
+    "Movement content qualifies one UI-saved sale3 at price100, balance1000 to997. Other transaction types are not covered by these two recipes.",
+    "Comparison stock17 has no sale; exclusion does not independently prove exclusion of a sold movement from another store.",
+    "Remaining date/category/item/party filter combinations and activities/policies are open."
+  ],
+  "localChecks": {
+    "aggregateBeforeFinalXmlGuard": 1164,
+    "failures": 0,
+    "skipped": 0,
+    "focusedXmlGuardAfterFinalIntegration": 11
+  }
+}

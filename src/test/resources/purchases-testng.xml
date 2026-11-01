@@ -7,6 +7,7 @@
  <class name="Purches.PurchaseReturnCoverageTest"/>
  <class name="Purches.PurchaseLinkedCoverageTest"/>
  <class name="Purches.PurchaseListCoverageTest"/>
+ <class name="Purches.PurchaseReportContentTest"/>
 
 
 

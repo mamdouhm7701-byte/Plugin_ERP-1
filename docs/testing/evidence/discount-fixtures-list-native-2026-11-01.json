@@ -1,0 +1,167 @@
+{
+  "completeCoverage": false,
+  "activity": "Public",
+  "taxPolicy": "NetBased",
+  "counts": {
+    "defaultModuleFixturePassed": 3,
+    "discountListStatePassed": 4,
+    "failed": 0,
+    "skipped": 0
+  },
+  "results": [
+    {
+      "method": "Purches.DefaultDiscountFixtureProbe.defaultDiscountFixtureUsesCompleteSchemaAndZeroFinancialDiscount",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ]
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.DiscountTypeListValuesTest.listShowsOwnedDiscountActivationAndPendingInvoiceEffect",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg1",
+          "value": "true"
+        },
+        {
+          "name": "arg0",
+          "value": "false"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "حالة نوع الخصم",
+          "value": "غير مفعل"
+        },
+        {
+          "name": "التأثير في الفواتير المعلقة",
+          "value": "يطبق"
+        }
+      ]
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.DiscountTypeListValuesTest.listShowsOwnedDiscountActivationAndPendingInvoiceEffect",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg1",
+          "value": "false"
+        },
+        {
+          "name": "arg0",
+          "value": "true"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "حالة نوع الخصم",
+          "value": "مفعل"
+        },
+        {
+          "name": "التأثير في الفواتير المعلقة",
+          "value": "لا يطبق"
+        }
+      ]
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.DiscountTypeListValuesTest.listShowsOwnedDiscountActivationAndPendingInvoiceEffect",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg1",
+          "value": "true"
+        },
+        {
+          "name": "arg0",
+          "value": "true"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "حالة نوع الخصم",
+          "value": "مفعل"
+        },
+        {
+          "name": "التأثير في الفواتير المعلقة",
+          "value": "يطبق"
+        }
+      ]
+    },
+    {
+      "method": "FinancialMovementsTest.DefaultDiscountFixtureProbe.defaultDiscountFixtureUsesCompleteSchemaAndZeroFinancialDiscount",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ]
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.DiscountTypeListValuesTest.listShowsOwnedDiscountActivationAndPendingInvoiceEffect",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg1",
+          "value": "false"
+        },
+        {
+          "name": "arg0",
+          "value": "false"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "حالة نوع الخصم",
+          "value": "غير مفعل"
+        },
+        {
+          "name": "التأثير في الفواتير المعلقة",
+          "value": "لا يطبق"
+        }
+      ]
+    },
+    {
+      "method": "Invoice.DefaultDiscountFixtureProbe.defaultDiscountFixtureUsesCompleteSchemaAndZeroFinancialDiscount",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ]
+    }
+  ],
+  "schemaCorrection": "Server requires secretCode and users; the saved percentage field is percentage, not the input name discountPercentage. Defaults use percentage0, isActive=true, hangingTimeApplied=false, and no irrelevant accountId.",
+  "listScope": "All four activation/pending-effect combinations; code, name, state and effect match rendered cells. Permissions and financial application of the discount remain separate tests.",
+  "branchCleanup": {
+    "profile": "business-9ee482712c63b35a",
+    "status": "DELETED"
+  }
+}

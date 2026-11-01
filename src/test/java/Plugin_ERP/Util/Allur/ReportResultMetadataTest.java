@@ -10,12 +10,33 @@ import java.util.*;
 
 public class ReportResultMetadataTest {
     @Test
+    public void purchaseReportIssueCannotClassifyAnUnrelatedAmountMismatch() {
+        String method =
+                "Purches.PurchaseReportContentTest.filteredReportMatchesSavedUntaxablePurchaseAndExcludesOtherSupplier";
+        var issue =
+                ReportResultMetadata.knownIssue(
+                        method,
+                        "تقرير مشتريات الأصناف أعاد ضريبة أو صافيًا يخالف فاتورة محفوظة بضريبة صفر"
+                                + " لمورد وصنف غير ضريبيين؛ الكود 7");
+        Assert.assertNotNull(issue);
+        Assert.assertEquals(issue.getString("id"), "PURCH-REPORT-001");
+        Assert.assertNull(
+                ReportResultMetadata.knownIssue(
+                        method, "المبلغ غير مطابق: المتوقع 300، الفعلي 345"));
+        Assert.assertNull(
+                ReportResultMetadata.knownIssue(
+                        "other.method",
+                        "تقرير مشتريات الأصناف أعاد ضريبة أو صافيًا يخالف فاتورة محفوظة بضريبة صفر"
+                                + " لمورد وصنف غير ضريبيين"));
+    }
+
+    @Test
     public void damageListIssueRequiresItsSpecificPersistedButEmptyNotesEvidence() {
         var issue =
                 ReportResultMetadata.knownIssue(
                         "StoreTest.StoreScenarioTest.SM_ListStructure",
                         "استعراض تسوية التالف يعرض ملاحظات فارغة رغم حفظها وقراءتها صحيحة لنفس كود"
-                            + " السند");
+                                + " السند");
         Assert.assertNotNull(issue);
         Assert.assertEquals(issue.getString("id"), "STORE-LIST-001");
         Assert.assertNull(
@@ -26,7 +47,21 @@ public class ReportResultMetadataTest {
                 ReportResultMetadata.knownIssue(
                         "other.method",
                         "استعراض تسوية التالف يعرض ملاحظات فارغة رغم حفظها وقراءتها صحيحة لنفس كود"
-                            + " السند"));
+                                + " السند"));
+    }
+
+    @Test
+    public void receiptFilterIssueRequiresDiagnosedNullFilterAndExcludedCustomer() {
+        String method =
+                "FinancialMovementsTest.FinancialReportContentTest.filteredFinancialReportMatchesSavedMovementAndExcludesControl";
+        String signature =
+                "تقرير سند القبض تجاهل العميل الظاهر في الفلتر وأرسل dealerId=null ثم عرض عميل"
+                    + " المقارنة";
+        var issue = ReportResultMetadata.knownIssue(method, signature);
+        Assert.assertNotNull(issue);
+        Assert.assertEquals(issue.getString("id"), "FIN-REPORT-001");
+        Assert.assertNull(ReportResultMetadata.knownIssue(method, "المبلغ غير مطابق"));
+        Assert.assertNull(ReportResultMetadata.knownIssue("other.method", signature));
     }
 
     private TestResult result(String policy) {
@@ -89,7 +124,7 @@ public class ReportResultMetadataTest {
                                 new StatusDetails()
                                         .setMessage(
                                                 "صافي الفاتورة غير مطابق: المتوقع 230.00، الفعلي"
-                                                    + " 200"));
+                                                        + " 200"));
         new ReportResultMetadata().beforeTestWrite(test);
         Assert.assertTrue(
                 test.getStatusDetails()

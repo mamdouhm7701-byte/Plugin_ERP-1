@@ -14,5 +14,7 @@
 
 
 
+      <class name="Invoice.StockReportContentTest"/>
+    <class name="Invoice.StockMovementReportContentTest"/>
   </classes></test>
 </suite>

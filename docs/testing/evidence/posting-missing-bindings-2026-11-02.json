@@ -1,0 +1,107 @@
+{
+  "scope": "Diagnostic prerequisite failure; not report content qualification or confirmed application defect",
+  "diagnostics": {
+    "events": [
+      {
+        "dispatched": true,
+        "elapsedMillis": 159.10000000149012,
+        "errors": [
+          "برجاء اكمال بيانات الربط المحاسبي حتي تتمكم من تفعيل الترحيل"
+        ],
+        "flags": {
+          "includeAdditionOrder": false,
+          "includeCollections": false,
+          "includeCustomerDiscounts": false,
+          "includeDamageAdjustment": false,
+          "includeExchangeOrder": false,
+          "includeExpenses": false,
+          "includeIncomes": false,
+          "includeManufacturingOrder": false,
+          "includeOverflowAdjustment": false,
+          "includePayments": false,
+          "includePurch": false,
+          "includeReturnPurch": false,
+          "includeReturnSales": false,
+          "includeSales": true,
+          "includeSalesOrder": false,
+          "includeShortageAdjustment": false,
+          "includeStorageTransfer": false,
+          "includeSupplierDiscounts": false,
+          "includeTransfersAndSettlements": false
+        },
+        "fromCode": "1",
+        "httpStatus": 400,
+        "state": "rejected",
+        "toCode": "1",
+        "url": "Posting/post"
+      },
+      {
+        "dispatched": true,
+        "elapsedMillis": 4686.800000000745,
+        "errors": [],
+        "flags": {
+          "includeAdditionOrder": false,
+          "includeCollections": false,
+          "includeCustomerDiscounts": false,
+          "includeDamageAdjustment": false,
+          "includeExchangeOrder": false,
+          "includeExpenses": false,
+          "includeIncomes": false,
+          "includeManufacturingOrder": false,
+          "includeOverflowAdjustment": false,
+          "includePayments": false,
+          "includePurch": false,
+          "includeReturnPurch": false,
+          "includeReturnSales": false,
+          "includeSales": true,
+          "includeSalesOrder": false,
+          "includeShortageAdjustment": false,
+          "includeStorageTransfer": false,
+          "includeSupplierDiscounts": false,
+          "includeTransfersAndSettlements": false
+        },
+        "fromCode": "1",
+        "responseKeys": [],
+        "state": "fulfilled",
+        "toCode": "1",
+        "url": "Posting/unPost"
+      },
+      {
+        "dispatched": true,
+        "elapsedMillis": 4686.800000000745,
+        "errors": [],
+        "flags": {
+          "includeAdditionOrder": false,
+          "includeCollections": false,
+          "includeCustomerDiscounts": false,
+          "includeDamageAdjustment": false,
+          "includeExchangeOrder": false,
+          "includeExpenses": false,
+          "includeIncomes": false,
+          "includeManufacturingOrder": false,
+          "includeOverflowAdjustment": false,
+          "includePayments": false,
+          "includePurch": false,
+          "includeReturnPurch": false,
+          "includeReturnSales": false,
+          "includeSales": true,
+          "includeSalesOrder": false,
+          "includeShortageAdjustment": false,
+          "includeStorageTransfer": false,
+          "includeSupplierDiscounts": false,
+          "includeTransfersAndSettlements": false
+        },
+        "fromCode": "1",
+        "responseKeys": [],
+        "state": "fulfilled",
+        "toCode": "1",
+        "url": "Posting/unPost"
+      }
+    ]
+  },
+  "cleanup": {
+    "branch": "business-3a4a09ade94baded",
+    "status": "DELETED"
+  },
+  "next": "Use existing OwnedBranchAccountingBindings for fresh owned branch before posting."
+}

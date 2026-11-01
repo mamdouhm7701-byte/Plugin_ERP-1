@@ -68,3 +68,20 @@ Future reports must distinguish Designed / Implemented / Executed / Passed / Fai
 Expanded rendered-row assertions across existing sales and purchase filters, plus warehouse document code/notes. Filter waits now reconcile rendered codes with provider identities, including empty results. `list-data-depth-testng.xml` selects these checks and the existing receipt/payment list checks; it remains outside HR. Existing module suites inherit the changes without duplicate case selections.
 
 Local CI in an isolated copy: 1138 passed, zero failures/errors/skips, with mail disabled. This does not qualify live ERP coverage. The existing IntelliJ run was left active; native verification of these additions and remaining report/screen depth are still pending. Evidence: [coverage resumption](../testing/evidence/coverage-resumption-2026-11-01.json). The successful onboarding source baseline is unchanged.
+
+
+### Native depth qualification follow-up
+
+Six sales content report cases and four product list data cases passed natively on owned Public/NetBased Demo data; their branch was deleted. Evidence: [sales report and product qualification](../testing/evidence/sales-report-product-native-2026-11-01.json). Sales report content is selected once through the sales module; Smoke remains unchanged. This qualifies those specific recipes, not every filter, tax policy, activity or report.
+
+Purchase content and dealer list checks are under native qualification. Four purchase reports matched the UI-saved untaxable purchase; the item-purchase report displayed an inconsistent VAT/net (PURCH-REPORT-001). Warehouse list notes mismatch remains STORE-LIST-001. Both remain failing assertions. No full coverage completion is claimed. HR is unchanged and remains separate.
+
+### Stock and financial content follow-up
+
+Six stock content cases passed natively on Public/NetBased/Periodic data, validating balances, prices, costs and totals and excluding a second store. Five financial content recipes passed; receipt customer filtering failed with confirmed FIN-REPORT-001. All round branches were deleted. Stock content is selected once through the store module; financial content once through financial movements. HR and quick suites remain separate. Local checks completed: 1160 passed before the final integration edits; final integration checks pending. Remaining report and screen depth is still open.
+
+Eight stock content cases passed natively after the column-alignment correction, including two UI-saved sale movement recipes (3 ×100, stock1000→997). The comparison item has no sale; actual outside-store movement exclusion and other transaction/filter combinations remain open. Branch deleted. Evidence: `docs/testing/evidence/stock-eight-content-native-2026-11-01.json`.
+
+### Basic master and discount filter qualification
+
+Four basic master value recipes passed on Public/ItemBased; four discount activation/pending-effect combinations and three legacy default fixture creates passed on Public/NetBased. Three bank search/unmatched/reset recipes passed after the atomic rendered-row count correction. Completed branches were deleted. These classes are selected once through the basic-data module and list-data-depth review; HR stays separate. Aggregate local checks after integration: 1169 passed, zero failures/errors/skips. Posted-accounting report content investigation is now active; other screen/business/filter qualifications remain open.

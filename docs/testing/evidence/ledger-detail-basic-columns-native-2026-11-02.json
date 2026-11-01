@@ -1,0 +1,125 @@
+{
+  "completeCoverage": false,
+  "scope": "Corrected ledger detail independent content case passed; five basic-master column layouts observed, not yet business case qualification.",
+  "results": [
+    {
+      "method": "CoverageTest.BasicMasterListLayoutProbe.inspectOwnedBasicMasterListColumns",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ]
+    },
+    {
+      "method": "Invoice.AccountingReportContentTest.ledgerIncludesPostedInvoiceAndExcludesUnpostedInvoiceOnSameAccount",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "كشف الأستاذ — استعراض تفصيلي"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "التقرير",
+          "value": "كشف الأستاذ — استعراض تفصيلي"
+        }
+      ]
+    }
+  ],
+  "layouts": [
+    {
+      "screen": "AREA",
+      "ownedName": "QA-BD-case-1-list-area-58701e7d-a74",
+      "saved": {
+        "code": "11",
+        "arabicName": "QA-BD-case-1-list-area-58701e7d-a74",
+        "englishName": "QA-BD-case-1-list-area-58701e7d-a74",
+        "notes": "QA-BD-case-1-list-area-58701e7d-a74"
+      },
+      "row": {
+        "الكود": "11",
+        "اسم المنطقة": "QA-BD-case-1-list-area-58701e7d-a74"
+      }
+    },
+    {
+      "screen": "SAFES",
+      "ownedName": "QA-BD-case-1-safe-1-58701e7d-a74",
+      "saved": {
+        "code": "54",
+        "arabicName": "QA-BD-case-1-safe-1-58701e7d-a74",
+        "englishName": "QA-BD-case-1-safe-1-58701e7d-a74",
+        "notes": "QA-BD-case-1-safe-1-58701e7d-a74",
+        "accountId": "1d1384c206d630b7"
+      },
+      "row": {
+        "الكود": "54",
+        "اسم الخزنة": "QA-BD-case-1-safe-1-58701e7d-a74",
+        "رقم الحساب": "9562294601"
+      },
+      "expectedAccountName": "QA-BD-case-1-account-sub-safe-1-58701e7d-a74",
+      "expectedAccountCode": "9562294601"
+    },
+    {
+      "screen": "WAREHOUSES",
+      "ownedName": "QA-BD-case-1-list-store-58701e7d-a74",
+      "saved": {
+        "code": "220",
+        "arabicName": "QA-BD-case-1-list-store-58701e7d-a74",
+        "englishName": "QA-BD-case-1-list-store-58701e7d-a74",
+        "notes": "QA-BD-case-1-list-store-58701e7d-a74",
+        "accountId": "27c5324305b12ea6"
+      },
+      "row": {
+        "الكود": "220",
+        "اسم المخزن": "QA-BD-case-1-list-store-58701e7d-a74",
+        "رقم الحساب": "8875557401"
+      },
+      "expectedAccountName": "QA-BD-case-1-account-sub-list-store-58701e7d-a74",
+      "expectedAccountCode": "8875557401"
+    },
+    {
+      "screen": "DISTRIBUTION",
+      "ownedName": "QA-BD-case-1-list-destination-58701e7d-a74",
+      "saved": {
+        "code": "19",
+        "arabicName": "QA-BD-case-1-list-destination-58701e7d-a74",
+        "englishName": "QA-BD-case-1-list-destination-58701e7d-a74",
+        "notes": "QA-BD-case-1-list-destination-58701e7d-a74",
+        "accountId": null
+      },
+      "row": {
+        "الكود": "19",
+        "اسم جهة الصرف": "QA-BD-case-1-list-destination-58701e7d-a74"
+      }
+    },
+    {
+      "screen": "ROUTELINESTATUES",
+      "ownedName": "QA-BD-case-1-list-status-58701e7d-a74",
+      "saved": {
+        "code": "1",
+        "arabicName": "QA-BD-case-1-list-status-58701e7d-a74",
+        "englishName": "QA-BD-case-1-list-status-58701e7d-a74",
+        "notes": "QA-BD-case-1-list-status-58701e7d-a74"
+      },
+      "row": {
+        "الكود": "1",
+        "حالة خط السير": "QA-BD-case-1-list-status-58701e7d-a74",
+        "نوع المستند": ""
+      }
+    }
+  ],
+  "branchCleanup": {
+    "profile": "business-e2bc10394e2ab310",
+    "status": "DELETED"
+  },
+  "limits": "Ledger total and trial account-row qualify separately in prior replay. Whole accounting report totals, balance sheet and all filters remain open."
+}

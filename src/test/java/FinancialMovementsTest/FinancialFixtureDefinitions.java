@@ -5,6 +5,7 @@ package FinancialMovementsTest;
 import static FinancialMovementsTest.FinancialTestData.fields;
 
 import FinancialMovementsTest.FinancialTestData.Record;
+
 import java.util.List;
 import java.util.Map;
 
@@ -174,7 +175,7 @@ final class FinancialFixtureDefinitions {
 
     Record discount() {
         return data.fixture(
-                "discount", "DiscountTypes", fields("accountId", account("discount").id()));
+                "discount", "DiscountTypes", TestSupport.DiscountTypeFixtureValues.defaults());
     }
 
     Record agent(boolean purchase) {

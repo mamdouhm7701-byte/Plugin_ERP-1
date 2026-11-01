@@ -1,0 +1,20 @@
+{
+  "completeCoverage": false,
+  "results": [
+    {
+      "method": "Invoice.AccountingReportContentTest.ledgerIncludesPostedInvoiceAndExcludesUnpostedInvoiceOnSameAccount",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "Invoice.AccountingReportContentTest.ledgerIncludesPostedInvoiceAndExcludesUnpostedInvoiceOnSameAccount",
+      "status": "failed",
+      "message": "ظهر سجل مقارنة خارج الفلتر في التقرير: QA-SL-2f48514e-4fe expected [false] but found [true]"
+    }
+  ],
+  "classification": "Detail failure was a test data marker collision: both invoices had same notes. Corrected to unique notes, with an explicit inequality guard. No application bug classification. Total case passed. Trial account-row case not selected in this first round.",
+  "branchCleanup": {
+    "profile": "business-81825421cdfdf8b7",
+    "status": "DELETED"
+  }
+}

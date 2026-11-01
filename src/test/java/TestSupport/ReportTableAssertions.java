@@ -13,7 +13,7 @@ public final class ReportTableAssertions {
     private ReportTableAssertions() {}
 
     private static String normalized(String text) {
-        return text.replaceAll("\\s+", " ").strip();
+        return text.replace("ـ", "").replaceAll("\\s+", " ").strip();
     }
 
     @Step("التحقق أن التقرير يحتوي صفًا واحدًا للقيمة {identity} تحت عمود {heading}")
@@ -73,11 +73,34 @@ public final class ReportTableAssertions {
                                 cells.stream()
                                         .anyMatch(
                                                 h ->
-                                                        normalized(h.text()).equals(heading)
+                                                        normalized(h.text())
+                                                                        .equals(normalized(heading))
                                                                 && h.page().equals(c.page())
                                                                 && h.y() + h.height() - 1 < c.y()
                                                                 && aligned(h, c)))
                 .toList();
+    }
+
+    @Step("تحديد الصف التالي لصف الصنف تحت عمود {heading}")
+    public static Cell nextRow(List<Cell> cells, Cell row, String heading) {
+        var header =
+                cells.stream()
+                        .filter(
+                                c ->
+                                        normalized(c.text()).equals(normalized(heading))
+                                                && c.page().equals(row.page())
+                                                && c.y() < row.y())
+                        .max(Comparator.comparingDouble(Cell::y))
+                        .orElseThrow(
+                                () -> new AssertionError("عمود التقرير غير موجود: " + heading));
+        return cells.stream()
+                .filter(
+                        c ->
+                                c.page().equals(row.page())
+                                        && aligned(c, header)
+                                        && c.y() >= row.y() + row.height() - 1)
+                .min(Comparator.comparingDouble(Cell::y))
+                .orElseThrow(() -> new AssertionError("لم يظهر الصف التالي تحت عمود " + heading));
     }
 
     public static String column(List<Cell> cells, Cell row, String heading) {
@@ -85,7 +108,7 @@ public final class ReportTableAssertions {
                 cells.stream()
                         .filter(
                                 h ->
-                                        normalized(h.text()).equals(heading)
+                                        normalized(h.text()).equals(normalized(heading))
                                                 && h.page().equals(row.page())
                                                 && h.y() + h.height() - 1 < row.y())
                         .toList();
@@ -98,7 +121,67 @@ public final class ReportTableAssertions {
                 headings.stream().filter(h -> Math.abs(h.y() - nearest.y()) < 1).count(),
                 1L,
                 "عنوان العمود مكرر في نفس الجزء من التقرير: " + heading);
-        var values =
+        return value(cells, row, nearest, heading);
+    }
+
+    public static String column(List<Cell> cells, Cell row, String heading, String headerAnchor) {
+        var anchor =
+                cells.stream()
+                        .filter(
+                                c ->
+                                        normalized(c.text()).equals(normalized(headerAnchor))
+                                                && c.page().equals(row.page())
+                                                && c.y() + c.height() - 1 < row.y())
+                        .max(Comparator.comparingDouble(Cell::y))
+                        .orElseThrow(
+                                () ->
+                                        new AssertionError(
+                                                "لم يظهر صف عناوين التقرير: " + headerAnchor));
+        var headings =
+                cells.stream()
+                        .filter(
+                                c ->
+                                        normalized(c.text()).equals(normalized(heading))
+                                                && c.page().equals(row.page())
+                                                && Math.abs(c.y() - anchor.y()) < 5)
+                        .toList();
+        Assert.assertEquals(
+                headings.size(), 1, "عنوان العمود غير محدد في صف العناوين المختار: " + heading);
+        return value(cells, row, headings.getFirst(), heading);
+    }
+
+    @Step("التحقق من {heading} ضمن مجموعة {group}: {expected}")
+    public static void groupedAmount(
+            List<Cell> cells, Cell row, String group, String heading, String expected) {
+        var groups =
+                cells.stream()
+                        .filter(
+                                cell ->
+                                        normalized(cell.text()).equals(normalized(group))
+                                                && cell.page().equals(row.page())
+                                                && cell.y() < row.y())
+                        .toList();
+        Assert.assertEquals(groups.size(), 1, "مجموعة أعمدة واحدة مطلوبة: " + group);
+        var parent = groups.getFirst();
+        var columns =
+                cells.stream()
+                        .filter(
+                                cell ->
+                                        normalized(cell.text()).equals(normalized(heading))
+                                                && cell.page().equals(row.page())
+                                                && cell.y() > parent.y() + parent.height() - 1
+                                                && cell.y() < row.y()
+                                                && cell.x() + cell.width() / 2 >= parent.x()
+                                                && cell.x() + cell.width() / 2
+                                                        <= parent.x() + parent.width())
+                        .toList();
+        Assert.assertEquals(
+                columns.size(), 1, "يجب تحديد عمود " + heading + " داخل مجموعة " + group);
+        DecimalAmountAssertions.amount(value(cells, row, columns.getFirst(), heading), expected);
+    }
+
+    private static String value(List<Cell> cells, Cell row, Cell nearest, String heading) {
+        var overlapping =
                 cells.stream()
                         .filter(
                                 c ->
@@ -106,6 +189,13 @@ public final class ReportTableAssertions {
                                                 && samePrintedRow(c, row)
                                                 && aligned(c, nearest))
                         .toList();
+        double closest =
+                overlapping.stream()
+                        .mapToDouble(c -> Math.abs(c.y() - row.y()))
+                        .min()
+                        .orElse(Double.POSITIVE_INFINITY);
+        var values =
+                overlapping.stream().filter(c -> Math.abs(c.y() - row.y()) - closest < 1).toList();
         Assert.assertEquals(
                 values.size(), 1, "يجب وجود خلية واحدة واضحة في صف المستند تحت عمود " + heading);
         return values.getFirst().text().strip();
@@ -126,7 +216,10 @@ public final class ReportTableAssertions {
 
     @Step("التحقق من إجمالي التقرير تحت عمود {heading}: {expected}")
     public static void total(List<Cell> cells, String totalLabel, String heading, String expected) {
-        var totals = cells.stream().filter(c -> normalized(c.text()).equals(totalLabel)).toList();
+        var totals =
+                cells.stream()
+                        .filter(c -> normalized(c.text()).equals(normalized(totalLabel)))
+                        .toList();
         Assert.assertEquals(totals.size(), 1, "يجب تحديد إجمالي واحد واضح: " + totalLabel);
         amount(cells, totals.getFirst(), heading, expected);
     }
@@ -138,9 +231,64 @@ public final class ReportTableAssertions {
                 "ظهر سجل مقارنة خارج الفلتر في التقرير: " + identity);
     }
 
+    @Step("التحقق من بيان {label} في التقرير: {expected}")
+    public static void labeledText(List<Cell> cells, String label, String expected) {
+        var labels =
+                cells.stream().filter(c -> normalized(c.text()).equals(normalized(label))).toList();
+        Assert.assertEquals(labels.size(), 1, "يجب تحديد بيان واحد في التقرير: " + label);
+        var anchor = labels.getFirst();
+        Assert.assertEquals(
+                cells.stream()
+                        .filter(
+                                c ->
+                                        c.page().equals(anchor.page())
+                                                && samePrintedRow(c, anchor)
+                                                && c.x() < anchor.x()
+                                                && normalized(c.text())
+                                                        .equals(normalized(expected)))
+                        .count(),
+                1L,
+                "بيان التقرير لا يطابق السجل المطلوب: " + label);
+    }
+
+    @Step("التحقق من {heading} المجاور لعمود {rightHeading}: {expected}")
+    public static void amountLeftOf(
+            List<Cell> cells, Cell row, String heading, String rightHeading, String expected) {
+        var right =
+                cells.stream()
+                        .filter(
+                                c ->
+                                        c.page().equals(row.page())
+                                                && normalized(c.text())
+                                                        .equals(normalized(rightHeading))
+                                                && c.y() + c.height() - 1 < row.y())
+                        .max(Comparator.comparingDouble(Cell::y))
+                        .orElseThrow(
+                                () ->
+                                        new AssertionError(
+                                                "عمود المقارنة غير موجود: " + rightHeading));
+        var target =
+                cells.stream()
+                        .filter(
+                                c ->
+                                        c.page().equals(row.page())
+                                                && normalized(c.text()).equals(normalized(heading))
+                                                && Math.abs(c.y() - right.y()) < 5
+                                                && c.x() < right.x())
+                        .max(Comparator.comparingDouble(Cell::x))
+                        .orElseThrow(
+                                () ->
+                                        new AssertionError(
+                                                "لم يظهر عمود "
+                                                        + heading
+                                                        + " بجوار "
+                                                        + rightHeading));
+        DecimalAmountAssertions.amount(value(cells, row, target, heading), expected);
+    }
+
     private static boolean aligned(Cell a, Cell b) {
-        return Math.abs(a.x() + a.width() / 2 - b.x() - b.width() / 2)
-                < Math.min(a.width(), b.width()) / 2 + 2;
+        double overlap = Math.min(a.x() + a.width(), b.x() + b.width()) - Math.max(a.x(), b.x());
+        return overlap >= Math.min(a.width(), b.width()) / 2;
     }
 
     private static boolean samePrintedRow(Cell a, Cell b) {

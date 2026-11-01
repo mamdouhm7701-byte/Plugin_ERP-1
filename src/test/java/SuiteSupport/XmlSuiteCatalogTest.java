@@ -11,6 +11,163 @@ import java.util.List;
 
 public final class XmlSuiteCatalogTest {
     @Test
+    public void accountingReportSelectionKeepsOnlyItsOwnContentMethod() throws Exception {
+        var suites =
+                XmlSuiteCatalog.plan(
+                        Path.of(""),
+                        "accounting-report-content-testng.xml",
+                        3,
+                        Files.createTempDirectory("accounting-content-plan-"));
+        var classes =
+                suites.stream()
+                        .flatMap(suite -> suite.getTests().stream())
+                        .flatMap(test -> test.getXmlClasses().stream())
+                        .toList();
+        Assert.assertEquals(classes.size(), 1);
+        Assert.assertEquals(classes.getFirst().getName(), "Invoice.AccountingReportContentTest");
+        Assert.assertEquals(
+                BusinessLevelContracts.methods(classes.getFirst()),
+                java.util.Set.of(
+                        "ledgerIncludesPostedInvoiceAndExcludesUnpostedInvoiceOnSameAccount"));
+        var sales =
+                XmlSuiteCatalog.plan(
+                        Path.of(""),
+                        "sales-testng.xml",
+                        3,
+                        Files.createTempDirectory("accounting-sales-plan-"));
+        Assert.assertEquals(
+                sales.stream()
+                        .flatMap(suite -> suite.getTests().stream())
+                        .flatMap(test -> test.getXmlClasses().stream())
+                        .filter(
+                                type ->
+                                        type.getName()
+                                                .equals("Invoice.AccountingReportContentTest"))
+                        .count(),
+                1L);
+    }
+
+    @Test
+    public void masterListContentAppearsOnceInBasicModuleAndDepthReview() throws Exception {
+        for (String file : List.of("basic-data-testng.xml", "list-data-depth-testng.xml")) {
+            var suites =
+                    XmlSuiteCatalog.plan(
+                            Path.of(""), file, 3, Files.createTempDirectory("master-list-plan-"));
+            var classes =
+                    suites.stream()
+                            .flatMap(suite -> suite.getTests().stream())
+                            .flatMap(test -> test.getXmlClasses().stream())
+                            .toList();
+            for (String name :
+                    List.of(
+                            "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest",
+                            "Plugin_ERP.Tests.LoginTest.BasicDataTest.DiscountTypeListValuesTest",
+                            "Plugin_ERP.Tests.LoginTest.BasicDataTest.BankListFilterValuesTest",
+                            "Plugin_ERP.Tests.LoginTest.BasicDataTest.RouteStatusListValuesTest")) {
+                Assert.assertEquals(
+                        classes.stream().filter(type -> type.getName().equals(name)).count(),
+                        1L,
+                        file + ": " + name);
+            }
+            Assert.assertTrue(
+                    classes.stream()
+                            .noneMatch(type -> type.getName().startsWith("HumanResourcesTest.")));
+        }
+    }
+
+    @Test
+    public void stockContentSuiteSelectsOnlyBalanceAndMovementContentClasses() throws Exception {
+        var suites =
+                XmlSuiteCatalog.plan(
+                        Path.of(""),
+                        "stock-report-content-testng.xml",
+                        3,
+                        Files.createTempDirectory("stock-content-plan-"));
+        var names =
+                suites.stream()
+                        .flatMap(suite -> suite.getTests().stream())
+                        .flatMap(test -> test.getXmlClasses().stream())
+                        .map(org.testng.xml.XmlClass::getName)
+                        .toList();
+        Assert.assertEquals(
+                new java.util.HashSet<>(names),
+                java.util.Set.of(
+                        "Invoice.StockReportContentTest",
+                        "Invoice.StockMovementReportContentTest"));
+        Assert.assertEquals(names.size(), 2);
+        var module =
+                XmlSuiteCatalog.plan(
+                        Path.of(""),
+                        "store-testng.xml",
+                        3,
+                        Files.createTempDirectory("stock-module-plan-"));
+        Assert.assertEquals(
+                module.stream()
+                        .flatMap(suite -> suite.getTests().stream())
+                        .flatMap(test -> test.getXmlClasses().stream())
+                        .filter(
+                                type ->
+                                        type.getName()
+                                                .equals("Invoice.StockMovementReportContentTest"))
+                        .count(),
+                1L);
+    }
+
+    @Test
+    public void moduleSuitesSelectEachNewContentClassOnce() throws Exception {
+        for (var entry :
+                java.util.Map.of(
+                                "store-testng.xml", "Invoice.StockReportContentTest",
+                                "financial-movements-testng.xml",
+                                        "FinancialMovementsTest.FinancialReportContentTest")
+                        .entrySet()) {
+            var suites =
+                    XmlSuiteCatalog.plan(
+                            Path.of(""),
+                            entry.getKey(),
+                            3,
+                            Files.createTempDirectory("module-content-plan-"));
+            var selected =
+                    suites.stream()
+                            .flatMap(suite -> suite.getTests().stream())
+                            .flatMap(test -> test.getXmlClasses().stream())
+                            .filter(type -> type.getName().equals(entry.getValue()))
+                            .toList();
+            Assert.assertEquals(selected.size(), 1, entry.getKey());
+            if (entry.getKey().equals("financial-movements-testng.xml")) {
+                Assert.assertEquals(
+                        selected.getFirst().getIncludedMethods().stream()
+                                .map(org.testng.xml.XmlInclude::getName)
+                                .toList(),
+                        List.of("filteredFinancialReportMatchesSavedMovementAndExcludesControl"));
+            }
+        }
+    }
+
+    @Test
+    public void financialReportSuiteDoesNotRepeatInheritedMovementTests() throws Exception {
+        var suite =
+                XmlSuiteCatalog.plan(
+                                Path.of(""),
+                                "financial-report-content-testng.xml",
+                                3,
+                                Files.createTempDirectory("financial-content-plan-"))
+                        .getFirst();
+        var classes = suite.getTests().getFirst().getXmlClasses();
+        Assert.assertEquals(classes.size(), 1);
+        Assert.assertEquals(
+                classes.getFirst().getName(), "FinancialMovementsTest.FinancialReportContentTest");
+        Assert.assertEquals(
+                classes.getFirst().getIncludedMethods().stream()
+                        .map(org.testng.xml.XmlInclude::getName)
+                        .toList(),
+                List.of("filteredFinancialReportMatchesSavedMovementAndExcludesControl"));
+        Assert.assertEquals(
+                BusinessLevelContracts.methods(classes.getFirst()),
+                java.util.Set.of("filteredFinancialReportMatchesSavedMovementAndExcludesControl"));
+    }
+
+    @Test
     public void contentSuitesSelectIndependentReportCasesWithoutHrOrNavigationOnlyTests()
             throws Exception {
         for (var entry :

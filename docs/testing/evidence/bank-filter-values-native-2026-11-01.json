@@ -1,0 +1,30 @@
+{
+  "completeCoverage": false,
+  "activity": "Public",
+  "taxPolicy": "NetBased",
+  "counts": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+  },
+  "results": [
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BankListFilterValuesTest.nameFilterReturnsOnlyOwnedBankWithItsCorrectCodeAndAccount",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BankListFilterValuesTest.clearingNameFilterRestoresBothOwnedBanks",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BankListFilterValuesTest.unmatchedNameFilterShowsNoBankRows",
+      "status": "passed"
+    }
+  ],
+  "scope": "Exact bank name search excludes the control and matches code/account; unmatched text renders zero rows; clearing search restores both owned bank rows with their codes.",
+  "frameworkCorrection": "Bank editable-row count used stale WebElement references during rendering. Existing GridProviderWait now reads the visible editable-row count in one DOM snapshot. No assertion or timeout was weakened.",
+  "branchCleanup": {
+    "profile": "business-d1e2f2fac1c41c7b",
+    "status": "DELETED"
+  }
+}

@@ -19,7 +19,11 @@
             <class name="HumanResourcesTest.HrReportAssertionsTest"/>
             <class name="Plugin_ERP.Util.DisplayedTableRowTest"/>
             <class name="TestSupport.ReportTableAssertionsTest"/>
+            <class name="Plugin_ERP.Util.ReportPageFooterTest"/>
+            <class name="Plugin_ERP.System_Modules.Login.Coverage.ScreenSuccessDismissalTest"/>
+            <class name="TestSupport.DiscountTypeFixtureValuesTest"/>
             <class name="FinancialMovementsTest.FinancialListAssertionsTest"/>
+            <class name="FinancialMovementsTest.FinancialScenarioSelectionTest"/>
             <class name="TestSupport.AccountCleanupSchedulingTest"/>
             <class name="Plugin_ERP.Util.ApiLoginSessionTest"/>
             <class name="SuiteSupport.ClassTimingOrderTest"/>

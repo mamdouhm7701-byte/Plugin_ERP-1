@@ -1,0 +1,45 @@
+{
+  "scope": "Five financial content recipes passed; receipt filter failed with diagnosed FIN-REPORT-001 signature. Stock diagnostic failed on unqualified seed stock-effect assumption, not classified application defect.",
+  "completeCoverage": false,
+  "results": [
+    {
+      "class": "FinancialMovementsTest.FinancialReportContentTest.filteredFinancialReportMatchesSavedMovementAndExcludesControl",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "class": "FinancialMovementsTest.FinancialReportContentTest.filteredFinancialReportMatchesSavedMovementAndExcludesControl",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "class": "FinancialMovementsTest.FinancialReportContentTest.filteredFinancialReportMatchesSavedMovementAndExcludesControl",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "class": "FinancialMovementsTest.FinancialReportContentTest.filteredFinancialReportMatchesSavedMovementAndExcludesControl",
+      "status": "failed",
+      "message": "تقرير سند القبض تجاهل العميل الظاهر في الفلتر وأرسل dealerId=null ثم عرض عميل المقارنة"
+    },
+    {
+      "class": "Invoice.StockReportLayoutProbe.inspectOwnedStockReportRows",
+      "status": "failed",
+      "message": "Expected 997, actual 1000 expected [0] but found [1]"
+    },
+    {
+      "class": "FinancialMovementsTest.FinancialReportContentTest.filteredFinancialReportMatchesSavedMovementAndExcludesControl",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "class": "FinancialMovementsTest.FinancialReportContentTest.filteredFinancialReportMatchesSavedMovementAndExcludesControl",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "branchCleanup": {
+    "profile": "business-3340085eec0374b8",
+    "status": "DELETED"
+  }
+}

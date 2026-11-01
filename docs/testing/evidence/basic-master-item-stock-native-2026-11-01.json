@@ -1,0 +1,170 @@
+{
+  "completeCoverage": false,
+  "activity": "Public",
+  "taxPolicy": "ItemBased",
+  "counts": {
+    "basicMasterListPassed": 4,
+    "stockMovementPassed": 2,
+    "diagnosticSchemaPassed": 1,
+    "failed": 0,
+    "skipped": 0
+  },
+  "results": [
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest.listShowsOwnedMasterCodeNameAndAssignedAccount",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "البنك"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "الشاشة",
+          "value": "البنك"
+        }
+      ]
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest.listShowsOwnedMasterCodeNameAndAssignedAccount",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "نوع الإيراد"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "الشاشة",
+          "value": "نوع الإيراد"
+        }
+      ]
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest.listShowsOwnedMasterCodeNameAndAssignedAccount",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "طريقة الدفع"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "الشاشة",
+          "value": "طريقة الدفع"
+        }
+      ]
+    },
+    {
+      "method": "Invoice.StockMovementReportContentTest.stockMovementReportMatchesSavedSaleAndKnownRemainingBalance",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير اجمالي الحركات علي الأصناف"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير اجمالي الحركات علي الأصناف"
+        }
+      ]
+    },
+    {
+      "method": "Invoice.StockMovementReportContentTest.stockMovementReportMatchesSavedSaleAndKnownRemainingBalance",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير حركة الأصناف تفصيلي"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير حركة الأصناف تفصيلي"
+        }
+      ]
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest.listShowsOwnedMasterCodeNameAndAssignedAccount",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "نوع المصروف"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "الشاشة",
+          "value": "نوع المصروف"
+        }
+      ]
+    },
+    {
+      "method": "CoverageTest.DiscountFormFieldsProbe.inspectOwnedDiscountRecordFieldNamesAndFlags",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ]
+    }
+  ],
+  "discountSchema": {
+    "fields": [
+      "arabicName",
+      "code",
+      "englishName",
+      "hangingTimeApplied",
+      "id",
+      "isActive",
+      "notes",
+      "percentage",
+      "secretCode",
+      "users"
+    ],
+    "booleans": {
+      "hangingTimeApplied": false,
+      "isActive": false
+    }
+  },
+  "serializationNote": "Original diagnostic key-set serialization omitted quotes around field names; field names were quoted for valid JSON without changing names or flag values.",
+  "branchCleanup": {
+    "profile": "business-e5a50c83a4264a79",
+    "status": "DELETED"
+  },
+  "limitations": "Master list values only; existing CRUD and all filters remain separate. Movement report recipe only UI sale3 at price100 and stock997; other movement types/filters remain open."
+}

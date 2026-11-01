@@ -3,10 +3,11 @@
  */
 package Plugin_ERP.System_Modules.Login.BasicData;
 
-import java.time.Duration;
-import java.util.*;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
+
+import java.time.Duration;
+import java.util.*;
 
 final class BankRecords {
     private final BankPage owner;
@@ -79,17 +80,7 @@ final class BankRecords {
     }
 
     int GetEditableBankCount() {
-        new GridProviderWait(driver, "banks").awaitReady();
-        return (int)
-                driver.findElements(rows).stream()
-                        .filter(WebElement::isDisplayed)
-                        .filter(
-                                r ->
-                                        !r.findElements(
-                                                        By.cssSelector(
-                                                                "button[data-action-type='edit']"))
-                                                .isEmpty())
-                        .count();
+        return new GridProviderWait(driver, "banks").editableRows();
     }
 
     WebElement findRow(String name) {
@@ -194,12 +185,14 @@ final class BankRecords {
                         .until(
                                 ExpectedConditions.elementToBeClickable(
                                         By.cssSelector(
-                                                ".swal2-container.swal2-backdrop-show .swal2-confirm")));
+                                                ".swal2-container.swal2-backdrop-show"
+                                                    + " .swal2-confirm")));
         confirm.click();
         waitRows();
         By success =
                 By.xpath(
-                        "//div[contains(@class,'swal2-popup') and contains(normalize-space(.),'تم الحذف')]");
+                        "//div[contains(@class,'swal2-popup') and contains(normalize-space(.),'تم"
+                            + " الحذف')]");
         try {
             new WebDriverWait(driver, Duration.ofSeconds(3))
                     .until(ExpectedConditions.visibilityOfElementLocated(success));

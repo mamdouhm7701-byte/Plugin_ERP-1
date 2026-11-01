@@ -28,5 +28,13 @@
   <test name="Dealer names and codes under their own list columns" preserve-order="true">
     <classes><class name="DealerModelTest.DealerListValuesTest"/></classes>
   </test>
+  <test name="Basic master values discount states and bank filters" preserve-order="true">
+    <classes>
+      <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest"/>
+      <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.RouteStatusListValuesTest"/>
+      <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.BankListFilterValuesTest"/>
+      <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.DiscountTypeListValuesTest"/>
+    </classes>
+  </test>
   <suite-files><suite-file path="financial-list-review-testng.xml"/></suite-files>
 </suite>

@@ -607,9 +607,45 @@
   },
   "coverage_resumption": {
     "date": "2026-11-01",
-    "status": "IMPLEMENTED_LOCAL_CHECKS_PASSED_LIVE_PENDING",
+    "status": "IN_PROGRESS_NATIVE_PARTIAL_QUALIFICATION",
     "complete": false,
     "evidence": "docs/testing/evidence/coverage-resumption-2026-11-01.json",
-    "baseline_advanced": false
+    "baseline_advanced": false,
+    "current_commit": "f2325a6362941467a9f7689e35088f4aab1ecfc2",
+    "latest_completed_native_evidence": "docs/testing/evidence/sales-report-product-native-2026-11-01.json",
+    "active_native_output": "target/coverage-purchase-dealer-live-2026-11-01",
+    "qualified_scope": [
+      "Six sales content reports under Public NetBased with control customer",
+      "Four product/master rendered list checks",
+      "Purchase reference and conflicting filters",
+      "Warehouse addition/exchange/transfer displayed values; manufacturing code",
+      "Five dealer list name/code checks with customer credit limit 2500",
+      "Four purchase content reports with a UI-saved untaxable purchase and excluded supplier"
+    ],
+    "known_application_discrepancies": [
+      "STORE-LIST-001",
+      "PURCH-REPORT-001",
+      "FIN-REPORT-001"
+    ],
+    "remaining": "Other report content, complete screen columns/filters and policy/activity qualification remain open; do not claim completion.",
+    "local_verification_latest_completed": {
+      "aggregate": 1174,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-accounting-selection-final-local.log"
+    },
+    "stock_reports_native": "Eight native cases passed: six opening stock/valuation recipes plus two UI-saved sale movement recipes. Branch business-83ac5451c9af03b2 deleted; evidence stock-eight-content-native-2026-11-01.json.",
+    "live_in_progress": {
+      "output": "target/coverage-trial-periodic-totals-live-2026-11-02",
+      "scope": "Periodic trial attempt interrupted by auto-closing success-button race after posting; cleanup active. ScreenPage dismissal corrected to accept disappearance or native click; two independent local contracts added. Waiting for branch deletion before replay plus account-group content case."
+    },
+    "additional_native_qualification": [
+      "Four basic master list cases passed on Public/ItemBased",
+      "Two stock sale-movement cases passed on each of NetBased, PriceIncluded and ItemBased",
+      "Three legacy default discount fixtures and four discount list flag combinations passed on Public/NetBased; branch deleted",
+      "Three bank rendered-name filter, unmatched and reset cases passed after replacing stale WebElement counting with an atomic DOM snapshot; branch business-d1e2f2fac1c41c7b deleted"
+    ],
+    "accounting_report_followup": "Ledger detail and total with same-account unposted control passed on Periodic; trial account row and last-page totals passed on Continuous (585=345+240 cost). Periodic totals replay active. Existing posting/unposting case now uses guarded owned bindings and canceled voucher cleanup; native passed. Balance sheet/income statement/other accounting reports remain open."
   }
 }

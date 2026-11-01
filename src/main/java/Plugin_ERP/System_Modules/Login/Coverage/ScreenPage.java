@@ -5,11 +5,14 @@ package Plugin_ERP.System_Modules.Login.Coverage;
 
 import Plugin_ERP.Util.FormInteractions;
 import Plugin_ERP.Util.PropertyReader;
+
 import io.qameta.allure.Step;
-import java.time.Duration;
-import java.util.*;
+
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
+
+import java.time.Duration;
+import java.util.*;
 
 public class ScreenPage {
     protected final WebDriver driver;
@@ -67,12 +70,12 @@ public class ScreenPage {
                                         Plugin_ERP.Util.VueComponentAccess.execute(
                                                 d,
                                                 """
-            const root=erpVue.root(),route=root?.$router?.currentRoute;
-            const expected='/'+arguments[0].replace(/^\\/+|\\/+$/g,'');
-            if(!route||route.path.replace(/\\/+$/g,'')!==expected)return false;
-            const matched=route.matched[route.matched.length-1],vm=matched?.instances?.default;
-            return !!(vm&&vm._isMounted&&!vm._isDestroyed&&vm.$el?.isConnected&&vm.$el.getClientRects?.().length);
-            """,
+                                                const root=erpVue.root(),route=root?.$router?.currentRoute;
+                                                const expected='/'+arguments[0].replace(/^\\/+|\\/+$/g,'');
+                                                if(!route||route.path.replace(/\\/+$/g,'')!==expected)return false;
+                                                const matched=route.matched[route.matched.length-1],vm=matched?.instances?.default;
+                                                return !!(vm&&vm._isMounted&&!vm._isDestroyed&&vm.$el?.isConnected&&vm.$el.getClientRects?.().length);
+                                                """,
                                                 route)));
         settled();
     }
@@ -105,9 +108,9 @@ public class ScreenPage {
                                     Plugin_ERP.Util.VueComponentAccess.execute(
                                             d,
                                             """
-                const r=erpVue.root()?.$router?.currentRoute;
-                return r?.matched[r.matched.length-1]?.instances?.default?.$el||null;
-                """);
+                                            const r=erpVue.root()?.$router?.currentRoute;
+                                            return r?.matched[r.matched.length-1]?.instances?.default?.$el||null;
+                                            """);
                     if (view == null) return false;
                     for (WebElement element : view.findElements(By.tagName("button")))
                         if (element.isDisplayed()
@@ -170,7 +173,8 @@ public class ScreenPage {
                 By.xpath(
                         "//*[self::label or self::legend][normalize-space(.)="
                                 + literal(label)
-                                + "]/following::*[contains(concat(' ',normalize-space(@class),' '),' v-select ')][1]//button[contains(@class,'vs__clear')]"));
+                                + "]/following::*[contains(concat(' ',normalize-space(@class),'"
+                                + " '),' v-select ')][1]//button[contains(@class,'vs__clear')]"));
     }
 
     public void check(String label, boolean selected) {
@@ -195,8 +199,20 @@ public class ScreenPage {
     }
 
     public void dismissSuccess() {
-        if (visible(By.cssSelector(".swal2-popup .swal2-confirm")))
-            click(By.cssSelector(".swal2-confirm"));
+        ready.withMessage("رسالة النجاح لم تغلق")
+                .ignoring(StaleElementReferenceException.class)
+                .until(
+                        d -> {
+                            var buttons =
+                                    d.findElements(By.cssSelector(".swal2-popup .swal2-confirm"));
+                            for (var button : buttons) {
+                                if (!button.isDisplayed()) continue;
+                                if (!button.isEnabled()) return false;
+                                button.click();
+                                return !visible(By.cssSelector(".swal2-popup .swal2-confirm"));
+                            }
+                            return true;
+                        });
     }
 
     public void closeModal() {
@@ -325,26 +341,32 @@ public class ScreenPage {
     public void addItem(String name) {
         By add =
                 By.xpath(
-                        "//button[normalize-space(.)='اضافة اصناف' or normalize-space(.)='إضافة أصناف']");
+                        "//button[normalize-space(.)='اضافة اصناف' or normalize-space(.)='إضافة"
+                            + " أصناف']");
         click(add);
         By search =
                 By.cssSelector(
-                        ".modal.show input[name='arabicName'],.modal.show input[label-text='arabicName']");
+                        ".modal.show input[name='arabicName'],.modal.show"
+                            + " input[label-text='arabicName']");
         type(search, name);
         visibleElement(search).sendKeys(Keys.ENTER);
         click(
                 By.xpath(
-                        "//div[contains(@class,'modal') and contains(@class,'show')]//tr[.//td[contains(normalize-space(.),"
+                        "//div[contains(@class,'modal') and"
+                            + " contains(@class,'show')]//tr[.//td[contains(normalize-space(.),"
                                 + literal(name)
-                                + ")]]//button[.//*[local-name()='svg' and contains(@class,'feather-plus')]]"));
+                                + ")]]//button[.//*[local-name()='svg' and"
+                                + " contains(@class,'feather-plus')]]"));
         By close =
                 By.xpath(
-                        "//div[contains(@class,'modal') and contains(@class,'show')]//button[normalize-space(.)='إغلاق']");
+                        "//div[contains(@class,'modal') and"
+                            + " contains(@class,'show')]//button[normalize-space(.)='إغلاق']");
         if (visible(close)) click(close);
         else
             click(
                     By.xpath(
-                            "//div[contains(@class,'modal') and contains(@class,'show')]//button[normalize-space(.)='حفظ']"));
+                            "//div[contains(@class,'modal') and"
+                                + " contains(@class,'show')]//button[normalize-space(.)='حفظ']"));
         ready.until(d -> !visible(By.cssSelector(".modal.show")));
     }
 

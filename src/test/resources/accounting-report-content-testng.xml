@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: ثلاث حالات مستقلة لأرقام كشف الأستاذ التفصيلي والإجمالي. يرحل فاتورة واحدة ويستبعد فاتورة أخرى لنفس العميل، ثم يلغي الترحيل وينظف القيد والبيانات. لا يؤهل بقية التقارير المحاسبية أو إجماليات ميزان المراجعة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Accounting report content - posted source only" parallel="none" configfailurepolicy="continue">
+  <test name="General ledger posted amounts and unposted control" preserve-order="true">
+    <classes><class name="Invoice.AccountingReportContentTest"/></classes>
+  </test>
+</suite>

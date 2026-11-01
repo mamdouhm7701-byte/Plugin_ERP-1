@@ -1,0 +1,255 @@
+{
+  "completeCoverage": false,
+  "results": [
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest.listShowsOwnedMasterCodeNameAndAssignedAccount",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "نوع الإيراد"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "الشاشة",
+          "value": "نوع الإيراد"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.RouteStatusListValuesTest.listShowsSavedDocumentTypeForExactOwnedStatus",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تحصيل"
+        },
+        {
+          "name": "نوع المستند",
+          "value": "تحصيل"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "status": "broken",
+      "message": "Expected condition failed: Owned UI save was not captured: QA-BD-list-type-a137c8b9-7f8-19e9d781-1c6 (tried for 35 second(s) with 500 milliseconds interval)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: jdk.proxy4.$Proxy55\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 156.0.8078.79, chrome: {chromedriverVersion: 156.0.8078.80 (fb096c0011f9..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:56735}, goog:processID: 15912, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:56735/devtoo..., se:cdpVersion: 156.0.8078.79, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: e13a8a314bcc5513c94e25509d0eaa44"
+    },
+    {
+      "method": "Invoice.PostingCoverageTest.postsAndUnpostsOnlyCapturedOwnedInvoice",
+      "parameters": [
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest.listShowsOwnedMasterCodeNameAndAssignedAccount",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "حالة خط السير بدون نوع مستند"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "الشاشة",
+          "value": "حالة خط السير بدون نوع مستند"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest.listShowsOwnedMasterCodeNameAndAssignedAccount",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "طريقة الدفع"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "الشاشة",
+          "value": "طريقة الدفع"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest.listShowsOwnedMasterCodeNameAndAssignedAccount",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "نوع المصروف"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "الشاشة",
+          "value": "نوع المصروف"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest.listShowsOwnedMasterCodeNameAndAssignedAccount",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "الخزنة"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "الشاشة",
+          "value": "الخزنة"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.RouteStatusListValuesTest.listShowsSavedDocumentTypeForExactOwnedStatus",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "فاتورة"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "نوع المستند",
+          "value": "فاتورة"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest.listShowsOwnedMasterCodeNameAndAssignedAccount",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "جهة الصرف"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "الشاشة",
+          "value": "جهة الصرف"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest.listShowsOwnedMasterCodeNameAndAssignedAccount",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "المخزن"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "الشاشة",
+          "value": "المخزن"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest.listShowsOwnedMasterCodeNameAndAssignedAccount",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "البنك"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "الشاشة",
+          "value": "البنك"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest.listShowsOwnedMasterCodeNameAndAssignedAccount",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "المنطقة"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "الشاشة",
+          "value": "المنطقة"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "scope": "Nine basic master rendered-row recipes and existing posting/unposting recipe passed. Invoice document-kind row passed; collection-kind save capture failed while rendered row in screenshot proves it was saved with collection type.",
+  "frameworkCorrection": "Install owned-name/capture after navigation and refresh capture immediately before UI save; no create retry or deletion outside owned journal.",
+  "cleanup": {
+    "profile": "business-d0776e557662008f",
+    "status": "DELETED"
+  }
+}

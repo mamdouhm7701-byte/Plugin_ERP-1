@@ -11,6 +11,27 @@ import java.util.List;
 
 public final class XmlSuiteCatalogTest {
     @Test
+    public void accountGroupListIsIncludedOnceWithoutRepeatingItsCrudClass() throws Exception {
+        for (String file : List.of("coverage-expansion-testng.xml", "list-data-depth-testng.xml")) {
+            var suites =
+                    XmlSuiteCatalog.plan(
+                            Path.of(""), file, 3, Files.createTempDirectory("group-list-plan-"));
+            Assert.assertEquals(
+                    suites.stream()
+                            .flatMap(suite -> suite.getTests().stream())
+                            .flatMap(test -> test.getXmlClasses().stream())
+                            .filter(
+                                    type ->
+                                            type.getName()
+                                                    .equals(
+                                                            "CoverageTest.AccountGroupListValuesTest"))
+                            .count(),
+                    1L,
+                    file);
+        }
+    }
+
+    @Test
     public void accountingReportSelectionKeepsOnlyItsOwnContentMethod() throws Exception {
         var suites =
                 XmlSuiteCatalog.plan(

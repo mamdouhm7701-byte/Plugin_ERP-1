@@ -1,19 +1,22 @@
-/* شرح الملف: تجهيز الخطوات المشتركة للحالات ثم تنظيف بياناتها، ضمن خطوات التشغيل والتقارير.
- */
+/* شرح الملف: يجمع خطوات مراجعة مجموعات الحسابات ودليل الحسابات ومراكز التكلفة والطاولات: تجهيز سجل خاص بالتجربة، فتح نموذج الإضافة والتعديل، فحص الحقول المطلوبة والملاحظات، وإلغاء الحذف أو تأكيده مع التأكد من بقاء سجل آخر دون تغيير. كل مراجعة تُنفّذ كحالة مستقلة، وتُنظّف بيانات التجربة بعد المجموعة. */
 package CoverageTest;
 
 import static TestSupport.BasicDataFixtures.fields;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ScreenPage;
+
 import TestSupport.BasicDataFixtures;
 import TestSupport.BasicDataScenarioTest;
+
 import io.qameta.allure.Story;
-import java.time.Duration;
-import java.util.*;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import java.time.Duration;
+import java.util.*;
 
 public abstract class MasterCoverageScenario extends BasicDataScenarioTest {
     protected abstract String endpoint();
@@ -152,6 +155,7 @@ public abstract class MasterCoverageScenario extends BasicDataScenarioTest {
                                                     page.value(
                                                             By.cssSelector(
                                                                     "input[name='arabicName']"))));
+        page.settled();
     }
 
     private void selectTreeRecord(BasicDataFixtures.Record record) {
@@ -180,10 +184,51 @@ public abstract class MasterCoverageScenario extends BasicDataScenarioTest {
     public void savedNotesSurviveReopening() {
         var record = create();
         edit(record);
+        try {
+            new WebDriverWait(driver, Duration.ofSeconds(15))
+                    .withMessage("ملاحظات السجل لم تظهر بعد إعادة فتحه")
+                    .until(d -> record.name().equals(page.value(By.cssSelector("textarea"))));
+        } catch (org.openqa.selenium.TimeoutException missingNotes) {
+            Object beforeRead =
+                    Plugin_ERP.Util.VueComponentAccess.execute(
+                            driver,
+                            """
+                            const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden';
+                            return {inputs:[...document.querySelectorAll('input[name="arabicName"],input[name="englishName"],input#code,input#accCode,textarea')]
+                              .filter(visible).map(e=>({name:e.name,id:e.id,value:e.value})),
+                              loadingElements:[...document.querySelectorAll('[class*="loading"],[class*="spinner"],.b-overlay')]
+                                .filter(visible).map(e=>({id:e.id,classes:e.className})).slice(0,20)};
+                            """);
+            io.qameta.allure.Allure.addAttachment(
+                    "نموذج السجل قبل قراءة التشخيص",
+                    "application/json",
+                    org.json.simple.JSONValue.toJSONString(beforeRead),
+                    ".json");
+            var stored = basicData().read(record);
+            if (endpoint().equals("CostCenters")
+                    && record.name().equals(stored.get("arabicName"))
+                    && stored.get("code").toString().equals(page.value(By.id("code")))
+                    && page.value(By.cssSelector("textarea")).isBlank()) {
+                throw new AssertionError(
+                        "ملاحظات مركز التكلفة فارغة بعد إعادة فتح نفس الكود رغم إرسالها في طلب"
+                                + " الحفظ",
+                        missingNotes);
+            }
+            if (endpoint().equals("Accounts")
+                    && record.name().equals(record.values().get("notes"))
+                    && record.name().equals(stored.get("arabicName"))
+                    && stored.get("code").toString().equals(page.value(By.id("accCode")))
+                    && page.value(By.cssSelector("textarea")).isBlank()) {
+                throw new AssertionError(
+                        "ملاحظات الحساب فارغة بعد إعادة فتح نفس الكود رغم إرسالها في طلب الحفظ",
+                        missingNotes);
+            }
+            throw missingNotes;
+        }
         Assert.assertEquals(
                 page.value(By.cssSelector("textarea")),
                 record.name(),
-                "Saved notes disappeared after reopening the owned master");
+                "ملاحظات السجل بعد إعادة الفتح تطابق ما أدخلته الحالة");
     }
 
     @Test
@@ -233,22 +278,56 @@ public abstract class MasterCoverageScenario extends BasicDataScenarioTest {
         Assert.assertNull(basicData().captured(endpoint(), marker));
     }
 
-    @Test
-    @Story("إلغاء الحذف ثم تأكيده يؤثران على السجل المملوك فقط")
-    public void cancelAndConfirmDeleteOwnRecord() {
-        var record = create();
+    private void requestOwnDeletion(BasicDataFixtures.Record record) {
         open();
-        String row = table() ? basicData().read(record).get("code").toString() : record.name();
         if (tree()) {
             selectTreeRecord(record);
             page.click("حذف");
-        } else page.rowAction(row, "delete");
+        } else
+            page.rowAction(
+                    table() ? basicData().read(record).get("code").toString() : record.name(),
+                    "delete");
+    }
+
+    @Test
+    @Story("إلغاء الحذف يحتفظ بالسجل المملوك للتجربة")
+    public void cancelDeletionKeepsOwnedRecord() {
+        var record = create();
+        requestOwnDeletion(record);
         page.confirm(false);
-        Assert.assertNotNull(basicData().read(record));
-        if (tree()) page.click("حذف");
-        else page.rowAction(row, "delete");
+        var stored = basicData().read(record);
+        Assert.assertNotNull(stored, "السجل يبقى بعد إلغاء الحذف");
+        Assert.assertEquals(stored.get("id"), record.id(), "إلغاء الحذف يحافظ على نفس السجل");
+    }
+
+    @Test
+    @Story("تأكيد الحذف يحذف السجل المملوك للتجربة")
+    public void confirmDeletionRemovesOwnedRecord() {
+        var record = create();
+        var control = create();
+        var controlBefore = basicData().read(control);
+        Assert.assertNotEquals(
+                record.id(), control.id(), "السجل المطلوب حذفه مستقل عن سجل المقارنة");
+        requestOwnDeletion(record);
         page.confirm(true);
         new WebDriverWait(driver, Duration.ofSeconds(25))
                 .until(d -> basicData().read(record) == null);
+        var controlAfter = basicData().read(control);
+        Assert.assertNotNull(controlAfter, "سجل المقارنة يبقى بعد حذف السجل المطلوب");
+        for (String field :
+                List.of(
+                        "id",
+                        "code",
+                        "arabicName",
+                        "englishName",
+                        "notes",
+                        "chairsCount",
+                        "parentId",
+                        "type"))
+            if (controlBefore.containsKey(field))
+                Assert.assertEquals(
+                        controlAfter.get(field),
+                        controlBefore.get(field),
+                        "حذف السجل المطلوب لا يغير " + field + " في سجل المقارنة");
     }
 }

@@ -1,0 +1,99 @@
+{
+  "completeCoverage": false,
+  "scope": "Public NetBased Continuous;2 multiple-invoice allocation cases and2 single-invoice full-settlement compatibility cases using extracted FinancialAllocationControls. Two invoices115/230 allocated25/50 leave270; saved allocation identities/values, report row/buckets/totals checked. Full settlement validates zero-debt report shape.",
+  "results": [
+    {
+      "method": "FinancialMovementsTest.DealerDebtPartialPaymentTest.allocatedFullPaymentLeavesNoOutstandingDealerDebt",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "true"
+        },
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "الدين المتبقي",
+          "value": "0.00"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtMultipleInvoicePaymentTest.paymentSplitAcrossTwoInvoicesMatchesAllocationsAndRemainingDebt",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "true"
+        },
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "التوزيع",
+          "value": "25 للأولى و50 للثانية"
+        },
+        {
+          "name": "الدين المتبقي",
+          "value": "270.00"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtPartialPaymentTest.allocatedFullPaymentLeavesNoOutstandingDealerDebt",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "false"
+        },
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "الدين المتبقي",
+          "value": "0.00"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtMultipleInvoicePaymentTest.paymentSplitAcrossTwoInvoicesMatchesAllocationsAndRemainingDebt",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "false"
+        },
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "التوزيع",
+          "value": "25 للأولى و50 للثانية"
+        },
+        {
+          "name": "الدين المتبقي",
+          "value": "270.00"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 420426,
+    "status": 0
+  },
+  "cleanup": {
+    "profile": "business-5ac109032e76c525",
+    "status": "DELETED"
+  },
+  "limits": "Earlier intermittent saved agent null remains unresolved; this green round is not a root-cause fix or3-round stability qualification. Runtime description resource predates final multiple-invoice description; final source description locally verified in1251 full tests."
+}

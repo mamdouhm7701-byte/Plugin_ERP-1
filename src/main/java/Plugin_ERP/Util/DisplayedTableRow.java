@@ -75,6 +75,32 @@ public final class DisplayedTableRow {
                         });
     }
 
+    /** Null means loading or ambiguous structure; an empty list means a rendered empty table. */
+    @SuppressWarnings("unchecked")
+    public static List<Map<String, String>> visibleRows(WebDriver driver, String heading) {
+        Object raw =
+                VueComponentAccess.execute(
+                        driver,
+                        """
+                        const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden';
+                        if([...document.querySelectorAll('.b-overlay,.b-table-busy-slot,table[aria-busy="true"]')].some(visible))return null;
+                        const tables=[...document.querySelectorAll('table')].filter(visible)
+                          .filter(table=>[...table.querySelectorAll('thead th')].some(h=>h.innerText.includes(arguments[0])));
+                        if(tables.length!==1)return null;
+                        return {headers:[...tables[0].querySelectorAll('thead th')].map(e=>e.innerText),
+                          rows:[...tables[0].querySelectorAll('tbody tr')].filter(visible)
+                            .filter(row=>!row.classList.contains('b-table-empty-row'))
+                            .map(row=>[...row.querySelectorAll('td')].map(e=>e.innerText))};
+                        """,
+                        heading);
+        if (!(raw instanceof Map<?, ?> snapshot)) return null;
+        var headers = (List<String>) snapshot.get("headers");
+        var rows = (List<List<String>>) snapshot.get("rows");
+        if (headers.stream().map(DisplayedTableRow::title).noneMatch(heading::equals)
+                || rows.stream().anyMatch(row -> row.size() != headers.size())) return null;
+        return rows.stream().map(row -> values(headers, row)).toList();
+    }
+
     public static boolean codesMatch(List<Map<String, String>> rows, Collection<String> expected) {
         Set<String> actual = new HashSet<>();
         for (var row : rows) {

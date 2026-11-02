@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: ثماني حالات لفلاتر المندوب والمنطقة في أعمار ديون العملاء والموردين، بمطابقة الدين والإجماليات أو استبعاده عند اختلاف الفلتر، ثم تنظيف بيانات التجربة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Dealer debt agent and region filters" parallel="none" configfailurepolicy="continue">
+ <test name="Independent matched and conflicting debt filters" preserve-order="true"><classes>
+  <class name="FinancialMovementsTest.DealerDebtGroupFilterTest"><methods>
+   <include name="matchingGroupKeepsOnlyOwnedDebtAndCorrectBucketTotals"/>
+   <include name="conflictingGroupExcludesOwnedDealerDebt"/>
+  </methods></class>
+ </classes></test>
+</suite>

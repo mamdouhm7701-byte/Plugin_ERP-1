@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: ثماني حالات لفلتر المندوب مع العميل والمورد، متوافق ومختلف، تفصيليًا وإجماليًا. بيانات ثابتة للقراءة داخل المجموعة وتنظيف بعد نهايتها، دون إعادة إنشاء السند لكل مراجعة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Dealer and agent combined statement filters" parallel="none" configfailurepolicy="continue">
+  <test name="Independent matching and conflicting agent selections" preserve-order="true">
+    <classes>
+      <class name="FinancialMovementsTest.DealerStatementAgentFilterTest">
+        <methods>
+          <include name="matchingMasterAgentIncludesOnlyTheOwnedMovement"/>
+          <include name="conflictingMasterAgentExcludesTheOwnedMovement"/>
+        </methods>
+      </class>
+    </classes>
+  </test>
+</suite>

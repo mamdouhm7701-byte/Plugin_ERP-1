@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: حالتان مستقلتان لأعمار ديون العميل والمورد بفاتورة آجلة حديثة ومتَعامل مقارنة. تراجع الرصيد الحالي وفئات العمر وإجمالياتها، ثم تنظف بيانات التجربة. لا يشمل بعد حدود الفئات القديمة أو السداد الجزئي. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Customer and supplier current debt aging" parallel="none" configfailurepolicy="continue">
+  <test name="Independent current unpaid invoice report values" preserve-order="true">
+    <classes><class name="FinancialMovementsTest.DealerDebtReportContentTest"><methods>
+      <include name="currentUnpaidInvoiceMatchesDebtBucketsAndExcludesOtherDealer"/>
+    </methods></class></classes>
+  </test>
+</suite>

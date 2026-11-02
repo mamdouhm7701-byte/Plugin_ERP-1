@@ -1,0 +1,26 @@
+{
+  "completeCoverage": false,
+  "executionType": "Partial native boundary observation; later dates crossed selected fiscal year and preview did not open",
+  "results": [
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundariesProbe.inspectDebtAgeAtBoundaryDates",
+      "status": "broken",
+      "failureReason": "Report preview did not open when selected as-of reached2027-01-01 outside fiscal2026; screenshot and raw log retained."
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundariesProbe.inspectDebtAgeAtBoundaryDates",
+      "status": "broken",
+      "failureReason": "Report preview did not open when selected as-of reached2027-01-01 outside fiscal2026; screenshot and raw log retained."
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 340438,
+    "status": 1
+  },
+  "cleanup": {
+    "profile": "business-53a8517fe15b193e",
+    "status": "DELETED"
+  },
+  "observed": "Both types0/29 in1–30; customer30..59 in30–60, supplier30..44 in30–45 and45..59 in45–60. Later dates unqualified.",
+  "followup": "Replay uses explicitly dated January10 owned invoice;21 local history/default/cleanup checks passed. No application age-calculation bug from preview failure."
+}

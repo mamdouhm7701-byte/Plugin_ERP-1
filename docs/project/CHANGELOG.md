@@ -69,3 +69,110 @@
 - 2026-11-02: identified missing branch account bindings as the posting prerequisite; observed five accounting report previews using guarded owned bindings. Canceled owned voucher cleanup followed existing accounting test pattern before fixture recovery and branch deletion. Added opt-in native report page navigation, verifying the rendered footer page; native1→2→1 passed and branch deleted. Accounting content qualification remains incomplete, especially same-account unposted control and full trialbalance pages.
 
 - Accounting content continuation impact: new AccountingReportContentTest uses the existing SalesScenarioTest and owned bindings. OwnedReportPosting restricts requests to one source code, waits response/state, identifies only the source voucher, removes it only after cancellation, restores branch links and preserves recovery on failure. Shared report changes add opt-in footer-bounded page search and grouped-column amounts; existing invoice report reads stay single-page unless explicitly requested. Independent GL and trialbalance recipes are under native qualification, not yet verified.
+
+- 2026-11-02 continuation: all nine basic master list recipes native-passed, and route document kinds Invoice/Collection native-passed after capturing after navigation. General ledger detail/total with same-account unposted control native-passed; trialbalance customer row and all grouped totals native-passed on Continuous (585 each side). Periodic totals replay ongoing after success auto-dismiss race correction, covered by two local contracts. Local aggregate1176 passed; all earlier branches cleaned. Full coverage still incomplete.
+
+- User requested final Arabic manual Excel/HTML pack after completion of full coverage, using the supplied EduPro reference. Read-only inspected reference workbook headers, module tabs and interactive HTML controls; deliverable requirement persisted in SYNC_STATE. Continue coverage first; no final manual artifact or manual pass claims generated.
+
+- Master lifecycle qualification: split cancel/confirm deletion into independently seeded tests and preserved restaurant table method selections. AccountGroups7cases passed; CostCenters6passed with confirmed missing-notes ACC-MASTER-001. Chart accounts6passed with repeated missing-notes ACC-MASTER-002; pre-diagnostic DOM capture ruled out form loading (settings spinner is unrelated). Native report classification confirmed. Group name/unmatched/reset filters passed; code filter replay uses explicit unique codes absent from generated names to avoid case-1 search contamination. Final manual Excel/HTML deliverable remains pending full coverage completion.
+
+## Account group filter qualification and selection — 2026-11-02
+
+- Four independent native name/code/unmatched/reset filter cases passed after correcting fixture code type and eliminating code/name overlap. Owned branch business-e3daa8b5d0193cdc deleted. Prior failed attempts retained as test-data evidence.
+- Added the filter class once to general accounting and rendered-list depth; new standalone account-group-review suite combines lifecycle, displayed values and filters. Smoke/E2E selection unchanged. Full isolated local verification: 1179 passed, no failures/errors/skips; new dedicated selection checks verified separately.
+- Manual Excel/HTML delivery requested after full coverage completion, using the supplied reference organization; no final manual artifact or complete coverage claimed.
+
+## Account table and basic master filter qualification — 2026-11-02
+
+- Ten account/cost-center tree detail and highlight recipes passed, with two strengthened unmatched transitions. Actual tree search highlights matches instead of hiding other roots; prior exclusion expectations were test assumptions, not ERP defects.
+- Ten account/cost-center table value/filter recipes passed. Extracted the common atomic DOM snapshot into DisplayedTableRow; ten tree and four group-filter replays passed. Native table displays Debit for debit nature. Independent tree/table XML reviews and regression/list-depth selection preserve Smoke/E2E scope.
+- Eighteen searches on six basic lists and two Stores/ExchangeDestinations row checks passed. Those two screens have no search field in current UI. Nine previous basic list recipes replayed successfully after group-local fixture extraction. New basic-master-filter review selected once per relevant suite, with bank searches kept separate.
+- Added explicit account nature/statement-type fixture preparation and a separate financial-statement posting factory; default posting path replayed successfully. Three fixture contracts guard defaults, typed parents and incompatible reuse. Full local CI: 1191 passed, no failures/errors/skips. Statement layout probe is still being qualified; no income/balance content success claim.
+- Completed owned native branches deleted; failure attempts retained. Baseline not advanced; external HEAD f7e8326d preserved, no agent commit/push. Final manual Excel/HTML remains contingent on requested coverage completion.
+
+## Financial-statement content qualification — 2026-11-02
+
+- Added four independent financial-statement cases: owned revenue/cost/profit, revenue-parent aggregation, and both balance-sheet layouts. One class-owned immutable posted invoice is reused only for reads, then guarded unposting, binding restoration and owned cleanup run once. Typed account nature/classification is reloaded before posting; legacy account defaults remain unchanged.
+- Added whole-text-box reading for formatted/multiline statements while preserving the legacy invoice leaf reader. Account name, code, page and same-row amount are checked together; synthetic local browser contract passed. Full isolated local verification: 1211 passed, zero failures/errors/skips.
+- Continuous native round: three content/balance cases passed; confirmed parent amount -60 instead of -300 registered as ACC-REPORT-001. Focused replay instead showed no matching parent row, retained NEEDS_REVIEW rather than misclassified. Both completed branches deleted. Periodic first round: balance layouts and parent passed; hidden zero debit total exposed a test visibility assumption, corrected to explicitly show zero balances. Replay and cleanup confirmation pending.
+- New financial-statement-review XML is also selected once in sales/regression; quick ERP suites and separate HR suites unchanged. Full coverage and final manual Excel/HTML remain open.
+
+- Follow-up native results: corrected zero-visible Periodic leaf/profit and both balance layouts passed; parent absent remains NEEDS_REVIEW. PriceIncluded/Continuous leaf and both balance layouts passed (customer300, revenue260.87, VAT39.13, cost240, profit20.87); parent absent remains NEEDS_REVIEW. Both branches confirmed deleted. Focused local22 passed after zero-visibility correction. ItemBased qualification now running.
+
+- ItemBased Continuous exempt-item leaf/profit and both balance layouts passed; branch deleted. Separate rendered-parent diagnostic proved the parent missing from actual report DOM/screenshot, with only the child code visible. ACC-REPORT-002 added with a specific after-setup/leaf signature; prior raw NEEDS_REVIEW evidence retained. Local34 classification/description/reader/suite checks passed. Native classification replay and customer/supplier statement observations started sequentially in one fresh branch.
+
+## Customer/supplier statement preparation — 2026-11-02
+
+- Observed all four customer/supplier detail/total layouts with owned UI-saved100.25 and independent control40. Added four independent content cases for actual code/date/type/notes, debit/credit/balance, totals, previous zero and excluded control. Implemented status only; native assertion qualification pending.
+- Added standalone dealer-statement-review XML and one explicit named-method entry in financial-movements/regression; quick suites and HR unchanged. Explicit method selection avoids generic inherited financial cases discovered in the initial temporary observation probe; eight incidental generic cases passed, but are not counted as new report-content qualification.
+- Isolated local focused verification78 passed, zero failures/errors/skips. Full local check running.
+
+- Full isolated local verification now1214 passed, zero failures/errors/skips. Native focused parent replay emitted KNOWN_BUG:ACC-REPORT-002 and OUTCOME:APPLICATION_DEFECT while retaining failure. Current cleanup and dealer four-case native qualification remain pending.
+
+- Native dealer statement qualification completed: all four explicit customer/supplier detail/total cases passed in289909ms including preparation and cleanup. Branch business-85265926f062fad5 DELETED. Both report inventory rows linked to exact partial proof; no full-filter/activity claim. Next native observation covers combined dealer/agent filters.
+
+## Combined dealer/agent filters — 2026-11-02
+
+- Initial unlinked-master agent probe returned empty even for the movement agent. Dealer form binding evidence includes agentId; explicit saved master-agent link replay produced the expected matched/nonmatched matrix in all8 observed combinations. No application bug registered from the fixture omission; both observation branches deleted.
+- Extracted FinancialDealerFixtures to preserve existing payloads and add opt-in verified owned agent links, keeping files under400lines. Local21 fixture/cleanup checks and full1217 checks passed. Initial new stub-order test reused IDs; corrected independent contexts and retained failed log.
+- Added8 independent matched/conflicting agent cases with class-local immutable data per dealer type and reverse owned cleanup. New dealer-statement-filter-review XML and exact method selection in financial module; quick suites unchanged. Local31 focused checks passed; native assertions running.
+
+- Final combined-agent native qualification:8 passed,0 failures/skips,298429ms including preparation and cleanup; branch business-7f594ba481adba97 DELETED. Last full isolated local1218 passed.12 new native dealer statement cases now qualified across base content and combined master-agent filters. Date/region/main-dealer/activity variants remain open; final manual delivery still pending full scope.
+
+## Dealer statement period boundaries — 2026-11-02
+
+- Native report dates are editable VCalendar inputs in fieldset[label-text=fromDate/toDate]. ISO input is reformatted on blur to an unpadded slash date. Initial strict text checks failed before report requests; both owned branches deleted. Reused existing DocumentDates parser, stable observed fieldset selectors and nonnested retention waits. Synthetic formatted/hidden/ambiguous/changed-date browser contract passed.
+- Native two-case boundary observation captured12 combinations: before/on/after movement date × customer/supplier × detail/total. Independent period oracle and table helper verified all captured layouts locally and rejected an intentionally wrong amount. Observation branch business-cbde1661b2385836 DELETED; capture replay is not a new ERP run.
+- Added12 independent date cases with one immutable UI-saved100.25 source per dealer type, explicit zero visibility, exact sent dates and independent opening/period/closing balances. New standalone date-review XML and exact financial-module selection; quick suites unchanged. Local80 passed; native12-case qualification and full local check running.
+
+- Final native date qualification:12 passed,0 failures/skips,233441ms including cleanup; branch business-90245927113332c1 DELETED. Full local1224 passed.24 new statement business cases qualified across content, agent and period checks; no whole-report/activity completion claim.
+- Next grouping filter scope: opt-in owned region/main-dealer links added with stored identity/type/link checks, preserving defaults.23 focused local checks passed;2-case native observation running across both filters/match states/views/dealer types. No grouping content pass claim yet.
+
+- Grouping native qualification completed:16 passed,0 failures/skips,379672ms including cleanup; branch business-4d432349e98ce1fc DELETED. Full local1227 passed.40 newly qualified statement cases now cover base content, master agent, date periods and region/main-dealer combinations. Next scope observes debt aging with owned unpaid invoice100; not qualified yet.
+
+## Debt-aging follow-up — 2026-11-02
+
+- First observation stopped in setup: NetBased invoice saved115 not expected100, and financial invoice fixture reused barcode across cases. Added case-scoped barcode while preserving same-case cache;25 focused fixture/recovery/cleanup tests passed. First branch deleted; original failures retained.
+- Replay observed both debt reports with known unpaid115; bucket1–30 and current115, other buckets0. Supplier detail returns dueDate null despite fixture request; do not fabricate a supplier due-date oracle. Customer/supplier bucket layouts differ (supplier splits30–45/45–60). Formal content cases remain to implement/qualify after cleanup.
+
+- Current debt content qualification completed:2 passed,0 failures/skips,242846ms including cleanup; branch business-f66e1cc00d647230 DELETED. Full isolated local1229 passed. Purchase paid DTO absence handled with saved Credit/no-payments checks; amount/bucket assertions retained.42 new native cases across dealer statement/debt recipes. Age-boundary observation started separately; no complete debt-aging claim.
+
+## Debt age boundary qualification in progress — 2026-11-02
+
+- First boundary observation crossed selected fiscal year at day60 and did not open preview. Both sources observed through59days, remaining ages unqualified; branch deleted. Added explicit optional invoice date with validation before writes; default current date preserved,21 focused history/recovery tests passed.
+- In-year observation with January10 owned invoices captured all32 report dates: customer0–29,30–59,60–89,90–119,120+; supplier adds30–44/45–59. These are current-version observed boundaries, not invented owner-approved requirements or maturity semantics. Observation cleanup pending.
+- Prepared32 independent case results with one immutable source per dealer type and independent age-to-column calculation. New standalone age-boundary XML and exact financial module selection; quick suites unchanged.91 focused local checks passed; full local and native independent qualification pending/in progress.
+
+- In-year age observation finished2 native cases with32 captured layouts, cleanup branch business-a9ccec5acb8602b0 DELETED. Full local1248 passed;32 independently reported boundary cases now running. Prepared next observation for allocated partial payment115−25=90 using existing UI allocation/persistence checks; not executed yet.
+
+- Age boundary qualification completed:32 passed,0 failures/skips,404453ms including cleanup; branch business-c77ac49477973000 DELETED. Evidence linked to both debt inventory entries.74 newly qualified dealer statement/debt cases overall in this continuation. Full local1248 passed. Allocated partial-payment observation now running separately.
+
+## Allocated partial-payment follow-up — 2026-11-02
+
+- Native observation showed current/1–30 bucket and totals90 after invoice115−allocated25 for customer/supplier. Saved allocation ID/value verified by existing UI persistence component. Branch cleanup returned SQL transient500 after data cleanup; lifecycle failed, original log retained without fabricated outcome. Existing exact-entry CleanupRunExecution confirmed no pending journals, backed up/revalidated/locked and deleted only owned branch6fc26d2baec675eb; recovery remaining0.
+- Added2 independent partial-payment content cases, explicit financial-module/standalone XML selection and simple Arabic descriptions.75 focused local checks passed; final native2 and full local check running.
+
+- Current method inventory:regression945,smoke13,sanity57,e2e41 selected methods. These overlap and are not expanded data-provider invocation counts or native pass counts.76 newly qualified statement/debt invocations remain the explicit executed increment.
+- Full-payment diagnostic:customer missing saved agent assertion failed first observation, passed focused fresh replay without weakening relationship checks; supplier preview passed earlier. Retain instability, do not register an unproven product issue or count planned full-payment cases. Current diagnostic cleanup pending.
+
+## Full and multiple-invoice settlements — 2026-11-02
+
+- Added two full-settlement cases using shared existing partial-payment flow. First4-case round:full2passed,partial supplier passed,partial customer missing saved agent failed. Subsequent exact single-class replay4passed; branchc4c1bc18504fd0d1 DELETED. Original failures retained, no agent-loss resolution or stability claim. Added safe request/saved relationship evidence without relaxing assertions;22 focused checks passed.
+- Extracted bounded FinancialAllocationControls from near400line page; single-invoice method delegates unchanged, multiple exact code/value rows save once, ambiguous codes/nonpositive values refused. Local Chrome synthetic contract passed. Optional named invoice role supports two same-case sources while defaults stay unchanged;20 fixture/recovery checks passed.
+- Added two multiple-invoice cases:net115+230−allocation25/50=remaining270 on NetBased. Both native cases passed; new component single-invoice compatibility and branch cleanup in progress. Full isolated local1251 passed. Standalone full/multiple XML and explicit financial-module selections added; quick suites unchanged.
+
+- Final multiple/full component qualification:4 passed,0 failures/skips,420426ms including cleanup; branch5ac109032e76c525 DELETED. Two new full-settlement and two new multiple-invoice cases raise this continuation dealer-report qualified increment80. Full local1251 passed; no Java over400lines. Previous intermittent agent-null failures remain open; no stability fix claimed. No commit/push/CI or mail delivery performed.
+
+## Debt report group filters and retained selections — 2026-11-02
+
+- Added8 independent customer/supplier debt filter invocations:agent/region matching/conflicting, independent invoice net, exact request IDs/date, displayed bucket amounts/totals and excluded comparison dealer. Class-local immutable API fixtures; standalone XML and exact financial suite selection; quick suites unchanged. Native8 passed, cleanup/2 compatibility cases pending.
+- Agent timeline diagnostic4 passed, before selection-wait change; branch9173c986fae0fa36 DELETED. Earlier saved-agent-null failures remain unresolved. Added retained visible selection postcondition to financial dropdown component only; no repeated choice or relaxed persisted-agent assertion. Synthetic Chrome3 checks passed; permanent contract tests/full local verification pending.
+- Focused Maven list accidentally contained live FinancialFixtureTest:login failed before test-body writes; failed log retained. Corrected51 non-live contract tests passed.
+
+- Debt filters final qualification:8 new cases plus2 partial-payment compatibility invocations PASSED; branch99d92b3083f88e45 DELETED, elapsed465600ms. This continuation dealer-report increment88, excluding repeated compatibility/diagnostic invocations. Full local1256 PASSED after updating selected-element contract stubs; old compile/stub failures retained in logs. Maintainability scan still has8 previously known violations, no new violation attributed to these changes.
+
+## Expense and income list data — 2026-11-02
+
+- Added4 independent cases:expense/income × typed/direct-account. Displayed code/date/payment/value and type/account columns checked, including unused column empty. Uses existing FinancialScenarioTest/POM/API fixtures and reverse cleanup. Standalone typed-financial-list-review and exact financial selection added; quick suites unchanged. Native4 PASSED, branch0ad2c636e87c376f DELETED,161557ms.
+- Observed no Notes column in either list; no invented Notes assertion. Taxable/posting symbols need separate semantic assertions, now under investigation. Preliminary probe12 passed (4 requested plus8 inherited), profile28089198ac673a50 DELETED; harness now uses exact method includes.
+- Final local1258 PASSED; static regression selection951 methods, smoke13/sanity57/e2e41 unchanged. No Java over400lines; diff whitespace checks passed. Successful baseline not advanced while broad coverage/source review is incomplete.

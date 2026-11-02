@@ -1,0 +1,22 @@
+{
+  "completeCoverage": false,
+  "executionType": "Date input implementation qualification attempts, no business-date pass claim",
+  "attempts": [
+    {
+      "output": "target/coverage-dealer-statement-date-editing-live-2026-11-02",
+      "result": "BROKEN before report request",
+      "profile": "business-ec6977594db2dc80",
+      "cause": "Strict ISO text equality did not allow native control date formatting; nested wait replaced error message."
+    },
+    {
+      "output": "target/coverage-dealer-statement-date-fieldset-live-2026-11-02",
+      "result": "BROKEN before report request",
+      "profile": "business-cbef79f247f3f254",
+      "cause": "Fieldset locator found the field; native screenshot retained2026/11/2, expected ISO2026-11-02. Reused DocumentDates and removed nested date wait."
+    }
+  ],
+  "cleanup": {
+    "business-ec6977594db2dc80": "DELETED",
+    "business-cbef79f247f3f254": "DELETED"
+  }
+}

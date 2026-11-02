@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: اثنتا عشرة مراجعة لتاريخ كشف العميل والمورد في التفصيلي والإجمالي. يراجع نفس يوم السند واليوم السابق واليوم اللاحق، ويفصل الرصيد السابق عن حركة الفترة، ببيانات ثابتة وتنظيف بعد المجموعة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Dealer statement date boundaries and opening balance" parallel="none" configfailurepolicy="continue">
+  <test name="Independent before same-day and after movement periods" preserve-order="true">
+    <classes><class name="FinancialMovementsTest.DealerStatementDateFilterTest"><methods>
+      <include name="sameDayPeriodIncludesMovementOnBothDateBoundaries"/>
+      <include name="earlierPeriodDoesNotIncludeFutureMovement"/>
+      <include name="laterPeriodCarriesPreviousBalanceWithoutRepeatingMovement"/>
+    </methods></class></classes>
+  </test>
+</suite>

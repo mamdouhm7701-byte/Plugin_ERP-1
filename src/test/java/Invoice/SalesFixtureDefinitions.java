@@ -18,60 +18,11 @@ final class SalesFixtureDefinitions {
     }
 
     Record account(String key) {
-        var slot = data.accounts.account(key, data.fixtureKey("account-sub-" + key));
-        Record parent =
-                data.fixture(
-                        slot.parentKey(),
-                        "Accounts",
-                        fields(
-                                "type",
-                                "Main",
-                                "code",
-                                Integer.toString(
-                                        java.util.concurrent.ThreadLocalRandom.current()
-                                                .nextInt(10000000, 99999999)),
-                                "nature",
-                                "Debit",
-                                "finalAccountType",
-                                "Budget",
-                                "level",
-                                1,
-                                "isDistributable",
-                                false,
-                                "isSharedBetweenBranches",
-                                false,
-                                "prevDebit",
-                                0,
-                                "prevCredit",
-                                0,
-                                "previousBalances",
-                                List.of()));
-        return data.fixture(
-                "account-sub-" + key,
-                "Accounts",
-                fields(
-                        "type",
-                        "Sub",
-                        "nature",
-                        "Debit",
-                        "code",
-                        parent.values().get("code") + slot.childSuffix(),
-                        "finalAccountType",
-                        "Budget",
-                        "parentId",
-                        parent.id(),
-                        "level",
-                        2,
-                        "isDistributable",
-                        false,
-                        "isSharedBetweenBranches",
-                        false,
-                        "prevDebit",
-                        0,
-                        "prevCredit",
-                        0,
-                        "previousBalances",
-                        List.of()));
+        return new SalesAccountFixtures(data).create(key, "Debit", "Budget", false);
+    }
+
+    Record account(String key, String nature, String finalAccountType) {
+        return new SalesAccountFixtures(data).create(key, nature, finalAccountType, true);
     }
 
     Record unit(int index) {

@@ -1,0 +1,49 @@
+{
+  "completeCoverage": false,
+  "observationOnly": true,
+  "scope": "Visible table-tab column names; own root row observed for cost center; account row not present on initial page, requires native filter before value qualification.",
+  "tables": {
+    "CostCenters": [
+      {
+        "headers": [
+          "الكود\n(CLICK TO SORT ASCENDING)",
+          "اسم الحساب\n(CLICK TO SORT ASCENDING)",
+          "نوع الحساب\n(CLICK TO SORT ASCENDING)",
+          "المستوى\n(CLICK TO SORT ASCENDING)",
+          "الرصيد الحالي\n(CLICK TO SORT ASCENDING)"
+        ],
+        "ownedRows": [
+          [
+            "74105257",
+            "QA-BD-case-1-tree-search-inspection-CostCenters-3b79cd3a-653",
+            "رئيسي",
+            "1",
+            "0.00"
+          ]
+        ]
+      }
+    ],
+    "Accounts": [
+      {
+        "headers": [
+          "الكود\n(CLICK TO SORT ASCENDING)",
+          "اسم الحساب\n(CLICK TO SORT ASCENDING)",
+          "طبيعة الحساب\n(CLICK TO SORT ASCENDING)",
+          "نوع الحساب\n(CLICK TO SORT ASCENDING)",
+          "تأثير الحساب\n(CLICK TO SORT ASCENDING)",
+          "المستوى\n(CLICK TO SORT ASCENDING)",
+          "الرصيد الحالي\n(CLICK TO SORT ASCENDING)"
+        ],
+        "ownedRows": []
+      }
+    ]
+  },
+  "outcome": {
+    "elapsedMillis": 42196,
+    "status": 0
+  },
+  "cleanup": {
+    "profile": "business-bb2690793f0d6086",
+    "status": "DELETED"
+  }
+}

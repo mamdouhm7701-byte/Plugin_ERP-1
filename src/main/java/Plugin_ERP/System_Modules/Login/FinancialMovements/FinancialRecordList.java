@@ -3,9 +3,10 @@
  */
 package Plugin_ERP.System_Modules.Login.FinancialMovements;
 
-import java.util.*;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
+
+import java.util.*;
 
 final class FinancialRecordList {
     private final FinancialMovementPage owner;
@@ -96,6 +97,39 @@ final class FinancialRecordList {
 
     void waitForRow(String note) {
         row(note);
+    }
+
+    boolean taxApplied(String note) {
+        WebElement selected = row(note);
+        var headers =
+                selected.findElement(By.xpath("ancestor::table[1]"))
+                        .findElements(By.cssSelector("thead th"));
+        var matching =
+                java.util.stream.IntStream.range(0, headers.size())
+                        .filter(
+                                i ->
+                                        Plugin_ERP.Util.DisplayedTableRow.title(
+                                                        headers.get(i).getText())
+                                                .equals("خاضع للضريبة"))
+                        .boxed()
+                        .toList();
+        if (matching.size() != 1)
+            throw new AssertionError("يجب ظهور عمود واحد واضح للخضوع للضريبة");
+        var cells = selected.findElements(By.cssSelector("td"));
+        if (cells.size() != headers.size())
+            throw new AssertionError("صف السند لا يطابق أعمدة الاستعراض");
+        var icons =
+                cells.get(matching.getFirst()).findElements(By.cssSelector("img")).stream()
+                        .filter(WebElement::isDisplayed)
+                        .toList();
+        if (icons.size() != 1) throw new AssertionError("علامة الخضوع للضريبة غائبة أو ملتبسة");
+        String src = Objects.toString(icons.getFirst().getDomAttribute("src"), "");
+        int query = src.indexOf('?');
+        if (query >= 0) src = src.substring(0, query);
+        String file = src.substring(src.lastIndexOf('/') + 1);
+        if (file.startsWith("check.")) return true;
+        if (file.startsWith("x.")) return false;
+        throw new AssertionError("علامة ضريبة غير معروفة: " + file);
     }
 
     void editOwned(String note) {

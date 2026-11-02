@@ -9,10 +9,14 @@ ACTIVITY = ROOT / "docs/testing/ACTIVITY_SCREEN_COVERAGE.csv"
 OUT = ROOT / "docs/testing/SCREEN_DEPTH_AUDIT.csv"
 # Verified against each class's current screen/kind, not inferred from its name.
 CLASS_ROUTE_CORRECTIONS = {
+    **{route: {"remove": set(), "add": {"FinancialMovementsTest.FinancialTypedListValuesTest"}}
+       for route in ("#/expense-transactions", "#/income-transactions")},
+    **{route: {"remove": set(), "add": {"CoverageTest.AccountTreeValuesTest", "CoverageTest.AccountTableValuesTest"}}
+       for route in ("#/chart-of-account", "#/cost-center")},
     **{route: {"remove": set(), "add": {"Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest"}}
        for route in ("#/areas", "#/safes", "#/warehouses", "#/exchange-destinations")},
     "#/agent-itineraries-status": {"remove": set(), "add": {"Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest", "Plugin_ERP.Tests.LoginTest.BasicDataTest.RouteStatusListValuesTest"}},
-    "#/accountGroups": {"remove": set(), "add": {"CoverageTest.AccountGroupListValuesTest"}},
+    "#/accountGroups": {"remove": set(), "add": {"CoverageTest.AccountGroupListValuesTest", "CoverageTest.AccountGroupFilterValuesTest"}},
     "#/discount-types": {"remove": set(), "add": {"Plugin_ERP.Tests.LoginTest.BasicDataTest.DiscountTypeListValuesTest"}},
     **{route: {"remove": set(), "add": {"Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest"}}
        for route in ("#/payment-methods", "#/expense-type", "#/income-type")},
@@ -24,7 +28,8 @@ CLASS_ROUTE_CORRECTIONS = {
     "#/items-reports": {"remove": set(), "add": {"Invoice.StockReportContentTest", "Invoice.StockMovementReportContentTest"}},
     **{route: {"remove": set(), "add": {"FinancialMovementsTest.FinancialReportContentTest"}}
        for route in ("#/accounts-reports", "#/customers-and-suppliers")},
-    "#/accounts-reports": {"remove": set(), "add": {"FinancialMovementsTest.FinancialReportContentTest", "Invoice.AccountingReportContentTest"}},
+    "#/customers-and-suppliers": {"remove": set(), "add": {"FinancialMovementsTest.FinancialReportContentTest", "FinancialMovementsTest.DealerStatementReportContentTest", "FinancialMovementsTest.DealerStatementAgentFilterTest", "FinancialMovementsTest.DealerStatementDateFilterTest", "FinancialMovementsTest.DealerStatementGroupingFilterTest", "FinancialMovementsTest.DealerDebtReportContentTest", "FinancialMovementsTest.DealerDebtAgeBoundaryTest", "FinancialMovementsTest.DealerDebtPartialPaymentTest", "FinancialMovementsTest.DealerDebtMultipleInvoicePaymentTest", "FinancialMovementsTest.DealerDebtGroupFilterTest"}},
+    "#/accounts-reports": {"remove": set(), "add": {"FinancialMovementsTest.FinancialReportContentTest", "Invoice.AccountingReportContentTest", "Invoice.FinancialStatementReportContentTest"}},
     "#/Items": {"remove": {"ProductsTest.ProductListTest"}, "add": set()},
     "#/contracts/new": {"remove": set(), "add": {
         "Invoice.ConstructionContractConversionTest",
@@ -35,6 +40,9 @@ CLASS_ROUTE_CORRECTIONS = {
 
 # These qualify only named recipes; no route is promoted to complete coverage.
 NATIVE_PARTIAL_QUALIFICATIONS = {
+    "#/chart-of-account": ("account-notes-native-2026-11-02.json", "ست حالات دورة بيانات ناجحة؛ الملاحظات ACC-MASTER-002. تفاصيل سجلين والكود والأسماء وأربعة أرصدة صفرية وبحث تمييز الاسم والكود ومسحه مؤهلة في account-tree-values-native-2026-11-02.json؛ خمس مراجعات مستقلة للجدول وأعمدته وفلاتره مؤهلة في account-table-values-native-2026-11-02.json؛ الأرصدة غير الصفرية وباقي البيزنس مفتوحة"),
+    "#/cost-center": ("cost-center-notes-native-2026-11-02.json", "ست حالات دورة بيانات ناجحة؛ الملاحظات ACC-MASTER-001. تفاصيل سجلين والكود والأسماء وأربعة أرصدة صفرية وبحث تمييز الاسم والكود ومسحه مؤهلة في account-tree-values-native-2026-11-02.json؛ خمس مراجعات مستقلة للجدول وأعمدته وفلاتره مؤهلة في account-table-values-native-2026-11-02.json؛ الأرصدة غير الصفرية وباقي البيزنس مفتوحة"),
+    "#/accountGroups": ("account-group-filters-native-2026-11-02.json", "مطابقة الاسم والكود ودورة البيانات ذات7 حالات مؤهلة حيًا؛ نجحت فلاتر الاسم والكود والبحث غير الموجود ومسح البحث. لا يعني ذلك اكتمال كل احتمالات الشاشة"),
     **{route: ("basic-nine-posting-first-round-2026-11-02.json", "مطابقة الاسم والكود ورقم الحساب حيث يعرض؛ حالات الاستعراض التسع نجحت، وباقي الفلاتر والبيزنس منفصلة")
        for route in ("#/areas", "#/safes", "#/warehouses", "#/exchange-destinations")},
     "#/agent-itineraries-status": ("route-kind-account-master-native-2026-11-02.json", "مطابقة الاسم والكود ونوع المستند فاتورة وتحصيل في حالتين مستقلتين؛ باقي الفلاتر والبيزنس منفصلة"),
@@ -52,6 +60,22 @@ NATIVE_PARTIAL_QUALIFICATIONS = {
        for route in ("#/customers", "#/suppliers", "#/agents", "#/dealersClassification", "#/mainDealer")},
     "#/Items": ("sales-report-product-native-2026-11-01.json", "استعراض اسم الصنف وباركوده وسعره وفئته ورصيده فقط؛ باقي الفلاتر والبيزنس مفتوحة"),
 }
+
+
+# Later native evidence deepens existing partial routes; it never promotes a route to complete.
+NATIVE_PARTIAL_QUALIFICATIONS.update({
+    **{route: ("typed-financial-list-values-native-2026-11-02.json", "مطابقة الكود والتاريخ والقيمة وطريقة الدفع واسم النوع أو الحساب، وفراغ العمود غير المستخدم؛ حالتا النوع والحساب نجحتا لكل شاشة؛ علامة الضريبة والترحيل وباقي البيزنس والفلاتر مفتوحة")
+       for route in ("#/expense-transactions", "#/income-transactions")},
+    **{route: ("basic-master-six-search-two-list-native-2026-11-02.json", "بحث الاسم والنتيجة الخالية ومسح البحث ناجحة؛ تطابق الكود والاسم ورقم الحساب أو نوع المستند حيث يظهر؛ باقي البيزنس والفلاتر مفتوحة")
+       for route in ("#/payment-methods", "#/expense-type", "#/income-type", "#/areas", "#/safes", "#/agent-itineraries-status")},
+    **{route: ("basic-master-six-search-two-list-native-2026-11-02.json", "مطابقة صفين بالكود والاسم ورقم الحساب حيث يظهر؛ النسخة الحالية لا تعرض خانة بحث، فلا تفترض حالات بحث غير موجودة؛ باقي البيزنس مفتوحة")
+       for route in ("#/warehouses", "#/exchange-destinations")},
+    **{route: ("sales-report-product-native-2026-11-01.json", "مطابقة كود واسم سجل التجربة في نفس صف الاستعراض نجحت؛ دليل التنفيذ محفوظ سابقًا وتم ربطه بالمسار الصحيح الآن؛ باقي البيزنس والفلاتر مفتوحة")
+       for route in ("#/units", "#/items-category", "#/price-list")},
+    "#/accounts-reports": ("accounting-reports-qualified-recipes-2026-11-02.json", "كشف الأستاذ التفصيلي والإجمالي للمستند المرحل مع استبعاد غير المرحل لنفس الحساب مؤهلان؛ ميزان المراجعة وصفه وإجمالياته مؤهل دوري345 ومستمر585؛ باقي التقارير والفلاتر مفتوحة"),
+})
+for route in ("#/payment-methods", "#/expense-type", "#/income-type", "#/areas", "#/safes", "#/agent-itineraries-status", "#/warehouses", "#/exchange-destinations"):
+    CLASS_ROUTE_CORRECTIONS[route]["add"].add("Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest")
 
 
 def audit():

@@ -1,0 +1,39 @@
+{
+  "completeCoverage": false,
+  "scope": "Public NetBased account-group rendered search: exact name, exact code, unmatched, clear search",
+  "results": [
+    {
+      "method": "CoverageTest.AccountGroupFilterValuesTest.unmatchedFilterShowsNoGroupRows",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountGroupFilterValuesTest.exactNameFilterReturnsOnlyMatchingGroup",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountGroupFilterValuesTest.codeFilterReturnsOnlyMatchingGroup",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountGroupFilterValuesTest.clearingFilterRestoresBothOwnedGroups",
+      "status": "passed"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 50323,
+    "status": 0
+  },
+  "cleanup": {
+    "branch": "business-e3daa8b5d0193cdc",
+    "status": "DELETED"
+  },
+  "priorTestCorrections": [
+    "Use explicit code absent from generated names",
+    "Send code as string as required by service schema"
+  ],
+  "suiteIntegration": [
+    "general-accounting-testng.xml",
+    "list-data-depth-testng.xml",
+    "account-group-review-testng.xml"
+  ]
+}

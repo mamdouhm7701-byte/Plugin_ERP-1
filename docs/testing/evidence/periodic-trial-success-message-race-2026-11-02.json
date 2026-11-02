@@ -1,0 +1,22 @@
+{
+  "completeCoverage": false,
+  "results": [
+    {
+      "method": "Invoice.AccountingReportContentTest.ledgerIncludesPostedInvoiceAndExcludesUnpostedInvoiceOnSameAccount",
+      "status": "broken",
+      "message": "Expected condition failed: waiting for Plugin_ERP.Util.FormInteractions$$Lambda/0x000002741c452150@17d19538 (tried for 30 second(s) with 200 milliseconds interval)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: jdk.proxy4.$Proxy54\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 156.0.8078.79, chrome: {chromedriverVersion: 156.0.8078.80 (fb096c0011f9..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:61311}, goog:processID: 29544, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:61311/devtoo..., se:cdpVersion: 156.0.8078.79, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: 5029f44c368d904ce8c234b3d1f656a3"
+    }
+  ],
+  "classification": "Framework error: success confirm button auto-disappeared after visibility check; posting itself succeeded. ScreenPage.dismissSuccess now waits for absence or native click, with stale-reference retry. No financial assertion relaxed.",
+  "branchCleanup": {
+    "profile": "business-341f076c68005b19",
+    "status": "DELETED"
+  },
+  "localChecksAfterCorrection": {
+    "passed": 1176,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "next": "Native replay target/coverage-periodic-trial-group-replay-live-2026-11-02"
+}

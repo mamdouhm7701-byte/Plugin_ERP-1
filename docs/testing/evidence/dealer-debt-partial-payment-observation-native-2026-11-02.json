@@ -1,0 +1,25 @@
+{
+  "completeCoverage": false,
+  "executionType": "Two native allocated partial-payment layout observations, not final2 independent content qualification",
+  "scope": "Public NetBased Continuous, invoice115 allocated25 through existing UI and saved allocation identity/value checks; reports showed current/1–30 row and totals90 for both dealer types, other buckets0.",
+  "results": [
+    {
+      "method": "FinancialMovementsTest.DealerDebtPaymentProbe.inspectDebtAfterAllocatedPartialPayment",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtPaymentProbe.inspectDebtAfterAllocatedPartialPayment",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "runOutcome": "Lifecycle threw after test execution because branch DELETE returned transient SQL500; original log/branch-cleanup evidence retained, no outcome.json fabricated.",
+  "cleanup": {
+    "profile": "business-6fc26d2baec675eb",
+    "initial": "DELETE_REFUSED server500 transient database failure",
+    "recovery": "Existing CleanupRunExecution with exact empty owned branch, lock/registry revalidation/backup; deleted=true remaining=0",
+    "finalStatus": "DELETED",
+    "recoveryLog": "target/owned-partial-payment-branch-recovery-2026-11-02.log"
+  }
+}

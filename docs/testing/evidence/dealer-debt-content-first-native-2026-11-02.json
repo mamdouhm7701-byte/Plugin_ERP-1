@@ -1,0 +1,41 @@
+{
+  "completeCoverage": false,
+  "scope": "First independent debt content round; customer passed, supplier paid DTO assumption failed before report; no application defect classification",
+  "results": [
+    {
+      "method": "FinancialMovementsTest.DealerDebtReportContentTest.currentUnpaidInvoiceMatchesDebtBucketsAndExcludesOtherDealer",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "false"
+        },
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtReportContentTest.currentUnpaidInvoiceMatchesDebtBucketsAndExcludesOtherDealer",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "true"
+        }
+      ],
+      "status": "failed",
+      "message": "Required amount is missing expected object to not be null\nOUTCOME:NEEDS_REVIEW"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 202451,
+    "status": 1
+  },
+  "cleanup": {
+    "profile": "business-e817cfbc354a3d6f",
+    "status": "DELETED"
+  },
+  "correction": "Persisted Credit + empty explicit payment payload, zero paid if returned; full bucket and amount assertions retained."
+}

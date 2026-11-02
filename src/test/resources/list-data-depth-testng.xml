@@ -31,6 +31,11 @@
   <test name="Basic master values discount states and bank filters" preserve-order="true">
     <classes>
       <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest"/>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest"/>
+      <class name="CoverageTest.AccountGroupListValuesTest"/>
+      <class name="CoverageTest.AccountGroupFilterValuesTest"/>
+      <class name="CoverageTest.AccountTreeValuesTest"/>
+            <class name="CoverageTest.AccountTableValuesTest"/>
       <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.RouteStatusListValuesTest"/>
       <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.BankListFilterValuesTest"/>
       <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.DiscountTypeListValuesTest"/>

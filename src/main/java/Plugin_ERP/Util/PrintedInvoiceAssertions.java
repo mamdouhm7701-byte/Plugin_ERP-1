@@ -19,20 +19,31 @@ public final class PrintedInvoiceAssertions {
         verify(readCells(driver), code, party, lines, net);
     }
 
-    @SuppressWarnings("unchecked")
     public static List<Cell> readCells(WebDriver driver) {
+        return read(driver, false);
+    }
+
+    /** Preserves formatting and explicit line breaks inside each report text box. */
+    public static List<Cell> readTextBoxes(WebDriver driver) {
+        return read(driver, true);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static List<Cell> read(WebDriver driver, boolean textBoxes) {
         List<Map<String, Object>> raw =
                 (List<Map<String, Object>>)
                         ((JavascriptExecutor) driver)
                                 .executeScript(
                                         """
-                                        return [...document.querySelectorAll('.e-reportviewer-paragrap,.e-reportviewer-paragrap *')]
-                                          .filter(e=>e.children.length===0&&e.getClientRects().length&&e.innerText.trim())
+                                        const boxes=arguments[0];
+                                        return [...document.querySelectorAll(boxes?'.e-reportviewer-paragrap':'.e-reportviewer-paragrap,.e-reportviewer-paragrap *')]
+                                          .filter(e=>(boxes?!e.querySelector('.e-reportviewer-paragrap'):e.children.length===0)&&e.getClientRects().length&&e.innerText.trim())
                                           .map(e=>{const r=e.getBoundingClientRect();return {text:e.innerText.trim(),x:r.x,y:r.y,
                                             width:r.width,height:r.height,page:e.closest('[id*="_pageDiv"],[id*="_pageContainer"]')?.id||'document'};});
-                                        """);
+                                        """,
+                                        textBoxes);
         io.qameta.allure.Allure.addAttachment(
-                "Printed invoice cells",
+                textBoxes ? "Printed report text boxes" : "Printed invoice cells",
                 "application/json",
                 org.json.simple.JSONValue.toJSONString(raw),
                 ".json");

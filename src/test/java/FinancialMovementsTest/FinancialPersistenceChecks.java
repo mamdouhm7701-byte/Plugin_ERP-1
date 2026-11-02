@@ -3,14 +3,17 @@
 package FinancialMovementsTest;
 
 import Plugin_ERP.System_Modules.Login.FinancialMovements.*;
+
 import io.qameta.allure.*;
-import java.math.BigDecimal;
-import java.time.Duration;
-import java.util.*;
+
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
 import org.testng.Assert;
 import org.testng.annotations.*;
+
+import java.math.BigDecimal;
+import java.time.Duration;
+import java.util.*;
 
 final class FinancialPersistenceChecks {
     private final FinancialScenarioTest owner;
@@ -48,7 +51,29 @@ final class FinancialPersistenceChecks {
                 new BigDecimal(stored.get("value").toString()).compareTo(new BigDecimal(amount)),
                 0,
                 "Persisted amount differs");
-        owner.assertOwnedRelationships(stored);
+        try {
+            owner.assertOwnedRelationships(stored);
+        } catch (AssertionError mismatch) {
+            var requests = new ArrayList<Map<String, Object>>();
+            for (var attempt : owner.page.capturedAttempts()) {
+                if (!(attempt.get("values") instanceof Map<?, ?> values)) continue;
+                var safe = new LinkedHashMap<String, Object>();
+                safe.put("endpoint", attempt.get("endpoint"));
+                for (String field : List.of("agentId", "dealerId", "value", "notes"))
+                    safe.put(field, values.get(field));
+                requests.add(safe);
+            }
+            var persisted = new LinkedHashMap<String, Object>();
+            for (String field : List.of("id", "code", "agentId", "dealerId", "value", "notes"))
+                persisted.put(field, stored.get(field));
+            Allure.addAttachment(
+                    "دليل اختلاف روابط السند: الطلب المرسل والسجل المحفوظ",
+                    "application/json",
+                    new org.json.JSONObject(Map.of("requests", requests, "saved", persisted))
+                            .toString(),
+                    ".json");
+            throw mismatch;
+        }
         if (owner.allocationInvoice != null) {
             Object allocations =
                     stored.get(

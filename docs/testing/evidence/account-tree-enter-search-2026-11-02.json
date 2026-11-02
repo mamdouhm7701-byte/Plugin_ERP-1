@@ -1,0 +1,28 @@
+{
+  "completeCoverage": false,
+  "scope": "Two exact-name tree searches after native Enter confirmation",
+  "results": [
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.nameSearchExcludesOtherOwnedRoot",
+      "screen": "دليل الحسابات",
+      "status": "broken",
+      "diagnostic": [
+        "{screen=دليل الحسابات, query=QA-BD-case-1-tree-first-ACCOUNT-98bf9cca-08c, required:78726964a371d263=true, excluded:6fb96346d31f77c2=true}"
+      ]
+    },
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.nameSearchExcludesOtherOwnedRoot",
+      "screen": "مراكز التكلفة",
+      "status": "broken",
+      "diagnostic": [
+        "{screen=مراكز التكلفة, query=QA-BD-case-2-tree-first-COST_CENTER-98bf9cca-08c, required:5b62bd98080719f8=true, excluded:0f0a30db15666a87=true}"
+      ]
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 98407,
+    "status": 1
+  },
+  "interpretation": "Both own roots remained displayed. Investigate whether tree search highlights/locates matches rather than hiding other roots before classifying as application defect.",
+  "conclusion": "Test expectation error: actual native tree search highlights matching labels and retains other labels. See account-tree-search-semantics-native-2026-11-02.json; no application search defect recorded."
+}

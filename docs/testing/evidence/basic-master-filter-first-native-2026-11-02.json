@@ -1,0 +1,179 @@
+{
+  "completeCoverage": false,
+  "scope": "18 valid search cases and nine prior list values passed. Six attempts assumed search fields on Stores/ExchangeDestinations; native UI has no such fields. Those are test-scope assumptions, not application defects; replaced by two explicit displayed-row cases.",
+  "results": [
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest.listShowsOwnedMasterCodeNameAndAssignedAccount",
+      "screen": "نوع المصروف",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.clearingSearchRestoresOriginalVisibleRows",
+      "screen": "حالة خط السير بدون نوع مستند",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest.listShowsOwnedMasterCodeNameAndAssignedAccount",
+      "screen": "نوع الإيراد",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest.listShowsOwnedMasterCodeNameAndAssignedAccount",
+      "screen": "المخزن",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.exactNameFilterReturnsOnlyOwnedRecordWithItsValues",
+      "screen": "المخزن",
+      "status": "broken"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.exactNameFilterReturnsOnlyOwnedRecordWithItsValues",
+      "screen": "المنطقة",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest.listShowsOwnedMasterCodeNameAndAssignedAccount",
+      "screen": "حالة خط السير بدون نوع مستند",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.clearingSearchRestoresOriginalVisibleRows",
+      "screen": "جهة الصرف",
+      "status": "broken"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.exactNameFilterReturnsOnlyOwnedRecordWithItsValues",
+      "screen": "حالة خط السير بدون نوع مستند",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.clearingSearchRestoresOriginalVisibleRows",
+      "screen": "طريقة الدفع",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest.listShowsOwnedMasterCodeNameAndAssignedAccount",
+      "screen": "طريقة الدفع",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.exactNameFilterReturnsOnlyOwnedRecordWithItsValues",
+      "screen": "جهة الصرف",
+      "status": "broken"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.clearingSearchRestoresOriginalVisibleRows",
+      "screen": "نوع الإيراد",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.exactNameFilterReturnsOnlyOwnedRecordWithItsValues",
+      "screen": "نوع المصروف",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.unmatchedSearchRemovesPreviousOwnedResult",
+      "screen": "جهة الصرف",
+      "status": "broken"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.unmatchedSearchRemovesPreviousOwnedResult",
+      "screen": "حالة خط السير بدون نوع مستند",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest.listShowsOwnedMasterCodeNameAndAssignedAccount",
+      "screen": "الخزنة",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.clearingSearchRestoresOriginalVisibleRows",
+      "screen": "المخزن",
+      "status": "broken"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.unmatchedSearchRemovesPreviousOwnedResult",
+      "screen": "المخزن",
+      "status": "broken"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.unmatchedSearchRemovesPreviousOwnedResult",
+      "screen": "الخزنة",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.exactNameFilterReturnsOnlyOwnedRecordWithItsValues",
+      "screen": "نوع الإيراد",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest.listShowsOwnedMasterCodeNameAndAssignedAccount",
+      "screen": "جهة الصرف",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.exactNameFilterReturnsOnlyOwnedRecordWithItsValues",
+      "screen": "الخزنة",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.unmatchedSearchRemovesPreviousOwnedResult",
+      "screen": "طريقة الدفع",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest.listShowsOwnedMasterCodeNameAndAssignedAccount",
+      "screen": "المنطقة",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.exactNameFilterReturnsOnlyOwnedRecordWithItsValues",
+      "screen": "طريقة الدفع",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.clearingSearchRestoresOriginalVisibleRows",
+      "screen": "الخزنة",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.unmatchedSearchRemovesPreviousOwnedResult",
+      "screen": "المنطقة",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.unmatchedSearchRemovesPreviousOwnedResult",
+      "screen": "نوع الإيراد",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.clearingSearchRestoresOriginalVisibleRows",
+      "screen": "المنطقة",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.unmatchedSearchRemovesPreviousOwnedResult",
+      "screen": "نوع المصروف",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest.listShowsOwnedMasterCodeNameAndAssignedAccount",
+      "screen": "البنك",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.clearingSearchRestoresOriginalVisibleRows",
+      "screen": "نوع المصروف",
+      "status": "passed"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 418797,
+    "status": 1
+  },
+  "cleanup": {
+    "profile": "business-384c2f4fcad925f5",
+    "status": "DELETED"
+  }
+}

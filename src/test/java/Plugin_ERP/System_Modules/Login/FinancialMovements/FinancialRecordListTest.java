@@ -1,13 +1,14 @@
 /* شرح الملف: يتأكد أن البحث عن السند يستخدم عمود الكود في جدوله نفسه، حتى لو كانت الشاشة تعرض جدولًا آخر. */
 package Plugin_ERP.System_Modules.Login.FinancialMovements;
 
-import java.lang.reflect.Proxy;
-import java.time.Duration;
-import java.util.List;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import java.lang.reflect.Proxy;
+import java.time.Duration;
+import java.util.List;
 
 public class FinancialRecordListTest {
     @Test
@@ -40,7 +41,11 @@ public class FinancialRecordListTest {
     }
 
     private WebElement text(String value) {
-        return element((method, args) -> method.equals("getDomProperty") ? value : null);
+        return element(
+                (method, args) ->
+                        (method.equals("getDomProperty") || method.equals("getText"))
+                                ? value
+                                : null);
     }
 
     private interface Answer {
@@ -86,5 +91,105 @@ public class FinancialRecordListTest {
         Assert.assertTrue(list.matchesOwnedRow(row, "owned"));
         list.identifyMovement("another", "43");
         Assert.assertFalse(list.matchesOwnedRow(row, "another"));
+    }
+
+    @org.testng.annotations.DataProvider
+    public Object[][] taxAssets() {
+        return new Object[][] {
+            {"/img/check.abc.png", true},
+            {"/img/x.abc.png", false},
+            {"https://example.invalid/img/check.abc.png?v=1", true},
+            {"/img/x.abc.png?v=2", false}
+        };
+    }
+
+    @Test(dataProvider = "taxAssets")
+    public void readsTaxFlagFromItsOwnColumnWithoutDependingOnAssetHash(
+            String source, boolean expected) {
+        Assert.assertEquals(
+                taxList(List.of("الكود", "خاضع للضريبة"), List.of(source)).taxApplied("owned"),
+                expected);
+    }
+
+    @Test
+    public void missingAndAmbiguousTaxEvidenceIsRejected() {
+        Assert.expectThrows(
+                AssertionError.class,
+                () ->
+                        taxList(List.of("الكود", "الحالة"), List.of("/img/check.a.png"))
+                                .taxApplied("owned"));
+        Assert.expectThrows(
+                AssertionError.class,
+                () ->
+                        taxList(
+                                        List.of("خاضع للضريبة", "خاضع للضريبة"),
+                                        List.of("/img/check.a.png"))
+                                .taxApplied("owned"));
+        Assert.expectThrows(
+                AssertionError.class,
+                () -> taxList(List.of("الكود", "خاضع للضريبة"), List.of()).taxApplied("owned"));
+        Assert.expectThrows(
+                AssertionError.class,
+                () ->
+                        taxList(
+                                        List.of("الكود", "خاضع للضريبة"),
+                                        List.of("/img/check.a.png", "/img/x.a.png"))
+                                .taxApplied("owned"));
+    }
+
+    @Test
+    public void unknownTaxSymbolCannotPassAsUntaxable() {
+        var failure =
+                Assert.expectThrows(
+                        AssertionError.class,
+                        () ->
+                                taxList(
+                                                List.of("الكود", "خاضع للضريبة"),
+                                                List.of("/img/unknown.a.png"))
+                                        .taxApplied("owned"));
+        Assert.assertTrue(failure.getMessage().contains("غير معروفة"));
+    }
+
+    private FinancialRecordList taxList(List<String> headings, List<String> sources) {
+        var table =
+                element(
+                        (method, args) ->
+                                method.equals("findElements")
+                                        ? headings.stream().map(this::text).toList()
+                                        : null);
+        var icons =
+                sources.stream()
+                        .map(
+                                src ->
+                                        element(
+                                                (method, args) ->
+                                                        switch (method) {
+                                                            case "isDisplayed" -> true;
+                                                            case "getDomAttribute" -> src;
+                                                            default -> null;
+                                                        }))
+                        .toList();
+        var flag = element((method, args) -> method.equals("findElements") ? icons : "");
+        var cells = List.of(text("owned"), flag);
+        var row =
+                element(
+                        (method, args) ->
+                                switch (method) {
+                                    case "isDisplayed" -> true;
+                                    case "findElement" -> table;
+                                    case "findElements" -> cells;
+                                    default -> null;
+                                });
+        var driver =
+                (WebDriver)
+                        Proxy.newProxyInstance(
+                                getClass().getClassLoader(),
+                                new Class<?>[] {WebDriver.class},
+                                (proxy, method, args) ->
+                                        method.getName().equals("findElements")
+                                                ? List.of(row)
+                                                : null);
+        return new FinancialRecordList(
+                null, driver, new WebDriverWait(driver, Duration.ofMillis(50)));
     }
 }

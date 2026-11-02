@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: يراجع إضافة مجموعة الحسابات وتعديلها وحذفها والتحقق من الحقول المطلوبة والملاحظات وبيانات الاستعراض والبحث بالاسم والكود ومسح البحث. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Account groups independent review" parallel="none" configfailurepolicy="continue">
+  <test name="Account group lifecycle displayed values and filters" preserve-order="true">
+    <classes>
+      <class name="CoverageTest.AccountGroupsCoverageTest"/>
+      <class name="CoverageTest.AccountGroupListValuesTest"/>
+      <class name="CoverageTest.AccountGroupFilterValuesTest"/>
+    </classes>
+  </test>
+</suite>

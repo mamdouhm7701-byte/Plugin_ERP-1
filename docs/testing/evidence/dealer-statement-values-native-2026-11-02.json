@@ -1,0 +1,74 @@
+{
+  "completeCoverage": false,
+  "scope": "Public NetBased Continuous, exact four customer/supplier detailed/total statement cases. UI-saved100.25 and separate dealer control40; code/date/type/notes, debit/credit/balance/totals, previous zero and selected dealer request asserted. Other filters/activities remain open.",
+  "results": [
+    {
+      "method": "FinancialMovementsTest.DealerStatementReportContentTest.savedMovementMatchesDealerStatementAndExcludesOtherDealer",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "إجمالي"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementReportContentTest.savedMovementMatchesDealerStatementAndExcludesOtherDealer",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "إجمالي"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementReportContentTest.savedMovementMatchesDealerStatementAndExcludesOtherDealer",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "تفصيلي"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementReportContentTest.savedMovementMatchesDealerStatementAndExcludesOtherDealer",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "تفصيلي"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 289909,
+    "status": 0
+  },
+  "cleanup": {
+    "profile": "business-85265926f062fad5",
+    "status": "DELETED"
+  }
+}

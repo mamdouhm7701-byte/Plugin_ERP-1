@@ -1,0 +1,52 @@
+{
+  "completeCoverage": false,
+  "results": [
+    {
+      "class": "CoverageTest.ChartOfAccountsCoverageTest",
+      "method": "CoverageTest.MasterCoverageScenario.confirmDeletionRemovesOwnedRecord",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "class": "CoverageTest.ChartOfAccountsCoverageTest",
+      "method": "CoverageTest.MasterCoverageScenario.missingRequiredFieldCannotPersist",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "class": "CoverageTest.ChartOfAccountsCoverageTest",
+      "method": "CoverageTest.MasterCoverageScenario.savedNotesSurviveReopening",
+      "status": "broken",
+      "message": "Expected condition failed: ملاحظات السجل لم تظهر بعد إعادة فتحه (tried for 15 second(s) with 500 milliseconds interval)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: jdk.proxy4.$Proxy54\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 156.0.8078.79, chrome: {chromedriverVersion: 156.0.8078.80 (fb096c0011f9..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:57490}, goog:processID: 26720, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:57490/devtoo..., se:cdpVersion: 156.0.8078.79, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: 7f9530cf2f0dd616680bd10de31e1de3"
+    },
+    {
+      "class": "CoverageTest.ChartOfAccountsCoverageTest",
+      "method": "CoverageTest.MasterCoverageScenario.abandoningFormDoesNotSave",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "class": "CoverageTest.ChartOfAccountsCoverageTest",
+      "method": "CoverageTest.MasterCoverageScenario.createsAndReadsBackExactOwnedRecord",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "class": "CoverageTest.ChartOfAccountsCoverageTest",
+      "method": "CoverageTest.MasterCoverageScenario.editsOwnedRecordWithoutCreatingAnother",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "class": "CoverageTest.ChartOfAccountsCoverageTest",
+      "method": "CoverageTest.MasterCoverageScenario.cancelDeletionKeepsOwnedRecord",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "scope": "Six chart-account lifecycle cases passed; notes reopen timed out while screenshot shows loading overlay. Not classified an application notes defect. Added ScreenPage.settled after record identity match; targeted replay underway.",
+  "branchCleanup": {
+    "profile": "business-ca904f52e9e7c01c",
+    "status": "DELETED"
+  }
+}

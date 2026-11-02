@@ -1,0 +1,879 @@
+{
+  "completeCoverage": false,
+  "scope": "Public NetBased Continuous,32 independently reported age boundary cases. January10 owned unpaid invoice115 per dealer type;0/29/30/31/44/45/46/59/60/61/89/90/91/119/120/121 days. Exact dealer/as-of request, unchanged source, current balance, one age bucket and remaining0 with totals checked.",
+  "requirementsLimit": "Current-version observed half-open boundaries; no separately owner-approved maturity basis/partial-payment semantics invented. Other tax/activity combinations unqualified.",
+  "results": [
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundaryTest.asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "عدد الأيام",
+          "value": "31"
+        },
+        {
+          "name": "تاريخ الفاتورة",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "إلى تاريخ",
+          "value": "2026-02-10"
+        },
+        {
+          "name": "الفئة المطلوبة",
+          "value": "من30_60"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundaryTest.asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "عدد الأيام",
+          "value": "90"
+        },
+        {
+          "name": "تاريخ الفاتورة",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "إلى تاريخ",
+          "value": "2026-04-10"
+        },
+        {
+          "name": "الفئة المطلوبة",
+          "value": "من90_120"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundaryTest.asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "عدد الأيام",
+          "value": "120"
+        },
+        {
+          "name": "تاريخ الفاتورة",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "إلى تاريخ",
+          "value": "2026-05-10"
+        },
+        {
+          "name": "الفئة المطلوبة",
+          "value": "من120+السابق"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundaryTest.asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "عدد الأيام",
+          "value": "120"
+        },
+        {
+          "name": "تاريخ الفاتورة",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "إلى تاريخ",
+          "value": "2026-05-10"
+        },
+        {
+          "name": "الفئة المطلوبة",
+          "value": "من120+السابق"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundaryTest.asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "عدد الأيام",
+          "value": "59"
+        },
+        {
+          "name": "تاريخ الفاتورة",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "إلى تاريخ",
+          "value": "2026-03-10"
+        },
+        {
+          "name": "الفئة المطلوبة",
+          "value": "من45_60"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundaryTest.asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "عدد الأيام",
+          "value": "44"
+        },
+        {
+          "name": "تاريخ الفاتورة",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "إلى تاريخ",
+          "value": "2026-02-23"
+        },
+        {
+          "name": "الفئة المطلوبة",
+          "value": "من30_45"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundaryTest.asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "عدد الأيام",
+          "value": "29"
+        },
+        {
+          "name": "تاريخ الفاتورة",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "إلى تاريخ",
+          "value": "2026-02-08"
+        },
+        {
+          "name": "الفئة المطلوبة",
+          "value": "من1_30"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundaryTest.asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "عدد الأيام",
+          "value": "46"
+        },
+        {
+          "name": "تاريخ الفاتورة",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "إلى تاريخ",
+          "value": "2026-02-25"
+        },
+        {
+          "name": "الفئة المطلوبة",
+          "value": "من30_60"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundaryTest.asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "عدد الأيام",
+          "value": "59"
+        },
+        {
+          "name": "تاريخ الفاتورة",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "إلى تاريخ",
+          "value": "2026-03-10"
+        },
+        {
+          "name": "الفئة المطلوبة",
+          "value": "من30_60"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundaryTest.asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "عدد الأيام",
+          "value": "44"
+        },
+        {
+          "name": "تاريخ الفاتورة",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "إلى تاريخ",
+          "value": "2026-02-23"
+        },
+        {
+          "name": "الفئة المطلوبة",
+          "value": "من30_60"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundaryTest.asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "عدد الأيام",
+          "value": "0"
+        },
+        {
+          "name": "تاريخ الفاتورة",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "إلى تاريخ",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "الفئة المطلوبة",
+          "value": "من1_30"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundaryTest.asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "عدد الأيام",
+          "value": "30"
+        },
+        {
+          "name": "تاريخ الفاتورة",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "إلى تاريخ",
+          "value": "2026-02-09"
+        },
+        {
+          "name": "الفئة المطلوبة",
+          "value": "من30_60"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundaryTest.asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "عدد الأيام",
+          "value": "119"
+        },
+        {
+          "name": "تاريخ الفاتورة",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "إلى تاريخ",
+          "value": "2026-05-09"
+        },
+        {
+          "name": "الفئة المطلوبة",
+          "value": "من90_120"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundaryTest.asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "عدد الأيام",
+          "value": "31"
+        },
+        {
+          "name": "تاريخ الفاتورة",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "إلى تاريخ",
+          "value": "2026-02-10"
+        },
+        {
+          "name": "الفئة المطلوبة",
+          "value": "من30_45"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundaryTest.asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "عدد الأيام",
+          "value": "91"
+        },
+        {
+          "name": "تاريخ الفاتورة",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "إلى تاريخ",
+          "value": "2026-04-11"
+        },
+        {
+          "name": "الفئة المطلوبة",
+          "value": "من90_120"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundaryTest.asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "عدد الأيام",
+          "value": "61"
+        },
+        {
+          "name": "تاريخ الفاتورة",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "إلى تاريخ",
+          "value": "2026-03-12"
+        },
+        {
+          "name": "الفئة المطلوبة",
+          "value": "من60_90"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundaryTest.asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "عدد الأيام",
+          "value": "46"
+        },
+        {
+          "name": "تاريخ الفاتورة",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "إلى تاريخ",
+          "value": "2026-02-25"
+        },
+        {
+          "name": "الفئة المطلوبة",
+          "value": "من45_60"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundaryTest.asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "عدد الأيام",
+          "value": "119"
+        },
+        {
+          "name": "تاريخ الفاتورة",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "إلى تاريخ",
+          "value": "2026-05-09"
+        },
+        {
+          "name": "الفئة المطلوبة",
+          "value": "من90_120"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundaryTest.asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "عدد الأيام",
+          "value": "0"
+        },
+        {
+          "name": "تاريخ الفاتورة",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "إلى تاريخ",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "الفئة المطلوبة",
+          "value": "من1_30"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundaryTest.asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "عدد الأيام",
+          "value": "45"
+        },
+        {
+          "name": "تاريخ الفاتورة",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "إلى تاريخ",
+          "value": "2026-02-24"
+        },
+        {
+          "name": "الفئة المطلوبة",
+          "value": "من45_60"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundaryTest.asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "عدد الأيام",
+          "value": "29"
+        },
+        {
+          "name": "تاريخ الفاتورة",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "إلى تاريخ",
+          "value": "2026-02-08"
+        },
+        {
+          "name": "الفئة المطلوبة",
+          "value": "من1_30"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundaryTest.asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "عدد الأيام",
+          "value": "60"
+        },
+        {
+          "name": "تاريخ الفاتورة",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "إلى تاريخ",
+          "value": "2026-03-11"
+        },
+        {
+          "name": "الفئة المطلوبة",
+          "value": "من60_90"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundaryTest.asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "عدد الأيام",
+          "value": "30"
+        },
+        {
+          "name": "تاريخ الفاتورة",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "إلى تاريخ",
+          "value": "2026-02-09"
+        },
+        {
+          "name": "الفئة المطلوبة",
+          "value": "من30_45"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundaryTest.asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "عدد الأيام",
+          "value": "89"
+        },
+        {
+          "name": "تاريخ الفاتورة",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "إلى تاريخ",
+          "value": "2026-04-09"
+        },
+        {
+          "name": "الفئة المطلوبة",
+          "value": "من60_90"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundaryTest.asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "عدد الأيام",
+          "value": "60"
+        },
+        {
+          "name": "تاريخ الفاتورة",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "إلى تاريخ",
+          "value": "2026-03-11"
+        },
+        {
+          "name": "الفئة المطلوبة",
+          "value": "من60_90"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundaryTest.asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "عدد الأيام",
+          "value": "61"
+        },
+        {
+          "name": "تاريخ الفاتورة",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "إلى تاريخ",
+          "value": "2026-03-12"
+        },
+        {
+          "name": "الفئة المطلوبة",
+          "value": "من60_90"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundaryTest.asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "عدد الأيام",
+          "value": "121"
+        },
+        {
+          "name": "تاريخ الفاتورة",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "إلى تاريخ",
+          "value": "2026-05-11"
+        },
+        {
+          "name": "الفئة المطلوبة",
+          "value": "من120+السابق"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundaryTest.asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "عدد الأيام",
+          "value": "89"
+        },
+        {
+          "name": "تاريخ الفاتورة",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "إلى تاريخ",
+          "value": "2026-04-09"
+        },
+        {
+          "name": "الفئة المطلوبة",
+          "value": "من60_90"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundaryTest.asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "عدد الأيام",
+          "value": "90"
+        },
+        {
+          "name": "تاريخ الفاتورة",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "إلى تاريخ",
+          "value": "2026-04-10"
+        },
+        {
+          "name": "الفئة المطلوبة",
+          "value": "من90_120"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundaryTest.asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "عدد الأيام",
+          "value": "91"
+        },
+        {
+          "name": "تاريخ الفاتورة",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "إلى تاريخ",
+          "value": "2026-04-11"
+        },
+        {
+          "name": "الفئة المطلوبة",
+          "value": "من90_120"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundaryTest.asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "عدد الأيام",
+          "value": "121"
+        },
+        {
+          "name": "تاريخ الفاتورة",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "إلى تاريخ",
+          "value": "2026-05-11"
+        },
+        {
+          "name": "الفئة المطلوبة",
+          "value": "من120+السابق"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtAgeBoundaryTest.asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "عدد الأيام",
+          "value": "45"
+        },
+        {
+          "name": "تاريخ الفاتورة",
+          "value": "2026-01-10"
+        },
+        {
+          "name": "إلى تاريخ",
+          "value": "2026-02-24"
+        },
+        {
+          "name": "الفئة المطلوبة",
+          "value": "من30_60"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 404453,
+    "status": 0
+  },
+  "cleanup": {
+    "profile": "business-c77ac49477973000",
+    "status": "DELETED"
+  }
+}

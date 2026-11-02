@@ -5,7 +5,6 @@ import Plugin_ERP.Enums.Pages;
 import Plugin_ERP.System_Modules.Login.AbstractForDealer;
 import Plugin_ERP.System_Modules.Login.BasicData.*;
 
-import TestSupport.BasicDataFixtures;
 import TestSupport.BasicDataScenarioTest;
 
 import io.qameta.allure.Allure;
@@ -76,31 +75,12 @@ public final class BasicMasterListValuesTest extends BasicDataScenarioTest {
     @Test(dataProvider = "masters")
     public void listShowsOwnedMasterCodeNameAndAssignedAccount(Master kind) {
         Allure.parameter("الشاشة", kind.title);
-        BasicDataFixtures.Record account = null, bank = null;
-        Map<String, Object> values = new LinkedHashMap<>();
-        if (kind == Master.PAYMENT) {
-            bank = basicData().bank(1);
-            values.put("bankId", bank.id());
-        } else if (EnumSet.of(Master.BANK, Master.EXPENSE, Master.INCOME, Master.SAFE, Master.STORE)
-                .contains(kind)) {
-            account = basicData().account("list-" + kind.name().toLowerCase(Locale.ROOT));
-            values.put("accountId", account.id());
-        }
-        var record =
-                basicData()
-                        .fixture(
-                                "list-" + kind.name().toLowerCase(Locale.ROOT),
-                                kind.endpoint,
-                                values);
-        var stored = basicData().read(record);
-        Assert.assertEquals(stored.get("arabicName"), record.name(), "اسم سجل التجربة محفوظ");
-        if (account != null)
-            Assert.assertEquals(stored.get("accountId"), account.id(), "ربط الحساب محفوظ");
-        if (bank != null)
-            Assert.assertEquals(
-                    stored.get("bankId"),
-                    bank.id(),
-                    "ربط البنك محفوظ؛ شاشة طرق الدفع لا تعرض عمود البنك");
+        var fixture =
+                BasicMasterFixture.create(
+                        basicData(), kind, "list-" + kind.name().toLowerCase(Locale.ROOT));
+        var record = fixture.record();
+        var account = fixture.account();
+        var stored = fixture.stored();
         var page = page(kind);
         page.NavigationHelper(kind.route);
         Allure.step(

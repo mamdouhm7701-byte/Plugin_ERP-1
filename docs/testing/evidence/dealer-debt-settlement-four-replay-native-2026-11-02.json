@@ -1,0 +1,75 @@
+{
+  "completeCoverage": false,
+  "scope": "Public NetBased Continuous, one class selected once with full and partial methods;4 independent cases passed with original agent/allocation assertions and safe mismatch evidence enabled.",
+  "results": [
+    {
+      "method": "FinancialMovementsTest.DealerDebtPartialPaymentTest.allocatedPartialPaymentMatchesRemainingDebtAndReportTotals",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "false"
+        },
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtPartialPaymentTest.allocatedPartialPaymentMatchesRemainingDebtAndReportTotals",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "true"
+        },
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtPartialPaymentTest.allocatedFullPaymentLeavesNoOutstandingDealerDebt",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "false"
+        },
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtPartialPaymentTest.allocatedFullPaymentLeavesNoOutstandingDealerDebt",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "true"
+        },
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 382881,
+    "status": 0
+  },
+  "cleanup": {
+    "profile": "business-c4c1bc18504fd0d1",
+    "status": "DELETED"
+  },
+  "stabilityLimit": "Previous missing saved agent failures retained; one green replay is not resolution or3-run stability proof."
+}

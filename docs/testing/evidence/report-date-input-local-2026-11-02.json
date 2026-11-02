@@ -1,0 +1,18 @@
+{
+  "executionType": "Local Chrome data URI, no ERP access or data",
+  "status": "SUPERSEDED_BY_FORMATTED_FIELDSET_CONTRACT",
+  "contracts": [
+    "Independent from/to date inputs retain ISO values via native typing and blur",
+    "Hidden duplicate label is ignored; visible ambiguity rejected",
+    "Invalid calendar date rejected before interaction",
+    "Changed date rejected before opening a report window"
+  ],
+  "log": "target/report-date-input-local-probe.log",
+  "latestLog": "target/report-date-normalized-local-probe.log",
+  "latestContracts": [
+    "Matches actual fieldset[label-text=fromDate/toDate] controls observed natively",
+    "Native blur reformats ISO to unpadded year/month/day; existing DocumentDates parser compares same date",
+    "Visible ambiguity, invalid date and changed date rejected",
+    "No nested date wait overwrites the value-retention error reason"
+  ]
+}

@@ -2,10 +2,11 @@
  */
 package SuiteSupport;
 
-import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.internal.Parser;
+
+import java.util.*;
 
 public final class CoverageExpansionContractTest {
     @Test
@@ -23,6 +24,7 @@ public final class CoverageExpansionContractTest {
                 Set.of(
                         "CoverageTest.TablesCoverageTest",
                         "CoverageTest.AccountGroupsCoverageTest",
+                        "CoverageTest.AccountGroupListValuesTest",
                         "CoverageTest.CostCentersCoverageTest",
                         "CoverageTest.ChartOfAccountsCoverageTest",
                         "StoreTest.StocktakingCoverageTest",

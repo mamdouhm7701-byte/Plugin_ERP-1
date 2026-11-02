@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: عشر مراجعات مستقلة لبيانات السجل المختار والبحث بالاسم والكود والبحث غير الموجود ومسح البحث في دليل الحسابات ومراكز التكلفة. لا يكرر حالات الإضافة والتعديل والحذف. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Account and cost center tree values and search" parallel="none" configfailurepolicy="continue">
+  <test name="Independent tree details and search checks" preserve-order="true">
+    <classes><class name="CoverageTest.AccountTreeValuesTest"/></classes>
+  </test>
+</suite>

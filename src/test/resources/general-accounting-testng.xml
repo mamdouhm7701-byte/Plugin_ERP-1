@@ -7,4 +7,11 @@
             <class name="GenralAccountantTest.VouchersTest"/>
         </classes>
     </test>
+    <test name="Account groups and tree search and displayed values" preserve-order="true">
+        <classes>
+            <class name="CoverageTest.AccountGroupFilterValuesTest"/>
+            <class name="CoverageTest.AccountTreeValuesTest"/>
+            <class name="CoverageTest.AccountTableValuesTest"/>
+        </classes>
+    </test>
 </suite>

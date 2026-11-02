@@ -1,0 +1,24 @@
+{
+  "completeCoverage": false,
+  "scope": "Strengthened unmatched search: first verify positive highlight, replace with nonexistent query, verify prior highlight removed and both roots retained",
+  "results": [
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.unmatchedSearchDoesNotHighlightEitherRoot",
+      "screen": "مراكز التكلفة",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.unmatchedSearchDoesNotHighlightEitherRoot",
+      "screen": "دليل الحسابات",
+      "status": "passed"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 51085,
+    "status": 0
+  },
+  "cleanup": {
+    "profile": "business-edd3a8dff47e119e",
+    "status": "DELETED"
+  }
+}

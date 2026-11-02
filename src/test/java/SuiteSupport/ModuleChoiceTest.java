@@ -3,15 +3,17 @@
 package SuiteSupport;
 
 import Plugin_ERP.System_Modules.Login.StoreModel.StoreModulePage;
-import java.lang.reflect.Proxy;
-import java.time.Duration;
-import java.util.List;
+
 import org.openqa.selenium.ElementNotInteractableException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
+
+import java.lang.reflect.Proxy;
+import java.time.Duration;
+import java.util.List;
 
 public final class ModuleChoiceTest {
     @DataProvider
@@ -175,6 +177,17 @@ public final class ModuleChoiceTest {
                                     case "click" -> {
                                         if (!input) selected++;
                                         yield null;
+                                    }
+                                    case "findElement" -> {
+                                        Assert.assertTrue(args[0].toString().contains("v-select"));
+                                        yield element(false);
+                                    }
+                                    case "findElements" -> {
+                                        Assert.assertEquals(
+                                                args[0],
+                                                org.openqa.selenium.By.cssSelector(
+                                                        ".vs__selected"));
+                                        yield selected == 1 ? List.of(element(false)) : List.of();
                                     }
                                     case "sendKeys" -> null;
                                     default -> throw new UnsupportedOperationException(operation);

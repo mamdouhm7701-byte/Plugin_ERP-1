@@ -690,5 +690,65 @@
     "notes": "تكرر في فروع تجريبية مستقلة: الاختيار ظاهر قبل العرض، لكن معامل dealerId فارغ وظهر عميل المقارنة. الدليل docs/testing/evidence/receipt-report-customer-filter-2026-11-01.json.",
     "kind": "APPLICATION_DEFECT",
     "confirmed": true
+  },
+  {
+    "id": "ACC-MASTER-001",
+    "method": "CoverageTest.MasterCoverageScenario.savedNotesSurviveReopening",
+    "failureContains": [
+      "ملاحظات مركز التكلفة فارغة بعد إعادة فتح نفس الكود رغم إرسالها في طلب الحفظ"
+    ],
+    "rule": "ملاحظات مركز التكلفة المحفوظة يجب أن تظهر بعد إعادة فتح نفس المركز.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "تكرر في فرعين مستقلين؛ طلب الحفظ يحتوي الملاحظات، وبعد مطابقة كود واسم المركز يبقى حقل الملاحظات فارغًا15ثانية. الدليل docs/testing/evidence/cost-center-notes-native-2026-11-02.json.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "ACC-MASTER-002",
+    "method": "CoverageTest.MasterCoverageScenario.savedNotesSurviveReopening",
+    "failureContains": [
+      "ملاحظات الحساب فارغة بعد إعادة فتح نفس الكود رغم إرسالها في طلب الحفظ"
+    ],
+    "rule": "الملاحظات المحفوظة للحساب يجب أن تظهر بعد إعادة فتح نفس الحساب.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "تكرر في فروع مستقلة. توثيق النموذج قبل قراءة التشخيص يؤكد نفس الكود والاسم والملاحظات فارغة دون مؤشر تحميل للنموذج؛ دوران أيقونة إعدادات المظهر ليس تحميل بيانات. الدليل docs/testing/evidence/account-notes-native-2026-11-02.json.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "ACC-REPORT-001",
+    "method": "Invoice.FinancialStatementReportContentTest.incomeStatementRevenueParentEqualsOnlyItsOwnPostedChild",
+    "failureContains": [
+      "إجمالي حساب إيراد المبيعات الرئيسي في قائمة الدخل لا يساوي إيراد ابنه المرحل قبل الضريبة"
+    ],
+    "rule": "الحساب الرئيسي للإيراد يجمع رصيد ابنه الخاص بالإيراد، ولا يستبدله بصافي الربح بعد تكلفة تتبع حسابًا رئيسيًا آخر.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "مؤكد في Public/NetBased/Continuous بكمية3 وسعر100 وتكلفة80: الفرعي -300، الرئيسي -60، وصافي الربح -60. أكواد الحسابات وطبيعتها وتأثيرها تحقق منها بعد الحفظ، والقراءة تحافظ على النص المنسق. الدليل docs/testing/evidence/statement-account-validation-continuous-native-2026-11-02.json. لم تختبر كل التركيبات بعد.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "ACC-REPORT-002",
+    "method": "Invoice.FinancialStatementReportContentTest.incomeStatementRevenueParentEqualsOnlyItsOwnPostedChild",
+    "failureContains": [
+      "قائمة الدخل لا تعرض حساب الإيراد الرئيسي المحفوظ رغم ظهور ابنه المرحل وإظهار الأرصدة الصفرية"
+    ],
+    "rule": "عند إظهار الأرصدة الصفرية تعرض قائمة الدخل حساب الإيراد الرئيسي المحفوظ بتأثير قائمة الدخل مع حسابه الفرعي المرحل.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "تكرر غياب الرئيسي في فروع مستقلة مع نجاح صف ابنه. فحص DOM وصورة صفحة التقرير أثبتا غياب الاسم والكود عن التقرير المرسوم، وليس فقد النص المنسق في القارئ. تحقق نوع وطبيعة وتأثير الحساب والأبوة بعد الحفظ. الدليل statement-parent-rendering-native-2026-11-02.json. لا يصنف غياب صف عام أو خطأ محدد آخر تلقائيًا.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
   }
 ]

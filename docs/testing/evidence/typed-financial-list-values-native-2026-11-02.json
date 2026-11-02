@@ -1,0 +1,136 @@
+{
+  "executionType": "Authorized native ERP qualification;4 independently reported typed/direct-account list invocations",
+  "scope": "Demo Cloud Public NetBased Continuous headless1; expense/income × type/direct account. Checks actual displayed code, date against today, payment Other, amount100.25, proper type/account name and unused column empty; saved identities guarded by existing persistence.",
+  "head": "f7e8326dd84201040753ea715d0ef4c25a5b3088",
+  "workingTreeChanges": true,
+  "completeCoverage": false,
+  "nativeOutput": "target/coverage-typed-financial-list-cases-native-2026-11-02",
+  "outcome": {
+    "elapsedMillis": 161557,
+    "status": 0
+  },
+  "results": [
+    {
+      "method": "FinancialMovementsTest.FinancialTypedListValuesTest.directMovementShowsItsAccountAndLeavesTypeColumnEmpty",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "true"
+        },
+        {
+          "name": "الحركة",
+          "value": "إيراد"
+        },
+        {
+          "name": "طريقة الإضافة",
+          "value": "حساب مباشر"
+        },
+        {
+          "name": "التاريخ المطلوب",
+          "value": "2026-11-02"
+        },
+        {
+          "name": "القيمة المطلوبة",
+          "value": "100.25"
+        }
+      ]
+    },
+    {
+      "method": "FinancialMovementsTest.FinancialTypedListValuesTest.typedMovementShowsItsTypeAndLeavesAccountColumnEmpty",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "false"
+        },
+        {
+          "name": "الحركة",
+          "value": "مصروف"
+        },
+        {
+          "name": "طريقة الإضافة",
+          "value": "نوع الحركة"
+        },
+        {
+          "name": "التاريخ المطلوب",
+          "value": "2026-11-02"
+        },
+        {
+          "name": "القيمة المطلوبة",
+          "value": "100.25"
+        }
+      ]
+    },
+    {
+      "method": "FinancialMovementsTest.FinancialTypedListValuesTest.directMovementShowsItsAccountAndLeavesTypeColumnEmpty",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "false"
+        },
+        {
+          "name": "الحركة",
+          "value": "مصروف"
+        },
+        {
+          "name": "طريقة الإضافة",
+          "value": "حساب مباشر"
+        },
+        {
+          "name": "التاريخ المطلوب",
+          "value": "2026-11-02"
+        },
+        {
+          "name": "القيمة المطلوبة",
+          "value": "100.25"
+        }
+      ]
+    },
+    {
+      "method": "FinancialMovementsTest.FinancialTypedListValuesTest.typedMovementShowsItsTypeAndLeavesAccountColumnEmpty",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "true"
+        },
+        {
+          "name": "الحركة",
+          "value": "إيراد"
+        },
+        {
+          "name": "طريقة الإضافة",
+          "value": "نوع الحركة"
+        },
+        {
+          "name": "التاريخ المطلوب",
+          "value": "2026-11-02"
+        },
+        {
+          "name": "القيمة المطلوبة",
+          "value": "100.25"
+        }
+      ]
+    }
+  ],
+  "branchProfile": "business-0ad2c636e87c376f",
+  "cleanupStatus": "DELETED",
+  "newlyQualifiedInvocations": 4,
+  "limits": "No Notes column exists in either observed list. Posting status and taxable icon semantic checks not covered by these4 cases; separate observation continuing. Filters, exports, edits/deletes and accounting effects are not qualified by these4 cases.",
+  "xml": "typed-financial-list-review-testng.xml",
+  "localVerification": {
+    "tests": 1258,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-typed-financial-final-fixed-local.log"
+  },
+  "preliminaryObservation": {
+    "nativeOutput": "target/coverage-typed-financial-list-layout-native-2026-11-02",
+    "profile": "business-28089198ac673a50",
+    "status": "12PASSED and DELETED",
+    "scope": "4 intended layout probes plus8 inherited financial scenarios, retained as actual selection. Later harness uses explicit method includes."
+  }
+}

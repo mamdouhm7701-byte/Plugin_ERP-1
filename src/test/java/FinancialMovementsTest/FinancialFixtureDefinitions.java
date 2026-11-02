@@ -74,81 +74,11 @@ final class FinancialFixtureDefinitions {
     }
 
     Record customer(int index) {
-        return data.fixture(
-                "customer-" + index,
-                "Customers",
-                fields(
-                        "isActive",
-                        true,
-                        "cashSales",
-                        true,
-                        "creditSales",
-                        true,
-                        "returnSales",
-                        true,
-                        "isTaxable",
-                        true,
-                        "isOnTheFly",
-                        false,
-                        "isClosed",
-                        false,
-                        "salesReturn",
-                        true,
-                        "quotation",
-                        true,
-                        "salesOrder",
-                        true,
-                        "salesDiscount",
-                        true,
-                        "creditNote",
-                        true,
-                        "allowanceDays",
-                        0,
-                        "dealerType",
-                        "Customer",
-                        "isSameBranch",
-                        true,
-                        "startDealingDate",
-                        java.time.LocalDate.now().toString(),
-                        "accountId",
-                        account("customer-" + index).id()));
+        return new FinancialDealerFixtures(data).create(false, index, null);
     }
 
     Record supplier(int index) {
-        return data.fixture(
-                "supplier-" + index,
-                "Suppliers",
-                fields(
-                        "isActive",
-                        true,
-                        "cashPurchase",
-                        true,
-                        "creditPurchase",
-                        true,
-                        "isTaxable",
-                        true,
-                        "isOnTheFly",
-                        false,
-                        "isClosed",
-                        false,
-                        "purchaseReturn",
-                        true,
-                        "purchaseDiscount",
-                        true,
-                        "purchaseOrder",
-                        true,
-                        "debitNote",
-                        true,
-                        "allowanceDays",
-                        0,
-                        "dealerType",
-                        "Supplier",
-                        "isSameBranch",
-                        true,
-                        "startDealingDate",
-                        java.time.LocalDate.now().toString(),
-                        "accountId",
-                        account("supplier-" + index).id()));
+        return new FinancialDealerFixtures(data).create(true, index, null);
     }
 
     Record bank(int index) {
@@ -194,6 +124,27 @@ final class FinancialFixtureDefinitions {
     }
 
     Record invoice(boolean purchase, java.math.BigDecimal allocation, String suffix) {
+        return invoice(purchase, allocation, suffix, java.time.LocalDate.now().toString());
+    }
+
+    Record invoice(boolean purchase, java.math.BigDecimal allocation, String suffix, String date) {
+        return invoice(
+                purchase,
+                allocation,
+                suffix,
+                date,
+                purchase ? "purchase-invoice" : "sales-invoice");
+    }
+
+    Record invoice(
+            boolean purchase,
+            java.math.BigDecimal allocation,
+            String suffix,
+            String date,
+            String key) {
+        if (key == null || !key.matches("[a-z][a-z0-9-]{0,63}"))
+            throw new IllegalArgumentException("Invalid invoice fixture role");
+        java.time.LocalDate.parse(date);
         Record dealer = purchase ? supplier(1) : customer(1);
         Record store =
                 data.fixture("invoice-store", "Stores", fields("accountId", account("store").id()));
@@ -215,7 +166,7 @@ final class FinancialFixtureDefinitions {
                                 "mainUnitId",
                                 unit.id(),
                                 "mainUnitBarcode",
-                                "FM" + suffix.replace("-", ""),
+                                "FM" + suffix.replace("-", "") + "-" + data.fixtureKey("invoice"),
                                 "type",
                                 "RawMaterial",
                                 "isStoreItem",
@@ -324,9 +275,8 @@ final class FinancialFixtureDefinitions {
                         0,
                         "roundedNet",
                         value);
-        String date = java.time.LocalDate.now().toString();
         return data.fixture(
-                purchase ? "purchase-invoice" : "sales-invoice",
+                key,
                 purchase ? "Purchases" : "ItemTransactions-Sales",
                 fields(
                         "transactionType",

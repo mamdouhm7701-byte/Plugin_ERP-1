@@ -1,0 +1,11 @@
+{
+  "execution": "Local Chrome data URI, no ERP session or records",
+  "status": "PASSED",
+  "contract": [
+    "Formatted mixed-text table heading preserved",
+    "Explicit line-break generated account identity preserved",
+    "Same-row account code and amount verified",
+    "Legacy leaf reading path unchanged"
+  ],
+  "log": "target/statement-text-boxes-local-probe.log"
+}

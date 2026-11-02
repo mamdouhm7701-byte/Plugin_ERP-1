@@ -1,0 +1,46 @@
+{
+  "completeCoverage": false,
+  "results": [
+    {
+      "class": "CoverageTest.ChartOfAccountsCoverageTest",
+      "method": "CoverageTest.MasterCoverageScenario.savedNotesSurviveReopening",
+      "status": "broken",
+      "message": "Expected condition failed: ملاحظات السجل لم تظهر بعد إعادة فتحه (tried for 15 second(s) with 500 milliseconds interval)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: jdk.proxy4.$Proxy54\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 156.0.8078.79, chrome: {chromedriverVersion: 156.0.8078.80 (fb096c0011f9..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:61058}, goog:processID: 2896, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:61058/devtoo..., se:cdpVersion: 156.0.8078.79, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: 2c6229ad3117eeac359f47d6679aa938"
+    },
+    {
+      "class": "CoverageTest.AccountGroupFilterValuesTest",
+      "method": "CoverageTest.AccountGroupFilterValuesTest.codeFilterReturnsOnlyMatchingGroup",
+      "status": "broken",
+      "message": "Expected condition failed: نتيجة بحث مجموعات الحسابات لم تطابق الأكواد المطلوبة (tried for 25 second(s) with 500 milliseconds interval)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: jdk.proxy6.$Proxy60\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 156.0.8078.79, chrome: {chromedriverVersion: 156.0.8078.80 (fb096c0011f9..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:55627}, goog:processID: 11360, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:55627/devtoo..., se:cdpVersion: 156.0.8078.79, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: c0de1fd102af32fac353738462fe6166"
+    },
+    {
+      "class": "CoverageTest.AccountGroupFilterValuesTest",
+      "method": "CoverageTest.AccountGroupFilterValuesTest.exactNameFilterReturnsOnlyMatchingGroup",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "class": "CoverageTest.AccountGroupFilterValuesTest",
+      "method": "CoverageTest.AccountGroupFilterValuesTest.unmatchedFilterShowsNoGroupRows",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "class": "CoverageTest.CostCentersCoverageTest",
+      "method": "CoverageTest.MasterCoverageScenario.savedNotesSurviveReopening",
+      "status": "failed",
+      "message": "KNOWN_BUG:ACC-MASTER-001 — ملاحظات مركز التكلفة فارغة بعد إعادة فتح نفس الكود رغم إرسالها في طلب الحفظ"
+    },
+    {
+      "class": "CoverageTest.AccountGroupFilterValuesTest",
+      "method": "CoverageTest.AccountGroupFilterValuesTest.clearingFilterRestoresBothOwnedGroups",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "interpretation": "Three group filter cases passed. Code search failed because auto code1 also appears in both generated names (case-1); this is ambiguous test data, not evidence of an application code-filter defect. Replay uses explicit unique long numeric codes and verifies they are absent from names. Account notes diagnosis recorded separately.",
+  "branchCleanup": {
+    "profile": "business-4d28792bdd6ab56f",
+    "status": "DELETED"
+  }
+}

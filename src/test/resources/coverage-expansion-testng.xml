@@ -6,6 +6,7 @@
     <classes>
       <class name="CoverageTest.TablesCoverageTest"/>
       <class name="CoverageTest.AccountGroupsCoverageTest"/>
+      <class name="CoverageTest.AccountGroupListValuesTest"/>
       <class name="CoverageTest.CostCentersCoverageTest"/>
       <class name="CoverageTest.ChartOfAccountsCoverageTest"/>
       <class name="StoreTest.StocktakingCoverageTest"/>

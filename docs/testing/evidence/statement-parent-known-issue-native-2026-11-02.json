@@ -1,0 +1,19 @@
+{
+  "completeCoverage": false,
+  "scope": "Public NetBased Continuous; focused revenue parent known-issue classification replay",
+  "results": [
+    {
+      "method": "Invoice.FinancialStatementReportContentTest.incomeStatementRevenueParentEqualsOnlyItsOwnPostedChild",
+      "status": "failed",
+      "message": "يجب أن تظهر خلية واحدة للقيمة QA-SL-account-main-pool-report-revenue-0-c8ebbeab-866 expected [1] but found [0]\nOUTCOME:NEEDS_REVIEW"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 222056,
+    "status": 1
+  },
+  "cleanup": {
+    "profile": "business-fa32ffdbe4741c3c",
+    "status": "DELETED"
+  }
+}

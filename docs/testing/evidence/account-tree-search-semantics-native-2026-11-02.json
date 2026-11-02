@@ -1,0 +1,47 @@
+{
+  "completeCoverage": false,
+  "observationOnly": true,
+  "finding": "Native name search marks matching labels with searched-text; other tree labels remain displayed. Previous exclusion expectations were test assumption defects, not application defects. No Enter required; reactive searchText observed.",
+  "screens": {
+    "CostCenters": {
+      "ownedNode": {
+        "classes": "tree-text searched-text",
+        "parentClass": "tree-node v-treeview-item",
+        "style": null,
+        "text": "74045430-QA-BD-case-1-tree-search-inspection-CostCenters-59953d2f-105"
+      },
+      "searchFields": [
+        {
+          "searchText": "QA-BD-case-1-tree-search-inspection-CostCenters-59953d2f-105"
+        },
+        {
+          "searchQuery": ""
+        }
+      ]
+    },
+    "Accounts": {
+      "ownedNode": {
+        "classes": "tree-text searched-text",
+        "parentClass": "tree-node v-treeview-item",
+        "style": null,
+        "text": "74721859-QA-BD-case-1-tree-search-inspection-Accounts-59953d2f-105"
+      },
+      "searchFields": [
+        {
+          "searchText": "QA-BD-case-1-tree-search-inspection-Accounts-59953d2f-105"
+        },
+        {
+          "searchQuery": ""
+        }
+      ]
+    }
+  },
+  "outcome": {
+    "elapsedMillis": 47585,
+    "status": 0
+  },
+  "cleanup": {
+    "profile": "business-a0d87fb1cde4ec79",
+    "status": "DELETED"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "completeCoverage": false,
+  "executionType": "Focused full-settlement customer layout diagnostic, not an independent final business-case qualification",
+  "scope": "Previously missing saved agent did not reproduce; all existing persistence/agent/allocation guards retained. Empty debt preview observed after full115 settlement. Prior failed observation retained.",
+  "results": [
+    {
+      "method": "FinancialMovementsTest.DealerDebtFullPaymentProbe.inspectDebtAfterAllocatedFullPayment",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 175924,
+    "status": 0
+  },
+  "cleanup": {
+    "profile": "business-1b1f65199a879bc6",
+    "status": "DELETED"
+  },
+  "limit": "Does not prove stability or complete full-settlement coverage. No full-settlement cases added to76 qualified invocation count."
+}

@@ -1,0 +1,336 @@
+{
+  "completeCoverage": false,
+  "executionType": "Native2-case observation captures32 report dates; not32 independent business case pass claims",
+  "scope": "Public NetBased Continuous, January10 owned unpaid invoice115 per dealer type, exact bounded dates within year",
+  "observations": [
+    {
+      "supplier": false,
+      "ageDays": 0,
+      "sourceDate": "2026-01-10T00:00:00",
+      "asOf": "2026-01-10",
+      "nonzeroColumns": [
+        "من1_30",
+        "الرصيد الحالي"
+      ]
+    },
+    {
+      "supplier": false,
+      "ageDays": 29,
+      "sourceDate": "2026-01-10T00:00:00",
+      "asOf": "2026-02-08",
+      "nonzeroColumns": [
+        "من1_30",
+        "الرصيد الحالي"
+      ]
+    },
+    {
+      "supplier": false,
+      "ageDays": 30,
+      "sourceDate": "2026-01-10T00:00:00",
+      "asOf": "2026-02-09",
+      "nonzeroColumns": [
+        "من30_60",
+        "الرصيد الحالي"
+      ]
+    },
+    {
+      "supplier": false,
+      "ageDays": 31,
+      "sourceDate": "2026-01-10T00:00:00",
+      "asOf": "2026-02-10",
+      "nonzeroColumns": [
+        "من30_60",
+        "الرصيد الحالي"
+      ]
+    },
+    {
+      "supplier": false,
+      "ageDays": 44,
+      "sourceDate": "2026-01-10T00:00:00",
+      "asOf": "2026-02-23",
+      "nonzeroColumns": [
+        "من30_60",
+        "الرصيد الحالي"
+      ]
+    },
+    {
+      "supplier": false,
+      "ageDays": 45,
+      "sourceDate": "2026-01-10T00:00:00",
+      "asOf": "2026-02-24",
+      "nonzeroColumns": [
+        "من30_60",
+        "الرصيد الحالي"
+      ]
+    },
+    {
+      "supplier": false,
+      "ageDays": 46,
+      "sourceDate": "2026-01-10T00:00:00",
+      "asOf": "2026-02-25",
+      "nonzeroColumns": [
+        "من30_60",
+        "الرصيد الحالي"
+      ]
+    },
+    {
+      "supplier": false,
+      "ageDays": 59,
+      "sourceDate": "2026-01-10T00:00:00",
+      "asOf": "2026-03-10",
+      "nonzeroColumns": [
+        "من30_60",
+        "الرصيد الحالي"
+      ]
+    },
+    {
+      "supplier": false,
+      "ageDays": 60,
+      "sourceDate": "2026-01-10T00:00:00",
+      "asOf": "2026-03-11",
+      "nonzeroColumns": [
+        "من60_90",
+        "الرصيد الحالي"
+      ]
+    },
+    {
+      "supplier": false,
+      "ageDays": 61,
+      "sourceDate": "2026-01-10T00:00:00",
+      "asOf": "2026-03-12",
+      "nonzeroColumns": [
+        "من60_90",
+        "الرصيد الحالي"
+      ]
+    },
+    {
+      "supplier": false,
+      "ageDays": 89,
+      "sourceDate": "2026-01-10T00:00:00",
+      "asOf": "2026-04-09",
+      "nonzeroColumns": [
+        "من60_90",
+        "الرصيد الحالي"
+      ]
+    },
+    {
+      "supplier": false,
+      "ageDays": 90,
+      "sourceDate": "2026-01-10T00:00:00",
+      "asOf": "2026-04-10",
+      "nonzeroColumns": [
+        "من90_120",
+        "الرصيد الحالي"
+      ]
+    },
+    {
+      "supplier": false,
+      "ageDays": 91,
+      "sourceDate": "2026-01-10T00:00:00",
+      "asOf": "2026-04-11",
+      "nonzeroColumns": [
+        "من90_120",
+        "الرصيد الحالي"
+      ]
+    },
+    {
+      "supplier": false,
+      "ageDays": 119,
+      "sourceDate": "2026-01-10T00:00:00",
+      "asOf": "2026-05-09",
+      "nonzeroColumns": [
+        "من90_120",
+        "الرصيد الحالي"
+      ]
+    },
+    {
+      "supplier": false,
+      "ageDays": 120,
+      "sourceDate": "2026-01-10T00:00:00",
+      "asOf": "2026-05-10",
+      "nonzeroColumns": [
+        "من120+السابق",
+        "الرصيد الحالي"
+      ]
+    },
+    {
+      "supplier": false,
+      "ageDays": 121,
+      "sourceDate": "2026-01-10T00:00:00",
+      "asOf": "2026-05-11",
+      "nonzeroColumns": [
+        "من120+السابق",
+        "الرصيد الحالي"
+      ]
+    },
+    {
+      "supplier": true,
+      "ageDays": 0,
+      "sourceDate": "2026-01-10T00:00:00",
+      "asOf": "2026-01-10",
+      "nonzeroColumns": [
+        "من1_30",
+        "الرصيد الحالي"
+      ]
+    },
+    {
+      "supplier": true,
+      "ageDays": 29,
+      "sourceDate": "2026-01-10T00:00:00",
+      "asOf": "2026-02-08",
+      "nonzeroColumns": [
+        "من1_30",
+        "الرصيد الحالي"
+      ]
+    },
+    {
+      "supplier": true,
+      "ageDays": 30,
+      "sourceDate": "2026-01-10T00:00:00",
+      "asOf": "2026-02-09",
+      "nonzeroColumns": [
+        "من30_45",
+        "الرصيد الحالي"
+      ]
+    },
+    {
+      "supplier": true,
+      "ageDays": 31,
+      "sourceDate": "2026-01-10T00:00:00",
+      "asOf": "2026-02-10",
+      "nonzeroColumns": [
+        "من30_45",
+        "الرصيد الحالي"
+      ]
+    },
+    {
+      "supplier": true,
+      "ageDays": 44,
+      "sourceDate": "2026-01-10T00:00:00",
+      "asOf": "2026-02-23",
+      "nonzeroColumns": [
+        "من30_45",
+        "الرصيد الحالي"
+      ]
+    },
+    {
+      "supplier": true,
+      "ageDays": 45,
+      "sourceDate": "2026-01-10T00:00:00",
+      "asOf": "2026-02-24",
+      "nonzeroColumns": [
+        "من45_60",
+        "الرصيد الحالي"
+      ]
+    },
+    {
+      "supplier": true,
+      "ageDays": 46,
+      "sourceDate": "2026-01-10T00:00:00",
+      "asOf": "2026-02-25",
+      "nonzeroColumns": [
+        "من45_60",
+        "الرصيد الحالي"
+      ]
+    },
+    {
+      "supplier": true,
+      "ageDays": 59,
+      "sourceDate": "2026-01-10T00:00:00",
+      "asOf": "2026-03-10",
+      "nonzeroColumns": [
+        "من45_60",
+        "الرصيد الحالي"
+      ]
+    },
+    {
+      "supplier": true,
+      "ageDays": 60,
+      "sourceDate": "2026-01-10T00:00:00",
+      "asOf": "2026-03-11",
+      "nonzeroColumns": [
+        "من60_90",
+        "الرصيد الحالي"
+      ]
+    },
+    {
+      "supplier": true,
+      "ageDays": 61,
+      "sourceDate": "2026-01-10T00:00:00",
+      "asOf": "2026-03-12",
+      "nonzeroColumns": [
+        "من60_90",
+        "الرصيد الحالي"
+      ]
+    },
+    {
+      "supplier": true,
+      "ageDays": 89,
+      "sourceDate": "2026-01-10T00:00:00",
+      "asOf": "2026-04-09",
+      "nonzeroColumns": [
+        "من60_90",
+        "الرصيد الحالي"
+      ]
+    },
+    {
+      "supplier": true,
+      "ageDays": 90,
+      "sourceDate": "2026-01-10T00:00:00",
+      "asOf": "2026-04-10",
+      "nonzeroColumns": [
+        "من90_120",
+        "الرصيد الحالي"
+      ]
+    },
+    {
+      "supplier": true,
+      "ageDays": 91,
+      "sourceDate": "2026-01-10T00:00:00",
+      "asOf": "2026-04-11",
+      "nonzeroColumns": [
+        "من90_120",
+        "الرصيد الحالي"
+      ]
+    },
+    {
+      "supplier": true,
+      "ageDays": 119,
+      "sourceDate": "2026-01-10T00:00:00",
+      "asOf": "2026-05-09",
+      "nonzeroColumns": [
+        "من90_120",
+        "الرصيد الحالي"
+      ]
+    },
+    {
+      "supplier": true,
+      "ageDays": 120,
+      "sourceDate": "2026-01-10T00:00:00",
+      "asOf": "2026-05-10",
+      "nonzeroColumns": [
+        "من120+السابق",
+        "الرصيد الحالي"
+      ]
+    },
+    {
+      "supplier": true,
+      "ageDays": 121,
+      "sourceDate": "2026-01-10T00:00:00",
+      "asOf": "2026-05-11",
+      "nonzeroColumns": [
+        "من120+السابق",
+        "الرصيد الحالي"
+      ]
+    }
+  ],
+  "cleanup": {
+    "profile": "business-a9ccec5acb8602b0",
+    "status": "DELETED"
+  },
+  "requirementsLimit": "Half-open age boundaries observed in current version, not separately owner-approved business rules. Supplier dueDate null, so no unsupported maturity basis claim.",
+  "outcome": {
+    "elapsedMillis": 373130,
+    "status": 0
+  }
+}

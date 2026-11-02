@@ -1,0 +1,291 @@
+{
+  "completeCoverage": false,
+  "scope": "Public NetBased Continuous,12 independently reported before/on/after source date × customer/supplier × detail/total. One immutable UI-saved100.25 source per dealer type. Exact dealer/from/to request, code/date/type/notes, previous/turnover/closing balances and totals checked with independent oracle. Other report filters/activities/year edge cases remain open.",
+  "nativeBuild": "v92",
+  "results": [
+    {
+      "method": "FinancialMovementsTest.DealerStatementDateFilterTest.earlierPeriodDoesNotIncludeFutureMovement",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "تفصيلي"
+        },
+        {
+          "name": "تاريخ السند",
+          "value": "2026-11-02"
+        },
+        {
+          "name": "بداية ونهاية الفترة",
+          "value": "2026-11-01"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementDateFilterTest.laterPeriodCarriesPreviousBalanceWithoutRepeatingMovement",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "تفصيلي"
+        },
+        {
+          "name": "تاريخ السند",
+          "value": "2026-11-02"
+        },
+        {
+          "name": "بداية ونهاية الفترة",
+          "value": "2026-11-03"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementDateFilterTest.sameDayPeriodIncludesMovementOnBothDateBoundaries",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "تفصيلي"
+        },
+        {
+          "name": "تاريخ السند",
+          "value": "2026-11-02"
+        },
+        {
+          "name": "بداية ونهاية الفترة",
+          "value": "2026-11-02"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementDateFilterTest.sameDayPeriodIncludesMovementOnBothDateBoundaries",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "إجمالي"
+        },
+        {
+          "name": "تاريخ السند",
+          "value": "2026-11-02"
+        },
+        {
+          "name": "بداية ونهاية الفترة",
+          "value": "2026-11-02"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementDateFilterTest.laterPeriodCarriesPreviousBalanceWithoutRepeatingMovement",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "إجمالي"
+        },
+        {
+          "name": "تاريخ السند",
+          "value": "2026-11-02"
+        },
+        {
+          "name": "بداية ونهاية الفترة",
+          "value": "2026-11-03"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementDateFilterTest.sameDayPeriodIncludesMovementOnBothDateBoundaries",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "تفصيلي"
+        },
+        {
+          "name": "تاريخ السند",
+          "value": "2026-11-02"
+        },
+        {
+          "name": "بداية ونهاية الفترة",
+          "value": "2026-11-02"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementDateFilterTest.laterPeriodCarriesPreviousBalanceWithoutRepeatingMovement",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "إجمالي"
+        },
+        {
+          "name": "تاريخ السند",
+          "value": "2026-11-02"
+        },
+        {
+          "name": "بداية ونهاية الفترة",
+          "value": "2026-11-03"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementDateFilterTest.earlierPeriodDoesNotIncludeFutureMovement",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "إجمالي"
+        },
+        {
+          "name": "تاريخ السند",
+          "value": "2026-11-02"
+        },
+        {
+          "name": "بداية ونهاية الفترة",
+          "value": "2026-11-01"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementDateFilterTest.earlierPeriodDoesNotIncludeFutureMovement",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "تفصيلي"
+        },
+        {
+          "name": "تاريخ السند",
+          "value": "2026-11-02"
+        },
+        {
+          "name": "بداية ونهاية الفترة",
+          "value": "2026-11-01"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementDateFilterTest.earlierPeriodDoesNotIncludeFutureMovement",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "إجمالي"
+        },
+        {
+          "name": "تاريخ السند",
+          "value": "2026-11-02"
+        },
+        {
+          "name": "بداية ونهاية الفترة",
+          "value": "2026-11-01"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementDateFilterTest.laterPeriodCarriesPreviousBalanceWithoutRepeatingMovement",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "تفصيلي"
+        },
+        {
+          "name": "تاريخ السند",
+          "value": "2026-11-02"
+        },
+        {
+          "name": "بداية ونهاية الفترة",
+          "value": "2026-11-03"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementDateFilterTest.sameDayPeriodIncludesMovementOnBothDateBoundaries",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "إجمالي"
+        },
+        {
+          "name": "تاريخ السند",
+          "value": "2026-11-02"
+        },
+        {
+          "name": "بداية ونهاية الفترة",
+          "value": "2026-11-02"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 233441,
+    "status": 0
+  },
+  "cleanup": {
+    "profile": "business-90245927113332c1",
+    "status": "DELETED"
+  }
+}

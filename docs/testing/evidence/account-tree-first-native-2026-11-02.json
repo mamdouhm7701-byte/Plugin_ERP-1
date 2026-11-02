@@ -1,0 +1,64 @@
+{
+  "completeCoverage": false,
+  "results": [
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.clearingSearchRestoresBothOwnedRoots",
+      "screen": "دليل الحسابات",
+      "status": "broken"
+    },
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.nameSearchExcludesOtherOwnedRoot",
+      "screen": "مراكز التكلفة",
+      "status": "broken"
+    },
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.clearingSearchRestoresBothOwnedRoots",
+      "screen": "مراكز التكلفة",
+      "status": "broken"
+    },
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.nameSearchExcludesOtherOwnedRoot",
+      "screen": "دليل الحسابات",
+      "status": "broken"
+    },
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.selectingEachRecordShowsItsOwnCodeNamesAndZeroBalances",
+      "screen": "مراكز التكلفة",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.codeSearchExcludesOtherOwnedRoot",
+      "screen": "مراكز التكلفة",
+      "status": "broken"
+    },
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.unmatchedSearchHidesBothOwnedRoots",
+      "screen": "مراكز التكلفة",
+      "status": "broken"
+    },
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.codeSearchExcludesOtherOwnedRoot",
+      "screen": "دليل الحسابات",
+      "status": "broken"
+    },
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.selectingEachRecordShowsItsOwnCodeNamesAndZeroBalances",
+      "screen": "دليل الحسابات",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.unmatchedSearchHidesBothOwnedRoots",
+      "screen": "دليل الحسابات",
+      "status": "broken"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 309567,
+    "status": 1
+  },
+  "cleanup": {
+    "profile": "business-8f12df892912f2a8",
+    "status": "DELETED"
+  },
+  "finding": "Both independent record detail checks passed. Eight typing-only tree search checks timed out; Enter confirmation needs qualification before assigning application defect. No case skipped or weakened."
+}

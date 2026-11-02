@@ -21,6 +21,7 @@ final class OwnedReportPosting implements AutoCloseable {
     private final String code;
     private final Path journal;
     private final OwnedBranchAccountingBindings binding;
+    private final SalesTestData.Record revenueAccount, costAccount;
     private Object voucherId;
     private boolean submitted, restored;
 
@@ -29,6 +30,25 @@ final class OwnedReportPosting implements AutoCloseable {
             SalesTestData data,
             SalesTestData.Record source,
             SalesTestData.Record account)
+            throws Exception {
+        this(driver, data, source, account, false);
+    }
+
+    static OwnedReportPosting forFinancialStatements(
+            WebDriver driver,
+            SalesTestData data,
+            SalesTestData.Record source,
+            SalesTestData.Record account)
+            throws Exception {
+        return new OwnedReportPosting(driver, data, source, account, true);
+    }
+
+    private OwnedReportPosting(
+            WebDriver driver,
+            SalesTestData data,
+            SalesTestData.Record source,
+            SalesTestData.Record account,
+            boolean financialStatements)
             throws Exception {
         this.driver = driver;
         this.data = data;
@@ -67,14 +87,33 @@ final class OwnedReportPosting implements AutoCloseable {
             links.put("overflowAdjustmentAccountId", unused.id());
             links.put("shortageAdjustmentAccountId", unused.id());
         }
-        links.put("salesAccountId", data.account("report-revenue").id());
-        links.put("outTaxesAccountId", data.account("report-vat").id());
+        revenueAccount =
+                financialStatements
+                        ? data.account("report-revenue", "Credit", "IncomeList")
+                        : data.account("report-revenue");
+        costAccount =
+                financialStatements ? data.account("report-cost", "Debit", "IncomeList") : unused;
+        links.put("salesAccountId", revenueAccount.id());
+        if (financialStatements) {
+            links.put("soldGoodsCostAccountId", costAccount.id());
+            links.put("profitAccountId", data.account("report-profit", "Credit", "Budget").id());
+        }
+        links.put(
+                "outTaxesAccountId",
+                (financialStatements
+                                ? data.account("report-vat", "Credit", "Budget")
+                                : data.account("report-vat"))
+                        .id());
         links.put("storageAccountId", data.store(1).values().get("accountId"));
         links.put("customersAccountId", account.id());
         links.put("mainCustomersAccountId", account.values().get("parentId"));
         for (String key :
                 List.of("mainSuppliersAccountId", "mainIncomesAccountId", "mainExpensesAccountId"))
             links.put(key, unused.values().get("parentId"));
+        if (financialStatements) {
+            links.put("mainIncomesAccountId", revenueAccount.values().get("parentId"));
+            links.put("mainExpensesAccountId", costAccount.values().get("parentId"));
+        }
         binding = new OwnedBranchAccountingBindings(driver, links);
         FixtureJournals.write(
                 journal,
@@ -90,6 +129,14 @@ final class OwnedReportPosting implements AutoCloseable {
                                 code,
                                 "notes",
                                 source.name())));
+    }
+
+    SalesTestData.Record revenueAccount() {
+        return revenueAccount;
+    }
+
+    SalesTestData.Record costAccount() {
+        return costAccount;
     }
 
     private ScreenPage open() {

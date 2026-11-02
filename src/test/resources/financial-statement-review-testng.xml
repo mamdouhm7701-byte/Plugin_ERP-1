@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: أربع حالات مستقلة لقائمة الدخل وتجميع حساب الإيراد والميزانية الطولية والعرضية. تستخدم فاتورة ثابتة واحدة للقراءة داخل المجموعة، ثم تلغي ترحيلها وتنظف قيدها وبياناتها. فحص التجميع يظل فعالًا مع العيب المعروف. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Financial statements independent values and totals" parallel="none" configfailurepolicy="continue">
+  <test name="Income statement and both balance-sheet layouts" preserve-order="true">
+    <classes><class name="Invoice.FinancialStatementReportContentTest"/></classes>
+  </test>
+</suite>

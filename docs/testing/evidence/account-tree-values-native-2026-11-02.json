@@ -1,0 +1,66 @@
+{
+  "completeCoverage": false,
+  "scope": "Public NetBased Periodic account and cost-center root details and native tree highlight search",
+  "results": [
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.nameSearchHighlightsOnlyMatchingRoot",
+      "screen": "دليل الحسابات",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.codeSearchHighlightsOnlyMatchingRoot",
+      "screen": "مراكز التكلفة",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.clearingSearchRemovesHighlightAndKeepsBothRoots",
+      "screen": "مراكز التكلفة",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.unmatchedSearchDoesNotHighlightEitherRoot",
+      "screen": "دليل الحسابات",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.codeSearchHighlightsOnlyMatchingRoot",
+      "screen": "دليل الحسابات",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.selectingEachRecordShowsItsOwnCodeNamesAndZeroBalances",
+      "screen": "دليل الحسابات",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.clearingSearchRemovesHighlightAndKeepsBothRoots",
+      "screen": "دليل الحسابات",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.selectingEachRecordShowsItsOwnCodeNamesAndZeroBalances",
+      "screen": "مراكز التكلفة",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.unmatchedSearchDoesNotHighlightEitherRoot",
+      "screen": "مراكز التكلفة",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.nameSearchHighlightsOnlyMatchingRoot",
+      "screen": "مراكز التكلفة",
+      "status": "passed"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 82456,
+    "status": 0
+  },
+  "cleanup": {
+    "profile": "business-83080e392fd89231",
+    "status": "DELETED"
+  },
+  "notes": "Actual native search highlights searched-text without hiding other roots; corrected prior exclusion assumption. Details verify both roots separately: code, Arabic/English names, four zero balances. Unmatched transition hardened after this round; focused replay evidence follows. Table view and nonzero accounting balances remain separate.",
+  "strengthenedUnmatchedReplay": "account-tree-unmatched-transition-native-2026-11-02.json"
+}

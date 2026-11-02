@@ -1,0 +1,168 @@
+{
+  "completeCoverage": false,
+  "scope": "Public NetBased Continuous;8 independently reported customer/supplier detail/total combined dealer/master-agent cases. Match validates owned100.25 code, debit/credit/balance and totals; conflict excludes owned/control identity and notes. Class-only immutable pair per dealer type; no inter-case mutation or dependency.",
+  "nativeBuild": "v84",
+  "sourceFollowup": "BeforeMethod now resets an empty fixture cache after failed first preparation; normal successful cache path unchanged, local full verification1218 passed.",
+  "results": [
+    {
+      "method": "FinancialMovementsTest.DealerStatementAgentFilterTest.matchingMasterAgentIncludesOnlyTheOwnedMovement",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "إجمالي"
+        },
+        {
+          "name": "اختيار المندوب",
+          "value": "المندوب المرتبط بالمتعامل"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementAgentFilterTest.matchingMasterAgentIncludesOnlyTheOwnedMovement",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "تفصيلي"
+        },
+        {
+          "name": "اختيار المندوب",
+          "value": "المندوب المرتبط بالمتعامل"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementAgentFilterTest.conflictingMasterAgentExcludesTheOwnedMovement",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "إجمالي"
+        },
+        {
+          "name": "اختيار المندوب",
+          "value": "مندوب آخر"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementAgentFilterTest.matchingMasterAgentIncludesOnlyTheOwnedMovement",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "تفصيلي"
+        },
+        {
+          "name": "اختيار المندوب",
+          "value": "المندوب المرتبط بالمتعامل"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementAgentFilterTest.conflictingMasterAgentExcludesTheOwnedMovement",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "تفصيلي"
+        },
+        {
+          "name": "اختيار المندوب",
+          "value": "مندوب آخر"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementAgentFilterTest.matchingMasterAgentIncludesOnlyTheOwnedMovement",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "إجمالي"
+        },
+        {
+          "name": "اختيار المندوب",
+          "value": "المندوب المرتبط بالمتعامل"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementAgentFilterTest.conflictingMasterAgentExcludesTheOwnedMovement",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "إجمالي"
+        },
+        {
+          "name": "اختيار المندوب",
+          "value": "مندوب آخر"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementAgentFilterTest.conflictingMasterAgentExcludesTheOwnedMovement",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "تفصيلي"
+        },
+        {
+          "name": "اختيار المندوب",
+          "value": "مندوب آخر"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 298429,
+    "status": 0
+  },
+  "cleanup": {
+    "profile": "business-7f594ba481adba97",
+    "status": "DELETED"
+  }
+}

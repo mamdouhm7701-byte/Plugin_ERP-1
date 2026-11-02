@@ -37,6 +37,7 @@
             <class name="Plugin_ERP.Util.RunPerformanceTest"/>
             <class name="Plugin_ERP.Util.DecimalAmountComparisonTest"/>
             <class name="Plugin_ERP.System_Modules.Login.FinancialMovements.FinancialRecordListTest"/>
+            <class name="Plugin_ERP.System_Modules.Login.FinancialMovements.FinancialChoiceControlsTest"/>
             <class name="SuiteSupport.LiveModuleIsolationTest"/>
             <class name="DealerModelTest.RouteCalendarReadTest"/>
             <class name="Plugin_ERP.Util.StableDomReadTest"/>
@@ -46,6 +47,15 @@
             <class name="Plugin_ERP.Util.BrowserSessionHealthTest"/>
             <class name="SuiteSupport.CleanupRunDialogTest"/>
             <class name="SuiteSupport.XmlSuiteCatalogTest"/>
+            <class name="SuiteSupport.AccountGroupSuiteSelectionTest"/>
+            <class name="SuiteSupport.BasicMasterFilterSuiteSelectionTest"/>
+            <class name="SuiteSupport.FinancialStatementSuiteSelectionTest"/>
+            <class name="SuiteSupport.DealerStatementSuiteSelectionTest"/>
+            <class name="SuiteSupport.TypedFinancialListSuiteSelectionTest"/>
+            <class name="FinancialMovementsTest.FinancialDealerFixturesTest"/>
+            <class name="FinancialMovementsTest.DealerStatementPeriodExpectationTest"/>
+            <class name="FinancialMovementsTest.FinancialInvoiceIdentityTest"/>
+            <class name="FinancialMovementsTest.DealerDebtAgeBucketsTest"/>
             <class name="SuiteSupport.XmlReviewSuiteListenerTest"/>
             <class name="SpecialSalesTest.InvoiceReviewRecipeTest"/>
             <class name="Invoice.SalesSeedInvoicesTest"/>
@@ -60,6 +70,9 @@
             <class name="TestSupport.FixtureCleanupTest"/>
             <class name="TestSupport.FixtureAccountPoolTest"/>
             <class name="Invoice.SalesAccountReuseTest"/>
+            <class name="Invoice.StatementAccountFixtureTest"/>
+            <class name="Invoice.StatementRecipeTest"/>
+            <class name="TestSupport.StatementReportAssertionsTest"/>
             <class name="Purches.PurchaseAccountReuseTest"/>
             <class name="StoreTest.StoreAccountReuseTest"/>
             <class name="FinancialMovementsTest.FinancialAccountReuseTest"/>

@@ -4,9 +4,11 @@
 package Plugin_ERP.System_Modules.Login.FinancialMovements;
 
 import Plugin_ERP.Util.FormInteractions;
-import java.util.*;
+
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
+
+import java.util.*;
 
 final class FinancialChoiceControls {
     private final FinancialMovementPage owner;
@@ -41,25 +43,54 @@ final class FinancialChoiceControls {
                     name,
                     FormInteractions.OptionMatch.EXACT_THEN_CONTAINS,
                     "Ambiguous owned dropdown option: ");
+            ready.withMessage("الحقل لم يحتفظ بالاختيار المطلوب: " + name)
+                    .until(d -> retainedSelection(locator, name));
         } catch (TimeoutException failure) {
-            Object snapshot =
-                    Plugin_ERP.Util.VueComponentAccess.execute(
-                            driver,
-                            """
-          const queue=[erpVue.root()], result=[];
-          while(queue.length){const vm=queue.shift();if(!vm)continue;
-            if(Array.isArray(vm.defaultCustomers))result.push({
-              branchId:vm.currentBranch?.id, customerCount:vm.defaultCustomers.length,
-              matches:vm.defaultCustomers.filter(c=>[c.arabicName,c.englishName].includes(arguments[0])),
-              paymentCount:vm.paymentMethods?.length, agentCount:vm.Agents?.length});
-            queue.push(...(erpVue.children(vm)||[]));}
-          return JSON.stringify(result);
-          """,
-                            name);
-            io.qameta.allure.Allure.addAttachment(
-                    "Financial dropdown lookup evidence", String.valueOf(snapshot));
+            try {
+                Object snapshot =
+                        Plugin_ERP.Util.VueComponentAccess.execute(
+                                driver,
+                                """
+                                const queue=[erpVue.root()], result=[];
+                                while(queue.length){const vm=queue.shift();if(!vm)continue;
+                                  if(Array.isArray(vm.defaultCustomers))result.push({
+                                    branchId:vm.currentBranch?.id, customerCount:vm.defaultCustomers.length,
+                                    matches:vm.defaultCustomers.filter(c=>[c.arabicName,c.englishName].includes(arguments[0])),
+                                    paymentCount:vm.paymentMethods?.length, agentCount:vm.Agents?.length});
+                                  queue.push(...(erpVue.children(vm)||[]));}
+                                return JSON.stringify(result);
+                                """,
+                                name);
+                io.qameta.allure.Allure.addAttachment(
+                        "Financial dropdown lookup evidence", String.valueOf(snapshot));
+            } catch (RuntimeException evidenceFailure) {
+                failure.addSuppressed(evidenceFailure);
+            }
             throw failure;
         }
+    }
+
+    private boolean retainedSelection(By locator, String name) {
+        var selected =
+                driver.findElements(locator).stream()
+                        .filter(WebElement::isDisplayed)
+                        .flatMap(
+                                input ->
+                                        input
+                                                .findElement(
+                                                        By.xpath(
+                                                                "ancestor::div[contains(concat('"
+                                                                    + " ',normalize-space(@class),'"
+                                                                    + " '),' v-select ')][1]"))
+                                                .findElements(By.cssSelector(".vs__selected"))
+                                                .stream())
+                        .filter(WebElement::isDisplayed)
+                        .map(WebElement::getText)
+                        .filter(text -> text.contains(name))
+                        .toList();
+        if (selected.size() > 1)
+            throw new AssertionError("الحقل يعرض أكثر من اختيار مطابق: " + name);
+        return selected.size() == 1;
     }
 
     void payment(String methodName) {
@@ -67,7 +98,8 @@ final class FinancialChoiceControls {
         // The dependent payment-method picker follows the payment-way picker.
         By input =
                 By.xpath(
-                        "//*[self::label or self::legend][normalize-space()='طريقة الدفع']/following::input[contains(@class,'vs__search')][2]");
+                        "//*[self::label or self::legend][normalize-space()='طريقة"
+                                + " الدفع']/following::input[contains(@class,'vs__search')][2]");
         chooseInput(input, methodName);
     }
 
@@ -120,7 +152,8 @@ final class FinancialChoiceControls {
         WebElement picker =
                 e.findElement(
                         By.xpath(
-                                "ancestor::div[contains(concat(' ',normalize-space(@class),' '),' v-select ')][1]"));
+                                "ancestor::div[contains(concat(' ',normalize-space(@class),' '),'"
+                                        + " v-select ')][1]"));
         List<WebElement> clear = picker.findElements(By.cssSelector("button.vs__clear"));
         if (clear.stream().anyMatch(WebElement::isDisplayed))
             clear.stream().filter(WebElement::isDisplayed).findFirst().orElseThrow().click();

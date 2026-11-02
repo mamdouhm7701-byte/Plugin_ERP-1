@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: اثنتان وثلاثون مراجعة مستقلة لحدود أعمار ديون العميل والمورد. فاتورة ثابتة لكل نوع وتغيير تاريخ التقرير داخل السنة، مع مطابقة الفئة والرصيد والإجماليات ثم تنظيف البيانات بعد المجموعة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Customer and supplier debt age boundaries" parallel="none" configfailurepolicy="continue">
+  <test name="Independent debt bucket edge dates" preserve-order="true"><classes>
+    <class name="FinancialMovementsTest.DealerDebtAgeBoundaryTest"><methods>
+      <include name="asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals"/>
+    </methods></class>
+  </classes></test>
+</suite>

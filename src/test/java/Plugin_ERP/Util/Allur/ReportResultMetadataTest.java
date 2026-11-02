@@ -56,12 +56,46 @@ public class ReportResultMetadataTest {
                 "FinancialMovementsTest.FinancialReportContentTest.filteredFinancialReportMatchesSavedMovementAndExcludesControl";
         String signature =
                 "تقرير سند القبض تجاهل العميل الظاهر في الفلتر وأرسل dealerId=null ثم عرض عميل"
-                    + " المقارنة";
+                        + " المقارنة";
         var issue = ReportResultMetadata.knownIssue(method, signature);
         Assert.assertNotNull(issue);
         Assert.assertEquals(issue.getString("id"), "FIN-REPORT-001");
         Assert.assertNull(ReportResultMetadata.knownIssue(method, "المبلغ غير مطابق"));
         Assert.assertNull(ReportResultMetadata.knownIssue("other.method", signature));
+    }
+
+    @Test
+    public void costCenterNotesIssueRequiresItsExactDiagnosedReopenSignature() {
+        String method = "CoverageTest.MasterCoverageScenario.savedNotesSurviveReopening";
+        String signature =
+                "ملاحظات مركز التكلفة فارغة بعد إعادة فتح نفس الكود رغم إرسالها في طلب الحفظ";
+        var issue = ReportResultMetadata.knownIssue(method, signature);
+        Assert.assertNotNull(issue);
+        Assert.assertEquals(issue.getString("id"), "ACC-MASTER-001");
+        Assert.assertNull(
+                ReportResultMetadata.knownIssue(method, "ملاحظات السجل لم تظهر بعد إعادة فتحه"));
+        Assert.assertNull(ReportResultMetadata.knownIssue("other.method", signature));
+    }
+
+    @Test
+    public void accountNotesIssueDoesNotHideGenericLoadTimeoutsOrCostCenterIssues() {
+        String method = "CoverageTest.MasterCoverageScenario.savedNotesSurviveReopening";
+        var issue =
+                ReportResultMetadata.knownIssue(
+                        method,
+                        "ملاحظات الحساب فارغة بعد إعادة فتح نفس الكود رغم إرسالها في طلب الحفظ");
+        Assert.assertNotNull(issue);
+        Assert.assertEquals(issue.getString("id"), "ACC-MASTER-002");
+        Assert.assertNull(
+                ReportResultMetadata.knownIssue(
+                        method, "Authenticated branch profile is not ready"));
+        Assert.assertEquals(
+                ReportResultMetadata.knownIssue(
+                                method,
+                                "ملاحظات مركز التكلفة فارغة بعد إعادة فتح نفس الكود رغم إرسالها في"
+                                        + " طلب الحفظ")
+                        .getString("id"),
+                "ACC-MASTER-001");
     }
 
     private TestResult result(String policy) {
@@ -152,5 +186,55 @@ public class ReportResultMetadataTest {
                 test.getLabels().stream().anyMatch(l -> l.getValue().equals("يحتاج مراجعة")));
         Assert.assertEquals(test.getStatusDetails().getTrace(), "original trace");
         Assert.assertFalse(test.getStatusDetails().getMessage().contains("KNOWN_BUG"));
+    }
+
+    @Test
+    public void incomeParentIssueRequiresVerifiedAggregationSignatureAndItsOwnMethod() {
+        String method =
+                "Invoice.FinancialStatementReportContentTest.incomeStatementRevenueParentEqualsOnlyItsOwnPostedChild";
+        String message =
+                "إجمالي حساب إيراد المبيعات الرئيسي في قائمة الدخل لا يساوي إيراد ابنه المرحل قبل"
+                        + " الضريبة؛ المتوقع -300، الفعلي -60";
+        Assert.assertEquals(
+                ReportResultMetadata.knownIssue(method, message).getString("id"), "ACC-REPORT-001");
+        Assert.assertNull(
+                ReportResultMetadata.knownIssue(
+                        method, "يجب أن تظهر خلية واحدة للقيمة لكن الصف لم يظهر"));
+        Assert.assertNull(ReportResultMetadata.knownIssue("other.method", message));
+        var test =
+                result("NetBased")
+                        .setFullName(method)
+                        .setStatus(Status.FAILED)
+                        .setStatusDetails(new StatusDetails().setMessage(message));
+        new ReportResultMetadata().beforeTestWrite(test);
+        Assert.assertTrue(
+                test.getStatusDetails().getMessage().contains("KNOWN_BUG:ACC-REPORT-001"));
+        Assert.assertTrue(
+                test.getStatusDetails().getMessage().contains("OUTCOME:APPLICATION_DEFECT"));
+        Assert.assertEquals(test.getStatus(), Status.FAILED);
+    }
+
+    @Test
+    public void absentIncomeParentRequiresItsOwnVerifiedSignatureAndKeepsFailure() {
+        String method =
+                "Invoice.FinancialStatementReportContentTest.incomeStatementRevenueParentEqualsOnlyItsOwnPostedChild";
+        String message =
+                "قائمة الدخل لا تعرض حساب الإيراد الرئيسي المحفوظ رغم ظهور ابنه المرحل وإظهار"
+                        + " الأرصدة الصفرية؛ الكود 71785357";
+        Assert.assertEquals(
+                ReportResultMetadata.knownIssue(method, message).getString("id"), "ACC-REPORT-002");
+        Assert.assertNull(ReportResultMetadata.knownIssue("other.method", message));
+        Assert.assertNull(ReportResultMetadata.knownIssue(method, "لم يظهر صف الحساب"));
+        var test =
+                result("NetBased")
+                        .setFullName(method)
+                        .setStatus(Status.FAILED)
+                        .setStatusDetails(new StatusDetails().setMessage(message));
+        new ReportResultMetadata().beforeTestWrite(test);
+        Assert.assertTrue(
+                test.getStatusDetails().getMessage().contains("KNOWN_BUG:ACC-REPORT-002"));
+        Assert.assertTrue(
+                test.getStatusDetails().getMessage().contains("OUTCOME:APPLICATION_DEFECT"));
+        Assert.assertEquals(test.getStatus(), Status.FAILED);
     }
 }

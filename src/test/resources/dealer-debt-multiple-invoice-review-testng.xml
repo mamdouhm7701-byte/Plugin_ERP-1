@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: حالتان لتوزيع سند75 على فاتورتين لنفس العميل أو المورد:25 و50. يطابق التخصيصين والدين المتبقي وفئات العمر والإجماليات، ثم ينظف السند قبل الفواتير. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Customer and supplier multiple invoice allocation" parallel="none" configfailurepolicy="continue">
+ <test name="Independent split payment and remaining debt values" preserve-order="true"><classes>
+  <class name="FinancialMovementsTest.DealerDebtMultipleInvoicePaymentTest"><methods>
+   <include name="paymentSplitAcrossTwoInvoicesMatchesAllocationsAndRemainingDebt"/>
+  </methods></class>
+ </classes></test>
+</suite>

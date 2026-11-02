@@ -1,0 +1,120 @@
+{
+  "issue": "ACC-MASTER-001",
+  "completeCoverage": false,
+  "source": "target\\coverage-master-notes-delete-replay-live-2026-11-02",
+  "priorSource": "target/coverage-master-independent-lifecycle-live-2026-11-02",
+  "rule": "Saved cost-center notes must appear after reopening the same record.",
+  "resultsAtDiagnosis": [
+    {
+      "class": "CoverageTest.AccountGroupsCoverageTest",
+      "method": "CoverageTest.MasterCoverageScenario.confirmDeletionRemovesOwnedRecord",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "class": "CoverageTest.CostCentersCoverageTest",
+      "method": "CoverageTest.MasterCoverageScenario.confirmDeletionRemovesOwnedRecord",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "class": "CoverageTest.AccountGroupsCoverageTest",
+      "method": "CoverageTest.MasterCoverageScenario.savedNotesSurviveReopening",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "class": "CoverageTest.CostCentersCoverageTest",
+      "method": "CoverageTest.MasterCoverageScenario.savedNotesSurviveReopening",
+      "status": "failed",
+      "message": "ملاحظات مركز التكلفة فارغة بعد إعادة فتح نفس الكود رغم إرسالها في طلب الحفظ"
+    }
+  ],
+  "saveReadback": [
+    {
+      "sent": {
+        "code": "7092722",
+        "arabicName": "QA-BD-create-2344b4a3-490-fe1082da-58e",
+        "englishName": "English QA-BD-create-2344b4a3-490-fe1082da-58e",
+        "notes": "QA-BD-create-2344b4a3-490-fe1082da-58e",
+        "type": "Sub"
+      },
+      "stored": {
+        "id": "9af405b197e936c8",
+        "code": "7092722",
+        "arabicName": "QA-BD-create-2344b4a3-490-fe1082da-58e",
+        "englishName": "English QA-BD-create-2344b4a3-490-fe1082da-58e",
+        "notes": null,
+        "type": "Sub"
+      },
+      "storedHasNotesField": false
+    },
+    {
+      "sent": {
+        "code": "9186445",
+        "arabicName": "QA-BD-create-8de1293e-e1c-fe1082da-58e",
+        "englishName": "English QA-BD-create-8de1293e-e1c-fe1082da-58e",
+        "notes": "QA-BD-create-8de1293e-e1c-fe1082da-58e",
+        "type": "Sub"
+      },
+      "stored": {
+        "id": "ba6909717f9710b7",
+        "code": "9186445",
+        "arabicName": "QA-BD-create-8de1293e-e1c-fe1082da-58e",
+        "englishName": "English QA-BD-create-8de1293e-e1c-fe1082da-58e",
+        "notes": null,
+        "type": "Sub"
+      },
+      "storedHasNotesField": false
+    },
+    {
+      "sent": {
+        "code": "9586873",
+        "arabicName": "QA-BD-create-ecc6f417-b3f-fe1082da-58e",
+        "englishName": "English QA-BD-create-ecc6f417-b3f-fe1082da-58e",
+        "notes": "QA-BD-create-ecc6f417-b3f-fe1082da-58e",
+        "type": "Sub"
+      },
+      "stored": {
+        "id": "a13e7f075c5b65fe",
+        "code": "9586873",
+        "arabicName": "QA-BD-create-ecc6f417-b3f-fe1082da-58e",
+        "englishName": "English QA-BD-create-ecc6f417-b3f-fe1082da-58e",
+        "notes": null,
+        "type": "Sub"
+      },
+      "storedHasNotesField": false
+    }
+  ],
+  "observation": "Repeated in two fresh owned branches. UI sent notes equal owned marker, reopened same code/name has blank textarea after15seconds. Detail DTO omits notes. Other identity fields loaded. No generic timeout is classified.",
+  "cleanup": {
+    "profile": "business-8871e7fd690aee2e",
+    "status": "DELETED"
+  },
+  "results": [
+    {
+      "class": "CoverageTest.AccountGroupsCoverageTest",
+      "method": "CoverageTest.MasterCoverageScenario.confirmDeletionRemovesOwnedRecord",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "class": "CoverageTest.CostCentersCoverageTest",
+      "method": "CoverageTest.MasterCoverageScenario.confirmDeletionRemovesOwnedRecord",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "class": "CoverageTest.AccountGroupsCoverageTest",
+      "method": "CoverageTest.MasterCoverageScenario.savedNotesSurviveReopening",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "class": "CoverageTest.CostCentersCoverageTest",
+      "method": "CoverageTest.MasterCoverageScenario.savedNotesSurviveReopening",
+      "status": "failed",
+      "message": "ملاحظات مركز التكلفة فارغة بعد إعادة فتح نفس الكود رغم إرسالها في طلب الحفظ"
+    }
+  ]
+}

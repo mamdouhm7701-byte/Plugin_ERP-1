@@ -1,0 +1,41 @@
+{
+  "completeCoverage": false,
+  "scope": "First independent allocated partial-payment round:customer passed; supplier timed out in account fixture create before payment/report. No monetary mismatch; raw NEEDS_REVIEW retained.",
+  "results": [
+    {
+      "method": "FinancialMovementsTest.DealerDebtPartialPaymentTest.allocatedPartialPaymentMatchesRemainingDebtAndReportTotals",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "true"
+        }
+      ],
+      "status": "broken",
+      "message": "Account-create script timeout during payment bank preparation before saving payment/report"
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtPartialPaymentTest.allocatedPartialPaymentMatchesRemainingDebtAndReportTotals",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "false"
+        },
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 274592,
+    "status": 1
+  },
+  "cleanup": {
+    "profile": "business-fd065f503a920750",
+    "status": "DELETED"
+  },
+  "followup": "Fresh scoped supplier-only replay; no blanket retry or increased global timeout."
+}

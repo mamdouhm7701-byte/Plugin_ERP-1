@@ -11,6 +11,7 @@
   <class name="Invoice.SalesListCoverageTest"/>
   <class name="Invoice.SalesReportContentTest"/>
   <class name="Invoice.AccountingReportContentTest"/>
+  <class name="Invoice.FinancialStatementReportContentTest"/>
 
 
 

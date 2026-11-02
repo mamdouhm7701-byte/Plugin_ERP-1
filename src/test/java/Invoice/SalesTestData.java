@@ -121,6 +121,10 @@ final class SalesTestData implements AutoCloseable {
         return definitions.account(key);
     }
 
+    Record account(String key, String nature, String statementType) {
+        return definitions.account(key, nature, statementType);
+    }
+
     Record unit(int index) {
         return definitions.unit(index);
     }

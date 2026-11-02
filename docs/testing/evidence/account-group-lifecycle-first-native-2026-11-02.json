@@ -1,0 +1,34 @@
+{
+  "completeCoverage": false,
+  "scope": "Six existing master lifecycle cases passed for AccountGroups; source then split deletion cancel/confirm into separate independently seeded tests, awaiting replay.",
+  "results": [
+    {
+      "method": "CoverageTest.MasterCoverageScenario.cancelAndConfirmDeleteOwnRecord",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.MasterCoverageScenario.abandoningFormDoesNotSave",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.MasterCoverageScenario.createsAndReadsBackExactOwnedRecord",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.MasterCoverageScenario.savedNotesSurviveReopening",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.MasterCoverageScenario.editsOwnedRecordWithoutCreatingAnother",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.MasterCoverageScenario.missingRequiredFieldCannotPersist",
+      "status": "passed"
+    }
+  ],
+  "branchCleanup": {
+    "profile": "business-1fca0f15deef0341",
+    "status": "DELETED"
+  }
+}

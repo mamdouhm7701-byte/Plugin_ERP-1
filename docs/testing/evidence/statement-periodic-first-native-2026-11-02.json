@@ -1,0 +1,106 @@
+{
+  "completeCoverage": false,
+  "scope": "Public NetBased Periodic. First four-case round; zero balances hidden for leaf report exposed incorrect visibility expectation. Correction explicitly shows zero balances as already observed in parent case. Replay required.",
+  "results": [
+    {
+      "method": "Invoice.FinancialStatementReportContentTest.balanceSheetAccountRowsAndBothSidesMatchIndependentRecipe",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "استعراض طولي"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "كود الفاتورة المرحلة",
+          "value": "1"
+        },
+        {
+          "name": "نطاق البيانات",
+          "value": "فاتورة واحدة ثابتة لقراءة التقارير داخل هذه المجموعة فقط"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "Invoice.FinancialStatementReportContentTest.balanceSheetAccountRowsAndBothSidesMatchIndependentRecipe",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "استعراض عرضي"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "كود الفاتورة المرحلة",
+          "value": "1"
+        },
+        {
+          "name": "نطاق البيانات",
+          "value": "فاتورة واحدة ثابتة لقراءة التقارير داخل هذه المجموعة فقط"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "Invoice.FinancialStatementReportContentTest.incomeStatementLeafRowsAndProfitMatchIndependentPostingRecipe",
+      "parameters": [
+        {
+          "name": "كود الفاتورة المرحلة",
+          "value": "1"
+        },
+        {
+          "name": "نطاق البيانات",
+          "value": "فاتورة واحدة ثابتة لقراءة التقارير داخل هذه المجموعة فقط"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "status": "failed",
+      "message": "يجب أن تظهر خلية واحدة للقيمة اجمالي المدين expected [1] but found [0]\nOUTCOME:NEEDS_REVIEW"
+    },
+    {
+      "method": "Invoice.FinancialStatementReportContentTest.incomeStatementRevenueParentEqualsOnlyItsOwnPostedChild",
+      "parameters": [
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "كود الفاتورة المرحلة",
+          "value": "1"
+        },
+        {
+          "name": "نطاق البيانات",
+          "value": "فاتورة واحدة ثابتة لقراءة التقارير داخل هذه المجموعة فقط"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 256588,
+    "status": 1
+  },
+  "cleanup": {
+    "profile": "business-36f12b32483caa63",
+    "status": "DELETED"
+  }
+}

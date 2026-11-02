@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: يراجع بحث الاسم والنتيجة الخالية ومسح البحث في ست قوائم للبيانات الأساسية، ومطابقة صفين في المخازن وجهات الصرف دون افتراض بحث غير موجود، وحالات بحث البنوك المستقلة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Basic master rendered filters and unfiltered list values" parallel="none" configfailurepolicy="continue">
+  <test name="Independent basic master searches and displayed values" preserve-order="true">
+    <classes>
+      <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest"/>
+      <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.BankListFilterValuesTest"/>
+    </classes>
+  </test>
+</suite>

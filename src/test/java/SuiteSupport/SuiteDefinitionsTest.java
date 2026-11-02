@@ -3,13 +3,6 @@
  */
 package SuiteSupport;
 
-import java.lang.reflect.Method;
-import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-import java.util.regex.Pattern;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
@@ -17,6 +10,14 @@ import org.testng.xml.XmlClass;
 import org.testng.xml.XmlSuite;
 import org.testng.xml.XmlTest;
 import org.testng.xml.internal.Parser;
+
+import java.lang.reflect.Method;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.regex.Pattern;
 
 public final class SuiteDefinitionsTest {
     private static final Path RESOURCES = Path.of("src", "test", "resources");
@@ -112,9 +113,7 @@ public final class SuiteDefinitionsTest {
                 13,
                 "Core availability plus representative new screens and access protection");
         Assert.assertEquals(
-                sanity.size(),
-                56,
-                "Focused screen checks after removal of the unavailable audit screen");
+                sanity.size(), 57, "Focused screen checks plus one account-group list data case");
         Assert.assertEquals(
                 e2e.size(),
                 41,

@@ -1,0 +1,18 @@
+{
+  "executionType": "Local Chrome data URI, no ERP data/session",
+  "status": "PASSED",
+  "log": "target/financial-allocation-local-probe.log",
+  "contracts": [
+    "Two exact invoice rows receive25/50 and modal saves once",
+    "Single-invoice API remains compatible; unrelated row unchanged",
+    "Zero amount rejected before opening modal",
+    "Ambiguous repeated code rejected without saving"
+  ],
+  "fixtureLocalVerification": {
+    "tests": 20,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-financial-multiple-invoice-local.log"
+  }
+}

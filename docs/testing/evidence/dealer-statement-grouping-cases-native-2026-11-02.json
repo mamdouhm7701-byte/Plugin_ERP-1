@@ -1,0 +1,382 @@
+{
+  "completeCoverage": false,
+  "scope": "Public NetBased Continuous;16 independent region/main dealer matching/conflicting cases across customer/supplier detail/total. Exact request IDs, saved links, displayed region name, owned100.25 code/amounts/totals and excluded control40 checked. Immutable class-local data; no generic inherited cases.",
+  "results": [
+    {
+      "method": "FinancialMovementsTest.DealerStatementGroupingFilterTest.matchingGroupReturnsOwnedDealerRegionAndCorrectAmounts",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "إجمالي"
+        },
+        {
+          "name": "الفلتر",
+          "value": "المناطق"
+        },
+        {
+          "name": "قيمة الفلتر",
+          "value": "مطابقة لبيانات المتعامل"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementGroupingFilterTest.conflictingGroupExcludesOwnedDealerMovement",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "تفصيلي"
+        },
+        {
+          "name": "الفلتر",
+          "value": "المتعامل الرئيسي"
+        },
+        {
+          "name": "قيمة الفلتر",
+          "value": "مختلفة عن بيانات المتعامل"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementGroupingFilterTest.matchingGroupReturnsOwnedDealerRegionAndCorrectAmounts",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "تفصيلي"
+        },
+        {
+          "name": "الفلتر",
+          "value": "المناطق"
+        },
+        {
+          "name": "قيمة الفلتر",
+          "value": "مطابقة لبيانات المتعامل"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementGroupingFilterTest.conflictingGroupExcludesOwnedDealerMovement",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "إجمالي"
+        },
+        {
+          "name": "الفلتر",
+          "value": "المناطق"
+        },
+        {
+          "name": "قيمة الفلتر",
+          "value": "مختلفة عن بيانات المتعامل"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementGroupingFilterTest.matchingGroupReturnsOwnedDealerRegionAndCorrectAmounts",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "تفصيلي"
+        },
+        {
+          "name": "الفلتر",
+          "value": "المتعامل الرئيسي"
+        },
+        {
+          "name": "قيمة الفلتر",
+          "value": "مطابقة لبيانات المتعامل"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementGroupingFilterTest.matchingGroupReturnsOwnedDealerRegionAndCorrectAmounts",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "تفصيلي"
+        },
+        {
+          "name": "الفلتر",
+          "value": "المناطق"
+        },
+        {
+          "name": "قيمة الفلتر",
+          "value": "مطابقة لبيانات المتعامل"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementGroupingFilterTest.conflictingGroupExcludesOwnedDealerMovement",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "إجمالي"
+        },
+        {
+          "name": "الفلتر",
+          "value": "المناطق"
+        },
+        {
+          "name": "قيمة الفلتر",
+          "value": "مختلفة عن بيانات المتعامل"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementGroupingFilterTest.conflictingGroupExcludesOwnedDealerMovement",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "إجمالي"
+        },
+        {
+          "name": "الفلتر",
+          "value": "المتعامل الرئيسي"
+        },
+        {
+          "name": "قيمة الفلتر",
+          "value": "مختلفة عن بيانات المتعامل"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementGroupingFilterTest.matchingGroupReturnsOwnedDealerRegionAndCorrectAmounts",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "إجمالي"
+        },
+        {
+          "name": "الفلتر",
+          "value": "المناطق"
+        },
+        {
+          "name": "قيمة الفلتر",
+          "value": "مطابقة لبيانات المتعامل"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementGroupingFilterTest.matchingGroupReturnsOwnedDealerRegionAndCorrectAmounts",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "إجمالي"
+        },
+        {
+          "name": "الفلتر",
+          "value": "المتعامل الرئيسي"
+        },
+        {
+          "name": "قيمة الفلتر",
+          "value": "مطابقة لبيانات المتعامل"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementGroupingFilterTest.matchingGroupReturnsOwnedDealerRegionAndCorrectAmounts",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "إجمالي"
+        },
+        {
+          "name": "الفلتر",
+          "value": "المتعامل الرئيسي"
+        },
+        {
+          "name": "قيمة الفلتر",
+          "value": "مطابقة لبيانات المتعامل"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementGroupingFilterTest.conflictingGroupExcludesOwnedDealerMovement",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "تفصيلي"
+        },
+        {
+          "name": "الفلتر",
+          "value": "المتعامل الرئيسي"
+        },
+        {
+          "name": "قيمة الفلتر",
+          "value": "مختلفة عن بيانات المتعامل"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementGroupingFilterTest.matchingGroupReturnsOwnedDealerRegionAndCorrectAmounts",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "تفصيلي"
+        },
+        {
+          "name": "الفلتر",
+          "value": "المتعامل الرئيسي"
+        },
+        {
+          "name": "قيمة الفلتر",
+          "value": "مطابقة لبيانات المتعامل"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementGroupingFilterTest.conflictingGroupExcludesOwnedDealerMovement",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "تفصيلي"
+        },
+        {
+          "name": "الفلتر",
+          "value": "المناطق"
+        },
+        {
+          "name": "قيمة الفلتر",
+          "value": "مختلفة عن بيانات المتعامل"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementGroupingFilterTest.conflictingGroupExcludesOwnedDealerMovement",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "إجمالي"
+        },
+        {
+          "name": "الفلتر",
+          "value": "المتعامل الرئيسي"
+        },
+        {
+          "name": "قيمة الفلتر",
+          "value": "مختلفة عن بيانات المتعامل"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementGroupingFilterTest.conflictingGroupExcludesOwnedDealerMovement",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        },
+        {
+          "name": "طريقة العرض",
+          "value": "تفصيلي"
+        },
+        {
+          "name": "الفلتر",
+          "value": "المناطق"
+        },
+        {
+          "name": "قيمة الفلتر",
+          "value": "مختلفة عن بيانات المتعامل"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 379672,
+    "status": 0
+  },
+  "cleanup": {
+    "profile": "business-4d432349e98ce1fc",
+    "status": "DELETED"
+  }
+}

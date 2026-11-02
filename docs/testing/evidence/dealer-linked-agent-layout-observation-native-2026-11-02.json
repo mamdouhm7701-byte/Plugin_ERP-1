@@ -1,0 +1,80 @@
+{
+  "completeCoverage": false,
+  "executionType": "Linked-master layout observation, not final eight independent assertion cases",
+  "scope": "Public NetBased Continuous, master dealer agentId persisted and checked along with saved movement agent. Matched master agent includes own party; conflicting agent excludes it for both dealer types/layouts.",
+  "observations": [
+    {
+      "supplier": false,
+      "button": "تفصيلي",
+      "matchedMasterAgent": true,
+      "ownedPartyPresent": true,
+      "ownedNotesPresent": true,
+      "agentFilterSent": true
+    },
+    {
+      "supplier": false,
+      "button": "تفصيلي",
+      "matchedMasterAgent": false,
+      "ownedPartyPresent": false,
+      "ownedNotesPresent": false,
+      "agentFilterSent": true
+    },
+    {
+      "supplier": false,
+      "button": "إجمالي",
+      "matchedMasterAgent": true,
+      "ownedPartyPresent": true,
+      "ownedNotesPresent": false,
+      "agentFilterSent": true
+    },
+    {
+      "supplier": false,
+      "button": "إجمالي",
+      "matchedMasterAgent": false,
+      "ownedPartyPresent": false,
+      "ownedNotesPresent": false,
+      "agentFilterSent": true
+    },
+    {
+      "supplier": true,
+      "button": "تفصيلي",
+      "matchedMasterAgent": true,
+      "ownedPartyPresent": true,
+      "ownedNotesPresent": true,
+      "agentFilterSent": true
+    },
+    {
+      "supplier": true,
+      "button": "تفصيلي",
+      "matchedMasterAgent": false,
+      "ownedPartyPresent": false,
+      "ownedNotesPresent": false,
+      "agentFilterSent": true
+    },
+    {
+      "supplier": true,
+      "button": "إجمالي",
+      "matchedMasterAgent": true,
+      "ownedPartyPresent": true,
+      "ownedNotesPresent": false,
+      "agentFilterSent": true
+    },
+    {
+      "supplier": true,
+      "button": "إجمالي",
+      "matchedMasterAgent": false,
+      "ownedPartyPresent": false,
+      "ownedNotesPresent": false,
+      "agentFilterSent": true
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 227731,
+    "status": 0
+  },
+  "cleanup": {
+    "profile": "business-aa3aebad9fb296b8",
+    "status": "DELETED"
+  },
+  "diagnosis": "Initial empty matched-filter result came from missing master-data agent link. No application defect registered from that setup assumption."
+}

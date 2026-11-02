@@ -1,0 +1,69 @@
+{
+  "completeCoverage": false,
+  "scope": "Ten independent table value/name/code/unmatched/reset cases. Native table nature displays Debit; expected exact value corrected. One additional search-control observation probe is not counted as business coverage.",
+  "results": [
+    {
+      "method": "CoverageTest.AccountTableValuesTest.tableShowsEachOwnedRootWithItsTypeLevelAndZeroBalance",
+      "screen": "دليل الحسابات",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterSearchControlsProbe.inspectVisibleBasicMasterSearchControls",
+      "screen": "",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTableValuesTest.unmatchedFilterClearsPreviousMatchingRow",
+      "screen": "دليل الحسابات",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTableValuesTest.nameFilterReturnsOnlyMatchingRootAndItsValues",
+      "screen": "مراكز التكلفة",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTableValuesTest.codeFilterReturnsOnlyMatchingRootAndItsValues",
+      "screen": "دليل الحسابات",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTableValuesTest.tableShowsEachOwnedRootWithItsTypeLevelAndZeroBalance",
+      "screen": "مراكز التكلفة",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTableValuesTest.clearingFilterRestoresOriginalVisibleTablePage",
+      "screen": "دليل الحسابات",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTableValuesTest.clearingFilterRestoresOriginalVisibleTablePage",
+      "screen": "مراكز التكلفة",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTableValuesTest.nameFilterReturnsOnlyMatchingRootAndItsValues",
+      "screen": "دليل الحسابات",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTableValuesTest.unmatchedFilterClearsPreviousMatchingRow",
+      "screen": "مراكز التكلفة",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTableValuesTest.codeFilterReturnsOnlyMatchingRootAndItsValues",
+      "screen": "مراكز التكلفة",
+      "status": "passed"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 145367,
+    "status": 0
+  },
+  "cleanup": {
+    "profile": "business-39e3d7ddace62d55",
+    "status": "DELETED"
+  }
+}

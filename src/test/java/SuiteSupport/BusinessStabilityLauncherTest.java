@@ -3,9 +3,10 @@
  */
 package SuiteSupport;
 
-import java.nio.file.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import java.nio.file.*;
 
 public final class BusinessStabilityLauncherTest {
     @Test
@@ -29,7 +30,7 @@ public final class BusinessStabilityLauncherTest {
         var evidence =
                 new org.json.JSONObject(
                         Files.readString(output.resolve("selection-manifest.json")));
-        Assert.assertEquals(evidence.getJSONArray("expectedMethods").length(), 7);
+        Assert.assertEquals(evidence.getJSONArray("expectedMethods").length(), 8);
         Assert.assertEquals(evidence.getJSONArray("explicitlyExcludedMethods").length(), 3);
         Assert.assertTrue(
                 evidence.getJSONArray("expectedMethods")
@@ -58,7 +59,8 @@ public final class BusinessStabilityLauncherTest {
         engine.run();
         Assert.assertTrue(
                 altered.get(),
-                "Business planning must replace the starting suite without an immutable-list failure");
+                "Business planning must replace the starting suite without an immutable-list"
+                    + " failure");
     }
 
     @Test

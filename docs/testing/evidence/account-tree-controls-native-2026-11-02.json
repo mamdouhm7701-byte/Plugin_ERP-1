@@ -1,0 +1,53 @@
+{
+  "completeCoverage": false,
+  "scope": "Visible controls on owned Accounts and CostCenters roots; observation only, not filter execution",
+  "controls": {
+    "CostCentersControls": {
+      "headers": [],
+      "fieldLabels": [
+        "arabicName",
+        "code",
+        "currentCredit",
+        "currentDebit",
+        "englishName",
+        "level",
+        "prevCredit",
+        "prevDebit",
+        "search"
+      ],
+      "buttonText": [
+        "جديد",
+        "حذف",
+        "حفظ"
+      ]
+    },
+    "AccountsControls": {
+      "headers": [],
+      "fieldLabels": [
+        "arabicName",
+        "code",
+        "currentCredit",
+        "currentDebit",
+        "englishName",
+        "level",
+        "prevCredit",
+        "prevDebit",
+        "search"
+      ],
+      "buttonText": [
+        "جديد",
+        "حذف",
+        "حفظ"
+      ]
+    }
+  },
+  "outcome": {
+    "elapsedMillis": 43623,
+    "status": 0
+  },
+  "cleanup": {
+    "profile": "business-f55348b23ff9f0d0",
+    "status": "DELETED"
+  },
+  "next": "Native qualification of AccountTreeValuesTest; no full coverage claim"
+}

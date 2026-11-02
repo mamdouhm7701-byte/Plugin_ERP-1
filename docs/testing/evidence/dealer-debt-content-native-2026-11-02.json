@@ -1,0 +1,36 @@
+{
+  "completeCoverage": false,
+  "scope": "Public NetBased Continuous;2 independent customer/supplier current unpaid invoice debt reports. Net115 independent policy calculation, Credit/no payments, exact dealer/as-of date, current and1–30 amounts/totals115, remaining age buckets0, excluded other dealer. Future aging boundaries and partial payments remain open.",
+  "results": [
+    {
+      "method": "FinancialMovementsTest.DealerDebtReportContentTest.currentUnpaidInvoiceMatchesDebtBucketsAndExcludesOtherDealer",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtReportContentTest.currentUnpaidInvoiceMatchesDebtBucketsAndExcludesOtherDealer",
+      "parameters": [
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 242846,
+    "status": 0
+  },
+  "cleanup": {
+    "profile": "business-f66e1cc00d647230",
+    "status": "DELETED"
+  }
+}

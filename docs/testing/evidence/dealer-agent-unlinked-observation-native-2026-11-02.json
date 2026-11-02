@@ -1,0 +1,14 @@
+{
+  "completeCoverage": false,
+  "executionType": "Observation only, not failed/passed agent-filter business oracle",
+  "scope": "Customers/suppliers have no master agentId in this round. UI-saved receipt/payment has agent verified by existing persistence assertions. Selecting either agent returns no movements in both layouts.",
+  "diagnosis": "Dealer form observed selectedItem.agentId exists; linked-master replay required before classifying any application failure. No bug registered from this observation.",
+  "outcome": {
+    "elapsedMillis": 214380,
+    "status": 0
+  },
+  "cleanup": {
+    "profile": "business-550fa023ba17a035",
+    "status": "DELETED"
+  }
+}

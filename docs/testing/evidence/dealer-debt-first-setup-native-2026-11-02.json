@@ -1,0 +1,25 @@
+{
+  "completeCoverage": false,
+  "scope": "First debt-aging layout attempt; both failed before reports, no report defect classification",
+  "results": [
+    {
+      "method": "FinancialMovementsTest.DealerDebtReportLayoutProbe.inspectKnownUnpaidInvoiceDebtAge",
+      "status": "failed",
+      "message": "Fixture create Items: {\"title\":\"Bad Request\",\"errors\":[{\"code\":\"Item.DuplicateBarcode\",\"message\":\"الباركود {barcode} مستخدم مسبقاً\"}]}\nOUTCOME:NEEDS_REVIEW"
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtReportLayoutProbe.inspectKnownUnpaidInvoiceDebtAge",
+      "status": "failed",
+      "message": "المبلغ غير مطابق: المتوقع 100، الفعلي 115؛ السماح للعشري ±0.3، والمبلغ الصحيح مطابق تمامًا expected [true] but found [false]\nOUTCOME:NEEDS_REVIEW"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 139304,
+    "status": 1
+  },
+  "cleanup": {
+    "profile": "business-1f35d914983bc228",
+    "status": "DELETED"
+  },
+  "correction": "NetBased expected115 rather than100; invoice fixture barcode now case-scoped, verified locally25tests. Replay is separate."
+}

@@ -7,12 +7,15 @@ import Plugin_ERP.Enums.Pages;
 import Plugin_ERP.System_Modules.Login.Abstract;
 import Plugin_ERP.Util.FormInteractions;
 import Plugin_ERP.Util.PropertyReader;
+
 import io.qameta.allure.Step;
+
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.*;
+
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.util.*;
-import org.openqa.selenium.*;
-import org.openqa.selenium.support.ui.*;
 
 public class FinancialMovementPage extends Abstract {
     private final FinancialChoiceControls choiceControls;
@@ -66,7 +69,8 @@ public class FinancialMovementPage extends Abstract {
                             d
                                     .findElements(
                                             By.xpath(
-                                                    "//button[@data-action-type='new' and normalize-space()='جديد']"))
+                                                    "//button[@data-action-type='new' and"
+                                                            + " normalize-space()='جديد']"))
                                     .stream()
                                     .filter(WebElement::isDisplayed)
                                     .findFirst()
@@ -180,48 +184,12 @@ public class FinancialMovementPage extends Abstract {
 
     @Step("تخصيص المبلغ لفاتورة الاختبار فقط: {invoiceCode}")
     public void allocate(String invoiceCode, String amount) {
-        click(By.xpath("//button[translate(normalize-space(.),' ','')='حفظوتخصيص']"));
-        WebElement row =
-                ready.until(
-                        d ->
-                                d.findElements(By.cssSelector(".modal.show tbody tr")).stream()
-                                        .filter(WebElement::isDisplayed)
-                                        .filter(
-                                                r ->
-                                                        r
-                                                                .findElements(By.cssSelector("td"))
-                                                                .stream()
-                                                                .anyMatch(
-                                                                        c ->
-                                                                                c.getText()
-                                                                                        .trim()
-                                                                                        .equals(
-                                                                                                invoiceCode)))
-                                        .findFirst()
-                                        .orElse(null));
-        WebElement value = row.findElement(By.cssSelector("input[type='number']"));
-        ready.until(
-                d -> {
-                    value.click();
-                    value.sendKeys(Keys.CONTROL + "a");
-                    value.sendKeys(amount);
-                    value.sendKeys(Keys.END);
-                    value.sendKeys(Keys.TAB);
-                    try {
-                        return new java.math.BigDecimal(value.getDomProperty("value"))
-                                        .compareTo(new java.math.BigDecimal(amount))
-                                == 0;
-                    } catch (NumberFormatException invalid) {
-                        Plugin_ERP.Bots.LogUtils.debug(
-                                "FinancialMovementPage condition unavailable: "
-                                        + invalid.getClass().getSimpleName());
-                        return false;
-                    }
-                });
-        // Allocation is committed by the modal's own Save button.
-        click(
-                By.xpath(
-                        "//div[contains(@class,'modal') and contains(@class,'show')]//button[normalize-space()='حفظ']"));
+        allocate(Map.of(invoiceCode, amount));
+    }
+
+    @Step("تخصيص مبالغ محددة لفواتير التجربة المختارة")
+    public void allocate(Map<String, String> invoices) {
+        new FinancialAllocationControls(this, driver, ready).allocate(invoices);
     }
 
     public List<String> validationMessages() {
@@ -244,6 +212,11 @@ public class FinancialMovementPage extends Abstract {
 
     public void identifyMovement(String note, Object code) {
         records.identifyMovement(note, code);
+    }
+
+    @Step("قراءة علامة الخضوع للضريبة في صف السند المحدد")
+    public boolean taxAppliedInList(String note) {
+        return records.taxApplied(note);
     }
 
     @Step("إغلاق الحركة دون حفظ")

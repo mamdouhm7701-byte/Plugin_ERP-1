@@ -49,3 +49,33 @@ DEC-011 (2026-11-01): User Story approval is the only routine approval gate in a
 ## Questions deferred until materially relevant
 
 No answer is required to complete static onboarding. For the first affected feature establish the intended role/approval matrix, accounting/tax/rounding examples, definitive hire-date inclusion if relevant, and authorized environment/data/execution scope. Existing DOC statements of owner approval are historical provenance, not new revision-specific automation approvals in this workflow.
+
+## Native coverage interpretation — 2026-11-02
+
+- LIVE observation: account/cost-center tree search marks matching labels with searched-text and retains other roots. Tests now verify positive highlighting, exclusion from highlighting, unmatched transition and reset. This records observed navigation behavior, not a new owner-approved product filtering requirement.
+- LIVE observation: Stores and ExchangeDestinations lists currently expose no search input. Do not invent six filter cases or classify missing locators as application defects; cover both owned rows and keep absence explicit. Six other basic lists have 18 independently executed search cases.
+- TEST/SRC: classified IncomeList/Credit account fixtures are opt-in for financial-statement data. Existing Debit/Budget defaults, role ownership and reverse cleanup remain; incompatible role reuse is rejected before another write. Default posting replay passed; statement layout/content qualification remains separate.
+- The manual Excel/HTML handover remains after full requested coverage, with actual UI data/steps and blank manual execution status. Native/local evidence never fabricates manual passes.
+
+## Statement report evidence boundaries — 2026-11-02
+
+- Financial-statement account type/nature/parent/code is verified after persistence, before posting. Company VAT15 is checked; item exemption is asserted only for ItemBased because NetBased application readback may force taxable status.
+- A missing parent row is not automatically ACC-REPORT-001. That issue requires the exact isolated revenue-parent monetary signature after identity/code validation. One replay missing the parent remains NEEDS_REVIEW; no retries or weakened assertion conceal it.
+- Periodic inventory has no immediate cost posting. With zero balances hidden, the empty debit section and its zero total are omitted. Leaf/profit review now explicitly shows zero balances and requires the actual zero total, preserving the independent oracle.
+
+- Follow-up LIVE rendering diagnostic confirmed the missing revenue-parent name/code is absent from actual report text boxes and screenshot, while the owned child is present. This supports separate ACC-REPORT-002 after leaf/identity/setup checks; prior raw NEEDS_REVIEW results remain unchanged. Local34 classification/reader/description/suite checks passed. No generic missing-row signature is adopted.
+
+- Agent report filter observation without master dealer agentId returned empty even for the saved movement agent. Do not adopt transaction-agent semantics or file a bug yet. Prior native dealer-form binding evidence includes selectedItem.agentId; linked-master replay prepared. FinancialDealerFixtures keeps default customer/supplier payloads unchanged and only explicitly requested agent links incur persisted identity/nature/link checks. Local21 passed, including cleanup and incompatible/cached-link rejection.
+
+- Report date controls format the same date differently after blur. Compare calendar meaning using existing DocumentDates, not literal ISO display text; request dates are still checked exactly against observed ISO serialization. Initial date failures were test implementation issues, no application defect registered.
+- LIVE period observation separates saved customer/supplier movement from prior balance: source before chosen period contributes only to opening/closing, within inclusive endpoints contributes turnover, after chosen period contributes neither. Implemented oracle uses known input100.25 and dates, never report amounts. Named native12-case qualification pending; other report business/filters remain open.
+
+- Debt report scope qualification uses known current unpaid invoice only. Supplier purchase readback omits dueDate/paid in this environment; no due-date/partial-payment oracle invented. Saved Credit, no requested payments and report balance/bucket totals checked independently. Future age-boundary probe is observed behavior until explicit boundaries are documented; labels alone are ambiguous about day30 inclusion.
+
+- Full-settlement business cases reuse the existing partial-payment creation/allocation/persistence flow, with a distinct method per case type. Zero-debt report assertion requires real current-balance header and total row, no dealer identity and no monetary cells between table headers and total; a blank page cannot pass.
+- Persisted agentId null recurred once in four-case qualification after full-settlement cases passed. Existing agent assertions retained. Added safe request-vs-stored relationship evidence on assertion failure,22 focused local checks passed. Do not label this application/test defect until evidence supports it, or erase previous failures after successful replay.
+
+- A financial dropdown click is not completion evidence:require the chosen value to appear in its existing visible selected element before continuing. Scope is FinancialChoiceControls, preserving legacy matching and callers. A timeout keeps its original cause even if diagnostic collection fails. This is a synchronization improvement, not proof that earlier intermittent persisted-agent-null failures are fixed.
+- Debt agent/region filters use persisted master-dealer links as explicit prerequisites, reuse immutable input pairs only inside their class, and assert requested IDs plus report amounts and exclusions. They remain exclusive classes; no shared mutable financial balances or new INDEPENDENT allowlisting.
+
+- Native expense/income list readback confirms distinct type/account columns:direct mode must leave type empty, typed mode must leave account empty. Code is matched to persisted owned movement identity; date/value/type/account expectations come from chosen inputs. Lists expose no Notes column. Posting and tax icons are not validated by empty text and remain explicit follow-up work.

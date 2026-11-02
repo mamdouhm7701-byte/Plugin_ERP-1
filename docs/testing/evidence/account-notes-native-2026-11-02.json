@@ -1,0 +1,92 @@
+{
+  "completeCoverage": false,
+  "issue": "ACC-MASTER-002",
+  "source": "target\\coverage-account-notes-group-filters-live-2026-11-02",
+  "priorSources": [
+    "target/coverage-chart-account-lifecycle-live-2026-11-02",
+    "target/coverage-tree-notes-settled-replay-live-2026-11-02"
+  ],
+  "uiSnapshotsBeforeDiagnosticApiRead": [
+    {
+      "inputs": [
+        {
+          "id": "accCode",
+          "name": "accCode",
+          "value": "8004939"
+        },
+        {
+          "id": "arabicName",
+          "name": "arabicName",
+          "value": "QA-BD-create-db09f533-79d-fd10a584-e79"
+        },
+        {
+          "id": "__BVID__1283",
+          "name": "englishName",
+          "value": "English QA-BD-create-db09f533-79d-fd10a584-e79"
+        },
+        {
+          "id": "textarea",
+          "name": "",
+          "value": ""
+        }
+      ],
+      "loadingElements": [
+        {
+          "classes": {
+            "animVal": "spinner feather feather-settings",
+            "baseVal": "spinner feather feather-settings"
+          },
+          "id": ""
+        }
+      ]
+    },
+    {
+      "inputs": [
+        {
+          "id": "code",
+          "name": "costCentercode",
+          "value": "9231518"
+        },
+        {
+          "id": "arabicName",
+          "name": "arabicName",
+          "value": "QA-BD-create-35ffc2b0-fa9-f0153d66-ad5"
+        },
+        {
+          "id": "__BVID__663",
+          "name": "englishName",
+          "value": "English QA-BD-create-35ffc2b0-fa9-f0153d66-ad5"
+        },
+        {
+          "id": "textarea",
+          "name": "",
+          "value": ""
+        }
+      ],
+      "loadingElements": [
+        {
+          "classes": {
+            "animVal": "spinner feather feather-settings",
+            "baseVal": "spinner feather feather-settings"
+          },
+          "id": ""
+        }
+      ]
+    }
+  ],
+  "interpretation": "Account form shows matching accCode, arabicName and englishName, with empty textarea after15seconds. Only visible spinner is appearance settings SVG icon, not form data loading. Earlier failure screenshot loading was produced by subsequent fixture diagnostic read; initial loading hypothesis not confirmed. Same code and name save/readback tracked.",
+  "cleanup": {
+    "originalSource": "target/coverage-account-notes-group-filters-live-2026-11-02",
+    "profile": "business-4d28792bdd6ab56f",
+    "status": "DELETED"
+  },
+  "classificationReplay": {
+    "source": "target\\coverage-account-notes-group-filter-replay-live-2026-11-02",
+    "classifiedIssue": "ACC-MASTER-002",
+    "outcome": "APPLICATION_DEFECT",
+    "cleanup": {
+      "profile": "business-f9d642c884298d54",
+      "status": "DELETED"
+    }
+  }
+}

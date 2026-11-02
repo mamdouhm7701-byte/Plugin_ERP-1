@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: عشر حالات مستقلة لمطابقة قيم أعمدة جدول الحسابات ومراكز التكلفة والبحث بالاسم والكود والبحث غير الموجود واسترجاع الصفحة الأصلية بعد مسح البحث. لا يكرر فحوص الشجرة أو الإضافة والتعديل والحذف. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Account and cost center table values and filters" parallel="none" configfailurepolicy="continue">
+  <test name="Independent table values and filters" preserve-order="true">
+    <classes><class name="CoverageTest.AccountTableValuesTest"/></classes>
+  </test>
+</suite>

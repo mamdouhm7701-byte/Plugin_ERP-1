@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: حالتان لأثر سداد25 وتخصيصه لفاتورة آجلة على أعمار ديون العميل والمورد. يطابق ارتباط السند والمتبقي90 عند صافي115، وفئات العمر والإجماليات، ثم ينظف بيانات التجربة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Customer and supplier allocated partial payment debt" parallel="none" configfailurepolicy="continue">
+  <test name="Independent partial settlement report values" preserve-order="true"><classes>
+    <class name="FinancialMovementsTest.DealerDebtPartialPaymentTest"><methods>
+      <include name="allocatedPartialPaymentMatchesRemainingDebtAndReportTotals"/>
+    </methods></class>
+  </classes></test>
+</suite>

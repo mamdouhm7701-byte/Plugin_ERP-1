@@ -1,0 +1,141 @@
+{
+  "completeCoverage": false,
+  "executionType": "Two native layout observation cases,12 captured combinations; final12 independent cases pending",
+  "scope": "Public NetBased Continuous, receipt/payment100.25; dates before/on/after source day in both layouts. Same-day sends inclusive ISO dates; earlier period0; later period opening signed100.25 and no period turnover.",
+  "observations": [
+    {
+      "supplier": false,
+      "button": "تفصيلي",
+      "shiftDays": -1,
+      "sourceDate": "2026-11-02",
+      "selectedDate": "2026-11-01",
+      "sentFromDate": "2026-11-01",
+      "sentToDate": "2026-11-01",
+      "movementNotesPresent": false
+    },
+    {
+      "supplier": false,
+      "button": "إجمالي",
+      "shiftDays": -1,
+      "sourceDate": "2026-11-02",
+      "selectedDate": "2026-11-01",
+      "sentFromDate": "2026-11-01",
+      "sentToDate": "2026-11-01",
+      "movementNotesPresent": false
+    },
+    {
+      "supplier": false,
+      "button": "تفصيلي",
+      "shiftDays": 0,
+      "sourceDate": "2026-11-02",
+      "selectedDate": "2026-11-02",
+      "sentFromDate": "2026-11-02",
+      "sentToDate": "2026-11-02",
+      "movementNotesPresent": true
+    },
+    {
+      "supplier": false,
+      "button": "إجمالي",
+      "shiftDays": 0,
+      "sourceDate": "2026-11-02",
+      "selectedDate": "2026-11-02",
+      "sentFromDate": "2026-11-02",
+      "sentToDate": "2026-11-02",
+      "movementNotesPresent": false
+    },
+    {
+      "supplier": false,
+      "button": "تفصيلي",
+      "shiftDays": 1,
+      "sourceDate": "2026-11-02",
+      "selectedDate": "2026-11-03",
+      "sentFromDate": "2026-11-03",
+      "sentToDate": "2026-11-03",
+      "movementNotesPresent": false
+    },
+    {
+      "supplier": false,
+      "button": "إجمالي",
+      "shiftDays": 1,
+      "sourceDate": "2026-11-02",
+      "selectedDate": "2026-11-03",
+      "sentFromDate": "2026-11-03",
+      "sentToDate": "2026-11-03",
+      "movementNotesPresent": false
+    },
+    {
+      "supplier": true,
+      "button": "تفصيلي",
+      "shiftDays": -1,
+      "sourceDate": "2026-11-02",
+      "selectedDate": "2026-11-01",
+      "sentFromDate": "2026-11-01",
+      "sentToDate": "2026-11-01",
+      "movementNotesPresent": false
+    },
+    {
+      "supplier": true,
+      "button": "إجمالي",
+      "shiftDays": -1,
+      "sourceDate": "2026-11-02",
+      "selectedDate": "2026-11-01",
+      "sentFromDate": "2026-11-01",
+      "sentToDate": "2026-11-01",
+      "movementNotesPresent": false
+    },
+    {
+      "supplier": true,
+      "button": "تفصيلي",
+      "shiftDays": 0,
+      "sourceDate": "2026-11-02",
+      "selectedDate": "2026-11-02",
+      "sentFromDate": "2026-11-02",
+      "sentToDate": "2026-11-02",
+      "movementNotesPresent": true
+    },
+    {
+      "supplier": true,
+      "button": "إجمالي",
+      "shiftDays": 0,
+      "sourceDate": "2026-11-02",
+      "selectedDate": "2026-11-02",
+      "sentFromDate": "2026-11-02",
+      "sentToDate": "2026-11-02",
+      "movementNotesPresent": false
+    },
+    {
+      "supplier": true,
+      "button": "تفصيلي",
+      "shiftDays": 1,
+      "sourceDate": "2026-11-02",
+      "selectedDate": "2026-11-03",
+      "sentFromDate": "2026-11-03",
+      "sentToDate": "2026-11-03",
+      "movementNotesPresent": false
+    },
+    {
+      "supplier": true,
+      "button": "إجمالي",
+      "shiftDays": 1,
+      "sourceDate": "2026-11-02",
+      "selectedDate": "2026-11-03",
+      "sentFromDate": "2026-11-03",
+      "sentToDate": "2026-11-03",
+      "movementNotesPresent": false
+    }
+  ],
+  "localReaderVerification": {
+    "status": "PASSED",
+    "capturedLayouts": 12,
+    "log": "target/dealer-date-table-local-probe.log",
+    "negativeContract": "Wrong200.25 expected amount rejected; not a new ERP run."
+  },
+  "outcome": {
+    "elapsedMillis": 202916,
+    "status": 0
+  },
+  "cleanup": {
+    "profile": "business-cbde1661b2385836",
+    "status": "DELETED"
+  }
+}

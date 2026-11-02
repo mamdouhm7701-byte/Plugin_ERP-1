@@ -1,0 +1,20 @@
+{
+  "completeCoverage": false,
+  "scope": "Public NetBased Continuous; supplier-only explicit replay of allocated partial settlement115−25=90. Saved source/payment/allocation identities and values, request filters, remaining current/age bucket and totals90, other buckets0.",
+  "results": [
+    {
+      "method": "FinancialMovementsTest.DealerDebtPartialPaymentTest.allocatedPartialPaymentMatchesRemainingDebtAndReportTotals",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 155704,
+    "status": 0
+  },
+  "cleanup": {
+    "profile": "business-df4ab634eb8ac77a",
+    "status": "DELETED"
+  },
+  "qualification": "Customer passed prior round; supplier prior setup script timeout preserved. This replay does not erase it or prove a fully stable combined run."
+}

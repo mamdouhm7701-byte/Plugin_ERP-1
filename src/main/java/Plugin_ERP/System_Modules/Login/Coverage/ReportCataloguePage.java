@@ -20,6 +20,8 @@ public final class ReportCataloguePage implements AutoCloseable {
     private String main;
     private final Set<String> opened = new HashSet<>();
     private final Map<String, String> choices = new LinkedHashMap<>();
+    private final Map<String, Boolean> checkboxChoices = new LinkedHashMap<>();
+    private final Map<String, String> dateChoices = new LinkedHashMap<>();
 
     public ReportCataloguePage(WebDriver driver) {
         this.driver = driver;
@@ -30,6 +32,8 @@ public final class ReportCataloguePage implements AutoCloseable {
     @Step("فتح تقرير {reportLabel} من شاشة {catalogueTitle}")
     public void open(String route, String catalogueTitle, String reportLabel, String reportKey) {
         choices.clear();
+        checkboxChoices.clear();
+        dateChoices.clear();
         screen.open(route, catalogueTitle);
         screen.click(
                 By.xpath(
@@ -97,16 +101,106 @@ public final class ReportCataloguePage implements AutoCloseable {
                         });
     }
 
+    private WebElement checkboxInput(String label) {
+        return (WebElement)
+                ready.withMessage("لم يظهر اختيار التقرير بوضوح: " + label)
+                        .until(
+                                d ->
+                                        VueComponentAccess.execute(
+                                                d,
+                                                """
+                                                  const labels=[...document.querySelectorAll('label,legend')].filter(e=>e.getClientRects().length
+                                                    &&getComputedStyle(e).visibility!=='hidden'&&e.innerText.trim()===arguments[0]);
+                                                  const inputs=[...new Set(labels.flatMap(label=>{
+                                                    const linked=label.control||(label.htmlFor?document.getElementById(label.htmlFor):null);
+                                                    if(linked?.type==='checkbox')return [linked];
+                                                    const host=linked||label.closest('.custom-checkbox,.form-group,fieldset')||label.parentElement;
+                                                    const matches=[...host.querySelectorAll('input[type=checkbox]')];
+                                                    return matches.length===1?matches:[];
+                                                  }))];
+                                                  if(inputs.length>1)throw Error('Ambiguous report checkbox association');
+                                                  return inputs[0]||null;
+                                                """,
+                                                label));
+    }
+
+    @Step("تغيير علامة الاختيار {label} في التقرير")
+    public void checkbox(String label, boolean selected) {
+        Plugin_ERP.Util.NativeCheckbox.set(driver, checkboxInput(label), selected);
+        checkboxChoices.put(label, selected);
+    }
+
     @Step("تحديد كود المستند المطلوب في التقرير: {code}")
     public void code(String code) {
         screen.field("code", code);
     }
 
+    private By dateLocator(String label) {
+        String field =
+                switch (label) {
+                    case "من تاريخ" -> "fromDate";
+                    case "الي تاريخ", "إلى تاريخ" -> "toDate";
+                    default -> throw new IllegalArgumentException("حقل تاريخ غير معروف: " + label);
+                };
+        return By.cssSelector(
+                "fieldset[label-text='" + field + "'] input[placeholder='YYYY-MM-DD']");
+    }
+
+    private WebElement visibleDateInput(WebDriver current, String label) {
+        var inputs =
+                current.findElements(dateLocator(label)).stream()
+                        .filter(WebElement::isDisplayed)
+                        .distinct()
+                        .toList();
+        if (inputs.size() > 1) throw new IllegalStateException("حقل تاريخ التقرير ملتبس: " + label);
+        return inputs.isEmpty() ? null : inputs.getFirst();
+    }
+
+    private WebElement dateInput(String label) {
+        return ready.withMessage("لم يظهر حقل تاريخ التقرير بوضوح: " + label)
+                .until(d -> visibleDateInput(d, label));
+    }
+
+    @Step("اختيار {label} في التقرير: {isoDate}")
+    public void date(String label, String isoDate) {
+        String expected = java.time.LocalDate.parse(isoDate).toString();
+        dateInput(label);
+        screen.type(dateLocator(label), expected);
+        ready.ignoring(StaleElementReferenceException.class)
+                .withMessage("تاريخ التقرير لم يحتفظ بالقيمة " + expected + ": " + label)
+                .until(
+                        d -> {
+                            var input = visibleDateInput(d, label);
+                            if (input == null) return false;
+                            String actual = input.getDomProperty("value");
+                            return actual != null
+                                    && !actual.isBlank()
+                                    && Plugin_ERP.Util.DocumentDates.parse(actual)
+                                            .toString()
+                                            .equals(expected);
+                        });
+        dateChoices.put(label, expected);
+    }
+
     @Step("عرض التقرير باستخدام زر {button}")
     public void show(String button) {
         if (main != null) throw new IllegalStateException("أغلق التقرير الحالي قبل فتح تقرير آخر");
-        Map<String, String> displayed = new LinkedHashMap<>();
+        Map<String, Object> displayed = new LinkedHashMap<>();
         choices.forEach((label, value) -> displayed.put(label, awaitChoice(label, value)));
+        dateChoices.forEach(
+                (label, expected) -> {
+                    String actual = dateInput(label).getDomProperty("value");
+                    if (!Plugin_ERP.Util.DocumentDates.parse(actual).toString().equals(expected))
+                        throw new AssertionError("تاريخ التقرير تغير قبل العرض: " + label);
+                    displayed.put(label, actual);
+                });
+        checkboxChoices.forEach(
+                (label, expected) -> {
+                    boolean actual = checkboxInput(label).isSelected();
+                    if (actual != expected)
+                        throw new AssertionError("علامة اختيار التقرير تغيرت قبل العرض: " + label);
+                    displayed.put(label, actual);
+                });
         io.qameta.allure.Allure.addAttachment(
                 "الفلاتر الظاهرة لحظة عرض التقرير",
                 "application/json",
@@ -148,8 +242,8 @@ public final class ReportCataloguePage implements AutoCloseable {
                         const u=new URL(location.href),q=u.searchParams.get('q');
                         if(!q)return {reportName:u.searchParams.get('reportName'),parameterKeys:[]};
                         const p=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(q),c=>c.charCodeAt(0))));
-                        const allowed=['branchId','branchIds','dealerId','dealerIds','customerId','customerIds',
-                          'supplierId','supplierIds','agentId','expenseId','incomeId','paymentMethodId','storeId',
+                        const allowed=['branchId','branchIds','branchIdList','hideZeroBalances','dealerId','dealerIds','customerId','customerIds',
+                          'supplierId','supplierIds','agentId','areaId','mainDealerId','expenseId','incomeId','paymentMethodId','storeId',
                           'itemId','accountId','code','fromCode','toCode','fromDate','toDate','dateFrom','dateTo',
                           'groupBy','isDetailed','isTotal'];
                         const shape=v=>({kind:v===null?'null':Array.isArray(v)?'array':typeof v,
@@ -174,6 +268,36 @@ public final class ReportCataloguePage implements AutoCloseable {
         if (result.isEmpty())
             throw new AssertionError("التقرير لم يعرض خلايا بيانات قابلة للمراجعة");
         return result;
+    }
+
+    @Step("قراءة صفحات التقرير والتحقق من رقم كل صفحة")
+    public List<PrintedInvoiceAssertions.Cell> allPages(int maximumPages) {
+        if (maximumPages < 1) throw new IllegalArgumentException("حد الصفحات يجب أن يكون موجبًا");
+        goToPage(1);
+        int total =
+                Plugin_ERP.Util.ReportPageFooter.totalPages(cells())
+                        .orElseThrow(() -> new AssertionError("لم يظهر إجمالي صفحات التقرير"));
+        if (total > maximumPages)
+            throw new AssertionError(
+                    "التقرير يتجاوز حد المراجعة " + maximumPages + "؛ ضيق الفلاتر");
+        var result = new ArrayList<PrintedInvoiceAssertions.Cell>();
+        for (int number = 1; number <= total; number++) {
+            if (number != 1) goToPage(number);
+            var visibleCells = cells();
+            int actual = Plugin_ERP.Util.ReportPageFooter.currentPage(visibleCells).orElseThrow();
+            if (actual != number) throw new AssertionError("رقم الصفحة المقروءة لا يطابق المطلوب");
+            var pageCells = PrintedInvoiceAssertions.readTextBoxes(driver);
+            for (var cell : pageCells)
+                result.add(
+                        new PrintedInvoiceAssertions.Cell(
+                                cell.text(),
+                                cell.x(),
+                                cell.y(),
+                                cell.width(),
+                                cell.height(),
+                                "printed-" + number));
+        }
+        return List.copyOf(result);
     }
 
     @Step("الانتقال إلى صفحة التقرير رقم {number} والتحقق من رقمها في التذييل")

@@ -1,0 +1,134 @@
+{
+  "completeCoverage": false,
+  "scope": "Shared DOM snapshot replay: ten tree, four group-filter and ten new table cases. Three account-table expectations used Arabic Debit label while native table displays enum Debit; corrected test expectation without changing financial nature.",
+  "results": [
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.nameSearchHighlightsOnlyMatchingRoot",
+      "screen": "مراكز التكلفة",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.nameSearchHighlightsOnlyMatchingRoot",
+      "screen": "دليل الحسابات",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTableValuesTest.nameFilterReturnsOnlyMatchingRootAndItsValues",
+      "screen": "مراكز التكلفة",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTableValuesTest.tableShowsEachOwnedRootWithItsTypeLevelAndZeroBalance",
+      "screen": "دليل الحسابات",
+      "status": "failed"
+    },
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.unmatchedSearchDoesNotHighlightEitherRoot",
+      "screen": "مراكز التكلفة",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTableValuesTest.clearingFilterRestoresOriginalVisibleTablePage",
+      "screen": "مراكز التكلفة",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountGroupFilterValuesTest.clearingFilterRestoresBothOwnedGroups",
+      "screen": "",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountGroupFilterValuesTest.codeFilterReturnsOnlyMatchingGroup",
+      "screen": "",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.codeSearchHighlightsOnlyMatchingRoot",
+      "screen": "مراكز التكلفة",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTableValuesTest.codeFilterReturnsOnlyMatchingRootAndItsValues",
+      "screen": "دليل الحسابات",
+      "status": "failed"
+    },
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.clearingSearchRemovesHighlightAndKeepsBothRoots",
+      "screen": "دليل الحسابات",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.unmatchedSearchDoesNotHighlightEitherRoot",
+      "screen": "دليل الحسابات",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountGroupFilterValuesTest.exactNameFilterReturnsOnlyMatchingGroup",
+      "screen": "",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.clearingSearchRemovesHighlightAndKeepsBothRoots",
+      "screen": "مراكز التكلفة",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.selectingEachRecordShowsItsOwnCodeNamesAndZeroBalances",
+      "screen": "دليل الحسابات",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTableValuesTest.tableShowsEachOwnedRootWithItsTypeLevelAndZeroBalance",
+      "screen": "مراكز التكلفة",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.codeSearchHighlightsOnlyMatchingRoot",
+      "screen": "دليل الحسابات",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountGroupFilterValuesTest.unmatchedFilterShowsNoGroupRows",
+      "screen": "",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTreeValuesTest.selectingEachRecordShowsItsOwnCodeNamesAndZeroBalances",
+      "screen": "مراكز التكلفة",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTableValuesTest.nameFilterReturnsOnlyMatchingRootAndItsValues",
+      "screen": "دليل الحسابات",
+      "status": "failed"
+    },
+    {
+      "method": "CoverageTest.AccountTableValuesTest.unmatchedFilterClearsPreviousMatchingRow",
+      "screen": "دليل الحسابات",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTableValuesTest.clearingFilterRestoresOriginalVisibleTablePage",
+      "screen": "دليل الحسابات",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTableValuesTest.codeFilterReturnsOnlyMatchingRootAndItsValues",
+      "screen": "مراكز التكلفة",
+      "status": "passed"
+    },
+    {
+      "method": "CoverageTest.AccountTableValuesTest.unmatchedFilterClearsPreviousMatchingRow",
+      "screen": "مراكز التكلفة",
+      "status": "passed"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 195519,
+    "status": 1
+  },
+  "cleanup": {
+    "profile": "business-8f397f0f87cfad72",
+    "status": "DELETED"
+  }
+}

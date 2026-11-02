@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: ست عشرة مراجعة لفلتر المنطقة والمتعامل الرئيسي مع العميل والمورد، متوافق ومختلف، تفصيليًا وإجماليًا. تطابق اسم المنطقة والأرقام وتستبعد البيانات المخالفة، ببيانات ثابتة وتنظيف بعد المجموعة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Dealer statement region and main-dealer filters" parallel="none" configfailurepolicy="continue">
+  <test name="Independent matching and conflicting grouping filters" preserve-order="true">
+    <classes><class name="FinancialMovementsTest.DealerStatementGroupingFilterTest"><methods>
+      <include name="matchingGroupReturnsOwnedDealerRegionAndCorrectAmounts"/>
+      <include name="conflictingGroupExcludesOwnedDealerMovement"/>
+    </methods></class></classes>
+  </test>
+</suite>

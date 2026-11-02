@@ -114,6 +114,7 @@
         <class name="CoverageTest.TablesCoverageTest"><methods>
             <include name="createsAndReadsBackExactOwnedRecord"/><include name="missingRequiredFieldCannotPersist"/><include name="abandoningFormDoesNotSave"/>
         </methods></class>
+        <class name="CoverageTest.AccountGroupListValuesTest"/>
         <class name="CoverageTest.AccountGroupsCoverageTest"><methods>
             <include name="createsAndReadsBackExactOwnedRecord"/><include name="missingRequiredFieldCannotPersist"/><include name="abandoningFormDoesNotSave"/>
         </methods></class>

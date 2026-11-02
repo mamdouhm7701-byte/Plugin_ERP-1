@@ -1,0 +1,114 @@
+{
+  "completeCoverage": false,
+  "scope": "18 independent exact-name/unmatched/reset cases on six searchable basic lists; two owned-row detail cases for Stores/ExchangeDestinations without search. No runtime skips or false search failures. Public NetBased only.",
+  "results": [
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.clearingSearchRestoresOriginalVisibleRows",
+      "screen": "طريقة الدفع",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.unmatchedSearchRemovesPreviousOwnedResult",
+      "screen": "طريقة الدفع",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.exactNameFilterReturnsOnlyOwnedRecordWithItsValues",
+      "screen": "نوع الإيراد",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.clearingSearchRestoresOriginalVisibleRows",
+      "screen": "نوع الإيراد",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.unmatchedSearchRemovesPreviousOwnedResult",
+      "screen": "المنطقة",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.bothOwnedRowsShowCorrectValuesInListsWithoutSearch",
+      "screen": "جهة الصرف",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.exactNameFilterReturnsOnlyOwnedRecordWithItsValues",
+      "screen": "طريقة الدفع",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.clearingSearchRestoresOriginalVisibleRows",
+      "screen": "الخزنة",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.unmatchedSearchRemovesPreviousOwnedResult",
+      "screen": "حالة خط السير بدون نوع مستند",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.unmatchedSearchRemovesPreviousOwnedResult",
+      "screen": "الخزنة",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.unmatchedSearchRemovesPreviousOwnedResult",
+      "screen": "نوع المصروف",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.exactNameFilterReturnsOnlyOwnedRecordWithItsValues",
+      "screen": "نوع المصروف",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.bothOwnedRowsShowCorrectValuesInListsWithoutSearch",
+      "screen": "المخزن",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.exactNameFilterReturnsOnlyOwnedRecordWithItsValues",
+      "screen": "حالة خط السير بدون نوع مستند",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.clearingSearchRestoresOriginalVisibleRows",
+      "screen": "المنطقة",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.clearingSearchRestoresOriginalVisibleRows",
+      "screen": "نوع المصروف",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.exactNameFilterReturnsOnlyOwnedRecordWithItsValues",
+      "screen": "الخزنة",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.unmatchedSearchRemovesPreviousOwnedResult",
+      "screen": "نوع الإيراد",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.exactNameFilterReturnsOnlyOwnedRecordWithItsValues",
+      "screen": "المنطقة",
+      "status": "passed"
+    },
+    {
+      "method": "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest.clearingSearchRestoresOriginalVisibleRows",
+      "screen": "حالة خط السير بدون نوع مستند",
+      "status": "passed"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 245647,
+    "status": 0
+  },
+  "cleanup": {
+    "profile": "business-4d210be6a40acae4",
+    "status": "DELETED"
+  }
+}

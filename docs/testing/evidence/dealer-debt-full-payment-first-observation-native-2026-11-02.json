@@ -1,0 +1,37 @@
+{
+  "completeCoverage": false,
+  "executionType": "Full payment layout observation; not qualified independent business cases",
+  "scope": "Owned115 invoice allocated115; supplier preview observed empty zero debt, customer failed saved agent identity before report. No assertions weakened or application bug inferred without request proof.",
+  "results": [
+    {
+      "method": "FinancialMovementsTest.DealerDebtFullPaymentProbe.inspectDebtAfterAllocatedFullPayment",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "false"
+        }
+      ],
+      "status": "failed",
+      "message": "مطابقة المندوب expected [e7b0be9429a9c1a1] but found [null]\nOUTCOME:NEEDS_REVIEW"
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtFullPaymentProbe.inspectDebtAfterAllocatedFullPayment",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "true"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 301939,
+    "status": 1
+  },
+  "cleanup": {
+    "profile": "business-28d296beee314e89",
+    "status": "DELETED"
+  }
+}

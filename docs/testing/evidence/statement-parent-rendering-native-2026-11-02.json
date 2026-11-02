@@ -1,0 +1,36 @@
+{
+  "completeCoverage": false,
+  "executionType": "Rendered-layout diagnostic, not passing business case",
+  "scope": "Public NetBased Continuous. Typed account nature/type/statement/parent persisted before exact owned source posting; zero balances visible.",
+  "observation": {
+    "parentName": "QA-SL-account-main-pool-report-revenue-0-14ef5c92-b45",
+    "parentCode": "71785357",
+    "costCode": "7034090001",
+    "parentPresentInReadCells": false
+  },
+  "pages": [
+    {
+      "page": 1,
+      "matchingNodes": [
+        {
+          "display": "block",
+          "innerText": "7178535701",
+          "rects": 1,
+          "tag": "DIV",
+          "text": "7178535701",
+          "visibility": "visible"
+        }
+      ]
+    }
+  ],
+  "diagnosis": "Expected parent name and exact parent code absent; only child code includes the parent prefix. Screenshot visually confirms no parent row before owned revenue child. Specific application defect ACC-REPORT-002; no generic reader missing-row reclassification.",
+  "localScreenshot": "target/statement-parent-rendering-2026-11-02-1.png",
+  "outcome": {
+    "elapsedMillis": 195787,
+    "status": 0
+  },
+  "cleanup": {
+    "profile": "business-9d52a5b098873252",
+    "status": "DELETED"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "completeCoverage": false,
+  "results": [
+    {
+      "class": "CoverageTest.AccountGroupsCoverageTest",
+      "method": "CoverageTest.MasterCoverageScenario.confirmDeletionRemovesOwnedRecord",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "class": "CoverageTest.AccountGroupsCoverageTest",
+      "method": "CoverageTest.MasterCoverageScenario.editsOwnedRecordWithoutCreatingAnother",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "class": "CoverageTest.CostCentersCoverageTest",
+      "method": "CoverageTest.MasterCoverageScenario.confirmDeletionRemovesOwnedRecord",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "class": "CoverageTest.AccountGroupsCoverageTest",
+      "method": "CoverageTest.MasterCoverageScenario.createsAndReadsBackExactOwnedRecord",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "class": "CoverageTest.CostCentersCoverageTest",
+      "method": "CoverageTest.MasterCoverageScenario.cancelDeletionKeepsOwnedRecord",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "class": "CoverageTest.AccountGroupsCoverageTest",
+      "method": "CoverageTest.MasterCoverageScenario.abandoningFormDoesNotSave",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "class": "CoverageTest.CostCentersCoverageTest",
+      "method": "CoverageTest.MasterCoverageScenario.abandoningFormDoesNotSave",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "class": "CoverageTest.AccountGroupsCoverageTest",
+      "method": "CoverageTest.MasterCoverageScenario.missingRequiredFieldCannotPersist",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "class": "CoverageTest.CostCentersCoverageTest",
+      "method": "CoverageTest.MasterCoverageScenario.editsOwnedRecordWithoutCreatingAnother",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "class": "CoverageTest.CostCentersCoverageTest",
+      "method": "CoverageTest.MasterCoverageScenario.createsAndReadsBackExactOwnedRecord",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "class": "CoverageTest.CostCentersCoverageTest",
+      "method": "CoverageTest.MasterCoverageScenario.missingRequiredFieldCannotPersist",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "class": "CoverageTest.AccountGroupsCoverageTest",
+      "method": "CoverageTest.MasterCoverageScenario.savedNotesSurviveReopening",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "class": "CoverageTest.CostCentersCoverageTest",
+      "method": "CoverageTest.MasterCoverageScenario.savedNotesSurviveReopening",
+      "status": "failed",
+      "message": "Saved notes disappeared after reopening the owned master expected [QA-BD-create-843eb4d2-ee3-5ad1822b-a04] but found []"
+    },
+    {
+      "class": "CoverageTest.AccountGroupsCoverageTest",
+      "method": "CoverageTest.MasterCoverageScenario.cancelDeletionKeepsOwnedRecord",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "scope": "Seven independent cases each on AccountGroups and CostCenters. CostCenter notes failure under replay.",
+  "branchCleanup": {
+    "profile": "business-e136eeab201e6a88",
+    "status": "DELETED"
+  },
+  "laterChange": "Confirmed deletion now also checks an independent control record remains unchanged; targeted replay underway."
+}

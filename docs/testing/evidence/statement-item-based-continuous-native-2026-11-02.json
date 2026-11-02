@@ -1,0 +1,106 @@
+{
+  "completeCoverage": false,
+  "scope": "Public ItemBased Continuous, explicitly exempt item; customer300 revenue300 VAT0 cost240 profit60. Leaf and both balance layouts passed; missing parent remains NEEDS_REVIEW.",
+  "results": [
+    {
+      "method": "Invoice.FinancialStatementReportContentTest.incomeStatementLeafRowsAndProfitMatchIndependentPostingRecipe",
+      "parameters": [
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "كود الفاتورة المرحلة",
+          "value": "1"
+        },
+        {
+          "name": "نطاق البيانات",
+          "value": "فاتورة واحدة ثابتة لقراءة التقارير داخل هذه المجموعة فقط"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "Invoice.FinancialStatementReportContentTest.balanceSheetAccountRowsAndBothSidesMatchIndependentRecipe",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "استعراض طولي"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "كود الفاتورة المرحلة",
+          "value": "1"
+        },
+        {
+          "name": "نطاق البيانات",
+          "value": "فاتورة واحدة ثابتة لقراءة التقارير داخل هذه المجموعة فقط"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "Invoice.FinancialStatementReportContentTest.balanceSheetAccountRowsAndBothSidesMatchIndependentRecipe",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "استعراض عرضي"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "كود الفاتورة المرحلة",
+          "value": "1"
+        },
+        {
+          "name": "نطاق البيانات",
+          "value": "فاتورة واحدة ثابتة لقراءة التقارير داخل هذه المجموعة فقط"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "Invoice.FinancialStatementReportContentTest.incomeStatementRevenueParentEqualsOnlyItsOwnPostedChild",
+      "parameters": [
+        {
+          "name": "كود الفاتورة المرحلة",
+          "value": "1"
+        },
+        {
+          "name": "نطاق البيانات",
+          "value": "فاتورة واحدة ثابتة لقراءة التقارير داخل هذه المجموعة فقط"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "status": "failed",
+      "message": "يجب أن تظهر خلية واحدة للقيمة QA-SL-account-main-pool-report-revenue-0-865ddbeb-4d8 expected [1] but found [0]\nOUTCOME:NEEDS_REVIEW"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 216568,
+    "status": 1
+  },
+  "cleanup": {
+    "profile": "business-4039bab03d693795",
+    "status": "DELETED"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "completeCoverage": false,
+  "scope": "Public NetBased Continuous. One class-owned immutable posted invoice3x100 and verified unit cost80. Account type/nature/statement classifications reloaded after fixture creation before binding/posting. Four independent report cases read same source; final unpost and cleanup once.",
+  "results": [
+    {
+      "method": "Invoice.FinancialStatementReportContentTest.incomeStatementRevenueParentEqualsOnlyItsOwnPostedChild",
+      "parameters": [],
+      "status": "failed",
+      "message": "إجمالي حساب إيراد المبيعات الرئيسي في قائمة الدخل لا يساوي إيراد ابنه المرحل قبل الضريبة\nOUTCOME:NEEDS_REVIEW",
+      "amountCause": "Caused by: java.lang.AssertionError: المبلغ غير مطابق: المتوقع -300.00، الفعلي -60.00؛ السماح للعشري ±0.3، والمبلغ الصحيح مطابق تمامًا expected [true] but found [false]"
+    },
+    {
+      "method": "Invoice.FinancialStatementReportContentTest.incomeStatementLeafRowsAndProfitMatchIndependentPostingRecipe",
+      "parameters": [],
+      "status": "passed",
+      "message": "",
+      "amountCause": ""
+    },
+    {
+      "method": "Invoice.FinancialStatementReportContentTest.balanceSheetAccountRowsAndBothSidesMatchIndependentRecipe",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "استعراض طولي"
+        }
+      ],
+      "status": "passed",
+      "message": "",
+      "amountCause": ""
+    },
+    {
+      "method": "Invoice.FinancialStatementReportContentTest.balanceSheetAccountRowsAndBothSidesMatchIndependentRecipe",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "استعراض عرضي"
+        }
+      ],
+      "status": "passed",
+      "message": "",
+      "amountCause": ""
+    }
+  ],
+  "diagnosedIssue": {
+    "id": "ACC-REPORT-001",
+    "kind": "APPLICATION_DEFECT",
+    "expectedRevenueParent": -300,
+    "observedRevenueParent": -60,
+    "observedRevenueChild": -300,
+    "cost": 240,
+    "profitSigned": -60,
+    "rawRunClassificationWas": "NEEDS_REVIEW before issue registration; raw results retained"
+  },
+  "outcome": {
+    "elapsedMillis": 217361,
+    "status": 1
+  },
+  "cleanup": {
+    "profile": "business-aefad772c7610fcd",
+    "status": "DELETED"
+  },
+  "readerProof": "Whole report paragraph/text-box reading preserves formatted and explicit-line-break text; printed page context verified from actual footer. Local synthetic HTML contract passed without ERP access. Legacy invoice readCells behavior unchanged."
+}

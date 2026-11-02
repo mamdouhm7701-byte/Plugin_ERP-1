@@ -1,0 +1,173 @@
+{
+  "completeCoverage": false,
+  "scope": "Sequential temporary dealer statement layout observations, incidental8 inherited financial scenarios, then one focused revenue-parent classification case. Incidental selections corrected with exact method includes for subsequent rounds and final XML.",
+  "results": [
+    {
+      "method": "FinancialMovementsTest.FinancialScenarioTest.FM_ExportPdf",
+      "parameters": [
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementLayoutProbe.inspectStatementRowsAndControls",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "false"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerStatementLayoutProbe.inspectStatementRowsAndControls",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "true"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.FinancialScenarioTest.FM_RejectNegativeAmount",
+      "parameters": [
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "Invoice.FinancialStatementReportContentTest.incomeStatementRevenueParentEqualsOnlyItsOwnPostedChild",
+      "parameters": [
+        {
+          "name": "كود الفاتورة المرحلة",
+          "value": "1"
+        },
+        {
+          "name": "نطاق البيانات",
+          "value": "فاتورة واحدة ثابتة لقراءة التقارير داخل هذه المجموعة فقط"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "status": "failed",
+      "message": "KNOWN_BUG:ACC-REPORT-002 — قائمة الدخل لا تعرض حساب الإيراد الرئيسي المحفوظ رغم ظهور ابنه المرحل وإظهار الأرصدة الصفرية؛ الكود 66751683 expected [true] but found [false]\nOUTCOME:APPLICATION_DEFECT"
+    },
+    {
+      "method": "FinancialMovementsTest.FinancialScenarioTest.FM_CancelDelete",
+      "parameters": [
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.FinancialScenarioTest.FM_CloseNewWithoutSaving",
+      "parameters": [
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.FinancialScenarioTest.FM_ListStructure",
+      "parameters": [
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.FinancialScenarioTest.FM_RejectZeroAmount",
+      "parameters": [
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.FinancialScenarioTest.FM_CancelEditWithoutSaving",
+      "parameters": [
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.FinancialScenarioTest.FM_ExportExcel",
+      "parameters": [
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 546885,
+    "status": 1
+  },
+  "cleanup": {
+    "profile": "business-c9a1731c0641fbd3",
+    "status": "DELETED"
+  }
+}

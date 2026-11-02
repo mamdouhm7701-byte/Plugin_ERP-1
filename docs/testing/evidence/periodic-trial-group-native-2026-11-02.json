@@ -1,0 +1,52 @@
+{
+  "completeCoverage": false,
+  "activity": "Public",
+  "taxPolicy": "NetBased",
+  "stocktaking": "Periodic",
+  "results": [
+    {
+      "method": "CoverageTest.AccountGroupListValuesTest.eachOwnedGroupShowsItsOwnCodeAndName",
+      "parameters": [
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "method": "Invoice.AccountingReportContentTest.ledgerIncludesPostedInvoiceAndExcludesUnpostedInvoiceOnSameAccount",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "ميزان المراجعة"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "التقرير",
+          "value": "ميزان المراجعة"
+        }
+      ],
+      "status": "passed"
+    }
+  ],
+  "expected": {
+    "posted": 345,
+    "unpostedSameAccount": 115,
+    "trialDebitTotal": 345,
+    "trialCreditTotal": 345,
+    "previousBalances": 0
+  },
+  "scope": "Trial customer row and all grouped last-page totals matched posted-only amounts. Two account-group names/codes matched rendered rows.",
+  "cleanup": {
+    "profile": "business-bd142c871065839c",
+    "status": "DELETED"
+  }
+}

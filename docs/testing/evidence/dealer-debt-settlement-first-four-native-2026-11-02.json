@@ -1,0 +1,71 @@
+{
+  "completeCoverage": false,
+  "scope": "Public NetBased Continuous:two full-settlement cases passed, partial supplier passed, partial customer failed persisted agent null. Original relationship assertion retained; no financial application classification without request proof.",
+  "results": [
+    {
+      "method": "FinancialMovementsTest.DealerDebtPartialPaymentTest.allocatedFullPaymentLeavesNoOutstandingDealerDebt",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "false"
+        },
+        {
+          "name": "المتعامل",
+          "value": "العميل"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtPartialPaymentTest.allocatedFullPaymentLeavesNoOutstandingDealerDebt",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "true"
+        },
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtPartialPaymentTest.allocatedPartialPaymentMatchesRemainingDebtAndReportTotals",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "false"
+        }
+      ],
+      "status": "failed",
+      "message": "مطابقة المندوب expected [4a61787ee8faebb5] but found [null]\nOUTCOME:NEEDS_REVIEW"
+    },
+    {
+      "method": "FinancialMovementsTest.DealerDebtPartialPaymentTest.allocatedPartialPaymentMatchesRemainingDebtAndReportTotals",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "true"
+        },
+        {
+          "name": "المتعامل",
+          "value": "المورد"
+        }
+      ],
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 395757,
+    "status": 1
+  },
+  "cleanup": {
+    "profile": "business-eb5c0bf185e430ed",
+    "status": "DELETED"
+  },
+  "limits": "No stable four-case green claim. New helper only adds diagnostic evidence; scoped replay separate. Temporary first runner contained duplicate class entries; actual results4 invocations retained; runner corrected to one class with both methods."
+}

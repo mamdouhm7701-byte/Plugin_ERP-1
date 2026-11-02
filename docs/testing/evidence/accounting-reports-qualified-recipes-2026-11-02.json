@@ -1,0 +1,28 @@
+{
+  "completeCoverage": false,
+  "executionType": "Evidence index, not a new run",
+  "scope": "Public NetBased, owned posted source and unposted control on same customer/account",
+  "recipes": [
+    {
+      "report": "Ledger detail",
+      "qualified": "Own code/date/notes, debit345 credit0 balance345; unposted control excluded",
+      "evidence": "ledger-detail-basic-columns-native-2026-11-02.json"
+    },
+    {
+      "report": "Ledger total",
+      "qualified": "Account code/name, previous0 debit345 credit0 balance345 and totals",
+      "evidence": "accounting-content-replay-2026-11-02.json"
+    },
+    {
+      "report": "Trial balance Periodic",
+      "qualified": "Account row and grouped current/balance/sums totals debit345 credit345; previous0",
+      "evidence": "periodic-trial-group-native-2026-11-02.json"
+    },
+    {
+      "report": "Trial balance Continuous",
+      "qualified": "Account row and grouped total debit585 credit585 including known cost240; previous0",
+      "evidence": "trial-continuous-totals-native-2026-11-02.json"
+    }
+  ],
+  "limits": "No complete report module claim. Other filters, account balances, income statement, balance sheet, tax/activity combinations remain separately qualified or open."
+}

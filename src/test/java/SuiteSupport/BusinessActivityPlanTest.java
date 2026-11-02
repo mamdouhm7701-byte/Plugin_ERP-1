@@ -4,11 +4,13 @@ package SuiteSupport;
 
 import Plugin_ERP.BranchProfiles.*;
 import Plugin_ERP.BranchProfiles.BranchPolicies.*;
-import java.nio.file.*;
-import java.util.*;
+
 import org.testng.*;
 import org.testng.annotations.Test;
 import org.testng.xml.*;
+
+import java.nio.file.*;
+import java.util.*;
 
 public final class BusinessActivityPlanTest {
     @Test
@@ -257,7 +259,8 @@ public final class BusinessActivityPlanTest {
                         Set.of(
                                 "createsAndReadsBackExactOwnedRecord",
                                 "editsOwnedRecordWithoutCreatingAnother",
-                                "cancelAndConfirmDeleteOwnRecord"));
+                                "cancelDeletionKeepsOwnedRecord",
+                                "confirmDeletionRemovesOwnedRecord"));
             }
             Assert.assertEquals(
                     classes.contains("Invoice.UnderReviewCoverageTest"),

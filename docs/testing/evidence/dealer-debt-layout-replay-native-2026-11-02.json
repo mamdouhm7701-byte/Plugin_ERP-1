@@ -1,0 +1,31 @@
+{
+  "completeCoverage": false,
+  "executionType": "Layout observation, not final2 report assertion cases",
+  "observations": [
+    {
+      "supplier": false,
+      "party": "QA-FM-case-1-customer-1-64f57849-eb4",
+      "sourceCode": "1",
+      "date": "2026-11-02T00:00:00",
+      "dueDate": "2026-11-02T00:00:00",
+      "net": 115
+    },
+    {
+      "supplier": true,
+      "party": "QA-FM-case-2-supplier-1-64f57849-eb4",
+      "sourceCode": "1",
+      "date": "2026-11-02T00:00:00",
+      "dueDate": null,
+      "net": 115
+    }
+  ],
+  "observedBuckets": "Current115 and1–30 bucket115, all other buckets0. Customer30–60; supplier30–45 and45–60. No supplier due-date oracle because saved readback null.",
+  "outcome": {
+    "elapsedMillis": 162334,
+    "status": 0
+  },
+  "cleanup": {
+    "profile": "business-3d9b0c3d635b89ae",
+    "status": "DELETED"
+  }
+}

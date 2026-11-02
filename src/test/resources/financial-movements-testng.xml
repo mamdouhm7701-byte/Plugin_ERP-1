@@ -20,6 +20,24 @@
 
 
             <class name="FinancialMovementsTest.FinancialReportContentTest"><methods><include name="filteredFinancialReportMatchesSavedMovementAndExcludesControl"/></methods></class>
+            <class name="FinancialMovementsTest.DealerStatementReportContentTest"><methods><include name="savedMovementMatchesDealerStatementAndExcludesOtherDealer"/></methods></class>
+            <class name="FinancialMovementsTest.DealerStatementAgentFilterTest"><methods><include name="matchingMasterAgentIncludesOnlyTheOwnedMovement"/><include name="conflictingMasterAgentExcludesTheOwnedMovement"/></methods></class>
+            <class name="FinancialMovementsTest.DealerStatementDateFilterTest"><methods><include name="sameDayPeriodIncludesMovementOnBothDateBoundaries"/><include name="earlierPeriodDoesNotIncludeFutureMovement"/><include name="laterPeriodCarriesPreviousBalanceWithoutRepeatingMovement"/></methods></class>
+            <class name="FinancialMovementsTest.DealerStatementGroupingFilterTest"><methods><include name="matchingGroupReturnsOwnedDealerRegionAndCorrectAmounts"/><include name="conflictingGroupExcludesOwnedDealerMovement"/></methods></class>
+            <class name="FinancialMovementsTest.DealerDebtReportContentTest"><methods><include name="currentUnpaidInvoiceMatchesDebtBucketsAndExcludesOtherDealer"/></methods></class>
+            <class name="FinancialMovementsTest.DealerDebtAgeBoundaryTest"><methods><include name="asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals"/></methods></class>
+            <class name="FinancialMovementsTest.DealerDebtPartialPaymentTest"><methods><include name="allocatedPartialPaymentMatchesRemainingDebtAndReportTotals"/><include name="allocatedFullPaymentLeavesNoOutstandingDealerDebt"/></methods></class>
+            <class name="FinancialMovementsTest.DealerDebtMultipleInvoicePaymentTest"><methods><include name="paymentSplitAcrossTwoInvoicesMatchesAllocationsAndRemainingDebt"/></methods></class>
+          <class name="FinancialMovementsTest.DealerDebtGroupFilterTest"><methods>
+            <include name="matchingGroupKeepsOnlyOwnedDebtAndCorrectBucketTotals"/>
+            <include name="conflictingGroupExcludesOwnedDealerDebt"/>
+        </methods></class>
+  <class name="FinancialMovementsTest.FinancialTypedListValuesTest"><methods>
+            <include name="typedMovementShowsItsTypeAndLeavesAccountColumnEmpty"/>
+            <include name="directMovementShowsItsAccountAndLeavesTypeColumnEmpty"/>
+   <include name="taxableExpenseShowsCheckAndIndependentTaxAmounts"/>
+   <include name="untaxableExpenseShowsCrossAndKeepsEnteredValue"/>
+        </methods></class>
   </classes>
     </test>
 

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: أربع مراجعات مستقلة لكشف حساب العميل والمورد، تفصيليًا وإجماليًا. تطابق بيانات السند والأرقام وتستبعد متعامل المقارنة، ثم تنظف بيانات التجربة بعد المجموعة. لا يكرر حالات الحركات المالية العامة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Customer and supplier statement values" parallel="none" configfailurepolicy="continue">
+  <test name="Independent detailed and total dealer statements" preserve-order="true">
+    <classes>
+      <class name="FinancialMovementsTest.DealerStatementReportContentTest">
+        <methods><include name="savedMovementMatchesDealerStatementAndExcludesOtherDealer"/></methods>
+      </class>
+    </classes>
+  </test>
+</suite>

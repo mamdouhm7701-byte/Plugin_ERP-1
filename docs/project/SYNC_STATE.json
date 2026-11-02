@@ -611,9 +611,9 @@
     "complete": false,
     "evidence": "docs/testing/evidence/coverage-resumption-2026-11-01.json",
     "baseline_advanced": false,
-    "current_commit": "f2325a6362941467a9f7689e35088f4aab1ecfc2",
-    "latest_completed_native_evidence": "docs/testing/evidence/sales-report-product-native-2026-11-01.json",
-    "active_native_output": "target/coverage-purchase-dealer-live-2026-11-01",
+    "current_commit": "f7e8326dd84201040753ea715d0ef4c25a5b3088",
+    "latest_completed_native_evidence": "docs/testing/evidence/typed-financial-list-values-native-2026-11-02.json",
+    "active_native_output": "target/coverage-financial-list-flags-probe-native-2026-11-02",
     "qualified_scope": [
       "Six sales content reports under Public NetBased with control customer",
       "Four product/master rendered list checks",
@@ -625,27 +625,272 @@
     "known_application_discrepancies": [
       "STORE-LIST-001",
       "PURCH-REPORT-001",
-      "FIN-REPORT-001"
+      "FIN-REPORT-001",
+      "ACC-MASTER-001",
+      "ACC-MASTER-002",
+      "ACC-REPORT-001",
+      "ACC-REPORT-002"
     ],
     "remaining": "Other report content, complete screen columns/filters and policy/activity qualification remain open; do not claim completion.",
     "local_verification_latest_completed": {
-      "aggregate": 1174,
+      "tests": 1258,
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-accounting-selection-final-local.log"
+      "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-typed-financial-final-fixed-local.log"
     },
     "stock_reports_native": "Eight native cases passed: six opening stock/valuation recipes plus two UI-saved sale movement recipes. Branch business-83ac5451c9af03b2 deleted; evidence stock-eight-content-native-2026-11-01.json.",
-    "live_in_progress": {
-      "output": "target/coverage-trial-periodic-totals-live-2026-11-02",
-      "scope": "Periodic trial attempt interrupted by auto-closing success-button race after posting; cleanup active. ScreenPage dismissal corrected to accept disappearance or native click; two independent local contracts added. Waiting for branch deletion before replay plus account-group content case."
-    },
+    "live_in_progress": true,
     "additional_native_qualification": [
       "Four basic master list cases passed on Public/ItemBased",
       "Two stock sale-movement cases passed on each of NetBased, PriceIncluded and ItemBased",
       "Three legacy default discount fixtures and four discount list flag combinations passed on Public/NetBased; branch deleted",
       "Three bank rendered-name filter, unmatched and reset cases passed after replacing stale WebElement counting with an atomic DOM snapshot; branch business-d1e2f2fac1c41c7b deleted"
     ],
-    "accounting_report_followup": "Ledger detail and total with same-account unposted control passed on Periodic; trial account row and last-page totals passed on Continuous (585=345+240 cost). Periodic totals replay active. Existing posting/unposting case now uses guarded owned bindings and canceled voucher cleanup; native passed. Balance sheet/income statement/other accounting reports remain open."
+    "accounting_report_followup": "Ledger detail/total same-account posted-only passed. Trial row and last-page grouped totals passed on Periodic345 and Continuous585 (known cost240). All completed accounting branches deleted. General ledger/trial recipes selected once through sales module; balance sheet and other account reports remain open.",
+    "final_manual_deliverable": {
+      "requestedByUser": "2026-11-02",
+      "timing": "After completion of all requested coverage; do not deliver a draft as final coverage.",
+      "formats": [
+        "xlsx",
+        "html"
+      ],
+      "language": "Simple clear professional Arabic usable by a manual tester without code knowledge",
+      "referenceDirectory": "G:/EduPro_Selenium/outputs/manual-20261102",
+      "referenceHtml": "EduPro_Manual_Test_Cases_AR.html",
+      "referenceWorkbook": "EduPro_Manual_Execution_AR.xlsx",
+      "referenceReviewed": true,
+      "requirements": [
+        "Organize by module and screen, unique case identifiers, independent business cases",
+        "Explicit preconditions, actual test data, numbered manual UI steps, expected results and cleanup",
+        "Execution tracking with actual result/status/notes and linked issue evidence",
+        "Distinguish executed automation evidence from blank manual execution status; no fabricated manual passes",
+        "Keep deferred/nonexistent screens and known application defects visible with scope explanations",
+        "Do not export passwords/tokens/private environment information",
+        "Translate API-generated automation fixtures into explicit manual setup and user-facing field values; avoid code snippets, technical internals or generated-name collisions in manual instructions."
+      ]
+    },
+    "suite_integration_followup": {
+      "accountGroups": "Four native-passed filter cases now included once in general accounting and list-depth; standalone account-group-review suite includes independent lifecycle, list and filters. Smoke and E2E unchanged.",
+      "next": "Other accounting report content, screen-specific filters and remaining route depth review; full coverage remains incomplete.",
+      "basicMaster": "20 qualified new cases selected once in basic-data/list-depth; standalone basic-master-filter-review combines these with three existing bank search cases. Nine prior list cases replayed successfully. Store/destination search does not exist in current UI; no invented filter cases."
+    },
+    "suite_selection_verification": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-tree-final-contract-local.log"
+    },
+    "description_selection_followup": {
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-tree-description-final-local.log"
+    },
+    "commit_observation": "HEAD advanced externally from f2325a63 to f7e8326d (static), including previous coverage changes. No commit made by agent; original successful analysis baseline retained.",
+    "local_statement_prerequisites": {
+      "tests": 25,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-statement-prerequisites-local.log"
+    },
+    "updated_date": "2026-11-02",
+    "screen_depth_counts": {
+      "routes": 90,
+      "excluded": 12,
+      "partial_live": 51,
+      "code_review_depth_needed": 26,
+      "removed": 1,
+      "complete": 0
+    },
+    "prepared_next_native_scope": "Continue remaining debt/customer report filters, multi-invoice partial/full edge cases, and26 screen depth reviews. Intermittent saved agent null remains open with safe mismatch capture ready. No active native run; final manual Excel/HTML pending full coverage.",
+    "financial_statement_followup": {
+      "continuous": "Three content/balance cases passed; revenue-parent amount mismatch -60 vs -300 confirmed in one run as ACC-REPORT-001. Focused replay produced absent parent instead; not classified as same known issue.",
+      "periodic": "Zero-visible replay: leaf revenue/cost/profit and both balance layouts passed. Parent row absent in second case; retained NEEDS_REVIEW. Branch business-be39fc8ae0041273 DELETED. First periodic parent case passed in a different fresh branch; not stable across branches.",
+      "evidence": [
+        "docs/testing/evidence/statement-account-validation-continuous-native-2026-11-02.json",
+        "docs/testing/evidence/statement-parent-known-issue-native-2026-11-02.json",
+        "docs/testing/evidence/statement-periodic-zero-visible-native-2026-11-02.json",
+        "docs/testing/evidence/statement-price-included-continuous-native-2026-11-02.json",
+        "docs/testing/evidence/statement-item-based-continuous-native-2026-11-02.json",
+        "docs/testing/evidence/statement-parent-rendering-native-2026-11-02.json"
+      ],
+      "suite": "Four independent cases selected once in sales and standalone financial-statement-review; excluded quick suites and parallel allowlist.",
+      "priceIncluded": "Continuous: leaf revenue260.87 cost240 profit20.87 VAT39.13 and both balance layouts passed. Missing parent remains NEEDS_REVIEW; branch business-3876053aec70dd11 DELETED.",
+      "itemBased": "Continuous explicitly exempt item: leaf revenue300 VAT0 cost240 profit60, customer300 and both balance layouts passed. Revenue parent absent NEEDS_REVIEW. Branch business-4039bab03d693795 DELETED.",
+      "parentRendering": "Actual report text/DOM and screenshot show no parent row, only child code prefix. Separate confirmed ACC-REPORT-002 signature added after correct leaf/setup checks. Native rendered diagnostic finished; branch business-9d52a5b098873252 DELETED. New classification native replay running; previous raw NEEDS_REVIEW left unchanged. Native focused replay now produced KNOWN_BUG:ACC-REPORT-002 / OUTCOME:APPLICATION_DEFECT and preserved FAILED; current run cleanup pending. Completed classification run:10 passed1 known application failure across all selected/incidental cases, branch deleted. Evidence dealer-layout-parent-classification-native-2026-11-02.json."
+    },
+    "local_statement_zero_visibility": {
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-statement-zero-visibility-local.log"
+    },
+    "local_statement_classification": {
+      "tests": 34,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-statement-parent-classification-local.log"
+    },
+    "dealer_statement_followup": {
+      "preparedCases": 4,
+      "class": "FinancialMovementsTest.DealerStatementReportContentTest",
+      "xml": "dealer-statement-review-testng.xml",
+      "observedLayouts": 4,
+      "nativeAssertionsStatus": "4PASSED,0FAILED,0SKIPPED; branch business-85265926f062fad5 DELETED; evidence dealer-statement-values-native-2026-11-02.json",
+      "selection": "Only named method selected in standalone and financial module to avoid inherited generic cases; quick suites and HR unchanged",
+      "localVerification": {
+        "tests": 78,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-dealer-statement-local.log"
+      },
+      "agentObservation": "Linked master replay captured8 layouts: matching agent shows owned party, conflicting agent excludes it in both dealer types/views. Branch business-aa3aebad9fb296b8 DELETED. Actual independent8-case qualification now RUNNING; immutable pair per dealer type, grouped owned cleanup.",
+      "linkedFixtureLocal": {
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-financial-dealer-link-replay-local.log",
+        "note": "Initial new cleanup-order test reused stub IDs across iterations; corrected independent stub contexts. Original failed log retained; runtime cleanup code unchanged."
+      },
+      "agentFilterLocal": {
+        "tests": 31,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-dealer-agent-filter-local.log"
+      },
+      "agentFiltersNative": "8PASSED,0FAILED,0SKIPPED; branch business-7f594ba481adba97 DELETED; evidence dealer-statement-agent-filters-native-2026-11-02.json",
+      "dateInput": "Final date helper uses verified fieldset identifiers, native typing/blur and existing DocumentDates normalization; no nested value wait. Native12-layout observation sent exact ISO dates and exposed correct previous/period balance behavior; branch business-cbde1661b2385836 DELETED.",
+      "dateCases": {
+        "implemented": 12,
+        "scope": "Before/on/after source day × customer/supplier × detail/total",
+        "native": "12PASSED,0FAILED,0SKIPPED; branch business-90245927113332c1 DELETED; evidence dealer-statement-date-cases-native-2026-11-02.json",
+        "localTests": 80,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-dealer-date-cases-local.log",
+        "xml": "dealer-statement-date-review-testng.xml",
+        "selection": "Three exact methods once in financial module; quick suites unchanged",
+        "oracle": "Independent previous/debit/credit/balance computation, inclusive endpoints;5 local recipe tests selected by CI"
+      },
+      "groupLinks": {
+        "scope": "Opt-in owned areaId/mainDealerId plus prior optional agentId; type and persisted ownership/link checks before use. Default payload unchanged.",
+        "localTests": 23,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-financial-grouped-dealer-local.log",
+        "native": "Region/main-dealer matched and mismatched layout observation RUNNING,2 DP cases; not final coverage assertion cases."
+      },
+      "groupingCases": {
+        "implemented": 16,
+        "native": "16PASSED,0FAILED,0SKIPPED; branch business-4d432349e98ce1fc DELETED; evidence dealer-statement-grouping-cases-native-2026-11-02.json",
+        "xml": "dealer-statement-grouping-review-testng.xml",
+        "scope": "Customer/supplier × detailed/total × region/main dealer × matching/conflicting, including displayed region name and independent100.25 amounts/totals. Class-only immutable data."
+      }
+    },
+    "coverage_progress_interpretation": {
+      "screensWithPartialLiveEvidence": 53,
+      "inScopeExistingScreens": 77,
+      "partialScreenReachPercent": 68.83,
+      "notOverallCaseCompletionPercent": true,
+      "remainingScreensNeedingDepthReview": 24,
+      "finalManualPending": true,
+      "estimate": "Several further execution sessions; no reliable hour estimate without complete case-level denominator."
+    },
+    "dealer_debt_followup": {
+      "status": "2PASSED,0FAILED,0SKIPPED; f66e1cc00d647230 DELETED; evidence dealer-debt-content-native-2026-11-02.json",
+      "firstAttempt": "Two setup failures before report: expected100 but NetBased net115; duplicate barcode reused suffix across customer/supplier cases. No application bug classified.",
+      "fix": "Existing FinancialFixtureDefinitions.invoice barcode includes case-scoped fixtureKey. Same-case cache reuse unchanged; new local identity test and cleanup/recovery checks25passed.",
+      "localLog": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-financial-invoice-barcode-local.log",
+      "observation": "Customer/supplier reports captured: current115 and1–30 bucket115, all other buckets0. Supplier dueDate readback null; customer dueDate matches today. Supplier splits30–45/45–60, customer30–60. Formal independent assertions not yet implemented. Observation branch business-3d9b0c3d635b89ae DELETED. Independent cases now check exact request/date, independent net policy oracle, current/bucket amounts/totals and excluded dealer.",
+      "contentFirst": "Customer passed; supplier failed before report because paid field absent in purchase detail. Correction checks persisted Credit, explicit no-payments fixture and zero paid when returned. No amount/bucket assertions weakened.",
+      "localContentVerification": {
+        "tests": 77,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-dealer-debt-cases-local.log"
+      },
+      "ageBoundaryObservation": "All32 observed dates captured with January10 invoice; observation2 passed, branch business-a9ccec5acb8602b0 DELETED. Independent32-case native qualification running.",
+      "historicalDateLocal": {
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-financial-invoice-history-local.log",
+        "scope": "Explicit valid date used only when requested; invalid date before any create; default current date preserved; recovery/cleanup checks."
+      },
+      "ageCases": {
+        "implemented": 32,
+        "native": "32PASSED,0FAILED,0SKIPPED; c77ac49477973000 DELETED; evidence dealer-debt-age-cases-native-2026-11-02.json",
+        "localTests": 91,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-dealer-debt-age-local.log",
+        "xml": "dealer-debt-age-boundary-review-testng.xml",
+        "limit": "Characterizes observed version age boundaries, no owner approval invented; partial-payment/maturity semantics remain separate."
+      },
+      "partialPayment": {
+        "preparedCases": 2,
+        "scope": "Owned invoice with independently calculated net, UI receipt/payment25 explicitly allocated to same source; saved allocation ID/value guarded by existing persistence; remaining debt/current bucket/totals asserted.",
+        "native": "Customer passed first round, supplier passed explicit replay; both branches DELETED; prior supplier setup timeout retained.76 newly qualified statement/debt invocations total.",
+        "xml": "dealer-debt-partial-payment-review-testng.xml",
+        "localTests": 75,
+        "localLog": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-dealer-debt-payment-local.log"
+      },
+      "fullPayment": "Independent full/partial four-case diagnostic replay4PASSED; c4c1bc18504fd0d1 DELETED; previous persisted agent-null failures retained, no stability fix claimed. Safe mismatch diagnostics enabled.2 new full cases qualified.",
+      "multipleInvoice": {
+        "implemented": 2,
+        "native": "2 multiple cases and2 full-settlement single-invoice compatibility cases PASSED; branch5ac109032e76c525 DELETED; evidence dealer-debt-multiple-full-native-2026-11-02.json",
+        "scope": "Two same-dealer invoices bases100/200; independently calculated net115/230, exact2 saved allocations25/50 and remaining270 bucket/totals.",
+        "pageChange": "Single-invoice allocate delegates to small allocation component supporting exact invoice-code map, one modal save; ambiguity/nonpositive amount rejected. Local synthetic Chrome contract passed for both single/multiple and unchanged unrelated row.",
+        "fixtureChange": "Optional named invoice role for same-case second source; existing default keys preserved;20 fixture/recovery checks passed.",
+        "xml": "dealer-debt-multiple-invoice-review-testng.xml"
+      },
+      "groupFilters": {
+        "implementedInvocations": 8,
+        "native": "8PASSED plus2 partial-payment compatibility cases PASSED; business-99d92b3083f88e45 DELETED",
+        "scope": "Customer/supplier × agent/region × matching/conflicting, exact dealer/filter/date requests, independent net/bucket/totals and excluded comparison dealer",
+        "xml": "dealer-debt-group-filter-review-testng.xml"
+      },
+      "agentRetention": {
+        "diagnostic": "4 native cases passed before new postcondition; branch9173c986fae0fa36 DELETED. Earlier intermittent null remains unresolved.",
+        "evidence": "docs/testing/evidence/agent-choice-retention-diagnostic-native-2026-11-02.json",
+        "change": "FinancialChoiceControls verifies visible retained selection after option click; no repeated choice or weakened saved-agent check",
+        "verification": "3 synthetic Chrome checks passed;4 permanent contracts and entire local profile1256 passed. Native2 partial-payment cases passed with postcondition enabled. Historical null failures unresolved.",
+        "localSelectionError": "Accidentally selected live FinancialFixtureTest in focused Maven list; login failed before test-body writes. Corrected51 non-live contracts passed. Failed original log preserved."
+      }
+    },
+    "current_method_inventory": {
+      "executionType": "Static TestNG method selection inventory, not ERP execution or expanded data-provider case count",
+      "methodCounts": {
+        "regression": 951,
+        "smoke": 13,
+        "sanity": 57,
+        "e2e": 41
+      },
+      "limits": "Activity/profile filters and data-provider rows change actual invocation count; these suite counts overlap and must not be summed as unique project test cases.",
+      "newQualifiedInvocations": 88,
+      "additionalTypedListInvocations": 4
+    },
+    "typed_financial_list_followup": {
+      "implementedInvocations": 4,
+      "native": "4PASSED; business-0ad2c636e87c376f DELETED",
+      "scope": "Typed/direct account expense/income; code, date, amount, payment and type/account with unused column empty",
+      "xml": "typed-financial-list-review-testng.xml",
+      "pending": "Taxable/posting status icon semantics; filter/remaining lifecycle and accounting qualification",
+      "evidence": "docs/testing/evidence/typed-financial-list-values-native-2026-11-02.json"
+    }
   }
 }

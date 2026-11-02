@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-03",
+  "sourceCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+  "workingTreeChanges": true,
+  "outcome": {
+    "elapsedMillis": 287769,
+    "status": 0
+  },
+  "branch": "3c040bf5d0d77d6b",
+  "branchStatus": "DELETED",
+  "registry": "config/business-branch-state/ea0b6355f2413ab1.json",
+  "qualifiedScope": "One formal quantity case: own draft code/store/status open/itemcode/name/book1000/actual1.25/shortage998.75/overflow0. Stock remains1000 before and after report. Draft removed without closing; all refs and branch deleted.",
+  "results": [
+    {
+      "case": "StoreTest.InventoryDraftReportLayoutProbe.inspectOwnedDraftInventoryReports",
+      "status": "passed",
+      "formalContentCase": false,
+      "rawResult": "target/coverage-inventory-content-corrected-layout-native-2026-11-03/allure-results/0ed821ac-6f17-4c3e-9ade-a190813a29a7-result.json"
+    },
+    {
+      "case": "StoreTest.InventoryReportContentTest.draftQuantityReportMatchesBookActualShortageAndZeroOverflow",
+      "status": "passed",
+      "formalContentCase": true,
+      "rawResult": "target/coverage-inventory-content-corrected-layout-native-2026-11-03/allure-results/3d8a853a-b017-4ace-92ec-5bf26329c406-result.json"
+    },
+    {
+      "case": "StoreTest.InventoryDraftReportLayoutProbe.inspectOwnedDraftInventoryReports",
+      "status": "passed",
+      "formalContentCase": false,
+      "rawResult": "target/coverage-inventory-content-corrected-layout-native-2026-11-03/allure-results/48af2675-6fe4-4893-aa4f-2cc6d4a59ef8-result.json"
+    },
+    {
+      "case": "StoreTest.InventoryDraftReportLayoutProbe.inspectOwnedDraftInventoryReports",
+      "status": "passed",
+      "formalContentCase": false,
+      "rawResult": "target/coverage-inventory-content-corrected-layout-native-2026-11-03/allure-results/a17961f3-e22a-4b3b-9fd6-3840e8b4c7e0-result.json"
+    }
+  ],
+  "limits": [
+    "Sale/cost views only observed with independent drafts in this round; formal2cases pending.",
+    "Control-document exclusion,date filters,positiveoverflow and closed cases not qualified by this case."
+  ]
+}

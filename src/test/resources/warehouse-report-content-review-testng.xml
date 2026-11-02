@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: أربع حالات مستقلة لبيانات وتقارير إذن الاستلام والتالف وأرقامهـا، مع إذن مقارنة وبيانات قراءة مشتركة وتنظيف بعد المجموعة. -->
+<!DOCTYPE suite
+  SYSTEM 'https://testng.org/testng-1.0.dtd'>
+<suite name="Warehouse receipt and damage report content" parallel="none" configfailurepolicy="continue">
+  <test name="Four independent warehouse reports">
+    <classes>
+      <class name="StoreTest.WarehouseReportContentTest">
+        <methods>
+          <include name="receiptDetailCodeFilterMatchesSupplierLineAndCostTotals"/>
+          <include name="receiptTotalCodeFilterMatchesItemUnitQuantityAndCostValue"/>
+          <include name="damageDetailMatchesCodeDateStoreCostAndTotals"/>
+          <include name="damageTotalMatchesSelectedStoreItemQuantityAndCostTotals"/>
+        </methods>
+      </class>
+    </classes>
+  </test>
+</suite>

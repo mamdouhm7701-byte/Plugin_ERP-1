@@ -97,7 +97,8 @@ public final class XmlSuiteCatalogTest {
     }
 
     @Test
-    public void stockContentSuiteSelectsOnlyBalanceAndMovementContentClasses() throws Exception {
+    public void stockContentSuiteSelectsOnlyBalanceMovementAndItemContentClasses()
+            throws Exception {
         var suites =
                 XmlSuiteCatalog.plan(
                         Path.of(""),
@@ -114,8 +115,9 @@ public final class XmlSuiteCatalogTest {
                 new java.util.HashSet<>(names),
                 java.util.Set.of(
                         "Invoice.StockReportContentTest",
-                        "Invoice.StockMovementReportContentTest"));
-        Assert.assertEquals(names.size(), 2);
+                        "Invoice.StockMovementReportContentTest",
+                        "Invoice.ItemThresholdReportContentTest"));
+        Assert.assertEquals(names.size(), 3);
         var module =
                 XmlSuiteCatalog.plan(
                         Path.of(""),

@@ -6,9 +6,11 @@ import io.qameta.allure.Description;
 import io.qameta.allure.Story;
 import io.qameta.allure.model.Label;
 import io.qameta.allure.model.TestResult;
+
+import org.testng.annotations.Test;
+
 import java.lang.reflect.Method;
 import java.util.Map;
-import org.testng.annotations.Test;
 
 public final class ScenarioReportCatalog {
     private ScenarioReportCatalog() {}
@@ -53,6 +55,9 @@ public final class ScenarioReportCatalog {
                     Map.entry(
                             "Invoice.ConcreteReservationReportTest",
                             new Entry("اختبارات النشاط", "تقارير الخرسانة")),
+                    Map.entry(
+                            "Invoice.ReservationProgressReportContentTest",
+                            new Entry("اختبارات النشاط", "تقرير الحجوزات والمنفذ منها")),
                     Map.entry(
                             "Invoice.ConcreteOperationalReportTest",
                             new Entry("اختبارات النشاط", "تقارير الخرسانة")),

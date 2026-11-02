@@ -342,7 +342,7 @@ public class ScreenPage {
         By add =
                 By.xpath(
                         "//button[normalize-space(.)='اضافة اصناف' or normalize-space(.)='إضافة"
-                            + " أصناف']");
+                            + " أصناف' or normalize-space(.)='اضافة صنف']");
         click(add);
         By search =
                 By.cssSelector(

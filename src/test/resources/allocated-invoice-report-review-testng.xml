@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: يطابق فواتير المبيعات والمشتريات المخصصة وقيمتها وتخصيص25 والمتبقي وإجمالياتها لمتعامل واحد دون المقارنة. -->
+<!DOCTYPE suite
+  SYSTEM 'https://testng.org/testng-1.0.dtd'>
+<suite name="Allocated invoice report content" parallel="none" configfailurepolicy="continue">
+  <test name="Independent sales and purchase allocation balances">
+    <classes>
+      <class name="FinancialMovementsTest.AllocationReportContentTest">
+        <methods>
+          <include name="allocatedInvoiceReportMatchesIndependentNetAllocatedAndRemaining"/>
+        </methods>
+      </class>
+    </classes>
+  </test>
+</suite>

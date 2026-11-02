@@ -92,6 +92,18 @@ final class StorePreparationSteps {
             if (!"party".equals(omitted))
                 owner.page.smChoose(partyLabel(partyType), owner.ownParty(partyType).name());
         }
+        if (owner.kind().party() && !"store".equals(omitted)) {
+            Plugin_ERP.Util.VueComponentAccess.executeAsync(
+                    owner.caseDriver(),
+                    "const"
+                        + " done=arguments[arguments.length-1];erpVue.root().$nextTick(()=>done(true))");
+            String store = owner.data.store(1).name();
+            if (!owner.page.smChoiceSelected("المخزن", store)) owner.page.smChoose("المخزن", store);
+            new org.openqa.selenium.support.ui.WebDriverWait(
+                            owner.caseDriver(), java.time.Duration.ofSeconds(15))
+                    .withMessage("اختيار نوع البند أو المتعامل أزال المخزن؛ لم تبدأ إضافة الصنف")
+                    .until(d -> owner.page.smChoiceSelected("المخزن", store));
+        }
         if (owner.kind() != StoreMovementKind.MANUFACTURING) owner.page.smNotes(owner.marker);
     }
 

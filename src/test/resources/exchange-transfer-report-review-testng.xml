@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: ثلاث مراجعات مستقلة لهوية وأرقام إذن جهة الصرف والتحويل المخزني، دون احتساب فلاتر المخازن غير المؤهلة. -->
+<!DOCTYPE suite
+  SYSTEM 'https://testng.org/testng-1.0.dtd'>
+<suite name="Exchange and stock transfer report content" parallel="none" configfailurepolicy="continue">
+  <test name="Three independent warehouse report checks">
+    <classes>
+      <class name="StoreTest.ExchangeTransferReportContentTest">
+        <methods>
+          <include name="exchangeDetailMatchesDestinationCodeNotesAndIndependentCostTotals"/>
+          <include name="exchangeTotalMatchesItemBarcodeUnitAndThreeUnitCost"/>
+          <include name="transferReportMatchesDocumentNotesDateItemUnitAndIndependentCost"/>
+        </methods>
+      </class>
+    </classes>
+  </test>
+</suite>

@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-03",
+  "sourceCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+  "workingTreeChanges": true,
+  "results": [
+    {
+      "case": "Invoice.CreditLimitReportContentTest.agentFilterShowsLinkedExceededCustomerAndExcludesOtherAgent",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-credit-limit-date-corrected-barcode-native-2026-11-03/allure-results/0bc3c4c1-ad1d-49ec-8628-73bd8e0429e2-result.json"
+    },
+    {
+      "case": "Invoice.CreditLimitReportContentTest.globalReportShowsExceededCustomersAndExcludesBelowLimitCustomer",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-credit-limit-date-corrected-barcode-native-2026-11-03/allure-results/24235cfb-fe0b-4917-892f-095340996ccf-result.json"
+    },
+    {
+      "case": "Invoice.ItemBarcodeFormProbe.inspectBarcodeItemSelectionControls",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-credit-limit-date-corrected-barcode-native-2026-11-03/allure-results/3ef482c4-51cf-4884-8c34-82023229c4a1-result.json"
+    },
+    {
+      "case": "Invoice.PlanningProgressReportContentTest.salesOrderToDateExcludesLaterSource",
+      "status": "broken",
+      "message": "Expected condition failed: لم يظهر حقل تاريخ التقرير بوضوح: الي تاريخ (tried for 30 second(s) with 500 milliseconds interval)\n",
+      "rawResult": "target/coverage-credit-limit-date-corrected-barcode-native-2026-11-03/allure-results/794f8f99-4c2c-4a86-ac1c-0f04f33ce2b6-result.json"
+    },
+    {
+      "case": "Invoice.PlanningProgressReportContentTest.quotationFromDateExcludesEarlierSource",
+      "status": "broken",
+      "message": "Expected condition failed: لم يظهر حقل تاريخ التقرير بوضوح: من تاريخ (tried for 30 second(s) with 500 milliseconds interval)\n",
+      "rawResult": "target/coverage-credit-limit-date-corrected-barcode-native-2026-11-03/allure-results/7a7929c0-8142-46ac-a058-b29ece2f0c5e-result.json"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 520906,
+    "status": 1
+  },
+  "branch": "63a6dbc857c9ad09",
+  "branchStatus": "DELETED",
+  "registry": "config/business-branch-state/0566c868503b6260.json",
+  "qualifiedScope": "Two credit limit cases: UI credit invoices3x100,independent net/balance345,customer limits100/1000/50; customer agent links verified. Global shows own exceeded100 and other-agent exceeded50 with exact code/name/balance345; excludes same-agent below-limit1000. Agent filter shows own exceeded100 and excludes other-agent exceeded50 and below-limit1000. Owned invoices and linked customers removed before agent references; branch deleted.",
+  "limits": [
+    "Credit limit equality boundary not qualified.",
+    "Other activities/policies/filter combinations remain OPEN.",
+    "Planning date cases failed on date-only locator against datetime controls; corrected test input replay running. Barcode case only observed selector controls,not output contents."
+  ]
+}

@@ -613,7 +613,7 @@
     "baseline_advanced": false,
     "current_commit": "0ad69d03a48a22adcddf0072e819c115bd1f0b89",
     "latest_completed_native_evidence": "docs/testing/evidence/route-two-visit-values-qualified-native-2026-11-02.json",
-    "active_native_output": "target/coverage-allocation-report-layout-native-2026-11-02",
+    "active_native_output": "target/coverage-allocation-report-content-replay-native-2026-11-02",
     "qualified_scope": [
       "Six sales content reports under Public NetBased with control customer",
       "Four product/master rendered list checks",
@@ -959,11 +959,11 @@
       "evidence": "docs/testing/evidence/sales-planning-purchase-list-native-2026-11-02.json"
     },
     "latest_local_verification": {
-      "tests": 1312,
+      "tests": 1313,
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-route-report-content-local.log"
+      "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-allocation-report-final-local.log"
     },
     "warehouse_code_filter_followup": {
       "uniqueCases": 6,
@@ -993,11 +993,11 @@
       "status": "Native application failure preserved; exact Credit/POS net115/paid0/no payments stock999 and debt0; branch DELETED"
     },
     "active_native_verification": {
-      "status": "RUNNING_OR_QUEUED",
-      "output": "target/coverage-allocation-report-layout-native-2026-11-02",
-      "scope": "2allocated receipt/payment report layout observations",
-      "classpath": "target/coverage-next-v157-classpath.txt",
-      "session": 63199
+      "status": "RUNNING",
+      "output": "target/coverage-allocation-report-content-replay-native-2026-11-02",
+      "scope": "2formal allocated report content cases after main-tab read fix",
+      "classpath": "target/coverage-next-v161-classpath.txt",
+      "session": 7276
     },
     "remaining_audit_boundary": "Authorized dedicated Demo audit branch retention; implement explicit retention in audit harness before live execution; ordinary live runs remain cleanup-and-delete.",
     "localDependencyFix": "Main UsersListPage diagnostic incorrectly referenced test-scope org.json.JSONObject; Maven caught compilation error. Replaced by existing main-scope json-simple, corrected full profile running. Failed log retained.",
@@ -1197,6 +1197,382 @@
           "Other filters and schedule algorithms remain open"
         ]
       }
+    },
+    "allocation_report_followup": {
+      "implementedCases": 2,
+      "xml": "allocation-report-content-review-testng.xml",
+      "status": "2PASSED; branch DELETED",
+      "nextClasspath": "target/coverage-next-v160-classpath.txt",
+      "nextFlag": "coverage.allocationReportContentCases=true",
+      "nextOutput": "target/coverage-allocation-report-content-native-2026-11-02",
+      "replayClasspath": "target/coverage-next-v161-classpath.txt",
+      "replayOutput": "target/coverage-allocation-report-content-replay-native-2026-11-02",
+      "replaySession": 7276,
+      "originalBranchStatus": "DELETED",
+      "localCorrected": "1313PASSED; zero failures/errors/skips",
+      "latestSourceFix": "Read own dealer code before opening report tab. Persisted code/date/25 amount/total/excluded40dealer assertions preserved.",
+      "proof": "docs/testing/evidence/allocation-report-content-qualified-native-2026-11-02.json"
+    },
+    "report_inventory_progress": {
+      "catalogueEntries": 71,
+      "partialContentEvidence": 55,
+      "deferred": 2,
+      "remainingContentQualification": 14,
+      "limit": "Catalogue entries may include several preview variants; partial evidence is not all filters/amount combinations",
+      "source": "docs/testing/REPORT_CONTENT_GAPS.csv"
+    },
+    "queued_next_probe": {
+      "output": "target/coverage-sales-tax-report-layout-native-2026-11-02",
+      "classpath": "target/coverage-next-v166-classpath.txt",
+      "scope": "Owned sales tax report layout/code filter observation; previous branch DELETED before launch"
+    },
+    "observed_checkpoint": {
+      "previous": "0ad69d03a48a22adcddf0072e819c115bd1f0b89",
+      "current": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+      "note": "User checkpoint observed;103 changed paths inspected by scope; prior task edits checkpointed. Analysis baseline not advanced."
+    },
+    "customer_monthly_sales_followup": {
+      "implementedCases": 1,
+      "status": "1PASSED; branch DELETED",
+      "output": "target/coverage-customer-monthly-sales-content-native-2026-11-02",
+      "classpath": "target/coverage-next-v163-classpath.txt",
+      "session": 58118,
+      "scope": "Independent quantity3 price100 policy net; exact customer code/name/agent; invoice month amount,11zero months,12monthly totals and grand total; excludes control customer/agent.",
+      "observation": {
+        "status": "PASSED_LAYOUT_ONLY",
+        "outcome": {
+          "elapsedMillis": 184872,
+          "status": 0
+        },
+        "path": "target/coverage-customer-monthly-sales-layout-native-2026-11-02"
+      },
+      "localSession": 33428,
+      "proof": "docs/testing/evidence/customer-monthly-sales-content-qualified-native-2026-11-02.json",
+      "localResult": "1315PASSED; zero failures/errors/skips"
+    },
+    "allocated_invoice_reports_followup": {
+      "status": "2PASSED; branch DELETED",
+      "output": "target/coverage-allocated-invoice-report-content-native-2026-11-02",
+      "classpath": "target/coverage-next-v165-classpath.txt",
+      "session": 58281,
+      "observation": "2layouts PASSED; branch9dd564d2ac963558 DELETED;197934ms",
+      "scope": "Sales/purchase report exact own party identity and invoicecode/date; policy-calculated net100base; allocated25; remaining net-25; all3totals; excludes control allocation40.",
+      "localSession": 19333,
+      "proof": "docs/testing/evidence/allocated-invoice-report-content-qualified-native-2026-11-02.json",
+      "localResult": "Full1315PASSED plus focused2selection contracts PASSED"
+    },
+    "sales_tax_report_followup": {
+      "status": "1PASSED; branch DELETED",
+      "output": "target/coverage-sales-tax-report-content-native-2026-11-02",
+      "classpath": "target/coverage-next-v169-classpath.txt",
+      "session": 90460,
+      "localSession": 46376,
+      "scope": "Exact invoice code/date/type/customer/quantity; independent amount/tax/net magnitudes, discount0 and signed row-total consistency; control customer excluded.",
+      "limits": [
+        "Accounting sign direction remains OPEN; observed negative sales presentation is not an approved financial rule.",
+        "Customer tax registration identity and declaration view remain OPEN."
+      ],
+      "layoutObservation": "PASSED185425ms; branch7a9f5a14d2f03d60 DELETED",
+      "proof": "docs/testing/evidence/sales-tax-report-content-qualified-native-2026-11-02.json",
+      "localResult": "1318passed0fail/error/skip"
+    },
+    "queued_item_threshold_probe": {
+      "classpath": "target/coverage-next-v169-classpath.txt",
+      "flag": "coverage.itemThresholdReportProbe=true",
+      "source": "target/ItemThresholdReportLayoutProbe.java",
+      "status": "RUNNING_LAYOUT_ONLY",
+      "scope": "3layout observations; own stock1000/2000 vs minimum1500 and control17 in another store",
+      "output": "target/coverage-item-threshold-report-layout-native-2026-11-02"
+    },
+    "item_threshold_reports_followup": {
+      "implementedCases": 3,
+      "status": "3PASSED; branch DELETED",
+      "output": "target/coverage-item-threshold-report-content-native-2026-11-02",
+      "classpath": "target/coverage-next-v171-classpath.txt",
+      "session": 28616,
+      "localSession": 56715,
+      "scope": "Same immutable owned3items:2in selected store with stock1000/2000,minimum1500; control17otherstore. Catalogue4columns,minimum bothstock/limit rows,shortageonlybelow+500difference; exactgroupstore and exclusions.",
+      "xml": "item-threshold-report-review-testng.xml",
+      "observation": "3layouts PASSED; branchc0967786f1e3abf4 DELETED;141910ms",
+      "proof": "docs/testing/evidence/item-threshold-report-content-qualified-native-2026-11-02.json",
+      "localResult": "1320PASSED0fail/error/skip after exact stock suite contract updated"
+    },
+    "report_fixture_taxability_correction": {
+      "status": "MONTHLY_ITEM_BASED_PASSED; TAX_DETAIL_APPLICATION_DEFECT_ACC-TAX-001",
+      "files": [
+        "Invoice.CustomerMonthlySalesContentTest",
+        "Invoice.SalesTaxReportContentTest",
+        "FinancialMovementsTest.AllocationReportContentTest"
+      ],
+      "reason": "PolicyInvoiceLine final boolean is taxExempt, not isTaxable. Earlier attempted correction incorrectly forwarded isTaxable=false as exempt=false. Original SalesReportContentTest true was correct and restored byte-equivalent. New monthly/tax tests now explicitly compute itemTaxExempt=!isTaxable from owned recipe; new allocated invoice oracle uses exempt=true for its declared untaxable fixture.",
+      "nativeLimit": "NET_BASED prior numeric evidence unchanged; corrected ITEM_BASED replay pending after cleanup.",
+      "nextFlags": [
+        "coverage.customerMonthlySalesContent=true",
+        "coverage.salesTaxReportContent=true",
+        "coverage.taxPolicy=ITEM_BASED"
+      ],
+      "output": "target/coverage-report-taxability-item-policy-native-2026-11-02",
+      "session": 81159,
+      "failedRound": "target/coverage-report-taxability-item-policy-native-2026-11-02",
+      "correctedClasspath": "target/coverage-next-v173-classpath.txt",
+      "classification": "TEST_DEFECT; no application defect inferred",
+      "originalBranchStatus": "DELETED",
+      "correctedOutput": "target/coverage-report-tax-exemption-corrected-item-policy-native-2026-11-02",
+      "failedRoundProof": "docs/testing/evidence/report-tax-exemption-caller-defect-native-2026-11-02.json",
+      "correctedProof": "docs/testing/evidence/report-tax-exemption-corrected-item-policy-native-2026-11-02.json",
+      "correctedBranchStatus": "DELETED",
+      "activeObservation": "target/coverage-tax-item-policy-data-observation-native-2026-11-02",
+      "observationClasspath": "target/coverage-next-v174-classpath.txt",
+      "localCorrected": "1320PASSED0fail/error/skip",
+      "applicationEvidence": "docs/testing/evidence/tax-report-exempt-values-zero-native-2026-11-02.json",
+      "observationBranchStatus": "DELETED"
+    },
+    "transfer_balance_report_followup": {
+      "status": "3CONTENT_CASES_PASSED_BRANCH_DELETED",
+      "output": "target/coverage-transfer-balances-tax-classification-native-2026-11-02",
+      "classpath": "target/coverage-next-v175-classpath.txt",
+      "session": 16317,
+      "scope": "Own safe-to-bank transfer100 plus control40; safe/bank balance and transfer code-filter report layouts. Separate tax detail recheck confirms saved party/item flags and guarded ACC-TAX-001 classification.",
+      "localSession": 54870,
+      "proof": "docs/testing/evidence/transfer-balance-report-content-qualified-native-2026-11-02.json",
+      "localResult": "1325passed0fail/error/skip"
+    },
+    "main_ledger_report_followup": {
+      "status": "2FAILED_KNOWN_APPLICATION_DEFECT_CLASSIFICATION_VERIFIED_BRANCH_DELETED",
+      "output": "target/coverage-main-ledger-classified-replay-native-2026-11-02",
+      "classpath": "target/coverage-next-v182-classpath.txt",
+      "session": 35704,
+      "scope": "2independent detail/total cases, same immutable posted3unit and unposted1unit same customer account; standard ledger child345 prerequisite, exact parent-code request, main childidentity/previous0/debit345/credit0/balance345/totals; unpost/voucher/branchbinding restoration before fixture cleanup.",
+      "source": "target/MainLedgerReportLayoutProbe.java",
+      "firstFailure": "TEST_DEFECT: probe used nonexistent generic preview button; catalogue has detail/total buttons",
+      "firstOutput": "target/coverage-main-ledger-report-layout-native-2026-11-02",
+      "firstBranchStatus": "DELETED",
+      "correctedObservation": "PASSED_LAYOUT_ONLY; no account rows;226108ms; branchDELETED",
+      "diagnosticOutput": "target/coverage-main-ledger-both-views-native-2026-11-02",
+      "diagnosticOutcome": {
+        "elapsedMillis": 270564,
+        "status": 0
+      },
+      "diagnosticBranchStatus": "DELETED",
+      "localResult": "1328PASSED0fail/error/skip",
+      "proof": "docs/testing/evidence/main-ledger-content-missing-child-native-2026-11-02.json",
+      "firstContentBranchStatus": "DELETED",
+      "classifiedReplayProof": "docs/testing/evidence/main-ledger-classified-replay-native-2026-11-02.json"
+    },
+    "manual_catalog_delivery": {
+      "status": "DELIVERED_CURRENT_EXTENSIBLE_SNAPSHOT",
+      "date": "2026-11-02",
+      "caseMethods": 1208,
+      "expandedInvocationCount": false,
+      "groups": 11,
+      "workbookSheets": 13,
+      "manualExecuted": 0,
+      "descriptionGaps": 0,
+      "output": "outputs/erp-manual-20261102",
+      "files": [
+        "ERP_Manual_Execution_AR.xlsx",
+        "ERP_Manual_Test_Cases_AR.html"
+      ],
+      "source": "cases.json",
+      "stableIdRegistry": "case-ids.json",
+      "generator": "scripts/build_manual_catalog.py",
+      "refresh": "scripts/Update-Manual-Catalog.ps1",
+      "checks": [
+        "Unique1176 IDs and exact workbook/catalog match",
+        "All manual statuses not executed",
+        "11Excel filter tables, status validation, frozen identifiers and summary COUNTIFS",
+        "All13sheets previewed",
+        "HTML browser no page errors,25paginated cards, status persists after reload",
+        "Manual inputs preserved by case ID on refresh; HTML JSON backup/import separate from Excel",
+        "Disposable workbook fixture verified all7execution fields preserved by ID and backup created; deliverable statuses unchanged"
+      ],
+      "limits": [
+        "Methods with data providers represent case families; not1176expanded executions.",
+        "Snapshot does not prove complete ERP coverage.",
+        "Excel and HTML execution inputs are separate."
+      ],
+      "latestExpansion": "5sales-related methods added with IDs preserved; live qualification in progress",
+      "latestRefresh": "2026-11-03"
+    },
+    "queued_sales_related_reports": {
+      "status": "LAYOUT_OBSERVATION_RUNNING",
+      "classpath": "target/coverage-next-v183-classpath.txt",
+      "flag": "coverage.salesRelatedReportProbe=true",
+      "scope": "5layouts across customer item statement,sales items,payment types2views,invoice aging; immutable source/control customers",
+      "output": "target/coverage-sales-related-report-layout-native-2026-11-02"
+    },
+    "sales_related_report_followup": {
+      "status": "5PASSED_BRANCH_DELETED",
+      "output": "target/coverage-sales-related-report-content-native-2026-11-02",
+      "classpath": "target/coverage-next-v184-classpath.txt",
+      "session": 71882,
+      "localSession": 88835,
+      "xml": "sales-related-report-review-testng.xml",
+      "scope": "Immutable own3unit invoice/control2unit differentcustomer; customer statement item detail, sales item report, credit payment detail/total,invoiceaging identity+amounts; days overdue explicitly OPEN.",
+      "layout": "5PASSED layout observations; branchbd35a3959fae0a58 DELETED;237635ms",
+      "proof": "docs/testing/evidence/sales-related-report-content-qualified-native-2026-11-02.json",
+      "localResult": "1330PASSED0fail/error/skip"
+    },
+    "agent_stagnation_reports_followup": {
+      "status": "4PASSED_BRANCH_DELETED",
+      "output": "target/coverage-agent-stagnation-report-content-native-2026-11-02",
+      "classpath": "target/coverage-next-v186-classpath.txt",
+      "scope": "Agents report both distinctagent rows345/230credit/no cash/no returns; selectedcustomer agentcollectionqty3/base300no returns/collection andgrouped totals; customerstagnation lastinvoice/date/base300+agent only; authorityinvoice identity/net345Unposted,no send.",
+      "session": 77697,
+      "localResult": "1330PASSED0fail/error/skip",
+      "limits": [
+        "Stagnation currentbalance/days remain OPEN",
+        "Itemstagnation firstpage included manyunrelated items under showall; no contentqualification",
+        "Agent collection alternate detail preview empty in observation; no pass claim",
+        "Otheractivity/policy/filter combinations remain OPEN"
+      ],
+      "proof": "docs/testing/evidence/agent-stagnation-report-content-qualified-native-2026-11-02.json"
+    },
+    "queued_warehouse_reports": {
+      "status": "4LAYOUT_OBSERVATIONS_RUNNING",
+      "classpath": "target/coverage-next-v187-classpath.txt",
+      "flag": "coverage.warehouseReportProbe=true",
+      "scope": "4layoutobservations:ownaddition codefilter and damage storefilter,detail/total",
+      "output": "target/coverage-warehouse-report-layout-native-2026-11-02"
+    },
+    "warehouse_report_followup": {
+      "status": "3CONTENT_PASSED1KNOWN_APP_FAILURE;REQUIREDSTORE_ORDER_FIXED_REPLAY_RUNNING",
+      "proof": "docs/testing/evidence/warehouse-receipt-damage-report-content-native-2026-11-02.json",
+      "output": "target/coverage-exchange-transfer-requiredstore-journal-native-2026-11-03",
+      "classpath": "target/coverage-next-v194-classpath.txt",
+      "session": 26555,
+      "scope": "4formalwarehouse cases plus3exchange/transferlayout observations, sequentialclasses.",
+      "localCorrected": "Isolated full profile1333PASSED; new storeguard full profile finishing; priorcompetingcompile failures retained as invalid verification.",
+      "initialLocalFailure": "Missing15 inheritedSMcase description aliases; reused actual existing StoreCodeFilterValuesTest narratives; XML still exact4methods only.",
+      "classifiedReplayProof": "docs/testing/evidence/warehouse-classified-setup-selection-native-2026-11-03.json",
+      "storeSelectionProof": "docs/testing/evidence/warehouse-store-selection-compatibility-native-2026-11-03.json",
+      "previousBranchStatus": "DELETED",
+      "localResult": "1336PASSED0fail/error/skip; latest journaltext profile running",
+      "sharedFixes": [
+        "StorePreparationSteps.restore store afterdependentparty/type selection except intentionally omittedstore",
+        "StoreInputValidation.required preparevaliddependencies then clear requiredstore before line/save"
+      ],
+      "requiredStoreCompatibility": "PASSED in docs/testing/evidence/exchange-requiredstore-journal-first-native-2026-11-03.json"
+    },
+    "queued_exchange_transfer_reports": {
+      "status": "3CONTENT_CASES_PASSED_BRANCH_DELETED",
+      "output": "target/coverage-exchange-journal-corrected-native-2026-11-03",
+      "scope": "Own destination exchange3x80=240 detail/total and transfer3x80=240. Main stocktransfer from/to headerblank without filters; no acceptance rule inferred.",
+      "xml": "exchange-transfer-report-review-testng.xml",
+      "firstProof": "docs/testing/evidence/exchange-requiredstore-journal-first-native-2026-11-03.json",
+      "classpath": "target/coverage-next-v196-classpath.txt",
+      "session": 31551,
+      "proof": "docs/testing/evidence/exchange-transfer-report-content-qualified-native-2026-11-03.json"
+    },
+    "journal_report_followup": {
+      "status": "1FORMAL_PASSED_BRANCH_DELETED",
+      "output": "target/coverage-journal-content-planning-layout-native-2026-11-03",
+      "source": "target/VoucherReportLayoutProbe.java",
+      "scope": "Ownedbalanced125.50journal,control40;codefilter/layoutonly,notformalcontentqualification",
+      "classpath": "target/coverage-next-v198-classpath.txt",
+      "session": 26555,
+      "localSession": 77161,
+      "proof": "docs/testing/evidence/journal-report-content-qualified-native-2026-11-03.json",
+      "localResult": "1338PASSED0fail/error/skip after duplicateXMLselection removed"
+    },
+    "planning_report_followup": {
+      "status": "2FORMAL_CONTENT_PASSED_BRANCH_DELETED;ADVANCE_OBSERVATION_ONLY",
+      "output": "target/coverage-planning-progress-advance-native-2026-11-03",
+      "scope": "Two formal cases: unconverted quotation and unexecuted credit sales order; own identity/item code; original3/value300,sold0/value0,remaining3/value300; subtotal/grand total; conflicting customer/item excluded.",
+      "classpath": "target/coverage-next-v200-classpath.txt",
+      "session": 61194,
+      "localSession": 94652,
+      "proof": "docs/testing/evidence/planning-progress-report-content-qualified-native-2026-11-03.json",
+      "branch": "e69814589d7bc80e",
+      "localResult": "1340PASSED0fail/error/skip"
+    },
+    "credit_limit_report_followup": {
+      "status": "2FORMAL_CONTENT_PASSED_BRANCH_DELETED",
+      "output": "target/coverage-credit-limit-date-corrected-barcode-native-2026-11-03",
+      "proof": "docs/testing/evidence/credit-limit-report-content-qualified-native-2026-11-03.json",
+      "recoverySession": 29385,
+      "recoveryLog": "target/coverage-credit-limit-owned-recovery-2026-11-03.log",
+      "correctedClasspath": "target/coverage-next-v208-classpath.txt",
+      "session": 45409,
+      "classpath": "target/coverage-next-v208-classpath.txt",
+      "recovery": "deleted=true,remaining=0;registry92732172d16c79cb DELETED",
+      "localResult": "1342PASSED0fail/error/skip",
+      "branch": "63a6dbc857c9ad09"
+    },
+    "planning_date_report_followup": {
+      "status": "2FORMAL_DATE_FILTERS_PASSED_BRANCH_DELETED",
+      "xml": "planning-progress-report-review-testng.xml",
+      "methods": [
+        "quotationFromDateExcludesEarlierSource",
+        "salesOrderToDateExcludesLaterSource"
+      ],
+      "localResult": "1344PASSED0fail/error/skip",
+      "output": "target/coverage-planning-date-time-barcode-native-2026-11-03",
+      "classpath": "target/coverage-next-v211-classpath.txt",
+      "session": 94328,
+      "proof": "docs/testing/evidence/planning-date-filters-qualified-native-2026-11-03.json"
+    },
+    "latest_workspace_checkpoint": {
+      "date": "2026-11-03",
+      "branch": "TestCodeex",
+      "previousObservedCommit": "0ad69d03a48a22adcddf0072e819c115bd1f0b89",
+      "currentObservedCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+      "baselineAdvanced": false,
+      "baseline": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+      "scope": "Incremental coverage additions and impacted fixtures/POM/suites; broader source synchronization remains incomplete. User checkpointed source independently; no agent commit/push."
+    },
+    "barcode_report_followup": {
+      "status": "1FORMAL_CONTENT_PASSED_BRANCH_DELETED",
+      "output": "target/coverage-barcode-content-inventory-layout-native-2026-11-03",
+      "session": 49812,
+      "classpath": "target/coverage-next-v213-classpath.txt",
+      "xml": "item-barcode-report-review-testng.xml",
+      "limits": "Label name/unit/price only; machine barcode decoding OPEN. Inventory3layout probes not formal content cases.",
+      "proof": "docs/testing/evidence/item-barcode-label-content-qualified-native-2026-11-03.json",
+      "localResult": "1344PASSED0fail/error/skip"
+    },
+    "latestLocalVerification": {
+      "profile": "ci",
+      "passed": 1349,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-reservation-progress-local.log",
+      "scope": "Local framework contracts; not ERP runtime results"
+    },
+    "inventory_report_followup": {
+      "status": "3FORMAL_CONTENT_CASES_PASSED_BOTH_BRANCHES_DELETED",
+      "output": "target/coverage-inventory-valuations-native-2026-11-03",
+      "classpath": "target/coverage-next-v216-classpath.txt",
+      "session": 41272,
+      "localSession": 2282,
+      "xml": "inventory-report-content-review-testng.xml",
+      "limits": "Open drafts only; each view own fresh draft due existing AfterMethod cleanup. No closed audit branch mutation.",
+      "proof": "docs/testing/evidence/inventory-quantity-report-content-qualified-native-2026-11-03.json",
+      "localResult": "1346PASSED0fail/error/skip",
+      "valuationProof": "docs/testing/evidence/inventory-valuations-report-content-qualified-native-2026-11-03.json"
+    },
+    "reservation_progress_followup": {
+      "status": "3FORMAL_CONTENT_PASSED_BRANCH_DELETED",
+      "output": "target/coverage-reservation-progress-content-native-2026-11-03",
+      "classpath": "target/coverage-next-v218-classpath.txt",
+      "session": 55305,
+      "scope": "Ownedunexecuted2x100reservation230NetBased,reportowncode/customer,ordinaryfreshDemoCloudbranchcleanup;notretainedauditbranch",
+      "localResult": "1349PASSED0fail/error/skip",
+      "xml": "reservation-progress-report-review-testng.xml",
+      "layoutProof": "docs/testing/evidence/reservation-progress-layout-native-2026-11-03.json",
+      "limits": [
+        "Conflicting record/date/agent/project filters,return/cancellation,multiple deliveries and other tax policies remain OPEN.",
+        "No claim that full ERP coverage is complete."
+      ],
+      "proof": "docs/testing/evidence/reservation-progress-content-qualified-native-2026-11-03.json"
+    },
+    "restaurant_discount_report_followup": {
+      "status": "OWNED_RESTAURANT_DISCOUNT_AND_POS_CUSTOMER_CONTROLS_OBSERVATION_RUNNING",
+      "output": "target/coverage-restaurant-discount-point-controls-native-2026-11-03",
+      "classpath": "target/coverage-next-v219-classpath.txt",
+      "session": 4683,
+      "scope": "FreshDemoCloudRestaurantNetBased,noadditional;UIpaid100discount10vat13.5net103.5 source then report; separate readonly POS input controls with owned fixture cleanup."
     }
   }
 }

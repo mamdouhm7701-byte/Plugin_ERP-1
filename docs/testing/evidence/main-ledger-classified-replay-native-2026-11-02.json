@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-02",
+  "executionType": "LIVE_NATIVE_FOCUSED_CLASSIFICATION_REPLAY",
+  "sourceCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+  "workingTreeChanges": true,
+  "results": [
+    {
+      "case": "Invoice.MainLedgerReportContentTest.totalMainLedgerShowsPostedChildAndIndependentBalance",
+      "status": "failed",
+      "message": "KNOWN_BUG:ACC-LEDGER-002 — MAIN_LEDGER_POSTED_CHILD_MISSING: كشف الأستاذ بالرئيسي استعراض اجمالي لا يعرض الحساب رغم ظهوره في كشف الأستاذ العادي بمدين ورصيد 345.00، مع مطابقة كود الرئيسي واستبعاد الفاتورة غير المرحلة\nOUTCOME:APPLICATION_DEFECT",
+      "rawResult": "target/coverage-main-ledger-classified-replay-native-2026-11-02/allure-results/0ffacf32-2ebb-4721-8b78-522c805a8587-result.json"
+    },
+    {
+      "case": "Invoice.MainLedgerReportContentTest.detailedMainLedgerShowsPostedChildAndIndependentBalance",
+      "status": "failed",
+      "message": "KNOWN_BUG:ACC-LEDGER-001 — MAIN_LEDGER_POSTED_CHILD_MISSING: كشف الأستاذ بالرئيسي استعراض تفصيلي لا يعرض الحساب رغم ظهوره في كشف الأستاذ العادي بمدين ورصيد 345.00، مع مطابقة كود الرئيسي واستبعاد الفاتورة غير المرحلة\nOUTCOME:APPLICATION_DEFECT",
+      "rawResult": "target/coverage-main-ledger-classified-replay-native-2026-11-02/allure-results/477ee887-6249-4311-97d8-f05213f414e5-result.json"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 270332,
+    "status": 1
+  },
+  "branch": "b998e406b28be54a",
+  "branchStatus": "DELETED",
+  "scope": "Exact guarded missing child after independent standard-ledger proof and parent-code filter. Both view failures classified APPLICATION_DEFECT/KNOWN_BUG; original raw run unchanged."
+}

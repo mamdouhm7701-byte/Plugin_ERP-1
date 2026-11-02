@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-02",
+  "executionType": "LIVE_NATIVE_FOCUSED",
+  "sourceCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+  "workingTreeChanges": true,
+  "results": [
+    {
+      "case": "Invoice.CustomerMonthlySalesContentTest.customerMonthMatchesIndependentNetAndOtherMonthsAreZero",
+      "status": "passed",
+      "rawResult": "target/coverage-customer-monthly-sales-content-native-2026-11-02/allure-results/cf7666c9-829a-4c13-a7c8-90919d7ec152-result.json"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 189959,
+    "status": 0
+  },
+  "branch": "4cd30722f32716c8",
+  "branchStatus": "DELETED",
+  "scope": "Customer filter; own customer code/name/agent; independent quantity3 price100 policy net in invoice month;11other months zero;12monthly totals plus year total; excludes other customer/agent invoice2x100.",
+  "limits": [
+    "Other date/agent/store/movement/main-dealer filters remain unqualified.",
+    "Other years, returns and policies not executed in this round."
+  ]
+}

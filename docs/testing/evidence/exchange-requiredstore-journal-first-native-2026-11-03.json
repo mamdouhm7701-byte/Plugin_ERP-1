@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-03",
+  "executionType": "LIVE_NATIVE_FOCUSED_PLUS_LAYOUT_PROBE",
+  "sourceCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+  "workingTreeChanges": true,
+  "results": [
+    {
+      "case": "StoreTest.ExchangeTransferReportContentTest.exchangeDetailMatchesDestinationCodeNotesAndIndependentCostTotals",
+      "status": "failed",
+      "message": "عنوان العمود غير محدد في صف العناوين المختار: الاجمالي expected [1] but found [0]\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-exchange-transfer-requiredstore-journal-native-2026-11-03/allure-results/04ef422d-3777-4025-bd84-1a92ff2a947c-result.json"
+    },
+    {
+      "case": "StoreTest.StoreScenarioTest.SM_RequiredStore",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-exchange-transfer-requiredstore-journal-native-2026-11-03/allure-results/199b9646-34fa-45a8-9d27-26753d1a2c4c-result.json"
+    },
+    {
+      "case": "GenralAccountantTest.VoucherReportLayoutProbe.inspectOwnedJournalReportLinesAndExcludedControl",
+      "status": "broken",
+      "message": "Expected condition failed: waiting for Plugin_ERP.Util.FormInteractions$$Lambda/0x0000028a8144fae8@3b87c881 (tried for 30 second(s) with 200 milliseconds interval)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: jdk.proxy5.$Proxy61\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 156.0.8078.79, chrome: {chromedriverVersion: 156.0.8078.80 (fb096c0011f9..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:53045}, goog:processID: 31008, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:53045/devtoo..., se:cdpVersion: 156.0.8078.79, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: e33dd3fc63e867308175a8820db37bd2\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-exchange-transfer-requiredstore-journal-native-2026-11-03/allure-results/23ea62f7-fb66-40da-a8ce-a36b09eba474-result.json"
+    },
+    {
+      "case": "StoreTest.ExchangeTransferReportContentTest.transferReportMatchesDocumentNotesDateItemUnitAndIndependentCost",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-exchange-transfer-requiredstore-journal-native-2026-11-03/allure-results/4b4b31ad-8ff6-4d92-b068-ffe6d329e250-result.json"
+    },
+    {
+      "case": "StoreTest.ExchangeTransferReportContentTest.exchangeTotalMatchesItemBarcodeUnitAndThreeUnitCost",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-exchange-transfer-requiredstore-journal-native-2026-11-03/allure-results/9bfab105-d53f-454b-8d1c-651837553508-result.json"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 396312,
+    "status": 1
+  },
+  "branch": "96cbd29f4dfd84ba",
+  "branchStatus": "DELETED",
+  "scope": "Exchange total and stocktransfer ownline passed; original requiredstore negativecase passed aftervaliddependencies then clearingstore beforelines/save. Exchange detail failed only reader strictheader topalignment on wrappedbarcode title. Journal probe failed before report because voucher number differs from generic codefield.",
+  "fixes": [
+    "ReportTableAssertions.column headeranchor uses existing samePrintedRow geometric overlap, verified disjointheader rejection localtest.",
+    "ReportCataloguePage.text exactvisiblelabel input and selectedvalue postcondition; voucher number label observed."
+  ],
+  "local": "1336PASSED0fail/error/skip before new journaltext localverification",
+  "limits": [
+    "No application defect attributed to either probe/reader failure.",
+    "Corrected exchange/journal replay separate and running."
+  ]
+}

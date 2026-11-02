@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-03",
+  "executionType": "LIVE_NATIVE_FOCUSED_PLUS_LAYOUT_PROBE",
+  "sourceCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+  "workingTreeChanges": true,
+  "results": [
+    {
+      "case": "StoreTest.ExchangeTransferReportContentTest.transferReportMatchesDocumentNotesDateItemUnitAndIndependentCost",
+      "status": "passed",
+      "rawResult": "target/coverage-exchange-journal-corrected-native-2026-11-03/allure-results/78830c7d-7e91-4549-8f3b-3d14e56d4c51-result.json"
+    },
+    {
+      "case": "StoreTest.ExchangeTransferReportContentTest.exchangeDetailMatchesDestinationCodeNotesAndIndependentCostTotals",
+      "status": "passed",
+      "rawResult": "target/coverage-exchange-journal-corrected-native-2026-11-03/allure-results/b3d36271-c42e-4d1d-aa66-cb234e34f712-result.json"
+    },
+    {
+      "case": "GenralAccountantTest.VoucherReportLayoutProbe.inspectOwnedJournalReportLinesAndExcludedControl",
+      "status": "passed",
+      "rawResult": "target/coverage-exchange-journal-corrected-native-2026-11-03/allure-results/b992a5ac-e573-4168-a1d6-2d52c67553e2-result.json"
+    },
+    {
+      "case": "StoreTest.ExchangeTransferReportContentTest.exchangeTotalMatchesItemBarcodeUnitAndThreeUnitCost",
+      "status": "passed",
+      "rawResult": "target/coverage-exchange-journal-corrected-native-2026-11-03/allure-results/c8852591-51c2-4d64-8b25-c1accf1d9d8a-result.json"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 271999,
+    "status": 0
+  },
+  "branch": "8a19d1ad72a65bb4",
+  "branchStatus": "DELETED",
+  "scope": "3formal independent cases PASSED:exchange detail destination/code/notes/itembarcode/unit/date/qty3cost80total240andboth totals;exchange total itembarcode/unit/qty3cost80total240;stocktransfer code/notes/date/itembarcode/unit/qty3cost80total240. Journal125.50/control40 layoutprobe passed only, not formalcontent.",
+  "limits": [
+    "Source/destination report headers and warehousefilters unqualified.",
+    "No conflicting transaction in anotherstore qualified in this round.",
+    "Journal formal test pending newround."
+  ],
+  "local": "1336PASSED0fail/error/skip before addedjournalformal test"
+}

@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-03",
+  "executionType": "LIVE_NATIVE_FOCUSED",
+  "sourceCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+  "workingTreeChanges": true,
+  "results": [
+    {
+      "case": "StoreTest.WarehouseReportContentTest.damageTotalMatchesSelectedStoreItemQuantityAndCostTotals",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-warehouse-store-selection-compatibility-native-2026-11-03/allure-results/114931c6-00d3-4981-9b79-311d6842da00-result.json"
+    },
+    {
+      "case": "StoreTest.WarehouseReportContentTest.damageDetailMatchesCodeDateStoreCostAndTotals",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-warehouse-store-selection-compatibility-native-2026-11-03/allure-results/47a1c89b-2c37-4101-8e50-ce5ee2609691-result.json"
+    },
+    {
+      "case": "StoreTest.StoreScenarioTest.SM_RequiredStore",
+      "status": "broken",
+      "message": "Expected condition failed: waiting for Plugin_ERP.Util.FormInteractions$$Lambda/0x000002cd81372c88@452888c2 (tried for 35 second(s) with 200 milliseconds interval)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: jdk.proxy5.$Proxy61\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 156.0.8078.79, chrome: {chromedriverVersion: 156.0.8078.80 (fb096c0011f9..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:57102}, goog:processID: 5864, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:57102/devtoo..., se:cdpVersion: 156.0.8078.79, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: c1ac2e3823427004f75525284fb563c3\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-warehouse-store-selection-compatibility-native-2026-11-03/allure-results/97dc8771-8f8e-4ea7-a431-ee3e429453b3-result.json"
+    },
+    {
+      "case": "StoreTest.WarehouseReportContentTest.receiptTotalCodeFilterMatchesItemUnitQuantityAndCostValue",
+      "status": "failed",
+      "message": "KNOWN_BUG:STORE-REPORT-001 — RECEIPT_TOTAL_SUPPLIER_CODES_BLANK: إجمالي إذن الاستلام يعرض الصنف والكمية3 والقيمة240 لكنه يترك المورد وأرقام الأذون فارغين رغم مطابقة كود الإذن واستبعاد إذن المقارنة\nOUTCOME:APPLICATION_DEFECT",
+      "rawResult": "target/coverage-warehouse-store-selection-compatibility-native-2026-11-03/allure-results/f75e1421-4f35-4fac-b348-39213460948b-result.json"
+    },
+    {
+      "case": "StoreTest.WarehouseReportContentTest.receiptDetailCodeFilterMatchesSupplierLineAndCostTotals",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-warehouse-store-selection-compatibility-native-2026-11-03/allure-results/fe7c20f3-0f33-45c0-915c-98ba57433bdc-result.json"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 363709,
+    "status": 1
+  },
+  "branch": "50a48427a52aad90",
+  "branchStatus": "DELETED",
+  "scope": "After restoring owned store afterparty/type selection:all3nonbugreportcases PASSED; receiptsummary remained KNOWN_BUG:STORE-REPORT-001/APPLICATION_DEFECT. Original missing-store negativecase stopped before validation while selecting supplier with empty store.",
+  "negativeCaseFix": "Populate dependentselectors with validstore,clear exactrequiredstore before anyline/save; retain emptyfield/no-save/no-stock-change assertions. Live correctedcompatibility replay running.",
+  "limits": [
+    "Missingstorecase not passed in this round; separate new verification required.",
+    "No ERP bug attributed to setup selection failure."
+  ]
+}

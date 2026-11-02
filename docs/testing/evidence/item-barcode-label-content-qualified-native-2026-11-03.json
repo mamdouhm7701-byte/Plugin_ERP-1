@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-03",
+  "sourceCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+  "workingTreeChanges": true,
+  "outcome": {
+    "elapsedMillis": 254369,
+    "status": 0
+  },
+  "branch": "e56ca59d1654beb6",
+  "branchStatus": "DELETED",
+  "registry": "config/business-branch-state/e595bc8921e8d741.json",
+  "qualifiedScope": "One formal barcode label case: own selected item name,unit and price100.00 each exactly once,other item excluded. Actual selector interaction through existing ScreenPage.addItem now accepts observed singular button; report POM delegates to same picker.",
+  "results": [
+    {
+      "case": "StoreTest.InventoryDraftReportLayoutProbe.inspectOwnedDraftInventoryReports",
+      "status": "passed",
+      "formalContentCase": false,
+      "rawResult": "target/coverage-barcode-content-inventory-layout-native-2026-11-03/allure-results/02081daf-d470-482e-a38c-79cac48534d0-result.json"
+    },
+    {
+      "case": "Invoice.ItemBarcodeReportContentTest.selectedItemLabelMatchesNameUnitAndPriceAndExcludesOtherItem",
+      "status": "passed",
+      "formalContentCase": true,
+      "rawResult": "target/coverage-barcode-content-inventory-layout-native-2026-11-03/allure-results/5eacf81f-1645-49c1-9d1b-f09739a5bacc-result.json"
+    },
+    {
+      "case": "StoreTest.InventoryDraftReportLayoutProbe.inspectOwnedDraftInventoryReports",
+      "status": "passed",
+      "formalContentCase": false,
+      "rawResult": "target/coverage-barcode-content-inventory-layout-native-2026-11-03/allure-results/d4737238-718b-4580-8d89-592d6c0d3900-result.json"
+    },
+    {
+      "case": "StoreTest.InventoryDraftReportLayoutProbe.inspectOwnedDraftInventoryReports",
+      "status": "passed",
+      "formalContentCase": false,
+      "rawResult": "target/coverage-barcode-content-inventory-layout-native-2026-11-03/allure-results/dd588ad8-8979-4d9a-ae9a-abdef9caaf86-result.json"
+    }
+  ],
+  "limits": [
+    "Machine barcode decoding not qualified.",
+    "Inventory quantity layout shows book1000/actual1.25/shortage998.75/overflow0 for open draft; not formal content pass.",
+    "Inventory sale/cost layouts in this round empty because AfterMethod correctly deleted prior draft; no empty-result acceptance rule inferred. Corrected probe creates own draft for each view."
+  ]
+}

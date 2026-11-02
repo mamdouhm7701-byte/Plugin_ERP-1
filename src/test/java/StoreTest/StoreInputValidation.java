@@ -3,12 +3,15 @@
 package StoreTest;
 
 import Plugin_ERP.System_Modules.Login.StoreModel.*;
+
 import io.qameta.allure.*;
-import java.math.BigDecimal;
-import java.util.*;
+
 import org.openqa.selenium.*;
 import org.testng.Assert;
 import org.testng.annotations.*;
+
+import java.math.BigDecimal;
+import java.util.*;
 
 final class StoreInputValidation {
     private final StoreScenarioTest owner;
@@ -21,7 +24,9 @@ final class StoreInputValidation {
         // The UI locks store selectors after adding a line; test the empty-store path before adding
         // lines.
         boolean store = missing.equals("store") || missing.equals("destination");
-        owner.prepare(missing, party);
+        // Populate dependent party selectors with a valid store first. Then clear the exact
+        // required store below, before any line is added or any save is attempted.
+        owner.prepare(store ? null : missing, party);
         if (!store) owner.fill(owner.baselineMode());
         String label =
                 switch (missing) {

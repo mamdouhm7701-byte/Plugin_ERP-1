@@ -1,0 +1,92 @@
+{
+  "date": "2026-11-03",
+  "status": "OBSERVATIONS_ONLY_NOT_CONTENT_QUALIFICATION",
+  "rounds": [
+    {
+      "output": "target/coverage-credit-limit-layout-native-2026-11-03",
+      "results": [
+        {
+          "case": "Invoice.CreditLimitReportLayoutProbe.inspectOwnedExceededAndBelowLimitCustomers",
+          "status": "passed",
+          "message": "",
+          "rawResult": "target/coverage-credit-limit-layout-native-2026-11-03/allure-results/9f23920f-8c08-43da-b8da-e8aa7b6ae14e-result.json"
+        }
+      ],
+      "outcome": {
+        "elapsedMillis": 149065,
+        "status": 0
+      }
+    },
+    {
+      "output": "target/coverage-credit-limit-global-layout-native-2026-11-03",
+      "results": [
+        {
+          "case": "Invoice.CreditLimitReportLayoutProbe.inspectOwnedExceededAndBelowLimitCustomers",
+          "status": "broken",
+          "message": "Expected condition failed: Authenticated branch profile is not ready (tried for 30 second(s) with 500 milliseconds interval)",
+          "rawResult": "target/coverage-credit-limit-global-layout-native-2026-11-03/allure-results/ff5ab01c-f88e-4873-b9c6-0e4d24291783-result.json"
+        }
+      ],
+      "outcome": {
+        "elapsedMillis": 188896,
+        "status": 1
+      }
+    },
+    {
+      "output": "target/coverage-credit-limit-corrected-layout-native-2026-11-03",
+      "branch": "723ef4036e7089be",
+      "branchStatus": "DELETED",
+      "outcome": {
+        "elapsedMillis": 161708,
+        "status": 0
+      },
+      "sourceObservation": {
+        "limit": 100,
+        "observedBalance": "0",
+        "code": "1",
+        "expectedBalance": 345,
+        "agent": "QA-SL-case-1-agent-sales-38c0a477-50c",
+        "belowLimitControl": "QA-SL-case-2-customer-38c0a477-50c",
+        "customer": "QA-SL-case-1-customer-38c0a477-50c"
+      }
+    },
+    {
+      "output": "target/coverage-credit-limit-ui-source-native-2026-11-03",
+      "branch": "face2d4765d1b143",
+      "branchStatus": "DELETED",
+      "outcome": {
+        "elapsedMillis": 189054,
+        "status": 0
+      },
+      "sourceObservation": {
+        "limit": 100,
+        "observedBalance": "345",
+        "balanceBeforeUpdate": "345",
+        "agent": "QA-SL-case-1-agent-sales-64cd0ac6-a5f",
+        "expectedBalance": 345,
+        "belowLimitControl": "QA-SL-case-2-customer-64cd0ac6-a5f",
+        "customer": "QA-SL-case-1-customer-64cd0ac6-a5f",
+        "code": "1"
+      }
+    }
+  ],
+  "branches": [
+    {
+      "branch": "26a993fea1c81ed1",
+      "status": "DELETED",
+      "registry": "dc4adcad96c857c2.json"
+    },
+    {
+      "branch": "1a7bec941ba7c516",
+      "status": "DELETED"
+    }
+  ],
+  "interpretation": [
+    "First agent-filter layout empty; customer agent versus document agent not established; no application defect declared.",
+    "Second probe failed reading source customer while report window active; guarded context rejected. Corrected source read before report and replay running.",
+    "Neither layout probe counts as a formal content pass.",
+    "Corrected direct-seed observation customer balance0; report lacked that customer. No financial precondition established, not an application defect.",
+    "UI-saved credit invoice verified customer balance345 before and after changing limit100. Global report displayed own customer code/name/balance345/limit100. This is layout observation; formal cases queued separately.",
+    "Agent filter initially empty because customer agent link was absent; document agent is not sufficient proof of customer assignment. Formal fixture now explicitly sets and verifies customer agentId."
+  ]
+}

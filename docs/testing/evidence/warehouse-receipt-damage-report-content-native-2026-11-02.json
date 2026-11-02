@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-02",
+  "executionType": "LIVE_NATIVE_FOCUSED",
+  "sourceCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+  "workingTreeChanges": true,
+  "results": [
+    {
+      "case": "StoreTest.WarehouseReportContentTest.damageDetailMatchesCodeDateStoreCostAndTotals",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-warehouse-report-content-native-2026-11-02/allure-results/181307f1-091a-4e71-ae99-9606ac0e0b7f-result.json"
+    },
+    {
+      "case": "StoreTest.WarehouseReportContentTest.damageTotalMatchesSelectedStoreItemQuantityAndCostTotals",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-warehouse-report-content-native-2026-11-02/allure-results/3dd4390e-25fe-4ae2-b119-af9801ea19d2-result.json"
+    },
+    {
+      "case": "StoreTest.WarehouseReportContentTest.receiptTotalCodeFilterMatchesItemUnitQuantityAndCostValue",
+      "status": "failed",
+      "message": "يجب وجود خلية واحدة واضحة في صف المستند تحت عمود المورد expected [1] but found [0]\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-warehouse-report-content-native-2026-11-02/allure-results/8919436a-10e4-4fe7-8154-f29e72884a85-result.json"
+    },
+    {
+      "case": "StoreTest.WarehouseReportContentTest.receiptDetailCodeFilterMatchesSupplierLineAndCostTotals",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-warehouse-report-content-native-2026-11-02/allure-results/b0b5d43e-05d5-43be-b7e5-f4f0d45cc51f-result.json"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 226179,
+    "status": 1
+  },
+  "branch": "2766dd5636d3d029",
+  "branchStatus": "DELETED",
+  "scope": "4cases:receiptdetail supplier/code/date/itembarcode/unit/qty3cost80total240 andtotals PASSED; damage detail/total code/date/store/itembarcode/qty3cost80total240/totals PASSED; receipt total ownitembarcode/unit/qty3total240 passed before missing supplier cellFAILED. Controlreceipt item/supplier and crosskinditems excluded.",
+  "issue": "STORE-REPORT-001",
+  "classification": "Receipt summary missing supplier/receipt numbers observed in independent layout and formal case; guarded replay pending. Originalrawunchanged.",
+  "limits": [
+    "No conflicting damage transaction in another store qualified.",
+    "Receipt summary supplier/number assertions remain failed, not blank-as-pass.",
+    "Otherfilters/activitypolicies remain open."
+  ]
+}

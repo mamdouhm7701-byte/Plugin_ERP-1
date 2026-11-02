@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: أربع مراجعات مستقلة للمندوبين والركود وحالة فاتورة الهيئة، ببيانات قراءة مشتركة وتنظيف بعد المجموعة ودون إرسال خارجي. -->
+<!DOCTYPE suite
+  SYSTEM 'https://testng.org/testng-1.0.dtd'>
+<suite name="Agent stagnation and authority content" parallel="none" configfailurepolicy="continue">
+  <test name="Four independent report checks">
+    <classes>
+      <class name="Invoice.SalesRelatedReportContentTest">
+        <methods>
+          <include name="agentReportKeepsBothAgentsIndependentCreditSalesAndZeroReturns"/>
+          <include name="agentCollectionSummaryMatchesQuantityBaseSalesAndZeroCollection"/>
+          <include name="customerStagnationMatchesLatestInvoiceIdentityDateAndBaseValue"/>
+          <include name="authorityStatusReportReadsUnsentInvoiceValueWithoutSubmittingIt"/>
+        </methods>
+      </class>
+    </classes>
+  </test>
+</suite>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: حالتان منفصلتان لكشف الأستاذ بالحساب الرئيسي، مع مطابقة صف الحساب وأثر الفاتورة المرحلة فقط، واسترجاع الترحيل والربط قبل التنظيف. -->
+<!DOCTYPE suite
+  SYSTEM 'https://testng.org/testng-1.0.dtd'>
+<suite name="Main ledger posted content" parallel="none" configfailurepolicy="continue">
+  <test name="Independent detailed and total main ledger checks">
+    <classes>
+      <class name="Invoice.MainLedgerReportContentTest">
+        <methods>
+          <include name="detailedMainLedgerShowsPostedChildAndIndependentBalance"/>
+          <include name="totalMainLedgerShowsPostedChildAndIndependentBalance"/>
+        </methods>
+      </class>
+    </classes>
+  </test>
+</suite>

@@ -104,6 +104,26 @@ public final class ReportTableAssertions {
     }
 
     public static String column(List<Cell> cells, Cell row, String heading) {
+        return value(cells, row, header(cells, row, heading), heading);
+    }
+
+    @Step("التحقق أن عمود {heading} فارغ في صف المستند")
+    public static void blank(List<Cell> cells, Cell row, String heading) {
+        var column = header(cells, row, heading);
+        var values =
+                cells.stream()
+                        .filter(
+                                c ->
+                                        c.page().equals(row.page())
+                                                && samePrintedRow(c, row)
+                                                && aligned(c, column))
+                        .toList();
+        Assert.assertTrue(
+                values.stream().allMatch(c -> c.text().isBlank()),
+                "عمود التقرير يجب أن يكون فارغًا: " + heading);
+    }
+
+    private static Cell header(List<Cell> cells, Cell row, String heading) {
         var headings =
                 cells.stream()
                         .filter(
@@ -121,7 +141,7 @@ public final class ReportTableAssertions {
                 headings.stream().filter(h -> Math.abs(h.y() - nearest.y()) < 1).count(),
                 1L,
                 "عنوان العمود مكرر في نفس الجزء من التقرير: " + heading);
-        return value(cells, row, nearest, heading);
+        return nearest;
     }
 
     public static String column(List<Cell> cells, Cell row, String heading, String headerAnchor) {
@@ -143,7 +163,7 @@ public final class ReportTableAssertions {
                                 c ->
                                         normalized(c.text()).equals(normalized(heading))
                                                 && c.page().equals(row.page())
-                                                && Math.abs(c.y() - anchor.y()) < 5)
+                                                && samePrintedRow(c, anchor))
                         .toList();
         Assert.assertEquals(
                 headings.size(), 1, "عنوان العمود غير محدد في صف العناوين المختار: " + heading);
@@ -254,6 +274,20 @@ public final class ReportTableAssertions {
     @Step("التحقق من {heading} المجاور لعمود {rightHeading}: {expected}")
     public static void amountLeftOf(
             List<Cell> cells, Cell row, String heading, String rightHeading, String expected) {
+        DecimalAmountAssertions.amount(columnLeftOf(cells, row, heading, rightHeading), expected);
+    }
+
+    @Step("التحقق من {heading} المجاور لعمود {rightHeading}: {expected}")
+    public static void textLeftOf(
+            List<Cell> cells, Cell row, String heading, String rightHeading, String expected) {
+        Assert.assertEquals(
+                normalized(columnLeftOf(cells, row, heading, rightHeading)),
+                normalized(expected),
+                "بيان التقرير لا يطابق طرف الحركة: " + rightHeading);
+    }
+
+    private static String columnLeftOf(
+            List<Cell> cells, Cell row, String heading, String rightHeading) {
         var right =
                 cells.stream()
                         .filter(
@@ -283,7 +317,7 @@ public final class ReportTableAssertions {
                                                         + heading
                                                         + " بجوار "
                                                         + rightHeading));
-        DecimalAmountAssertions.amount(value(cells, row, target, heading), expected);
+        return value(cells, row, target, heading);
     }
 
     private static boolean aligned(Cell a, Cell b) {

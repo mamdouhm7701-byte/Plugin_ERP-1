@@ -230,3 +230,68 @@ Qualified10 route value/filter cases plus original create (11passed) and3 indepe
 ## Authorized closed audit qualification — 2026-11-02
 
 All9 selected existing treasury/shortage/overflow cases PASSED on dedicated Demo audit branch; intentionally retained under exact owner response. Cash/total/actual/deficit print assertions and1.25 adjustment stock/no-double-effect passed. Full partial screen reach now77/77 does not mean complete case/business coverage. Route report layout corrected and observed;2 independent content cases implemented and native/local qualification running. Updated report inventory statuses retain their partial-evidence limits.
+
+
+## Allocated report content preparation — 2026-11-02
+
+Observed receipt/payment allocation report layouts using saved allocated25 documents; both observations passed and branch cleanup completed. Added2 independent report cases with25 source/40 separate dealer control, exact party/code/date/invoice allocation columns and total. Dedicated XML and exact module selection prepared; live verification running. Local description contract rejected copied non-test helper descriptions; removed incorrect references and full local replay running. Original failure log retained.
+
+### 2026-11-02 allocation reports and monthly sales follow-up
+
+- Corrected allocation reports:2 native cases passed; owned branch5ad29fe53d9d7604 confirmed DELETED. First report-tab fixture-context test failure remains preserved separately. Local profile1313passed.
+- Added independent customer monthly sales assertions and exact standalone/module XML selection; live/local verification in progress, not qualified yet. Quick suites and HR unchanged.
+- Observed user checkpoint0ad69d03 -> dec1f1fc; analysis baseline remains a033c5c.
+
+- Tax detail native1PASSED within explicit magnitude-only sign limits; branch022dd92430cc9421 DELETED; local1318PASSED. Added3independent item catalogue/minimum/shortage assertions with immutable class references and exact XML integration; assertions PASSED, cleanup pending. Corrected sales report oracle taxability to owned fixture recipe (false), rather than hardcoded true; ITEM_BASED native follow-up pending. No fixture/API/application data rule changed.
+
+- Correction to the preceding taxability note:PolicyInvoiceLine takes taxExempt, not isTaxable. Original SalesReportContentTest true was correct and restored unchanged. A temporary caller mistake was exposed by ITEM_BASED live qualification (expected345 vsactual300); retain as TEST_DEFECT, not ERP bug. New report callers explicitly invert fixture isTaxable into itemTaxExempt; allocated invoice fixture is likewise exempt. Corrected replay pending original cleanup.
+
+### 2026-11-02 extensible manual catalogue delivered before further expansion
+
+User requested current Excel/HTML now rather than waiting for all coverage. Delivered1176unique selected business/HR method cases,11groups,13worksheets; no infrastructure-unit cases and no implied expanded invocation count. Reused current Arabic descriptions and existing manual IDs, added stable ID registry and refresh generator with ID-bound execution fields/backups. Browser HTML persistence smoke passed; workbook ZIP/count/status validation and13sheet previews passed. All manual statuses not executed. Coverage expansion remains in progress; current report catalogue41/71partial entries,28pending,2deferred. Baseline a033c5c not advanced; observed HEADdec1f1fc plus working tree.
+
+### 2026-11-02 main-ledger content expansion after manual delivery
+
+Added2independent main-ledger detail/total cases, exact XML/module selection and local contracts. Each first proves same child345debit/0credit/345balance in standard ledger and exact parent-code request. Both main views omit child:ACC-LEDGER-001/002 share one observed cause; original2failed raw results retained, branch0bae927e63df138a DELETED. Guarded classification replay in progress. Local1328passed. Manual source and both deliverables refreshed1178cases with stable IDs and no manual executions; disposable input-preservation/backup test passed.
+
+- Qualified9new independent report methods in2rounds, all owned data/branches deleted. Reused SalesScenarioTest/ReportCataloguePage/ReportTableAssertions with immutable class fixtures. Exact focused XMLs and module selections preserve quick suites. Full local1330passed. Current manual snapshot1187cases refreshed from one catalogue/stable ID registry.19report entries still await initial content qualification; partial entries retain filters/business gaps. Warehouse layout observations started sequentially.
+
+
+## Planning report content qualification — 2026-11-03
+
+Two formal cases PASSED: original/remaining3x100=300,sold0,identity/totals/control exclusion. Advance probe is observation only: paid345/net345,customer balance0,empty report. Branch e69814589d7bc80e DELETED. Full local1340PASSED. Catalogue57partial/71,12pending,2deferred; conversions OPEN. Manual1197selected methods,all manual statuses not executed. Proof: `docs/testing/evidence/planning-progress-report-content-qualified-native-2026-11-03.json`.
+
+
+## Credit limit lifecycle and planning date corrections —2026-11-03
+
+Direct API invoice seed did not establish customer balance in this report scope; replaced new report prerequisites with existing UI creation and independent balance assertion. Customer agent link explicitly persisted/verified rather than assuming document agent is customer agent. New class removes own invoices then linked customers before legacy reference cleanup. First round2content passes,2date-parser errors,2agent cleanup errors retained; targeted existing recovery deleted both exact agents and branch cb1acd591816a2c9 (remaining0). Date prefix parsing matches existing ISO DTO usage. Corrected formal replay running; no application defect inferred. Quick suites unchanged13/57/41; regression1021selected methods; manual1201methods (not executed manually). Baseline a033c5c843 remains unchanged.
+
+
+## Credit limit report qualified —2026-11-03
+
+Two formal cases PASSED with exact customer code/name/balance345/limits100and50,below-limit1000 exclusion and independently verified customer agent filter. Full owned lifecycle clean,branch63a6dbc857c9ad09DELETED. Source read before report window; UI-created invoice required to establish live balance. Planning date2errors preserved as test-locator defects,not app failures; datetime replay underway. Catalogue58partial/71,11pending,2deferred. Local1342PASSED. Proof: `docs/testing/evidence/credit-limit-report-content-qualified-native-2026-11-03.json`.
+
+
+## Planning datetime filters qualified —2026-11-03
+
+2formal date filter cases PASSED; own source first visible then excluded by nextday00:00/from or previousday23:59/to. Branch0b9b209e8cb7f8edDELETED. Global date-only locator unchanged; reused existing text entry with exact postcondition. Full local1344PASSED after barcode label selection additions. Barcode source-case implemented,live qualification pending; machine decoding OPEN. Proof: `docs/testing/evidence/planning-date-filters-qualified-native-2026-11-03.json`.
+
+
+## Barcode label content qualified —2026-11-03
+
+1formal content PASSED: selected name/unit/price100,other item excluded; branch e56ca59d1654beb6DELETED. Machine decoding OPEN. Inventory layout data1000/1.25/998.75/0 observed only; sale/cost empty due intentionally deleted prior draft,not application failures. Corrected own-draft-per-view observation and formal quantity case running. Catalogue59partial/71,10pending,2deferred. Full local1344PASSED before inventory additions. Proof: `docs/testing/evidence/item-barcode-label-content-qualified-native-2026-11-03.json`.
+
+
+## Inventory quantity content qualified —2026-11-03
+
+1formal draft quantity PASSED; exactcode/store/open/itemidentity/book1000/actual1.25/shortage998.75/overflow0,stock unchanged. Branch3c040bf5d0d77d6bDELETED.3independent draft layout observations not formalpasses; formal sale/cost79900and99875 assertions queued. Local initially1345pass1descriptionfailure for inherited3methods; reused exact existing stocktaking narratives and full profile1346PASSED. Catalogue60partial/71,9pending,2deferred. Manual1205methods/regression1025methods; quick13/57/41 unchanged. Proof: `docs/testing/evidence/inventory-quantity-report-content-qualified-native-2026-11-03.json`.
+
+
+## Inventory valuations qualified —2026-11-03
+
+2formal sale/cost cases PASSED154226ms. Independentshortage998.75x100=99875and998.75x80=79900; row/subtotal/grandtotal andzerooverflow qualified. Separateownopen drafts deleted eachcase,stock1000unchanged; branch01528b313f092e72DELETED. Quantitycasepreviouslypassed; all3inventoryviews partialqualified. Boundaries,positiveoverflow,conflictingrecord/datefilters,closedcases remainOPEN. Proof: `docs/testing/evidence/inventory-valuations-report-content-qualified-native-2026-11-03.json`.
+
+
+## Concrete reservation progress qualified —2026-11-03
+
+3formal initial/partial/full cases PASSED222367ms: original2/value200,delivered0/1/2,remaining2/1/0,exactidentity and row/subtotal/grandtotal. Stock1000 unaffected by reservation; decremented only by own delivery quantity. Branch8605caf23bfffa52DELETED. Existing partial helper preserved,quantity-aware entry uses exact saved quantity and stockBefore-quantity. Selection onlyConcreteNetBased business contracts; excludedSmoke/Sanity/E2E; standaloneXMLprovided. Local1349PASSED. Catalogue61partial/71,8pending,2deferred. Manual1208methodcases; other filter/businessdepth remainsOPEN. Proof: `docs/testing/evidence/reservation-progress-content-qualified-native-2026-11-03.json`.

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: خمس حالات مستقلة لتقارير المبيعات المرتبطة بالفاتورة والصنف والعميل والدفع والدين، ببيانات قراءة مشتركة ومقارنة مستبعدة وتنظيف بعد المجموعة. -->
+<!DOCTYPE suite
+  SYSTEM 'https://testng.org/testng-1.0.dtd'>
+<suite name="Sales related content" parallel="none" configfailurepolicy="continue">
+  <test name="Five independent sales report checks">
+    <classes>
+      <class name="Invoice.SalesRelatedReportContentTest">
+        <methods>
+          <include name="customerItemStatementMatchesInvoiceLineAndFinancialTotals"/>
+          <include name="itemSalesReportMatchesInvoiceIdentityQuantityTaxAndNet"/>
+          <include name="creditPaymentDetailMatchesInvoiceAndUnpaidBalance"/>
+          <include name="creditPaymentTotalMatchesCreditGroupWithoutCashCollections"/>
+          <include name="invoiceDebtReportMatchesCustomerAgentDatesAndUnpaidAmounts"/>
+        </methods>
+      </class>
+    </classes>
+  </test>
+</suite>

@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-02",
+  "executionType": "LIVE_NATIVE_FOCUSED",
+  "sourceCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+  "workingTreeChanges": true,
+  "results": [
+    {
+      "case": "FinancialMovementsTest.AllocationReportContentTest.allocatedInvoiceReportMatchesIndependentNetAllocatedAndRemaining",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "false"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "rawResult": "target/coverage-allocated-invoice-report-content-native-2026-11-02/allure-results/00a9062e-de3b-483c-83b5-0c0ef1b80321-result.json"
+    },
+    {
+      "case": "FinancialMovementsTest.AllocationReportContentTest.allocatedInvoiceReportMatchesIndependentNetAllocatedAndRemaining",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "true"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "rawResult": "target/coverage-allocated-invoice-report-content-native-2026-11-02/allure-results/01358b30-c828-4261-a702-e39d8e1cd53e-result.json"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 288466,
+    "status": 0
+  },
+  "branch": "23dd2179c2809d18",
+  "branchStatus": "DELETED",
+  "scope": "Customer sales and supplier purchase allocation reports: exact party code/name,invoicecode/date; independent100price NetBased115; allocated25; remaining90; all3column totals; excludes other dealer allocation40.",
+  "limits": [
+    "Other filters/payment states/activity/tax policy combinations not qualified."
+  ]
+}

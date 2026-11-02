@@ -5,6 +5,8 @@
   <test name="Owned stock report values and totals" preserve-order="true">
     <classes>
       <class name="Invoice.StockReportContentTest"/>
+      <class name="Invoice.ItemThresholdReportContentTest"><methods><include name="itemCatalogueMatchesBothBarcodesNamesCategoriesAndUnits"/><include name="minimumReportMatchesBothKnownBalancesAndMinimumLimits"/><include name="shortageReportShowsOnlyBelowMinimumAndIndependentDifference"/></methods></class>
+
       <class name="Invoice.StockMovementReportContentTest"/>
     </classes>
   </test>

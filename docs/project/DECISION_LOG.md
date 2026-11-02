@@ -105,3 +105,13 @@ Voucher description is an endpoint-specific ownership signal only. Closed or sou
 ## Dedicated audit branch authorization — 2026-11-02
 
 Actual user response: «فرع Demo مخصص مع الاحتفاظ بسجلاته». Treasury handover and closed stocktaking/generated adjustments may be qualified on a dedicated Demo Cloud audit branch whose records, prerequisites and branch are intentionally retained. Ordinary branches still require complete owned cleanup. No authorization to delete historical audit records, journals or foreign data; no source baseline advancement.
+
+
+## Credit limit lifecycle and planning date corrections —2026-11-03
+
+Direct API invoice seed did not establish customer balance in this report scope; replaced new report prerequisites with existing UI creation and independent balance assertion. Customer agent link explicitly persisted/verified rather than assuming document agent is customer agent. New class removes own invoices then linked customers before legacy reference cleanup. First round2content passes,2date-parser errors,2agent cleanup errors retained; targeted existing recovery deleted both exact agents and branch cb1acd591816a2c9 (remaining0). Date prefix parsing matches existing ISO DTO usage. Corrected formal replay running; no application defect inferred. Quick suites unchanged13/57/41; regression1021selected methods; manual1201methods (not executed manually). Baseline a033c5c843 remains unchanged.
+
+
+## Concrete reservation progress qualified —2026-11-03
+
+3formal initial/partial/full cases PASSED222367ms: original2/value200,delivered0/1/2,remaining2/1/0,exactidentity and row/subtotal/grandtotal. Stock1000 unaffected by reservation; decremented only by own delivery quantity. Branch8605caf23bfffa52DELETED. Existing partial helper preserved,quantity-aware entry uses exact saved quantity and stockBefore-quantity. Selection onlyConcreteNetBased business contracts; excludedSmoke/Sanity/E2E; standaloneXMLprovided. Local1349PASSED. Catalogue61partial/71,8pending,2deferred. Manual1208methodcases; other filter/businessdepth remainsOPEN. Proof: `docs/testing/evidence/reservation-progress-content-qualified-native-2026-11-03.json`.

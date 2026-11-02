@@ -797,5 +797,67 @@
     "causeGroup": "USERS_SEARCH_BINDING",
     "kind": "APPLICATION_DEFECT",
     "confirmed": true
+  },
+  {
+    "id": "ACC-TAX-001",
+    "method": "Invoice.SalesTaxReportContentTest.invoiceCodeFilterMatchesIndependentTaxMagnitudesAndTotals",
+    "failureContains": [
+      "TAX_REPORT_EXEMPT_AMOUNTS_ZERO:"
+    ],
+    "rule": "Tax detail must preserve saved exempt invoice value/net with VAT0; it must not zero all monetary columns while showing the correct invoice and quantity.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "2026-11-02 Public/ITEM_BASED/Continuous. Taxable customer, untaxable item, quantity3 price100. Saved total/netBeforeTaxes/net300,totalTaxes0. Exact invoice row code/date/customer/type/quantity3 shown, but value/base/VAT/net and totals all0. Formal failed case plus independent layout observation. Original raw classification remains unchanged. Separate temporary caller taxExempt mistake fixed; monthly report300PASSED. Evidence docs/testing/evidence/tax-report-exempt-values-zero-native-2026-11-02.json. Both formal and observation branches deleted. Future guarded classification verification running.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "ACC-LEDGER-001",
+    "method": "Invoice.MainLedgerReportContentTest.detailedMainLedgerShowsPostedChildAndIndependentBalance",
+    "failureContains": [
+      "MAIN_LEDGER_POSTED_CHILD_MISSING:"
+    ],
+    "rule": "Main-account ledger must include its posted child account with independent debit/credit/balance; unposted documents excluded.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "Public/NetBased/Continuous native2Nov: same child account appears in standard ledger with debit345 credit0 balance345. Main ledger detail and total both omit it despite selected parent code verified in outgoing report filters. Posted3unit invoice and unposted1unit invoice same customer. Two failed view acceptance cases share MAIN_LEDGER_CHILD_FILTER cause group; no claim of2distinct root causes. Original raw failures preserved; guarded classification replay pending.",
+    "causeGroup": "MAIN_LEDGER_CHILD_FILTER",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "ACC-LEDGER-002",
+    "method": "Invoice.MainLedgerReportContentTest.totalMainLedgerShowsPostedChildAndIndependentBalance",
+    "failureContains": [
+      "MAIN_LEDGER_POSTED_CHILD_MISSING:"
+    ],
+    "rule": "Main-account ledger must include its posted child account with independent debit/credit/balance; unposted documents excluded.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "Public/NetBased/Continuous native2Nov: same child account appears in standard ledger with debit345 credit0 balance345. Main ledger detail and total both omit it despite selected parent code verified in outgoing report filters. Posted3unit invoice and unposted1unit invoice same customer. Two failed view acceptance cases share MAIN_LEDGER_CHILD_FILTER cause group; no claim of2distinct root causes. Original raw failures preserved; guarded classification replay pending.",
+    "causeGroup": "MAIN_LEDGER_CHILD_FILTER",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "STORE-REPORT-001",
+    "method": "StoreTest.WarehouseReportContentTest.receiptTotalCodeFilterMatchesItemUnitQuantityAndCostValue",
+    "failureContains": [
+      "RECEIPT_TOTAL_SUPPLIER_CODES_BLANK:"
+    ],
+    "rule": "Receipt summary supplier and receipt-number columns must preserve identity of the filtered receipt, not remain empty while its line values are shown.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "2Nov Public/NetBased/Continuous: detail report shows own supplier and receiptcode for3units cost80total240. Summary same code displays exact owned item/barcode/unit/qty3/value240 but supplier and receipt-number columns empty. Original raw failure retained; exact outgoing-code and bothblank guarded classification replay pending.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
   }
 ]

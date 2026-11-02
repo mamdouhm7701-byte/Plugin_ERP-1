@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-03",
+  "executionType": "LIVE_NATIVE_FOCUSED_PLUS_PLANNING_OBSERVATIONS",
+  "sourceCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+  "workingTreeChanges": true,
+  "results": [
+    {
+      "case": "Invoice.PlanningReportLayoutProbe.inspectOwnedPlanningReport",
+      "status": "failed",
+      "message": "Expected customer balance delta -345.00, actual 0\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-journal-content-planning-layout-native-2026-11-03/allure-results/06c644e8-08d5-4b92-90d2-723a2732f399-result.json"
+    },
+    {
+      "case": "GenralAccountantTest.VoucherReportContentTest.journalNumberFilterMatchesBothAccountsDescriptionsAndBalancedTotals",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-journal-content-planning-layout-native-2026-11-03/allure-results/14ad4243-1779-40a4-9b4d-8eeaa6ced390-result.json"
+    },
+    {
+      "case": "Invoice.PlanningReportLayoutProbe.inspectOwnedPlanningReport",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-journal-content-planning-layout-native-2026-11-03/allure-results/417d7672-d957-4160-a7a5-b9cc46ef1a6c-result.json"
+    },
+    {
+      "case": "Invoice.PlanningReportLayoutProbe.inspectOwnedPlanningReport",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-journal-content-planning-layout-native-2026-11-03/allure-results/cec26717-ff21-4c97-8437-feb514281f76-result.json"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 355427,
+    "status": 1
+  },
+  "branch": "5b410321e7976b9d",
+  "branchStatus": "DELETED",
+  "qualifiedScope": "Journal125.50exactnumber and2accountcodes/names/date/generalnotes/lineexplanations/blankreference; debit125.50credit0 andinverse; subtotal/grandtotal125.50each; control40accounts/notes excluded.",
+  "planningObservation": "Unexecutedcreditorder and unconvertedquotation show original3value300,sold0,remaining3value300. Cashorder setupfailedbalance delta-345 actual0 matches existing SALES-CASH-ORDER-001 scope; original raw classification not rewritten.",
+  "limits": [
+    "Journal source-movement-type column unqualified.",
+    "Planning layouts only,formalnewround pending.",
+    "Cashadvance report not displayed in this round; no financialsuccessclaim."
+  ]
+}

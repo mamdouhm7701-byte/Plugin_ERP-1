@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-02",
+  "executionType": "LIVE_NATIVE_FOCUSED",
+  "sourceCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+  "workingTreeChanges": true,
+  "results": [
+    {
+      "case": "Invoice.MainLedgerReportContentTest.totalMainLedgerShowsPostedChildAndIndependentBalance",
+      "status": "failed",
+      "message": "يجب أن يظهر صف بيانات واحد تحت العمود اسم الحساب للقيمة QA-SL-case-1-account-sub-customer-acdd9a80-2af؛ ظهورها في عنوان التقرير أو فلتره لا يكفي expected [1] but found [0]\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-main-ledger-report-content-native-2026-11-02/allure-results/31cb0024-9a6e-46d4-9f59-c364e605f5b3-result.json"
+    },
+    {
+      "case": "Invoice.MainLedgerReportContentTest.detailedMainLedgerShowsPostedChildAndIndependentBalance",
+      "status": "failed",
+      "message": "يجب أن يظهر صف بيانات واحد تحت العمود اسم الحساب للقيمة QA-SL-case-1-account-sub-customer-acdd9a80-2af؛ ظهورها في عنوان التقرير أو فلتره لا يكفي expected [1] but found [0]\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-main-ledger-report-content-native-2026-11-02/allure-results/5a7cb12b-f743-4987-b94c-7e6d06846f34-result.json"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 251027,
+    "status": 1
+  },
+  "branch": "0bae927e63df138a",
+  "branchStatus": "DELETED",
+  "issues": [
+    "ACC-LEDGER-001",
+    "ACC-LEDGER-002"
+  ],
+  "causeGroup": "MAIN_LEDGER_CHILD_FILTER",
+  "scope": "Standard ledger same childidentity/code/debit345credit0balance345 passed before each missing main-ledger detail/total row; outgoing parent code matched; posted3unit vs unposted1unit same customer. Posting restored before fixture cleanup.",
+  "limits": [
+    "Original failures preserved; guarded classification replay separately running.",
+    "Two acceptance views of shared observed issue; not2proven independent root causes."
+  ]
+}

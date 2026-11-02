@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-02",
+  "executionType": "LIVE_NATIVE_FOCUSED",
+  "sourceCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+  "workingTreeChanges": true,
+  "results": [
+    {
+      "case": "Invoice.SalesTaxReportContentTest.invoiceCodeFilterMatchesIndependentTaxMagnitudesAndTotals",
+      "status": "passed",
+      "rawResult": "target/coverage-sales-tax-report-content-native-2026-11-02/allure-results/af3cacc7-c60d-4b1b-bc15-870332385390-result.json"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 166054,
+    "status": 0
+  },
+  "branch": "022dd92430cc9421",
+  "branchStatus": "DELETED",
+  "scope": "Tax report detail code filter: exact invoice code/date/type/customer/quantity3; independent300value/0discount/300base/45tax/345net magnitudes; all5totals and signed row-total consistency; excludes control customer2x100.",
+  "limits": [
+    "Accounting sign semantics OPEN; observed negative sales sign not adopted as an approved business rule.",
+    "Customer tax registration identity not qualified; fixture number blank.",
+    "Tax declaration, other transaction types/filters/activity/policy combinations remain OPEN."
+  ],
+  "local": "1318passed0fail/error/skip"
+}

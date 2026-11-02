@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-02/03",
+  "executionType": "LIVE_NATIVE_FOCUSED_PLUS_LAYOUT_OBSERVATION",
+  "sourceCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+  "workingTreeChanges": true,
+  "results": [
+    {
+      "case": "StoreTest.ExchangeTransferReportLayoutProbe.inspectOwnedExchangeAndTransferReportRows",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-warehouse-classified-exchange-layout-native-2026-11-02/allure-results/2752a495-e21d-4db0-86bf-9eed14f4692d-result.json"
+    },
+    {
+      "case": "StoreTest.ExchangeTransferReportLayoutProbe.inspectOwnedExchangeAndTransferReportRows",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-warehouse-classified-exchange-layout-native-2026-11-02/allure-results/299e4aa3-deaa-47f1-bbff-4b97ddf1285d-result.json"
+    },
+    {
+      "case": "StoreTest.WarehouseReportContentTest.receiptTotalCodeFilterMatchesItemUnitQuantityAndCostValue",
+      "status": "failed",
+      "message": "KNOWN_BUG:STORE-REPORT-001 — RECEIPT_TOTAL_SUPPLIER_CODES_BLANK: إجمالي إذن الاستلام يعرض الصنف والكمية3 والقيمة240 لكنه يترك المورد وأرقام الأذون فارغين رغم مطابقة كود الإذن واستبعاد إذن المقارنة\nOUTCOME:APPLICATION_DEFECT",
+      "rawResult": "target/coverage-warehouse-classified-exchange-layout-native-2026-11-02/allure-results/4021af90-aa4a-40a9-b1ca-f97b65bb9690-result.json"
+    },
+    {
+      "case": "StoreTest.WarehouseReportContentTest.damageDetailMatchesCodeDateStoreCostAndTotals",
+      "status": "failed",
+      "message": "Owned barcode did not add its item. {cacheCount=null, cachePresent=false, defaultStoreId=null, lookups=[], ownedItemCached=false, selectedStoreLabel=null, typedName=null, vmStoreId=null}\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-warehouse-classified-exchange-layout-native-2026-11-02/allure-results/64f867a5-fff9-4fe8-93f1-cb619b9ab332-result.json"
+    },
+    {
+      "case": "StoreTest.WarehouseReportContentTest.damageTotalMatchesSelectedStoreItemQuantityAndCostTotals",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-warehouse-classified-exchange-layout-native-2026-11-02/allure-results/69a0d30b-5313-481d-b2a3-f8737ca16be1-result.json"
+    },
+    {
+      "case": "StoreTest.ExchangeTransferReportLayoutProbe.inspectOwnedExchangeAndTransferReportRows",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-warehouse-classified-exchange-layout-native-2026-11-02/allure-results/69cdd9cb-e8fa-4ebf-9596-8f54c311d7b9-result.json"
+    },
+    {
+      "case": "StoreTest.WarehouseReportContentTest.receiptDetailCodeFilterMatchesSupplierLineAndCostTotals",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-warehouse-classified-exchange-layout-native-2026-11-02/allure-results/82205771-7f59-4b45-9b98-817d4da73d35-result.json"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 421966,
+    "status": 1
+  },
+  "branch": "43363da66b519f57",
+  "branchStatus": "DELETED",
+  "classification": "Receipt summary exactcode/bothblank guard verified KNOWN_BUG:STORE-REPORT-001 /APPLICATION_DEFECT. Separate damageDetail invocation stopped while preparing receipt comparison:barcode lookup with cleared store; screenshot shows receipt form store required, not report failure. Other3layout observations and2formal content cases passed.",
+  "preparationFix": "StorePreparationSteps waits Vue tick afterparty/type choice, restores owned store onlywhen not intentionally omitted, requires visible selectedstore before item entry. Existing transfer/missingstore behavior preserved; live compatibility replay running.",
+  "limits": [
+    "No application attribution for setup barcode failure.",
+    "Raw results unchanged; corrected replay separate."
+  ]
+}

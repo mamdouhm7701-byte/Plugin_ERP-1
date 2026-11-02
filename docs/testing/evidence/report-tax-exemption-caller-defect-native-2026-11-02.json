@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-02",
+  "executionType": "LIVE_NATIVE_FOCUSED",
+  "classification": "TEST_DEFECT",
+  "sourceCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+  "workingTreeChanges": true,
+  "resultsSoFar": [
+    {
+      "case": "Invoice.SalesTaxReportContentTest.invoiceCodeFilterMatchesIndependentTaxMagnitudesAndTotals",
+      "status": "failed",
+      "message": "المبلغ غير مطابق: المتوقع 300.00، الفعلي 0.00؛ السماح للعشري ±0.3، والمبلغ الصحيح مطابق تمامًا expected [true] but found [false]\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-report-taxability-item-policy-native-2026-11-02/allure-results/705296da-4cfe-4ffd-b2b6-f4e1c1a4b0f0-result.json"
+    },
+    {
+      "case": "Invoice.CustomerMonthlySalesContentTest.customerMonthMatchesIndependentNetAndOtherMonthsAreZero",
+      "status": "failed",
+      "message": "المبلغ غير مطابق: المتوقع 345.00، الفعلي 300.00؛ السماح للعشري ±0.3، والمبلغ الصحيح مطابق تمامًا expected [true] but found [false]\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-report-taxability-item-policy-native-2026-11-02/allure-results/f743a1fc-b794-4b66-9807-0095122f98ef-result.json"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 295721,
+    "status": 1
+  },
+  "cause": "Incorrect caller mapping forwarded fixture isTaxable=false to PolicyInvoiceLine.taxExempt=false. Expected345 instead of correct300 under ITEM_BASED. Original SalesReportContentTest true was correct and restored unchanged.",
+  "fix": "Named itemTaxExempt=!isTaxable in new monthly/tax report tests; allocated invoice fixture exempt=true. No application/data rule change.",
+  "replay": "target/coverage-report-tax-exemption-corrected-item-policy-native-2026-11-02 RUNNING",
+  "branch": "5ed9f1cfad04df25",
+  "branchStatus": "DELETED"
+}

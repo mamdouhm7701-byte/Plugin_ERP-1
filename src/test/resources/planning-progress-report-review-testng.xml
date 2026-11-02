@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: أربع حالات مستقلة لقيم عرض السعر وأمر البيع قبل التحويل وفلاتر التاريخ، مع مستند مقارنة مستبعد وتنظيف البيانات. -->
+<!DOCTYPE suite
+  SYSTEM 'https://testng.org/testng-1.0.dtd'>
+<suite name="Planning document report progress" parallel="none" configfailurepolicy="continue">
+  <test name="Four independent planning values and date filters">
+    <classes>
+      <class name="Invoice.PlanningProgressReportContentTest">
+        <methods>
+          <include name="unconvertedQuotationShowsOriginalAndRemainingWithZeroSold"/>
+          <include name="unexecutedSalesOrderShowsOriginalAndRemainingWithZeroSold"/>
+        <include name="quotationFromDateExcludesEarlierSource"/><include name="salesOrderToDateExcludesLaterSource"/></methods>
+      </class>
+    </classes>
+  </test>
+</suite>

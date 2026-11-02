@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: حالتان مستقلتان لأرقام تقرير تجاوز الحد الائتماني وفلتر المندوب، مع ثلاثة عملاء مقارنة وتنظيف بياناتهم. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Customer credit limit report" parallel="none" configfailurepolicy="continue"><test name="Credit limit values and agent filter"><classes><class name="Invoice.CreditLimitReportContentTest"><methods><include name="globalReportShowsExceededCustomersAndExcludesBelowLimitCustomer"/><include name="agentFilterShowsLinkedExceededCustomerAndExcludesOtherAgent"/></methods></class></classes></test></suite>

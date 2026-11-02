@@ -219,6 +219,21 @@
               <class name="TestSupport.FixtureNameIdentityTest"/>
               <class name="SuiteSupport.SavedContentSuiteSelectionTest"/>
               <class name="SuiteSupport.RouteVisitSuiteSelectionTest"/>
-      </classes>
+      <class name="SuiteSupport.AllocationReportSuiteSelectionTest"/>
+      <class name="SuiteSupport.CustomerMonthlySalesSuiteSelectionTest"/>
+      <class name="SuiteSupport.SalesTaxReportSuiteSelectionTest"/>
+      <class name="SuiteSupport.ItemThresholdReportSuiteSelectionTest"/>
+      <class name="SuiteSupport.TransferBalanceReportSuiteSelectionTest"/>
+      <class name="SuiteSupport.MainLedgerReportSuiteSelectionTest"/>
+      <class name="SuiteSupport.SalesRelatedReportSuiteSelectionTest"/>
+      <class name="SuiteSupport.WarehouseReportSuiteSelectionTest"/>
+      <class name="SuiteSupport.ExchangeTransferReportSuiteSelectionTest"/>
+      <class name="SuiteSupport.VoucherReportSuiteSelectionTest"/>
+      <class name="SuiteSupport.PlanningProgressReportSuiteSelectionTest"/>
+      <class name="SuiteSupport.CreditLimitReportSuiteSelectionTest"/>
+      <class name="SuiteSupport.ItemBarcodeReportSuiteSelectionTest"/>
+      <class name="SuiteSupport.InventoryReportSuiteSelectionTest"/>
+      <class name="SuiteSupport.ReservationProgressReportSuiteSelectionTest"/>
+</classes>
     </test>
 </suite>

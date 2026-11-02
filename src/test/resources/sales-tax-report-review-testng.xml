@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: يراجع بيانات فاتورة محددة ومقادير قيمتها وضريبتها وصافيها وإجمالياتها؛ لا يحسم اتجاه الإشارة المحاسبية أو الإقرار الضريبي. -->
+<!DOCTYPE suite
+  SYSTEM 'https://testng.org/testng-1.0.dtd'>
+<suite name="Sales tax report content" parallel="none" configfailurepolicy="continue">
+  <test name="Independent invoice tax amounts and totals">
+    <classes>
+      <class name="Invoice.SalesTaxReportContentTest">
+        <methods>
+          <include name="invoiceCodeFilterMatchesIndependentTaxMagnitudesAndTotals"/>
+        </methods>
+      </class>
+    </classes>
+  </test>
+</suite>

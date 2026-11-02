@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-03",
+  "sourceCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+  "workingTreeChanges": true,
+  "outcome": {
+    "elapsedMillis": 222367,
+    "status": 0
+  },
+  "branch": "8605caf23bfffa52",
+  "branchStatus": "DELETED",
+  "registry": "config/business-branch-state/ff821b4e95b2ce7a.json",
+  "qualifiedScope": "3formal Concrete NetBased cases: own reservation2x100 original2/value200,delivered0/1/2 and remaining2/1/0 with corresponding base values0/100/200 and200/100/0; exact reservation/customer/itemcode/name; row/subtotal/grandtotal. Reservation stock stays1000; delivery only decrements0/1/2. All owned deliveries/reservations/references and branch deleted.",
+  "results": [
+    {
+      "case": "Invoice.ReservationProgressReportContentTest.fullyDeliveredReservationShowsTwoDeliveredAndZeroRemaining",
+      "status": "passed",
+      "rawResult": "target/coverage-reservation-progress-content-native-2026-11-03/allure-results/704f4efc-52c2-4652-9a9f-30aed57f75cf-result.json"
+    },
+    {
+      "case": "Invoice.ReservationProgressReportContentTest.unexecutedReservationShowsOriginalTwoAndRemainingTwoWithZeroDelivered",
+      "status": "passed",
+      "rawResult": "target/coverage-reservation-progress-content-native-2026-11-03/allure-results/8b42011e-f82d-410e-9782-8c639bb9d7a1-result.json"
+    },
+    {
+      "case": "Invoice.ReservationProgressReportContentTest.partiallyDeliveredReservationShowsOneDeliveredAndOneRemaining",
+      "status": "passed",
+      "rawResult": "target/coverage-reservation-progress-content-native-2026-11-03/allure-results/9e5b6e4d-a163-4df0-96cf-dbb4ddb36fd1-result.json"
+    }
+  ],
+  "limits": [
+    "Conflicting record/date/agent/project filters,return/cancellation,multiple deliveries and other tax policies remain OPEN.",
+    "No claim that full ERP coverage is complete."
+  ],
+  "selection": "Standalone reservation-progress-report-review-testng.xml; selected Concrete NetBased business contracts only; excluded from Smoke/Sanity/E2E by local contract.",
+  "sharedHelper": "ConcreteOwnedReportScenario preserves existing partial1 entry and delegates to quantity-aware save with exact stored quantity and stockBefore-quantity; initial/partial/full livecases qualify new helper."
+}

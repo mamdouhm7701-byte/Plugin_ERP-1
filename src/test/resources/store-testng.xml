@@ -15,11 +15,17 @@
 
 
       <class name="Invoice.StockReportContentTest"/>
+<class name="StoreTest.ExchangeTransferReportContentTest"><methods><include name="exchangeDetailMatchesDestinationCodeNotesAndIndependentCostTotals"/><include name="exchangeTotalMatchesItemBarcodeUnitAndThreeUnitCost"/><include name="transferReportMatchesDocumentNotesDateItemUnitAndIndependentCost"/></methods></class>
+<class name="StoreTest.WarehouseReportContentTest"><methods><include name="receiptDetailCodeFilterMatchesSupplierLineAndCostTotals"/><include name="receiptTotalCodeFilterMatchesItemUnitQuantityAndCostValue"/><include name="damageDetailMatchesCodeDateStoreCostAndTotals"/><include name="damageTotalMatchesSelectedStoreItemQuantityAndCostTotals"/></methods></class>
+      <class name="Invoice.ItemThresholdReportContentTest"><methods><include name="itemCatalogueMatchesBothBarcodesNamesCategoriesAndUnits"/><include name="minimumReportMatchesBothKnownBalancesAndMinimumLimits"/><include name="shortageReportShowsOnlyBelowMinimumAndIndependentDifference"/></methods></class>
+
     <class name="Invoice.StockMovementReportContentTest"/>
               <class name="StoreTest.StoreCodeFilterValuesTest"><methods>
                 <include name="matchingCodeShowsOnlyItsDocumentAndCorrectVisibleValues"/>
                 <include name="missingCodeClearsThePreviouslyDisplayedDocument"/>
                 <include name="clearingCodeRestoresBothOwnedDocumentsAndTheirValues"/>
             </methods></class>
-        </classes></test>
+        <class name="Invoice.ItemBarcodeReportContentTest"><methods><include name="selectedItemLabelMatchesNameUnitAndPriceAndExcludesOtherItem"/></methods></class>
+<class name="StoreTest.InventoryReportContentTest"><methods><include name="draftQuantityReportMatchesBookActualShortageAndZeroOverflow"/><include name="draftSaleValueReportMatchesIndependentShortageValueAndTotals"/><include name="draftCostValueReportMatchesIndependentShortageValueAndTotals"/></methods></class>
+</classes></test>
 </suite>

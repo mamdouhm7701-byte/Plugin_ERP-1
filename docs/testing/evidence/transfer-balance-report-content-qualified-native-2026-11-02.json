@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-02",
+  "executionType": "LIVE_NATIVE_FOCUSED",
+  "sourceCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+  "workingTreeChanges": true,
+  "results": [
+    {
+      "case": "FinancialMovementsTest.TransferBalanceReportContentTest.safeReportMatchesOutgoingCreditNegativeBalanceAndTotals",
+      "status": "passed",
+      "rawResult": "target/coverage-transfer-balance-report-content-native-2026-11-02/allure-results/4f04ae56-06db-4634-b4a1-d2683dc21285-result.json"
+    },
+    {
+      "case": "FinancialMovementsTest.TransferBalanceReportContentTest.bankReportMatchesIncomingDebitPositiveBalanceAndTotals",
+      "status": "passed",
+      "rawResult": "target/coverage-transfer-balance-report-content-native-2026-11-02/allure-results/7705e849-fb53-4d23-a47f-e75706f5b15e-result.json"
+    },
+    {
+      "case": "FinancialMovementsTest.TransferBalanceReportContentTest.transferCodeFilterMatchesBothPartyTypesDateNotesAndValue",
+      "status": "passed",
+      "rawResult": "target/coverage-transfer-balance-report-content-native-2026-11-02/allure-results/8591f178-7cbb-472d-8332-3f1158a28003-result.json"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 92336,
+    "status": 0
+  },
+  "branch": "371a023c5a620347",
+  "branchStatus": "DELETED",
+  "scope": "3independent cases: safe credit100/debit0/balance-100; bank debit100/credit0/balance100; prior0 and exact identity/date/type/notes/column totals. Transfer code filter exact source safe/destination bank/types/value100/date/notes and blank reference/agent. Control transfer40 excluded. Shared immutable class references.",
+  "limits": [
+    "Other date/party-type/combined filters and nonzero opening balances remain unqualified."
+  ],
+  "local": "1325passed0fail/error/skip"
+}

@@ -2,9 +2,10 @@
  */
 package TestSupport;
 
+import org.openqa.selenium.WebDriver;
+
 import java.time.Duration;
 import java.util.Map;
-import org.openqa.selenium.WebDriver;
 
 final class BasicDataFixturesApi {
     private final Plugin_ERP.BranchProfiles.BranchProfileGuard profileGuard =
@@ -46,32 +47,33 @@ final class BasicDataFixturesApi {
                 Plugin_ERP.Util.VueComponentAccess.executeAsync(
                         driver,
                         """
-        const [action, endpoint, values, done] = arguments;
-        const root = erpVue.root();
-        if (!root?.$store) { done({error:'Authenticated ERP session is not ready'}); return; }
-        const queue = [root]; let branchId = null;
-        while (queue.length) {
-          const vm = queue.shift();
-          if (vm.currentBranch?.id) { branchId = vm.currentBranch.id; break; }
-          queue.push(...(erpVue.children(vm) || []));
-        }
-        const invoiceRead = action === 'get' && ['ItemTransactions-Sales','Purchases','UnderReviews'].includes(endpoint);
-        const inventoryDelete = action === 'delete' &&
-            ['Stocktakings','ShortageAdjustments','OverflowAdjustments'].includes(endpoint);
-        const args = {url: inventoryDelete ? 'InventoryTransactions' : invoiceRead ? endpoint + '/' + values.id : endpoint};
-        if (action === 'create') {
-          if (!branchId) { done({error:'No current branch selected'}); return; }
-          args.data = {...values, branchId};
-        } else if (!invoiceRead) { args.id = values.id; }
-        root.$store.dispatch('app/' + action, args).then(result => {
-          if (action === 'delete') { done({ok:true}); return; }
-          const entity = result?.data || result;
-          done({id: entity?.id || (typeof entity === 'string' || typeof entity === 'number' ? entity : null),
-            code: entity?.code || null,
-            entity: action === 'get' ? JSON.parse(JSON.stringify(entity)) : null});
-        }).catch(error => done({status: error?.response?.status || error?.status || error?.data?.status || 0,
-          error: JSON.stringify(error?.response?.data || error?.data || {status:error?.status, message:String(error)})}));
-        """,
+                        const [action, endpoint, values, done] = arguments;
+                        const root = erpVue.root();
+                        if (!root?.$store) { done({error:'Authenticated ERP session is not ready'}); return; }
+                        const queue = [root]; let branchId = null;
+                        while (queue.length) {
+                          const vm = queue.shift();
+                          if (vm.currentBranch?.id) { branchId = vm.currentBranch.id; break; }
+                          queue.push(...(erpVue.children(vm) || []));
+                        }
+                        const pathRead = action === 'get' && (['ItemTransactions-Sales','Purchases','UnderReviews'].includes(endpoint)
+                            || endpoint==='Vouchers'&&values.id!=null);
+                        const inventoryDelete = action === 'delete' &&
+                            ['Stocktakings','ShortageAdjustments','OverflowAdjustments'].includes(endpoint);
+                        const args = {url: inventoryDelete ? 'InventoryTransactions' : pathRead ? endpoint + '/' + values.id : endpoint};
+                        if (action === 'create') {
+                          if (!branchId) { done({error:'No current branch selected'}); return; }
+                          args.data = {...values, branchId};
+                        } else if (!pathRead) { args.id = values.id; }
+                        root.$store.dispatch('app/' + action, args).then(result => {
+                          if (action === 'delete') { done({ok:true}); return; }
+                          const entity = result?.data || result;
+                          done({id: entity?.id || (typeof entity === 'string' || typeof entity === 'number' ? entity : null),
+                            code: entity?.code || null,
+                            entity: action === 'get' ? JSON.parse(JSON.stringify(entity)) : null});
+                        }).catch(error => done({status: error?.response?.status || error?.status || error?.data?.status || 0,
+                          error: JSON.stringify(error?.response?.data || error?.data || {status:error?.status, message:String(error)})}));
+                        """,
                         action,
                         endpoint,
                         values);

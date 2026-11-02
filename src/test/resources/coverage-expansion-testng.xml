@@ -10,15 +10,30 @@
       <class name="CoverageTest.CostCentersCoverageTest"/>
       <class name="CoverageTest.ChartOfAccountsCoverageTest"/>
       <class name="StoreTest.StocktakingCoverageTest"/>
+      <class name="StoreTest.StocktakingDraftListValuesTest"><methods>
+        <include name="draftRowShowsItsCodeDateStoreAndNewStatusWithoutChangingStock"/>
+        <include name="reopenedDraftRetainsFractionalActualQuantityAndNotesWithoutChangingStock"/>
+      </methods></class>
       <class name="StoreTest.ShortageAdjustmentCoverageTest"/>
       <class name="StoreTest.OverflowAdjustmentCoverageTest"/>
       <class name="Invoice.UnderReviewCoverageTest"/>
       <class name="SpecialSalesTest.KitchenOrdersCoverageTest"/>
       <class name="Invoice.PostingCoverageTest"/>
       <class name="Invoice.ActionsCoverageTest"/>
+      <class name="Invoice.ActionsSearchCoverageTest"><methods>
+        <include name="codeSearchReturnsOnlyOwnedInvoiceWithCorrectTypeDateAndPayment"/>
+        <include name="missingCodeClearsThePreviouslyDisplayedInvoice"/>
+      </methods></class>
       <class name="CoverageTest.UsersCoverageTest"/>
       <class name="CoverageTest.PermissionsCoverageTest"/>
       <class name="CoverageTest.ZatcaConfigurationCoverageTest"/>
+    <class name="CoverageTest.UsersListValuesTest"><methods>
+  <include name="codeSearchShowsOnlyTheRequestedUserAndCorrectColumns"/>
+  <include name="fullNameSearchShowsExactOwnedUserIdentityRoleAndStatus"/>
+  <include name="loginNameSearchExcludesTheOtherOwnedUser"/>
+  <include name="missingSearchRemovesThePreviouslyDisplayedOwnedUser"/>
+  <include name="clearingSearchRestoresBothOwnedUsersWithCorrectColumns"/>
+</methods></class>
     </classes>
   </test>
 </suite>

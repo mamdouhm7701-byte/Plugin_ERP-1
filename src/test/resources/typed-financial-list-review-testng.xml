@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- شرح الملف: ست حالات لبيانات استعراض المصروف والإيراد بالنوع وبالحساب، تشمل الكود والتاريخ والقيمة وطريقة الدفع والعمود الفارغ، مع تنظيف بيانات التجربة. -->
+<!-- شرح الملف: ست حالات لبيانات استعراض المصروف والإيراد بالنوع وبالحساب، تشمل الكود والتاريخ والقيمة وطريقة الدفع والعمود الفارغ وعلامة الضريبة وحسبة100+15=115، مع تنظيف بيانات التجربة. -->
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="Expense and income visible list values" parallel="none" configfailurepolicy="continue">
  <test name="Independent typed and direct account list cases" preserve-order="true"><classes>

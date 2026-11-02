@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: ثلاث عشرة مراجعة لبيانات خط السير والزيارة وبحث العنوان وفلاتر العميل والمندوب والمنطقة والحالة وتعارض الفلاتر. يجهز خطين فقط للقراءة داخل المجموعة، وينظف الزيارات قبل بياناتها المرتبطة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Route visit values and independent filters" parallel="none" configfailurepolicy="continue">
+ <test name="Owned route titles visits and filters"><classes>
+<class name="DealerModelTest.RouteVisitListValuesTest"><methods>
+  <include name="conflictingCustomerAndReferenceFiltersExcludeBothRoutes"/>
+  <include name="groupedRouteShowsItsOwnTitleAndBothVisitDates"/>
+  <include name="expandedVisitsShowExactCustomerStatusCodesAndEnteredDates"/>
+  <include name="matchingTitleShowsOnlyTheRequestedRouteWithCorrectDates"/>
+  <include name="missingTitleClearsThePreviouslyDisplayedRoute"/>
+  <include name="clearingTitleRestoresBothOwnedRoutes"/>
+  <include name="matchingReferenceFilterKeepsOnlyItsOwnedRoute"/>
+  <include name="differentAgentExcludesThePreviouslyMatchedRoute"/>
+</methods></class>
+ </classes></test>
+</suite>

@@ -176,3 +176,57 @@
 - Added4 independent cases:expense/income × typed/direct-account. Displayed code/date/payment/value and type/account columns checked, including unused column empty. Uses existing FinancialScenarioTest/POM/API fixtures and reverse cleanup. Standalone typed-financial-list-review and exact financial selection added; quick suites unchanged. Native4 PASSED, branch0ad2c636e87c376f DELETED,161557ms.
 - Observed no Notes column in either list; no invented Notes assertion. Taxable/posting symbols need separate semantic assertions, now under investigation. Preliminary probe12 passed (4 requested plus8 inherited), profile28089198ac673a50 DELETED; harness now uses exact method includes.
 - Final local1258 PASSED; static regression selection951 methods, smoke13/sanity57/e2e41 unchanged. No Java over400lines; diff whitespace checks passed. Successful baseline not advanced while broad coverage/source review is incomplete.
+
+## Expense list tax symbols — 2026-11-02
+
+- Added exact owned-row tax-symbol reader using observed check/x assets without hash dependency; missing/duplicate/unknown symbols fail explicitly. Two independent business cases validate taxable100+15=115/check and untaxable115/cross with persisted isTaxApplied. Six native list/tax invocations PASSED and branch074fc8ee5b55e665 DELETED,235404ms. New qualified continuation scope88 dealer-report+6 typed-list invocations; repeated probes/compatibility excluded.
+- Entire local profile1264 passed.6 meaningful flag-reader contract invocations added. Existing8 maintainability warnings unchanged. Static regression now953 selected methods, quick-suite counts unchanged.
+- External checkpoint advanced f7e8326d to0ad69d03 during work; it preserves prepared executable changes. Baseline a033c5c8 remains unchanged because broad source/coverage review is incomplete. User changes retained. Native Actions copy follow-up running.
+
+## Sales invoice Actions search and copy — 2026-11-02
+
+- Added SalesActionsPage POM to reuse the existing verified UI locators and bound search readiness to the observed Actions/transactions request. Read actual invoice-card fields by label; missing/repeated labels fail. Test-side locators removed from existing ActionsCoverageTest.
+- Added2 independent search cases with one class-local immutable source:exact code validates one card/type/date/payment; unmatched code clears prior card after request completion. Strengthened existing copy with unit/price/store/independent net. Native3 PASSED, branchebb3f8148295c66c DELETED,356906ms.
+- Standalone sales-actions-review includes3 exact cases;2 new methods integrated into coverage-expansion/regression, existing sanity copy representative retained. Contract expectations updated to distinguish deeper same-screen search from screen introduction. Initial2 local contract failures retained; corrected full local verification running.
+
+- Actions final local1268 passed after explicit suite-contract update;3 native cases and branch cleanup already qualified.
+- Warehouse5-kind layout observation passed and branch60593a084de5940a DELETED. Strengthened existing SM_ListStructure assertions for date/type/quantity/category/store/time where actually rendered; original damage-notes failure preserved. Dedicated warehouse-list-values-review selects those5 exact existing cases; current store/regression selection already includes them, no duplicate class added. Full local1269 passed; formal native qualification in progress.
+
+- Warehouse list final native:4PASSED,1FAILED/APPLICATION_DEFECT STORE-LIST-001; branchf483e208cf090be8 DELETED,693127ms. All5 checks retain exact owned identity, create/stock and added column assertions. Do not count strengthened existing methods as new cases. Full local1269 passed. Draft stocktaking list observation is next, without closing/posting inventory or retaining new audit history.
+
+## Stocktaking draft and read-only configuration qualification — 2026-11-02
+
+- Added StocktakingDraftPage and2 independent cases:list code/date/store/New status, detail actual quantity1.25/notes, unchanged inventory and incomplete/unposted draft flags. Reuses InventoryCoverageScenario and existing API fixture lifecycle; each draft removed before next case, no closed audit history created. Standalone stocktaking-draft-review and exact regression expansion selection; quick-suite representatives unchanged.
+- Initial row case had test-only table-scope timeout (.ps-list-page). Corrected to existing general findByText helper; focused replay PASSED. Detail and original save compatibility had already passed. Both owned branches9990962c376d79c8/5c39f44e796d0cb2 DELETED; prior failure retained.
+- Existing ZATCA current-state check PASSED read-only in focused round; no registration or sending invoices. Full local1271 passed after completing inherited descriptions and missing import; failed attempts retained.
+
+## Discount and transfer list corrections — 2026-11-02
+
+- Initial3 layout probes exposed test defects:discounts assumed a Notes column absent from current UI, transfers used a generic duplicate-heading map. Added exact transfer2-group reader, preserved generic ambiguity rejection and all saved relationship/notes checks. Discount lists now match actual dealer/value columns. Receipt/payment displayed notes checks unchanged.
+-6 independent corrected cases PASSED:customer/supplier discounts and Safe→Bank,Bank→Bank,Customer→Supplier,Supplier→Customer. All3 trial branches DELETED. Added16 local party-pair contracts, malformed-layout/duplicate guards and swapped-bank check. Full local1294 passed. Standalone other-financial-list-review and exact financial module selection; quick suites unchanged.
+-3 credit purchase document cases also PASSED with existing inventory/supplier effect checks and visible dealer/date/code/net300/paid0/remaining300. Owned branch deleted. Exact movement/payment/new-status checks added from observed columns; expanded native verification running alongside2 new quotation/credit-sales-order cases.
+
+
+## Planning/purchase follow-up — 2026-11-02
+
+Validated all9 visible purchase list columns in3 native cases;4passed/1broken combined planning round. Quotation failure was decimal parsing of blank non-payment cells (TEST_DEFECT), corrected for replay while independent net/stock/debt checks remain. All1296 local contracts passed. Static Regression selection964methods; quick suites unchanged. Branch302132636901ed8d DELETED. Broader baseline remains a033c5c; currentHEAD0ad69d0.
+
+
+## Journal content and remaining screen depth — 2026-11-02
+
+Four journal content cases PASSED natively after correcting exact breadcrumb/route; description-specific capture/identity/recovery, path readback and exact own row edit/delete qualified with cleanup. All6 independent warehouse code cases qualified across initial/focused replay; initial failures retained.1307 full local and37 focused safety contracts passed. Static selection975 methods before latest2 additions, quick suites unchanged. Current0ad69d0; successful analyzed source baselinea033c5c remains unchanged.
+
+
+## Route visit depth — 2026-11-02
+
+Added dedicated POM/scenario and10 independent route data/filter invocations, exact XML/module integration and2 local suite contracts. Original route-create assertions retained through shared scenario. First native9newpassed/1test-selectorbroken plus oldcreatepassed; branch deleted. Two-visit/month-view refinement and full focused replay running; no final replay claim. Local1311 passed before refinement. Broad source baseline remains unchanged.
+
+
+## Route filter combinations and report inventory — 2026-11-02
+
+Qualified10 route value/filter cases plus original create (11passed) and3 independent conflicting customer/reference cases (3passed); both branches deleted. Full local1311passed after conflict addition. Exact XML selection now8 methods/13invocations; quick suites unchanged. Reconciled10 report inventory rows that incorrectly said no content qualification while already linking partial native evidence; scope restrictions retained. Owner explicitly authorized retaining a dedicated Demo audit branch for closed stocktaking/adjustment and treasury history.9 exact existing audit cases running sequentially after prior cleanup. Route report exploration failed before report due wrong catalogue title; corrected probe prepared, no application bug claimed.
+
+
+## Authorized closed audit qualification — 2026-11-02
+
+All9 selected existing treasury/shortage/overflow cases PASSED on dedicated Demo audit branch; intentionally retained under exact owner response. Cash/total/actual/deficit print assertions and1.25 adjustment stock/no-double-effect passed. Full partial screen reach now77/77 does not mean complete case/business coverage. Route report layout corrected and observed;2 independent content cases implemented and native/local qualification running. Updated report inventory statuses retain their partial-evidence limits.

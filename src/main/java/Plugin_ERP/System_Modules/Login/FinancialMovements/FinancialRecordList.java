@@ -1,4 +1,4 @@
-/* شرح الملف: مساعدة للبحث عن حركة مالية وفتحها للتعديل أو حذفها وتصدير القائمة. فائدتها متابعة
+/* شرح الملف: مساعدة للبحث عن حركة مالية وفتحها للتعديل أو حذفها وتصدير القائمة وقراءة علامة الخضوع للضريبة في صفها. فائدتها متابعة
  * الحركات المسجلة ومراجعة وجودها.
  */
 package Plugin_ERP.System_Modules.Login.FinancialMovements;
@@ -86,6 +86,27 @@ final class FinancialRecordList {
                             } catch (IllegalArgumentException loadingRow) {
                                 return null;
                             }
+                        });
+    }
+
+    Map<String, String> displayedTransferValues(String note) {
+        return ready.ignoring(StaleElementReferenceException.class)
+                .until(
+                        d -> {
+                            if (d
+                                    .findElements(
+                                            By.cssSelector(
+                                                    ".b-overlay,.b-table-busy-slot,table[aria-busy='true']"))
+                                    .stream()
+                                    .anyMatch(WebElement::isDisplayed)) return null;
+                            var selected = row(note);
+                            var headers =
+                                    selected.findElement(By.xpath("ancestor::table[1]"))
+                                            .findElements(By.cssSelector("thead th"));
+                            var cells = selected.findElements(By.cssSelector("td"));
+                            return FinancialTransferColumns.values(
+                                    headers.stream().map(WebElement::getText).toList(),
+                                    cells.stream().map(WebElement::getText).toList());
                         });
     }
 

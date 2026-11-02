@@ -9,6 +9,18 @@ ACTIVITY = ROOT / "docs/testing/ACTIVITY_SCREEN_COVERAGE.csv"
 OUT = ROOT / "docs/testing/SCREEN_DEPTH_AUDIT.csv"
 # Verified against each class's current screen/kind, not inferred from its name.
 CLASS_ROUTE_CORRECTIONS = {
+    "#/agentItinerary": {"remove": set(), "add": {"DealerModelTest.RouteVisitListValuesTest", "DealerModelTest.RouteReportContentTest"}},
+    "#/users": {"remove": set(), "add": {"CoverageTest.UsersListValuesTest"}},
+    "#/vouchers": {"remove": set(), "add": {"GenralAccountantTest.VoucherContentTest"}},
+    **{route: {"remove": set(), "add": {"Invoice.SalesPlanningListValuesTest"}} for route in ("#/quotation/new","#/sales-order/new")},
+    **{route: {"remove": set(), "add": {"StoreTest.StoreCodeFilterValuesTest"}} for route in ("#/orders","#/storage-transfer")},
+
+    **{route: {"remove": set(), "add": {"FinancialMovementsTest.OtherFinancialListValuesTest"}}
+       for route in ("#/customer-discount", "#/supplier-discount", "#/transfers-and-settlements")},
+    **{route: {"remove": set(), "add": {"Purches.PurchaseDocumentListValuesTest"}}
+       for route in ("#/purch-invoice/new", "#/purchOrder/new", "#/return-purch/new")},
+    "#/inventory": {"remove": set(), "add": {"StoreTest.StocktakingDraftListValuesTest"}},
+    "#/actions": {"remove": set(), "add": {"Invoice.ActionsSearchCoverageTest"}},
     **{route: {"remove": set(), "add": {"FinancialMovementsTest.FinancialTypedListValuesTest"}}
        for route in ("#/expense-transactions", "#/income-transactions")},
     **{route: {"remove": set(), "add": {"CoverageTest.AccountTreeValuesTest", "CoverageTest.AccountTableValuesTest"}}
@@ -64,7 +76,27 @@ NATIVE_PARTIAL_QUALIFICATIONS = {
 
 # Later native evidence deepens existing partial routes; it never promotes a route to complete.
 NATIVE_PARTIAL_QUALIFICATIONS.update({
-    **{route: ("typed-financial-list-values-native-2026-11-02.json", "مطابقة الكود والتاريخ والقيمة وطريقة الدفع واسم النوع أو الحساب، وفراغ العمود غير المستخدم؛ حالتا النوع والحساب نجحتا لكل شاشة؛ علامة الضريبة والترحيل وباقي البيزنس والفلاتر مفتوحة")
+    **{route: ("authorized-closed-audit-nine-native-2026-11-02.json", "نجحت3حالات للتسوية الناتجة عن محضر مملوك بكمية1.25 وأثرها، ومنع إنشاء وحذف مستقلين، وعدم تكرار الأثر عند إعادة الفتح؛الفرع والتاريخ والمراجع محتفظ بها بموافقة المستخدم؛باقي البيزنس مفتوحة") for route in ("#/shortage-adjustment","#/overflow-adjustment")},
+    "#/safe-transaction": ("authorized-closed-audit-nine-native-2026-11-02.json", "نجحت3حالات:استلام1000 ومنع التكرار ومراجعة الإغلاق والطباعة بمبالغ مستقلة؛الفرع والتاريخ والمراجع محتفظ بها بموافقة المستخدم؛باقي الحركات والفلاتر مفتوحة"),
+
+    "#/vouchers": ("journal-print-user-search-qualified-native-2026-11-02.json", "نجحت5 حالات مستقلة:الكود والتاريخ والقيمة125.50 والملاحظات والمرجع في الاستعراض، إعادة فتح الحسابين وملاحظاتهما، تعديل نفس القيد إلى150.75، وحذف قيد مع بقاء قيد مقارنة40؛كل القيود والحسابات والفروع نُظفت؛نجحت مطابقة رقم القيد والتاريخ والحسابين وأكوادهم وملاحظات البنود والمدين والدائن125.50 وإجمالي الطباعة؛باقي الترحيل والفلاتر قيد الاستكمال"),
+
+    **{route: ("sales-planning-purchase-list-native-2026-11-02.json", "نجحت مطابقة استعراض عرض السعر وأمر البيع الآجل:النوع والتاريخ والعميل والصافي والحالة وخانات السداد المناسبة، مع ثبات المخزون ورصيد العميل؛باقي التحويل والسداد والفلاتر منفصلة")
+       for route in ("#/quotation/new", "#/sales-order/new")},
+    "#/users": ("journal-print-user-search-qualified-native-2026-11-02.json", "نجحت5 حالات للنموذج سابقًا و3 حالات جديدة للكود والبحث غير الموجود ومسح البحث، مع مطابقة الكود والاسم واسم الدخول والوظيفة والحالة؛فشل البحث بالاسم واسم الدخولUSERS-SEARCH-001/002 بسبب ربط الحقول، وحُفظ الفشل؛كل مستخدمي التجربة والفرع حُذفوا"),
+    "#/agentItinerary": ("users-route-voucher-recovery-native-2026-11-02.json", "نجحت إضافة خط سير بمندوب وعميل وحالة ومنطقة مملوكين، مع مطابقة اختيار العميل ورجوع الزيارات؛تفاصيل العرض المرئي والفلاتر وباقي العمليات غير مكتملة؛البيانات والفرع نُظفت"),
+    "#/point-of-sale": ("warehouse-filters-pos-credit-native-2026-11-02.json", "نجح إدخال الصنف بالباركود؛البيع الآجل حفظ العميل المسجل ونوعCredit والصافي115 دون دفعات وخصم المخزون إلى999، لكن المديونية بقيت0 وسجلPOS-CREDIT-001؛باقي السياسات والعمليات مفتوحة؛نُظفت البيانات والفرع"),
+
+    **{route: ("financial-transfer-discount-corrections-native-2026-11-02.json", "نجحت6 حالات لإشعاري الخصم وطرفي التحويل؛الكود والتاريخ والقيمة والمتعامل أو المصدر والوجهة صحيحة؛فحوص المندوب والملاحظات والروابط المحفوظة باقية؛أُصلح توقع عمود ملاحظات غير موجود وقارئ الأعمدة المتكررة؛باقي الحالات والفلاتر مفتوحة")
+       for route in ("#/customer-discount", "#/supplier-discount", "#/transfers-and-settlements")},
+    **{route: ("financial-transfer-discount-corrections-native-2026-11-02.json", "نجحت3 حالات لحفظ فاتورة المشتريات والأمر والمرتجع الآجل، مع المخزون ورصيد المورد والمورد والكود والتاريخ والصافي300 والمدفوع0 والباقي300؛مطابقة النوع والسداد والحالة نجحت أيضًا في الجولة الموسعة؛باقي السياسات والفلاتر مفتوحة")
+       for route in ("#/purch-invoice/new", "#/purchOrder/new", "#/return-purch/new")},
+    "#/inventory": ("stocktaking-draft-reader-and-zatca-native-2026-11-02.json", "نجحت حالة صف المسودة بالكود والتاريخ والمخزن وحالة جديد، وحالة إعادة فتحها بالكمية1.25 والملاحظات مع ثبات المخزون؛نجح الحفظ القديم أيضًا؛كل المسودات والفروع نُظفت؛الإقفال والتسويات والفلاتر الأخرى منفصلة"),
+    "#/posConfigurations": ("stocktaking-draft-reader-and-zatca-native-2026-11-02.json", "نجح عرض حالة الربط الحالية وضوابطها دون تسجيل جهاز أو إرسال فواتير؛لا يثبت التكامل الخارجي أو كل حالات الإعداد"),
+    **{route: ("warehouse-list-values-five-native-2026-11-02.json", "مطابقة كود وتاريخ ونوع وكمية السند ونوع المتعامل واسمه حيث يظهر؛ التصنيع بلا متعامل؛ المصدر والوجهة وحالة حركة جديدة للتحويل؛ المخزن والتوقيت للتالف مع بقاء فشل ملاحظاته المعروف STORE-LIST-001؛ باقي الفلاتر والبيزنس مفتوحة")
+       for route in ("#/addition-order/new", "#/exchange-order/new", "#/orders", "#/manufacturing-order/new", "#/storage-transfer", "#/damage-adjustment")},
+    "#/actions": ("sales-actions-search-copy-native-2026-11-02.json", "3 حالات نجحت:كود الفاتورة ونوعها وتاريخها وسدادها، اختفاء النتيجة القديمة عند البحث المختلف، ونسخة غير محفوظة بعميل وصنف ووحدة ومخزن وكمية وسعر وصافي صحيح دون تغيير الأصل والمخزون؛ باقي عمليات وأنواع الإجراءات مفتوحة"),
+    **{route: ("typed-financial-list-tax-six-native-2026-11-02.json", "مطابقة الكود والتاريخ والقيمة وطريقة الدفع واسم النوع أو الحساب، وفراغ العمود غير المستخدم؛6 حالات نجحت:4 للنوع والحساب وحالتا علامة ضريبة المصروف صح و× مع100+15=115؛ الحالة والترحيل وباقي البيزنس مفتوحة، ولم يظهر بحث في استعراض المصروفات المرصود")
        for route in ("#/expense-transactions", "#/income-transactions")},
     **{route: ("basic-master-six-search-two-list-native-2026-11-02.json", "بحث الاسم والنتيجة الخالية ومسح البحث ناجحة؛ تطابق الكود والاسم ورقم الحساب أو نوع المستند حيث يظهر؛ باقي البيزنس والفلاتر مفتوحة")
        for route in ("#/payment-methods", "#/expense-type", "#/income-type", "#/areas", "#/safes", "#/agent-itineraries-status")},

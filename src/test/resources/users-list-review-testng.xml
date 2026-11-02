@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: خمس حالات للبحث في المستخدمين ومطابقة الكود والاسم واسم الدخول والوظيفة والحالة، مع مستخدمين محدودين من بيانات التجربة وتنظيفهما بعد المجموعة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Owned users list values and search" parallel="none" configfailurepolicy="continue">
+ <test name="Independent user identity and search cases"><classes>
+<class name="CoverageTest.UsersListValuesTest"><methods>
+  <include name="codeSearchShowsOnlyTheRequestedUserAndCorrectColumns"/>
+  <include name="fullNameSearchShowsExactOwnedUserIdentityRoleAndStatus"/>
+  <include name="loginNameSearchExcludesTheOtherOwnedUser"/>
+  <include name="missingSearchRemovesThePreviouslyDisplayedOwnedUser"/>
+  <include name="clearingSearchRestoresBothOwnedUsersWithCorrectColumns"/>
+</methods></class>
+ </classes></test>
+</suite>

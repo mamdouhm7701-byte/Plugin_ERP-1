@@ -4,14 +4,16 @@
 package DealerModelTest;
 
 import DealerModelTest.DealerFixtureApi.ApiFailure;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 final class DealerTestData implements AutoCloseable {
 
@@ -42,7 +44,8 @@ final class DealerTestData implements AutoCloseable {
                         d ->
                                 Plugin_ERP.Util.VueComponentAccess.execute(
                                         d,
-                                        "return Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)"));
+                                        "return"
+                                            + " Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)"));
     }
 
     private int scenarioSequence;
@@ -300,6 +303,14 @@ final class DealerTestData implements AutoCloseable {
         return java.util.stream.Stream.of("arabicName", "englishName", "notes")
                         .anyMatch(field -> name.equals(row.get(field)))
                 || row.get("visit") instanceof Map<?, ?> visit && name.equals(visit.get("title"));
+    }
+
+    List<Map<String, Object>> ownedRouteVisits(String title) {
+        if (title == null || !title.startsWith("QA-"))
+            throw new IllegalArgumentException("Exact owned route title is required");
+        return dealerRows("AgentItineraries").stream()
+                .filter(row -> ownsDealer(row, title))
+                .toList();
     }
 
     void deleteOwnedDealer(Plugin_ERP.Enums.Pages route, String name) {

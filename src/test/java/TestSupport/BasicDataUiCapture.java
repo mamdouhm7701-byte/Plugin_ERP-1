@@ -5,10 +5,11 @@ package TestSupport;
 
 import static TestSupport.BasicDataFixtures.ALLOWED;
 
-import java.time.Duration;
-import java.util.*;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
+import java.util.*;
 
 final class BasicDataUiCapture {
     private final BasicDataFixtures data;
@@ -34,13 +35,8 @@ final class BasicDataUiCapture {
             var row = (Map<String, Object>) value;
             var values = (Map<String, Object>) row.get("values");
             String name =
-                    java.util.stream.Stream.of("arabicName", "englishName", "notes", "fullName")
-                            .map(values::get)
-                            .filter(String.class::isInstance)
-                            .map(String.class::cast)
-                            .filter(reservedNames::contains)
-                            .findFirst()
-                            .orElse(null);
+                    FixtureNameIdentity.reservedName(
+                            (String) row.get("endpoint"), values, reservedNames);
             if (name == null) throw new AssertionError("Unreserved basic data save");
             data.track((String) row.get("endpoint"), row.get("id"), name, values);
         }
@@ -50,38 +46,41 @@ final class BasicDataUiCapture {
         Plugin_ERP.Util.VueComponentAccess.execute(
                 driver,
                 """
-      const store=erpVue.root()?.$store;
-      if(!store)return;
-      const storageKey='qa-basic-data-'+arguments[1];
-      if(window.__basicDataQA?.storageKey!==storageKey){
-        const previous=sessionStorage.getItem(storageKey);
-        window.__basicDataQA=previous?JSON.parse(previous):{saves:[],pending:0,storageKey};
-      }
-      if(store.__basicDataCaptureInstalled)return;
-      store.__basicDataCaptureInstalled=true;
-      const dispatch=store.dispatch.bind(store), allowed=new Set(arguments[0]);
-      const persist=cap=>sessionStorage.setItem(cap.storageKey,JSON.stringify(cap));
-      store.dispatch=function(action,payload,...rest){
-        const data=payload?.data, names=window.__basicDataReservedNames||[],cap=window.__basicDataQA;
-        const owned=['app/create','app/update'].includes(action)&&allowed.has(payload?.url)&&
-          ['arabicName','englishName','notes','fullName'].some(key=>names.includes(data?.[key]));
-        const sent=owned?JSON.parse(JSON.stringify(data)):null;
-        if(owned){delete sent.passwordHash;delete sent.password;cap.pending++;
-          (cap.attempts||=[]).push({endpoint:payload.url,values:sent});persist(cap);}
-        let response;
-        try{response=dispatch(action,payload,...rest);}
-        catch(error){if(owned){cap.pending--;persist(cap);}throw error;}
-        return Promise.resolve(response).then(result=>{
-          if(owned){cap.pending--;const entity=result?.data||result;
-            cap.saves.push({endpoint:payload.url,id:sent.id||entity?.id||
-              (typeof entity==='string'||typeof entity==='number'?entity:null),values:sent});persist(cap);}
-          return result;
-        },error=>{if(owned){cap.pending--;
-          (cap.errors||=[]).push({endpoint:payload.url,status:error?.response?.status,
-            detail:error?.response?.data??error?.data??{message:error?.message,errors:error?.errors}});
-          persist(cap);}throw error;});
-      };
-      """,
+                const store=erpVue.root()?.$store;
+                if(!store)return;
+                const storageKey='qa-basic-data-'+arguments[1];
+                if(window.__basicDataQA?.storageKey!==storageKey){
+                  const previous=sessionStorage.getItem(storageKey);
+                  window.__basicDataQA=previous?JSON.parse(previous):{saves:[],pending:0,storageKey};
+                }
+                if(store.__basicDataCaptureInstalled)return;
+                store.__basicDataCaptureInstalled=true;
+                const dispatch=store.dispatch.bind(store), allowed=new Set(arguments[0]);
+                const persist=cap=>sessionStorage.setItem(cap.storageKey,JSON.stringify(cap));
+                store.dispatch=function(action,payload,...rest){
+                  const data=payload?.data, names=window.__basicDataReservedNames||[],cap=window.__basicDataQA;
+                  const endpoint=payload?.url==='vouchers'?'Vouchers':payload?.url;
+                  const ownershipKeys=['arabicName','englishName','notes','fullName'];
+                  if(endpoint==='Vouchers')ownershipKeys.push('description');
+                  const owned=['app/create','app/update'].includes(action)&&allowed.has(endpoint)&&
+                    ownershipKeys.some(key=>names.includes(data?.[key]));
+                  const sent=owned?JSON.parse(JSON.stringify(data)):null;
+                  if(owned){delete sent.passwordHash;delete sent.password;cap.pending++;
+                    (cap.attempts||=[]).push({endpoint,values:sent});persist(cap);}
+                  let response;
+                  try{response=dispatch(action,payload,...rest);}
+                  catch(error){if(owned){cap.pending--;persist(cap);}throw error;}
+                  return Promise.resolve(response).then(result=>{
+                    if(owned){cap.pending--;const entity=result?.data||result;
+                      cap.saves.push({endpoint,id:sent.id||entity?.id||
+                        (typeof entity==='string'||typeof entity==='number'?entity:null),values:sent});persist(cap);}
+                    return result;
+                  },error=>{if(owned){cap.pending--;
+                    (cap.errors||=[]).push({endpoint,status:error?.response?.status,
+                      detail:error?.response?.data??error?.data??{message:error?.message,errors:error?.errors}});
+                    persist(cap);}throw error;});
+                };
+                """,
                 new ArrayList<>(ALLOWED),
                 suffix);
         Plugin_ERP.Util.VueComponentAccess.execute(

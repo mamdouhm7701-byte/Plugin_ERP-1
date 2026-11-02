@@ -1,0 +1,53 @@
+{
+  "executionType": "Authorized native ERP;3 exact cases for sales invoice actions, search/card values and unsaved copy",
+  "environmentLabel": "Demo Cloud",
+  "activity": "Public",
+  "taxPolicy": "NetBased",
+  "stocktaking": "Continuous",
+  "browsers": 1,
+  "head": "0ad69d03a48a22adcddf0072e819c115bd1f0b89",
+  "workingTreeChanges": true,
+  "nativeOutput": "target/coverage-actions-search-copy-cases-native-2026-11-02",
+  "outcome": {
+    "elapsedMillis": 356906,
+    "status": 0
+  },
+  "results": [
+    {
+      "method": "Invoice.ActionsCoverageTest.copiesOwnedInvoiceIntoUnsavedFormWithoutChangingSource",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "Invoice.ActionsSearchCoverageTest.codeSearchReturnsOnlyOwnedInvoiceWithCorrectTypeDateAndPayment",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "method": "Invoice.ActionsSearchCoverageTest.missingCodeClearsThePreviouslyDisplayedInvoice",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "branchProfile": "business-ebb3f8148295c66c",
+  "cleanupStatus": "DELETED",
+  "scope": [
+    "Exact code returns one invoice card with correct invoice type, date and Credit payment",
+    "Completed unmatched-code search removes previous card",
+    "Unsaved copy retains owned customer/item/unit/store, quantity3, price100 and independent policy net; source ID/notes and stock unchanged"
+  ],
+  "sourceData": "Class-local immutable owned invoice for2 search cases; copy case has its own source. API fixtures and guarded reverse cleanup preserved.",
+  "newIndependentSearchCases": 2,
+  "strengthenedExistingCopyCase": true,
+  "xml": "sales-actions-review-testng.xml",
+  "suiteIntegration": "Exact search methods in coverage-expansion/regression; existing representative copy remains in sanity. Quick-suite method counts unchanged.",
+  "limits": "Sales invoices only in this scope. No other Actions operations or transaction types qualified by these3 cases. No application mutation by app source, no commit/push/CI/email.",
+  "localVerification": {
+    "tests": 1268,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-actions-search-final-fixed-local.log"
+  },
+  "priorLocalFailure": "Initial full local run had2 suite-contract expectation failures after adding the deeper same-screen search class. Explicit expectations updated while existing sanity representative copy and quick-suite counts preserved. Original failed log coverage-actions-search-final-local.log retained."
+}

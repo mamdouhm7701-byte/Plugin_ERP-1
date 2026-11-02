@@ -84,11 +84,14 @@ public final class PendingFixtureWrites {
                                                 + "?pageNumber="
                                                 + page
                                                 + "&pageSize=500"
+                                                + (endpoint.equals("Vouchers")
+                                                        ? "&branchId=" + session.branchId
+                                                        : "")
                                                 + (endpoint.equals("UnderReviews")
                                                         ? "&transactionType=UnderReviewTransaction"
                                                         : "");
                 Object entity = api.apply(url, Map.of()).get("entity");
-                find(entity, name, matches);
+                find(endpoint, entity, name, matches);
                 if (entity instanceof List<?>
                         || Set.of("Accounts", "CostCenters").contains(endpoint)) break;
                 if (!(entity instanceof Map<?, ?> result)
@@ -120,7 +123,8 @@ public final class PendingFixtureWrites {
                 if (identifiedAttempt && !Objects.equals(intendedId, id))
                     throw new AssertionError("Recovered fixture document identity changed");
                 Object raw = api.apply(endpoint, Map.of("id", id)).get("entity");
-                if (!(raw instanceof Map<?, ?> stored) || !matchesName(stored, name))
+                if (!(raw instanceof Map<?, ?> stored)
+                        || !FixtureNameIdentity.matches(endpoint, stored, name))
                     throw new AssertionError("Cannot verify recovered fixture ownership");
                 // Financial edit DTOs omit branchId. Only a previously identified update
                 // may use the verified session branch; creates still require full evidence.
@@ -145,21 +149,16 @@ public final class PendingFixtureWrites {
         }
     }
 
-    private static boolean matchesName(Map<?, ?> row, String name) {
-        return name.equals(row.get("arabicName"))
-                || name.equals(row.get("englishName"))
-                || name.equals(row.get("notes"))
-                || name.equals(row.get("fullName"));
-    }
-
     @SuppressWarnings("unchecked")
-    private static void find(Object node, String name, List<Map<String, Object>> matches) {
+    private static void find(
+            String endpoint, Object node, String name, List<Map<String, Object>> matches) {
         if (node instanceof Map<?, ?> row) {
-            if (row.get("id") != null && matchesName(row, name))
+            if (row.get("id") != null && FixtureNameIdentity.matches(endpoint, row, name))
                 matches.add((Map<String, Object>) row);
             for (Object child : row.values())
                 if (child instanceof Map<?, ?> || child instanceof List<?>)
-                    find(child, name, matches);
-        } else if (node instanceof List<?> rows) for (Object row : rows) find(row, name, matches);
+                    find(endpoint, child, name, matches);
+        } else if (node instanceof List<?> rows)
+            for (Object row : rows) find(endpoint, row, name, matches);
     }
 }

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: حالتان لمطابقة بيانات زيارتين وأرقام حركاتهما في تقرير خطوط السير، بالعنوان وبالمندوب، مع استبعاد خط المقارنة وتنظيف البيانات. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Route report content" parallel="none" configfailurepolicy="continue"><test name="Two independent route report filters"><classes><class name="DealerModelTest.RouteReportContentTest"><methods><include name="filteredReportMatchesBothVisitDatesAndZeroMovementAmounts"/></methods></class></classes></test></suite>

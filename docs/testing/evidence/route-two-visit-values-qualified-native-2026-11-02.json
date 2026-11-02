@@ -1,0 +1,91 @@
+{
+  "date": "2026-11-02",
+  "executionType": "LIVE_NATIVE_FOCUSED",
+  "sourceCommit": "0ad69d03a48a22adcddf0072e819c115bd1f0b89",
+  "environment": "Authorized Demo Cloud fresh owned Public NetBased Transaction Continuous;headless1;mail/Drive disabled",
+  "results": [
+    {
+      "case": "DealerModelTest.RoutLineTest.AddRoutLine",
+      "status": "passed",
+      "parameter": null,
+      "rawResult": "target/coverage-route-two-visits-replay-native-2026-11-02/allure-results/1f851530-6f0c-49a7-89f2-feb34ab8dd00-result.json"
+    },
+    {
+      "case": "DealerModelTest.RouteVisitListValuesTest.missingTitleClearsThePreviouslyDisplayedRoute",
+      "status": "passed",
+      "parameter": null,
+      "rawResult": "target/coverage-route-two-visits-replay-native-2026-11-02/allure-results/239894af-83f2-433d-a00b-9893220264d3-result.json"
+    },
+    {
+      "case": "DealerModelTest.RouteVisitListValuesTest.expandedVisitsShowExactCustomerStatusCodesAndEnteredDates",
+      "status": "passed",
+      "parameter": null,
+      "rawResult": "target/coverage-route-two-visits-replay-native-2026-11-02/allure-results/4576bd18-5cc4-4bad-be1e-aebc13d62b47-result.json"
+    },
+    {
+      "case": "DealerModelTest.RouteVisitListValuesTest.clearingTitleRestoresBothOwnedRoutes",
+      "status": "passed",
+      "parameter": null,
+      "rawResult": "target/coverage-route-two-visits-replay-native-2026-11-02/allure-results/48f57b66-69ae-4f53-931c-18c9da6e073d-result.json"
+    },
+    {
+      "case": "DealerModelTest.RouteVisitListValuesTest.matchingTitleShowsOnlyTheRequestedRouteWithCorrectDates",
+      "status": "passed",
+      "parameter": null,
+      "rawResult": "target/coverage-route-two-visits-replay-native-2026-11-02/allure-results/5d0d03d8-4e33-4d5e-b9c7-fc86d103fe4a-result.json"
+    },
+    {
+      "case": "DealerModelTest.RouteVisitListValuesTest.matchingReferenceFilterKeepsOnlyItsOwnedRoute",
+      "status": "passed",
+      "parameter": "العميل",
+      "rawResult": "target/coverage-route-two-visits-replay-native-2026-11-02/allure-results/691d9f41-0c8d-4678-966b-10b19d8d5183-result.json"
+    },
+    {
+      "case": "DealerModelTest.RouteVisitListValuesTest.matchingReferenceFilterKeepsOnlyItsOwnedRoute",
+      "status": "passed",
+      "parameter": "المناطق",
+      "rawResult": "target/coverage-route-two-visits-replay-native-2026-11-02/allure-results/7c9dc91a-c05a-4e1b-92dc-aafb097f7623-result.json"
+    },
+    {
+      "case": "DealerModelTest.RouteVisitListValuesTest.matchingReferenceFilterKeepsOnlyItsOwnedRoute",
+      "status": "passed",
+      "parameter": "مندوب",
+      "rawResult": "target/coverage-route-two-visits-replay-native-2026-11-02/allure-results/978dcf92-d021-4e91-b68d-1dbe4d9c4956-result.json"
+    },
+    {
+      "case": "DealerModelTest.RouteVisitListValuesTest.groupedRouteShowsItsOwnTitleAndBothVisitDates",
+      "status": "passed",
+      "parameter": null,
+      "rawResult": "target/coverage-route-two-visits-replay-native-2026-11-02/allure-results/b64a4c82-8d7a-44d3-99b5-13dacb93e394-result.json"
+    },
+    {
+      "case": "DealerModelTest.RouteVisitListValuesTest.matchingReferenceFilterKeepsOnlyItsOwnedRoute",
+      "status": "passed",
+      "parameter": "الحالة",
+      "rawResult": "target/coverage-route-two-visits-replay-native-2026-11-02/allure-results/da0b30b0-683b-4589-a12a-59e272c074bc-result.json"
+    },
+    {
+      "case": "DealerModelTest.RouteVisitListValuesTest.differentAgentExcludesThePreviouslyMatchedRoute",
+      "status": "passed",
+      "parameter": null,
+      "rawResult": "target/coverage-route-two-visits-replay-native-2026-11-02/allure-results/eee9c0f5-47c9-463c-8982-17e9eed4b953-result.json"
+    }
+  ],
+  "counts": {
+    "passed": 11
+  },
+  "outcome": {
+    "elapsedMillis": 293573,
+    "status": 0
+  },
+  "branch": "e17be7213fb0e102",
+  "branchStatus": "DELETED",
+  "scope": "10 new independent route data/filter invocations plus original creation compatibility; exact2 visit identities and entered dates/customer/status; no complete scheduling algorithm qualification",
+  "localTests": 1311,
+  "localFailures": 0,
+  "limits": [
+    "Not full lifecycle coverage",
+    "Not3-round repeatability",
+    "Prior single-visit selector failure retained"
+  ]
+}

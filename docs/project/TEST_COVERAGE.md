@@ -121,3 +121,28 @@ Debt agent/region filters:8 independent native invocations passed on Public NetB
 Debt group lifecycle completed:8 new cases plus2 partial-payment compatibility invocations PASSED and branch99d92b3083f88e45 DELETED; full local1256 passed. Dealer-report qualified increment now88, separate from repository method counts and diagnostic invocations.
 
 Expense/income visible list values:4 independent native invocations PASSED on Public NetBased Continuous, validating code/date/payment/value, typed/direct account separation and unused-column emptiness. Branch0ad2c636e87c376f DELETED. Other status/tax symbols, filters/lifecycle/accounting remain open. Audited routes now53 with partial live evidence and24 needing depth review, out of77 existing in-scope routes. This is partial screen reach68.83%, not overall case completion. Full local1258 passed.
+
+Expense tax icons:2 independent native cases qualified with exact owned-row tax heading, check/x asset meaning, saved isTaxApplied and independent100+15=115. Combined6 list/tax cases PASSED, branch074fc8ee5b55e665 DELETED. Posting-status meaning remains OPEN:2 observed unposted expense records had blank status badges; no invented semantic assertion or app bug. Expense list exposes no visible business filter/search input in the observed version; income filter availability remains separate. Local1264 passed.
+
+Actions search/copy:3 exact native cases PASSED on Public NetBased Continuous. Card code/type/date/payment checked, unmatched search removes previous result, copy retains customer/item/unit/store/quantity3/price100/policy net without saved duplicate or source/stock change. Branchebb3f8148295c66c DELETED. Other transaction types/actions remain open; access to this route is now partially qualified, not complete.
+
+Warehouse list5-kind qualification completed:4PASSED and damage FAILED only on confirmed blank notes (STORE-LIST-001), after code/date/store/time checks. Branchf483e208cf090be8 DELETED. Addition/exchange/manufacturing creation routes and shared orders list, transfer and damage now have current partial live evidence. Existing cases strengthened, not counted as5 newly implemented cases. Filter/reference/type combinations and posted state still open.
+
+Draft stocktaking2 cases qualified:list code/date/store/New and reopened detail item/actual1.25/notes, both with unchanged stock and draft not completed. Initial list-reader code failure fixed with general table reader, passed focused replay; original save case also passed. Both branches DELETED. Existing ZATCA state display check passed without registration/delivery, and qualifies only current read-only state. Partial route reach now62/77=80.52%, with15 routes still needing depth review; no overall case-completion percentage implied. Full local1271 passed.
+
+Other financial list6-case qualification completed across explicit runs:2 discounts plus4 transfer direction recipes PASSED, all owned branches deleted. Fixed test-only missing Notes and duplicate-heading assumptions; backend notes/agent/side identity assertions retained.16 party-pair mapper cases verified locally, not16 live combinations. Purchase3 initial document rows and stock/supplier effects also PASSED; type/payment/status extension pending. Partial route reach68/77=88.31%,9 routes still need depth review. Full local1294 passed; this is not total ERP case completion.
+
+
+## Planning/purchase follow-up — 2026-11-02
+
+Expanded purchase row checks are qualified for3 document types:code/type/date/dealer/payment/net/paid/remaining/New status. Planning order passed; quotation corrected replay pending. Static Regression selection964methods (not expanded invocations), Smoke13/Sanity57/E2E41 unchanged. Full local profile1296 passed. This does not establish whole-project completion.
+
+
+## Journal content and remaining screen depth — 2026-11-02
+
+Partial native route reach74/77 (96.10%) is not overall case completion. All6 warehouse code cases and4 journal content cases are qualified with cleanup.5 user identity/filter cases and1 independent journal print-content case currently running.3 unqualified routes involve retained closed audit history. Many remaining cases/filters/activity policies and final Arabic manual Excel/HTML remain open.
+
+
+## Route depth qualification — 2026-11-02
+
+13 independent new route invocations qualified across two rounds, plus original creation compatibility. Assertions cover parent dates/title, both visit codes/customer/status/agent/dates, matching/missing/cleared title,4 reference filters and3 conflicting customer/reference combinations. Source data remains immutable inside each class and all run-owned records/branches were cleaned. This is partial route depth, not full lifecycle/scheduling/report qualification.9 dedicated retained audit cases currently running under explicit owner authorization.

@@ -1,0 +1,109 @@
+{
+  "date": "2026-11-02",
+  "sourceCommit": "0ad69d03a48a22adcddf0072e819c115bd1f0b89",
+  "executionType": "LIVE_NATIVE_FOCUSED",
+  "environment": "Authorized Demo Cloud owned Public/NetBased/Transaction/Continuous;headless1;mail/Drive disabled",
+  "results": [
+    {
+      "case": "DealerModelTest.RouteVisitListValuesTest.matchingReferenceFilterKeepsOnlyItsOwnedRoute",
+      "status": "passed",
+      "parameters": [
+        {
+          "arg0": "الحالة"
+        }
+      ],
+      "rawResult": "target/coverage-route-visit-values-native-2026-11-02/allure-results/334739d9-1423-4291-9a04-ddc50fb3d382-result.json"
+    },
+    {
+      "case": "DealerModelTest.RouteVisitListValuesTest.missingTitleClearsThePreviouslyDisplayedRoute",
+      "status": "passed",
+      "parameters": [],
+      "rawResult": "target/coverage-route-visit-values-native-2026-11-02/allure-results/3a8fdb76-1b68-420e-87ec-d7594e8a0b16-result.json"
+    },
+    {
+      "case": "DealerModelTest.RouteVisitListValuesTest.matchingReferenceFilterKeepsOnlyItsOwnedRoute",
+      "status": "passed",
+      "parameters": [
+        {
+          "arg0": "مندوب"
+        }
+      ],
+      "rawResult": "target/coverage-route-visit-values-native-2026-11-02/allure-results/48ca4af6-34c9-4f7a-8b74-bf2dbefc0910-result.json"
+    },
+    {
+      "case": "DealerModelTest.RouteVisitListValuesTest.groupedRouteShowsItsOwnTitleAndSingleVisitDateRange",
+      "status": "passed",
+      "parameters": [],
+      "rawResult": "target/coverage-route-visit-values-native-2026-11-02/allure-results/6e177e90-4132-4cc3-86ab-ca470e17ddab-result.json"
+    },
+    {
+      "case": "DealerModelTest.RouteVisitListValuesTest.matchingTitleShowsOnlyTheRequestedRouteWithCorrectDates",
+      "status": "passed",
+      "parameters": [],
+      "rawResult": "target/coverage-route-visit-values-native-2026-11-02/allure-results/8ecc7044-5e83-4058-9604-1976f958e90f-result.json"
+    },
+    {
+      "case": "DealerModelTest.RouteVisitListValuesTest.matchingReferenceFilterKeepsOnlyItsOwnedRoute",
+      "status": "passed",
+      "parameters": [
+        {
+          "arg0": "العميل"
+        }
+      ],
+      "rawResult": "target/coverage-route-visit-values-native-2026-11-02/allure-results/9fd76c1a-059a-4ad2-aafd-80a22d0c9772-result.json"
+    },
+    {
+      "case": "DealerModelTest.RouteVisitListValuesTest.differentAgentExcludesThePreviouslyMatchedRoute",
+      "status": "passed",
+      "parameters": [],
+      "rawResult": "target/coverage-route-visit-values-native-2026-11-02/allure-results/a1a9f04e-c7c1-4dd6-9102-05cc31842ce3-result.json"
+    },
+    {
+      "case": "DealerModelTest.RouteVisitListValuesTest.matchingReferenceFilterKeepsOnlyItsOwnedRoute",
+      "status": "passed",
+      "parameters": [
+        {
+          "arg0": "المناطق"
+        }
+      ],
+      "rawResult": "target/coverage-route-visit-values-native-2026-11-02/allure-results/aab45b74-1174-48c4-a9be-b285ea0ab87d-result.json"
+    },
+    {
+      "case": "DealerModelTest.RouteVisitListValuesTest.expandedVisitShowsExactCustomerStatusTitleAndEnteredDates",
+      "status": "broken",
+      "parameters": [],
+      "rawResult": "target/coverage-route-visit-values-native-2026-11-02/allure-results/cbde6b4a-4c8e-49c6-af59-e1bf3d5cca3f-result.json"
+    },
+    {
+      "case": "DealerModelTest.RouteVisitListValuesTest.clearingTitleRestoresBothOwnedRoutes",
+      "status": "passed",
+      "parameters": [],
+      "rawResult": "target/coverage-route-visit-values-native-2026-11-02/allure-results/ed4d10cb-fc2e-4bbf-a2e7-e2a9fce3779e-result.json"
+    },
+    {
+      "case": "DealerModelTest.RoutLineTest.AddRoutLine",
+      "status": "passed",
+      "parameters": [],
+      "rawResult": "target/coverage-route-visit-values-native-2026-11-02/allure-results/f2389933-cbf4-4abf-8ce4-1160b65f8c33-result.json"
+    }
+  ],
+  "counts": {
+    "passed": 10,
+    "broken": 1
+  },
+  "outcome": {
+    "elapsedMillis": 315715,
+    "status": 1
+  },
+  "branch": "17ec74e877f90040",
+  "branchStatus": "DELETED",
+  "scope": "9 new list/filter invocations passed plus original route-create compatibility. Expanded single-visit detail case broken: info action opens edit sidebar for a one-visit parent, not expanded table. Raw failure retained as TEST_DEFECT.",
+  "correction": "Use two visits on consecutive days, month calendar view before grouped reading to avoid week-boundary truncation; independently assert exact two dates and each persisted visit code/customer/status; all10 new cases and old compatibility replay running. No completed replay claim.",
+  "replayOutput": "target/coverage-route-two-visits-replay-native-2026-11-02",
+  "local": "1311 passed before latest two-visit refinement; focused and full local checks after refinement pending",
+  "limits": [
+    "No full route lifecycle/date generation algorithm qualification",
+    "Code matching uses saved identity, dates/customer/status use entered independent expectations",
+    "No overall case completion claim"
+  ]
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: ست حالات لمطابقة صف إشعار خصم العميل والمورد، والتحويل من خزنة إلى بنك وبين بنكين، مع فصل المصدر والوجهة والتحقق من الكود والتاريخ والقيمة وتنظيف البيانات. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Discount and transfer visible values" parallel="none" configfailurepolicy="continue">
+ <test name="Independent discount and transfer rows" preserve-order="true"><classes>
+<class name="FinancialMovementsTest.OtherFinancialListValuesTest"><methods>
+   <include name="discountListShowsItsOwnDealerDateAndValue"/>
+   <include name="safeToBankTransferDisplaysBothPartiesInTheirOwnColumns"/>
+   <include name="bankToBankTransferKeepsDifferentBanksInTheirOwnColumns"/>
+   <include name="customerToSupplierTransferDisplaysBothDealersInTheirOwnColumns"/>
+   <include name="supplierToCustomerTransferDisplaysBothDealersInTheirOwnColumns"/>
+</methods></class>
+ </classes></test>
+</suite>

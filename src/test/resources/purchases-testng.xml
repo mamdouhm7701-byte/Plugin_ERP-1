@@ -17,4 +17,5 @@
 
 
 
-</classes></test></suite>
+<class name="Purches.PurchaseDocumentListValuesTest"><methods><include name="savedCreditDocumentMatchesItsVisibleRowStockAndSupplierEffect"/></methods></class>
+  </classes></test></suite>

@@ -7,6 +7,7 @@ import static TestSupport.BasicDataFixtures.fields;
 
 import TestSupport.BasicDataFixtures.Record;
 import TestSupport.BasicDataFixturesApi.ApiFailure;
+
 import java.util.*;
 
 final class BasicDataFixtureDeletion {
@@ -33,12 +34,16 @@ final class BasicDataFixtureDeletion {
             try {
                 Map<String, Object> owned = cleanupIdentity(record);
                 if (owned == null) return;
-                if (!record.name().equals(owned.get("arabicName"))
-                        && !record.name().equals(owned.get("englishName"))
-                        && !record.name().equals(owned.get("notes"))
-                        && !record.name().equals(owned.get("fullName")))
+                if (!FixtureNameIdentity.matches(record.endpoint(), owned, record.name()))
                     throw new AssertionError(
                             "Refusing cleanup: fixture ownership changed for " + record.id());
+                if (record.endpoint().equals("Vouchers")
+                        && (!"JournalVoucher".equals(owned.get("voucherType"))
+                                || !Boolean.FALSE.equals(owned.get("isClosed"))
+                                || owned.get("sourceTransactionId") != null))
+                    throw new AssertionError(
+                            "Refusing independent cleanup of closed or source-linked voucher"
+                                + " history");
                 api.call("delete", record.endpoint(), fields("id", record.id()));
                 verifiedRecord = data.read(record);
                 if (verifiedRecord == null) return;
@@ -75,10 +80,7 @@ final class BasicDataFixtureDeletion {
                 if (existing == null) {
                     return;
                 }
-                if (!record.name().equals(existing.get("arabicName"))
-                        && !record.name().equals(existing.get("englishName"))
-                        && !record.name().equals(existing.get("notes"))
-                        && !record.name().equals(existing.get("fullName"))) {
+                if (!FixtureNameIdentity.matches(record.endpoint(), existing, record.name())) {
                     throw new AssertionError(
                             "Refusing cleanup: fixture ownership changed for " + record.id());
                 }

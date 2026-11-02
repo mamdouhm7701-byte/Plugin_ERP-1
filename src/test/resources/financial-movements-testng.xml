@@ -38,6 +38,13 @@
    <include name="taxableExpenseShowsCheckAndIndependentTaxAmounts"/>
    <include name="untaxableExpenseShowsCrossAndKeepsEnteredValue"/>
         </methods></class>
+  <class name="FinancialMovementsTest.OtherFinancialListValuesTest"><methods>
+   <include name="discountListShowsItsOwnDealerDateAndValue"/>
+   <include name="safeToBankTransferDisplaysBothPartiesInTheirOwnColumns"/>
+   <include name="bankToBankTransferKeepsDifferentBanksInTheirOwnColumns"/>
+   <include name="customerToSupplierTransferDisplaysBothDealersInTheirOwnColumns"/>
+   <include name="supplierToCustomerTransferDisplaysBothDealersInTheirOwnColumns"/>
+</methods></class>
   </classes>
     </test>
 

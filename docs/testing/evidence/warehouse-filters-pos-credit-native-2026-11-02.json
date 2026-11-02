@@ -1,0 +1,115 @@
+{
+  "date": "2026-11-02",
+  "executionType": "LIVE_NATIVE_FOCUSED",
+  "environment": "Same authorized Public/NetBased/Transaction/Continuous Demo Cloud owned branch; headless1; no mail/Drive",
+  "sourceCommit": "0ad69d03a48a22adcddf0072e819c115bd1f0b89",
+  "directory": "target/coverage-store-search-users-pos-native-2026-11-02",
+  "results": [
+    {
+      "case": "StoreTest.StoreCodeFilterValuesTest.missingCodeClearsThePreviouslyDisplayedDocument",
+      "kind": "ADDITION",
+      "status": "broken",
+      "rawResult": "target/coverage-store-search-users-pos-native-2026-11-02/allure-results/169da555-2c7e-4cc9-9afd-deaae68bbb04-result.json"
+    },
+    {
+      "case": "StoreTest.StoreCodeFilterValuesTest.matchingCodeShowsOnlyItsDocumentAndCorrectVisibleValues",
+      "kind": "ADDITION",
+      "status": "passed",
+      "rawResult": "target/coverage-store-search-users-pos-native-2026-11-02/allure-results/1e84f49b-0f99-4002-8a9d-9ea21e23995e-result.json"
+    },
+    {
+      "case": "StoreTest.StoreCodeFilterValuesTest.matchingCodeShowsOnlyItsDocumentAndCorrectVisibleValues",
+      "kind": "TRANSFER",
+      "status": "passed",
+      "rawResult": "target/coverage-store-search-users-pos-native-2026-11-02/allure-results/59eeeb27-6cf0-441f-a296-058154762d86-result.json"
+    },
+    {
+      "case": "CoverageTest.UsersListLayoutProbe.inspectOwnedLimitedUsersAndVisibleSearchControls",
+      "kind": null,
+      "status": "broken",
+      "rawResult": "target/coverage-store-search-users-pos-native-2026-11-02/allure-results/63ef056a-ffc7-4bc1-abd6-0d461c751546-result.json"
+    },
+    {
+      "case": "StoreTest.StoreCodeFilterValuesTest.clearingCodeRestoresBothOwnedDocumentsAndTheirValues",
+      "kind": "ADDITION",
+      "status": "passed",
+      "rawResult": "target/coverage-store-search-users-pos-native-2026-11-02/allure-results/848a90e3-6d65-4c39-bde7-d5f13e18124b-result.json"
+    },
+    {
+      "case": "StoreTest.StoreCodeFilterValuesTest.missingCodeClearsThePreviouslyDisplayedDocument",
+      "kind": "TRANSFER",
+      "status": "passed",
+      "rawResult": "target/coverage-store-search-users-pos-native-2026-11-02/allure-results/9a1758b5-5144-4bce-9090-8fdce168a430-result.json"
+    },
+    {
+      "case": "SpecialSalesTest.PointOfSaleTest.barcodeAddsItem",
+      "kind": null,
+      "status": "passed",
+      "rawResult": "target/coverage-store-search-users-pos-native-2026-11-02/allure-results/dee293c8-13e3-4ae0-8f97-68c0589fdbae-result.json"
+    },
+    {
+      "case": "SpecialSalesTest.PointOfSaleTest.savesCreditAndDeductsStock",
+      "kind": null,
+      "status": "failed",
+      "rawResult": "target/coverage-store-search-users-pos-native-2026-11-02/allure-results/f561f91c-af18-4b25-ae69-4d4133cc9997-result.json"
+    },
+    {
+      "case": "StoreTest.StoreCodeFilterValuesTest.clearingCodeRestoresBothOwnedDocumentsAndTheirValues",
+      "kind": "TRANSFER",
+      "status": "passed",
+      "rawResult": "target/coverage-store-search-users-pos-native-2026-11-02/allure-results/f88cf70c-1608-464a-9b2c-a35f8f4ece21-result.json"
+    }
+  ],
+  "counts": {
+    "broken": 2,
+    "passed": 6,
+    "failed": 1
+  },
+  "outcome": {
+    "elapsedMillis": 543791,
+    "status": 1
+  },
+  "cleanup": {
+    "branch": "c42a65fd154220b8",
+    "branchStatus": "DELETED"
+  },
+  "warehouseCases": {
+    "independentInvocations": 6,
+    "passed": 5,
+    "broken": 1,
+    "brokenClassification": "TEST_DEFECT",
+    "brokenCause": "Addition precondition used smFind, which accepts visible owned identity before code filter is submitted; screenshot shows empty code and both owned rows. Negative case now explicitly submits first code and waits exact rendered result before missing code.",
+    "replay": "Both document kinds of changed negative method now RUNNING; original raw evidence preserved"
+  },
+  "pos": {
+    "barcodeCase": "PASSED",
+    "creditCase": "FAILED",
+    "classification": "APPLICATION_DEFECT",
+    "issue": "POS-CREDIT-001",
+    "rawReportClassification": "NEEDS_REVIEW; original not rewritten",
+    "confirmedFacts": {
+      "savedPaymentType": "Credit",
+      "savedChannel": "POS",
+      "net": 115,
+      "paid": 0,
+      "payments": [],
+      "registeredCustomer": true,
+      "taxableCustomer": true,
+      "expectedStock": 999,
+      "stockAssertion": "PASSED before balance check",
+      "actualFourBalanceFields": 0,
+      "expectedCustomerDebt": 115
+    },
+    "guardedSignaturePrepared": "POS_CREDIT_BALANCE_UNCHANGED is emitted only in this method after saved identity/type/stock checks and fresh zero-balance/no-payments readback. No generic balance timeout classified."
+  },
+  "userSearchProbe": {
+    "status": "BROKEN",
+    "cause": "Exploration typed/blurred without existing SearchInput.submit Enter action; actual search contract not yet qualified",
+    "fix": "Reuse SearchInput.submit; replay RUNNING"
+  },
+  "limits": [
+    "No full POS activity/policy/lifecycle qualification",
+    "Warehouse cases5passed are new independent invocations; replay is not an additional unique case",
+    "Probes are observations, not new business cases"
+  ]
+}

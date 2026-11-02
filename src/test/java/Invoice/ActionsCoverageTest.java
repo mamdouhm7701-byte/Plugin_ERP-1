@@ -1,11 +1,12 @@
-/* شرح الملف: اختبارات إجراءات المبيعات: نسخ فاتورة خاصة بالتجربة إلى نموذج غير محفوظ دون تعديل
+/* شرح الملف: اختبارات إجراءات المبيعات: نسخ فاتورة خاصة بالتجربة إلى نموذج غير محفوظ بمراجعة العميل والصنف والوحدة والكمية والسعر والمخزن والصافي، دون حفظ نسخة جديدة أو تعديل
  * المصدر أو المخزون.
  */
 package Invoice;
 
-import Plugin_ERP.System_Modules.Login.Coverage.ScreenPage;
+import Plugin_ERP.System_Modules.Login.Invoice.SalesActionsPage;
+
 import io.qameta.allure.Story;
-import org.openqa.selenium.By;
+
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -17,23 +18,10 @@ public final class ActionsCoverageTest extends SalesScenarioTest {
         fill("picker");
         var invoice = save(false);
         var stored = data.read(invoice);
-        var screen = new ScreenPage(driver);
-        screen.open("actions", "الاجراءات");
-        screen.choose("نوع الحركة", "الفواتير");
-        screen.choose("الحركه", "مبيعات");
-        screen.type(By.id("code"), stored.get("code").toString());
-        screen.click(
-                By.xpath(
-                        "//button[@type='submit' and .//*[local-name()='svg' and contains(@class,'feather-search')]]"));
-        String card =
-                "//div[contains(concat(' ',normalize-space(@class),' '),' card ') and contains(@class,'border-primary')][.//span[normalize-space(.)="
-                        + ScreenPage.literal(stored.get("code").toString())
-                        + "]]";
-        screen.visibleElement(By.xpath(card));
-        screen.click(
-                By.xpath(
-                        card
-                                + "//button[.//*[local-name()='svg' and contains(@class,'feather-copy')]]"));
+        var actions = new SalesActionsPage(driver);
+        actions.openInvoices();
+        actions.search(stored.get("code").toString());
+        actions.copy(stored.get("code").toString());
         new org.openqa.selenium.support.ui.WebDriverWait(driver, java.time.Duration.ofSeconds(30))
                 .until(
                         d ->
@@ -52,6 +40,11 @@ public final class ActionsCoverageTest extends SalesScenarioTest {
         var line = (java.util.Map<?, ?>) lines.getFirst();
         Assert.assertEquals(line.get("itemId"), item.id());
         sameNumber(line.get("quantity"), "3");
+        Assert.assertEquals(line.get("unitId"), data.unit(1).id(), "وحدة الصنف المنسوخ");
+        sameNumber(line.get("price"), "100");
+        Assert.assertEquals(copied.get("storeId"), data.store(1).id(), "مخزن الفاتورة المنسوخة");
+        page.slWaitNet(salesNet("300"));
+
         Assert.assertTrue(
                 copied.get("id") == null || copied.get("id").toString().equals("0"),
                 "Copy must remain a new document");

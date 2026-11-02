@@ -3,9 +3,10 @@
  */
 package Plugin_ERP.System_Modules.Login.GenralAccountant;
 
-import java.util.*;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
+
+import java.util.*;
 
 final class VoucherRecordList {
     private final VouchersPage owner;
@@ -59,11 +60,7 @@ final class VoucherRecordList {
     }
 
     void editVoucherListRowByMarker(String marker) {
-        By editButton =
-                By.xpath(
-                        "//tr[@role='row' and @aria-rowindex='1' and contains(.,'"
-                                + marker
-                                + "')]//button[@data-action-type='edit']");
+        By editButton = By.xpath(ownedRow(marker) + "//button[@data-action-type='edit']");
         utilites.ClickElement(editButton);
         waitManagement
                 .fluentWait()
@@ -77,11 +74,7 @@ final class VoucherRecordList {
     }
 
     void deleteVoucherListRowByMarker(String marker) {
-        By row =
-                By.xpath(
-                        "//tr[@role='row' and @aria-rowindex='1' and contains(.,'"
-                                + marker
-                                + "')]");
+        By row = By.xpath(ownedRow(marker));
         String pk = driver.findElement(row).getAttribute("data-pk");
         utilites.grid()
                 .deleteRowByPk(
@@ -91,5 +84,29 @@ final class VoucherRecordList {
         waitManagement
                 .fluentWait()
                 .until(d -> d.findElements(By.xpath("//tr[@data-pk='" + pk + "']")).isEmpty());
+    }
+
+    private String ownedRow(String marker) {
+        if (marker == null || !marker.startsWith("QA-BD-"))
+            throw new AssertionError("Refusing an unowned voucher action");
+        String row =
+                "//tr[@role='row' and @data-pk and .//td[normalize-space(.)="
+                        + Plugin_ERP.System_Modules.Login.Coverage.ScreenPage.literal(marker)
+                        + "]]";
+        waitManagement
+                .fluentWait()
+                .withMessage("لم يظهر قيد التجربة المحدد بملاحظاته " + marker)
+                .until(
+                        d -> {
+                            var matches =
+                                    d.findElements(By.xpath(row)).stream()
+                                            .filter(WebElement::isDisplayed)
+                                            .toList();
+                            if (matches.size() > 1)
+                                throw new AssertionError(
+                                        "More than one voucher has the exact owned marker");
+                            return matches.size() == 1;
+                        });
+        return row;
     }
 }

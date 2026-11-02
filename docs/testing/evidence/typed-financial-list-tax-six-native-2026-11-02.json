@@ -1,0 +1,142 @@
+{
+  "executionType": "Authorized native ERP qualification;6 exact selected list/tax invocations, no inherited generic cases",
+  "scope": "Demo Cloud Public NetBased Continuous headless1;4 expense/income typed/direct-account compatibility cases plus2 new expense tax flag cases. Taxable115 has independent beforeTax100/VAT15/net115 and check icon; untaxable115 retains entered amount and cross icon. Persisted isTaxApplied guarded.",
+  "sourceSnapshot": "Ignored immutable build v118 from current source; external checkpoint0ad69d03a48a22adcddf0072e819c115bd1f0b89 appeared during work and preserves the same executable changes. Remaining differences at that checkpoint were explanation/comments only.",
+  "completeCoverage": false,
+  "nativeOutput": "target/coverage-typed-financial-tax-six-native-2026-11-02",
+  "outcome": {
+    "elapsedMillis": 235404,
+    "status": 0
+  },
+  "results": [
+    {
+      "method": "FinancialMovementsTest.FinancialTypedListValuesTest.typedMovementShowsItsTypeAndLeavesAccountColumnEmpty",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "false"
+        },
+        {
+          "name": "الحركة",
+          "value": "مصروف"
+        },
+        {
+          "name": "طريقة الإضافة",
+          "value": "نوع الحركة"
+        },
+        {
+          "name": "القيمة المطلوبة",
+          "value": "100.25"
+        }
+      ]
+    },
+    {
+      "method": "FinancialMovementsTest.FinancialTypedListValuesTest.typedMovementShowsItsTypeAndLeavesAccountColumnEmpty",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "true"
+        },
+        {
+          "name": "الحركة",
+          "value": "إيراد"
+        },
+        {
+          "name": "طريقة الإضافة",
+          "value": "نوع الحركة"
+        },
+        {
+          "name": "القيمة المطلوبة",
+          "value": "100.25"
+        }
+      ]
+    },
+    {
+      "method": "FinancialMovementsTest.FinancialTypedListValuesTest.directMovementShowsItsAccountAndLeavesTypeColumnEmpty",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "false"
+        },
+        {
+          "name": "الحركة",
+          "value": "مصروف"
+        },
+        {
+          "name": "طريقة الإضافة",
+          "value": "حساب مباشر"
+        },
+        {
+          "name": "القيمة المطلوبة",
+          "value": "100.25"
+        }
+      ]
+    },
+    {
+      "method": "FinancialMovementsTest.FinancialTypedListValuesTest.taxableExpenseShowsCheckAndIndependentTaxAmounts",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "الخضوع للضريبة",
+          "value": "خاضع: علامة صح"
+        },
+        {
+          "name": "القيمة المطلوبة",
+          "value": "115"
+        }
+      ]
+    },
+    {
+      "method": "FinancialMovementsTest.FinancialTypedListValuesTest.untaxableExpenseShowsCrossAndKeepsEnteredValue",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "الخضوع للضريبة",
+          "value": "غير خاضع: علامة ×"
+        },
+        {
+          "name": "القيمة المطلوبة",
+          "value": "115"
+        }
+      ]
+    },
+    {
+      "method": "FinancialMovementsTest.FinancialTypedListValuesTest.directMovementShowsItsAccountAndLeavesTypeColumnEmpty",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "true"
+        },
+        {
+          "name": "الحركة",
+          "value": "إيراد"
+        },
+        {
+          "name": "طريقة الإضافة",
+          "value": "حساب مباشر"
+        },
+        {
+          "name": "القيمة المطلوبة",
+          "value": "100.25"
+        }
+      ]
+    }
+  ],
+  "branchProfile": "business-074fc8ee5b55e665",
+  "cleanupStatus": "DELETED",
+  "newTaxFlagInvocations": 2,
+  "totalTypedListQualifiedInvocations": 6,
+  "limits": "Posting/status text remains unqualified. No broad activity/tax-policy claim. Preliminary probes and repeated compatibility cases are not new unique business-case counts. One redundant save word in source description was clarified after build, with no executable behavior change.",
+  "localVerification": {
+    "tests": 1264,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-financial-tax-symbols-final-local.log"
+  },
+  "maintenance": "8 pre-existing checker violations remain; no new violation attributed to changes. No Java source over400lines."
+}

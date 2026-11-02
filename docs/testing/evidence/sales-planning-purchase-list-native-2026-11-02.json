@@ -1,0 +1,113 @@
+{
+  "date": "2026-11-02",
+  "executionType": "LIVE_NATIVE_FOCUSED",
+  "environment": "Authorized Demo Cloud; fresh run-owned Public branch; NetBased/Transaction/Continuous; headless1; mail and Drive disabled",
+  "sourceCommit": "0ad69d03a48a22adcddf0072e819c115bd1f0b89",
+  "workingTreeHasTaskChanges": true,
+  "initialRun": {
+    "directory": "target/coverage-planning-purchase-expanded-native-2026-11-02",
+    "resultCounts": {
+      "passed": 4,
+      "broken": 1
+    },
+    "results": [
+      {
+        "case": "Purches.PurchaseDocumentListValuesTest.savedCreditDocumentMatchesItsVisibleRowStockAndSupplierEffect",
+        "kind": "INVOICE",
+        "status": "passed",
+        "rawResult": "target/coverage-planning-purchase-expanded-native-2026-11-02/allure-results/231a4552-4f79-49a3-a824-4e3c4cc0bf20-result.json"
+      },
+      {
+        "case": "Invoice.SalesPlanningListValuesTest.savedPlanningDocumentMatchesItsVisibleRowWithoutStockOrCustomerDebt",
+        "kind": "QUOTATION",
+        "status": "broken",
+        "rawResult": "target/coverage-planning-purchase-expanded-native-2026-11-02/allure-results/4827b456-670b-47db-8997-59119203b4b0-result.json"
+      },
+      {
+        "case": "Purches.PurchaseDocumentListValuesTest.savedCreditDocumentMatchesItsVisibleRowStockAndSupplierEffect",
+        "kind": "RETURN",
+        "status": "passed",
+        "rawResult": "target/coverage-planning-purchase-expanded-native-2026-11-02/allure-results/c565052d-0b65-40c3-8fbe-ee3f8f134dce-result.json"
+      },
+      {
+        "case": "Invoice.SalesPlanningListValuesTest.savedPlanningDocumentMatchesItsVisibleRowWithoutStockOrCustomerDebt",
+        "kind": "ORDER",
+        "status": "passed",
+        "rawResult": "target/coverage-planning-purchase-expanded-native-2026-11-02/allure-results/e961c5cc-4f2d-4b97-ac4b-638f14efdb0e-result.json"
+      },
+      {
+        "case": "Purches.PurchaseDocumentListValuesTest.savedCreditDocumentMatchesItsVisibleRowStockAndSupplierEffect",
+        "kind": "ORDER",
+        "status": "passed",
+        "rawResult": "target/coverage-planning-purchase-expanded-native-2026-11-02/allure-results/f74f9dec-770e-4b9c-ab60-b25cd2decb93-result.json"
+      }
+    ],
+    "outcome": {
+      "elapsedMillis": 441500,
+      "status": 1
+    },
+    "branch": "302132636901ed8d",
+    "branchStatus": "DELETED"
+  },
+  "classification": {
+    "case": "Invoice.SalesPlanningListValuesTest / QUOTATION",
+    "outcome": "TEST_DEFECT",
+    "cause": "The test parsed blank quotation paid/remaining display cells as decimals. Quotation has no payment selection or stock/debt effect; original NumberFormatException retained.",
+    "correction": "Assert explicit blank payment cells for quotation, while order keeps independent zero-paid/full-remaining amount assertions. Both retain independent tax/net, stock, saved identity and customer-balance checks.",
+    "replayStatus": "Both quotation and order PASSED with corrected display assertions; cleanup complete"
+  },
+  "qualifiedScope": [
+    "Purchase INVOICE/ORDER/RETURN visible9 text columns, independently fixed300 net/0 paid/300 remaining with Credit/New and exact document type plus existing stock/supplier checks",
+    "Credit sales ORDER initial visible row and no stock/debt effect",
+    "Quotation and Credit order independent net plus type/date/customer/New state and appropriate blank/numeric payment cells; no stock/debt effect"
+  ],
+  "limits": [
+    "Not all tax policies, payment modes, filters, posting or invoice lifecycle",
+    "No 3-round stability claim"
+  ],
+  "localVerification": {
+    "tests": 1296,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-sales-planning-purchase-expanded-final-local.log"
+  },
+  "replay": {
+    "directory": "target/coverage-sales-planning-store-search-native-2026-11-02",
+    "results": [
+      {
+        "case": "Invoice.SalesPlanningListValuesTest.savedPlanningDocumentMatchesItsVisibleRowWithoutStockOrCustomerDebt",
+        "kind": "QUOTATION",
+        "status": "passed",
+        "rawResult": "target/coverage-sales-planning-store-search-native-2026-11-02/allure-results/0505e9de-80f8-41be-b36e-94167bac387a-result.json"
+      },
+      {
+        "case": "StoreTest.StoreSearchLayoutProbe.inspectCompletedStoreCodeFilterTransitions",
+        "kind": "ADDITION",
+        "status": "passed",
+        "rawResult": "target/coverage-sales-planning-store-search-native-2026-11-02/allure-results/1df9f5dc-e665-430e-80c2-eacb120fb07c-result.json"
+      },
+      {
+        "case": "StoreTest.StoreSearchLayoutProbe.inspectCompletedStoreCodeFilterTransitions",
+        "kind": "TRANSFER",
+        "status": "passed",
+        "rawResult": "target/coverage-sales-planning-store-search-native-2026-11-02/allure-results/cc0fc519-dfbe-4d3e-8204-9b24316169ed-result.json"
+      },
+      {
+        "case": "Invoice.SalesPlanningListValuesTest.savedPlanningDocumentMatchesItsVisibleRowWithoutStockOrCustomerDebt",
+        "kind": "ORDER",
+        "status": "passed",
+        "rawResult": "target/coverage-sales-planning-store-search-native-2026-11-02/allure-results/e0e2a99f-3f15-425a-8127-e9cd25900e9d-result.json"
+      }
+    ],
+    "counts": {
+      "passed": 4
+    },
+    "outcome": {
+      "elapsedMillis": 371408,
+      "status": 0
+    },
+    "branch": "f43734db5141e964",
+    "branchStatus": "DELETED"
+  }
+}

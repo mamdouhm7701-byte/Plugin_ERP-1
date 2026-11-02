@@ -1,0 +1,86 @@
+{
+  "date": "2026-11-02",
+  "executionType": "LIVE_NATIVE_FOCUSED",
+  "sourceCommit": "0ad69d03a48a22adcddf0072e819c115bd1f0b89",
+  "workingTreeHasTaskChanges": true,
+  "environment": "Authorized Demo Cloud fresh Public/NetBased/Transaction/Continuous owned branch; headless1; mail/Drive off",
+  "directory": "target/coverage-voucher-corrected-user-bindings-native-2026-11-02",
+  "results": [
+    {
+      "case": "GenralAccountantTest.VoucherContentLayoutProbe.inspectSavedVoucherRowAndPrintedCells",
+      "status": "passed",
+      "rawResult": "target/coverage-voucher-corrected-user-bindings-native-2026-11-02/allure-results/71d80221-ce55-442f-9972-639e822fce17-result.json"
+    },
+    {
+      "case": "GenralAccountantTest.VoucherContentTest.savedBalancedVoucherShowsItsExactDateValueAndNotes",
+      "status": "passed",
+      "rawResult": "target/coverage-voucher-corrected-user-bindings-native-2026-11-02/allure-results/72f3d259-e994-40ba-8baa-26030421120a-result.json"
+    },
+    {
+      "case": "GenralAccountantTest.VoucherContentTest.deletingOneVoucherKeepsTheSeparateOwnedComparison",
+      "status": "passed",
+      "rawResult": "target/coverage-voucher-corrected-user-bindings-native-2026-11-02/allure-results/7f0572a8-4956-4f8f-9cd9-66198143fb19-result.json"
+    },
+    {
+      "case": "GenralAccountantTest.VoucherContentTest.reopeningRetainsBothAccountsAmountsAndLineNotes",
+      "status": "passed",
+      "rawResult": "target/coverage-voucher-corrected-user-bindings-native-2026-11-02/allure-results/8baecea0-2229-4599-bc4e-752b47cdaa75-result.json"
+    },
+    {
+      "case": "GenralAccountantTest.VoucherContentTest.editingUpdatesTheSameVoucherAndItsVisibleAmount",
+      "status": "passed",
+      "rawResult": "target/coverage-voucher-corrected-user-bindings-native-2026-11-02/allure-results/9dc62b7a-d8b9-4a9a-9f1b-359a0be09851-result.json"
+    },
+    {
+      "case": "CoverageTest.UsersSearchDiagnosticsProbe.inspectOwnedUsersFilterBindings",
+      "status": "passed",
+      "rawResult": "target/coverage-voucher-corrected-user-bindings-native-2026-11-02/allure-results/de5e681e-2858-437c-beff-26c1c28b05bd-result.json"
+    }
+  ],
+  "counts": {
+    "passed": 6
+  },
+  "outcome": {
+    "elapsedMillis": 310240,
+    "status": 0
+  },
+  "branch": "d7136077eb5e1bbf",
+  "branchStatus": "DELETED",
+  "qualifiedNewCases": 4,
+  "qualifiedScope": [
+    "Saved manual voucher exact visible code/today/value125.50/description/manual type/blank reference",
+    "Reopen same2 accounts/debit/credit125.50 and distinct line descriptions",
+    "Edit same identity/code to150.75 with same accounts/notes and visible value",
+    "Delete125.50 document while separate owned40 document and accounts/values/row remain"
+  ],
+  "fixtureChange": "Vouchers recognizes exact reserved description for capture/ownership/recovery only on this endpoint; explicit detail path; no generic description-based ownership. Native all created/updated/deleted/recovered data cleaned before branch removal.",
+  "navigationCorrection": "Use verified current breadcrumb قيود اليومية and exact existing slash route, with existing ScreenPage readiness; no global navigation change. Removed first-row assumption for own exact-marker edit/delete.",
+  "printObservation": "44 rendered cells captured for same manual voucher; not a formal passed print-content assertion yet. Subsequent independent case now running.",
+  "userDiagnostics": {
+    "sourceOwnUsers": 2,
+    "sourceFullNameAndUserNamePresent": true,
+    "sourceArabicNameAbsent": true,
+    "includedFilterFields": [
+      "arabicName",
+      "code"
+    ],
+    "note": "Immediate diagnostic snapshots precede filter redraw; no filtered row pass inferred. Formal5-case validation now running, with guarded classification only after empty rendered result."
+  },
+  "local": {
+    "fullProfile": 1307,
+    "focusedSafety": 37,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "logs": [
+      "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-voucher-ownership-safety-final-local.log",
+      "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-voucher-audit-guard-focused-local.log"
+    ]
+  },
+  "limits": [
+    "No full journal posting/closing/tax-settlement/security/filter qualification",
+    "Print-content independent case pending",
+    "No 3-round stability claim",
+    "Other historical failures retained"
+  ]
+}

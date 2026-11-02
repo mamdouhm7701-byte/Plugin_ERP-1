@@ -1,0 +1,95 @@
+{
+  "date": "2026-11-02",
+  "executionType": "LIVE_NATIVE_FOCUSED",
+  "environment": "Authorized Demo Cloud fresh Public/NetBased/Transaction/Continuous owned branch; headless1; no mail/Drive",
+  "sourceCommit": "0ad69d03a48a22adcddf0072e819c115bd1f0b89",
+  "workingTreeHasTaskChanges": true,
+  "directory": "target/coverage-voucher-print-user-list-native-2026-11-02",
+  "results": [
+    {
+      "case": "GenralAccountantTest.VoucherContentTest.printedVoucherMatchesBothAccountsLineNotesAndIndependentTotals",
+      "status": "passed",
+      "rawResult": "target/coverage-voucher-print-user-list-native-2026-11-02/allure-results/17356ca3-747d-4faa-a3f1-88e73a196a28-result.json"
+    },
+    {
+      "case": "CoverageTest.UsersListValuesTest.codeSearchShowsOnlyTheRequestedUserAndCorrectColumns",
+      "status": "passed",
+      "rawResult": "target/coverage-voucher-print-user-list-native-2026-11-02/allure-results/271c34bb-f173-4951-808d-448a55c0914f-result.json"
+    },
+    {
+      "case": "CoverageTest.UsersListValuesTest.fullNameSearchShowsExactOwnedUserIdentityRoleAndStatus",
+      "status": "failed",
+      "rawResult": "target/coverage-voucher-print-user-list-native-2026-11-02/allure-results/48ed324d-0a55-4132-bca4-3f94cbf70531-result.json"
+    },
+    {
+      "case": "CoverageTest.UsersListValuesTest.missingSearchRemovesThePreviouslyDisplayedOwnedUser",
+      "status": "passed",
+      "rawResult": "target/coverage-voucher-print-user-list-native-2026-11-02/allure-results/7861e855-5041-4336-87b6-60cd26fcec85-result.json"
+    },
+    {
+      "case": "CoverageTest.UsersListValuesTest.clearingSearchRestoresBothOwnedUsersWithCorrectColumns",
+      "status": "passed",
+      "rawResult": "target/coverage-voucher-print-user-list-native-2026-11-02/allure-results/a183bd3f-9437-4bb1-976f-6c2d0550e996-result.json"
+    },
+    {
+      "case": "CoverageTest.UsersListValuesTest.loginNameSearchExcludesTheOtherOwnedUser",
+      "status": "failed",
+      "rawResult": "target/coverage-voucher-print-user-list-native-2026-11-02/allure-results/bb4f23b8-00ef-4c50-a63d-526a40afb3ba-result.json"
+    }
+  ],
+  "counts": {
+    "passed": 4,
+    "failed": 2
+  },
+  "outcome": {
+    "elapsedMillis": 211198,
+    "status": 1
+  },
+  "branch": "46d1b97ece7d06e9",
+  "branchStatus": "DELETED",
+  "journalPrint": {
+    "status": "PASSED",
+    "newIndependentCase": true,
+    "assertions": [
+      "Exact voucher number and entered day under their printed labels",
+      "General description appears once",
+      "Each owned account name and code in its own row",
+      "Independent debit125.50/credit0 and debit0/credit125.50",
+      "Distinct row descriptions under Notes",
+      "Both independent totals125.50",
+      "Saved source remains unchanged after closing report"
+    ],
+    "readbackAndCleanup": "Report tab is closed before guarded fixture readback; exact manual/unclosed voucher cleanup guarded; all linked accounts deleted before branch removal"
+  },
+  "users": {
+    "newIndependentCases": 5,
+    "passed": 3,
+    "failed": 2,
+    "passedScope": "Code matching, missing search after positive code precondition, clear search; exact5 rendered columns code/fullName/userName/role/Active",
+    "applicationFailureGroup": "USERS_SEARCH_BINDING",
+    "failedCases": [
+      {
+        "issue": "USERS-SEARCH-001",
+        "field": "fullName"
+      },
+      {
+        "issue": "USERS-SEARCH-002",
+        "field": "userName"
+      }
+    ],
+    "classification": "APPLICATION_DEFECT in this evidence; original raw NEEDS_REVIEW retained. Explicit registry replay running.",
+    "guards": "Exact own source remains in loaded localItems; typed filter equals own requested field; idle table; empty rendered result; requested field excluded by filterIncludedFields. No generic search timeout classified.",
+    "observedIncludedFields": [
+      "arabicName",
+      "code"
+    ],
+    "observedOwnArabicName": null
+  },
+  "localVerification": "1307 full local +37 focused safety passed before latest1 audit and1 registry contract additions; final local compilation found test-only JSONObject use in main UsersListPage diagnostic, replaced with existing json-simple; corrected full profile running. Native did not exercise a missing dependency because its classpath included test libraries.",
+  "limits": [
+    "2 user acceptance failures are one diagnosed binding cause, not two independently diagnosed causes",
+    "No application source changed",
+    "No 3-round repeatability claim",
+    "Remaining user permission/lifecycle/filter behavior outside these cases remains open"
+  ]
+}

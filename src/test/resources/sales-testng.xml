@@ -22,5 +22,6 @@
 
 
 
- </classes></test>
+ <class name="Invoice.SalesPlanningListValuesTest"><methods><include name="savedPlanningDocumentMatchesItsVisibleRowWithoutStockOrCustomerDebt"/></methods></class>
+  </classes></test>
 </suite>

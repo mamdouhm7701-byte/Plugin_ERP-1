@@ -100,3 +100,15 @@
 ### ACC-REPORT-002 — حساب الإيراد الرئيسي لا يظهر مع ظهور ابنه
 
 تكرر غياب اسم وكود الرئيسي المحفوظ والمصنف لقائمة الدخل، رغم ظهور ابنه المرحل وإلغاء إخفاء الأرصدة الصفرية. فحص عناصر التقرير الفعلية وصورة الصفحة أكدا غياب الصف في تجربة مستقلة، لا فقده في القارئ. التشخيص مسجل منفصلًا عن اختلاف مبلغ الرئيسي ACC-REPORT-001؛ لا يشمل أي رسالة عامة عن صف مفقود. تبقى الحالة فاشلة ومفعلة. إعادة تصنيف التشغيل الفعلي قيد التحقق، ولا تُعدل النتائج الخام السابقة بأثر رجعي.
+
+STORE-LIST-001 was reproduced again on2November:strengthened damage list check first matched code/date/store/time, then found the exact saved notes blank in the displayed Notes column. It remains FAILED/APPLICATION_DEFECT. Evidence: [warehouse-list-values-five-native-2026-11-02.json](evidence/warehouse-list-values-five-native-2026-11-02.json). This run finished owned-data cleanup and deleted branchf483e208cf090be8;4 other warehouse list cases passed.
+
+
+## POS-CREDIT-001 — Credit POS does not update registered customer debt (2026-11-02)
+
+Native Public/NetBased/Continuous: UI saved an owned Credit/POS invoice with net115, paid0, no payments, exact registered taxable customer and zero discount. Stock999 passed; currentDebit/currentCredit/prevDebit/prevCredit all remained0 instead of customer debt115. Application defect; source assertions preserved. The original raw report is NEEDS_REVIEW and has not been rewritten. The guarded signature for subsequent runs requires this exact method and unchanged zero readback after persisted identity/payment/stock checks. Ticket is not invented. Evidence: [native verification](evidence/warehouse-filters-pos-credit-native-2026-11-02.json). Owned data/branch cleanup completed.
+
+
+## USERS-SEARCH-001 / USERS-SEARCH-002 — User full-name/login-name search excludes the matching user (2026-11-02)
+
+These two failed acceptance cases share one observed cause group, USERS_SEARCH_BINDING. Both exact owned users exist in loaded list data; entered filter matches fullName/userName, the table is idle, but the rendered result is empty. The table includes only arabicName/code in its filter fields, while the source user has fullName/userName and no arabicName. Code search, missing search after a matching code, clearing search and all5 rendered identity columns passed. Independent assertions remain; no application source was modified. Exact method/field signature guards classification. Original raw results remain NEEDS_REVIEW; replay with registry classification is separate. No external ticket invented.

@@ -750,5 +750,52 @@
     "notes": "تكرر غياب الرئيسي في فروع مستقلة مع نجاح صف ابنه. فحص DOM وصورة صفحة التقرير أثبتا غياب الاسم والكود عن التقرير المرسوم، وليس فقد النص المنسق في القارئ. تحقق نوع وطبيعة وتأثير الحساب والأبوة بعد الحفظ. الدليل statement-parent-rendering-native-2026-11-02.json. لا يصنف غياب صف عام أو خطأ محدد آخر تلقائيًا.",
     "kind": "APPLICATION_DEFECT",
     "confirmed": true
+  },
+  {
+    "id": "POS-CREDIT-001",
+    "method": "SpecialSalesTest.PointOfSaleTest.savesCreditAndDeductsStock",
+    "failureContains": [
+      "POS_CREDIT_BALANCE_UNCHANGED:"
+    ],
+    "rule": "حفظ فاتورة نقاط بيع آجلة لعميل مسجل وغير عابر دون دفعات يخصم المخزون ويسجل صافيها في مديونية العميل فورًا.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "2026-11-02 native:Public/NetBased/Continuous. Saved Credit/POS invoice net115, paid0, payments empty, exact owned registered customer; stock999 passed, all four customer balance fields stayed0. Original raw result remains NEEDS_REVIEW; dated evidence classifies the observed behavior. Signature is emitted only after these persisted guards and unchanged-zero readback.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "USERS-SEARCH-001",
+    "method": "CoverageTest.UsersListValuesTest.fullNameSearchShowsExactOwnedUserIdentityRoleAndStatus",
+    "failureContains": [
+      "USERS_SEARCH_FIELD_IGNORED: المستخدم موجود في بيانات القائمة لكن البحث بقيمة حقل fullName الصحيحة لا يعرضه"
+    ],
+    "rule": "البحث بقيمة الاسم الكامل لمستخدم موجود يجب أن يعرض صف المستخدم الصحيح.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "2026-11-02: Exact owned fullName/userName is present in loaded BTable localItems, typed filter equals own source field, table is not busy and rendered result is empty. filterIncludedFields contains arabicName/code while user source has fullName/userName and no arabicName. Both IDs document two independently failed acceptance cases of the same USERS_SEARCH_BINDING cause, not two independently proven causes. Code search, missing search and clear search passed. Original raw classification remains NEEDS_REVIEW.",
+    "causeGroup": "USERS_SEARCH_BINDING",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "USERS-SEARCH-002",
+    "method": "CoverageTest.UsersListValuesTest.loginNameSearchExcludesTheOtherOwnedUser",
+    "failureContains": [
+      "USERS_SEARCH_FIELD_IGNORED: المستخدم موجود في بيانات القائمة لكن البحث بقيمة حقل userName الصحيحة لا يعرضه"
+    ],
+    "rule": "البحث بقيمة اسم الدخول لمستخدم موجود يجب أن يعرض صف المستخدم الصحيح.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "2026-11-02: Exact owned fullName/userName is present in loaded BTable localItems, typed filter equals own source field, table is not busy and rendered result is empty. filterIncludedFields contains arabicName/code while user source has fullName/userName and no arabicName. Both IDs document two independently failed acceptance cases of the same USERS_SEARCH_BINDING cause, not two independently proven causes. Code search, missing search and clear search passed. Original raw classification remains NEEDS_REVIEW.",
+    "causeGroup": "USERS_SEARCH_BINDING",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
   }
 ]

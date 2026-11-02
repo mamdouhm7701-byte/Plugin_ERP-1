@@ -11,6 +11,17 @@
             <class name="DealerModelTest.RoutLineTest"/>
       <class name="DealerModelTest.SupplierTest"/>
       <class name="DealerModelTest.DealerListValuesTest"/>
-    </classes>
+    <class name="DealerModelTest.RouteVisitListValuesTest"><methods>
+  <include name="conflictingCustomerAndReferenceFiltersExcludeBothRoutes"/>
+  <include name="groupedRouteShowsItsOwnTitleAndBothVisitDates"/>
+  <include name="expandedVisitsShowExactCustomerStatusCodesAndEnteredDates"/>
+  <include name="matchingTitleShowsOnlyTheRequestedRouteWithCorrectDates"/>
+  <include name="missingTitleClearsThePreviouslyDisplayedRoute"/>
+  <include name="clearingTitleRestoresBothOwnedRoutes"/>
+  <include name="matchingReferenceFilterKeepsOnlyItsOwnedRoute"/>
+  <include name="differentAgentExcludesThePreviouslyMatchedRoute"/>
+</methods></class>
+        <class name="DealerModelTest.RouteReportContentTest"><methods><include name="filteredReportMatchesBothVisitDatesAndZeroMovementAmounts"/></methods></class>
+</classes>
   </test>
 </suite>

@@ -1,0 +1,82 @@
+{
+  "date": "2026-11-02",
+  "executionType": "LIVE_NATIVE_FOCUSED",
+  "environment": "Authorized Demo Cloud dedicated Public NetBased Transaction Continuous;headless1;mail/Drive off",
+  "actualUserAuthorization": "فرع Demo مخصص مع الاحتفاظ بسجلاته",
+  "results": [
+    {
+      "case": "StoreTest.AdjustmentCoverageScenario.generatedFractionalAdjustmentMatchesOwnedItemAndStock",
+      "status": "passed",
+      "testClass": "StoreTest.ShortageAdjustmentCoverageTest",
+      "rawResult": "target/coverage-authorized-audit-native-2026-11-02/allure-results/15adc7a4-bdfe-452a-8a45-62a383b4d3bd-result.json"
+    },
+    {
+      "case": "StoreTest.AdjustmentCoverageScenario.reopeningAdjustmentDoesNotPostStockAgain",
+      "status": "passed",
+      "testClass": "StoreTest.OverflowAdjustmentCoverageTest",
+      "rawResult": "target/coverage-authorized-audit-native-2026-11-02/allure-results/18d30615-95b8-4794-b2e5-57be904d4a1d-result.json"
+    },
+    {
+      "case": "Plugin_ERP.Tests.LoginTest.BasicDataTest.TreasuryHandoverTest.OpenTreasuryHandover",
+      "status": "passed",
+      "testClass": "Plugin_ERP.Tests.LoginTest.BasicDataTest.TreasuryHandoverTest",
+      "rawResult": "target/coverage-authorized-audit-native-2026-11-02/allure-results/34871a4f-16cb-4548-b7d1-01f5488042ab-result.json"
+    },
+    {
+      "case": "StoreTest.AdjustmentCoverageScenario.adjustmentScreenDoesNotOfferIndependentCreationOrDeletion",
+      "status": "passed",
+      "testClass": "StoreTest.OverflowAdjustmentCoverageTest",
+      "rawResult": "target/coverage-authorized-audit-native-2026-11-02/allure-results/40a5c686-813c-4ec7-8de8-52cfe049451c-result.json"
+    },
+    {
+      "case": "StoreTest.AdjustmentCoverageScenario.generatedFractionalAdjustmentMatchesOwnedItemAndStock",
+      "status": "passed",
+      "testClass": "StoreTest.OverflowAdjustmentCoverageTest",
+      "rawResult": "target/coverage-authorized-audit-native-2026-11-02/allure-results/6198eabf-d01d-4393-a5f4-376101294d8c-result.json"
+    },
+    {
+      "case": "Plugin_ERP.Tests.LoginTest.BasicDataTest.TreasuryHandoverTest.ValidTreasuryHandoverTest",
+      "status": "passed",
+      "testClass": "Plugin_ERP.Tests.LoginTest.BasicDataTest.TreasuryHandoverTest",
+      "rawResult": "target/coverage-authorized-audit-native-2026-11-02/allure-results/7053c072-7db2-48d8-b206-e1147f102a9f-result.json"
+    },
+    {
+      "case": "StoreTest.AdjustmentCoverageScenario.reopeningAdjustmentDoesNotPostStockAgain",
+      "status": "passed",
+      "testClass": "StoreTest.ShortageAdjustmentCoverageTest",
+      "rawResult": "target/coverage-authorized-audit-native-2026-11-02/allure-results/71463135-9e67-44ab-b0c3-f4fff4a871d9-result.json"
+    },
+    {
+      "case": "Plugin_ERP.Tests.LoginTest.BasicDataTest.TreasuryHandoverTest.InvalidTreasuryHandoverTest",
+      "status": "passed",
+      "testClass": "Plugin_ERP.Tests.LoginTest.BasicDataTest.TreasuryHandoverTest",
+      "rawResult": "target/coverage-authorized-audit-native-2026-11-02/allure-results/d224bdd1-d73e-4dcb-8db3-834beb1af1ec-result.json"
+    },
+    {
+      "case": "StoreTest.AdjustmentCoverageScenario.adjustmentScreenDoesNotOfferIndependentCreationOrDeletion",
+      "status": "passed",
+      "testClass": "StoreTest.ShortageAdjustmentCoverageTest",
+      "rawResult": "target/coverage-authorized-audit-native-2026-11-02/allure-results/ef689ffb-202f-466c-9593-b16fe824618e-result.json"
+    }
+  ],
+  "counts": {
+    "passed": 9
+  },
+  "outcome": {
+    "elapsedMillis": 210495,
+    "status": 0
+  },
+  "retention": {
+    "reason": "Owner authorized dedicated Demo audit branch; do not delete closed history or its prerequisite journals",
+    "branchId": "c00bc376ae560cdf",
+    "retained": true,
+    "profile": "business-9cb7157e833ab4b8"
+  },
+  "retentionEvidence": "target/validation/business-3c039eb6-6a8f-4bc5-92f7-9ed0ea9327c5/audit-retention.json",
+  "branchRetained": true,
+  "scope": "6 generated shortage/overflow assertions and3 treasury create/duplicate/independent opening-only closing+print cases",
+  "limits": [
+    "Partial business/screen qualification, not full lifecycle/filters or3-round repeatability",
+    "Audit documents, linked masters and journals intentionally retained under explicit authorization"
+  ]
+}

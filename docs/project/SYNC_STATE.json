@@ -611,9 +611,9 @@
     "complete": false,
     "evidence": "docs/testing/evidence/coverage-resumption-2026-11-01.json",
     "baseline_advanced": false,
-    "current_commit": "f7e8326dd84201040753ea715d0ef4c25a5b3088",
-    "latest_completed_native_evidence": "docs/testing/evidence/typed-financial-list-values-native-2026-11-02.json",
-    "active_native_output": "target/coverage-financial-list-flags-probe-native-2026-11-02",
+    "current_commit": "0ad69d03a48a22adcddf0072e819c115bd1f0b89",
+    "latest_completed_native_evidence": "docs/testing/evidence/route-two-visit-values-qualified-native-2026-11-02.json",
+    "active_native_output": "target/coverage-allocation-report-layout-native-2026-11-02",
     "qualified_scope": [
       "Six sales content reports under Public NetBased with control customer",
       "Four product/master rendered list checks",
@@ -633,11 +633,11 @@
     ],
     "remaining": "Other report content, complete screen columns/filters and policy/activity qualification remain open; do not claim completion.",
     "local_verification_latest_completed": {
-      "tests": 1258,
+      "tests": 1294,
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-typed-financial-final-fixed-local.log"
+      "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-dealer-transfers-purchase-list-final-local.log"
     },
     "stock_reports_native": "Eight native cases passed: six opening stock/valuation recipes plus two UI-saved sale movement recipes. Branch business-83ac5451c9af03b2 deleted; evidence stock-eight-content-native-2026-11-01.json.",
     "live_in_progress": true,
@@ -689,7 +689,13 @@
       "skipped": 0,
       "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-tree-description-final-local.log"
     },
-    "commit_observation": "HEAD advanced externally from f2325a63 to f7e8326d (static), including previous coverage changes. No commit made by agent; original successful analysis baseline retained.",
+    "commit_observation": {
+      "previous": "f7e8326dd84201040753ea715d0ef4c25a5b3088",
+      "current": "0ad69d03a48a22adcddf0072e819c115bd1f0b89",
+      "subject": "static",
+      "observation": "External user checkpoint at15:18 during task, no agent commit. Commits accumulated already-active coverage changes. Runtime-impact files matched prepared source; remaining diff at observation was explanations/comments and evidence. No changes to pom, AGENTS, drivers, BaseTest, HR or workflow in this checkpoint.",
+      "baselineAdvanced": false
+    },
     "local_statement_prerequisites": {
       "tests": 25,
       "failures": 0,
@@ -799,13 +805,14 @@
       }
     },
     "coverage_progress_interpretation": {
-      "screensWithPartialLiveEvidence": 53,
+      "screensWithPartialLiveEvidence": 77,
       "inScopeExistingScreens": 77,
-      "partialScreenReachPercent": 68.83,
+      "partialScreenReachPercent": 100,
       "notOverallCaseCompletionPercent": true,
-      "remainingScreensNeedingDepthReview": 24,
+      "remainingScreensNeedingDepthReview": 0,
       "finalManualPending": true,
-      "estimate": "Several further execution sessions; no reliable hour estimate without complete case-level denominator."
+      "estimate": "Several further execution sessions; no reliable hour estimate without complete case-level denominator.",
+      "remainingScope": "Scenario/filter/report/activity-policy depth and final manual artifacts still open"
     },
     "dealer_debt_followup": {
       "status": "2PASSED,0FAILED,0SKIPPED; f66e1cc00d647230 DELETED; evidence dealer-debt-content-native-2026-11-02.json",
@@ -875,22 +882,321 @@
     "current_method_inventory": {
       "executionType": "Static TestNG method selection inventory, not ERP execution or expanded data-provider case count",
       "methodCounts": {
-        "regression": 951,
+        "regression": 985,
         "smoke": 13,
         "sanity": 57,
         "e2e": 41
       },
       "limits": "Activity/profile filters and data-provider rows change actual invocation count; these suite counts overlap and must not be summed as unique project test cases.",
       "newQualifiedInvocations": 88,
-      "additionalTypedListInvocations": 4
+      "additionalTypedListInvocations": 6,
+      "additionalActionsSearchInvocations": 2
     },
     "typed_financial_list_followup": {
-      "implementedInvocations": 4,
-      "native": "4PASSED; business-0ad2c636e87c376f DELETED",
+      "implementedInvocations": 6,
+      "native": "6PASSED:4 list compatibility plus2 tax flag cases; business-074fc8ee5b55e665 DELETED",
       "scope": "Typed/direct account expense/income; code, date, amount, payment and type/account with unused column empty",
       "xml": "typed-financial-list-review-testng.xml",
-      "pending": "Taxable/posting status icon semantics; filter/remaining lifecycle and accounting qualification",
-      "evidence": "docs/testing/evidence/typed-financial-list-values-native-2026-11-02.json"
+      "pending": "Posting-status meaning and posted/unposted display; remaining lifecycle/accounting qualification and income filter inspection",
+      "evidence": "docs/testing/evidence/typed-financial-list-tax-six-native-2026-11-02.json",
+      "taxFlagFollowup": "Check/cross image read from exact owned row and tax heading. Independent100+15=115, saved isTaxApplied and amount checked; no missing/unknown icon fallback.",
+      "localVerification": "1264PASSED,0FAILED,0ERRORS,0SKIPPED",
+      "localLog": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-financial-tax-symbols-final-local.log"
+    },
+    "sales_actions_followup": {
+      "native": "3PASSED; business-ebb3f8148295c66c DELETED;356906ms",
+      "scope": "2 new exact/missing search cases and strengthened existing copy case. Search request settled before reading. Card type/date/payment; copy unit/price/store/net with existing stock/original checks.",
+      "xml": "sales-actions-review-testng.xml",
+      "integration": "Exact2 search methods added to coverage-expansion/regression; existing sanity representative copy preserved; quick suite counts unchanged",
+      "remaining": "Other Actions operations and transaction types not qualified",
+      "evidence": "docs/testing/evidence/sales-actions-search-copy-native-2026-11-02.json",
+      "local": "1268PASSED,0FAILED,0ERRORS,0SKIPPED"
+    },
+    "warehouse_list_followup": {
+      "preparedExistingInvocations": 5,
+      "scope": "Strengthened existing SM_ListStructure:code/date; addition/exchange/manufacturing type/quantity; party category and name; transfer source/destination/new status; damage store/time and existing notes assertion",
+      "observation": "5 probes PASSED; business-60593a084de5940a DELETED",
+      "observationEvidence": "docs/testing/evidence/warehouse-list-columns-observation-native-2026-11-02.json",
+      "native": "4PASSED,1FAILED/APPLICATION_DEFECT STORE-LIST-001; business-f483e208cf090be8 DELETED;693127ms",
+      "xml": "warehouse-list-values-review-testng.xml",
+      "local": "1269PASSED,0FAILED,0ERRORS,0SKIPPED",
+      "limit": "No new unique-case count for these strengthened existing cases; unknown posting status fields not invented",
+      "evidence": "docs/testing/evidence/warehouse-list-values-five-native-2026-11-02.json"
+    },
+    "stocktaking_draft_followup": {
+      "implementedInvocations": 2,
+      "native": "Both independent cases PASSED across initial/focused replay, original save compatibility PASSED; both branches DELETED",
+      "originalFailure": "Row reader erroneously scoped to .ps-list-page. Test implementation corrected to verified general row helper; raw BROKEN result retained.",
+      "readOnlyZatca": "Current configuration state check PASSED, no registration/delivery attempted",
+      "xml": "stocktaking-draft-review-testng.xml",
+      "evidence": "docs/testing/evidence/stocktaking-draft-reader-and-zatca-native-2026-11-02.json",
+      "pending": "Closing and generated adjustments need audit-preserving execution/recovery boundaries; no destructive audit cleanup introduced"
+    },
+    "other_financial_list_followup": {
+      "implementedInvocations": 6,
+      "native": "6 independent corrected cases PASSED across4-case and2-dealer-transfer rounds; all3 branches DELETED",
+      "testFixes": [
+        "Discount Notes column absent; saved notes/agent checks retained",
+        "Transfer duplicated party headings need exact2-side mapping; both parties/unused type columns asserted"
+      ],
+      "local": "1294PASSED,0FAILED,0ERRORS,0SKIPPED",
+      "xml": "other-financial-list-review-testng.xml",
+      "evidence": "docs/testing/evidence/financial-transfer-discount-corrections-native-2026-11-02.json",
+      "remaining": "Review/allocation/status and other financial scenarios/filters still separate"
+    },
+    "purchase_document_list_followup": {
+      "implementedInvocations": 3,
+      "initialNative": "3PASSED; branch86ecc84fa1823ab0 DELETED",
+      "scope": "Credit non-taxable supplier, quantity3 price100 net300, visible supplier/date/code/net/paid/remaining plus existing stock/supplier effects",
+      "expandedAssertions": "All9 visible text columns verified:3PASSED in expanded run; branch302132636901ed8d DELETED",
+      "xml": "purchase-document-list-review-testng.xml"
+    },
+    "sales_planning_list_followup": {
+      "implementedInvocations": 2,
+      "firstNative": "ORDER PASSED; QUOTATION test implementation failed parsing blank payment cells",
+      "correction": "Explicit quotation blanks; credit order independent numeric paid/remaining unchanged; movement type/New status added",
+      "replay": "2PASSED; f43734db5141e964 DELETED",
+      "evidence": "docs/testing/evidence/sales-planning-purchase-list-native-2026-11-02.json"
+    },
+    "latest_local_verification": {
+      "tests": 1312,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-route-report-content-local.log"
+    },
+    "warehouse_code_filter_followup": {
+      "uniqueCases": 6,
+      "native": "All6 passed across initial/focused replay; branches c42a65fd154220b8 and209ce93485c60075 DELETED; initial ADDITION precondition failure retained as TEST_DEFECT",
+      "xml": "warehouse-code-filter-review-testng.xml"
+    },
+    "journal_content_followup": {
+      "qualifiedNativeNewCases": 5,
+      "printCase": "PASSED; exact printed labels/rows/columns/totals125.50; branch46d1b97ece7d06e9 DELETED",
+      "evidence": "docs/testing/evidence/journal-print-user-search-qualified-native-2026-11-02.json",
+      "xml": "journal-voucher-content-review-testng.xml",
+      "fixtureGuard": "Description ownership restricted to Vouchers; closed/source-linked deletion refused; local37 safety contracts passed"
+    },
+    "users_list_followup": {
+      "preparedIndependentCases": 5,
+      "diagnostic": "FullName/UserName present; table filterIncludedFields arabicName/code; formal native cases running",
+      "xml": "users-list-review-testng.xml",
+      "native": "3PASSED,2FAILED/APPLICATION_DEFECT same binding cause; owned users/branch deleted",
+      "issues": [
+        "USERS-SEARCH-001",
+        "USERS-SEARCH-002"
+      ],
+      "classificationReplay": "2 expected APPLICATION_DEFECT failures with exact KNOWN_BUG IDs; branch ff2461a72676b293 DELETED"
+    },
+    "pos_credit_followup": {
+      "issue": "POS-CREDIT-001",
+      "status": "Native application failure preserved; exact Credit/POS net115/paid0/no payments stock999 and debt0; branch DELETED"
+    },
+    "active_native_verification": {
+      "status": "RUNNING_OR_QUEUED",
+      "output": "target/coverage-allocation-report-layout-native-2026-11-02",
+      "scope": "2allocated receipt/payment report layout observations",
+      "classpath": "target/coverage-next-v157-classpath.txt",
+      "session": 63199
+    },
+    "remaining_audit_boundary": "Authorized dedicated Demo audit branch retention; implement explicit retention in audit harness before live execution; ordinary live runs remain cleanup-and-delete.",
+    "localDependencyFix": "Main UsersListPage diagnostic incorrectly referenced test-scope org.json.JSONObject; Maven caught compilation error. Replaced by existing main-scope json-simple, corrected full profile running. Failed log retained.",
+    "maintainability": "8 pre-existing silent-catch violations remain. New SuiteDefinitionsTest line overflow corrected by reusing CoverageExpansionContractTest for same-screen depth review policy; focused local check pending, no new Java>400 expected.",
+    "route_visit_followup": {
+      "xml": "route-visit-data-review-testng.xml",
+      "implementedInvocations": 10,
+      "firstNative": "9 newPASSED,1newBROKEN/TEST_DEFECT;oldcreatePASSED;branch17ec74e877f90040 DELETED",
+      "correction": "Qualified:two visits/month view/exact2codes and independent dates/customer/status",
+      "local": "1311PASSED after refinement",
+      "evidence": "docs/testing/evidence/route-visit-values-first-native-2026-11-02.json",
+      "replay": {
+        "date": "2026-11-02",
+        "executionType": "LIVE_NATIVE_FOCUSED",
+        "sourceCommit": "0ad69d03a48a22adcddf0072e819c115bd1f0b89",
+        "environment": "Authorized Demo Cloud fresh owned Public NetBased Transaction Continuous;headless1;mail/Drive disabled",
+        "results": [
+          {
+            "case": "DealerModelTest.RoutLineTest.AddRoutLine",
+            "status": "passed",
+            "parameter": null,
+            "rawResult": "target/coverage-route-two-visits-replay-native-2026-11-02/allure-results/1f851530-6f0c-49a7-89f2-feb34ab8dd00-result.json"
+          },
+          {
+            "case": "DealerModelTest.RouteVisitListValuesTest.missingTitleClearsThePreviouslyDisplayedRoute",
+            "status": "passed",
+            "parameter": null,
+            "rawResult": "target/coverage-route-two-visits-replay-native-2026-11-02/allure-results/239894af-83f2-433d-a00b-9893220264d3-result.json"
+          },
+          {
+            "case": "DealerModelTest.RouteVisitListValuesTest.expandedVisitsShowExactCustomerStatusCodesAndEnteredDates",
+            "status": "passed",
+            "parameter": null,
+            "rawResult": "target/coverage-route-two-visits-replay-native-2026-11-02/allure-results/4576bd18-5cc4-4bad-be1e-aebc13d62b47-result.json"
+          },
+          {
+            "case": "DealerModelTest.RouteVisitListValuesTest.clearingTitleRestoresBothOwnedRoutes",
+            "status": "passed",
+            "parameter": null,
+            "rawResult": "target/coverage-route-two-visits-replay-native-2026-11-02/allure-results/48f57b66-69ae-4f53-931c-18c9da6e073d-result.json"
+          },
+          {
+            "case": "DealerModelTest.RouteVisitListValuesTest.matchingTitleShowsOnlyTheRequestedRouteWithCorrectDates",
+            "status": "passed",
+            "parameter": null,
+            "rawResult": "target/coverage-route-two-visits-replay-native-2026-11-02/allure-results/5d0d03d8-4e33-4d5e-b9c7-fc86d103fe4a-result.json"
+          },
+          {
+            "case": "DealerModelTest.RouteVisitListValuesTest.matchingReferenceFilterKeepsOnlyItsOwnedRoute",
+            "status": "passed",
+            "parameter": "العميل",
+            "rawResult": "target/coverage-route-two-visits-replay-native-2026-11-02/allure-results/691d9f41-0c8d-4678-966b-10b19d8d5183-result.json"
+          },
+          {
+            "case": "DealerModelTest.RouteVisitListValuesTest.matchingReferenceFilterKeepsOnlyItsOwnedRoute",
+            "status": "passed",
+            "parameter": "المناطق",
+            "rawResult": "target/coverage-route-two-visits-replay-native-2026-11-02/allure-results/7c9dc91a-c05a-4e1b-92dc-aafb097f7623-result.json"
+          },
+          {
+            "case": "DealerModelTest.RouteVisitListValuesTest.matchingReferenceFilterKeepsOnlyItsOwnedRoute",
+            "status": "passed",
+            "parameter": "مندوب",
+            "rawResult": "target/coverage-route-two-visits-replay-native-2026-11-02/allure-results/978dcf92-d021-4e91-b68d-1dbe4d9c4956-result.json"
+          },
+          {
+            "case": "DealerModelTest.RouteVisitListValuesTest.groupedRouteShowsItsOwnTitleAndBothVisitDates",
+            "status": "passed",
+            "parameter": null,
+            "rawResult": "target/coverage-route-two-visits-replay-native-2026-11-02/allure-results/b64a4c82-8d7a-44d3-99b5-13dacb93e394-result.json"
+          },
+          {
+            "case": "DealerModelTest.RouteVisitListValuesTest.matchingReferenceFilterKeepsOnlyItsOwnedRoute",
+            "status": "passed",
+            "parameter": "الحالة",
+            "rawResult": "target/coverage-route-two-visits-replay-native-2026-11-02/allure-results/da0b30b0-683b-4589-a12a-59e272c074bc-result.json"
+          },
+          {
+            "case": "DealerModelTest.RouteVisitListValuesTest.differentAgentExcludesThePreviouslyMatchedRoute",
+            "status": "passed",
+            "parameter": null,
+            "rawResult": "target/coverage-route-two-visits-replay-native-2026-11-02/allure-results/eee9c0f5-47c9-463c-8982-17e9eed4b953-result.json"
+          }
+        ],
+        "counts": {
+          "passed": 11
+        },
+        "outcome": {
+          "elapsedMillis": 293573,
+          "status": 0
+        },
+        "branch": "e17be7213fb0e102",
+        "branchStatus": "DELETED",
+        "scope": "10 new independent route data/filter invocations plus original creation compatibility; exact2 visit identities and entered dates/customer/status; no complete scheduling algorithm qualification",
+        "localTests": 1311,
+        "localFailures": 0,
+        "limits": [
+          "Not full lifecycle coverage",
+          "Not3-round repeatability",
+          "Prior single-visit selector failure retained"
+        ]
+      },
+      "preparedAdditionalConflictCases": 3,
+      "conflictingFilters": {
+        "date": "2026-11-02",
+        "executionType": "LIVE_NATIVE_FOCUSED",
+        "environment": "Authorized Demo Cloud Public NetBased Transaction Continuous fresh owned branch;headless1;mail/Drive disabled",
+        "results": [
+          {
+            "case": "DealerModelTest.RouteVisitListValuesTest.conflictingCustomerAndReferenceFiltersExcludeBothRoutes",
+            "status": "passed",
+            "filter": "المناطق",
+            "rawResult": "target/coverage-route-conflicting-filters-native-2026-11-02/allure-results/957d12ce-c70d-4b92-870a-2cfbe97cd26e-result.json"
+          },
+          {
+            "case": "DealerModelTest.RouteVisitListValuesTest.conflictingCustomerAndReferenceFiltersExcludeBothRoutes",
+            "status": "passed",
+            "filter": "الحالة",
+            "rawResult": "target/coverage-route-conflicting-filters-native-2026-11-02/allure-results/c1f0566a-7285-4289-97c3-0078defe0590-result.json"
+          },
+          {
+            "case": "DealerModelTest.RouteVisitListValuesTest.conflictingCustomerAndReferenceFiltersExcludeBothRoutes",
+            "status": "passed",
+            "filter": "مندوب",
+            "rawResult": "target/coverage-route-conflicting-filters-native-2026-11-02/allure-results/c8cc5c55-d899-4872-a1f8-755b2d071c93-result.json"
+          }
+        ],
+        "outcome": {
+          "elapsedMillis": 191715,
+          "status": 0
+        },
+        "branch": "5a090f9b6d883677",
+        "branchStatus": "DELETED",
+        "localTests": 1311,
+        "scope": "3 independent conflicting customer plus agent/area/status filters; exact matching positive precondition then empty result",
+        "limits": "Not full lifecycle or3-round stability"
+      }
+    },
+    "closed_audit_execution_authorization": {
+      "date": "2026-11-02",
+      "actualUserResponse": "فرع Demo مخصص مع الاحتفاظ بسجلاته",
+      "scope": "Dedicated Demo Cloud run-owned audit branch for treasury handover and closed stocktaking/generated shortage/overflow scenarios; preserve closed audit records, linked prerequisites and branch; existing ownership/origin guards/journals remain mandatory",
+      "notAuthorized": "Broad cleanup of historical data, other tenants, deleting audit journals or bypassing cleanup guards"
+    },
+    "authorized_audit_pilot": {
+      "source": "target/AuthorizedClosedAuditPilot.java",
+      "classpath": "target/coverage-next-v153-classpath.txt",
+      "output": "target/coverage-authorized-audit-native-2026-11-02",
+      "session": 14467,
+      "scope": "6 exact generated inventory adjustment cases and3 exact treasury cases;1 dedicated Demo branch intentionally retained with audit/prerequisite journals",
+      "status": "9PASSED;dedicated branch intentionally retained",
+      "productionAutomationChangedForRetention": false,
+      "retention": {
+        "reason": "Owner authorized dedicated Demo audit branch; do not delete closed history or its prerequisite journals",
+        "branchId": "c00bc376ae560cdf",
+        "retained": true,
+        "profile": "business-9cb7157e833ab4b8"
+      },
+      "evidence": "docs/testing/evidence/authorized-closed-audit-nine-native-2026-11-02.json"
+    },
+    "route_report_followup": {
+      "status": "2PASSED;branchDELETED",
+      "next": "Compile corrected probe into new immutable directory and execute only after authorized retained audit run finishes",
+      "notApplicationBug": true,
+      "rawOutput": "target/coverage-route-report-layout-native-2026-11-02",
+      "initialCleanup": "DELETED",
+      "correctedObservation": "PASSED; report2visit rows observed; cleanup completed before next process",
+      "newCases": 2,
+      "xml": "route-report-content-review-testng.xml",
+      "native": {
+        "date": "2026-11-02",
+        "executionType": "LIVE_NATIVE_FOCUSED",
+        "sourceCommit": "0ad69d03a48a22adcddf0072e819c115bd1f0b89",
+        "results": [
+          {
+            "case": "DealerModelTest.RouteReportContentTest.filteredReportMatchesBothVisitDatesAndZeroMovementAmounts",
+            "status": "passed",
+            "filter": "مندوب",
+            "rawResult": "target/coverage-route-report-content-native-2026-11-02/allure-results/4bdd8a72-52fe-4d73-a3c8-75fcbd7035d3-result.json"
+          },
+          {
+            "case": "DealerModelTest.RouteReportContentTest.filteredReportMatchesBothVisitDatesAndZeroMovementAmounts",
+            "status": "passed",
+            "filter": "مسمى خط السير",
+            "rawResult": "target/coverage-route-report-content-native-2026-11-02/allure-results/4de0db6b-f529-4c4d-b0cc-3b7b75b23645-result.json"
+          }
+        ],
+        "outcome": {
+          "elapsedMillis": 149738,
+          "status": 0
+        },
+        "branch": "352d1febd608c854",
+        "branchStatus": "DELETED",
+        "scope": "2independent title/agent route report filters:exact2visit rows and own customer/agent/status/consecutive dates/header2visits,4 movement amounts zero for each row under exact group, excludes control route/customer/agent",
+        "limits": [
+          "No linked live sale/return/collection/order amount qualification",
+          "Other filters and schedule algorithms remain open"
+        ]
+      }
     }
   }
 }

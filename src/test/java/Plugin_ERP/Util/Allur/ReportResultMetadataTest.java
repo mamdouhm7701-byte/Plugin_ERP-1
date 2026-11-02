@@ -10,6 +10,44 @@ import java.util.*;
 
 public class ReportResultMetadataTest {
     @Test
+    public void userSearchIssuesRequireTheCorrectFieldAndMethod() {
+        var cases =
+                Map.of(
+                        "fullNameSearchShowsExactOwnedUserIdentityRoleAndStatus",
+                        List.of("fullName", "USERS-SEARCH-001"),
+                        "loginNameSearchExcludesTheOtherOwnedUser",
+                        List.of("userName", "USERS-SEARCH-002"));
+        for (var entry : cases.entrySet()) {
+            String method = "CoverageTest.UsersListValuesTest." + entry.getKey();
+            String signature =
+                    "USERS_SEARCH_FIELD_IGNORED: المستخدم موجود في بيانات القائمة لكن البحث بقيمة"
+                        + " حقل "
+                            + entry.getValue().get(0)
+                            + " الصحيحة لا يعرضه";
+            var issue = ReportResultMetadata.knownIssue(method, signature);
+            Assert.assertNotNull(issue);
+            Assert.assertEquals(issue.getString("id"), entry.getValue().get(1));
+            Assert.assertNull(
+                    ReportResultMetadata.knownIssue(method, "لم يظهر المستخدم المطلوب وحده"));
+            Assert.assertNull(ReportResultMetadata.knownIssue("other.method", signature));
+        }
+    }
+
+    @Test
+    public void posCreditIssueRequiresTheGuardedMethodAndSignature() {
+        String method = "SpecialSalesTest.PointOfSaleTest.savesCreditAndDeductsStock";
+        var issue =
+                ReportResultMetadata.knownIssue(
+                        method, "POS_CREDIT_BALANCE_UNCHANGED: expected115 actual0");
+        Assert.assertNotNull(issue);
+        Assert.assertEquals(issue.getString("id"), "POS-CREDIT-001");
+        Assert.assertNull(
+                ReportResultMetadata.knownIssue(method, "Owned customer balance did not reach115"));
+        Assert.assertNull(
+                ReportResultMetadata.knownIssue("other.method", "POS_CREDIT_BALANCE_UNCHANGED:"));
+    }
+
+    @Test
     public void purchaseReportIssueCannotClassifyAnUnrelatedAmountMismatch() {
         String method =
                 "Purches.PurchaseReportContentTest.filteredReportMatchesSavedUntaxablePurchaseAndExcludesOtherSupplier";

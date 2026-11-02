@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-02",
+  "executionType": "LIVE_NATIVE_FOCUSED",
+  "environment": "Authorized Demo Cloud Public NetBased Transaction Continuous fresh owned branch;headless1;mail/Drive disabled",
+  "results": [
+    {
+      "case": "DealerModelTest.RouteVisitListValuesTest.conflictingCustomerAndReferenceFiltersExcludeBothRoutes",
+      "status": "passed",
+      "filter": "المناطق",
+      "rawResult": "target/coverage-route-conflicting-filters-native-2026-11-02/allure-results/957d12ce-c70d-4b92-870a-2cfbe97cd26e-result.json"
+    },
+    {
+      "case": "DealerModelTest.RouteVisitListValuesTest.conflictingCustomerAndReferenceFiltersExcludeBothRoutes",
+      "status": "passed",
+      "filter": "الحالة",
+      "rawResult": "target/coverage-route-conflicting-filters-native-2026-11-02/allure-results/c1f0566a-7285-4289-97c3-0078defe0590-result.json"
+    },
+    {
+      "case": "DealerModelTest.RouteVisitListValuesTest.conflictingCustomerAndReferenceFiltersExcludeBothRoutes",
+      "status": "passed",
+      "filter": "مندوب",
+      "rawResult": "target/coverage-route-conflicting-filters-native-2026-11-02/allure-results/c8cc5c55-d899-4872-a1f8-755b2d071c93-result.json"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 191715,
+    "status": 0
+  },
+  "branch": "5a090f9b6d883677",
+  "branchStatus": "DELETED",
+  "localTests": 1311,
+  "scope": "3 independent conflicting customer plus agent/area/status filters; exact matching positive precondition then empty result",
+  "limits": "Not full lifecycle or3-round stability"
+}

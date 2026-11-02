@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-02",
+  "executionType": "LIVE_NATIVE_FOCUSED",
+  "sourceCommit": "0ad69d03a48a22adcddf0072e819c115bd1f0b89",
+  "results": [
+    {
+      "case": "DealerModelTest.RouteReportContentTest.filteredReportMatchesBothVisitDatesAndZeroMovementAmounts",
+      "status": "passed",
+      "filter": "مندوب",
+      "rawResult": "target/coverage-route-report-content-native-2026-11-02/allure-results/4bdd8a72-52fe-4d73-a3c8-75fcbd7035d3-result.json"
+    },
+    {
+      "case": "DealerModelTest.RouteReportContentTest.filteredReportMatchesBothVisitDatesAndZeroMovementAmounts",
+      "status": "passed",
+      "filter": "مسمى خط السير",
+      "rawResult": "target/coverage-route-report-content-native-2026-11-02/allure-results/4de0db6b-f529-4c4d-b0cc-3b7b75b23645-result.json"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 149738,
+    "status": 0
+  },
+  "branch": "352d1febd608c854",
+  "branchStatus": "DELETED",
+  "scope": "2independent title/agent route report filters:exact2visit rows and own customer/agent/status/consecutive dates/header2visits,4 movement amounts zero for each row under exact group, excludes control route/customer/agent",
+  "limits": [
+    "No linked live sale/return/collection/order amount qualification",
+    "Other filters and schedule algorithms remain open"
+  ]
+}

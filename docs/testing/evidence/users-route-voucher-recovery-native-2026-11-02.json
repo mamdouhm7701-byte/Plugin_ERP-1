@@ -1,0 +1,117 @@
+{
+  "date": "2026-11-02",
+  "executionType": "LIVE_NATIVE_FOCUSED",
+  "environment": "Authorized Demo Cloud fresh owned Public/NetBased/Transaction/Continuous branch; headless1; no mail/Drive",
+  "sourceCommit": "0ad69d03a48a22adcddf0072e819c115bd1f0b89",
+  "workingTreeHasTaskChanges": true,
+  "directory": "target/coverage-users-route-voucher-native-2026-11-02",
+  "results": [
+    {
+      "case": "CoverageTest.UsersCoverageTest.invalidUserNameCannotSave",
+      "kind": null,
+      "status": "passed",
+      "rawResult": "target/coverage-users-route-voucher-native-2026-11-02/allure-results/2908cf11-0a5a-4550-a1a3-965a0afd08ab-result.json"
+    },
+    {
+      "case": "CoverageTest.UsersCoverageTest.createsLimitedUserAndReadsBack",
+      "kind": null,
+      "status": "passed",
+      "rawResult": "target/coverage-users-route-voucher-native-2026-11-02/allure-results/306782b3-6f01-4a46-ab71-9e872b4af05e-result.json"
+    },
+    {
+      "case": "CoverageTest.UsersCoverageTest.mismatchedPasswordsCannotSave",
+      "kind": null,
+      "status": "passed",
+      "rawResult": "target/coverage-users-route-voucher-native-2026-11-02/allure-results/3423c3f5-86c5-4b00-815b-8dcc31dba789-result.json"
+    },
+    {
+      "case": "CoverageTest.UsersListLayoutProbe.inspectOwnedLimitedUsersAndVisibleSearchControls",
+      "kind": null,
+      "status": "passed",
+      "rawResult": "target/coverage-users-route-voucher-native-2026-11-02/allure-results/3a2497f8-2510-4ff1-bc40-271e200abb55-result.json"
+    },
+    {
+      "case": "DealerModelTest.RoutLineTest.AddRoutLine",
+      "kind": null,
+      "status": "passed",
+      "rawResult": "target/coverage-users-route-voucher-native-2026-11-02/allure-results/4da1ec16-24a0-43e8-98a8-7048d354f91e-result.json"
+    },
+    {
+      "case": "TestSupport.BasicDataScenarioTest.cleanBasicDataFixtures",
+      "kind": null,
+      "status": "failed",
+      "rawResult": "target/coverage-users-route-voucher-native-2026-11-02/allure-results/503ffecf-cb18-49de-b4d0-7331476bb851-result.json"
+    },
+    {
+      "case": "GenralAccountantTest.VouchersTest.RecalculateBalanceAfterAmountEditTest",
+      "kind": null,
+      "status": "passed",
+      "rawResult": "target/coverage-users-route-voucher-native-2026-11-02/allure-results/616a6505-1c69-40f3-8d43-7373d6de2e7b-result.json"
+    },
+    {
+      "case": "GenralAccountantTest.VoucherListLayoutProbe.inspectOwnBalancedSavedVoucherRow",
+      "kind": null,
+      "status": "broken",
+      "rawResult": "target/coverage-users-route-voucher-native-2026-11-02/allure-results/721e4a28-0e38-40e5-b11a-7c0ea11d04ac-result.json"
+    },
+    {
+      "case": "GenralAccountantTest.VouchersTest.BalancedEntryTotalsTest",
+      "kind": null,
+      "status": "passed",
+      "rawResult": "target/coverage-users-route-voucher-native-2026-11-02/allure-results/947df944-3389-4f65-ba9f-b80fac8aa47b-result.json"
+    },
+    {
+      "case": "CoverageTest.UsersCoverageTest.rejectsExcessiveDiscountAllowance",
+      "kind": null,
+      "status": "passed",
+      "rawResult": "target/coverage-users-route-voucher-native-2026-11-02/allure-results/d4589b1a-93c6-4131-9e98-a2d760ba14cb-result.json"
+    },
+    {
+      "case": "GenralAccountantTest.VouchersTest.MultiLineDecimalTotalsTest",
+      "kind": null,
+      "status": "passed",
+      "rawResult": "target/coverage-users-route-voucher-native-2026-11-02/allure-results/f9a0240d-1dcb-4882-afc1-7c1a7d86db7a-result.json"
+    },
+    {
+      "case": "CoverageTest.UsersCoverageTest.leavingFormDoesNotCreateAccount",
+      "kind": null,
+      "status": "passed",
+      "rawResult": "target/coverage-users-route-voucher-native-2026-11-02/allure-results/fcbae368-9946-4fa9-99b5-c7a44fed6006-result.json"
+    }
+  ],
+  "rawResultCountsIncludingConfiguration": {
+    "passed": 10,
+    "failed": 1,
+    "broken": 1
+  },
+  "outcomeFileMissingReason": "Suite finish deliberately refused branch deletion due remaining owned accounts; original exception preserved in log",
+  "qualifiedScope": [
+    "5 existing user form cases:limited non-admin user saved/read and4 input/cancel boundaries",
+    "Existing route creation selected exact owned customer and showed returned calendar events; DOM-level visit detail/filter depth still open",
+    "3 existing draft journal arithmetic cases with API-owned accounts:balanced1000/1000, decimal125.50/125.50 and edit900/1000; no persisted journal business success claimed for failed probe"
+  ],
+  "probeFailure": {
+    "classification": "TEST_DEFECT",
+    "case": "VoucherListLayoutProbe.inspectOwnBalancedSavedVoucherRow",
+    "cause": "Voucher note field is description; basic fixture capture only recognized notes/names and did not capture this save. Accounts correctly retained while voucher depended on them. Readback also requires explicit Vouchers/{id}.",
+    "fixPrepared": "Endpoint-specific description ownership and capture; exact detail route; pending recovery restricted to Vouchers description and branch list; local1302 passed; live content verification running"
+  },
+  "cleanup": {
+    "branch": "4fa245b602cc4b6b",
+    "branchStatus": "DELETED",
+    "exactOwnedVoucher": "0bb9442b8ecb943b",
+    "ownershipBeforeDelete": "Exact description marker, manual JournalVoucher, unclosed/uncanceled, no source movement, exact2 journal-owned subaccounts, debit/credit125.50 independently verified",
+    "method": "Exact UI row deletion then detail absence, existing basic fixture recovery for accounts, existing guarded branch removal",
+    "ownedAccountJournalRemaining": 0,
+    "pendingAttemptsRemaining": 0,
+    "journalFilesPreserved": true,
+    "recoveryLog": "target/coverage-voucher-exact-owned-recovery-2026-11-02.log",
+    "diagnosticCorrection": "Original recovery-outcome ownedAccountJournalEmpty=false used String.isEmpty on JSON text [] instead of JSONArray.isEmpty. Parsed file readback above is authoritative; original file preserved."
+  },
+  "limits": [
+    "No 3-round repeatability claim",
+    "User list layout observation is not formal row/filter qualification",
+    "Route calendar data is partial; detailed visit/filter/edit/delete still open",
+    "Failed voucher probe not counted as a passed business case"
+  ]
+}

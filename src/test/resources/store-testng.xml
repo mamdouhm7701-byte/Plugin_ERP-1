@@ -16,5 +16,10 @@
 
       <class name="Invoice.StockReportContentTest"/>
     <class name="Invoice.StockMovementReportContentTest"/>
-  </classes></test>
+              <class name="StoreTest.StoreCodeFilterValuesTest"><methods>
+                <include name="matchingCodeShowsOnlyItsDocumentAndCorrectVisibleValues"/>
+                <include name="missingCodeClearsThePreviouslyDisplayedDocument"/>
+                <include name="clearingCodeRestoresBothOwnedDocumentsAndTheirValues"/>
+            </methods></class>
+        </classes></test>
 </suite>

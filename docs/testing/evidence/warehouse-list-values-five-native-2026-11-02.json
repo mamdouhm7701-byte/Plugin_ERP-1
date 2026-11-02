@@ -1,0 +1,65 @@
+{
+  "executionType": "Authorized native ERP;strengthened5 existing warehouse list cases,4PASSED and1 retained known application defect",
+  "head": "0ad69d03a48a22adcddf0072e819c115bd1f0b89",
+  "workingTreeChanges": true,
+  "environmentLabel": "Demo Cloud",
+  "activity": "Public",
+  "taxPolicy": "NetBased",
+  "stocktaking": "Continuous",
+  "nativeOutput": "target/coverage-store-list-five-cases-native-2026-11-02",
+  "outcome": {
+    "elapsedMillis": 693127,
+    "status": 1
+  },
+  "results": [
+    {
+      "method": "StoreTest.StoreScenarioTest.SM_ListStructure",
+      "testClass": "StoreTest.ExchangeOrderTest",
+      "status": "passed",
+      "message": "",
+      "outcome": ""
+    },
+    {
+      "method": "StoreTest.StoreScenarioTest.SM_ListStructure",
+      "testClass": "StoreTest.TransBetweenStoreTest",
+      "status": "passed",
+      "message": "",
+      "outcome": ""
+    },
+    {
+      "method": "StoreTest.StoreScenarioTest.SM_ListStructure",
+      "testClass": "StoreTest.DamageAdjustmentTest",
+      "status": "failed",
+      "message": "KNOWN_BUG:STORE-LIST-001 — استعراض تسوية التالف يعرض ملاحظات فارغة رغم حفظها وقراءتها صحيحة لنفس كود السند\nOUTCOME:APPLICATION_DEFECT",
+      "outcome": ""
+    },
+    {
+      "method": "StoreTest.StoreScenarioTest.SM_ListStructure",
+      "testClass": "StoreTest.ManufacturingTest",
+      "status": "passed",
+      "message": "",
+      "outcome": ""
+    },
+    {
+      "method": "StoreTest.StoreScenarioTest.SM_ListStructure",
+      "testClass": "StoreTest.AdditionOrderTest",
+      "status": "passed",
+      "message": "",
+      "outcome": ""
+    }
+  ],
+  "branchProfile": "business-f483e208cf090be8",
+  "cleanupStatus": "DELETED",
+  "scope": "Code/date for all5; addition/exchange/manufacturing type/quantity, category/party or empty manufacturing party; transfer source/destination/new movement label; damage store/time and notes. Existing create/persistence/stock-effect assertions retained.",
+  "knownFailure": "STORE-LIST-001:after successful code/date/store/time and stored notes checks, exact owned damage row has blank Notes cell. Remains FAILED/APPLICATION_DEFECT, not skip.",
+  "newUniqueCaseCount": 0,
+  "limits": "Strengthens existing SM_ListStructure invocations; no new-case inflation. Other filters/posting/activities and full lifecycle remain open. Server cleanup/read calls caused long elapsed time; no test assertion relaxed or global wait/performance behavior changed.",
+  "localVerification": {
+    "tests": 1269,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-warehouse-list-final-local.log"
+  },
+  "xml": "warehouse-list-values-review-testng.xml"
+}

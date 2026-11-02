@@ -1,0 +1,33 @@
+{
+  "executionType": "Authorized native observation, not new business-case qualification",
+  "environmentLabel": "Demo Cloud",
+  "activity": "Public",
+  "taxPolicy": "NetBased",
+  "stocktaking": "Continuous",
+  "head": "f7e8326dd84201040753ea715d0ef4c25a5b3088",
+  "workingTreeChanges": true,
+  "nativeOutput": "target/coverage-financial-list-flags-probe-native-2026-11-02",
+  "outcome": {
+    "elapsedMillis": 110723,
+    "status": 0
+  },
+  "branchProfile": "business-e3cbdfafe3483490",
+  "cleanupStatus": "DELETED",
+  "observedSymbols": {
+    "taxApplied": "img basename check.<hash>.png",
+    "taxNotApplied": "img basename x.<hash>.png"
+  },
+  "observedSavedFlags": [
+    {
+      "isTaxApplied": false,
+      "isPosted": false
+    },
+    {
+      "isTaxApplied": true,
+      "isPosted": false
+    }
+  ],
+  "statusObservation": "Status badge has no displayed text for these2 unposted expense sources. No approved meaning or application defect inferred.",
+  "filterObservation": "No visible business filter/search inputs observed in this expense list; visible inputs belong to theme/layout controls. Income list filter absence is not independently established by this probe.",
+  "limits": "Image semantics observed in this version. Permanent POM refuses missing/duplicate/unknown asset evidence. No status/posting business assertion or product bug invented."
+}

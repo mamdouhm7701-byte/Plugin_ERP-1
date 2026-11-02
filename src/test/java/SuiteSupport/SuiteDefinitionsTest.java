@@ -162,6 +162,7 @@ public final class SuiteDefinitionsTest {
         var expansionClasses = new HashSet<String>();
         selectedCases("coverage-expansion")
                 .forEach(c -> expansionClasses.add(c.substring(0, c.indexOf('#'))));
+        CoverageExpansionContractTest.verifySameScreenDepthReviews(expansionClasses, sanityClasses);
         Assert.assertTrue(
                 sanityClasses.containsAll(expansionClasses),
                 "Sanity omitted a newly covered screen");

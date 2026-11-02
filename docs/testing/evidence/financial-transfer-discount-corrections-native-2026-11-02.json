@@ -1,0 +1,206 @@
+{
+  "executionType": "Authorized native ERP;financial list test defects corrected and6 independent corrected list cases qualified; purchase3 initial rows also passed",
+  "environmentLabel": "Demo Cloud",
+  "activity": "Public",
+  "taxPolicy": "NetBased",
+  "stocktaking": "Continuous",
+  "head": "0ad69d03a48a22adcddf0072e819c115bd1f0b89",
+  "workingTreeChanges": true,
+  "completeCoverage": false,
+  "results": [
+    {
+      "run": "coverage-other-financial-list-layout-native-2026-11-02",
+      "method": "FinancialMovementsTest.OtherFinancialListLayoutProbe.inspectOwnedOtherFinancialListColumns",
+      "status": "failed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "SUPPLIER_DISCOUNT"
+        }
+      ],
+      "message": "يجب ظهور عمود واحد واضح باسم [الملاحظات, ملاحظات]؛ الأعمدة الموجودة: [الكود, التاريخ, المورد, القيمة, الحالة, مخصص] expected [1] but found [0]\nOUTCOME:NEEDS_REVIEW"
+    },
+    {
+      "run": "coverage-other-financial-list-layout-native-2026-11-02",
+      "method": "FinancialMovementsTest.OtherFinancialListLayoutProbe.inspectOwnedOtherFinancialListColumns",
+      "status": "failed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "CUSTOMER_DISCOUNT"
+        }
+      ],
+      "message": "يجب ظهور عمود واحد واضح باسم [الملاحظات, ملاحظات]؛ الأعمدة الموجودة: [الكود, التاريخ, العميل, القيمة, الحالة, مخصص] expected [1] but found [0]\nOUTCOME:NEEDS_REVIEW"
+    },
+    {
+      "run": "coverage-other-financial-list-layout-native-2026-11-02",
+      "method": "FinancialMovementsTest.OtherFinancialListLayoutProbe.inspectOwnedOtherFinancialListColumns",
+      "status": "failed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "TRANSFER"
+        }
+      ],
+      "message": "عمود مكرر في الاستعراض: خزينة\nOUTCOME:NEEDS_REVIEW"
+    },
+    {
+      "run": "coverage-other-financial-list-four-native-2026-11-02",
+      "method": "FinancialMovementsTest.OtherFinancialListValuesTest.discountListShowsItsOwnDealerDateAndValue",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "true"
+        }
+      ],
+      "message": ""
+    },
+    {
+      "run": "coverage-other-financial-list-four-native-2026-11-02",
+      "method": "FinancialMovementsTest.OtherFinancialListValuesTest.safeToBankTransferDisplaysBothPartiesInTheirOwnColumns",
+      "status": "passed",
+      "parameters": [],
+      "message": ""
+    },
+    {
+      "run": "coverage-other-financial-list-four-native-2026-11-02",
+      "method": "FinancialMovementsTest.OtherFinancialListValuesTest.discountListShowsItsOwnDealerDateAndValue",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "false"
+        }
+      ],
+      "message": ""
+    },
+    {
+      "run": "coverage-other-financial-list-four-native-2026-11-02",
+      "method": "FinancialMovementsTest.OtherFinancialListValuesTest.bankToBankTransferKeepsDifferentBanksInTheirOwnColumns",
+      "status": "passed",
+      "parameters": [],
+      "message": ""
+    },
+    {
+      "run": "coverage-dealer-transfers-purchase-list-native-2026-11-02",
+      "method": "Purches.PurchaseDocumentListValuesTest.savedCreditDocumentMatchesItsVisibleRowStockAndSupplierEffect",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "RETURN"
+        },
+        {
+          "name": "نوع المستند",
+          "value": "مرتجع مشتريات"
+        }
+      ],
+      "message": ""
+    },
+    {
+      "run": "coverage-dealer-transfers-purchase-list-native-2026-11-02",
+      "method": "Purches.PurchaseDocumentListValuesTest.savedCreditDocumentMatchesItsVisibleRowStockAndSupplierEffect",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "INVOICE"
+        },
+        {
+          "name": "نوع المستند",
+          "value": "فاتورة مشتريات"
+        }
+      ],
+      "message": ""
+    },
+    {
+      "run": "coverage-dealer-transfers-purchase-list-native-2026-11-02",
+      "method": "FinancialMovementsTest.OtherFinancialListValuesTest.supplierToCustomerTransferDisplaysBothDealersInTheirOwnColumns",
+      "status": "passed",
+      "parameters": [],
+      "message": ""
+    },
+    {
+      "run": "coverage-dealer-transfers-purchase-list-native-2026-11-02",
+      "method": "Purches.PurchaseDocumentListValuesTest.savedCreditDocumentMatchesItsVisibleRowStockAndSupplierEffect",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "ORDER"
+        },
+        {
+          "name": "نوع المستند",
+          "value": "أمر شراء"
+        }
+      ],
+      "message": ""
+    },
+    {
+      "run": "coverage-dealer-transfers-purchase-list-native-2026-11-02",
+      "method": "FinancialMovementsTest.OtherFinancialListValuesTest.customerToSupplierTransferDisplaysBothDealersInTheirOwnColumns",
+      "status": "passed",
+      "parameters": [],
+      "message": ""
+    }
+  ],
+  "initialFailureAnalysis": [
+    {
+      "failure": "Discounts required absent Notes column",
+      "classification": "TEST_DEFECT",
+      "correction": "Use actually rendered dealer/value columns; existing saved notes and agent relationship assertions remain. No expected visible Notes column is removed from receipt/payment cases."
+    },
+    {
+      "failure": "Transfer duplicate Safe/Bank/Customer/Supplier columns rejected by generic table map",
+      "classification": "TEST_DEFECT",
+      "correction": "Dedicated2-side adapter validates exact repeated group layout and assigns From/To logical columns. Verifies both selected parties and empty unrelated type columns; general duplicate-column rejection unchanged."
+    }
+  ],
+  "qualifiedFinancialCases": [
+    "customer discount dealer/date/code/value",
+    "supplier discount dealer/date/code/value",
+    "Safe→Bank sides",
+    "Bank→Bank independent banks",
+    "Customer→Supplier sides",
+    "Supplier→Customer sides"
+  ],
+  "localVerification": {
+    "tests": 1294,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-dealer-transfers-purchase-list-final-local.log",
+    "scope": "Includes16 type-pair adapter cases plus malformed headers/unrelated duplicates and swapped-bank guard. Additional sales/purchase checks prepared afterward are undergoing separate verification."
+  },
+  "branchCleanup": {
+    "business-73db628a2a147ca4": "DELETED",
+    "business-33ae151a6ff13e0a": "DELETED",
+    "business-86ecc84fa1823ab0": "DELETED"
+  },
+  "outcomes": [
+    {
+      "output": "target/coverage-other-financial-list-layout-native-2026-11-02",
+      "outcome": {
+        "elapsedMillis": 121663,
+        "status": 1
+      }
+    },
+    {
+      "output": "target/coverage-other-financial-list-four-native-2026-11-02",
+      "outcome": {
+        "elapsedMillis": 158298,
+        "status": 0
+      }
+    },
+    {
+      "output": "target/coverage-dealer-transfers-purchase-list-native-2026-11-02",
+      "outcome": {
+        "elapsedMillis": 299551,
+        "status": 0
+      }
+    }
+  ],
+  "limits": "Initial3 failed results retained as NEEDS_REVIEW in raw reports; this analysis identifies code causes and passing corrected cases.6 financial cases are separate from purchase3 and repeated runs. No16-combination live claim;16 combinations tested locally. Further status/review/allocation/business/filter coverage remains open.",
+  "xml": "other-financial-list-review-testng.xml"
+}

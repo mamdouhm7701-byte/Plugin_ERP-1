@@ -1,0 +1,72 @@
+{
+  "executionType": "Authorized native ERP;independent draft list/detail cases plus original save compatibility and read-only ZATCA state check",
+  "environmentLabel": "Demo Cloud",
+  "activity": "Public",
+  "taxPolicy": "NetBased",
+  "stocktaking": "Continuous",
+  "head": "0ad69d03a48a22adcddf0072e819c115bd1f0b89",
+  "workingTreeChanges": true,
+  "completeCoverage": false,
+  "results": [
+    {
+      "run": "coverage-stocktaking-draft-three-native-2026-11-02",
+      "method": "StoreTest.StocktakingDraftListValuesTest.draftRowShowsItsCodeDateStoreAndNewStatusWithoutChangingStock",
+      "status": "broken",
+      "message": "Expected condition failed: لم يظهر صف المستند المطلوب بالكود 1 (tried for 30 second(s) with 500 milliseconds interval)"
+    },
+    {
+      "run": "coverage-stocktaking-draft-three-native-2026-11-02",
+      "method": "StoreTest.StocktakingDraftListValuesTest.reopenedDraftRetainsFractionalActualQuantityAndNotesWithoutChangingStock",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "run": "coverage-stocktaking-draft-three-native-2026-11-02",
+      "method": "StoreTest.InventoryCoverageScenario.savesFractionalQuantityAndChecksStockEffect",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "run": "coverage-stocktaking-row-replay-zatca-native-2026-11-02",
+      "method": "StoreTest.StocktakingDraftListValuesTest.draftRowShowsItsCodeDateStoreAndNewStatusWithoutChangingStock",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "run": "coverage-stocktaking-row-replay-zatca-native-2026-11-02",
+      "method": "CoverageTest.ZatcaConfigurationCoverageTest.rendersConfigurationStateWithoutExternalRegistration",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "initialRun": {
+    "output": "target/coverage-stocktaking-draft-three-native-2026-11-02",
+    "outcome": {
+      "elapsedMillis": 406669,
+      "status": 1
+    },
+    "branch": "business-9990962c376d79c8",
+    "cleanup": "DELETED",
+    "analysis": "Draft detail and original save cases passed. Draft row failed due test reader scope .ps-list-page (purchase/sales layout), absent on inventory table. Source corrected to existing general findByText(driver,Code,ownedCode). Original raw BROKEN result retained, not relabeled as app defect."
+  },
+  "focusedReplay": {
+    "output": "target/coverage-stocktaking-row-replay-zatca-native-2026-11-02",
+    "outcome": {
+      "elapsedMillis": 164629,
+      "status": 0
+    },
+    "branch": "business-5c39f44e796d0cb2",
+    "cleanup": "DELETED",
+    "analysis": "Corrected row case PASSED with code/date/store/New plus unchanged stock and draft flags. ZATCA state check also passed; no registration/submission or external invoice delivery."
+  },
+  "newDraftInvocationsQualified": 2,
+  "localVerification": {
+    "tests": 1271,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-stocktaking-draft-final-reader-fixed-local.log"
+  },
+  "xml": "stocktaking-draft-review-testng.xml",
+  "limits": "No3-round stability claim. Draft only, no closing/posting/adjustment creation. Closed inventory history keeps existing preservation/cleanup guards. No visible draft-list business filter found in separate observation. ZATCA qualifies read-only current state, not registration integration."
+}

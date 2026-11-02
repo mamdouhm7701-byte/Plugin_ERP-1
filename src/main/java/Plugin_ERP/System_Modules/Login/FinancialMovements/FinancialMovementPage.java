@@ -214,6 +214,11 @@ public class FinancialMovementPage extends Abstract {
         records.identifyMovement(note, code);
     }
 
+    @Step("قراءة أعمدة المصدر والوجهة للتحويل المالي المحدد")
+    public Map<String, String> displayedTransfer(String note) {
+        return records.displayedTransferValues(note);
+    }
+
     @Step("قراءة علامة الخضوع للضريبة في صف السند المحدد")
     public boolean taxAppliedInList(String note) {
         return records.taxApplied(note);

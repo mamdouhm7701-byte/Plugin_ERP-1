@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-02",
+  "executionType": "LIVE_NATIVE_FOCUSED",
+  "sourceCommit": "0ad69d03a48a22adcddf0072e819c115bd1f0b89",
+  "environment": "Authorized Demo Cloud fresh Public/NetBased/Transaction/Continuous owned branch; headless1; mail and Drive disabled",
+  "directory": "target/coverage-voucher-content-store-replay-native-2026-11-02",
+  "results": [
+    {
+      "case": "GenralAccountantTest.VoucherContentTest.savedBalancedVoucherShowsItsExactDateValueAndNotes",
+      "kind": null,
+      "status": "broken",
+      "rawResult": "target/coverage-voucher-content-store-replay-native-2026-11-02/allure-results/22c12175-e90e-46d6-8d2c-73fbfbf1e2d2-result.json"
+    },
+    {
+      "case": "GenralAccountantTest.VoucherContentTest.reopeningRetainsBothAccountsAmountsAndLineNotes",
+      "kind": null,
+      "status": "broken",
+      "rawResult": "target/coverage-voucher-content-store-replay-native-2026-11-02/allure-results/3e1e78db-b571-4002-801b-37aacb8193d3-result.json"
+    },
+    {
+      "case": "GenralAccountantTest.VoucherContentTest.deletingOneVoucherKeepsTheSeparateOwnedComparison",
+      "kind": null,
+      "status": "broken",
+      "rawResult": "target/coverage-voucher-content-store-replay-native-2026-11-02/allure-results/4f8e7bb1-5b3e-40aa-99f6-aed1feedd04f-result.json"
+    },
+    {
+      "case": "GenralAccountantTest.VoucherContentLayoutProbe.inspectSavedVoucherRowAndPrintedCells",
+      "kind": null,
+      "status": "broken",
+      "rawResult": "target/coverage-voucher-content-store-replay-native-2026-11-02/allure-results/5ddc37b2-b02a-4fd3-99db-edb8b30d4d69-result.json"
+    },
+    {
+      "case": "GenralAccountantTest.VoucherContentTest.editingUpdatesTheSameVoucherAndItsVisibleAmount",
+      "kind": null,
+      "status": "broken",
+      "rawResult": "target/coverage-voucher-content-store-replay-native-2026-11-02/allure-results/6912ca27-8b4a-4297-b6cf-1109664acc0f-result.json"
+    },
+    {
+      "case": "StoreTest.StoreCodeFilterValuesTest.missingCodeClearsThePreviouslyDisplayedDocument",
+      "kind": "TRANSFER",
+      "status": "passed",
+      "rawResult": "target/coverage-voucher-content-store-replay-native-2026-11-02/allure-results/74522240-4c7a-4abc-ac77-71bee27dcf32-result.json"
+    },
+    {
+      "case": "CoverageTest.UsersListLayoutProbe.inspectOwnedLimitedUsersAndVisibleSearchControls",
+      "kind": null,
+      "status": "broken",
+      "rawResult": "target/coverage-voucher-content-store-replay-native-2026-11-02/allure-results/9dc7c17b-2042-4bd9-a318-65fe4de9c8f6-result.json"
+    },
+    {
+      "case": "StoreTest.StoreCodeFilterValuesTest.missingCodeClearsThePreviouslyDisplayedDocument",
+      "kind": "ADDITION",
+      "status": "passed",
+      "rawResult": "target/coverage-voucher-content-store-replay-native-2026-11-02/allure-results/a49351c4-3680-4428-99fa-608eaad16ff8-result.json"
+    }
+  ],
+  "counts": {
+    "broken": 6,
+    "passed": 2
+  },
+  "outcome": {
+    "elapsedMillis": 649238,
+    "status": 1
+  },
+  "branch": "209ce93485c60075",
+  "branchStatus": "DELETED",
+  "warehouseReplay": "Both changed negative search invocations PASSED; combined with5 initial passed invocations covers all6 unique warehouse code cases, not7. Original ADDITION precondition error retained.",
+  "voucherFailures": "4 new content methods and1 print-layout probe BROKEN due incorrect breadcrumb expected title and inconsistent trailing-slash navigation; original raw evidence retained. Saved document identity/amount capture succeeded before navigation failures; all owned vouchers/accounts cleaned.",
+  "userSearch": "Typing/Enter observed empty rows for an owned fullName; later read-only diagnostics confirmed BTable filterIncludedFields arabicName/code while source has fullName/userName. Not a successful filter qualification."
+}

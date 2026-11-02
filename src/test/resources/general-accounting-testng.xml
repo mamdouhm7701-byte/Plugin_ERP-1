@@ -5,6 +5,13 @@
     <test name="Independent journal voucher scenarios" preserve-order="true">
         <classes>
             <class name="GenralAccountantTest.VouchersTest"/>
+                    <class name="GenralAccountantTest.VoucherContentTest"><methods>
+  <include name="printedVoucherMatchesBothAccountsLineNotesAndIndependentTotals"/>
+  <include name="savedBalancedVoucherShowsItsExactDateValueAndNotes"/>
+  <include name="reopeningRetainsBothAccountsAmountsAndLineNotes"/>
+  <include name="editingUpdatesTheSameVoucherAndItsVisibleAmount"/>
+  <include name="deletingOneVoucherKeepsTheSeparateOwnedComparison"/>
+</methods></class>
         </classes>
     </test>
     <test name="Account groups and tree search and displayed values" preserve-order="true">

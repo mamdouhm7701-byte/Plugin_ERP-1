@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: ست حالات لبحث سندات الاستلام والتحويل: الكود المطابق، غير الموجود، ومسح البحث. تطابق بيانات الصفوف وتثبت ثبات المخزون، مع بيانات تجربة مستقلة وتنظيفها. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Warehouse code filters and visible values" parallel="none" configfailurepolicy="continue">
+  <test name="Owned matching missing and cleared code filters"><classes>
+    <class name="StoreTest.StoreCodeFilterValuesTest"><methods>
+      <include name="matchingCodeShowsOnlyItsDocumentAndCorrectVisibleValues"/>
+      <include name="missingCodeClearsThePreviouslyDisplayedDocument"/>
+      <include name="clearingCodeRestoresBothOwnedDocumentsAndTheirValues"/>
+    </methods></class>
+  </classes></test>
+</suite>

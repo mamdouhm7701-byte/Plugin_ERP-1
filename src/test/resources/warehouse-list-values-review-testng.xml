@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: خمس حالات لاستعراض الإضافة والصرف والتصنيع والتحويل والتالف، تشمل الكود والتاريخ والنوع والكمية والمخازن حيث تظهر. تحافظ على فشل ملاحظات التالف المعروف وتُنظف البيانات بعد كل مجموعة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Warehouse movement visible list values" parallel="none" configfailurepolicy="continue">
+ <test name="Independent owned warehouse movement rows" preserve-order="true"><classes>
+  <class name="StoreTest.AdditionOrderTest"><methods><include name="SM_ListStructure"/></methods></class>
+  <class name="StoreTest.ExchangeOrderTest"><methods><include name="SM_ListStructure"/></methods></class>
+  <class name="StoreTest.ManufacturingTest"><methods><include name="SM_ListStructure"/></methods></class>
+  <class name="StoreTest.TransBetweenStoreTest"><methods><include name="SM_ListStructure"/></methods></class>
+  <class name="StoreTest.DamageAdjustmentTest"><methods><include name="SM_ListStructure"/></methods></class>
+ </classes></test>
+</suite>

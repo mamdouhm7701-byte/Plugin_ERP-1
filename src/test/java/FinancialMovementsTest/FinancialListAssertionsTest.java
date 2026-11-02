@@ -129,4 +129,33 @@ public final class FinancialListAssertionsTest {
                                 "طريقة الاختبار",
                                 "طريقة الدفع"));
     }
+
+    @Test
+    public void transferKeepsDifferentBanksInTheirCorrectSides() {
+        var row =
+                Map.of(
+                        "من خزينة",
+                        "",
+                        "من البنك",
+                        "source-bank",
+                        "من العميل",
+                        "",
+                        "من المورد",
+                        "",
+                        "إلى خزينة",
+                        "",
+                        "إلى البنك",
+                        "destination-bank",
+                        "إلى العميل",
+                        "",
+                        "إلى المورد",
+                        "");
+        FinancialListAssertions.transferParties(
+                row, "Bank", "source-bank", "Bank", "destination-bank");
+        Assert.expectThrows(
+                AssertionError.class,
+                () ->
+                        FinancialListAssertions.transferParties(
+                                row, "Bank", "destination-bank", "Bank", "source-bank"));
+    }
 }

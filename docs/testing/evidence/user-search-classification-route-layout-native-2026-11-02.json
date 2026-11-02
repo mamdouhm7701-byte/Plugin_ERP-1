@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-02",
+  "executionType": "LIVE_NATIVE_FOCUSED",
+  "sourceCommit": "0ad69d03a48a22adcddf0072e819c115bd1f0b89",
+  "environment": "Authorized Demo Cloud owned Public/NetBased/Transaction/Continuous branch; headless1; mail/Drive off",
+  "directory": "target/coverage-user-classification-route-visit-native-2026-11-02",
+  "results": [
+    {
+      "case": "CoverageTest.UsersListValuesTest.loginNameSearchExcludesTheOtherOwnedUser",
+      "status": "failed",
+      "classificationMessage": "KNOWN_BUG:USERS-SEARCH-002 — USERS_SEARCH_FIELD_IGNORED: المستخدم موجود في بيانات القائمة لكن البحث بقيمة حقل userName الصحيحة لا يعرضه؛ الحقل غير مشمول في ربط البحث\nOUTCOME:APPLICATION_DEFECT",
+      "rawResult": "target/coverage-user-classification-route-visit-native-2026-11-02/allure-results/79897d18-d9ea-4165-930c-90b00d8f4d68-result.json"
+    },
+    {
+      "case": "CoverageTest.UsersListValuesTest.fullNameSearchShowsExactOwnedUserIdentityRoleAndStatus",
+      "status": "failed",
+      "classificationMessage": "KNOWN_BUG:USERS-SEARCH-001 — USERS_SEARCH_FIELD_IGNORED: المستخدم موجود في بيانات القائمة لكن البحث بقيمة حقل fullName الصحيحة لا يعرضه؛ الحقل غير مشمول في ربط البحث\nOUTCOME:APPLICATION_DEFECT",
+      "rawResult": "target/coverage-user-classification-route-visit-native-2026-11-02/allure-results/89eaa76a-4169-4910-b090-e0480ff67b1a-result.json"
+    },
+    {
+      "case": "DealerModelTest.RouteVisitLayoutProbe.inspectOwnedRouteCalendarAndGroupedVisitColumns",
+      "status": "passed",
+      "classificationMessage": "",
+      "rawResult": "target/coverage-user-classification-route-visit-native-2026-11-02/allure-results/bc1c51fe-9d4a-4c8e-80f4-16c3537a5d33-result.json"
+    }
+  ],
+  "counts": {
+    "failed": 2,
+    "passed": 1
+  },
+  "outcome": {
+    "elapsedMillis": 227477,
+    "status": 1
+  },
+  "branch": "ff2461a72676b293",
+  "branchStatus": "DELETED",
+  "users": "Both exact field-specific cases still FAILED with correct KNOWN_BUG identifiers and OUTCOME:APPLICATION_DEFECT. No failure weakened/skipped; no double count of replay cases.",
+  "routeObservation": "Owned route calendar displayed agent/customer event names, grouped view returned own title and start/end dates. This is a layout observation, not independent assertions for every visit/date/filter. One further own detail/payload observation running before implementation.",
+  "local": {
+    "fullProfile": 1309,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-print-users-final-local-corrected.log"
+  },
+  "limits": [
+    "The two user failures share one binding cause group",
+    "No3-round stability proof",
+    "No audit/closed-stocktaking/treasury mutation performed"
+  ]
+}

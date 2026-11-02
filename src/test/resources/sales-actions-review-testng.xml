@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: مراجعة بيانات الفاتورة في بحث الإجراءات، واختفاء النتيجة القديمة عند عدم التطابق، ونسخ الفاتورة دون حفظ أو تعديل الأصل والمخزون. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Sales invoice actions data and copy" parallel="none" configfailurepolicy="continue">
+ <test name="Independent invoice search and unsaved copy" preserve-order="true"><classes>
+  <class name="Invoice.ActionsSearchCoverageTest"><methods>
+   <include name="codeSearchReturnsOnlyOwnedInvoiceWithCorrectTypeDateAndPayment"/>
+   <include name="missingCodeClearsThePreviouslyDisplayedInvoice"/>
+  </methods></class>
+  <class name="Invoice.ActionsCoverageTest"><methods>
+   <include name="copiesOwnedInvoiceIntoUnsavedFormWithoutChangingSource"/>
+  </methods></class>
+ </classes></test>
+</suite>

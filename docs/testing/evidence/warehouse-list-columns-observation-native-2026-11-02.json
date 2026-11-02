@@ -1,0 +1,291 @@
+{
+  "executionType": "Authorized native layout observation;5 probes PASSED, not full column qualification",
+  "head": "0ad69d03a48a22adcddf0072e819c115bd1f0b89",
+  "environmentLabel": "Demo Cloud",
+  "activity": "Public",
+  "taxPolicy": "NetBased",
+  "stocktaking": "Continuous",
+  "nativeOutput": "target/coverage-store-list-layout-native-2026-11-02",
+  "outcome": {
+    "elapsedMillis": 321262,
+    "status": 0
+  },
+  "branchProfile": "business-60593a084de5940a",
+  "cleanupStatus": "DELETED",
+  "rows": [
+    {
+      "kind": "ADDITION",
+      "route": "orders",
+      "displayed": {
+        "الكود": "1",
+        "نوع الحركة": "اذن استلام",
+        "تاريخ الحركة": "2026-11-02",
+        "نوع البند": "الموردين",
+        "المتعامل": "QA-ST-case-2-supplier-4a4e256e-dac",
+        "الكمية": "3",
+        "الحالة": "",
+        "الربط مع فاتورة": ""
+      },
+      "displayedHeaderNames": [
+        "الكود",
+        "نوع الحركة",
+        "تاريخ الحركة",
+        "نوع البند",
+        "المتعامل",
+        "الكمية",
+        "الحالة",
+        "الربط مع فاتورة"
+      ],
+      "visibleFilterInputs": [
+        {
+          "id": "code",
+          "label": "الكود",
+          "name": "fCode",
+          "placeholder": "الكود",
+          "type": "text"
+        },
+        {
+          "id": "referenceNumber",
+          "label": "رقم المرجع",
+          "name": "referenceNumber",
+          "placeholder": "رقم المرجع",
+          "type": "text"
+        },
+        {
+          "id": "__BVID__506_BV_option_0",
+          "label": null,
+          "name": "radios-btn-default",
+          "placeholder": "",
+          "type": "radio"
+        },
+        {
+          "id": "__BVID__506_BV_option_1",
+          "label": null,
+          "name": "radios-btn-default",
+          "placeholder": "",
+          "type": "radio"
+        },
+        {
+          "id": "__BVID__506_BV_option_2",
+          "label": null,
+          "name": "radios-btn-default",
+          "placeholder": "",
+          "type": "radio"
+        },
+        {
+          "id": "__BVID__506_BV_option_3",
+          "label": null,
+          "name": "radios-btn-default",
+          "placeholder": "",
+          "type": "radio"
+        },
+        {
+          "id": "__BVID__506_BV_option_4",
+          "label": null,
+          "name": "radios-btn-default",
+          "placeholder": "",
+          "type": "radio"
+        }
+      ]
+    },
+    {
+      "kind": "DAMAGE",
+      "route": "damage-adjustment",
+      "displayed": {
+        "الكود": "1",
+        "تاريخ الحركة": "2026-11-02",
+        "توقيت الحركة": "15:46:32",
+        "اسم المخزن": "QA-ST-store-1-4a4e256e-dac",
+        "الملاحظات": "",
+        "الحالة": ""
+      },
+      "displayedHeaderNames": [
+        "الكود",
+        "تاريخ الحركة",
+        "توقيت الحركة",
+        "اسم المخزن",
+        "الملاحظات",
+        "الحالة"
+      ],
+      "visibleFilterInputs": []
+    },
+    {
+      "kind": "EXCHANGE",
+      "route": "orders",
+      "displayed": {
+        "الكود": "1",
+        "نوع الحركة": "إذن صرف",
+        "تاريخ الحركة": "2026-11-02",
+        "نوع البند": "العملاء",
+        "المتعامل": "QA-ST-case-1-customer-4a4e256e-dac",
+        "الكمية": "3",
+        "الحالة": "",
+        "الربط مع فاتورة": ""
+      },
+      "displayedHeaderNames": [
+        "الكود",
+        "نوع الحركة",
+        "تاريخ الحركة",
+        "نوع البند",
+        "المتعامل",
+        "الكمية",
+        "الحالة",
+        "الربط مع فاتورة"
+      ],
+      "visibleFilterInputs": [
+        {
+          "id": "code",
+          "label": "الكود",
+          "name": "fCode",
+          "placeholder": "الكود",
+          "type": "text"
+        },
+        {
+          "id": "referenceNumber",
+          "label": "رقم المرجع",
+          "name": "referenceNumber",
+          "placeholder": "رقم المرجع",
+          "type": "text"
+        },
+        {
+          "id": "__BVID__506_BV_option_0",
+          "label": null,
+          "name": "radios-btn-default",
+          "placeholder": "",
+          "type": "radio"
+        },
+        {
+          "id": "__BVID__506_BV_option_1",
+          "label": null,
+          "name": "radios-btn-default",
+          "placeholder": "",
+          "type": "radio"
+        },
+        {
+          "id": "__BVID__506_BV_option_2",
+          "label": null,
+          "name": "radios-btn-default",
+          "placeholder": "",
+          "type": "radio"
+        },
+        {
+          "id": "__BVID__506_BV_option_3",
+          "label": null,
+          "name": "radios-btn-default",
+          "placeholder": "",
+          "type": "radio"
+        },
+        {
+          "id": "__BVID__506_BV_option_4",
+          "label": null,
+          "name": "radios-btn-default",
+          "placeholder": "",
+          "type": "radio"
+        }
+      ]
+    },
+    {
+      "kind": "MANUFACTURING",
+      "route": "orders",
+      "displayed": {
+        "الكود": "1",
+        "نوع الحركة": "إذن تصنيع",
+        "تاريخ الحركة": "2026-11-02",
+        "نوع البند": "",
+        "المتعامل": "",
+        "الكمية": "3",
+        "الحالة": "",
+        "الربط مع فاتورة": ""
+      },
+      "displayedHeaderNames": [
+        "الكود",
+        "نوع الحركة",
+        "تاريخ الحركة",
+        "نوع البند",
+        "المتعامل",
+        "الكمية",
+        "الحالة",
+        "الربط مع فاتورة"
+      ],
+      "visibleFilterInputs": [
+        {
+          "id": "code",
+          "label": "الكود",
+          "name": "fCode",
+          "placeholder": "الكود",
+          "type": "text"
+        },
+        {
+          "id": "referenceNumber",
+          "label": "رقم المرجع",
+          "name": "referenceNumber",
+          "placeholder": "رقم المرجع",
+          "type": "text"
+        },
+        {
+          "id": "__BVID__506_BV_option_0",
+          "label": null,
+          "name": "radios-btn-default",
+          "placeholder": "",
+          "type": "radio"
+        },
+        {
+          "id": "__BVID__506_BV_option_1",
+          "label": null,
+          "name": "radios-btn-default",
+          "placeholder": "",
+          "type": "radio"
+        },
+        {
+          "id": "__BVID__506_BV_option_2",
+          "label": null,
+          "name": "radios-btn-default",
+          "placeholder": "",
+          "type": "radio"
+        },
+        {
+          "id": "__BVID__506_BV_option_3",
+          "label": null,
+          "name": "radios-btn-default",
+          "placeholder": "",
+          "type": "radio"
+        },
+        {
+          "id": "__BVID__506_BV_option_4",
+          "label": null,
+          "name": "radios-btn-default",
+          "placeholder": "",
+          "type": "radio"
+        }
+      ]
+    },
+    {
+      "kind": "TRANSFER",
+      "route": "storage-transfer",
+      "displayed": {
+        "الكود": "1",
+        "تاريخ الحركة": "2026-11-02",
+        "من مخزن": "QA-ST-store-1-4a4e256e-dac",
+        "الي مخزن": "QA-ST-store-2-4a4e256e-dac",
+        "حالة الترحيل": "حركة جديدة"
+      },
+      "displayedHeaderNames": [
+        "الكود",
+        "تاريخ الحركة",
+        "من مخزن",
+        "الي مخزن",
+        "حالة الترحيل"
+      ],
+      "visibleFilterInputs": [
+        {
+          "id": "code",
+          "label": "الكود",
+          "name": "filtrationCode",
+          "placeholder": "الكود",
+          "type": "text"
+        }
+      ]
+    }
+  ],
+  "limits": "Text readback only. Probe confirms missing displayed damage notes but does not itself assert this known failure. Formal5-case qualification with new date/type/quantity/store/time checks currently running. No assertion based on absent transfer isPosted field; existing DTO returns null there. Visible transfer status is observed as new movement. Posted status/history and all filters remain separate."
+}

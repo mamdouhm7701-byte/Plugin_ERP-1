@@ -28,13 +28,16 @@ public final class CoverageExpansionContractTest {
                         "CoverageTest.CostCentersCoverageTest",
                         "CoverageTest.ChartOfAccountsCoverageTest",
                         "StoreTest.StocktakingCoverageTest",
+                        "StoreTest.StocktakingDraftListValuesTest",
                         "StoreTest.ShortageAdjustmentCoverageTest",
                         "StoreTest.OverflowAdjustmentCoverageTest",
                         "Invoice.UnderReviewCoverageTest",
                         "SpecialSalesTest.KitchenOrdersCoverageTest",
                         "Invoice.PostingCoverageTest",
                         "Invoice.ActionsCoverageTest",
+                        "Invoice.ActionsSearchCoverageTest",
                         "CoverageTest.UsersCoverageTest",
+                        "CoverageTest.UsersListValuesTest",
                         "CoverageTest.PermissionsCoverageTest",
                         "CoverageTest.ZatcaConfigurationCoverageTest"));
         String regression =
@@ -49,5 +52,21 @@ public final class CoverageExpansionContractTest {
                         existingPriceLists = true;
         Assert.assertTrue(
                 existingPriceLists, "Existing price-list coverage must remain in regression");
+    }
+
+    static void verifySameScreenDepthReviews(
+            Set<String> expansionClasses, Set<String> sanityClasses) {
+        // Detailed checks of an already represented screen belong to regression.
+        var sameScreenReviews =
+                Map.of(
+                        "Invoice.ActionsSearchCoverageTest", "Invoice.ActionsCoverageTest",
+                        "StoreTest.StocktakingDraftListValuesTest",
+                                "StoreTest.StocktakingCoverageTest",
+                        "CoverageTest.UsersListValuesTest", "CoverageTest.UsersCoverageTest");
+        for (var review : sameScreenReviews.entrySet()) {
+            Assert.assertTrue(expansionClasses.remove(review.getKey()));
+            Assert.assertFalse(sanityClasses.contains(review.getKey()));
+            Assert.assertTrue(sanityClasses.contains(review.getValue()));
+        }
     }
 }

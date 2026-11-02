@@ -46,10 +46,9 @@ final class XmlSuiteCatalog {
     }
 
     private static String describe(Path file, String path) {
-        if (path.equals("typed-financial-list-review-testng.xml"))
-            return "ست مراجعات لاستعراض المصروفات والإيرادات بالنوع أو بالحساب المباشر. يطابق الكود"
-                       + " والتاريخ والقيمة وطريقة الدفع واسم النوع أو الحساب، ويتأكد أن العمود غير"
-                       + " المستخدم فارغ، وعلامة الضريبة وحسبة100+15=115، ثم ينظف بيانات التجربة.";
+        String focused = XmlFocusedReviewDescriptions.describe(path);
+        if (focused != null) return focused;
+
         if (path.equals("dealer-debt-group-filter-review-testng.xml"))
             return "ثماني حالات لفلاتر المندوب والمنطقة في أعمار ديون العميل والمورد."
                     + " الاختيار المطابق يعرض صافي الفاتورة وفئة العمر والإجماليات؛"

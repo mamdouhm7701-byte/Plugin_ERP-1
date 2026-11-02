@@ -5,7 +5,9 @@
 package SpecialSalesTest;
 
 import Plugin_ERP.System_Modules.Login.SpecialSales.*;
+
 import io.qameta.allure.*;
+
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -123,9 +125,9 @@ public class PointOfSaleTest extends SpecialSalesScenario {
     @Test
     @Story("حفظ آجل")
     @Description(
-            "حفظ فاتورة نقاط بيع آجلة بالبيانات المدخلة والتحقق من قراءة الفاتورة وخصم كمية الصنف من"
-                    + " المخزن وزيادة مديونية العميل المسجل فور الحفظ بصافي الفاتورة طبقًا لقاعدة العمل"
-                    + " المؤكدة.")
+            "حفظ فاتورة نقاط بيع آجلة بالبيانات المدخلة والتحقق من قراءة الفاتورة وخصم كمية الصنف"
+                + " من المخزن وزيادة مديونية العميل المسجل فور الحفظ بصافي الفاتورة طبقًا لقاعدة"
+                + " العمل المؤكدة.")
     public void savesCreditAndDeductsStock() {
         customer = data.registeredCustomer();
         Assert.assertEquals(
@@ -162,7 +164,37 @@ public class PointOfSaleTest extends SpecialSalesScenario {
                 "pos",
                 "مطابقة قناة البيع");
         number(data.balance(item, 1), "999");
-        customerBalance(stored.get("net").toString());
+        try {
+            customerBalance(stored.get("net").toString());
+        } catch (AssertionError failure) {
+            java.util.Map<String, Object> current;
+            try {
+                current = data.read(customer);
+            } catch (RuntimeException | AssertionError diagnosticFailure) {
+                failure.addSuppressed(diagnosticFailure);
+                throw failure;
+            }
+            boolean unchanged =
+                    java.util.stream.Stream.of(
+                                    "currentDebit", "currentCredit", "prevDebit", "prevCredit")
+                            .allMatch(
+                                    key ->
+                                            current.get(key) instanceof Number value
+                                                    && new java.math.BigDecimal(value.toString())
+                                                                    .signum()
+                                                            == 0);
+            if (unchanged
+                    && stored.get("paid") instanceof Number paid
+                    && new java.math.BigDecimal(paid.toString()).signum() == 0
+                    && stored.get("payments") instanceof java.util.List<?> payments
+                    && payments.isEmpty())
+                throw new AssertionError(
+                        "POS_CREDIT_BALANCE_UNCHANGED: فاتورة نقاط بيع آجلة محفوظة دون دفعات خصمت"
+                            + " المخزون، لكن رصيد العميل ظل صفرًا؛ المتوقع "
+                                + stored.get("net"),
+                        failure);
+            throw failure;
+        }
     }
 
     @Test

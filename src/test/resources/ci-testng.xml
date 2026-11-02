@@ -37,7 +37,9 @@
             <class name="Plugin_ERP.Util.RunPerformanceTest"/>
             <class name="Plugin_ERP.Util.DecimalAmountComparisonTest"/>
             <class name="Plugin_ERP.System_Modules.Login.FinancialMovements.FinancialRecordListTest"/>
+            <class name="Plugin_ERP.System_Modules.Login.Invoice.SalesActionsPageTest"/>
             <class name="Plugin_ERP.System_Modules.Login.FinancialMovements.FinancialChoiceControlsTest"/>
+            <class name="Plugin_ERP.System_Modules.Login.FinancialMovements.FinancialTransferColumnsTest"/>
             <class name="SuiteSupport.LiveModuleIsolationTest"/>
             <class name="DealerModelTest.RouteCalendarReadTest"/>
             <class name="Plugin_ERP.Util.StableDomReadTest"/>
@@ -52,6 +54,12 @@
             <class name="SuiteSupport.FinancialStatementSuiteSelectionTest"/>
             <class name="SuiteSupport.DealerStatementSuiteSelectionTest"/>
             <class name="SuiteSupport.TypedFinancialListSuiteSelectionTest"/>
+            <class name="SuiteSupport.ActionsSuiteSelectionTest"/>
+            <class name="SuiteSupport.WarehouseListSuiteSelectionTest"/>
+            <class name="SuiteSupport.StocktakingDraftSuiteSelectionTest"/>
+            <class name="SuiteSupport.OtherFinancialListSuiteSelectionTest"/>
+            <class name="SuiteSupport.PurchaseDocumentListSuiteSelectionTest"/>
+            <class name="SuiteSupport.SalesPlanningListSuiteSelectionTest"/>
             <class name="FinancialMovementsTest.FinancialDealerFixturesTest"/>
             <class name="FinancialMovementsTest.DealerStatementPeriodExpectationTest"/>
             <class name="FinancialMovementsTest.FinancialInvoiceIdentityTest"/>
@@ -207,6 +215,10 @@
             <class name="DealerModelTest.DealerMarkerCleanupTest"/>
             <class name="SpecialSalesTest.SpecialSalesCleanupTest"/>
             <class name="SpecialSalesTest.StockBalanceWaitTest"/>
-        </classes>
+                <class name="SuiteSupport.WarehouseCodeFilterSuiteSelectionTest"/>
+              <class name="TestSupport.FixtureNameIdentityTest"/>
+              <class name="SuiteSupport.SavedContentSuiteSelectionTest"/>
+              <class name="SuiteSupport.RouteVisitSuiteSelectionTest"/>
+      </classes>
     </test>
 </suite>

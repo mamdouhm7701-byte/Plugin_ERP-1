@@ -1,4 +1,4 @@
-/* شرح الملف: مراجعة قائمة الحركات المخزنية والبحث ومسحه وتصديرها إلى PDF وExcel.
+/* شرح الملف: مراجعة قيم كل عمود ظاهر لسند المخزن، بالكود والتاريخ والنوع والكمية والمتعامل أو المخازن والتوقيت حسب الشاشة. يحتفظ بفشل ملاحظات التالف المعروف، ويشمل البحث ومسحه والتصدير إلى PDF وExcel.
  */
 package StoreTest;
 
@@ -25,16 +25,46 @@ final class StoreListChecks {
         var record = owner.create(owner.baselineMode(), false, owner.defaultParty());
         owner.find(record);
         var row = owner.page.smDisplayedOwnedRow(owner.marker);
-        TestSupport.DisplayedRowAssertions.text(
-                row, owner.data.read(record).get("code").toString(), "الكود");
+        var stored = owner.data.read(record);
+        TestSupport.DisplayedRowAssertions.text(row, stored.get("code").toString(), "الكود");
+        Assert.assertEquals(
+                Plugin_ERP.Util.DocumentDates.parse(
+                        TestSupport.DisplayedRowAssertions.column(row, "تاريخ الحركة")),
+                java.time.LocalDate.now(),
+                "تاريخ الحركة الظاهر يطابق يوم إنشاء السند");
+        if (owner.kind().party() || owner.kind() == StoreMovementKind.MANUFACTURING) {
+            String type =
+                    switch (owner.kind()) {
+                        case ADDITION -> "اذن استلام";
+                        case EXCHANGE -> "إذن صرف";
+                        case MANUFACTURING -> "إذن تصنيع";
+                        default -> throw new IllegalStateException("Unexpected order kind");
+                    };
+            TestSupport.DisplayedRowAssertions.text(row, type, "نوع الحركة");
+            TestSupport.DisplayedRowAssertions.amount(row, "3", "الكمية");
+            if (owner.kind() == StoreMovementKind.MANUFACTURING) {
+                TestSupport.DisplayedRowAssertions.text(row, "", "نوع البند");
+                TestSupport.DisplayedRowAssertions.text(row, "", "المتعامل");
+            }
+        }
+
         if (owner.kind().party()) {
             TestSupport.DisplayedRowAssertions.text(row, owner.selectedParty.name(), "المتعامل");
-            TestSupport.DisplayedRowAssertions.amount(row, "3", "الكمية");
+            TestSupport.DisplayedRowAssertions.text(
+                    row, owner.partyLabel(owner.defaultParty()), "نوع البند");
         } else if (owner.kind() == StoreMovementKind.TRANSFER) {
             TestSupport.DisplayedRowAssertions.text(row, owner.data.store(1).name(), "من مخزن");
             TestSupport.DisplayedRowAssertions.text(row, owner.data.store(2).name(), "الي مخزن");
+            TestSupport.DisplayedRowAssertions.text(row, "حركة جديدة", "حالة الترحيل");
         } else if (owner.kind() != StoreMovementKind.MANUFACTURING) {
-            var stored = owner.data.read(record);
+            if (owner.kind() == StoreMovementKind.DAMAGE) {
+                TestSupport.DisplayedRowAssertions.text(
+                        row, owner.data.store(1).name(), "اسم المخزن");
+                String time = Objects.toString(stored.get("transactionTime"), "");
+                Assert.assertFalse(time.isBlank(), "توقيت الحركة محفوظ");
+                java.time.LocalTime.parse(time);
+                TestSupport.DisplayedRowAssertions.text(row, time, "توقيت الحركة");
+            }
             if (owner.kind() == StoreMovementKind.DAMAGE
                     && owner.marker.equals(stored.get("notes"))
                     && TestSupport.DisplayedRowAssertions.column(row, "الملاحظات", "ملاحظات")
@@ -54,7 +84,7 @@ final class StoreListChecks {
                         ".json");
                 throw new AssertionError(
                         "استعراض تسوية التالف يعرض ملاحظات فارغة رغم حفظها وقراءتها صحيحة لنفس كود"
-                            + " السند");
+                                + " السند");
             }
             TestSupport.DisplayedRowAssertions.text(row, owner.marker, "الملاحظات", "ملاحظات");
         }

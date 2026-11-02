@@ -79,3 +79,29 @@ No answer is required to complete static onboarding. For the first affected feat
 - Debt agent/region filters use persisted master-dealer links as explicit prerequisites, reuse immutable input pairs only inside their class, and assert requested IDs plus report amounts and exclusions. They remain exclusive classes; no shared mutable financial balances or new INDEPENDENT allowlisting.
 
 - Native expense/income list readback confirms distinct type/account columns:direct mode must leave type empty, typed mode must leave account empty. Code is matched to persisted owned movement identity; date/value/type/account expectations come from chosen inputs. Lists expose no Notes column. Posting and tax icons are not validated by empty text and remain explicit follow-up work.
+
+- Empty tax-cell text is not a boolean:read its single visible observed check/x image in the exact owned row under the unique tax heading; ignore asset hash/query, fail on unknown/missing/duplicate evidence. No empty-cell-as-false fallback. Blank status badges for unposted samples do not establish their intended meaning; posting/status coverage stays open.
+
+- Actions search completion is the observed GET request settling plus Vue next render; stale prior cards cannot satisfy new search checks. This instrumentation observes requests and never bypasses UI search. Deeper same-screen search cases remain in regression while existing copy case represents Actions in sanity; no automatic quick-suite expansion.
+
+- Store list contracts follow actual columns:order rows show type/quantity/category/party; manufacturing has no party/category; transfer displays source/destination/new status; damage displays store/time/notes. Transfer detail omits isPosted, so no false field requirement is added. Known missing damage notes remains an application failure. Closed stocktaking/adjustments preserve audit history by existing lifecycle and cannot be blindly deleted during exploratory coverage; draft inventory review can proceed without closing it.
+
+- Inventory uses its own table layout, so a sales/purchase .ps-list-page reader is invalid. Reuse general header-scoped findByText with exact owned code. Preserve the initial test failure and distinguish focused corrected replay from repeatability proof.
+- Stocktaking draft checks must not close or post the inventory record. Existing closed-stocktaking/adjustment audit preservation remains unchanged. Read-only ZATCA state assertions authorize no registration or delivery.
+
+- Financial list shape is movement-specific. Do not require hidden/nonexistent Notes or agent columns for discounts/transfers; verify those saved values through existing strict persistence checks while asserting actual visible dealer/party/value fields. Transfer duplicate headers are intentional source/destination groups:qualify each side only after verifying exact4-type group layout, and require empty unused type cells. Do not weaken global duplicate-column guards.
+
+
+## Planning/purchase follow-up — 2026-11-02
+
+Quotation display has blank paid/remaining cells in the observed build and no payment selection. Require explicit blanks for this display case; credit sales order must still display0 paid and independently calculated remaining. Do not convert every blank financial value to0 or alter shared decimal parsing. Historical broken evidence is retained as TEST_DEFECT.
+
+
+## Journal content and remaining screen depth — 2026-11-02
+
+Voucher description is an endpoint-specific ownership signal only. Closed or source-linked voucher history is rejected by independent basic fixture deletion. No generic description ownership, audit deletion, broad external cleanup, report delivery or global navigation change authorized/introduced. Current user filter bindings exclude fullName/userName; formal cases keep their expectations and classify only exact guarded evidence.
+
+
+## Dedicated audit branch authorization — 2026-11-02
+
+Actual user response: «فرع Demo مخصص مع الاحتفاظ بسجلاته». Treasury handover and closed stocktaking/generated adjustments may be qualified on a dedicated Demo Cloud audit branch whose records, prerequisites and branch are intentionally retained. Ordinary branches still require complete owned cleanup. No authorization to delete historical audit records, journals or foreign data; no source baseline advancement.

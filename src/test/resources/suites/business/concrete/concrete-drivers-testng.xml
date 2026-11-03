@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: سائقو الخرسانة؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="سائقو الخرسانة" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+    </listeners>
+    <test name="سائقو الخرسانة" preserve-order="true">
+        <classes>
+            <class name="CoverageTest.ConcreteDriverEditDetailsTest">
+                <methods>
+                    <include name="cancellingNatureChangeKeepsOriginalPumpDriver" />
+                    <include name="changingNatureKeepsSameDriverIdentityAndReopenedChoice" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ConcreteDriverNatureTest">
+                <methods>
+                    <include name="cancellingClearedIdentityKeepsOriginalSavedDriverIdentity" />
+                    <include name="identityNumberInputRejectsAlphabeticCharacters" />
+                    <include name="savingDriverNaturePreservesIdentityAndReopenedSelection" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ConcreteDriversCoverageTest">
+                <methods>
+                    <include name="abandoningFormDoesNotSave" />
+                    <include name="cancelDeletionKeepsOwnedRecord" />
+                    <include name="cancelEditingKeepsOriginalNamesAndStoredDetails" />
+                    <include name="confirmDeletionRemovesOwnedRecord" />
+                    <include name="createsAndReadsBackExactOwnedRecord" />
+                    <include name="editsOwnedRecordWithoutCreatingAnother" />
+                    <include name="missingRequiredFieldCannotPersist" />
+                    <include name="savedNotesSurviveReopening" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ConcreteDriversListValuesTest">
+                <methods>
+                    <include name="ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="clearingSearchRestoresBothRecordsWithCorrectCodes" />
+                    <include name="descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="exactNameSearchShowsOnlySelectedRecord" />
+                    <include name="listMatchesBothOwnedNamesAndCodes" />
+                    <include name="missingNameSearchReturnsNoRecords" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

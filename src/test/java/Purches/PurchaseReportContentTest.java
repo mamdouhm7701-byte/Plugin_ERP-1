@@ -2,16 +2,12 @@
 package Purches;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
-
 import TestSupport.DecimalAmountAssertions;
 import TestSupport.ReportTableAssertions;
-
 import io.qameta.allure.Allure;
-
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.*;
-
-import java.util.*;
 
 public final class PurchaseReportContentTest extends PurchaseScenarioTest {
     protected PurchaseDocumentKind kind() {
@@ -144,7 +140,7 @@ public final class PurchaseReportContentTest extends PurchaseScenarioTest {
                                     != 0)
                         throw new AssertionError(
                                 "تقرير مشتريات الأصناف أعاد ضريبة أو صافيًا يخالف فاتورة محفوظة"
-                                    + " بضريبة صفر لمورد وصنف غير ضريبيين؛ الكود "
+                                        + " بضريبة صفر لمورد وصنف غير ضريبيين؛ الكود "
                                         + code
                                         + "، ضريبة التقرير "
                                         + tax

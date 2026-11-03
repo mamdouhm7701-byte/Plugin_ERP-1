@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: المستخدمون؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="المستخدمون" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+    </listeners>
+    <test name="المستخدمون" preserve-order="true">
+        <classes>
+            <class name="CoverageTest.UsersCoverageTest">
+                <methods>
+                    <include name="createsLimitedUserAndReadsBack" />
+                    <include name="invalidUserNameCannotSave" />
+                    <include name="leavingFormDoesNotCreateAccount" />
+                    <include name="mismatchedPasswordsCannotSave" />
+                    <include name="rejectsExcessiveDiscountAllowance" />
+                </methods>
+            </class>
+            <class name="CoverageTest.UsersListValuesTest">
+                <methods>
+                    <include name="clearingSearchRestoresBothOwnedUsersWithCorrectColumns" />
+                    <include name="codeSearchShowsOnlyTheRequestedUserAndCorrectColumns" />
+                    <include name="fullNameSearchShowsExactOwnedUserIdentityRoleAndStatus" />
+                    <include name="loginNameSearchExcludesTheOtherOwnedUser" />
+                    <include name="missingSearchRemovesThePreviouslyDisplayedOwnedUser" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

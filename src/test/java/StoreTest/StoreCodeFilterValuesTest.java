@@ -3,16 +3,12 @@ package StoreTest;
 
 import Plugin_ERP.System_Modules.Login.StoreModel.*;
 import Plugin_ERP.Util.DisplayedTableRow;
-
 import TestSupport.DisplayedRowAssertions;
-
 import io.qameta.allure.Allure;
-
-import org.testng.Assert;
-import org.testng.annotations.*;
-
 import java.math.BigDecimal;
 import java.util.*;
+import org.testng.Assert;
+import org.testng.annotations.*;
 
 public final class StoreCodeFilterValuesTest extends StoreScenarioTest {
     private StoreMovementKind selected = StoreMovementKind.ADDITION;

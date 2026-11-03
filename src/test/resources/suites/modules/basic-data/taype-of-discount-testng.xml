@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: أنواع الخصومات؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="أنواع الخصومات" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+    </listeners>
+    <test name="أنواع الخصومات" preserve-order="true">
+        <classes>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.TaypeOfDiscountTest">
+                <methods>
+                    <include name="AssertArabicNameRequired" />
+                    <include name="AssertPercentageRequired" />
+                    <include name="AssertSecretCodeRequired" />
+                    <include name="DeleteTypeOfDiscount" />
+                    <include name="EditTypeOfDiscount" />
+                    <include name="ValidTaypeOfDiscountTest" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

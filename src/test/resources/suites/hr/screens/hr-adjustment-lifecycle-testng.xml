@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: تعديل قيمة استحقاق أو استقطاع؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="تعديل قيمة استحقاق أو استقطاع" parallel="none" configfailurepolicy="continue">
+    <listeners />
+    <test name="تعديل قيمة استحقاق أو استقطاع" preserve-order="true">
+        <classes>
+            <class name="HumanResourcesTest.HrAdjustmentLifecycleTest">
+                <methods>
+                    <include name="cancellingDeleteKeepsAdjustment" />
+                    <include name="createsAdjustmentUsingBasicSalary" />
+                    <include name="deletesAdjustment" />
+                    <include name="displaysAdjustmentColumns" />
+                    <include name="fourHoursOfFiveThousandEqualHalfDay" />
+                    <include name="oneDayOfFiveThousandUsesAverageMonth" />
+                    <include name="tenPercentOfFiveThousandIsFiveHundred" />
+                    <include name="updatesAdjustmentValue" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

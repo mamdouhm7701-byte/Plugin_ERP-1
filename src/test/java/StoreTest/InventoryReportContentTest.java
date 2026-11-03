@@ -2,15 +2,12 @@
 package StoreTest;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
-
 import TestSupport.ReportTableAssertions;
-
-import org.testng.Assert;
-import org.testng.annotations.Test;
-
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
+import org.testng.Assert;
+import org.testng.annotations.Test;
 
 public final class InventoryReportContentTest extends InventoryCoverageScenario {
     protected String endpoint() {

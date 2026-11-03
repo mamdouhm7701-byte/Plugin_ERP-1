@@ -3,14 +3,11 @@ package SpecialSalesTest;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
 import Plugin_ERP.System_Modules.Login.SpecialSales.*;
-
 import TestSupport.ReportTableAssertions;
-
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
-
-import java.util.*;
 
 public final class PointCustomerReportContentTest extends SpecialSalesScenario {
     private record Source(String code, String name, String phone, String notes, String date) {}

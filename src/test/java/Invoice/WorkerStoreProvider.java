@@ -4,10 +4,8 @@
 package Invoice;
 
 import TestSupport.*;
-
-import org.openqa.selenium.WebDriver;
-
 import java.util.*;
+import org.openqa.selenium.WebDriver;
 
 public final class WorkerStoreProvider implements WorkerStorePool.Access {
     private final WebDriver driver;
@@ -27,7 +25,7 @@ public final class WorkerStoreProvider implements WorkerStorePool.Access {
                                 Plugin_ERP.Util.VueComponentAccess.execute(
                                         driver,
                                         "const"
-                                            + " root=erpVue.root();if(root.$store.getters['app/currentBranch']?.id===arguments[0].id)root.$store.commit('app/setCurrentBranch',arguments[0])",
+                                                + " root=erpVue.root();if(root.$store.getters['app/currentBranch']?.id===arguments[0].id)root.$store.commit('app/setCurrentBranch',arguments[0])",
                                         branch));
     }
 

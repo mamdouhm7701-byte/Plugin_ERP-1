@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-03",
+  "type": "LOCAL_SELECTION_CONTRACTS_ONLY",
+  "head": "60aa81bb184af6712f5c87709599b001be99c275",
+  "scope": "Remove restaurant table/order smoke selections and automatic restaurant policy/additional-tax smoke expansion. Retain moved order save in Restaurant Business checks. Other level coverage preserved.",
+  "coreSmokeMethods": 11,
+  "activitiesVerified": [
+    "Public",
+    "Restaurant",
+    "Construction",
+    "Concrete",
+    "CarShowroom"
+  ],
+  "browserCountsVerified": [
+    1,
+    3
+  ],
+  "passedAcrossLatestPerClassResults": 137,
+  "failuresRemaining": 0,
+  "skipped": 0,
+  "resultFiles": [
+    "target/smoke-business-isolation-final-results/testng-results.xml (non-SuiteDefinitions classes)",
+    "target/smoke-business-definition-current-results/testng-results.xml"
+  ],
+  "verificationNotes": "Older cached compilation lacked newer CI-only classes. Compiled those current classes locally and reran SuiteDefinitions successfully. Earlier raw failed reports retained; no assertions weakened. Original restaurant selection expectations updated to the explicit new scope.",
+  "liveErpExecuted": false,
+  "applicationDataMutated": false,
+  "userConfigurationPreserved": "Existing WebData.properties modification untouched."
+}

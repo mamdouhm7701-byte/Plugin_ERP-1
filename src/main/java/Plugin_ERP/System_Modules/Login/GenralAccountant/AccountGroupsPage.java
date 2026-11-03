@@ -3,15 +3,12 @@ package Plugin_ERP.System_Modules.Login.GenralAccountant;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ScreenPage;
 import Plugin_ERP.Util.*;
-
 import io.qameta.allure.Step;
-
-import org.openqa.selenium.*;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.time.Duration;
 import java.util.*;
 import java.util.function.Predicate;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public final class AccountGroupsPage {
     private final WebDriver driver;

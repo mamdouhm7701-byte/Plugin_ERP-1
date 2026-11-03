@@ -1,10 +1,9 @@
 /* شرح الملف: يراجع ربط قيم الصف بعناوين الأعمدة حتى مع نص الفرز، ويرفض الأعمدة المكررة أو الصف الناقص. */
 package Plugin_ERP.Util;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.util.*;
 
 public final class DisplayedTableRowTest {
     @Test

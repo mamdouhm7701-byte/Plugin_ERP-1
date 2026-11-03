@@ -56,7 +56,8 @@ public final class HrEmployeePage {
                             Object view =
                                     VueComponentAccess.execute(
                                             d,
-                                            "return erpVue.root().$router.currentRoute.matched.at(-1)?.instances?.default?.$el");
+                                            "return"
+                                                    + " erpVue.root().$router.currentRoute.matched.at(-1)?.instances?.default?.$el");
                             if (!(view instanceof WebElement root)) return false;
                             for (var button :
                                     root.findElements(
@@ -138,24 +139,24 @@ public final class HrEmployeePage {
         VueComponentAccess.execute(
                 driver,
                 """
-            window.__hrEmployeeWrites=[];
-            window.__hrEmployeeErrors=[];
-            if(!window.__hrEmployeeErrorCapture){
-              window.addEventListener('error',e=>window.__hrEmployeeErrors.push({name:e.error?.name||'Error',message:String(e.message||'').replace(/https?:[^\\s]+/g,'[URL]')}));
-              window.__hrEmployeeErrorCapture=true;
-            }
-            const store=erpVue.root().$store;
-            if(!store.__hrEmployeeCapture){
-              const dispatch=store.dispatch.bind(store);store.dispatch=function(action,payload,...rest){
-                if(['app/create','app/update'].includes(action)&&payload?.url==='employees'){
-                  if(!payload.data?.arabicName?.startsWith('QA-HR-'))throw Error('Refusing non-owned employee write');
-                  const attempt={action,status:'PENDING'};window.__hrEmployeeWrites.push(attempt);
-                  return dispatch(action,payload,...rest).then(data=>{attempt.status='SAVED';return data;},error=>{attempt.status='FAILED';attempt.httpStatus=error?.status||0;attempt.error=error?.data||null;throw error;});
+                window.__hrEmployeeWrites=[];
+                window.__hrEmployeeErrors=[];
+                if(!window.__hrEmployeeErrorCapture){
+                  window.addEventListener('error',e=>window.__hrEmployeeErrors.push({name:e.error?.name||'Error',message:String(e.message||'').replace(/https?:[^\\s]+/g,'[URL]')}));
+                  window.__hrEmployeeErrorCapture=true;
                 }
-                return dispatch(action,payload,...rest);
-              };store.__hrEmployeeCapture=true;
-            }
-            """);
+                const store=erpVue.root().$store;
+                if(!store.__hrEmployeeCapture){
+                  const dispatch=store.dispatch.bind(store);store.dispatch=function(action,payload,...rest){
+                    if(['app/create','app/update'].includes(action)&&payload?.url==='employees'){
+                      if(!payload.data?.arabicName?.startsWith('QA-HR-'))throw Error('Refusing non-owned employee write');
+                      const attempt={action,status:'PENDING'};window.__hrEmployeeWrites.push(attempt);
+                      return dispatch(action,payload,...rest).then(data=>{attempt.status='SAVED';return data;},error=>{attempt.status='FAILED';attempt.httpStatus=error?.status||0;attempt.error=error?.data||null;throw error;});
+                    }
+                    return dispatch(action,payload,...rest);
+                  };store.__hrEmployeeCapture=true;
+                }
+                """);
         clickSave();
         try {
             new WebDriverWait(driver, Duration.ofSeconds(30))
@@ -165,18 +166,19 @@ public final class HrEmployeePage {
                                     Boolean.TRUE.equals(
                                             VueComponentAccess.execute(
                                                     d,
-                                                    "return erpVue.root()?.$router?.currentRoute?.path.replace(/\\/+$/g,'')==='/employees'")));
+                                                    "return"
+                                                            + " erpVue.root()?.$router?.currentRoute?.path.replace(/\\/+$/g,'')==='/employees'")));
         } catch (TimeoutException failure) {
             Object evidence =
                     VueComponentAccess.execute(
                             driver,
                             """
-                const queue=[erpVue.root()];let owned=null;
-                while(queue.length){const v=queue.shift();if(v.selectedItem?.arabicName?.startsWith('QA-HR-'))owned=v.selectedItem;queue.push(...(erpVue.children(v)||[]));}
-                const pending=[erpVue.root()],providers=[];while(pending.length){const v=pending.shift();
-                  if(v.$options?.name==='ValidationProvider'&&v.errors?.length)providers.push({name:v.name,errors:v.errors});pending.push(...erpVue.children(v));}
-                return {writes:window.__hrEmployeeWrites||[],form:owned,providers,clientErrors:window.__hrEmployeeErrors||[],validation:[...document.querySelectorAll('.invalid-feedback,.swal2-html-container,.toastification-title')].filter(e=>e.getClientRects().length).map(e=>e.textContent.trim())};
-                """);
+                            const queue=[erpVue.root()];let owned=null;
+                            while(queue.length){const v=queue.shift();if(v.selectedItem?.arabicName?.startsWith('QA-HR-'))owned=v.selectedItem;queue.push(...(erpVue.children(v)||[]));}
+                            const pending=[erpVue.root()],providers=[];while(pending.length){const v=pending.shift();
+                              if(v.$options?.name==='ValidationProvider'&&v.errors?.length)providers.push({name:v.name,errors:v.errors});pending.push(...erpVue.children(v));}
+                            return {writes:window.__hrEmployeeWrites||[],form:owned,providers,clientErrors:window.__hrEmployeeErrors||[],validation:[...document.querySelectorAll('.invalid-feedback,.swal2-html-container,.toastification-title')].filter(e=>e.getClientRects().length).map(e=>e.textContent.trim())};
+                            """);
             io.qameta.allure.Allure.addAttachment(
                     "HR employee save evidence",
                     "application/json",
@@ -199,8 +201,8 @@ public final class HrEmployeePage {
                 VueComponentAccess.executeAsync(
                         driver,
                         """
-   const done=arguments[arguments.length-1];erpVue.root().$store.dispatch('app/get',{url:arguments[0]}).then(data=>done({ok:true,data})).catch(e=>done({ok:false,status:e?.status||0}));
-   """,
+                        const done=arguments[arguments.length-1];erpVue.root().$store.dispatch('app/get',{url:arguments[0]}).then(data=>done({ok:true,data})).catch(e=>done({ok:false,status:e?.status||0}));
+                        """,
                         endpoint);
         if (!(result instanceof Map<?, ?> response) || !Boolean.TRUE.equals(response.get("ok")))
             throw new IllegalStateException("تعذر تأكيد بيانات موظف التجربة");
@@ -249,6 +251,8 @@ public final class HrEmployeePage {
                                     var values = DisplayedTableRow.values(row);
                                     if (code.toString().equals(values.get("الكود"))) return values;
                                 } catch (IllegalArgumentException loadingRow) {
+                                    Plugin_ERP.Bots.LogUtils.debug(
+                                            "Waiting for complete employee list columns");
                                 }
                             }
                             return null;

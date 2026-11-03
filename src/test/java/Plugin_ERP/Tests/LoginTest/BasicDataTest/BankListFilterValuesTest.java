@@ -3,19 +3,15 @@ package Plugin_ERP.Tests.LoginTest.BasicDataTest;
 
 import Plugin_ERP.Enums.Pages;
 import Plugin_ERP.System_Modules.Login.BasicData.BankPage;
-
 import TestSupport.BasicDataFixtures;
 import TestSupport.BasicDataScenarioTest;
-
 import io.qameta.allure.Allure;
-
-import org.openqa.selenium.support.ui.WebDriverWait;
-import org.testng.Assert;
-import org.testng.annotations.Test;
-
 import java.time.Duration;
 import java.util.UUID;
 import java.util.function.BooleanSupplier;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
+import org.testng.annotations.Test;
 
 public final class BankListFilterValuesTest extends BasicDataScenarioTest {
     private BasicDataFixtures.Record target, control;

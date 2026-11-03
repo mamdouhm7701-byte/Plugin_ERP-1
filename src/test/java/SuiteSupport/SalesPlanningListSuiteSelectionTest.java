@@ -1,12 +1,11 @@
 /* شرح الملف: يتأكد أن مراجعة عرض السعر وأمر البيع تختار حالتي الاستعراض فقط في المبيعات والملف المستقل، وتبقى خارج التشغيل السريع والتوازي غير المثبت. */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.XmlClass;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class SalesPlanningListSuiteSelectionTest {
     private static final String TYPE = "Invoice.SalesPlanningListValuesTest";

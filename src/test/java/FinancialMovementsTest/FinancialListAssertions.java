@@ -4,7 +4,6 @@ package FinancialMovementsTest;
 import static TestSupport.DisplayedRowAssertions.*;
 
 import Plugin_ERP.System_Modules.Login.FinancialMovements.FinancialMovementKind;
-
 import java.util.*;
 
 final class FinancialListAssertions {

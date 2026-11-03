@@ -1,12 +1,11 @@
 /* شرح الملف: يثبت اختيار مراجعات التقارير الخمس فقط في المبيعات وملفها المستقل، مع ثبات الحزم السريعة والعزل. */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.XmlClass;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class SalesRelatedReportSuiteSelectionTest {
     private static final String TYPE = "Invoice.SalesRelatedReportContentTest";

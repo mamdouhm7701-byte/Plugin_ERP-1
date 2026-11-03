@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: استعراض المبيعات؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="استعراض المبيعات" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+    </listeners>
+    <test name="استعراض المبيعات" preserve-order="true">
+        <classes>
+            <class name="Invoice.InvoiceListTestCases">
+                <methods>
+                    <include name="AdjacentInvoicePagesHaveDistinctRowsAndReturnToFirst" />
+                    <include name="BroadValidInvoiceDateRangeKeepsTheInvoiceListAvailable" />
+                    <include name="BrowseInvoiceListShowsDefaultRows" />
+                    <include name="ChangingAppliedFilterRefreshesResults" />
+                    <include name="CombinedCodeAndDateFilterReturnsOnlyMatchingCode" />
+                    <include name="CombinedInvoiceFiltersAndSortingKeepBothConditions" />
+                    <include name="ConflictingInvoiceFiltersShowNoResults" />
+                    <include name="DateRangeWithoutRecordsShowsNoStaleRows" />
+                    <include name="EmptyFiltersAndRefreshKeepInvoiceListHealthy" />
+                    <include name="ExportInvoiceListToExcel" />
+                    <include name="ExportInvoiceListToPdf" />
+                    <include name="FilterCanBeAppliedFromAdvancedPage" />
+                    <include name="InvalidInvoiceDateRangeDoesNotReturnMisleadingRows" />
+                    <include name="InvoiceDropdownFilterCanSelectAnExistingOption" />
+                    <include name="InvoiceListTableShowsColumnsAndAlignedRows" />
+                    <include name="InvoiceMovementTypeCanBeFilteredAndResetToAll" />
+                    <include name="InvoicePageSizeCanBeSelected" />
+                    <include name="InvoicePageSizeOptionsAreExpected" />
+                    <include name="InvoiceRowsDoNotRepeatAcrossAdjacentPages" />
+                    <include name="InvoiceTablePageSizeCanExceedSmallResultSet" />
+                    <include name="LastInvoicePageDisablesNext" />
+                    <include name="NotFoundInvoiceTextFiltersShowEmptyState" />
+                    <include name="PageSizeWorksWithFilterAndSortAndSmallResultSet" />
+                    <include name="PaginationCanOpenAnExplicitPageNumber" />
+                    <include name="PaginationMovesForwardAndBack" />
+                    <include name="PaginationPreservesFilterAndSortAndResetsPageForNewFilter" />
+                    <include name="PartialCodeFilterReturnsOnlyMatchingRows" />
+                    <include name="PaymentStatusAllRestoresUnrestrictedResults" />
+                    <include name="PaymentStatusFilterShowsOnlySelectedStatus" />
+                    <include name="PreviousIsDisabledOnFirstInvoicePage" />
+                    <include name="RefreshAfterApplyingFilterKeepsAConsistentState" />
+                    <include name="ResetInvoiceFiltersReturnsToDefaultResults" />
+                    <include name="SortingByDateColumn" />
+                    <include name="SortingInvoiceCodeAscendingAndDescending" />
+                    <include name="SwitchingPageNumberAndPageSizeFromLaterPageWorks" />
+                    <include name="ValidAndSingleDayInvoiceDateRangesAreAccepted" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesListCoverageTest">
+                <methods>
+                    <include name="clearingCodeRestoresOwnCustomerScope" />
+                    <include name="dateRangeWithoutOwnRecordsClearsStaleRows" />
+                    <include name="documentTypeFilterSeparatesOwnedSalesDocuments" />
+                    <include name="exactCodeFilterFindsOwnedDocument" />
+                    <include name="exportsOwnFilteredListToExcel" />
+                    <include name="exportsOwnFilteredListToPdf" />
+                    <include name="notesFilterFindsOwnedDocument" />
+                    <include name="ownCustomerFilterReturnsOnlyOwnDocuments" />
+                    <include name="ownedAgentFilterKeepsOnlyOwnDocuments" />
+                    <include name="pageSizeKeepsOwnedResults" />
+                    <include name="paginationHasNoDuplicatesAndReturnsToFirst" />
+                    <include name="paymentStatusesMatchOwnedAmounts" />
+                    <include name="singleDayDateRangeKeepsOwnDocuments" />
+                    <include name="sortingCodeKeepsOwnedRecords" />
+                    <include name="unmatchedCodeShowsNoOwnDocuments" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

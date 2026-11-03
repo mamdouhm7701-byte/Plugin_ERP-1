@@ -1,10 +1,9 @@
 /* شرح الملف: فحوص محلية لملكية السجل قبل التنظيف. تسمح بوصف القيد اليومي المحجوز، وترفض الاعتماد على وصف شاشة أخرى أو علامة تجربة مختلفة، وتراجع تنظيف قيد انقطع التقاطه قبل الحسابات المرتبطة به. */
 package TestSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.util.*;
 
 public final class FixtureNameIdentityTest {
     @Test

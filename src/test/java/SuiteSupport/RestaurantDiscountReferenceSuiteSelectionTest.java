@@ -1,12 +1,11 @@
 /* شرح الملف: يثبت اختيار حالة مرجع خصم المطعم المقفول فقط، مع ثبات الحزم السريعة والعزل. */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.XmlClass;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class RestaurantDiscountReferenceSuiteSelectionTest {
     private static final String TYPE = "SpecialSalesTest.RestaurantDiscountReferenceTest";

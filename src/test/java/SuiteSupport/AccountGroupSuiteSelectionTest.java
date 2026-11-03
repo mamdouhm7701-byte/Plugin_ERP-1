@@ -1,12 +1,11 @@
 /* شرح الملف: يتأكد من اختيار حالات مجموعات الحسابات وشجرة الحسابات وجدول الحسابات مرة واحدة في ملفات المراجعة المناسبة، ويفصل مراجعة البيانات والبحث عن حالات الحفظ والحذف. */
 package SuiteSupport;
 
+import java.nio.file.Path;
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.internal.Parser;
-
-import java.nio.file.Path;
-import java.util.*;
 
 public final class AccountGroupSuiteSelectionTest {
     private static List<String> classes(String file) throws Exception {

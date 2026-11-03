@@ -6,16 +6,13 @@ import Plugin_ERP.BranchProfiles.BranchPolicies.*;
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
 import Plugin_ERP.System_Modules.Login.SpecialSales.*;
 import Plugin_ERP.Util.VueComponentAccess;
-
 import TestSupport.*;
-
-import org.testng.Assert;
-import org.testng.annotations.*;
-
 import java.math.*;
 import java.nio.file.*;
 import java.time.*;
 import java.util.*;
+import org.testng.Assert;
+import org.testng.annotations.*;
 
 public final class LoyaltyReportContentTest extends SpecialSalesScenario {
     private record Source(String phone, String code, String notes, String date) {}

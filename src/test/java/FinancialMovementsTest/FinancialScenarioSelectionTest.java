@@ -1,10 +1,9 @@
 /* شرح الملف: يحافظ على الحالات المشتركة الثماني في شاشات الحركات المالية السبع، ويتأكد أن تشغيل كلاس التقارير لا يضيف إليه اختبارات الحفظ والحذف والتصدير تلقائيًا. */
 package FinancialMovementsTest;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.util.*;
 
 public final class FinancialScenarioSelectionTest {
     @Test

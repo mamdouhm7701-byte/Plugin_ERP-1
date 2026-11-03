@@ -1,12 +1,11 @@
 /* شرح الملف: يثبت اختيار حالة بيانات ملصق الباركود فقط، مع ثبات الحزم السريعة والعزل. */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.XmlClass;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class ItemBarcodeReportSuiteSelectionTest {
     private static final String TYPE = "Invoice.ItemBarcodeReportContentTest";

@@ -5,14 +5,11 @@ import Plugin_ERP.BranchProfiles.*;
 import Plugin_ERP.BranchProfiles.BranchPolicies.*;
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
 import Plugin_ERP.Util.DocumentDates;
-
 import TestSupport.ReportTableAssertions;
-
-import org.testng.Assert;
-import org.testng.annotations.Test;
-
 import java.time.*;
 import java.util.*;
+import org.testng.Assert;
+import org.testng.annotations.Test;
 
 public final class AdvanceConsumptionReportContentTest extends SalesScenarioTest {
     private String code, dealer, otherDealer, date;
@@ -90,7 +87,7 @@ public final class AdvanceConsumptionReportContentTest extends SalesScenarioTest
         } catch (AssertionError missing) {
             throw new AssertionError(
                     "ADVANCE_CONSUMPTION_CASH_ORDER_MISSING: owned cash order paid345 net345 with"
-                        + " unchanged stock verified; own customer selected but order row absent",
+                            + " unchanged stock verified; own customer selected but order row absent",
                     missing);
         }
         Assert.assertEquals(

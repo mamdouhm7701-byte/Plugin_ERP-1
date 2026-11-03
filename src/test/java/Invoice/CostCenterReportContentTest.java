@@ -6,14 +6,11 @@ import Plugin_ERP.BranchProfiles.BranchPolicies.*;
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
 import Plugin_ERP.System_Modules.Login.Invoice.SalesCostCenterAllocationPage;
 import Plugin_ERP.Util.VueComponentAccess;
-
 import TestSupport.*;
-
-import org.testng.Assert;
-import org.testng.annotations.*;
-
 import java.time.Duration;
 import java.util.*;
+import org.testng.Assert;
+import org.testng.annotations.*;
 
 public final class CostCenterReportContentTest extends SalesScenarioTest {
     private BasicDataFixtures masters;

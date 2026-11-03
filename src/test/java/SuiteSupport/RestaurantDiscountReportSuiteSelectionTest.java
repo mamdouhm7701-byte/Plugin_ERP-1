@@ -1,12 +1,11 @@
 /* شرح الملف: يثبت اختيار حالات تقرير خصومات المطاعم الأربع فقط لنشاط المطاعم وضريبة الصافي دون إضافية، وبقاء الحزم السريعة ثابتة. */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.XmlClass;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class RestaurantDiscountReportSuiteSelectionTest {
     private static final String TYPE = "SpecialSalesTest.RestaurantDiscountReportContentTest";

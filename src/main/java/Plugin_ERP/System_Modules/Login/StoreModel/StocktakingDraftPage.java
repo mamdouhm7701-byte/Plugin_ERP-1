@@ -3,12 +3,9 @@ package Plugin_ERP.System_Modules.Login.StoreModel;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ScreenPage;
 import Plugin_ERP.Util.DisplayedTableRow;
-
 import io.qameta.allure.Step;
-
-import org.openqa.selenium.*;
-
 import java.util.*;
+import org.openqa.selenium.*;
 
 public final class StocktakingDraftPage extends ScreenPage {
     public StocktakingDraftPage(WebDriver driver) {

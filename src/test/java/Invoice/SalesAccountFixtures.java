@@ -4,10 +4,8 @@ package Invoice;
 import static Invoice.SalesTestData.fields;
 
 import Invoice.SalesTestData.Record;
-
-import org.testng.Assert;
-
 import java.util.*;
+import org.testng.Assert;
 
 final class SalesAccountFixtures {
     private final SalesTestData data;

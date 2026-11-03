@@ -3,13 +3,11 @@ package CoverageTest;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ConcreteMasterFormPage;
 import Plugin_ERP.System_Modules.Login.Coverage.ScreenPage;
-
-import org.testng.Assert;
-import org.testng.annotations.Test;
-
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import org.testng.Assert;
+import org.testng.annotations.Test;
 
 public final class ConcreteDriversCoverageTest extends MasterCoverageScenario {
     private Map<String, String> expectedDriver = Map.of();

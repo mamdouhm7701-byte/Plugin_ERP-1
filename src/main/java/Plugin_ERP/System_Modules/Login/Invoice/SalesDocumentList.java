@@ -3,10 +3,9 @@
  */
 package Plugin_ERP.System_Modules.Login.Invoice;
 
+import java.util.*;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
-
-import java.util.*;
 
 final class SalesDocumentList {
     private final SalesModulePage page;
@@ -38,10 +37,10 @@ final class SalesDocumentList {
         return Boolean.TRUE.equals(
                 page.js(
                         "const q=[erpVue.root()];let table,owner;while(q.length){const"
-                            + " v=q.shift();q.push(...(erpVue.children(v)||[]));if(v.$options.methods?.invoiceProvider)owner=v;if(v.$options.name==='BTable'&&v.$el?.getClientRects().length&&v.$el.closest('.ps-list-page'))table=v;}return"
-                            + " Boolean(table&&owner&&!table.computedBusy&&!owner.isTableBusy&&performance.getEntriesByType('resource').some(r=>{try{return"
-                            + " /\\/SalesTransactions$/i.test(new"
-                            + " URL(r.name).pathname)}catch(e){return false}}))"));
+                                + " v=q.shift();q.push(...(erpVue.children(v)||[]));if(v.$options.methods?.invoiceProvider)owner=v;if(v.$options.name==='BTable'&&v.$el?.getClientRects().length&&v.$el.closest('.ps-list-page'))table=v;}return"
+                                + " Boolean(table&&owner&&!table.computedBusy&&!owner.isTableBusy&&performance.getEntriesByType('resource').some(r=>{try{return"
+                                + " /\\/SalesTransactions$/i.test(new"
+                                + " URL(r.name).pathname)}catch(e){return false}}))"));
     }
 
     void slApplyListFilters() {
@@ -81,8 +80,8 @@ final class SalesDocumentList {
         return (List<Map<String, Object>>)
                 page.js(
                         "const q=[erpVue.root()];while(q.length){const"
-                            + " v=q.shift();q.push(...(erpVue.children(v)||[]));if(v.$options.name==='BTable'&&v.$el?.getClientRects().length&&v.$el.closest('.ps-list-page')&&Array.isArray(v.$data.localItems))return"
-                            + " JSON.parse(JSON.stringify(v.$data.localItems));}return []");
+                                + " v=q.shift();q.push(...(erpVue.children(v)||[]));if(v.$options.name==='BTable'&&v.$el?.getClientRects().length&&v.$el.closest('.ps-list-page')&&Array.isArray(v.$data.localItems))return"
+                                + " JSON.parse(JSON.stringify(v.$data.localItems));}return []");
     }
 
     void slWaitListIds(Set<Object> expected) {

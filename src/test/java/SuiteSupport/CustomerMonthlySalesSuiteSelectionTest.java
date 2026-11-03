@@ -1,12 +1,11 @@
 /* شرح الملف: يثبت اختيار مراجعة مبيعات العميل بالشهور مرة واحدة، دون إضافتها للحزم السريعة أو التوازي غير المعتمد. */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.XmlClass;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class CustomerMonthlySalesSuiteSelectionTest {
     private static final String TYPE = "Invoice.CustomerMonthlySalesContentTest";

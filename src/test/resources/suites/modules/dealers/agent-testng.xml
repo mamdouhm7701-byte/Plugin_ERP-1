@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: المناديب؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="المناديب" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+        <listener class-name="SuiteSupport.ScreenDataRows" />
+    </listeners>
+    <test name="المناديب" preserve-order="true">
+        <parameter name="screen.rows.DealerModelTest.DealerListValuesTest" value="AGENTS" />
+        <classes>
+            <class name="DealerModelTest.AgentTest">
+                <methods>
+                    <include name="AG_001_AgentListStructure" />
+                    <include name="AG_002_CloseAgentFormWithoutSaving" />
+                    <include name="AG_003_CancelAgentEditWithoutSaving" />
+                    <include name="AG_004_CancelAgentDelete" />
+                    <include name="AG_005_OwnedAgentCreateEditDelete" />
+                    <include name="AddAgentByAllProducts" />
+                    <include name="AddAgentBySearchProduct" />
+                    <include name="AddAgentFDAtaFirstPAge" />
+                    <include name="AddAgentFDAtaSecondPAgeForAgentCommission" />
+                    <include name="AddAgentThirdPageProductCommission" />
+                    <include name="AddAgentWithChoseItem" />
+                    <include name="AseertAgentNaturalRequired" />
+                    <include name="AseertArabicNameRequired" />
+                    <include name="AseertErrorMessageWhenAddTheSamePrecentge" />
+                    <include name="Delete" />
+                    <include name="ExportAgentsToExcel" />
+                    <include name="ExportAgentsToPdf" />
+                </methods>
+            </class>
+            <class name="DealerModelTest.DealerListValuesTest">
+                <methods>
+                    <include name="ownedDealerNameAndCodeAppearUnderTheirColumns" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

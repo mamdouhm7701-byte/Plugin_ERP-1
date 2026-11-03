@@ -1,12 +1,11 @@
 /* شرح الملف: يتأكد أن مراجعة استعراض المصروفات والإيرادات تشغل حالاتها الست فقط، وتدخل مجموعة الحركات المالية مرة واحدة، دون إضافة وقت إلى التشغيل السريع أو تشغيل خطوات عامة مكررة. */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.XmlClass;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class TypedFinancialListSuiteSelectionTest {
     private static final String TYPE = "FinancialMovementsTest.FinancialTypedListValuesTest";

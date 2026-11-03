@@ -4,16 +4,14 @@
 package DealerModelTest;
 
 import DealerModelTest.DealerFixtureApi.ApiFailure;
-
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 final class DealerTestData implements AutoCloseable {
 
@@ -45,7 +43,7 @@ final class DealerTestData implements AutoCloseable {
                                 Plugin_ERP.Util.VueComponentAccess.execute(
                                         d,
                                         "return"
-                                            + " Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)"));
+                                                + " Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)"));
     }
 
     private int scenarioSequence;

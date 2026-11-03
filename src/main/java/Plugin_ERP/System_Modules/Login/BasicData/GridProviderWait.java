@@ -3,11 +3,10 @@
  */
 package Plugin_ERP.System_Modules.Login.BasicData;
 
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.time.Duration;
 import java.util.Locale;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 final class GridProviderWait {
     private final WebDriver driver;

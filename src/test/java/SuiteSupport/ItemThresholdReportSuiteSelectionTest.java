@@ -1,12 +1,11 @@
 /* شرح الملف: يثبت اختيار حالات الأصناف الثلاثة مرة واحدة في المخازن ومراجعة التقارير وملفها المستقل، مع بقاء التشغيل السريع دون تغيير. */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.XmlClass;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class ItemThresholdReportSuiteSelectionTest {
     private static final String TYPE = "Invoice.ItemThresholdReportContentTest";

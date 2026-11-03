@@ -2,15 +2,11 @@
 package CoverageTest;
 
 import Plugin_ERP.System_Modules.Login.Coverage.UsersListPage;
-
 import TestSupport.*;
-
 import io.qameta.allure.Allure;
-
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.*;
-
-import java.util.*;
 
 public final class UsersListValuesTest extends BasicDataScenarioTest {
     private BasicDataFixtures.Record first, second;

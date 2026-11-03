@@ -2,10 +2,8 @@
 package Invoice;
 
 import Plugin_ERP.BranchProfiles.BranchProfiles;
-
-import org.testng.Assert;
-
 import java.util.*;
+import org.testng.Assert;
 
 final class PostedStatementFixture implements AutoCloseable {
     record Account(String name, String code) {}

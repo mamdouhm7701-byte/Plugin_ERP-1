@@ -4,17 +4,14 @@ package CoverageTest;
 import Plugin_ERP.System_Modules.Login.Coverage.ScreenPage;
 import Plugin_ERP.Util.DisplayedTableRow;
 import Plugin_ERP.Util.SearchInput;
-
 import TestSupport.BasicDataFixtures;
 import TestSupport.BasicDataScenarioTest;
-
+import java.time.Duration;
+import java.util.*;
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.time.Duration;
-import java.util.*;
 
 public abstract class ActivityNamedMasterListScenario extends BasicDataScenarioTest {
     protected abstract String endpoint();
@@ -189,7 +186,7 @@ public abstract class ActivityNamedMasterListScenario extends BasicDataScenarioT
             if (TestSupport.MasterSortFailureEvidence.indicatesIgnoredOrder(state))
                 throw new AssertionError(
                         "ACTIVITY_MASTER_SORT_ORDER_IGNORED: native column indicates requested"
-                            + " direction but same complete owned code set has different order",
+                                + " direction but same complete owned code set has different order",
                         failure);
             throw failure;
         }

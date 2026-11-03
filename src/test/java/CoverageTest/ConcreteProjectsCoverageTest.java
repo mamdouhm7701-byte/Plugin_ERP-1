@@ -2,7 +2,6 @@
 package CoverageTest;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ScreenPage;
-
 import org.testng.annotations.Test;
 
 public final class ConcreteProjectsCoverageTest extends MasterCoverageScenario {

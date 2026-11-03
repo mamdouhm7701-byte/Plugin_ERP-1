@@ -1,12 +1,11 @@
 /* شرح الملف: يثبت اختيار مراجعة رقم الطاولة وخطأ عرض الرمز مرة واحدة، وبقاء الحزم السريعة دون تغيير. */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.XmlClass;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class TableQrReportSuiteSelectionTest {
     private static final String TYPE = "SpecialSalesTest.TableQrReportContentTest";

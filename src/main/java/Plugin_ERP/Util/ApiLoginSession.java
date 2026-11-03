@@ -1,12 +1,11 @@
 /* شرح الملف: يدخل بطلب المصادقة نفسه، ويجهز المتصفحات التالية بتصريح مؤقت لنفس البيئة والحساب دون كتابة بيانات الدخول كل مرة. */
 package Plugin_ERP.Util;
 
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.time.Duration;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public final class ApiLoginSession {
     private record Session(String profile, long created) {}
@@ -119,6 +118,9 @@ public final class ApiLoginSession {
                     authenticated(driver);
                     return;
                 } catch (org.openqa.selenium.TimeoutException failure) {
+                    Plugin_ERP.Bots.LogUtils.debug(
+                            "Cached login session was not authenticated; returning to the login"
+                                    + " page");
                     SESSIONS.remove(key, session);
                     driver.get(origin + "#/login");
                     wait.until(

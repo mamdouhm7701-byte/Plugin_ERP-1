@@ -3,13 +3,10 @@ package Plugin_ERP.Tests.LoginTest.BasicDataTest;
 
 import Plugin_ERP.Enums.Pages;
 import Plugin_ERP.System_Modules.Login.BasicData.TypesofdiscountsPage;
-
 import TestSupport.BasicDataScenarioTest;
 import TestSupport.DecimalAmountAssertions;
 import TestSupport.DiscountTypeFixtureValues;
-
 import io.qameta.allure.Allure;
-
 import org.testng.Assert;
 import org.testng.annotations.*;
 

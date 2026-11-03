@@ -3,14 +3,6 @@
  */
 package SuiteSupport;
 
-import org.testng.Assert;
-import org.testng.annotations.DataProvider;
-import org.testng.annotations.Test;
-import org.testng.xml.XmlClass;
-import org.testng.xml.XmlSuite;
-import org.testng.xml.XmlTest;
-import org.testng.xml.internal.Parser;
-
 import java.lang.reflect.Method;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -18,6 +10,13 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.regex.Pattern;
+import org.testng.Assert;
+import org.testng.annotations.DataProvider;
+import org.testng.annotations.Test;
+import org.testng.xml.XmlClass;
+import org.testng.xml.XmlSuite;
+import org.testng.xml.XmlTest;
+import org.testng.xml.internal.Parser;
 
 public final class SuiteDefinitionsTest {
     private static final Path RESOURCES = Path.of("src", "test", "resources");
@@ -110,7 +109,7 @@ public final class SuiteDefinitionsTest {
         List<String> regression = selectedCases("regression");
         Assert.assertEquals(
                 smoke.size(),
-                13,
+                11,
                 "Core availability plus representative new screens and access protection");
         Assert.assertEquals(
                 sanity.size(), 57, "Focused screen checks plus one account-group list data case");
@@ -141,7 +140,6 @@ public final class SuiteDefinitionsTest {
         Assert.assertTrue(
                 smoke.containsAll(
                         Set.of(
-                                "CoverageTest.TablesCoverageTest#createsAndReadsBackExactOwnedRecord",
                                 "StoreTest.StocktakingCoverageTest#savesFractionalQuantityAndChecksStockEffect",
                                 "Invoice.UnderReviewCoverageTest#savesUnderReviewWithoutPostingInventory",
                                 "CoverageTest.PermissionsCoverageTest#unauthenticatedDirectRouteRequiresLogin")));
@@ -198,7 +196,9 @@ public final class SuiteDefinitionsTest {
         List<String> smoke = selectedCases("smoke");
         List<String> sanity = selectedCases("sanity");
         Assert.assertTrue(smoke.contains(pos + "savesCashWithOwnedPayment"));
-        Assert.assertTrue(smoke.contains(restaurant + "savesPaidExternalOrder"));
+        Assert.assertFalse(smoke.stream().anyMatch(c -> c.startsWith(restaurant)));
+        Assert.assertFalse(
+                smoke.stream().anyMatch(c -> c.startsWith("CoverageTest.TablesCoverageTest#")));
         Assert.assertTrue(
                 sanity.containsAll(
                         Set.of(

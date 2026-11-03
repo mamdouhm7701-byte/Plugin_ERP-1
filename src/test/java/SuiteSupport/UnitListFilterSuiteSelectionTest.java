@@ -1,11 +1,10 @@
 /* شرح الملف: يثبت وجود مراجعات استعراض الوحدات الأربع في ملفها المستقل ومجموعة الأصناف، مع عدم إضافتها للحزم السريعة أو التشغيل المتوازي. */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class UnitListFilterSuiteSelectionTest {
     private static final String TYPE = "ProductsTest.UnitListFilterValuesTest";

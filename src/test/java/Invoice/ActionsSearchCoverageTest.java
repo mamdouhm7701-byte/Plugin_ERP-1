@@ -3,14 +3,11 @@ package Invoice;
 
 import Plugin_ERP.System_Modules.Login.Invoice.SalesActionsPage;
 import Plugin_ERP.Util.DocumentDates;
-
 import io.qameta.allure.Allure;
-
-import org.testng.Assert;
-import org.testng.annotations.*;
-
 import java.math.BigInteger;
 import java.time.LocalDate;
+import org.testng.Assert;
+import org.testng.annotations.*;
 
 public final class ActionsSearchCoverageTest extends SalesScenarioTest {
     private SalesTestData.Record source;

@@ -31,6 +31,7 @@ final class ReportReadiness {
             return driver.findElements(TEXT).stream()
                     .anyMatch(element -> !element.getText().trim().isEmpty());
         } catch (NoSuchElementException | StaleElementReferenceException replaced) {
+            LogUtils.debug("Report content is being replaced; waiting for the next stable render");
             return false;
         }
     }

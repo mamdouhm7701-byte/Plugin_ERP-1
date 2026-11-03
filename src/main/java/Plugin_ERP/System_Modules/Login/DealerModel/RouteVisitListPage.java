@@ -4,12 +4,9 @@ package Plugin_ERP.System_Modules.Login.DealerModel;
 import Plugin_ERP.Enums.Pages;
 import Plugin_ERP.System_Modules.Login.Coverage.ScreenPage;
 import Plugin_ERP.Util.*;
-
 import io.qameta.allure.Step;
-
-import org.openqa.selenium.*;
-
 import java.util.*;
+import org.openqa.selenium.*;
 
 public final class RouteVisitListPage extends ScreenPage {
     public RouteVisitListPage(WebDriver driver) {

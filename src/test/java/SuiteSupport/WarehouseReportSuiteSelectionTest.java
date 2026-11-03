@@ -1,12 +1,11 @@
 /* شرح الملف: يثبت اختيار تقارير إذن الاستلام والتالف الأربع فقط في المخازن وملفها المستقل، مع ثبات الحزم السريعة والعزل. */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.XmlClass;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class WarehouseReportSuiteSelectionTest {
     private static final String TYPE = "StoreTest.WarehouseReportContentTest";

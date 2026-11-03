@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: الموظفون وتبويبات بياناتهم؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="الموظفون وتبويبات بياناتهم" parallel="none" configfailurepolicy="continue">
+    <listeners />
+    <test name="الموظفون وتبويبات بياناتهم" preserve-order="true">
+        <classes>
+            <class name="HumanResourcesTest.HrEmployeeAccountingLinkTest">
+                <methods>
+                    <include name="assignsEmployeeAccountingLink" />
+                    <include name="clearsOptionalEmployeeAccountingLink" />
+                    <include name="reopensEmployeeAccountingLink" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrEmployeeDependentsTest">
+                <methods>
+                    <include name="addsDependent" />
+                    <include name="createsEmployeeWithInitialDependent" />
+                    <include name="displaysDependentColumns" />
+                    <include name="rejectsInvalidDependentNumber" />
+                    <include name="rejectsMissingDependentName" />
+                    <include name="removesDependent" />
+                    <include name="updatesDependentField" />
+                    <include name="updatesDependentName" />
+                    <include name="updatesDependentPhone" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrEmployeeDocumentsTest">
+                <methods>
+                    <include name="cancelsPendingEmployeeAttachment" />
+                    <include name="rejectsOversizedEmployeeAttachment" />
+                    <include name="rejectsUnsupportedEmployeeAttachment" />
+                    <include name="savesEmployeeAttachment" />
+                    <include name="savesEmployeePhoto" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrEmployeeExportTest">
+                <methods>
+                    <include name="employeeExcelContainsEveryColumn" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrEmployeeFiltersTest">
+                <methods>
+                    <include name="filterReturnsMatchingEmployee" />
+                    <include name="hidingFiltersResetsTheirValues" />
+                    <include name="statusFilterSeparatesActiveAndSuspended" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrEmployeeImportTest">
+                <methods>
+                    <include name="downloadsEmployeeTemplate" />
+                    <include name="importsOneOwnedEmployee" />
+                    <include name="rejectsImportWithoutFile" />
+                    <include name="rejectsInvalidEmployeeWorkbook" />
+                    <include name="rejectsUnsupportedFile" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrEmployeeLifecycleTest">
+                <methods>
+                    <include name="cancellingDeleteKeepsEmployee" />
+                    <include name="createsEmployeeWithSelectedReferences" />
+                    <include name="createsEmployeeWithoutOptionalGender" />
+                    <include name="deletesUnusedEmployee" />
+                    <include name="displaysEmployeeReferencesInTheirColumns" />
+                    <include name="rejectsMissingRequiredField" />
+                    <include name="reopensEmployeeValues" />
+                    <include name="updatesEmployeeBasicSalary" />
+                    <include name="updatesEmployeeName" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrEmployeePersonalFieldsTest">
+                <methods>
+                    <include name="rejectsInvalidEmail" />
+                    <include name="reopensPersonalField" />
+                    <include name="updatesEmployeeDate" />
+                    <include name="updatesEmployeeEnglishName" />
+                    <include name="updatesEmployeeGender" />
+                    <include name="updatesEmployeeOption" />
+                    <include name="updatesEmployeeReference" />
+                    <include name="updatesEmployeeWorkStatus" />
+                    <include name="updatesPersonalField" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrEmployeeReportFiltersTest">
+                <methods>
+                    <include name="referenceFilterIncludesOnlyItsEmployee" />
+                    <include name="statusFilterMatchesEmployeeWorkStatus" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrEmployeeSalaryItemsTest">
+                <methods>
+                    <include name="addsSalaryItemToEmployee" />
+                    <include name="createsEmployeeWithInitialSalaryItem" />
+                    <include name="displaysEmployeeSalaryItemColumns" />
+                    <include name="rejectsDuplicateSalaryItem" />
+                    <include name="rejectsZeroSalaryItemValue" />
+                    <include name="removesEmployeeSalaryItem" />
+                    <include name="updatesEmployeeSalaryItemValue" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrEmployeeVacationBalanceTest">
+                <methods>
+                    <include name="addsVacationBalance" />
+                    <include name="createsEmployeeWithInitialVacationBalance" />
+                    <include name="displaysVacationBalanceColumns" />
+                    <include name="rejectsDeletingUsedVacationBalance" />
+                    <include name="rejectsDuplicateVacationBalance" />
+                    <include name="rejectsMissingVacationType" />
+                    <include name="rejectsNonPositiveBalance" />
+                    <include name="removesUnusedVacationBalance" />
+                    <include name="updatesVacationBalance" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

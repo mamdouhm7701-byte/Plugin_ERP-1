@@ -4,11 +4,9 @@
 package Plugin_ERP.System_Modules.Login.FinancialMovements;
 
 import Plugin_ERP.Util.FormInteractions;
-
+import java.util.*;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
-
-import java.util.*;
 
 final class FinancialChoiceControls {
     private final FinancialMovementPage owner;
@@ -80,8 +78,8 @@ final class FinancialChoiceControls {
                                                 .findElement(
                                                         By.xpath(
                                                                 "ancestor::div[contains(concat('"
-                                                                    + " ',normalize-space(@class),'"
-                                                                    + " '),' v-select ')][1]"))
+                                                                        + " ',normalize-space(@class),'"
+                                                                        + " '),' v-select ')][1]"))
                                                 .findElements(By.cssSelector(".vs__selected"))
                                                 .stream())
                         .filter(WebElement::isDisplayed)

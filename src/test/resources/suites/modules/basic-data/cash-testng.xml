@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: الخزن؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="الخزن" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+        <listener class-name="SuiteSupport.ScreenDataRows" />
+    </listeners>
+    <test name="الخزن" preserve-order="true">
+        <parameter name="screen.rows.Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest" value="SAFE" />
+        <parameter name="screen.rows.Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest" value="SAFE" />
+        <classes>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest">
+                <methods>
+                    <include name="clearingSearchRestoresOriginalVisibleRows" />
+                    <include name="exactNameFilterReturnsOnlyOwnedRecordWithItsValues" />
+                    <include name="unmatchedSearchRemovesPreviousOwnedResult" />
+                </methods>
+            </class>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest">
+                <methods>
+                    <include name="listShowsOwnedMasterCodeNameAndAssignedAccount" />
+                </methods>
+            </class>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.CashTest">
+                <methods>
+                    <include name="CashArabicNameWhitespaceIsRejected" />
+                    <include name="CashListDisplaysRecords" />
+                    <include name="CorrectArabicNameAfterValidationError" />
+                    <include name="EmptyCashFormIsRejected" />
+                    <include name="ExportSafesToExcel" />
+                    <include name="ExportSafesToPdf" />
+                    <include name="InvalidCashTest" />
+                    <include name="OpenCashCreationForm" />
+                    <include name="OptionalCashFieldsCanBeEmpty" />
+                    <include name="SearchSafesByCodeAndName" />
+                    <include name="WH_001_SafeListStructureIsDisplayed" />
+                    <include name="WH_002_CashCreationFormControlsAreDisplayed" />
+                    <include name="WH_003_CreateValidSafeAndVerifyFields" />
+                    <include name="WH_007_SaveSafeWithoutAccount" />
+                    <include name="WH_008_SaveSafeWithGeneralUnchecked" />
+                    <include name="WH_009_SaveSafeWithGeneralChecked" />
+                    <include name="WH_010_SaveSafeWithEmptyNotes" />
+                    <include name="WH_012_RapidDoubleSaveCreatesSingleSafe" />
+                    <include name="WH_014_CloseCreationFormWithoutSaving" />
+                    <include name="WH_017_SearchSafesByEnglishName" />
+                    <include name="WH_020_EditFormLoadsCurrentSafeName" />
+                    <include name="WH_021_EditOwnedTestSafeAndSave" />
+                    <include name="WH_022_CancelSafeEditWithoutSaving" />
+                    <include name="WH_023_DeleteOnlyOwnedTestSafe" />
+                    <include name="WH_024_CancelDeleteOfOwnedTestSafe" />
+                    <include name="WH_028_SafeListCanBeSortedByCode" />
+                    <include name="WH_029_ChangingPageSizeUpdatesVisibleRows" />
+                    <include name="WH_030_NavigateSafeListPagesWhenAvailable" />
+                    <include name="WH_031_NewSafeAppearsAfterListRefresh" />
+                    <include name="WH_032_SafePersistsAfterBrowserRefresh" />
+                    <include name="WH_035_ReopeningListDoesNotDuplicateSafe" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

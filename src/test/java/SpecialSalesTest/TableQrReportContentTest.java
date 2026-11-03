@@ -3,9 +3,7 @@ package SpecialSalesTest;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
 import Plugin_ERP.System_Modules.Login.SpecialSales.*;
-
 import TestSupport.ReportTableAssertions;
-
 import org.testng.Assert;
 import org.testng.annotations.Test;
 

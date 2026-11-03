@@ -3,11 +3,9 @@
 package SuiteSupport;
 
 import Plugin_ERP.BranchProfiles.BusinessRunRequest;
-
+import java.util.*;
 import org.testng.annotations.Test;
 import org.testng.xml.*;
-
-import java.util.*;
 
 final class BusinessLevelContracts {
     private BusinessLevelContracts() {}
@@ -16,12 +14,8 @@ final class BusinessLevelContracts {
             Set.of(
                     "SuiteSupport.BusinessProfileVerificationTest",
                     "Invoice.SelectedBranchSalesPolicyTest",
-                    "SpecialSalesTest.SelectedRestaurantPolicyTest",
                     "Invoice.ConstructionContractTest",
-                    "Invoice.CarShowroomSalesTest",
-                    "SpecialSalesTest.RestaurantMinimumAdditionalTaxTest",
-                    "SpecialSalesTest.RestaurantAdditionalTaxSmokeTest",
-                    "SpecialSalesTest.RestaurantItemBasedAdditionalTaxTest");
+                    "Invoice.CarShowroomSalesTest");
 
     private static final Set<String> E2E_CLASSES =
             Set.of(

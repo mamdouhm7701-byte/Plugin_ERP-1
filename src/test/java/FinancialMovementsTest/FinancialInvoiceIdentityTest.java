@@ -1,11 +1,10 @@
 /* شرح الملف: يمنع تكرار باركود صنف تجهيز الفاتورة بين الحالات، مع ثبات بيانات نفس الحالة وتنظيف الأصناف قبل مراجعها. */
 package FinancialMovementsTest;
 
-import org.testng.Assert;
-import org.testng.annotations.Test;
-
 import java.math.BigDecimal;
 import java.util.Map;
+import org.testng.Assert;
+import org.testng.annotations.Test;
 
 public final class FinancialInvoiceIdentityTest {
     @Test

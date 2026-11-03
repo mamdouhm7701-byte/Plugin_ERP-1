@@ -1955,5 +1955,148 @@
     ],
     "limits": "No live ERP suite or expansion; coverage incomplete; existing successes not promoted to manual execution. CI-only class absent from documentation classpath; excluded CI suite not included in manual counts.",
     "baselineAdvanced": false
+  },
+  "smoke_restaurant_isolation": {
+    "date": "2026-11-03",
+    "type": "LOCAL_SELECTION_CONTRACTS_ONLY",
+    "head": "60aa81bb184af6712f5c87709599b001be99c275",
+    "scope": "Remove restaurant table/order smoke selections and automatic restaurant policy/additional-tax smoke expansion. Retain moved order save in Restaurant Business checks. Other level coverage preserved.",
+    "coreSmokeMethods": 11,
+    "activitiesVerified": [
+      "Public",
+      "Restaurant",
+      "Construction",
+      "Concrete",
+      "CarShowroom"
+    ],
+    "browserCountsVerified": [
+      1,
+      3
+    ],
+    "passedAcrossLatestPerClassResults": 137,
+    "failuresRemaining": 0,
+    "skipped": 0,
+    "resultFiles": [
+      "target/smoke-business-isolation-final-results/testng-results.xml (non-SuiteDefinitions classes)",
+      "target/smoke-business-definition-current-results/testng-results.xml"
+    ],
+    "verificationNotes": "Older cached compilation lacked newer CI-only classes. Compiled those current classes locally and reran SuiteDefinitions successfully. Earlier raw failed reports retained; no assertions weakened. Original restaurant selection expectations updated to the explicit new scope.",
+    "liveErpExecuted": false,
+    "applicationDataMutated": false,
+    "userConfigurationPreserved": "Existing WebData.properties modification untouched.",
+    "previousObservedHead": "900c18289d4af4e9780d1cb3f433b2de42f38bfe",
+    "baselineAdvanced": false
+  },
+  "suite_organization": {
+    "date": "2026-11-03",
+    "scope": "Organized per-screen/per-module XML catalogue, comprehensive ERP regression, searchable multi-selection UI with existing business settings preserved",
+    "branch": "TestCodeex",
+    "previousObservedHead": "60aa81bb184af6712f5c87709599b001be99c275",
+    "currentHead": "60aa81bb184af6712f5c87709599b001be99c275",
+    "comparison": {
+      "previousRegression": 1035,
+      "currentRegression": 1340,
+      "preserved": 1035,
+      "added": 305,
+      "missingPrevious": []
+    },
+    "catalogEntries": 187,
+    "screenSelections": 167,
+    "moduleSelections": 16,
+    "mainLevels": 4,
+    "hrMethodsIndependent": 153,
+    "excluded": {
+      "compatibilityMethods": 40,
+      "maintenanceOrDiscoveryMethods": 3,
+      "loyaltyBlockedMethods": 4
+    },
+    "settingsRetained": [
+      "Cloud/Test",
+      "tenant and endpoint",
+      "credentials overrides",
+      "5activities",
+      "3taxPolicies",
+      "2discountLevels",
+      "2stocktakingMethods",
+      "restaurantAdditionalTax",
+      "1to6browserLimit",
+      "visible/headless"
+    ],
+    "verification": {
+      "fullLocalPassed": 1433,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "log": "target/suite-reorganization-final-local.log",
+      "result": "target/suite-reorganization-check/ci/surefire-reports/testng-results.xml",
+      "matrix": "All activity/tax/discount/stock/additional combinations checked locally; browser1/3 selection guards retained",
+      "pickerPreview": "target/suite-picker-preview.png",
+      "repeatGenerationIdentical": true,
+      "xmlParsing": "All187organizedXMLvalid",
+      "powershellParse": "No parser errors"
+    },
+    "limits": [
+      "No live ERP/HR suite executed in this task",
+      "Counts are unique method families before data-provider expansion and activity applicability",
+      "Four loyalty methods remain visibly blocked by existing cleanup reversal defect; not passed or silently dropped",
+      "Legacy entry paths preserved for compatibility and hidden in daily picker unless advanced selected",
+      "Earlier manual XLSX/HTML catalogue remains a dated snapshot; not regenerated during suite task"
+    ],
+    "baselineAdvanced": false,
+    "userChangesPreserved": [
+      "src/main/resources/WebData.properties"
+    ]
+  },
+  "github_run_readiness": {
+    "date": "2026-11-03",
+    "branch": "TestCodeex",
+    "head": "60aa81bb184af6712f5c87709599b001be99c275",
+    "scope": "Prepared manual GitHub ERP workflow and noninteractive entry, without dispatching CI or live ERP",
+    "files": [
+      ".github/workflows/erp-live.yml",
+      ".github/workflows/local-checks.yml",
+      "src/test/java/SuiteSupport/GitHubBusinessRun.java",
+      "src/test/java/SuiteSupport/GitHubBusinessRunTest.java",
+      "docs/testing/GITHUB_RUN_AR.md"
+    ],
+    "options": [
+      "suite/custom organized XML",
+      "Cloud/Test",
+      "tenant",
+      "five activities",
+      "three tax policies",
+      "two discounts",
+      "two stocktaking methods",
+      "restaurant additional tax",
+      "1to6 browsers",
+      "hosted/self-hosted erp label"
+    ],
+    "credentials": "Environment secrets only, optional tenant-prefixed secret names; no credential values recorded",
+    "lifecycle": "Existing owned API branch preparation, selected policy guards, capacity limits, fixtures and dependency cleanup reused; failed cleanup or capacity stop cannot report green",
+    "artifacts": "Always retain Allure/TestNG, validation and owned fixture/recovery journals; no credentials properties copied;14dayretention; Allure results/report use target/github-run/<runId>-<attempt> to prevent stale-result merging",
+    "triggers": "workflow_dispatch only; no live PR/push trigger; tenant/environment concurrency cancel=false",
+    "fixes": [
+      "Nine existing missing catch diagnostics resolved without changing poll/fallback behavior; maintainability0",
+      "Dated cleanup-layout Python expectations aligned with offline CI versus live suite separation; preserves exact method manifest",
+      "Applied existing Spotless formatter including pre-existing import/style violations needed for verify; no semantic refactor"
+    ],
+    "verification": {
+      "workflowYamlParsed": true,
+      "powershellSnippetsParsed": true,
+      "pythonWorkflowCommandsPassed": 8,
+      "maintainabilityViolations": 0,
+      "credentialViolations": 0,
+      "fullLocalTestsPreviouslyPassed": 1436,
+      "latestEntryTestsPassed": 4,
+      "latestEntryMavenVerify": "BUILD SUCCESS;target/github-readiness-entry-final.log",
+      "fullFinalVerify": "BUILD SUCCESS;1437passed0failures/errors/skips;target/github-readiness-release.log",
+      "isolatedReportsEntryVerify": "BUILD SUCCESS;4passed0failures/errors/skips;target/github-readiness-entry-isolation.log",
+      "spotless": "Full verify passed; existing formatter applied"
+    },
+    "externalReadiness": "GitHub Environments/secrets and self-hosted runner not configured or verified remotely; workflow must be in default branch before manual UI dispatch",
+    "liveExecuted": false,
+    "ciTriggered": false,
+    "committedOrPushed": false,
+    "baselineAdvanced": false
   }
 }

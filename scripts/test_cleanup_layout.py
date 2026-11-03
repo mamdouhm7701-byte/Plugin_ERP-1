@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 class CleanupLayoutTest(unittest.TestCase):
     def test_cleanup_groups_are_small_and_present_in_every_original_suite(self):
         for package, prefix, suites in [
-                ("Invoice", "Sales", ["ci-testng.xml", "sales-testng.xml", "Test-Data/SalesTest.xml", "additional/standalone/fixture-lifecycle-testng.xml"]),
-                ("Purches", "Purchase", ["ci-testng.xml", "purchases-testng.xml", "Test-Data/Purches.xml"])]:
+                ("Invoice", "Sales", ["ci-testng.xml", "Test-Data/SalesTest.xml", "additional/standalone/fixture-lifecycle-testng.xml"]),
+                ("Purches", "Purchase", ["ci-testng.xml", "Test-Data/Purches.xml"])]:
             groups = list((ROOT / "src/test/java" / package).glob(prefix + "*Cleanup*Test.java"))
             self.assertGreaterEqual(len(groups), 4)
             for path in groups:
@@ -38,8 +38,16 @@ class CleanupLayoutTest(unittest.TestCase):
                     found[name] = class_name
                 for suite in entry["suites"]:
                     classes = [node.get("name") for node in ET.parse(ROOT / "src/test/resources" / suite).iter("class")]
-                    self.assertEqual(classes.count(class_name), 1, suite + ": " + class_name)
+                    # The dated manifest includes live module entries. Offline fixture
+                    # contracts now live in CI, legacy data suites and fixture-lifecycle.
+                    live_module = suite in {"store-testng.xml", "financial-movements-testng.xml", "products-testng.xml"}
+                    self.assertEqual(classes.count(class_name), 0 if live_module else 1, suite + ": " + class_name)
             self.assertEqual(set(found), set(entry["methods"]), entry["original"])
+
+    def test_live_modules_do_not_execute_offline_fixture_contracts(self):
+        for suite in ["sales-testng.xml", "purchases-testng.xml", "store-testng.xml", "financial-movements-testng.xml", "products-testng.xml", "regression-testng.xml"]:
+            classes = [node.get("name") for node in ET.parse(ROOT / "src/test/resources" / suite).iter("class")]
+            self.assertFalse(any("Cleanup" in name for name in classes), suite)
 
     def test_launcher_contract_groups_fit_review_budget_and_remain_in_ci(self):
         suite = ET.parse(ROOT / "src/test/resources/ci-testng.xml")

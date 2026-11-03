@@ -5,9 +5,7 @@
 package SpecialSalesTest;
 
 import Plugin_ERP.System_Modules.Login.SpecialSales.*;
-
 import io.qameta.allure.*;
-
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -126,8 +124,8 @@ public class PointOfSaleTest extends SpecialSalesScenario {
     @Story("حفظ آجل")
     @Description(
             "حفظ فاتورة نقاط بيع آجلة بالبيانات المدخلة والتحقق من قراءة الفاتورة وخصم كمية الصنف"
-                + " من المخزن وزيادة مديونية العميل المسجل فور الحفظ بصافي الفاتورة طبقًا لقاعدة"
-                + " العمل المؤكدة.")
+                    + " من المخزن وزيادة مديونية العميل المسجل فور الحفظ بصافي الفاتورة طبقًا لقاعدة"
+                    + " العمل المؤكدة.")
     public void savesCreditAndDeductsStock() {
         customer = data.registeredCustomer();
         Assert.assertEquals(
@@ -190,7 +188,7 @@ public class PointOfSaleTest extends SpecialSalesScenario {
                     && payments.isEmpty())
                 throw new AssertionError(
                         "POS_CREDIT_BALANCE_UNCHANGED: فاتورة نقاط بيع آجلة محفوظة دون دفعات خصمت"
-                            + " المخزون، لكن رصيد العميل ظل صفرًا؛ المتوقع "
+                                + " المخزون، لكن رصيد العميل ظل صفرًا؛ المتوقع "
                                 + stored.get("net"),
                         failure);
             throw failure;

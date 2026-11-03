@@ -1,12 +1,11 @@
 /* شرح الملف: يتأكد أن مراجعة الإجراءات تختار حالتي البحث وحالة النسخ فقط، وأن بحث الإجراءات لا يضاف للتشغيل السريع أو يعمل متوازيًا دون إثبات العزل. */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.XmlClass;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class ActionsSuiteSelectionTest {
     private static final String SEARCH = "Invoice.ActionsSearchCoverageTest";

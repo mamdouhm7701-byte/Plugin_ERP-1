@@ -1,11 +1,10 @@
 /* شرح الملف: يوزع مبلغ السند على أكواد فواتير محددة من نافذة التخصيص، ويراجع كل قيمة قبل الحفظ مرة واحدة. لا يختار أول صف عند تكرار الكود ولا يخصص مبلغًا لفاتورة غير محددة في الحالة. */
 package Plugin_ERP.System_Modules.Login.FinancialMovements;
 
-import org.openqa.selenium.*;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.math.BigDecimal;
 import java.util.*;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 final class FinancialAllocationControls {
     private final FinancialMovementPage owner;
@@ -89,6 +88,6 @@ final class FinancialAllocationControls {
         owner.clickControl(
                 By.xpath(
                         "//div[contains(@class,'modal') and"
-                            + " contains(@class,'show')]//button[normalize-space()='حفظ']"));
+                                + " contains(@class,'show')]//button[normalize-space()='حفظ']"));
     }
 }

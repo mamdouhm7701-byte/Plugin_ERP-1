@@ -2,13 +2,10 @@
 package GenralAccountantTest;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
-
 import TestSupport.ReportTableAssertions;
-
-import org.testng.annotations.Test;
-
 import java.time.LocalDate;
 import java.util.List;
+import org.testng.annotations.Test;
 
 public final class VoucherReportContentTest extends VoucherContentScenario {
     @Test

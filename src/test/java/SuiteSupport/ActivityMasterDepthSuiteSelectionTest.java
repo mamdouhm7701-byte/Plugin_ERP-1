@@ -1,11 +1,10 @@
 /* شرح الملف: يثبت أن إضافة وتعديل وحذف البيانات الخاصة بالأنشطة حالات مستقلة، ويقصر ملفاتها على الشاشات المحددة دون إضافتها للحزم السريعة. */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class ActivityMasterDepthSuiteSelectionTest {
     @Test

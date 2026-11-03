@@ -2,15 +2,11 @@
 package Invoice;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
-
 import TestSupport.ReportTableAssertions;
-
 import io.qameta.allure.Allure;
-
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.*;
-
-import java.util.*;
 
 public final class MainLedgerReportContentTest extends SalesScenarioTest {
     private OwnedReportPosting posting;

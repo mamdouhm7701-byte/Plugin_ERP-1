@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: انوع الخصومات؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="انوع الخصومات" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+    </listeners>
+    <test name="انوع الخصومات" preserve-order="true">
+        <classes>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.DiscountTypeListValuesTest">
+                <methods>
+                    <include name="listShowsOwnedDiscountActivationAndPendingInvoiceEffect" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

@@ -3,10 +3,8 @@ package CoverageTest;
 
 import TestSupport.BasicDataFixtures;
 import TestSupport.ConcreteMasterFixtureValues;
-
-import org.testng.Assert;
-
 import java.util.Map;
+import org.testng.Assert;
 
 public final class ConcreteCarsListValuesTest extends ActivityNamedMasterListScenario {
     protected String endpoint() {

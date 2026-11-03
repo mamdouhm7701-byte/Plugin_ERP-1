@@ -1,12 +1,11 @@
 /* شرح الملف: يثبت اختيار حالات ركود الأصناف الست مرة واحدة للنشاط العام وضريبة الصافي، مع بقاء الحزم السريعة دون تغيير. */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.XmlClass;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class ItemStagnationReportSuiteSelectionTest {
     private static final String TYPE = "Invoice.ItemStagnationReportContentTest";

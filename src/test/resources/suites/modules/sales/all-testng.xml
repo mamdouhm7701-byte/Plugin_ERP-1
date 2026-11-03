@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: كل شاشات — المبيعات؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="كل شاشات — المبيعات" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+    </listeners>
+    <test name="كل شاشات — المبيعات" preserve-order="true">
+        <classes>
+            <class name="Invoice.AccountingReportContentTest">
+                <methods>
+                    <include name="ledgerIncludesPostedInvoiceAndExcludesUnpostedInvoiceOnSameAccount" />
+                </methods>
+            </class>
+            <class name="Invoice.ActionsCoverageTest">
+                <methods>
+                    <include name="copiesOwnedInvoiceIntoUnsavedFormWithoutChangingSource" />
+                </methods>
+            </class>
+            <class name="Invoice.ActionsSearchCoverageTest">
+                <methods>
+                    <include name="codeSearchReturnsOnlyOwnedInvoiceWithCorrectTypeDateAndPayment" />
+                    <include name="missingCodeClearsThePreviouslyDisplayedInvoice" />
+                </methods>
+            </class>
+            <class name="Invoice.AdvanceConsumptionReportContentTest">
+                <methods>
+                    <include name="cashOrderShowsPaidAdvanceAndFullUnconsumedBalance" />
+                    <include name="conflictingCustomerExcludesPreviouslyVisibleCashOrder" />
+                    <include name="earlierEndDateExcludesPreviouslyVisibleCashOrder" />
+                    <include name="laterStartDateExcludesPreviouslyVisibleCashOrder" />
+                </methods>
+            </class>
+            <class name="Invoice.CostCenterReportContentTest">
+                <methods>
+                    <include name="detailedAccountGroupingIncludesSavedAllocation" />
+                    <include name="detailedCenterGroupingIncludesSavedAllocation" />
+                    <include name="totalAccountGroupingIncludesSavedAllocation" />
+                    <include name="totalCenterGroupingIncludesSavedAllocation" />
+                </methods>
+            </class>
+            <class name="Invoice.CreditLimitReportContentTest">
+                <methods>
+                    <include name="agentFilterShowsLinkedExceededCustomerAndExcludesOtherAgent" />
+                    <include name="globalReportShowsExceededCustomersAndExcludesBelowLimitCustomer" />
+                </methods>
+            </class>
+            <class name="Invoice.CustomerMonthlySalesContentTest">
+                <methods>
+                    <include name="conflictingAgentRemovesPreviouslyVisibleCustomer" />
+                    <include name="customerMonthMatchesIndependentNetAndOtherMonthsAreZero" />
+                    <include name="earlierEndDateRemovesPreviouslyVisibleMonthlySale" />
+                    <include name="matchingAgentKeepsOwnCustomerAndAllMonthlyTotals" />
+                </methods>
+            </class>
+            <class name="Invoice.FinancialStatementReportContentTest">
+                <methods>
+                    <include name="balanceSheetAccountRowsAndBothSidesMatchIndependentRecipe" />
+                    <include name="incomeStatementLeafRowsAndProfitMatchIndependentPostingRecipe" />
+                    <include name="incomeStatementRevenueParentEqualsOnlyItsOwnPostedChild" />
+                </methods>
+            </class>
+            <class name="Invoice.InvoiceListTestCases">
+                <methods>
+                    <include name="AdjacentInvoicePagesHaveDistinctRowsAndReturnToFirst" />
+                    <include name="BroadValidInvoiceDateRangeKeepsTheInvoiceListAvailable" />
+                    <include name="BrowseInvoiceListShowsDefaultRows" />
+                    <include name="ChangingAppliedFilterRefreshesResults" />
+                    <include name="CombinedCodeAndDateFilterReturnsOnlyMatchingCode" />
+                    <include name="CombinedInvoiceFiltersAndSortingKeepBothConditions" />
+                    <include name="ConflictingInvoiceFiltersShowNoResults" />
+                    <include name="DateRangeWithoutRecordsShowsNoStaleRows" />
+                    <include name="EmptyFiltersAndRefreshKeepInvoiceListHealthy" />
+                    <include name="ExportInvoiceListToExcel" />
+                    <include name="ExportInvoiceListToPdf" />
+                    <include name="FilterCanBeAppliedFromAdvancedPage" />
+                    <include name="InvalidInvoiceDateRangeDoesNotReturnMisleadingRows" />
+                    <include name="InvoiceDropdownFilterCanSelectAnExistingOption" />
+                    <include name="InvoiceListTableShowsColumnsAndAlignedRows" />
+                    <include name="InvoiceMovementTypeCanBeFilteredAndResetToAll" />
+                    <include name="InvoicePageSizeCanBeSelected" />
+                    <include name="InvoicePageSizeOptionsAreExpected" />
+                    <include name="InvoiceRowsDoNotRepeatAcrossAdjacentPages" />
+                    <include name="InvoiceTablePageSizeCanExceedSmallResultSet" />
+                    <include name="LastInvoicePageDisablesNext" />
+                    <include name="NotFoundInvoiceTextFiltersShowEmptyState" />
+                    <include name="PageSizeWorksWithFilterAndSortAndSmallResultSet" />
+                    <include name="PaginationCanOpenAnExplicitPageNumber" />
+                    <include name="PaginationMovesForwardAndBack" />
+                    <include name="PaginationPreservesFilterAndSortAndResetsPageForNewFilter" />
+                    <include name="PartialCodeFilterReturnsOnlyMatchingRows" />
+                    <include name="PaymentStatusAllRestoresUnrestrictedResults" />
+                    <include name="PaymentStatusFilterShowsOnlySelectedStatus" />
+                    <include name="PreviousIsDisabledOnFirstInvoicePage" />
+                    <include name="RefreshAfterApplyingFilterKeepsAConsistentState" />
+                    <include name="ResetInvoiceFiltersReturnsToDefaultResults" />
+                    <include name="SortingByDateColumn" />
+                    <include name="SortingInvoiceCodeAscendingAndDescending" />
+                    <include name="SwitchingPageNumberAndPageSizeFromLaterPageWorks" />
+                    <include name="ValidAndSingleDayInvoiceDateRangesAreAccepted" />
+                </methods>
+            </class>
+            <class name="Invoice.ItemBarcodeReportContentTest">
+                <methods>
+                    <include name="selectedItemLabelMatchesNameUnitAndPriceAndExcludesOtherItem" />
+                </methods>
+            </class>
+            <class name="Invoice.ItemStagnationReportContentTest">
+                <methods>
+                    <include name="conflictingAgentAndSelectedItemExcludeBothSales" />
+                    <include name="conflictingCustomerRemovesPreviouslyVisibleSelectedItem" />
+                    <include name="customerFilterKeepsOwnSaleAndExcludesOtherCustomersItem" />
+                    <include name="earlierEndDateRemovesPreviouslyVisibleSale" />
+                    <include name="sameDayEndDateIncludesPreviouslyVisibleSale" />
+                    <include name="selectedItemMatchesLastSaleIdentityQuantityValueDateAndOneStagnantDay" />
+                </methods>
+            </class>
+            <class name="Invoice.ItemThresholdReportContentTest">
+                <methods>
+                    <include name="itemCatalogueMatchesBothBarcodesNamesCategoriesAndUnits" />
+                    <include name="minimumReportMatchesBothKnownBalancesAndMinimumLimits" />
+                    <include name="shortageReportShowsOnlyBelowMinimumAndIndependentDifference" />
+                </methods>
+            </class>
+            <class name="Invoice.LinkedSalesReturnTest">
+                <methods>
+                    <include name="cumulativeLinkedReturnsCannotExceedSoldQuantity" />
+                    <include name="fullLinkedReturnRestoresSoldQuantity" />
+                    <include name="linkedReturnCannotExceedOriginalQuantity" />
+                    <include name="partialLinkedReturnRestoresOnlyReturnedQuantity" />
+                </methods>
+            </class>
+            <class name="Invoice.MainLedgerReportContentTest">
+                <methods>
+                    <include name="detailedMainLedgerShowsPostedChildAndIndependentBalance" />
+                    <include name="totalMainLedgerShowsPostedChildAndIndependentBalance" />
+                </methods>
+            </class>
+            <class name="Invoice.PlanningProgressReportContentTest">
+                <methods>
+                    <include name="quotationFromDateExcludesEarlierSource" />
+                    <include name="salesOrderToDateExcludesLaterSource" />
+                    <include name="unconvertedQuotationShowsOriginalAndRemainingWithZeroSold" />
+                    <include name="unexecutedSalesOrderShowsOriginalAndRemainingWithZeroSold" />
+                </methods>
+            </class>
+            <class name="Invoice.PostingCoverageTest">
+                <methods>
+                    <include name="postsAndUnpostsOnlyCapturedOwnedInvoice" />
+                </methods>
+            </class>
+            <class name="Invoice.QuotationTest">
+                <methods>
+                    <include name="cashDocumentUsesOwnedPayment" />
+                    <include name="emptyDocumentCannotSave" />
+                    <include name="fixedDiscountRecalculates" />
+                    <include name="fractionalQuantityPersists" />
+                    <include name="missingCustomerCannotSave" />
+                    <include name="missingStoreCannotSave" />
+                    <include name="negativePriceCannotSave" />
+                    <include name="negativeQuantityCannotSave" />
+                    <include name="newClearsUnsavedLines" />
+                    <include name="notesRespectMaximumLength" />
+                    <include name="ownedPriceListIsApplied" />
+                    <include name="percentageDiscountRecalculates" />
+                    <include name="removedItemIsNotSaved" />
+                    <include name="savedDocumentDeletePolicy" />
+                    <include name="savedDocumentEditPolicy" />
+                    <include name="savedDocumentReopensWithOwnedValues" />
+                    <include name="savesOwnedItemByBarcode" />
+                    <include name="savesOwnedItemByName" />
+                    <include name="savesOwnedItemFromPicker" />
+                    <include name="twoOwnedItemsPersist" />
+                    <include name="unicodeNotesPersist" />
+                    <include name="zeroQuantityCannotSave" />
+                </methods>
+            </class>
+            <class name="Invoice.ReservationProgressReportContentTest">
+                <methods>
+                    <include name="fullyDeliveredReservationShowsTwoDeliveredAndZeroRemaining" />
+                    <include name="partiallyDeliveredReservationShowsOneDeliveredAndOneRemaining" />
+                    <include name="unexecutedReservationShowsOriginalTwoAndRemainingTwoWithZeroDelivered" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesEndToEndTest">
+                <methods>
+                    <include name="cancelledReturnDoesNotPostBeforeTheConfirmedReturn" />
+                    <include name="fractionalSaleThenReturnRestoresExactBalances" />
+                    <include name="invoiceThenLinkedReturnRestoresStockAndCustomerBalance" />
+                    <include name="partialReturnThenOverReturnIsRejectedWithoutSideEffects" />
+                    <include name="saleThenTwoPartialReturnsRestoreOriginalBalances" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesFinalRoundingTest">
+                <methods>
+                    <include name="savedInvoiceRoundsFinalNetWithoutRoundingEveryInput" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesInvoiceCoverageTest">
+                <methods>
+                    <include name="barcodeApiFallbackAddsOwnedItemAbsentFromCache" />
+                    <include name="cashDocumentUsesOwnedPayment" />
+                    <include name="emptyDocumentCannotSave" />
+                    <include name="fixedDiscountRecalculates" />
+                    <include name="fractionalQuantityPersists" />
+                    <include name="missingCustomerCannotSave" />
+                    <include name="missingStoreCannotSave" />
+                    <include name="negativePriceCannotSave" />
+                    <include name="negativeQuantityCannotSave" />
+                    <include name="newClearsUnsavedLines" />
+                    <include name="notesRespectMaximumLength" />
+                    <include name="ownedPriceListIsApplied" />
+                    <include name="percentageDiscountRecalculates" />
+                    <include name="removedItemIsNotSaved" />
+                    <include name="savedDocumentDeletePolicy" />
+                    <include name="savedDocumentEditPolicy" />
+                    <include name="savedDocumentReopensWithOwnedValues" />
+                    <include name="savesAndPrintsOwnedInvoice" />
+                    <include name="savesOwnedItemByBarcode" />
+                    <include name="savesOwnedItemByName" />
+                    <include name="savesOwnedItemFromPicker" />
+                    <include name="twoOwnedItemsPersist" />
+                    <include name="unicodeNotesPersist" />
+                    <include name="zeroQuantityCannotSave" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesInvoiceTaxReviewTest">
+                <methods>
+                    <include name="reviewSalesInvoice" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesListCoverageTest">
+                <methods>
+                    <include name="clearingCodeRestoresOwnCustomerScope" />
+                    <include name="dateRangeWithoutOwnRecordsClearsStaleRows" />
+                    <include name="documentTypeFilterSeparatesOwnedSalesDocuments" />
+                    <include name="exactCodeFilterFindsOwnedDocument" />
+                    <include name="exportsOwnFilteredListToExcel" />
+                    <include name="exportsOwnFilteredListToPdf" />
+                    <include name="notesFilterFindsOwnedDocument" />
+                    <include name="ownCustomerFilterReturnsOnlyOwnDocuments" />
+                    <include name="ownedAgentFilterKeepsOnlyOwnDocuments" />
+                    <include name="pageSizeKeepsOwnedResults" />
+                    <include name="paginationHasNoDuplicatesAndReturnsToFirst" />
+                    <include name="paymentStatusesMatchOwnedAmounts" />
+                    <include name="singleDayDateRangeKeepsOwnDocuments" />
+                    <include name="sortingCodeKeepsOwnedRecords" />
+                    <include name="unmatchedCodeShowsNoOwnDocuments" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesNetBasedDraftTest">
+                <methods>
+                    <include name="movementDiscountAndVatMatchIndependentRecipe" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesOrderTest">
+                <methods>
+                    <include name="cashDocumentUsesOwnedPayment" />
+                    <include name="cashOrderRecordsCustomerAdvanceWithoutStockMovement" />
+                    <include name="creditOrderDoesNotChangeCustomerBalance" />
+                    <include name="emptyDocumentCannotSave" />
+                    <include name="fixedDiscountRecalculates" />
+                    <include name="fractionalQuantityPersists" />
+                    <include name="missingCustomerCannotSave" />
+                    <include name="missingStoreCannotSave" />
+                    <include name="negativePriceCannotSave" />
+                    <include name="negativeQuantityCannotSave" />
+                    <include name="newClearsUnsavedLines" />
+                    <include name="notesRespectMaximumLength" />
+                    <include name="ownedPriceListIsApplied" />
+                    <include name="percentageDiscountRecalculates" />
+                    <include name="removedItemIsNotSaved" />
+                    <include name="savedDocumentDeletePolicy" />
+                    <include name="savedDocumentEditPolicy" />
+                    <include name="savedDocumentReopensWithOwnedValues" />
+                    <include name="savesOwnedItemByBarcode" />
+                    <include name="savesOwnedItemByName" />
+                    <include name="savesOwnedItemFromPicker" />
+                    <include name="twoOwnedItemsPersist" />
+                    <include name="unicodeNotesPersist" />
+                    <include name="zeroQuantityCannotSave" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesPlanningListValuesTest">
+                <methods>
+                    <include name="savedPlanningDocumentMatchesItsVisibleRowWithoutStockOrCustomerDebt" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesRelatedReportContentTest">
+                <methods>
+                    <include name="agentCollectionSummaryMatchesQuantityBaseSalesAndZeroCollection" />
+                    <include name="agentReportKeepsBothAgentsIndependentCreditSalesAndZeroReturns" />
+                    <include name="authorityStatusReportReadsUnsentInvoiceValueWithoutSubmittingIt" />
+                    <include name="creditPaymentDetailMatchesInvoiceAndUnpaidBalance" />
+                    <include name="creditPaymentTotalMatchesCreditGroupWithoutCashCollections" />
+                    <include name="customerItemStatementMatchesInvoiceLineAndFinancialTotals" />
+                    <include name="customerStagnationMatchesLatestInvoiceIdentityDateAndBaseValue" />
+                    <include name="invoiceDebtReportMatchesCustomerAgentDatesAndUnpaidAmounts" />
+                    <include name="itemSalesReportMatchesInvoiceIdentityQuantityTaxAndNet" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesReportContentTest">
+                <methods>
+                    <include name="filteredReportMatchesOwnedInvoiceAndIndependentTotals" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesReturnTest">
+                <methods>
+                    <include name="cashDocumentUsesOwnedPayment" />
+                    <include name="emptyDocumentCannotSave" />
+                    <include name="fixedDiscountRecalculates" />
+                    <include name="fractionalQuantityPersists" />
+                    <include name="freeReturnAcceptsEnteredUnitPrice" />
+                    <include name="missingCustomerCannotSave" />
+                    <include name="missingStoreCannotSave" />
+                    <include name="negativePriceCannotSave" />
+                    <include name="negativeQuantityCannotSave" />
+                    <include name="newClearsUnsavedLines" />
+                    <include name="notesRespectMaximumLength" />
+                    <include name="percentageDiscountRecalculates" />
+                    <include name="removedItemIsNotSaved" />
+                    <include name="savedDocumentDeletePolicy" />
+                    <include name="savedDocumentEditPolicy" />
+                    <include name="savedDocumentReopensWithOwnedValues" />
+                    <include name="savesOwnedItemByBarcode" />
+                    <include name="savesOwnedItemByName" />
+                    <include name="savesOwnedItemFromPicker" />
+                    <include name="twoOwnedItemsPersist" />
+                    <include name="unicodeNotesPersist" />
+                    <include name="zeroQuantityCannotSave" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesSettlementEndToEndTest">
+                <methods>
+                    <include name="collectionEditAndDeleteRecalculateCustomerDebt" />
+                    <include name="creditSaleThenPartialAndFinalCollection" />
+                    <include name="fullCollectionThenDeletionRestoresOutstandingDebt" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesTaxReportContentTest">
+                <methods>
+                    <include name="invoiceCodeFilterMatchesIndependentTaxMagnitudesAndTotals" />
+                </methods>
+            </class>
+            <class name="Invoice.SelectedBranchSalesPolicyTest">
+                <methods>
+                    <include name="selectedDiscountLevelReducesTaxableBaseBeforeVat" />
+                    <include name="taxableItemsAndSupportedExemptionsSaveUsingSelectedTaxPolicy" />
+                </methods>
+            </class>
+            <class name="Invoice.StockMovementReportContentTest">
+                <methods>
+                    <include name="stockMovementReportMatchesSavedSaleAndKnownRemainingBalance" />
+                </methods>
+            </class>
+            <class name="Invoice.StockReportContentTest">
+                <methods>
+                    <include name="changingStoreReplacesPrimaryItemWithOtherStoresKnownBalance" />
+                    <include name="stockReportMatchesKnownBalanceAndValuationAndExcludesOtherStore" />
+                </methods>
+            </class>
+            <class name="Invoice.StocktakingAccountingTest">
+                <methods>
+                    <include name="postedSaleMatchesIndependentPeriodicOrContinuousJournal" />
+                </methods>
+            </class>
+            <class name="Invoice.UnderReviewCoverageTest">
+                <methods>
+                    <include name="leavingNewFormDoesNotCreateDocument" />
+                    <include name="reopensSavedDocumentByCapturedId" />
+                    <include name="savesUnderReviewWithoutPostingInventory" />
+                    <include name="zeroQuantityCannotPersist" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

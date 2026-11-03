@@ -3,11 +3,10 @@
  */
 package Plugin_ERP.System_Modules.Login.BasicData;
 
-import org.openqa.selenium.*;
-import org.openqa.selenium.support.ui.*;
-
 import java.time.Duration;
 import java.util.*;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.*;
 
 final class BankRecords {
     private final BankPage owner;
@@ -186,13 +185,13 @@ final class BankRecords {
                                 ExpectedConditions.elementToBeClickable(
                                         By.cssSelector(
                                                 ".swal2-container.swal2-backdrop-show"
-                                                    + " .swal2-confirm")));
+                                                        + " .swal2-confirm")));
         confirm.click();
         waitRows();
         By success =
                 By.xpath(
                         "//div[contains(@class,'swal2-popup') and contains(normalize-space(.),'تم"
-                            + " الحذف')]");
+                                + " الحذف')]");
         try {
             new WebDriverWait(driver, Duration.ofSeconds(3))
                     .until(ExpectedConditions.visibilityOfElementLocated(success));

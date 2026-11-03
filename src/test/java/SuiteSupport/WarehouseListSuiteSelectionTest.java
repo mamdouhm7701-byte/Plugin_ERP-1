@@ -1,12 +1,11 @@
 /* شرح الملف: يتأكد أن ملف مراجعة استعراض المخازن يشغل حالة الصف لكل واحدة من الحركات الخمس مرة واحدة، وأن مجموعة المخازن الأصلية ما زالت تختار هذه الكلاسات. */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.XmlClass;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class WarehouseListSuiteSelectionTest {
     @Test

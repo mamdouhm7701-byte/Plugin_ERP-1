@@ -1,0 +1,218 @@
+"""Build the screen catalogue from compiled TestNG inventory, retaining legacy entry points."""
+import json
+import re
+import xml.etree.ElementTree as ET
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+RES = ROOT / "src/test/resources"
+OUT = RES / "suites"
+source = json.loads((ROOT / "target/documentation-source-methods.json").read_text())
+manual = json.loads((ROOT / "outputs/erp-manual-20261102/cases.json").read_text(encoding="utf8"))["cases"]
+metadata = {c["source"].split("#")[0]: c for c in manual}
+titles={c["source"]:c["title"] for c in manual}
+for file in (ROOT/"src/main/resources").glob("allure-case-descriptions-*.json"):
+    for key,value in json.loads(file.read_text(encoding="utf8")).items():
+        if isinstance(value,dict) and value.get("title"):titles.setdefault(key,value["title"])
+modules = {"Plugin_ERP": ("basic-data", "البيانات الأساسية"), "ProductsTest": ("products", "الأصناف"),
+           "DealerModelTest": ("dealers", "المتعاملون"), "FinancialMovementsTest": ("finance", "الحركات المالية"),
+           "Invoice": ("sales", "المبيعات"), "Purches": ("purchases", "المشتريات"),
+           "StoreTest": ("inventory", "المخازن"), "GenralAccountantTest": ("accounting", "الحسابات العامة"),
+           "SpecialSalesTest": ("point-of-sale", "نقاط البيع"), "CoverageTest": ("settings", "الإعدادات والصلاحيات"),
+           "HumanResourcesTest": ("hr", "شؤون الموظفين"), "SuiteSupport": ("policies", "قواعد البيزنس")}
+activities = {"Restaurant": "المطاعم", "Construction": "المقاولات", "Concrete": "الخرسانة", "CarShowroom": "معرض السيارات"}
+excluded = {
+    "Invoice.InvoiceTest": "مدخل توافق قديم؛ الحالات الأساسية موجودة في SalesInvoiceCoverageTest.",
+    "Invoice.SalesInvoiceTestCases": "مدخل توافق قديم؛ الحالات الأساسية موجودة في SalesInvoiceCoverageTest.",
+    "Purches.PurchesBillsTest": "مدخل توافق قديم؛ الحالات الأساسية موجودة في PurchaseInvoiceCoverageTest.",
+    "Plugin_ERP.BranchProfiles.BranchSessionSelectionLiveTest": "أداة تحقق من جلسة الفرع، وليست حالة شاشة للتشغيل الشامل.",
+    "CoverageTest.SelectedFixtureRecoveryTest": "تنظيف واسترجاع صريح لبيانات قديمة؛ يُشغل من أدوات الصيانة.",
+    "Purches.PurchaseDiscoveryTest": "أداة استكشاف للشاشات؛ ليست اختبار قبول وظيفي.",
+    "SpecialSalesTest.LoyaltyReportContentTest": "محجوب: عيب رجوع نقاط الولاء يمنع التنظيف الآمن؛ الدليل محفوظ ولا يُحوّل إلى نجاح.",
+}
+matrix = set()
+
+def slug(value):
+    return re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "-", value).replace("_", "-").lower()
+
+def scope(name):
+    short = name.split(".")[-1]
+    if "ConstructionContract" in short: return ["Construction"]
+    if short.startswith(("Concrete", "CastingTypes", "CementTypes", "MaxTemperatures")): return ["Concrete"]
+    if short.startswith(("CarColors", "CarShowroom")): return ["CarShowroom"]
+    if short == "ActivityMasterLifecycleTest": return ["Concrete", "CarShowroom"]
+    if short == "ActivitySpecificScreenAccessTest": return ["Construction", "Concrete", "CarShowroom"]
+    if any(x in short for x in ("Restaurant", "KitchenOrders", "TableQr")) or short == "TablesCoverageTest": return ["Restaurant"]
+    return []
+
+def write_suite(path, label, classes, row_filters=None, level=None):
+    suite = ET.Element("suite", name=label, parallel="none", configfailurepolicy="continue")
+    if level: ET.SubElement(suite, "parameter", name="business.level", value=level)
+    listeners = ET.SubElement(suite, "listeners")
+    if not all(c.startswith("HumanResourcesTest.") for c in classes):
+        ET.SubElement(listeners, "listener", {"class-name": "SuiteSupport.BusinessLevelSuitePolicy"})
+    if row_filters:
+        ET.SubElement(listeners, "listener", {"class-name": "SuiteSupport.ScreenDataRows"})
+    test = ET.SubElement(suite, "test", {"name":label,"preserve-order":"true"})
+    for cls, token in sorted((row_filters or {}).items()):
+        ET.SubElement(test, "parameter", name="screen.rows." + cls, value=token)
+    nodes = ET.SubElement(test, "classes")
+    for cls, methods in sorted(classes.items()):
+        node = ET.SubElement(nodes, "class", name=cls)
+        picks = ET.SubElement(node, "methods")
+        for method in sorted(set(methods)): ET.SubElement(picks, "include", name=method)
+    ET.indent(suite, space="    ")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text('<?xml version="1.0" encoding="UTF-8"?>\n<!-- شرح الملف: '+label+'؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->\n<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">\n'+ET.tostring(suite, encoding="unicode")+'\n',encoding="utf8")
+
+entries = []
+groups = {}
+rules = {}
+all_erp = {}
+all_hr = {}
+omitted = []
+for item in source:
+    name = item["class"]
+    methods = sorted(set(item["methods"]))
+    if name in excluded or name in matrix:
+        omitted.append(dict(item, reason=excluded.get(name, "مراجعة السياسات الثلاث لها دورة تجهيز مستقلة في invoice-tax-review-testng.xml؛ مدرجة كمدخل متقدم.")))
+        continue
+    short = name.split(".")[-1]
+    module, module_ar = modules.get(name.split(".")[0], ("settings", "الإعدادات والصلاحيات"))
+    acts = scope(name)
+    if short in ("AccountGroupsCoverageTest", "AccountGroupListValuesTest", "AccountGroupFilterValuesTest"): module,module_ar="basic-data","البيانات الأساسية"
+    if short in ("ChartOfAccountsCoverageTest", "AccountTableValuesTest", "AccountTreeValuesTest", "CostCentersCoverageTest"): module,module_ar="accounting","الحسابات العامة"
+    data = metadata.get(name, {})
+    label = data.get("screen", short)
+    if item["hr"]: label = short.removeprefix("Hr").removesuffix("Test")
+    key_name = re.sub(r"(?:Coverage|FilterValues|ListValues|Details|EditDetails)?Test$", "", short)
+    if short.startswith("ConcreteCar") and not short.startswith("ConcreteDriver"): key_name="ConcreteCars"
+    if short.startswith("ConcreteDriver"): key_name="ConcreteDrivers"
+    if short in ("AccountGroupsCoverageTest", "AccountGroupListValuesTest", "AccountGroupFilterValuesTest"): key_name="AccountGroups"
+    if short in ("ChartOfAccountsCoverageTest", "AccountTableValuesTest", "AccountTreeValuesTest"): key_name="ChartOfAccounts"
+    if short in ("UsersCoverageTest", "UsersListValuesTest"): key_name="Users"
+    if short in ("CarColorsCoverageTest", "CarColorsListValuesTest", "CarColorsBusinessTest"): key_name="CarColors"
+    if short in ("SalesInvoiceCoverageTest","SalesInvoiceTaxReviewTest"):key_name="SalesInvoice";label="فاتورة المبيعات"
+    if short in ("SalesListCoverageTest","InvoiceListTestCases"):key_name="SalesList";label="استعراض المبيعات"
+    if short in ("PurchaseInvoiceCoverageTest","PurchaseInvoiceTaxReviewTest"):key_name="PurchaseInvoice";label="فاتورة المشتريات"
+    if short in ("PointOfSaleTest","PosInvoiceTaxReviewTest"):key_name="PointOfSale";label="فاتورة نقاط البيع"
+    if short in ("RestaurantInvoiceTest","RestaurantInvoiceTaxReviewTest"):key_name="RestaurantInvoice";label="فاتورة المطعم"
+    if short=="purchOrderTest":key_name="PurchaseOrder";label="أمر الشراء"
+    if short=="ReturnOrderTest":key_name="PurchaseReturn";label="مرتجع المشتريات"
+    if key_name=="ConcreteCars":label="سيارات الخرسانة"
+    if key_name=="ConcreteDrivers":label="سائقو الخرسانة"
+    if key_name=="CarColors":label="ألوان السيارات"
+    if short=="ActivityMasterLifecycleTest":label="دورة البيانات الخاصة بالنشاط"
+    if short=="ActivitySpecificScreenAccessTest":label="الشاشات الخاصة بالنشاط"
+    if short.startswith("DealerDebt"):key_name="DealerDebt";label="أعمار ديون العملاء والموردين"
+    if short.startswith("DealerStatement"):key_name="DealerStatement";label="كشف حساب العملاء والموردين"
+    if short=="ProductListTest":label="قوائم الأسعار"
+    if item["hr"]:
+        label=data.get("title",short)
+        if short.startswith("HrEmployee"):key_name="Employees";label="الموظفون وتبويبات بياناتهم"
+    if short.startswith("ConstructionContract"): key_name="Contracts";label="العقود وتحويلها إلى فواتير"
+    folder = "hr/screens" if item["hr"] else "business/"+acts[0].lower() if len(acts)==1 else "business/shared" if acts or module=="policies" else "modules/"+module
+    if len(acts)==1:module_ar="بيزنس "+activities[acts[0]]
+    elif folder=="business/shared":module_ar="قواعد البيزنس المشتركة"
+    key=folder+"/"+slug(key_name)+"-testng.xml"
+    group=groups.setdefault(key,dict(path="suites/"+key,label=label,module=module_ar,kind="شاشة",activities=acts,classes={}))
+    group["classes"][name]=methods
+    rule={"activities":acts}
+    code=(ROOT/"src/test/java"/(name.replace(".","/")+".java")).read_text(encoding="utf-8-sig")
+    if re.search(r"BranchProfiles\.selected\(\)\s*\.orElseThrow",code) or "TaxReviewTest" in short:
+        rule["profile"]=True
+    if short=="SalesNetBasedDraftTest":rule["taxes"]=["NetBased"]
+    if short in ("RestaurantDiscountReferenceTest","RestaurantDiscountReportContentTest","TableQrReportContentTest"):
+        rule.update(taxes=["NetBased"],additional=False)
+    if short in ("ConcreteOperationalReportTest","ConcreteReservationReportTest","ReservationProgressReportContentTest","ItemStagnationReportContentTest","CostCenterReportContentTest","AdvanceConsumptionReportContentTest"):
+        rule["taxes"]=["NetBased"]
+    if "AdditionalTax" in short: rule["additional"]=True
+    if short=="RestaurantItemBasedAdditionalTaxTest": rule["taxes"]=["ItemBased"]
+    if short=="RestaurantAdditionalTaxSmokeTest": rule["taxes"]=["NetBased","PriceIncluded"]
+    if short in ("SelectedBranchSalesPolicyTest","SelectedRestaurantPolicyTest","BusinessProfileVerificationTest","ActivityMasterLifecycleTest","ActivitySpecificScreenAccessTest"): rule["profile"]=True
+    rules[name]=rule
+    (all_hr if item["hr"] else all_erp)[name]=methods
+
+# Shared list families are restricted to the requested screen; module/all and regression
+# contain each class once and retain every data-provider row.
+basic="Plugin_ERP.Tests.LoginTest.BasicDataTest."
+shared={basic+"BasicMasterListValuesTest",basic+"BasicMasterFilterValuesTest"}
+for key in list(groups):
+    if any(c in shared for c in groups[key]["classes"]):
+        for cls in shared: groups[key]["classes"].pop(cls,None)
+        if not groups[key]["classes"]: del groups[key]
+basic_screens={"Bank":("BANK","البنوك"),"Payment":("PAYMENT","وسائل الدفع"),"Expenses":("EXPENSE","المصروفات"),"Revenues":("INCOME","الإيرادات"),"Area":("AREA","المناطق"),"Cash":("SAFE","الخزن"),"Store":("STORE","المخازن الأساسية"),"DisEnt":("DESTINATION","جهات الصرف"),"RoutLine":("STATUS","حالة خط السير")}
+for primary,(token,label) in basic_screens.items():
+    key="modules/basic-data/"+slug(primary)+"-testng.xml"
+    g=groups.setdefault(key,dict(path="suites/"+key,label=label,module="البيانات الأساسية",kind="شاشة",activities=[],classes={}))
+    g["label"]=label;g["rows"]={}
+    for cls in shared:
+        if cls.endswith("FilterValuesTest"):
+            if token=="BANK":continue
+            g["classes"][cls]=[m for m in all_erp[cls] if (m=="bothOwnedRowsShowCorrectValuesInListsWithoutSearch")== (token in ("STORE","DESTINATION"))]
+        else:g["classes"][cls]=all_erp[cls]
+        g["rows"][cls]=token
+    for suffix in ({"Bank":["BankListFilterValuesTest"],"RoutLine":["RouteStatusListValuesTest"]}.get(primary,[])):
+        cls=basic+suffix;g["classes"][cls]=all_erp[cls]
+        for other in list(groups):
+            if other!=key and cls in groups[other]["classes"]:
+                del groups[other]["classes"][cls]
+                if not groups[other]["classes"]:del groups[other]
+
+def move_shared(cls, destinations):
+    for key in list(groups):
+        groups[key]["classes"].pop(cls,None)
+        if not groups[key]["classes"]:del groups[key]
+    for prefix,token,methods in destinations:
+        key=next(k for k,g in groups.items() if prefix in g["classes"])
+        groups[key]["classes"][cls]=methods
+        if token is not None:groups[key].setdefault("rows",{})[cls]=token
+
+dealer="DealerModelTest.DealerListValuesTest"
+move_shared(dealer,[("DealerModelTest."+p,t,all_erp[dealer]) for p,t in [("CustomersTest","CUSTOMERS"),("SupplierTest","SUPPLIERS"),("AgentTest","AGENTS"),("CustomerClassificationTest","CUSTOMERCLASS"),("MainDealerTest","MAINDEALERS")]])
+typed="FinancialMovementsTest.FinancialTypedListValuesTest"
+move_shared(typed,[("FinancialMovementsTest.ExpenseMovementTest","false",all_erp[typed]),("FinancialMovementsTest.OtherRevenueMovementTest","true",all_erp[typed])])
+other="FinancialMovementsTest.OtherFinancialListValuesTest"
+move_shared(other,[("FinancialMovementsTest.CustomerDiscountNoticeTest","false",["discountListShowsItsOwnDealerDateAndValue"]),("FinancialMovementsTest.SupplierDiscountNoticeTest","true",["discountListShowsItsOwnDealerDateAndValue"]),("FinancialMovementsTest.TransfersAndSettlementsTest",None,[m for m in all_erp[other] if m!="discountListShowsItsOwnDealerDateAndValue"])])
+planning="Invoice.SalesPlanningListValuesTest"
+move_shared(planning,[("Invoice.QuotationTest","QUOTATION",all_erp[planning]),("Invoice.SalesOrderTest","ORDER",all_erp[planning])])
+warehouse="StoreTest.StoreCodeFilterValuesTest"
+move_shared(warehouse,[("StoreTest.AdditionOrderTest","ADDITION",all_erp[warehouse]),("StoreTest.TransBetweenStoreTest","TRANSFER",all_erp[warehouse])])
+purchase="Purches.PurchaseDocumentListValuesTest"
+move_shared(purchase,[("Purches.PurchaseInvoiceCoverageTest","INVOICE",all_erp[purchase]),("Purches.purchOrderTest","ORDER",all_erp[purchase]),("Purches.ReturnOrderTest","RETURN",all_erp[purchase])])
+
+aggregates=defaultdict(dict)
+for key,g in sorted(groups.items()):
+    if not g["classes"]:continue
+    write_suite(OUT/key,g["label"],g["classes"],g.get("rows"))
+    methods=[c+"#"+m for c,ms in sorted(g["classes"].items()) for m in sorted(ms)]
+    examples=list(dict.fromkeys(titles[m] for m in methods if m in titles))[:8]
+    entries.append({k:v for k,v in g.items() if k not in ("classes","rows")}|dict(count=len(methods),methods=methods,examples=examples))
+    for cls,picks in g["classes"].items():
+        aggregates[key.rsplit("/",1)[0]].setdefault(cls,set()).update(picks)
+for folder,classes in sorted(aggregates.items()):
+    label="كل شاشات — "+next(g["module"] for k,g in groups.items() if k.startswith(folder+"/"))
+    if folder.startswith("business/"):label="كل بيزنس — "+activities.get(next((g["activities"][0] for k,g in groups.items() if k.startswith(folder+"/") and len(g["activities"])==1),""),"قواعد مشتركة")
+    write_suite(OUT/folder/"all-testng.xml",label,classes)
+    candidates=[g["activities"] for k,g in groups.items() if k.startswith(folder+"/")]
+    acts=sorted(set(a for values in candidates for a in values)) if all(candidates) else []
+    entries.append(dict(path="suites/"+folder+"/all-testng.xml",label=label,module=next(g["module"] for k,g in groups.items() if k.startswith(folder+"/")),kind="موديول كامل",activities=acts,count=sum(map(len,classes.values())),methods=[c+"#"+m for c,ms in sorted(classes.items()) for m in sorted(ms)]))
+
+# The comprehensive entry includes every enabled functional family, once. Activity and
+# policy applicability is evaluated before execution by the existing business listener.
+write_suite(RES/"regression-testng.xml","Regression - All ERP functional cases",all_erp,level="Regression")
+for level in ("smoke","sanity","e2e","regression"):
+    path=OUT/"levels"/(level+"-testng.xml");path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text('<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">\n<suite name="'+level+'" parallel="none"><suite-files><suite-file path="../../'+level+'-testng.xml"/></suite-files></suite>\n')
+    inventory=json.loads((ROOT/"target/documentation-suite-inventory.json").read_text())
+    picks=sorted(c+"#"+m for c,ms in all_erp.items() for m in ms) if level=="regression" else sorted(set(next(s["cases"] for s in inventory if s["file"]=="src/test/resources/"+level+"-testng.xml")))
+    entries.insert(0,dict(path="suites/levels/"+level+"-testng.xml",label={"smoke":"الاسموك — الأساسيات السريعة","sanity":"السينستي — مراجعة مركزة","e2e":"دورات العمل الكاملة","regression":"الريجريشن — جميع حالات ERP"}[level],module="ملفات التشغيل الرئيسية",kind="مستوى تشغيل",activities=[],count=len(picks),methods=picks))
+catalog=dict(version=1,entries=entries,rules=rules,excluded=omitted,erpMethods=sum(map(len,all_erp.values())),hrMethods=sum(map(len,all_hr.values())),sourceMethods=sum(len(c["methods"]) for c in source),legacyCompatibility="Existing entry paths are retained; the daily picker shows the organized catalogue. Advanced mode exposes review tools.")
+(OUT/"catalog.json").write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
+managed={e["path"] for e in entries}
+for stale in OUT.rglob("*-testng.xml"):
+    if stale.relative_to(RES).as_posix() not in managed and "جميع الحالات المتاحة حاليًا" in stale.read_text(encoding="utf8"):
+        stale.unlink()
+(ROOT/"target/suite-reorganization-validation.json").write_text(json.dumps(dict(erp=catalog["erpMethods"],hr=catalog["hrMethods"],source=catalog["sourceMethods"],excluded=sum(len(c["methods"]) for c in omitted),screens=len(groups),entries=len(entries)),indent=2)+"\n")
+print(json.dumps(dict(erp=catalog["erpMethods"],hr=catalog["hrMethods"],entries=len(entries))))

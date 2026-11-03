@@ -4,15 +4,11 @@ package Plugin_ERP.Tests.LoginTest.BasicDataTest;
 import Plugin_ERP.System_Modules.Login.BasicData.BasicMasterListPage;
 import Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest.Master;
 import Plugin_ERP.Util.DisplayedTableRow;
-
 import TestSupport.BasicDataScenarioTest;
-
 import io.qameta.allure.Allure;
-
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.*;
-
-import java.util.*;
 
 public final class BasicMasterFilterValuesTest extends BasicDataScenarioTest {
     private record Pair(BasicMasterFixture target, BasicMasterFixture control) {}

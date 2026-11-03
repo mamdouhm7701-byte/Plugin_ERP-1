@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: تعديل الاسم الإنجليزي للتعريف؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="تعديل الاسم الإنجليزي للتعريف" parallel="none" configfailurepolicy="continue">
+    <listeners />
+    <test name="تعديل الاسم الإنجليزي للتعريف" preserve-order="true">
+        <classes>
+            <class name="HumanResourcesTest.HrMasterFieldsTest">
+                <methods>
+                    <include name="automaticDefinitionCodeIsReadOnly" />
+                    <include name="createsDefinitionWithoutEnglishName" />
+                    <include name="updatesDefinitionCode" />
+                    <include name="updatesDefinitionEnglishName" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

@@ -1,11 +1,10 @@
 /* شرح الملف: يراجع حساب الفترة والرصيد السابق دون فتح البرنامج، حتى لا تؤخذ النتيجة المتوقعة من التقرير نفسه. */
 package FinancialMovementsTest;
 
-import org.testng.Assert;
-import org.testng.annotations.Test;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import org.testng.Assert;
+import org.testng.annotations.Test;
 
 public final class DealerStatementPeriodExpectationTest {
     private final LocalDate date = LocalDate.of(2026, 11, 2);

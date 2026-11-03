@@ -3,13 +3,10 @@ package StoreTest;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
 import Plugin_ERP.System_Modules.Login.StoreModel.*;
-
 import TestSupport.DecimalAmountAssertions;
 import TestSupport.ReportTableAssertions;
-
-import org.testng.annotations.Test;
-
 import java.util.*;
+import org.testng.annotations.Test;
 
 public final class ExchangeTransferReportContentTest extends StoreScenarioTest {
     private StoreMovementKind selected = StoreMovementKind.EXCHANGE;

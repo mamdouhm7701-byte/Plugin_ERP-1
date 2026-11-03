@@ -1,15 +1,13 @@
 /* شرح الملف: يراجع أن اختيار تاريخ نهاية التقرير يصل لحقل النهاية الصحيح في الشكلين الموجودين بالشاشات، ويفهم صيغ كتابة «إلى»، ولا يخلط حقل التاريخ وحده بحقل التاريخ والوقت. لا يفتح البرنامج. */
 package Plugin_ERP.System_Modules.Login.Coverage;
 
+import java.io.StringReader;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.xpath.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.w3c.dom.NodeList;
 import org.xml.sax.InputSource;
-
-import java.io.StringReader;
-
-import javax.xml.parsers.DocumentBuilderFactory;
-import javax.xml.xpath.*;
 
 public final class ReportCatalogueDateLocatorTest {
     private NodeList select(String xml, String label) throws Exception {
@@ -44,7 +42,7 @@ public final class ReportCatalogueDateLocatorTest {
         for (String spelling : new String[] {"الي تاريخ", "الى تاريخ", "إلى تاريخ"}) {
             String xml =
                     "<form><label>من تاريخ</label><span><input id='start'"
-                        + " placeholder='YYYY-MM-DD'/></span><label>"
+                            + " placeholder='YYYY-MM-DD'/></span><label>"
                             + spelling
                             + "</label><span><input id='end'"
                             + " placeholder='YYYY-MM-DD'/></span></form>";

@@ -3,14 +3,11 @@
 package StoreTest;
 
 import Plugin_ERP.System_Modules.Login.StoreModel.*;
-
 import io.qameta.allure.*;
-
-import org.openqa.selenium.*;
-import org.testng.annotations.*;
-
 import java.math.BigDecimal;
 import java.util.*;
+import org.openqa.selenium.*;
+import org.testng.annotations.*;
 
 final class StorePreparationSteps {
     private final StoreScenarioTest owner;
@@ -96,7 +93,7 @@ final class StorePreparationSteps {
             Plugin_ERP.Util.VueComponentAccess.executeAsync(
                     owner.caseDriver(),
                     "const"
-                        + " done=arguments[arguments.length-1];erpVue.root().$nextTick(()=>done(true))");
+                            + " done=arguments[arguments.length-1];erpVue.root().$nextTick(()=>done(true))");
             String store = owner.data.store(1).name();
             if (!owner.page.smChoiceSelected("المخزن", store)) owner.page.smChoose("المخزن", store);
             new org.openqa.selenium.support.ui.WebDriverWait(

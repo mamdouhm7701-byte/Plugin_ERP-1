@@ -1,20 +1,15 @@
-/* شرح الملف: مساعدة مشتركة لتسجيل بيانات الأصناف ومجموعاتها ووحداتها وقوائم أسعارها ومراجعتها.
- * فائدتها استكمال بيانات المنتجات وإدارة سجلاتها.
- */
+/* شرح الملف: يسجل بيانات الأصناف ومجموعاتها ووحداتها وقوائم أسعارها، ويراجع حفظها وإدارة سجلاتها. */
 package Plugin_ERP.System_Modules.Login.Products;
 
 import Plugin_ERP.Enums.Pages;
 import Plugin_ERP.System_Modules.Login.Abstract;
 import Plugin_ERP.Util.FormInteractions;
 import Plugin_ERP.Util.PropertyReader;
-
 import io.qameta.allure.Step;
-
-import org.openqa.selenium.*;
-import org.openqa.selenium.support.ui.*;
-
 import java.time.Duration;
 import java.util.*;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.*;
 
 public class ProductsModulePage extends Abstract {
     private final ProductValidationFeedback validationFeedback;
@@ -61,7 +56,7 @@ public class ProductsModulePage extends Abstract {
                                         Plugin_ERP.Util.VueComponentAccess.execute(
                                                 d,
                                                 "return"
-                                                    + " Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)"));
+                                                        + " Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)"));
         try {
             new WebDriverWait(driver, Duration.ofSeconds(45)).until(authenticated);
         } catch (TimeoutException first) {
@@ -111,6 +106,8 @@ public class ProductsModulePage extends Abstract {
                 new WebDriverWait(driver, Duration.ofSeconds(5)).until(d -> prFormVisible());
                 return;
             } catch (TimeoutException notOpened) {
+                Plugin_ERP.Bots.LogUtils.debug(
+                        "New product form did not open yet; checking navigation before retry");
                 // Retry only an unchanged list; never click New again during form navigation.
                 if (!list.equals(driver.getCurrentUrl()) || attempt == 3) {
                     ready.until(d -> prFormVisible());

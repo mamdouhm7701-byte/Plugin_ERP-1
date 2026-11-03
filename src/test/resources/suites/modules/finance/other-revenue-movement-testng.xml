@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: حركة إيراد آخر؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="حركة إيراد آخر" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+        <listener class-name="SuiteSupport.ScreenDataRows" />
+    </listeners>
+    <test name="حركة إيراد آخر" preserve-order="true">
+        <parameter name="screen.rows.FinancialMovementsTest.FinancialTypedListValuesTest" value="true" />
+        <classes>
+            <class name="FinancialMovementsTest.FinancialTypedListValuesTest">
+                <methods>
+                    <include name="directMovementShowsItsAccountAndLeavesTypeColumnEmpty" />
+                    <include name="taxableExpenseShowsCheckAndIndependentTaxAmounts" />
+                    <include name="typedMovementShowsItsTypeAndLeavesAccountColumnEmpty" />
+                    <include name="untaxableExpenseShowsCrossAndKeepsEnteredValue" />
+                </methods>
+            </class>
+            <class name="FinancialMovementsTest.OtherRevenueMovementTest">
+                <methods>
+                    <include name="AddOtherRevenueMovementWithSave" />
+                    <include name="AddOtherRevenueMovementWithSaveAndPrint" />
+                    <include name="AssertAmountRequiredErrorMessage" />
+                    <include name="AssertPaymentMethodRequiredErrorMessage" />
+                    <include name="AssertTypeRequiredErrorMessage" />
+                    <include name="DeleteOtherRevenueMovement" />
+                    <include name="EditOtherRevenueMovement" />
+                    <include name="FM_CancelDelete" />
+                    <include name="FM_CancelEditWithoutSaving" />
+                    <include name="FM_CloseNewWithoutSaving" />
+                    <include name="FM_ExportExcel" />
+                    <include name="FM_ExportPdf" />
+                    <include name="FM_ListStructure" />
+                    <include name="FM_RejectNegativeAmount" />
+                    <include name="FM_RejectZeroAmount" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

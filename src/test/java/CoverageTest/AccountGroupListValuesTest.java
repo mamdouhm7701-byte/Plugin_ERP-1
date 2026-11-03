@@ -3,15 +3,11 @@ package CoverageTest;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ScreenPage;
 import Plugin_ERP.Util.DisplayedTableRow;
-
 import TestSupport.BasicDataScenarioTest;
-
 import io.qameta.allure.Allure;
-
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.util.*;
 
 public final class AccountGroupListValuesTest extends BasicDataScenarioTest {
     @Test

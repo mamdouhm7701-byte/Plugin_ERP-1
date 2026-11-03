@@ -3,10 +3,9 @@
  */
 package Plugin_ERP.System_Modules.Login.StoreModel;
 
+import java.util.*;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
-
-import java.util.*;
 
 final class StoreRecordList {
     private final StoreModulePage owner;
@@ -44,7 +43,7 @@ final class StoreRecordList {
                                     .findElements(
                                             By.cssSelector(
                                                     "tbody tr[data-pk],tbody tr[id*='__row_'],tbody"
-                                                        + " tr:has([id*='invoice-row-'])"))
+                                                            + " tr:has([id*='invoice-row-'])"))
                                     .stream()
                                     .anyMatch(WebElement::isDisplayed));
             while (!smHasDocument(marker)) {
@@ -60,7 +59,7 @@ final class StoreRecordList {
                                             .findElements(
                                                     By.cssSelector(
                                                             ".pagination .page-item:last-child"
-                                                                + " button"))
+                                                                    + " button"))
                                             .stream()
                                             .filter(WebElement::isDisplayed)
                                             .filter(WebElement::isEnabled)
@@ -69,7 +68,7 @@ final class StoreRecordList {
                                                     () ->
                                                             new AssertionError(
                                                                     "Owned damage document not"
-                                                                        + " found: "
+                                                                            + " found: "
                                                                             + id));
                             next.click();
                             return true;

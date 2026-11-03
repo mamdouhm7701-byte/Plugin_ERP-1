@@ -1,11 +1,10 @@
 /* شرح الملف: يراجع أن تقرير التخصيص يختار حالة المحتوى فقط للعميل والمورد في الملف المستقل والحركات المالية، ويبقى خارج التشغيل السريع والتوازي غير المثبت. */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class AllocationReportSuiteSelectionTest {
     @Test

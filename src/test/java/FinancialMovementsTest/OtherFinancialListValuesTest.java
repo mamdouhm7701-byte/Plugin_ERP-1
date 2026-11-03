@@ -3,15 +3,11 @@ package FinancialMovementsTest;
 
 import Plugin_ERP.System_Modules.Login.FinancialMovements.*;
 import Plugin_ERP.Util.DocumentDates;
-
 import TestSupport.DisplayedRowAssertions;
-
 import io.qameta.allure.Allure;
-
+import java.time.LocalDate;
 import org.testng.Assert;
 import org.testng.annotations.*;
-
-import java.time.LocalDate;
 
 public final class OtherFinancialListValuesTest extends FinancialScenarioTest {
     private FinancialMovementKind selected = FinancialMovementKind.CUSTOMER_DISCOUNT;

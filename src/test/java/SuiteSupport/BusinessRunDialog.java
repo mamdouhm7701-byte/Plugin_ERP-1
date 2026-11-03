@@ -47,10 +47,7 @@ final class BusinessRunDialog {
     }
 
     static Selection choose(boolean xmlSelection) throws Exception {
-        var catalog =
-                xmlSelection
-                        ? XmlSuiteCatalog.load(java.nio.file.Path.of(""))
-                        : List.<XmlSuiteCatalog.Entry>of();
+        var catalog = XmlSuiteCatalog.load(java.nio.file.Path.of(""));
         var result = new java.util.concurrent.CompletableFuture<Selection>();
         SwingUtilities.invokeLater(
                 () -> {
@@ -145,17 +142,26 @@ final class BusinessRunDialog {
                                         "Sanity",
                                         "E2E",
                                         "Regression",
-                                        "Qualification"
+                                        "Qualification",
+                                        "Choose screens / modules"
                                     });
-                    var xml = new JComboBox<>(catalog.toArray(XmlSuiteCatalog.Entry[]::new));
+                    var xml =
+                            new XmlSuitePicker(
+                                    catalog,
+                                    () ->
+                                            ((ActivityType)
+                                                            ((Option<?>) activity.getSelectedItem())
+                                                                    .value())
+                                                    .code());
+                    activity.addActionListener(e -> xml.refresh());
                     if (xmlSelection) {
                         catalog.stream()
                                 .filter(
                                         entry ->
-                                                entry.path().equals(XmlSuiteCatalog.INVOICE_REVIEW))
+                                                entry.path()
+                                                        .equals("suites/levels/smoke-testng.xml"))
                                 .findFirst()
                                 .ifPresent(xml::setSelectedItem);
-                        activity.setSelectedIndex(1);
                     }
                     var explanation = new JTextArea(5, 55);
                     explanation.setEditable(false);
@@ -164,17 +170,20 @@ final class BusinessRunDialog {
                     Runnable describe =
                             () -> {
                                 if (xml.getSelectedItem() instanceof XmlSuiteCatalog.Entry entry) {
-                                    explanation.setText(entry.description());
+                                    explanation.setText(xml.description());
                                     explanation.setCaretPosition(0);
                                     tax.setEnabled(
                                             !entry.path().equals(XmlSuiteCatalog.INVOICE_REVIEW));
+                                } else {
+                                    explanation.setText(
+                                            "اختر شاشة أو موديولًا أو مستوى تشغيل لعرض محتواه.");
+                                    tax.setEnabled(true);
                                 }
                             };
                     xml.addActionListener(e -> describe.run());
                     describe.run();
                     if (xmlSelection) {
                         workers.setValue(1);
-                        workers.setEnabled(false);
                     }
                     var display = new JComboBox<>(new String[] {"Visible browsers", "Headless"});
                     var xmlPanel = new JPanel(new java.awt.BorderLayout(0, 6));
@@ -184,10 +193,21 @@ final class BusinessRunDialog {
                     xmlPanel.add(descriptionScroll, java.awt.BorderLayout.CENTER);
                     xmlPanel.add(
                             new JLabel(
-                                    "XML يعمل بمتصفح واحد للحفاظ على ترتيب الحالات والإعدادات المشتركة."),
+                                    "اختيار عدة شاشات: استخدم Ctrl. العدد أقصى حد؛ الحالات ذات"
+                                            + " الإعدادات المشتركة تعمل متتابعة."),
                             java.awt.BorderLayout.SOUTH);
                     var panel = new JPanel();
                     panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+                    xmlPanel.setVisible(xmlSelection);
+                    level.addActionListener(
+                            e -> {
+                                xmlPanel.setVisible(
+                                        xmlSelection
+                                                || level.getSelectedItem()
+                                                        .equals("Choose screens / modules"));
+                                tax.setEnabled(true);
+                                panel.revalidate();
+                            });
                     List.of(
                                     new JLabel("بيئة التشغيل"),
                                     environment,
@@ -196,15 +216,18 @@ final class BusinessRunDialog {
                                     new JLabel("رابط البرنامج — يمكن تعديله لهذا التشغيل"),
                                     url,
                                     new JLabel(
-                                            "اسم المستخدم — اتركه فارغًا لاستخدام الإعدادات المحلية"),
+                                            "اسم المستخدم — اتركه فارغًا لاستخدام الإعدادات"
+                                                    + " المحلية"),
                                     username,
                                     new JLabel(
-                                            "كلمة المرور — اتركها فارغة لاستخدام الإعدادات المحلية"),
+                                            "كلمة المرور — اتركها فارغة لاستخدام الإعدادات"
+                                                    + " المحلية"),
                                     password,
                                     new JLabel("أقصى عدد متصفحات متزامنة (1–6)"),
                                     workers,
                                     new JLabel(
-                                            "الحالات التي تغيّر إعدادات مشتركة تعمل منفردة؛ العدد الفعلي حسب الحالات والرام."),
+                                            "الحالات التي تغيّر إعدادات مشتركة تعمل منفردة؛ العدد"
+                                                    + " الفعلي حسب الحالات والرام."),
                                     new JLabel("النشاط"),
                                     activity,
                                     new JLabel("مستوى الخصم"),
@@ -219,9 +242,11 @@ final class BusinessRunDialog {
                                     new JLabel("عرض المتصفح"),
                                     display,
                                     new JLabel(
-                                            "يُنشأ فرع جديد بالـAPI لكل تشغيل؛ حالات المجموعة تشترك فيه ببيانات مستقلة."),
+                                            "يُنشأ فرع جديد بالـAPI لكل تشغيل؛ حالات المجموعة تشترك"
+                                                    + " فيه ببيانات مستقلة."),
                                     new JLabel(
-                                            "Business checks تغطي العقود المنفذة فقط؛ تفاصيل النطاق تُحفظ مع نتيجة التشغيل."))
+                                            "Business checks تغطي العقود المنفذة فقط؛ تفاصيل النطاق"
+                                                    + " تُحفظ مع نتيجة التشغيل."))
                             .forEach(
                                     component -> {
                                         component.setMaximumSize(
@@ -232,6 +257,7 @@ final class BusinessRunDialog {
                                         panel.add(component);
                                         panel.add(Box.createVerticalStrut(6));
                                     });
+                    if (!xmlSelection) panel.add(xmlPanel);
                     var start = new JButton("تجهيز الفرع وبدء التشغيل");
                     var cancel = new JButton("إلغاء");
                     var buttons = new JPanel();
@@ -241,7 +267,21 @@ final class BusinessRunDialog {
                             e -> {
                                 BusinessRunTarget target = null;
                                 try {
-                                    if (xmlSelection
+                                    boolean selectedXml =
+                                            xmlSelection
+                                                    || level.getSelectedItem()
+                                                            .equals("Choose screens / modules");
+                                    String selectedLevel =
+                                            selectedXml
+                                                    ? "XML:" + xml.selectedPaths()
+                                                    : level.getSelectedItem().toString();
+                                    if (!xmlSelection
+                                            && selectedLevel.equals(
+                                                    "XML:" + XmlSuiteCatalog.INVOICE_REVIEW))
+                                        throw new IllegalArgumentException(
+                                                "مراجعة السياسات الثلاث تُشغل من نافذة ERP - XML"
+                                                        + " review المستقلة.");
+                                    if (selectedXml
                                             && xml.getSelectedItem()
                                                     instanceof XmlSuiteCatalog.Entry entry
                                             && entry.path().equals(XmlSuiteCatalog.INVOICE_REVIEW)
@@ -275,13 +315,7 @@ final class BusinessRunDialog {
                                     result.complete(
                                             new Selection(
                                                     request,
-                                                    xmlSelection
-                                                            ? "XML:"
-                                                                    + ((XmlSuiteCatalog.Entry)
-                                                                                    xml
-                                                                                            .getSelectedItem())
-                                                                            .path()
-                                                            : level.getSelectedItem().toString(),
+                                                    selectedLevel,
                                                     InteractiveTestLauncher.executionType(
                                                             display.getSelectedItem().toString()),
                                                     target,

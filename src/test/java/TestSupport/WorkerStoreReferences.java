@@ -3,10 +3,9 @@
  */
 package TestSupport;
 
-import org.json.*;
-
 import java.nio.file.*;
 import java.util.*;
+import org.json.*;
 
 final class WorkerStoreReferences {
     private WorkerStoreReferences() {}

@@ -2,7 +2,6 @@
 package Invoice;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
-
 import org.testng.Assert;
 import org.testng.annotations.Test;
 

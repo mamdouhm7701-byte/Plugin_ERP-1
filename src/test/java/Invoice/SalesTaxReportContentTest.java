@@ -8,18 +8,14 @@ import Plugin_ERP.Models.DiscountType;
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
 import Plugin_ERP.Util.DecimalAmountComparison;
 import Plugin_ERP.Util.PrintedInvoiceAssertions.Cell;
-
 import TestSupport.DecimalAmountAssertions;
 import TestSupport.ReportTableAssertions;
-
 import io.qameta.allure.Allure;
-
-import org.testng.Assert;
-import org.testng.annotations.Test;
-
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.util.*;
+import org.testng.Assert;
+import org.testng.annotations.Test;
 
 public final class SalesTaxReportContentTest extends SalesScenarioTest {
     @Test
@@ -142,7 +138,7 @@ public final class SalesTaxReportContentTest extends SalesScenarioTest {
                 .allMatch(column -> displayed(cells, row, column).signum() == 0)) {
             throw new AssertionError(
                     "TAX_REPORT_EXEMPT_AMOUNTS_ZERO: تقرير الضرائب صفّر قيمة وصافي فاتورة معفاة"
-                        + " محفوظة بقيمة300 وضريبة0 رغم مطابقة الكود والعميل والتاريخ والكمية3");
+                            + " محفوظة بقيمة300 وضريبة0 رغم مطابقة الكود والعميل والتاريخ والكمية3");
         }
     }
 }

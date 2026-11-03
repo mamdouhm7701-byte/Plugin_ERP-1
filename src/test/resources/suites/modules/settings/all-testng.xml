@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: كل شاشات — الإعدادات والصلاحيات؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="كل شاشات — الإعدادات والصلاحيات" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+    </listeners>
+    <test name="كل شاشات — الإعدادات والصلاحيات" preserve-order="true">
+        <classes>
+            <class name="CoverageTest.PermissionsCoverageTest">
+                <methods>
+                    <include name="restrictedUserCannotOpenProtectedRouteOrReadApi" />
+                    <include name="unauthenticatedDirectRouteRequiresLogin" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ReportNavigationCoverageTest">
+                <methods>
+                    <include name="reportCatalogueHasVisibleDestinations" />
+                </methods>
+            </class>
+            <class name="CoverageTest.UsersCoverageTest">
+                <methods>
+                    <include name="createsLimitedUserAndReadsBack" />
+                    <include name="invalidUserNameCannotSave" />
+                    <include name="leavingFormDoesNotCreateAccount" />
+                    <include name="mismatchedPasswordsCannotSave" />
+                    <include name="rejectsExcessiveDiscountAllowance" />
+                </methods>
+            </class>
+            <class name="CoverageTest.UsersListValuesTest">
+                <methods>
+                    <include name="clearingSearchRestoresBothOwnedUsersWithCorrectColumns" />
+                    <include name="codeSearchShowsOnlyTheRequestedUserAndCorrectColumns" />
+                    <include name="fullNameSearchShowsExactOwnedUserIdentityRoleAndStatus" />
+                    <include name="loginNameSearchExcludesTheOtherOwnedUser" />
+                    <include name="missingSearchRemovesThePreviouslyDisplayedOwnedUser" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ZatcaConfigurationCoverageTest">
+                <methods>
+                    <include name="rendersConfigurationStateWithoutExternalRegistration" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

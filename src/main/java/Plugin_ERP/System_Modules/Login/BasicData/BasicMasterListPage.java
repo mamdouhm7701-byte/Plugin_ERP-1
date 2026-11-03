@@ -5,15 +5,12 @@ import Plugin_ERP.Enums.Pages;
 import Plugin_ERP.System_Modules.Login.AbstractForDealer;
 import Plugin_ERP.Util.DisplayedTableRow;
 import Plugin_ERP.Util.SearchInput;
-
 import io.qameta.allure.Step;
-
-import org.openqa.selenium.*;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.time.Duration;
 import java.util.*;
 import java.util.function.Predicate;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public final class BasicMasterListPage extends AbstractForDealer {
     private final Pages destination;

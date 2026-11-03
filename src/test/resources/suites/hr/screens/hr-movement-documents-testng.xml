@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: حركات الموظفين — حفظ مرفق الحركة؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="حركات الموظفين — حفظ مرفق الحركة" parallel="none" configfailurepolicy="continue">
+    <listeners />
+    <test name="حركات الموظفين — حفظ مرفق الحركة" preserve-order="true">
+        <classes>
+            <class name="HumanResourcesTest.HrMovementDocumentsTest">
+                <methods>
+                    <include name="cancelsPendingMovementAttachment" />
+                    <include name="rejectsOversizedMovementAttachment" />
+                    <include name="rejectsUnsupportedMovementAttachment" />
+                    <include name="savesMovementAttachment" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: تسوية تالف؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="تسوية تالف" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+    </listeners>
+    <test name="تسوية تالف" preserve-order="true">
+        <classes>
+            <class name="StoreTest.DamageAdjustmentTest">
+                <methods>
+                    <include name="AddDamageAdjustmentByBarcodeTest" />
+                    <include name="AddDamageAdjustmentByNameTest" />
+                    <include name="AddDamageAdjustmentTest" />
+                    <include name="AddOldDateTest" />
+                    <include name="AddProductWithoutQuantityTest" />
+                    <include name="DeleteDamageAdjustment" />
+                    <include name="EditAddDamageAdjustment" />
+                    <include name="SM_CancelCreation" />
+                    <include name="SM_CancelDelete" />
+                    <include name="SM_CancelEdit" />
+                    <include name="SM_DecimalQuantity" />
+                    <include name="SM_DuplicateItem" />
+                    <include name="SM_ExportExcel" />
+                    <include name="SM_ExportPdf" />
+                    <include name="SM_LineCalculations" />
+                    <include name="SM_ListStructure" />
+                    <include name="SM_NegativeQuantity" />
+                    <include name="SM_NotesRoundTrip" />
+                    <include name="SM_RemoveItem" />
+                    <include name="SM_RequiredStore" />
+                    <include name="SM_SearchAndReset" />
+                    <include name="SM_StockBalanceBoundary" />
+                    <include name="SM_ZeroQuantity" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

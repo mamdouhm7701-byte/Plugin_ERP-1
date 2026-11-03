@@ -1,12 +1,11 @@
 /* شرح الملف: يراجع أن ملف إشعارات الخصم والتحويل يختار ست حالات فقط، وتدخل الحركات المالية مرة واحدة دون توسيع الحزم السريعة أو السماح بتوازٍ غير مثبت. */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.XmlClass;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class OtherFinancialListSuiteSelectionTest {
     private static final String TYPE = "FinancialMovementsTest.OtherFinancialListValuesTest";

@@ -2,10 +2,8 @@
 package TestSupport;
 
 import Plugin_ERP.Util.VueComponentAccess;
-
-import org.openqa.selenium.WebDriver;
-
 import java.util.Map;
+import org.openqa.selenium.WebDriver;
 
 public final class MasterSearchFailureEvidence {
     private MasterSearchFailureEvidence() {}

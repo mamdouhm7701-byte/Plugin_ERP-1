@@ -1,14 +1,13 @@
 /* شرح الملف: يتأكد أن البحث عن السند يستخدم عمود الكود في جدوله نفسه، حتى لو كانت الشاشة تعرض جدولًا آخر. */
 package Plugin_ERP.System_Modules.Login.FinancialMovements;
 
+import java.lang.reflect.Proxy;
+import java.time.Duration;
+import java.util.List;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.lang.reflect.Proxy;
-import java.time.Duration;
-import java.util.List;
 
 public class FinancialRecordListTest {
     @Test

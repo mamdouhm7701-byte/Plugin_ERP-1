@@ -5,17 +5,13 @@ import Plugin_ERP.Business.Calculator.*;
 import Plugin_ERP.Models.DiscountType;
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
 import Plugin_ERP.System_Modules.Login.FinancialMovements.*;
-
 import TestSupport.ReportTableAssertions;
-
 import io.qameta.allure.Allure;
-
-import org.testng.Assert;
-import org.testng.annotations.*;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.*;
+import org.testng.Assert;
+import org.testng.annotations.*;
 
 public final class DealerDebtGroupFilterTest extends FinancialScenarioTest {
     enum Group {

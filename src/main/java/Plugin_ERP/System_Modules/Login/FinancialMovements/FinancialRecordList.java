@@ -3,10 +3,9 @@
  */
 package Plugin_ERP.System_Modules.Login.FinancialMovements;
 
+import java.util.*;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
-
-import java.util.*;
 
 final class FinancialRecordList {
     private final FinancialMovementPage owner;
@@ -84,6 +83,8 @@ final class FinancialRecordList {
                                 var values = Plugin_ERP.Util.DisplayedTableRow.values(selected);
                                 return values.isEmpty() ? null : values;
                             } catch (IllegalArgumentException loadingRow) {
+                                Plugin_ERP.Bots.LogUtils.debug(
+                                        "Waiting for complete financial list columns");
                                 return null;
                             }
                         });

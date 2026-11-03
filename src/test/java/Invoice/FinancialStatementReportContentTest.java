@@ -3,16 +3,12 @@ package Invoice;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
 import Plugin_ERP.Util.PrintedInvoiceAssertions.Cell;
-
 import TestSupport.StatementReportAssertions;
-
 import io.qameta.allure.Allure;
-
-import org.testng.Assert;
-import org.testng.annotations.*;
-
 import java.math.BigDecimal;
 import java.util.*;
+import org.testng.Assert;
+import org.testng.annotations.*;
 
 public final class FinancialStatementReportContentTest extends SalesScenarioTest {
     private PostedStatementFixture statement;

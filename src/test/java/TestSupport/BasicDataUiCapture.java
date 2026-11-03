@@ -5,11 +5,10 @@ package TestSupport;
 
 import static TestSupport.BasicDataFixtures.ALLOWED;
 
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.time.Duration;
 import java.util.*;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 final class BasicDataUiCapture {
     private final BasicDataFixtures data;

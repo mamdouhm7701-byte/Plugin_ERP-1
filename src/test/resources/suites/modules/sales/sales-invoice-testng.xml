@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: فاتورة المبيعات؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="فاتورة المبيعات" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+    </listeners>
+    <test name="فاتورة المبيعات" preserve-order="true">
+        <classes>
+            <class name="Invoice.SalesInvoiceCoverageTest">
+                <methods>
+                    <include name="barcodeApiFallbackAddsOwnedItemAbsentFromCache" />
+                    <include name="cashDocumentUsesOwnedPayment" />
+                    <include name="emptyDocumentCannotSave" />
+                    <include name="fixedDiscountRecalculates" />
+                    <include name="fractionalQuantityPersists" />
+                    <include name="missingCustomerCannotSave" />
+                    <include name="missingStoreCannotSave" />
+                    <include name="negativePriceCannotSave" />
+                    <include name="negativeQuantityCannotSave" />
+                    <include name="newClearsUnsavedLines" />
+                    <include name="notesRespectMaximumLength" />
+                    <include name="ownedPriceListIsApplied" />
+                    <include name="percentageDiscountRecalculates" />
+                    <include name="removedItemIsNotSaved" />
+                    <include name="savedDocumentDeletePolicy" />
+                    <include name="savedDocumentEditPolicy" />
+                    <include name="savedDocumentReopensWithOwnedValues" />
+                    <include name="savesAndPrintsOwnedInvoice" />
+                    <include name="savesOwnedItemByBarcode" />
+                    <include name="savesOwnedItemByName" />
+                    <include name="savesOwnedItemFromPicker" />
+                    <include name="twoOwnedItemsPersist" />
+                    <include name="unicodeNotesPersist" />
+                    <include name="zeroQuantityCannotSave" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesInvoiceTaxReviewTest">
+                <methods>
+                    <include name="reviewSalesInvoice" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

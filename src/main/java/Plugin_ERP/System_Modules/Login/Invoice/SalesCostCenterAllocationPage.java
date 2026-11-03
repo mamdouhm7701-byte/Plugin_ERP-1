@@ -2,14 +2,11 @@
 package Plugin_ERP.System_Modules.Login.Invoice;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ScreenPage;
-
 import io.qameta.allure.Step;
-
-import org.openqa.selenium.*;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.time.Duration;
 import java.util.List;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public final class SalesCostCenterAllocationPage {
     private final WebDriver driver;
@@ -43,7 +40,7 @@ public final class SalesCostCenterAllocationPage {
     private By field(String name) {
         return By.xpath(
                 "//div[contains(@class,'modal-content')][.//h3[contains(.,'توزيع"
-                    + " لحساب')]]//input[@name="
+                        + " لحساب')]]//input[@name="
                         + ScreenPage.literal(name)
                         + "]");
     }

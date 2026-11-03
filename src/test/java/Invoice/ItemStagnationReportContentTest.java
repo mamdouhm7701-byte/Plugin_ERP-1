@@ -4,14 +4,11 @@ package Invoice;
 import Plugin_ERP.BranchProfiles.BranchPolicies.*;
 import Plugin_ERP.BranchProfiles.BranchProfileReader;
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
-
 import TestSupport.ReportTableAssertions;
-
-import org.testng.Assert;
-import org.testng.annotations.Test;
-
 import java.time.*;
 import java.util.*;
+import org.testng.Assert;
+import org.testng.annotations.Test;
 
 public final class ItemStagnationReportContentTest extends SalesScenarioTest {
     private record Source(

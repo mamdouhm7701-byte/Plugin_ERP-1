@@ -6,14 +6,11 @@ package Plugin_ERP.System_Modules.Login.StoreModel;
 import Plugin_ERP.System_Modules.Login.AbstractForStore;
 import Plugin_ERP.Util.FormInteractions;
 import Plugin_ERP.Util.PropertyReader;
-
 import io.qameta.allure.Step;
-
-import org.openqa.selenium.*;
-import org.openqa.selenium.support.ui.*;
-
 import java.time.Duration;
 import java.util.*;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.*;
 
 public class StoreModulePage extends AbstractForStore {
     private final StoreRecordList records;
@@ -49,7 +46,7 @@ public class StoreModulePage extends AbstractForStore {
                                         && Boolean.TRUE.equals(
                                                 js(
                                                         "return"
-                                                            + " Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)")));
+                                                                + " Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)")));
     }
 
     protected Object js(String script, Object... args) {
@@ -67,7 +64,7 @@ public class StoreModulePage extends AbstractForStore {
                                 .findElements(
                                         By.cssSelector(
                                                 "form button[data-action-type='save'],button[data-action-type='new'],table"
-                                                    + " thead th"))
+                                                        + " thead th"))
                                 .stream()
                                 .anyMatch(WebElement::isDisplayed));
         smDismiss();

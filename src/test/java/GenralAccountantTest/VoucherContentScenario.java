@@ -2,15 +2,11 @@
 package GenralAccountantTest;
 
 import Plugin_ERP.System_Modules.Login.GenralAccountant.*;
-
 import TestSupport.*;
-
 import io.qameta.allure.Allure;
-
-import org.testng.Assert;
-
 import java.math.BigDecimal;
 import java.util.*;
+import org.testng.Assert;
 
 abstract class VoucherContentScenario extends VouchersCaseSupport {
     protected record OwnedVoucher(

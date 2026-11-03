@@ -3,15 +3,12 @@
 package Plugin_ERP.System_Modules.Login;
 
 import Plugin_ERP.Bots.LogUtils;
-
 import io.qameta.allure.Step;
-
+import java.time.Duration;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-
-import java.time.Duration;
 
 public class AbstractForDealer extends Abstract {
     private final DealerFormControls form;
@@ -55,11 +52,11 @@ public class AbstractForDealer extends Abstract {
     private By AssertTaxNumber =
             By.xpath(
                     "//small[contains(text(),'الحقل رقم المبني يجب ان يحتوي على 4 حروف على"
-                        + " الأقل')]");
+                            + " الأقل')]");
     private By AssertPostNumber =
             By.xpath(
                     "//small[contains(text(),'الحقل الرمز البريدي يجب ان يحتوي على 5 حروف على"
-                        + " الأقل')]");
+                            + " الأقل')]");
 
     private By AssertAdress = By.xpath("//small[contains(text(),'عنوان العميل مطلوب')]");
     private By AssertAgentNatural = By.xpath("//small[contains(text(),'طبيعه المندوب مطلوب')]");

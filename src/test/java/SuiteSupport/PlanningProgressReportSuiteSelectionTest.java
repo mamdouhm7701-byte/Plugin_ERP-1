@@ -1,12 +1,11 @@
 /* شرح الملف: يثبت اختيار حالات أرقام تقدم العرض والأمر وفلاتر التاريخ الأربع فقط، مع ثبات الحزم السريعة والعزل. */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.XmlClass;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class PlanningProgressReportSuiteSelectionTest {
     private static final String TYPE = "Invoice.PlanningProgressReportContentTest";

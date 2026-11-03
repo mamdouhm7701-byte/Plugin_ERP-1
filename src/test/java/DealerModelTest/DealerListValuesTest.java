@@ -2,14 +2,11 @@
 package DealerModelTest;
 
 import static DealerModelTest.DealerTestData.fields;
-
 import static TestSupport.DisplayedRowAssertions.*;
 
 import Plugin_ERP.Enums.Pages;
 import Plugin_ERP.System_Modules.Login.DealerModel.Customers;
-
 import io.qameta.allure.Allure;
-
 import org.testng.Assert;
 import org.testng.annotations.*;
 

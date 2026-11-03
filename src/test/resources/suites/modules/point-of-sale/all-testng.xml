@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: كل شاشات — نقاط البيع؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="كل شاشات — نقاط البيع" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+    </listeners>
+    <test name="كل شاشات — نقاط البيع" preserve-order="true">
+        <classes>
+            <class name="SpecialSalesTest.PointCustomerReportContentTest">
+                <methods>
+                    <include name="codeAndPhoneMatchContactIdentityDateNotesAndInvoiceAmounts" />
+                    <include name="conflictingPhoneAndInvoiceCodeExcludeBothContactRows" />
+                    <include name="matchingPhoneKeepsOwnInvoiceAndExcludesOtherContact" />
+                </methods>
+            </class>
+            <class name="SpecialSalesTest.PointOfSaleTest">
+                <methods>
+                    <include name="barcodeAddsItem" />
+                    <include name="cancellingDeleteKeepsInvoice" />
+                    <include name="deletingSavedInvoiceRestoresStock" />
+                    <include name="editingSavedQuantityAppliesOnlyDifference" />
+                    <include name="fractionalQuantity" />
+                    <include name="localHoldDoesNotDeductStock" />
+                    <include name="multipleItems" />
+                    <include name="ownedDefaultsAndChannel" />
+                    <include name="paymentTypeSwitch" />
+                    <include name="printsSavedReceiptWithoutPostingAgain" />
+                    <include name="quantityButtons" />
+                    <include name="removeCartLine" />
+                    <include name="savesAndPrintsOneInvoice" />
+                    <include name="savesCashWithOwnedPayment" />
+                    <include name="savesCreditAndDeductsStock" />
+                </methods>
+            </class>
+            <class name="SpecialSalesTest.PosInvoiceTaxReviewTest">
+                <methods>
+                    <include name="reviewSpecialInvoice" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: حركات الموظفين — مطابقة كل أعمدة إكسيل بالاستعراض؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="حركات الموظفين — مطابقة كل أعمدة إكسيل بالاستعراض" parallel="none" configfailurepolicy="continue">
+    <listeners />
+    <test name="حركات الموظفين — مطابقة كل أعمدة إكسيل بالاستعراض" preserve-order="true">
+        <classes>
+            <class name="HumanResourcesTest.HrMovementExportTest">
+                <methods>
+                    <include name="movementExcelMatchesEveryDisplayedColumn" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

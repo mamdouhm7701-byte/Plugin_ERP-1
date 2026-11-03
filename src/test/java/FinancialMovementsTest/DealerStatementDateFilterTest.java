@@ -3,15 +3,12 @@ package FinancialMovementsTest;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
 import Plugin_ERP.System_Modules.Login.FinancialMovements.*;
-
 import io.qameta.allure.Allure;
-
-import org.testng.Assert;
-import org.testng.annotations.*;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.*;
+import org.testng.Assert;
+import org.testng.annotations.*;
 
 public final class DealerStatementDateFilterTest extends FinancialScenarioTest {
     private FinancialMovementKind selected = FinancialMovementKind.RECEIPT;

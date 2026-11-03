@@ -2,16 +2,12 @@
 package CoverageTest;
 
 import Plugin_ERP.System_Modules.Login.GenralAccountant.AccountGroupsPage;
-
 import TestSupport.BasicDataFixtures;
 import TestSupport.BasicDataScenarioTest;
-
 import io.qameta.allure.Allure;
-
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.util.*;
 
 public final class AccountGroupFilterValuesTest extends BasicDataScenarioTest {
     private BasicDataFixtures.Record target, control;

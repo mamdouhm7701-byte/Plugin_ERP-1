@@ -2,7 +2,6 @@
 package Plugin_ERP.Util;
 
 import Plugin_ERP.Util.PrintedInvoiceAssertions.Cell;
-
 import java.util.*;
 
 public final class ReportPageFooter {

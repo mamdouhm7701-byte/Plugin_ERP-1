@@ -2,12 +2,9 @@
 package Plugin_ERP.System_Modules.Login.Coverage;
 
 import Plugin_ERP.Util.*;
-
 import io.qameta.allure.Step;
-
-import org.openqa.selenium.*;
-
 import java.util.*;
+import org.openqa.selenium.*;
 
 public final class UsersListPage extends ScreenPage {
     public UsersListPage(WebDriver driver) {

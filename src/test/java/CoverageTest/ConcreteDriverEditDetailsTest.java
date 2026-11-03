@@ -2,16 +2,13 @@
 package CoverageTest;
 
 import Plugin_ERP.System_Modules.Login.Coverage.*;
-
 import TestSupport.*;
-
+import java.time.Duration;
+import java.util.*;
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.time.Duration;
-import java.util.*;
 
 public final class ConcreteDriverEditDetailsTest extends BasicDataScenarioTest {
     private void change(boolean save) {

@@ -1,12 +1,11 @@
 /* شرح الملف: يثبت اختيار حالات حساب الخزنة والبنك والتحويلات الثلاثة مرة واحدة، مع بقاء الحزم السريعة والتوازي دون توسع غير معتمد. */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.XmlClass;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class TransferBalanceReportSuiteSelectionTest {
     private static final String TYPE = "FinancialMovementsTest.TransferBalanceReportContentTest";

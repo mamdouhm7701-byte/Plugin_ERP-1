@@ -1,12 +1,11 @@
 /* شرح الملف: يثبت اختيار حالة تقرير القيد اليومي فقط في الحسابات وملفها المستقل، مع ثبات الحزم السريعة والعزل. */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.XmlClass;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class VoucherReportSuiteSelectionTest {
     private static final String TYPE = "GenralAccountantTest.VoucherReportContentTest";

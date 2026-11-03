@@ -4,15 +4,11 @@ package StoreTest;
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
 import Plugin_ERP.System_Modules.Login.StoreModel.*;
 import Plugin_ERP.Util.PrintedInvoiceAssertions.Cell;
-
 import TestSupport.ReportTableAssertions;
-
 import io.qameta.allure.Allure;
-
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.util.*;
 
 public final class WarehouseReportContentTest extends StoreScenarioTest {
     private StoreMovementKind selected = StoreMovementKind.ADDITION;
@@ -138,8 +134,8 @@ public final class WarehouseReportContentTest extends StoreScenarioTest {
             if (blank(cells, row, "المورد") && blank(cells, row, "ارقام الاذون"))
                 throw new AssertionError(
                         "RECEIPT_TOTAL_SUPPLIER_CODES_BLANK: إجمالي إذن الاستلام يعرض الصنف"
-                            + " والكمية3 والقيمة240 لكنه يترك المورد وأرقام الأذون فارغين رغم"
-                            + " مطابقة كود الإذن واستبعاد إذن المقارنة");
+                                + " والكمية3 والقيمة240 لكنه يترك المورد وأرقام الأذون فارغين رغم"
+                                + " مطابقة كود الإذن واستبعاد إذن المقارنة");
             ReportTableAssertions.text(cells, row, "المورد", receipt.party());
             ReportTableAssertions.text(cells, row, "ارقام الاذون", receipt.code());
         }

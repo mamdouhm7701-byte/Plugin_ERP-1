@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-02",
+  "executionType": "LIVE_NATIVE_FOCUSED",
+  "sourceCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+  "workingTreeChanges": true,
+  "results": [
+    {
+      "case": "Invoice.ItemThresholdReportContentTest.shortageReportShowsOnlyBelowMinimumAndIndependentDifference",
+      "status": "passed",
+      "rawResult": "target/coverage-item-threshold-report-content-native-2026-11-02/allure-results/bc02f3b5-994c-4583-9acb-dbfd01bc1871-result.json"
+    },
+    {
+      "case": "Invoice.ItemThresholdReportContentTest.itemCatalogueMatchesBothBarcodesNamesCategoriesAndUnits",
+      "status": "passed",
+      "rawResult": "target/coverage-item-threshold-report-content-native-2026-11-02/allure-results/d183d943-8888-4263-84f1-fe5b7519759a-result.json"
+    },
+    {
+      "case": "Invoice.ItemThresholdReportContentTest.minimumReportMatchesBothKnownBalancesAndMinimumLimits",
+      "status": "passed",
+      "rawResult": "target/coverage-item-threshold-report-content-native-2026-11-02/allure-results/e1966898-aaa2-4f05-8275-298461929bb7-result.json"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 152156,
+    "status": 0
+  },
+  "branch": "5376349c987cc02b",
+  "branchStatus": "DELETED",
+  "scope": "3independent item catalogue/minimum/shortage cases on immutable shared3items. Exact selected store group; catalogue barcode/name/category/unit for2ownitems; stock1000/2000 and minimum1500; shortage only1000item and difference500, excludes2000item; all exclude control17otherstore.",
+  "limits": [
+    "Category/item/date filters, equality boundary1500 and other activity combinations remain unqualified."
+  ],
+  "local": "First profile1319passed1failure:old stock suite contract expected2classes. Updated exact3-class expectation, full profile replay running."
+}

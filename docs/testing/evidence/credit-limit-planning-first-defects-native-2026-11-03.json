@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-03",
+  "sourceCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+  "workingTreeChanges": true,
+  "status": "INCOMPLETE_QUALIFICATION_TEST_DEFECTS_PRESERVED",
+  "results": [
+    {
+      "case": "Invoice.PlanningProgressReportContentTest.salesOrderToDateExcludesLaterSource",
+      "status": "broken",
+      "message": "Text '2026-11-03T00:00:00' could not be parsed at index 8\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-credit-limit-planning-date-native-2026-11-03/allure-results/0e3ec695-1e76-4a1f-8ae0-6fa3af084fca-result.json"
+    },
+    {
+      "case": "Invoice.PlanningProgressReportContentTest.quotationFromDateExcludesEarlierSource",
+      "status": "broken",
+      "message": "Text '2026-11-03T00:00:00' could not be parsed at index 8\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-credit-limit-planning-date-native-2026-11-03/allure-results/0f6e4481-183c-4b14-90ba-7e131ebaf90e-result.json"
+    },
+    {
+      "case": "Invoice.CreditLimitReportContentTest.globalReportShowsExceededCustomersAndExcludesBelowLimitCustomer",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-credit-limit-planning-date-native-2026-11-03/allure-results/330388d8-c17c-4f97-a533-5f2d408cbe29-result.json"
+    },
+    {
+      "case": "Invoice.SalesScenarioTest.retrySalesCleanup",
+      "status": "failed",
+      "message": "Fixture cleanup failed: QA-SL-case-3-agent-sales-c84fe483-8ce [Agents/2efb6a46a8336b17]: Fixture delete Agents: {\"status\":400,\"detail\":\"لا يكن حذف السجل لأنة مستخدم\"}; QA-SL-case-1-agent-sales-c84fe483-8ce [Agents/a986d2b6f62572af]: Fixture delete Agents: {\"status\":400,\"detail\":\"لا يكن حذف السجل لأنة مستخدم\"}\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-credit-limit-planning-date-native-2026-11-03/allure-results/51d4ab85-c1c0-4b3d-ac58-550acde4c60a-result.json"
+    },
+    {
+      "case": "Invoice.CreditLimitReportContentTest.agentFilterShowsLinkedExceededCustomerAndExcludesOtherAgent",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-credit-limit-planning-date-native-2026-11-03/allure-results/d9b8767e-b3d3-4dc5-a033-78b6f4a0c901-result.json"
+    }
+  ],
+  "branch": "cb1acd591816a2c9",
+  "registry": "config/business-branch-state/92732172d16c79cb.json",
+  "cleanup": "Targeted existing CleanupRunExecution recovered exact two owned agents; deleted=true,remaining=0; registry confirms DELETED.",
+  "corrections": [
+    "Planning source date parses verified ISO date prefix before T time. No shared parser behavior changed.",
+    "CreditLimitReportContentTest cleanup explicitly removes owned invoices,then owned linked customers,before legacy cleanup deletes agents. Stops on failure."
+  ],
+  "limits": [
+    "Credit limit2content assertions passed but complete lifecycle not yet qualified.",
+    "Planning date2cases failed before report date assertions; not application failures."
+  ],
+  "branchStatus": "DELETED",
+  "recoveryLog": "target/coverage-credit-limit-owned-recovery-2026-11-03.log"
+}

@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-03",
+  "sourceCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+  "workingTreeChanges": true,
+  "outcome": {
+    "elapsedMillis": 385533,
+    "status": 0
+  },
+  "branch": "e69814589d7bc80e",
+  "branchStatus": "DELETED",
+  "registry": "config/business-branch-state/2c71465700922d32.json",
+  "qualifiedScope": "Two formal cases: unconverted quotation and unexecuted credit sales order; own identity/item code; original3/value300,sold0/value0,remaining3/value300; subtotal/grand total; conflicting customer/item excluded.",
+  "limits": [
+    "Partial/full conversion,other filters/activities/policies OPEN.",
+    "Advance probe observation only: cash order paid345/net345,customer balance0,report no rows. No financial/content success."
+  ],
+  "results": [
+    {
+      "case": "Invoice.PlanningProgressReportContentTest.unexecutedSalesOrderShowsOriginalAndRemainingWithZeroSold",
+      "status": "passed",
+      "formalContentCase": true,
+      "rawResult": "target/coverage-planning-progress-advance-native-2026-11-03/allure-results/1379f0af-d551-4d37-85c5-19792d835c74-result.json"
+    },
+    {
+      "case": "Invoice.PlanningProgressReportContentTest.unconvertedQuotationShowsOriginalAndRemainingWithZeroSold",
+      "status": "passed",
+      "formalContentCase": true,
+      "rawResult": "target/coverage-planning-progress-advance-native-2026-11-03/allure-results/3e32f4f7-d70b-473d-bb40-e115da275a0b-result.json"
+    },
+    {
+      "case": "Invoice.AdvanceConsumptionLayoutProbe.inspectCashOrderAdvanceReportWithoutClaimingLedgerSuccess",
+      "status": "passed",
+      "formalContentCase": false,
+      "rawResult": "target/coverage-planning-progress-advance-native-2026-11-03/allure-results/5eac5c0f-8dee-4b50-8764-1d13af79b147-result.json"
+    }
+  ]
+}

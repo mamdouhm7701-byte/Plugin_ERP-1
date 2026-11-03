@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-03",
+  "sourceCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+  "workingTreeChanges": true,
+  "outcome": {
+    "elapsedMillis": 276444,
+    "status": 0
+  },
+  "branch": "0b9b209e8cb7f8ed",
+  "branchStatus": "DELETED",
+  "registry": "config/business-branch-state/2b95f4b552f40164.json",
+  "qualifiedScope": "Two formal filters: source displayed before filter; quotation from-date next day00:00 excludes own item; order to-date previous day23:59 excludes own item. Existing report text input exact value postcondition reused; global date-only POM unchanged.",
+  "results": [
+    {
+      "case": "Invoice.PlanningProgressReportContentTest.salesOrderToDateExcludesLaterSource",
+      "status": "passed",
+      "rawResult": "target/coverage-planning-date-time-barcode-native-2026-11-03/allure-results/0264f797-14c1-4fb9-9265-df0dec899c2e-result.json"
+    },
+    {
+      "case": "Invoice.PlanningProgressReportContentTest.quotationFromDateExcludesEarlierSource",
+      "status": "passed",
+      "rawResult": "target/coverage-planning-date-time-barcode-native-2026-11-03/allure-results/67f3a208-ebb3-4198-a552-c6f87354a385-result.json"
+    },
+    {
+      "case": "Invoice.ItemBarcodeFormProbe.inspectBarcodeItemSelectionControls",
+      "status": "passed",
+      "rawResult": "target/coverage-planning-date-time-barcode-native-2026-11-03/allure-results/e189b2bc-71b6-4890-bf8c-857018d0d7be-result.json"
+    }
+  ],
+  "limits": [
+    "Barcode exploratory output name/unit/price100 observed; machine decoding not qualified; formal content replay queued.",
+    "Other date boundary/filter combinations and conversions OPEN."
+  ]
+}

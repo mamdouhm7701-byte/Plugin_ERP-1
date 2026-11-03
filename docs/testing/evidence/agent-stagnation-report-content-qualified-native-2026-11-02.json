@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-02",
+  "executionType": "LIVE_NATIVE_FOCUSED",
+  "sourceCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+  "workingTreeChanges": true,
+  "results": [
+    {
+      "case": "Invoice.SalesRelatedReportContentTest.agentCollectionSummaryMatchesQuantityBaseSalesAndZeroCollection",
+      "status": "passed",
+      "rawResult": "target/coverage-agent-stagnation-report-content-native-2026-11-02/allure-results/662fa5a4-2af9-4ad5-bc41-4b8c6d77a620-result.json"
+    },
+    {
+      "case": "Invoice.SalesRelatedReportContentTest.agentReportKeepsBothAgentsIndependentCreditSalesAndZeroReturns",
+      "status": "passed",
+      "rawResult": "target/coverage-agent-stagnation-report-content-native-2026-11-02/allure-results/7d247a44-7eae-4006-bd31-b434bf647af1-result.json"
+    },
+    {
+      "case": "Invoice.SalesRelatedReportContentTest.authorityStatusReportReadsUnsentInvoiceValueWithoutSubmittingIt",
+      "status": "passed",
+      "rawResult": "target/coverage-agent-stagnation-report-content-native-2026-11-02/allure-results/cf7d71f7-1968-4eb7-94a6-22bea92c19ba-result.json"
+    },
+    {
+      "case": "Invoice.SalesRelatedReportContentTest.customerStagnationMatchesLatestInvoiceIdentityDateAndBaseValue",
+      "status": "passed",
+      "rawResult": "target/coverage-agent-stagnation-report-content-native-2026-11-02/allure-results/e9cc697b-2578-41fe-9b7b-c1653e423449-result.json"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 226643,
+    "status": 0
+  },
+  "branch": "f5a88165d0c97d8e",
+  "branchStatus": "DELETED",
+  "scope": "4independent assertions shared immutable3unit/2unit invoices. Agentsreport own/controldistinctrows345/230credit/net and0cash/returns/check; agentcollection ownqty3/base300/returns0/collection0 undergroups+totals,control excluded; customerstagnation latestcode/date/base300andagent; authorityinvoicecode/date/customer/type/net345Unposted,no send.",
+  "limits": [
+    "Customer stagnation days/currentbalance NOT qualified.",
+    "Itemstagnation/alternateagentcollectionview remain open.",
+    "Other filters/activity/policies unqualified."
+  ],
+  "local": "1330PASSED0fail/error/skip"
+}

@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-03",
+  "status": "LAYOUT_OBSERVATION_ONLY",
+  "outcome": {
+    "elapsedMillis": 118728,
+    "status": 0
+  },
+  "branch": "73264b8d8727bd50",
+  "branchStatus": "DELETED",
+  "registry": "config/business-branch-state/c7fb5ef31fec8900.json",
+  "source": {
+    "code": "1",
+    "customer": "QA-SL-case-1-customer-3c4e9ab6-83f",
+    "item": "QA-SL-case-1-concrete-report-item-3c4e9ab6-83f",
+    "quantity": 2,
+    "base": 200,
+    "net": 230
+  },
+  "cells": "target/coverage-reservation-progress-layout-native-2026-11-03/reservation-progress-cells.json",
+  "observed": "Original2/value200,sold0/value0,remaining2/value200 and totals. Not formal qualification;3formal cases separately running."
+}

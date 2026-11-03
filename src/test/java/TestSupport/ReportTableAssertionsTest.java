@@ -10,6 +10,72 @@ import java.util.*;
 
 public final class ReportTableAssertionsTest {
     @Test
+    public void wrappedBarcodeHeaderCanAnchorTheSamePrintedHeaderRowOnly() {
+        var cells =
+                List.of(
+                        new Cell("باركود الصنف", 0, 20, 70, 38, "page1"),
+                        new Cell("الاجمالي", 100, 27, 70, 20, "page1"),
+                        new Cell("الاجمالي", 100, 62, 70, 20, "page1"),
+                        cell("own-barcode", 0, 100),
+                        cell("240", 100, 100));
+        var row = cells.get(3);
+        Assert.assertEquals(
+                ReportTableAssertions.column(cells, row, "الاجمالي", "باركود الصنف"), "240");
+        Assert.expectThrows(
+                AssertionError.class,
+                () -> ReportTableAssertions.column(cells, row, "missing-heading", "باركود الصنف"));
+        var missingHeader = new ArrayList<>(cells);
+        missingHeader.remove(1);
+        Assert.expectThrows(
+                AssertionError.class,
+                () -> ReportTableAssertions.column(missingHeader, row, "الاجمالي", "باركود الصنف"));
+    }
+
+    @Test
+    public void blankReportColumnRequiresHeaderAndRejectsSameRowContent() {
+        var cells =
+                new ArrayList<>(
+                        List.of(
+                                cell("المرجع", 0, 20),
+                                cell("الكود", 200, 20),
+                                cell("1", 200, 60),
+                                cell("next-row-reference", 0, 100)));
+        var row = cells.get(2);
+        ReportTableAssertions.blank(cells, row, "المرجع");
+        Assert.expectThrows(
+                AssertionError.class,
+                () -> ReportTableAssertions.blank(cells, row, "missing-header"));
+        cells.add(cell("unexpected-reference", 0, 60));
+        Assert.expectThrows(
+                AssertionError.class, () -> ReportTableAssertions.blank(cells, row, "المرجع"));
+    }
+
+    @Test
+    public void repeatedTransferTypeLabelsKeepSourceAndDestinationSeparate() {
+        var cells =
+                List.of(
+                        cell("نوع الحركة", 0, 20),
+                        cell("الى", 80, 20),
+                        cell("نوع الحركة", 200, 20),
+                        cell("من", 280, 20),
+                        cell("الكود", 400, 20),
+                        cell("بنك", 0, 60),
+                        cell("own-bank", 80, 60),
+                        cell("خزنة", 200, 60),
+                        cell("own-safe", 280, 60),
+                        cell("1", 400, 60));
+        var row = cells.getLast();
+        ReportTableAssertions.textLeftOf(cells, row, "نوع الحركة", "من", "خزنة");
+        ReportTableAssertions.textLeftOf(cells, row, "نوع الحركة", "الى", "بنك");
+        Assert.expectThrows(
+                AssertionError.class,
+                () -> ReportTableAssertions.textLeftOf(cells, row, "نوع الحركة", "من", "بنك"));
+        Assert.expectThrows(
+                AssertionError.class,
+                () -> ReportTableAssertions.text(cells, row, "نوع الحركة", "خزنة"));
+    }
+
+    @Test
     public void groupedDebitCannotComeFromAnotherBalanceGroup() {
         var cells =
                 List.of(

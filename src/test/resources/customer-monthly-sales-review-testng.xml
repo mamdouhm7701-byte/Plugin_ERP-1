@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: يطابق بيانات العميل ومبيعات شهر الفاتورة وصفر الشهور الأخرى وإجمالي السنة، ويستبعد عميل المقارنة. -->
+<!DOCTYPE suite
+  SYSTEM 'https://testng.org/testng-1.0.dtd'>
+<suite name="Customer monthly sales content" parallel="none" configfailurepolicy="continue">
+  <test name="Customer identity and twelve month amounts">
+    <classes>
+      <class name="Invoice.CustomerMonthlySalesContentTest">
+        <methods>
+          <include name="customerMonthMatchesIndependentNetAndOtherMonthsAreZero"/>
+        </methods>
+      </class>
+    </classes>
+  </test>
+</suite>

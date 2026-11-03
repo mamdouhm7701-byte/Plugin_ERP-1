@@ -146,3 +146,45 @@ Partial native route reach74/77 (96.10%) is not overall case completion. All6 wa
 ## Route depth qualification — 2026-11-02
 
 13 independent new route invocations qualified across two rounds, plus original creation compatibility. Assertions cover parent dates/title, both visit codes/customer/status/agent/dates, matching/missing/cleared title,4 reference filters and3 conflicting customer/reference combinations. Source data remains immutable inside each class and all run-owned records/branches were cleaned. This is partial route depth, not full lifecycle/scheduling/report qualification.9 dedicated retained audit cases currently running under explicit owner authorization.
+
+
+## Retained audit and report content qualification — 2026-11-02
+
+The explicitly authorized retained Demo audit run finished:9PASSED, branch c00bc376ae560cdf intentionally retained with closed stocktaking/generated adjustments and treasury handover history. See authorized-closed-audit-nine-native-2026-11-02.json. This is retained audit evidence, not failed cleanup; no ordinary deletion policy changed.
+
+Route report2filter invocations passed with2visit rows/date/status/agent and zero movement amounts. Allocation receipt/payment reports2invocations passed with exact invoice/payment code/date/value25 and control40 exclusion; ordinary branch5ad29fe53d9d7604 DELETED. Their original report-tab test defect is preserved separately. Report catalogue now31partial content evidence/71entries,2deferred and38remaining; partial evidence never means all filters/business combinations covered.
+
+Customer monthly sales case is implemented and native assertions passed; cleanup remains in progress at this entry. Exact standalone/module selection plus quick-suite exclusion contracts passed in full local profile:1315passed0fail/error/skip. Final manual Excel/HTML remains pending overall coverage completion.
+
+Monthly customer report1PASSED; branch4cd30722f32716c8 DELETED. Allocated sales/purchase2PASSED; branch23dd2179c2809d18 DELETED. Report catalogue34partial evidence entries/71,35remaining,2deferred. Tax detail case implementation under qualification:independent magnitudes/row-total sign consistency only; accounting sign semantics, tax registration identity and declaration view remain OPEN. Quick suites unchanged.
+
+Transfer balance reports3independent native cases PASSED; branch371a023c5a620347 DELETED;92336ms. Exact source/destination labels, blank reference/agent, dates/notes and financial column totals qualified. Full local1325PASSED. Report catalogue41partial evidence/71,28remaining,2deferred. Main-ledger parent report observation underway using existing guarded posting/restoration; no full coverage claim.
+
+## Sales related, agent and stagnation expansion —2026-11-02
+
+Nine independent report methods qualified across2native rounds:5sales-related cases216554ms and4agent/stagnation/authority cases226643ms; both branchesDELETED. Report catalogue50partial evidence entries/71,19pending,2deferred. Partial scopes are explicit:customerstagnation days/currentbalance,invoiceaging days,itemstagnation and alternateagentcollection preview remain OPEN. Full local1330PASSED. Manual catalogue and Excel/HTML now1187method cases with stable IDs; manual execution remains not executed. Main-ledger2known application failures remain active with guarded classification and deleted branch; not counted as passed.
+
+
+## Planning report content qualification — 2026-11-03
+
+Two formal cases PASSED: original/remaining3x100=300,sold0,identity/totals/control exclusion. Advance probe is observation only: paid345/net345,customer balance0,empty report. Branch e69814589d7bc80e DELETED. Full local1340PASSED. Catalogue57partial/71,12pending,2deferred; conversions OPEN. Manual1197selected methods,all manual statuses not executed. Proof: `docs/testing/evidence/planning-progress-report-content-qualified-native-2026-11-03.json`.
+
+
+## Credit limit report qualified —2026-11-03
+
+Two formal cases PASSED with exact customer code/name/balance345/limits100and50,below-limit1000 exclusion and independently verified customer agent filter. Full owned lifecycle clean,branch63a6dbc857c9ad09DELETED. Source read before report window; UI-created invoice required to establish live balance. Planning date2errors preserved as test-locator defects,not app failures; datetime replay underway. Catalogue58partial/71,11pending,2deferred. Local1342PASSED. Proof: `docs/testing/evidence/credit-limit-report-content-qualified-native-2026-11-03.json`.
+
+
+## Barcode label content qualified —2026-11-03
+
+1formal content PASSED: selected name/unit/price100,other item excluded; branch e56ca59d1654beb6DELETED. Machine decoding OPEN. Inventory layout data1000/1.25/998.75/0 observed only; sale/cost empty due intentionally deleted prior draft,not application failures. Corrected own-draft-per-view observation and formal quantity case running. Catalogue59partial/71,10pending,2deferred. Full local1344PASSED before inventory additions. Proof: `docs/testing/evidence/item-barcode-label-content-qualified-native-2026-11-03.json`.
+
+
+## Inventory quantity content qualified —2026-11-03
+
+1formal draft quantity PASSED; exactcode/store/open/itemidentity/book1000/actual1.25/shortage998.75/overflow0,stock unchanged. Branch3c040bf5d0d77d6bDELETED.3independent draft layout observations not formalpasses; formal sale/cost79900and99875 assertions queued. Local initially1345pass1descriptionfailure for inherited3methods; reused exact existing stocktaking narratives and full profile1346PASSED. Catalogue60partial/71,9pending,2deferred. Manual1205methods/regression1025methods; quick13/57/41 unchanged. Proof: `docs/testing/evidence/inventory-quantity-report-content-qualified-native-2026-11-03.json`.
+
+
+## Concrete reservation progress qualified —2026-11-03
+
+3formal initial/partial/full cases PASSED222367ms: original2/value200,delivered0/1/2,remaining2/1/0,exactidentity and row/subtotal/grandtotal. Stock1000 unaffected by reservation; decremented only by own delivery quantity. Branch8605caf23bfffa52DELETED. Existing partial helper preserved,quantity-aware entry uses exact saved quantity and stockBefore-quantity. Selection onlyConcreteNetBased business contracts; excludedSmoke/Sanity/E2E; standaloneXMLprovided. Local1349PASSED. Catalogue61partial/71,8pending,2deferred. Manual1208methodcases; other filter/businessdepth remainsOPEN. Proof: `docs/testing/evidence/reservation-progress-content-qualified-native-2026-11-03.json`.

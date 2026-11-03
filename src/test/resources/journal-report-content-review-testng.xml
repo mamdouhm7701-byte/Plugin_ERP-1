@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: حالة مستقلة لمطابقة قيد125.50 وحسابيه وشرحه وإجمالياته في تقرير القيود، مع استبعاد قيد مقارنة40 وتنظيف البيانات. -->
+<!DOCTYPE suite
+  SYSTEM 'https://testng.org/testng-1.0.dtd'>
+<suite name="Journal report content" parallel="none" configfailurepolicy="continue">
+  <test name="Independent journal number filter and balanced amounts">
+    <classes>
+      <class name="GenralAccountantTest.VoucherReportContentTest">
+        <methods>
+          <include name="journalNumberFilterMatchesBothAccountsDescriptionsAndBalancedTotals"/>
+        </methods>
+      </class>
+    </classes>
+  </test>
+</suite>

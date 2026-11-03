@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-02",
+  "executionType": "LIVE_NATIVE_FOCUSED",
+  "sourceCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+  "workingTreeChanges": true,
+  "results": [
+    {
+      "case": "Invoice.SalesRelatedReportContentTest.customerItemStatementMatchesInvoiceLineAndFinancialTotals",
+      "status": "passed",
+      "rawResult": "target/coverage-sales-related-report-content-native-2026-11-02/allure-results/379465db-ccf4-4700-92d6-19cf34e6ada6-result.json"
+    },
+    {
+      "case": "Invoice.SalesRelatedReportContentTest.invoiceDebtReportMatchesCustomerAgentDatesAndUnpaidAmounts",
+      "status": "passed",
+      "rawResult": "target/coverage-sales-related-report-content-native-2026-11-02/allure-results/764c3a40-745a-458a-99b6-ae7888ec68a4-result.json"
+    },
+    {
+      "case": "Invoice.SalesRelatedReportContentTest.creditPaymentTotalMatchesCreditGroupWithoutCashCollections",
+      "status": "passed",
+      "rawResult": "target/coverage-sales-related-report-content-native-2026-11-02/allure-results/85d333f7-5720-4dc5-a2aa-e9d4b2b186d2-result.json"
+    },
+    {
+      "case": "Invoice.SalesRelatedReportContentTest.itemSalesReportMatchesInvoiceIdentityQuantityTaxAndNet",
+      "status": "passed",
+      "rawResult": "target/coverage-sales-related-report-content-native-2026-11-02/allure-results/aadfbbc1-6768-40e2-88bf-ac7580331ae1-result.json"
+    },
+    {
+      "case": "Invoice.SalesRelatedReportContentTest.creditPaymentDetailMatchesInvoiceAndUnpaidBalance",
+      "status": "passed",
+      "rawResult": "target/coverage-sales-related-report-content-native-2026-11-02/allure-results/efba358d-2a36-464b-8aed-cdc0ee9c20e6-result.json"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 216554,
+    "status": 0
+  },
+  "branch": "0aaeccd0e345f2c2",
+  "branchStatus": "DELETED",
+  "scope": "5independent cases shared immutable invoice3x100/net345 versus control2x100/differentcustomer. Customer statement exactparty/code/date/type/notes/blankreference, itembarcode/unit/qty3price100total300,debit345credit0balance345/totals; sales item tax45net345 and both totals; credit payment detail+total/value345remaining345no collection; invoiceaging exactparty/agent/dates/value345paid0remaining345/totals; controlcustomer/item/notes excluded.",
+  "limits": [
+    "Overdue day count and boundaries explicitly unqualified.",
+    "Other date/agent/store/payment/state/activity/taxpolicy combinations remain open."
+  ],
+  "local": "1330PASSED0fail/error/skip"
+}

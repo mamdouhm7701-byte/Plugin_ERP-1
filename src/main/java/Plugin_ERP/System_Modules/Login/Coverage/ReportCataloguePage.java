@@ -135,6 +135,23 @@ public final class ReportCataloguePage implements AutoCloseable {
         screen.field("code", code);
     }
 
+    @Step("إدخال {value} في حقل التقرير {label}")
+    public void text(String label, String value) {
+        var field =
+                By.xpath(
+                        "//*[self::label or self::legend][normalize-space(.)="
+                                + ScreenPage.literal(label)
+                                + "]/following::input[not(@type='hidden')][1]");
+        screen.type(field, value);
+        ready.withMessage("حقل التقرير لم يحتفظ بالقيمة المطلوبة: " + label)
+                .until(d -> value.equals(screen.value(field)));
+    }
+
+    @Step("إضافة الصنف {name} من قائمة اختيار أصناف التقرير")
+    public void addItem(String name) {
+        screen.addItem(name);
+    }
+
     private By dateLocator(String label) {
         String field =
                 switch (label) {

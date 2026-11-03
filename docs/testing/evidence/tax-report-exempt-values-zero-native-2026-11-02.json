@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-02",
+  "executionType": "LIVE_NATIVE_FOCUSED_PLUS_INDEPENDENT_OBSERVATION",
+  "issue": "ACC-TAX-001",
+  "classification": "APPLICATION_DEFECT",
+  "state": "OPEN",
+  "ticket": "",
+  "sourceCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+  "workingTreeChanges": true,
+  "formalEvidence": "docs/testing/evidence/report-tax-exemption-corrected-item-policy-native-2026-11-02.json",
+  "savedFixtureAmounts": {
+    "total": 300,
+    "netBeforeTaxes": 300,
+    "net": 300,
+    "totalTaxes": 0,
+    "quantity": 3,
+    "declaredItemIsTaxable": false,
+    "declaredCustomerIsTaxable": true
+  },
+  "reportValues": {
+    "value": 0,
+    "discount": 0,
+    "beforeTax": 0,
+    "VAT": 0,
+    "net": 0,
+    "quantity": 3,
+    "columnTotals": 0
+  },
+  "identity": "Exact code/date/customer/type/quantity matched; wrong customer invoice excluded.",
+  "observationOutput": "target/coverage-tax-item-policy-data-observation-native-2026-11-02",
+  "observationFiles": [
+    "sales-tax-report-fixture.json",
+    "sales-tax-report-cells.json"
+  ],
+  "observationOutcome": {
+    "elapsedMillis": 191770,
+    "status": 0
+  },
+  "branch": "f063be3972430bb9",
+  "branchStatus": "DELETED",
+  "limits": [
+    "Original formal raw failure remains unchanged; future guarded registry classification under verification.",
+    "Current confirmation scope Public/ITEM_BASED/Continuous; not all tax/activity/customer combinations.",
+    "Earlier temporary caller taxExempt mistake is separate and preserved, not an application defect."
+  ]
+}

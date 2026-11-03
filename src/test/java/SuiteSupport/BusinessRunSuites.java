@@ -78,8 +78,8 @@ final class BusinessRunSuites {
                                         false,
                                         "note",
                                         "هذه حالات خارج نطاق النشاط وليست نجاحًا؛ رحلة الشاسيه لا"
-                                            + " تغطي تلقائيًا كل التحصيلات أو تحويلات الشراء"
-                                            + " العامة."))
+                                                + " تغطي تلقائيًا كل التحصيلات أو تحويلات الشراء"
+                                                + " العامة."))
                         .toString(2));
         Files.writeString(
                 output.resolve("coverage-scope.json"),
@@ -99,22 +99,22 @@ final class BusinessRunSuites {
                                                     + " distinguishes passing cases from confirmed"
                                                     + " product failures",
                                                 "Periodic/continuous accounting entries are not"
-                                                    + " inferred from stock quantity checks",
+                                                        + " inferred from stock quantity checks",
                                                 "Mixed-item movement discount allocation remains"
                                                     + " outside the confirmed contracts; final-only"
                                                     + " rounding checks retain observed product"
                                                     + " failures",
                                                 "Contract remaining quantities currently fail the"
-                                                    + " confirmed business rule; those checks"
-                                                    + " remain red",
+                                                        + " confirmed business rule; those checks"
+                                                        + " remain red",
                                                 "Concrete under-review save passes; native edit"
                                                     + " displays empty UI despite loaded data and"
                                                     + " remains a failing contract",
                                                 "Rendered reservation values and"
-                                                    + " cars/drivers/customer-project delivery"
-                                                    + " quantities and counts are verified for"
-                                                    + " NetBased tax; other policies retain"
-                                                    + " report-request checks"),
+                                                        + " cars/drivers/customer-project delivery"
+                                                        + " quantities and counts are verified for"
+                                                        + " NetBased tax; other policies retain"
+                                                        + " report-request checks"),
                                         "classes",
                                         result.stream()
                                                 .flatMap(s -> s.getTests().stream())
@@ -173,6 +173,7 @@ final class BusinessRunSuites {
                 if (request.tax() == TaxPolicy.NET_BASED) {
                     classes.add(new XmlClass("Invoice.ConcreteReservationReportTest"));
                     classes.add(new XmlClass("Invoice.ConcreteOperationalReportTest"));
+                    classes.add(new XmlClass("Invoice.ReservationProgressReportContentTest"));
                 }
                 classes.add(underReviewContracts());
             }

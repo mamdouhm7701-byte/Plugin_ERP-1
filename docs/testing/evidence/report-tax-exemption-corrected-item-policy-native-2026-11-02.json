@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-02",
+  "executionType": "LIVE_NATIVE_FOCUSED",
+  "sourceCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+  "workingTreeChanges": true,
+  "results": [
+    {
+      "case": "Invoice.SalesTaxReportContentTest.invoiceCodeFilterMatchesIndependentTaxMagnitudesAndTotals",
+      "status": "failed",
+      "message": "المبلغ غير مطابق: المتوقع 300.00، الفعلي 0.00؛ السماح للعشري ±0.3، والمبلغ الصحيح مطابق تمامًا expected [true] but found [false]\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-report-tax-exemption-corrected-item-policy-native-2026-11-02/allure-results/294fbb01-603a-4313-9494-04f141248267-result.json"
+    },
+    {
+      "case": "Invoice.CustomerMonthlySalesContentTest.customerMonthMatchesIndependentNetAndOtherMonthsAreZero",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-report-tax-exemption-corrected-item-policy-native-2026-11-02/allure-results/755a8c08-e4a7-44bc-a0b2-c937e405f319-result.json"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 309722,
+    "status": 1
+  },
+  "branch": "f6996f3be4f0ee5a",
+  "branchStatus": "DELETED",
+  "scope": "ITEM_BASED untaxable fixture:monthly sales expected300 PASSED; tax detail expected amount300 but observed0 FAILED.",
+  "classification": "Monthly caller corrected and qualified. Tax detail remaining failure NEEDS_REVIEW:exact column/semantics observation running; not yet registered as application defect.",
+  "limits": [
+    "Original temporary isTaxable/taxExempt caller defect preserved separately.",
+    "Tax detail unexpected0 not waived or reclassified as passed."
+  ]
+}

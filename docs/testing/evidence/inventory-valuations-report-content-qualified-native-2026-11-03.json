@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-03",
+  "sourceCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+  "workingTreeChanges": true,
+  "outcome": {
+    "elapsedMillis": 154226,
+    "status": 0
+  },
+  "branch": "01528b313f092e72",
+  "branchStatus": "DELETED",
+  "registry": "config/business-branch-state/0c6006a0ce8e4868.json",
+  "qualifiedScope": "Two formal draft valuation cases; each own draft book1000,actual1.25,shortage998.75,overflow0. Independently calculated sale998.75x100=99875,cost998.75x80=79900; exact own code/store/open/itemcode/name,quantity columns,monetary row/subtotal/grandtotal,zerooverflow row/totals. Stock unchanged1000. Each draft deleted before next; final branch deleted.",
+  "results": [
+    {
+      "case": "StoreTest.InventoryReportContentTest.draftSaleValueReportMatchesIndependentShortageValueAndTotals",
+      "status": "passed",
+      "rawResult": "target/coverage-inventory-valuations-native-2026-11-03/allure-results/05f56c21-64be-4512-a42f-48040282374d-result.json"
+    },
+    {
+      "case": "StoreTest.InventoryReportContentTest.draftCostValueReportMatchesIndependentShortageValueAndTotals",
+      "status": "passed",
+      "rawResult": "target/coverage-inventory-valuations-native-2026-11-03/allure-results/4430a82e-4b1a-43b5-a60a-e4b30b9b912a-result.json"
+    }
+  ],
+  "limits": [
+    "Positive overflow,equalityboundary,conflictingrecord/datefilter,closed audit cases and other activity/policy combinations OPEN.",
+    "Drafts only; retained audit branch untouched."
+  ]
+}

@@ -45,7 +45,9 @@
    <include name="customerToSupplierTransferDisplaysBothDealersInTheirOwnColumns"/>
    <include name="supplierToCustomerTransferDisplaysBothDealersInTheirOwnColumns"/>
 </methods></class>
-  </classes>
+  <class name="FinancialMovementsTest.AllocationReportContentTest"><methods><include name="allocatedReportMatchesExactPaymentInvoiceAmountAndExcludesOtherDealer"/><include name="allocatedInvoiceReportMatchesIndependentNetAllocatedAndRemaining"/></methods></class>
+<class name="FinancialMovementsTest.TransferBalanceReportContentTest"><methods><include name="safeReportMatchesOutgoingCreditNegativeBalanceAndTotals"/><include name="bankReportMatchesIncomingDebitPositiveBalanceAndTotals"/><include name="transferCodeFilterMatchesBothPartyTypesDateNotesAndValue"/></methods></class>
+</classes>
     </test>
 
 </suite>

@@ -27,6 +27,11 @@ abstract class ConcreteOwnedReportScenario extends SalesScenarioTest {
     protected void selectDeliveryReferences() {}
 
     protected void saveOwnedPartialDelivery(SalesTestData.Record reservation) {
+        saveOwnedDelivery(reservation, "1");
+    }
+
+    protected void saveOwnedDelivery(SalesTestData.Record reservation, String quantity) {
+        BigDecimal stockBefore = number(data.balance(item, 1));
         captureEndpoint = "ConcreteDelivery";
         page.slOpen("concrete-exchange-order/new");
         driver.navigate().refresh();
@@ -67,7 +72,7 @@ abstract class ConcreteOwnedReportScenario extends SalesScenarioTest {
                                                 + item.name()
                                                 + "')]]//input[@type='number' and"
                                                 + " not(@disabled)]")))
-                .sendKeys(Keys.chord(Keys.CONTROL, "a"), "1", Keys.TAB);
+                .sendKeys(Keys.chord(Keys.CONTROL, "a"), quantity, Keys.TAB);
         selectDeliveryReferences();
         page.slNotes(marker);
         page.slSave(false);
@@ -80,8 +85,12 @@ abstract class ConcreteOwnedReportScenario extends SalesScenarioTest {
         var stored = data.read(capture().getLast());
         Assert.assertEquals(stored.get("sourceTransactionId"), reservation.id());
         Assert.assertEquals(firstLine(stored).get("itemId"), item.id());
-        sameNumber(firstLine(stored).get("quantity"), "1");
-        ready.until(d -> number(data.balance(item, 1)).compareTo(new BigDecimal("999")) == 0);
+        sameNumber(firstLine(stored).get("quantity"), quantity);
+        ready.until(
+                d ->
+                        number(data.balance(item, 1))
+                                        .compareTo(stockBefore.subtract(new BigDecimal(quantity)))
+                                == 0);
         page.slDismiss();
     }
 

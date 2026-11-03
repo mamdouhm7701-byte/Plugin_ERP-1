@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: يطابق أرقام مسودة الجرد في تقرير العجز والفائض ويحذفها دون إقفال. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Draft inventory report content" parallel="none" configfailurepolicy="continue"><test name="Draft inventory quantity values"><classes><class name="StoreTest.InventoryReportContentTest"><methods><include name="draftQuantityReportMatchesBookActualShortageAndZeroOverflow"/><include name="draftSaleValueReportMatchesIndependentShortageValueAndTotals"/><include name="draftCostValueReportMatchesIndependentShortageValueAndTotals"/></methods></class></classes></test></suite>

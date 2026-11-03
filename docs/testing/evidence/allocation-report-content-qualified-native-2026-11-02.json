@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-02",
+  "executionType": "LIVE_NATIVE_FOCUSED",
+  "sourceCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+  "workingTreeChanges": true,
+  "results": [
+    {
+      "case": "FinancialMovementsTest.AllocationReportContentTest.allocatedReportMatchesExactPaymentInvoiceAmountAndExcludesOtherDealer",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "false"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "rawResult": "target/coverage-allocation-report-content-replay-native-2026-11-02/allure-results/1a07f56f-a83d-41f4-91f4-56dd3f426d91-result.json"
+    },
+    {
+      "case": "FinancialMovementsTest.AllocationReportContentTest.allocatedReportMatchesExactPaymentInvoiceAmountAndExcludesOtherDealer",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "true"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "rawResult": "target/coverage-allocation-report-content-replay-native-2026-11-02/allure-results/90cea372-2e0d-45ec-9d58-631508f0ce35-result.json"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 327952,
+    "status": 0
+  },
+  "branch": "5ad29fe53d9d7604",
+  "branchStatus": "DELETED",
+  "scope": "Customer receipt and supplier payment allocation reports: own dealer identity, payment code/date/value25, invoice code/date/allocation25 and total25; excludes other dealer allocation40.",
+  "limits": [
+    "Other report filters and tax/activity combinations remain unqualified.",
+    "Earlier test-side report-tab context failure is preserved in separate evidence."
+  ]
+}

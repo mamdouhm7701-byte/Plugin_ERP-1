@@ -10,6 +10,61 @@ import java.util.*;
 
 public class ReportResultMetadataTest {
     @Test
+    public void receiptSummaryIssueDoesNotClassifyGenericMissingReportCells() {
+        String method =
+                "StoreTest.WarehouseReportContentTest.receiptTotalCodeFilterMatchesItemUnitQuantityAndCostValue";
+        var issue =
+                ReportResultMetadata.knownIssue(
+                        method,
+                        "RECEIPT_TOTAL_SUPPLIER_CODES_BLANK: own receipt both columns blank");
+        Assert.assertNotNull(issue);
+        Assert.assertEquals(issue.getString("id"), "STORE-REPORT-001");
+        Assert.assertNull(ReportResultMetadata.knownIssue(method, "يجب وجود خلية واحدة واضحة"));
+        Assert.assertNull(
+                ReportResultMetadata.knownIssue(
+                        "other.method", "RECEIPT_TOTAL_SUPPLIER_CODES_BLANK:"));
+    }
+
+    @Test
+    public void mainLedgerIssuesRequireGuardedChildMissingSignatureAndExactView() {
+        var views =
+                Map.of(
+                        "detailedMainLedgerShowsPostedChildAndIndependentBalance",
+                        "ACC-LEDGER-001",
+                        "totalMainLedgerShowsPostedChildAndIndependentBalance",
+                        "ACC-LEDGER-002");
+        for (var view : views.entrySet()) {
+            String method = "Invoice.MainLedgerReportContentTest." + view.getKey();
+            var issue =
+                    ReportResultMetadata.knownIssue(
+                            method,
+                            "MAIN_LEDGER_POSTED_CHILD_MISSING: standard ledger345 main missing");
+            Assert.assertNotNull(issue);
+            Assert.assertEquals(issue.getString("id"), view.getValue());
+            Assert.assertNull(
+                    ReportResultMetadata.knownIssue(method, "يجب أن يظهر صف بيانات واحد"));
+        }
+        Assert.assertNull(
+                ReportResultMetadata.knownIssue(
+                        "other.method", "MAIN_LEDGER_POSTED_CHILD_MISSING:"));
+    }
+
+    @Test
+    public void zeroedExemptTaxReportRequiresExactGuardedSignature() {
+        String method =
+                "Invoice.SalesTaxReportContentTest.invoiceCodeFilterMatchesIndependentTaxMagnitudesAndTotals";
+        var issue =
+                ReportResultMetadata.knownIssue(
+                        method, "TAX_REPORT_EXEMPT_AMOUNTS_ZERO: amount300 shown0");
+        Assert.assertNotNull(issue);
+        Assert.assertEquals(issue.getString("id"), "ACC-TAX-001");
+        Assert.assertNull(
+                ReportResultMetadata.knownIssue(method, "المبلغ غير مطابق: المتوقع300 الفعلي0"));
+        Assert.assertNull(
+                ReportResultMetadata.knownIssue("other.method", "TAX_REPORT_EXEMPT_AMOUNTS_ZERO:"));
+    }
+
+    @Test
     public void userSearchIssuesRequireTheCorrectFieldAndMethod() {
         var cases =
                 Map.of(
@@ -21,7 +76,7 @@ public class ReportResultMetadataTest {
             String method = "CoverageTest.UsersListValuesTest." + entry.getKey();
             String signature =
                     "USERS_SEARCH_FIELD_IGNORED: المستخدم موجود في بيانات القائمة لكن البحث بقيمة"
-                        + " حقل "
+                            + " حقل "
                             + entry.getValue().get(0)
                             + " الصحيحة لا يعرضه";
             var issue = ReportResultMetadata.knownIssue(method, signature);

@@ -23,6 +23,20 @@ public final class PointOfSalePage extends SpecialSalesPage {
         return "pos";
     }
 
+    @Step("إدخال اسم عميل الفاتورة وجواله وعنوانه")
+    public void customerContact(String name, String phone, String address) {
+        showInvoiceDetails();
+        var screen = new Plugin_ERP.System_Modules.Login.Coverage.ScreenPage(driver);
+        screen.field("customerName", name);
+        screen.field("customerAddress", address);
+        var mobile = By.xpath("//label[normalize-space(.)='جوال العميل']/following::input[1]");
+        screen.type(mobile, phone);
+        ready.withMessage("بيانات العميل الظاهرة لم تحتفظ بالاسم والجوال والعنوان المطلوبين")
+                .until(d -> name.equals(screen.value(By.name("customerName")))
+                        && address.equals(screen.value(By.name("customerAddress")))
+                        && phone.equals(screen.value(mobile)));
+    }
+
     @Step("عرض تفاصيل الفاتورة")
     public void showInvoiceDetails() {
         for (var input : driver.findElements(By.cssSelector("input[name='check-button']")))

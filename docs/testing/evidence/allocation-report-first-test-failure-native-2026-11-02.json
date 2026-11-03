@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-02",
+  "executionType": "LIVE_NATIVE_FOCUSED",
+  "sourceCommit": "0ad69d03a48a22adcddf0072e819c115bd1f0b89",
+  "results": [
+    {
+      "case": "FinancialMovementsTest.AllocationReportContentTest.allocatedReportMatchesExactPaymentInvoiceAmountAndExcludesOtherDealer",
+      "status": "broken",
+      "supplier": "true",
+      "rawResult": "target/coverage-allocation-report-content-native-2026-11-02/allure-results/08cd9b3f-07aa-4bc0-8b34-c84dde6be6a5-result.json"
+    },
+    {
+      "case": "FinancialMovementsTest.AllocationReportContentTest.allocatedReportMatchesExactPaymentInvoiceAmountAndExcludesOtherDealer",
+      "status": "broken",
+      "supplier": "false",
+      "rawResult": "target/coverage-allocation-report-content-native-2026-11-02/allure-results/b93f5e48-1bd5-493d-8ecf-6b5996b26689-result.json"
+    }
+  ],
+  "outcome": {
+    "elapsedMillis": 427110,
+    "status": 1
+  },
+  "branch": "baafa293d16de1a7",
+  "branchStatus": "DELETED",
+  "classification": "TEST_DEFECT",
+  "cause": "Attempted guarded dealer read from report tab after report opened; ERP session lives in main tab. Both cases broke before content assertions.",
+  "correction": "Read saved dealer code in main app before opening report. All25/40 allocation/identity/date/total assertions preserved.",
+  "replay": "RUNNING target/coverage-allocation-report-content-replay-native-2026-11-02",
+  "local": "1313 passed after fix/selection contract; no live pass claim"
+}

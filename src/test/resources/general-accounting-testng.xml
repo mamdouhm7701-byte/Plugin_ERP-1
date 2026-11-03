@@ -1,24 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- شرح الملف: يحدد الحالات المختارة لتشغيل الحسابات العامة. -->
-<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!DOCTYPE suite
+  SYSTEM 'https://testng.org/testng-1.0.dtd'>
 <suite name="General accounting - owned fixtures" parallel="none" configfailurepolicy="continue">
-    <test name="Independent journal voucher scenarios" preserve-order="true">
-        <classes>
-            <class name="GenralAccountantTest.VouchersTest"/>
-                    <class name="GenralAccountantTest.VoucherContentTest"><methods>
-  <include name="printedVoucherMatchesBothAccountsLineNotesAndIndependentTotals"/>
-  <include name="savedBalancedVoucherShowsItsExactDateValueAndNotes"/>
-  <include name="reopeningRetainsBothAccountsAmountsAndLineNotes"/>
-  <include name="editingUpdatesTheSameVoucherAndItsVisibleAmount"/>
-  <include name="deletingOneVoucherKeepsTheSeparateOwnedComparison"/>
-</methods></class>
-        </classes>
-    </test>
-    <test name="Account groups and tree search and displayed values" preserve-order="true">
-        <classes>
-            <class name="CoverageTest.AccountGroupFilterValuesTest"/>
-            <class name="CoverageTest.AccountTreeValuesTest"/>
-            <class name="CoverageTest.AccountTableValuesTest"/>
-        </classes>
-    </test>
+  <test name="Independent journal voucher scenarios" preserve-order="true">
+    <classes>
+      <class name="GenralAccountantTest.VouchersTest"/>
+      <class name="GenralAccountantTest.VoucherContentTest">
+        <methods>
+          <include name="printedVoucherMatchesBothAccountsLineNotesAndIndependentTotals"/>
+          <include name="savedBalancedVoucherShowsItsExactDateValueAndNotes"/>
+          <include name="reopeningRetainsBothAccountsAmountsAndLineNotes"/>
+          <include name="editingUpdatesTheSameVoucherAndItsVisibleAmount"/>
+          <include name="deletingOneVoucherKeepsTheSeparateOwnedComparison"/>
+        </methods>
+      </class>
+      <class name="GenralAccountantTest.VoucherReportContentTest">
+        <methods>
+          <include name="journalNumberFilterMatchesBothAccountsDescriptionsAndBalancedTotals"/>
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Account groups and tree search and displayed values" preserve-order="true">
+    <classes>
+      <class name="CoverageTest.AccountGroupFilterValuesTest"/>
+      <class name="CoverageTest.AccountTreeValuesTest"/>
+      <class name="CoverageTest.AccountTableValuesTest"/>
+    </classes>
+  </test>
 </suite>

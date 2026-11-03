@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: حالتان لمحتوى سندات القبض والصرف المخصصة وربط كل سند بفاتورته ومطابقة25 واستبعاد سند40 لمتعامل آخر. -->
+<!DOCTYPE suite
+  SYSTEM 'https://testng.org/testng-1.0.dtd'>
+<suite name="Allocation report content" parallel="none" configfailurepolicy="continue">
+  <test name="Independent receipt and payment allocation reports">
+    <classes>
+      <class name="FinancialMovementsTest.AllocationReportContentTest">
+        <methods>
+          <include name="allocatedReportMatchesExactPaymentInvoiceAmountAndExcludesOtherDealer"/>
+        </methods>
+      </class>
+    </classes>
+  </test>
+</suite>

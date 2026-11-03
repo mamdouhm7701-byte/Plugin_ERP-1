@@ -3,9 +3,11 @@
 package SuiteSupport;
 
 import Plugin_ERP.BranchProfiles.BusinessRunRequest;
-import java.util.*;
+
 import org.testng.annotations.Test;
 import org.testng.xml.*;
+
+import java.util.*;
 
 final class BusinessLevelContracts {
     private BusinessLevelContracts() {}
@@ -49,6 +51,9 @@ final class BusinessLevelContracts {
         var additions = new ArrayList<XmlClass>();
         var candidates = new ArrayList<>(BusinessRunSuites.businessContracts(request));
         for (var contract : candidates) {
+            if (level.equals("Sanity")
+                    && contract.getName().equals("Invoice.ReservationProgressReportContentTest"))
+                continue;
             var desired = new LinkedHashSet<>(methods(contract));
             if (level.equals("Smoke")) {
                 if (contract.getName().equals("Invoice.CarShowroomSalesTest"))

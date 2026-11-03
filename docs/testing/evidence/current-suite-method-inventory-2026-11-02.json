@@ -1,7 +1,7 @@
 {
   "executionType": "Static TestNG method selection inventory, not ERP execution or expanded data-provider case count",
   "methodCounts": {
-    "regression": 977,
+    "regression": 1025,
     "smoke": 13,
     "sanity": 57,
     "e2e": 41
@@ -9,5 +9,9 @@
   "limits": "Activity/profile filters and data-provider rows change actual invocation count; these suite counts overlap and must not be summed as unique project test cases. Snapshot updated after debt-group and typed-financial list selections; these counts are methods, not expanded invocations.4 typed-list native invocations are additional to88 newly qualified dealer-report cases; probes/replays excluded.",
   "newQualifiedInvocations": 88,
   "additionalTypedListInvocations": 6,
-  "additionalActionsSearchInvocations": 2
+  "additionalActionsSearchInvocations": 2,
+  "latestSnapshotDate": "2026-11-03",
+  "latestSource": "target/documentation-suite-inventory.json",
+  "latestManualCatalogueMethods": 1208,
+  "latestLimit": "Report additions selected once; quick suites unchanged. Historical additional invocation fields retain their dated scope and are not total live passes."
 }

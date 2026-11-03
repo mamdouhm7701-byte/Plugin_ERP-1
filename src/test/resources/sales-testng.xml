@@ -10,7 +10,12 @@
   <class name="Invoice.LinkedSalesReturnTest"/>
   <class name="Invoice.SalesListCoverageTest"/>
   <class name="Invoice.SalesReportContentTest"/>
+<class name="Invoice.PlanningProgressReportContentTest"><methods><include name="unconvertedQuotationShowsOriginalAndRemainingWithZeroSold"/><include name="unexecutedSalesOrderShowsOriginalAndRemainingWithZeroSold"/><include name="quotationFromDateExcludesEarlierSource"/><include name="salesOrderToDateExcludesLaterSource"/></methods></class>
+  <class name="Invoice.SalesRelatedReportContentTest"><methods><include name="customerItemStatementMatchesInvoiceLineAndFinancialTotals"/><include name="itemSalesReportMatchesInvoiceIdentityQuantityTaxAndNet"/><include name="creditPaymentDetailMatchesInvoiceAndUnpaidBalance"/><include name="creditPaymentTotalMatchesCreditGroupWithoutCashCollections"/><include name="invoiceDebtReportMatchesCustomerAgentDatesAndUnpaidAmounts"/><include name="agentReportKeepsBothAgentsIndependentCreditSalesAndZeroReturns"/><include name="agentCollectionSummaryMatchesQuantityBaseSalesAndZeroCollection"/><include name="customerStagnationMatchesLatestInvoiceIdentityDateAndBaseValue"/><include name="authorityStatusReportReadsUnsentInvoiceValueWithoutSubmittingIt"/></methods></class>
+  <class name="Invoice.SalesTaxReportContentTest"><methods><include name="invoiceCodeFilterMatchesIndependentTaxMagnitudesAndTotals"/></methods></class>
+  <class name="Invoice.CustomerMonthlySalesContentTest"><methods><include name="customerMonthMatchesIndependentNetAndOtherMonthsAreZero"/></methods></class>
   <class name="Invoice.AccountingReportContentTest"/>
+  <class name="Invoice.MainLedgerReportContentTest"><methods><include name="detailedMainLedgerShowsPostedChildAndIndependentBalance"/><include name="totalMainLedgerShowsPostedChildAndIndependentBalance"/></methods></class>
   <class name="Invoice.FinancialStatementReportContentTest"/>
 
 
@@ -23,5 +28,6 @@
 
 
  <class name="Invoice.SalesPlanningListValuesTest"><methods><include name="savedPlanningDocumentMatchesItsVisibleRowWithoutStockOrCustomerDebt"/></methods></class>
-  </classes></test>
+  <class name="Invoice.CreditLimitReportContentTest"><methods><include name="globalReportShowsExceededCustomersAndExcludesBelowLimitCustomer"/><include name="agentFilterShowsLinkedExceededCustomerAndExcludesOtherAgent"/></methods></class>
+</classes></test>
 </suite>

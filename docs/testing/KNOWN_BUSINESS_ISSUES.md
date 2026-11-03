@@ -112,3 +112,19 @@ Native Public/NetBased/Continuous: UI saved an owned Credit/POS invoice with net
 ## USERS-SEARCH-001 / USERS-SEARCH-002 — User full-name/login-name search excludes the matching user (2026-11-02)
 
 These two failed acceptance cases share one observed cause group, USERS_SEARCH_BINDING. Both exact owned users exist in loaded list data; entered filter matches fullName/userName, the table is idle, but the rendered result is empty. The table includes only arabicName/code in its filter fields, while the source user has fullName/userName and no arabicName. Code search, missing search after a matching code, clearing search and all5 rendered identity columns passed. Independent assertions remain; no application source was modified. Exact method/field signature guards classification. Original raw results remain NEEDS_REVIEW; replay with registry classification is separate. No external ticket invented.
+
+## ACC-TAX-001 — تقرير الضرائب يصفّر قيمة وصافي فاتورة معفاة
+
+في سياسة الضريبة على الأصناف، الفاتورة المطلوبة محفوظة بكمية 3 وسعر 100: القيمة والصافي قبل وبعد الضريبة 300، والضريبة صفر. تعريف عميل التجربة ضريبي والصنف معفى. التقرير يعرض نفس الكود والعميل والتاريخ ونوع الحركة والكمية 3، لكنه يعرض القيمة والصافي قبل وبعد الضريبة وإجمالياتها بصفر. تكرر العرض في ملاحظة مستقلة، وفاتورة عميل المقارنة مستبعدة. الفرعان نُظفا وحُذفا.
+
+الدليل: [الفاتورة المحفوظة وخلايا التقرير](evidence/tax-report-exempt-values-zero-native-2026-11-02.json). النطاق المؤكد: Public / ItemBased / Continuous. اتجاه الإشارة المحاسبية ليس سبب هذا الاختلاف، لأن الصفر يخالف مقدار الفاتورة نفسه. الفشل الخام محفوظ، والتحقق من التصنيف الآلي اللاحق جارٍ. المعرّف داخلي، ولا توجد تذكرة خارجية بعد. خطأ تمرير الإعفاء المؤقت في الاختبار موثق منفصلًا وتم تصحيحه؛ لا يُنسب للتطبيق.
+
+
+## ACC-LEDGER-001 / ACC-LEDGER-002 — Main ledger omits posted child
+
+Two independent detail/total acceptance cases share MAIN_LEDGER_CHILD_FILTER. Standard ledger first matched the same owned child account/code with debit345 credit0 balance345; main-account report received the correct parent code but omitted the child. UI-created posted3unit invoice and unposted1unit invoice share the customer account. Original failures remain preserved; branch0bae927e63df138a DELETED after posting/binding restoration. Evidence: [native result](evidence/main-ledger-content-missing-child-native-2026-11-02.json). Guarded classification replay running. Internal IDs only; no external ticket invented.
+
+
+## STORE-REPORT-001 — Receipt summary omits supplier and receipt numbers
+
+Public/NetBased/Continuous:detail receipt report matched own supplier/code/date/item/unit/qty3/cost80/total240 and totals. Summary matched own item/barcode/unit/qty3/value240 but supplier cell missing; independent layout showed both supplier and receipt-number columns empty. Source assertion remains failed. Initial4-case run3passed1failed, branch2766dd5636d3d029 DELETED. [Evidence](evidence/warehouse-receipt-damage-report-content-native-2026-11-02.json). Exact outgoing code/bothblank guarded replay running; raw failure unchanged. Internal identifier only, no external ticket.

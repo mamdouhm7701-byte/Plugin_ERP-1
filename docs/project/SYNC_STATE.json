@@ -4,7 +4,7 @@
   "initial_analysis_date": "2026-11-01",
   "analysis_timezone": "Africa/Cairo",
   "last_successful_analysis": {
-    "analyzed_at_utc": "2026-11-01T16:04:41+00:00",
+    "analyzed_at_utc": "2026-11-01T18:04:41+02:00",
     "branch": "TestCodeex",
     "commit": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
     "analysis_type": "INITIAL_STATIC_ONBOARDING",
@@ -206,7 +206,7 @@
   "documentation_updates": [
     {
       "date": "2026-11-01",
-      "recorded_at_utc": "2026-11-01T16:10:13+00:00",
+      "recorded_at_utc": "2026-11-01T18:10:13+02:00",
       "version": "1.0.1",
       "scope": "Persist Arabic User Story and Manual Test Case preference",
       "previous_commit": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
@@ -230,7 +230,7 @@
     },
     {
       "date": "2026-11-01",
-      "recorded_at_utc": "2026-11-01T16:34:57+00:00",
+      "recorded_at_utc": "2026-11-01T18:34:57+02:00",
       "version": "1.0.2",
       "scope": "PERF-STORE-001 focused static performance analysis and approval package",
       "previous_commit": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
@@ -264,7 +264,7 @@
     },
     {
       "date": "2026-11-01",
-      "recorded_at_utc": "2026-11-01T16:46:58+00:00",
+      "recorded_at_utc": "2026-11-01T18:46:58+02:00",
       "version": "1.0.3",
       "scope": "Reusable prompt and single-Story approval policy; align pending feature governance only",
       "previous_commit": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
@@ -304,7 +304,7 @@
   ],
   "latest_feature_analysis": {
     "feature_id": "PERF-STORE-001",
-    "analyzed_at_utc": "2026-11-01T16:34:57+00:00",
+    "analyzed_at_utc": "2026-11-01T18:34:57+02:00",
     "status": "THREE_WORKER_NATIVE_SIX_CLASS_AND_FULL_SMOKE_PASSED_CLEANUP_COMPLETE",
     "previous_analyzed_commit": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
     "current_commit": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
@@ -409,7 +409,7 @@
       "Repeated stability and matched complete three-worker class/worker benchmark"
     ],
     "unrelated_concurrent_change_preserved": "config/report-mail.properties differs from analyzed baseline; not edited by this performance task",
-    "latest_reviewed_at_utc": "2026-11-01T18:08:02+00:00",
+    "latest_reviewed_at_utc": "2026-11-01T20:08:02+02:00",
     "native_unique_methods_verified": 6,
     "comparison": {
       "classMillis": 307924,
@@ -2098,5 +2098,33 @@
     "ciTriggered": false,
     "committedOrPushed": false,
     "baselineAdvanced": false
+  },
+  "github_smoke_dispatch_20261104": {
+    "local_head": "43e9ce15915161827b75dc2ed7e715daeb38cda6",
+    "execution_commit": "873f6d404ef57b2f3af24b9d4eb432d0a9636740",
+    "run_id": 41727863490,
+    "status": "FAILED_BEFORE_LIVE_TESTS",
+    "test_outcome": "NO_TESTS_EXECUTED",
+    "requested_browsers": 6,
+    "hardware_caps_preserved": true,
+    "baseline_advanced": false,
+    "failure": "PowerShell split unquoted Maven property .includeScope=test; compile passed but dependency classpath failed",
+    "local_fix": "Quoted all Maven and Java -D arguments in erp-live.yml; dependency classpath BUILD SUCCESS and Java property invocation passed; remote publication pending explicit authorization"
+  },
+  "github_smoke_retry_20261104": {
+    "run_id": 41728779065,
+    "execution_commit": "98bb4b3f9cb420d1972c886f7b37e9c71b005dce",
+    "status": "SUCCESS",
+    "job_seconds": 666,
+    "smoke_passed": 11,
+    "policy_verification_passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "requested_browsers": 6,
+    "actual_maximum_browsers": 1,
+    "branch_cleanup": "DELETED",
+    "allure_linux_issue": "ZIP executable bit lost; local source correction compiled; Linux retry not yet executed",
+    "local_report": "outputs/github-41728779065/report/index.html",
+    "baseline_advanced": false
   }
 }

@@ -411,3 +411,24 @@ Nine existing missing catch-diagnostic policy findings resolved with neutral deb
 
 
 Final GitHub readiness verification: full Maven -Pci verify BUILD SUCCESS,1,437passed0failures/errors/skips; target/github-readiness-release.log. Allure output isolated by GitHub runID/attempt to prevent self-hosted stale result merging; final focused entry verification recorded in evidence. All8Pythonworkflowcommands pass; maintainability0/credentials0. Remote configuration and live dispatch remain NOTEXECUTED.
+
+## 2026-11-04 — First authorized GitHub Smoke dispatch
+
+- Corrected the earlier stale remote-tracking diagnosis after fetching origin: main at 873f6d404ef57b2f3af24b9d4eb432d0a9636740 already contains erp-live.yml. Local HEAD remains 43e9ce15915161827b75dc2ed7e715daeb38cda6.
+- An older restaurant-smoke-demo.yml is intentionally disabled; it is not the supported live entry.
+- Installed GitHub CLI, configured the missing GitHub execution environment and encrypted tenant-specific secrets from existing local configuration without recording values here.
+- User-authorized Smoke dispatched with Restaurant, NET_BASED, TRANSACTION, PERIODIC, additional tax disabled, hosted runner and requested browser limit 6. Hardware safety caps remain active; six actual concurrent browsers is not guaranteed.
+- Run 41727863490 on main: job started; checkout passed and Java setup in progress at observation. No test outcome or cleanup completion is claimed.
+- No source changes, commit, push or merge performed. Existing analysis baseline remains unchanged.
+
+### GitHub Smoke startup failure and prepared correction
+
+Run 41727863490 completed in approximately 44 seconds with failure before the live-test step. Secret validation and Java compilation passed. PowerShell split an unquoted dotted Maven property, producing Unknown lifecycle phase .includeScope=test. No ERP test or fixture provisioning was reached. Quoted every Maven/Java -D argument in erp-live.yml. Local dependency classpath generation now passes (target/github-classpath-fix.log), Java accepts quoted system properties, and git diff --check passes. Publication/re-dispatch is pending explicit commit/push authorization; no application assertion or fixture policy changed.
+
+### Authorized retry completed
+
+- User explicitly authorized commit/push and retry. Workflow correction committed/pushed on TestCodeex as 98bb4b3f9cb420d1972c886f7b37e9c71b005dce; main was not modified or merged.
+- Run 41728779065 completed successfully: job 666 seconds; 11 Smoke cases plus one branch-policy verification passed, zero failures/skips. Requested maximum 6 was safely reduced to 1 on the hosted runner. TestNG ignored method entries are unselected methods, not failed or skipped executions.
+- completion.json confirms created=true, cleaned=true; owned branch state confirms DELETED. Results and recovery artifacts downloaded to outputs/github-41728779065.
+- The Linux Allure launcher lacked its executable bit after ZIP extraction, so GitHub success did not imply HTML generation success. Generated HTML locally from the unchanged downloaded results. Prepared a focused source correction restoring owner execute permission on non-Windows launchers, including cached launchers; compile passed. Linux execution of that correction is not claimed.
+- Full historical analysis baseline remains unchanged; this is scoped execution and launcher evidence only.

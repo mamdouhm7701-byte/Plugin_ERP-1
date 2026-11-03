@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: ست عشرة حالة مستقلة لاستعراض السيارات والسائقين والمشاريع ودرجة الحرارة: الكود والاسم ورقم السيارة وطبيعة السائق حيث يظهران، والبحث وغياب النتائج ومسح البحث. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Concrete extended master list review" parallel="none" configfailurepolicy="continue"><test name="Actual columns and native search"><classes><class name="CoverageTest.ConcreteCarsListValuesTest"/><class name="CoverageTest.ConcreteDriversListValuesTest"/><class name="CoverageTest.ConcreteProjectsListValuesTest"/><class name="CoverageTest.MaxTemperaturesListValuesTest"/></classes></test></suite>

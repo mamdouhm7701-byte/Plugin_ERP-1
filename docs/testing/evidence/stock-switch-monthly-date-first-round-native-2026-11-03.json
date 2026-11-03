@@ -1,0 +1,165 @@
+{
+  "date": "2026-11-03",
+  "outcome": {
+    "elapsedMillis": 352308,
+    "status": 1
+  },
+  "results": [
+    {
+      "case": "Invoice.StockReportContentTest.changingStoreReplacesPrimaryItemWithOtherStoresKnownBalance",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير تقييم المخزن — استعراض تقييم المخزن بسعر التكلفة"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير تقييم المخزن — استعراض تقييم المخزن بسعر التكلفة"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "status": "failed",
+      "message": "ظهر سجل مقارنة خارج الفلتر في التقرير: QA-SL-case-1-item-1-9f196428-366 expected [false] but found [true]\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-stock-switch-monthly-date-native-2026-11-03/allure-results/01f979f0-362f-4cbf-9b16-0d3cf85cf0cb-result.json"
+    },
+    {
+      "case": "Invoice.StockReportContentTest.changingStoreReplacesPrimaryItemWithOtherStoresKnownBalance",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير تقييم المخزن — استعراض تقييم المخزن بسعر البيع"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير تقييم المخزن — استعراض تقييم المخزن بسعر البيع"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "status": "failed",
+      "message": "ظهر سجل مقارنة خارج الفلتر في التقرير: QA-SL-case-1-item-1-9f196428-366 expected [false] but found [true]\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-stock-switch-monthly-date-native-2026-11-03/allure-results/0a988f2c-d037-475d-be35-165480c60fc6-result.json"
+    },
+    {
+      "case": "Invoice.StockReportContentTest.changingStoreReplacesPrimaryItemWithOtherStoresKnownBalance",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير رصيد المخزن — استعراض"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير رصيد المخزن — استعراض"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "status": "failed",
+      "message": "ظهر سجل مقارنة خارج الفلتر في التقرير: QA-SL-case-1-item-1-9f196428-366 expected [false] but found [true]\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-stock-switch-monthly-date-native-2026-11-03/allure-results/1f263932-f9c3-4922-a23a-f8c219f03d39-result.json"
+    },
+    {
+      "case": "Invoice.StockReportContentTest.changingStoreReplacesPrimaryItemWithOtherStoresKnownBalance",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير اجمالي ارصدة الأصناف بالمخزن — استعراض"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير اجمالي ارصدة الأصناف بالمخزن — استعراض"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "status": "failed",
+      "message": "ظهر سجل مقارنة خارج الفلتر في التقرير: QA-SL-case-1-item-1-9f196428-366 expected [false] but found [true]\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-stock-switch-monthly-date-native-2026-11-03/allure-results/6f9018f8-13d9-44d4-839f-91999852f002-result.json"
+    },
+    {
+      "case": "Invoice.StockReportContentTest.changingStoreReplacesPrimaryItemWithOtherStoresKnownBalance",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير تقييم المخزن — استعراض"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير تقييم المخزن — استعراض"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "status": "failed",
+      "message": "ظهر سجل مقارنة خارج الفلتر في التقرير: QA-SL-case-1-item-1-9f196428-366 expected [false] but found [true]\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-stock-switch-monthly-date-native-2026-11-03/allure-results/f088a510-0688-438d-b3da-ca40fe08a1fa-result.json"
+    },
+    {
+      "case": "Invoice.CustomerMonthlySalesContentTest.earlierEndDateRemovesPreviouslyVisibleMonthlySale",
+      "parameters": [
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "status": "broken",
+      "message": "Expected condition failed: حقل التقرير لم يحتفظ بالقيمة المطلوبة: الي تاريخ (tried for 30 second(s) with 500 milliseconds interval)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: jdk.proxy4.$Proxy54\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 156.0.8078.79, chrome: {chromedriverVersion: 156.0.8078.80 (fb096c0011f9..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:50698}, goog:processID: 31568, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:50698/devtoo..., se:cdpVersion: 156.0.8078.79, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:",
+      "rawResult": "target/coverage-stock-switch-monthly-date-native-2026-11-03/allure-results/f12c7ccf-04d2-4596-89e5-645a0961b9f1-result.json"
+    },
+    {
+      "case": "Invoice.StockReportContentTest.changingStoreReplacesPrimaryItemWithOtherStoresKnownBalance",
+      "parameters": [
+        {
+          "name": "arg0",
+          "value": "تقرير اجمالي سعر الصنف — استعراض"
+        },
+        {
+          "name": "التقرير",
+          "value": "تقرير اجمالي سعر الصنف — استعراض"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        }
+      ],
+      "status": "failed",
+      "message": "ظهر سجل مقارنة خارج الفلتر في التقرير: QA-SL-case-1-item-1-9f196428-366 expected [false] but found [true]\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-stock-switch-monthly-date-native-2026-11-03/allure-results/fb28a25e-cbfe-45bb-9556-548c1633e025-result.json"
+    }
+  ],
+  "branch": "483f4c26b9094aba",
+  "registry": "config/business-branch-state/1f57142aadfda8d3.json",
+  "branchStatus": "DELETED",
+  "limits": [
+    "Six store-switch assertions failed; do not classify as application defects without verifying outgoing store IDs and source store memberships.",
+    "Monthly text input requires observed datetime format YYYY-MM-DD HH:mm; first correction lacked time and is a test-side error. Corrected source prepared; rerun deferred behind screen depth priority.",
+    "No report coverage pass claimed; raw failures preserved.",
+    "Own records/branch deleted. User priority now operational screen depth; no manual artifact regeneration."
+  ],
+  "followupStaticFinding": "All report requests changed storeId correctly; hideZeroBalances=false. Zero rows may legitimately remain visible. Prepared corrected five balance/valuation recipes explicitly check hide-zero-balance option; price catalogue excluded because no such option observed. Original six failures are not confirmed application defects."
+}

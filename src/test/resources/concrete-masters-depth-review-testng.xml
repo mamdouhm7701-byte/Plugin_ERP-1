@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: حالات مستقلة لمراجعة الإضافة والتعديل والحقول المطلوبة والإلغاء والحذف، دون دمج العمليات في حالة واحدة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Concrete cement and casting independent screen depth" parallel="none" configfailurepolicy="continue"><test name="Independent owned master cases"><classes><class name="CoverageTest.CastingTypesCoverageTest"/><class name="CoverageTest.CementTypesCoverageTest"/></classes></test></suite>

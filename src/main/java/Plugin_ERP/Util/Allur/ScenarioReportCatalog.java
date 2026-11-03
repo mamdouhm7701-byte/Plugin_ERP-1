@@ -20,6 +20,69 @@ public final class ScenarioReportCatalog {
     private static final Map<String, Entry> SCREENS =
             Map.ofEntries(
                     Map.entry(
+                            "CoverageTest.ConcreteCarsListValuesTest",
+                            new Entry("اختبارات النشاط", "السيارات")),
+                    Map.entry(
+                            "CoverageTest.ConcreteDriversListValuesTest",
+                            new Entry("اختبارات النشاط", "السائقين")),
+                    Map.entry(
+                            "CoverageTest.ConcreteProjectsListValuesTest",
+                            new Entry("اختبارات النشاط", "المشاريع")),
+                    Map.entry(
+                            "CoverageTest.MaxTemperaturesListValuesTest",
+                            new Entry("اختبارات النشاط", "أقصى درجة حرارة")),
+                    Map.entry(
+                            "CoverageTest.ConcreteCarsCoverageTest",
+                            new Entry("اختبارات النشاط", "السيارات")),
+                    Map.entry(
+                            "CoverageTest.ConcreteDriversCoverageTest",
+                            new Entry("اختبارات النشاط", "السائقين")),
+                    Map.entry(
+                            "CoverageTest.ConcreteProjectsCoverageTest",
+                            new Entry("اختبارات النشاط", "المشاريع")),
+                    Map.entry(
+                            "CoverageTest.MaxTemperaturesCoverageTest",
+                            new Entry("اختبارات النشاط", "اقصي درجة حرارة")),
+                    Map.entry(
+                            "CoverageTest.CarColorsListValuesTest",
+                            new Entry("اختبارات النشاط", "ألوان السيارات")),
+                    Map.entry(
+                            "CoverageTest.CastingTypesListValuesTest",
+                            new Entry("اختبارات النشاط", "نوع الصبة")),
+                    Map.entry(
+                            "CoverageTest.CementTypesListValuesTest",
+                            new Entry("اختبارات النشاط", "نوع الأسمنت")),
+                    Map.entry(
+                            "ProductsTest.UnitListFilterValuesTest",
+                            new Entry("الأصناف", "الوحدات")),
+                    Map.entry(
+                            "CoverageTest.CarColorsCoverageTest",
+                            new Entry("اختبارات النشاط", "ألوان السيارات")),
+                    Map.entry(
+                            "CoverageTest.CastingTypesCoverageTest",
+                            new Entry("اختبارات النشاط", "نوع الصبة")),
+                    Map.entry(
+                            "CoverageTest.CementTypesCoverageTest",
+                            new Entry("اختبارات النشاط", "نوع الأسمنت")),
+                    Map.entry(
+                            "Invoice.CostCenterReportContentTest",
+                            new Entry("الحسابات العامة", "تقرير مراكز التكلفة")),
+                    Map.entry(
+                            "Invoice.AdvanceConsumptionReportContentTest",
+                            new Entry("المبيعات", "تقرير استهلاك الدفعة المقدمة")),
+                    Map.entry(
+                            "SpecialSalesTest.RestaurantDiscountReportContentTest",
+                            new Entry("المطاعم", "تقرير خصومات المطاعم")),
+                    Map.entry(
+                            "Invoice.ItemStagnationReportContentTest",
+                            new Entry("الأصناف", "تقرير ركود الأصناف")),
+                    Map.entry(
+                            "Invoice.CustomerMonthlySalesContentTest",
+                            new Entry("المتعاملين", "تقرير مبيعات العملاء بالشهور")),
+                    Map.entry(
+                            "Invoice.StockReportContentTest",
+                            new Entry("المخازن", "تقارير الرصيد والتقييم")),
+                    Map.entry(
                             "Invoice.SalesInvoiceTaxReviewTest",
                             new Entry("مراجعة الفواتير", "فاتورة المبيعات")),
                     Map.entry(

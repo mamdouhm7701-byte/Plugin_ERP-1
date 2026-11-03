@@ -10,6 +10,65 @@ import java.util.*;
 
 public class ReportResultMetadataTest {
     @Test
+    public void costCenterIssuesRequireExactViewAndVerifiedMissingAllocationSignature() {
+        String[] methods = {
+            "detailedAccountGroupingIncludesSavedAllocation",
+            "totalAccountGroupingIncludesSavedAllocation",
+            "detailedCenterGroupingIncludesSavedAllocation",
+            "totalCenterGroupingIncludesSavedAllocation"
+        };
+        for (int index = 0; index < methods.length; index++) {
+            String method = "Invoice.CostCenterReportContentTest." + methods[index];
+            var issue =
+                    ReportResultMetadata.knownIssue(
+                            method,
+                            "COST_CENTER_REPORT_SAVED_ALLOCATION_MISSING: source and filters"
+                                + " verified");
+            Assert.assertNotNull(issue);
+            Assert.assertEquals(issue.getString("id"), "ACC-COST-00" + (index + 1));
+            Assert.assertEquals(
+                    issue.getString("causeGroup"), "COST_CENTER_SAVED_ALLOCATION_MISSING");
+            Assert.assertNull(ReportResultMetadata.knownIssue(method, "حساب التقرير المرسل مختلف"));
+        }
+        Assert.assertNull(
+                ReportResultMetadata.knownIssue(
+                        "other.method", "COST_CENTER_REPORT_SAVED_ALLOCATION_MISSING:"));
+    }
+
+    @Test
+    public void tableQrIssueRequiresExactMethodAndRenderingErrorSignature() {
+        String method =
+                "SpecialSalesTest.TableQrReportContentTest.selectedTableNumberMatchesAndQrElementHasNoRenderingError";
+        var issue =
+                ReportResultMetadata.knownIssue(
+                        method, "TABLE_QR_RENDERING_ERROR: selected table matched [#Error]");
+        Assert.assertNotNull(issue);
+        Assert.assertEquals(issue.getString("id"), "REST-QR-001");
+        Assert.assertNull(ReportResultMetadata.knownIssue(method, "Owned table notes mismatch"));
+        Assert.assertNull(
+                ReportResultMetadata.knownIssue("other.method", "TABLE_QR_RENDERING_ERROR:"));
+    }
+
+    @Test
+    public void restaurantDiscountIssueRequiresExactMethodAndPersistedReferenceSignature() {
+        String method =
+                "SpecialSalesTest.RestaurantDiscountReferenceTest.closedPaidRestaurantInvoicePreservesSelectedDiscountType";
+        var issue =
+                ReportResultMetadata.knownIssue(
+                        method,
+                        "RESTAURANT_CLOSED_DISCOUNT_REFERENCE_LOST: expected owned type found"
+                                + " null");
+        Assert.assertNotNull(issue);
+        Assert.assertEquals(issue.getString("id"), "REST-DISCOUNT-001");
+        Assert.assertNull(
+                ReportResultMetadata.knownIssue(
+                        method, "Selected discount type identity before closing"));
+        Assert.assertNull(
+                ReportResultMetadata.knownIssue(
+                        "other.method", "RESTAURANT_CLOSED_DISCOUNT_REFERENCE_LOST:"));
+    }
+
+    @Test
     public void receiptSummaryIssueDoesNotClassifyGenericMissingReportCells() {
         String method =
                 "StoreTest.WarehouseReportContentTest.receiptTotalCodeFilterMatchesItemUnitQuantityAndCostValue";

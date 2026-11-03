@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-03",
+  "sourceCommit": "75fc13b0a0abe1b4f1d6bd0af541837f08b4f9f9",
+  "outcome": {
+    "elapsedMillis": 267551,
+    "status": 0
+  },
+  "branch": "b9ec4234ca2f5437",
+  "branchStatus": "DELETED",
+  "registry": "config/business-branch-state/e6ccd4e44f3348c9.json",
+  "results": [
+    {
+      "case": "Invoice.ItemStagnationReportContentTest.conflictingAgentAndSelectedItemExcludeBothSales",
+      "status": "passed",
+      "rawResult": "target/coverage-item-stagnation-content-native-2026-11-03/allure-results/5d987d40-35c0-4c74-8344-e805745c623f-result.json"
+    },
+    {
+      "case": "Invoice.ItemStagnationReportContentTest.selectedItemMatchesLastSaleIdentityQuantityValueDateAndOneStagnantDay",
+      "status": "passed",
+      "rawResult": "target/coverage-item-stagnation-content-native-2026-11-03/allure-results/62479f57-3d02-410d-b652-2af3520b815c-result.json"
+    },
+    {
+      "case": "Invoice.ItemStagnationReportContentTest.customerFilterKeepsOwnSaleAndExcludesOtherCustomersItem",
+      "status": "passed",
+      "rawResult": "target/coverage-item-stagnation-content-native-2026-11-03/allure-results/ba02104b-d8bb-4714-aba2-239ef7e1d29c-result.json"
+    },
+    {
+      "case": "Invoice.ItemStagnationReportContentTest.earlierEndDateRemovesPreviouslyVisibleSale",
+      "status": "passed",
+      "rawResult": "target/coverage-item-stagnation-content-native-2026-11-03/allure-results/e30e0ea9-15bc-4c9c-9b1d-967f087dd462-result.json"
+    }
+  ],
+  "qualifiedScope": "4 independent formal Public/NetBased/Continuous cases; two UI credit sales3x100, own last sale barcode/item/store/customer/agent/date/quantity3/base300/age1 and both totals; own item excludes other sale, matching customer filter, conflicting agent/item, earlier end-date excludes baseline-visible sale. Existing API fixtures and class cleanup reused.",
+  "limits": [
+    "Same-day end-date inclusion is a new fifth designed case, not part of these four passes.",
+    "Other activity/tax policies, returns/multiple last movements remain OPEN.",
+    "Manual Excel/HTML remain frozen."
+  ]
+}

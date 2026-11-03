@@ -4,14 +4,49 @@
 package SuiteSupport;
 
 import Plugin_ERP.Util.RunEnvironmentGate;
-import java.lang.reflect.Proxy;
-import java.nio.file.*;
-import java.util.*;
+
 import org.openqa.selenium.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import java.lang.reflect.Proxy;
+import java.nio.file.*;
+import java.util.*;
+
 public final class CapacityPreflightTest {
+    @Test
+    public void explainsExactExhaustedBranchCountsAndSafeNextActions() {
+        String reason =
+                CapacityPreflight.exhaustionReason(
+                        CapacityPreflight.quotas(
+                                Map.of(
+                                        "planBranches",
+                                        1,
+                                        "usedBranches",
+                                        1,
+                                        "planStores",
+                                        10,
+                                        "usedStores",
+                                        1)),
+                        "Branches");
+        Assert.assertTrue(reason.contains("الفروع"));
+        Assert.assertTrue(reason.contains("المستخدم 1 من 1"));
+        Assert.assertTrue(reason.contains("المتاح 0"));
+        Assert.assertTrue(reason.contains("فرع تجربة جديد"));
+        Assert.assertFalse(reason.contains("احذف"));
+    }
+
+    @Test
+    public void storeExhaustionDoesNotSuggestThatBranchSlotsAreFull() {
+        String reason =
+                CapacityPreflight.exhaustionReason(
+                        CapacityPreflight.quotas(Map.of("planStores", 3, "usedStores", 3)),
+                        "Stores");
+        Assert.assertTrue(reason.contains("المخازن"));
+        Assert.assertTrue(reason.contains("المستخدم 3 من 3"));
+        Assert.assertFalse(reason.contains("فرع تجربة جديد"));
+    }
+
     @Test
     public void consumedBranchSlotDoesNotBlockWorkInsideTheNewBranch() {
         var rows =
@@ -121,6 +156,7 @@ public final class CapacityPreflightTest {
                     "CAPACITY_PREFLIGHT");
             String json = Files.readString(output.resolve("capacity-preflight.json"));
             Assert.assertTrue(json.contains("BLOCKED"));
+            Assert.assertTrue(json.contains("المستخدم 3 من 3"));
             Assert.assertFalse(json.contains("password"));
         } finally {
             if (previous == null) System.clearProperty("allure.run.id");

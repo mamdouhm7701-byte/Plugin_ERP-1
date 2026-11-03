@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-03",
+  "scope": "Observed prerequisites and controls only, not report-content success.",
+  "outcome": {
+    "elapsedMillis": 283395,
+    "status": 1
+  },
+  "branch": "fd3c674fc7b4d1de",
+  "branchStatus": "DELETED",
+  "registry": "config/business-branch-state/dc92d3f4ed24a4e1.json",
+  "results": [
+    {
+      "case": "Invoice.CostCenterAllocationControlsProbe.inspectAllocationFormWithoutSavingInvoice",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-pending-report-controls-native-2026-11-03/allure-results/724e003d-3ba1-4fdd-8e35-f7251bc2cff3-result.json"
+    },
+    {
+      "case": "CoverageTest.LoyaltyControlsProbe.inspectLoyaltyControlsWithoutSaving",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-pending-report-controls-native-2026-11-03/allure-results/a09d6f99-2bf4-4269-bb6c-c99edfb85a14-result.json"
+    },
+    {
+      "case": "Invoice.ItemStagnationSelectedLayoutProbe.inspectOwnedSelectedItemStagnationContent",
+      "status": "broken",
+      "message": "Expected condition failed: لم يظهر حقل تاريخ التقرير بوضوح: الي تاريخ (tried for 30 second(s) with 500 milliseconds interval)\n",
+      "rawResult": "target/coverage-pending-report-controls-native-2026-11-03/allure-results/d881108b-180b-4f21-9c96-84bec219a03e-result.json"
+    }
+  ],
+  "ownedBranchCostCenterFlags": {
+    "distributionOfCostCentersIsMandatory": false,
+    "enableCostCenters": false
+  },
+  "ownedBranchLoyaltyFlags": {
+    "enableLoyaltyPointsSystem": false
+  },
+  "diagnosis": [
+    "Cost-center allocation action absent because enableCostCenters false, not a confirmed application defect.",
+    "Loyalty branch feature disabled; no loyalty arithmetic or transaction qualified.",
+    "Stagnation report date selector helper did not match this form. Date-only text-label control observation/replay prepared; no application defect inferred."
+  ],
+  "limits": [
+    "Diagnostic pass only means capture completed.",
+    "Full report data/filter/numerical coverage remains OPEN.",
+    "No manual workbook/HTML regenerated."
+  ]
+}

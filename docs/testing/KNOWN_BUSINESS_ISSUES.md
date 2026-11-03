@@ -128,3 +128,33 @@ Two independent detail/total acceptance cases share MAIN_LEDGER_CHILD_FILTER. St
 ## STORE-REPORT-001 — Receipt summary omits supplier and receipt numbers
 
 Public/NetBased/Continuous:detail receipt report matched own supplier/code/date/item/unit/qty3/cost80/total240 and totals. Summary matched own item/barcode/unit/qty3/value240 but supplier cell missing; independent layout showed both supplier and receipt-number columns empty. Source assertion remains failed. Initial4-case run3passed1failed, branch2766dd5636d3d029 DELETED. [Evidence](evidence/warehouse-receipt-damage-report-content-native-2026-11-02.json). Exact outgoing code/bothblank guarded replay running; raw failure unchanged. Internal identifier only, no external ticket.
+
+
+## REST-DISCOUNT-001 — Closed paid restaurant order loses discount type reference
+
+Fresh Demo Cloud Restaurant/NetBased/noadditional: UIheldinternalorder100,explicitowneddiscount10percent identity asserted before closing. Paid/closed invoice complete=true,onhold=false,total100,discount10/10percent,base90,VAT13.5,net/paid103.5 but discountTypeId=null. Formal assertion failed after all financial/state checks. Filtered/global discount reports empty in earlier observations; reporting impact remains separate from proven reference loss. Internal ID only; no external ticket. Original raw result `target/coverage-restaurant-discount-reference-native-2026-11-03`; cleanup/classified replay pending.
+
+### REST-QR-001 — Table QR rendering error
+
+- Confirmed application failure on Demo Cloud Restaurant/NetBased without additional tax. Exact selected owned table number matches the printed label, but the QR element displays `#Error` in a visible report-engine alert table.
+- Formal case: `SpecialSalesTest.TableQrReportContentTest.selectedTableNumberMatchesAndQrElementHasNoRenderingError`; exact signature `TABLE_QR_RENDERING_ERROR:` required. Generic ownership/wait failures are not classified under this issue.
+- Evidence: [raw formal failure](evidence/table-qr-rendering-error-native-2026-11-03.json). Owned branch `9a4a0738c35ea825` deleted. [Classified replay](evidence/table-qr-classified-stagnation-observation-native-2026-11-03.json) reproduced APPLICATION_DEFECT and branch `57d61f115ddea4ab` deleted. Machine decoding/destination validity remain OPEN. Internal ID only; no external ticket created.
+
+### ACC-COST-001..004 — Saved cost-center allocation missing in four report views
+
+- Four acceptance cases share cause group `COST_CENTER_SAVED_ALLOCATION_MISSING`; they are not four established backend causes. Public/NetBased/Continuous, exact owned distributable sales account and child center, UI sales allocation300 persisted with correct name/notes. Outgoing report accountId/costCenterId/groupBy verified before absence assertion.
+- Detail/total grouped by Account and CostCenter omit the saved center. Expected immediate report visibility follows the owner rule: only trial balance/general ledger/balance sheet require posting. Backend root cause remains unverified.
+- [Formal raw evidence](evidence/cost-center-report-missing-allocation-native-2026-11-03.json); branch `59608070767355fe` deleted. [Classified replay](evidence/cost-center-report-classified-replay-native-2026-11-03.json) reproduced all four APPLICATION_DEFECT failures; branch `6ad49b43853e3c4e` deleted. Column/financial total checks not reached; no full report coverage claim. IDs are internal; no external tickets created.
+
+
+### REST-REPORT-001..004 — Closed discounted restaurant invoice absent from report
+
+Four formal cases share `RESTAURANT_DISCOUNT_REPORT_SOURCE_MISSING`. Own paid/closed invoice100,discount10,base90,VAT13.5,net103.5 persisted; exact outgoing own customer ID verified. Report omits invoice. Each negative case verifies the positive baseline first, so missing data remains a failure rather than a false successful filter. Related source issue REST-DISCOUNT-001 exists; causation is not separately established. [Raw evidence](evidence/restaurant-discount-report-missing-invoice-native-2026-11-03.json). Owned branch deleted. Numeric/type/date/filter assertions remain blocked; internal IDs, no external tickets. Classified replay tracked separately.
+
+### SALES-ADV-REPORT-001..004 — Paid cash sales order absent from advance consumption report
+
+Four formal cases share `CASH_ORDER_ADVANCE_REPORT_MISSING`. Own cash order paid345/net345, unchanged stock and exact outgoing own customer ID verified; expected advance345/unconsumed345/consumed0/executed0 cannot be matched because the order row is missing. Related cash-order customer balance issue exists; backend relationship remains unproven. [Raw evidence](evidence/advance-consumption-report-missing-order-native-2026-11-03.json). Owned branch deleted. Negative customer/start/end filters stop at positive baseline failure. Internal IDs, no invented external tickets.
+
+### Loyalty reversal cleanup blocker — owned phone ledger retained
+
+After normal owned POS invoice deletion, its unique owned phone still has5points/amount1. Original branch option restored, exact phone recovery journal and owned branch retained; no global rates or point balances reset. Read-only schema has no phone-ledger mutation/reset endpoint, and shipped UI uses the same POS delete path as the fixture. [Evidence and limitations](evidence/loyalty-report-layout-and-cleanup-blocker-native-2026-11-03.json). Four new formal cases remain unexecuted/unintegrated pending safe reversal; an observed diagnostic is not four passed acceptance cases.

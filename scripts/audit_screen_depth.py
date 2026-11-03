@@ -9,6 +9,14 @@ ACTIVITY = ROOT / "docs/testing/ACTIVITY_SCREEN_COVERAGE.csv"
 OUT = ROOT / "docs/testing/SCREEN_DEPTH_AUDIT.csv"
 # Verified against each class's current screen/kind, not inferred from its name.
 CLASS_ROUTE_CORRECTIONS = {
+    "#/cars": {"remove": set(), "add": {"CoverageTest.ConcreteCarsCoverageTest"}},
+    "#/drivers": {"remove": set(), "add": {"CoverageTest.ConcreteDriversCoverageTest"}},
+    "#/projects": {"remove": set(), "add": {"CoverageTest.ConcreteProjectsCoverageTest"}},
+    "#/maxTemperature": {"remove": set(), "add": {"CoverageTest.MaxTemperaturesCoverageTest"}},
+    "#/car-colors": {"remove": set(), "add": {"CoverageTest.CarColorsCoverageTest", "CoverageTest.CarColorsListValuesTest"}},
+    "#/castingTypes": {"remove": set(), "add": {"CoverageTest.CastingTypesCoverageTest", "CoverageTest.CastingTypesListValuesTest"}},
+    "#/cementTypes": {"remove": set(), "add": {"CoverageTest.CementTypesCoverageTest", "CoverageTest.CementTypesListValuesTest"}},
+    "#/units": {"remove": set(), "add": {"ProductsTest.UnitListFilterValuesTest"}},
     "#/agentItinerary": {"remove": set(), "add": {"DealerModelTest.RouteVisitListValuesTest", "DealerModelTest.RouteReportContentTest"}},
     "#/users": {"remove": set(), "add": {"CoverageTest.UsersListValuesTest"}},
     "#/vouchers": {"remove": set(), "add": {"GenralAccountantTest.VoucherContentTest"}},
@@ -35,13 +43,13 @@ CLASS_ROUTE_CORRECTIONS = {
     **{route: {"remove": set(), "add": {"DealerModelTest.DealerListValuesTest"}}
        for route in ("#/customers", "#/suppliers", "#/agents", "#/dealersClassification", "#/mainDealer")},
     "#/banks": {"remove": set(), "add": {"Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest", "Plugin_ERP.Tests.LoginTest.BasicDataTest.BankListFilterValuesTest"}},
-    "#/sales-reports": {"remove": set(), "add": {"Invoice.SalesReportContentTest", "Invoice.SalesRelatedReportContentTest", "Invoice.PlanningProgressReportContentTest", "Invoice.ReservationProgressReportContentTest"}},
+    "#/sales-reports": {"remove": set(), "add": {"Invoice.SalesReportContentTest", "Invoice.SalesRelatedReportContentTest", "Invoice.PlanningProgressReportContentTest", "Invoice.ReservationProgressReportContentTest", "SpecialSalesTest.RestaurantDiscountReportContentTest", "Invoice.AdvanceConsumptionReportContentTest"}},
     "#/purchase-reports": {"remove": set(), "add": {"Purches.PurchaseReportContentTest"}},
-    "#/items-reports": {"remove": set(), "add": {"Invoice.StockReportContentTest", "Invoice.StockMovementReportContentTest", "Invoice.ItemThresholdReportContentTest", "Invoice.ItemBarcodeReportContentTest", "StoreTest.InventoryReportContentTest", "StoreTest.WarehouseReportContentTest", "StoreTest.ExchangeTransferReportContentTest"}},
+    "#/items-reports": {"remove": set(), "add": {"Invoice.StockReportContentTest", "Invoice.StockMovementReportContentTest", "Invoice.ItemThresholdReportContentTest", "Invoice.ItemBarcodeReportContentTest", "StoreTest.InventoryReportContentTest", "StoreTest.WarehouseReportContentTest", "StoreTest.ExchangeTransferReportContentTest", "Invoice.ItemStagnationReportContentTest"}},
     **{route: {"remove": set(), "add": {"FinancialMovementsTest.FinancialReportContentTest"}}
        for route in ("#/accounts-reports", "#/customers-and-suppliers")},
     "#/customers-and-suppliers": {"remove": set(), "add": {"FinancialMovementsTest.FinancialReportContentTest", "FinancialMovementsTest.DealerStatementReportContentTest", "FinancialMovementsTest.DealerStatementAgentFilterTest", "FinancialMovementsTest.DealerStatementDateFilterTest", "FinancialMovementsTest.DealerStatementGroupingFilterTest", "FinancialMovementsTest.DealerDebtReportContentTest", "FinancialMovementsTest.DealerDebtAgeBoundaryTest", "FinancialMovementsTest.DealerDebtPartialPaymentTest", "FinancialMovementsTest.DealerDebtMultipleInvoicePaymentTest", "FinancialMovementsTest.DealerDebtGroupFilterTest", "FinancialMovementsTest.AllocationReportContentTest", "Invoice.CreditLimitReportContentTest", "Invoice.CustomerMonthlySalesContentTest", "DealerModelTest.RouteReportContentTest", "Invoice.SalesRelatedReportContentTest"}},
-    "#/accounts-reports": {"remove": set(), "add": {"FinancialMovementsTest.FinancialReportContentTest", "Invoice.AccountingReportContentTest", "Invoice.FinancialStatementReportContentTest", "Invoice.SalesTaxReportContentTest", "Invoice.MainLedgerReportContentTest", "GenralAccountantTest.VoucherReportContentTest"}},
+    "#/accounts-reports": {"remove": set(), "add": {"FinancialMovementsTest.FinancialReportContentTest", "Invoice.AccountingReportContentTest", "Invoice.FinancialStatementReportContentTest", "Invoice.SalesTaxReportContentTest", "Invoice.MainLedgerReportContentTest", "GenralAccountantTest.VoucherReportContentTest", "Invoice.CostCenterReportContentTest"}},
     "#/Items": {"remove": {"ProductsTest.ProductListTest"}, "add": set()},
     "#/contracts/new": {"remove": set(), "add": {
         "Invoice.ConstructionContractConversionTest",
@@ -52,6 +60,9 @@ CLASS_ROUTE_CORRECTIONS = {
 
 # These qualify only named recipes; no route is promoted to complete coverage.
 NATIVE_PARTIAL_QUALIFICATIONS = {
+    **{route: ("concrete-masters-depth-qualified-native-2026-11-03.json", "سبع حالات دورة بيانات ناجحة لكل شاشة؛ وأربع حالات اسم وكود السجلين والبحث والبحث غير المطابق ومسحه ناجحة في concrete-master-list-values-qualified-native-2026-11-03.json؛ الارتباطات والترتيب والصفحات خارج الدليل") for route in ("#/castingTypes", "#/cementTypes")},
+    "#/car-colors": ("car-colors-depth-qualified-native-2026-11-03.json", "سبع حالات مستقلة ناجحة: إضافة وقراءة، ملاحظات بعد إعادة الفتح، تعديل نفس السجل، الحقل المطلوب، الإغلاق دون حفظ، إلغاء الحذف، حذف سجل مع بقاء المقارنة؛ أربع حالات اللون والكود والبحث ومسحه ناجحة في car-color-list-values-qualified-native-2026-11-03.json؛ الترتيب والصفحات والارتباطات خارج الدليل"),
+    "#/units": ("unit-list-depth-qualified-native-2026-11-03.json", "أربع حالات مستقلة نجحت: اسم وكود وحدتين، البحث عن واحدة، عدم وجود نتائج، ومسح البحث لاستعادة السجلين؛ التحويلات والارتباطات والفلاتر الأخرى غير مشمولة بهذا الدليل"),
     "#/chart-of-account": ("account-notes-native-2026-11-02.json", "ست حالات دورة بيانات ناجحة؛ الملاحظات ACC-MASTER-002. تفاصيل سجلين والكود والأسماء وأربعة أرصدة صفرية وبحث تمييز الاسم والكود ومسحه مؤهلة في account-tree-values-native-2026-11-02.json؛ خمس مراجعات مستقلة للجدول وأعمدته وفلاتره مؤهلة في account-table-values-native-2026-11-02.json؛ الأرصدة غير الصفرية وباقي البيزنس مفتوحة"),
     "#/cost-center": ("cost-center-notes-native-2026-11-02.json", "ست حالات دورة بيانات ناجحة؛ الملاحظات ACC-MASTER-001. تفاصيل سجلين والكود والأسماء وأربعة أرصدة صفرية وبحث تمييز الاسم والكود ومسحه مؤهلة في account-tree-values-native-2026-11-02.json؛ خمس مراجعات مستقلة للجدول وأعمدته وفلاتره مؤهلة في account-table-values-native-2026-11-02.json؛ الأرصدة غير الصفرية وباقي البيزنس مفتوحة"),
     "#/accountGroups": ("account-group-filters-native-2026-11-02.json", "مطابقة الاسم والكود ودورة البيانات ذات7 حالات مؤهلة حيًا؛ نجحت فلاتر الاسم والكود والبحث غير الموجود ومسح البحث. لا يعني ذلك اكتمال كل احتمالات الشاشة"),

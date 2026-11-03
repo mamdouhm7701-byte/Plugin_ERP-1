@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-03",
+  "outcome": {
+    "elapsedMillis": 98452,
+    "status": 0
+  },
+  "results": [
+    {
+      "case": "ProductsTest.UnitListFilterValuesTest.listMatchesCodesAndNamesOfBothOwnedUnits",
+      "status": "passed",
+      "rawResult": "target/coverage-unit-list-depth-native-2026-11-03/allure-results/552114ca-c9ba-4e38-aed3-4d4ccbab6a34-result.json"
+    },
+    {
+      "case": "ProductsTest.UnitListFilterValuesTest.exactNameSearchKeepsOnlySelectedOwnedUnit",
+      "status": "passed",
+      "rawResult": "target/coverage-unit-list-depth-native-2026-11-03/allure-results/562fc400-8074-4048-95cd-f00c0ab2eef6-result.json"
+    },
+    {
+      "case": "ProductsTest.UnitListFilterValuesTest.missingNameSearchRemovesBothPreviouslyVisibleUnits",
+      "status": "passed",
+      "rawResult": "target/coverage-unit-list-depth-native-2026-11-03/allure-results/9467fb0f-ef83-423f-a8cf-7079d2fb35de-result.json"
+    },
+    {
+      "case": "ProductsTest.UnitListFilterValuesTest.clearingSearchRestoresBothUnitsWithCorrectCodes",
+      "status": "passed",
+      "rawResult": "target/coverage-unit-list-depth-native-2026-11-03/allure-results/d12fdaa9-c867-429d-9041-f107479447bd-result.json"
+    }
+  ],
+  "branch": "3825b3f65071ad68",
+  "registry": "config/business-branch-state/bb7c58d4077470b8.json",
+  "branchStatus": "DELETED",
+  "scope": "Public NetBased Continuous; four independent units list cases; API-owned unlinked units per case, exact displayed name/code, selected name excludes second, missing query removes both, reset restores both; normal owned cleanup.",
+  "limits": [
+    "No claim of complete unit conversion or linked deletion coverage.",
+    "Existing unit lifecycle suite remains separate and unchanged.",
+    "Manual Excel/HTML frozen."
+  ]
+}

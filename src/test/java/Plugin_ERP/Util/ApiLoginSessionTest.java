@@ -1,14 +1,22 @@
 /* شرح الملف: يمنع خلط جلسات الحسابات والبيئات ويتأكد أن إعادة الاستخدام لا تطلب تسجيل دخول جديدًا. */
 package Plugin_ERP.Util;
 
-import java.lang.reflect.Proxy;
-import java.util.concurrent.atomic.AtomicInteger;
 import org.openqa.selenium.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import java.lang.reflect.Proxy;
+import java.util.concurrent.atomic.AtomicInteger;
+
 public final class ApiLoginSessionTest {
     private WebDriver driver(String origin, AtomicInteger requests) {
+        return driver(origin, requests, new java.util.concurrent.atomic.AtomicBoolean());
+    }
+
+    private WebDriver driver(
+            String origin,
+            AtomicInteger requests,
+            java.util.concurrent.atomic.AtomicBoolean rejectSessionOnce) {
         var current = new java.util.concurrent.atomic.AtomicReference<>(origin + "/#/login");
         return (WebDriver)
                 Proxy.newProxyInstance(
@@ -17,16 +25,75 @@ public final class ApiLoginSessionTest {
                         (p, m, a) -> {
                             if (m.getName().equals("getCurrentUrl")) return current.get();
                             if (m.getName().equals("get")) current.set(a[0].toString());
+                            if (m.getName().equals("executeAsyncScript")) {
+                                requests.incrementAndGet();
+                                return java.util.Map.of("status", "ACCEPTED");
+                            }
                             if (m.getName().equals("executeScript")) {
                                 String script = a[0].toString();
-                                if (script.contains("dispatch('auth/login'"))
-                                    requests.incrementAndGet();
+                                if (script.contains("return !!s?.state?.auth?.token")
+                                        && rejectSessionOnce.compareAndSet(true, false))
+                                    throw new TimeoutException("Expired session in local contract");
                                 if (script.contains("JSON.stringify"))
                                     return "{\"token\":\"test-only-token\",\"defaultBranchId\":1}";
                                 return true;
                             }
                             return null;
                         });
+    }
+
+    @Test
+    public void expiredCachedLoginAuthenticatesOnceAgainInsteadOfBlockingTheClass() {
+        withEnvironment(
+                () -> {
+                    String user = "expired-" + java.util.UUID.randomUUID();
+                    var requests = new AtomicInteger();
+                    ApiLoginSession.login(
+                            driver("https://auth.example.invalid", requests), user, "one");
+                    ApiLoginSession.login(
+                            driver(
+                                    "https://auth.example.invalid",
+                                    requests,
+                                    new java.util.concurrent.atomic.AtomicBoolean(true)),
+                            user,
+                            "one");
+                    Assert.assertEquals(requests.get(), 2);
+                });
+    }
+
+    @Test
+    public void expiredPreloadReturnsToNormalLoginWithoutReusingRejectedCache() {
+        withEnvironment(
+                () -> {
+                    String user = "expired-preload-" + java.util.UUID.randomUUID();
+                    var requests = new AtomicInteger();
+                    ApiLoginSession.login(
+                            driver("https://auth.example.invalid", requests), user, "one");
+                    Assert.assertFalse(
+                            ApiLoginSession.restoreBeforeOpening(
+                                    driver(
+                                            "https://auth.example.invalid",
+                                            requests,
+                                            new java.util.concurrent.atomic.AtomicBoolean(true)),
+                                    "https://auth.example.invalid",
+                                    user,
+                                    "one"));
+                    ApiLoginSession.login(
+                            driver("https://auth.example.invalid", requests), user, "one");
+                    Assert.assertEquals(requests.get(), 2);
+                });
+    }
+
+    private void withEnvironment(Runnable action) {
+        String environment = System.getProperty("Environment"), url = System.getProperty("TestURL");
+        try {
+            System.setProperty("Environment", "Test");
+            System.setProperty("TestURL", "https://auth.example.invalid");
+            action.run();
+        } finally {
+            restore("Environment", environment);
+            restore("TestURL", url);
+        }
     }
 
     @Test

@@ -30,7 +30,12 @@ public final class BusinessStabilityLauncherTest {
         var evidence =
                 new org.json.JSONObject(
                         Files.readString(output.resolve("selection-manifest.json")));
-        Assert.assertEquals(evidence.getJSONArray("expectedMethods").length(), 8);
+        Assert.assertEquals(evidence.getJSONArray("expectedMethods").length(), 14);
+        Assert.assertTrue(
+                evidence.getJSONArray("expectedMethods")
+                        .toList()
+                        .contains(
+                                "SpecialSalesTest.RestaurantDiscountReferenceTest.closedPaidRestaurantInvoicePreservesSelectedDiscountType"));
         Assert.assertEquals(evidence.getJSONArray("explicitlyExcludedMethods").length(), 3);
         Assert.assertTrue(
                 evidence.getJSONArray("expectedMethods")
@@ -60,7 +65,7 @@ public final class BusinessStabilityLauncherTest {
         Assert.assertTrue(
                 altered.get(),
                 "Business planning must replace the starting suite without an immutable-list"
-                    + " failure");
+                        + " failure");
     }
 
     @Test

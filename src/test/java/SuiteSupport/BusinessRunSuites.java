@@ -134,6 +134,12 @@ final class BusinessRunSuites {
             case RESTAURANT -> {
                 classes.add(new XmlClass("SpecialSalesTest.RestaurantScreenAccessTest"));
                 classes.add(new XmlClass("SpecialSalesTest.SelectedRestaurantPolicyTest"));
+                if (request.tax() == TaxPolicy.NET_BASED && !request.additionalTax()) {
+                    classes.add(new XmlClass("SpecialSalesTest.RestaurantDiscountReferenceTest"));
+                    classes.add(
+                            new XmlClass("SpecialSalesTest.RestaurantDiscountReportContentTest"));
+                    classes.add(new XmlClass("SpecialSalesTest.TableQrReportContentTest"));
+                }
                 var tables = new XmlClass("CoverageTest.TablesCoverageTest");
                 tables.setIncludedMethods(
                         new ArrayList<>(
@@ -151,6 +157,11 @@ final class BusinessRunSuites {
                 classes.add(new XmlClass("Invoice.SalesFinalRoundingTest"));
                 classes.add(new XmlClass("Invoice.SelectedBranchSalesPolicyTest"));
                 classes.add(underReviewContracts());
+                if (request.tax() == TaxPolicy.NET_BASED) {
+                    classes.add(new XmlClass("Invoice.ItemStagnationReportContentTest"));
+                    classes.add(new XmlClass("Invoice.CostCenterReportContentTest"));
+                    classes.add(new XmlClass("Invoice.AdvanceConsumptionReportContentTest"));
+                }
             }
             case CONSTRUCTION -> {
                 classes.add(new XmlClass("Invoice.SalesFinalRoundingTest"));
@@ -161,11 +172,27 @@ final class BusinessRunSuites {
                 classes.add(new XmlClass("Invoice.ConstructionContractLifecycleTest"));
             }
             case CAR_SHOWROOM -> {
+                classes.add(new XmlClass("CoverageTest.CarColorsCoverageTest"));
+                classes.add(new XmlClass("CoverageTest.CarColorsListValuesTest"));
                 classes.add(new XmlClass("CoverageTest.ActivitySpecificScreenAccessTest"));
                 classes.add(new XmlClass("CoverageTest.ActivityMasterLifecycleTest"));
-                classes.add(new XmlClass("Invoice.CarShowroomSalesTest"));
+                var showroom = new XmlClass("Invoice.CarShowroomSalesTest");
+                if (request.tax() != TaxPolicy.NET_BASED)
+                    showroom.setIncludedMethods(
+                            BusinessLevelContracts.methods(showroom).stream()
+                                    .filter(
+                                            name ->
+                                                    !name.equals(
+                                                            "ownedChassisSalesReportMatchesSerialColorDateInvoicePriceAndTotals"))
+                                    .map(XmlInclude::new)
+                                    .toList());
+                classes.add(showroom);
             }
             case CONCRETE -> {
+                classes.add(new XmlClass("CoverageTest.CastingTypesCoverageTest"));
+                classes.add(new XmlClass("CoverageTest.CastingTypesListValuesTest"));
+                classes.add(new XmlClass("CoverageTest.CementTypesCoverageTest"));
+                classes.add(new XmlClass("CoverageTest.CementTypesListValuesTest"));
                 classes.add(new XmlClass("CoverageTest.ActivitySpecificScreenAccessTest"));
                 classes.add(new XmlClass("CoverageTest.ActivityMasterLifecycleTest"));
                 classes.add(new XmlClass("Invoice.ConcreteStockJourneyTest"));

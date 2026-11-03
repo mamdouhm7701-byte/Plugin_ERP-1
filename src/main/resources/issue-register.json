@@ -859,5 +859,227 @@
     "notes": "2Nov Public/NetBased/Continuous: detail report shows own supplier and receiptcode for3units cost80total240. Summary same code displays exact owned item/barcode/unit/qty3/value240 but supplier and receipt-number columns empty. Original raw failure retained; exact outgoing-code and bothblank guarded classification replay pending.",
     "kind": "APPLICATION_DEFECT",
     "confirmed": true
+  },
+  {
+    "id": "REST-DISCOUNT-001",
+    "method": "SpecialSalesTest.RestaurantDiscountReferenceTest.closedPaidRestaurantInvoicePreservesSelectedDiscountType",
+    "failureContains": [
+      "RESTAURANT_CLOSED_DISCOUNT_REFERENCE_LOST:"
+    ],
+    "rule": "A paid closed restaurant invoice must preserve the explicitly selected discount type identity as well as its percentage and amount.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "3Nov Restaurant NetBased no additional. UIheld order100; selected ownedtype10percent asserted before closing; persisted complete true,hold false,total100discount10base90VAT13.5net/paid103.5 but discountTypeId null. Formal raw failure preserved; branch cleanup/classified replay pending. Internal identifier only.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "REST-QR-001",
+    "method": "SpecialSalesTest.TableQrReportContentTest.selectedTableNumberMatchesAndQrElementHasNoRenderingError",
+    "failureContains": [
+      "TABLE_QR_RENDERING_ERROR:"
+    ],
+    "rule": "The selected owned table number must be accompanied by a rendered QR element without report-engine rendering errors.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "3Nov Demo Cloud Restaurant NetBased no additional: exact owned table notes checked, selected table number matched printed label; visible e-reportviewer-alert-table contains #Error. Two diagnostic observations and formal corrected failure preserved. Machine QR decoding remains unqualified. Internal tracking identifier only.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "ACC-COST-001",
+    "method": "Invoice.CostCenterReportContentTest.detailedAccountGroupingIncludesSavedAllocation",
+    "failureContains": [
+      "COST_CENTER_REPORT_SAVED_ALLOCATION_MISSING:"
+    ],
+    "rule": "Saved owned sales cost-center allocation must be visible in the selected cost-center report view; owner confirmed reports other than trial balance/general ledger/balance sheet expose saved movements immediately.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "Public NetBased Continuous: owned distributable sales account, enabled cost centers, UI allocation300 persisted with exact center/name/notes; outgoing accountId/costCenterId/groupBy verified. Report omits own center. Four views affected, one shared missing-allocation cause group; backend cause not established. Formal raw failures retained; classified replay pending.",
+    "causeGroup": "COST_CENTER_SAVED_ALLOCATION_MISSING",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "ACC-COST-002",
+    "method": "Invoice.CostCenterReportContentTest.totalAccountGroupingIncludesSavedAllocation",
+    "failureContains": [
+      "COST_CENTER_REPORT_SAVED_ALLOCATION_MISSING:"
+    ],
+    "rule": "Saved owned sales cost-center allocation must be visible in the selected cost-center report view; owner confirmed reports other than trial balance/general ledger/balance sheet expose saved movements immediately.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "Public NetBased Continuous: owned distributable sales account, enabled cost centers, UI allocation300 persisted with exact center/name/notes; outgoing accountId/costCenterId/groupBy verified. Report omits own center. Four views affected, one shared missing-allocation cause group; backend cause not established. Formal raw failures retained; classified replay pending.",
+    "causeGroup": "COST_CENTER_SAVED_ALLOCATION_MISSING",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "ACC-COST-003",
+    "method": "Invoice.CostCenterReportContentTest.detailedCenterGroupingIncludesSavedAllocation",
+    "failureContains": [
+      "COST_CENTER_REPORT_SAVED_ALLOCATION_MISSING:"
+    ],
+    "rule": "Saved owned sales cost-center allocation must be visible in the selected cost-center report view; owner confirmed reports other than trial balance/general ledger/balance sheet expose saved movements immediately.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "Public NetBased Continuous: owned distributable sales account, enabled cost centers, UI allocation300 persisted with exact center/name/notes; outgoing accountId/costCenterId/groupBy verified. Report omits own center. Four views affected, one shared missing-allocation cause group; backend cause not established. Formal raw failures retained; classified replay pending.",
+    "causeGroup": "COST_CENTER_SAVED_ALLOCATION_MISSING",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "ACC-COST-004",
+    "method": "Invoice.CostCenterReportContentTest.totalCenterGroupingIncludesSavedAllocation",
+    "failureContains": [
+      "COST_CENTER_REPORT_SAVED_ALLOCATION_MISSING:"
+    ],
+    "rule": "Saved owned sales cost-center allocation must be visible in the selected cost-center report view; owner confirmed reports other than trial balance/general ledger/balance sheet expose saved movements immediately.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "Public NetBased Continuous: owned distributable sales account, enabled cost centers, UI allocation300 persisted with exact center/name/notes; outgoing accountId/costCenterId/groupBy verified. Report omits own center. Four views affected, one shared missing-allocation cause group; backend cause not established. Formal raw failures retained; classified replay pending.",
+    "causeGroup": "COST_CENTER_SAVED_ALLOCATION_MISSING",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "REST-REPORT-001",
+    "method": "SpecialSalesTest.RestaurantDiscountReportContentTest.selectedCustomerShowsClosedDiscountInvoiceAmountsAndTotals",
+    "failureContains": [
+      "RESTAURANT_DISCOUNT_REPORT_SAVED_INVOICE_MISSING:"
+    ],
+    "rule": "A paid closed restaurant invoice with an explicitly chosen discount must appear in the customer-selected restaurant discount report before numerical/filter checks can pass.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "OwnRestaurantNet100discount10base90VAT13.5net/paid103.5, complete true/hold false verified. Outgoing dealerId exact owned customer verified. No matching invoice row. Four affected acceptance methods share one cause group and are related to REST-DISCOUNT-001 reference loss; backend root cause not separately proven. Raw failure preserved and branch deleted; classified replay pending.",
+    "causeGroup": "RESTAURANT_DISCOUNT_REPORT_SOURCE_MISSING",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "REST-REPORT-002",
+    "method": "SpecialSalesTest.RestaurantDiscountReportContentTest.selectedDiscountTypeShowsItsClosedInvoice",
+    "failureContains": [
+      "RESTAURANT_DISCOUNT_REPORT_SAVED_INVOICE_MISSING:"
+    ],
+    "rule": "A paid closed restaurant invoice with an explicitly chosen discount must appear in the customer-selected restaurant discount report before numerical/filter checks can pass.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "OwnRestaurantNet100discount10base90VAT13.5net/paid103.5, complete true/hold false verified. Outgoing dealerId exact owned customer verified. No matching invoice row. Four affected acceptance methods share one cause group and are related to REST-DISCOUNT-001 reference loss; backend root cause not separately proven. Raw failure preserved and branch deleted; classified replay pending.",
+    "causeGroup": "RESTAURANT_DISCOUNT_REPORT_SOURCE_MISSING",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "REST-REPORT-003",
+    "method": "SpecialSalesTest.RestaurantDiscountReportContentTest.conflictingCustomerRemovesPreviouslyVisibleDiscountInvoice",
+    "failureContains": [
+      "RESTAURANT_DISCOUNT_REPORT_SAVED_INVOICE_MISSING:"
+    ],
+    "rule": "A paid closed restaurant invoice with an explicitly chosen discount must appear in the customer-selected restaurant discount report before numerical/filter checks can pass.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "OwnRestaurantNet100discount10base90VAT13.5net/paid103.5, complete true/hold false verified. Outgoing dealerId exact owned customer verified. No matching invoice row. Four affected acceptance methods share one cause group and are related to REST-DISCOUNT-001 reference loss; backend root cause not separately proven. Raw failure preserved and branch deleted; classified replay pending.",
+    "causeGroup": "RESTAURANT_DISCOUNT_REPORT_SOURCE_MISSING",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "REST-REPORT-004",
+    "method": "SpecialSalesTest.RestaurantDiscountReportContentTest.earlierEndDateRemovesPreviouslyVisibleDiscountInvoice",
+    "failureContains": [
+      "RESTAURANT_DISCOUNT_REPORT_SAVED_INVOICE_MISSING:"
+    ],
+    "rule": "A paid closed restaurant invoice with an explicitly chosen discount must appear in the customer-selected restaurant discount report before numerical/filter checks can pass.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "OwnRestaurantNet100discount10base90VAT13.5net/paid103.5, complete true/hold false verified. Outgoing dealerId exact owned customer verified. No matching invoice row. Four affected acceptance methods share one cause group and are related to REST-DISCOUNT-001 reference loss; backend root cause not separately proven. Raw failure preserved and branch deleted; classified replay pending.",
+    "causeGroup": "RESTAURANT_DISCOUNT_REPORT_SOURCE_MISSING",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "SALES-ADV-REPORT-001",
+    "method": "Invoice.AdvanceConsumptionReportContentTest.cashOrderShowsPaidAdvanceAndFullUnconsumedBalance",
+    "failureContains": [
+      "ADVANCE_CONSUMPTION_CASH_ORDER_MISSING:"
+    ],
+    "rule": "A paid cash sales order is a customer advance and must be visible as an unconsumed advance before filtering checks; customer financial effect confirmed by owner.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "PublicNetBasedContinuous owncashorderpaid345net345,stockunchanged and exact outgoing reportdealerId verified; order missing. Four affected acceptance methods share1causegroup, related SALES-CASH-ORDER-001; backend root cause not separately proven. Raw formal failure retained; classified replay pending.",
+    "causeGroup": "CASH_ORDER_ADVANCE_REPORT_MISSING",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "SALES-ADV-REPORT-002",
+    "method": "Invoice.AdvanceConsumptionReportContentTest.conflictingCustomerExcludesPreviouslyVisibleCashOrder",
+    "failureContains": [
+      "ADVANCE_CONSUMPTION_CASH_ORDER_MISSING:"
+    ],
+    "rule": "A paid cash sales order is a customer advance and must be visible as an unconsumed advance before filtering checks; customer financial effect confirmed by owner.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "PublicNetBasedContinuous owncashorderpaid345net345,stockunchanged and exact outgoing reportdealerId verified; order missing. Four affected acceptance methods share1causegroup, related SALES-CASH-ORDER-001; backend root cause not separately proven. Raw formal failure retained; classified replay pending.",
+    "causeGroup": "CASH_ORDER_ADVANCE_REPORT_MISSING",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "SALES-ADV-REPORT-003",
+    "method": "Invoice.AdvanceConsumptionReportContentTest.earlierEndDateExcludesPreviouslyVisibleCashOrder",
+    "failureContains": [
+      "ADVANCE_CONSUMPTION_CASH_ORDER_MISSING:"
+    ],
+    "rule": "A paid cash sales order is a customer advance and must be visible as an unconsumed advance before filtering checks; customer financial effect confirmed by owner.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "PublicNetBasedContinuous owncashorderpaid345net345,stockunchanged and exact outgoing reportdealerId verified; order missing. Four affected acceptance methods share1causegroup, related SALES-CASH-ORDER-001; backend root cause not separately proven. Raw formal failure retained; classified replay pending.",
+    "causeGroup": "CASH_ORDER_ADVANCE_REPORT_MISSING",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "SALES-ADV-REPORT-004",
+    "method": "Invoice.AdvanceConsumptionReportContentTest.laterStartDateExcludesPreviouslyVisibleCashOrder",
+    "failureContains": [
+      "ADVANCE_CONSUMPTION_CASH_ORDER_MISSING:"
+    ],
+    "rule": "A paid cash sales order is a customer advance and must be visible as an unconsumed advance before filtering checks; customer financial effect confirmed by owner.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "PublicNetBasedContinuous owncashorderpaid345net345,stockunchanged and exact outgoing reportdealerId verified; order missing. Four affected acceptance methods share1causegroup, related SALES-CASH-ORDER-001; backend root cause not separately proven. Raw formal failure retained; classified replay pending.",
+    "causeGroup": "CASH_ORDER_ADVANCE_REPORT_MISSING",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
   }
 ]

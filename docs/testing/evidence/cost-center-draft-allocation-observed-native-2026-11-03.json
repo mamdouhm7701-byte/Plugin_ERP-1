@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-03",
+  "scope": "Diagnostic UI allocation draft observation, not a persisted invoice/report acceptance pass.",
+  "outcome": {
+    "elapsedMillis": 187242,
+    "status": 0
+  },
+  "results": [
+    {
+      "case": "Invoice.CostCenterAllocationDraftProbe.inspectAllocationFormWithoutSavingInvoice",
+      "status": "passed",
+      "rawResult": "target/coverage-cost-center-allocation-seed-fixed-native-2026-11-03/allure-results/014eeed5-8b8c-452f-9be9-c02a72870191-result.json"
+    }
+  ],
+  "observedRows": [
+    "869582101 QA-BD-allocation-child-88968f30-3d2 300 QA-SL-5cc7f958-492 allocation"
+  ],
+  "observedDraft": [
+    {
+      "CostCenterId": "887c63cad0c91e1c",
+      "costCenterArabicName": "QA-BD-allocation-child-88968f30-3d2",
+      "costCenterCode": "869582101",
+      "costCenterEnglishName": "QA-BD-allocation-child-88968f30-3d2",
+      "costCenterId": "887c63cad0c91e1c",
+      "lineSerial": 1,
+      "notes": "QA-SL-5cc7f958-492 allocation",
+      "value": "300"
+    }
+  ],
+  "branch": "c39875fbd527d93d",
+  "registry": "config/business-branch-state/f4d3da58985ddcb7.json",
+  "branchStatus": "DELETED",
+  "limits": [
+    "Own child cost center code/name/value300/notes match visible row and draft identity.",
+    "Original branch enableCostCenters and accounting link restored before owned account/center cleanup.",
+    "No invoice persisted or report viewed in this pass.",
+    "Manual artifacts unchanged."
+  ]
+}

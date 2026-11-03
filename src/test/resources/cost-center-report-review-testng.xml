@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: أربع حالات مستقلة لظهور توزيع فاتورة٣٠٠ في تقرير مراكز التكلفة، تفصيلي وإجمالي حسب الحساب والمركز. نشاط عام وصافي فقط، وتجهيز مملوك يعاد تنظيفه. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Cost center saved allocation review" parallel="none" configfailurepolicy="continue"><test name="Owned saved allocation report views"><classes><class name="Invoice.CostCenterReportContentTest"><methods><include name="detailedAccountGroupingIncludesSavedAllocation"/><include name="totalAccountGroupingIncludesSavedAllocation"/><include name="detailedCenterGroupingIncludesSavedAllocation"/><include name="totalCenterGroupingIncludesSavedAllocation"/></methods></class></classes></test></suite>

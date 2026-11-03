@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: خمس حالات مراجعة لتغيير المخزن بين رصيد١٠٠٠ ورصيد١٧ مع إخفاء الأرصدة الصفرية ومطابقة التقييم والإجماليات. لم يُعتمد نجاحها الحي بعد. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Stock store switch review" parallel="none" configfailurepolicy="continue"><test name="Explicit hide-zero filter"><classes><class name="Invoice.StockReportContentTest"><methods><include name="changingStoreReplacesPrimaryItemWithOtherStoresKnownBalance"/></methods></class></classes></test></suite>

@@ -14,7 +14,7 @@
 
 
 
-      <class name="Invoice.StockReportContentTest"/>
+      <class name="Invoice.StockReportContentTest"><methods><include name="stockReportMatchesKnownBalanceAndValuationAndExcludesOtherStore"/></methods></class>
 <class name="StoreTest.ExchangeTransferReportContentTest"><methods><include name="exchangeDetailMatchesDestinationCodeNotesAndIndependentCostTotals"/><include name="exchangeTotalMatchesItemBarcodeUnitAndThreeUnitCost"/><include name="transferReportMatchesDocumentNotesDateItemUnitAndIndependentCost"/></methods></class>
 <class name="StoreTest.WarehouseReportContentTest"><methods><include name="receiptDetailCodeFilterMatchesSupplierLineAndCostTotals"/><include name="receiptTotalCodeFilterMatchesItemUnitQuantityAndCostValue"/><include name="damageDetailMatchesCodeDateStoreCostAndTotals"/><include name="damageTotalMatchesSelectedStoreItemQuantityAndCostTotals"/></methods></class>
       <class name="Invoice.ItemThresholdReportContentTest"><methods><include name="itemCatalogueMatchesBothBarcodesNamesCategoriesAndUnits"/><include name="minimumReportMatchesBothKnownBalancesAndMinimumLimits"/><include name="shortageReportShowsOnlyBelowMinimumAndIndependentDifference"/></methods></class>

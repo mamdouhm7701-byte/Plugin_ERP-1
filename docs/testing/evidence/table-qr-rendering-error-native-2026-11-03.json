@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-03",
+  "sourceCommit": "75fc13b0a0abe1b4f1d6bd0af541837f08b4f9f9",
+  "outcome": {
+    "elapsedMillis": 93185,
+    "status": 1
+  },
+  "branch": "9a4a0738c35ea825",
+  "branchStatus": "DELETED",
+  "registry": "config/business-branch-state/a4020f28085cc453.json",
+  "classification": "APPLICATION_DEFECT",
+  "issue": "REST-QR-001",
+  "results": [
+    {
+      "case": "SpecialSalesTest.TableQrReportContentTest.selectedTableNumberMatchesAndQrElementHasNoRenderingError",
+      "status": "failed",
+      "message": "TABLE_QR_RENDERING_ERROR: selected table number matched but QR report element failed: [#Error] expected [true] but found [false]\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-table-qr-ownership-fixed-native-2026-11-03/allure-results/a990e888-8cc2-479e-bd14-e4e76c5da874-result.json"
+    }
+  ],
+  "verifiedPreconditions": [
+    "Exact owned table notes matched fixture marker.",
+    "Selected table code matches printed label before rendering-error assertion.",
+    "Visible report-engine alert table contains #Error."
+  ],
+  "diagnosticEvidence": [
+    "target/coverage-table-qr-error-layout-native-2026-11-03/table-qr-report.png",
+    "target/coverage-table-qr-error-layout-native-2026-11-03/table-qr-error-elements.json"
+  ],
+  "limits": [
+    "Formal failure remains a failure, not content success.",
+    "Machine QR decoding and destination-link validity unqualified.",
+    "Only Restaurant NetBased without additional tax observed.",
+    "Prior DTO name test defect separately preserved and corrected to established notes ownership contract.",
+    "Classified replay pending."
+  ]
+}

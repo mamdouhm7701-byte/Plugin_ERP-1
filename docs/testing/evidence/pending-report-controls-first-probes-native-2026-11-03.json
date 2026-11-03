@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-03",
+  "scope": "Diagnostic attempts only; no formal data-content success and no application defect classification.",
+  "outcome": {
+    "elapsedMillis": 338885,
+    "status": 1
+  },
+  "branch": "c36f85e40050e7cd",
+  "branchStatus": "DELETED",
+  "registry": "config/business-branch-state/af7456fc71e11e97.json",
+  "results": [
+    {
+      "case": "Invoice.CostCenterAllocationControlsProbe.inspectAllocationFormWithoutSavingInvoice",
+      "status": "broken",
+      "message": "Expected condition failed: waiting for Plugin_ERP.Util.FormInteractions$$Lambda/0x0000020e4644b5d8@3b62c51e (tried for 30 second(s) with 200 milliseconds interval)\n",
+      "rawResult": "target/coverage-item-stagnation-date-allocation-native-2026-11-03/allure-results/2520f759-ebfa-4ff3-8b50-e88faf3b33e1-result.json"
+    },
+    {
+      "case": "Invoice.ItemStagnationSelectedLayoutProbe.inspectOwnedSelectedItemStagnationContent",
+      "status": "broken",
+      "message": "Expected condition failed: حقل التقرير لم يحتفظ بالقيمة المطلوبة: الى تاريخ (tried for 30 second(s) with 500 milliseconds interval)\n",
+      "rawResult": "target/coverage-item-stagnation-date-allocation-native-2026-11-03/allure-results/97f81c44-e642-458c-95ea-9d763a88873c-result.json"
+    }
+  ],
+  "diagnosis": [
+    "Stagnation date control is date-only YYYY-MM-DD per existing form evidence; diagnostic mistakenly supplied date/time. Corrected ignored probe to existing ReportCataloguePage.date helper and next day.",
+    "Cost-center allocation button was not clickable in current sales draft; existing anchor string is not proof of visible action. Revised diagnostic captures presence/visibility/disabled and owned branch cost-center flags without assumed click."
+  ],
+  "limits": [
+    "Both source reports remain OPEN for full numerical qualification.",
+    "User manual artifacts untouched."
+  ]
+}

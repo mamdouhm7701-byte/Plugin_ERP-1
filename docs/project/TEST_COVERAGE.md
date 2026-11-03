@@ -188,3 +188,42 @@ Two formal cases PASSED with exact customer code/name/balance345/limits100and50,
 ## Concrete reservation progress qualified —2026-11-03
 
 3formal initial/partial/full cases PASSED222367ms: original2/value200,delivered0/1/2,remaining2/1/0,exactidentity and row/subtotal/grandtotal. Stock1000 unaffected by reservation; decremented only by own delivery quantity. Branch8605caf23bfffa52DELETED. Existing partial helper preserved,quantity-aware entry uses exact saved quantity and stockBefore-quantity. Selection onlyConcreteNetBased business contracts; excludedSmoke/Sanity/E2E; standaloneXMLprovided. Local1349PASSED. Catalogue61partial/71,8pending,2deferred. Manual1208methodcases; other filter/businessdepth remainsOPEN. Proof: `docs/testing/evidence/reservation-progress-content-qualified-native-2026-11-03.json`.
+
+
+## POS customer report content qualified —2026-11-03
+
+3formal cases PASSED200611ms: identity/date/phone/notes/blankagent/policyamounts plus matchingmobile and conflictingcode filters. Branch40d5979faaa9fcdaDELETED. Local1351PASSED; priorpostconditiontestdefect actualname/addressnull fromnoninputcontainers correctedexplicitinputs. Catalogue62partial/71,7pending,2deferred. User froze manualExcel/HTML until entire coverage completion; no artifactrefresh performed. Restaurantcloseddiscountreference formalreproduction running. Proof: `docs/testing/evidence/point-customer-report-content-qualified-native-2026-11-03.json`.
+
+
+## Car chassis sales report qualified —2026-11-03
+
+1formal casePASSED192844ms usingexistingownedchassisreceipt/salesjourney; exactserial/color/newstatus/date/invoiceprice100and2totals100,otheritemexcluded. Branchd4cd1a6d9fa3bfe9DELETED. Previous layout probeguardedcontextfailed readingAPI inreportwindow after savingcells; correctedformalreads sourcebeforeopening,noappbuginferred. Catalogue63partial/71,6pending,2deferred. Local1355PASSED before new2selectiontests; selectionprofile finishing. Manual artifactsfrozenat1208untilfulltaskcompletion. Proof: `docs/testing/evidence/car-chassis-sales-report-content-qualified-native-2026-11-03.json`.
+
+## 2026-11-03 table QR continuation
+
+Formal selected-table number matches, but rendering fails with visible `#Error` (`REST-QR-001`). This is partial content evidence with a known application failure, not a QR pass or machine-decoding qualification. Source notes ownership assertion corrected after first test-side DTO-name defect; original failure retained separately. Scoped standalone XML and Restaurant/NetBased/no-additional business selection prepared; quick suites remain unchanged. Local profile: 1,361 passed, zero failures/errors/skips. Static standard regression selection now 1,028 methods, Smoke13/Sanity57/E2E41; this inventory does not regenerate frozen manual artifacts or imply ERP execution.
+
+## 2026-11-03 resumed cost-center report expansion
+
+Added a focused UI allocation POM and four independent report cases: detail/total grouped by Account/CostCenter. Diagnostic draft row and persisted allocation matched owned center/code/value300/notes. Four formal views each verify exact outgoing accountId/costCenterId/groupBy, then fail because own allocation center is absent. ACC-COST-001..004 share COST_CENTER_SAVED_ALLOCATION_MISSING; this is one cause group, not four established backend causes. Data-column and financial-total qualification cannot be claimed while rows are absent. Standalone XML added and Public/NetBased business-only selection prepared; quick suites excluded. Cleanup/classified replay pending at this checkpoint. Excel/HTML remain frozen.
+
+## Loyalty report continuation and cleanup boundary
+
+Owned POS sale1000 (Public/ItemBased/exempt) observed5earned points and amount1, matching current read-only configuration. Statement displays own movement identity/date/notes/value1000/earned5/used0/balance5 and totals. This remains diagnostic evidence, not four formal passes. Four formal cases prepared (phone content; matching code; conflicting phone/code; earlier enddate), not suite-integrated because cleanup leaves5points after invoice deletion. Exact original branch option restored; owned phone journal and branch retained. Cause remains NEEDS_REVIEW (cleanup path versus loyalty reversal), not an automatically confirmed application defect.
+
+
+## 2026-11-03 restaurant discount and advance report continuation
+
+Added four independent restaurant discount report cases and four cash-order advance consumption report cases, each with explicit Arabic steps, owned source readback, exact outgoing customer filter and a positive baseline before negative filtering. Restaurant source is closed/paid100 discount10 base90 VAT13.5 net103.5; advance source is cash order paid/net345 with unchanged stock. Both formal groups fail at missing own report rows, not at numerical comparisons. REST-REPORT-001..004 and SALES-ADV-REPORT-001..004 represent two cause groups, not eight independently established backend causes. Raw evidence and both deleted branch registries are linked in REPORT_CONTENT_GAPS.csv. Classified replays are tracked separately; do not infer success from preparation.
+
+Standalone XML files and narrowly applicable business selection added; Smoke/Sanity/E2E remain unchanged. Shared report-row exclusion distinguishes movement number from page footer by matching a dated companion column. Local framework profile:1,404passed0fail/error/skip (coverage-discount-advance-selection-local.log). This count is framework verification, not ERP acceptance cases.
+
+Loyalty follow-up is read-only: owned phone still has5points/amount1 after normal POS deletion. Published API provides no phone-ledger reset route; shipped UI uses the same POS delete endpoint as fixtures. Retained exact owned phone journal/branch, restored original branch option; no invented deletion/reset or further loyalty movements. Four formal loyalty cases remain unexecuted/unintegrated. Two commission reports remain user-deferred. Catalogue has68 partial report evidence rows,1pending loyalty and2deferred; partial does not mean all columns/filters/activity/tax combinations are complete.
+
+Stagnation filter continuation adds a distinct conflicting-customer case and positive baseline to conflicting-agent exclusion. Same-day end-date boundary still requires isolated replay/classification. Manual Excel/HTML remain frozen at the user's request. Source baseline a033c5c843 remains unchanged; current HEAD75fc13b0 on TestCodeex and existing dirty user/task changes preserved.
+
+## Operational screen depth priority —2026-11-03
+
+User explicitly prioritized screens over extensive reports. Units list four independent cases PASSED98452ms on PublicNetBasedContinuous: exact names/codes, positive search, missing search, reset; each case owns unlinked units, branch3825b3f65071ad68DELETED. Proof: `docs/testing/evidence/unit-list-depth-qualified-native-2026-11-03.json`. Local framework1,408passed0fail/error/skip. Seven independent inherited master contracts prepared for each ofCarColors/CastingTypes/CementTypes using existing MasterCoverageScenario; focusedXMLs only until live qualification. CarColor live running, Concrete pending. Existing grouped lifecycle preserved for compatibility; no new quick-suite cases or manual artifact regeneration.
+
+Operational activity lifecycle final:CarColors7PASSED100636ms;CastingTypes7+CementTypes7PASSED212521ms. Three owned branchesDELETED, evidence files linked by screen audit. New operational classes now receive Arabic case descriptions under their actual screen using ScenarioReportCatalog; a local inherited-method application contract verifies title/ordered steps. Local framework1,411passed0fail/error/skip (coverage-screen-depth-catalog-final-local.log). Observed Concrete list columns are exactly code/name plus actions, search placeholder native; eight formal independent list/search cases now executing, not yet recorded as passed. This is deeper coverage of named recipes, not all linked states or every screen.

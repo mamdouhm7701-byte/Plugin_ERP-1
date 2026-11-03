@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: أربع حالات منفصلة لمطابقة اسم وكود الوحدة، والبحث الصحيح، والبحث دون نتائج، واستعادة القائمة بعد مسح البحث. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Unit list values and filter review" parallel="none" configfailurepolicy="continue"><test name="Owned unit names codes and search"><classes><class name="ProductsTest.UnitListFilterValuesTest"/></classes></test></suite>

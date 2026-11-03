@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-03",
+  "outcome": {
+    "elapsedMillis": 194774,
+    "status": 1
+  },
+  "results": [
+    {
+      "case": "Invoice.AdvanceConsumptionReportContentTest.earlierEndDateExcludesPreviouslyVisibleCashOrder",
+      "status": "failed",
+      "message": "KNOWN_BUG:SALES-ADV-REPORT-003 — ADVANCE_CONSUMPTION_CASH_ORDER_MISSING: owned cash order paid345 net345 with unchanged stock verified; own customer selected but order row absent\nOUTCOME:APPLICATION_DEFECT",
+      "rawResult": "target/coverage-advance-consumption-classified-native-2026-11-03/allure-results/46ea1d98-e280-42ee-b657-9dfc393cbf18-result.json"
+    },
+    {
+      "case": "Invoice.AdvanceConsumptionReportContentTest.conflictingCustomerExcludesPreviouslyVisibleCashOrder",
+      "status": "failed",
+      "message": "KNOWN_BUG:SALES-ADV-REPORT-002 — ADVANCE_CONSUMPTION_CASH_ORDER_MISSING: owned cash order paid345 net345 with unchanged stock verified; own customer selected but order row absent\nOUTCOME:APPLICATION_DEFECT",
+      "rawResult": "target/coverage-advance-consumption-classified-native-2026-11-03/allure-results/5d49303e-9846-4830-afc7-88bf0ab55619-result.json"
+    },
+    {
+      "case": "Invoice.AdvanceConsumptionReportContentTest.cashOrderShowsPaidAdvanceAndFullUnconsumedBalance",
+      "status": "failed",
+      "message": "KNOWN_BUG:SALES-ADV-REPORT-001 — ADVANCE_CONSUMPTION_CASH_ORDER_MISSING: owned cash order paid345 net345 with unchanged stock verified; own customer selected but order row absent\nOUTCOME:APPLICATION_DEFECT",
+      "rawResult": "target/coverage-advance-consumption-classified-native-2026-11-03/allure-results/bd3e0ec9-c10a-4426-aa11-fa4835cd7ed3-result.json"
+    },
+    {
+      "case": "Invoice.AdvanceConsumptionReportContentTest.laterStartDateExcludesPreviouslyVisibleCashOrder",
+      "status": "failed",
+      "message": "KNOWN_BUG:SALES-ADV-REPORT-004 — ADVANCE_CONSUMPTION_CASH_ORDER_MISSING: owned cash order paid345 net345 with unchanged stock verified; own customer selected but order row absent\nOUTCOME:APPLICATION_DEFECT",
+      "rawResult": "target/coverage-advance-consumption-classified-native-2026-11-03/allure-results/f89446f6-2859-4c33-9971-c1b2b829131d-result.json"
+    }
+  ],
+  "branch": "b037d56b18f6b64c",
+  "registry": "config/business-branch-state/374245b328741e42.json",
+  "branchStatus": "DELETED",
+  "scope": "Public NetBased Continuous; owned cash sales order paid345/net345 persisted; stock unchanged; exact outgoing report dealerId verified. Four cases fail at missing source order row. Classified replay confirms all four APPLICATION_DEFECT signatures.",
+  "limits": [
+    "Negative filters first require the positive baseline; no empty-report false pass.",
+    "Amount/date and negative-filter assertions blocked by missing row; not qualified.",
+    "Related SALES-CASH-ORDER-001 balance failure exists; backend report cause not independently proven.",
+    "Owned records and branch deleted. Manual artifacts unchanged."
+  ]
+}

@@ -26,6 +26,8 @@
             <class name="FinancialMovementsTest.FinancialScenarioSelectionTest"/>
             <class name="TestSupport.AccountCleanupSchedulingTest"/>
             <class name="Plugin_ERP.Util.ApiLoginSessionTest"/>
+            <class name="Plugin_ERP.Util.ApiLoginRequestTest"/>
+            <class name="Plugin_ERP.Util.Allur.ReportSourceIssueClassificationTest"/>
             <class name="SuiteSupport.ClassTimingOrderTest"/>
             <class name="Plugin_ERP.Util.NavigationRefreshTest"/>
             <class name="Plugin_ERP.Util.SearchInputTest"/>
@@ -221,6 +223,8 @@
               <class name="SuiteSupport.RouteVisitSuiteSelectionTest"/>
       <class name="SuiteSupport.AllocationReportSuiteSelectionTest"/>
       <class name="SuiteSupport.CustomerMonthlySalesSuiteSelectionTest"/>
+      <class name="SuiteSupport.UnitListFilterSuiteSelectionTest"/>
+      <class name="SuiteSupport.ActivityMasterDepthSuiteSelectionTest"/>
       <class name="SuiteSupport.SalesTaxReportSuiteSelectionTest"/>
       <class name="SuiteSupport.ItemThresholdReportSuiteSelectionTest"/>
       <class name="SuiteSupport.TransferBalanceReportSuiteSelectionTest"/>
@@ -234,6 +238,16 @@
       <class name="SuiteSupport.ItemBarcodeReportSuiteSelectionTest"/>
       <class name="SuiteSupport.InventoryReportSuiteSelectionTest"/>
       <class name="SuiteSupport.ReservationProgressReportSuiteSelectionTest"/>
+      <class name="SuiteSupport.PointCustomerReportSuiteSelectionTest"/>
+      <class name="SuiteSupport.RestaurantDiscountReferenceSuiteSelectionTest"/>
+      <class name="SuiteSupport.CarSalesReportSuiteSelectionTest"/>
+      <class name="SuiteSupport.TableQrReportSuiteSelectionTest"/>
+      <class name="SuiteSupport.ItemStagnationReportSuiteSelectionTest"/>
+      <class name="SuiteSupport.CostCenterReportSuiteSelectionTest"/>
+      <class name="SuiteSupport.RestaurantDiscountReportSuiteSelectionTest"/>
+      <class name="SuiteSupport.AdvanceConsumptionReportSuiteSelectionTest"/>
+      <class name="TestSupport.OwnedBranchOptionsTest"/>
+      <class name="Plugin_ERP.System_Modules.Login.Coverage.ReportCatalogueDateLocatorTest"/>
 </classes>
     </test>
 </suite>

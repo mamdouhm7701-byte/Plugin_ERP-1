@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-03",
+  "sourceCommit": "75fc13b0a0abe1b4f1d6bd0af541837f08b4f9f9",
+  "scope": "Diagnose/fix startup only; no ERP coverage suite, branch provisioning, external cleanup, email or CI trigger.",
+  "currentFinding": {
+    "authentication": "Succeeded after user corrected username; two newer preparation attempts reached subscription dashboard.",
+    "blockedPhase": "CAPACITY_PREFLIGHT",
+    "blockedResource": "Branches",
+    "branchCreationRequired": true,
+    "availableBranchSlots": 0,
+    "testsStarted": false,
+    "applicationDataCreatedByLatestAttempts": false
+  },
+  "evidence": [
+    "target/validation/business-0ab90972-07ce-4078-980c-995a7538d1b7/preparation/capacity-preflight.json",
+    "target/validation/business-954b2643-d03c-493a-9a31-0e2bdbb50a57/preparation/capacity-preflight.json"
+  ],
+  "earlierAuthenticationFinding": "Previous configured username produced HTTP500. User subsequently corrected username; do not describe authentication as the remaining blocker.",
+  "codeChanges": [
+    "Observe nested Users/auth request while preserving original ERP auth action; bounded completion, safe error status, no automatic credential retry.",
+    "Expired cached sessions fall back to fresh login; account/origin/password cache isolation retained.",
+    "Write safe authentication startup failure evidence and preserve original failure if screenshot capture fails.",
+    "Show exact exhausted resource counts and safe next actions; preserve license guard and owned-branch isolation."
+  ],
+  "verification": {
+    "previousFullLocalProfile": {
+      "passed": 1389,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/api-login-fix-local.log"
+    },
+    "actualObserverScriptContracts": {
+      "passed": 8,
+      "failed": 0,
+      "evidence": "target/api-login-observer-contracts.json"
+    },
+    "finalLocalProfile": {
+      "passed": 1391,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/login-capacity-diagnostic-local.log"
+    }
+  },
+  "remaining": "Selected subscription has no branch slot for an isolated Business run. Requires available capacity or a user-selected target with headroom; no bypass or existing-branch mutation performed.",
+  "manualArtifacts": "Unchanged; user freeze remains active."
+}

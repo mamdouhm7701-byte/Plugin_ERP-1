@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-03",
+  "outcome": {
+    "elapsedMillis": 216721,
+    "status": 1
+  },
+  "branch": "57d61f115ddea4ab",
+  "branchStatus": "DELETED",
+  "registry": "config/business-branch-state/9269b301dac3bb63.json",
+  "results": [
+    {
+      "case": "Invoice.ItemStagnationSelectedLayoutProbe.inspectOwnedSelectedItemStagnationContent",
+      "status": "passed",
+      "message": null,
+      "rawResult": "target/coverage-qr-classified-item-stagnation-native-2026-11-03/allure-results/92869800-e46b-427a-a3a1-0f27cc2a627b-result.json"
+    },
+    {
+      "case": "SpecialSalesTest.TableQrReportContentTest.selectedTableNumberMatchesAndQrElementHasNoRenderingError",
+      "status": "failed",
+      "message": "KNOWN_BUG:REST-QR-001 — TABLE_QR_RENDERING_ERROR: selected table number matched but QR report element failed: [#Error] expected [true] but found [false]\nOUTCOME:APPLICATION_DEFECT",
+      "rawResult": "target/coverage-qr-classified-item-stagnation-native-2026-11-03/allure-results/a1ee0d95-377a-46c4-8119-dd6b8159362f-result.json"
+    }
+  ],
+  "qualifiedScope": "QR exact own table identity then rendering #Error failed and classified KNOWN_BUG:REST-QR-001 / OUTCOME:APPLICATION_DEFECT. Item stagnation probe observed empty rows only, not qualified content success.",
+  "limits": [
+    "No QR decode/link qualification.",
+    "Stagnation probe passed only capture, no report correctness assertion.",
+    "All owned fixtures and branch deleted.",
+    "Manual artifacts remain frozen."
+  ]
+}

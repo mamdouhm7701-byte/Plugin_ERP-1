@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-03",
+  "outcome": {
+    "elapsedMillis": 100636,
+    "status": 0
+  },
+  "results": [
+    {
+      "case": "CoverageTest.CarColorsCoverageTest.editsOwnedRecordWithoutCreatingAnother",
+      "status": "passed",
+      "rawResult": "target/coverage-car-colors-depth-native-2026-11-03/allure-results/0b60fa9a-2a42-4d55-95ee-127d7a5442cb-result.json",
+      "declaredFullName": "CoverageTest.MasterCoverageScenario.editsOwnedRecordWithoutCreatingAnother"
+    },
+    {
+      "case": "CoverageTest.CarColorsCoverageTest.cancelDeletionKeepsOwnedRecord",
+      "status": "passed",
+      "rawResult": "target/coverage-car-colors-depth-native-2026-11-03/allure-results/284f9030-fcc1-4594-b21d-afc157f881cc-result.json",
+      "declaredFullName": "CoverageTest.MasterCoverageScenario.cancelDeletionKeepsOwnedRecord"
+    },
+    {
+      "case": "CoverageTest.CarColorsCoverageTest.savedNotesSurviveReopening",
+      "status": "passed",
+      "rawResult": "target/coverage-car-colors-depth-native-2026-11-03/allure-results/32c443b6-9dcb-4be9-bc9e-9307be4836dd-result.json",
+      "declaredFullName": "CoverageTest.MasterCoverageScenario.savedNotesSurviveReopening"
+    },
+    {
+      "case": "CoverageTest.CarColorsCoverageTest.confirmDeletionRemovesOwnedRecord",
+      "status": "passed",
+      "rawResult": "target/coverage-car-colors-depth-native-2026-11-03/allure-results/4951a6e6-b912-4e08-bccd-692cc527b6e7-result.json",
+      "declaredFullName": "CoverageTest.MasterCoverageScenario.confirmDeletionRemovesOwnedRecord"
+    },
+    {
+      "case": "CoverageTest.CarColorsCoverageTest.abandoningFormDoesNotSave",
+      "status": "passed",
+      "rawResult": "target/coverage-car-colors-depth-native-2026-11-03/allure-results/925c9dc6-5e4a-462f-ad0d-9ea778692c42-result.json",
+      "declaredFullName": "CoverageTest.MasterCoverageScenario.abandoningFormDoesNotSave"
+    },
+    {
+      "case": "CoverageTest.CarColorsCoverageTest.missingRequiredFieldCannotPersist",
+      "status": "passed",
+      "rawResult": "target/coverage-car-colors-depth-native-2026-11-03/allure-results/ab045a52-b777-4a0b-baf5-5de707d65802-result.json",
+      "declaredFullName": "CoverageTest.MasterCoverageScenario.missingRequiredFieldCannotPersist"
+    },
+    {
+      "case": "CoverageTest.CarColorsCoverageTest.createsAndReadsBackExactOwnedRecord",
+      "status": "passed",
+      "rawResult": "target/coverage-car-colors-depth-native-2026-11-03/allure-results/d7c52d94-8451-496a-b7c4-96b6caca7d64-result.json",
+      "declaredFullName": "CoverageTest.MasterCoverageScenario.createsAndReadsBackExactOwnedRecord"
+    }
+  ],
+  "branch": "537224dd9fb54338",
+  "registry": "config/business-branch-state/cf7ac5398e54e982.json",
+  "branchStatus": "DELETED",
+  "scope": "CarShowroom NetBased Continuous; seven independent existing MasterCoverageScenario contracts: create/read, notes reopen, update exact ID, required Arabic name, abandon without save, cancel delete, confirm delete preserves other record.",
+  "limits": [
+    "List columns/search/linked-record behavior not covered by these seven contracts.",
+    "Existing grouped activity lifecycle retained; no quick-suite additions.",
+    "Manual artifacts frozen."
+  ]
+}

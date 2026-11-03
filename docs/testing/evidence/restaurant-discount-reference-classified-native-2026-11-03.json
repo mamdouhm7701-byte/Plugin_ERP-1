@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-03",
+  "status": "CONFIRMED_APPLICATION_DEFECT_CLASSIFIED_REPLAY",
+  "issue": "REST-DISCOUNT-001",
+  "outcome": {
+    "elapsedMillis": 186878,
+    "status": 1
+  },
+  "branch": "4f5377a8a1c47e45",
+  "branchStatus": "DELETED",
+  "registry": "config/business-branch-state/460792236ee9dd51.json",
+  "results": [
+    {
+      "case": "SpecialSalesTest.RestaurantDiscountReferenceTest.closedPaidRestaurantInvoicePreservesSelectedDiscountType",
+      "status": "failed",
+      "message": "KNOWN_BUG:REST-DISCOUNT-001 — RESTAURANT_CLOSED_DISCOUNT_REFERENCE_LOST: Closed paid invoice must preserve selected discount type identity expected [be64c554158e6a66] but found [null]\nOUTCOME:APPLICATION_DEFECT",
+      "rawResult": "target/coverage-restaurant-discount-reference-classified-native-2026-11-03/allure-results/2b9f4d28-51b8-4126-b935-e2f27b6b86f3-result.json"
+    }
+  ],
+  "limits": [
+    "Application reference loss remains failing; not counted as passed report coverage.",
+    "Exactmethod/signature classification; generic wait/pre-save identity failures not mapped.",
+    "No external ticket exists."
+  ]
+}

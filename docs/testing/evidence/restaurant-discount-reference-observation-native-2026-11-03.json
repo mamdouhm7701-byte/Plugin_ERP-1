@@ -1,0 +1,93 @@
+{
+  "date": "2026-11-03",
+  "status": "OBSERVED_APPLICATION_BEHAVIOR_FORMAL_REPRODUCTION_PENDING",
+  "sourceCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+  "workingTreeChanges": true,
+  "scope": "Fresh Demo Cloud Restaurant NetBased,additional false,owned10percent discount,100base reduced90,VAT13.5,net103.5. No delivery fees.",
+  "rounds": [
+    {
+      "output": "target/coverage-restaurant-discount-point-controls-native-2026-11-03",
+      "branch": "2adf024436592efd",
+      "branchStatus": "DELETED",
+      "outcome": {
+        "elapsedMillis": 229443,
+        "status": 0
+      }
+    },
+    {
+      "output": "target/coverage-restaurant-discount-point-contact-layout-native-2026-11-03",
+      "branch": "d9591a76f398cd14",
+      "branchStatus": "DELETED",
+      "outcome": {
+        "elapsedMillis": 272767,
+        "status": 0
+      },
+      "restaurant-discount-persisted-values.json": {
+        "code": "1",
+        "dealerId": "6ec32db7e7d9480a",
+        "transactionType": null,
+        "transactionChannel": "Resturant",
+        "restaurantInvoiceType": null,
+        "discountTypeId": "8779873f85fa4710",
+        "totalDiscountTypeId": null,
+        "discountValue": 10,
+        "discountPercentage": 10,
+        "total": 100,
+        "netBeforeTaxes": 90,
+        "totalTaxes": 13.5,
+        "net": 103.5,
+        "isComplete": false,
+        "expectedDealerId": "6ec32db7e7d9480a",
+        "expectedDiscountTypeId": "8779873f85fa4710"
+      },
+      "restaurant-discount-request.json": {
+        "dealerId": "6ec32db7e7d9480a",
+        "discountTypeId": "8779873f85fa4710",
+        "itemTransactionType": "1"
+      }
+    },
+    {
+      "output": "target/coverage-restaurant-closed-discount-layout-native-2026-11-03",
+      "branch": "afbc5f92512e6672",
+      "branchStatus": "DELETED",
+      "outcome": {
+        "elapsedMillis": 202073,
+        "status": 0
+      },
+      "restaurant-discount-persisted-values.json": {
+        "code": "1",
+        "dealerId": "5805a61fc11069f0",
+        "transactionType": null,
+        "transactionChannel": "Resturant",
+        "restaurantInvoiceType": null,
+        "discountTypeId": null,
+        "totalDiscountTypeId": null,
+        "discountValue": 10,
+        "discountPercentage": 10,
+        "total": 100,
+        "netBeforeTaxes": 90,
+        "totalTaxes": 13.5,
+        "net": 103.5,
+        "paid": 103.5,
+        "isComplete": true,
+        "isOnHold": false,
+        "expectedDealerId": "5805a61fc11069f0",
+        "expectedDiscountTypeId": "b0e1f8fd83d2b5b0"
+      },
+      "restaurant-discount-request.json": {
+        "dealerId": "5805a61fc11069f0",
+        "discountTypeId": "b0e1f8fd83d2b5b0",
+        "itemTransactionType": "1"
+      }
+    }
+  ],
+  "interpretation": [
+    "Initial external save retains discountTypeId and amounts but isComplete false; filtered and global discount reports empty. Not sufficient alone to declare report bug.",
+    "Held internal order then payment/close returns isComplete true,paid103.5,discountValue10,discountPercentage10,net103.5 but discountTypeId null although selected before save. Filter request contains expected owned discountTypeId. Both reports empty.",
+    "Formal source-reference persistence assertion must precede report assertion; no fabricated ticket or passing content claim."
+  ],
+  "limits": [
+    "Need formal pre-save identity assertion and failure signature before issue-register classification.",
+    "No production source modified; no deletion of foreign data."
+  ]
+}

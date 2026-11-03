@@ -1,11 +1,12 @@
 /* شرح الملف: يدخل بطلب المصادقة نفسه، ويجهز المتصفحات التالية بتصريح مؤقت لنفس البيئة والحساب دون كتابة بيانات الدخول كل مرة. */
 package Plugin_ERP.Util;
 
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
 import java.time.Duration;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 public final class ApiLoginSession {
     private record Session(String profile, long created) {}
@@ -16,14 +17,14 @@ public final class ApiLoginSession {
 
     private ApiLoginSession() {}
 
-    private static final String LOGIN_FORM =
+    static final String LOGIN_FORM =
             """
-        const pending=[erpVue.root()];let loginForm=null;
-        while(pending.length){const component=pending.pop();if(!component)continue;
-          if(typeof component.checkUserName==='function' && typeof component.loginApi==='function'){
-            loginForm=component;break;}
-          pending.push(...erpVue.children(component));}
-        """;
+            const pending=[erpVue.root()];let loginForm=null;
+            while(pending.length){const component=pending.pop();if(!component)continue;
+              if(typeof component.checkUserName==='function' && typeof component.loginApi==='function'){
+                loginForm=component;break;}
+              pending.push(...erpVue.children(component));}
+            """;
 
     private static String origin(String url) {
         return java.net.URI.create(url).resolve("/").toString();
@@ -66,18 +67,20 @@ public final class ApiLoginSession {
             ((org.openqa.selenium.JavascriptExecutor) driver)
                     .executeScript(
                             """
-                const p=JSON.parse(arguments[0]);
-                localStorage.setItem('@ACCESS_TOKEN',p.token);
-                localStorage.setItem('@USER_PROFILE',JSON.stringify(p));
-                if(p.defaultBranchId)localStorage.setItem('@BRANCH_ID',p.defaultBranchId);
-                """,
+                            const p=JSON.parse(arguments[0]);
+                            localStorage.setItem('@ACCESS_TOKEN',p.token);
+                            localStorage.setItem('@USER_PROFILE',JSON.stringify(p));
+                            if(p.defaultBranchId)localStorage.setItem('@BRANCH_ID',p.defaultBranchId);
+                            """,
                             session.profile());
             driver.get(application.replaceAll("/+$", "") + "/#/");
             authenticated(driver);
             return true;
         } catch (RuntimeException failure) {
             SESSIONS.remove(key, session);
-            throw failure;
+            if (failure instanceof org.openqa.selenium.TimeoutException) return false;
+            throw new IllegalStateException(
+                    "تعذر تجهيز جلسة الدخول المحفوظة (" + failure.getClass().getSimpleName() + ")");
         }
     }
 
@@ -106,29 +109,32 @@ public final class ApiLoginSession {
                 VueComponentAccess.execute(
                         driver,
                         """
-                    const p=JSON.parse(arguments[0]),s=erpVue.root().$store;
-                    s.commit('auth/setToken',p.token);s.commit('auth/setProfile',p);
-                    if(p.defaultBranchId)localStorage.setItem('@BRANCH_ID',p.defaultBranchId);
-                    """,
+                        const p=JSON.parse(arguments[0]),s=erpVue.root().$store;
+                        s.commit('auth/setToken',p.token);s.commit('auth/setProfile',p);
+                        if(p.defaultBranchId)localStorage.setItem('@BRANCH_ID',p.defaultBranchId);
+                        """,
                         session.profile());
                 driver.get(origin);
                 try {
                     authenticated(driver);
-                } catch (RuntimeException failure) {
+                    return;
+                } catch (org.openqa.selenium.TimeoutException failure) {
                     SESSIONS.remove(key, session);
-                    throw failure;
+                    driver.get(origin + "#/login");
+                    wait.until(
+                            d ->
+                                    Boolean.TRUE.equals(
+                                            VueComponentAccess.execute(
+                                                    d,
+                                                    LOGIN_FORM
+                                                            + "return"
+                                                            + " !!loginForm?.$el?.isConnected")));
                 }
-                return;
             }
-            VueComponentAccess.execute(
-                    driver,
-                    LOGIN_FORM
-                            + """
-                loginForm.userName=arguments[0];loginForm.checkUserName();
-                erpVue.root().$store.dispatch('auth/login',{userName:loginForm.updatedUserName,password:arguments[1]});
-                """,
-                    user,
-                    password);
+            if (!origin(driver.getCurrentUrl()).equals(origin))
+                throw new IllegalStateException(
+                        "تغيرت بيئة الدخول؛ لن نرسل بيانات الحساب إلى عنوان مختلف");
+            ApiLoginRequest.authenticate(driver, user, password);
             authenticated(driver);
             Object profile =
                     VueComponentAccess.execute(
@@ -153,8 +159,8 @@ public final class ApiLoginSession {
                                         VueComponentAccess.execute(
                                                 d,
                                                 """
-                    const s=erpVue.root()?.$store;
-                    return !!s?.state?.auth?.token && !location.hash.includes('/login');
-                    """)));
+                                                const s=erpVue.root()?.$store;
+                                                return !!s?.state?.auth?.token && !location.hash.includes('/login');
+                                                """)));
     }
 }

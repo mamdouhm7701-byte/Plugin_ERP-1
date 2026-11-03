@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-03",
+  "status": "INTERRUPTED_NO_OUTCOME",
+  "results": [
+    {
+      "case": "CoverageTest.ConcreteCarsCoverageTest.cancelDeletionKeepsOwnedRecord",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-extended-masters-depth-native-2026-11-03/allure-results/656d2581-96e2-4b29-b2c2-a163410fafec-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteCarsCoverageTest.abandoningFormDoesNotSave",
+      "status": "broken",
+      "message": "Expected condition failed: waiting for Plugin_ERP.Util.FormInteractions$$Lambda/0x0000023690444ad0@8f57e4c (tried for 30 second(s) with 200 milliseconds interval)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: jdk.proxy4.$Proxy54\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 156.0.8078.79, chrome: {chromedriverVersion: 156.0.8078.80 (fb096c0011f9..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:61188}, goog:processID: 27264, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:61188/devtoo..., se:cdpVersion: 156.0.8078.79, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID",
+      "rawResult": "target/coverage-concrete-extended-masters-depth-native-2026-11-03/allure-results/9a5e7bb8-2f0c-4b4c-9766-0feec40474d0-result.json"
+    }
+  ],
+  "limits": [
+    "Only finalized result files counted;28planned cases not assumed executed.",
+    "Cars abandon error is test-side: full page form has no modal close; screenshot verified and page-navigation correction prepared.",
+    "JVM processes absent after interruption; exact cause unverified. Available physical RAM observed891-931MB.",
+    "Full local profile also interrupted; last completed profile1413passed."
+  ],
+  "recovery": {
+    "profile": "business-3a68018973d8566d",
+    "branch": "c36ca7ce2b6f0c39",
+    "registry": "config/business-branch-state/3a68018973d8566d.json",
+    "ownedRecords": 3,
+    "remaining": 0,
+    "branchStatus": "DELETED",
+    "journal": "target/basic-data-fixtures/ae54266f-779.json",
+    "log": "target/coverage-concrete-extended-interrupted-recovery-2026-11-03.log"
+  },
+  "manualArtifacts": "Frozen"
+}

@@ -21,7 +21,11 @@ public final class CustomerMonthlySalesSuiteSelectionTest {
                     matches.getFirst().getIncludedMethods().stream()
                             .map(org.testng.xml.XmlInclude::getName)
                             .toList(),
-                    List.of("customerMonthMatchesIndependentNetAndOtherMonthsAreZero"));
+                    List.of(
+                            "customerMonthMatchesIndependentNetAndOtherMonthsAreZero",
+                            "matchingAgentKeepsOwnCustomerAndAllMonthlyTotals",
+                            "conflictingAgentRemovesPreviouslyVisibleCustomer",
+                            "earlierEndDateRemovesPreviouslyVisibleMonthlySale"));
         }
     }
 

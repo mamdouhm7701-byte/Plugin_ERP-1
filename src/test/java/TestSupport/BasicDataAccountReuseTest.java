@@ -1,11 +1,28 @@
 /* شرح الملف: يتأكد أن مشاركة حساب البنك الرئيسي تقلل التجهيز، مع بقاء كل بنك وحسابه الفرعي مستقلين وحذف الرئيسي بعد أبنائه فقط. */
 package TestSupport;
 
-import java.util.Map;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import java.util.Map;
+
 public final class BasicDataAccountReuseTest {
+    @Test
+    public void distributableSalesAccountDoesNotChangeOrdinaryAccountDefaults() {
+        var api = new BasicDataFixturesApiStub();
+        try (var data = new BasicDataFixtures(api.driver())) {
+            var ordinary = data.account("sales");
+            var allocated = data.distributableAccount("sales");
+            Assert.assertNotEquals(ordinary.id(), allocated.id());
+            Assert.assertEquals(data.read(ordinary).get("isDistributable"), false);
+            Assert.assertEquals(data.read(allocated).get("isDistributable"), true);
+            Assert.assertEquals(data.distributableAccount("sales").id(), allocated.id());
+            Assert.assertNotEquals(
+                    ordinary.values().get("parentId"), allocated.values().get("parentId"));
+        }
+        Assert.assertTrue(api.records.isEmpty());
+    }
+
     @Test
     public void bankLedgersStayIndependentAndTheSharedParentIsDeletedLast() {
         String previous = System.getProperty("fixture.accounts.sharedParents");

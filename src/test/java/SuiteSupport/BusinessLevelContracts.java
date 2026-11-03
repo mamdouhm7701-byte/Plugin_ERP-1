@@ -52,8 +52,21 @@ final class BusinessLevelContracts {
         var candidates = new ArrayList<>(BusinessRunSuites.businessContracts(request));
         for (var contract : candidates) {
             if (level.equals("Sanity")
-                    && contract.getName().equals("Invoice.ReservationProgressReportContentTest"))
-                continue;
+                    && Set.of(
+                                    "CoverageTest.CarColorsCoverageTest",
+                                    "CoverageTest.CarColorsListValuesTest",
+                                    "CoverageTest.CastingTypesCoverageTest",
+                                    "CoverageTest.CastingTypesListValuesTest",
+                                    "CoverageTest.CementTypesListValuesTest",
+                                    "CoverageTest.CementTypesCoverageTest",
+                                    "Invoice.ReservationProgressReportContentTest",
+                                    "SpecialSalesTest.RestaurantDiscountReferenceTest",
+                                    "SpecialSalesTest.RestaurantDiscountReportContentTest",
+                                    "SpecialSalesTest.TableQrReportContentTest",
+                                    "Invoice.ItemStagnationReportContentTest",
+                                    "Invoice.CostCenterReportContentTest",
+                                    "Invoice.AdvanceConsumptionReportContentTest")
+                            .contains(contract.getName())) continue;
             var desired = new LinkedHashSet<>(methods(contract));
             if (level.equals("Smoke")) {
                 if (contract.getName().equals("Invoice.CarShowroomSalesTest"))
@@ -72,6 +85,10 @@ final class BusinessLevelContracts {
             } else if (!Set.of("Sanity", "Regression", "Qualification").contains(level)) {
                 throw new IllegalArgumentException("Unsupported business level: " + level);
             }
+            if (Set.of("Sanity", "E2E").contains(level)
+                    && contract.getName().equals("Invoice.CarShowroomSalesTest"))
+                desired.remove(
+                        "ownedChassisSalesReportMatchesSerialColorDateInvoicePriceAndTotals");
             desired.removeAll(selected.getOrDefault(contract.getName(), Set.of()));
             if (desired.isEmpty()) continue;
             var addition = new XmlClass(contract.getName());

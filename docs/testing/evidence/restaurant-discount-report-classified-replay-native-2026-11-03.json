@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-03",
+  "outcome": {
+    "elapsedMillis": 201798,
+    "status": 1
+  },
+  "results": [
+    {
+      "case": "SpecialSalesTest.RestaurantDiscountReportContentTest.selectedCustomerShowsClosedDiscountInvoiceAmountsAndTotals",
+      "status": "failed",
+      "message": "KNOWN_BUG:REST-REPORT-001 — RESTAURANT_DISCOUNT_REPORT_SAVED_INVOICE_MISSING: own paid closed invoice100 discount10 VAT13.5 net103.5 verified; own customer selected but invoice row absent\nOUTCOME:APPLICATION_DEFECT",
+      "rawResult": "target/coverage-restaurant-discount-report-classified-native-2026-11-03/allure-results/10d4172e-bd5d-42f5-888f-09a5ea7fcc1b-result.json"
+    },
+    {
+      "case": "SpecialSalesTest.RestaurantDiscountReportContentTest.earlierEndDateRemovesPreviouslyVisibleDiscountInvoice",
+      "status": "failed",
+      "message": "KNOWN_BUG:REST-REPORT-004 — RESTAURANT_DISCOUNT_REPORT_SAVED_INVOICE_MISSING: own paid closed invoice100 discount10 VAT13.5 net103.5 verified; own customer selected but invoice row absent\nOUTCOME:APPLICATION_DEFECT",
+      "rawResult": "target/coverage-restaurant-discount-report-classified-native-2026-11-03/allure-results/7729eb17-4887-4747-aa4d-df00642d9e2f-result.json"
+    },
+    {
+      "case": "SpecialSalesTest.RestaurantDiscountReportContentTest.selectedDiscountTypeShowsItsClosedInvoice",
+      "status": "failed",
+      "message": "KNOWN_BUG:REST-REPORT-002 — RESTAURANT_DISCOUNT_REPORT_SAVED_INVOICE_MISSING: own paid closed invoice100 discount10 VAT13.5 net103.5 verified; own customer selected but invoice row absent\nOUTCOME:APPLICATION_DEFECT",
+      "rawResult": "target/coverage-restaurant-discount-report-classified-native-2026-11-03/allure-results/897d3549-d3f9-45f3-b677-119229c91ada-result.json"
+    },
+    {
+      "case": "SpecialSalesTest.RestaurantDiscountReportContentTest.conflictingCustomerRemovesPreviouslyVisibleDiscountInvoice",
+      "status": "failed",
+      "message": "KNOWN_BUG:REST-REPORT-003 — RESTAURANT_DISCOUNT_REPORT_SAVED_INVOICE_MISSING: own paid closed invoice100 discount10 VAT13.5 net103.5 verified; own customer selected but invoice row absent\nOUTCOME:APPLICATION_DEFECT",
+      "rawResult": "target/coverage-restaurant-discount-report-classified-native-2026-11-03/allure-results/feadffc7-10c0-432e-ada0-f1f4e30063ad-result.json"
+    }
+  ],
+  "branch": "d88d4a9999683732",
+  "registry": "config/business-branch-state/ca0ff0ec8da9b494.json",
+  "branchStatus": "DELETED",
+  "scope": "RestaurantNetBased/noadditional/Continuous; own closed paid100 discount10 base90 VAT13.5 net/paid103.5 persisted. Exact report dealerId checked. Four report cases blocked by missing own invoice row; negative filters cannot pass an empty baseline. Classified replay confirms all four APPLICATION_DEFECT signatures.",
+  "limits": [
+    "Related source discount reference loss REST-DISCOUNT-001 known; backend cause of missing report row not separately proven.",
+    "Numeric report/date/type/negative-filter assertions not reached; no full report success.",
+    "All own data/branch cleaned; manual artifacts frozen."
+  ]
+}

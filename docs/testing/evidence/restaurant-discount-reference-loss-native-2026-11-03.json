@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-03",
+  "sourceCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+  "workingTreeChanges": true,
+  "status": "FORMAL_APPLICATION_REFERENCE_FAILURE",
+  "issue": "REST-DISCOUNT-001",
+  "outcome": {
+    "elapsedMillis": 170966,
+    "status": 1
+  },
+  "branch": "028cda444bd8ecf3",
+  "branchStatus": "DELETED",
+  "registry": "config/business-branch-state/952a1c94e619939b.json",
+  "results": [
+    {
+      "case": "SpecialSalesTest.RestaurantDiscountReferenceTest.closedPaidRestaurantInvoicePreservesSelectedDiscountType",
+      "status": "failed",
+      "message": "Closed paid invoice must preserve selected discount type identity expected [db467a9fec9e2a54] but found [null]\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-restaurant-discount-reference-native-2026-11-03/allure-results/3ec75f25-bb91-4596-aa52-d92a89aff94f-result.json"
+    }
+  ],
+  "confirmedScope": "Owned Restaurant NetBased noadditional held internal order; exact chosen discountTypeId before payment. Persistedcomplete true,onholdfalse,total100,discount10/10percent,base90VAT13.5net/paid103.5,discountTypeIdnull.",
+  "limits": [
+    "Reportempty observed earlier,formal content assertion not reached; do not claim report coverage from sourcecase.",
+    "Classified replay running; rawfirstfailure unchanged. No external ticket invented."
+  ]
+}

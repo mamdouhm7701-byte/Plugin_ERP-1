@@ -4,7 +4,7 @@
 <suite name="Stock reports - balances valuation and store isolation" parallel="none" configfailurepolicy="continue">
   <test name="Owned stock report values and totals" preserve-order="true">
     <classes>
-      <class name="Invoice.StockReportContentTest"/>
+      <class name="Invoice.StockReportContentTest"><methods><include name="stockReportMatchesKnownBalanceAndValuationAndExcludesOtherStore"/></methods></class>
       <class name="Invoice.ItemThresholdReportContentTest"><methods><include name="itemCatalogueMatchesBothBarcodesNamesCategoriesAndUnits"/><include name="minimumReportMatchesBothKnownBalancesAndMinimumLimits"/><include name="shortageReportShowsOnlyBelowMinimumAndIndependentDifference"/></methods></class>
 
       <class name="Invoice.StockMovementReportContentTest"/>

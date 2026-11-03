@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-03",
+  "outcome": {
+    "elapsedMillis": 63767,
+    "status": 0
+  },
+  "case": "CoverageTest.CarColorsCoverageTest.cancelEditingKeepsOriginalNamesAndStoredDetails",
+  "status": "passed",
+  "rawResult": "target/coverage-car-color-cancel-edit-native-2026-11-03/allure-results/53b024e6-594d-4bb6-94d6-0ef740ba287e-result.json",
+  "branch": "ba1c7f084a1b1a88",
+  "registry": "config/business-branch-state/22a8678de401f316.json",
+  "branchStatus": "DELETED",
+  "scope": "CarShowroom NetBased Continuous; create owned color, change English name, close without save, confirm exact original ID/code/names/notes unchanged; own records/branch cleaned.",
+  "limits": [
+    "Earlier seven lifecycle and four list cases are separate proofs.",
+    "Manual artifacts frozen."
+  ]
+}

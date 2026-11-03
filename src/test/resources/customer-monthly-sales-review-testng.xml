@@ -7,7 +7,7 @@
     <classes>
       <class name="Invoice.CustomerMonthlySalesContentTest">
         <methods>
-          <include name="customerMonthMatchesIndependentNetAndOtherMonthsAreZero"/>
+          <include name="customerMonthMatchesIndependentNetAndOtherMonthsAreZero"/><include name="matchingAgentKeepsOwnCustomerAndAllMonthlyTotals"/><include name="conflictingAgentRemovesPreviouslyVisibleCustomer"/><include name="earlierEndDateRemovesPreviouslyVisibleMonthlySale"/>
         </methods>
       </class>
     </classes>

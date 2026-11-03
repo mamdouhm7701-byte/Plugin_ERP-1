@@ -1,0 +1,102 @@
+{
+  "date": "2026-11-03",
+  "outcome": {
+    "elapsedMillis": 212521,
+    "status": 0
+  },
+  "results": [
+    {
+      "case": "CoverageTest.CementTypesCoverageTest.createsAndReadsBackExactOwnedRecord",
+      "declaredFullName": "CoverageTest.MasterCoverageScenario.createsAndReadsBackExactOwnedRecord",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-masters-depth-native-2026-11-03/allure-results/4af92c48-8daa-465b-a430-1c5c1e0a7c80-result.json"
+    },
+    {
+      "case": "CoverageTest.CastingTypesCoverageTest.cancelDeletionKeepsOwnedRecord",
+      "declaredFullName": "CoverageTest.MasterCoverageScenario.cancelDeletionKeepsOwnedRecord",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-masters-depth-native-2026-11-03/allure-results/50e8a9a4-736a-4d4a-8d21-885bc78824f7-result.json"
+    },
+    {
+      "case": "CoverageTest.CastingTypesCoverageTest.createsAndReadsBackExactOwnedRecord",
+      "declaredFullName": "CoverageTest.MasterCoverageScenario.createsAndReadsBackExactOwnedRecord",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-masters-depth-native-2026-11-03/allure-results/6d8959a0-e778-4c51-bebc-01b3f814f2bd-result.json"
+    },
+    {
+      "case": "CoverageTest.CementTypesCoverageTest.savedNotesSurviveReopening",
+      "declaredFullName": "CoverageTest.MasterCoverageScenario.savedNotesSurviveReopening",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-masters-depth-native-2026-11-03/allure-results/6f128b8b-9c98-46e1-ae64-f0d659ccb237-result.json"
+    },
+    {
+      "case": "CoverageTest.CementTypesCoverageTest.editsOwnedRecordWithoutCreatingAnother",
+      "declaredFullName": "CoverageTest.MasterCoverageScenario.editsOwnedRecordWithoutCreatingAnother",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-masters-depth-native-2026-11-03/allure-results/71145305-8c64-4972-bc6d-768a55b81a2e-result.json"
+    },
+    {
+      "case": "CoverageTest.CastingTypesCoverageTest.confirmDeletionRemovesOwnedRecord",
+      "declaredFullName": "CoverageTest.MasterCoverageScenario.confirmDeletionRemovesOwnedRecord",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-masters-depth-native-2026-11-03/allure-results/8094f940-9478-41ee-84f4-814ba1cc06d8-result.json"
+    },
+    {
+      "case": "CoverageTest.CastingTypesCoverageTest.editsOwnedRecordWithoutCreatingAnother",
+      "declaredFullName": "CoverageTest.MasterCoverageScenario.editsOwnedRecordWithoutCreatingAnother",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-masters-depth-native-2026-11-03/allure-results/9306ea0e-8a24-4ad2-adc3-90b252a3f2f9-result.json"
+    },
+    {
+      "case": "CoverageTest.CementTypesCoverageTest.confirmDeletionRemovesOwnedRecord",
+      "declaredFullName": "CoverageTest.MasterCoverageScenario.confirmDeletionRemovesOwnedRecord",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-masters-depth-native-2026-11-03/allure-results/a005ee12-0519-465e-9bbf-0e111f93f72e-result.json"
+    },
+    {
+      "case": "CoverageTest.CastingTypesCoverageTest.savedNotesSurviveReopening",
+      "declaredFullName": "CoverageTest.MasterCoverageScenario.savedNotesSurviveReopening",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-masters-depth-native-2026-11-03/allure-results/cddc82cd-d618-447c-be11-6608b43d9209-result.json"
+    },
+    {
+      "case": "CoverageTest.CementTypesCoverageTest.abandoningFormDoesNotSave",
+      "declaredFullName": "CoverageTest.MasterCoverageScenario.abandoningFormDoesNotSave",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-masters-depth-native-2026-11-03/allure-results/e4a65c57-af35-4ec4-a260-eafba9276fa3-result.json"
+    },
+    {
+      "case": "CoverageTest.CastingTypesCoverageTest.missingRequiredFieldCannotPersist",
+      "declaredFullName": "CoverageTest.MasterCoverageScenario.missingRequiredFieldCannotPersist",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-masters-depth-native-2026-11-03/allure-results/e888cf4a-08d1-4810-b252-ca74d8196302-result.json"
+    },
+    {
+      "case": "CoverageTest.CastingTypesCoverageTest.abandoningFormDoesNotSave",
+      "declaredFullName": "CoverageTest.MasterCoverageScenario.abandoningFormDoesNotSave",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-masters-depth-native-2026-11-03/allure-results/e9404c17-2dbd-414e-aea5-8682d6f5d9c0-result.json"
+    },
+    {
+      "case": "CoverageTest.CementTypesCoverageTest.missingRequiredFieldCannotPersist",
+      "declaredFullName": "CoverageTest.MasterCoverageScenario.missingRequiredFieldCannotPersist",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-masters-depth-native-2026-11-03/allure-results/efbd5a49-483a-41f4-8d5d-0261e0a68b5c-result.json"
+    },
+    {
+      "case": "CoverageTest.CementTypesCoverageTest.cancelDeletionKeepsOwnedRecord",
+      "declaredFullName": "CoverageTest.MasterCoverageScenario.cancelDeletionKeepsOwnedRecord",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-masters-depth-native-2026-11-03/allure-results/fce2f4b5-ac46-4949-afaa-75fd485dc0fe-result.json"
+    }
+  ],
+  "branch": "d4afa9f211c959c0",
+  "registry": "config/business-branch-state/b9e732991e70f0f3.json",
+  "branchStatus": "DELETED",
+  "scope": "Concrete NetBased Continuous; seven independent MasterCoverageScenario contracts per CastingTypes/CementTypes: create/read, notes reopen, update exact ID, required Arabic name, abandon without save, cancel delete, confirm delete preserves other record.",
+  "limits": [
+    "List column/search and linked movement behavior remain outside these14 contracts.",
+    "Standalone XML plus activity-specific business selection; quick suites unchanged.",
+    "Manual artifacts frozen."
+  ]
+}

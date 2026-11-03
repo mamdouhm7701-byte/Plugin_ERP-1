@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-03",
+  "outcome": {
+    "elapsedMillis": 199891,
+    "status": 1
+  },
+  "results": [
+    {
+      "case": "Invoice.CostCenterReportContentTest.totalCenterGroupingIncludesSavedAllocation",
+      "status": "failed",
+      "message": "KNOWN_BUG:ACC-COST-004 — COST_CENTER_REPORT_SAVED_ALLOCATION_MISSING: saved owned allocation300 and exact request filters verified; selected center is absent from مراكز التكلفة / استعراض اجمالي expected [true] but found [false]\nOUTCOME:APPLICATION_DEFECT",
+      "rawResult": "target/coverage-cost-center-classified-native-2026-11-03/allure-results/3542dec3-6872-4ba5-aa1c-b8c92f70b88d-result.json"
+    },
+    {
+      "case": "Invoice.CostCenterReportContentTest.totalAccountGroupingIncludesSavedAllocation",
+      "status": "failed",
+      "message": "KNOWN_BUG:ACC-COST-002 — COST_CENTER_REPORT_SAVED_ALLOCATION_MISSING: saved owned allocation300 and exact request filters verified; selected center is absent from الحساب / استعراض اجمالي expected [true] but found [false]\nOUTCOME:APPLICATION_DEFECT",
+      "rawResult": "target/coverage-cost-center-classified-native-2026-11-03/allure-results/71c74b11-8d36-4ecd-8e9e-b14e8bfd717e-result.json"
+    },
+    {
+      "case": "Invoice.CostCenterReportContentTest.detailedCenterGroupingIncludesSavedAllocation",
+      "status": "failed",
+      "message": "KNOWN_BUG:ACC-COST-003 — COST_CENTER_REPORT_SAVED_ALLOCATION_MISSING: saved owned allocation300 and exact request filters verified; selected center is absent from مراكز التكلفة / استعراض تفصيلي expected [true] but found [false]\nOUTCOME:APPLICATION_DEFECT",
+      "rawResult": "target/coverage-cost-center-classified-native-2026-11-03/allure-results/7c922fb3-6c9e-4743-8990-d42b5e868eb8-result.json"
+    },
+    {
+      "case": "Invoice.CostCenterReportContentTest.detailedAccountGroupingIncludesSavedAllocation",
+      "status": "failed",
+      "message": "KNOWN_BUG:ACC-COST-001 — COST_CENTER_REPORT_SAVED_ALLOCATION_MISSING: saved owned allocation300 and exact request filters verified; selected center is absent from الحساب / استعراض تفصيلي expected [true] but found [false]\nOUTCOME:APPLICATION_DEFECT",
+      "rawResult": "target/coverage-cost-center-classified-native-2026-11-03/allure-results/c779db4c-d29e-4ab8-b00f-a900bf6270b9-result.json"
+    }
+  ],
+  "branch": "6ad49b43853e3c4e",
+  "registry": "config/business-branch-state/1481a084c041f815.json",
+  "branchStatus": "DELETED",
+  "causeGroup": "COST_CENTER_SAVED_ALLOCATION_MISSING",
+  "scope": "4formal view failures classified KNOWN_BUG ACC-COST-001..004 and OUTCOME APPLICATION_DEFECT; same verified saved allocation and exact outgoing filters. No assertion removed.",
+  "localVerification": {
+    "passed": 1395,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "limits": [
+    "Missing row blocks subsequent column/total qualification.",
+    "One cause group, backend root cause not proven.",
+    "Owned flags/account links restored, fixtures removed, branch deleted.",
+    "Manual artifacts frozen."
+  ]
+}

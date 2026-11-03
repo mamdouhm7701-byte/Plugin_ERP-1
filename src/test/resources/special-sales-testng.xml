@@ -11,7 +11,8 @@
     <test name="Point of sale - Full page coverage" preserve-order="true">
         <classes>
             <class name="SpecialSalesTest.PointOfSaleTest"/>
-        </classes>
+        <class name="SpecialSalesTest.PointCustomerReportContentTest"><methods><include name="codeAndPhoneMatchContactIdentityDateNotesAndInvoiceAmounts"/><include name="matchingPhoneKeepsOwnInvoiceAndExcludesOtherContact"/><include name="conflictingPhoneAndInvoiceCodeExcludeBothContactRows"/></methods></class>
+</classes>
     </test>
     <test name="Restaurant - Full page coverage" preserve-order="true">
         <classes>

@@ -178,7 +178,7 @@ public class BusinessRunListener extends NativeInteractiveSuiteListener {
                 failure.addSuppressed(cleanupFailure);
             }
             throw new IllegalStateException(
-                    "Business run stopped before tests: " + failure.getMessage(), failure);
+                    "توقف التشغيل قبل بدء الاختبارات: " + failure.getMessage(), failure);
         }
     }
 

@@ -37,23 +37,7 @@ public final class ReportTableAssertions {
             String heading,
             String companionHeading,
             String companionValue) {
-        var matches =
-                candidates(cells, identity, heading).stream()
-                        .filter(
-                                candidate -> {
-                                    try {
-                                        return normalized(
-                                                        column(cells, candidate, companionHeading))
-                                                .equals(normalized(companionValue));
-                                    } catch (AssertionError notDataRow) {
-                                        Plugin_ERP.Bots.LogUtils.debug(
-                                                "Report identity candidate has no matching"
-                                                        + " companion column: "
-                                                        + notDataRow.getMessage());
-                                        return false;
-                                    }
-                                })
-                        .toList();
+        var matches = matchingRows(cells, identity, heading, companionHeading, companionValue);
         Assert.assertEquals(
                 matches.size(),
                 1,
@@ -63,6 +47,52 @@ public final class ReportTableAssertions {
                         + companionValue
                         + "؛ رقم الصفحة لا يعد مستندًا");
         return matches.getFirst();
+    }
+
+    @Step("التحقق من غياب صف {identity} تحت {heading} ببيانه {companionValue}")
+    public static void excludesRow(
+            List<Cell> cells,
+            String identity,
+            String heading,
+            String companionHeading,
+            String companionValue) {
+        Assert.assertTrue(
+                cells.stream()
+                        .anyMatch(cell -> normalized(cell.text()).equals(normalized(heading))),
+                "عمود هوية التقرير المطلوب غير موجود: " + heading);
+        Assert.assertTrue(
+                cells.stream()
+                        .anyMatch(
+                                cell ->
+                                        normalized(cell.text())
+                                                .equals(normalized(companionHeading))),
+                "عمود تمييز الصف المطلوب غير موجود: " + companionHeading);
+        Assert.assertTrue(
+                matchingRows(cells, identity, heading, companionHeading, companionValue).isEmpty(),
+                "صف المستند ما زال موجودًا رغم فلتر الاستبعاد: " + identity);
+    }
+
+    private static List<Cell> matchingRows(
+            List<Cell> cells,
+            String identity,
+            String heading,
+            String companionHeading,
+            String companionValue) {
+        return candidates(cells, identity, heading).stream()
+                .filter(
+                        candidate -> {
+                            try {
+                                return normalized(column(cells, candidate, companionHeading))
+                                        .equals(normalized(companionValue));
+                            } catch (AssertionError notDataRow) {
+                                Plugin_ERP.Bots.LogUtils.debug(
+                                        "Report identity candidate has no matching"
+                                                + " companion column: "
+                                                + notDataRow.getMessage());
+                                return false;
+                            }
+                        })
+                .toList();
     }
 
     private static List<Cell> candidates(List<Cell> cells, String identity, String heading) {

@@ -1,0 +1,176 @@
+{
+  "date": "2026-11-03",
+  "outcome": {
+    "elapsedMillis": 384345,
+    "status": 1
+  },
+  "results": [
+    {
+      "case": "CoverageTest.ConcreteProjectsListValuesTest.descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+      "status": "failed",
+      "message": "ACTIVITY_MASTER_SORT_ORDER_IGNORED: native column indicates requested direction but same complete owned code set has different order\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-concrete-sort-identity-guarded-native-2026-11-03/allure-results/2cf12507-2a0e-4e14-a44c-baefb5e5f256-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteDriverNatureTest.lettersInIdentityNumberCannotSaveDriver",
+      "status": "failed",
+      "message": "حقل الهوية يحتفظ بقيمة الحالة السلبية قبل الحفظ expected [INVALID-ID] but found []\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-concrete-sort-identity-guarded-native-2026-11-03/allure-results/3e09dc7f-2d46-45f9-8fb6-6bdf9df338bc-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteDriversListValuesTest.ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+      "status": "failed",
+      "message": "ACTIVITY_MASTER_SORT_ORDER_IGNORED: native column indicates requested direction but same complete owned code set has different order\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-concrete-sort-identity-guarded-native-2026-11-03/allure-results/4199f3ce-02b3-4808-ae4c-7900a38f9fd8-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteProjectsListValuesTest.ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+      "status": "failed",
+      "message": "ACTIVITY_MASTER_SORT_ORDER_IGNORED: native column indicates requested direction but same complete owned code set has different order\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-concrete-sort-identity-guarded-native-2026-11-03/allure-results/55fe3cfe-c081-42bd-be14-f90bbf69d583-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteDriverNatureTest.missingIdentityNumberCannotSaveDriver",
+      "status": "broken",
+      "message": "Expected condition failed: لم يظهر تنبيه رقم هوية السائق غير الصحيح (tried for 20 second(s) with 500 milliseconds interval)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: jdk.proxy4.$Proxy54\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 156.0.8078.79, chrome: {chromedriverVersion: 156.0.8078.80 (fb096c0011f9..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:56437}, goog:processID: 20588, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:56437/devtoo..., se:cdpVersion: 156.0.8078.79, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: bcc5cfc1aff1baf8ff9cb605a1419070\nOUTC",
+      "rawResult": "target/coverage-concrete-sort-identity-guarded-native-2026-11-03/allure-results/61b8b49e-baa9-4b69-add6-8731199bec38-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteDriversListValuesTest.descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+      "status": "failed",
+      "message": "ACTIVITY_MASTER_SORT_ORDER_IGNORED: native column indicates requested direction but same complete owned code set has different order\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-concrete-sort-identity-guarded-native-2026-11-03/allure-results/836db413-e840-4ec7-a47b-81f7b1d98e74-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteCarsListValuesTest.descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+      "status": "failed",
+      "message": "ACTIVITY_MASTER_SORT_ORDER_IGNORED: native column indicates requested direction but same complete owned code set has different order\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-concrete-sort-identity-guarded-native-2026-11-03/allure-results/b4bd02af-b7ea-4665-b567-2ca471285aa7-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteCarsListValuesTest.ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+      "status": "failed",
+      "message": "ACTIVITY_MASTER_SORT_ORDER_IGNORED: native column indicates requested direction but same complete owned code set has different order\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-concrete-sort-identity-guarded-native-2026-11-03/allure-results/d25aeb35-92ee-426c-a38d-a210cb221a89-result.json"
+    }
+  ],
+  "sortStates": [
+    {
+      "state": {
+        "headerCount": 1,
+        "direction": "ascending",
+        "expectedDirection": "ascending",
+        "expectedCodes": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "actualCodes": [
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "rawAttachment": "target/coverage-concrete-sort-identity-guarded-native-2026-11-03/allure-results/1cb898dc-0b09-407b-a021-da40b7979c33-attachment.json"
+    },
+    {
+      "state": {
+        "headerCount": 1,
+        "direction": "ascending",
+        "expectedDirection": "ascending",
+        "expectedCodes": [
+          "1",
+          "2"
+        ],
+        "actualCodes": [
+          "2",
+          "1"
+        ]
+      },
+      "rawAttachment": "target/coverage-concrete-sort-identity-guarded-native-2026-11-03/allure-results/58906fe0-863e-46c8-b6a8-2333790f299e-attachment.json"
+    },
+    {
+      "state": {
+        "headerCount": 1,
+        "direction": "ascending",
+        "expectedDirection": "ascending",
+        "expectedCodes": [
+          "1",
+          "2"
+        ],
+        "actualCodes": [
+          "2",
+          "1"
+        ]
+      },
+      "rawAttachment": "target/coverage-concrete-sort-identity-guarded-native-2026-11-03/allure-results/b98aeaeb-be5a-4800-8a64-eae9c456cd0f-attachment.json"
+    },
+    {
+      "state": {
+        "headerCount": 1,
+        "direction": "ascending",
+        "expectedDirection": "ascending",
+        "expectedCodes": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "actualCodes": [
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "rawAttachment": "target/coverage-concrete-sort-identity-guarded-native-2026-11-03/allure-results/dc92d885-5612-458b-92ed-7d5d590a6c5f-attachment.json"
+    },
+    {
+      "state": {
+        "headerCount": 1,
+        "direction": "ascending",
+        "expectedDirection": "ascending",
+        "expectedCodes": [
+          "1",
+          "2"
+        ],
+        "actualCodes": [
+          "2",
+          "1"
+        ]
+      },
+      "rawAttachment": "target/coverage-concrete-sort-identity-guarded-native-2026-11-03/allure-results/e2541a48-bd33-4ba2-b2f8-c036b68bee7f-attachment.json"
+    },
+    {
+      "state": {
+        "headerCount": 1,
+        "direction": "ascending",
+        "expectedDirection": "ascending",
+        "expectedCodes": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "actualCodes": [
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "rawAttachment": "target/coverage-concrete-sort-identity-guarded-native-2026-11-03/allure-results/ecc9e583-3183-4de8-879c-b216e93340e1-attachment.json"
+    }
+  ],
+  "branch": "074a8565376fe084",
+  "registry": "config/business-branch-state/0750410710f8950d.json",
+  "branchStatus": "DELETED",
+  "limits": [
+    "Six guarded sort failures:Cars/Drivers/Projects exact complete expected code set remains descending while headerascending. One causegroup per screen; no shared backendrootcause assumed.",
+    "Descending transition cases fail at mandatory ascending baseline, not independently proving descendingbug.",
+    "Two identity attempted negatives remain test-design errors: lettersclear in numeric input,blankmandatoryruleunconfirmed. Revised supported input-rejection/cancel-clear cases pending.",
+    "All owned records/branch cleaned;rawresultsretained;manualartifactsfrozen."
+  ]
+}

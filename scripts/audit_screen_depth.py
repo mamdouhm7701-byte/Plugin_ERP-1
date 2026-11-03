@@ -9,10 +9,10 @@ ACTIVITY = ROOT / "docs/testing/ACTIVITY_SCREEN_COVERAGE.csv"
 OUT = ROOT / "docs/testing/SCREEN_DEPTH_AUDIT.csv"
 # Verified against each class's current screen/kind, not inferred from its name.
 CLASS_ROUTE_CORRECTIONS = {
-    "#/cars": {"remove": set(), "add": {"CoverageTest.ConcreteCarsCoverageTest"}},
-    "#/drivers": {"remove": set(), "add": {"CoverageTest.ConcreteDriversCoverageTest"}},
-    "#/projects": {"remove": set(), "add": {"CoverageTest.ConcreteProjectsCoverageTest"}},
-    "#/maxTemperature": {"remove": set(), "add": {"CoverageTest.MaxTemperaturesCoverageTest"}},
+    "#/cars": {"remove": set(), "add": {"CoverageTest.ConcreteCarsCoverageTest", "CoverageTest.ConcreteCarsListValuesTest"}},
+    "#/drivers": {"remove": set(), "add": {"CoverageTest.ConcreteDriversCoverageTest", "CoverageTest.ConcreteDriversListValuesTest", "CoverageTest.ConcreteDriverNatureTest"}},
+    "#/projects": {"remove": set(), "add": {"CoverageTest.ConcreteProjectsCoverageTest", "CoverageTest.ConcreteProjectsListValuesTest"}},
+    "#/maxTemperature": {"remove": set(), "add": {"CoverageTest.MaxTemperaturesCoverageTest", "CoverageTest.MaxTemperaturesListValuesTest"}},
     "#/car-colors": {"remove": set(), "add": {"CoverageTest.CarColorsCoverageTest", "CoverageTest.CarColorsListValuesTest"}},
     "#/castingTypes": {"remove": set(), "add": {"CoverageTest.CastingTypesCoverageTest", "CoverageTest.CastingTypesListValuesTest"}},
     "#/cementTypes": {"remove": set(), "add": {"CoverageTest.CementTypesCoverageTest", "CoverageTest.CementTypesListValuesTest"}},
@@ -60,6 +60,7 @@ CLASS_ROUTE_CORRECTIONS = {
 
 # These qualify only named recipes; no route is promoted to complete coverage.
 NATIVE_PARTIAL_QUALIFICATIONS = {
+    "#/drivers": ("concrete-driver-natures-qualified-native-2026-11-03.json", "خمس طبائع مستقلة نجحت من الشاشة مع مطابقة الهوية والطبيعة وإعادة فتح الاختيار؛ دورة البيانات مؤهلة في concrete-extended-master-date-reader-first-round-native-2026-11-03.json، وإلغاء التعديل في concrete-master-corrections-cancel-qualified-native-2026-11-03.json؛ بيانات القائمة مطابقة لكن البحث ما زال يفشل وقيد المراجعة"),
     **{route: ("concrete-masters-depth-qualified-native-2026-11-03.json", "سبع حالات دورة بيانات ناجحة لكل شاشة؛ وأربع حالات اسم وكود السجلين والبحث والبحث غير المطابق ومسحه ناجحة في concrete-master-list-values-qualified-native-2026-11-03.json؛ الارتباطات والترتيب والصفحات خارج الدليل") for route in ("#/castingTypes", "#/cementTypes")},
     "#/car-colors": ("car-colors-depth-qualified-native-2026-11-03.json", "سبع حالات مستقلة ناجحة: إضافة وقراءة، ملاحظات بعد إعادة الفتح، تعديل نفس السجل، الحقل المطلوب، الإغلاق دون حفظ، إلغاء الحذف، حذف سجل مع بقاء المقارنة؛ أربع حالات اللون والكود والبحث ومسحه ناجحة في car-color-list-values-qualified-native-2026-11-03.json؛ الترتيب والصفحات والارتباطات خارج الدليل"),
     "#/units": ("unit-list-depth-qualified-native-2026-11-03.json", "أربع حالات مستقلة نجحت: اسم وكود وحدتين، البحث عن واحدة، عدم وجود نتائج، ومسح البحث لاستعادة السجلين؛ التحويلات والارتباطات والفلاتر الأخرى غير مشمولة بهذا الدليل"),

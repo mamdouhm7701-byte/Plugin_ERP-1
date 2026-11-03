@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: سبع حالات مستقلة لحفظ طبيعة السائق ورقم الهوية وإعادة فتح الاختيار؛ مضخة وخلاطة ومساعد وعام ومشغل، ورفض الحروف وإلغاء مسح الهوية؛ نشاط خرسانة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Concrete driver nature review" parallel="none" configfailurepolicy="continue"><test name="Five observed driver natures"><classes><class name="CoverageTest.ConcreteDriverNatureTest"/></classes></test></suite>

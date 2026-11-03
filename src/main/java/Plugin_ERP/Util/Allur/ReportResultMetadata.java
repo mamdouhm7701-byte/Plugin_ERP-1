@@ -2,8 +2,10 @@
 package Plugin_ERP.Util.Allur;
 
 import Plugin_ERP.Util.Allur.ReviewJson.*;
+
 import io.qameta.allure.listener.TestLifecycleListener;
 import io.qameta.allure.model.*;
+
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 
@@ -25,6 +27,7 @@ public final class ReportResultMetadata implements TestLifecycleListener {
                         ? ""
                         : Objects.toString(test.getStatusDetails().getMessage(), "");
         JSONObject issue = knownIssue(test.getFullName(), message);
+        if (issue == null) issue = knownIssue(issueMethod(test), message);
         String kind = issue == null ? "" : issue.optString("kind");
         if (issue != null
                 && test.getStatus() != Status.PASSED
@@ -57,6 +60,24 @@ public final class ReportResultMetadata implements TestLifecycleListener {
     public static String scopedIdentity(String original, String scope) {
         return UUID.nameUUIDFromBytes((original + "\n" + scope).getBytes(StandardCharsets.UTF_8))
                 .toString();
+    }
+
+    static String issueMethod(TestResult test) {
+        String original = test.getFullName();
+        String type = label(test, "testClass");
+        if (original == null || type.isBlank()) return original;
+        try {
+            for (var method :
+                    Class.forName(type, false, ReportResultMetadata.class.getClassLoader())
+                            .getMethods()) {
+                String declared = method.getDeclaringClass().getName() + "." + method.getName();
+                if (original.equals(declared)) return type + "." + method.getName();
+            }
+        } catch (ReflectiveOperationException | LinkageError failure) {
+            Plugin_ERP.Bots.LogUtils.warn(
+                    "Concrete issue-method resolution unavailable; original identity retained.");
+        }
+        return original;
     }
 
     static JSONObject knownIssue(String method, String message) {
@@ -138,29 +159,39 @@ public final class ReportResultMetadata implements TestLifecycleListener {
                             + net
                             + " عند كمية واحدة. بعدها نراجع "
                             + action
-                            + ". اسم الصنف الفعلي موجود في خطوة إضافة الصنف. لو توقف التنفيذ قبلها، العملية لم تكتمل.");
+                            + ". اسم الصنف الفعلي موجود في خطوة إضافة الصنف. لو توقف التنفيذ قبلها،"
+                            + " العملية لم تكتمل.");
         }
         String operation =
                 switch (action) {
                     case "تعديل" ->
                             screen.equals("فاتورة المبيعات")
-                                    ? "نحاول تعديل الفاتورة المحفوظة ونتأكد أن البرنامج يمنع التعديل وأن أرقامها ومخزونها ثابتان."
+                                    ? "نحاول تعديل الفاتورة المحفوظة ونتأكد أن البرنامج يمنع"
+                                            + " التعديل وأن أرقامها ومخزونها ثابتان."
                                     : "نفتح الفاتورة المحفوظة ونغير الكمية إلى "
                                             + (screen.equals("فاتورة المشتريات") ? "2" : "3")
                                             + "، ثم نراجع الأرقام الجديدة والمخزون.";
                     case "حذف" ->
                             screen.equals("فاتورة المبيعات")
-                                    ? "نحاول حذف الفاتورة المحفوظة ونتأكد أن البرنامج يمنع الحذف وأن الفاتورة والمخزون ثابتان."
-                                    : "نحذف الفاتورة المحفوظة ونتأكد أنها اختفت وأن المخزون رجع إلى رصيده قبل الفاتورة.";
+                                    ? "نحاول حذف الفاتورة المحفوظة ونتأكد أن البرنامج يمنع الحذف"
+                                            + " وأن الفاتورة والمخزون ثابتان."
+                                    : "نحذف الفاتورة المحفوظة ونتأكد أنها اختفت وأن المخزون رجع إلى"
+                                            + " رصيده قبل الفاتورة.";
                     case "طباعة" ->
-                            "نفتح طباعة الفاتورة ونتأكد أن اسم الصنف ورقم الفاتورة والصافي مطابقون، وأن الطباعة لا تغير الفاتورة.";
+                            "نفتح طباعة الفاتورة ونتأكد أن اسم الصنف ورقم الفاتورة والصافي مطابقون،"
+                                    + " وأن الطباعة لا تغير الفاتورة.";
                     default -> "نحفظ الفاتورة ثم نراجع قيمها المحفوظة وتأثيرها على المخزون.";
                 };
         String description =
                 test.getDescription()
-                        + "\nالخطوات: 1. فتح الشاشة وإضافة صنف التجربة. 2. مقارنة قبل الضريبة والضريبة والصافي بالقيم المذكورة. 3. حفظ الفاتورة ومقارنة الأرقام مرة أخرى. 4. "
+                        + "\n"
+                        + "الخطوات: 1. فتح الشاشة وإضافة صنف التجربة. 2. مقارنة قبل الضريبة"
+                        + " والضريبة والصافي بالقيم المذكورة. 3. حفظ الفاتورة ومقارنة الأرقام مرة"
+                        + " أخرى. 4. "
                         + operation
-                        + "\nتنبيه: هذه خطوات الحالة المطلوبة؛ الفشل في خطوة مبكرة لا يعني أن الخطوات التالية اتنفذت.";
+                        + "\n"
+                        + "تنبيه: هذه خطوات الحالة المطلوبة؛ الفشل في خطوة مبكرة لا يعني أن الخطوات"
+                        + " التالية اتنفذت.";
         test.setDescriptionHtml(
                 "<div dir=\"rtl\"><h3>هنراجع إيه؟</h3><p>"
                         + escape(description).replace("\n", "</p><p>")

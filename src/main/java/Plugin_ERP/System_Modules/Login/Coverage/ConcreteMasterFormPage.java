@@ -46,6 +46,45 @@ public final class ConcreteMasterFormPage {
         return java.util.Map.of("identityNumber", identity, "type", "PumpDriver");
     }
 
+    public void selectDriverNature(String value) {
+        if (!java.util.Set.of("PumpDriver", "MixerDriver", "Assistant", "PublicDriver", "Operator")
+                .contains(value))
+            throw new IllegalArgumentException("Unknown observed driver nature: " + value);
+        var radio =
+                driver.findElement(By.cssSelector("input[type='radio'][value='" + value + "']"));
+        if (!radio.isSelected()) radio.sendKeys(Keys.SPACE);
+        new org.openqa.selenium.support.ui.WebDriverWait(driver, java.time.Duration.ofSeconds(10))
+                .withMessage("لم يثبت اختيار طبيعة السائق")
+                .until(
+                        d ->
+                                driver.findElement(
+                                                By.cssSelector(
+                                                        "input[type='radio'][value='"
+                                                                + value
+                                                                + "']"))
+                                        .isSelected());
+    }
+
+    public boolean driverNatureSelected(String value) {
+        return driver.findElement(By.cssSelector("input[type='radio'][value='" + value + "']"))
+                .isSelected();
+    }
+
+    public void setDriverIdentity(String value) {
+        page.type(
+                By.xpath(
+                        "//*[self::label or self::legend][normalize-space()='رقم"
+                                + " الهوية']/following::input[1]"),
+                value);
+    }
+
+    public String driverIdentityValue() {
+        return page.value(
+                By.xpath(
+                        "//*[self::label or self::legend][normalize-space()='رقم"
+                                + " الهوية']/following::input[1]"));
+    }
+
     public void driverRowAction(String name, String action) {
         page.search(name);
         page.click(

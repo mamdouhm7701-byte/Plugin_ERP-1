@@ -1,0 +1,102 @@
+{
+  "date": "2026-11-03",
+  "outcome": {
+    "elapsedMillis": 508963,
+    "status": 1
+  },
+  "results": [
+    {
+      "case": "CoverageTest.CementTypesListValuesTest.descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-sort-identity-corrected-native-2026-11-03/allure-results/041d16c9-9b30-47d9-b3ca-d337d8dbe657-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteDriversListValuesTest.ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+      "status": "broken",
+      "message": "Expected condition failed: ترتيب أكواد سجلات التجربة لا يطابق اتجاه العمود (tried for 25 second(s) with 500 milliseconds interval)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: jdk.proxy7.$Proxy60\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 156.0.8078.79, chrome: {chromedriverVersion: 156.0.8078.80 (fb096c0011f9..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:61251}, goog:processID: 23584, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:61251/devtoo..., se:cdpVersion: 156.0.8078.79, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000},",
+      "rawResult": "target/coverage-concrete-sort-identity-corrected-native-2026-11-03/allure-results/194379d5-45f9-4e65-adaf-191c3c8305f8-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteCarsListValuesTest.ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+      "status": "broken",
+      "message": "Expected condition failed: ترتيب أكواد سجلات التجربة لا يطابق اتجاه العمود (tried for 25 second(s) with 500 milliseconds interval)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: jdk.proxy6.$Proxy59\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 156.0.8078.79, chrome: {chromedriverVersion: 156.0.8078.80 (fb096c0011f9..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:63785}, goog:processID: 14740, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:63785/devtoo..., se:cdpVersion: 156.0.8078.79, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000},",
+      "rawResult": "target/coverage-concrete-sort-identity-corrected-native-2026-11-03/allure-results/1ba69cf2-78a5-432b-a7a8-ba4cd4cfe063-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteProjectsListValuesTest.ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+      "status": "broken",
+      "message": "Expected condition failed: ترتيب أكواد سجلات التجربة لا يطابق اتجاه العمود (tried for 25 second(s) with 500 milliseconds interval)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: jdk.proxy8.$Proxy61\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 156.0.8078.79, chrome: {chromedriverVersion: 156.0.8078.80 (fb096c0011f9..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:56422}, goog:processID: 9472, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:56422/devtoo..., se:cdpVersion: 156.0.8078.79, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, ",
+      "rawResult": "target/coverage-concrete-sort-identity-corrected-native-2026-11-03/allure-results/1f79613f-0c78-4de5-84fc-21786422f0f4-result.json"
+    },
+    {
+      "case": "CoverageTest.CastingTypesListValuesTest.descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-sort-identity-corrected-native-2026-11-03/allure-results/2deb4723-7cf6-4665-b8ad-ed9e1e17b840-result.json"
+    },
+    {
+      "case": "CoverageTest.CementTypesListValuesTest.ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-sort-identity-corrected-native-2026-11-03/allure-results/3d61da76-68ed-45f7-82cb-4ff45e27dc50-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteDriverNatureTest.missingIdentityNumberCannotSaveDriver",
+      "status": "broken",
+      "message": "Expected condition failed: لم يظهر تنبيه رقم هوية السائق غير الصحيح (tried for 20 second(s) with 500 milliseconds interval)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: jdk.proxy10.$Proxy63\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 156.0.8078.79, chrome: {chromedriverVersion: 156.0.8078.80 (fb096c0011f9..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:56480}, goog:processID: 23352, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:56480/devtoo..., se:cdpVersion: 156.0.8078.79, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhan",
+      "rawResult": "target/coverage-concrete-sort-identity-corrected-native-2026-11-03/allure-results/660747de-76b5-45f0-bf56-33c5388cb609-result.json"
+    },
+    {
+      "case": "CoverageTest.CastingTypesListValuesTest.ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-sort-identity-corrected-native-2026-11-03/allure-results/93ea4f92-b393-4dd1-bd2a-2da5c7348196-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteCarsListValuesTest.descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-sort-identity-corrected-native-2026-11-03/allure-results/cf8c1ebf-d53c-40e6-ac73-1c962de8e2a8-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteProjectsListValuesTest.descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-sort-identity-corrected-native-2026-11-03/allure-results/e0cfe4ef-9216-4a46-a786-50f7cdc59466-result.json"
+    },
+    {
+      "case": "CoverageTest.MaxTemperaturesListValuesTest.descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-sort-identity-corrected-native-2026-11-03/allure-results/eb8a8a89-5401-4e4f-9c8b-597ddd84f7f6-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteDriversListValuesTest.descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-sort-identity-corrected-native-2026-11-03/allure-results/f4fb4b4a-92d5-427f-a133-de08674a0cd1-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteDriverNatureTest.lettersInIdentityNumberCannotSaveDriver",
+      "status": "broken",
+      "message": "Expected condition failed: لم يظهر تنبيه رقم هوية السائق غير الصحيح (tried for 20 second(s) with 500 milliseconds interval)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: jdk.proxy10.$Proxy63\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 156.0.8078.79, chrome: {chromedriverVersion: 156.0.8078.80 (fb096c0011f9..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:56480}, goog:processID: 23352, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:56480/devtoo..., se:cdpVersion: 156.0.8078.79, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhan",
+      "rawResult": "target/coverage-concrete-sort-identity-corrected-native-2026-11-03/allure-results/f79fbeb8-7d6a-4f5f-8363-2fc4601a46f8-result.json"
+    },
+    {
+      "case": "CoverageTest.MaxTemperaturesListValuesTest.ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-sort-identity-corrected-native-2026-11-03/allure-results/fd74a355-b183-42cb-acb1-c832dae8b3bd-result.json"
+    }
+  ],
+  "branch": "87be47602b70bad5",
+  "registry": "config/business-branch-state/a2f0c3af582586a9.json",
+  "branchStatus": "DELETED",
+  "limits": [
+    "14cases9passed5errors:6sort cases qualified forCasting/Cement/MaxTemperature;3ascending sort errors forCars/Drivers/Projects;3descending results require opposite-direction baseline before qualification.",
+    "Driver2negative cases saved records instead of expected validation; input readback not verified before save, so no application defect inferred. Added pre-save exact input guard before replay.",
+    "Sort expected-set correction passed; stronger opposite-order transition and exact complete-code-set guard prepared.",
+    "All own data/branch cleaned; original failures retained;manualartifactsfrozen."
+  ]
+}

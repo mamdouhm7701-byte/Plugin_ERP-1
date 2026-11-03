@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-03",
+  "outcome": {
+    "elapsedMillis": 168095,
+    "status": 0
+  },
+  "results": [
+    {
+      "case": "CoverageTest.ConcreteCarDetailsTest.abandoningPlateEditKeepsSavedPlateAndAllCarDetails",
+      "status": "passed",
+      "rawResult": "target/coverage-car-driver-details-identity-supported-native-2026-11-03/allure-results/077bcb49-80b5-4966-8aea-7100e3446e73-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteDriverNatureTest.cancellingClearedIdentityKeepsOriginalSavedDriverIdentity",
+      "status": "passed",
+      "rawResult": "target/coverage-car-driver-details-identity-supported-native-2026-11-03/allure-results/19cb666e-3cfb-4264-8656-68fcdadcf700-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteCarDetailsTest.changingPlateUpdatesSameCarAndKeepsOtherDetails",
+      "status": "passed",
+      "rawResult": "target/coverage-car-driver-details-identity-supported-native-2026-11-03/allure-results/475b64e3-3e4f-49fe-9557-190ae4eae99a-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteDriverEditDetailsTest.changingNatureKeepsSameDriverIdentityAndReopenedChoice",
+      "status": "passed",
+      "rawResult": "target/coverage-car-driver-details-identity-supported-native-2026-11-03/allure-results/ae277563-4963-4d13-91a1-c1df297fe272-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteCarDetailsTest.reopeningShowsExactCarNamesTypeAndPlate",
+      "status": "passed",
+      "rawResult": "target/coverage-car-driver-details-identity-supported-native-2026-11-03/allure-results/c47ab146-b4ef-4c9b-9640-a97349d089c9-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteDriverNatureTest.identityNumberInputRejectsAlphabeticCharacters",
+      "status": "passed",
+      "rawResult": "target/coverage-car-driver-details-identity-supported-native-2026-11-03/allure-results/d123312a-d4fa-4314-b141-83b3dcc81094-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteDriverEditDetailsTest.cancellingNatureChangeKeepsOriginalPumpDriver",
+      "status": "passed",
+      "rawResult": "target/coverage-car-driver-details-identity-supported-native-2026-11-03/allure-results/eb83dafd-b561-4161-b064-f7b275d8cb57-result.json"
+    }
+  ],
+  "branch": "76fbc937b56e3583",
+  "registry": "config/business-branch-state/6ae4cd38cb0615d7.json",
+  "branchStatus": "DELETED",
+  "scope": "Concrete NetBased Continuous;7independent cases:Car reopening exactnames/type/plate;plateedit save sameID/code and unchanged rest;platecancel unchanged;Driver naturePump->Mixer save and cancel exactidentity;numericidentity inputlettersrejected;cancelclearedidentity preservesoriginal. APIfixtureswithnativeUI actions;normalownedcleanup.",
+  "limits": [
+    "Blank identity mandatory rule remainsOPEN; this proof does not assert save without identity must fail.",
+    "Other car/driver fields and linked movements not fully covered.",
+    "Manual artifacts frozen."
+  ]
+}

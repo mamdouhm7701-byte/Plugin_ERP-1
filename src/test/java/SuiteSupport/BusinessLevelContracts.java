@@ -53,6 +53,17 @@ final class BusinessLevelContracts {
         for (var contract : candidates) {
             if (level.equals("Sanity")
                     && Set.of(
+                                    "CoverageTest.ConcreteCarsCoverageTest",
+                                    "CoverageTest.ConcreteCarDetailsTest",
+                                    "CoverageTest.ConcreteDriverEditDetailsTest",
+                                    "CoverageTest.ConcreteDriversCoverageTest",
+                                    "CoverageTest.ConcreteDriverNatureTest",
+                                    "CoverageTest.ConcreteProjectsCoverageTest",
+                                    "CoverageTest.MaxTemperaturesCoverageTest",
+                                    "CoverageTest.ConcreteCarsListValuesTest",
+                                    "CoverageTest.ConcreteDriversListValuesTest",
+                                    "CoverageTest.ConcreteProjectsListValuesTest",
+                                    "CoverageTest.MaxTemperaturesListValuesTest",
                                     "CoverageTest.CarColorsCoverageTest",
                                     "CoverageTest.CarColorsListValuesTest",
                                     "CoverageTest.CastingTypesCoverageTest",

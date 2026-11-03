@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-03",
+  "executionType": "Static TestNG method selection; not expanded data-provider rows or live results",
+  "xmlSelectedUniqueMethods": 1324,
+  "erpSelectedUniqueMethods": 1171,
+  "hrSelectedUniqueMethods": 153,
+  "suiteMethodCounts": {
+    "e2e-testng.xml": 41,
+    "smoke-testng.xml": 13,
+    "regression-testng.xml": 1035,
+    "sanity-testng.xml": 57
+  },
+  "limits": [
+    "Overlapping suite counts must not be added.",
+    "1324includes focused review XML methods, not necessarily selected by standard regression.",
+    "1475BaseTest source methods includes unselected source classes; not the requested XML-selected total.",
+    "Manual artifacts frozen1208; not regenerated.",
+    "Full remaining business depth not quantified as completion percentage."
+  ],
+  "afterDriverNatureAddition": {
+    "xmlSelectedUniqueMethods": 1325,
+    "erp": 1172,
+    "hr": 153,
+    "standardRegression": 1035,
+    "smoke": 13,
+    "sanity": 57,
+    "e2e": 41,
+    "limit": "Driver nature adds1method with5expanded live invocations. Earlier1324snapshot preserved; no manual regeneration."
+  }
+}

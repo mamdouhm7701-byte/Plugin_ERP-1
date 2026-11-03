@@ -1,0 +1,152 @@
+{
+  "date": "2026-11-03",
+  "outcome": {
+    "elapsedMillis": 371388,
+    "status": 1
+  },
+  "results": [
+    {
+      "case": "CoverageTest.ConcreteProjectsListValuesTest.clearingSearchRestoresBothRecordsWithCorrectCodes",
+      "status": "failed",
+      "message": "ACTIVITY_MASTER_SEARCH_FILTER_IGNORED: exact native query reached idle table but visible rows did not match expected search\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-driver-project-search-guarded-native-2026-11-03/allure-results/1730fd43-1c16-43b8-b8a5-417bbcf152ed-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteProjectsListValuesTest.missingNameSearchReturnsNoRecords",
+      "status": "failed",
+      "message": "ACTIVITY_MASTER_SEARCH_FILTER_IGNORED: exact native query reached idle table but visible rows did not match expected search\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-driver-project-search-guarded-native-2026-11-03/allure-results/2b71c388-45e6-404b-9304-6bedf59d6793-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteDriversListValuesTest.clearingSearchRestoresBothRecordsWithCorrectCodes",
+      "status": "failed",
+      "message": "ACTIVITY_MASTER_SEARCH_FILTER_IGNORED: exact native query reached idle table but visible rows did not match expected search\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-driver-project-search-guarded-native-2026-11-03/allure-results/4fe8fb6a-5ab9-4a7b-9e90-8cd80585f2aa-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteDriversListValuesTest.exactNameSearchShowsOnlySelectedRecord",
+      "status": "failed",
+      "message": "ACTIVITY_MASTER_SEARCH_FILTER_IGNORED: exact native query reached idle table but visible rows did not match expected search\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-driver-project-search-guarded-native-2026-11-03/allure-results/7fa09d0f-f90d-42ab-b833-d4a6a30feb78-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteProjectsListValuesTest.exactNameSearchShowsOnlySelectedRecord",
+      "status": "failed",
+      "message": "ACTIVITY_MASTER_SEARCH_FILTER_IGNORED: exact native query reached idle table but visible rows did not match expected search\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-driver-project-search-guarded-native-2026-11-03/allure-results/cd42b642-33a5-475e-808d-b1a6abc1043b-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteDriversListValuesTest.missingNameSearchReturnsNoRecords",
+      "status": "failed",
+      "message": "ACTIVITY_MASTER_SEARCH_FILTER_IGNORED: exact native query reached idle table but visible rows did not match expected search\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-driver-project-search-guarded-native-2026-11-03/allure-results/e5f4818c-ab85-4484-86cf-5ebc84a965ab-result.json"
+    }
+  ],
+  "searchStates": [
+    {
+      "state": {
+        "busy": false,
+        "filter": "QA-NOT-FOUND-13a721c4-9906-4f1b-a724-16abe6a7ea31",
+        "input": "QA-NOT-FOUND-13a721c4-9906-4f1b-a724-16abe6a7ea31",
+        "inputCount": 1,
+        "rows": [
+          "6\tQA-BD-case-3-list-two-51403f99-990\t",
+          "5\tQA-BD-case-3-list-one-51403f99-990\t",
+          "4\tQA-BD-case-2-list-two-51403f99-990\t",
+          "3\tQA-BD-case-2-list-one-51403f99-990\t",
+          "2\tQA-BD-case-1-list-two-51403f99-990\t",
+          "1\tQA-BD-case-1-list-one-51403f99-990\t"
+        ],
+        "tableCount": 1
+      },
+      "rawAttachment": "target/coverage-driver-project-search-guarded-native-2026-11-03/allure-results/3b214e3c-6c79-4407-b654-75cf0af751c7-attachment.json"
+    },
+    {
+      "state": {
+        "busy": false,
+        "filter": "QA-BD-case-1-list-one-6c7bb38e-3b5",
+        "input": "QA-BD-case-1-list-one-6c7bb38e-3b5",
+        "inputCount": 1,
+        "rows": [
+          "2\tQA-BD-case-1-list-two-6c7bb38e-3b5\tسائق المضخة\t",
+          "1\tQA-BD-case-1-list-one-6c7bb38e-3b5\tسائق المضخة\t"
+        ],
+        "tableCount": 1
+      },
+      "rawAttachment": "target/coverage-driver-project-search-guarded-native-2026-11-03/allure-results/6d83279b-14fd-403a-871e-ca66d73dfa97-attachment.json"
+    },
+    {
+      "state": {
+        "busy": false,
+        "filter": "QA-BD-case-1-list-one-51403f99-990",
+        "input": "QA-BD-case-1-list-one-51403f99-990",
+        "inputCount": 1,
+        "rows": [
+          "2\tQA-BD-case-1-list-two-51403f99-990\t",
+          "1\tQA-BD-case-1-list-one-51403f99-990\t"
+        ],
+        "tableCount": 1
+      },
+      "rawAttachment": "target/coverage-driver-project-search-guarded-native-2026-11-03/allure-results/afcc16b7-a8c4-40c1-9de9-69cf3e0af678-attachment.json"
+    },
+    {
+      "state": {
+        "busy": false,
+        "filter": "QA-BD-case-2-list-one-6c7bb38e-3b5",
+        "input": "QA-BD-case-2-list-one-6c7bb38e-3b5",
+        "inputCount": 1,
+        "rows": [
+          "4\tQA-BD-case-2-list-two-6c7bb38e-3b5\tسائق المضخة\t",
+          "3\tQA-BD-case-2-list-one-6c7bb38e-3b5\tسائق المضخة\t",
+          "2\tQA-BD-case-1-list-two-6c7bb38e-3b5\tسائق المضخة\t",
+          "1\tQA-BD-case-1-list-one-6c7bb38e-3b5\tسائق المضخة\t"
+        ],
+        "tableCount": 1
+      },
+      "rawAttachment": "target/coverage-driver-project-search-guarded-native-2026-11-03/allure-results/e899d0d2-c614-445e-86a0-51cbf5e3fd44-attachment.json"
+    },
+    {
+      "state": {
+        "busy": false,
+        "filter": "QA-BD-case-2-list-one-51403f99-990",
+        "input": "QA-BD-case-2-list-one-51403f99-990",
+        "inputCount": 1,
+        "rows": [
+          "4\tQA-BD-case-2-list-two-51403f99-990\t",
+          "3\tQA-BD-case-2-list-one-51403f99-990\t",
+          "2\tQA-BD-case-1-list-two-51403f99-990\t",
+          "1\tQA-BD-case-1-list-one-51403f99-990\t"
+        ],
+        "tableCount": 1
+      },
+      "rawAttachment": "target/coverage-driver-project-search-guarded-native-2026-11-03/allure-results/e9421b69-67dc-4df1-988f-9ee3842c7847-attachment.json"
+    },
+    {
+      "state": {
+        "busy": false,
+        "filter": "QA-NOT-FOUND-7a26f317-746d-4e11-9278-8f63e4e5db9b",
+        "input": "QA-NOT-FOUND-7a26f317-746d-4e11-9278-8f63e4e5db9b",
+        "inputCount": 1,
+        "rows": [
+          "6\tQA-BD-case-3-list-two-6c7bb38e-3b5\tسائق المضخة\t",
+          "5\tQA-BD-case-3-list-one-6c7bb38e-3b5\tسائق المضخة\t",
+          "4\tQA-BD-case-2-list-two-6c7bb38e-3b5\tسائق المضخة\t",
+          "3\tQA-BD-case-2-list-one-6c7bb38e-3b5\tسائق المضخة\t",
+          "2\tQA-BD-case-1-list-two-6c7bb38e-3b5\tسائق المضخة\t",
+          "1\tQA-BD-case-1-list-one-6c7bb38e-3b5\tسائق المضخة\t"
+        ],
+        "tableCount": 1
+      },
+      "rawAttachment": "target/coverage-driver-project-search-guarded-native-2026-11-03/allure-results/e997feb2-b6bb-4873-b873-748d9cc757c9-attachment.json"
+    }
+  ],
+  "branch": "486a48ec7f399dec",
+  "registry": "config/business-branch-state/f4bd74a5cfa892ab.json",
+  "branchStatus": "DELETED",
+  "scope": "Concrete NetBased Continuous; three failed native name-search cases per Drivers/Projects. Correct initial ownname/code/extra columns baseline; exact query reached one visible input and idle BTable; unexpected rows remained.",
+  "limits": [
+    "One issue cause group per screen; shared backend root cause not assumed.",
+    "Raw NEEDS_REVIEW retained because issue entries added after run. Offline metadata qualification pending; no new ERP run needed for registry-only update.",
+    "All own data/branch cleaned. Manual artifacts frozen."
+  ]
+}

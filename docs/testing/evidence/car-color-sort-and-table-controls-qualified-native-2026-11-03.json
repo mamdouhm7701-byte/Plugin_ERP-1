@@ -1,0 +1,91 @@
+{
+  "date": "2026-11-03",
+  "outcome": {
+    "elapsedMillis": 104181,
+    "status": 0
+  },
+  "formalResults": [
+    {
+      "case": "CoverageTest.CarColorsListValuesTest.ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+      "status": "passed",
+      "rawResult": "target/coverage-car-color-sort-table-controls-native-2026-11-03/allure-results/6d1c780c-4461-42a2-8290-974ee98f2416-result.json"
+    },
+    {
+      "case": "CoverageTest.CarColorsListValuesTest.descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+      "status": "passed",
+      "rawResult": "target/coverage-car-color-sort-table-controls-native-2026-11-03/allure-results/d8b23a9f-a457-4d80-8d42-1c3b9e17244b-result.json"
+    }
+  ],
+  "observations": [
+    {
+      "case": "CoverageTest.MasterTableControlsProbe.inspectObservedTableSizeAndPageNavigation",
+      "status": "passed",
+      "rawResult": "target/coverage-car-color-sort-table-controls-native-2026-11-03/allure-results/fc04cec3-1ced-406b-91d6-70f77770d1bf-result.json"
+    }
+  ],
+  "observedTableControls": [
+    {
+      "state": {
+        "headers": [
+          {
+            "sort": "none",
+            "text": "الكود\n(CLICK TO SORT ASCENDING)"
+          },
+          {
+            "sort": "none",
+            "text": "اللون\n(CLICK TO SORT ASCENDING)"
+          },
+          {
+            "sort": null,
+            "text": ""
+          }
+        ],
+        "pagination": [
+          {
+            "outer": "<button role=\"menuitemradio\" type=\"button\" aria-label=\"Go to page 1\" aria-checked=\"true\" aria-posinset=\"1\" aria-setsize=\"1\" tabindex=\"0\" class=\"page-link\">1</button>",
+            "text": "1"
+          }
+        ],
+        "selects": [
+          {
+            "id": "perPageSelect",
+            "name": "",
+            "options": [
+              {
+                "text": "15",
+                "value": "15"
+              },
+              {
+                "text": "25",
+                "value": "25"
+              },
+              {
+                "text": "50",
+                "value": "50"
+              },
+              {
+                "text": "100",
+                "value": "100"
+              },
+              {
+                "text": "500",
+                "value": "500"
+              }
+            ],
+            "value": "25"
+          }
+        ]
+      },
+      "rawAttachment": "target/coverage-car-color-sort-table-controls-native-2026-11-03/allure-results/8eb54538-7da4-4e63-990c-bb3c8762cc99-attachment.json"
+    }
+  ],
+  "branch": "2b211208fc8b1093",
+  "registry": "config/business-branch-state/4dcfdab30a6199c3.json",
+  "branchStatus": "DELETED",
+  "scope": "CarShowroom NetBased Continuous;2formal code-sort transitions verify opposite-direction baseline, exact complete owned code set in requested direction and exact code/color rows.",
+  "limits": [
+    "Page-size15/25/50/100/500andnativepaginationbutton observed only; changing size/navigation not tested.",
+    "Read-only control probe creates no extra record.",
+    "All owned data/branch cleaned; manual artifacts frozen."
+  ]
+}

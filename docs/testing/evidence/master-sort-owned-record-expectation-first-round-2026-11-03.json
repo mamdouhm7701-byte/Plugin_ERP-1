@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-03",
+  "executionType": "INTENTIONALLY_STOPPED_AFTER_CONFIRMED_TEST_EXPECTATION_DEFECT",
+  "results": [
+    {
+      "case": "CoverageTest.ConcreteCarsListValuesTest.ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+      "status": "broken",
+      "message": "Expected condition failed: ترتيب كودي السجلين لا يطابق اتجاه العمود (tried for 25 second(s) with 500 milliseconds interval)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: jdk.proxy6.$Proxy58\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 156.0.8078.79, chrome: {chromedriverVersion: 156.0.8078.80 (fb096c0011f9..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:62999}, goog:processID: 26012, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:62999/devtoo..., se:cdpVersion: 156.0.8078.79, setWindowRect: true",
+      "rawResult": "target/coverage-concrete-master-sort-native-2026-11-03/allure-results/0d998026-0f9f-4891-9d00-8c7238d902d1-result.json"
+    },
+    {
+      "case": "CoverageTest.CastingTypesListValuesTest.ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-master-sort-native-2026-11-03/allure-results/4f255ddb-b416-4a51-a5d9-472ebdc5bc32-result.json"
+    },
+    {
+      "case": "CoverageTest.CementTypesListValuesTest.ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-master-sort-native-2026-11-03/allure-results/689f9f32-aa17-4395-95cf-c56833de5141-result.json"
+    },
+    {
+      "case": "CoverageTest.CementTypesListValuesTest.descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+      "status": "broken",
+      "message": "Expected condition failed: ترتيب كودي السجلين لا يطابق اتجاه العمود (tried for 25 second(s) with 500 milliseconds interval)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: jdk.proxy5.$Proxy57\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 156.0.8078.79, chrome: {chromedriverVersion: 156.0.8078.80 (fb096c0011f9..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:60016}, goog:processID: 6364, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:60016/devtoo..., se:cdpVersion: 156.0.8078.79, setWindowRect: true,",
+      "rawResult": "target/coverage-concrete-master-sort-native-2026-11-03/allure-results/76848cab-977c-4154-ae74-b50b3838766a-result.json"
+    },
+    {
+      "case": "CoverageTest.CastingTypesListValuesTest.descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+      "status": "broken",
+      "message": "Expected condition failed: ترتيب كودي السجلين لا يطابق اتجاه العمود (tried for 25 second(s) with 500 milliseconds interval)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: jdk.proxy4.$Proxy53\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 156.0.8078.79, chrome: {chromedriverVersion: 156.0.8078.80 (fb096c0011f9..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:54972}, goog:processID: 6940, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:54972/devtoo..., se:cdpVersion: 156.0.8078.79, setWindowRect: true,",
+      "rawResult": "target/coverage-concrete-master-sort-native-2026-11-03/allure-results/cf00d055-c51f-4e59-821a-e0165b21d5aa-result.json"
+    }
+  ],
+  "finding": "Descending display4,3,2,1 was correct, but test expected only latest two records while prior pair remains until classcleanup. Corrected expected codes from every record owned by this class, then assert every exact row column. No application bug inferred.",
+  "recovery": {
+    "profile": "business-0ffce2963fb550ff",
+    "branch": "1004f3cfcf055906",
+    "registry": "config/business-branch-state/0ffce2963fb550ff.json",
+    "recordsRecovered": 4,
+    "remaining": 0,
+    "branchStatus": "DELETED",
+    "log": "target/coverage-sort-interrupted-recovery-2026-11-03.log"
+  },
+  "limits": [
+    "Only finalized results count;12planned cases not assumed executed.",
+    "Exact task JVM stopped; orphaned owned driver tree closed; no user runs/processes stopped.",
+    "Original results retained; manual artifacts frozen."
+  ]
+}

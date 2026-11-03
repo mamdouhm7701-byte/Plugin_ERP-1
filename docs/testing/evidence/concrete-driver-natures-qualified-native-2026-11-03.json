@@ -1,0 +1,144 @@
+{
+  "date": "2026-11-03",
+  "outcome": {
+    "elapsedMillis": 177897,
+    "status": 0
+  },
+  "results": [
+    {
+      "case": "CoverageTest.ConcreteDriverNatureTest.savingDriverNaturePreservesIdentityAndReopenedSelection",
+      "parameters": [
+        {
+          "name": "arg1",
+          "value": "مساعد"
+        },
+        {
+          "name": "arg0",
+          "value": "Assistant"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "طبيعة السائق",
+          "value": "مساعد"
+        }
+      ],
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-driver-natures-native-2026-11-03/allure-results/183f9903-d589-495f-95cb-ab0329b06315-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteDriverNatureTest.savingDriverNaturePreservesIdentityAndReopenedSelection",
+      "parameters": [
+        {
+          "name": "arg1",
+          "value": "مشغل"
+        },
+        {
+          "name": "arg0",
+          "value": "Operator"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "طبيعة السائق",
+          "value": "مشغل"
+        }
+      ],
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-driver-natures-native-2026-11-03/allure-results/35345f7b-1459-456c-bc50-aa666655d4c1-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteDriverNatureTest.savingDriverNaturePreservesIdentityAndReopenedSelection",
+      "parameters": [
+        {
+          "name": "arg1",
+          "value": "سائق خلاطة"
+        },
+        {
+          "name": "arg0",
+          "value": "MixerDriver"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "طبيعة السائق",
+          "value": "سائق خلاطة"
+        }
+      ],
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-driver-natures-native-2026-11-03/allure-results/7959c74b-5684-4c34-9434-0bf317c2a585-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteDriverNatureTest.savingDriverNaturePreservesIdentityAndReopenedSelection",
+      "parameters": [
+        {
+          "name": "arg1",
+          "value": "سائق مضخة"
+        },
+        {
+          "name": "arg0",
+          "value": "PumpDriver"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "طبيعة السائق",
+          "value": "سائق مضخة"
+        }
+      ],
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-driver-natures-native-2026-11-03/allure-results/95044ab4-631f-4642-a381-ffd9b475acf2-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteDriverNatureTest.savingDriverNaturePreservesIdentityAndReopenedSelection",
+      "parameters": [
+        {
+          "name": "arg1",
+          "value": "سائق عام"
+        },
+        {
+          "name": "arg0",
+          "value": "PublicDriver"
+        },
+        {
+          "name": "التننت",
+          "value": "Demo",
+          "excluded": true,
+          "mode": "default"
+        },
+        {
+          "name": "طبيعة السائق",
+          "value": "سائق عام"
+        }
+      ],
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-driver-natures-native-2026-11-03/allure-results/abdbeead-a7ef-4628-856d-08862b2d31d2-result.json"
+    }
+  ],
+  "branch": "a9c2187fabd592d6",
+  "registry": "config/business-branch-state/be05fe06f02ff9ae.json",
+  "branchStatus": "DELETED",
+  "scope": "Concrete NetBased Continuous;five independent data-provider rows UI-create driver PumpDriver/MixerDriver/Assistant/PublicDriver/Operator; exact saved identity/type and ownname verified; same driver reopened with selected native radio. Owned unlinked drivers cleaned.",
+  "limits": [
+    "One test method with five expanded invocations; do not add5to unique method count.",
+    "No linked driver deletion/permissions/payroll behavior claimed.",
+    "Standalone XML only until final suite selection verification.",
+    "Manual artifacts frozen."
+  ]
+}

@@ -1930,5 +1930,30 @@
       },
       "carColorSortProof": "docs/testing/evidence/car-color-sort-and-table-controls-qualified-native-2026-11-03.json"
     }
+  },
+  "manual_artifact_refresh": {
+    "date": "2026-11-03",
+    "authorization": "Explicit user request to update Excel and HTML with project coverage brief; previous artifact freeze lifted for this refresh only.",
+    "previousObservedHead": "ae3b072ace364aa184f2edede39514f887dcbec7",
+    "currentHead": "900c18289d4af4e9780d1cb3f433b2de42f38bfe",
+    "branch": "TestCodeex",
+    "cases": 1346,
+    "erpCases": 1193,
+    "hrCases": 153,
+    "addedSincePriorCatalogue": 138,
+    "removed": 0,
+    "stableIdsPreserved": true,
+    "descriptionGaps": 0,
+    "manualExecuted": 0,
+    "workbookSheets": 14,
+    "formulaErrors": 0,
+    "htmlChecks": "No page errors; 11 module rows; HR scope153; latest case searchable; local progress persistence verified in isolated browser.",
+    "outputs": [
+      "outputs/erp-manual-20261102/ERP_Manual_Execution_AR.xlsx",
+      "outputs/erp-manual-20261102/ERP_Manual_Test_Cases_AR.html",
+      "outputs/erp-manual-20261102/COVERAGE_BRIEF_AR.md"
+    ],
+    "limits": "No live ERP suite or expansion; coverage incomplete; existing successes not promoted to manual execution. CI-only class absent from documentation classpath; excluded CI suite not included in manual counts.",
+    "baselineAdvanced": false
   }
 }

@@ -7,10 +7,6 @@ import org.json.*;
 
 public class DocumentationSuiteInventory {
     public static void main(String[] args) throws Exception {
-        Method selector =
-                Class.forName("SuiteSupport.SuiteDefinitionsTest")
-                        .getDeclaredMethod("selectedCases", String.class);
-        selector.setAccessible(true);
         JSONArray rows = new JSONArray();
         try (var paths = Files.walk(Path.of("src/test/resources"))) {
             for (Path p :
@@ -24,19 +20,20 @@ public class DocumentationSuiteInventory {
                                 .replace('\\', '/')
                                 .replaceFirst("-testng\\.xml$", "");
                 try {
-                    @SuppressWarnings("unchecked")
-                    List<String> cases = (List<String>) selector.invoke(null, level);
+                    List<String> cases = new ArrayList<>();
+                    for (var suite : new org.testng.xml.internal.Parser(p.toString()).parseToList())
+                        collect(suite, cases);
                     rows.put(
                             new JSONObject()
                                     .put("file", p.toString().replace('\\', '/'))
                                     .put("selectedMethods", cases.size())
                                     .put("uniqueMethods", new HashSet<>(cases).size())
                                     .put("cases", cases));
-                } catch (java.lang.reflect.InvocationTargetException ex) {
+                } catch (Exception | LinkageError ex) {
                     rows.put(
                             new JSONObject()
                                     .put("file", p.toString().replace('\\', '/'))
-                                    .put("inspectionError", ex.getCause().toString()));
+                                    .put("inspectionError", ex.toString()));
                 }
             }
         }
@@ -53,5 +50,28 @@ public class DocumentationSuiteInventory {
                 System.out.println(
                         value.getString("file") + ": " + value.optInt("selectedMethods", -1));
         }
+    }
+
+    private static void collect(org.testng.xml.XmlSuite suite, List<String> cases)
+            throws ClassNotFoundException {
+        for (var test : suite.getTests()) {
+            for (var selected : test.getXmlClasses()) {
+                Class<?> type = Class.forName(selected.getName(), false,
+                        DocumentationSuiteInventory.class.getClassLoader());
+                var classTest = type.getAnnotation(org.testng.annotations.Test.class);
+                if (classTest != null && !classTest.enabled()) continue;
+                for (Method method : type.getMethods()) {
+                    var annotation = method.getAnnotation(org.testng.annotations.Test.class);
+                    if (annotation == null || !annotation.enabled()) continue;
+                    boolean included = selected.getIncludedMethods().isEmpty()
+                            || selected.getIncludedMethods().stream()
+                                    .anyMatch(i -> method.getName().matches(i.getName()));
+                    boolean excluded = selected.getExcludedMethods().stream()
+                            .anyMatch(i -> method.getName().matches(i));
+                    if (included && !excluded) cases.add(type.getName() + "#" + method.getName());
+                }
+            }
+        }
+        for (var child : suite.getChildSuites()) collect(child, cases);
     }
 }

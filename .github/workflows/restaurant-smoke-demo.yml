@@ -1,0 +1,67 @@
+# Preparation only: the existing BusinessRunListener requires a Swing dialog.
+# Never run live ERP tests until a non-interactive adapter reuses the native
+# BusinessBranchPreparation, BusinessRunSuites and cleanup lifecycle.
+name: Restaurant Smoke Demo (prepared, not enabled)
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: restaurant-smoke-demo
+  cancel-in-progress: false
+
+jobs:
+  readiness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Explain execution gate
+        run: |
+          echo "Demo Restaurant Smoke is NOT enabled."
+          echo "The current BusinessRunListener opens a Swing dialog."
+          echo "A reviewed headless adapter must enforce Demo-only origin, create and"
+          echo "verify an owned Restaurant branch, select Smoke with up to six"
+          echo "class-level workers, and preserve cleanup/recovery journals."
+          echo "No live tests or branch changes are performed."
+  live-smoke:
+    if: ${{ false }} # Deliberately disabled until the native headless adapter is verified
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      CI: "true"
+      REPORT_MAIL_ENABLED: "false"
+      DEMO_URL: https://rawdadonia.plugin-erp.com
+      BUSINESS_ACTIVITY: RESTAURANT
+      BUSINESS_TAX: NET_BASED
+      BUSINESS_DISCOUNT: TRANSACTION
+      BUSINESS_INVENTORY: PERIODIC
+      BUSINESS_ADDITIONAL_TAX: "false"
+      BUSINESS_LEVEL: Smoke
+      EXECUTION_TYPE: LocalHeadless
+      MAX_BROWSERS: "6"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Headless adapter required
+        run: |
+          echo "BLOCKED: implement and validate the non-interactive native Business Runner adapter."
+          exit 1
+      - name: Preserve Allure and recovery evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: demo-restaurant-smoke-evidence
+          path: |
+            allure-results/
+            target/validation/
+            target/surefire-reports/
+          if-no-files-found: warn
+          retention-days: 14

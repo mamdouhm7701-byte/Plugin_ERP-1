@@ -3,12 +3,9 @@ package Invoice;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
 import Plugin_ERP.Util.PrintedInvoiceAssertions.Cell;
-
 import TestSupport.ReportTableAssertions;
-
-import org.testng.annotations.Test;
-
 import java.util.List;
+import org.testng.annotations.Test;
 
 public final class ItemThresholdReportContentTest extends SalesScenarioTest {
     private SalesTestData.Record below, above, control;

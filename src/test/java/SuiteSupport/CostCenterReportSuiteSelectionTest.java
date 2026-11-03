@@ -1,12 +1,11 @@
 /* شرح الملف: يثبت اختيار حالات تقرير مراكز التكلفة الأربع للنشاط العام وضريبة الصافي فقط، واستبعادها من الحزم السريعة وبقائها دون تشغيل متوازٍ. */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.XmlClass;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class CostCenterReportSuiteSelectionTest {
     private static final String TYPE = "Invoice.CostCenterReportContentTest";

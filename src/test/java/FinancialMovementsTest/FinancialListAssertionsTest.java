@@ -1,10 +1,9 @@
 /* شرح الملف: يرفض غياب عمود السند أو رجوع اسم مندوب أو طريقة دفع من سند آخر. */
 package FinancialMovementsTest;
 
+import java.util.Map;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.util.Map;
 
 public final class FinancialListAssertionsTest {
     @Test

@@ -4,13 +4,11 @@ package SuiteSupport;
 
 import Plugin_ERP.BranchProfiles.*;
 import Plugin_ERP.BranchProfiles.BranchPolicies.*;
-
+import java.nio.file.*;
+import java.util.*;
 import org.testng.*;
 import org.testng.annotations.Test;
 import org.testng.xml.*;
-
-import java.nio.file.*;
-import java.util.*;
 
 public final class BusinessActivityPlanTest {
     @Test
@@ -93,7 +91,7 @@ public final class BusinessActivityPlanTest {
     }
 
     @Test
-    public void restaurantBusinessSmokeAddsTaxAcceptanceOnlyWhenEnabled() throws Exception {
+    public void restaurantSmokeExcludesRestaurantCasesAndBusinessRetainsThem() throws Exception {
         for (var tax : TaxPolicy.values()) {
             for (boolean enabled : List.of(false, true)) {
                 var request =
@@ -115,18 +113,25 @@ public final class BusinessActivityPlanTest {
                                 .flatMap(test -> test.getXmlClasses().stream())
                                 .map(XmlClass::getName)
                                 .toList();
-                Assert.assertTrue(
-                        names.contains("SpecialSalesTest.RestaurantInvoiceTest"),
-                        "Original smoke contract must remain selected");
+                Assert.assertFalse(names.contains("CoverageTest.TablesCoverageTest"));
+                Assert.assertFalse(
+                        names.stream()
+                                .anyMatch(
+                                        n ->
+                                                n.startsWith("SpecialSalesTest.Restaurant")
+                                                        || n.equals(
+                                                                "SpecialSalesTest.SelectedRestaurantPolicyTest")
+                                                        || n.equals(
+                                                                "SpecialSalesTest.KitchenOrdersCoverageTest")));
+                var business =
+                        BusinessRunSuites.businessContracts(request).stream()
+                                .map(XmlClass::getName)
+                                .toList();
+                Assert.assertTrue(business.contains("SpecialSalesTest.RestaurantInvoiceTest"));
+                Assert.assertTrue(business.contains("CoverageTest.TablesCoverageTest"));
                 Assert.assertEquals(
-                        names.contains("SpecialSalesTest.RestaurantMinimumAdditionalTaxTest"),
+                        business.contains("SpecialSalesTest.RestaurantMinimumAdditionalTaxTest"),
                         enabled);
-                Assert.assertEquals(
-                        names.contains("SpecialSalesTest.RestaurantItemBasedAdditionalTaxTest"),
-                        enabled && tax == TaxPolicy.ITEM_BASED);
-                Assert.assertEquals(
-                        names.contains("SpecialSalesTest.RestaurantAdditionalTaxSmokeTest"),
-                        enabled && tax != TaxPolicy.ITEM_BASED);
             }
         }
     }
@@ -252,15 +257,15 @@ public final class BusinessActivityPlanTest {
                                 .filter(c -> c.getName().equals("CoverageTest.TablesCoverageTest"))
                                 .findFirst()
                                 .orElseThrow();
-                Assert.assertEquals(
-                        tableClass.getIncludedMethods().stream()
-                                .map(org.testng.xml.XmlInclude::getName)
-                                .collect(java.util.stream.Collectors.toSet()),
-                        Set.of(
-                                "createsAndReadsBackExactOwnedRecord",
-                                "editsOwnedRecordWithoutCreatingAnother",
-                                "cancelDeletionKeepsOwnedRecord",
-                                "confirmDeletionRemovesOwnedRecord"));
+                Assert.assertTrue(
+                        BusinessLevelContracts.methods(tableClass)
+                                .containsAll(
+                                        Set.of(
+                                                "createsAndReadsBackExactOwnedRecord",
+                                                "editsOwnedRecordWithoutCreatingAnother",
+                                                "cancelDeletionKeepsOwnedRecord",
+                                                "confirmDeletionRemovesOwnedRecord")));
+                Assert.assertEquals(BusinessLevelContracts.methods(tableClass).size(), 7);
             }
             Assert.assertEquals(
                     classes.contains("Invoice.UnderReviewCoverageTest"),

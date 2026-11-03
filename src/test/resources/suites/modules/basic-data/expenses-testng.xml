@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: المصروفات؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="المصروفات" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+        <listener class-name="SuiteSupport.ScreenDataRows" />
+    </listeners>
+    <test name="المصروفات" preserve-order="true">
+        <parameter name="screen.rows.Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest" value="EXPENSE" />
+        <parameter name="screen.rows.Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest" value="EXPENSE" />
+        <classes>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest">
+                <methods>
+                    <include name="clearingSearchRestoresOriginalVisibleRows" />
+                    <include name="exactNameFilterReturnsOnlyOwnedRecordWithItsValues" />
+                    <include name="unmatchedSearchRemovesPreviousOwnedResult" />
+                </methods>
+            </class>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest">
+                <methods>
+                    <include name="listShowsOwnedMasterCodeNameAndAssignedAccount" />
+                </methods>
+            </class>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.ExpensesTest">
+                <methods>
+                    <include name="EX_001_ListStructure" />
+                    <include name="EX_002_FormControls" />
+                    <include name="EX_003_CreateAndVerify" />
+                    <include name="EX_004_ArabicNameRequired" />
+                    <include name="EX_005_WhitespaceRejected" />
+                    <include name="EX_007_OptionalFields" />
+                    <include name="EX_014_CloseWithoutSave" />
+                    <include name="EX_021_EditOwned" />
+                    <include name="EX_022_CancelEdit" />
+                    <include name="EX_023_DeleteOwned" />
+                    <include name="EX_024_CancelDelete" />
+                    <include name="EX_032_PersistAfterRefresh" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

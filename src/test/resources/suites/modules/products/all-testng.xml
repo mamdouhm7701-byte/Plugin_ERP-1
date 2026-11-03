@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: كل شاشات — الأصناف؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="كل شاشات — الأصناف" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+    </listeners>
+    <test name="كل شاشات — الأصناف" preserve-order="true">
+        <classes>
+            <class name="ProductsTest.AddProductsTest">
+                <methods>
+                    <include name="AddComponent" />
+                    <include name="AddProductWithNoTransUnit" />
+                    <include name="AddProductWithOutBarcode" />
+                    <include name="AddProductWithOutCategory" />
+                    <include name="AddProductWithOutStock" />
+                    <include name="AddProductWithOutUnit" />
+                    <include name="AddProductWithSameUnit" />
+                    <include name="AddTransWithoutBarcode" />
+                    <include name="DeleteProduct" />
+                    <include name="EditProduct" />
+                    <include name="PR_AddSecondStore" />
+                    <include name="PR_AllPricesEqual" />
+                    <include name="PR_AllPricesZero" />
+                    <include name="PR_ArabicProductName" />
+                    <include name="PR_CancelDelete" />
+                    <include name="PR_CancelEdit" />
+                    <include name="PR_CancelNew" />
+                    <include name="PR_ControlFlags" />
+                    <include name="PR_DuplicateMainBarcode" />
+                    <include name="PR_DuplicateStore" />
+                    <include name="PR_DuplicateSubunit" />
+                    <include name="PR_ExportExcel" />
+                    <include name="PR_ExportPdf" />
+                    <include name="PR_ListStructure" />
+                    <include name="PR_MaximumBelowMinimum" />
+                    <include name="PR_MaximumBelowSalePrice" />
+                    <include name="PR_MinimumAboveMaximum" />
+                    <include name="PR_MinimumAboveSalePrice" />
+                    <include name="PR_NegativeCost" />
+                    <include name="PR_NegativeMinimum" />
+                    <include name="PR_NegativeOpening" />
+                    <include name="PR_NegativeSalePrice" />
+                    <include name="PR_OptionalEnglish" />
+                    <include name="PR_RequiredArabic" />
+                    <include name="PR_SalePriceAboveMaximum" />
+                    <include name="PR_SalePriceBelowMinimum" />
+                    <include name="PR_SalePriceEqualsMaximum" />
+                    <include name="PR_SalePriceEqualsMinimum" />
+                    <include name="PR_SearchAndReset" />
+                    <include name="PR_SimpleProduct" />
+                    <include name="PR_StockBalances" />
+                    <include name="PR_SubunitNegativeRate" />
+                    <include name="PR_SubunitRateOne" />
+                    <include name="PR_UpdatePrices" />
+                    <include name="addNewProductWithValidData" />
+                </methods>
+            </class>
+            <class name="ProductsTest.ProductCategoriesTest">
+                <methods>
+                    <include name="AddBranchProduct" />
+                    <include name="AddProductCategory" />
+                    <include name="AddProductCategoryWithoutArabicName" />
+                    <include name="DeleteBranchProduct" />
+                    <include name="EditBranchProduct" />
+                    <include name="PR_CancelDelete" />
+                    <include name="PR_CancelEdit" />
+                    <include name="PR_CancelNew" />
+                    <include name="PR_CategoryFlags" />
+                    <include name="PR_ExportExcel" />
+                    <include name="PR_ExportPdf" />
+                    <include name="PR_ListStructure" />
+                    <include name="PR_OptionalEnglish" />
+                    <include name="PR_SearchAndReset" />
+                </methods>
+            </class>
+            <class name="ProductsTest.ProductListTest">
+                <methods>
+                    <include name="AddNewProductList" />
+                    <include name="AssertErorrMsg" />
+                    <include name="DeletePriceList" />
+                    <include name="EditPriceList" />
+                    <include name="PR_CancelDelete" />
+                    <include name="PR_CancelEdit" />
+                    <include name="PR_CancelNew" />
+                    <include name="PR_DecimalPrice" />
+                    <include name="PR_DuplicatePriceListItem" />
+                    <include name="PR_ExportExcel" />
+                    <include name="PR_ExportPdf" />
+                    <include name="PR_ListStructure" />
+                    <include name="PR_OptionalEnglish" />
+                    <include name="PR_SaveWithoutPrint" />
+                    <include name="PR_SearchAndReset" />
+                </methods>
+            </class>
+            <class name="ProductsTest.UnitListFilterValuesTest">
+                <methods>
+                    <include name="clearingSearchRestoresBothUnitsWithCorrectCodes" />
+                    <include name="exactNameSearchKeepsOnlySelectedOwnedUnit" />
+                    <include name="listMatchesCodesAndNamesOfBothOwnedUnits" />
+                    <include name="missingNameSearchRemovesBothPreviouslyVisibleUnits" />
+                </methods>
+            </class>
+            <class name="ProductsTest.UnitTest">
+                <methods>
+                    <include name="AddNewUnite" />
+                    <include name="AddUniteWithoutArabicName" />
+                    <include name="DeleteUnite" />
+                    <include name="EditUnite" />
+                    <include name="PR_CancelDelete" />
+                    <include name="PR_CancelEdit" />
+                    <include name="PR_CancelNew" />
+                    <include name="PR_ExportExcel" />
+                    <include name="PR_ExportPdf" />
+                    <include name="PR_ListStructure" />
+                    <include name="PR_OptionalEnglish" />
+                    <include name="PR_SearchAndReset" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

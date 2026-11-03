@@ -1,10 +1,9 @@
 /* شرح الملف: يتابع نتيجة طلب الدخول الفعلي بدل انتظار الصفحة فقط، ويفصل رفض الحساب وتعطل الخادم وانقطاع الاتصال دون إظهار كلمة المرور أو تصريح الجلسة. لا يغير طريقة دخول البرنامج نفسه. */
 package Plugin_ERP.Util;
 
+import java.util.Map;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebDriverException;
-
-import java.util.Map;
 
 final class ApiLoginRequest {
     private ApiLoginRequest() {}

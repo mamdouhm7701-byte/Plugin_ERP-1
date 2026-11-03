@@ -3,14 +3,11 @@ package Plugin_ERP.System_Modules.Login.Coverage;
 
 import Plugin_ERP.Util.FormInteractions;
 import Plugin_ERP.Util.PropertyReader;
-
 import io.qameta.allure.Step;
-
-import org.openqa.selenium.*;
-import org.openqa.selenium.support.ui.*;
-
 import java.time.Duration;
 import java.util.*;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.*;
 
 public class ScreenPage {
     protected final WebDriver driver;
@@ -368,7 +365,7 @@ public class ScreenPage {
             click(
                     By.xpath(
                             "//div[contains(@class,'modal') and"
-                                + " contains(@class,'show')]//button[normalize-space(.)='حفظ']"));
+                                    + " contains(@class,'show')]//button[normalize-space(.)='حفظ']"));
         ready.until(d -> !visible(By.cssSelector(".modal.show")));
     }
 

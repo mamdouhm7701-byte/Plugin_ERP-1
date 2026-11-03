@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: حركة مصروف؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="حركة مصروف" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+        <listener class-name="SuiteSupport.ScreenDataRows" />
+    </listeners>
+    <test name="حركة مصروف" preserve-order="true">
+        <parameter name="screen.rows.FinancialMovementsTest.FinancialTypedListValuesTest" value="false" />
+        <classes>
+            <class name="FinancialMovementsTest.ExpenseMovementTest">
+                <methods>
+                    <include name="AddExpenseMovementWithSelectAccountantAndClickSave" />
+                    <include name="AddExpenseMovementWithSelectExpenseAndClickSave" />
+                    <include name="AddExpenseMovementWithSelectTax_AssertValue" />
+                    <include name="AssertPaymentMethodErrorMessage" />
+                    <include name="AssertPaymentOptionMethodErrorMessage" />
+                    <include name="AssertTypeExpenseErrorMessage" />
+                    <include name="AssertValueErrorMessage" />
+                    <include name="DeleteExpenseMovement" />
+                    <include name="EditExpenseMovementWithSelectTax_AssertValue" />
+                    <include name="FM_CancelDelete" />
+                    <include name="FM_CancelEditWithoutSaving" />
+                    <include name="FM_CloseNewWithoutSaving" />
+                    <include name="FM_ExportExcel" />
+                    <include name="FM_ExportPdf" />
+                    <include name="FM_ListStructure" />
+                    <include name="FM_RejectNegativeAmount" />
+                    <include name="FM_RejectZeroAmount" />
+                </methods>
+            </class>
+            <class name="FinancialMovementsTest.FinancialTypedListValuesTest">
+                <methods>
+                    <include name="directMovementShowsItsAccountAndLeavesTypeColumnEmpty" />
+                    <include name="taxableExpenseShowsCheckAndIndependentTaxAmounts" />
+                    <include name="typedMovementShowsItsTypeAndLeavesAccountColumnEmpty" />
+                    <include name="untaxableExpenseShowsCrossAndKeepsEnteredValue" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

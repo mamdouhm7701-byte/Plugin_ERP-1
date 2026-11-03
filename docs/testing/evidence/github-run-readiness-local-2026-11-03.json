@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-03",
+  "branch": "TestCodeex",
+  "head": "60aa81bb184af6712f5c87709599b001be99c275",
+  "scope": "Prepared manual GitHub ERP workflow and noninteractive entry, without dispatching CI or live ERP",
+  "files": [
+    ".github/workflows/erp-live.yml",
+    ".github/workflows/local-checks.yml",
+    "src/test/java/SuiteSupport/GitHubBusinessRun.java",
+    "src/test/java/SuiteSupport/GitHubBusinessRunTest.java",
+    "docs/testing/GITHUB_RUN_AR.md"
+  ],
+  "options": [
+    "suite/custom organized XML",
+    "Cloud/Test",
+    "tenant",
+    "five activities",
+    "three tax policies",
+    "two discounts",
+    "two stocktaking methods",
+    "restaurant additional tax",
+    "1to6 browsers",
+    "hosted/self-hosted erp label"
+  ],
+  "credentials": "Environment secrets only, optional tenant-prefixed secret names; no credential values recorded",
+  "lifecycle": "Existing owned API branch preparation, selected policy guards, capacity limits, fixtures and dependency cleanup reused; failed cleanup or capacity stop cannot report green",
+  "artifacts": "Always retain Allure/TestNG, validation and owned fixture/recovery journals; no credentials properties copied;14dayretention; Allure results/report use target/github-run/<runId>-<attempt> to prevent stale-result merging",
+  "triggers": "workflow_dispatch only; no live PR/push trigger; tenant/environment concurrency cancel=false",
+  "fixes": [
+    "Nine existing missing catch diagnostics resolved without changing poll/fallback behavior; maintainability0",
+    "Dated cleanup-layout Python expectations aligned with offline CI versus live suite separation; preserves exact method manifest",
+    "Applied existing Spotless formatter including pre-existing import/style violations needed for verify; no semantic refactor"
+  ],
+  "verification": {
+    "workflowYamlParsed": true,
+    "powershellSnippetsParsed": true,
+    "pythonWorkflowCommandsPassed": 8,
+    "maintainabilityViolations": 0,
+    "credentialViolations": 0,
+    "fullLocalTestsPreviouslyPassed": 1436,
+    "latestEntryTestsPassed": 4,
+    "latestEntryMavenVerify": "BUILD SUCCESS;target/github-readiness-entry-final.log",
+    "fullFinalVerify": "BUILD SUCCESS;1437passed0failures/errors/skips;target/github-readiness-release.log",
+    "isolatedReportsEntryVerify": "BUILD SUCCESS;4passed0failures/errors/skips;target/github-readiness-entry-isolation.log",
+    "spotless": "Full verify passed; existing formatter applied"
+  },
+  "externalReadiness": "GitHub Environments/secrets and self-hosted runner not configured or verified remotely; workflow must be in default branch before manual UI dispatch",
+  "liveExecuted": false,
+  "ciTriggered": false,
+  "committedOrPushed": false,
+  "baselineAdvanced": false
+}

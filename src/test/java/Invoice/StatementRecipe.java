@@ -4,7 +4,6 @@ package Invoice;
 import Plugin_ERP.BranchProfiles.BranchPolicies.*;
 import Plugin_ERP.Business.Calculator.*;
 import Plugin_ERP.Models.DiscountType;
-
 import java.math.*;
 import java.util.*;
 

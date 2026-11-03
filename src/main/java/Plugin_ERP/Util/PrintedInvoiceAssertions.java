@@ -2,10 +2,9 @@
  */
 package Plugin_ERP.Util;
 
-import org.openqa.selenium.*;
-
 import java.math.BigDecimal;
 import java.util.*;
+import org.openqa.selenium.*;
 
 public final class PrintedInvoiceAssertions {
     public record Cell(String text, double x, double y, double width, double height, String page) {}

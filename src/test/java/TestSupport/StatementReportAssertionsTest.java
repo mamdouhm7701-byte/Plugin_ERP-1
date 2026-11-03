@@ -2,11 +2,9 @@
 package TestSupport;
 
 import Plugin_ERP.Util.PrintedInvoiceAssertions.Cell;
-
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.util.*;
 
 public final class StatementReportAssertionsTest {
     private Cell c(String text, double x, double y, double width, double height, String page) {

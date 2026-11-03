@@ -2,11 +2,9 @@
 package Plugin_ERP.Util.Allur;
 
 import io.qameta.allure.model.*;
-
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.util.*;
 
 public class ReportResultMetadataTest {
     @Test
@@ -23,7 +21,7 @@ public class ReportResultMetadataTest {
                     ReportResultMetadata.knownIssue(
                             method,
                             "COST_CENTER_REPORT_SAVED_ALLOCATION_MISSING: source and filters"
-                                + " verified");
+                                    + " verified");
             Assert.assertNotNull(issue);
             Assert.assertEquals(issue.getString("id"), "ACC-COST-00" + (index + 1));
             Assert.assertEquals(

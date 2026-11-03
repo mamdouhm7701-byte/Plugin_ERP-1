@@ -3,7 +3,6 @@
 package DealerModelTest;
 
 import io.qameta.allure.*;
-
 import org.testng.annotations.Test;
 
 public class RoutLineTest extends RouteVisitScenario {

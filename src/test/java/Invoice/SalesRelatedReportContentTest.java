@@ -6,15 +6,12 @@ import Plugin_ERP.Business.Calculator.*;
 import Plugin_ERP.Models.DiscountType;
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
 import Plugin_ERP.Util.PrintedInvoiceAssertions.Cell;
-
 import TestSupport.ReportTableAssertions;
-
-import org.testng.Assert;
-import org.testng.annotations.Test;
-
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.util.*;
+import org.testng.Assert;
+import org.testng.annotations.Test;
 
 public final class SalesRelatedReportContentTest extends SalesScenarioTest {
     private String date,

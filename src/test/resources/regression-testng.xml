@@ -1,40 +1,2085 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<!-- شرح الملف: يحدد الحالات المختارة لتشغيل كل الحالات المعتمدة للمراجعة الشاملة. -->
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: Regression - All ERP functional cases؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<!--
-  Regression إعادة التغطية الواسعة بعد تغييرات مهمة أو قبل إصدار.
-  الفائدة: اكتشاف تأثر وظائف قائمة خارج نطاق التغيير، بما يشمل الحدود والحسابات والتنظيف.
-  نعيد استخدام ملفات الموديولات الأساسية للحفاظ على تعريف واحد للتغطية.
-  مداخل compatibility لا تضاف لأنها تكرر عقوداً موجودة. E2E مضمنة أيضاً في هذا التشغيل.
-  special-sales-testng.xml هو مدخل نقاط البيع والمطعم؛ اختبارات الإطار المحلية موجودة في ci-testng.xml.
-  لا نضيف المدخلين المنفصلين للشاشتين معه حتى لا تتكرر الحالات.
-  البيانات الأساسية والقيود اليومية الإضافية موضحة في additional/internal/regression-additional-testng.xml.
-  التشغيل تسلسلي: لكل كلاس WebDriver مستقل، وتشارك حالاته بياناته الثابتة حتى تنظيف الكلاس.
-  لا تشغل حالات الكلاس أو مجموعات كتابة لنفس الفرع بالتوازي.
-  النتائج القديمة ليست ضمان نجاح؛ العيوب المعروفة تظل ظاهرة في هذا التشغيل.
-  أسعار الأصناف: products يختار 11 حالة تشمل الصفر والتساوي، ورسالة الحقل مع منع الحفظ.
-  حالات الرفض السبع تظل مفعّلة؛ لا نستثنيها بسبب عيوب التطبيق المعروفة.
-  coverage-expansion يضم جميع حالات الشاشات الجديدة. الخزينة وExcel والطباعة وخط السير
-  تأتي من مداخل موديولاتها، والرحلات الجديدة موجودة بالفعل هناك وفي expansion؛ لا نكرر E2E كاملة.
-  التشغيل المقسم الآمن على Headless: ./scripts/Test-Project.ps1 -Mode Regression -Workers 3
-  المدخل يحافظ على اختيار هذا الملف ويولد جزءًا للكلاسات المستقلة بالتوازي وجزءًا منفردًا للاستثناءات.
-  تشغيل XML مباشرة يظل تسلسليًا: mvn '-Dsurefire.suiteXmlFiles=src/test/resources/regression-testng.xml' test
--->
-<suite name="Regression - Core modules and workflows" parallel="none" configfailurepolicy="continue">
-    <!-- Explicit branch profile adds matching business contracts; ERP - Business run prepares a fresh branch. -->
-    <parameter name="business.level" value="Regression"/>
-    <listeners><listener class-name="SuiteSupport.BusinessLevelSuitePolicy"/></listeners>
-    <suite-files>
-        <suite-file path="report-navigation-testng.xml"/>
-        <suite-file path="coverage-expansion-testng.xml"/>
-        <suite-file path="products-testng.xml"/>
-        <suite-file path="dealer-model-testng.xml"/>
-        <suite-file path="store-testng.xml"/>
-        <suite-file path="financial-movements-testng.xml"/>
-        <suite-file path="sales-testng.xml"/>
-        <suite-file path="purchases-testng.xml"/>
-        <suite-file path="special-sales-testng.xml"/>
-        <suite-file path="additional/internal/regression-additional-testng.xml"/>
-        <suite-file path="additional/internal/regression-workflows-testng.xml"/>
-    </suite-files>
+<suite name="Regression - All ERP functional cases" parallel="none" configfailurepolicy="continue">
+    <parameter name="business.level" value="Regression" />
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+    </listeners>
+    <test name="Regression - All ERP functional cases" preserve-order="true">
+        <classes>
+            <class name="CoverageTest.AccountGroupFilterValuesTest">
+                <methods>
+                    <include name="clearingFilterRestoresBothOwnedGroups" />
+                    <include name="codeFilterReturnsOnlyMatchingGroup" />
+                    <include name="exactNameFilterReturnsOnlyMatchingGroup" />
+                    <include name="unmatchedFilterShowsNoGroupRows" />
+                </methods>
+            </class>
+            <class name="CoverageTest.AccountGroupListValuesTest">
+                <methods>
+                    <include name="eachOwnedGroupShowsItsOwnCodeAndName" />
+                </methods>
+            </class>
+            <class name="CoverageTest.AccountGroupsCoverageTest">
+                <methods>
+                    <include name="abandoningFormDoesNotSave" />
+                    <include name="cancelDeletionKeepsOwnedRecord" />
+                    <include name="confirmDeletionRemovesOwnedRecord" />
+                    <include name="createsAndReadsBackExactOwnedRecord" />
+                    <include name="editsOwnedRecordWithoutCreatingAnother" />
+                    <include name="missingRequiredFieldCannotPersist" />
+                    <include name="savedNotesSurviveReopening" />
+                </methods>
+            </class>
+            <class name="CoverageTest.AccountTableValuesTest">
+                <methods>
+                    <include name="clearingFilterRestoresOriginalVisibleTablePage" />
+                    <include name="codeFilterReturnsOnlyMatchingRootAndItsValues" />
+                    <include name="nameFilterReturnsOnlyMatchingRootAndItsValues" />
+                    <include name="tableShowsEachOwnedRootWithItsTypeLevelAndZeroBalance" />
+                    <include name="unmatchedFilterClearsPreviousMatchingRow" />
+                </methods>
+            </class>
+            <class name="CoverageTest.AccountTreeValuesTest">
+                <methods>
+                    <include name="clearingSearchRemovesHighlightAndKeepsBothRoots" />
+                    <include name="codeSearchHighlightsOnlyMatchingRoot" />
+                    <include name="nameSearchHighlightsOnlyMatchingRoot" />
+                    <include name="selectingEachRecordShowsItsOwnCodeNamesAndZeroBalances" />
+                    <include name="unmatchedSearchDoesNotHighlightEitherRoot" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ActivityMasterLifecycleTest">
+                <methods>
+                    <include name="ownedMasterCreateReopenUpdateAndDeletePreservesIdentity" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ActivitySpecificScreenAccessTest">
+                <methods>
+                    <include name="specificRouteMountsWithoutSubmitting" />
+                </methods>
+            </class>
+            <class name="CoverageTest.CarColorsBusinessTest">
+                <methods>
+                    <include name="createReopenEditAndDeleteOwnedColor" />
+                </methods>
+            </class>
+            <class name="CoverageTest.CarColorsCoverageTest">
+                <methods>
+                    <include name="abandoningFormDoesNotSave" />
+                    <include name="cancelDeletionKeepsOwnedRecord" />
+                    <include name="cancelEditingKeepsOriginalNamesAndStoredDetails" />
+                    <include name="confirmDeletionRemovesOwnedRecord" />
+                    <include name="createsAndReadsBackExactOwnedRecord" />
+                    <include name="editsOwnedRecordWithoutCreatingAnother" />
+                    <include name="missingRequiredFieldCannotPersist" />
+                    <include name="savedNotesSurviveReopening" />
+                </methods>
+            </class>
+            <class name="CoverageTest.CarColorsListValuesTest">
+                <methods>
+                    <include name="ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="clearingSearchRestoresBothRecordsWithCorrectCodes" />
+                    <include name="descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="exactNameSearchShowsOnlySelectedRecord" />
+                    <include name="listMatchesBothOwnedNamesAndCodes" />
+                    <include name="missingNameSearchReturnsNoRecords" />
+                </methods>
+            </class>
+            <class name="CoverageTest.CastingTypesCoverageTest">
+                <methods>
+                    <include name="abandoningFormDoesNotSave" />
+                    <include name="cancelDeletionKeepsOwnedRecord" />
+                    <include name="cancelEditingKeepsOriginalNamesAndStoredDetails" />
+                    <include name="confirmDeletionRemovesOwnedRecord" />
+                    <include name="createsAndReadsBackExactOwnedRecord" />
+                    <include name="editsOwnedRecordWithoutCreatingAnother" />
+                    <include name="missingRequiredFieldCannotPersist" />
+                    <include name="savedNotesSurviveReopening" />
+                </methods>
+            </class>
+            <class name="CoverageTest.CastingTypesListValuesTest">
+                <methods>
+                    <include name="ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="clearingSearchRestoresBothRecordsWithCorrectCodes" />
+                    <include name="descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="exactNameSearchShowsOnlySelectedRecord" />
+                    <include name="listMatchesBothOwnedNamesAndCodes" />
+                    <include name="missingNameSearchReturnsNoRecords" />
+                </methods>
+            </class>
+            <class name="CoverageTest.CementTypesCoverageTest">
+                <methods>
+                    <include name="abandoningFormDoesNotSave" />
+                    <include name="cancelDeletionKeepsOwnedRecord" />
+                    <include name="cancelEditingKeepsOriginalNamesAndStoredDetails" />
+                    <include name="confirmDeletionRemovesOwnedRecord" />
+                    <include name="createsAndReadsBackExactOwnedRecord" />
+                    <include name="editsOwnedRecordWithoutCreatingAnother" />
+                    <include name="missingRequiredFieldCannotPersist" />
+                    <include name="savedNotesSurviveReopening" />
+                </methods>
+            </class>
+            <class name="CoverageTest.CementTypesListValuesTest">
+                <methods>
+                    <include name="ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="clearingSearchRestoresBothRecordsWithCorrectCodes" />
+                    <include name="descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="exactNameSearchShowsOnlySelectedRecord" />
+                    <include name="listMatchesBothOwnedNamesAndCodes" />
+                    <include name="missingNameSearchReturnsNoRecords" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ChartOfAccountsCoverageTest">
+                <methods>
+                    <include name="abandoningFormDoesNotSave" />
+                    <include name="cancelDeletionKeepsOwnedRecord" />
+                    <include name="confirmDeletionRemovesOwnedRecord" />
+                    <include name="createsAndReadsBackExactOwnedRecord" />
+                    <include name="editsOwnedRecordWithoutCreatingAnother" />
+                    <include name="missingRequiredFieldCannotPersist" />
+                    <include name="savedNotesSurviveReopening" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ConcreteCarDetailsTest">
+                <methods>
+                    <include name="abandoningPlateEditKeepsSavedPlateAndAllCarDetails" />
+                    <include name="changingPlateUpdatesSameCarAndKeepsOtherDetails" />
+                    <include name="reopeningShowsExactCarNamesTypeAndPlate" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ConcreteCarsCoverageTest">
+                <methods>
+                    <include name="abandoningFormDoesNotSave" />
+                    <include name="cancelDeletionKeepsOwnedRecord" />
+                    <include name="cancelEditingKeepsOriginalNamesAndStoredDetails" />
+                    <include name="confirmDeletionRemovesOwnedRecord" />
+                    <include name="createsAndReadsBackExactOwnedRecord" />
+                    <include name="editsOwnedRecordWithoutCreatingAnother" />
+                    <include name="missingRequiredFieldCannotPersist" />
+                    <include name="savedNotesSurviveReopening" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ConcreteCarsListValuesTest">
+                <methods>
+                    <include name="ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="clearingSearchRestoresBothRecordsWithCorrectCodes" />
+                    <include name="descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="exactNameSearchShowsOnlySelectedRecord" />
+                    <include name="listMatchesBothOwnedNamesAndCodes" />
+                    <include name="missingNameSearchReturnsNoRecords" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ConcreteDriverEditDetailsTest">
+                <methods>
+                    <include name="cancellingNatureChangeKeepsOriginalPumpDriver" />
+                    <include name="changingNatureKeepsSameDriverIdentityAndReopenedChoice" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ConcreteDriverNatureTest">
+                <methods>
+                    <include name="cancellingClearedIdentityKeepsOriginalSavedDriverIdentity" />
+                    <include name="identityNumberInputRejectsAlphabeticCharacters" />
+                    <include name="savingDriverNaturePreservesIdentityAndReopenedSelection" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ConcreteDriversCoverageTest">
+                <methods>
+                    <include name="abandoningFormDoesNotSave" />
+                    <include name="cancelDeletionKeepsOwnedRecord" />
+                    <include name="cancelEditingKeepsOriginalNamesAndStoredDetails" />
+                    <include name="confirmDeletionRemovesOwnedRecord" />
+                    <include name="createsAndReadsBackExactOwnedRecord" />
+                    <include name="editsOwnedRecordWithoutCreatingAnother" />
+                    <include name="missingRequiredFieldCannotPersist" />
+                    <include name="savedNotesSurviveReopening" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ConcreteDriversListValuesTest">
+                <methods>
+                    <include name="ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="clearingSearchRestoresBothRecordsWithCorrectCodes" />
+                    <include name="descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="exactNameSearchShowsOnlySelectedRecord" />
+                    <include name="listMatchesBothOwnedNamesAndCodes" />
+                    <include name="missingNameSearchReturnsNoRecords" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ConcreteProjectsCoverageTest">
+                <methods>
+                    <include name="abandoningFormDoesNotSave" />
+                    <include name="cancelDeletionKeepsOwnedRecord" />
+                    <include name="cancelEditingKeepsOriginalNamesAndStoredDetails" />
+                    <include name="confirmDeletionRemovesOwnedRecord" />
+                    <include name="createsAndReadsBackExactOwnedRecord" />
+                    <include name="editsOwnedRecordWithoutCreatingAnother" />
+                    <include name="missingRequiredFieldCannotPersist" />
+                    <include name="savedNotesSurviveReopening" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ConcreteProjectsListValuesTest">
+                <methods>
+                    <include name="ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="clearingSearchRestoresBothRecordsWithCorrectCodes" />
+                    <include name="descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="exactNameSearchShowsOnlySelectedRecord" />
+                    <include name="listMatchesBothOwnedNamesAndCodes" />
+                    <include name="missingNameSearchReturnsNoRecords" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ConcreteReportRequestTest">
+                <methods>
+                    <include name="nativePreviewUsesSelectedReportAndCurrentBranch" />
+                </methods>
+            </class>
+            <class name="CoverageTest.CostCentersCoverageTest">
+                <methods>
+                    <include name="abandoningFormDoesNotSave" />
+                    <include name="cancelDeletionKeepsOwnedRecord" />
+                    <include name="confirmDeletionRemovesOwnedRecord" />
+                    <include name="createsAndReadsBackExactOwnedRecord" />
+                    <include name="editsOwnedRecordWithoutCreatingAnother" />
+                    <include name="missingRequiredFieldCannotPersist" />
+                    <include name="savedNotesSurviveReopening" />
+                </methods>
+            </class>
+            <class name="CoverageTest.MaxTemperaturesCoverageTest">
+                <methods>
+                    <include name="abandoningFormDoesNotSave" />
+                    <include name="cancelDeletionKeepsOwnedRecord" />
+                    <include name="cancelEditingKeepsOriginalNamesAndStoredDetails" />
+                    <include name="confirmDeletionRemovesOwnedRecord" />
+                    <include name="createsAndReadsBackExactOwnedRecord" />
+                    <include name="editsOwnedRecordWithoutCreatingAnother" />
+                    <include name="missingRequiredFieldCannotPersist" />
+                    <include name="savedNotesSurviveReopening" />
+                </methods>
+            </class>
+            <class name="CoverageTest.MaxTemperaturesListValuesTest">
+                <methods>
+                    <include name="ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="clearingSearchRestoresBothRecordsWithCorrectCodes" />
+                    <include name="descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="exactNameSearchShowsOnlySelectedRecord" />
+                    <include name="listMatchesBothOwnedNamesAndCodes" />
+                    <include name="missingNameSearchReturnsNoRecords" />
+                </methods>
+            </class>
+            <class name="CoverageTest.PermissionsCoverageTest">
+                <methods>
+                    <include name="restrictedUserCannotOpenProtectedRouteOrReadApi" />
+                    <include name="unauthenticatedDirectRouteRequiresLogin" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ReportNavigationCoverageTest">
+                <methods>
+                    <include name="reportCatalogueHasVisibleDestinations" />
+                </methods>
+            </class>
+            <class name="CoverageTest.TablesCoverageTest">
+                <methods>
+                    <include name="abandoningFormDoesNotSave" />
+                    <include name="cancelDeletionKeepsOwnedRecord" />
+                    <include name="confirmDeletionRemovesOwnedRecord" />
+                    <include name="createsAndReadsBackExactOwnedRecord" />
+                    <include name="editsOwnedRecordWithoutCreatingAnother" />
+                    <include name="missingRequiredFieldCannotPersist" />
+                    <include name="savedNotesSurviveReopening" />
+                </methods>
+            </class>
+            <class name="CoverageTest.UsersCoverageTest">
+                <methods>
+                    <include name="createsLimitedUserAndReadsBack" />
+                    <include name="invalidUserNameCannotSave" />
+                    <include name="leavingFormDoesNotCreateAccount" />
+                    <include name="mismatchedPasswordsCannotSave" />
+                    <include name="rejectsExcessiveDiscountAllowance" />
+                </methods>
+            </class>
+            <class name="CoverageTest.UsersListValuesTest">
+                <methods>
+                    <include name="clearingSearchRestoresBothOwnedUsersWithCorrectColumns" />
+                    <include name="codeSearchShowsOnlyTheRequestedUserAndCorrectColumns" />
+                    <include name="fullNameSearchShowsExactOwnedUserIdentityRoleAndStatus" />
+                    <include name="loginNameSearchExcludesTheOtherOwnedUser" />
+                    <include name="missingSearchRemovesThePreviouslyDisplayedOwnedUser" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ZatcaConfigurationCoverageTest">
+                <methods>
+                    <include name="rendersConfigurationStateWithoutExternalRegistration" />
+                </methods>
+            </class>
+            <class name="DealerModelTest.AgentTest">
+                <methods>
+                    <include name="AG_001_AgentListStructure" />
+                    <include name="AG_002_CloseAgentFormWithoutSaving" />
+                    <include name="AG_003_CancelAgentEditWithoutSaving" />
+                    <include name="AG_004_CancelAgentDelete" />
+                    <include name="AG_005_OwnedAgentCreateEditDelete" />
+                    <include name="AddAgentByAllProducts" />
+                    <include name="AddAgentBySearchProduct" />
+                    <include name="AddAgentFDAtaFirstPAge" />
+                    <include name="AddAgentFDAtaSecondPAgeForAgentCommission" />
+                    <include name="AddAgentThirdPageProductCommission" />
+                    <include name="AddAgentWithChoseItem" />
+                    <include name="AseertAgentNaturalRequired" />
+                    <include name="AseertArabicNameRequired" />
+                    <include name="AseertErrorMessageWhenAddTheSamePrecentge" />
+                    <include name="Delete" />
+                    <include name="ExportAgentsToExcel" />
+                    <include name="ExportAgentsToPdf" />
+                </methods>
+            </class>
+            <class name="DealerModelTest.CustomerClassificationTest">
+                <methods>
+                    <include name="AddAgentClassification" />
+                    <include name="AddCustomerClassification" />
+                    <include name="AddSupplierClassification" />
+                    <include name="AssertMessageArabicName" />
+                    <include name="AssertMessageClassification" />
+                    <include name="CC_001_ClassificationListStructure" />
+                    <include name="CC_002_CloseClassificationFormWithoutSaving" />
+                    <include name="CC_003_CancelClassificationEditWithoutSaving" />
+                    <include name="CC_004_CancelClassificationDelete" />
+                    <include name="CC_005_OwnedClassificationCreateEditDelete" />
+                    <include name="Delete" />
+                    <include name="Edit" />
+                    <include name="ExportClassificationsToExcel" />
+                    <include name="ExportClassificationsToPdf" />
+                </methods>
+            </class>
+            <class name="DealerModelTest.CustomersTest">
+                <methods>
+                    <include name="AddCustomerFirstPage" />
+                    <include name="AddCustomerFourthPage" />
+                    <include name="AddCustomerSecondPage" />
+                    <include name="AddCustomerThirdPage" />
+                    <include name="AsserShowErrorPopUpPhoneNumberDubelicateAndClickCansel" />
+                    <include name="AsserShowErrorPopUpPhoneNumberDubelicateAndClickYes" />
+                    <include name="AssertAdress" />
+                    <include name="AssertBuildingNumber" />
+                    <include name="AssertErrorMessagesInDataTax" />
+                    <include name="AssertPostNumberInclode5number" />
+                    <include name="AssertTaxNumberStartNumber3andEndStareNumber3" />
+                    <include name="CU_001_CustomerListStructure" />
+                    <include name="CU_002_CloseCustomerFormWithoutSaving" />
+                    <include name="CU_003_CancelCustomerEditWithoutSaving" />
+                    <include name="CU_004_CancelCustomerDelete" />
+                    <include name="CU_005_OwnedCustomerCreateEditDelete" />
+                    <include name="Delete" />
+                    <include name="Edit" />
+                    <include name="EnterWrongBankNumber" />
+                    <include name="EnterWrongEmail" />
+                    <include name="ExportCustomersToExcel" />
+                    <include name="ExportCustomersToPdf" />
+                    <include name="SaveWithOutArabicName" />
+                </methods>
+            </class>
+            <class name="DealerModelTest.DealerListValuesTest">
+                <methods>
+                    <include name="ownedDealerNameAndCodeAppearUnderTheirColumns" />
+                </methods>
+            </class>
+            <class name="DealerModelTest.DealerTestDataTest">
+                <methods>
+                    <include name="createLinkedFixturesInCurrentTenant" />
+                </methods>
+            </class>
+            <class name="DealerModelTest.MainDealerTest">
+                <methods>
+                    <include name="MD_001_ListStructure" />
+                    <include name="MD_002_FormControls" />
+                    <include name="MD_003_ArabicNameRequired" />
+                    <include name="MD_004_KindRequired" />
+                    <include name="MD_005_CreateCustomer" />
+                    <include name="MD_006_CreateSupplier" />
+                    <include name="MD_007_EditOwnedRecord" />
+                    <include name="MD_008_DeleteOwnedRecord" />
+                    <include name="MD_009_CloseCreationFormWithoutSaving" />
+                    <include name="MD_010_CancelEditWithoutSaving" />
+                    <include name="MD_011_CancelDelete" />
+                    <include name="MD_090_ExportPdf" />
+                    <include name="MD_091_ExportExcel" />
+                </methods>
+            </class>
+            <class name="DealerModelTest.RoutLineTest">
+                <methods>
+                    <include name="AddRoutLine" />
+                </methods>
+            </class>
+            <class name="DealerModelTest.RouteReportContentTest">
+                <methods>
+                    <include name="filteredReportMatchesBothVisitDatesAndZeroMovementAmounts" />
+                </methods>
+            </class>
+            <class name="DealerModelTest.RouteVisitListValuesTest">
+                <methods>
+                    <include name="clearingTitleRestoresBothOwnedRoutes" />
+                    <include name="conflictingCustomerAndReferenceFiltersExcludeBothRoutes" />
+                    <include name="differentAgentExcludesThePreviouslyMatchedRoute" />
+                    <include name="expandedVisitsShowExactCustomerStatusCodesAndEnteredDates" />
+                    <include name="groupedRouteShowsItsOwnTitleAndBothVisitDates" />
+                    <include name="matchingReferenceFilterKeepsOnlyItsOwnedRoute" />
+                    <include name="matchingTitleShowsOnlyTheRequestedRouteWithCorrectDates" />
+                    <include name="missingTitleClearsThePreviouslyDisplayedRoute" />
+                </methods>
+            </class>
+            <class name="DealerModelTest.SupplierTest">
+                <methods>
+                    <include name="AddSupplierFirstPage" />
+                    <include name="AddSupplierSecondPage" />
+                    <include name="AddSupplierSupplierControlTab" />
+                    <include name="AddSupplierWithOutArabicName" />
+                    <include name="Delete" />
+                    <include name="Edit" />
+                    <include name="ExportSuppliersToExcel" />
+                    <include name="ExportSuppliersToPdf" />
+                    <include name="SU_001_SupplierListStructure" />
+                    <include name="SU_002_CloseSupplierFormWithoutSaving" />
+                    <include name="SU_003_CancelSupplierEditWithoutSaving" />
+                    <include name="SU_004_CancelSupplierDelete" />
+                    <include name="SU_005_OwnedSupplierCreateEditDelete" />
+                </methods>
+            </class>
+            <class name="FinancialMovementsTest.AllocationReportContentTest">
+                <methods>
+                    <include name="allocatedInvoiceReportMatchesIndependentNetAllocatedAndRemaining" />
+                    <include name="allocatedReportMatchesExactPaymentInvoiceAmountAndExcludesOtherDealer" />
+                </methods>
+            </class>
+            <class name="FinancialMovementsTest.CustomerDiscountNoticeTest">
+                <methods>
+                    <include name="AddCustomerDiscountNoticeAnd_VerifyCalculationsAndCustom" />
+                    <include name="AddCustomerDiscountNoticeAnd_VerifyCalculationsAndReport" />
+                    <include name="AddCustomerDiscountNoticeAnd_VerifyCalculationsAndSave" />
+                    <include name="Delete" />
+                    <include name="EditCustomerDiscountNoticeAnd_VerifyCalculationsAndReport" />
+                    <include name="FM_CancelDelete" />
+                    <include name="FM_CancelEditWithoutSaving" />
+                    <include name="FM_CloseNewWithoutSaving" />
+                    <include name="FM_ExportExcel" />
+                    <include name="FM_ExportPdf" />
+                    <include name="FM_ListStructure" />
+                    <include name="FM_RejectNegativeAmount" />
+                    <include name="FM_RejectZeroAmount" />
+                    <include name="InvalidAgentName" />
+                    <include name="InvalidDate" />
+                    <include name="InvalidValue" />
+                </methods>
+            </class>
+            <class name="FinancialMovementsTest.CustomerReceiptTest">
+                <methods>
+                    <include name="AddCustomerWithSaveAndCustomerReceiptTest" />
+                    <include name="AddNewResetWithSaveAndPrint" />
+                    <include name="AddOldDate" />
+                    <include name="AddResetWithSaveTest" />
+                    <include name="AssertRequiredErrorsMessageForAgent" />
+                    <include name="AssertRequiredErrorsMessageForAmount" />
+                    <include name="AssertRequiredErrorsMessageForPaymentMethod" />
+                    <include name="AssertRequiredErrorsMessageForPaymentMethodOption" />
+                    <include name="DeleteCustomerReceiptTest" />
+                    <include name="EditeAfterReportTest" />
+                    <include name="FM_CancelDelete" />
+                    <include name="FM_CancelEditWithoutSaving" />
+                    <include name="FM_CloseNewWithoutSaving" />
+                    <include name="FM_ExportExcel" />
+                    <include name="FM_ExportPdf" />
+                    <include name="FM_ListStructure" />
+                    <include name="FM_RejectNegativeAmount" />
+                    <include name="FM_RejectZeroAmount" />
+                </methods>
+            </class>
+            <class name="FinancialMovementsTest.DealerDebtAgeBoundaryTest">
+                <methods>
+                    <include name="asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals" />
+                </methods>
+            </class>
+            <class name="FinancialMovementsTest.DealerDebtGroupFilterTest">
+                <methods>
+                    <include name="conflictingGroupExcludesOwnedDealerDebt" />
+                    <include name="matchingGroupKeepsOnlyOwnedDebtAndCorrectBucketTotals" />
+                </methods>
+            </class>
+            <class name="FinancialMovementsTest.DealerDebtMultipleInvoicePaymentTest">
+                <methods>
+                    <include name="paymentSplitAcrossTwoInvoicesMatchesAllocationsAndRemainingDebt" />
+                </methods>
+            </class>
+            <class name="FinancialMovementsTest.DealerDebtPartialPaymentTest">
+                <methods>
+                    <include name="allocatedFullPaymentLeavesNoOutstandingDealerDebt" />
+                    <include name="allocatedPartialPaymentMatchesRemainingDebtAndReportTotals" />
+                </methods>
+            </class>
+            <class name="FinancialMovementsTest.DealerDebtReportContentTest">
+                <methods>
+                    <include name="currentUnpaidInvoiceMatchesDebtBucketsAndExcludesOtherDealer" />
+                </methods>
+            </class>
+            <class name="FinancialMovementsTest.DealerStatementAgentFilterTest">
+                <methods>
+                    <include name="conflictingMasterAgentExcludesTheOwnedMovement" />
+                    <include name="matchingMasterAgentIncludesOnlyTheOwnedMovement" />
+                </methods>
+            </class>
+            <class name="FinancialMovementsTest.DealerStatementDateFilterTest">
+                <methods>
+                    <include name="earlierPeriodDoesNotIncludeFutureMovement" />
+                    <include name="laterPeriodCarriesPreviousBalanceWithoutRepeatingMovement" />
+                    <include name="sameDayPeriodIncludesMovementOnBothDateBoundaries" />
+                </methods>
+            </class>
+            <class name="FinancialMovementsTest.DealerStatementGroupingFilterTest">
+                <methods>
+                    <include name="conflictingGroupExcludesOwnedDealerMovement" />
+                    <include name="matchingGroupReturnsOwnedDealerRegionAndCorrectAmounts" />
+                </methods>
+            </class>
+            <class name="FinancialMovementsTest.DealerStatementReportContentTest">
+                <methods>
+                    <include name="savedMovementMatchesDealerStatementAndExcludesOtherDealer" />
+                </methods>
+            </class>
+            <class name="FinancialMovementsTest.ExpenseMovementTest">
+                <methods>
+                    <include name="AddExpenseMovementWithSelectAccountantAndClickSave" />
+                    <include name="AddExpenseMovementWithSelectExpenseAndClickSave" />
+                    <include name="AddExpenseMovementWithSelectTax_AssertValue" />
+                    <include name="AssertPaymentMethodErrorMessage" />
+                    <include name="AssertPaymentOptionMethodErrorMessage" />
+                    <include name="AssertTypeExpenseErrorMessage" />
+                    <include name="AssertValueErrorMessage" />
+                    <include name="DeleteExpenseMovement" />
+                    <include name="EditExpenseMovementWithSelectTax_AssertValue" />
+                    <include name="FM_CancelDelete" />
+                    <include name="FM_CancelEditWithoutSaving" />
+                    <include name="FM_CloseNewWithoutSaving" />
+                    <include name="FM_ExportExcel" />
+                    <include name="FM_ExportPdf" />
+                    <include name="FM_ListStructure" />
+                    <include name="FM_RejectNegativeAmount" />
+                    <include name="FM_RejectZeroAmount" />
+                </methods>
+            </class>
+            <class name="FinancialMovementsTest.FinancialFixtureTest">
+                <methods>
+                    <include name="createdFixturesAppearInFinancialLookups" />
+                </methods>
+            </class>
+            <class name="FinancialMovementsTest.FinancialReportContentTest">
+                <methods>
+                    <include name="filteredFinancialReportMatchesSavedMovementAndExcludesControl" />
+                </methods>
+            </class>
+            <class name="FinancialMovementsTest.FinancialTypedListValuesTest">
+                <methods>
+                    <include name="directMovementShowsItsAccountAndLeavesTypeColumnEmpty" />
+                    <include name="taxableExpenseShowsCheckAndIndependentTaxAmounts" />
+                    <include name="typedMovementShowsItsTypeAndLeavesAccountColumnEmpty" />
+                    <include name="untaxableExpenseShowsCrossAndKeepsEnteredValue" />
+                </methods>
+            </class>
+            <class name="FinancialMovementsTest.OtherFinancialListValuesTest">
+                <methods>
+                    <include name="bankToBankTransferKeepsDifferentBanksInTheirOwnColumns" />
+                    <include name="customerToSupplierTransferDisplaysBothDealersInTheirOwnColumns" />
+                    <include name="discountListShowsItsOwnDealerDateAndValue" />
+                    <include name="safeToBankTransferDisplaysBothPartiesInTheirOwnColumns" />
+                    <include name="supplierToCustomerTransferDisplaysBothDealersInTheirOwnColumns" />
+                </methods>
+            </class>
+            <class name="FinancialMovementsTest.OtherRevenueMovementTest">
+                <methods>
+                    <include name="AddOtherRevenueMovementWithSave" />
+                    <include name="AddOtherRevenueMovementWithSaveAndPrint" />
+                    <include name="AssertAmountRequiredErrorMessage" />
+                    <include name="AssertPaymentMethodRequiredErrorMessage" />
+                    <include name="AssertTypeRequiredErrorMessage" />
+                    <include name="DeleteOtherRevenueMovement" />
+                    <include name="EditOtherRevenueMovement" />
+                    <include name="FM_CancelDelete" />
+                    <include name="FM_CancelEditWithoutSaving" />
+                    <include name="FM_CloseNewWithoutSaving" />
+                    <include name="FM_ExportExcel" />
+                    <include name="FM_ExportPdf" />
+                    <include name="FM_ListStructure" />
+                    <include name="FM_RejectNegativeAmount" />
+                    <include name="FM_RejectZeroAmount" />
+                </methods>
+            </class>
+            <class name="FinancialMovementsTest.SupplierBillOfExchangeTest">
+                <methods>
+                    <include name="AddOldDate" />
+                    <include name="AddSupplierBillOfExchangeTest" />
+                    <include name="AddSupplierBillWithSaveAndPrint" />
+                    <include name="AddSupplierBillWithSaveTest" />
+                    <include name="AssertRequiredErrorsMessageForAmount" />
+                    <include name="AssertRequiredErrorsMessageForPaymentMethod" />
+                    <include name="AssertRequiredErrorsMessageForPaymentMethodOption" />
+                    <include name="AssertRequiredErrorsMessageForSupplier" />
+                    <include name="DeleteSupplierBillTest" />
+                    <include name="EditSupplierBillAfterReport" />
+                    <include name="FM_CancelDelete" />
+                    <include name="FM_CancelEditWithoutSaving" />
+                    <include name="FM_CloseNewWithoutSaving" />
+                    <include name="FM_ExportExcel" />
+                    <include name="FM_ExportPdf" />
+                    <include name="FM_ListStructure" />
+                    <include name="FM_RejectNegativeAmount" />
+                    <include name="FM_RejectZeroAmount" />
+                </methods>
+            </class>
+            <class name="FinancialMovementsTest.SupplierDiscountNoticeTest">
+                <methods>
+                    <include name="AddSupplierDiscountNoticeAnd_VerifyCalculationsAndCustom" />
+                    <include name="AddSupplierDiscountNoticeAnd_VerifyCalculationsAndReport" />
+                    <include name="AddSupplierDiscountNoticeAnd_VerifyCalculationsAndSave" />
+                    <include name="Delete" />
+                    <include name="EditSupplierDiscountNoticeAnd_VerifyCalculationsAndReport" />
+                    <include name="FM_CancelDelete" />
+                    <include name="FM_CancelEditWithoutSaving" />
+                    <include name="FM_CloseNewWithoutSaving" />
+                    <include name="FM_ExportExcel" />
+                    <include name="FM_ExportPdf" />
+                    <include name="FM_ListStructure" />
+                    <include name="FM_RejectNegativeAmount" />
+                    <include name="FM_RejectZeroAmount" />
+                    <include name="InvalidAgentName" />
+                    <include name="InvalidDate" />
+                    <include name="InvalidValue" />
+                </methods>
+            </class>
+            <class name="FinancialMovementsTest.TransferBalanceReportContentTest">
+                <methods>
+                    <include name="bankReportMatchesIncomingDebitPositiveBalanceAndTotals" />
+                    <include name="safeReportMatchesOutgoingCreditNegativeBalanceAndTotals" />
+                    <include name="transferCodeFilterMatchesBothPartyTypesDateNotesAndValue" />
+                </methods>
+            </class>
+            <class name="FinancialMovementsTest.TransfersAndSettlementsTest">
+                <methods>
+                    <include name="AddFromCashToAgent_SaveAndPrint_AndAssertResults" />
+                    <include name="AddFromCashToBank_SaveAndPrint_AndAssertResults" />
+                    <include name="AddFromCashToCash_SaveAndPrint_AndAssertResults" />
+                    <include name="AddNewTransferAndSettlement_SaveAndPrint_AndAssertResults" />
+                    <include name="AssertTypeDontSendToSameType" />
+                    <include name="AssertValueErorrMessage" />
+                    <include name="AssertselectEverySideOption" />
+                    <include name="Delete" />
+                    <include name="EditTransferAndSettlement_SaveAndPrint_AndAssertResults" />
+                    <include name="FM_CancelDelete" />
+                    <include name="FM_CancelEditWithoutSaving" />
+                    <include name="FM_CloseNewWithoutSaving" />
+                    <include name="FM_ExportExcel" />
+                    <include name="FM_ExportPdf" />
+                    <include name="FM_ListStructure" />
+                    <include name="FM_RejectNegativeAmount" />
+                    <include name="FM_RejectZeroAmount" />
+                    <include name="FromCashToSupplier" />
+                    <include name="fromAgentToAgent" />
+                    <include name="fromAgentToBank" />
+                    <include name="fromAgentToCash" />
+                    <include name="fromAgentToSupplier" />
+                    <include name="fromBankToAgent" />
+                    <include name="fromBankToBank" />
+                    <include name="fromBankToCash" />
+                    <include name="fromBankToSupplier" />
+                    <include name="fromSupplierToAgent" />
+                    <include name="fromSupplierToBank" />
+                    <include name="fromSupplierToCash" />
+                    <include name="fromSupplierToSupplier" />
+                </methods>
+            </class>
+            <class name="FinancialMovementsTest.TreasuryLedgerCoverageTest">
+                <methods>
+                    <include name="reconcilesIndependentCashAndOtherPaymentLedgerInScreenAndPrint" />
+                </methods>
+            </class>
+            <class name="GenralAccountantTest.VoucherContentTest">
+                <methods>
+                    <include name="deletingOneVoucherKeepsTheSeparateOwnedComparison" />
+                    <include name="editingUpdatesTheSameVoucherAndItsVisibleAmount" />
+                    <include name="printedVoucherMatchesBothAccountsLineNotesAndIndependentTotals" />
+                    <include name="reopeningRetainsBothAccountsAmountsAndLineNotes" />
+                    <include name="savedBalancedVoucherShowsItsExactDateValueAndNotes" />
+                </methods>
+            </class>
+            <class name="GenralAccountantTest.VoucherReportContentTest">
+                <methods>
+                    <include name="journalNumberFilterMatchesBothAccountsDescriptionsAndBalancedTotals" />
+                </methods>
+            </class>
+            <class name="GenralAccountantTest.VouchersTest">
+                <methods>
+                    <include name="AccountSearchAvailableInLinesTest" />
+                    <include name="AddingLinePreservesPreviousValuesTest" />
+                    <include name="AmountFieldsAreNumericTest" />
+                    <include name="BalancedEntryTotalsTest" />
+                    <include name="CloseAccountPickerKeepsSelectedLineTest" />
+                    <include name="LineNotesAcceptMixedTextTest" />
+                    <include name="MultiLineDecimalTotalsTest" />
+                    <include name="NoMarkedValidationVouchersRemainTest" />
+                    <include name="NotesAcceptArabicEnglishAndNumbersTest" />
+                    <include name="OpenVouchersPageTest" />
+                    <include name="RecalculateBalanceAfterAmountEditTest" />
+                    <include name="RejectDebitAndCreditOnSameLineTest" />
+                    <include name="RejectEmptyVoucherTest" />
+                    <include name="RejectNegativeJournalAmountTest" />
+                    <include name="RejectUnbalancedVoucherOnSaveTest" />
+                    <include name="RejectZeroValueVoucherOnSaveTest" />
+                    <include name="RemoveLineUpdatesDraftTotalsTest" />
+                    <include name="SameLineDebitCreditDraftTest" />
+                    <include name="SaveActionsAvailableTest" />
+                    <include name="SavePrintEditAndDeleteTestVoucher" />
+                    <include name="SearchAccountByCodeTest" />
+                    <include name="SearchAccountByNameTest" />
+                    <include name="SearchAccountWithoutResultsTest" />
+                    <include name="SelectAccountFromLineDropdownTest" />
+                    <include name="SelectAccountFromSearchTest" />
+                    <include name="TaxSettlementTest" />
+                    <include name="UnbalancedEntryTotalsTest" />
+                    <include name="VoucherDateFormatTest" />
+                    <include name="VoucherDateIsPrepopulatedTest" />
+                    <include name="ZeroAmountsKeepZeroDraftTotalsTest" />
+                </methods>
+            </class>
+            <class name="Invoice.AccountingReportContentTest">
+                <methods>
+                    <include name="ledgerIncludesPostedInvoiceAndExcludesUnpostedInvoiceOnSameAccount" />
+                </methods>
+            </class>
+            <class name="Invoice.ActionsCoverageTest">
+                <methods>
+                    <include name="copiesOwnedInvoiceIntoUnsavedFormWithoutChangingSource" />
+                </methods>
+            </class>
+            <class name="Invoice.ActionsSearchCoverageTest">
+                <methods>
+                    <include name="codeSearchReturnsOnlyOwnedInvoiceWithCorrectTypeDateAndPayment" />
+                    <include name="missingCodeClearsThePreviouslyDisplayedInvoice" />
+                </methods>
+            </class>
+            <class name="Invoice.AdvanceConsumptionReportContentTest">
+                <methods>
+                    <include name="cashOrderShowsPaidAdvanceAndFullUnconsumedBalance" />
+                    <include name="conflictingCustomerExcludesPreviouslyVisibleCashOrder" />
+                    <include name="earlierEndDateExcludesPreviouslyVisibleCashOrder" />
+                    <include name="laterStartDateExcludesPreviouslyVisibleCashOrder" />
+                </methods>
+            </class>
+            <class name="Invoice.CarShowroomSalesTest">
+                <methods>
+                    <include name="chassisSaleCollectionEditDeleteAndFinalPaymentPreserveCarStock" />
+                    <include name="linkedReturnRestoresExactSoldChassisColorAndStock" />
+                    <include name="ownedChassisSalesReportMatchesSerialColorDateInvoicePriceAndTotals" />
+                    <include name="sellsOwnedChassisAndPreservesItsColorAndStockIdentity" />
+                </methods>
+            </class>
+            <class name="Invoice.ConcreteOperationalReportTest">
+                <methods>
+                    <include name="ownedDeliveryReportsKeepQuantityIdentityAndCountsAfterBilling" />
+                </methods>
+            </class>
+            <class name="Invoice.ConcreteReservationReportTest">
+                <methods>
+                    <include name="renderedReservationMatchesOwnedQuantityAndValue" />
+                </methods>
+            </class>
+            <class name="Invoice.ConcreteStockJourneyTest">
+                <methods>
+                    <include name="deliveryConsumesOwnedStockWhenSaved" />
+                    <include name="directConcreteInvoiceDoesNotConsumeStock" />
+                    <include name="reservationLeavesStockUnchangedAndAppearsInDeliveryPicker" />
+                </methods>
+            </class>
+            <class name="Invoice.ConstructionContractConversionTest">
+                <methods>
+                    <include name="additionalTermsEditUnbilledContractAndCarryIntoItsInvoice" />
+                    <include name="billsOwnedContractPartiallyOrInFullWithoutDuplicatingQuantities" />
+                </methods>
+            </class>
+            <class name="Invoice.ConstructionContractLifecycleTest">
+                <methods>
+                    <include name="deletesOnlyOwnedUnlinkedContract" />
+                    <include name="editsLinkedContractWithoutRewritingItsInvoice" />
+                </methods>
+            </class>
+            <class name="Invoice.ConstructionContractTest">
+                <methods>
+                    <include name="savesOwnedContractAndReadsBackExactRecipe" />
+                </methods>
+            </class>
+            <class name="Invoice.CostCenterReportContentTest">
+                <methods>
+                    <include name="detailedAccountGroupingIncludesSavedAllocation" />
+                    <include name="detailedCenterGroupingIncludesSavedAllocation" />
+                    <include name="totalAccountGroupingIncludesSavedAllocation" />
+                    <include name="totalCenterGroupingIncludesSavedAllocation" />
+                </methods>
+            </class>
+            <class name="Invoice.CreditLimitReportContentTest">
+                <methods>
+                    <include name="agentFilterShowsLinkedExceededCustomerAndExcludesOtherAgent" />
+                    <include name="globalReportShowsExceededCustomersAndExcludesBelowLimitCustomer" />
+                </methods>
+            </class>
+            <class name="Invoice.CustomerMonthlySalesContentTest">
+                <methods>
+                    <include name="conflictingAgentRemovesPreviouslyVisibleCustomer" />
+                    <include name="customerMonthMatchesIndependentNetAndOtherMonthsAreZero" />
+                    <include name="earlierEndDateRemovesPreviouslyVisibleMonthlySale" />
+                    <include name="matchingAgentKeepsOwnCustomerAndAllMonthlyTotals" />
+                </methods>
+            </class>
+            <class name="Invoice.FinancialStatementReportContentTest">
+                <methods>
+                    <include name="balanceSheetAccountRowsAndBothSidesMatchIndependentRecipe" />
+                    <include name="incomeStatementLeafRowsAndProfitMatchIndependentPostingRecipe" />
+                    <include name="incomeStatementRevenueParentEqualsOnlyItsOwnPostedChild" />
+                </methods>
+            </class>
+            <class name="Invoice.InvoiceListTestCases">
+                <methods>
+                    <include name="AdjacentInvoicePagesHaveDistinctRowsAndReturnToFirst" />
+                    <include name="BroadValidInvoiceDateRangeKeepsTheInvoiceListAvailable" />
+                    <include name="BrowseInvoiceListShowsDefaultRows" />
+                    <include name="ChangingAppliedFilterRefreshesResults" />
+                    <include name="CombinedCodeAndDateFilterReturnsOnlyMatchingCode" />
+                    <include name="CombinedInvoiceFiltersAndSortingKeepBothConditions" />
+                    <include name="ConflictingInvoiceFiltersShowNoResults" />
+                    <include name="DateRangeWithoutRecordsShowsNoStaleRows" />
+                    <include name="EmptyFiltersAndRefreshKeepInvoiceListHealthy" />
+                    <include name="ExportInvoiceListToExcel" />
+                    <include name="ExportInvoiceListToPdf" />
+                    <include name="FilterCanBeAppliedFromAdvancedPage" />
+                    <include name="InvalidInvoiceDateRangeDoesNotReturnMisleadingRows" />
+                    <include name="InvoiceDropdownFilterCanSelectAnExistingOption" />
+                    <include name="InvoiceListTableShowsColumnsAndAlignedRows" />
+                    <include name="InvoiceMovementTypeCanBeFilteredAndResetToAll" />
+                    <include name="InvoicePageSizeCanBeSelected" />
+                    <include name="InvoicePageSizeOptionsAreExpected" />
+                    <include name="InvoiceRowsDoNotRepeatAcrossAdjacentPages" />
+                    <include name="InvoiceTablePageSizeCanExceedSmallResultSet" />
+                    <include name="LastInvoicePageDisablesNext" />
+                    <include name="NotFoundInvoiceTextFiltersShowEmptyState" />
+                    <include name="PageSizeWorksWithFilterAndSortAndSmallResultSet" />
+                    <include name="PaginationCanOpenAnExplicitPageNumber" />
+                    <include name="PaginationMovesForwardAndBack" />
+                    <include name="PaginationPreservesFilterAndSortAndResetsPageForNewFilter" />
+                    <include name="PartialCodeFilterReturnsOnlyMatchingRows" />
+                    <include name="PaymentStatusAllRestoresUnrestrictedResults" />
+                    <include name="PaymentStatusFilterShowsOnlySelectedStatus" />
+                    <include name="PreviousIsDisabledOnFirstInvoicePage" />
+                    <include name="RefreshAfterApplyingFilterKeepsAConsistentState" />
+                    <include name="ResetInvoiceFiltersReturnsToDefaultResults" />
+                    <include name="SortingByDateColumn" />
+                    <include name="SortingInvoiceCodeAscendingAndDescending" />
+                    <include name="SwitchingPageNumberAndPageSizeFromLaterPageWorks" />
+                    <include name="ValidAndSingleDayInvoiceDateRangesAreAccepted" />
+                </methods>
+            </class>
+            <class name="Invoice.ItemBarcodeReportContentTest">
+                <methods>
+                    <include name="selectedItemLabelMatchesNameUnitAndPriceAndExcludesOtherItem" />
+                </methods>
+            </class>
+            <class name="Invoice.ItemStagnationReportContentTest">
+                <methods>
+                    <include name="conflictingAgentAndSelectedItemExcludeBothSales" />
+                    <include name="conflictingCustomerRemovesPreviouslyVisibleSelectedItem" />
+                    <include name="customerFilterKeepsOwnSaleAndExcludesOtherCustomersItem" />
+                    <include name="earlierEndDateRemovesPreviouslyVisibleSale" />
+                    <include name="sameDayEndDateIncludesPreviouslyVisibleSale" />
+                    <include name="selectedItemMatchesLastSaleIdentityQuantityValueDateAndOneStagnantDay" />
+                </methods>
+            </class>
+            <class name="Invoice.ItemThresholdReportContentTest">
+                <methods>
+                    <include name="itemCatalogueMatchesBothBarcodesNamesCategoriesAndUnits" />
+                    <include name="minimumReportMatchesBothKnownBalancesAndMinimumLimits" />
+                    <include name="shortageReportShowsOnlyBelowMinimumAndIndependentDifference" />
+                </methods>
+            </class>
+            <class name="Invoice.LinkedSalesReturnTest">
+                <methods>
+                    <include name="cumulativeLinkedReturnsCannotExceedSoldQuantity" />
+                    <include name="fullLinkedReturnRestoresSoldQuantity" />
+                    <include name="linkedReturnCannotExceedOriginalQuantity" />
+                    <include name="partialLinkedReturnRestoresOnlyReturnedQuantity" />
+                </methods>
+            </class>
+            <class name="Invoice.MainLedgerReportContentTest">
+                <methods>
+                    <include name="detailedMainLedgerShowsPostedChildAndIndependentBalance" />
+                    <include name="totalMainLedgerShowsPostedChildAndIndependentBalance" />
+                </methods>
+            </class>
+            <class name="Invoice.PlanningProgressReportContentTest">
+                <methods>
+                    <include name="quotationFromDateExcludesEarlierSource" />
+                    <include name="salesOrderToDateExcludesLaterSource" />
+                    <include name="unconvertedQuotationShowsOriginalAndRemainingWithZeroSold" />
+                    <include name="unexecutedSalesOrderShowsOriginalAndRemainingWithZeroSold" />
+                </methods>
+            </class>
+            <class name="Invoice.PostingCoverageTest">
+                <methods>
+                    <include name="postsAndUnpostsOnlyCapturedOwnedInvoice" />
+                </methods>
+            </class>
+            <class name="Invoice.QuotationTest">
+                <methods>
+                    <include name="cashDocumentUsesOwnedPayment" />
+                    <include name="emptyDocumentCannotSave" />
+                    <include name="fixedDiscountRecalculates" />
+                    <include name="fractionalQuantityPersists" />
+                    <include name="missingCustomerCannotSave" />
+                    <include name="missingStoreCannotSave" />
+                    <include name="negativePriceCannotSave" />
+                    <include name="negativeQuantityCannotSave" />
+                    <include name="newClearsUnsavedLines" />
+                    <include name="notesRespectMaximumLength" />
+                    <include name="ownedPriceListIsApplied" />
+                    <include name="percentageDiscountRecalculates" />
+                    <include name="removedItemIsNotSaved" />
+                    <include name="savedDocumentDeletePolicy" />
+                    <include name="savedDocumentEditPolicy" />
+                    <include name="savedDocumentReopensWithOwnedValues" />
+                    <include name="savesOwnedItemByBarcode" />
+                    <include name="savesOwnedItemByName" />
+                    <include name="savesOwnedItemFromPicker" />
+                    <include name="twoOwnedItemsPersist" />
+                    <include name="unicodeNotesPersist" />
+                    <include name="zeroQuantityCannotSave" />
+                </methods>
+            </class>
+            <class name="Invoice.ReservationProgressReportContentTest">
+                <methods>
+                    <include name="fullyDeliveredReservationShowsTwoDeliveredAndZeroRemaining" />
+                    <include name="partiallyDeliveredReservationShowsOneDeliveredAndOneRemaining" />
+                    <include name="unexecutedReservationShowsOriginalTwoAndRemainingTwoWithZeroDelivered" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesEndToEndTest">
+                <methods>
+                    <include name="cancelledReturnDoesNotPostBeforeTheConfirmedReturn" />
+                    <include name="fractionalSaleThenReturnRestoresExactBalances" />
+                    <include name="invoiceThenLinkedReturnRestoresStockAndCustomerBalance" />
+                    <include name="partialReturnThenOverReturnIsRejectedWithoutSideEffects" />
+                    <include name="saleThenTwoPartialReturnsRestoreOriginalBalances" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesFinalRoundingTest">
+                <methods>
+                    <include name="savedInvoiceRoundsFinalNetWithoutRoundingEveryInput" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesInvoiceCoverageTest">
+                <methods>
+                    <include name="barcodeApiFallbackAddsOwnedItemAbsentFromCache" />
+                    <include name="cashDocumentUsesOwnedPayment" />
+                    <include name="emptyDocumentCannotSave" />
+                    <include name="fixedDiscountRecalculates" />
+                    <include name="fractionalQuantityPersists" />
+                    <include name="missingCustomerCannotSave" />
+                    <include name="missingStoreCannotSave" />
+                    <include name="negativePriceCannotSave" />
+                    <include name="negativeQuantityCannotSave" />
+                    <include name="newClearsUnsavedLines" />
+                    <include name="notesRespectMaximumLength" />
+                    <include name="ownedPriceListIsApplied" />
+                    <include name="percentageDiscountRecalculates" />
+                    <include name="removedItemIsNotSaved" />
+                    <include name="savedDocumentDeletePolicy" />
+                    <include name="savedDocumentEditPolicy" />
+                    <include name="savedDocumentReopensWithOwnedValues" />
+                    <include name="savesAndPrintsOwnedInvoice" />
+                    <include name="savesOwnedItemByBarcode" />
+                    <include name="savesOwnedItemByName" />
+                    <include name="savesOwnedItemFromPicker" />
+                    <include name="twoOwnedItemsPersist" />
+                    <include name="unicodeNotesPersist" />
+                    <include name="zeroQuantityCannotSave" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesInvoiceTaxReviewTest">
+                <methods>
+                    <include name="reviewSalesInvoice" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesListCoverageTest">
+                <methods>
+                    <include name="clearingCodeRestoresOwnCustomerScope" />
+                    <include name="dateRangeWithoutOwnRecordsClearsStaleRows" />
+                    <include name="documentTypeFilterSeparatesOwnedSalesDocuments" />
+                    <include name="exactCodeFilterFindsOwnedDocument" />
+                    <include name="exportsOwnFilteredListToExcel" />
+                    <include name="exportsOwnFilteredListToPdf" />
+                    <include name="notesFilterFindsOwnedDocument" />
+                    <include name="ownCustomerFilterReturnsOnlyOwnDocuments" />
+                    <include name="ownedAgentFilterKeepsOnlyOwnDocuments" />
+                    <include name="pageSizeKeepsOwnedResults" />
+                    <include name="paginationHasNoDuplicatesAndReturnsToFirst" />
+                    <include name="paymentStatusesMatchOwnedAmounts" />
+                    <include name="singleDayDateRangeKeepsOwnDocuments" />
+                    <include name="sortingCodeKeepsOwnedRecords" />
+                    <include name="unmatchedCodeShowsNoOwnDocuments" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesNetBasedDraftTest">
+                <methods>
+                    <include name="movementDiscountAndVatMatchIndependentRecipe" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesOrderTest">
+                <methods>
+                    <include name="cashDocumentUsesOwnedPayment" />
+                    <include name="cashOrderRecordsCustomerAdvanceWithoutStockMovement" />
+                    <include name="creditOrderDoesNotChangeCustomerBalance" />
+                    <include name="emptyDocumentCannotSave" />
+                    <include name="fixedDiscountRecalculates" />
+                    <include name="fractionalQuantityPersists" />
+                    <include name="missingCustomerCannotSave" />
+                    <include name="missingStoreCannotSave" />
+                    <include name="negativePriceCannotSave" />
+                    <include name="negativeQuantityCannotSave" />
+                    <include name="newClearsUnsavedLines" />
+                    <include name="notesRespectMaximumLength" />
+                    <include name="ownedPriceListIsApplied" />
+                    <include name="percentageDiscountRecalculates" />
+                    <include name="removedItemIsNotSaved" />
+                    <include name="savedDocumentDeletePolicy" />
+                    <include name="savedDocumentEditPolicy" />
+                    <include name="savedDocumentReopensWithOwnedValues" />
+                    <include name="savesOwnedItemByBarcode" />
+                    <include name="savesOwnedItemByName" />
+                    <include name="savesOwnedItemFromPicker" />
+                    <include name="twoOwnedItemsPersist" />
+                    <include name="unicodeNotesPersist" />
+                    <include name="zeroQuantityCannotSave" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesPlanningListValuesTest">
+                <methods>
+                    <include name="savedPlanningDocumentMatchesItsVisibleRowWithoutStockOrCustomerDebt" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesRelatedReportContentTest">
+                <methods>
+                    <include name="agentCollectionSummaryMatchesQuantityBaseSalesAndZeroCollection" />
+                    <include name="agentReportKeepsBothAgentsIndependentCreditSalesAndZeroReturns" />
+                    <include name="authorityStatusReportReadsUnsentInvoiceValueWithoutSubmittingIt" />
+                    <include name="creditPaymentDetailMatchesInvoiceAndUnpaidBalance" />
+                    <include name="creditPaymentTotalMatchesCreditGroupWithoutCashCollections" />
+                    <include name="customerItemStatementMatchesInvoiceLineAndFinancialTotals" />
+                    <include name="customerStagnationMatchesLatestInvoiceIdentityDateAndBaseValue" />
+                    <include name="invoiceDebtReportMatchesCustomerAgentDatesAndUnpaidAmounts" />
+                    <include name="itemSalesReportMatchesInvoiceIdentityQuantityTaxAndNet" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesReportContentTest">
+                <methods>
+                    <include name="filteredReportMatchesOwnedInvoiceAndIndependentTotals" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesReturnTest">
+                <methods>
+                    <include name="cashDocumentUsesOwnedPayment" />
+                    <include name="emptyDocumentCannotSave" />
+                    <include name="fixedDiscountRecalculates" />
+                    <include name="fractionalQuantityPersists" />
+                    <include name="freeReturnAcceptsEnteredUnitPrice" />
+                    <include name="missingCustomerCannotSave" />
+                    <include name="missingStoreCannotSave" />
+                    <include name="negativePriceCannotSave" />
+                    <include name="negativeQuantityCannotSave" />
+                    <include name="newClearsUnsavedLines" />
+                    <include name="notesRespectMaximumLength" />
+                    <include name="percentageDiscountRecalculates" />
+                    <include name="removedItemIsNotSaved" />
+                    <include name="savedDocumentDeletePolicy" />
+                    <include name="savedDocumentEditPolicy" />
+                    <include name="savedDocumentReopensWithOwnedValues" />
+                    <include name="savesOwnedItemByBarcode" />
+                    <include name="savesOwnedItemByName" />
+                    <include name="savesOwnedItemFromPicker" />
+                    <include name="twoOwnedItemsPersist" />
+                    <include name="unicodeNotesPersist" />
+                    <include name="zeroQuantityCannotSave" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesSettlementEndToEndTest">
+                <methods>
+                    <include name="collectionEditAndDeleteRecalculateCustomerDebt" />
+                    <include name="creditSaleThenPartialAndFinalCollection" />
+                    <include name="fullCollectionThenDeletionRestoresOutstandingDebt" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesTaxReportContentTest">
+                <methods>
+                    <include name="invoiceCodeFilterMatchesIndependentTaxMagnitudesAndTotals" />
+                </methods>
+            </class>
+            <class name="Invoice.SelectedBranchSalesPolicyTest">
+                <methods>
+                    <include name="selectedDiscountLevelReducesTaxableBaseBeforeVat" />
+                    <include name="taxableItemsAndSupportedExemptionsSaveUsingSelectedTaxPolicy" />
+                </methods>
+            </class>
+            <class name="Invoice.StockMovementReportContentTest">
+                <methods>
+                    <include name="stockMovementReportMatchesSavedSaleAndKnownRemainingBalance" />
+                </methods>
+            </class>
+            <class name="Invoice.StockReportContentTest">
+                <methods>
+                    <include name="changingStoreReplacesPrimaryItemWithOtherStoresKnownBalance" />
+                    <include name="stockReportMatchesKnownBalanceAndValuationAndExcludesOtherStore" />
+                </methods>
+            </class>
+            <class name="Invoice.StocktakingAccountingTest">
+                <methods>
+                    <include name="postedSaleMatchesIndependentPeriodicOrContinuousJournal" />
+                </methods>
+            </class>
+            <class name="Invoice.UnderReviewCoverageTest">
+                <methods>
+                    <include name="leavingNewFormDoesNotCreateDocument" />
+                    <include name="reopensSavedDocumentByCapturedId" />
+                    <include name="savesUnderReviewWithoutPostingInventory" />
+                    <include name="zeroQuantityCannotPersist" />
+                </methods>
+            </class>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.AreaTest">
+                <methods>
+                    <include name="AR_001_AreaListStructureIsDisplayed" />
+                    <include name="AR_002_AreaCreationFormControlsAreDisplayed" />
+                    <include name="AR_003_CreateValidAreaAndVerifyFields" />
+                    <include name="AR_004_ArabicNameIsRequired" />
+                    <include name="AR_005_WhitespaceNameIsRejected" />
+                    <include name="AR_007_OptionalFieldsCanBeEmpty" />
+                    <include name="AR_012_RapidDoubleSaveCreatesSingleArea" />
+                    <include name="AR_013_CorrectArabicNameAfterValidationError" />
+                    <include name="AR_014_CloseCreationFormWithoutSaving" />
+                    <include name="AR_015_SearchAreasByCodeAndName" />
+                    <include name="AR_017_SearchUsesOnlyDisplayedAreaFields" />
+                    <include name="AR_020_EditFormLoadsCurrentAreaValues" />
+                    <include name="AR_021_EditOwnedAreaAndSave" />
+                    <include name="AR_022_CancelAreaEditWithoutSaving" />
+                    <include name="AR_023_DeleteOnlyOwnedArea" />
+                    <include name="AR_024_CancelDeleteOfOwnedArea" />
+                    <include name="AR_028_AreaListCanBeSortedByCode" />
+                    <include name="AR_029_ChangingPageSizeUpdatesVisibleRows" />
+                    <include name="AR_030_NavigateAreaPagesWhenAvailable" />
+                    <include name="AR_032_AreaPersistsAfterBrowserRefresh" />
+                    <include name="AR_035_ReopeningAreaListDoesNotDuplicateRecord" />
+                </methods>
+            </class>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.BankListFilterValuesTest">
+                <methods>
+                    <include name="clearingNameFilterRestoresBothOwnedBanks" />
+                    <include name="nameFilterReturnsOnlyOwnedBankWithItsCorrectCodeAndAccount" />
+                    <include name="unmatchedNameFilterShowsNoBankRows" />
+                </methods>
+            </class>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.BankTest">
+                <methods>
+                    <include name="BK_001_BankListStructureIsDisplayed" />
+                    <include name="BK_002_BankFormControlsAreDisplayed" />
+                    <include name="BK_003_CreateBankAndVerifySavedFields" />
+                    <include name="BK_004_ArabicNameIsRequired" />
+                    <include name="BK_005_WhitespaceNameIsRejected" />
+                    <include name="BK_007_OptionalFieldsCanBeEmpty" />
+                    <include name="BK_008_InvalidEmailIsRejected" />
+                    <include name="BK_014_CloseFormWithoutSaving" />
+                    <include name="BK_020_EditFormLoadsValues" />
+                    <include name="BK_021_EditOwnedBank" />
+                    <include name="BK_022_CancelEditDoesNotChangeBank" />
+                    <include name="BK_023_DeleteOwnedBank" />
+                    <include name="BK_024_CancelDeleteRetainsBank" />
+                    <include name="BK_032_BankPersistsAfterRefresh" />
+                </methods>
+            </class>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest">
+                <methods>
+                    <include name="bothOwnedRowsShowCorrectValuesInListsWithoutSearch" />
+                    <include name="clearingSearchRestoresOriginalVisibleRows" />
+                    <include name="exactNameFilterReturnsOnlyOwnedRecordWithItsValues" />
+                    <include name="unmatchedSearchRemovesPreviousOwnedResult" />
+                </methods>
+            </class>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest">
+                <methods>
+                    <include name="listShowsOwnedMasterCodeNameAndAssignedAccount" />
+                </methods>
+            </class>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.CashTest">
+                <methods>
+                    <include name="CashArabicNameWhitespaceIsRejected" />
+                    <include name="CashListDisplaysRecords" />
+                    <include name="CorrectArabicNameAfterValidationError" />
+                    <include name="EmptyCashFormIsRejected" />
+                    <include name="ExportSafesToExcel" />
+                    <include name="ExportSafesToPdf" />
+                    <include name="InvalidCashTest" />
+                    <include name="OpenCashCreationForm" />
+                    <include name="OptionalCashFieldsCanBeEmpty" />
+                    <include name="SearchSafesByCodeAndName" />
+                    <include name="WH_001_SafeListStructureIsDisplayed" />
+                    <include name="WH_002_CashCreationFormControlsAreDisplayed" />
+                    <include name="WH_003_CreateValidSafeAndVerifyFields" />
+                    <include name="WH_007_SaveSafeWithoutAccount" />
+                    <include name="WH_008_SaveSafeWithGeneralUnchecked" />
+                    <include name="WH_009_SaveSafeWithGeneralChecked" />
+                    <include name="WH_010_SaveSafeWithEmptyNotes" />
+                    <include name="WH_012_RapidDoubleSaveCreatesSingleSafe" />
+                    <include name="WH_014_CloseCreationFormWithoutSaving" />
+                    <include name="WH_017_SearchSafesByEnglishName" />
+                    <include name="WH_020_EditFormLoadsCurrentSafeName" />
+                    <include name="WH_021_EditOwnedTestSafeAndSave" />
+                    <include name="WH_022_CancelSafeEditWithoutSaving" />
+                    <include name="WH_023_DeleteOnlyOwnedTestSafe" />
+                    <include name="WH_024_CancelDeleteOfOwnedTestSafe" />
+                    <include name="WH_028_SafeListCanBeSortedByCode" />
+                    <include name="WH_029_ChangingPageSizeUpdatesVisibleRows" />
+                    <include name="WH_030_NavigateSafeListPagesWhenAvailable" />
+                    <include name="WH_031_NewSafeAppearsAfterListRefresh" />
+                    <include name="WH_032_SafePersistsAfterBrowserRefresh" />
+                    <include name="WH_035_ReopeningListDoesNotDuplicateSafe" />
+                </methods>
+            </class>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.DisEntTest">
+                <methods>
+                    <include name="DE_001_ListStructureIsDisplayed" />
+                    <include name="DE_002_FormControlsAreDisplayed" />
+                    <include name="DE_003_CreateAndVerifyEntity" />
+                    <include name="DE_004_ArabicNameIsRequired" />
+                    <include name="DE_005_WhitespaceNameIsRejected" />
+                    <include name="DE_007_AccountCanBeOmitted" />
+                    <include name="DE_014_CloseWithoutSaving" />
+                    <include name="DE_021_EditOwnedEntity" />
+                    <include name="DE_022_CancelEditRetainsOriginal" />
+                    <include name="DE_023_DeleteOwnedEntity" />
+                    <include name="DE_024_CancelDeleteRetainsEntity" />
+                    <include name="DE_032_PersistsAfterRefresh" />
+                </methods>
+            </class>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.DiscountTypeListValuesTest">
+                <methods>
+                    <include name="listShowsOwnedDiscountActivationAndPendingInvoiceEffect" />
+                </methods>
+            </class>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.ExpensesTest">
+                <methods>
+                    <include name="EX_001_ListStructure" />
+                    <include name="EX_002_FormControls" />
+                    <include name="EX_003_CreateAndVerify" />
+                    <include name="EX_004_ArabicNameRequired" />
+                    <include name="EX_005_WhitespaceRejected" />
+                    <include name="EX_007_OptionalFields" />
+                    <include name="EX_014_CloseWithoutSave" />
+                    <include name="EX_021_EditOwned" />
+                    <include name="EX_022_CancelEdit" />
+                    <include name="EX_023_DeleteOwned" />
+                    <include name="EX_024_CancelDelete" />
+                    <include name="EX_032_PersistAfterRefresh" />
+                </methods>
+            </class>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.PaymentTest">
+                <methods>
+                    <include name="PAY_001_ListStructure" />
+                    <include name="PAY_002_FormControls" />
+                    <include name="PAY_003_CreateAndVerify" />
+                    <include name="PAY_004_ArabicNameRequired" />
+                    <include name="PAY_005_BankRequired" />
+                    <include name="PAY_006_WhitespaceRejected" />
+                    <include name="PAY_007_OptionalEnglishName" />
+                    <include name="PAY_014_CloseWithoutSave" />
+                    <include name="PAY_021_EditOwned" />
+                    <include name="PAY_022_CancelEdit" />
+                    <include name="PAY_023_DeleteOwned" />
+                    <include name="PAY_024_CancelDelete" />
+                    <include name="PAY_032_PersistAfterRefresh" />
+                </methods>
+            </class>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.RevenuesTest">
+                <methods>
+                    <include name="REV_001_ListStructure" />
+                    <include name="REV_002_FormControls" />
+                    <include name="REV_003_CreateAndVerify" />
+                    <include name="REV_004_ArabicNameRequired" />
+                    <include name="REV_005_WhitespaceRejected" />
+                    <include name="REV_007_OptionalFields" />
+                    <include name="REV_014_CloseWithoutSave" />
+                    <include name="REV_021_EditOwned" />
+                    <include name="REV_022_CancelEdit" />
+                    <include name="REV_023_DeleteOwned" />
+                    <include name="REV_024_CancelDelete" />
+                    <include name="REV_032_PersistAfterRefresh" />
+                </methods>
+            </class>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.RoutLineTest">
+                <methods>
+                    <include name="RL_001_ListStructure" />
+                    <include name="RL_002_FormControls" />
+                    <include name="RL_003_CreateAndVerify" />
+                    <include name="RL_004_ArabicNameRequired" />
+                    <include name="RL_007_CollectionTypeAndLocationOff" />
+                    <include name="RL_014_CloseWithoutSave" />
+                    <include name="RL_021_EditOwned" />
+                    <include name="RL_022_CancelEdit" />
+                    <include name="RL_023_DeleteOwned" />
+                    <include name="RL_024_CancelDelete" />
+                    <include name="RL_032_PersistAfterRefresh" />
+                </methods>
+            </class>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.RouteStatusListValuesTest">
+                <methods>
+                    <include name="listShowsSavedDocumentTypeForExactOwnedStatus" />
+                </methods>
+            </class>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.StoreTest">
+                <methods>
+                    <include name="STORE_001_ListStructure" />
+                    <include name="STORE_002_FormControls" />
+                    <include name="STORE_003_CloseWithoutSave" />
+                    <include name="STORE_004_ArabicNameRequired" />
+                    <include name="STORE_005_CreateAndVerify" />
+                    <include name="STORE_006_EditOwned" />
+                    <include name="STORE_007_DeleteOwned" />
+                    <include name="STORE_008_CancelDelete" />
+                    <include name="STORE_009_PersistAfterRefresh" />
+                </methods>
+            </class>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.TaypeOfDiscountTest">
+                <methods>
+                    <include name="AssertArabicNameRequired" />
+                    <include name="AssertPercentageRequired" />
+                    <include name="AssertSecretCodeRequired" />
+                    <include name="DeleteTypeOfDiscount" />
+                    <include name="EditTypeOfDiscount" />
+                    <include name="ValidTaypeOfDiscountTest" />
+                </methods>
+            </class>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.TreasuryHandoverTest">
+                <methods>
+                    <include name="InvalidTreasuryHandoverTest" />
+                    <include name="OpenTreasuryHandover" />
+                    <include name="ValidTreasuryHandoverTest" />
+                </methods>
+            </class>
+            <class name="Plugin_ERP.Tests.LoginTest.LoginTest">
+                <methods>
+                    <include name="InvalidLoginTest" />
+                    <include name="LoginTest" />
+                </methods>
+            </class>
+            <class name="ProductsTest.AddProductsTest">
+                <methods>
+                    <include name="AddComponent" />
+                    <include name="AddProductWithNoTransUnit" />
+                    <include name="AddProductWithOutBarcode" />
+                    <include name="AddProductWithOutCategory" />
+                    <include name="AddProductWithOutStock" />
+                    <include name="AddProductWithOutUnit" />
+                    <include name="AddProductWithSameUnit" />
+                    <include name="AddTransWithoutBarcode" />
+                    <include name="DeleteProduct" />
+                    <include name="EditProduct" />
+                    <include name="PR_AddSecondStore" />
+                    <include name="PR_AllPricesEqual" />
+                    <include name="PR_AllPricesZero" />
+                    <include name="PR_ArabicProductName" />
+                    <include name="PR_CancelDelete" />
+                    <include name="PR_CancelEdit" />
+                    <include name="PR_CancelNew" />
+                    <include name="PR_ControlFlags" />
+                    <include name="PR_DuplicateMainBarcode" />
+                    <include name="PR_DuplicateStore" />
+                    <include name="PR_DuplicateSubunit" />
+                    <include name="PR_ExportExcel" />
+                    <include name="PR_ExportPdf" />
+                    <include name="PR_ListStructure" />
+                    <include name="PR_MaximumBelowMinimum" />
+                    <include name="PR_MaximumBelowSalePrice" />
+                    <include name="PR_MinimumAboveMaximum" />
+                    <include name="PR_MinimumAboveSalePrice" />
+                    <include name="PR_NegativeCost" />
+                    <include name="PR_NegativeMinimum" />
+                    <include name="PR_NegativeOpening" />
+                    <include name="PR_NegativeSalePrice" />
+                    <include name="PR_OptionalEnglish" />
+                    <include name="PR_RequiredArabic" />
+                    <include name="PR_SalePriceAboveMaximum" />
+                    <include name="PR_SalePriceBelowMinimum" />
+                    <include name="PR_SalePriceEqualsMaximum" />
+                    <include name="PR_SalePriceEqualsMinimum" />
+                    <include name="PR_SearchAndReset" />
+                    <include name="PR_SimpleProduct" />
+                    <include name="PR_StockBalances" />
+                    <include name="PR_SubunitNegativeRate" />
+                    <include name="PR_SubunitRateOne" />
+                    <include name="PR_UpdatePrices" />
+                    <include name="addNewProductWithValidData" />
+                </methods>
+            </class>
+            <class name="ProductsTest.ProductCategoriesTest">
+                <methods>
+                    <include name="AddBranchProduct" />
+                    <include name="AddProductCategory" />
+                    <include name="AddProductCategoryWithoutArabicName" />
+                    <include name="DeleteBranchProduct" />
+                    <include name="EditBranchProduct" />
+                    <include name="PR_CancelDelete" />
+                    <include name="PR_CancelEdit" />
+                    <include name="PR_CancelNew" />
+                    <include name="PR_CategoryFlags" />
+                    <include name="PR_ExportExcel" />
+                    <include name="PR_ExportPdf" />
+                    <include name="PR_ListStructure" />
+                    <include name="PR_OptionalEnglish" />
+                    <include name="PR_SearchAndReset" />
+                </methods>
+            </class>
+            <class name="ProductsTest.ProductListTest">
+                <methods>
+                    <include name="AddNewProductList" />
+                    <include name="AssertErorrMsg" />
+                    <include name="DeletePriceList" />
+                    <include name="EditPriceList" />
+                    <include name="PR_CancelDelete" />
+                    <include name="PR_CancelEdit" />
+                    <include name="PR_CancelNew" />
+                    <include name="PR_DecimalPrice" />
+                    <include name="PR_DuplicatePriceListItem" />
+                    <include name="PR_ExportExcel" />
+                    <include name="PR_ExportPdf" />
+                    <include name="PR_ListStructure" />
+                    <include name="PR_OptionalEnglish" />
+                    <include name="PR_SaveWithoutPrint" />
+                    <include name="PR_SearchAndReset" />
+                </methods>
+            </class>
+            <class name="ProductsTest.UnitListFilterValuesTest">
+                <methods>
+                    <include name="clearingSearchRestoresBothUnitsWithCorrectCodes" />
+                    <include name="exactNameSearchKeepsOnlySelectedOwnedUnit" />
+                    <include name="listMatchesCodesAndNamesOfBothOwnedUnits" />
+                    <include name="missingNameSearchRemovesBothPreviouslyVisibleUnits" />
+                </methods>
+            </class>
+            <class name="ProductsTest.UnitTest">
+                <methods>
+                    <include name="AddNewUnite" />
+                    <include name="AddUniteWithoutArabicName" />
+                    <include name="DeleteUnite" />
+                    <include name="EditUnite" />
+                    <include name="PR_CancelDelete" />
+                    <include name="PR_CancelEdit" />
+                    <include name="PR_CancelNew" />
+                    <include name="PR_ExportExcel" />
+                    <include name="PR_ExportPdf" />
+                    <include name="PR_ListStructure" />
+                    <include name="PR_OptionalEnglish" />
+                    <include name="PR_SearchAndReset" />
+                </methods>
+            </class>
+            <class name="Purches.PurchaseDocumentListValuesTest">
+                <methods>
+                    <include name="savedCreditDocumentMatchesItsVisibleRowStockAndSupplierEffect" />
+                </methods>
+            </class>
+            <class name="Purches.PurchaseEndToEndTest">
+                <methods>
+                    <include name="editedInvoiceThenReturnUsesUpdatedQuantityAndValue" />
+                    <include name="fractionalPurchaseThenLinkedReturnRestoresBalances" />
+                    <include name="orderThenInvoiceThenReturnRestoresSupplierAndStock" />
+                </methods>
+            </class>
+            <class name="Purches.PurchaseInvoiceCoverageTest">
+                <methods>
+                    <include name="cashDocumentUsesOwnedPayment" />
+                    <include name="deletesOnlyOwnedDocument" />
+                    <include name="emptyDocumentCannotSave" />
+                    <include name="fixedDiscountRecalculates" />
+                    <include name="fractionalQuantityPersists" />
+                    <include name="missingStoreCannotSave" />
+                    <include name="missingSupplierCannotSave" />
+                    <include name="negativePriceCannotSave" />
+                    <include name="negativeQuantityCannotSave" />
+                    <include name="newClearsUnsavedLines" />
+                    <include name="percentageDiscountRecalculates" />
+                    <include name="removedItemIsNotSaved" />
+                    <include name="savedDocumentCanBeEdited" />
+                    <include name="savedDocumentReopensWithOwnedValues" />
+                    <include name="savesAndPrintsOwnedDocument" />
+                    <include name="savesOwnedItemByBarcode" />
+                    <include name="savesOwnedItemByName" />
+                    <include name="savesOwnedItemFromPicker" />
+                    <include name="twoOwnedItemsPersist" />
+                    <include name="unicodeNotesPersist" />
+                    <include name="zeroQuantityCannotSave" />
+                </methods>
+            </class>
+            <class name="Purches.PurchaseInvoiceTaxReviewTest">
+                <methods>
+                    <include name="reviewPurchaseInvoice" />
+                </methods>
+            </class>
+            <class name="Purches.PurchaseLinkedCoverageTest">
+                <methods>
+                    <include name="linkedReturnCannotExceedSourceQuantity" />
+                    <include name="linkedReturnKeepsOriginalQuantity" />
+                    <include name="ownedOrderConvertsToPurchase" />
+                </methods>
+            </class>
+            <class name="Purches.PurchaseListCoverageTest">
+                <methods>
+                    <include name="clearCodeRestoresSupplierScope" />
+                    <include name="conflictingFiltersAreEmpty" />
+                    <include name="dateRangeDoesNotLeaveStaleRows" />
+                    <include name="exactCodeFilter" />
+                    <include name="exportsExcel" />
+                    <include name="exportsPdf" />
+                    <include name="pageSizePreservesResults" />
+                    <include name="referenceFilter" />
+                    <include name="sortKeepsOwnedDocuments" />
+                    <include name="supplierFilterIsOwned" />
+                    <include name="unmatchedCodeClearsRows" />
+                </methods>
+            </class>
+            <class name="Purches.PurchaseNetBasedDraftTest">
+                <methods>
+                    <include name="movementDiscountAndVatMatchIndependentRecipe" />
+                </methods>
+            </class>
+            <class name="Purches.PurchaseOrderCoverageTest">
+                <methods>
+                    <include name="cashDocumentUsesOwnedPayment" />
+                    <include name="cashOrderCreatesReceiptWithoutStockMovement" />
+                    <include name="creditOrderDoesNotCreatePaymentOrChangeBalances" />
+                    <include name="deletesOnlyOwnedDocument" />
+                    <include name="emptyDocumentCannotSave" />
+                    <include name="fractionalQuantityPersists" />
+                    <include name="missingStoreCannotSave" />
+                    <include name="missingSupplierCannotSave" />
+                    <include name="negativePriceCannotSave" />
+                    <include name="negativeQuantityCannotSave" />
+                    <include name="newClearsUnsavedLines" />
+                    <include name="removedItemIsNotSaved" />
+                    <include name="savedDocumentCanBeEdited" />
+                    <include name="savedDocumentReopensWithOwnedValues" />
+                    <include name="savesAndPrintsOwnedDocument" />
+                    <include name="savesOwnedItemByBarcode" />
+                    <include name="savesOwnedItemByName" />
+                    <include name="savesOwnedItemFromPicker" />
+                    <include name="twoOwnedItemsPersist" />
+                    <include name="unicodeNotesPersist" />
+                    <include name="zeroQuantityCannotSave" />
+                </methods>
+            </class>
+            <class name="Purches.PurchaseReportContentTest">
+                <methods>
+                    <include name="filteredReportMatchesSavedUntaxablePurchaseAndExcludesOtherSupplier" />
+                </methods>
+            </class>
+            <class name="Purches.PurchaseReturnCoverageTest">
+                <methods>
+                    <include name="cashDocumentUsesOwnedPayment" />
+                    <include name="deletesOnlyOwnedDocument" />
+                    <include name="emptyDocumentCannotSave" />
+                    <include name="fixedDiscountRecalculates" />
+                    <include name="fractionalQuantityPersists" />
+                    <include name="missingStoreCannotSave" />
+                    <include name="missingSupplierCannotSave" />
+                    <include name="negativePriceCannotSave" />
+                    <include name="negativeQuantityCannotSave" />
+                    <include name="newClearsUnsavedLines" />
+                    <include name="percentageDiscountRecalculates" />
+                    <include name="removedItemIsNotSaved" />
+                    <include name="savedDocumentCanBeEdited" />
+                    <include name="savedDocumentReopensWithOwnedValues" />
+                    <include name="savesAndPrintsOwnedDocument" />
+                    <include name="savesOwnedItemByBarcode" />
+                    <include name="savesOwnedItemByName" />
+                    <include name="savesOwnedItemFromPicker" />
+                    <include name="twoOwnedItemsPersist" />
+                    <include name="unicodeNotesPersist" />
+                    <include name="zeroQuantityCannotSave" />
+                </methods>
+            </class>
+            <class name="Purches.PurchaseSettlementEndToEndTest">
+                <methods>
+                    <include name="creditPurchaseThenPartialAndFinalPayment" />
+                    <include name="fullPaymentThenDeletionRestoresSupplierDebt" />
+                    <include name="paymentEditAndDeleteRecalculateSupplierDebt" />
+                </methods>
+            </class>
+            <class name="Purches.PurchaseSmokeTest">
+                <methods>
+                    <include name="savesOwnedCreditPurchase" />
+                </methods>
+            </class>
+            <class name="Purches.ReturnOrderTest">
+                <methods>
+                    <include name="AddPurchesBillsByBarcodTest" />
+                    <include name="AddPurchesBillsByNameTest" />
+                    <include name="AddPurchesBillsWithSaveBuutonTest" />
+                    <include name="AddReturnOrderTest" />
+                    <include name="AddReturnOrderTestWithDiscount" />
+                    <include name="AddWithOutProduct" />
+                    <include name="AddWithOutSupplier" />
+                    <include name="DeleteReturnOrderTest" />
+                </methods>
+            </class>
+            <class name="Purches.SupplyChainEndToEndTest">
+                <methods>
+                    <include name="bothReturnsAndReverseTransferRestoreTheWholeChain" />
+                    <include name="fractionalSupplyChainPreservesQuantitiesAndAmounts" />
+                    <include name="partialSaleReturnKeepsRemainingDestinationStockAndDebt" />
+                    <include name="partialTransferAndSaleRetainUnsoldStockInBothStores" />
+                    <include name="purchaseTransferAndSaleKeepStockAndPartyLedgersConsistent" />
+                    <include name="supplyChainThenCollectionAndSupplierPaymentClearBothDebts" />
+                </methods>
+            </class>
+            <class name="Purches.purchOrderTest">
+                <methods>
+                    <include name="AddPurchesOrderByBarcodTest" />
+                    <include name="AddPurchesOrderByNameTest" />
+                    <include name="AddWithOutProduct" />
+                    <include name="AddWithOutSupplier" />
+                    <include name="DeleteAll" />
+                    <include name="TransToPurchaseBill" />
+                    <include name="purchOrderTest" />
+                </methods>
+            </class>
+            <class name="SpecialSalesTest.KitchenOrdersCoverageTest">
+                <methods>
+                    <include name="preparesDeliversAndClosesOnlyOwnedOrder" />
+                </methods>
+            </class>
+            <class name="SpecialSalesTest.PointCustomerReportContentTest">
+                <methods>
+                    <include name="codeAndPhoneMatchContactIdentityDateNotesAndInvoiceAmounts" />
+                    <include name="conflictingPhoneAndInvoiceCodeExcludeBothContactRows" />
+                    <include name="matchingPhoneKeepsOwnInvoiceAndExcludesOtherContact" />
+                </methods>
+            </class>
+            <class name="SpecialSalesTest.PointOfSaleTest">
+                <methods>
+                    <include name="barcodeAddsItem" />
+                    <include name="cancellingDeleteKeepsInvoice" />
+                    <include name="deletingSavedInvoiceRestoresStock" />
+                    <include name="editingSavedQuantityAppliesOnlyDifference" />
+                    <include name="fractionalQuantity" />
+                    <include name="localHoldDoesNotDeductStock" />
+                    <include name="multipleItems" />
+                    <include name="ownedDefaultsAndChannel" />
+                    <include name="paymentTypeSwitch" />
+                    <include name="printsSavedReceiptWithoutPostingAgain" />
+                    <include name="quantityButtons" />
+                    <include name="removeCartLine" />
+                    <include name="savesAndPrintsOneInvoice" />
+                    <include name="savesCashWithOwnedPayment" />
+                    <include name="savesCreditAndDeductsStock" />
+                </methods>
+            </class>
+            <class name="SpecialSalesTest.PosInvoiceTaxReviewTest">
+                <methods>
+                    <include name="reviewSpecialInvoice" />
+                </methods>
+            </class>
+            <class name="SpecialSalesTest.RestaurantAdditionalTaxBoundaryTest">
+                <methods>
+                    <include name="savedBoundaryAndFractionalTotalsMatchIndependentRecipe" />
+                </methods>
+            </class>
+            <class name="SpecialSalesTest.RestaurantAdditionalTaxOrderTest">
+                <methods>
+                    <include name="savedOrderPreservesAdditionalTaxAndDeductsStockOnce" />
+                </methods>
+            </class>
+            <class name="SpecialSalesTest.RestaurantAdditionalTaxReturnTest">
+                <methods>
+                    <include name="linkedReturnRefundsOriginalAdditionalTaxAndVat" />
+                </methods>
+            </class>
+            <class name="SpecialSalesTest.RestaurantAdditionalTaxSmokeTest">
+                <methods>
+                    <include name="discountPrecedesAdditionalTax" />
+                    <include name="mixedItemsExcludeNonSubjectItemFromAdditionalTax" />
+                    <include name="subjectItemAdditionalTaxMatchesIndependentOracle" />
+                </methods>
+            </class>
+            <class name="SpecialSalesTest.RestaurantDiscountReferenceTest">
+                <methods>
+                    <include name="closedPaidRestaurantInvoicePreservesSelectedDiscountType" />
+                </methods>
+            </class>
+            <class name="SpecialSalesTest.RestaurantDiscountReportContentTest">
+                <methods>
+                    <include name="conflictingCustomerRemovesPreviouslyVisibleDiscountInvoice" />
+                    <include name="earlierEndDateRemovesPreviouslyVisibleDiscountInvoice" />
+                    <include name="selectedCustomerShowsClosedDiscountInvoiceAmountsAndTotals" />
+                    <include name="selectedDiscountTypeShowsItsClosedInvoice" />
+                </methods>
+            </class>
+            <class name="SpecialSalesTest.RestaurantInvoiceTaxReviewTest">
+                <methods>
+                    <include name="reviewSpecialInvoice" />
+                </methods>
+            </class>
+            <class name="SpecialSalesTest.RestaurantInvoiceTest">
+                <methods>
+                    <include name="addingToHoldDeductsOnlyIncrement" />
+                    <include name="catalogAddsItem" />
+                    <include name="deletingPaidOrderRestoresStock" />
+                    <include name="deliveryAndExternal" />
+                    <include name="fractionalQuantity" />
+                    <include name="holdDeductsStockImmediately" />
+                    <include name="ownedDefaultsAndChannel" />
+                    <include name="payingHoldDoesNotDeductAgain" />
+                    <include name="printsPaidReceiptWithoutPostingAgain" />
+                    <include name="quantityButtons" />
+                    <include name="removeCartLine" />
+                    <include name="reopeningHoldKeepsItems" />
+                    <include name="reopeningHoldKeepsNotes" />
+                    <include name="savesAndPrintsOneInvoice" />
+                    <include name="savesPaidExternalOrder" />
+                </methods>
+            </class>
+            <class name="SpecialSalesTest.RestaurantItemBasedAdditionalTaxTest">
+                <methods>
+                    <include name="exemptItemsRemainVatExemptWithAdditionalTax" />
+                </methods>
+            </class>
+            <class name="SpecialSalesTest.RestaurantMinimumAdditionalTaxTest">
+                <methods>
+                    <include name="savesMinimumAdditionalTaxPerUnitBeforeQuantity" />
+                </methods>
+            </class>
+            <class name="SpecialSalesTest.RestaurantScreenAccessTest">
+                <methods>
+                    <include name="restaurantSpecificScreenMountsForCurrentActivity" />
+                </methods>
+            </class>
+            <class name="SpecialSalesTest.SelectedRestaurantPolicyTest">
+                <methods>
+                    <include name="selectedVatPolicySavesTaxableItemsAndSupportedExemptions" />
+                </methods>
+            </class>
+            <class name="SpecialSalesTest.TableQrReportContentTest">
+                <methods>
+                    <include name="selectedTableNumberMatchesAndQrElementHasNoRenderingError" />
+                </methods>
+            </class>
+            <class name="StoreTest.AdditionOrderTest">
+                <methods>
+                    <include name="AddAdditionByBarcode" />
+                    <include name="AddAdditionOrderTestByName" />
+                    <include name="AddOldDate" />
+                    <include name="AdditionOrderTest" />
+                    <include name="AssertAgentRequired" />
+                    <include name="AssertCustomerRequired" />
+                    <include name="AssertDistributionEntityRequired" />
+                    <include name="AssertErrorWhenSavingWithoutProducts" />
+                    <include name="AssertItemTypeRequired" />
+                    <include name="DeleteAddition" />
+                    <include name="EditAddition" />
+                    <include name="SM_AgentIdentity" />
+                    <include name="SM_CancelCreation" />
+                    <include name="SM_CancelDelete" />
+                    <include name="SM_CancelEdit" />
+                    <include name="SM_DecimalQuantity" />
+                    <include name="SM_DestinationIdentity" />
+                    <include name="SM_DuplicateItem" />
+                    <include name="SM_ExportExcel" />
+                    <include name="SM_ExportPdf" />
+                    <include name="SM_LineCalculations" />
+                    <include name="SM_ListStructure" />
+                    <include name="SM_NegativeQuantity" />
+                    <include name="SM_NotesRoundTrip" />
+                    <include name="SM_PrimaryPartyIdentity" />
+                    <include name="SM_RemoveItem" />
+                    <include name="SM_RequiredStore" />
+                    <include name="SM_SearchAndReset" />
+                    <include name="SM_StockBalanceBoundary" />
+                    <include name="SM_ZeroQuantity" />
+                </methods>
+            </class>
+            <class name="StoreTest.DamageAdjustmentTest">
+                <methods>
+                    <include name="AddDamageAdjustmentByBarcodeTest" />
+                    <include name="AddDamageAdjustmentByNameTest" />
+                    <include name="AddDamageAdjustmentTest" />
+                    <include name="AddOldDateTest" />
+                    <include name="AddProductWithoutQuantityTest" />
+                    <include name="DeleteDamageAdjustment" />
+                    <include name="EditAddDamageAdjustment" />
+                    <include name="SM_CancelCreation" />
+                    <include name="SM_CancelDelete" />
+                    <include name="SM_CancelEdit" />
+                    <include name="SM_DecimalQuantity" />
+                    <include name="SM_DuplicateItem" />
+                    <include name="SM_ExportExcel" />
+                    <include name="SM_ExportPdf" />
+                    <include name="SM_LineCalculations" />
+                    <include name="SM_ListStructure" />
+                    <include name="SM_NegativeQuantity" />
+                    <include name="SM_NotesRoundTrip" />
+                    <include name="SM_RemoveItem" />
+                    <include name="SM_RequiredStore" />
+                    <include name="SM_SearchAndReset" />
+                    <include name="SM_StockBalanceBoundary" />
+                    <include name="SM_ZeroQuantity" />
+                </methods>
+            </class>
+            <class name="StoreTest.ExchangeOrderTest">
+                <methods>
+                    <include name="AddExchangeByBarcode" />
+                    <include name="AddExchangeByName" />
+                    <include name="AddExchangeWithItemsList" />
+                    <include name="AddOldDate" />
+                    <include name="AssertAgentRequired" />
+                    <include name="AssertCustomerRequired" />
+                    <include name="AssertDistributionEntityRequired" />
+                    <include name="AssertErrorWhenSavingWithoutProducts" />
+                    <include name="AssertItemTypeRequired" />
+                    <include name="DeleteExchange" />
+                    <include name="EditExchange" />
+                    <include name="SM_CancelCreation" />
+                    <include name="SM_CancelDelete" />
+                    <include name="SM_CancelEdit" />
+                    <include name="SM_DecimalQuantity" />
+                    <include name="SM_DuplicateItem" />
+                    <include name="SM_ExportExcel" />
+                    <include name="SM_ExportPdf" />
+                    <include name="SM_LineCalculations" />
+                    <include name="SM_ListStructure" />
+                    <include name="SM_NegativeQuantity" />
+                    <include name="SM_NotesRoundTrip" />
+                    <include name="SM_RemoveItem" />
+                    <include name="SM_RequiredStore" />
+                    <include name="SM_SearchAndReset" />
+                    <include name="SM_StockBalanceBoundary" />
+                    <include name="SM_ZeroQuantity" />
+                </methods>
+            </class>
+            <class name="StoreTest.ExchangeTransferReportContentTest">
+                <methods>
+                    <include name="SM_CancelCreation" />
+                    <include name="SM_CancelDelete" />
+                    <include name="SM_CancelEdit" />
+                    <include name="SM_DecimalQuantity" />
+                    <include name="SM_DuplicateItem" />
+                    <include name="SM_ExportExcel" />
+                    <include name="SM_ExportPdf" />
+                    <include name="SM_LineCalculations" />
+                    <include name="SM_ListStructure" />
+                    <include name="SM_NegativeQuantity" />
+                    <include name="SM_RemoveItem" />
+                    <include name="SM_RequiredStore" />
+                    <include name="SM_SearchAndReset" />
+                    <include name="SM_StockBalanceBoundary" />
+                    <include name="SM_ZeroQuantity" />
+                    <include name="exchangeDetailMatchesDestinationCodeNotesAndIndependentCostTotals" />
+                    <include name="exchangeTotalMatchesItemBarcodeUnitAndThreeUnitCost" />
+                    <include name="transferReportMatchesDocumentNotesDateItemUnitAndIndependentCost" />
+                </methods>
+            </class>
+            <class name="StoreTest.InventoryReportContentTest">
+                <methods>
+                    <include name="cancelCreationPreservesStock" />
+                    <include name="draftCostValueReportMatchesIndependentShortageValueAndTotals" />
+                    <include name="draftQuantityReportMatchesBookActualShortageAndZeroOverflow" />
+                    <include name="draftSaleValueReportMatchesIndependentShortageValueAndTotals" />
+                    <include name="reopensCapturedInventoryDocument" />
+                    <include name="savesFractionalQuantityAndChecksStockEffect" />
+                </methods>
+            </class>
+            <class name="StoreTest.ManufacturingSalesEndToEndTest">
+                <methods>
+                    <include name="SM_CancelCreation" />
+                    <include name="SM_CancelDelete" />
+                    <include name="SM_CancelEdit" />
+                    <include name="SM_DecimalQuantity" />
+                    <include name="SM_DuplicateItem" />
+                    <include name="SM_ExportExcel" />
+                    <include name="SM_ExportPdf" />
+                    <include name="SM_LineCalculations" />
+                    <include name="SM_ListStructure" />
+                    <include name="SM_NegativeQuantity" />
+                    <include name="SM_RemoveItem" />
+                    <include name="SM_RequiredStore" />
+                    <include name="SM_SearchAndReset" />
+                    <include name="SM_StockBalanceBoundary" />
+                    <include name="SM_ZeroQuantity" />
+                    <include name="manufacturingThenSellingConsumesComponentsOnlyOnce" />
+                    <include name="manufacturingTransferAndFractionalSaleRetainUnsoldProduct" />
+                </methods>
+            </class>
+            <class name="StoreTest.ManufacturingTest">
+                <methods>
+                    <include name="AddManufacturingByBarcodeTest" />
+                    <include name="AddManufacturingByNameTest" />
+                    <include name="AddManufacturingTest" />
+                    <include name="AssertErorrPopUpWhenAddProuctWithOutStore" />
+                    <include name="AssertStorePopUpWhenAddProuctWithOutBalancee" />
+                    <include name="AssertStoreRequired" />
+                    <include name="DeleteManufacturingByBarcodeTest" />
+                    <include name="SM_CancelCreation" />
+                    <include name="SM_CancelDelete" />
+                    <include name="SM_CancelEdit" />
+                    <include name="SM_DecimalQuantity" />
+                    <include name="SM_DuplicateItem" />
+                    <include name="SM_EditManufacturing" />
+                    <include name="SM_ExportExcel" />
+                    <include name="SM_ExportPdf" />
+                    <include name="SM_LineCalculations" />
+                    <include name="SM_ListStructure" />
+                    <include name="SM_NegativeQuantity" />
+                    <include name="SM_RemoveItem" />
+                    <include name="SM_RequiredStore" />
+                    <include name="SM_SearchAndReset" />
+                    <include name="SM_StockBalanceBoundary" />
+                    <include name="SM_ZeroQuantity" />
+                </methods>
+            </class>
+            <class name="StoreTest.OverflowAdjustmentCoverageTest">
+                <methods>
+                    <include name="adjustmentScreenDoesNotOfferIndependentCreationOrDeletion" />
+                    <include name="generatedFractionalAdjustmentMatchesOwnedItemAndStock" />
+                    <include name="reopeningAdjustmentDoesNotPostStockAgain" />
+                </methods>
+            </class>
+            <class name="StoreTest.ShortageAdjustmentCoverageTest">
+                <methods>
+                    <include name="adjustmentScreenDoesNotOfferIndependentCreationOrDeletion" />
+                    <include name="generatedFractionalAdjustmentMatchesOwnedItemAndStock" />
+                    <include name="reopeningAdjustmentDoesNotPostStockAgain" />
+                </methods>
+            </class>
+            <class name="StoreTest.StocktakingCoverageTest">
+                <methods>
+                    <include name="cancelCreationPreservesStock" />
+                    <include name="reopensCapturedInventoryDocument" />
+                    <include name="savesFractionalQuantityAndChecksStockEffect" />
+                </methods>
+            </class>
+            <class name="StoreTest.StocktakingDraftListValuesTest">
+                <methods>
+                    <include name="cancelCreationPreservesStock" />
+                    <include name="draftRowShowsItsCodeDateStoreAndNewStatusWithoutChangingStock" />
+                    <include name="reopenedDraftRetainsFractionalActualQuantityAndNotesWithoutChangingStock" />
+                    <include name="reopensCapturedInventoryDocument" />
+                    <include name="savesFractionalQuantityAndChecksStockEffect" />
+                </methods>
+            </class>
+            <class name="StoreTest.StoreCodeFilterValuesTest">
+                <methods>
+                    <include name="SM_CancelCreation" />
+                    <include name="SM_CancelDelete" />
+                    <include name="SM_CancelEdit" />
+                    <include name="SM_DecimalQuantity" />
+                    <include name="SM_DuplicateItem" />
+                    <include name="SM_ExportExcel" />
+                    <include name="SM_ExportPdf" />
+                    <include name="SM_LineCalculations" />
+                    <include name="SM_ListStructure" />
+                    <include name="SM_NegativeQuantity" />
+                    <include name="SM_RemoveItem" />
+                    <include name="SM_RequiredStore" />
+                    <include name="SM_SearchAndReset" />
+                    <include name="SM_StockBalanceBoundary" />
+                    <include name="SM_ZeroQuantity" />
+                    <include name="clearingCodeRestoresBothOwnedDocumentsAndTheirValues" />
+                    <include name="matchingCodeShowsOnlyItsDocumentAndCorrectVisibleValues" />
+                    <include name="missingCodeClearsThePreviouslyDisplayedDocument" />
+                </methods>
+            </class>
+            <class name="StoreTest.TransBetweenStoreTest">
+                <methods>
+                    <include name="AssertErorrWhenChosenOneStore" />
+                    <include name="AssertToStoreRequired" />
+                    <include name="CantChosenSameStore" />
+                    <include name="CantSaveWithOutChosenProduct" />
+                    <include name="DeleteAllTest" />
+                    <include name="EditTransBetweenStore" />
+                    <include name="SM_CancelCreation" />
+                    <include name="SM_CancelDelete" />
+                    <include name="SM_CancelEdit" />
+                    <include name="SM_DecimalQuantity" />
+                    <include name="SM_DuplicateItem" />
+                    <include name="SM_ExportExcel" />
+                    <include name="SM_ExportPdf" />
+                    <include name="SM_LineCalculations" />
+                    <include name="SM_ListStructure" />
+                    <include name="SM_NegativeQuantity" />
+                    <include name="SM_NotesRoundTrip" />
+                    <include name="SM_RemoveItem" />
+                    <include name="SM_RequiredStore" />
+                    <include name="SM_SearchAndReset" />
+                    <include name="SM_StockBalanceBoundary" />
+                    <include name="SM_ZeroQuantity" />
+                    <include name="TransBetweenStoreAddWWithBarcodeTest" />
+                    <include name="TransBetweenStoreAddWithNameTest" />
+                    <include name="TransBetweenStoreTest" />
+                </methods>
+            </class>
+            <class name="StoreTest.WarehouseEndToEndTest">
+                <methods>
+                    <include name="SM_CancelCreation" />
+                    <include name="SM_CancelDelete" />
+                    <include name="SM_CancelEdit" />
+                    <include name="SM_DecimalQuantity" />
+                    <include name="SM_DuplicateItem" />
+                    <include name="SM_ExportExcel" />
+                    <include name="SM_ExportPdf" />
+                    <include name="SM_LineCalculations" />
+                    <include name="SM_ListStructure" />
+                    <include name="SM_NegativeQuantity" />
+                    <include name="SM_RemoveItem" />
+                    <include name="SM_RequiredStore" />
+                    <include name="SM_SearchAndReset" />
+                    <include name="SM_StockBalanceBoundary" />
+                    <include name="SM_ZeroQuantity" />
+                    <include name="fractionalRoundTripPreservesBothStoreBalances" />
+                    <include name="manufactureThenTransferThenIssueFinishedProduct" />
+                    <include name="receiptThenTransferThenIssueFromDestination" />
+                    <include name="receiptTransferAndDamagePreserveUnrelatedStock" />
+                    <include name="transferThenReverseTransferRestoresBothStores" />
+                </methods>
+            </class>
+            <class name="StoreTest.WarehouseReportContentTest">
+                <methods>
+                    <include name="SM_CancelCreation" />
+                    <include name="SM_CancelDelete" />
+                    <include name="SM_CancelEdit" />
+                    <include name="SM_DecimalQuantity" />
+                    <include name="SM_DuplicateItem" />
+                    <include name="SM_ExportExcel" />
+                    <include name="SM_ExportPdf" />
+                    <include name="SM_LineCalculations" />
+                    <include name="SM_ListStructure" />
+                    <include name="SM_NegativeQuantity" />
+                    <include name="SM_RemoveItem" />
+                    <include name="SM_RequiredStore" />
+                    <include name="SM_SearchAndReset" />
+                    <include name="SM_StockBalanceBoundary" />
+                    <include name="SM_ZeroQuantity" />
+                    <include name="damageDetailMatchesCodeDateStoreCostAndTotals" />
+                    <include name="damageTotalMatchesSelectedStoreItemQuantityAndCostTotals" />
+                    <include name="receiptDetailCodeFilterMatchesSupplierLineAndCostTotals" />
+                    <include name="receiptTotalCodeFilterMatchesItemUnitQuantityAndCostValue" />
+                </methods>
+            </class>
+            <class name="SuiteSupport.BusinessProfileVerificationTest">
+                <methods>
+                    <include name="selectedBranchRetainsRequestedPolicies" />
+                </methods>
+            </class>
+        </classes>
+    </test>
 </suite>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: المتعامل الرئيسي؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="المتعامل الرئيسي" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+        <listener class-name="SuiteSupport.ScreenDataRows" />
+    </listeners>
+    <test name="المتعامل الرئيسي" preserve-order="true">
+        <parameter name="screen.rows.DealerModelTest.DealerListValuesTest" value="MAINDEALERS" />
+        <classes>
+            <class name="DealerModelTest.DealerListValuesTest">
+                <methods>
+                    <include name="ownedDealerNameAndCodeAppearUnderTheirColumns" />
+                </methods>
+            </class>
+            <class name="DealerModelTest.MainDealerTest">
+                <methods>
+                    <include name="MD_001_ListStructure" />
+                    <include name="MD_002_FormControls" />
+                    <include name="MD_003_ArabicNameRequired" />
+                    <include name="MD_004_KindRequired" />
+                    <include name="MD_005_CreateCustomer" />
+                    <include name="MD_006_CreateSupplier" />
+                    <include name="MD_007_EditOwnedRecord" />
+                    <include name="MD_008_DeleteOwnedRecord" />
+                    <include name="MD_009_CloseCreationFormWithoutSaving" />
+                    <include name="MD_010_CancelEditWithoutSaving" />
+                    <include name="MD_011_CancelDelete" />
+                    <include name="MD_090_ExportPdf" />
+                    <include name="MD_091_ExportExcel" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

@@ -4,15 +4,14 @@ package Purches;
 
 import static Purches.PurchaseFixtureEndpoints.*;
 
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 final class PurchaseTestData implements AutoCloseable {
     record Record(String endpoint, Object id, String name, Map<String, Object> values)
@@ -70,7 +69,7 @@ final class PurchaseTestData implements AutoCloseable {
                                 Plugin_ERP.Util.VueComponentAccess.execute(
                                         d,
                                         "return"
-                                            + " Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)"));
+                                                + " Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)"));
         Object currentOrigin =
                 Plugin_ERP.Util.VueComponentAccess.execute(driver, "return location.origin");
         origin = currentOrigin instanceof String value ? value : "offline";

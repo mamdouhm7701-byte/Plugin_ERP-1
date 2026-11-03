@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: حالة خط السير؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="حالة خط السير" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+        <listener class-name="SuiteSupport.ScreenDataRows" />
+    </listeners>
+    <test name="حالة خط السير" preserve-order="true">
+        <parameter name="screen.rows.Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest" value="STATUS" />
+        <parameter name="screen.rows.Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest" value="STATUS" />
+        <classes>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest">
+                <methods>
+                    <include name="clearingSearchRestoresOriginalVisibleRows" />
+                    <include name="exactNameFilterReturnsOnlyOwnedRecordWithItsValues" />
+                    <include name="unmatchedSearchRemovesPreviousOwnedResult" />
+                </methods>
+            </class>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest">
+                <methods>
+                    <include name="listShowsOwnedMasterCodeNameAndAssignedAccount" />
+                </methods>
+            </class>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.RoutLineTest">
+                <methods>
+                    <include name="RL_001_ListStructure" />
+                    <include name="RL_002_FormControls" />
+                    <include name="RL_003_CreateAndVerify" />
+                    <include name="RL_004_ArabicNameRequired" />
+                    <include name="RL_007_CollectionTypeAndLocationOff" />
+                    <include name="RL_014_CloseWithoutSave" />
+                    <include name="RL_021_EditOwned" />
+                    <include name="RL_022_CancelEdit" />
+                    <include name="RL_023_DeleteOwned" />
+                    <include name="RL_024_CancelDelete" />
+                    <include name="RL_032_PersistAfterRefresh" />
+                </methods>
+            </class>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.RouteStatusListValuesTest">
+                <methods>
+                    <include name="listShowsSavedDocumentTypeForExactOwnedStatus" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

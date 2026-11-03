@@ -1,10 +1,9 @@
 /* شرح الملف: يراجع حدود تغيير إعدادات فرع التجربة: يقبل العلمين المحددين فقط، ويرفض القيم الناقصة، ويثبت إعادة كل إعداد لقيمته الأصلية حتى لو لم يكتمل التغيير. لا يفتح البرنامج ولا يغير بياناته. */
 package TestSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.util.*;
 
 public final class OwnedBranchOptionsTest {
     @Test

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: سند صرف مورد؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="سند صرف مورد" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+    </listeners>
+    <test name="سند صرف مورد" preserve-order="true">
+        <classes>
+            <class name="FinancialMovementsTest.SupplierBillOfExchangeTest">
+                <methods>
+                    <include name="AddOldDate" />
+                    <include name="AddSupplierBillOfExchangeTest" />
+                    <include name="AddSupplierBillWithSaveAndPrint" />
+                    <include name="AddSupplierBillWithSaveTest" />
+                    <include name="AssertRequiredErrorsMessageForAmount" />
+                    <include name="AssertRequiredErrorsMessageForPaymentMethod" />
+                    <include name="AssertRequiredErrorsMessageForPaymentMethodOption" />
+                    <include name="AssertRequiredErrorsMessageForSupplier" />
+                    <include name="DeleteSupplierBillTest" />
+                    <include name="EditSupplierBillAfterReport" />
+                    <include name="FM_CancelDelete" />
+                    <include name="FM_CancelEditWithoutSaving" />
+                    <include name="FM_CloseNewWithoutSaving" />
+                    <include name="FM_ExportExcel" />
+                    <include name="FM_ExportPdf" />
+                    <include name="FM_ListStructure" />
+                    <include name="FM_RejectNegativeAmount" />
+                    <include name="FM_RejectZeroAmount" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

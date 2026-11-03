@@ -4,14 +4,11 @@ package Invoice;
 import Plugin_ERP.BranchProfiles.BranchPolicies;
 import Plugin_ERP.BranchProfiles.BranchProfiles;
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
-
 import TestSupport.ReportTableAssertions;
-
-import org.testng.Assert;
-import org.testng.annotations.Test;
-
 import java.math.BigDecimal;
 import java.util.List;
+import org.testng.Assert;
+import org.testng.annotations.Test;
 
 public final class ReservationProgressReportContentTest extends ConcreteOwnedReportScenario {
     private BigDecimal stockBeforeReservation;

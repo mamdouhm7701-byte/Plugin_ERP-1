@@ -2,12 +2,9 @@
 package CoverageTest;
 
 import Plugin_ERP.System_Modules.Login.GenralAccountant.AccountTreePage.Kind;
-
 import TestSupport.BasicDataFixtures;
-
-import org.testng.Assert;
-
 import java.util.*;
+import org.testng.Assert;
 
 record AccountTreeFixturePair(
         BasicDataFixtures.Record target,

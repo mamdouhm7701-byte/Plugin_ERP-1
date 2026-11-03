@@ -6,12 +6,10 @@ import io.qameta.allure.Description;
 import io.qameta.allure.Story;
 import io.qameta.allure.model.Label;
 import io.qameta.allure.model.TestResult;
-
-import org.testng.Assert;
-import org.testng.annotations.Test;
-
 import java.lang.reflect.Method;
 import java.util.List;
+import org.testng.Assert;
+import org.testng.annotations.Test;
 
 public final class ScenarioReportCatalogTest {
     private static final String LIVE_CLASSES =

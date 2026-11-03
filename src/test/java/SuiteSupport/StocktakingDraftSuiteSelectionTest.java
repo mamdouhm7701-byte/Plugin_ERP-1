@@ -1,12 +1,11 @@
 /* شرح الملف: يتحقق أن مراجعة مسودة الجرد تختار حالتي الاستعراض والتفاصيل فقط، وتبقى في الريجريشن دون تكرار الحالات العامة أو زيادة التشغيل السريع. */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.XmlClass;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class StocktakingDraftSuiteSelectionTest {
     private static final String TYPE = "StoreTest.StocktakingDraftListValuesTest";

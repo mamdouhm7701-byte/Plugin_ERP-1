@@ -4,15 +4,12 @@ package StoreTest;
 
 import Plugin_ERP.System_Modules.Login.StoreModel.*;
 import Plugin_ERP.Tests.LoginTest.BaseTest;
-
 import io.qameta.allure.*;
-
+import java.math.BigDecimal;
+import java.util.*;
 import org.openqa.selenium.*;
 import org.testng.Assert;
 import org.testng.annotations.*;
-
-import java.math.BigDecimal;
-import java.util.*;
 
 public abstract class StoreScenarioTest extends BaseTest {
     final org.openqa.selenium.WebDriver caseDriver() {

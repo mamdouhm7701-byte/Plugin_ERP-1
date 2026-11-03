@@ -1,11 +1,10 @@
 /* شرح الملف: يقرأ القيم التي يراها المستخدم تحت أعمدة صف محدد بالكود، ويرفض خلط الأعمدة أو الصفوف. */
 package Plugin_ERP.Util;
 
-import org.openqa.selenium.*;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.time.Duration;
 import java.util.*;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public final class DisplayedTableRow {
     private DisplayedTableRow() {}
@@ -159,6 +158,9 @@ public final class DisplayedTableRow {
                                 try {
                                     fields = values(row);
                                 } catch (IllegalArgumentException loadingRow) {
+                                    Plugin_ERP.Bots.LogUtils.debug(
+                                            "Waiting for a rendered list row with all expected"
+                                                    + " columns");
                                     continue;
                                 }
                                 if (code.equals(fields.get("الكود"))) return fields;

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: جهات الصرف؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="جهات الصرف" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+        <listener class-name="SuiteSupport.ScreenDataRows" />
+    </listeners>
+    <test name="جهات الصرف" preserve-order="true">
+        <parameter name="screen.rows.Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest" value="DESTINATION" />
+        <parameter name="screen.rows.Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest" value="DESTINATION" />
+        <classes>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest">
+                <methods>
+                    <include name="bothOwnedRowsShowCorrectValuesInListsWithoutSearch" />
+                </methods>
+            </class>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest">
+                <methods>
+                    <include name="listShowsOwnedMasterCodeNameAndAssignedAccount" />
+                </methods>
+            </class>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.DisEntTest">
+                <methods>
+                    <include name="DE_001_ListStructureIsDisplayed" />
+                    <include name="DE_002_FormControlsAreDisplayed" />
+                    <include name="DE_003_CreateAndVerifyEntity" />
+                    <include name="DE_004_ArabicNameIsRequired" />
+                    <include name="DE_005_WhitespaceNameIsRejected" />
+                    <include name="DE_007_AccountCanBeOmitted" />
+                    <include name="DE_014_CloseWithoutSaving" />
+                    <include name="DE_021_EditOwnedEntity" />
+                    <include name="DE_022_CancelEditRetainsOriginal" />
+                    <include name="DE_023_DeleteOwnedEntity" />
+                    <include name="DE_024_CancelDeleteRetainsEntity" />
+                    <include name="DE_032_PersistsAfterRefresh" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

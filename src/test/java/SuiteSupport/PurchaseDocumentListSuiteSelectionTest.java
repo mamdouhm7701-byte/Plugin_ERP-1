@@ -1,12 +1,11 @@
 /* شرح الملف: يتحقق أن مراجعة صفوف مستندات الشراء تشغل الأنواع الثلاثة فقط وتدخل المشتريات مرة واحدة، دون إضافة وقت للحزم السريعة أو توازٍ غير مثبت. */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.XmlClass;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class PurchaseDocumentListSuiteSelectionTest {
     private static final String TYPE = "Purches.PurchaseDocumentListValuesTest";

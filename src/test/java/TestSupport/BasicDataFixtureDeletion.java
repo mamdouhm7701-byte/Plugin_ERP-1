@@ -7,7 +7,6 @@ import static TestSupport.BasicDataFixtures.fields;
 
 import TestSupport.BasicDataFixtures.Record;
 import TestSupport.BasicDataFixturesApi.ApiFailure;
-
 import java.util.*;
 
 final class BasicDataFixtureDeletion {
@@ -43,7 +42,7 @@ final class BasicDataFixtureDeletion {
                                 || owned.get("sourceTransactionId") != null))
                     throw new AssertionError(
                             "Refusing independent cleanup of closed or source-linked voucher"
-                                + " history");
+                                    + " history");
                 api.call("delete", record.endpoint(), fields("id", record.id()));
                 verifiedRecord = data.read(record);
                 if (verifiedRecord == null) return;

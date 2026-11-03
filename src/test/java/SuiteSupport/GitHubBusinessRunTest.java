@@ -1,0 +1,103 @@
+/* شرح الملف: يثبت أن تشغيل GitHub يقرأ الاختيارات كاملة والأسرار من البيئة فقط، ويرفض أي اختيار غير صالح قبل تجهيز الفرع. */
+package SuiteSupport;
+
+import java.util.*;
+import org.json.JSONObject;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+public final class GitHubBusinessRunTest {
+    @Test
+    public void unsuccessfulCleanupOrCapacityBlockCannotTurnIntoGreenWorkflow() {
+        Assert.assertEquals(GitHubBusinessRun.completionExit(0, true, false, false), 2);
+        Assert.assertEquals(GitHubBusinessRun.completionExit(0, true, true, true), 2);
+        Assert.assertEquals(GitHubBusinessRun.completionExit(1, true, true, false), 1);
+        Assert.assertEquals(GitHubBusinessRun.completionExit(0, true, true, false), 0);
+        Assert.assertEquals(GitHubBusinessRun.completionExit(2, false, false, false), 2);
+    }
+
+    private Map<String, String> settings() {
+        return new HashMap<>(
+                Map.of(
+                        "ERP_URL",
+                        "https://example.invalid",
+                        "ERP_USERNAME",
+                        "fixture-user",
+                        "ERP_PASSWORD",
+                        "fixture-value",
+                        "ERP_RUN_OPTIONS",
+                        new JSONObject(
+                                        Map.of(
+                                                "suite",
+                                                "Smoke",
+                                                "environment",
+                                                "Cloud",
+                                                "tenant",
+                                                "qa",
+                                                "activity",
+                                                "RESTAURANT",
+                                                "tax",
+                                                "ITEM_BASED",
+                                                "discount",
+                                                "ITEMS",
+                                                "stocktaking",
+                                                "CONTINUOUS",
+                                                "additional_tax",
+                                                true,
+                                                "browsers",
+                                                "3"))
+                                .toString()));
+    }
+
+    @Test
+    public void preservesAllBusinessOptionsAndKeepsCredentialsOutOfDescriptions() {
+        var choice = GitHubBusinessRun.selection(settings());
+        try {
+            Assert.assertEquals(choice.level(), "Smoke");
+            Assert.assertEquals(choice.workers(), 3);
+            Assert.assertEquals(choice.execution(), "LocalHeadless");
+            Assert.assertEquals(choice.business().tax().name(), "ITEM_BASED");
+            Assert.assertEquals(choice.business().discount().name(), "ITEMS");
+            Assert.assertEquals(choice.business().stocktaking().name(), "CONTINUOUS");
+            Assert.assertTrue(choice.business().additionalTax());
+            Assert.assertFalse(choice.target().description().toString().contains("fixture-value"));
+        } finally {
+            choice.target().clearSecrets();
+        }
+    }
+
+    @Test
+    public void rejectsMissingSecretsInvalidWorkersAndAdditionalTaxOutsideRestaurants() {
+        var env = settings();
+        env.remove("ERP_PASSWORD");
+        Assert.expectThrows(IllegalArgumentException.class, () -> GitHubBusinessRun.selection(env));
+        var invalid = settings();
+        var options = new JSONObject(invalid.get("ERP_RUN_OPTIONS"));
+        options.put("browsers", 7);
+        invalid.put("ERP_RUN_OPTIONS", options.toString());
+        Assert.expectThrows(
+                IllegalArgumentException.class, () -> GitHubBusinessRun.selection(invalid));
+        options.put("browsers", 3).put("activity", "PUBLIC");
+        invalid.put("ERP_RUN_OPTIONS", options.toString());
+        Assert.expectThrows(
+                IllegalArgumentException.class, () -> GitHubBusinessRun.selection(invalid));
+    }
+
+    @Test
+    public void customSelectionAcceptsOnlyOrganizedErpScreenScope() {
+        var env = settings();
+        var options = new JSONObject(env.get("ERP_RUN_OPTIONS"));
+        options.put("suite", "Custom XML")
+                .put("xml_path", "suites/modules/basic-data/bank-testng.xml");
+        env.put("ERP_RUN_OPTIONS", options.toString());
+        var choice = GitHubBusinessRun.selection(env);
+        try {
+            Assert.assertTrue(choice.level().startsWith("XML:suites/modules/"));
+        } finally {
+            choice.target().clearSecrets();
+        }
+        options.put("xml_path", "hr-regression-testng.xml");
+        env.put("ERP_RUN_OPTIONS", options.toString());
+        Assert.expectThrows(IllegalArgumentException.class, () -> GitHubBusinessRun.selection(env));
+    }
+}

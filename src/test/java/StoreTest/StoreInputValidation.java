@@ -3,15 +3,12 @@
 package StoreTest;
 
 import Plugin_ERP.System_Modules.Login.StoreModel.*;
-
 import io.qameta.allure.*;
-
+import java.math.BigDecimal;
+import java.util.*;
 import org.openqa.selenium.*;
 import org.testng.Assert;
 import org.testng.annotations.*;
-
-import java.math.BigDecimal;
-import java.util.*;
 
 final class StoreInputValidation {
     private final StoreScenarioTest owner;

@@ -68,7 +68,8 @@ public class XmlReviewSuiteListener extends NativeInteractiveSuiteListener
         String cause = Objects.toString(failure.getMessage(), failure.getClass().getSimpleName());
         if (cause.contains("Another ERP run is active")
                 || cause.contains("ERP script run is still active"))
-            return "لم يبدأ تشغيل XML: فيه تشغيل ERP آخر شغال في الخلفية. انتظر اكتماله أو أوقفه ونظف بياناته قبل إعادة التشغيل. لا تشغل مجموعتين معًا على نفس البيانات.";
+            return "لم يبدأ تشغيل XML: فيه تشغيل ERP آخر شغال في الخلفية. انتظر اكتماله أو أوقفه"
+                    + " ونظف بياناته قبل إعادة التشغيل. لا تشغل مجموعتين معًا على نفس البيانات.";
         return "تعذر بدء مراجعة XML: " + cause;
     }
 
@@ -104,14 +105,19 @@ public class XmlReviewSuiteListener extends NativeInteractiveSuiteListener
                 int workers =
                         matrix && XmlSuiteCatalog.parallelReviewEnabled()
                                 ? Math.min(2, choice.workers())
-                                : 1;
+                                : matrix ? 1 : choice.workers();
                 var selection =
                         new BusinessRunDialog.Selection(
                                 request, choice.level(), choice.execution(), target, workers);
                 Path roundOutput = folder.resolve(tax.name());
                 var selected =
-                        XmlSuiteCatalog.plan(
-                                project, choice.level().substring(4), workers, roundOutput);
+                        matrix
+                                ? XmlSuiteCatalog.plan(
+                                        project, choice.level().substring(4), workers, roundOutput)
+                                : BusinessRunSuites.plan(
+                                        project, request, choice.level(), workers, roundOutput);
+                SuiteOrganization.apply(request, selected);
+                BusinessActivityApplicability.apply(request.activity(), selected);
                 // A policy owns one root suite so its branch survives all nested XML suites.
                 var root = new XmlSuite();
                 root.setName("XML / " + tax.code());

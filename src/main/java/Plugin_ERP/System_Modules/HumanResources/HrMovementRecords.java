@@ -43,9 +43,9 @@ public final class HrMovementRecords {
                 VueComponentAccess.executeAsync(
                         driver,
                         """
-            const done=arguments[arguments.length-1];erpVue.root().$store.dispatch('app/get',{url:arguments[0]})
-            .then(data=>done({ok:true,data})).catch(e=>done({ok:false,status:e?.status||e?.response?.status||0}));
-            """,
+                        const done=arguments[arguments.length-1];erpVue.root().$store.dispatch('app/get',{url:arguments[0]})
+                        .then(data=>done({ok:true,data})).catch(e=>done({ok:false,status:e?.status||e?.response?.status||0}));
+                        """,
                         url);
         if (!(raw instanceof Map<?, ?> response) || !Boolean.TRUE.equals(response.get("ok")))
             throw new IllegalStateException("تعذر تأكيد حركة الموظف؛ لن نعتبرها غير موجودة");
@@ -97,9 +97,9 @@ public final class HrMovementRecords {
                 VueComponentAccess.executeAsync(
                         driver,
                         """
-           const done=arguments[arguments.length-1];erpVue.root().$store.dispatch('app/get',{url:arguments[0],id:arguments[1]})
-             .then(data=>done({ok:true,data})).catch(e=>done({ok:false,status:e?.status||e?.response?.status||0}));
-           """,
+                        const done=arguments[arguments.length-1];erpVue.root().$store.dispatch('app/get',{url:arguments[0],id:arguments[1]})
+                          .then(data=>done({ok:true,data})).catch(e=>done({ok:false,status:e?.status||e?.response?.status||0}));
+                        """,
                         kind.endpoint,
                         movementId);
         if (!(raw instanceof Map<?, ?> response))
@@ -124,9 +124,9 @@ public final class HrMovementRecords {
         VueComponentAccess.executeAsync(
                 driver,
                 """
-           const done=arguments[arguments.length-1];erpVue.root().$store.dispatch('app/delete',{url:arguments[0],id:arguments[1]})
-            .then(()=>done({ok:true})).catch(e=>done({ok:false,status:e?.status||e?.response?.status||0}));
-           """,
+                const done=arguments[arguments.length-1];erpVue.root().$store.dispatch('app/delete',{url:arguments[0],id:arguments[1]})
+                 .then(()=>done({ok:true})).catch(e=>done({ok:false,status:e?.status||e?.response?.status||0}));
+                """,
                 kind.endpoint + (kind == Kind.VACATION ? "" : "/" + employeeId),
                 movementId);
         // لا نكرر طلب المسح حتى إذا انقطعت استجابته؛ نتحقق من نفس المعرف بالقراءة.
@@ -158,6 +158,8 @@ public final class HrMovementRecords {
                                             .equals(DisplayedTableRow.values(row).get(codeColumn)))
                                         return row;
                                 } catch (IllegalArgumentException loading) {
+                                    Plugin_ERP.Bots.LogUtils.debug(
+                                            "Waiting for complete HR movement list columns");
                                     /* صف التحميل لا يحتوي أعمدة الحركة بعد. */
                                 }
                             }

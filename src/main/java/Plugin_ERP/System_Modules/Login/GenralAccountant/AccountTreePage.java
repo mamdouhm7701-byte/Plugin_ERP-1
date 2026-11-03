@@ -2,14 +2,11 @@
 package Plugin_ERP.System_Modules.Login.GenralAccountant;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ScreenPage;
-
 import io.qameta.allure.Step;
-
-import org.openqa.selenium.*;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.time.Duration;
 import java.util.*;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public final class AccountTreePage {
     public enum Kind {

@@ -10,13 +10,13 @@ public final class SalesActionsPageTest {
         var summary =
                 SalesActionsPage.summaryText(
                         "1\n"
-                            + "نوع الحركة\n"
-                            + "فاتورة مبيعات\n"
-                            + "تاريخ الحركة\n"
-                            + "2026-11-02\n"
-                            + "نوع السداد\n"
-                            + "آجل\n"
-                            + "copy");
+                                + "نوع الحركة\n"
+                                + "فاتورة مبيعات\n"
+                                + "تاريخ الحركة\n"
+                                + "2026-11-02\n"
+                                + "نوع السداد\n"
+                                + "آجل\n"
+                                + "copy");
         Assert.assertEquals(summary.get("نوع الحركة"), "فاتورة مبيعات");
         Assert.assertEquals(summary.get("تاريخ الحركة"), "2026-11-02");
         Assert.assertEquals(summary.get("نوع السداد"), "آجل");
@@ -37,12 +37,12 @@ public final class SalesActionsPageTest {
                 () ->
                         SalesActionsPage.summaryText(
                                 "نوع الحركة\n"
-                                    + "فاتورة مبيعات\n"
-                                    + "تاريخ الحركة\n"
-                                    + "2026-11-02\n"
-                                    + "تاريخ الحركة\n"
-                                    + "2026-10-01\n"
-                                    + "نوع السداد\n"
-                                    + "آجل"));
+                                        + "فاتورة مبيعات\n"
+                                        + "تاريخ الحركة\n"
+                                        + "2026-11-02\n"
+                                        + "تاريخ الحركة\n"
+                                        + "2026-10-01\n"
+                                        + "نوع السداد\n"
+                                        + "آجل"));
     }
 }

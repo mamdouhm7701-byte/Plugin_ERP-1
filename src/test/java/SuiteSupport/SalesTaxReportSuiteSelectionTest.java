@@ -1,12 +1,11 @@
 /* شرح الملف: يثبت اختيار مراجعة محتوى ضريبة فاتورة واحدة في ملفها المستقل والمبيعات فقط، دون زيادة الحزم السريعة أو التوازي غير المعتمد. */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.XmlClass;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class SalesTaxReportSuiteSelectionTest {
     private static final String TYPE = "Invoice.SalesTaxReportContentTest";

@@ -3,16 +3,14 @@
 package ProductsTest;
 
 import ProductsTest.ProductsFixtureApi.ApiFailure;
-
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 final class ProductsTestData implements AutoCloseable {
 
@@ -46,7 +44,7 @@ final class ProductsTestData implements AutoCloseable {
                                 Plugin_ERP.Util.VueComponentAccess.execute(
                                         d,
                                         "return"
-                                            + " Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)"));
+                                                + " Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)"));
         Object currentOrigin =
                 Plugin_ERP.Util.VueComponentAccess.execute(driver, "return location.origin");
         origin = currentOrigin instanceof String value ? value : "offline";
@@ -186,7 +184,7 @@ final class ProductsTestData implements AutoCloseable {
                         Plugin_ERP.Util.VueComponentAccess.execute(
                                 driver,
                                 "const"
-                                    + " root=erpVue.root();if(root.$store.getters['app/currentBranch']?.id===arguments[0].id)root.$store.commit('app/setCurrentBranch',arguments[0])",
+                                        + " root=erpVue.root();if(root.$store.getters['app/currentBranch']?.id===arguments[0].id)root.$store.commit('app/setCurrentBranch',arguments[0])",
                                 branch));
     }
 

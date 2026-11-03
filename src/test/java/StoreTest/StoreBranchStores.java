@@ -6,10 +6,8 @@ package StoreTest;
 import static StoreTest.StoreTestData.fields;
 
 import StoreTest.StoreTestData.Record;
-
-import org.openqa.selenium.WebDriver;
-
 import java.util.*;
+import org.openqa.selenium.WebDriver;
 
 final class StoreBranchStores {
     private static final String BRANCH_STORE_LINK = "StoreBranchStoreMembership";
@@ -76,7 +74,7 @@ final class StoreBranchStores {
                         Plugin_ERP.Util.VueComponentAccess.execute(
                                 driver,
                                 "const"
-                                    + " root=erpVue.root();if(root.$store.getters['app/currentBranch']?.id===arguments[0].id)root.$store.commit('app/setCurrentBranch',arguments[0])",
+                                        + " root=erpVue.root();if(root.$store.getters['app/currentBranch']?.id===arguments[0].id)root.$store.commit('app/setCurrentBranch',arguments[0])",
                                 branch));
     }
 

@@ -1,10 +1,9 @@
 /* شرح الملف: يتأكد أن تصنيف فشل البحث يشترط وصول العبارة إلى حقل واحد وجدول واحد انتهى تحميله؛ يرفض التصنيف عند اختلاف العبارة أو وجود تحميل أو أكثر من جدول. */
 package TestSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.util.*;
 
 public final class MasterSearchFailureEvidenceTest {
     private Map<String, Object> state() {

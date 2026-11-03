@@ -1,12 +1,11 @@
 /* شرح الملف: يراجع أن ملفات القيود والمستخدمين تختار حالات البيانات المحددة لكل شاشة مرة واحدة فقط، وتبقيها خارج التشغيل السريع والتوازي غير المؤهل. */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.XmlClass;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class SavedContentSuiteSelectionTest {
     private static final Map<String, Set<String>> METHODS =

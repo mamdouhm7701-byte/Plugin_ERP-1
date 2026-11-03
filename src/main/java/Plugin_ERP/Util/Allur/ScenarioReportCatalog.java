@@ -6,11 +6,9 @@ import io.qameta.allure.Description;
 import io.qameta.allure.Story;
 import io.qameta.allure.model.Label;
 import io.qameta.allure.model.TestResult;
-
-import org.testng.annotations.Test;
-
 import java.lang.reflect.Method;
 import java.util.Map;
+import org.testng.annotations.Test;
 
 public final class ScenarioReportCatalog {
     private ScenarioReportCatalog() {}

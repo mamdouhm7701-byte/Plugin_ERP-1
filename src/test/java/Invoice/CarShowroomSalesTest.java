@@ -9,20 +9,17 @@ import Plugin_ERP.Business.Calculator.BranchInvoiceCalculator;
 import Plugin_ERP.Business.Calculator.PolicyInvoiceLine;
 import Plugin_ERP.Models.DiscountType;
 import Plugin_ERP.Util.FormInteractions;
-
 import io.qameta.allure.Allure;
-
+import java.math.BigDecimal;
+import java.time.Duration;
+import java.util.List;
+import java.util.Map;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
-
-import java.math.BigDecimal;
-import java.time.Duration;
-import java.util.List;
-import java.util.Map;
 
 public final class CarShowroomSalesTest extends SalesScenarioTest {
     private final java.util.List<FinancialMovementsTest.FinancialWorkflow> settlements =

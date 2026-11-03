@@ -4,11 +4,9 @@ package SuiteSupport;
 
 import Plugin_ERP.BranchProfiles.*;
 import Plugin_ERP.BranchProfiles.BranchPolicies.*;
-
-import org.testng.xml.*;
-
 import java.nio.file.*;
 import java.util.*;
+import org.testng.xml.*;
 
 final class BusinessRunSuites {
     private BusinessRunSuites() {}
@@ -30,12 +28,15 @@ final class BusinessRunSuites {
                             XmlSuiteCatalog.plan(project, level.substring(4), workers, output));
             initialApplicability.addAll(
                     BusinessActivityApplicability.apply(request.activity(), result));
-            new BusinessLevelSuitePolicy() {
-                @Override
-                Optional<BusinessRunRequest> selectedBusiness() {
-                    return Optional.of(request);
-                }
-            }.alter(result);
+            var policy =
+                    new BusinessLevelSuitePolicy() {
+                        @Override
+                        Optional<BusinessRunRequest> selectedBusiness() {
+                            return Optional.of(request);
+                        }
+                    };
+            policy.alter(result);
+            initialApplicability.addAll(policy.omissions());
         } else if (!level.equals("Business checks")) {
             result =
                     new ArrayList<>(
@@ -57,13 +58,18 @@ final class BusinessRunSuites {
             suite.setParallel(XmlSuite.ParallelMode.NONE);
             var test = new XmlTest(suite);
             test.setName("Selected activity and policies");
-            var classes = businessContracts(request);
+            var classes = SuiteOrganization.business(request, businessContracts(request));
             test.setXmlClasses(classes);
             result = new ArrayList<>(BusinessSuiteScheduling.partition(List.of(suite), workers));
         }
         if (level.equals("Sanity"))
             SanityScope.filter(result, System.getProperty("sanity.scope", "All"));
         var applicability = BusinessActivityApplicability.apply(request.activity(), result);
+        applicability.addAll(SuiteOrganization.apply(request, result));
+        if (!SuiteOrganization.hasCases(result))
+            throw new IllegalArgumentException(
+                    "لا توجد حالات مناسبة للنشاط والضريبة والإضافية المختارة؛ راجع وصف ملف الشاشة"
+                            + " وإعدادات التشغيل.");
         applicability.addAll(initialApplicability);
         Files.createDirectories(output);
         Files.writeString(
@@ -94,22 +100,22 @@ final class BusinessRunSuites {
                                         "limits",
                                         List.of(
                                                 "Selected workflows include owned chassis sales,"
-                                                    + " concrete stock, restaurant tables/kitchen"
-                                                    + " and contract billing; accepted evidence"
-                                                    + " distinguishes passing cases from confirmed"
-                                                    + " product failures",
+                                                        + " concrete stock, restaurant tables/kitchen"
+                                                        + " and contract billing; accepted evidence"
+                                                        + " distinguishes passing cases from confirmed"
+                                                        + " product failures",
                                                 "Periodic/continuous accounting entries are not"
                                                         + " inferred from stock quantity checks",
                                                 "Mixed-item movement discount allocation remains"
-                                                    + " outside the confirmed contracts; final-only"
-                                                    + " rounding checks retain observed product"
-                                                    + " failures",
+                                                        + " outside the confirmed contracts; final-only"
+                                                        + " rounding checks retain observed product"
+                                                        + " failures",
                                                 "Contract remaining quantities currently fail the"
                                                         + " confirmed business rule; those checks"
                                                         + " remain red",
                                                 "Concrete under-review save passes; native edit"
-                                                    + " displays empty UI despite loaded data and"
-                                                    + " remains a failing contract",
+                                                        + " displays empty UI despite loaded data and"
+                                                        + " remains a failing contract",
                                                 "Rendered reservation values and"
                                                         + " cars/drivers/customer-project delivery"
                                                         + " quantities and counts are verified for"
@@ -132,6 +138,10 @@ final class BusinessRunSuites {
         classes.add(new XmlClass("SuiteSupport.BusinessProfileVerificationTest"));
         switch (request.activity()) {
             case RESTAURANT -> {
+                var invoice = new XmlClass("SpecialSalesTest.RestaurantInvoiceTest");
+                invoice.setIncludedMethods(
+                        new ArrayList<>(List.of(new XmlInclude("savesPaidExternalOrder"))));
+                classes.add(invoice);
                 classes.add(new XmlClass("SpecialSalesTest.RestaurantScreenAccessTest"));
                 classes.add(new XmlClass("SpecialSalesTest.SelectedRestaurantPolicyTest"));
                 if (request.tax() == TaxPolicy.NET_BASED && !request.additionalTax()) {

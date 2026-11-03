@@ -3,12 +3,9 @@ package Plugin_ERP.System_Modules.Login.GenralAccountant;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ScreenPage;
 import Plugin_ERP.Util.DisplayedTableRow;
-
 import io.qameta.allure.Step;
-
-import org.openqa.selenium.WebDriver;
-
 import java.util.Map;
+import org.openqa.selenium.WebDriver;
 
 public final class VoucherListValuesPage extends ScreenPage {
     public VoucherListValuesPage(WebDriver driver) {

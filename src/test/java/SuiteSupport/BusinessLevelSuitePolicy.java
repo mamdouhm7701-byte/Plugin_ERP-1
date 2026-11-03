@@ -10,6 +10,12 @@ import org.testng.IAlterSuiteListener;
 import org.testng.xml.*;
 
 public class BusinessLevelSuitePolicy implements IAlterSuiteListener {
+    private List<Map<String, Object>> omissions = List.of();
+
+    List<Map<String, Object>> omissions() {
+        return List.copyOf(omissions);
+    }
+
     Optional<BusinessRunRequest> selectedBusiness() {
         return BranchProfiles.selected()
                 .map(
@@ -21,7 +27,9 @@ public class BusinessLevelSuitePolicy implements IAlterSuiteListener {
                                     && !Set.of("true", "false")
                                             .contains(Objects.toString(additional, "")))
                                 throw new IllegalStateException(
-                                        "Selected restaurant profile requires business.additionalTax=true or false; use ERP - Business run to prepare it automatically");
+                                        "Selected restaurant profile requires"
+                                                + " business.additionalTax=true or false; use ERP -"
+                                                + " Business run to prepare it automatically");
                             return new BusinessRunRequest(
                                     expected.activityType(),
                                     expected.discountLevel(),
@@ -34,6 +42,7 @@ public class BusinessLevelSuitePolicy implements IAlterSuiteListener {
     @Override
     public void alter(List<XmlSuite> suites) {
         var selected = selectedBusiness();
+        omissions = SuiteOrganization.apply(selected.orElse(null), suites);
         if (selected.isEmpty()) return;
         BusinessActivityApplicability.apply(selected.orElseThrow().activity(), suites);
         for (var original : new ArrayList<>(suites)) {

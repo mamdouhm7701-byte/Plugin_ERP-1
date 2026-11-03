@@ -2,12 +2,10 @@
 package SuiteSupport;
 
 import Plugin_ERP.BranchProfiles.BranchPolicies.TaxPolicy;
-
-import org.testng.Assert;
-import org.testng.annotations.Test;
-
 import java.nio.file.*;
 import java.util.List;
+import org.testng.Assert;
+import org.testng.annotations.Test;
 
 public final class XmlSuiteCatalogTest {
     @Test

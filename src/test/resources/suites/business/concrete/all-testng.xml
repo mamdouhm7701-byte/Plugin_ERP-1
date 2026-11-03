@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: كل بيزنس — الخرسانة؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="كل بيزنس — الخرسانة" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+    </listeners>
+    <test name="كل بيزنس — الخرسانة" preserve-order="true">
+        <classes>
+            <class name="CoverageTest.CastingTypesCoverageTest">
+                <methods>
+                    <include name="abandoningFormDoesNotSave" />
+                    <include name="cancelDeletionKeepsOwnedRecord" />
+                    <include name="cancelEditingKeepsOriginalNamesAndStoredDetails" />
+                    <include name="confirmDeletionRemovesOwnedRecord" />
+                    <include name="createsAndReadsBackExactOwnedRecord" />
+                    <include name="editsOwnedRecordWithoutCreatingAnother" />
+                    <include name="missingRequiredFieldCannotPersist" />
+                    <include name="savedNotesSurviveReopening" />
+                </methods>
+            </class>
+            <class name="CoverageTest.CastingTypesListValuesTest">
+                <methods>
+                    <include name="ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="clearingSearchRestoresBothRecordsWithCorrectCodes" />
+                    <include name="descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="exactNameSearchShowsOnlySelectedRecord" />
+                    <include name="listMatchesBothOwnedNamesAndCodes" />
+                    <include name="missingNameSearchReturnsNoRecords" />
+                </methods>
+            </class>
+            <class name="CoverageTest.CementTypesCoverageTest">
+                <methods>
+                    <include name="abandoningFormDoesNotSave" />
+                    <include name="cancelDeletionKeepsOwnedRecord" />
+                    <include name="cancelEditingKeepsOriginalNamesAndStoredDetails" />
+                    <include name="confirmDeletionRemovesOwnedRecord" />
+                    <include name="createsAndReadsBackExactOwnedRecord" />
+                    <include name="editsOwnedRecordWithoutCreatingAnother" />
+                    <include name="missingRequiredFieldCannotPersist" />
+                    <include name="savedNotesSurviveReopening" />
+                </methods>
+            </class>
+            <class name="CoverageTest.CementTypesListValuesTest">
+                <methods>
+                    <include name="ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="clearingSearchRestoresBothRecordsWithCorrectCodes" />
+                    <include name="descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="exactNameSearchShowsOnlySelectedRecord" />
+                    <include name="listMatchesBothOwnedNamesAndCodes" />
+                    <include name="missingNameSearchReturnsNoRecords" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ConcreteCarDetailsTest">
+                <methods>
+                    <include name="abandoningPlateEditKeepsSavedPlateAndAllCarDetails" />
+                    <include name="changingPlateUpdatesSameCarAndKeepsOtherDetails" />
+                    <include name="reopeningShowsExactCarNamesTypeAndPlate" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ConcreteCarsCoverageTest">
+                <methods>
+                    <include name="abandoningFormDoesNotSave" />
+                    <include name="cancelDeletionKeepsOwnedRecord" />
+                    <include name="cancelEditingKeepsOriginalNamesAndStoredDetails" />
+                    <include name="confirmDeletionRemovesOwnedRecord" />
+                    <include name="createsAndReadsBackExactOwnedRecord" />
+                    <include name="editsOwnedRecordWithoutCreatingAnother" />
+                    <include name="missingRequiredFieldCannotPersist" />
+                    <include name="savedNotesSurviveReopening" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ConcreteCarsListValuesTest">
+                <methods>
+                    <include name="ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="clearingSearchRestoresBothRecordsWithCorrectCodes" />
+                    <include name="descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="exactNameSearchShowsOnlySelectedRecord" />
+                    <include name="listMatchesBothOwnedNamesAndCodes" />
+                    <include name="missingNameSearchReturnsNoRecords" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ConcreteDriverEditDetailsTest">
+                <methods>
+                    <include name="cancellingNatureChangeKeepsOriginalPumpDriver" />
+                    <include name="changingNatureKeepsSameDriverIdentityAndReopenedChoice" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ConcreteDriverNatureTest">
+                <methods>
+                    <include name="cancellingClearedIdentityKeepsOriginalSavedDriverIdentity" />
+                    <include name="identityNumberInputRejectsAlphabeticCharacters" />
+                    <include name="savingDriverNaturePreservesIdentityAndReopenedSelection" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ConcreteDriversCoverageTest">
+                <methods>
+                    <include name="abandoningFormDoesNotSave" />
+                    <include name="cancelDeletionKeepsOwnedRecord" />
+                    <include name="cancelEditingKeepsOriginalNamesAndStoredDetails" />
+                    <include name="confirmDeletionRemovesOwnedRecord" />
+                    <include name="createsAndReadsBackExactOwnedRecord" />
+                    <include name="editsOwnedRecordWithoutCreatingAnother" />
+                    <include name="missingRequiredFieldCannotPersist" />
+                    <include name="savedNotesSurviveReopening" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ConcreteDriversListValuesTest">
+                <methods>
+                    <include name="ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="clearingSearchRestoresBothRecordsWithCorrectCodes" />
+                    <include name="descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="exactNameSearchShowsOnlySelectedRecord" />
+                    <include name="listMatchesBothOwnedNamesAndCodes" />
+                    <include name="missingNameSearchReturnsNoRecords" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ConcreteProjectsCoverageTest">
+                <methods>
+                    <include name="abandoningFormDoesNotSave" />
+                    <include name="cancelDeletionKeepsOwnedRecord" />
+                    <include name="cancelEditingKeepsOriginalNamesAndStoredDetails" />
+                    <include name="confirmDeletionRemovesOwnedRecord" />
+                    <include name="createsAndReadsBackExactOwnedRecord" />
+                    <include name="editsOwnedRecordWithoutCreatingAnother" />
+                    <include name="missingRequiredFieldCannotPersist" />
+                    <include name="savedNotesSurviveReopening" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ConcreteProjectsListValuesTest">
+                <methods>
+                    <include name="ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="clearingSearchRestoresBothRecordsWithCorrectCodes" />
+                    <include name="descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="exactNameSearchShowsOnlySelectedRecord" />
+                    <include name="listMatchesBothOwnedNamesAndCodes" />
+                    <include name="missingNameSearchReturnsNoRecords" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ConcreteReportRequestTest">
+                <methods>
+                    <include name="nativePreviewUsesSelectedReportAndCurrentBranch" />
+                </methods>
+            </class>
+            <class name="CoverageTest.MaxTemperaturesCoverageTest">
+                <methods>
+                    <include name="abandoningFormDoesNotSave" />
+                    <include name="cancelDeletionKeepsOwnedRecord" />
+                    <include name="cancelEditingKeepsOriginalNamesAndStoredDetails" />
+                    <include name="confirmDeletionRemovesOwnedRecord" />
+                    <include name="createsAndReadsBackExactOwnedRecord" />
+                    <include name="editsOwnedRecordWithoutCreatingAnother" />
+                    <include name="missingRequiredFieldCannotPersist" />
+                    <include name="savedNotesSurviveReopening" />
+                </methods>
+            </class>
+            <class name="CoverageTest.MaxTemperaturesListValuesTest">
+                <methods>
+                    <include name="ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="clearingSearchRestoresBothRecordsWithCorrectCodes" />
+                    <include name="descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="exactNameSearchShowsOnlySelectedRecord" />
+                    <include name="listMatchesBothOwnedNamesAndCodes" />
+                    <include name="missingNameSearchReturnsNoRecords" />
+                </methods>
+            </class>
+            <class name="Invoice.ConcreteOperationalReportTest">
+                <methods>
+                    <include name="ownedDeliveryReportsKeepQuantityIdentityAndCountsAfterBilling" />
+                </methods>
+            </class>
+            <class name="Invoice.ConcreteReservationReportTest">
+                <methods>
+                    <include name="renderedReservationMatchesOwnedQuantityAndValue" />
+                </methods>
+            </class>
+            <class name="Invoice.ConcreteStockJourneyTest">
+                <methods>
+                    <include name="deliveryConsumesOwnedStockWhenSaved" />
+                    <include name="directConcreteInvoiceDoesNotConsumeStock" />
+                    <include name="reservationLeavesStockUnchangedAndAppearsInDeliveryPicker" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

@@ -3,16 +3,12 @@ package CoverageTest;
 
 import Plugin_ERP.System_Modules.Login.GenralAccountant.AccountTreePage;
 import Plugin_ERP.System_Modules.Login.GenralAccountant.AccountTreePage.Kind;
-
 import TestSupport.BasicDataFixtures;
 import TestSupport.BasicDataScenarioTest;
-
 import io.qameta.allure.Allure;
-
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.*;
-
-import java.util.*;
 
 public final class AccountTreeValuesTest extends BasicDataScenarioTest {
     private final Map<Kind, AccountTreeFixturePair> fixtures = new EnumMap<>(Kind.class);

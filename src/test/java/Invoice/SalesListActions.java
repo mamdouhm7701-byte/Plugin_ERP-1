@@ -3,10 +3,8 @@
 package Invoice;
 
 import Plugin_ERP.System_Modules.Login.Invoice.InvoicListPage;
-
-import org.testng.Assert;
-
 import java.util.*;
+import org.testng.Assert;
 
 public abstract class SalesListActions extends SalesScenarioTest {
     protected String seedDate;

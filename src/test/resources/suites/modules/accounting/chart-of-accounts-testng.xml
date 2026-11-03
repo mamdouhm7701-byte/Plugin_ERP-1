@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: دليل الحسابات؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="دليل الحسابات" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+    </listeners>
+    <test name="دليل الحسابات" preserve-order="true">
+        <classes>
+            <class name="CoverageTest.AccountTableValuesTest">
+                <methods>
+                    <include name="clearingFilterRestoresOriginalVisibleTablePage" />
+                    <include name="codeFilterReturnsOnlyMatchingRootAndItsValues" />
+                    <include name="nameFilterReturnsOnlyMatchingRootAndItsValues" />
+                    <include name="tableShowsEachOwnedRootWithItsTypeLevelAndZeroBalance" />
+                    <include name="unmatchedFilterClearsPreviousMatchingRow" />
+                </methods>
+            </class>
+            <class name="CoverageTest.AccountTreeValuesTest">
+                <methods>
+                    <include name="clearingSearchRemovesHighlightAndKeepsBothRoots" />
+                    <include name="codeSearchHighlightsOnlyMatchingRoot" />
+                    <include name="nameSearchHighlightsOnlyMatchingRoot" />
+                    <include name="selectingEachRecordShowsItsOwnCodeNamesAndZeroBalances" />
+                    <include name="unmatchedSearchDoesNotHighlightEitherRoot" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ChartOfAccountsCoverageTest">
+                <methods>
+                    <include name="abandoningFormDoesNotSave" />
+                    <include name="cancelDeletionKeepsOwnedRecord" />
+                    <include name="confirmDeletionRemovesOwnedRecord" />
+                    <include name="createsAndReadsBackExactOwnedRecord" />
+                    <include name="editsOwnedRecordWithoutCreatingAnother" />
+                    <include name="missingRequiredFieldCannotPersist" />
+                    <include name="savedNotesSurviveReopening" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

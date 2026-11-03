@@ -2,11 +2,9 @@
 package Invoice;
 
 import io.qameta.allure.Story;
-
+import java.util.UUID;
 import org.testng.Assert;
 import org.testng.annotations.*;
-
-import java.util.UUID;
 
 public final class PostingCoverageTest extends SalesScenarioTest {
     private OwnedReportPosting activePosting;

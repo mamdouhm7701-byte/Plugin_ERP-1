@@ -2,10 +2,8 @@
 package Plugin_ERP.Util.Allur;
 
 import Plugin_ERP.Util.Allur.ReviewJson.*;
-
 import io.qameta.allure.listener.TestLifecycleListener;
 import io.qameta.allure.model.*;
-
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 

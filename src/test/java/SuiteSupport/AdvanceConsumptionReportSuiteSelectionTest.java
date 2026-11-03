@@ -1,12 +1,11 @@
 /* شرح الملف: يثبت اختيار حالات تقرير استهلاك الدفعة المقدمة الأربع للنشاط العام وضريبة الصافي فقط، دون إضافة إلى الحزم السريعة أو السماح بالتوازي. */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.XmlClass;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class AdvanceConsumptionReportSuiteSelectionTest {
     private static final String TYPE = "Invoice.AdvanceConsumptionReportContentTest";

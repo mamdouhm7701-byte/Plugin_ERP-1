@@ -5,7 +5,6 @@ package Invoice;
 import static Invoice.SalesTestData.fields;
 
 import Invoice.SalesTestData.Record;
-
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;

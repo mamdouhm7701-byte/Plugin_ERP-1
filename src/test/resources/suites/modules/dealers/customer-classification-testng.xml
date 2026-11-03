@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: تصنيف المتعاملين؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="تصنيف المتعاملين" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+        <listener class-name="SuiteSupport.ScreenDataRows" />
+    </listeners>
+    <test name="تصنيف المتعاملين" preserve-order="true">
+        <parameter name="screen.rows.DealerModelTest.DealerListValuesTest" value="CUSTOMERCLASS" />
+        <classes>
+            <class name="DealerModelTest.CustomerClassificationTest">
+                <methods>
+                    <include name="AddAgentClassification" />
+                    <include name="AddCustomerClassification" />
+                    <include name="AddSupplierClassification" />
+                    <include name="AssertMessageArabicName" />
+                    <include name="AssertMessageClassification" />
+                    <include name="CC_001_ClassificationListStructure" />
+                    <include name="CC_002_CloseClassificationFormWithoutSaving" />
+                    <include name="CC_003_CancelClassificationEditWithoutSaving" />
+                    <include name="CC_004_CancelClassificationDelete" />
+                    <include name="CC_005_OwnedClassificationCreateEditDelete" />
+                    <include name="Delete" />
+                    <include name="Edit" />
+                    <include name="ExportClassificationsToExcel" />
+                    <include name="ExportClassificationsToPdf" />
+                </methods>
+            </class>
+            <class name="DealerModelTest.DealerListValuesTest">
+                <methods>
+                    <include name="ownedDealerNameAndCodeAppearUnderTheirColumns" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

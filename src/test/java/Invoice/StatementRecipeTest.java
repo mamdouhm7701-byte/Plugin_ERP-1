@@ -2,11 +2,9 @@
 package Invoice;
 
 import Plugin_ERP.BranchProfiles.BranchPolicies.*;
-
+import java.math.BigDecimal;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.math.BigDecimal;
 
 public final class StatementRecipeTest {
     @Test

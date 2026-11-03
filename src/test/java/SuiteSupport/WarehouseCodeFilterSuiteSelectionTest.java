@@ -1,12 +1,11 @@
 /* شرح الملف: يراجع اختيار ست حالات بحث المخازن في الملف المستقل والمخازن فقط، دون تكرار الحالات الموروثة أو زيادة التشغيل السريع أو التوازي غير المثبت. */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.XmlClass;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class WarehouseCodeFilterSuiteSelectionTest {
     private static final String TYPE = "StoreTest.StoreCodeFilterValuesTest";

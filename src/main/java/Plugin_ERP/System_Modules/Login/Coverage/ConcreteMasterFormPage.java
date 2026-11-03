@@ -1,10 +1,9 @@
 /* شرح الملف: يدخل بيانات السيارة أو السائق الإضافية في شاشات الخرسانة: نوع السيارة ولوحتها وتواريخها، ورقم هوية سائق تجريبي ونوعه. يستخدم أزرار الشاشة نفسها عند فتح التعديل والحذف. */
 package Plugin_ERP.System_Modules.Login.Coverage;
 
-import org.openqa.selenium.*;
-
 import java.time.LocalDate;
 import java.util.concurrent.ThreadLocalRandom;
+import org.openqa.selenium.*;
 
 public final class ConcreteMasterFormPage {
     private final WebDriver driver;

@@ -2,12 +2,9 @@
 package Plugin_ERP.Tests.LoginTest.BasicDataTest;
 
 import Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest.Master;
-
 import TestSupport.BasicDataFixtures;
-
-import org.testng.Assert;
-
 import java.util.*;
+import org.testng.Assert;
 
 record BasicMasterFixture(
         BasicDataFixtures.Record record,

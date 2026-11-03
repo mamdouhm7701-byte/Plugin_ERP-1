@@ -4,12 +4,10 @@
 package SuiteSupport;
 
 import Plugin_ERP.Util.*;
-
-import org.openqa.selenium.WebDriver;
-
 import java.nio.file.*;
 import java.time.Duration;
 import java.util.*;
+import org.openqa.selenium.WebDriver;
 
 public final class CapacityPreflight {
     private CapacityPreflight() {}
@@ -116,7 +114,7 @@ public final class CapacityPreflight {
                 unavailable(
                         output,
                         "Subscription dashboard did not expose capacity; runtime protection remains"
-                            + " active");
+                                + " active");
                 return;
             }
             @SuppressWarnings("unchecked")
@@ -147,7 +145,7 @@ public final class CapacityPreflight {
                                 reason,
                                 "note",
                                 "Snapshot only; unadvertised limits remain unknown. In-flight use"
-                                    + " by others may change headroom.")));
+                                        + " by others may change headroom.")));
         if (exhausted.isPresent()) {
             RunEnvironmentGate.current().blockCapacity(exhausted.get());
             throw new IllegalStateException("ENVIRONMENT_BLOCKED: LICENSE_CAPACITY; " + reason);
@@ -187,6 +185,6 @@ public final class CapacityPreflight {
                                 reason)));
         Plugin_ERP.Bots.LogUtils.warn(
                 "Capacity preflight unavailable; limits are unknown and runtime protection remains"
-                    + " active.");
+                        + " active.");
     }
 }

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: اشعار خصم مورد؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="اشعار خصم مورد" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+        <listener class-name="SuiteSupport.ScreenDataRows" />
+    </listeners>
+    <test name="اشعار خصم مورد" preserve-order="true">
+        <parameter name="screen.rows.FinancialMovementsTest.OtherFinancialListValuesTest" value="true" />
+        <classes>
+            <class name="FinancialMovementsTest.OtherFinancialListValuesTest">
+                <methods>
+                    <include name="discountListShowsItsOwnDealerDateAndValue" />
+                </methods>
+            </class>
+            <class name="FinancialMovementsTest.SupplierDiscountNoticeTest">
+                <methods>
+                    <include name="AddSupplierDiscountNoticeAnd_VerifyCalculationsAndCustom" />
+                    <include name="AddSupplierDiscountNoticeAnd_VerifyCalculationsAndReport" />
+                    <include name="AddSupplierDiscountNoticeAnd_VerifyCalculationsAndSave" />
+                    <include name="Delete" />
+                    <include name="EditSupplierDiscountNoticeAnd_VerifyCalculationsAndReport" />
+                    <include name="FM_CancelDelete" />
+                    <include name="FM_CancelEditWithoutSaving" />
+                    <include name="FM_CloseNewWithoutSaving" />
+                    <include name="FM_ExportExcel" />
+                    <include name="FM_ExportPdf" />
+                    <include name="FM_ListStructure" />
+                    <include name="FM_RejectNegativeAmount" />
+                    <include name="FM_RejectZeroAmount" />
+                    <include name="InvalidAgentName" />
+                    <include name="InvalidDate" />
+                    <include name="InvalidValue" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

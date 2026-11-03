@@ -3,17 +3,13 @@ package StoreTest;
 
 import Plugin_ERP.System_Modules.Login.StoreModel.StocktakingDraftPage;
 import Plugin_ERP.Util.DocumentDates;
-
 import TestSupport.DisplayedRowAssertions;
-
 import io.qameta.allure.Allure;
-
-import org.testng.Assert;
-import org.testng.annotations.Test;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Map;
+import org.testng.Assert;
+import org.testng.annotations.Test;
 
 public final class StocktakingDraftListValuesTest extends InventoryCoverageScenario {
     protected String endpoint() {

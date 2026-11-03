@@ -2,13 +2,12 @@
  */
 package Plugin_ERP.System_Modules.Login.BasicData;
 
+import java.lang.reflect.Proxy;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.lang.reflect.Proxy;
-import java.util.concurrent.atomic.AtomicInteger;
 
 public final class GridProviderWaitTest {
     @Test
@@ -23,7 +22,7 @@ public final class GridProviderWaitTest {
                                     if (!method.getName().equals("executeScript")) {
                                         throw new AssertionError(
                                                 "العد يجب أن يستخدم لقطة واحدة بدل الاحتفاظ بعناصر"
-                                                    + " الصفوف: "
+                                                        + " الصفوف: "
                                                         + method.getName());
                                     }
                                     String script = (String) args[0];
@@ -54,7 +53,7 @@ public final class GridProviderWaitTest {
                                             Assert.assertTrue(
                                                     reads.get() >= 4,
                                                     "Count must follow the completed, stable"
-                                                        + " provider");
+                                                            + " provider");
                                             return 1L;
                                         }
                                         return switch (reads.incrementAndGet()) {

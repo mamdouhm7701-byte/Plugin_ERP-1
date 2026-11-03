@@ -3,9 +3,7 @@ package CoverageTest;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ConcreteMasterFormPage;
 import Plugin_ERP.System_Modules.Login.Coverage.ScreenPage;
-
 import TestSupport.BasicDataScenarioTest;
-
 import org.testng.Assert;
 import org.testng.annotations.*;
 

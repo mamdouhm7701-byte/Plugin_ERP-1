@@ -4,13 +4,10 @@ package FinancialMovementsTest;
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
 import Plugin_ERP.System_Modules.Login.FinancialMovements.*;
 import Plugin_ERP.Util.PrintedInvoiceAssertions.Cell;
-
 import TestSupport.ReportTableAssertions;
-
-import org.testng.annotations.Test;
-
 import java.time.LocalDate;
 import java.util.*;
+import org.testng.annotations.Test;
 
 public final class TransferBalanceReportContentTest extends FinancialScenarioTest {
     protected FinancialMovementKind kind() {

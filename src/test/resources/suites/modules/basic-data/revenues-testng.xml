@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: الإيرادات؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="الإيرادات" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+        <listener class-name="SuiteSupport.ScreenDataRows" />
+    </listeners>
+    <test name="الإيرادات" preserve-order="true">
+        <parameter name="screen.rows.Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest" value="INCOME" />
+        <parameter name="screen.rows.Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest" value="INCOME" />
+        <classes>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest">
+                <methods>
+                    <include name="clearingSearchRestoresOriginalVisibleRows" />
+                    <include name="exactNameFilterReturnsOnlyOwnedRecordWithItsValues" />
+                    <include name="unmatchedSearchRemovesPreviousOwnedResult" />
+                </methods>
+            </class>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest">
+                <methods>
+                    <include name="listShowsOwnedMasterCodeNameAndAssignedAccount" />
+                </methods>
+            </class>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.RevenuesTest">
+                <methods>
+                    <include name="REV_001_ListStructure" />
+                    <include name="REV_002_FormControls" />
+                    <include name="REV_003_CreateAndVerify" />
+                    <include name="REV_004_ArabicNameRequired" />
+                    <include name="REV_005_WhitespaceRejected" />
+                    <include name="REV_007_OptionalFields" />
+                    <include name="REV_014_CloseWithoutSave" />
+                    <include name="REV_021_EditOwned" />
+                    <include name="REV_022_CancelEdit" />
+                    <include name="REV_023_DeleteOwned" />
+                    <include name="REV_024_CancelDelete" />
+                    <include name="REV_032_PersistAfterRefresh" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

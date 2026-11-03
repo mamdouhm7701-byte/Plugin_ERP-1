@@ -2,9 +2,7 @@
 package FinancialMovementsTest;
 
 import Plugin_ERP.Util.PrintedInvoiceAssertions.Cell;
-
 import TestSupport.ReportTableAssertions;
-
 import java.time.LocalDate;
 import java.util.List;
 

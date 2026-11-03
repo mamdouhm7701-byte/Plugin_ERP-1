@@ -1,13 +1,12 @@
 /* شرح الملف: يتحقق أن اختفاء رسالة النجاح تلقائيًا أثناء إغلاقها لا يعطل الحالة، وأن الزر الظاهر يغلق فعليًا. */
 package Plugin_ERP.System_Modules.Login.Coverage;
 
-import org.openqa.selenium.*;
-import org.testng.Assert;
-import org.testng.annotations.Test;
-
 import java.lang.reflect.Proxy;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
+import org.openqa.selenium.*;
+import org.testng.Assert;
+import org.testng.annotations.Test;
 
 public final class ScreenSuccessDismissalTest {
     private WebDriver driver(java.util.function.Supplier<List<WebElement>> rows) {

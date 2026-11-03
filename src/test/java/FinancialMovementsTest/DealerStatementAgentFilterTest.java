@@ -4,15 +4,11 @@ package FinancialMovementsTest;
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
 import Plugin_ERP.System_Modules.Login.FinancialMovements.*;
 import Plugin_ERP.Util.PrintedInvoiceAssertions.Cell;
-
 import TestSupport.ReportTableAssertions;
-
 import io.qameta.allure.Allure;
-
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.*;
-
-import java.util.*;
 
 public final class DealerStatementAgentFilterTest extends FinancialScenarioTest {
     private FinancialMovementKind selected = FinancialMovementKind.RECEIPT;

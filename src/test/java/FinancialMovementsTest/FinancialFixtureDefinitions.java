@@ -5,7 +5,6 @@ package FinancialMovementsTest;
 import static FinancialMovementsTest.FinancialTestData.fields;
 
 import FinancialMovementsTest.FinancialTestData.Record;
-
 import java.util.List;
 import java.util.Map;
 

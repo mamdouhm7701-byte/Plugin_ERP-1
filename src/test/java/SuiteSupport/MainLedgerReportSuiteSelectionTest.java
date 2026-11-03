@@ -1,12 +1,11 @@
 /* شرح الملف: يثبت اختيار حالتي كشف الأستاذ بالرئيسي فقط مرة واحدة في المبيعات وملف المراجعة، دون توسيع الحزم السريعة أو توازٍ غير مثبت. */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.XmlClass;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class MainLedgerReportSuiteSelectionTest {
     private static final String TYPE = "Invoice.MainLedgerReportContentTest";

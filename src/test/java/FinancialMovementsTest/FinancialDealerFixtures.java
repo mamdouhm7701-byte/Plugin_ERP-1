@@ -4,10 +4,8 @@ package FinancialMovementsTest;
 import static FinancialMovementsTest.FinancialTestData.fields;
 
 import FinancialMovementsTest.FinancialTestData.Record;
-
-import org.testng.Assert;
-
 import java.util.*;
+import org.testng.Assert;
 
 final class FinancialDealerFixtures {
     private final FinancialTestData data;

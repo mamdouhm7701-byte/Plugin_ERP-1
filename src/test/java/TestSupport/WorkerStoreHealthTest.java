@@ -1,16 +1,15 @@
 /* شرح الملف: يفحص مطابقة هوية المخزن ورصيد حسابه، ويرفض الرصيد المفقود أو غير المفهوم بدل اعتباره صفرًا. */
 package TestSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.*;
-
-import java.util.*;
 
 public final class WorkerStoreHealthTest {
     @Test(
             description =
                     "PERF-STORE-001-M17: تعريف المخزن دون حقل الفرع يظل قابلًا للفحص مع تحقق الربط"
-                        + " عند المزود")
+                            + " عند المزود")
     public void storeDefinitionMayOmitBranchWhileAccountAndIdentityRemainRequired() {
         var value = store();
         value.remove("branchId");

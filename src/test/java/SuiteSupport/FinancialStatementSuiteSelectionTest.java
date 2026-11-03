@@ -1,11 +1,10 @@
 /* شرح الملف: يتأكد أن مراجعات القوائم المالية الأربع تظهر مرة واحدة في ملفها وفي المبيعات، وتظل متتابعة لأن بياناتها مرحلة وثابتة داخل المجموعة. لا يكررها في ملفات التشغيل السريعة. */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class FinancialStatementSuiteSelectionTest {
     private List<String> classes(String file) throws Exception {

@@ -4,9 +4,7 @@
 package Invoice;
 
 import Plugin_ERP.System_Modules.Login.Invoice.SalesActionsPage;
-
 import io.qameta.allure.Story;
-
 import org.testng.Assert;
 import org.testng.annotations.Test;
 

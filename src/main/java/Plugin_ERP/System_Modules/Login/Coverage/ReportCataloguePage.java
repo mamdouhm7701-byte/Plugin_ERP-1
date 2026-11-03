@@ -4,14 +4,11 @@ package Plugin_ERP.System_Modules.Login.Coverage;
 import Plugin_ERP.Bots.WaitActions;
 import Plugin_ERP.Util.PrintedInvoiceAssertions;
 import Plugin_ERP.Util.VueComponentAccess;
-
 import io.qameta.allure.Step;
-
-import org.openqa.selenium.*;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.time.Duration;
 import java.util.*;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public final class ReportCataloguePage implements AutoCloseable {
     private final WebDriver driver;
@@ -47,8 +44,8 @@ public final class ReportCataloguePage implements AutoCloseable {
                                         VueComponentAccess.execute(
                                                 d,
                                                 "const"
-                                                    + " vm=erpVue.root().$router.currentRoute.matched.at(-1).instances.default;return"
-                                                    + " vm.selectedReport===arguments[0]",
+                                                        + " vm=erpVue.root().$router.currentRoute.matched.at(-1).instances.default;return"
+                                                        + " vm.selectedReport===arguments[0]",
                                                 reportKey)));
     }
 
@@ -72,7 +69,7 @@ public final class ReportCataloguePage implements AutoCloseable {
                                             .findElements(
                                                     By.xpath(
                                                             "//*[self::label or"
-                                                                + " self::legend][normalize-space(.)="
+                                                                    + " self::legend][normalize-space(.)="
                                                                     + ScreenPage.literal(label)
                                                                     + "]/following::input[contains(@class,'vs__search')][1]"))
                                             .stream()
@@ -83,10 +80,10 @@ public final class ReportCataloguePage implements AutoCloseable {
                                                                     .findElement(
                                                                             By.xpath(
                                                                                     "ancestor::div[contains(concat('"
-                                                                                        + " ',normalize-space(@class),'"
-                                                                                        + " '),'"
-                                                                                        + " v-select"
-                                                                                        + " ')][1]"))
+                                                                                            + " ',normalize-space(@class),'"
+                                                                                            + " '),'"
+                                                                                            + " v-select"
+                                                                                            + " ')][1]"))
                                                                     .findElements(
                                                                             By.cssSelector(
                                                                                     ".vs__selected"))
@@ -163,7 +160,7 @@ public final class ReportCataloguePage implements AutoCloseable {
                 field.equals("fromDate")
                         ? "normalize-space(.)='من تاريخ'"
                         : "normalize-space(.)='الي تاريخ' or normalize-space(.)='الى تاريخ' or"
-                              + " normalize-space(.)='إلى تاريخ'";
+                                + " normalize-space(.)='إلى تاريخ'";
         return By.xpath(
                 "//fieldset[@label-text='"
                         + field

@@ -2,7 +2,6 @@
 package Plugin_ERP.System_Modules.Login.FinancialMovements;
 
 import Plugin_ERP.Util.DisplayedTableRow;
-
 import java.util.*;
 
 final class FinancialTransferColumns {

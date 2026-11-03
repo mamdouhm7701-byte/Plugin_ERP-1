@@ -1,0 +1,143 @@
+/* شرح الملف: يشغل الحزمة المختارة من GitHub بنفس تجهيز الفرع والتنظيف، دون نافذة اختيارات أو حفظ بيانات الدخول. */
+package SuiteSupport;
+
+import Plugin_ERP.BranchProfiles.*;
+import Plugin_ERP.BranchProfiles.BranchPolicies.*;
+import java.nio.file.*;
+import java.util.*;
+import org.json.JSONObject;
+
+public final class GitHubBusinessRun {
+    private GitHubBusinessRun() {}
+
+    static int completionExit(int result, boolean created, boolean cleaned, boolean blocked) {
+        return created && !cleaned || blocked ? 2 : result;
+    }
+
+    static BusinessRunDialog.Selection selection(Map<String, String> env) {
+        var options = new JSONObject(required(env, "ERP_RUN_OPTIONS"));
+        String level = options.getString("suite");
+        if (level.equals("Custom XML")) {
+            String path = options.getString("xml_path");
+            if (!path.startsWith("suites/modules/") && !path.startsWith("suites/business/"))
+                throw new IllegalArgumentException(
+                        "Custom XML must select organized ERP screen/module paths");
+            level = "XML:" + path;
+        } else if (!Set.of("Smoke", "Sanity", "E2E", "Regression", "Business checks")
+                .contains(level)) throw new IllegalArgumentException("Unsupported suite");
+        int workers = options.getInt("browsers");
+        if (workers < 1 || workers > 6) throw new IllegalArgumentException("Choose 1–6 browsers");
+        var request =
+                new BusinessRunRequest(
+                        ActivityType.valueOf(options.getString("activity")),
+                        DiscountLevel.valueOf(options.getString("discount")),
+                        TaxPolicy.valueOf(options.getString("tax")),
+                        StocktakingMethod.valueOf(options.getString("stocktaking")),
+                        options.getBoolean("additional_tax"));
+        var target =
+                new BusinessRunTarget(
+                        options.getString("environment"),
+                        options.getString("tenant"),
+                        required(env, "ERP_URL"),
+                        required(env, "ERP_USERNAME"),
+                        required(env, "ERP_PASSWORD").toCharArray());
+        return new BusinessRunDialog.Selection(request, level, "LocalHeadless", target, workers);
+    }
+
+    private static String required(Map<String, String> env, String name) {
+        String value = env.get(name);
+        if (value == null || value.isBlank())
+            throw new IllegalArgumentException("Missing GitHub setting: " + name);
+        return value;
+    }
+
+    public static void main(String[] args) throws Exception {
+        System.setProperty("java.awt.headless", "true");
+        System.setProperty("allure.report.open", "false");
+        System.setProperty("BrowserType", "Chrome");
+        String runKey = System.getenv("GITHUB_RUN_ID");
+        String attempt = System.getenv("GITHUB_RUN_ATTEMPT");
+        runKey =
+                runKey != null
+                                && runKey.matches("[0-9]+")
+                                && attempt != null
+                                && attempt.matches("[0-9]+")
+                        ? runKey + "-" + attempt
+                        : UUID.randomUUID().toString();
+        Path output = Path.of("target/github-run").resolve(runKey);
+        System.setProperty("allure.results.directory", output.resolve("allure-results").toString());
+        System.setProperty("allure.report.directory", output.resolve("allure-report").toString());
+        var choice = selection(System.getenv());
+        Files.createDirectories(output);
+        var created = new java.util.concurrent.atomic.AtomicBoolean();
+        var cleaned = new java.util.concurrent.atomic.AtomicBoolean();
+        var listener =
+                new BusinessRunListener() {
+                    @Override
+                    void confirmedBranchCreated(BranchProfile profile) {
+                        created.set(true);
+                        super.confirmedBranchCreated(profile);
+                    }
+
+                    @Override
+                    void cleanupOwnedBranch(BranchProfile profile, Path folder) throws Exception {
+                        super.cleanupOwnedBranch(profile, folder);
+                        cleaned.set(true);
+                    }
+
+                    @Override
+                    BusinessRunDialog.Selection selectBusiness() {
+                        return choice;
+                    }
+                };
+        int exit = 2;
+        try {
+            // Validate scope before any external branch provisioning.
+            BusinessRunSuites.plan(
+                    Path.of(""),
+                    choice.business(),
+                    choice.level(),
+                    choice.workers(),
+                    output.resolve("preflight"));
+            var engine = BusinessStabilityChild.engine();
+            engine.addListener(listener);
+            engine.addListener(new BranchIsolationListener());
+            engine.setOutputDirectory(output.resolve("testng").toString());
+            engine.run();
+            exit = engine.getStatus() == 0 ? 0 : 1;
+        } catch (Exception | AssertionError failure) {
+            System.err.println(
+                    "GitHub run stopped: "
+                            + failure.getClass().getSimpleName()
+                            + "; preserve reports and recovery journals.");
+        } finally {
+            try {
+                listener.onExecutionFinish();
+            } catch (Exception | AssertionError failure) {
+                exit = 2;
+                System.err.println("Cleanup incomplete; recovery evidence must be retained.");
+            }
+            choice.target().clearSecrets();
+            exit =
+                    completionExit(
+                            exit,
+                            created.get(),
+                            cleaned.get(),
+                            Plugin_ERP.Util.RunEnvironmentGate.current().block().isPresent());
+            Files.writeString(
+                    output.resolve("completion.json"),
+                    new JSONObject(
+                                    Map.of(
+                                            "exitCode",
+                                            exit,
+                                            "success",
+                                            exit == 0,
+                                            "branchCreated",
+                                            created.get(),
+                                            "cleaned",
+                                            cleaned.get()))
+                            .toString(2));
+        }
+        System.exit(exit);
+    }
+}

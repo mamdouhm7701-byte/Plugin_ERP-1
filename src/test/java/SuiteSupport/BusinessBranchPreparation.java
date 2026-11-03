@@ -7,13 +7,11 @@ import Plugin_ERP.Drivers.WebDriverFactory;
 import Plugin_ERP.System_Modules.Login.Coverage.ScreenPage;
 import Plugin_ERP.System_Modules.Login.Login.LoginPage;
 import Plugin_ERP.Util.*;
-
-import org.openqa.selenium.*;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.nio.file.*;
 import java.time.Duration;
 import java.util.*;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public final class BusinessBranchPreparation {
     private BusinessBranchPreparation() {}

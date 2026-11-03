@@ -1,11 +1,10 @@
 /* شرح الملف: يتأكد أن ملف كشف العميل والمورد يشغل أربع مراجعات فقط، دون تكرار الحالات العامة للحركات المالية أو إضافتها للتشغيل السريع. */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class DealerStatementSuiteSelectionTest {
     @Test

@@ -2,12 +2,9 @@
 package TestSupport;
 
 import Plugin_ERP.Util.PrintedInvoiceAssertions.Cell;
-
 import io.qameta.allure.Step;
-
-import org.testng.Assert;
-
 import java.util.*;
+import org.testng.Assert;
 
 public final class ReportTableAssertions {
     private ReportTableAssertions() {}

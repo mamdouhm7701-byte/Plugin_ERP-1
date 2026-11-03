@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: مراجعة عدد الموظفين في بطاقة الإحصائيات؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="مراجعة عدد الموظفين في بطاقة الإحصائيات" parallel="none" configfailurepolicy="continue">
+    <listeners />
+    <test name="مراجعة عدد الموظفين في بطاقة الإحصائيات" preserve-order="true">
+        <classes>
+            <class name="HumanResourcesTest.HrDashboardTest">
+                <methods>
+                    <include name="dashboardCountMatchesOwnedEmployees" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

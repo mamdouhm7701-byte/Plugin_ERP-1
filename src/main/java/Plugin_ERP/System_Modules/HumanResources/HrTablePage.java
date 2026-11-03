@@ -43,6 +43,8 @@ public final class HrTablePage {
             try {
                 result.add(DisplayedTableRow.values(row));
             } catch (IllegalArgumentException loadingOrEmpty) {
+                Plugin_ERP.Bots.LogUtils.debug(
+                        "HR list row is loading or represents the empty state");
                 /* صف التحميل أو رسالة الاستعراض الفارغ ليس سجلًا. */
             }
         }

@@ -3,10 +3,9 @@
  */
 package Plugin_ERP.System_Modules.Login.Products;
 
+import java.util.*;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
-
-import java.util.*;
 
 final class ProductRecordList {
     private final ProductsModulePage owner;
@@ -31,10 +30,10 @@ final class ProductRecordList {
         By locator =
                 By.xpath(
                         "//input[@id='arabicName' or @name='arabicNamePart' or"
-                            + " contains(@placeholder,'بحث') or (@type='search' and"
-                            + " not(contains(@class,'vs__search')))] | //*[self::label or"
-                            + " self::legend][normalize-space()='الاسم"
-                            + " العربي']/following::input[1]");
+                                + " contains(@placeholder,'بحث') or (@type='search' and"
+                                + " not(contains(@class,'vs__search')))] | //*[self::label or"
+                                + " self::legend][normalize-space()='الاسم"
+                                + " العربي']/following::input[1]");
         ready.until(
                 d -> {
                     if (d.findElements(locator).stream().anyMatch(WebElement::isDisplayed))

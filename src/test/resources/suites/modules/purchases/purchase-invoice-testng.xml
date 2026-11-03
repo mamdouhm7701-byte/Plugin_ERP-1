@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: فاتورة المشتريات؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="فاتورة المشتريات" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+        <listener class-name="SuiteSupport.ScreenDataRows" />
+    </listeners>
+    <test name="فاتورة المشتريات" preserve-order="true">
+        <parameter name="screen.rows.Purches.PurchaseDocumentListValuesTest" value="INVOICE" />
+        <classes>
+            <class name="Purches.PurchaseDocumentListValuesTest">
+                <methods>
+                    <include name="savedCreditDocumentMatchesItsVisibleRowStockAndSupplierEffect" />
+                </methods>
+            </class>
+            <class name="Purches.PurchaseInvoiceCoverageTest">
+                <methods>
+                    <include name="cashDocumentUsesOwnedPayment" />
+                    <include name="deletesOnlyOwnedDocument" />
+                    <include name="emptyDocumentCannotSave" />
+                    <include name="fixedDiscountRecalculates" />
+                    <include name="fractionalQuantityPersists" />
+                    <include name="missingStoreCannotSave" />
+                    <include name="missingSupplierCannotSave" />
+                    <include name="negativePriceCannotSave" />
+                    <include name="negativeQuantityCannotSave" />
+                    <include name="newClearsUnsavedLines" />
+                    <include name="percentageDiscountRecalculates" />
+                    <include name="removedItemIsNotSaved" />
+                    <include name="savedDocumentCanBeEdited" />
+                    <include name="savedDocumentReopensWithOwnedValues" />
+                    <include name="savesAndPrintsOwnedDocument" />
+                    <include name="savesOwnedItemByBarcode" />
+                    <include name="savesOwnedItemByName" />
+                    <include name="savesOwnedItemFromPicker" />
+                    <include name="twoOwnedItemsPersist" />
+                    <include name="unicodeNotesPersist" />
+                    <include name="zeroQuantityCannotSave" />
+                </methods>
+            </class>
+            <class name="Purches.PurchaseInvoiceTaxReviewTest">
+                <methods>
+                    <include name="reviewPurchaseInvoice" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

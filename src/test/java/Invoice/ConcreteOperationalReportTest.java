@@ -6,22 +6,18 @@ package Invoice;
 import Plugin_ERP.BranchProfiles.*;
 import Plugin_ERP.System_Modules.Login.Coverage.ScreenPage;
 import Plugin_ERP.Util.VueComponentAccess;
-
 import TestSupport.BasicDataFixtures;
 import TestSupport.ConcreteOperationalReportAssertions;
 import TestSupport.ConcreteOperationalReportAssertions.Kind;
 import TestSupport.FixtureSession;
-
 import io.qameta.allure.Allure;
-
+import java.math.BigDecimal;
+import java.time.*;
+import java.util.*;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.*;
-
-import java.math.BigDecimal;
-import java.time.*;
-import java.util.*;
 
 public final class ConcreteOperationalReportTest extends ConcreteOwnedReportScenario {
     private BasicDataFixtures masters;

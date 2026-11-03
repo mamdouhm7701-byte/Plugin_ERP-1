@@ -3,11 +3,10 @@
  */
 package TestSupport;
 
-import org.json.*;
-
 import java.io.IOException;
 import java.nio.file.*;
 import java.util.*;
+import org.json.*;
 
 public final class WorkerStoreJournal {
     public static final String OWNER = "worker-store";

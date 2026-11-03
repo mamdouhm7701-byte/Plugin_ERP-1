@@ -6,15 +6,13 @@ import Plugin_ERP.BranchProfiles.*;
 import Plugin_ERP.BranchProfiles.BranchPolicies.*;
 import Plugin_ERP.System_Modules.Login.Invoice.SalesModulePage;
 import Plugin_ERP.Util.PrintedInvoiceAssertions.Cell;
-
+import java.math.BigDecimal;
+import java.time.Duration;
+import java.util.*;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.*;
-
-import java.math.BigDecimal;
-import java.time.Duration;
-import java.util.*;
 
 abstract class ConcreteOwnedReportScenario extends SalesScenarioTest {
     protected static final String ENDPOINT = "ItemTransactions-Reservations";

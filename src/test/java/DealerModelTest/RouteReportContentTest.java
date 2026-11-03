@@ -2,13 +2,10 @@
 package DealerModelTest;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
-
 import TestSupport.ReportTableAssertions;
-
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.*;
-
-import java.util.*;
 
 public final class RouteReportContentTest extends RouteVisitScenario {
     private RoutePlan source, control;

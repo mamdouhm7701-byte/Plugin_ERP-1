@@ -1,10 +1,9 @@
 /* شرح الملف: يتأكد أن تكرار عناوين أطراف التحويل لا يخلط المصدر والوجهة، حتى عند تحويل بنك إلى بنك، ويرفض الجدول الناقص أو ترتيب الأعمدة المختلف. */
 package Plugin_ERP.System_Modules.Login.FinancialMovements;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.*;
-
-import java.util.*;
 
 public final class FinancialTransferColumnsTest {
     private static final List<String> PARTIES = List.of("خزينة", "البنك", "العميل", "المورد");

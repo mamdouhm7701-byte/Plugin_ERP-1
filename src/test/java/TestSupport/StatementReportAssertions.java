@@ -2,10 +2,8 @@
 package TestSupport;
 
 import Plugin_ERP.Util.PrintedInvoiceAssertions.Cell;
-
-import org.testng.Assert;
-
 import java.util.*;
+import org.testng.Assert;
 
 public final class StatementReportAssertions {
     private StatementReportAssertions() {}

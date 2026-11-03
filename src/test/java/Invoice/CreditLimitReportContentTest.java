@@ -2,15 +2,12 @@
 package Invoice;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
-
 import TestSupport.ReportTableAssertions;
-
-import org.testng.Assert;
-import org.testng.annotations.Test;
-
 import java.math.BigDecimal;
 import java.util.LinkedHashMap;
 import java.util.UUID;
+import org.testng.Assert;
+import org.testng.annotations.Test;
 
 public final class CreditLimitReportContentTest extends SalesScenarioTest {
     private record Source(String name, String code, String agent, String limit, String balance) {}

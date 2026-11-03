@@ -3,14 +3,11 @@ package Plugin_ERP.System_Modules.Login.Invoice;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ScreenPage;
 import Plugin_ERP.Util.VueComponentAccess;
-
 import io.qameta.allure.Step;
-
-import org.openqa.selenium.*;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.time.Duration;
 import java.util.*;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public final class SalesActionsPage {
     private final ScreenPage screen;
@@ -55,7 +52,7 @@ public final class SalesActionsPage {
         screen.click(
                 By.xpath(
                         "//button[@type='submit' and .//*[local-name()='svg' and"
-                            + " contains(@class,'feather-search')]]"));
+                                + " contains(@class,'feather-search')]]"));
         ready.withMessage("لم تكتمل نتيجة البحث عن فاتورة المبيعات بالكود " + code)
                 .until(
                         d ->
@@ -63,7 +60,7 @@ public final class SalesActionsPage {
                                         VueComponentAccess.execute(
                                                 d,
                                                 "return"
-                                                    + " window.__salesActionsSearch.started>0&&window.__salesActionsSearch.pending===0")));
+                                                        + " window.__salesActionsSearch.started>0&&window.__salesActionsSearch.pending===0")));
         if (Boolean.TRUE.equals(
                 VueComponentAccess.execute(driver, "return window.__salesActionsSearch.failed")))
             throw new AssertionError("تعذر تحميل نتيجة البحث عن فاتورة المبيعات بالكود " + code);
@@ -120,7 +117,7 @@ public final class SalesActionsPage {
 
     private String cardExpression(String code) {
         return "//div[contains(concat(' ',normalize-space(@class),' '),' card ') and"
-                   + " contains(@class,'border-primary')][.//span[normalize-space(.)="
+                + " contains(@class,'border-primary')][.//span[normalize-space(.)="
                 + ScreenPage.literal(code)
                 + "]]";
     }

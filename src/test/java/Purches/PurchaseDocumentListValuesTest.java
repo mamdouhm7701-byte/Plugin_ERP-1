@@ -3,16 +3,12 @@ package Purches;
 
 import Plugin_ERP.Util.DisplayedTableRow;
 import Plugin_ERP.Util.DocumentDates;
-
 import TestSupport.DisplayedRowAssertions;
-
 import io.qameta.allure.Allure;
-
-import org.testng.Assert;
-import org.testng.annotations.*;
-
 import java.time.LocalDate;
 import java.util.Set;
+import org.testng.Assert;
+import org.testng.annotations.*;
 
 public final class PurchaseDocumentListValuesTest extends PurchaseScenarioTest {
     private PurchaseDocumentKind selected = PurchaseDocumentKind.INVOICE;

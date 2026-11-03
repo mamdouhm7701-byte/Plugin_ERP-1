@@ -3,17 +3,14 @@
 package FinancialMovementsTest;
 
 import Plugin_ERP.System_Modules.Login.FinancialMovements.*;
-
 import io.qameta.allure.*;
-
+import java.math.BigDecimal;
+import java.time.Duration;
+import java.util.*;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
 import org.testng.Assert;
 import org.testng.annotations.*;
-
-import java.math.BigDecimal;
-import java.time.Duration;
-import java.util.*;
 
 final class FinancialPersistenceChecks {
     private final FinancialScenarioTest owner;

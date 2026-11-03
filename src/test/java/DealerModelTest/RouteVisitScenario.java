@@ -5,13 +5,10 @@ import static DealerModelTest.DealerTestData.fields;
 
 import Plugin_ERP.Enums.Pages;
 import Plugin_ERP.System_Modules.Login.DealerModel.*;
-
 import io.qameta.allure.Allure;
-
+import java.time.*;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
-
-import java.time.*;
 
 abstract class RouteVisitScenario extends DealerScenarioTest {
     protected record RoutePlan(

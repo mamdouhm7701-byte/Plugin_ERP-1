@@ -3,14 +3,13 @@
  */
 package SuiteSupport;
 
+import java.nio.file.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-import java.nio.file.*;
-
 public final class BusinessStabilityLauncherTest {
     @Test
-    public void selectionEvidenceDistinguishesIntendedTableSubsetFromMissingRequiredWork()
+    public void selectionEvidenceIncludesFullRestaurantAndTableCoverageWithoutSilentExclusions()
             throws Exception {
         var request =
                 new Plugin_ERP.BranchProfiles.BusinessRunRequest(
@@ -30,20 +29,20 @@ public final class BusinessStabilityLauncherTest {
         var evidence =
                 new org.json.JSONObject(
                         Files.readString(output.resolve("selection-manifest.json")));
-        Assert.assertEquals(evidence.getJSONArray("expectedMethods").length(), 14);
+        Assert.assertEquals(evidence.getJSONArray("expectedMethods").length(), 33);
         Assert.assertTrue(
                 evidence.getJSONArray("expectedMethods")
                         .toList()
                         .contains(
                                 "SpecialSalesTest.RestaurantDiscountReferenceTest.closedPaidRestaurantInvoicePreservesSelectedDiscountType"));
-        Assert.assertEquals(evidence.getJSONArray("explicitlyExcludedMethods").length(), 3);
+        Assert.assertEquals(evidence.getJSONArray("explicitlyExcludedMethods").length(), 0);
         Assert.assertTrue(
                 evidence.getJSONArray("expectedMethods")
                         .toList()
                         .contains(
                                 "CoverageTest.TablesCoverageTest.createsAndReadsBackExactOwnedRecord"));
         Assert.assertTrue(
-                evidence.getJSONArray("explicitlyExcludedMethods")
+                evidence.getJSONArray("expectedMethods")
                         .toList()
                         .contains("CoverageTest.TablesCoverageTest.savedNotesSurviveReopening"));
     }

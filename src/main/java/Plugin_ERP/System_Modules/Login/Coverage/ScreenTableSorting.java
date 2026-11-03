@@ -1,10 +1,9 @@
 /* شرح الملف: يغيّر اتجاه ترتيب عمود الاستعراض من رأس الجدول نفسه، ويتأكد من الوصول للاتجاه المطلوب دون تغيير بيانات السجلات. */
 package Plugin_ERP.System_Modules.Login.Coverage;
 
+import java.util.Objects;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
-import java.util.Objects;
 
 final class ScreenTableSorting {
     private final WebDriver driver;

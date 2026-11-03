@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: مراجعة تفاصيل راتب الموظف لشهر محدد؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="مراجعة تفاصيل راتب الموظف لشهر محدد" parallel="none" configfailurepolicy="continue">
+    <listeners />
+    <test name="مراجعة تفاصيل راتب الموظف لشهر محدد" preserve-order="true">
+        <classes>
+            <class name="HumanResourcesTest.HrPayrollCasesTest">
+                <methods>
+                    <include name="advanceInstallmentReducesSalary" />
+                    <include name="deductionReducesSalary" />
+                    <include name="deletesUnpostedPayroll" />
+                    <include name="displaysPayrollColumns" />
+                    <include name="earningIncreasesSalary" />
+                    <include name="fullMonthKeepsMonthlyBasic" />
+                    <include name="opensExactEmployeePayrollDetails" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

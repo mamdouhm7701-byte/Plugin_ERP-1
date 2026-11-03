@@ -1,12 +1,11 @@
 /* شرح الملف: يثبت اختيار حالات بيانات خطوط السير السبع مع الفلاتر الأربعة كثلاث عشرة نتيجة مستقلة، وبقاء حالة الإنشاء القديمة وعدم زيادة التشغيل السريع أو السماح بتوازٍ غير مؤهل. */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.XmlClass;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class RouteVisitSuiteSelectionTest {
     private static final String TYPE = "DealerModelTest.RouteVisitListValuesTest";

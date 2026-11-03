@@ -6,14 +6,11 @@ import Plugin_ERP.BranchProfiles.BranchPolicies.*;
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
 import Plugin_ERP.System_Modules.Login.SpecialSales.*;
 import Plugin_ERP.Util.VueComponentAccess;
-
 import TestSupport.ReportTableAssertions;
-
-import org.testng.Assert;
-import org.testng.annotations.*;
-
 import java.time.*;
 import java.util.*;
+import org.testng.Assert;
+import org.testng.annotations.*;
 
 public final class RestaurantDiscountReportContentTest extends SpecialSalesScenario {
     private SpecialSalesTestData.Record discount;
@@ -43,7 +40,7 @@ public final class RestaurantDiscountReportContentTest extends SpecialSalesScena
                         VueComponentAccess.execute(
                                 driver,
                                 "return"
-                                    + " erpVue.root().$store.getters['app/currentBranch'].enableAdditionalTax")));
+                                        + " erpVue.root().$store.getters['app/currentBranch'].enableAdditionalTax")));
         Object user =
                 VueComponentAccess.execute(
                         driver, "return erpVue.root().$store.state.auth.profile.userId");
@@ -136,8 +133,8 @@ public final class RestaurantDiscountReportContentTest extends SpecialSalesScena
         } catch (AssertionError missing) {
             throw new AssertionError(
                     "RESTAURANT_DISCOUNT_REPORT_SAVED_INVOICE_MISSING: own paid closed invoice100"
-                        + " discount10 VAT13.5 net103.5 verified; own customer selected but invoice"
-                        + " row absent",
+                            + " discount10 VAT13.5 net103.5 verified; own customer selected but invoice"
+                            + " row absent",
                     missing);
         }
         ReportTableAssertions.text(cells, row, "اسم الخصم", discount.name());

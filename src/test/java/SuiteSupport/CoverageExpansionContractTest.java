@@ -2,11 +2,10 @@
  */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class CoverageExpansionContractTest {
     @Test
@@ -40,10 +39,12 @@ public final class CoverageExpansionContractTest {
                         "CoverageTest.UsersListValuesTest",
                         "CoverageTest.PermissionsCoverageTest",
                         "CoverageTest.ZatcaConfigurationCoverageTest"));
-        String regression =
-                java.nio.file.Files.readString(
-                        java.nio.file.Path.of("src/test/resources/regression-testng.xml"));
-        Assert.assertTrue(regression.contains("coverage-expansion-testng.xml"));
+        Assert.assertTrue(
+                ParallelSuitePlanner.selected(
+                                java.nio.file.Path.of("src/test/resources/regression-testng.xml"))
+                        .keySet()
+                        .containsAll(actual),
+                "Regression must retain every expansion screen, regardless of XML file layout");
         boolean existingPriceLists = false;
         for (var suite : new Parser("src/test/resources/products-testng.xml").parseToList())
             for (var test : suite.getTests())

@@ -1,10 +1,9 @@
 /* شرح الملف: يراجع عقد بيانات نوع الخصم: الحقول المطلوبة للحفظ، واسم حقل النسبة الصحيح، وبقاء التجهيز العادي بلا خصم مالي غير مقصود. */
 package TestSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.util.*;
 
 public final class DiscountTypeFixtureValuesTest {
     @Test

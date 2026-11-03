@@ -1,10 +1,9 @@
 /* شرح الملف: يرفض تصنيف اختلاف الترتيب كعيب تطبيق عند غياب سجل أو اختلاف اتجاه العمود، ويقبله فقط عند بقاء نفس الأكواد بترتيب مخالف رغم اتجاه العمود الصحيح. */
 package TestSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.util.*;
 
 public final class MasterSortFailureEvidenceTest {
     private Map<String, Object> state() {

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: المناطق؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="المناطق" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+        <listener class-name="SuiteSupport.ScreenDataRows" />
+    </listeners>
+    <test name="المناطق" preserve-order="true">
+        <parameter name="screen.rows.Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest" value="AREA" />
+        <parameter name="screen.rows.Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest" value="AREA" />
+        <classes>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.AreaTest">
+                <methods>
+                    <include name="AR_001_AreaListStructureIsDisplayed" />
+                    <include name="AR_002_AreaCreationFormControlsAreDisplayed" />
+                    <include name="AR_003_CreateValidAreaAndVerifyFields" />
+                    <include name="AR_004_ArabicNameIsRequired" />
+                    <include name="AR_005_WhitespaceNameIsRejected" />
+                    <include name="AR_007_OptionalFieldsCanBeEmpty" />
+                    <include name="AR_012_RapidDoubleSaveCreatesSingleArea" />
+                    <include name="AR_013_CorrectArabicNameAfterValidationError" />
+                    <include name="AR_014_CloseCreationFormWithoutSaving" />
+                    <include name="AR_015_SearchAreasByCodeAndName" />
+                    <include name="AR_017_SearchUsesOnlyDisplayedAreaFields" />
+                    <include name="AR_020_EditFormLoadsCurrentAreaValues" />
+                    <include name="AR_021_EditOwnedAreaAndSave" />
+                    <include name="AR_022_CancelAreaEditWithoutSaving" />
+                    <include name="AR_023_DeleteOnlyOwnedArea" />
+                    <include name="AR_024_CancelDeleteOfOwnedArea" />
+                    <include name="AR_028_AreaListCanBeSortedByCode" />
+                    <include name="AR_029_ChangingPageSizeUpdatesVisibleRows" />
+                    <include name="AR_030_NavigateAreaPagesWhenAvailable" />
+                    <include name="AR_032_AreaPersistsAfterBrowserRefresh" />
+                    <include name="AR_035_ReopeningAreaListDoesNotDuplicateRecord" />
+                </methods>
+            </class>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest">
+                <methods>
+                    <include name="clearingSearchRestoresOriginalVisibleRows" />
+                    <include name="exactNameFilterReturnsOnlyOwnedRecordWithItsValues" />
+                    <include name="unmatchedSearchRemovesPreviousOwnedResult" />
+                </methods>
+            </class>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest">
+                <methods>
+                    <include name="listShowsOwnedMasterCodeNameAndAssignedAccount" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

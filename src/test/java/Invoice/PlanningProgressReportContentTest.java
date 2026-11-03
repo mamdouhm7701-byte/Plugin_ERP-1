@@ -3,12 +3,9 @@ package Invoice;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
 import Plugin_ERP.System_Modules.Login.Invoice.*;
-
 import TestSupport.ReportTableAssertions;
-
-import org.testng.annotations.Test;
-
 import java.util.*;
+import org.testng.annotations.Test;
 
 public final class PlanningProgressReportContentTest extends SalesScenarioTest {
     private SalesDocumentKind selected = SalesDocumentKind.ORDER;

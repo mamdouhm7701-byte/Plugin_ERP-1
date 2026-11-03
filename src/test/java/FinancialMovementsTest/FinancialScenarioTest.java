@@ -4,17 +4,14 @@ package FinancialMovementsTest;
 
 import Plugin_ERP.System_Modules.Login.FinancialMovements.*;
 import Plugin_ERP.Tests.LoginTest.BaseTest;
-
 import io.qameta.allure.*;
-
+import java.math.BigDecimal;
+import java.time.Duration;
+import java.util.*;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
 import org.testng.Assert;
 import org.testng.annotations.*;
-
-import java.math.BigDecimal;
-import java.time.Duration;
-import java.util.*;
 
 public abstract class FinancialScenarioTest extends BaseTest {
     final org.openqa.selenium.WebDriver caseDriver() {

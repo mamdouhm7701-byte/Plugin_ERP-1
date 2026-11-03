@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: كل شاشات — شؤون الموظفين؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="كل شاشات — شؤون الموظفين" parallel="none" configfailurepolicy="continue">
+    <listeners />
+    <test name="كل شاشات — شؤون الموظفين" preserve-order="true">
+        <classes>
+            <class name="HumanResourcesTest.HrAdjustmentLifecycleTest">
+                <methods>
+                    <include name="cancellingDeleteKeepsAdjustment" />
+                    <include name="createsAdjustmentUsingBasicSalary" />
+                    <include name="deletesAdjustment" />
+                    <include name="displaysAdjustmentColumns" />
+                    <include name="fourHoursOfFiveThousandEqualHalfDay" />
+                    <include name="oneDayOfFiveThousandUsesAverageMonth" />
+                    <include name="tenPercentOfFiveThousandIsFiveHundred" />
+                    <include name="updatesAdjustmentValue" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrAdvancePaymentTest">
+                <methods>
+                    <include name="cancellingDeleteKeepsAdvance" />
+                    <include name="createsAdvanceWithExactInstallment" />
+                    <include name="deletesUncalculatedAdvance" />
+                    <include name="displaysAdvanceValues" />
+                    <include name="rejectsZeroAdvance" />
+                    <include name="rejectsZeroInstallments" />
+                    <include name="twoInstallmentsKeepTheCorrectEndYear" />
+                    <include name="updatesAdvanceAmount" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrAnnualSalaryReportTest">
+                <methods>
+                    <include name="annualReportSeparatesMonthsAndSumsEmployeeSalary" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrCalculatedMovementProtectionTest">
+                <methods>
+                    <include name="calculatedAdjustmentCannotBeDeleted" />
+                    <include name="calculatedAdjustmentCannotBeEdited" />
+                    <include name="calculatedAdvanceDeletionExplainsRefusal" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrDashboardFinancialTest">
+                <methods>
+                    <include name="allBranchesStillRespectsDepartmentFilter" />
+                    <include name="dateRangeExcludesOutsideMovements" />
+                    <include name="divisionFilterExcludesOtherDivision" />
+                    <include name="moneyCardMatchesOwnedData" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrDashboardTest">
+                <methods>
+                    <include name="dashboardCountMatchesOwnedEmployees" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrEmployeeAccountingLinkTest">
+                <methods>
+                    <include name="assignsEmployeeAccountingLink" />
+                    <include name="clearsOptionalEmployeeAccountingLink" />
+                    <include name="reopensEmployeeAccountingLink" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrEmployeeDependentsTest">
+                <methods>
+                    <include name="addsDependent" />
+                    <include name="createsEmployeeWithInitialDependent" />
+                    <include name="displaysDependentColumns" />
+                    <include name="rejectsInvalidDependentNumber" />
+                    <include name="rejectsMissingDependentName" />
+                    <include name="removesDependent" />
+                    <include name="updatesDependentField" />
+                    <include name="updatesDependentName" />
+                    <include name="updatesDependentPhone" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrEmployeeDocumentsTest">
+                <methods>
+                    <include name="cancelsPendingEmployeeAttachment" />
+                    <include name="rejectsOversizedEmployeeAttachment" />
+                    <include name="rejectsUnsupportedEmployeeAttachment" />
+                    <include name="savesEmployeeAttachment" />
+                    <include name="savesEmployeePhoto" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrEmployeeExportTest">
+                <methods>
+                    <include name="employeeExcelContainsEveryColumn" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrEmployeeFiltersTest">
+                <methods>
+                    <include name="filterReturnsMatchingEmployee" />
+                    <include name="hidingFiltersResetsTheirValues" />
+                    <include name="statusFilterSeparatesActiveAndSuspended" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrEmployeeImportTest">
+                <methods>
+                    <include name="downloadsEmployeeTemplate" />
+                    <include name="importsOneOwnedEmployee" />
+                    <include name="rejectsImportWithoutFile" />
+                    <include name="rejectsInvalidEmployeeWorkbook" />
+                    <include name="rejectsUnsupportedFile" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrEmployeeLifecycleTest">
+                <methods>
+                    <include name="cancellingDeleteKeepsEmployee" />
+                    <include name="createsEmployeeWithSelectedReferences" />
+                    <include name="createsEmployeeWithoutOptionalGender" />
+                    <include name="deletesUnusedEmployee" />
+                    <include name="displaysEmployeeReferencesInTheirColumns" />
+                    <include name="rejectsMissingRequiredField" />
+                    <include name="reopensEmployeeValues" />
+                    <include name="updatesEmployeeBasicSalary" />
+                    <include name="updatesEmployeeName" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrEmployeePersonalFieldsTest">
+                <methods>
+                    <include name="rejectsInvalidEmail" />
+                    <include name="reopensPersonalField" />
+                    <include name="updatesEmployeeDate" />
+                    <include name="updatesEmployeeEnglishName" />
+                    <include name="updatesEmployeeGender" />
+                    <include name="updatesEmployeeOption" />
+                    <include name="updatesEmployeeReference" />
+                    <include name="updatesEmployeeWorkStatus" />
+                    <include name="updatesPersonalField" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrEmployeeReportFiltersTest">
+                <methods>
+                    <include name="referenceFilterIncludesOnlyItsEmployee" />
+                    <include name="statusFilterMatchesEmployeeWorkStatus" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrEmployeeSalaryItemsTest">
+                <methods>
+                    <include name="addsSalaryItemToEmployee" />
+                    <include name="createsEmployeeWithInitialSalaryItem" />
+                    <include name="displaysEmployeeSalaryItemColumns" />
+                    <include name="rejectsDuplicateSalaryItem" />
+                    <include name="rejectsZeroSalaryItemValue" />
+                    <include name="removesEmployeeSalaryItem" />
+                    <include name="updatesEmployeeSalaryItemValue" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrEmployeeVacationBalanceTest">
+                <methods>
+                    <include name="addsVacationBalance" />
+                    <include name="createsEmployeeWithInitialVacationBalance" />
+                    <include name="displaysVacationBalanceColumns" />
+                    <include name="rejectsDeletingUsedVacationBalance" />
+                    <include name="rejectsDuplicateVacationBalance" />
+                    <include name="rejectsMissingVacationType" />
+                    <include name="rejectsNonPositiveBalance" />
+                    <include name="removesUnusedVacationBalance" />
+                    <include name="updatesVacationBalance" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrEndToEndTest">
+                <methods>
+                    <include name="employeeEarningAdvanceAndPayrollJourney" />
+                    <include name="rejectedVacationCannotReduceSalary" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrMasterExportTest">
+                <methods>
+                    <include name="excelContainsAllOwnedDefinitionValues" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrMasterFieldsTest">
+                <methods>
+                    <include name="automaticDefinitionCodeIsReadOnly" />
+                    <include name="createsDefinitionWithoutEnglishName" />
+                    <include name="updatesDefinitionCode" />
+                    <include name="updatesDefinitionEnglishName" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrMasterLifecycleTest">
+                <methods>
+                    <include name="cancelDeleteKeepsDefinition" />
+                    <include name="clearingSearchRestoresDefinition" />
+                    <include name="createsDefinition" />
+                    <include name="deletesUnusedDefinition" />
+                    <include name="displaysDefinitionValues" />
+                    <include name="missingArabicNameCannotCreateDefinition" />
+                    <include name="reopensDefinitionValues" />
+                    <include name="searchesByArabicName" />
+                    <include name="searchesByCode" />
+                    <include name="searchesByEnglishName" />
+                    <include name="unmatchedSearchIsEmpty" />
+                    <include name="updatesDefinition" />
+                    <include name="updatesDefinitionNotes" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrMasterTableTest">
+                <methods>
+                    <include name="nextPageContainsRemainingDefinitionsWithoutDuplicates" />
+                    <include name="pageSizeLimitsVisibleDefinitions" />
+                    <include name="sortsDefinitionNamesAscending" />
+                    <include name="sortsDefinitionNamesDescending" />
+                    <include name="sortsSalaryItemCodesAscending" />
+                    <include name="sortsSalaryItemCodesDescending" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrMovementDocumentsTest">
+                <methods>
+                    <include name="cancelsPendingMovementAttachment" />
+                    <include name="rejectsOversizedMovementAttachment" />
+                    <include name="rejectsUnsupportedMovementAttachment" />
+                    <include name="savesMovementAttachment" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrMovementExportTest">
+                <methods>
+                    <include name="movementExcelMatchesEveryDisplayedColumn" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrMovementPrintingTest">
+                <methods>
+                    <include name="printedMovementContainsSavedEmployeeAndValues" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrMovementReportsTest">
+                <methods>
+                    <include name="movementReportContainsOwnedAmount" />
+                    <include name="payrollReportContainsCalculatedSalary" />
+                    <include name="vacationReportContainsEmployeeBalance" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrMovementRequiredFieldsTest">
+                <methods>
+                    <include name="rejectsMissingRequiredAmount" />
+                    <include name="rejectsMissingRequiredChoice" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrMovementSearchTest">
+                <methods>
+                    <include name="clearingMovementSearchRestoresRow" />
+                    <include name="searchesMovementByCode" />
+                    <include name="searchesMovementByEmployee" />
+                    <include name="unmatchedMovementSearchIsEmpty" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrPayrollCasesTest">
+                <methods>
+                    <include name="advanceInstallmentReducesSalary" />
+                    <include name="deductionReducesSalary" />
+                    <include name="deletesUnpostedPayroll" />
+                    <include name="displaysPayrollColumns" />
+                    <include name="earningIncreasesSalary" />
+                    <include name="fullMonthKeepsMonthlyBasic" />
+                    <include name="opensExactEmployeePayrollDetails" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrPayrollHireDateTest">
+                <methods>
+                    <include name="partialFirstMonthMatchesIndependentAnnualDailyRate" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrPayrollOutputTest">
+                <methods>
+                    <include name="payrollExcelMatchesEveryDisplayedColumn" />
+                    <include name="printsExactEmployeePayrollFromItsRow" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrReportParameterFiltersTest">
+                <methods>
+                    <include name="selectedFilterReachesOpenedReport" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrReportsTest">
+                <methods>
+                    <include name="employeeReportHonoursSelectedEmployee" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrSalaryItemLifecycleTest">
+                <methods>
+                    <include name="createsSalaryItemWithChosenTypeAndNature" />
+                    <include name="rejectsMissingItemNature" />
+                    <include name="rejectsMissingItemType" />
+                    <include name="updatesSalaryItemTypeAndNature" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrVacationPayrollEndToEndTest">
+                <methods>
+                    <include name="savedVacationUpdatesBalanceWithoutAutomaticSalaryDeduction" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrVacationRequestTest">
+                <methods>
+                    <include name="cancellingDeleteKeepsVacation" />
+                    <include name="createsTwoDayVacationRequest" />
+                    <include name="deletesVacationRequest" />
+                    <include name="displaysVacationRequestColumns" />
+                    <include name="rejectsReversedVacationDates" />
+                    <include name="rejectsVacationBeyondAvailableBalance" />
+                    <include name="updatesVacationEndDate" />
+                    <include name="vacationConsumesOnlyItsDays" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

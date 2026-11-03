@@ -1,10 +1,9 @@
 /* شرح الملف: يراجع تقسيم الأيام إلى فئات العمر دون الرجوع لأرقام التقرير، مع تمييز تقسيم المورد عن العميل ورفض دين تاريخُه بعد تاريخ التقرير في هذه الحسبة. */
 package FinancialMovementsTest;
 
+import java.time.LocalDate;
 import org.testng.Assert;
 import org.testng.annotations.*;
-
-import java.time.LocalDate;
 
 public final class DealerDebtAgeBucketsTest {
     @DataProvider

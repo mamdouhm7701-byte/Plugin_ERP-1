@@ -4,15 +4,11 @@ package Plugin_ERP.Tests.LoginTest.BasicDataTest;
 import Plugin_ERP.Enums.Pages;
 import Plugin_ERP.System_Modules.Login.AbstractForDealer;
 import Plugin_ERP.System_Modules.Login.BasicData.*;
-
 import TestSupport.BasicDataScenarioTest;
-
 import io.qameta.allure.Allure;
-
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.*;
-
-import java.util.*;
 
 public final class BasicMasterListValuesTest extends BasicDataScenarioTest {
     enum Master {

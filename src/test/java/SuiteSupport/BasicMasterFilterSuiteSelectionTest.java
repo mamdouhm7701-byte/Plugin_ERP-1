@@ -1,11 +1,10 @@
 /* شرح الملف: يتأكد أن مراجعة البحث في البيانات الأساسية موجودة مرة واحدة في ملفاتها، وأن المخازن وجهات الصرف تراجعان كاستعراض دون بحث غير موجود، مع بقاء حالات البنوك مستقلة. */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.internal.Parser;
-
-import java.util.*;
 
 public final class BasicMasterFilterSuiteSelectionTest {
     private List<String> classes(String file) throws Exception {

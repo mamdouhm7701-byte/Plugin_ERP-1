@@ -14,6 +14,42 @@ import org.testng.xml.internal.Parser;
 
 public final class BusinessLevelContractsTest {
     @Test
+    public void smokeKeepsRestaurantWorkInBusinessForEveryActivityAndBrowserCount()
+            throws Exception {
+        for (var activity : ActivityType.values()) {
+            var request =
+                    new BusinessRunRequest(
+                            activity,
+                            DiscountLevel.TRANSACTION,
+                            TaxPolicy.NET_BASED,
+                            StocktakingMethod.PERIODIC,
+                            activity == ActivityType.RESTAURANT);
+            for (int workers : List.of(1, 3)) {
+                var plan =
+                        BusinessRunSuites.plan(
+                                Path.of(""),
+                                request,
+                                "Smoke",
+                                workers,
+                                Files.createTempDirectory("smoke-activity-isolation-"));
+                var actual = selected(plan);
+                Assert.assertFalse(
+                        actual.stream()
+                                .anyMatch(
+                                        c ->
+                                                c.startsWith("SpecialSalesTest.Restaurant")
+                                                        || c.startsWith(
+                                                                "SpecialSalesTest.SelectedRestaurantPolicyTest#")
+                                                        || c.startsWith(
+                                                                "SpecialSalesTest.KitchenOrdersCoverageTest#")
+                                                        || c.startsWith(
+                                                                "CoverageTest.TablesCoverageTest#")),
+                        "Restaurant work leaked into smoke: " + activity + "/" + workers);
+            }
+        }
+    }
+
+    @Test
     public void smokeDoesNotExpandIntoReturnAndSettlementJourneysWhenActivityClassGrows() {
         var request =
                 new BusinessRunRequest(
@@ -187,26 +223,31 @@ public final class BusinessLevelContractsTest {
                         StocktakingMethod.PERIODIC,
                         additional);
         var cases = cases(BusinessLevelContracts.missing(request, level, List.of()));
+        boolean restaurantLevel = !level.equals("Smoke");
         Assert.assertEquals(
                 cases.contains(
                         "SpecialSalesTest.RestaurantMinimumAdditionalTaxTest#savesMinimumAdditionalTaxPerUnitBeforeQuantity"),
-                additional);
+                additional && restaurantLevel);
         Assert.assertEquals(
                 cases.contains(
                         "SpecialSalesTest.RestaurantItemBasedAdditionalTaxTest#exemptItemsRemainVatExemptWithAdditionalTax"),
-                additional && tax == TaxPolicy.ITEM_BASED);
+                additional && restaurantLevel && tax == TaxPolicy.ITEM_BASED);
         Assert.assertEquals(
                 cases.contains(
                         "SpecialSalesTest.RestaurantAdditionalTaxSmokeTest#subjectItemAdditionalTaxMatchesIndependentOracle"),
-                additional && tax != TaxPolicy.ITEM_BASED);
+                additional && restaurantLevel && tax != TaxPolicy.ITEM_BASED);
         Assert.assertEquals(
                 cases.contains(
                         "SpecialSalesTest.RestaurantAdditionalTaxSmokeTest#mixedItemsExcludeNonSubjectItemFromAdditionalTax"),
-                additional && tax != TaxPolicy.ITEM_BASED && !level.equals("E2E"));
+                additional
+                        && restaurantLevel
+                        && tax != TaxPolicy.ITEM_BASED
+                        && !level.equals("E2E"));
         Assert.assertEquals(
                 cases.contains(
                         "SpecialSalesTest.RestaurantAdditionalTaxSmokeTest#discountPrecedesAdditionalTax"),
                 additional
+                        && restaurantLevel
                         && tax != TaxPolicy.ITEM_BASED
                         && discount == DiscountLevel.TRANSACTION
                         && !level.equals("E2E"));
@@ -285,9 +326,10 @@ public final class BusinessLevelContractsTest {
             policy.alter(suites);
             Assert.assertEquals(suites.size(), count);
             Assert.assertEquals(selected(suites), once);
-            Assert.assertTrue(
+            Assert.assertEquals(
                     once.contains(
-                            "SpecialSalesTest.RestaurantMinimumAdditionalTaxTest#savesMinimumAdditionalTaxPerUnitBeforeQuantity"));
+                            "SpecialSalesTest.RestaurantMinimumAdditionalTaxTest#savesMinimumAdditionalTaxPerUnitBeforeQuantity"),
+                    !level.equals("smoke"));
         }
     }
 

@@ -3,13 +3,11 @@ package ProductsTest;
 
 import Plugin_ERP.System_Modules.Login.Products.*;
 import Plugin_ERP.Util.DisplayedTableRow;
-
+import java.time.Duration;
+import java.util.*;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.time.Duration;
-import java.util.*;
 
 public final class UnitListFilterValuesTest extends ProductScenarioTest {
     protected Kind kind() {

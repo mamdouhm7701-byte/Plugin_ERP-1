@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: اشعار خصم عميل؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="اشعار خصم عميل" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+        <listener class-name="SuiteSupport.ScreenDataRows" />
+    </listeners>
+    <test name="اشعار خصم عميل" preserve-order="true">
+        <parameter name="screen.rows.FinancialMovementsTest.OtherFinancialListValuesTest" value="false" />
+        <classes>
+            <class name="FinancialMovementsTest.CustomerDiscountNoticeTest">
+                <methods>
+                    <include name="AddCustomerDiscountNoticeAnd_VerifyCalculationsAndCustom" />
+                    <include name="AddCustomerDiscountNoticeAnd_VerifyCalculationsAndReport" />
+                    <include name="AddCustomerDiscountNoticeAnd_VerifyCalculationsAndSave" />
+                    <include name="Delete" />
+                    <include name="EditCustomerDiscountNoticeAnd_VerifyCalculationsAndReport" />
+                    <include name="FM_CancelDelete" />
+                    <include name="FM_CancelEditWithoutSaving" />
+                    <include name="FM_CloseNewWithoutSaving" />
+                    <include name="FM_ExportExcel" />
+                    <include name="FM_ExportPdf" />
+                    <include name="FM_ListStructure" />
+                    <include name="FM_RejectNegativeAmount" />
+                    <include name="FM_RejectZeroAmount" />
+                    <include name="InvalidAgentName" />
+                    <include name="InvalidDate" />
+                    <include name="InvalidValue" />
+                </methods>
+            </class>
+            <class name="FinancialMovementsTest.OtherFinancialListValuesTest">
+                <methods>
+                    <include name="discountListShowsItsOwnDealerDateAndValue" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

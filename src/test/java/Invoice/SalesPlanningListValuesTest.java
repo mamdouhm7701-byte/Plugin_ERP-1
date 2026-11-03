@@ -4,16 +4,12 @@ package Invoice;
 import Plugin_ERP.System_Modules.Login.Invoice.*;
 import Plugin_ERP.Util.DisplayedTableRow;
 import Plugin_ERP.Util.DocumentDates;
-
 import TestSupport.DisplayedRowAssertions;
-
 import io.qameta.allure.Allure;
-
-import org.testng.Assert;
-import org.testng.annotations.*;
-
 import java.time.LocalDate;
 import java.util.Set;
+import org.testng.Assert;
+import org.testng.annotations.*;
 
 public final class SalesPlanningListValuesTest extends SalesScenarioTest {
     private SalesDocumentKind selected = SalesDocumentKind.QUOTATION;

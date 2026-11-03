@@ -46,35 +46,37 @@ public final class HrPayrollPage {
         VueComponentAccess.execute(
                 driver,
                 """
-   const store=erpVue.root().$store;
-   store.__hrPayrollGuard={employee:String(arguments[0]),year:Number(arguments[1]),month:Number(arguments[2]),active:true};
-   window.__hrPayrollWrite={status:'NO_REQUEST'};
-   if(!store.__hrPayrollOriginal){
-     store.__hrPayrollOriginal=store.dispatch.bind(store);
-     store.dispatch=function(action,payload,...rest){
-       if(action==='app/create'&&store.__hrPayrollGuard?.active&&payload?.url==='CalculateSaleries'){
-         const d=payload.data,g=store.__hrPayrollGuard;
-         if(String(d?.employeeId)!==g.employee||Number(d.year)!==g.year||Number(d.month)!==g.month||d.departmentId||d.divisionId)throw Error('Refusing payroll outside one owned employee and period');
-         window.__hrPayrollWrite={status:'PENDING',sent:JSON.parse(JSON.stringify(d))};
-         return store.__hrPayrollOriginal(action,payload,...rest).then(data=>{window.__hrPayrollWrite.status='SAVED';return data},error=>{window.__hrPayrollWrite.status='FAILED';window.__hrPayrollWrite.httpStatus=error?.status||0;throw error;});
-       }
-       return store.__hrPayrollOriginal(action,payload,...rest);
-     };
-   }
-   """,
+                const store=erpVue.root().$store;
+                store.__hrPayrollGuard={employee:String(arguments[0]),year:Number(arguments[1]),month:Number(arguments[2]),active:true};
+                window.__hrPayrollWrite={status:'NO_REQUEST'};
+                if(!store.__hrPayrollOriginal){
+                  store.__hrPayrollOriginal=store.dispatch.bind(store);
+                  store.dispatch=function(action,payload,...rest){
+                    if(action==='app/create'&&store.__hrPayrollGuard?.active&&payload?.url==='CalculateSaleries'){
+                      const d=payload.data,g=store.__hrPayrollGuard;
+                      if(String(d?.employeeId)!==g.employee||Number(d.year)!==g.year||Number(d.month)!==g.month||d.departmentId||d.divisionId)throw Error('Refusing payroll outside one owned employee and period');
+                      window.__hrPayrollWrite={status:'PENDING',sent:JSON.parse(JSON.stringify(d))};
+                      return store.__hrPayrollOriginal(action,payload,...rest).then(data=>{window.__hrPayrollWrite.status='SAVED';return data},error=>{window.__hrPayrollWrite.status='FAILED';window.__hrPayrollWrite.httpStatus=error?.status||0;throw error;});
+                    }
+                    return store.__hrPayrollOriginal(action,payload,...rest);
+                  };
+                }
+                """,
                 employeeId,
                 year,
                 month);
         fields.click(
                 By.cssSelector(
-                        "form > div:last-child button[type='submit'],form button[type='submit']:not(.modal button)"));
+                        "form > div:last-child button[type='submit'],form"
+                                + " button[type='submit']:not(.modal button)"));
         wait.withMessage("احتساب راتب الموظف المحدد لم يرجع نجاحًا من الخدمة")
                 .until(
                         d ->
                                 Boolean.TRUE.equals(
                                         VueComponentAccess.execute(
                                                 d,
-                                                "return window.__hrPayrollWrite?.status==='SAVED'")));
+                                                "return"
+                                                        + " window.__hrPayrollWrite?.status==='SAVED'")));
         new HrMasterPage(driver).dismiss();
     }
 
@@ -84,8 +86,8 @@ public final class HrPayrollPage {
                 VueComponentAccess.executeAsync(
                         driver,
                         """
-   const done=arguments[arguments.length-1];erpVue.root().$store.dispatch('app/get',{url:'CalculateSaleries'}).then(data=>done({ok:true,data})).catch(e=>done({ok:false,status:e?.status||0}));
-   """);
+                        const done=arguments[arguments.length-1];erpVue.root().$store.dispatch('app/get',{url:'CalculateSaleries'}).then(data=>done({ok:true,data})).catch(e=>done({ok:false,status:e?.status||0}));
+                        """);
         if (!(raw instanceof Map<?, ?> response)
                 || !Boolean.TRUE.equals(response.get("ok"))
                 || !(response.get("data") instanceof List<?> rows))
@@ -130,6 +132,9 @@ public final class HrPayrollPage {
                                                                         DisplayedTableRow.values(r)
                                                                                 .get("الكود"));
                                                     } catch (IllegalArgumentException loading) {
+                                                        Plugin_ERP.Bots.LogUtils.debug(
+                                                                "Waiting for complete payroll list"
+                                                                        + " columns");
                                                         return false;
                                                     }
                                                 })

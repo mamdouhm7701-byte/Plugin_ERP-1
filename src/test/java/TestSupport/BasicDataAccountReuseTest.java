@@ -1,10 +1,9 @@
 /* شرح الملف: يتأكد أن مشاركة حساب البنك الرئيسي تقلل التجهيز، مع بقاء كل بنك وحسابه الفرعي مستقلين وحذف الرئيسي بعد أبنائه فقط. */
 package TestSupport;
 
+import java.util.Map;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.util.Map;
 
 public final class BasicDataAccountReuseTest {
     @Test

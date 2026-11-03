@@ -3,10 +3,8 @@ package SpecialSalesTest;
 
 import Plugin_ERP.System_Modules.Login.SpecialSales.*;
 import Plugin_ERP.Util.VueComponentAccess;
-
-import org.testng.annotations.Test;
-
 import java.util.*;
+import org.testng.annotations.Test;
 
 public final class RestaurantDiscountReferenceTest extends SpecialSalesScenario {
     protected SpecialSalesPage createPage() {
@@ -28,7 +26,7 @@ public final class RestaurantDiscountReferenceTest extends SpecialSalesScenario 
                         VueComponentAccess.execute(
                                 driver,
                                 "return"
-                                    + " erpVue.root().$store.getters['app/currentBranch'].enableAdditionalTax")),
+                                        + " erpVue.root().$store.getters['app/currentBranch'].enableAdditionalTax")),
                 "Reference qualification requires no additional tax");
         Object userId =
                 VueComponentAccess.execute(
@@ -97,6 +95,6 @@ public final class RestaurantDiscountReferenceTest extends SpecialSalesScenario 
                 source.get("discountTypeId"),
                 type.id(),
                 "RESTAURANT_CLOSED_DISCOUNT_REFERENCE_LOST: Closed paid invoice must preserve"
-                    + " selected discount type identity");
+                        + " selected discount type identity");
     }
 }

@@ -20,6 +20,15 @@ public final class ScenarioReportCatalog {
     private static final Map<String, Entry> SCREENS =
             Map.ofEntries(
                     Map.entry(
+                            "CoverageTest.ConcreteCarDetailsTest",
+                            new Entry("اختبارات النشاط", "السيارات")),
+                    Map.entry(
+                            "CoverageTest.ConcreteDriverEditDetailsTest",
+                            new Entry("اختبارات النشاط", "السائقين")),
+                    Map.entry(
+                            "CoverageTest.ConcreteDriverNatureTest",
+                            new Entry("اختبارات النشاط", "السائقين")),
+                    Map.entry(
                             "CoverageTest.ConcreteCarsListValuesTest",
                             new Entry("اختبارات النشاط", "السيارات")),
                     Map.entry(

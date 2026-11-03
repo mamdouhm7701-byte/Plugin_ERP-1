@@ -13,5 +13,16 @@
   "latestSnapshotDate": "2026-11-03",
   "latestSource": "target/documentation-suite-inventory.json",
   "latestManualCatalogueMethods": 1208,
-  "latestLimit": "Static selection only: 1028regression methods after POS customer3 and car report1, with frozen manual artifact count1208 retained. Quick13/57/41 unchanged. Additional QR business-only selection is outside this standard module XML inventory. Historical invocation fields are dated evidence, not total live passes."
+  "latestLimit": "Static selection only: 1028regression methods after POS customer3 and car report1, with frozen manual artifact count1208 retained. Quick13/57/41 unchanged. Additional QR business-only selection is outside this standard module XML inventory. Historical invocation fields are dated evidence, not total live passes.",
+  "currentReadOnlySnapshot": "docs/testing/evidence/current-case-method-count-2026-11-03.json",
+  "currentXmlSelectedUniqueMethods": 1324,
+  "currentErpSelectedUniqueMethods": 1171,
+  "currentHrSelectedUniqueMethods": 153,
+  "currentStandardSuiteMethodCounts": {
+    "regression": 1035,
+    "smoke": 13,
+    "sanity": 57,
+    "e2e": 41
+  },
+  "currentCountLimit": "Current source/XML snapshot; not expanded DataProvider rows or live results. Historical methodCounts retained as dated evidence. Frozen manual artifacts remain1208."
 }

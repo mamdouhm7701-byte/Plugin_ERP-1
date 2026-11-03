@@ -189,6 +189,17 @@ final class BusinessRunSuites {
                 classes.add(showroom);
             }
             case CONCRETE -> {
+                classes.add(new XmlClass("CoverageTest.ConcreteCarsCoverageTest"));
+                classes.add(new XmlClass("CoverageTest.ConcreteCarDetailsTest"));
+                classes.add(new XmlClass("CoverageTest.ConcreteDriverEditDetailsTest"));
+                classes.add(new XmlClass("CoverageTest.ConcreteDriversCoverageTest"));
+                classes.add(new XmlClass("CoverageTest.ConcreteDriverNatureTest"));
+                classes.add(new XmlClass("CoverageTest.ConcreteProjectsCoverageTest"));
+                classes.add(new XmlClass("CoverageTest.MaxTemperaturesCoverageTest"));
+                classes.add(new XmlClass("CoverageTest.ConcreteCarsListValuesTest"));
+                classes.add(new XmlClass("CoverageTest.ConcreteDriversListValuesTest"));
+                classes.add(new XmlClass("CoverageTest.ConcreteProjectsListValuesTest"));
+                classes.add(new XmlClass("CoverageTest.MaxTemperaturesListValuesTest"));
                 classes.add(new XmlClass("CoverageTest.CastingTypesCoverageTest"));
                 classes.add(new XmlClass("CoverageTest.CastingTypesListValuesTest"));
                 classes.add(new XmlClass("CoverageTest.CementTypesCoverageTest"));

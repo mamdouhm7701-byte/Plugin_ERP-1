@@ -1,6 +1,4 @@
-/* شرح الملف: مساعدة للتعامل مع الشاشات المختلفة: فتحها وإدخال بياناتها واختيار السجلات والبنود
- * ومراجعة الرسائل. فائدتها تسهيل مراجعة الأعمال المشتركة عبر أقسام النظام.
- */
+/* شرح الملف: يفتح الشاشات ويدخل حقولها واختياراتها ويستخدم أزرارها، ويقرأ رسائلها ويطلب ترتيب أعمدة الاستعراض لمراجعة البيانات الظاهرة. */
 package Plugin_ERP.System_Modules.Login.Coverage;
 
 import Plugin_ERP.Util.FormInteractions;
@@ -78,6 +76,10 @@ public class ScreenPage {
                                                 """,
                                                 route)));
         settled();
+    }
+
+    public void sortColumn(String heading, boolean ascending) {
+        new ScreenTableSorting(driver, ready).sortColumn(heading, ascending);
     }
 
     public void settled() {
@@ -342,25 +344,25 @@ public class ScreenPage {
         By add =
                 By.xpath(
                         "//button[normalize-space(.)='اضافة اصناف' or normalize-space(.)='إضافة"
-                            + " أصناف' or normalize-space(.)='اضافة صنف']");
+                                + " أصناف' or normalize-space(.)='اضافة صنف']");
         click(add);
         By search =
                 By.cssSelector(
                         ".modal.show input[name='arabicName'],.modal.show"
-                            + " input[label-text='arabicName']");
+                                + " input[label-text='arabicName']");
         type(search, name);
         visibleElement(search).sendKeys(Keys.ENTER);
         click(
                 By.xpath(
                         "//div[contains(@class,'modal') and"
-                            + " contains(@class,'show')]//tr[.//td[contains(normalize-space(.),"
+                                + " contains(@class,'show')]//tr[.//td[contains(normalize-space(.),"
                                 + literal(name)
                                 + ")]]//button[.//*[local-name()='svg' and"
                                 + " contains(@class,'feather-plus')]]"));
         By close =
                 By.xpath(
                         "//div[contains(@class,'modal') and"
-                            + " contains(@class,'show')]//button[normalize-space(.)='إغلاق']");
+                                + " contains(@class,'show')]//button[normalize-space(.)='إغلاق']");
         if (visible(close)) click(close);
         else
             click(

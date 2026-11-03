@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: خمس حالات مستقلة لحقول السيارة والسائق: إعادة فتح البيانات، حفظ تغيير رقم السيارة أو طبيعة السائق، وإلغاء التغيير مع بقاء البيانات الأصلية. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Concrete car and driver details review" parallel="none" configfailurepolicy="continue"><test name="Exact details edit and cancellation"><classes><class name="CoverageTest.ConcreteCarDetailsTest"/><class name="CoverageTest.ConcreteDriverEditDetailsTest"/></classes></test></suite>

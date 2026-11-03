@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-03",
+  "results": [
+    {
+      "originalUnmodified": true,
+      "derivedMessage": "KNOWN_BUG:CONCRETE-PROJECT-SORT-002 \u2014 ACTIVITY_MASTER_SORT_ORDER_IGNORED: native column indicates requested direction but same complete owned code set has different order\nOUTCOME:APPLICATION_DEFECT",
+      "rawResult": "target/coverage-concrete-sort-identity-guarded-native-2026-11-03/allure-results/2cf12507-2a0e-4e14-a44c-baefb5e5f256-result.json",
+      "originalFullName": "CoverageTest.ActivityNamedMasterListScenario.descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+      "concreteIssueMethod": "CoverageTest.ConcreteProjectsListValuesTest.descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns"
+    },
+    {
+      "originalUnmodified": true,
+      "derivedMessage": "KNOWN_BUG:CONCRETE-DRIVER-SORT-001 \u2014 ACTIVITY_MASTER_SORT_ORDER_IGNORED: native column indicates requested direction but same complete owned code set has different order\nOUTCOME:APPLICATION_DEFECT",
+      "rawResult": "target/coverage-concrete-sort-identity-guarded-native-2026-11-03/allure-results/4199f3ce-02b3-4808-ae4c-7900a38f9fd8-result.json",
+      "originalFullName": "CoverageTest.ActivityNamedMasterListScenario.ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+      "concreteIssueMethod": "CoverageTest.ConcreteDriversListValuesTest.ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns"
+    },
+    {
+      "originalUnmodified": true,
+      "derivedMessage": "KNOWN_BUG:CONCRETE-PROJECT-SORT-001 \u2014 ACTIVITY_MASTER_SORT_ORDER_IGNORED: native column indicates requested direction but same complete owned code set has different order\nOUTCOME:APPLICATION_DEFECT",
+      "rawResult": "target/coverage-concrete-sort-identity-guarded-native-2026-11-03/allure-results/55fe3cfe-c081-42bd-be14-f90bbf69d583-result.json",
+      "originalFullName": "CoverageTest.ActivityNamedMasterListScenario.ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+      "concreteIssueMethod": "CoverageTest.ConcreteProjectsListValuesTest.ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns"
+    },
+    {
+      "originalUnmodified": true,
+      "derivedMessage": "KNOWN_BUG:CONCRETE-DRIVER-SORT-002 \u2014 ACTIVITY_MASTER_SORT_ORDER_IGNORED: native column indicates requested direction but same complete owned code set has different order\nOUTCOME:APPLICATION_DEFECT",
+      "rawResult": "target/coverage-concrete-sort-identity-guarded-native-2026-11-03/allure-results/836db413-e840-4ec7-a47b-81f7b1d98e74-result.json",
+      "originalFullName": "CoverageTest.ActivityNamedMasterListScenario.descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+      "concreteIssueMethod": "CoverageTest.ConcreteDriversListValuesTest.descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns"
+    },
+    {
+      "originalUnmodified": true,
+      "derivedMessage": "KNOWN_BUG:CONCRETE-CAR-SORT-002 \u2014 ACTIVITY_MASTER_SORT_ORDER_IGNORED: native column indicates requested direction but same complete owned code set has different order\nOUTCOME:APPLICATION_DEFECT",
+      "rawResult": "target/coverage-concrete-sort-identity-guarded-native-2026-11-03/allure-results/b4bd02af-b7ea-4665-b567-2ca471285aa7-result.json",
+      "originalFullName": "CoverageTest.ActivityNamedMasterListScenario.descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+      "concreteIssueMethod": "CoverageTest.ConcreteCarsListValuesTest.descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns"
+    },
+    {
+      "originalUnmodified": true,
+      "derivedMessage": "KNOWN_BUG:CONCRETE-CAR-SORT-001 \u2014 ACTIVITY_MASTER_SORT_ORDER_IGNORED: native column indicates requested direction but same complete owned code set has different order\nOUTCOME:APPLICATION_DEFECT",
+      "rawResult": "target/coverage-concrete-sort-identity-guarded-native-2026-11-03/allure-results/d25aeb35-92ee-426c-a38d-a210cb221a89-result.json",
+      "originalFullName": "CoverageTest.ActivityNamedMasterListScenario.ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+      "concreteIssueMethod": "CoverageTest.ConcreteCarsListValuesTest.ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns"
+    }
+  ],
+  "limits": "Raw native result files unchanged; derived classification verifies metadata-only correction. No new live pass claimed.",
+  "executionType": "OFFLINE_METADATA_REPLAY_NO_ERP_EXECUTION"
+}

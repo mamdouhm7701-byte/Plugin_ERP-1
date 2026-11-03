@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-03",
+  "results": [
+    {
+      "originalUnmodified": true,
+      "derivedMessage": "KNOWN_BUG:CONCRETE-CAR-SEARCH-002 \u2014 ACTIVITY_MASTER_SEARCH_FILTER_IGNORED: exact native query reached idle table but visible rows did not match expected search\nOUTCOME:APPLICATION_DEFECT",
+      "originalFullName": "CoverageTest.ActivityNamedMasterListScenario.missingNameSearchReturnsNoRecords",
+      "rawResult": "target/coverage-concrete-car-search-classified-native-2026-11-03/allure-results/9620776f-dd22-45ec-9afd-2051dd2095eb-result.json",
+      "concreteIssueMethod": "CoverageTest.ConcreteCarsListValuesTest.missingNameSearchReturnsNoRecords"
+    },
+    {
+      "originalUnmodified": true,
+      "derivedMessage": "KNOWN_BUG:CONCRETE-CAR-SEARCH-003 \u2014 ACTIVITY_MASTER_SEARCH_FILTER_IGNORED: exact native query reached idle table but visible rows did not match expected search\nOUTCOME:APPLICATION_DEFECT",
+      "originalFullName": "CoverageTest.ActivityNamedMasterListScenario.clearingSearchRestoresBothRecordsWithCorrectCodes",
+      "rawResult": "target/coverage-concrete-car-search-classified-native-2026-11-03/allure-results/e5b7fc9d-e7da-4e85-b937-c151260539bf-result.json",
+      "concreteIssueMethod": "CoverageTest.ConcreteCarsListValuesTest.clearingSearchRestoresBothRecordsWithCorrectCodes"
+    },
+    {
+      "originalUnmodified": true,
+      "derivedMessage": "KNOWN_BUG:CONCRETE-CAR-SEARCH-001 \u2014 ACTIVITY_MASTER_SEARCH_FILTER_IGNORED: exact native query reached idle table but visible rows did not match expected search\nOUTCOME:APPLICATION_DEFECT",
+      "originalFullName": "CoverageTest.ActivityNamedMasterListScenario.exactNameSearchShowsOnlySelectedRecord",
+      "rawResult": "target/coverage-concrete-car-search-classified-native-2026-11-03/allure-results/f83f05a2-f27d-42b5-b503-875cbcdb54f1-result.json",
+      "concreteIssueMethod": "CoverageTest.ConcreteCarsListValuesTest.exactNameSearchShowsOnlySelectedRecord"
+    }
+  ],
+  "limits": "Raw native result files unchanged; derived classification verifies metadata-only correction. No new live pass claimed.",
+  "executionType": "OFFLINE_METADATA_REPLAY_NO_ERP_EXECUTION"
+}

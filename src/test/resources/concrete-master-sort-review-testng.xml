@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: اثنتا عشرة حالة مستقلة لترتيب الكود تصاعديًا وتنازليًا في ست شاشات بيانات الخرسانة، مع مطابقة اسم وكود وباقي أعمدة السجلين بعد الترتيب. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Concrete master code sorting review" parallel="none" configfailurepolicy="continue"><test name="Ascending and descending code with correct record columns"><classes>
+<class name="CoverageTest.CastingTypesListValuesTest"><methods><include name="ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns"/><include name="descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns"/></methods></class>
+<class name="CoverageTest.CementTypesListValuesTest"><methods><include name="ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns"/><include name="descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns"/></methods></class>
+<class name="CoverageTest.ConcreteCarsListValuesTest"><methods><include name="ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns"/><include name="descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns"/></methods></class>
+<class name="CoverageTest.ConcreteDriversListValuesTest"><methods><include name="ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns"/><include name="descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns"/></methods></class>
+<class name="CoverageTest.ConcreteProjectsListValuesTest"><methods><include name="ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns"/><include name="descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns"/></methods></class>
+<class name="CoverageTest.MaxTemperaturesListValuesTest"><methods><include name="ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns"/><include name="descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns"/></methods></class>
+</classes></test></suite>

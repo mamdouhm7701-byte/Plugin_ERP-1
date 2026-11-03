@@ -96,6 +96,17 @@ public final class ActivityMasterDepthSuiteSelectionTest {
                             false);
             for (String type :
                     List.of(
+                            "CoverageTest.ConcreteCarsCoverageTest",
+                            "CoverageTest.ConcreteCarDetailsTest",
+                            "CoverageTest.ConcreteDriverEditDetailsTest",
+                            "CoverageTest.ConcreteDriversCoverageTest",
+                            "CoverageTest.ConcreteDriverNatureTest",
+                            "CoverageTest.ConcreteProjectsCoverageTest",
+                            "CoverageTest.MaxTemperaturesCoverageTest",
+                            "CoverageTest.ConcreteCarsListValuesTest",
+                            "CoverageTest.ConcreteDriversListValuesTest",
+                            "CoverageTest.ConcreteProjectsListValuesTest",
+                            "CoverageTest.MaxTemperaturesListValuesTest",
                             "CoverageTest.CastingTypesCoverageTest",
                             "CoverageTest.CastingTypesListValuesTest",
                             "CoverageTest.CementTypesListValuesTest",
@@ -113,7 +124,7 @@ public final class ActivityMasterDepthSuiteSelectionTest {
     }
 
     @Test
-    public void concreteListSuiteSelectsFourSeparateCasesForEachObservedScreen() throws Exception {
+    public void concreteListSuiteSelectsSixSeparateCasesForEachObservedScreen() throws Exception {
         var selected = classes("concrete-master-list-review-testng.xml");
         Assert.assertEquals(
                 selected.stream()
@@ -136,13 +147,14 @@ public final class ActivityMasterDepthSuiteSelectionTest {
                             "listMatchesBothOwnedNamesAndCodes",
                             "exactNameSearchShowsOnlySelectedRecord",
                             "missingNameSearchReturnsNoRecords",
-                            "clearingSearchRestoresBothRecordsWithCorrectCodes"));
+                            "clearingSearchRestoresBothRecordsWithCorrectCodes",
+                            "ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+                            "descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns"));
         }
     }
 
     @Test
-    public void carColorListUsesFourIndependentCasesAndOnlyShowroomBusinessScope()
-            throws Exception {
+    public void carColorListUsesSixIndependentCasesAndOnlyShowroomBusinessScope() throws Exception {
         String type = "CoverageTest.CarColorsListValuesTest";
         Assert.assertEquals(
                 classes("car-color-list-review-testng.xml").stream()
@@ -153,7 +165,7 @@ public final class ActivityMasterDepthSuiteSelectionTest {
                 Arrays.stream(Class.forName(type).getMethods())
                         .filter(m -> m.isAnnotationPresent(Test.class))
                         .count(),
-                4L);
+                6L);
         Assert.assertFalse(BranchIsolationListener.independent(type));
         for (var activity : Plugin_ERP.BranchProfiles.BranchPolicies.ActivityType.values()) {
             var request =
@@ -217,8 +229,82 @@ public final class ActivityMasterDepthSuiteSelectionTest {
                     Arrays.stream(Class.forName(entry.getName()).getMethods())
                             .filter(m -> m.isAnnotationPresent(Test.class))
                             .count(),
-                    4L);
+                    6L);
         }
+    }
+
+    @Test
+    public void driverNatureReviewSelectsFiveObservedRowsAndSeparateIdentityValidationCases()
+            throws Exception {
+        String type = "CoverageTest.ConcreteDriverNatureTest";
+        Assert.assertEquals(
+                classes("concrete-driver-nature-review-testng.xml").stream()
+                        .map(org.testng.xml.XmlClass::getName)
+                        .toList(),
+                List.of(type));
+        var rows = new CoverageTest.ConcreteDriverNatureTest().driverNatures();
+        Assert.assertEquals(rows.length, 5);
+        Assert.assertEquals(
+                Arrays.stream(Class.forName(type).getMethods())
+                        .filter(method -> method.isAnnotationPresent(Test.class))
+                        .map(java.lang.reflect.Method::getName)
+                        .collect(java.util.stream.Collectors.toSet()),
+                Set.of(
+                        "savingDriverNaturePreservesIdentityAndReopenedSelection",
+                        "cancellingClearedIdentityKeepsOriginalSavedDriverIdentity",
+                        "identityNumberInputRejectsAlphabeticCharacters"));
+        Assert.assertEquals(
+                Arrays.stream(rows).map(row -> row[0]).collect(java.util.stream.Collectors.toSet()),
+                Set.of("PumpDriver", "MixerDriver", "Assistant", "PublicDriver", "Operator"));
+        Assert.assertFalse(BranchIsolationListener.independent(type));
+    }
+
+    @Test
+    public void sortingReviewSelectsOnlyTwoIndependentSortsForSixConcreteScreens()
+            throws Exception {
+        var entries = classes("concrete-master-sort-review-testng.xml");
+        Assert.assertEquals(entries.size(), 6);
+        Assert.assertEquals(
+                entries.stream()
+                        .map(org.testng.xml.XmlClass::getName)
+                        .collect(java.util.stream.Collectors.toSet()),
+                Set.of(
+                        "CoverageTest.CastingTypesListValuesTest",
+                        "CoverageTest.CementTypesListValuesTest",
+                        "CoverageTest.ConcreteCarsListValuesTest",
+                        "CoverageTest.ConcreteDriversListValuesTest",
+                        "CoverageTest.ConcreteProjectsListValuesTest",
+                        "CoverageTest.MaxTemperaturesListValuesTest"));
+        for (var entry : entries)
+            Assert.assertEquals(
+                    entry.getIncludedMethods().stream()
+                            .map(org.testng.xml.XmlInclude::getName)
+                            .toList(),
+                    List.of(
+                            "ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+                            "descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns"));
+    }
+
+    @Test
+    public void carDriverDetailReviewSelectsFiveIndependentFieldChangeCases() throws Exception {
+        var entries = classes("concrete-car-driver-details-review-testng.xml");
+        Assert.assertEquals(
+                entries.stream().map(org.testng.xml.XmlClass::getName).toList(),
+                List.of(
+                        "CoverageTest.ConcreteCarDetailsTest",
+                        "CoverageTest.ConcreteDriverEditDetailsTest"));
+        Assert.assertEquals(
+                Arrays.stream(Class.forName(entries.get(0).getName()).getMethods())
+                        .filter(m -> m.isAnnotationPresent(Test.class))
+                        .count(),
+                3L);
+        Assert.assertEquals(
+                Arrays.stream(Class.forName(entries.get(1).getName()).getMethods())
+                        .filter(m -> m.isAnnotationPresent(Test.class))
+                        .count(),
+                2L);
+        for (var entry : entries)
+            Assert.assertFalse(BranchIsolationListener.independent(entry.getName()));
     }
 
     private List<org.testng.xml.XmlClass> classes(String file) throws Exception {

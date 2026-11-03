@@ -1081,5 +1081,245 @@
     "causeGroup": "CASH_ORDER_ADVANCE_REPORT_MISSING",
     "kind": "APPLICATION_DEFECT",
     "confirmed": true
+  },
+  {
+    "id": "CONCRETE-CAR-SEARCH-001",
+    "method": "CoverageTest.ConcreteCarsListValuesTest.exactNameSearchShowsOnlySelectedRecord",
+    "failureContains": [
+      "ACTIVITY_MASTER_SEARCH_FILTER_IGNORED:"
+    ],
+    "rule": "Native Cars search must filter displayed rows by the entered name; clearing search must restore the owned rows.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "Exact native input and BTable.filter held the own full-name or unmatched query while computed/visible rows retained both own Cars records. Positive code/name/plate rows verified; original timeouts retained. One shared cause group; guarded classified replay pending. Drivers/Projects not automatically assigned this issue.",
+    "causeGroup": "CONCRETE_CAR_NATIVE_SEARCH_IGNORED",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "CONCRETE-CAR-SEARCH-002",
+    "method": "CoverageTest.ConcreteCarsListValuesTest.missingNameSearchReturnsNoRecords",
+    "failureContains": [
+      "ACTIVITY_MASTER_SEARCH_FILTER_IGNORED:"
+    ],
+    "rule": "Native Cars search must filter displayed rows by the entered name; clearing search must restore the owned rows.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "Exact native input and BTable.filter held the own full-name or unmatched query while computed/visible rows retained both own Cars records. Positive code/name/plate rows verified; original timeouts retained. One shared cause group; guarded classified replay pending. Drivers/Projects not automatically assigned this issue.",
+    "causeGroup": "CONCRETE_CAR_NATIVE_SEARCH_IGNORED",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "CONCRETE-CAR-SEARCH-003",
+    "method": "CoverageTest.ConcreteCarsListValuesTest.clearingSearchRestoresBothRecordsWithCorrectCodes",
+    "failureContains": [
+      "ACTIVITY_MASTER_SEARCH_FILTER_IGNORED:"
+    ],
+    "rule": "Native Cars search must filter displayed rows by the entered name; clearing search must restore the owned rows.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "Exact native input and BTable.filter held the own full-name or unmatched query while computed/visible rows retained both own Cars records. Positive code/name/plate rows verified; original timeouts retained. One shared cause group; guarded classified replay pending. Drivers/Projects not automatically assigned this issue.",
+    "causeGroup": "CONCRETE_CAR_NATIVE_SEARCH_IGNORED",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "CONCRETE-DRIVER-SEARCH-001",
+    "method": "CoverageTest.ConcreteDriversListValuesTest.exactNameSearchShowsOnlySelectedRecord",
+    "failureContains": [
+      "ACTIVITY_MASTER_SEARCH_FILTER_IGNORED:"
+    ],
+    "rule": "Native name search must filter visible owned records and clearing must restore the original list.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "Exact native query reached one visible input and one idle table; unexpected visible records remained. Positive exact code/name/additional columns verified first. Three guarded native failures per screen; separate scope from Cars, shared backend cause not assumed.",
+    "causeGroup": "CONCRETE_DRIVER_NATIVE_SEARCH_IGNORED",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "CONCRETE-DRIVER-SEARCH-002",
+    "method": "CoverageTest.ConcreteDriversListValuesTest.missingNameSearchReturnsNoRecords",
+    "failureContains": [
+      "ACTIVITY_MASTER_SEARCH_FILTER_IGNORED:"
+    ],
+    "rule": "Native name search must filter visible owned records and clearing must restore the original list.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "Exact native query reached one visible input and one idle table; unexpected visible records remained. Positive exact code/name/additional columns verified first. Three guarded native failures per screen; separate scope from Cars, shared backend cause not assumed.",
+    "causeGroup": "CONCRETE_DRIVER_NATIVE_SEARCH_IGNORED",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "CONCRETE-DRIVER-SEARCH-003",
+    "method": "CoverageTest.ConcreteDriversListValuesTest.clearingSearchRestoresBothRecordsWithCorrectCodes",
+    "failureContains": [
+      "ACTIVITY_MASTER_SEARCH_FILTER_IGNORED:"
+    ],
+    "rule": "Native name search must filter visible owned records and clearing must restore the original list.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "Exact native query reached one visible input and one idle table; unexpected visible records remained. Positive exact code/name/additional columns verified first. Three guarded native failures per screen; separate scope from Cars, shared backend cause not assumed.",
+    "causeGroup": "CONCRETE_DRIVER_NATIVE_SEARCH_IGNORED",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "CONCRETE-PROJECT-SEARCH-001",
+    "method": "CoverageTest.ConcreteProjectsListValuesTest.exactNameSearchShowsOnlySelectedRecord",
+    "failureContains": [
+      "ACTIVITY_MASTER_SEARCH_FILTER_IGNORED:"
+    ],
+    "rule": "Native name search must filter visible owned records and clearing must restore the original list.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "Exact native query reached one visible input and one idle table; unexpected visible records remained. Positive exact code/name/additional columns verified first. Three guarded native failures per screen; separate scope from Cars, shared backend cause not assumed.",
+    "causeGroup": "CONCRETE_PROJECT_NATIVE_SEARCH_IGNORED",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "CONCRETE-PROJECT-SEARCH-002",
+    "method": "CoverageTest.ConcreteProjectsListValuesTest.missingNameSearchReturnsNoRecords",
+    "failureContains": [
+      "ACTIVITY_MASTER_SEARCH_FILTER_IGNORED:"
+    ],
+    "rule": "Native name search must filter visible owned records and clearing must restore the original list.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "Exact native query reached one visible input and one idle table; unexpected visible records remained. Positive exact code/name/additional columns verified first. Three guarded native failures per screen; separate scope from Cars, shared backend cause not assumed.",
+    "causeGroup": "CONCRETE_PROJECT_NATIVE_SEARCH_IGNORED",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "CONCRETE-PROJECT-SEARCH-003",
+    "method": "CoverageTest.ConcreteProjectsListValuesTest.clearingSearchRestoresBothRecordsWithCorrectCodes",
+    "failureContains": [
+      "ACTIVITY_MASTER_SEARCH_FILTER_IGNORED:"
+    ],
+    "rule": "Native name search must filter visible owned records and clearing must restore the original list.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "Exact native query reached one visible input and one idle table; unexpected visible records remained. Positive exact code/name/additional columns verified first. Three guarded native failures per screen; separate scope from Cars, shared backend cause not assumed.",
+    "causeGroup": "CONCRETE_PROJECT_NATIVE_SEARCH_IGNORED",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "CONCRETE-CAR-SORT-001",
+    "method": "CoverageTest.ConcreteCarsListValuesTest.ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+    "failureContains": [
+      "ACTIVITY_MASTER_SORT_ORDER_IGNORED:"
+    ],
+    "rule": "Native code sorting must order the same complete record set according to the selected header direction; changing direction must change visible order.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "Header aria-sort=ascending while visible complete owncodes remain2,1or4,3,2,1. Exact complete expected code set matches visible set; no missing records ignored. Descending-transition case stops at its required ascending baseline, not a separately proven descending implementation failure. One causegroup per screen, backend rootcause unknown.",
+    "causeGroup": "CONCRETE_CAR_NATIVE_CODE_SORT_IGNORED",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "CONCRETE-CAR-SORT-002",
+    "method": "CoverageTest.ConcreteCarsListValuesTest.descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+    "failureContains": [
+      "ACTIVITY_MASTER_SORT_ORDER_IGNORED:"
+    ],
+    "rule": "Native code sorting must order the same complete record set according to the selected header direction; changing direction must change visible order.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "Header aria-sort=ascending while visible complete owncodes remain2,1or4,3,2,1. Exact complete expected code set matches visible set; no missing records ignored. Descending-transition case stops at its required ascending baseline, not a separately proven descending implementation failure. One causegroup per screen, backend rootcause unknown.",
+    "causeGroup": "CONCRETE_CAR_NATIVE_CODE_SORT_IGNORED",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "CONCRETE-DRIVER-SORT-001",
+    "method": "CoverageTest.ConcreteDriversListValuesTest.ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+    "failureContains": [
+      "ACTIVITY_MASTER_SORT_ORDER_IGNORED:"
+    ],
+    "rule": "Native code sorting must order the same complete record set according to the selected header direction; changing direction must change visible order.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "Header aria-sort=ascending while visible complete owncodes remain2,1or4,3,2,1. Exact complete expected code set matches visible set; no missing records ignored. Descending-transition case stops at its required ascending baseline, not a separately proven descending implementation failure. One causegroup per screen, backend rootcause unknown.",
+    "causeGroup": "CONCRETE_DRIVER_NATIVE_CODE_SORT_IGNORED",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "CONCRETE-DRIVER-SORT-002",
+    "method": "CoverageTest.ConcreteDriversListValuesTest.descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+    "failureContains": [
+      "ACTIVITY_MASTER_SORT_ORDER_IGNORED:"
+    ],
+    "rule": "Native code sorting must order the same complete record set according to the selected header direction; changing direction must change visible order.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "Header aria-sort=ascending while visible complete owncodes remain2,1or4,3,2,1. Exact complete expected code set matches visible set; no missing records ignored. Descending-transition case stops at its required ascending baseline, not a separately proven descending implementation failure. One causegroup per screen, backend rootcause unknown.",
+    "causeGroup": "CONCRETE_DRIVER_NATIVE_CODE_SORT_IGNORED",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "CONCRETE-PROJECT-SORT-001",
+    "method": "CoverageTest.ConcreteProjectsListValuesTest.ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+    "failureContains": [
+      "ACTIVITY_MASTER_SORT_ORDER_IGNORED:"
+    ],
+    "rule": "Native code sorting must order the same complete record set according to the selected header direction; changing direction must change visible order.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "Header aria-sort=ascending while visible complete owncodes remain2,1or4,3,2,1. Exact complete expected code set matches visible set; no missing records ignored. Descending-transition case stops at its required ascending baseline, not a separately proven descending implementation failure. One causegroup per screen, backend rootcause unknown.",
+    "causeGroup": "CONCRETE_PROJECT_NATIVE_CODE_SORT_IGNORED",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "CONCRETE-PROJECT-SORT-002",
+    "method": "CoverageTest.ConcreteProjectsListValuesTest.descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+    "failureContains": [
+      "ACTIVITY_MASTER_SORT_ORDER_IGNORED:"
+    ],
+    "rule": "Native code sorting must order the same complete record set according to the selected header direction; changing direction must change visible order.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "Header aria-sort=ascending while visible complete owncodes remain2,1or4,3,2,1. Exact complete expected code set matches visible set; no missing records ignored. Descending-transition case stops at its required ascending baseline, not a separately proven descending implementation failure. One causegroup per screen, backend rootcause unknown.",
+    "causeGroup": "CONCRETE_PROJECT_NATIVE_CODE_SORT_IGNORED",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
   }
 ]

@@ -1,0 +1,207 @@
+{
+  "date": "2026-11-03",
+  "outcome": {
+    "elapsedMillis": 594072,
+    "status": 1
+  },
+  "results": [
+    {
+      "case": "CoverageTest.ConcreteProjectsListValuesTest.missingNameSearchReturnsNoRecords",
+      "status": "broken",
+      "message": "Expected condition failed: بقيت سجلات ظاهرة رغم البحث غير المطابق (tried for 25 second(s) with 500 milliseconds interval)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: jdk.proxy6.$Proxy58\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 156.0.8078.79, chrome: {chromedriverVersion: 156.0.8078.80 (fb096c0011f9..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:51825}, goog:processID: 15152, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: ",
+      "rawResult": "target/coverage-concrete-search-native-input-replay-2026-11-03/allure-results/089a2ee5-e50c-4fff-be62-1381e8293194-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteCarsListValuesTest.exactNameSearchShowsOnlySelectedRecord",
+      "status": "broken",
+      "message": "Expected condition failed: نتيجة البحث لا تخص السجل المختار وحده (tried for 25 second(s) with 500 milliseconds interval)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: jdk.proxy4.$Proxy53\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 156.0.8078.79, chrome: {chromedriverVersion: 156.0.8078.80 (fb096c0011f9..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:52611}, goog:processID: 23812, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: P",
+      "rawResult": "target/coverage-concrete-search-native-input-replay-2026-11-03/allure-results/110f07b1-41f1-486e-8413-e0ea1206ce82-result.json"
+    },
+    {
+      "case": "CoverageTest.MaxTemperaturesListValuesTest.missingNameSearchReturnsNoRecords",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-search-native-input-replay-2026-11-03/allure-results/1403842f-ab7f-4b69-a1c0-6524d5b5b05f-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteProjectsListValuesTest.clearingSearchRestoresBothRecordsWithCorrectCodes",
+      "status": "broken",
+      "message": "Expected condition failed: نتيجة البحث لا تخص السجل المختار وحده (tried for 25 second(s) with 500 milliseconds interval)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: jdk.proxy6.$Proxy58\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 156.0.8078.79, chrome: {chromedriverVersion: 156.0.8078.80 (fb096c0011f9..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:51825}, goog:processID: 15152, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: P",
+      "rawResult": "target/coverage-concrete-search-native-input-replay-2026-11-03/allure-results/1fff33d0-276a-4e8e-bca1-98fd7583d0f6-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteCarsListValuesTest.clearingSearchRestoresBothRecordsWithCorrectCodes",
+      "status": "broken",
+      "message": "Expected condition failed: نتيجة البحث لا تخص السجل المختار وحده (tried for 25 second(s) with 500 milliseconds interval)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: jdk.proxy4.$Proxy53\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 156.0.8078.79, chrome: {chromedriverVersion: 156.0.8078.80 (fb096c0011f9..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:52611}, goog:processID: 23812, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: P",
+      "rawResult": "target/coverage-concrete-search-native-input-replay-2026-11-03/allure-results/2a70c1f8-88d2-4a84-bee4-3587a04fa8bf-result.json"
+    },
+    {
+      "case": "CoverageTest.MaxTemperaturesListValuesTest.listMatchesBothOwnedNamesAndCodes",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-search-native-input-replay-2026-11-03/allure-results/2d639e19-329e-4a38-ad85-732ec1bf5b7f-result.json"
+    },
+    {
+      "case": "CoverageTest.MaxTemperaturesListValuesTest.clearingSearchRestoresBothRecordsWithCorrectCodes",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-search-native-input-replay-2026-11-03/allure-results/3e200c8d-9a6f-4e77-b30a-b28fe948aa7e-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteCarsListValuesTest.listMatchesBothOwnedNamesAndCodes",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-search-native-input-replay-2026-11-03/allure-results/52efa9d7-482f-4276-ae7d-d17ed2e2e1e0-result.json"
+    },
+    {
+      "case": "CoverageTest.MaxTemperaturesListValuesTest.exactNameSearchShowsOnlySelectedRecord",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-search-native-input-replay-2026-11-03/allure-results/997f94c2-c541-414f-bc37-6d12a02fb081-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteDriversListValuesTest.missingNameSearchReturnsNoRecords",
+      "status": "broken",
+      "message": "Expected condition failed: بقيت سجلات ظاهرة رغم البحث غير المطابق (tried for 25 second(s) with 500 milliseconds interval)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: jdk.proxy5.$Proxy57\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 156.0.8078.79, chrome: {chromedriverVersion: 156.0.8078.80 (fb096c0011f9..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:55694}, goog:processID: 25176, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: ",
+      "rawResult": "target/coverage-concrete-search-native-input-replay-2026-11-03/allure-results/a981c514-5ef1-4dc7-8601-20b7da538187-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteProjectsListValuesTest.listMatchesBothOwnedNamesAndCodes",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-search-native-input-replay-2026-11-03/allure-results/b19739bd-9431-4122-87f4-349a11780310-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteProjectsListValuesTest.exactNameSearchShowsOnlySelectedRecord",
+      "status": "broken",
+      "message": "Expected condition failed: نتيجة البحث لا تخص السجل المختار وحده (tried for 25 second(s) with 500 milliseconds interval)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: jdk.proxy6.$Proxy58\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 156.0.8078.79, chrome: {chromedriverVersion: 156.0.8078.80 (fb096c0011f9..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:51825}, goog:processID: 15152, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: P",
+      "rawResult": "target/coverage-concrete-search-native-input-replay-2026-11-03/allure-results/bf03dd13-9103-4b68-b953-0a78e77c6617-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteDriversListValuesTest.listMatchesBothOwnedNamesAndCodes",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-search-native-input-replay-2026-11-03/allure-results/d7abd764-70f7-457a-8e88-5cf1bef496a9-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteDriversListValuesTest.exactNameSearchShowsOnlySelectedRecord",
+      "status": "broken",
+      "message": "Expected condition failed: نتيجة البحث لا تخص السجل المختار وحده (tried for 25 second(s) with 500 milliseconds interval)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: jdk.proxy5.$Proxy57\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 156.0.8078.79, chrome: {chromedriverVersion: 156.0.8078.80 (fb096c0011f9..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:55694}, goog:processID: 25176, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: P",
+      "rawResult": "target/coverage-concrete-search-native-input-replay-2026-11-03/allure-results/dcf4fc5d-94ff-44c6-8786-596b6f5eb7d0-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteDriversListValuesTest.clearingSearchRestoresBothRecordsWithCorrectCodes",
+      "status": "broken",
+      "message": "Expected condition failed: نتيجة البحث لا تخص السجل المختار وحده (tried for 25 second(s) with 500 milliseconds interval)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: jdk.proxy5.$Proxy57\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 156.0.8078.79, chrome: {chromedriverVersion: 156.0.8078.80 (fb096c0011f9..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:55694}, goog:processID: 25176, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: P",
+      "rawResult": "target/coverage-concrete-search-native-input-replay-2026-11-03/allure-results/e54bceb9-0d37-4abf-828e-b58f3cb7db2b-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteSearchBindingProbe.inspectOwnedCarSearchWithoutChangingApplicationState",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-search-native-input-replay-2026-11-03/allure-results/f20f8b01-bfd7-4bb1-8115-f97f97e020e4-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteCarsListValuesTest.missingNameSearchReturnsNoRecords",
+      "status": "broken",
+      "message": "Expected condition failed: بقيت سجلات ظاهرة رغم البحث غير المطابق (tried for 25 second(s) with 500 milliseconds interval)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: jdk.proxy4.$Proxy53\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 156.0.8078.79, chrome: {chromedriverVersion: 156.0.8078.80 (fb096c0011f9..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:52611}, goog:processID: 23812, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: ",
+      "rawResult": "target/coverage-concrete-search-native-input-replay-2026-11-03/allure-results/fe524565-6253-48ec-a49a-bc0023a75560-result.json"
+    }
+  ],
+  "carBindingObservation": [
+    {
+      "state": {
+        "fields": [
+          "arabicName",
+          "code"
+        ],
+        "input": "",
+        "ownComputed": [
+          {
+            "arabicName": "QA-BD-case-1-binding-two-aa2c7802-d68",
+            "code": "2",
+            "id": "506aa214b88d10a2"
+          },
+          {
+            "arabicName": "QA-BD-case-1-binding-one-aa2c7802-d68",
+            "code": "1",
+            "id": "7adcc4d8c1cb52e6"
+          }
+        ],
+        "rows": [
+          "2\tQA-BD-case-1-binding-two-aa2c7802-d68\t6702890\t",
+          "1\tQA-BD-case-1-binding-one-aa2c7802-d68\t8596863\t"
+        ],
+        "tableFilter": "",
+        "viewSearch": null
+      },
+      "rawAttachment": "target/coverage-concrete-search-native-input-replay-2026-11-03/allure-results/593ecdde-c0a3-4f57-8d79-a247b898f83a-attachment.json"
+    },
+    {
+      "state": {
+        "fields": [
+          "arabicName",
+          "code"
+        ],
+        "input": "QA-NOT-FOUND-bc65c376-d730-48eb-8975-f0fc720e1ec4",
+        "ownComputed": [
+          {
+            "arabicName": "QA-BD-case-1-binding-two-aa2c7802-d68",
+            "code": "2",
+            "id": "506aa214b88d10a2"
+          },
+          {
+            "arabicName": "QA-BD-case-1-binding-one-aa2c7802-d68",
+            "code": "1",
+            "id": "7adcc4d8c1cb52e6"
+          }
+        ],
+        "rows": [
+          "2\tQA-BD-case-1-binding-two-aa2c7802-d68\t6702890\t",
+          "1\tQA-BD-case-1-binding-one-aa2c7802-d68\t8596863\t"
+        ],
+        "tableFilter": "QA-NOT-FOUND-bc65c376-d730-48eb-8975-f0fc720e1ec4",
+        "viewSearch": null
+      },
+      "rawAttachment": "target/coverage-concrete-search-native-input-replay-2026-11-03/allure-results/6a36ed34-75ac-4767-9965-94226ef652bc-attachment.json"
+    },
+    {
+      "state": {
+        "fields": [
+          "arabicName",
+          "code"
+        ],
+        "input": "QA-BD-case-1-binding-one-aa2c7802-d68",
+        "ownComputed": [
+          {
+            "arabicName": "QA-BD-case-1-binding-two-aa2c7802-d68",
+            "code": "2",
+            "id": "506aa214b88d10a2"
+          },
+          {
+            "arabicName": "QA-BD-case-1-binding-one-aa2c7802-d68",
+            "code": "1",
+            "id": "7adcc4d8c1cb52e6"
+          }
+        ],
+        "rows": [
+          "2\tQA-BD-case-1-binding-two-aa2c7802-d68\t6702890\t",
+          "1\tQA-BD-case-1-binding-one-aa2c7802-d68\t8596863\t"
+        ],
+        "tableFilter": "QA-BD-case-1-binding-one-aa2c7802-d68",
+        "viewSearch": null
+      },
+      "rawAttachment": "target/coverage-concrete-search-native-input-replay-2026-11-03/allure-results/91a3ddf3-f70b-40d6-9db2-483984f1e2be-attachment.json"
+    }
+  ],
+  "branch": "85df2626d2d1f7bb",
+  "registry": "config/business-branch-state/78e469aac6c5c475.json",
+  "branchStatus": "DELETED",
+  "finding": "Native input and BTable.filter receive exact own-name and unmatched query but both own Cars rows remain in computed/visible rows. No application mutation in diagnostic.",
+  "limits": [
+    "Cars filter binding failure proven; backend root cause not inferred.",
+    "Drivers/Projects repeated search failures, analogous binding evidence not separately captured.",
+    "Seven formal content/search cases passed,9search timeouts; diagnostic is not an extra acceptance pass.",
+    "Manual artifacts frozen; all own data/branch cleaned."
+  ]
+}

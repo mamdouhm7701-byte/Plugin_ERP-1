@@ -1,0 +1,86 @@
+{
+  "date": "2026-11-03",
+  "outcome": {
+    "elapsedMillis": 181477,
+    "status": 1
+  },
+  "results": [
+    {
+      "case": "CoverageTest.ConcreteCarsListValuesTest.missingNameSearchReturnsNoRecords",
+      "status": "failed",
+      "message": "ACTIVITY_MASTER_SEARCH_FILTER_IGNORED: exact native query reached idle table but visible rows did not match expected search\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-concrete-car-search-classified-native-2026-11-03/allure-results/9620776f-dd22-45ec-9afd-2051dd2095eb-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteCarsListValuesTest.clearingSearchRestoresBothRecordsWithCorrectCodes",
+      "status": "failed",
+      "message": "ACTIVITY_MASTER_SEARCH_FILTER_IGNORED: exact native query reached idle table but visible rows did not match expected search\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-concrete-car-search-classified-native-2026-11-03/allure-results/e5b7fc9d-e7da-4e85-b937-c151260539bf-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteCarsListValuesTest.exactNameSearchShowsOnlySelectedRecord",
+      "status": "failed",
+      "message": "ACTIVITY_MASTER_SEARCH_FILTER_IGNORED: exact native query reached idle table but visible rows did not match expected search\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-concrete-car-search-classified-native-2026-11-03/allure-results/f83f05a2-f27d-42b5-b503-875cbcdb54f1-result.json"
+    }
+  ],
+  "searchStates": [
+    {
+      "state": {
+        "busy": false,
+        "filter": "QA-BD-case-2-list-one-6541a4f0-959",
+        "input": "QA-BD-case-2-list-one-6541a4f0-959",
+        "inputCount": 1,
+        "rows": [
+          "4\tQA-BD-case-2-list-two-6541a4f0-959\t4331254\t",
+          "3\tQA-BD-case-2-list-one-6541a4f0-959\t8054040\t",
+          "2\tQA-BD-case-1-list-two-6541a4f0-959\t8092448\t",
+          "1\tQA-BD-case-1-list-one-6541a4f0-959\t4515136\t"
+        ],
+        "tableCount": 1
+      },
+      "rawAttachment": "target/coverage-concrete-car-search-classified-native-2026-11-03/allure-results/72079e05-8709-471f-a46b-c766e03ce220-attachment.json"
+    },
+    {
+      "state": {
+        "busy": false,
+        "filter": "QA-NOT-FOUND-4832326f-c3b4-48da-a43c-31b782fb5d6e",
+        "input": "QA-NOT-FOUND-4832326f-c3b4-48da-a43c-31b782fb5d6e",
+        "inputCount": 1,
+        "rows": [
+          "6\tQA-BD-case-3-list-two-6541a4f0-959\t3722206\t",
+          "5\tQA-BD-case-3-list-one-6541a4f0-959\t3830627\t",
+          "4\tQA-BD-case-2-list-two-6541a4f0-959\t4331254\t",
+          "3\tQA-BD-case-2-list-one-6541a4f0-959\t8054040\t",
+          "2\tQA-BD-case-1-list-two-6541a4f0-959\t8092448\t",
+          "1\tQA-BD-case-1-list-one-6541a4f0-959\t4515136\t"
+        ],
+        "tableCount": 1
+      },
+      "rawAttachment": "target/coverage-concrete-car-search-classified-native-2026-11-03/allure-results/9745df4f-7419-49f8-bdc8-89f00492021f-attachment.json"
+    },
+    {
+      "state": {
+        "busy": false,
+        "filter": "QA-BD-case-1-list-one-6541a4f0-959",
+        "input": "QA-BD-case-1-list-one-6541a4f0-959",
+        "inputCount": 1,
+        "rows": [
+          "2\tQA-BD-case-1-list-two-6541a4f0-959\t8092448\t",
+          "1\tQA-BD-case-1-list-one-6541a4f0-959\t4515136\t"
+        ],
+        "tableCount": 1
+      },
+      "rawAttachment": "target/coverage-concrete-car-search-classified-native-2026-11-03/allure-results/ed0d8a29-d7c0-458b-9a77-8b7f88b78961-attachment.json"
+    }
+  ],
+  "branch": "751d58f7df3b0052",
+  "registry": "config/business-branch-state/1daec6275a264ee5.json",
+  "branchStatus": "DELETED",
+  "limits": [
+    "All three native failures reached exact query/idle input-table guard. Raw classification stillNEEDS_REVIEW because inherited declaring fullName differed from concrete testClass.",
+    "Metadata-only fix verified separately via offline archived-failure replay; original files unchanged.",
+    "Drivers/Projects not registered under these Cars issue IDs.",
+    "All owned records/branch cleaned; manual artifacts frozen."
+  ]
+}

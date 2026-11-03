@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- شرح الملف: ثماني حالات منفصلة لاستعراض نوع الصبة ونوع الأسمنت: الاسم والكود، البحث المحدد، بحث دون نتائج، واستعادة القائمة بعد مسح البحث. -->
+<!-- شرح الملف: اثنتا عشرة حالة منفصلة لاستعراض نوع الصبة ونوع الأسمنت: الاسم والكود، البحث المحدد، بحث دون نتائج، واستعادة القائمة بعد مسح البحث. -->
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="Concrete named master list review" parallel="none" configfailurepolicy="continue"><test name="Concrete list columns and searches"><classes><class name="CoverageTest.CastingTypesListValuesTest"/><class name="CoverageTest.CementTypesListValuesTest"/></classes></test></suite>

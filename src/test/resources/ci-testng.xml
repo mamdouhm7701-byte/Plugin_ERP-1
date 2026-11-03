@@ -225,6 +225,8 @@
       <class name="SuiteSupport.CustomerMonthlySalesSuiteSelectionTest"/>
       <class name="SuiteSupport.UnitListFilterSuiteSelectionTest"/>
       <class name="SuiteSupport.ActivityMasterDepthSuiteSelectionTest"/>
+      <class name="TestSupport.MasterSearchFailureEvidenceTest"/>
+      <class name="TestSupport.MasterSortFailureEvidenceTest"/>
       <class name="SuiteSupport.SalesTaxReportSuiteSelectionTest"/>
       <class name="SuiteSupport.ItemThresholdReportSuiteSelectionTest"/>
       <class name="SuiteSupport.TransferBalanceReportSuiteSelectionTest"/>

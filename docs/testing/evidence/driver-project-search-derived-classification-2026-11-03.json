@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-03",
+  "results": [
+    {
+      "originalUnmodified": true,
+      "derivedMessage": "KNOWN_BUG:CONCRETE-PROJECT-SEARCH-003 \u2014 ACTIVITY_MASTER_SEARCH_FILTER_IGNORED: exact native query reached idle table but visible rows did not match expected search\nOUTCOME:APPLICATION_DEFECT",
+      "originalFullName": "CoverageTest.ActivityNamedMasterListScenario.clearingSearchRestoresBothRecordsWithCorrectCodes",
+      "rawResult": "target/coverage-driver-project-search-guarded-native-2026-11-03/allure-results/1730fd43-1c16-43b8-b8a5-417bbcf152ed-result.json",
+      "concreteIssueMethod": "CoverageTest.ConcreteProjectsListValuesTest.clearingSearchRestoresBothRecordsWithCorrectCodes"
+    },
+    {
+      "originalUnmodified": true,
+      "derivedMessage": "KNOWN_BUG:CONCRETE-PROJECT-SEARCH-002 \u2014 ACTIVITY_MASTER_SEARCH_FILTER_IGNORED: exact native query reached idle table but visible rows did not match expected search\nOUTCOME:APPLICATION_DEFECT",
+      "originalFullName": "CoverageTest.ActivityNamedMasterListScenario.missingNameSearchReturnsNoRecords",
+      "rawResult": "target/coverage-driver-project-search-guarded-native-2026-11-03/allure-results/2b71c388-45e6-404b-9304-6bedf59d6793-result.json",
+      "concreteIssueMethod": "CoverageTest.ConcreteProjectsListValuesTest.missingNameSearchReturnsNoRecords"
+    },
+    {
+      "originalUnmodified": true,
+      "derivedMessage": "KNOWN_BUG:CONCRETE-DRIVER-SEARCH-003 \u2014 ACTIVITY_MASTER_SEARCH_FILTER_IGNORED: exact native query reached idle table but visible rows did not match expected search\nOUTCOME:APPLICATION_DEFECT",
+      "originalFullName": "CoverageTest.ActivityNamedMasterListScenario.clearingSearchRestoresBothRecordsWithCorrectCodes",
+      "rawResult": "target/coverage-driver-project-search-guarded-native-2026-11-03/allure-results/4fe8fb6a-5ab9-4a7b-9e90-8cd80585f2aa-result.json",
+      "concreteIssueMethod": "CoverageTest.ConcreteDriversListValuesTest.clearingSearchRestoresBothRecordsWithCorrectCodes"
+    },
+    {
+      "originalUnmodified": true,
+      "derivedMessage": "KNOWN_BUG:CONCRETE-DRIVER-SEARCH-001 \u2014 ACTIVITY_MASTER_SEARCH_FILTER_IGNORED: exact native query reached idle table but visible rows did not match expected search\nOUTCOME:APPLICATION_DEFECT",
+      "originalFullName": "CoverageTest.ActivityNamedMasterListScenario.exactNameSearchShowsOnlySelectedRecord",
+      "rawResult": "target/coverage-driver-project-search-guarded-native-2026-11-03/allure-results/7fa09d0f-f90d-42ab-b833-d4a6a30feb78-result.json",
+      "concreteIssueMethod": "CoverageTest.ConcreteDriversListValuesTest.exactNameSearchShowsOnlySelectedRecord"
+    },
+    {
+      "originalUnmodified": true,
+      "derivedMessage": "KNOWN_BUG:CONCRETE-PROJECT-SEARCH-001 \u2014 ACTIVITY_MASTER_SEARCH_FILTER_IGNORED: exact native query reached idle table but visible rows did not match expected search\nOUTCOME:APPLICATION_DEFECT",
+      "originalFullName": "CoverageTest.ActivityNamedMasterListScenario.exactNameSearchShowsOnlySelectedRecord",
+      "rawResult": "target/coverage-driver-project-search-guarded-native-2026-11-03/allure-results/cd42b642-33a5-475e-808d-b1a6abc1043b-result.json",
+      "concreteIssueMethod": "CoverageTest.ConcreteProjectsListValuesTest.exactNameSearchShowsOnlySelectedRecord"
+    },
+    {
+      "originalUnmodified": true,
+      "derivedMessage": "KNOWN_BUG:CONCRETE-DRIVER-SEARCH-002 \u2014 ACTIVITY_MASTER_SEARCH_FILTER_IGNORED: exact native query reached idle table but visible rows did not match expected search\nOUTCOME:APPLICATION_DEFECT",
+      "originalFullName": "CoverageTest.ActivityNamedMasterListScenario.missingNameSearchReturnsNoRecords",
+      "rawResult": "target/coverage-driver-project-search-guarded-native-2026-11-03/allure-results/e5f4818c-ab85-4484-86cf-5ebc84a965ab-result.json",
+      "concreteIssueMethod": "CoverageTest.ConcreteDriversListValuesTest.missingNameSearchReturnsNoRecords"
+    }
+  ],
+  "limits": "Raw native result files unchanged; derived classification verifies metadata-only correction. No new live pass claimed.",
+  "executionType": "OFFLINE_METADATA_REPLAY_NO_ERP_EXECUTION"
+}

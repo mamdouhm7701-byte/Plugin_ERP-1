@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-03",
+  "sourceCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+  "workingTreeChanges": true,
+  "outcome": {
+    "elapsedMillis": 200611,
+    "status": 0
+  },
+  "branch": "40d5979faaa9fcda",
+  "branchStatus": "DELETED",
+  "registry": "config/business-branch-state/836e362a18762011.json",
+  "qualifiedScope": "3formal POS contact report methods: exactcode/name/mobile/date/notes,blankagent,independentpolicycalculatorbase100VAT15net115 in RestaurantNetBased. Own+control2UIpaidinvoices. Matchingmobile excludes control; conflictingcontrolmobile+owninvoicecode excludes both rows/notes. Complete owned cleanup and branch deleted.",
+  "results": [
+    {
+      "case": "SpecialSalesTest.PointCustomerReportContentTest.matchingPhoneKeepsOwnInvoiceAndExcludesOtherContact",
+      "status": "passed",
+      "rawResult": "target/coverage-point-customer-selector-fixed-native-2026-11-03/allure-results/00d280f6-ad61-43d6-a0cd-a540b8c64e3c-result.json"
+    },
+    {
+      "case": "SpecialSalesTest.PointCustomerReportContentTest.codeAndPhoneMatchContactIdentityDateNotesAndInvoiceAmounts",
+      "status": "passed",
+      "rawResult": "target/coverage-point-customer-selector-fixed-native-2026-11-03/allure-results/8cb652f7-b41e-4aaf-b8ad-f9c01e56121f-result.json"
+    },
+    {
+      "case": "SpecialSalesTest.PointCustomerReportContentTest.conflictingPhoneAndInvoiceCodeExcludeBothContactRows",
+      "status": "passed",
+      "rawResult": "target/coverage-point-customer-selector-fixed-native-2026-11-03/allure-results/c6a7abf0-8438-49d6-be9a-6c39ca0f36c6-result.json"
+    }
+  ],
+  "limits": [
+    "Nonblank agent filter,data ranges,other policies/activities remain OPEN.",
+    "Address entered and UI retained but not a report column. No fabricated address assertion in report."
+  ],
+  "testCorrection": "Contact inputs use explicit input[name] postconditions rather than broad By.name matching visible noninputcontainers. Exact expectations retained."
+}

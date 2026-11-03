@@ -3,14 +3,16 @@
 package TestSupport;
 
 import TestSupport.BasicDataFixturesApi.ApiFailure;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 public final class BasicDataFixtures implements AutoCloseable {
 
@@ -48,7 +50,8 @@ public final class BasicDataFixtures implements AutoCloseable {
                         d ->
                                 Plugin_ERP.Util.VueComponentAccess.execute(
                                         d,
-                                        "return Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)"));
+                                        "return"
+                                            + " Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)"));
     }
 
     /** Closed and reviewed treasury history keeps its linked master records for audit. */
@@ -164,6 +167,10 @@ public final class BasicDataFixtures implements AutoCloseable {
         return definitions.account(key);
     }
 
+    public Record distributableAccount(String key) {
+        return definitions.account("distributable-" + key, true);
+    }
+
     public Record bank(int index) {
         return definitions.bank(index);
     }
@@ -210,7 +217,8 @@ public final class BasicDataFixtures implements AutoCloseable {
                 Object diagnostics =
                         Plugin_ERP.Util.VueComponentAccess.execute(
                                 driver,
-                                "return {attempts:window.__basicDataQA?.attempts||[],errors:window.__basicDataQA?.errors||[],pending:window.__basicDataQA?.pending}");
+                                "return"
+                                    + " {attempts:window.__basicDataQA?.attempts||[],errors:window.__basicDataQA?.errors||[],pending:window.__basicDataQA?.pending}");
                 io.qameta.allure.Allure.addAttachment(
                         "Owned basic data save diagnostics",
                         "application/json",

@@ -1,7 +1,7 @@
 {
   "executionType": "Static TestNG method selection inventory, not ERP execution or expanded data-provider case count",
   "methodCounts": {
-    "regression": 1025,
+    "regression": 1028,
     "smoke": 13,
     "sanity": 57,
     "e2e": 41
@@ -13,5 +13,5 @@
   "latestSnapshotDate": "2026-11-03",
   "latestSource": "target/documentation-suite-inventory.json",
   "latestManualCatalogueMethods": 1208,
-  "latestLimit": "Report additions selected once; quick suites unchanged. Historical additional invocation fields retain their dated scope and are not total live passes."
+  "latestLimit": "Static selection only: 1028regression methods after POS customer3 and car report1, with frozen manual artifact count1208 retained. Quick13/57/41 unchanged. Additional QR business-only selection is outside this standard module XML inventory. Historical invocation fields are dated evidence, not total live passes."
 }

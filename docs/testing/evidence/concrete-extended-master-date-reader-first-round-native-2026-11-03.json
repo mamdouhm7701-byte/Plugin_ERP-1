@@ -1,0 +1,187 @@
+{
+  "date": "2026-11-03",
+  "outcome": {
+    "elapsedMillis": 411432,
+    "status": 1
+  },
+  "results": [
+    {
+      "case": "CoverageTest.ConcreteDriversCoverageTest.cancelDeletionKeepsOwnedRecord",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-extended-masters-corrected-native-2026-11-03/allure-results/05caa55b-0617-4524-b884-d45caaf59873-result.json"
+    },
+    {
+      "case": "CoverageTest.MaxTemperaturesCoverageTest.cancelDeletionKeepsOwnedRecord",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-extended-masters-corrected-native-2026-11-03/allure-results/09e97f99-8c26-4fbd-be1f-c23b515de8bc-result.json"
+    },
+    {
+      "case": "CoverageTest.MaxTemperaturesCoverageTest.savedNotesSurviveReopening",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-extended-masters-corrected-native-2026-11-03/allure-results/1495ed5d-d449-4993-9965-65379b854b84-result.json"
+    },
+    {
+      "case": "CoverageTest.MaxTemperaturesCoverageTest.createsAndReadsBackExactOwnedRecord",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-extended-masters-corrected-native-2026-11-03/allure-results/16d6053c-8e9e-42ee-88cd-7db0ed56b7ae-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteCarsCoverageTest.confirmDeletionRemovesOwnedRecord",
+      "status": "broken",
+      "message": "Text '2026-11-03T00:00:00' could not be parsed at index 8\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-concrete-extended-masters-corrected-native-2026-11-03/allure-results/3156db0f-9239-43c6-8950-397ffa09c207-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteProjectsCoverageTest.savedNotesSurviveReopening",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-extended-masters-corrected-native-2026-11-03/allure-results/39d935e7-800e-4ab1-a915-dbdba8126184-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteProjectsCoverageTest.abandoningFormDoesNotSave",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-extended-masters-corrected-native-2026-11-03/allure-results/4144a48d-b901-46f6-9110-5923b857ceb1-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteDriversCoverageTest.confirmDeletionRemovesOwnedRecord",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-extended-masters-corrected-native-2026-11-03/allure-results/51ccbaa4-40ba-42f9-97f7-305f655d3cd7-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteCarsCoverageTest.cancelDeletionKeepsOwnedRecord",
+      "status": "broken",
+      "message": "Text '2026-11-03T00:00:00' could not be parsed at index 8\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-concrete-extended-masters-corrected-native-2026-11-03/allure-results/66ffef14-b563-4cce-9b35-838850c797e3-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteCarsCoverageTest.missingRequiredFieldCannotPersist",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-extended-masters-corrected-native-2026-11-03/allure-results/72892859-2fab-4b24-bbf7-8435c3652c5a-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteDriversCoverageTest.editsOwnedRecordWithoutCreatingAnother",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-extended-masters-corrected-native-2026-11-03/allure-results/758589af-83b6-49dd-8d46-05d04f87b68c-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteProjectsCoverageTest.cancelDeletionKeepsOwnedRecord",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-extended-masters-corrected-native-2026-11-03/allure-results/7624f930-5fe1-4492-8a69-3797bd943f3e-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteProjectsCoverageTest.missingRequiredFieldCannotPersist",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-extended-masters-corrected-native-2026-11-03/allure-results/77323809-3eb9-4cfe-bb2c-6358c765c3c4-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteProjectsCoverageTest.createsAndReadsBackExactOwnedRecord",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-extended-masters-corrected-native-2026-11-03/allure-results/7e9ca342-c54f-41cc-a510-a0f17597adae-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteCarsCoverageTest.editsOwnedRecordWithoutCreatingAnother",
+      "status": "broken",
+      "message": "Text '2026-11-03T00:00:00' could not be parsed at index 8\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-concrete-extended-masters-corrected-native-2026-11-03/allure-results/84526b28-985d-4687-9a8d-8d6b1776d70f-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteCarsCoverageTest.savedNotesSurviveReopening",
+      "status": "broken",
+      "message": "Text '2026-11-03T00:00:00' could not be parsed at index 8\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-concrete-extended-masters-corrected-native-2026-11-03/allure-results/8e106625-2376-4127-b115-8a85b6b1acf5-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteDriversCoverageTest.missingRequiredFieldCannotPersist",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-extended-masters-corrected-native-2026-11-03/allure-results/96ee9b25-2ed4-4c97-b958-c9460834ba59-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteDriversCoverageTest.abandoningFormDoesNotSave",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-extended-masters-corrected-native-2026-11-03/allure-results/a24ee359-da70-4b77-9a4b-98faa0240bb8-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteCarsCoverageTest.abandoningFormDoesNotSave",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-extended-masters-corrected-native-2026-11-03/allure-results/a5a462ff-abca-4f81-a697-b5e98ad53b87-result.json"
+    },
+    {
+      "case": "CoverageTest.MaxTemperaturesCoverageTest.editsOwnedRecordWithoutCreatingAnother",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-extended-masters-corrected-native-2026-11-03/allure-results/b8afa954-7ecf-48fc-98b5-88a175e0cd63-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteProjectsCoverageTest.editsOwnedRecordWithoutCreatingAnother",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-extended-masters-corrected-native-2026-11-03/allure-results/c7db90cf-42e4-41ce-aaaf-bc73dd0df4ca-result.json"
+    },
+    {
+      "case": "CoverageTest.MaxTemperaturesCoverageTest.abandoningFormDoesNotSave",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-extended-masters-corrected-native-2026-11-03/allure-results/d1dbf3fa-49a5-4789-a990-bcdbdd971761-result.json"
+    },
+    {
+      "case": "CoverageTest.MaxTemperaturesCoverageTest.confirmDeletionRemovesOwnedRecord",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-extended-masters-corrected-native-2026-11-03/allure-results/df5e84f7-00c7-4e5a-90ee-6b1407ab6071-result.json"
+    },
+    {
+      "case": "CoverageTest.MaxTemperaturesCoverageTest.missingRequiredFieldCannotPersist",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-extended-masters-corrected-native-2026-11-03/allure-results/e410bc9d-72be-4bc9-8e89-e023b0d1ad75-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteDriversCoverageTest.savedNotesSurviveReopening",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-extended-masters-corrected-native-2026-11-03/allure-results/e81f51c0-eef4-4952-8857-1d14afa3c0c8-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteDriversCoverageTest.createsAndReadsBackExactOwnedRecord",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-extended-masters-corrected-native-2026-11-03/allure-results/f6798ae1-7a9c-49b0-90fa-bbc96c666268-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteProjectsCoverageTest.confirmDeletionRemovesOwnedRecord",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-concrete-extended-masters-corrected-native-2026-11-03/allure-results/fe4caf11-827f-4632-aa5d-cbf730a4e9b1-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteCarsCoverageTest.createsAndReadsBackExactOwnedRecord",
+      "status": "broken",
+      "message": "Text '2026-11-03T00:00:00' could not be parsed at index 8\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-concrete-extended-masters-corrected-native-2026-11-03/allure-results/fe525ae3-3ead-4d35-9a9b-e6f95651af09-result.json"
+    }
+  ],
+  "branch": "ff15102b00dcbe09",
+  "registry": "config/business-branch-state/a9d31d29231cec66.json",
+  "branchStatus": "DELETED",
+  "scope": "Concrete NetBased Continuous;28formal lifecycle methods,23passed and5Cars readback errors. Full-page abandonment correction passed.",
+  "limits": [
+    "Five Cars tests failed in test-side date reader on actual ISO datetime2026-11-03T00:00:00; no application defect inferred. Correction compares the ISO date prefix with the independently chosen expiry day.",
+    "Drivers7/Projects7/MaxTemperatures7 plus Cars abandon/required2passed.",
+    "Latest source adds7independent cancel-edit cases, not executed in this28case round.",
+    "Own records/branch deleted; manual artifacts frozen."
+  ]
+}

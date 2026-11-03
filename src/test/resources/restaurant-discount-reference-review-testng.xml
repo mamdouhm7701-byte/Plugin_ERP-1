@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: يراجع حفظ نوع خصم المطعم عند دفع طلب معلق وإقفاله. يتطلب مطاعم وضريبة على الصافي دون إضافية. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Closed restaurant discount reference" parallel="none" configfailurepolicy="continue"><test name="Selected discount survives payment"><classes><class name="SpecialSalesTest.RestaurantDiscountReferenceTest"><methods><include name="closedPaidRestaurantInvoicePreservesSelectedDiscountType"/></methods></class></classes></test></suite>

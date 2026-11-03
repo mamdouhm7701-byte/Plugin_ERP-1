@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-03",
+  "outcome": {
+    "elapsedMillis": 442042,
+    "status": 1
+  },
+  "results": [
+    {
+      "case": "Invoice.ItemStagnationReportContentTest.customerFilterKeepsOwnSaleAndExcludesOtherCustomersItem",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-monthly-stagnation-filters-native-2026-11-03/allure-results/391f68f8-4f37-42d2-8a64-3df6b2eed6a4-result.json"
+    },
+    {
+      "case": "Invoice.ItemStagnationReportContentTest.earlierEndDateRemovesPreviouslyVisibleSale",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-monthly-stagnation-filters-native-2026-11-03/allure-results/5df3a8e0-3cc8-4f0c-ae6a-ff58f62f0bf7-result.json"
+    },
+    {
+      "case": "Invoice.CustomerMonthlySalesContentTest.matchingAgentKeepsOwnCustomerAndAllMonthlyTotals",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-monthly-stagnation-filters-native-2026-11-03/allure-results/6c384e7d-6b65-4933-889e-fbd6326f0c32-result.json"
+    },
+    {
+      "case": "Invoice.ItemStagnationReportContentTest.conflictingAgentAndSelectedItemExcludeBothSales",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-monthly-stagnation-filters-native-2026-11-03/allure-results/864f386c-d8d4-46b0-aa07-549c30cda56b-result.json"
+    },
+    {
+      "case": "Invoice.CustomerMonthlySalesContentTest.conflictingAgentRemovesPreviouslyVisibleCustomer",
+      "status": "failed",
+      "message": "ظهر سجل مقارنة خارج الفلتر في التقرير: QA-SL-case-1-customer-2a8df21f-45d expected [false] but found [true]\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-monthly-stagnation-filters-native-2026-11-03/allure-results/9c23263d-f546-46ee-b063-d5a8281ebd3c-result.json"
+    },
+    {
+      "case": "Invoice.CustomerMonthlySalesContentTest.customerMonthMatchesIndependentNetAndOtherMonthsAreZero",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-monthly-stagnation-filters-native-2026-11-03/allure-results/b2ffd404-baff-4af7-ae6d-031b60b75d74-result.json"
+    },
+    {
+      "case": "Invoice.ItemStagnationReportContentTest.sameDayEndDateIncludesPreviouslyVisibleSale",
+      "status": "failed",
+      "message": "ITEM_STAGNATION_END_DAY_EXCLUDES_SAVED_SALE: selected end day equals the saved sale day; the same sale was visible with next-day end date expected [true] but found [false]\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-monthly-stagnation-filters-native-2026-11-03/allure-results/c914c5e5-6ba1-435b-afaf-97f8edf316a8-result.json"
+    },
+    {
+      "case": "Invoice.ItemStagnationReportContentTest.conflictingCustomerRemovesPreviouslyVisibleSelectedItem",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-monthly-stagnation-filters-native-2026-11-03/allure-results/d33bb51c-085a-43de-bd93-1c9c6579ae8d-result.json"
+    },
+    {
+      "case": "Invoice.CustomerMonthlySalesContentTest.earlierEndDateRemovesPreviouslyVisibleMonthlySale",
+      "status": "broken",
+      "message": "Expected condition failed: لم يظهر حقل تاريخ التقرير بوضوح: الي تاريخ (tried for 30 second(s) with 500 milliseconds interval)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: jdk.proxy4.$Proxy53\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 156.0.8078.79, chrome: {chromedriverVersion: 156.0.8078.80 (fb096c0011f9..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:56463}, goog:processID: 33092, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:56463/devtoo..., se:cdpVersion: 156.0.8078.79, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: 58c908bc4437099118bd922e4dd62aa5\nOU",
+      "rawResult": "target/coverage-monthly-stagnation-filters-native-2026-11-03/allure-results/e9f5ff79-23de-445b-ba35-9663636994cf-result.json"
+    },
+    {
+      "case": "Invoice.ItemStagnationReportContentTest.selectedItemMatchesLastSaleIdentityQuantityValueDateAndOneStagnantDay",
+      "status": "passed",
+      "message": "",
+      "rawResult": "target/coverage-monthly-stagnation-filters-native-2026-11-03/allure-results/eaf9cdfd-51a5-47db-88a6-90b4d361f27e-result.json"
+    }
+  ],
+  "branch": "5e04acb85f8dbcad",
+  "registry": "config/business-branch-state/795e2459af34aa9b.json",
+  "branchStatus": "DELETED",
+  "limits": [
+    "Seven passed, two assertion failures and one test-side date-input error.",
+    "Monthly date field observed as legacy datetime YYYY-MM-DD HH:mm; correction prepared separately.",
+    "Monthly conflicting-agent failure not classified until exact outgoing filter is verified.",
+    "Same-day stagnation failure reproduced; exact outgoing dates still require qualification.",
+    "Screen depth takes priority per user correction; no manual artifact regeneration."
+  ]
+}

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: أربع حالات لدفعة أمر بيع نقدي٣٤٥ وفلاتر العميل والتاريخ، مع إثبات ظهور الأمر قبل فحص استبعاده. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Advance consumption report review" parallel="none" configfailurepolicy="continue"><test name="Owned cash order advance and filters"><classes><class name="Invoice.AdvanceConsumptionReportContentTest"><methods><include name="cashOrderShowsPaidAdvanceAndFullUnconsumedBalance"/><include name="conflictingCustomerExcludesPreviouslyVisibleCashOrder"/><include name="earlierEndDateExcludesPreviouslyVisibleCashOrder"/><include name="laterStartDateExcludesPreviouslyVisibleCashOrder"/></methods></class></classes></test></suite>

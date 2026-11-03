@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-03",
+  "status": "CONTACT_POSTCONDITION_TEST_DIAGNOSIS_NOT_APPLICATION_DEFECT",
+  "outcome": {
+    "elapsedMillis": 370741,
+    "status": 1
+  },
+  "branch": "4c2c0926b2703833",
+  "branchStatus": "DELETED",
+  "registry": "config/business-branch-state/ebc343056bbad9ae.json",
+  "results": [
+    {
+      "case": "SpecialSalesTest.PointCustomerReportContentTest.matchingPhoneKeepsOwnInvoiceAndExcludesOtherContact",
+      "status": "broken",
+      "message": "Expected condition failed: بيانات العميل الظاهرة لم تحتفظ بالاسم والجوال والعنوان المطلوبين (tried for 45 second(s) with 500 milliseconds interval)\n",
+      "rawResult": "target/coverage-point-customer-content-native-2026-11-03/allure-results/09aeb55f-63e1-4535-a721-c034726d10b8-result.json"
+    },
+    {
+      "case": "SpecialSalesTest.PointCustomerReportContentTest.codeAndPhoneMatchContactIdentityDateNotesAndInvoiceAmounts",
+      "status": "broken",
+      "message": "Expected condition failed: بيانات العميل الظاهرة لم تحتفظ بالاسم والجوال والعنوان المطلوبين (tried for 45 second(s) with 500 milliseconds interval)\n",
+      "rawResult": "target/coverage-point-customer-content-native-2026-11-03/allure-results/4a1a9d03-af6f-4de8-bdad-090af7ef7cf6-result.json"
+    },
+    {
+      "case": "SpecialSalesTest.PointCustomerReportContentTest.conflictingPhoneAndInvoiceCodeExcludeBothContactRows",
+      "status": "broken",
+      "message": "Expected condition failed: بيانات العميل الظاهرة لم تحتفظ بالاسم والجوال والعنوان المطلوبين (tried for 45 second(s) with 500 milliseconds interval)\n",
+      "rawResult": "target/coverage-point-customer-content-native-2026-11-03/allure-results/a0513bb4-22db-444e-a9a6-f0b292598879-result.json"
+    }
+  ],
+  "limits": [
+    "All3methods stopped in same new contact field postcondition before report assertions. Screenshot contains contact fields; diagnostic single-case replay reports actual/expected.",
+    "Local1351passed is framework verification only.",
+    "Manual workbook/HTML frozen by user; no generation until full task complete."
+  ],
+  "diagnosticReplay": {
+    "output": "target/coverage-point-contact-diagnostic-native-2026-11-03",
+    "branch": "ad6574771132083e",
+    "branchStatus": "DELETED",
+    "registry": "config/business-branch-state/1c7046f2e8787650.json",
+    "result": "Actual name/address null; phone exact. Broad By.name matched visible noninput containers; corrected to input[name] without changing expectations."
+  }
+}

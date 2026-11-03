@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: يراجع بيع شاسيه مملوك ولونه وتاريخه وفاتورته وسعره وإجماليه في تقرير السيارات. معرض سيارات وضريبة الصافي فقط. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Car chassis sales report content" parallel="none" configfailurepolicy="continue"><test name="Owned chassis report values"><classes><class name="Invoice.CarShowroomSalesTest"><methods><include name="ownedChassisSalesReportMatchesSerialColorDateInvoicePriceAndTotals"/></methods></class></classes></test></suite>

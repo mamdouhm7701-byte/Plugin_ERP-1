@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: أربع حالات مستقلة لبيانات تقرير خصومات المطاعم وفلاتر العميل ونوع الخصم والتاريخ. تتأكد من ظهور الفاتورة قبل فحص استبعادها. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Restaurant discount report review" parallel="none" configfailurepolicy="continue"><test name="Owned paid discounted invoice report"><classes><class name="SpecialSalesTest.RestaurantDiscountReportContentTest"><methods><include name="selectedCustomerShowsClosedDiscountInvoiceAmountsAndTotals"/><include name="selectedDiscountTypeShowsItsClosedInvoice"/><include name="conflictingCustomerRemovesPreviouslyVisibleDiscountInvoice"/><include name="earlierEndDateRemovesPreviouslyVisibleDiscountInvoice"/></methods></class></classes></test></suite>

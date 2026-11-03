@@ -10,6 +10,36 @@ import java.util.*;
 
 public final class ReportTableAssertionsTest {
     @Test
+    public void excludedDocumentRowIgnoresPageNumberButRejectsMatchingDatedMovement() {
+        var cells =
+                new ArrayList<>(
+                        List.of(
+                                cell("الكود", 200, 20),
+                                cell("التاريخ", 100, 20),
+                                cell("1", 200, 160),
+                                cell("صفحة", 100, 160)));
+        ReportTableAssertions.excludesRow(cells, "1", "الكود", "التاريخ", "2026-11-03");
+        cells.add(cell("1", 200, 60));
+        cells.add(cell("2026-11-03", 100, 60));
+        Assert.expectThrows(
+                AssertionError.class,
+                () ->
+                        ReportTableAssertions.excludesRow(
+                                cells, "1", "الكود", "التاريخ", "2026-11-03"));
+        ReportTableAssertions.excludesRow(cells, "1", "الكود", "التاريخ", "2026-11-04");
+        Assert.expectThrows(
+                AssertionError.class,
+                () ->
+                        ReportTableAssertions.excludesRow(
+                                cells, "1", "missing", "التاريخ", "2026-11-03"));
+        Assert.expectThrows(
+                AssertionError.class,
+                () ->
+                        ReportTableAssertions.excludesRow(
+                                cells, "1", "الكود", "missing", "2026-11-03"));
+    }
+
+    @Test
     public void wrappedBarcodeHeaderCanAnchorTheSamePrintedHeaderRowOnly() {
         var cells =
                 List.of(

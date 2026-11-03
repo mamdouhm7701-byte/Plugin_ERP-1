@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-03",
+  "scope": "Owned cost-center allocation draft probe only; no invoice persisted, no report correctness pass.",
+  "outcome": {
+    "elapsedMillis": 171100,
+    "status": 1
+  },
+  "results": [
+    {
+      "case": "Invoice.CostCenterAllocationDraftProbe.inspectAllocationFormWithoutSavingInvoice",
+      "status": "failed",
+      "message": "Fixture create CostCenters: {\"status\":500,\"detail\":\"An error occurred while saving the entity changes. See the inner exception for details.\"}\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-cost-center-allocation-draft-native-2026-11-03/allure-results/66b04abb-aceb-4d24-b696-69200f343332-result.json"
+    }
+  ],
+  "branch": "89bfb109a5261104",
+  "registry": "config/business-branch-state/47fabc57e4379f8c.json",
+  "branchStatus": "DELETED",
+  "diagnosis": "Initial diagnostic used a 15-digit generated master code and incomplete seed. Existing master coverage uses seven-digit code and full tree fields. Corrected diagnostic prepared; HTTP500 not classified as an application defect.",
+  "manualArtifacts": "Unchanged."
+}

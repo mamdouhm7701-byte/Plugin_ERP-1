@@ -1,0 +1,123 @@
+/* شرح الملف: يثبت أن فشل الدخول يظهر سببه بوضوح ولا يكشف بيانات الحساب، وأن غياب رد صالح أو رفض المصادقة يمنع بدء التستات. لا يتصل بالبرنامج. */
+package Plugin_ERP.Util;
+
+import org.openqa.selenium.*;
+import org.testng.Assert;
+import org.testng.annotations.*;
+
+import java.lang.reflect.Proxy;
+import java.util.*;
+import java.util.concurrent.atomic.AtomicInteger;
+
+public final class ApiLoginRequestTest {
+    @DataProvider
+    public Object[][] failures() {
+        return new Object[][] {
+            {"ACCOUNT_FORMAT_REJECTED", 0, "صيغة اسم المستخدم"},
+            {"FORM_UNAVAILABLE", 0, "نموذج تسجيل الدخول"},
+            {"INVALID_RESPONSE", 0, "دون تصريح جلسة صالح"},
+            {"REQUEST_TIMEOUT", 0, "لم يرد خادم تسجيل الدخول"},
+            {"REQUEST_NOT_OBSERVED", 0, "لم يبدأ طلب المصادقة"},
+            {"REJECTED", 401, "HTTP 401"},
+            {"REJECTED", 403, "HTTP 403"},
+            {"REJECTED", 429, "HTTP 429"},
+            {"REJECTED", 503, "HTTP 503"},
+            {"REJECTED", 400, "HTTP 400"},
+            {"REJECTED", 0, "تعذر الاتصال"},
+            {"UNKNOWN", 0, "تعذر تحديد نتيجة"}
+        };
+    }
+
+    @Test(dataProvider = "failures")
+    public void reportsOnlySafeFailureCategory(String status, int http, String expected) {
+        var result = new HashMap<String, Object>(Map.of("status", status, "httpStatus", http));
+        result.put("message", "private-account private-password private-token");
+        var failure =
+                Assert.expectThrows(
+                        IllegalStateException.class, () -> ApiLoginRequest.verify(result));
+        Assert.assertTrue(failure.getMessage().contains(expected));
+        Assert.assertTrue(failure.getMessage().contains("لم يبدأ أي اختبار"));
+        Assert.assertFalse(failure.getMessage().contains("private-"));
+        Assert.assertNull(failure.getCause());
+    }
+
+    @Test
+    public void acceptsOnlyConfirmedAuthenticationResponse() {
+        ApiLoginRequest.verify(Map.of("status", "ACCEPTED"));
+        Assert.expectThrows(IllegalStateException.class, () -> ApiLoginRequest.verify(Map.of()));
+    }
+
+    @Test
+    public void startupEvidenceMarksServerFailureBeforeAnyTestsOrBranchWrites() {
+        var failure =
+                Assert.expectThrows(
+                        ApiLoginFailure.class,
+                        () ->
+                                ApiLoginRequest.verify(
+                                        Map.of("status", "REJECTED", "httpStatus", 500)));
+        var evidence = failure.safeDetails();
+        Assert.assertEquals(evidence.get("outcome"), "ENVIRONMENT");
+        Assert.assertEquals(evidence.get("httpStatus"), 500);
+        Assert.assertEquals(evidence.get("testsStarted"), false);
+        Assert.assertEquals(evidence.get("branchCreated"), false);
+        Assert.assertEquals(evidence.get("phase"), "AUTHENTICATION");
+        var contract =
+                Assert.expectThrows(
+                        ApiLoginFailure.class,
+                        () -> ApiLoginRequest.verify(Map.of("status", "REQUEST_NOT_OBSERVED")));
+        Assert.assertEquals(contract.safeDetails().get("outcome"), "NEEDS_REVIEW");
+    }
+
+    @Test
+    public void doesNotSendIncompleteCredentials() {
+        var requests = new AtomicInteger();
+        WebDriver driver = stub(requests, false);
+        Assert.expectThrows(
+                IllegalArgumentException.class,
+                () -> ApiLoginRequest.authenticate(driver, "", "secret"));
+        Assert.expectThrows(
+                IllegalArgumentException.class,
+                () -> ApiLoginRequest.authenticate(driver, "user", null));
+        Assert.assertEquals(requests.get(), 0);
+    }
+
+    @Test
+    public void neverRetriesRejectionOrLeaksWebDriverCredentialArguments() {
+        var requests = new AtomicInteger();
+        var failure =
+                Assert.expectThrows(
+                        IllegalStateException.class,
+                        () ->
+                                ApiLoginRequest.authenticate(
+                                        stub(requests, true), "private-user", "private-password"));
+        Assert.assertEquals(requests.get(), 1);
+        Assert.assertFalse(failure.getMessage().contains("private-"));
+        Assert.assertNull(failure.getCause());
+        requests.set(0);
+        var rejected =
+                Assert.expectThrows(
+                        IllegalStateException.class,
+                        () ->
+                                ApiLoginRequest.authenticate(
+                                        stub(requests, false), "private-user", "private-password"));
+        Assert.assertTrue(rejected.getMessage().contains("HTTP 401"));
+        Assert.assertEquals(requests.get(), 1);
+    }
+
+    private WebDriver stub(AtomicInteger requests, boolean driverFailure) {
+        return (WebDriver)
+                Proxy.newProxyInstance(
+                        getClass().getClassLoader(),
+                        new Class<?>[] {WebDriver.class, JavascriptExecutor.class},
+                        (proxy, method, args) -> {
+                            if (method.getName().equals("executeAsyncScript")) {
+                                requests.incrementAndGet();
+                                if (driverFailure)
+                                    throw new JavascriptException(
+                                            "command arguments: private-user private-password");
+                                return Map.of("status", "REJECTED", "httpStatus", 401);
+                            }
+                            return null;
+                        });
+    }
+}

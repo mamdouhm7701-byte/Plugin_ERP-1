@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: يطابق رقم طاولة مملوكة ويرفض خطأ عرض عنصر QR. فك الرمز بالماسح خارج الحالة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Table QR report rendering" parallel="none" configfailurepolicy="continue"><test name="Owned table number and QR rendering"><classes><class name="SpecialSalesTest.TableQrReportContentTest"><methods><include name="selectedTableNumberMatchesAndQrElementHasNoRenderingError"/></methods></class></classes></test></suite>

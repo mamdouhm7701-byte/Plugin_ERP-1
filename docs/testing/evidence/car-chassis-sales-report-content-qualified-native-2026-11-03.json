@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-03",
+  "sourceCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+  "workingTreeChanges": true,
+  "outcome": {
+    "elapsedMillis": 192844,
+    "status": 0
+  },
+  "branch": "d4cd1a6d9fa3bfe9",
+  "branchStatus": "DELETED",
+  "registry": "config/business-branch-state/dfc1129ebcff2245.json",
+  "qualifiedScope": "1formal CarShowroomNetBased chassis report case; existing owned purchase receipt and UI chassis sale verifies stock/customer effect; report selected own store/car,exactcarname/chassis/color/new/date/invoicecode/sale100,two displayed totals100; otheritemexcluded. Allownedinvoice/purchase/serial/references and branch deleted.",
+  "results": [
+    {
+      "case": "Invoice.CarShowroomSalesTest.ownedChassisSalesReportMatchesSerialColorDateInvoicePriceAndTotals",
+      "status": "passed",
+      "rawResult": "target/coverage-car-sales-report-content-native-2026-11-03/allure-results/5926f855-16bb-4a6a-b9b7-ebb30a2535a3-result.json"
+    }
+  ],
+  "limits": [
+    "Otherpolicies,returns,date/category/storeconflictingfilters,usedcarstatus OPEN.",
+    "Method reused existing private sellOwnedChassis within existing testclass; no duplicated fixture helper.",
+    "NetBased business selection only; Smoke/Sanity/E2E report method excluded."
+  ]
+}

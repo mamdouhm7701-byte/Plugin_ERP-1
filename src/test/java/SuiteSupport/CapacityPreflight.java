@@ -4,10 +4,12 @@
 package SuiteSupport;
 
 import Plugin_ERP.Util.*;
+
+import org.openqa.selenium.WebDriver;
+
 import java.nio.file.*;
 import java.time.Duration;
 import java.util.*;
-import org.openqa.selenium.WebDriver;
 
 public final class CapacityPreflight {
     private CapacityPreflight() {}
@@ -63,6 +65,29 @@ public final class CapacityPreflight {
                 .findFirst();
     }
 
+    static String exhaustionReason(List<Map<String, Object>> quotas, String resource) {
+        var quota =
+                quotas.stream()
+                        .filter(row -> resource.equals(row.get("resource")))
+                        .filter(row -> "REPORTED".equals(row.get("status")))
+                        .findFirst()
+                        .orElseThrow();
+        String label = resource.equals("Branches") ? "الفروع" : "المخازن";
+        return "حد "
+                + label
+                + " مكتمل: المستخدم "
+                + quota.get("used")
+                + " من "
+                + quota.get("limit")
+                + "، والمتاح "
+                + quota.get("remaining")
+                + ". "
+                + (resource.equals("Branches")
+                        ? "التشغيل يحتاج فرع تجربة جديدًا. "
+                        : "تجهيز الحالات يحتاج مخزن تجربة جديدًا. ")
+                + "اختر تننت بسعة متاحة أو زِد الحد المسموح في الاشتراك. لم تبدأ أي حالة اختبار.";
+    }
+
     public static void verify(WebDriver driver, Path output) throws java.io.IOException {
         verify(driver, output, true);
     }
@@ -77,20 +102,21 @@ public final class CapacityPreflight {
                     VueComponentAccess.executeAsync(
                             driver,
                             """
-                const done=arguments[arguments.length-1];
-                erpVue.root().$store.dispatch('app/get',{url:'SubscriptionsDashboard',showOverLay:false})
-                  .then(value=>{const source=value?.data||value;const data={};
-                    for(const resource of ['Branches','Stores','Items','Dealers','Sales','Purchase','FinancialTransaction','Vouchers','Users'])
-                      for(const prefix of ['plan','used']){const key=prefix+resource;if(typeof source?.[key]==='number')data[key]=source[key];}
-                    done({available:true,data});})
-                  .catch(error=>done({available:false,status:error?.response?.status||error?.status||0}));
-                """);
+                            const done=arguments[arguments.length-1];
+                            erpVue.root().$store.dispatch('app/get',{url:'SubscriptionsDashboard',showOverLay:false})
+                              .then(value=>{const source=value?.data||value;const data={};
+                                for(const resource of ['Branches','Stores','Items','Dealers','Sales','Purchase','FinancialTransaction','Vouchers','Users'])
+                                  for(const prefix of ['plan','used']){const key=prefix+resource;if(typeof source?.[key]==='number')data[key]=source[key];}
+                                done({available:true,data});})
+                              .catch(error=>done({available:false,status:error?.response?.status||error?.status||0}));
+                            """);
             if (!(raw instanceof Map<?, ?> response)
                     || !Boolean.TRUE.equals(response.get("available"))
                     || !(response.get("data") instanceof Map<?, ?> data)) {
                 unavailable(
                         output,
-                        "Subscription dashboard did not expose capacity; runtime protection remains active");
+                        "Subscription dashboard did not expose capacity; runtime protection remains"
+                            + " active");
                 return;
             }
             @SuppressWarnings("unchecked")
@@ -102,6 +128,7 @@ public final class CapacityPreflight {
         }
         var rows = quotas(result);
         var exhausted = exhaustedRequired(rows, needsBranch);
+        String reason = exhausted.map(resource -> exhaustionReason(rows, resource)).orElse("");
         Files.writeString(
                 output.resolve("capacity-preflight.json"),
                 org.json.simple.JSONValue.toJSONString(
@@ -116,12 +143,14 @@ public final class CapacityPreflight {
                                 false,
                                 "requiresNewBranch",
                                 needsBranch,
+                                "reason",
+                                reason,
                                 "note",
-                                "Snapshot only; unadvertised limits remain unknown. In-flight use by others may change headroom.")));
+                                "Snapshot only; unadvertised limits remain unknown. In-flight use"
+                                    + " by others may change headroom.")));
         if (exhausted.isPresent()) {
             RunEnvironmentGate.current().blockCapacity(exhausted.get());
-            throw new IllegalStateException(
-                    "ENVIRONMENT_BLOCKED: LICENSE_CAPACITY; " + CapacityFailure.explanation());
+            throw new IllegalStateException("ENVIRONMENT_BLOCKED: LICENSE_CAPACITY; " + reason);
         }
     }
 
@@ -157,6 +186,7 @@ public final class CapacityPreflight {
                                 "reason",
                                 reason)));
         Plugin_ERP.Bots.LogUtils.warn(
-                "Capacity preflight unavailable; limits are unknown and runtime protection remains active.");
+                "Capacity preflight unavailable; limits are unknown and runtime protection remains"
+                    + " active.");
     }
 }

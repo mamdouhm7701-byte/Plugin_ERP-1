@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-03",
+  "sourceCommit": "75fc13b0a0abe1b4f1d6bd0af541837f08b4f9f9",
+  "outcome": {
+    "elapsedMillis": 95204,
+    "status": 1
+  },
+  "branch": "20a6cf154baa1b3c",
+  "branchStatus": "DELETED",
+  "registry": "config/business-branch-state/b282165c2a976beb.json",
+  "classification": "TEST_DEFECT",
+  "results": [
+    {
+      "case": "SpecialSalesTest.TableQrReportContentTest.selectedTableNumberMatchesAndQrElementHasNoRenderingError",
+      "status": "failed",
+      "message": "اسم الطاولة المحفوظ expected [QA-SP-case-1-table-d3b7c096-611] but found [null]\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-table-qr-content-native-2026-11-03/allure-results/64265ab5-b8f3-4b64-9219-99a2fb013168-result.json"
+    }
+  ],
+  "cause": "New test assumed Table DTO arabicName; existing SpecialSalesCleanupTest.tableOwnershipSurvivesDtoWithoutNames explicitly verifies names absent and notes ownership. Corrected to exact saved notes==owned table.name(). No report assertion reached or weakened.",
+  "limits": [
+    "Formal rendering error classification pending corrected replay.",
+    "Diagnostic prior branch 507de7e23f69883d cleanup login renderer timeout recovered with existing guarded CleanupRunExecution; deleted=true,remaining=0.",
+    "Manual Excel and HTML remain frozen by user request."
+  ]
+}

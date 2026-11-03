@@ -6,6 +6,7 @@
 <suite name="Products" verbose="1" configfailurepolicy="continue" parallel="none">
  <test name="ProductsTest" preserve-order="true"><classes>
   <class name="ProductsTest.UnitTest"/>
+  <class name="ProductsTest.UnitListFilterValuesTest"/>
   <class name="ProductsTest.ProductCategoriesTest"/>
   <class name="ProductsTest.AddProductsTest"/>
   <class name="ProductsTest.ProductListTest"/>

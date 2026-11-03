@@ -9,17 +9,20 @@ import Plugin_ERP.Business.Calculator.BranchInvoiceCalculator;
 import Plugin_ERP.Business.Calculator.PolicyInvoiceLine;
 import Plugin_ERP.Models.DiscountType;
 import Plugin_ERP.Util.FormInteractions;
+
 import io.qameta.allure.Allure;
-import java.math.BigDecimal;
-import java.time.Duration;
-import java.util.List;
-import java.util.Map;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
+
+import java.math.BigDecimal;
+import java.time.Duration;
+import java.util.List;
+import java.util.Map;
 
 public final class CarShowroomSalesTest extends SalesScenarioTest {
     private final java.util.List<FinancialMovementsTest.FinancialWorkflow> settlements =
@@ -37,6 +40,46 @@ public final class CarShowroomSalesTest extends SalesScenarioTest {
     @DataProvider
     public Object[][] discountModes() {
         return new Object[][] {{false}, {true}};
+    }
+
+    @Test
+    public void ownedChassisSalesReportMatchesSerialColorDateInvoicePriceAndTotals() {
+        Assert.assertEquals(
+                BranchProfiles.selected().orElseThrow().expected().taxPolicy(),
+                Plugin_ERP.BranchProfiles.BranchPolicies.TaxPolicy.NET_BASED);
+        var sold = sellOwnedChassis(false);
+        var invoice = data.read(sold.invoice());
+        String code = invoice.get("code").toString();
+        String date = invoice.get("transactionDate").toString().substring(0, 10);
+        String color =
+                data.read(new SalesTestData.Record("CarColors", sold.colorId(), "", Map.of()))
+                        .get("arabicName")
+                        .toString();
+        var control = data.item(2);
+        try (var report =
+                new Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage(driver)) {
+            report.open(
+                    "sales-reports",
+                    "تقارير المبيعات",
+                    "تقرير حركة مبيعات السيارات",
+                    "carsSalesTransactionsReport");
+            report.choose("المخزن", data.store(1).name());
+            report.addItem(sold.car().name());
+            report.show("استعراض");
+            var cells = report.cells();
+            TestSupport.ReportTableAssertions.excludes(cells, control.name());
+            TestSupport.ReportTableAssertions.labeledText(cells, "السيارة", sold.car().name());
+            var row = TestSupport.ReportTableAssertions.row(cells, sold.serial(), "رقم الشاسيه");
+            TestSupport.ReportTableAssertions.text(cells, row, "اللون", color);
+            TestSupport.ReportTableAssertions.text(cells, row, "الحالة", "جديد");
+            TestSupport.ReportTableAssertions.text(cells, row, "تاريخ البيع", date);
+            TestSupport.ReportTableAssertions.text(cells, row, "رقم الفاتورة", code);
+            TestSupport.ReportTableAssertions.amount(cells, row, "سعر البيع", "100");
+            var totals = cells.stream().filter(c -> c.text().strip().equals("الاجمالي")).toList();
+            Assert.assertEquals(totals.size(), 2, "إجمالي السيارة والإجمالي النهائي ظاهران");
+            for (var total : totals)
+                TestSupport.ReportTableAssertions.amount(cells, total, "سعر البيع", "100");
+        }
     }
 
     @Test(dataProvider = "discountModes")

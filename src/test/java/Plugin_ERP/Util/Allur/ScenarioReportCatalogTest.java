@@ -6,10 +6,12 @@ import io.qameta.allure.Description;
 import io.qameta.allure.Story;
 import io.qameta.allure.model.Label;
 import io.qameta.allure.model.TestResult;
-import java.lang.reflect.Method;
-import java.util.List;
+
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import java.lang.reflect.Method;
+import java.util.List;
 
 public final class ScenarioReportCatalogTest {
     private static final String LIVE_CLASSES =
@@ -199,5 +201,39 @@ public final class ScenarioReportCatalogTest {
         Assert.assertEquals(result.getHistoryId(), "local-history");
         Assert.assertEquals(result.getLabels(), List.of(original));
         Assert.assertNull(ScenarioReportCatalog.screenFor(null));
+    }
+
+    @Test
+    public void newOperationalScreenCasesApplyTheirArabicStepsIncludingInheritedMethods()
+            throws Exception {
+        for (String type :
+                List.of(
+                        "ProductsTest.UnitListFilterValuesTest",
+                        "CoverageTest.CarColorsCoverageTest",
+                        "CoverageTest.CastingTypesCoverageTest",
+                        "CoverageTest.ConcreteCarsListValuesTest",
+                        "CoverageTest.ConcreteDriversListValuesTest",
+                        "CoverageTest.ConcreteProjectsListValuesTest",
+                        "CoverageTest.MaxTemperaturesListValuesTest",
+                        "CoverageTest.ConcreteCarsCoverageTest",
+                        "CoverageTest.ConcreteDriversCoverageTest",
+                        "CoverageTest.ConcreteProjectsCoverageTest",
+                        "CoverageTest.MaxTemperaturesCoverageTest",
+                        "CoverageTest.CarColorsListValuesTest",
+                        "CoverageTest.CastingTypesListValuesTest",
+                        "CoverageTest.CementTypesListValuesTest",
+                        "CoverageTest.CementTypesCoverageTest")) {
+            Assert.assertNotNull(ScenarioReportCatalog.screenFor(type), type);
+            for (var method : Class.forName(type).getMethods()) {
+                if (!method.isAnnotationPresent(Test.class)) continue;
+                var result = new TestResult().setFullName(type + "." + method.getName());
+                ScenarioReportCatalog.apply(result, type, method);
+                Assert.assertEquals(
+                        result.getName(), ScenarioCaseDescriptions.title(type, method.getName()));
+                Assert.assertNotNull(result.getDescriptionHtml(), type + "#" + method.getName());
+                Assert.assertTrue(result.getDescriptionHtml().contains("<ol>"));
+                Assert.assertEquals(label(result, "javaClass"), type);
+            }
+        }
     }
 }

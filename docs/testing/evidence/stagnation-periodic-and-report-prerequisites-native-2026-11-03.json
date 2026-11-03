@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-03",
+  "scope": "Four formal stagnation cases Public/NetBased/Periodic passed; draft allocation modal observed only; read-only loyalty rules inspected without modifying tenant-global settings.",
+  "outcome": {
+    "elapsedMillis": 385132,
+    "status": 0
+  },
+  "results": [
+    {
+      "case": "Invoice.CostCenterAllocationControlsProbe.inspectAllocationFormWithoutSavingInvoice",
+      "status": "passed",
+      "rawResult": "target/coverage-stagnation-periodic-account-loyalty-native-2026-11-03/allure-results/515271df-faa6-4ebc-93d8-eed192c934a9-result.json"
+    },
+    {
+      "case": "CoverageTest.LoyaltyControlsProbe.inspectLoyaltyControlsWithoutSaving",
+      "status": "passed",
+      "rawResult": "target/coverage-stagnation-periodic-account-loyalty-native-2026-11-03/allure-results/51608cb2-fbf7-4ff0-b6d4-46dd3d9368b4-result.json"
+    },
+    {
+      "case": "Invoice.ItemStagnationReportContentTest.selectedItemMatchesLastSaleIdentityQuantityValueDateAndOneStagnantDay",
+      "status": "passed",
+      "rawResult": "target/coverage-stagnation-periodic-account-loyalty-native-2026-11-03/allure-results/7ebc4eee-f9fb-4c28-9afa-1db7e8921ced-result.json"
+    },
+    {
+      "case": "Invoice.ItemStagnationReportContentTest.customerFilterKeepsOwnSaleAndExcludesOtherCustomersItem",
+      "status": "passed",
+      "rawResult": "target/coverage-stagnation-periodic-account-loyalty-native-2026-11-03/allure-results/ba3a3f99-a9b1-4654-9236-30d8cea061e1-result.json"
+    },
+    {
+      "case": "Invoice.ItemStagnationReportContentTest.conflictingAgentAndSelectedItemExcludeBothSales",
+      "status": "passed",
+      "rawResult": "target/coverage-stagnation-periodic-account-loyalty-native-2026-11-03/allure-results/cdd97c2b-4181-42b9-8e9d-5c8939f1a3a6-result.json"
+    },
+    {
+      "case": "Invoice.ItemStagnationReportContentTest.earlierEndDateRemovesPreviouslyVisibleSale",
+      "status": "passed",
+      "rawResult": "target/coverage-stagnation-periodic-account-loyalty-native-2026-11-03/allure-results/eba1d818-0f0b-4441-9b9a-cb2c9e000ef1-result.json"
+    }
+  ],
+  "branch": "48bb15e760160c55",
+  "branchStatus": "DELETED",
+  "registry": "config/business-branch-state/0053a1844a5cfa74.json",
+  "limits": [
+    "Fifth same-day end-boundary failed separately; not part of these four passes.",
+    "No loyalty arithmetic or cost-center persisted report qualification claimed.",
+    "Manual artifacts remain frozen."
+  ]
+}

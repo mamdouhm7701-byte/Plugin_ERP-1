@@ -37,7 +37,7 @@ public final class BusinessBranchPreparation {
         if (!actual.equals(requested))
             throw new IllegalStateException(
                     "Authenticated origin differs from the selected target; branch creation"
-                        + " refused");
+                            + " refused");
     }
 
     static String activityLabel(List<? extends Map<String, ?>> options, String activity) {
@@ -121,9 +121,18 @@ public final class BusinessBranchPreparation {
                     StandardOpenOption.CREATE_NEW);
             return selected;
         } catch (Exception | AssertionError failure) {
-            if (driver instanceof TakesScreenshot camera)
-                Files.write(
-                        output.resolve("failure.png"), camera.getScreenshotAs(OutputType.BYTES));
+            try {
+                if (failure instanceof Plugin_ERP.Util.ApiLoginFailure loginFailure)
+                    Files.writeString(
+                            output.resolve("authentication-failure.json"),
+                            new org.json.JSONObject(loginFailure.safeDetails()).toString(2));
+                if (driver instanceof TakesScreenshot camera)
+                    Files.write(
+                            output.resolve("failure.png"),
+                            camera.getScreenshotAs(OutputType.BYTES));
+            } catch (Exception | AssertionError evidenceFailure) {
+                failure.addSuppressed(evidenceFailure);
+            }
             throw failure;
         } finally {
             WebDriverFactory.quitDriver();

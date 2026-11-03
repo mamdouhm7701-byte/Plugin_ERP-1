@@ -98,6 +98,19 @@ public abstract class MasterCoverageScenario extends BasicDataScenarioTest {
         code = newCode();
     }
 
+    protected void fillAdditionalFields(ScreenPage page) {}
+
+    protected void verifyAdditionalStoredFields(Map<String, Object> stored) {}
+
+    protected void abandonForm(ScreenPage page) {
+        if (tree()) open();
+        else page.closeModal();
+    }
+
+    protected void performRowAction(ScreenPage page, String text, String action) {
+        page.rowAction(text, action);
+    }
+
     private void fill(String marker) {
         if (table()) {
             page.field("Table Number", code);
@@ -108,6 +121,7 @@ public abstract class MasterCoverageScenario extends BasicDataScenarioTest {
             page.field("englishName", "English " + marker);
         }
         page.notes(marker);
+        fillAdditionalFields(page);
     }
 
     private BasicDataFixtures.Record create() {
@@ -125,6 +139,7 @@ public abstract class MasterCoverageScenario extends BasicDataScenarioTest {
                         .toString(),
                 ".json");
         Assert.assertNotNull(stored, "Saved master must be readable by its captured ID");
+        verifyAdditionalStoredFields(stored);
         // Some master detail DTOs omit notes; the separate reopen contract verifies UI persistence.
         if (stored.containsKey("notes")) Assert.assertEquals(stored.get("notes"), marker);
         if (table()) {
@@ -143,7 +158,8 @@ public abstract class MasterCoverageScenario extends BasicDataScenarioTest {
         open();
         if (tree()) selectTreeRecord(record);
         else
-            page.rowAction(
+            performRowAction(
+                    page,
                     table() ? basicData().read(record).get("code").toString() : record.name(),
                     "edit");
         if (!table())
@@ -273,9 +289,36 @@ public abstract class MasterCoverageScenario extends BasicDataScenarioTest {
         newForm();
         String marker = ownedName(endpoint(), "abandon");
         fill(marker);
-        if (tree()) open();
-        else page.closeModal();
+        abandonForm(page);
         Assert.assertNull(basicData().captured(endpoint(), marker));
+    }
+
+    protected void cancelOwnedEditWithoutSaving() {
+        var record = create();
+        var before = basicData().read(record);
+        edit(record);
+        page.field("englishName", "UNSAVED " + record.name());
+        abandonForm(page);
+        var after = basicData().read(record);
+        Assert.assertNotNull(after, "إلغاء التعديل لا يحذف السجل");
+        for (String field :
+                List.of(
+                        "id",
+                        "code",
+                        "arabicName",
+                        "englishName",
+                        "notes",
+                        "carType",
+                        "plateNumber",
+                        "formExpireDate",
+                        "insuranceExpireDate",
+                        "identityNumber",
+                        "type"))
+            if (before.containsKey(field))
+                Assert.assertEquals(
+                        after.get(field),
+                        before.get(field),
+                        "إلغاء التعديل يحتفظ بالقيمة الأصلية: " + field);
     }
 
     private void requestOwnDeletion(BasicDataFixtures.Record record) {
@@ -284,7 +327,8 @@ public abstract class MasterCoverageScenario extends BasicDataScenarioTest {
             selectTreeRecord(record);
             page.click("حذف");
         } else
-            page.rowAction(
+            performRowAction(
+                    page,
                     table() ? basicData().read(record).get("code").toString() : record.name(),
                     "delete");
     }

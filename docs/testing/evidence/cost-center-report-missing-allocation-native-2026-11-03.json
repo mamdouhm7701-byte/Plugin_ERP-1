@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-03",
+  "outcome": {
+    "elapsedMillis": 217624,
+    "status": 1
+  },
+  "results": [
+    {
+      "case": "Invoice.CostCenterReportContentTest.totalCenterGroupingIncludesSavedAllocation",
+      "status": "failed",
+      "message": "COST_CENTER_REPORT_SAVED_ALLOCATION_MISSING: saved owned allocation300 and exact request filters verified; selected center is absent from مراكز التكلفة / استعراض اجمالي expected [true] but found [false]\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-cost-center-formal-content-native-2026-11-03/allure-results/88dbabf6-a0be-4f84-b74a-475a68122ce9-result.json"
+    },
+    {
+      "case": "Invoice.CostCenterReportContentTest.detailedCenterGroupingIncludesSavedAllocation",
+      "status": "failed",
+      "message": "COST_CENTER_REPORT_SAVED_ALLOCATION_MISSING: saved owned allocation300 and exact request filters verified; selected center is absent from مراكز التكلفة / استعراض تفصيلي expected [true] but found [false]\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-cost-center-formal-content-native-2026-11-03/allure-results/8a8e2b16-58db-4f29-bb99-cf636f0a12d5-result.json"
+    },
+    {
+      "case": "Invoice.CostCenterReportContentTest.totalAccountGroupingIncludesSavedAllocation",
+      "status": "failed",
+      "message": "COST_CENTER_REPORT_SAVED_ALLOCATION_MISSING: saved owned allocation300 and exact request filters verified; selected center is absent from الحساب / استعراض اجمالي expected [true] but found [false]\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-cost-center-formal-content-native-2026-11-03/allure-results/d2f9be38-f3e4-41cf-a698-d4dac32c0cc7-result.json"
+    },
+    {
+      "case": "Invoice.CostCenterReportContentTest.detailedAccountGroupingIncludesSavedAllocation",
+      "status": "failed",
+      "message": "COST_CENTER_REPORT_SAVED_ALLOCATION_MISSING: saved owned allocation300 and exact request filters verified; selected center is absent from الحساب / استعراض تفصيلي expected [true] but found [false]\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-cost-center-formal-content-native-2026-11-03/allure-results/fa34cb10-3254-4707-96c4-d71b38a72423-result.json"
+    }
+  ],
+  "branch": "59608070767355fe",
+  "registry": "config/business-branch-state/ad4bff909bd3f036.json",
+  "branchStatus": "DELETED",
+  "scope": "Public NetBased Continuous;4formal report views; owned source allocation300 persisted, exact request account/center/group identities verified before own center missing.",
+  "classification": "APPLICATION_DEFECT per immediate-report rule; exact classifier replay pending",
+  "causeGroup": "COST_CENTER_SAVED_ALLOCATION_MISSING",
+  "limits": [
+    "4affected views share1causegroup; backend cause unknown.",
+    "Detailed column/total matching blocked by absence of source row.",
+    "Otherpolicies/activities/postingstates/conflictingfilters remain OPEN.",
+    "Manual artifacts frozen."
+  ]
+}

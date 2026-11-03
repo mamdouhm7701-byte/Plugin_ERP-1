@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-03",
+  "outcome": {
+    "elapsedMillis": 224578,
+    "status": 0
+  },
+  "results": [
+    {
+      "case": "CoverageTest.CastingTypesListValuesTest.clearingSearchRestoresBothRecordsWithCorrectCodes",
+      "declaredFullName": "CoverageTest.ActivityNamedMasterListScenario.clearingSearchRestoresBothRecordsWithCorrectCodes",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-master-list-values-native-2026-11-03/allure-results/14d4f794-8c22-4c5f-95fe-bb6b9cbddbf5-result.json"
+    },
+    {
+      "case": "CoverageTest.CementTypesListValuesTest.exactNameSearchShowsOnlySelectedRecord",
+      "declaredFullName": "CoverageTest.ActivityNamedMasterListScenario.exactNameSearchShowsOnlySelectedRecord",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-master-list-values-native-2026-11-03/allure-results/1d32d36a-c155-4fa4-a825-13f81e03a543-result.json"
+    },
+    {
+      "case": "CoverageTest.CementTypesListValuesTest.clearingSearchRestoresBothRecordsWithCorrectCodes",
+      "declaredFullName": "CoverageTest.ActivityNamedMasterListScenario.clearingSearchRestoresBothRecordsWithCorrectCodes",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-master-list-values-native-2026-11-03/allure-results/32d2dd21-eedd-4496-866d-adfa2d2349e1-result.json"
+    },
+    {
+      "case": "CoverageTest.CastingTypesListValuesTest.missingNameSearchReturnsNoRecords",
+      "declaredFullName": "CoverageTest.ActivityNamedMasterListScenario.missingNameSearchReturnsNoRecords",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-master-list-values-native-2026-11-03/allure-results/38f4673b-ad56-44f4-b595-a9750de1f571-result.json"
+    },
+    {
+      "case": "CoverageTest.CastingTypesListValuesTest.exactNameSearchShowsOnlySelectedRecord",
+      "declaredFullName": "CoverageTest.ActivityNamedMasterListScenario.exactNameSearchShowsOnlySelectedRecord",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-master-list-values-native-2026-11-03/allure-results/3b452c32-1e84-4a81-a36b-8e2d0d723b2f-result.json"
+    },
+    {
+      "case": "CoverageTest.CastingTypesListValuesTest.listMatchesBothOwnedNamesAndCodes",
+      "declaredFullName": "CoverageTest.ActivityNamedMasterListScenario.listMatchesBothOwnedNamesAndCodes",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-master-list-values-native-2026-11-03/allure-results/81e92ce1-f7fe-42c7-b9f8-1869ac539447-result.json"
+    },
+    {
+      "case": "CoverageTest.CementTypesListValuesTest.missingNameSearchReturnsNoRecords",
+      "declaredFullName": "CoverageTest.ActivityNamedMasterListScenario.missingNameSearchReturnsNoRecords",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-master-list-values-native-2026-11-03/allure-results/a9fef0f2-534d-4136-9c23-dd37920ebe0a-result.json"
+    },
+    {
+      "case": "CoverageTest.CementTypesListValuesTest.listMatchesBothOwnedNamesAndCodes",
+      "declaredFullName": "CoverageTest.ActivityNamedMasterListScenario.listMatchesBothOwnedNamesAndCodes",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-master-list-values-native-2026-11-03/allure-results/ae598269-f515-458e-9816-f6d2cf33f277-result.json"
+    }
+  ],
+  "branch": "6be09398f4045e1c",
+  "registry": "config/business-branch-state/65c2d762be5bfd31.json",
+  "branchStatus": "DELETED",
+  "scope": "Concrete NetBased Continuous; four independent list/search cases per CastingTypes/CementTypes: exact displayed code/name of both records, exact-name search returns target only, missing query yields empty table, reset restores both exact names/codes. Each case owns API fixtures and uses native UI search.",
+  "limits": [
+    "No code-search or sort/pagination qualification claimed.",
+    "Existing lifecycle21cases separately qualified; linked-state behavior still separate.",
+    "Manual artifacts frozen."
+  ]
+}

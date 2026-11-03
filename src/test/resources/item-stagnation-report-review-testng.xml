@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: ست حالات منفصلة لمطابقة بيانات وأرقام ركود الأصناف وفلاتر العميل والمندوب والتاريخ. نشاط عام وضريبة على الصافي. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Item stagnation report review" parallel="none" configfailurepolicy="continue"><test name="Owned last sale and stagnation filters"><classes><class name="Invoice.ItemStagnationReportContentTest"><methods><include name="selectedItemMatchesLastSaleIdentityQuantityValueDateAndOneStagnantDay"/><include name="customerFilterKeepsOwnSaleAndExcludesOtherCustomersItem"/><include name="conflictingAgentAndSelectedItemExcludeBothSales"/><include name="conflictingCustomerRemovesPreviouslyVisibleSelectedItem"/><include name="earlierEndDateRemovesPreviouslyVisibleSale"/><include name="sameDayEndDateIncludesPreviouslyVisibleSale"/></methods></class></classes></test></suite>

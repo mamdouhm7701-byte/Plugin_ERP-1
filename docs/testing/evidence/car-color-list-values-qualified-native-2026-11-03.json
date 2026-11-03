@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-03",
+  "outcome": {
+    "elapsedMillis": 110806,
+    "status": 0
+  },
+  "results": [
+    {
+      "case": "CoverageTest.CarColorsListValuesTest.clearingSearchRestoresBothRecordsWithCorrectCodes",
+      "declaredFullName": "CoverageTest.ActivityNamedMasterListScenario.clearingSearchRestoresBothRecordsWithCorrectCodes",
+      "status": "passed",
+      "rawResult": "target/coverage-car-color-list-values-native-2026-11-03/allure-results/0e4ea9e4-3dcb-4e66-b1b0-b7daa455a0ea-result.json"
+    },
+    {
+      "case": "CoverageTest.CarColorsListValuesTest.missingNameSearchReturnsNoRecords",
+      "declaredFullName": "CoverageTest.ActivityNamedMasterListScenario.missingNameSearchReturnsNoRecords",
+      "status": "passed",
+      "rawResult": "target/coverage-car-color-list-values-native-2026-11-03/allure-results/3d7b2761-012c-4431-b39d-71810e0a54f7-result.json"
+    },
+    {
+      "case": "CoverageTest.CarColorsListValuesTest.listMatchesBothOwnedNamesAndCodes",
+      "declaredFullName": "CoverageTest.ActivityNamedMasterListScenario.listMatchesBothOwnedNamesAndCodes",
+      "status": "passed",
+      "rawResult": "target/coverage-car-color-list-values-native-2026-11-03/allure-results/584545c9-41ce-43ac-9f9d-7eea493c3c4c-result.json"
+    },
+    {
+      "case": "CoverageTest.CarColorsListValuesTest.exactNameSearchShowsOnlySelectedRecord",
+      "declaredFullName": "CoverageTest.ActivityNamedMasterListScenario.exactNameSearchShowsOnlySelectedRecord",
+      "status": "passed",
+      "rawResult": "target/coverage-car-color-list-values-native-2026-11-03/allure-results/b4e92337-0947-49c0-89e5-bc8534db0006-result.json"
+    }
+  ],
+  "branch": "7e3aaa2b0448cbb9",
+  "registry": "config/business-branch-state/d3821ff1960fa15a.json",
+  "branchStatus": "DELETED",
+  "scope": "CarShowroom NetBased Continuous; actual name column is اللون. Four independent exact code/color, selective name search, missing query empty table, reset restores both records. API-owned unlinked fixtures; native UI search and normal cleanup.",
+  "limits": [
+    "Sorting/pagination/linked movements not qualified.",
+    "Seven lifecycle cases separately qualified.",
+    "Manual artifacts frozen."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-03",
+  "status": "STOPPED_AT_EXPLICIT_USER_REQUEST",
+  "liveProcessStopped": 6140,
+  "interruptedOutput": "target/coverage-item-stagnation-endday-native-2026-11-03",
+  "partialResults": [
+    {
+      "case": "Invoice.ItemStagnationReportContentTest.sameDayEndDateIncludesPreviouslyVisibleSale",
+      "status": "failed",
+      "message": "ITEM_STAGNATION_END_DAY_EXCLUDES_SAVED_SALE: selected end day equals the saved sale day; the same sale was visible with next-day end date expected [true] but found [false]\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-item-stagnation-endday-native-2026-11-03/allure-results/151705b2-0218-4449-83dd-017a9e6fce4a-result.json"
+    }
+  ],
+  "recentRegistries": [
+    {
+      "registry": "config/business-branch-state/df9a060a2afd2ff7.json",
+      "branch": "d8034375db109bfb",
+      "profile": "business-df9a060a2afd2ff7",
+      "status": "VERIFIED"
+    },
+    {
+      "registry": "config/business-branch-state/0053a1844a5cfa74.json",
+      "branch": "48bb15e760160c55",
+      "profile": "business-0053a1844a5cfa74",
+      "status": "DELETED"
+    },
+    {
+      "registry": "config/business-branch-state/e6ccd4e44f3348c9.json",
+      "branch": "b9ec4234ca2f5437",
+      "profile": "business-e6ccd4e44f3348c9",
+      "status": "DELETED"
+    }
+  ],
+  "cleanup": "No further live actions after stop. Retain all fixture/recovery journals and branch state. Verify exact interrupted branch and recover owned data first on authorized resume.",
+  "manualArtifacts": "Excel and HTML unchanged; remain frozen until coverage completion."
+}

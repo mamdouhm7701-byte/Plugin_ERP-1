@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-03",
+  "outcome": {
+    "elapsedMillis": 192124,
+    "status": 1
+  },
+  "results": [
+    {
+      "case": "Invoice.CostCenterAllocationDraftProbe.inspectAllocationFormWithoutSavingInvoice",
+      "status": "broken",
+      "message": "Cannot invoke \"java.util.Map.get(Object)\" because the return value of \"Plugin_ERP.System_Modules.Login.Invoice.SalesModulePage.slDocument()\" is null\nOUTCOME:TEST_DEFECT",
+      "rawResult": "target/coverage-cost-center-persisted-report-native-2026-11-03/allure-results/1566c9c5-be49-483b-bd5c-f7fd6b5bcd66-result.json"
+    }
+  ],
+  "observedSavedAllocation": {
+    "center": "QA-BD-allocation-child-9798032c-d44",
+    "allocations": [
+      {
+        "costCenterArabicName": "QA-BD-allocation-child-9798032c-d44",
+        "costCenterCode": "801258701",
+        "costCenterEnglishName": "QA-BD-allocation-child-9798032c-d44",
+        "costCenterId": "f48162c044b0fe1d",
+        "lineSerial": 1,
+        "notes": "QA-SL-df80ca6a-358 allocation",
+        "transactionId": "cc94fa1721784ce3",
+        "value": 300
+      }
+    ],
+    "code": "1",
+    "account": "QA-BD-account-sub-distributable-report-sales-9798032c-d44"
+  },
+  "observedGroupingChoices": [
+    {
+      "arabicName": "الحساب",
+      "englishName": "Account",
+      "id": "Account"
+    },
+    {
+      "arabicName": "مراكز التكلفة",
+      "englishName": "CostCenter",
+      "id": "CostCenter"
+    }
+  ],
+  "branch": "0690909ffe6923ab",
+  "registry": "config/business-branch-state/3b47b4f7f75e2edf.json",
+  "branchStatus": "DELETED",
+  "classification": "TEST_DEFECT in ignored diagnostic after leaving invoice form",
+  "qualifiedScope": "Owned invoice allocation persisted center identity/value300/notes; report exact account/center selected and grouping choices read. No report rows viewed in this failed diagnostic.",
+  "limits": [
+    "Diagnostic attempted slDocument after leaving invoice page: null context, corrected to capture before saving.",
+    "Original assertion and raw error preserved; no app report defect inferred.",
+    "All owned documents/masters cleaned; branch deleted; manual artifacts unchanged."
+  ]
+}

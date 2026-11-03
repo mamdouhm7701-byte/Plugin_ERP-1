@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: اثنتان وثلاثون حالة مستقلة للسيارات والسائقين والمشاريع ودرجة الحرارة: الإضافة والتعديل والملاحظات والحقول المطلوبة والإلغاء والحذف. بيانات خاصة دون ربطها بحركات. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Concrete extended master screen depth" parallel="none" configfailurepolicy="continue"><test name="Independent concrete master cases"><classes><class name="CoverageTest.ConcreteCarsCoverageTest"/><class name="CoverageTest.ConcreteDriversCoverageTest"/><class name="CoverageTest.ConcreteProjectsCoverageTest"/><class name="CoverageTest.MaxTemperaturesCoverageTest"/></classes></test></suite>

@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-03",
+  "outcome": {
+    "elapsedMillis": 205924,
+    "status": 1
+  },
+  "results": [
+    {
+      "case": "Invoice.AdvanceConsumptionReportContentTest.earlierEndDateExcludesPreviouslyVisibleCashOrder",
+      "status": "failed",
+      "message": "ADVANCE_CONSUMPTION_CASH_ORDER_MISSING: owned cash order paid345 net345 with unchanged stock verified; own customer selected but order row absent\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-advance-consumption-formal-native-2026-11-03/allure-results/58fa0877-bd85-4619-8e7b-fb13e3f27ef1-result.json"
+    },
+    {
+      "case": "Invoice.AdvanceConsumptionReportContentTest.cashOrderShowsPaidAdvanceAndFullUnconsumedBalance",
+      "status": "failed",
+      "message": "ADVANCE_CONSUMPTION_CASH_ORDER_MISSING: owned cash order paid345 net345 with unchanged stock verified; own customer selected but order row absent\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-advance-consumption-formal-native-2026-11-03/allure-results/aa21aa75-cc7a-4c0d-9cf5-a0c7a05951c6-result.json"
+    },
+    {
+      "case": "Invoice.AdvanceConsumptionReportContentTest.conflictingCustomerExcludesPreviouslyVisibleCashOrder",
+      "status": "failed",
+      "message": "ADVANCE_CONSUMPTION_CASH_ORDER_MISSING: owned cash order paid345 net345 with unchanged stock verified; own customer selected but order row absent\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-advance-consumption-formal-native-2026-11-03/allure-results/e5c3c13d-8a84-4c75-bdff-f63f6024a555-result.json"
+    },
+    {
+      "case": "Invoice.AdvanceConsumptionReportContentTest.laterStartDateExcludesPreviouslyVisibleCashOrder",
+      "status": "failed",
+      "message": "ADVANCE_CONSUMPTION_CASH_ORDER_MISSING: owned cash order paid345 net345 with unchanged stock verified; own customer selected but order row absent\nOUTCOME:NEEDS_REVIEW",
+      "rawResult": "target/coverage-advance-consumption-formal-native-2026-11-03/allure-results/ef2adacd-3d78-4bda-b2bb-60739bea5872-result.json"
+    }
+  ],
+  "branch": "eb4b048c329f364a",
+  "registry": "config/business-branch-state/6daf813d843b8fc7.json",
+  "branchStatus": "DELETED",
+  "scope": "Public NetBased Continuous; owned cash sales order paid345/net345 persisted; stock unchanged; exact outgoing report dealerId verified. Four cases fail at missing source order row.",
+  "limits": [
+    "Negative filters first require the positive baseline; no empty-report false pass.",
+    "Amount/date and negative-filter assertions blocked by missing row; not qualified.",
+    "Related SALES-CASH-ORDER-001 balance failure exists; backend report cause not independently proven.",
+    "Owned records and branch deleted. Manual artifacts unchanged."
+  ]
+}

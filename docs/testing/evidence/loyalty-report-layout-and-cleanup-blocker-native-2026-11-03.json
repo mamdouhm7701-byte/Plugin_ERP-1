@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-03",
+  "scope": "Owned Public/ItemBased/Continuous POS sale1000 with exempt item; existing tenant loyalty rates untouched. Layout observation only, not4formal case passes.",
+  "results": [
+    {
+      "case": "SpecialSalesTest.LoyaltyReportOwnedLayoutProbe.inspectOwnExemptThousandSaleAndLoyaltyReport",
+      "status": "passed",
+      "rawResult": "target/coverage-loyalty-owned-layout-native-2026-11-03/allure-results/59ac868f-60a6-41f9-9686-9887a561f47e-result.json"
+    },
+    {
+      "case": "SpecialSalesTest.LoyaltyReportOwnedLayoutProbe.cleanup",
+      "status": "failed",
+      "rawResult": "target/coverage-loyalty-owned-layout-native-2026-11-03/allure-results/6a1a5e4f-5c65-44f9-baab-a2922bf7a931-result.json"
+    }
+  ],
+  "configurationFailures": [
+    {
+      "name": "cleanup",
+      "status": "failed",
+      "message": "Actual=5, expected=0 expected [0] but found [1]",
+      "rawResult": "target/coverage-loyalty-owned-layout-native-2026-11-03/allure-results/96528ccb-50c0-40e4-940b-2405696b0d4d-container.json"
+    }
+  ],
+  "sourceSummary": {
+    "points": {
+      "amount": 1,
+      "points": 5
+    },
+    "net": 1000,
+    "code": "1"
+  },
+  "observedReport": "Own code/date/notes/type sales/invoice1000/earned5/used0/balance5;subtotal/grand1000/5/5. Formal table assertions not yet executed.",
+  "branch": "839a60dc55e2d968",
+  "registry": "config/business-branch-state/313487d7cd34e6ea.json",
+  "branchStatus": "RETAINED_PENDING_OWN_PHONE_RECOVERY",
+  "cleanup": "Normal SpecialSales cleanup completed before zero-balance verification failed: ownphone still5points. Durable ownphone journal retained; branch deletion correctly refused. Exact OwnedBranchOptions.recover confirmed enableLoyaltyPointsSystem restored to false in separate guarded recovery. No point balance forced/erased.",
+  "remainingRecoveryJournal": "target/posting-recovery/loyalty-observation-d31a0cda-7cd5-473e-9d41-fe119cb7016c.json",
+  "optionRestoreLog": "target/coverage-restore-owned-loyalty-option-2026-11-03.log",
+  "classification": "APPLICATION_LOYALTY_REVERSAL_REQUIRES_FIX: original API/UI delete route same, own phone persists; root cause remains server-side unverified. Formal prepared cases blocked until safe own-phone recovery available.",
+  "preparedNotExecuted": [
+    "SpecialSalesTest.LoyaltyReportContentTest4independentcases"
+  ],
+  "limits": [
+    "Do not integrate loyalty cases into normal XML while reverse cleanup is unqualified.",
+    "No full coverage claim; Excel/HTML frozen."
+  ],
+  "followupReadOnlyEvidence": {
+    "file": "target/loyalty-exact-owned-ledger-readonly-2026-11-03.json",
+    "finding": "Exact own phone match, persistent independent tenant ledger, no branchId; points5/amount1 remain.",
+    "schema": "target/loyalty-api-schema-observed.json",
+    "schemaFinding": "Published API exposes GET phone-loyalty-points; no PhoneLoyaltyPoints DELETE/PUT. UI POS remove calls same ItemTransactions-PointOfSales DELETE as fixture cleanup. No undocumented balance-reset mutation attempted."
+  }
+}

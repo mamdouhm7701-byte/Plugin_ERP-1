@@ -1,0 +1,101 @@
+{
+  "date": "2026-11-03",
+  "outcome": {
+    "elapsedMillis": 324681,
+    "status": 0
+  },
+  "formalResults": [
+    {
+      "case": "CoverageTest.ConcreteProjectsCoverageTest.cancelEditingKeepsOriginalNamesAndStoredDetails",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-master-corrections-cancel-native-2026-11-03/allure-results/02d04339-4b77-4ad3-a9f4-56866d4f74b9-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteDriversCoverageTest.createsAndReadsBackExactOwnedRecord",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-master-corrections-cancel-native-2026-11-03/allure-results/18ff84e5-22b6-478e-b6fb-96ad22de72b8-result.json"
+    },
+    {
+      "case": "CoverageTest.MaxTemperaturesCoverageTest.cancelEditingKeepsOriginalNamesAndStoredDetails",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-master-corrections-cancel-native-2026-11-03/allure-results/234a3ae2-509e-4b15-ba5e-944129705990-result.json"
+    },
+    {
+      "case": "CoverageTest.CementTypesCoverageTest.cancelEditingKeepsOriginalNamesAndStoredDetails",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-master-corrections-cancel-native-2026-11-03/allure-results/6ab85cb8-8a99-4344-b166-03540966e773-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteCarsCoverageTest.cancelDeletionKeepsOwnedRecord",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-master-corrections-cancel-native-2026-11-03/allure-results/728e0e76-5b4b-42aa-a31c-f6709100adfd-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteCarsCoverageTest.savedNotesSurviveReopening",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-master-corrections-cancel-native-2026-11-03/allure-results/88680a9c-3d09-46fc-bc9a-56695cfb0c6d-result.json"
+    },
+    {
+      "case": "CoverageTest.CastingTypesCoverageTest.cancelEditingKeepsOriginalNamesAndStoredDetails",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-master-corrections-cancel-native-2026-11-03/allure-results/a28feb59-99ae-4af4-8fce-5e6c6311d5ae-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteCarsCoverageTest.createsAndReadsBackExactOwnedRecord",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-master-corrections-cancel-native-2026-11-03/allure-results/af5195fe-3329-416c-bcb2-d334fe0b67b7-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteDriversCoverageTest.cancelEditingKeepsOriginalNamesAndStoredDetails",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-master-corrections-cancel-native-2026-11-03/allure-results/debb736d-0548-4bd4-a0f6-d04828fd96e5-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteCarsCoverageTest.confirmDeletionRemovesOwnedRecord",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-master-corrections-cancel-native-2026-11-03/allure-results/e709cb93-360f-4fae-96ec-a269f65a23d7-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteCarsCoverageTest.editsOwnedRecordWithoutCreatingAnother",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-master-corrections-cancel-native-2026-11-03/allure-results/f58601c8-103b-4023-8620-fb5aab24bdfc-result.json"
+    },
+    {
+      "case": "CoverageTest.ConcreteCarsCoverageTest.cancelEditingKeepsOriginalNamesAndStoredDetails",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-master-corrections-cancel-native-2026-11-03/allure-results/fd499d3a-02e4-4b57-91e7-c2949405c183-result.json"
+    }
+  ],
+  "observations": [
+    {
+      "case": "CoverageTest.ActivityMasterListLayoutProbe.inspectOwnedMasterListColumnsAndSearch",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-master-corrections-cancel-native-2026-11-03/allure-results/08ab7b7a-d2dd-427c-8912-9fb7b3f27627-result.json"
+    },
+    {
+      "case": "CoverageTest.ActivityMasterListLayoutProbe.inspectOwnedMasterListColumnsAndSearch",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-master-corrections-cancel-native-2026-11-03/allure-results/74d04ee6-b6e5-4846-a402-97a88854937d-result.json"
+    },
+    {
+      "case": "CoverageTest.ActivityMasterListLayoutProbe.inspectOwnedMasterListColumnsAndSearch",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-master-corrections-cancel-native-2026-11-03/allure-results/b230d79f-9147-4432-b891-1394d949fbed-result.json"
+    },
+    {
+      "case": "CoverageTest.ActivityMasterListLayoutProbe.inspectOwnedMasterListColumnsAndSearch",
+      "status": "passed",
+      "rawResult": "target/coverage-concrete-master-corrections-cancel-native-2026-11-03/allure-results/c6dd9c56-ace9-4b48-84ba-dd4239d2df67-result.json"
+    }
+  ],
+  "branch": "7e33526506116f37",
+  "registry": "config/business-branch-state/c0e7d2d4f580a859.json",
+  "branchStatus": "DELETED",
+  "scope": "12formal focused cases passed:5Cars date-reader replays plus Cars cancel edit; Drivers stored identity/type plus cancel edit; cancel edit for Projects/MaxTemperatures/CastingTypes/CementTypes. Four list observations are not counted as content qualifications.",
+  "limits": [
+    "Earlier28round remains23passed5test-errors; this exact replay resolves those5 test errors, no application defect registered.",
+    "Four extended master list content/filter cases per screen prepared separately, not qualified by layout snapshots.",
+    "CarColors cancel edit still pending separate activity run.",
+    "All owned data/branch cleaned; manual artifacts frozen."
+  ]
+}

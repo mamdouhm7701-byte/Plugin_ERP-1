@@ -152,15 +152,25 @@ public final class ReportCataloguePage implements AutoCloseable {
         screen.addItem(name);
     }
 
-    private By dateLocator(String label) {
+    static By dateLocator(String label) {
         String field =
                 switch (label) {
                     case "من تاريخ" -> "fromDate";
-                    case "الي تاريخ", "إلى تاريخ" -> "toDate";
+                    case "الي تاريخ", "الى تاريخ", "إلى تاريخ" -> "toDate";
                     default -> throw new IllegalArgumentException("حقل تاريخ غير معروف: " + label);
                 };
-        return By.cssSelector(
-                "fieldset[label-text='" + field + "'] input[placeholder='YYYY-MM-DD']");
+        String labels =
+                field.equals("fromDate")
+                        ? "normalize-space(.)='من تاريخ'"
+                        : "normalize-space(.)='الي تاريخ' or normalize-space(.)='الى تاريخ' or"
+                              + " normalize-space(.)='إلى تاريخ'";
+        return By.xpath(
+                "//fieldset[@label-text='"
+                        + field
+                        + "']//input[@placeholder='YYYY-MM-DD']"
+                        + " | //*[self::label or self::legend]["
+                        + labels
+                        + "]/following::input[1][@placeholder='YYYY-MM-DD']");
     }
 
     private WebElement visibleDateInput(WebDriver current, String label) {
@@ -285,6 +295,17 @@ public final class ReportCataloguePage implements AutoCloseable {
         if (result.isEmpty())
             throw new AssertionError("التقرير لم يعرض خلايا بيانات قابلة للمراجعة");
         return result;
+    }
+
+    @Step("قراءة أخطاء عرض العناصر داخل التقرير")
+    public List<String> renderingErrors() {
+        if (main == null || !opened.contains(driver.getWindowHandle()))
+            throw new IllegalStateException("افتح نافذة التقرير قبل قراءة أخطاء عرض عناصره");
+        return driver.findElements(By.cssSelector(".e-reportviewer-alert-table")).stream()
+                .filter(WebElement::isDisplayed)
+                .map(WebElement::getText)
+                .filter(text -> !text.isBlank())
+                .toList();
     }
 
     @Step("قراءة صفحات التقرير والتحقق من رقم كل صفحة")

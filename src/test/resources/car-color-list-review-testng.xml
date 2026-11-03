@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: أربع حالات منفصلة لمطابقة كود ولون سجلين، البحث عن لون، البحث غير المطابق، واستعادة اللونين بعد مسح البحث؛ نشاط معرض سيارات. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Car color list review" parallel="none" configfailurepolicy="continue"><test name="Owned car color codes and search"><classes><class name="CoverageTest.CarColorsListValuesTest"/></classes></test></suite>

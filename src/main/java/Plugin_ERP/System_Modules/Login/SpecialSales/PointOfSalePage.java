@@ -4,6 +4,7 @@
 package Plugin_ERP.System_Modules.Login.SpecialSales;
 
 import io.qameta.allure.Step;
+
 import org.openqa.selenium.*;
 
 public final class PointOfSalePage extends SpecialSalesPage {
@@ -31,10 +32,32 @@ public final class PointOfSalePage extends SpecialSalesPage {
         screen.field("customerAddress", address);
         var mobile = By.xpath("//label[normalize-space(.)='جوال العميل']/following::input[1]");
         screen.type(mobile, phone);
-        ready.withMessage("بيانات العميل الظاهرة لم تحتفظ بالاسم والجوال والعنوان المطلوبين")
-                .until(d -> name.equals(screen.value(By.name("customerName")))
-                        && address.equals(screen.value(By.name("customerAddress")))
-                        && phone.equals(screen.value(mobile)));
+        ready.withMessage(
+                        () ->
+                                "بيانات العميل الظاهرة لم تحتفظ بالقيم: الاسم="
+                                        + screen.value(By.cssSelector("input[name='customerName']"))
+                                        + "؛ الجوال="
+                                        + screen.value(mobile)
+                                        + "؛ العنوان="
+                                        + screen.value(
+                                                By.cssSelector("input[name='customerAddress']"))
+                                        + "؛ المطلوب="
+                                        + name
+                                        + "/"
+                                        + phone
+                                        + "/"
+                                        + address)
+                .until(
+                        d ->
+                                name.equals(
+                                                screen.value(
+                                                        By.cssSelector(
+                                                                "input[name='customerName']")))
+                                        && address.equals(
+                                                screen.value(
+                                                        By.cssSelector(
+                                                                "input[name='customerAddress']")))
+                                        && phone.equals(screen.value(mobile)));
     }
 
     @Step("عرض تفاصيل الفاتورة")

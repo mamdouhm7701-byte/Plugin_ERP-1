@@ -1392,7 +1392,8 @@
         "Excel and HTML execution inputs are separate."
       ],
       "latestExpansion": "5sales-related methods added with IDs preserved; live qualification in progress",
-      "latestRefresh": "2026-11-03"
+      "latestRefresh": "2026-11-03",
+      "refreshPolicy": "User instruction 2026-11-03: freeze workbook/HTML and their generation until ALL coverage work finished; final refresh only."
     },
     "queued_sales_related_reports": {
       "status": "LAYOUT_OBSERVATION_RUNNING",
@@ -1515,8 +1516,8 @@
     "latest_workspace_checkpoint": {
       "date": "2026-11-03",
       "branch": "TestCodeex",
-      "previousObservedCommit": "0ad69d03a48a22adcddf0072e819c115bd1f0b89",
-      "currentObservedCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+      "previousObservedCommit": "dec1f1fc7f303b915d393c4c4c90af28c26b80f4",
+      "currentObservedCommit": "75fc13b0a0abe1b4f1d6bd0af541837f08b4f9f9",
       "baselineAdvanced": false,
       "baseline": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
       "scope": "Incremental coverage additions and impacted fixtures/POM/suites; broader source synchronization remains incomplete. User checkpointed source independently; no agent commit/push."
@@ -1533,11 +1534,11 @@
     },
     "latestLocalVerification": {
       "profile": "ci",
-      "passed": 1349,
+      "passed": 1364,
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-reservation-progress-local.log",
+      "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-owned-branch-options-local.log",
       "scope": "Local framework contracts; not ERP runtime results"
     },
     "inventory_report_followup": {
@@ -1568,11 +1569,255 @@
       "proof": "docs/testing/evidence/reservation-progress-content-qualified-native-2026-11-03.json"
     },
     "restaurant_discount_report_followup": {
-      "status": "OWNED_RESTAURANT_DISCOUNT_AND_POS_CUSTOMER_CONTROLS_OBSERVATION_RUNNING",
-      "output": "target/coverage-restaurant-discount-point-controls-native-2026-11-03",
-      "classpath": "target/coverage-next-v219-classpath.txt",
-      "session": 4683,
-      "scope": "FreshDemoCloudRestaurantNetBased,noadditional;UIpaid100discount10vat13.5net103.5 source then report; separate readonly POS input controls with owned fixture cleanup."
+      "status": "FORMAL_APPLICATION_DEFECT_REPRODUCED_CLASSIFIED_BRANCHES_DELETED",
+      "output": "target/coverage-restaurant-discount-reference-classified-native-2026-11-03",
+      "classpath": "target/coverage-next-v228-classpath.txt",
+      "session": 95103,
+      "scope": "FreshDemoCloudRestaurantNetBased,noadditional;UIpaid100discount10vat13.5net103.5 source then report; separate readonly POS input controls with owned fixture cleanup.",
+      "proof": "docs/testing/evidence/restaurant-discount-reference-loss-native-2026-11-03.json",
+      "localSession": 68380,
+      "xml": "restaurant-discount-reference-review-testng.xml",
+      "issue": "REST-DISCOUNT-001",
+      "classifiedProof": "docs/testing/evidence/restaurant-discount-reference-classified-native-2026-11-03.json",
+      "localResult": "1355PASSED0fail/error/skip after exact business selection count9 contract updated",
+      "classifiedBranch": "4f5377a8a1c47e45DELETED"
+    },
+    "point_customer_report_followup": {
+      "status": "3FORMAL_CONTENT_PASSED_BRANCH_DELETED",
+      "output": "target/coverage-point-customer-selector-fixed-native-2026-11-03",
+      "classpath": "target/coverage-next-v226-classpath.txt",
+      "session": 92610,
+      "localSession": 35622,
+      "xml": "point-customer-report-review-testng.xml",
+      "scope": "TwoownedPOSpaidcontactinvoices,exactname/mobile/code/date/notes/blankagent/policycalculatoramounts;mobilematchingandconflictingcode filters;ownedcleanup.",
+      "localResult": "1351PASSED0fail/error/skip after selector fix",
+      "diagnosticClasspath": "target/coverage-next-v224-classpath.txt",
+      "note": "Original v223 run still completing/cleaning; do not compete. Contact screenshot shows values but postcondition mismatches; main POM diagnostic now reports actual/expected before replay. No app defect inferred.",
+      "proof": "docs/testing/evidence/point-customer-report-content-qualified-native-2026-11-03.json",
+      "diagnostic": "Actual name/address null with By.name selecting visible container; phone exact. Existing screen.field types input[name] correctly. Corrected postcondition to explicit input[name] for both fields; no assertion removed.",
+      "correctedClasspath": "target/coverage-next-v226-classpath.txt"
+    },
+    "car_sales_report_followup": {
+      "status": "1FORMAL_CONTENT_PASSED_BRANCH_DELETED",
+      "output": "target/coverage-car-sales-report-content-native-2026-11-03",
+      "classpath": "target/coverage-next-v231-classpath.txt",
+      "session": 71411,
+      "scope": "FreshDemoCloudCarShowroomNetBased/Continuous;reuseexistingchassisreceiptandUIsale assertions;selectownstore/item report;ordinaryownedcleanup,noforeignrecords.",
+      "note": "Rendered own chassis/color/date/invoice/sale100/two totals100 observed. Probe source-code read still inside report caused guarded context failure after cells saved; corrected ignored probe to read before report,not yet compiled. Await cleanup before replay. No formal content pass.",
+      "localSession": 45085,
+      "xml": "car-sales-report-review-testng.xml",
+      "limits": "CarShowroomNetBased only,quicklevels excluded; existing private chassis creation reused inside existing testclass. Layout branch aec7b939e6c43008DELETED; original source read in reportwindow rejectedguard,notapplicationbug.",
+      "proof": "docs/testing/evidence/car-chassis-sales-report-content-qualified-native-2026-11-03.json",
+      "localResult": "1357PASSED0fail/error/skip with explicit car report selection2contracts"
+    },
+    "table_qr_report_followup": {
+      "status": "FORMAL_APPLICATION_DEFECT_REPRODUCED_CLASSIFIED_ALL_OWNED_BRANCHES_DELETED",
+      "output": "target/coverage-qr-classified-item-stagnation-native-2026-11-03",
+      "classpath": "target/coverage-next-v237-classpath.txt",
+      "session": 28717,
+      "scope": "FreshDemoCloudRestaurantNetBased,ownTable selection,printedcells/screenshot,ordinaryownedcleanup;machineQRdecode not yetqualified.",
+      "firstBranch": "210cba98ba9553dfDELETED",
+      "limits": "Printed own table number matches; visible #Error fails exact assertion, classified APPLICATION_DEFECT. Decode/link remains OPEN. Standard quick suites unchanged. Original DTO-name test defect corrected and retained separately.",
+      "recoveredBranch": "507de7e23f69883dDELETED",
+      "recoveryLog": "target/coverage-table-qr-owned-recovery-2026-11-03.log",
+      "issue": "REST-QR-001",
+      "proof": "docs/testing/evidence/table-qr-rendering-error-native-2026-11-03.json",
+      "localResult": "1361PASSED0fail/error/skip including additional=true exclusion guard",
+      "priorFormalBranch": "9a4a0738c35ea825DELETED",
+      "xml": "table-qr-report-review-testng.xml",
+      "classifiedBranch": "57d61f115ddea4abDELETED",
+      "classifiedProof": "docs/testing/evidence/table-qr-classified-stagnation-observation-native-2026-11-03.json"
+    },
+    "item_stagnation_report_followup": {
+      "status": "DATE_ONLY_TEXT_LABEL_REPLAY_RUNNING",
+      "output": "target/coverage-enabled-report-controls-native-2026-11-03",
+      "scope": "Owned3x100UIcreditinvoice,stock997,ownstore/item selected,showallitems true; no rendered data row. Future-end-date diagnostic prepared; not app defect classification yet.",
+      "session": 89383,
+      "classpath": "target/coverage-next-v244-classpath.txt",
+      "priorBranch": "fd3c674fc7b4d1deDELETED",
+      "limits": "Date-time and fieldset-based helper diagnostics both rejected by actual date-only form; ignored probe corrected to visible text label/date-only value with DOM evidence capture. No application defect inferred."
+    },
+    "latestObservedWorkspaceCommit": "75fc13b0a0abe1b4f1d6bd0af541837f08b4f9f9",
+    "owned_branch_options_followup": {
+      "status": "LOCAL1364PASSED_ENABLED_FEATURE_PROBES_RUNNING",
+      "class": "TestSupport.OwnedBranchOptions",
+      "scope": "Only enableCostCenters/enableLoyaltyPointsSystem flags in exact registry-verified fresh owned Demo branch, journal before write, persisted readback, restored options, exact-journal recovery; no accounting/activity/tax rule changes.",
+      "output": "target/coverage-enabled-report-controls-native-2026-11-03",
+      "session": 89383,
+      "proof": "docs/testing/evidence/pending-report-feature-flags-observed-native-2026-11-03.json",
+      "limits": "Live enable/restore not yet qualified; no claim of loyalty/cost-center report correctness."
+    }
+  },
+  "latest_user_stop": {
+    "date": "2026-11-03",
+    "status": "STOPPED_AT_EXPLICIT_USER_REQUEST",
+    "liveProcessStopped": 6140,
+    "interruptedOutput": "target/coverage-item-stagnation-endday-native-2026-11-03",
+    "partialResults": [
+      {
+        "case": "Invoice.ItemStagnationReportContentTest.sameDayEndDateIncludesPreviouslyVisibleSale",
+        "status": "failed",
+        "message": "ITEM_STAGNATION_END_DAY_EXCLUDES_SAVED_SALE: selected end day equals the saved sale day; the same sale was visible with next-day end date expected [true] but found [false]\nOUTCOME:NEEDS_REVIEW",
+        "rawResult": "target/coverage-item-stagnation-endday-native-2026-11-03/allure-results/151705b2-0218-4449-83dd-017a9e6fce4a-result.json"
+      }
+    ],
+    "recentRegistries": [
+      {
+        "registry": "config/business-branch-state/df9a060a2afd2ff7.json",
+        "branch": "d8034375db109bfb",
+        "profile": "business-df9a060a2afd2ff7",
+        "status": "VERIFIED"
+      },
+      {
+        "registry": "config/business-branch-state/0053a1844a5cfa74.json",
+        "branch": "48bb15e760160c55",
+        "profile": "business-0053a1844a5cfa74",
+        "status": "DELETED"
+      },
+      {
+        "registry": "config/business-branch-state/e6ccd4e44f3348c9.json",
+        "branch": "b9ec4234ca2f5437",
+        "profile": "business-e6ccd4e44f3348c9",
+        "status": "DELETED"
+      }
+    ],
+    "cleanup": "No further live actions after stop. Retain all fixture/recovery journals and branch state. Verify exact interrupted branch and recover owned data first on authorized resume.",
+    "manualArtifacts": "Excel and HTML unchanged; remain frozen until coverage completion."
+  },
+  "authentication_startup_repair": {
+    "status": "CODE_VERIFIED_CURRENT_TARGET_BLOCKED_BY_BRANCH_SUBSCRIPTION_CAPACITY",
+    "scope": "Startup diagnosis and necessary local fixes only; coverage remains stopped at user request.",
+    "proof": "docs/testing/evidence/login-startup-capacity-diagnosis-2026-11-03.json",
+    "remaining": "No available branch slot in user-selected target; preserve licensing and existing data.",
+    "finalLocalVerification": "1391PASSED0fail/error/skip;8observer-script contracts passed",
+    "sourceBaselineAdvanced": false
+  },
+  "coverage_resume_after_user_stop": {
+    "date": "2026-11-03",
+    "status": "RESUMED_WORK_COMPLETED_TO_LOYALTY_REVERSE_CLEANUP_BLOCKER_NO_ACTIVE_LIVE_RUN",
+    "sourceCommit": "75fc13b0a0abe1b4f1d6bd0af541837f08b4f9f9",
+    "sourceBaselineAdvanced": false,
+    "recovery": {
+      "profile": "business-df9a060a2afd2ff7",
+      "branch": "d8034375db109bfb",
+      "initialOwnedRecords": 6,
+      "branchStatus": "DELETED",
+      "remaining": 0,
+      "log": "target/coverage-interrupted-owned-recovery-2026-11-03.log"
+    },
+    "currentLive": {
+      "status": "RESTAURANT_DISCOUNT_FOUR_FORMAL_CASES_RUNNING",
+      "output": "target/coverage-restaurant-discount-report-formal-native-2026-11-03",
+      "session": 46161,
+      "classpath": "target/coverage-resume-v262-classpath.txt",
+      "scope": "DemoCloudRestaurantNetBased/noadditional/Continuous, one owned paid held invoice100discount10VAT13.5net103.5; independently verify customer/type/date report paths and guarded cleanup."
+    },
+    "files": [
+      "src/main/java/Plugin_ERP/System_Modules/Login/Invoice/SalesCostCenterAllocationPage.java",
+      "src/test/java/Invoice/CostCenterReportContentTest.java",
+      "src/test/resources/cost-center-report-review-testng.xml",
+      "src/test/java/SuiteSupport/CostCenterReportSuiteSelectionTest.java"
+    ],
+    "manualArtifacts": "Frozen by user request; no Excel/HTML regeneration.",
+    "open": "Same-day stagnation report boundary fails, classification not finalized; cost-center report and loyalty content pending.",
+    "localVerification": {
+      "passed": 1395,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-loyalty-prepared-local.log"
+    },
+    "nextPrepared": {
+      "scope": "FreshDemoCloudPublicItemBased, enable loyalty only on run-owned branch, owned POS1000 exempt item sale to unique ownphone; report capture; original tenant-global rules untouched; durable ownphone recovery record until points/amount zero after invoice cleanup.",
+      "classpath": "target/coverage-resume-v259-classpath.txt",
+      "flag": "coverage.loyaltyReportOwnedProbe",
+      "status": "FOUR_FORMAL_CASES_IMPLEMENTED_NOT_EXECUTED_NOT_INTEGRATED_WHILE_REVERSE_CLEANUP_UNQUALIFIED",
+      "source": "src/test/java/SpecialSalesTest/LoyaltyReportContentTest.java",
+      "localVerification": "1395PASSED0fail/error/skip;coverage-loyalty-prepared-local.log"
+    },
+    "costCenterResult": {
+      "status": "FOUR_APPLICATION_FAILURES_CLASSIFIED_ALL_OWNED_BRANCHES_DELETED",
+      "proof": "docs/testing/evidence/cost-center-report-classified-replay-native-2026-11-03.json",
+      "localPassed": 1395,
+      "classifiedProof": "docs/testing/evidence/cost-center-report-classified-replay-native-2026-11-03.json"
+    },
+    "loyaltyBlocker": {
+      "status": "CONFIRMED_PERSISTENT_TENANT_LEDGER_NO_PUBLISHED_RESET_ROUTE",
+      "proof": "docs/testing/evidence/loyalty-report-layout-and-cleanup-blocker-native-2026-11-03.json",
+      "action": "No new loyalty movements; retained exact ownphone journal/branch; proceed independent coverage."
+    },
+    "reportExpansionContinuation": {
+      "date": "2026-11-03",
+      "head": "75fc13b0a0abe1b4f1d6bd0af541837f08b4f9f9",
+      "baselineAdvanced": false,
+      "restaurant": "4 formal APPLICATION_DEFECT failures reproduced; both owned branches deleted",
+      "advance": "4 formal APPLICATION_DEFECT failures reproduced; both owned branches deleted",
+      "localVerification": {
+        "passed": 1414,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "log": "C:/Users/pcx/AppData/Local/Temp/PluginERP-worker-store-check/coverage-concrete-extended-master-bounded-local.log"
+      },
+      "manualArtifacts": "Frozen; no Excel/HTML regeneration",
+      "impacted": [
+        "report content assertions",
+        "restaurant discount report",
+        "cash-order advance consumption report",
+        "stagnation report filters",
+        "business-only suite selection",
+        "exact issue classification"
+      ],
+      "open": [
+        "loyalty reversal cleanup blocker; exact own journal/branch retained",
+        "same-day stagnation boundary replay",
+        "full remaining report/screen filter and business depth; partial qualification is not complete"
+      ],
+      "classifiedEvidence": [
+        "docs/testing/evidence/restaurant-discount-report-classified-replay-native-2026-11-03.json",
+        "docs/testing/evidence/advance-consumption-report-classified-replay-native-2026-11-03.json"
+      ],
+      "currentLive": "NONE; corrected extended round28finished23passed5test-side date-reader errors; all owned branch deleted. Local correction/cancel-edit qualification next, then focused12plus optional owned list observation in single process.",
+      "priority": "USER_CONFIRMED_SCREEN_DEPTH_FIRST; close active report batch then operational screens; manual artifacts frozen",
+      "screenDepthPrepared": {
+        "classes": [
+          "ProductsTest.UnitListFilterValuesTest",
+          "CoverageTest.CarColorsCoverageTest",
+          "CoverageTest.CastingTypesCoverageTest",
+          "CoverageTest.CementTypesCoverageTest",
+          "CoverageTest.CastingTypesListValuesTest",
+          "CoverageTest.CementTypesListValuesTest"
+        ],
+        "unitLocalVerification": "1406passed0fail/error/skip; coverage-unit-list-depth-local.log",
+        "activityMasterLocalVerification": "1408PASSED0fail/error/skip; coverage-activity-master-depth-local.log",
+        "status": "37qualified operational cases with all their branchesDELETED; four extended masters28prepared, interrupted run recovered; corrected abandon navigation awaits local and live verification",
+        "suiteIntegration": "Unit focused+products; activity focused XML plus exact CarShowroom/Concrete business checks. New master classes excluded Smoke/Sanity/E2E. Final local check running.",
+        "unitLiveVerification": "4PASSED98452ms; exact owned branch3825b3f65071ad68DELETED; unit-list-depth-qualified-native-2026-11-03.json",
+        "activityLiveVerification": {
+          "carColors": "7PASSED100636ms; branch537224dd9fb54338DELETED",
+          "concrete": "14PASSED212521ms; branchd4afa9f211c959c0DELETED"
+        },
+        "concreteListVerification": "8PASSED224578ms; branch6be09398f4045e1cDELETED; concrete-master-list-values-qualified-native-2026-11-03.json",
+        "carColorListVerification": "4PASSED110806ms; branch7e3aaa2b0448cbb9DELETED; car-color-list-values-qualified-native-2026-11-03.json"
+      },
+      "remainingScreenPriority": "Continue operational screen list/filter/linked-state coverage. Reports stay proportionate and existing failures retained. No percent-complete claim from partial route counts.",
+      "interruptedExtendedRun": {
+        "output": "target/coverage-concrete-extended-masters-depth-native-2026-11-03",
+        "profile": "business-3a68018973d8566d",
+        "status": "JVM_PROCESS_ABSENT_NO_OUTCOME; two finalized results only; preserve evidence and exact recovery journal",
+        "testFix": "Cars/Drivers/Projects use full page navigation to abandon, not modal close; hook added without changing default behavior of existing modal/tree screens",
+        "localVerification": "Bounded full local profile1414passed; latest car extra-field assertions compiling/verifying separately",
+        "recovery": "3owned records recovered,remaining0,branchDELETED; concrete-extended-master-interruption-recovery-native-2026-11-03.json",
+        "recoveryStatus": "COMPLETE; exact3records removed,remaining0,branchDELETED,journal[]"
+      },
+      "extendedMasterRound": {
+        "proof": "docs/testing/evidence/concrete-extended-master-date-reader-first-round-native-2026-11-03.json",
+        "passed": 23,
+        "testErrors": 5,
+        "appDefects": 0,
+        "sourcePrepared": "ISO date prefix matching, stored driver identity/type verification,7new cancel-edit cases; not yet executed",
+        "sourceFocusedCounts": "CarColors8; Casting8+Cement8; extendedConcrete4x8=32. Earlier raw rounds7perclass remain separately recorded."
+      }
     }
   }
 }

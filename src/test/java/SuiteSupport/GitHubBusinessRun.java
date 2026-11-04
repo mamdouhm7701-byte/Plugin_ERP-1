@@ -10,6 +10,19 @@ import org.json.JSONObject;
 public final class GitHubBusinessRun {
     private GitHubBusinessRun() {}
 
+    static int requestedWorkers(int requested) {
+        if (requested < 3 || requested > 6)
+            throw new IllegalArgumentException("Choose 3–6 browsers for GitHub");
+        return requested;
+    }
+
+    static class GitHubRunListener extends BusinessRunListener {
+        @Override
+        int resourceWorkerLimit(int requested, double freeGb, int cpus) {
+            return requestedWorkers(requested);
+        }
+    }
+
     static int completionExit(int result, boolean created, boolean cleaned, boolean blocked) {
         return created && !cleaned || blocked ? 2 : result;
     }
@@ -25,8 +38,7 @@ public final class GitHubBusinessRun {
             level = "XML:" + path;
         } else if (!Set.of("Smoke", "Sanity", "E2E", "Regression", "Business checks")
                 .contains(level)) throw new IllegalArgumentException("Unsupported suite");
-        int workers = options.getInt("browsers");
-        if (workers < 1 || workers > 6) throw new IllegalArgumentException("Choose 1–6 browsers");
+        int workers = requestedWorkers(options.getInt("browsers"));
         var request =
                 new BusinessRunRequest(
                         ActivityType.valueOf(options.getString("activity")),
@@ -72,7 +84,7 @@ public final class GitHubBusinessRun {
         var created = new java.util.concurrent.atomic.AtomicBoolean();
         var cleaned = new java.util.concurrent.atomic.AtomicBoolean();
         var listener =
-                new BusinessRunListener() {
+                new GitHubRunListener() {
                     @Override
                     void confirmedBranchCreated(BranchProfile profile) {
                         created.set(true);

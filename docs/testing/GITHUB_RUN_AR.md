@@ -21,17 +21,17 @@
 | `hosted` | Ubuntu مؤقت لدى GitHub، والتشغيل Headless | الاسموك والمجموعات التي تنتهي قبل 6 ساعات. |
 | `self-hosted` | جهازك أو سيرفر ربطته بالمستودع | الريجريشن الطويل، أو بيئة لا يمكن الوصول إليها من الإنترنت. |
 
-لـself-hosted افتح **Settings → Actions → Runners → New self-hosted runner** واتبع أوامر GitHub على جهازك أو السيرفر. أضف label اسمه `erp`. الجهاز يحتاج Java 21 وMaven وChrome وPowerShell 7 (`pwsh`) وPython. لازم الـrunner يكون Online أثناء التشغيل. نافذة IntelliJ غير مطلوبة، ومتابعة التقدم تكون من Actions. عدد المتصفحات حد أقصى؛ الإطار قد يقلله حسب الذاكرة والسعة.
+لـself-hosted افتح **Settings → Actions → Runners → New self-hosted runner** واتبع أوامر GitHub على جهازك أو السيرفر. أضف label اسمه `erp`. الجهاز يحتاج Java 21 وMaven وChrome وPowerShell 7 (`pwsh`) وPython. لازم الـrunner يكون Online أثناء التشغيل. نافذة IntelliJ غير مطلوبة، ومتابعة التقدم تكون من Actions. في GitHub تختار من 3 إلى 6 متصفحات من غير تخفيض بسبب RAM أو CPU. التشغيل المحلي يظل من 1 إلى 6 مع حماية الموارد. سعة المخازن وعزل البيانات وترتيب الحالات التي لا تعمل بالتوازي تظل محفوظة.
 
 الـworkflow يحدد مهلة 24 ساعة على self-hosted و6 ساعات على hosted. المهلة ليست تقديرًا للمدة الفعلية. GitHub نفسه يحدد hosted بحد 6 ساعات لكل job؛ راجع [الحدود الرسمية](https://docs.github.com/en/actions/reference/limits).
 
 ## بدء الرن
 
-1. افتح **Actions → ERP live tests → Run workflow**، واختر الفرع الذي يحتوي التعديلات.
+1. افتح **Actions → ERP live tests → Run workflow**، واختر `TestCodeex` الذي يحتوي الإصلاحات الحالية؛ اختيار `main` قبل إدخال الإصلاحات إليه يعيد النسخة القديمة. لا تحتاج PowerShell أو IntelliJ على جهازك؛ الأوامر تعمل تلقائيًا داخل GitHub.
 2. اختر `Smoke` أو `Sanity` أو `E2E` أو `Regression` أو `Business checks`.
 3. اختر Cloud أو Test، واكتب اسم التننت المطابق للأسرار.
 4. اختر النشاط، والضريبة على الصافي أو الأصناف أو السعر الشامل، والخصم على الحركة أو الأصناف، والجرد الدوري أو المستمر.
-5. فعّل الإضافية للمطاعم فقط. اختر أقصى عدد متصفحات من 1 إلى 6، وجهاز التشغيل.
+5. فعّل الإضافية للمطاعم فقط. اختر عدد متصفحات GitHub من 3 إلى 6، وجهاز التشغيل. العدد يخص الحالات المستقلة القابلة للتوازي؛ الحالات المشتركة تظل متتابعة.
 6. اضغط **Run workflow**. أول تجربة مناسبة هي Smoke، ثم راجع نتيجتها قبل الريجريشن الطويل.
 
 لاختيار شاشة أو موديول، اختر `Custom XML` واكتب مسارًا من دليل `src/test/resources`، مثل `suites/modules/basic-data/bank-testng.xml`. لتشغيل البيانات الأساسية كلها: `suites/modules/basic-data/all-testng.xml`. يمكنك جمع عدة ملفات بفاصل `|`؛ يمنع الإطار تكرار نفس الاختبار. ملفات HR ومراجعة الفواتير الثلاثية المستقلة ليست مدخلًا لهذا الـworkflow.
@@ -46,4 +46,4 @@
 
 ## جاهزية الإعداد الحالي
 
-الكود والـworkflow مجهزان محليًا. لا يعني ذلك أن الـrunner أو GitHub Environments أو الأسرار اتضافت على حسابك؛ تلك إعدادات خارج المستودع لم تُنفذ في هذه المهمة. لم يتم رفع الكود أو بدء تشغيل حي من GitHub. زر Run workflow يحتاج وجود ملف التشغيل على الفرع الافتراضي، حسب [تعليمات GitHub](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onworkflow_dispatch).
+بيئة Cloud وأسرار Demo المشفّرة جرى تجهيزها، وتشغيل Smoke السابق نجح: 11 حالة وحالة تأكيد إعدادات الفرع، مع اكتمال التنظيف. تعديل سياسة 3–6 متصفحات يحتاج النسخة المحدثة من الفرع؛ نجاح الرن السابق بمتصفح واحد لا يثبت ثبات ستة متصفحات. زر Run workflow يحتاج وجود ملف التشغيل على الفرع الافتراضي، حسب [تعليمات GitHub](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onworkflow_dispatch).

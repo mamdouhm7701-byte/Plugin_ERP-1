@@ -12,6 +12,10 @@ public class BusinessRunListener extends NativeInteractiveSuiteListener {
     private Path runOutput;
     private final Map<String, String> previous = new LinkedHashMap<>();
 
+    int resourceWorkerLimit(int requested, double freeGb, int cpus) {
+        return safeWorkers(requested, freeGb, cpus);
+    }
+
     private void set(String key, String value) {
         if (!previous.containsKey(key)) previous.put(key, System.getProperty(key));
         System.setProperty(key, value);
@@ -91,7 +95,7 @@ public class BusinessRunListener extends NativeInteractiveSuiteListener {
                                     .getFreeMemorySize()
                             / (1024d * 1024 * 1024);
             int workers =
-                    safeWorkers(
+                    resourceWorkerLimit(
                             choice.workers(), freeGb, Runtime.getRuntime().availableProcessors());
             Path output = project.resolve("target/validation/business-" + UUID.randomUUID());
             runOutput = output;

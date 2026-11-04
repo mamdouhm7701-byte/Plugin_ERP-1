@@ -212,7 +212,7 @@ public class AllureBinaryManger {
 
         // 1) if already exists
         Optional<Path> existing = findPreferredAllureExecutableUnder(AllureConstants.EXTRACTED);
-        if (existing.isPresent()) return existing.get();
+        if (existing.isPresent()) return prepareExecutable(existing.get());
 
         // 2) download & unzip
         Path zip = downloadZip();
@@ -220,10 +220,20 @@ public class AllureBinaryManger {
 
         // 3) search again
         Optional<Path> after = findPreferredAllureExecutableUnder(AllureConstants.EXTRACTED);
-        if (after.isPresent()) return after.get();
+        if (after.isPresent()) return prepareExecutable(after.get());
 
         throw new IllegalStateException(
                 "Allure executable not found after extract under: " + AllureConstants.EXTRACTED);
+    }
+
+    private static Path prepareExecutable(Path executable) throws IOException {
+        // ZIP extraction does not preserve Unix executable permissions.
+        if (!System.getProperty("os.name").toLowerCase().contains("win")
+                && !Files.isExecutable(executable)
+                && !executable.toFile().setExecutable(true, true)) {
+            throw new IOException("Cannot enable execution of the extracted Allure launcher");
+        }
+        return executable;
     }
 
     /** On Windows, prefer allure.bat for ProcessBuilder. On Linux/Mac, "allure" works. */

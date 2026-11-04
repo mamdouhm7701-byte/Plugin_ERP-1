@@ -47,9 +47,9 @@ on:
         type: boolean
         default: false
       browsers:
-        description: 'أقصى عدد متصفحات'
+        description: 'متصفحات GitHub: دون تخفيض حسب RAM أو CPU؛ الحالات المستقلة فقط تعمل بالتوازي'
         type: choice
-        options: ['1', '2', '3', '4', '5', '6']
+        options: ['3', '4', '5', '6']
         default: '3'
       runner:
         description: 'hosted للرن الأقل من 6 ساعات؛ self-hosted لجهازك أو السيرفر'
@@ -99,15 +99,15 @@ jobs:
       - name: Compile and prepare classpath without running a live suite
         shell: pwsh
         run: |
-          mvn --batch-mode --no-transfer-progress -DskipTests test-compile
+          mvn --batch-mode --no-transfer-progress '-DskipTests' test-compile
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          mvn --batch-mode --no-transfer-progress dependency:build-classpath -Dmdep.includeScope=test -Dmdep.outputFile=target/github-classpath.txt
+          mvn --batch-mode --no-transfer-progress dependency:build-classpath '-Dmdep.includeScope=test' '-Dmdep.outputFile=target/github-classpath.txt'
           exit $LASTEXITCODE
       - name: Run selected ERP tests and owned cleanup
         shell: pwsh
         run: |
           $taskCp=(Join-Path $PWD 'target/test-classes')+[IO.Path]::PathSeparator+(Join-Path $PWD 'target/classes')+[IO.Path]::PathSeparator+(Get-Content target/github-classpath.txt -Raw).Trim()
-          & java -Xmx1536m -Dfile.encoding=UTF-8 -Dallure.results.directory=target/allure-results -Dallure.report.directory=target/allure-report -Dreport.mail.enabled=false -Dallure.report.generate=true -Dallure.report.open=false -cp $taskCp SuiteSupport.GitHubBusinessRun
+          & java -Xmx1536m '-Dfile.encoding=UTF-8' '-Dallure.results.directory=target/allure-results' '-Dallure.report.directory=target/allure-report' '-Dreport.mail.enabled=false' '-Dallure.report.generate=true' '-Dallure.report.open=false' -cp $taskCp SuiteSupport.GitHubBusinessRun
           exit $LASTEXITCODE
       - name: Preserve reports and owned recovery state even on failure
         if: always()

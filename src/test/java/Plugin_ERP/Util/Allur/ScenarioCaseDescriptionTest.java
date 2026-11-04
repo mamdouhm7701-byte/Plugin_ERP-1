@@ -135,6 +135,24 @@ public final class ScenarioCaseDescriptionTest {
     }
 
     @Test
+    public void classDiscoveryAcceptsWindowsAndUnixPathSeparators() throws Exception {
+        for (String path :
+                new String[] {
+                    "SpecialSalesTest/SpecialSalesRecovery.class",
+                    "SpecialSalesTest\\SpecialSalesRecovery.class"
+                }) {
+            Assert.assertEquals(
+                    Class.forName(binaryClassName(path), false, getClass().getClassLoader())
+                            .getName(),
+                    "SpecialSalesTest.SpecialSalesRecovery");
+        }
+    }
+
+    private static String binaryClassName(String relativePath) {
+        return relativePath.replace('\\', '.').replace('/', '.').replaceAll("\\.class$", "");
+    }
+
+    @Test
     public void everyConcreteLiveTestMethodMustHaveItsOwnReadableSteps() throws Exception {
         var root =
                 java.nio.file.Path.of(
@@ -147,11 +165,7 @@ public final class ScenarioCaseDescriptionTest {
                                             p.toString().endsWith(".class")
                                                     && !p.toString().contains("$"))
                             .toList()) {
-                String name =
-                        root.relativize(path)
-                                .toString()
-                                .replace('\\', '.')
-                                .replaceAll("\\.class$", "");
+                String name = binaryClassName(root.relativize(path).toString());
                 Class<?> type = Class.forName(name, false, getClass().getClassLoader());
                 if (java.lang.reflect.Modifier.isAbstract(type.getModifiers())
                         || !Plugin_ERP.Tests.LoginTest.BaseTest.class.isAssignableFrom(type))

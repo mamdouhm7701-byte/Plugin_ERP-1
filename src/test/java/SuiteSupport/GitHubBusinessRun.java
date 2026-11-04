@@ -143,6 +143,14 @@ public final class GitHubBusinessRun {
                 exit = 2;
                 System.err.println("Cleanup incomplete; recovery evidence must be retained.");
             }
+            try {
+                progress.phase("تجهيز تقرير HTML يفتح مباشرة بعد تنزيله");
+                Plugin_ERP.Util.Allur.AllureBinaryManger.generateSingleFileReport(
+                        output.resolve("report-open-directly"));
+            } catch (Exception failure) {
+                exit = 2;
+                System.err.println("Portable report generation failed; preserve raw results.");
+            }
             choice.target().clearSecrets();
             exit =
                     completionExit(

@@ -15,8 +15,13 @@ final class BusinessBranchCleanup {
     private BusinessBranchCleanup() {}
 
     static boolean pendingRecovery(Path project, String branchId) throws Exception {
+        return !pendingRecoveryFiles(project, branchId).isEmpty();
+    }
+
+    static List<String> pendingRecoveryFiles(Path project, String branchId) throws Exception {
+        var pending = new ArrayList<String>();
         Path target = project.resolve("target");
-        if (!Files.isDirectory(target)) return false;
+        if (!Files.isDirectory(target)) return pending;
         try (var directories = Files.list(target)) {
             for (var directory :
                     directories
@@ -33,19 +38,21 @@ final class BusinessBranchCleanup {
                                                                     "treasury-audit",
                                                                     "treasury-audit-masters",
                                                                     "treasury-audit-financial",
-                                                                    "inventory-audit-documents")
+                                                                    "inventory-audit-documents",
+                                                                    "inventory-audit-masters")
                                                             .contains(p.getFileName().toString()))
                             .toList()) {
                 try (var files = Files.list(directory)) {
                     for (var file : files.filter(p -> p.toString().endsWith(".json")).toList()) {
                         String text = Files.readString(file);
                         var rows = new JSONArray(text);
-                        if (!rows.isEmpty() && text.contains(branchId)) return true;
+                        if (!rows.isEmpty() && text.contains(branchId))
+                            pending.add(project.relativize(file).toString().replace('\\', '/'));
                     }
                 }
             }
         }
-        return false;
+        return pending.stream().sorted().toList();
     }
 
     static void remove(Path project, BranchProfile profile, Path output) throws Exception {
@@ -61,9 +68,21 @@ final class BusinessBranchCleanup {
                 || !profile.expected().origin().equals(state.optString("origin")))
             throw new IllegalStateException("Branch cleanup registry identity mismatch");
         if ("DELETED".equals(state.optString("status"))) return;
-        if (pendingRecovery(project, id))
+        var pending = pendingRecoveryFiles(project, id);
+        if (!pending.isEmpty()) {
+            Files.createDirectories(output);
+            Files.writeString(
+                    output.resolve("branch-cleanup.json"),
+                    new JSONObject()
+                            .put("status", "RECOVERY_REQUIRED")
+                            .put("branchId", id)
+                            .put("journals", pending)
+                            .toString(2));
+            System.out.println(
+                    "تعذر حذف فرع التجربة: توجد سجلات استرجاع أو مراجعة محفوظة: " + pending);
             throw new IllegalStateException(
                     "Owned branch retained: pending fixture recovery for " + id);
+        }
         var driver = WebDriverFactory.initDriver();
         try {
             driver.get(PropertyReader.getApplicationUrl() + "/#/login");

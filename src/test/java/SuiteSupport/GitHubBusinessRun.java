@@ -83,8 +83,18 @@ public final class GitHubBusinessRun {
         Files.createDirectories(output);
         var created = new java.util.concurrent.atomic.AtomicBoolean();
         var cleaned = new java.util.concurrent.atomic.AtomicBoolean();
+        var progress = new GitHubRunProgress();
         var listener =
                 new GitHubRunListener() {
+                    @Override
+                    BranchProfile prepare(BusinessRunRequest request, Path project, Path folder)
+                            throws Exception {
+                        progress.phase("تجهيز فرع التجربة والتحقق من إعداداته");
+                        var profile = super.prepare(request, project, folder);
+                        progress.phase("تشغيل حالات الاختبار وتجهيز بياناتها");
+                        return profile;
+                    }
+
                     @Override
                     void confirmedBranchCreated(BranchProfile profile) {
                         created.set(true);
@@ -93,8 +103,10 @@ public final class GitHubBusinessRun {
 
                     @Override
                     void cleanupOwnedBranch(BranchProfile profile, Path folder) throws Exception {
+                        progress.phase("تنظيف بيانات التشغيل وحذف فرع التجربة إن أمكن");
                         super.cleanupOwnedBranch(profile, folder);
                         cleaned.set(true);
+                        progress.phase("اكتمل تنظيف فرع التجربة");
                     }
 
                     @Override
@@ -112,6 +124,7 @@ public final class GitHubBusinessRun {
                     choice.workers(),
                     output.resolve("preflight"));
             var engine = BusinessStabilityChild.engine();
+            engine.addListener(progress);
             engine.addListener(listener);
             engine.addListener(new BranchIsolationListener());
             engine.setOutputDirectory(output.resolve("testng").toString());
@@ -123,11 +136,20 @@ public final class GitHubBusinessRun {
                             + failure.getClass().getSimpleName()
                             + "; preserve reports and recovery journals.");
         } finally {
+            progress.phase("إنهاء التشغيل والتحقق من التنظيف");
             try {
                 listener.onExecutionFinish();
             } catch (Exception | AssertionError failure) {
                 exit = 2;
                 System.err.println("Cleanup incomplete; recovery evidence must be retained.");
+            }
+            try {
+                progress.phase("تجهيز تقرير HTML يفتح مباشرة بعد تنزيله");
+                Plugin_ERP.Util.Allur.AllureBinaryManger.generateSingleFileReport(
+                        output.resolve("report-open-directly"));
+            } catch (Exception failure) {
+                exit = 2;
+                System.err.println("Portable report generation failed; preserve raw results.");
             }
             choice.target().clearSecrets();
             exit =
@@ -149,6 +171,7 @@ public final class GitHubBusinessRun {
                                             "cleaned",
                                             cleaned.get()))
                             .toString(2));
+            progress.close();
         }
         System.exit(exit);
     }

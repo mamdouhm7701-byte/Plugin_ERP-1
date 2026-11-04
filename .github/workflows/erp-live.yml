@@ -123,5 +123,11 @@ jobs:
             target/*fixtures*/
             target/*attempts*/
             target/*recovery*/
+            target/inventory-audit-documents/
+            target/inventory-audit-masters/
+            target/treasury-audit/
+            target/treasury-audit-masters/
+            target/treasury-audit-financial/
+            target/dealer-page-records/
             config/business-branch-state/
             config/branch-profiles/

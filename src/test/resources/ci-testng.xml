@@ -53,6 +53,7 @@
             <class name="SuiteSupport.XmlSuiteCatalogTest"/>
             <class name="SuiteSupport.SuiteOrganizationTest"/>
             <class name="SuiteSupport.GitHubBusinessRunTest"/>
+            <class name="SuiteSupport.GitHubRunProgressTest"/>
             <class name="SuiteSupport.AccountGroupSuiteSelectionTest"/>
             <class name="SuiteSupport.BasicMasterFilterSuiteSelectionTest"/>
             <class name="SuiteSupport.FinancialStatementSuiteSelectionTest"/>

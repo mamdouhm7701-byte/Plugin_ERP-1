@@ -118,6 +118,9 @@ public abstract class AdjustmentCoverageScenario extends BaseTest {
 
     private void openDetail() {
         page.open(route() + "/edit/" + adjustment.get("id"), title());
+        new WebDriverWait(driver, Duration.ofSeconds(30))
+                .withMessage("اسم الصنف المحفوظ لم يظهر في تفاصيل التسوية: " + item.name())
+                .until(d -> page.bodyText().contains(item.name()));
     }
 
     @Test

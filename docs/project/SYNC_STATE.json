@@ -2126,5 +2126,17 @@
     "allure_linux_issue": "ZIP executable bit lost; local source correction compiled; Linux retry not yet executed",
     "local_report": "outputs/github-41728779065/report/index.html",
     "baseline_advanced": false
+  },
+  "github_worker_policy_20261104": {
+    "scope": "GitHub-only resource ceiling override and browser selection",
+    "starting_head": "d515d143",
+    "github_workers": "3..6, no RAM/CPU reduction",
+    "local_workers": "1..6, existing RAM/CPU protection retained",
+    "data_guards": "Ownership, branch locks, capacity and exclusive scheduling unchanged",
+    "last_user_run": 41737934375,
+    "last_user_failure": "main still uses old unquoted Maven properties",
+    "live_run": "NOT_EXECUTED_FOR_THIS_CHANGE",
+    "verification": "mvn -Pci verify BUILD SUCCESS; see target/github-worker-policy-full-verify.log; GitHub choices 3..6 YAML validated; hardware override and preserved local policy covered",
+    "baseline_advanced": false
   }
 }

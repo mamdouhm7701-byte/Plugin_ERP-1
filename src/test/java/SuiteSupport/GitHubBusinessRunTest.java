@@ -8,6 +8,23 @@ import org.testng.annotations.Test;
 
 public final class GitHubBusinessRunTest {
     @Test
+    public void githubKeepsThreeToSixWorkersWithoutChangingLocalResourceProtection() {
+        var github = new GitHubBusinessRun.GitHubRunListener();
+        var local = new BusinessRunListener();
+        for (int requested = 3; requested <= 6; requested++) {
+            Assert.assertEquals(github.resourceWorkerLimit(requested, 0.5, 2), requested);
+            Assert.assertEquals(local.resourceWorkerLimit(requested, 0.5, 2), 1);
+        }
+        Assert.assertEquals(local.resourceWorkerLimit(1, 8, 16), 1);
+        Assert.assertEquals(local.resourceWorkerLimit(6, 8, 16), 6);
+        for (int invalid : new int[] {0, 1, 2, 7}) {
+            Assert.expectThrows(
+                    IllegalArgumentException.class,
+                    () -> github.resourceWorkerLimit(invalid, 8, 16));
+        }
+    }
+
+    @Test
     public void unsuccessfulCleanupOrCapacityBlockCannotTurnIntoGreenWorkflow() {
         Assert.assertEquals(GitHubBusinessRun.completionExit(0, true, false, false), 2);
         Assert.assertEquals(GitHubBusinessRun.completionExit(0, true, true, true), 2);

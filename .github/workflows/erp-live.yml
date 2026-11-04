@@ -47,9 +47,9 @@ on:
         type: boolean
         default: false
       browsers:
-        description: 'أقصى عدد متصفحات'
+        description: 'متصفحات GitHub: دون تخفيض حسب RAM أو CPU؛ الحالات المستقلة فقط تعمل بالتوازي'
         type: choice
-        options: ['1', '2', '3', '4', '5', '6']
+        options: ['3', '4', '5', '6']
         default: '3'
       runner:
         description: 'hosted للرن الأقل من 6 ساعات؛ self-hosted لجهازك أو السيرفر'

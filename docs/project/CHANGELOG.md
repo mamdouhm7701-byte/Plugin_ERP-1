@@ -432,3 +432,11 @@ Run 41727863490 completed in approximately 44 seconds with failure before the li
 - completion.json confirms created=true, cleaned=true; owned branch state confirms DELETED. Results and recovery artifacts downloaded to outputs/github-41728779065.
 - The Linux Allure launcher lacked its executable bit after ZIP extraction, so GitHub success did not imply HTML generation success. Generated HTML locally from the unchanged downloaded results. Prepared a focused source correction restoring owner execute permission on non-Windows launchers, including cached launchers; compile passed. Linux execution of that correction is not claimed.
 - Full historical analysis baseline remains unchanged; this is scoped execution and launcher evidence only.
+
+## 2026-11-04 — GitHub browser selection policy
+
+User explicitly requests GitHub browser selections 3..6 without automatic hardware reduction, while local selections remain 1..6 with resource protection. Added an overridable resourceWorkerLimit on the existing business listener; only the GitHub entry overrides it. No environment flag changes local behavior, no global resource policy change, and no ownership, capacity, branch concurrency or exclusive-class scheduling guard is removed. GitHub choices and validation reject counts outside 3..6. Regression contracts exercise both listeners on identical constrained hardware.
+
+The user's run 41737934375 used main at 873f6d40 and failed on the old unquoted Maven property. The successful prior run used TestCodeex at 98bb4b3f. GitHub web dispatch requires no local shell; documentation now distinguishes the selected branch from PowerShell executing internally on the runner. Main integration remains a separate merge authorization boundary.
+
+GitHub worker policy verification: full offline Maven CI verify passed; workflow YAML choice validation and git diff checks passed. Live concurrency 3..6 is implemented, not claimed performance-qualified. Local hardware ceiling remains unchanged. The initial focused verify passed tests but caught an EOF formatting change introduced while that command was running; final formatter/full verify resolves it.

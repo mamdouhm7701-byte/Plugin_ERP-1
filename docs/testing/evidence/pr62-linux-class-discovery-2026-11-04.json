@@ -1,0 +1,13 @@
+{
+  "feature": "PR62 Linux class discovery correction",
+  "starting_commit": "52a9913d01bf50b1740965590a408e9ba294e6a7",
+  "failed_workflow_run": 41791024965,
+  "failed_job": 126444172741,
+  "cause": "ScenarioCaseDescriptionTest normalized Windows backslashes but not Unix slashes before Class.forName",
+  "fix": "Normalize both separators and verify both path forms resolve the actual class without initialization",
+  "assertions_preserved": "Every concrete live method must retain readable Arabic steps; no exclusions or disabled checks",
+  "local_verification": "Focused Maven CI verify BUILD SUCCESS; target/pr62-path-fix-verify.log",
+  "remote_verification": "PENDING_AFTER_PUSH",
+  "live_erp_run": false,
+  "baseline_advanced": false
+}

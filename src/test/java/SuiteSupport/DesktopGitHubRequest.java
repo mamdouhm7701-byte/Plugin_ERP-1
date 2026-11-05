@@ -1,0 +1,79 @@
+/* شرح الملف: يحوّل اختيارات الشاشة إلى مدخلات GitHub المعروفة، بدون إرسال رابط ERP المحلي أو اسم المستخدم أو كلمة السر. */
+package SuiteSupport;
+
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
+import org.json.JSONObject;
+
+record DesktopGitHubRequest(
+        String repository, String branch, String runner, String suitePath, DesktopRunDraft draft) {
+    DesktopGitHubRequest {
+        repository = repository.strip();
+        branch = branch.strip();
+        if (!validRepository(repository))
+            throw new IllegalArgumentException("اكتب المستودع بالشكل owner/repository");
+        if (branch.isBlank()
+                || branch.startsWith("-")
+                || branch.contains("..")
+                || branch.matches(".*[\\s~^:?*\\[\\\\].*")
+                || branch.endsWith(".lock"))
+            throw new IllegalArgumentException("اكتب اسم فرع GitHub صالح");
+        if (!Set.of("hosted", "self-hosted").contains(runner))
+            throw new IllegalArgumentException("اختار نوع جهاز GitHub");
+        if (draft.workers() < 3)
+            throw new IllegalArgumentException("GitHub بيقبل من ٣ إلى ٦ متصفحات");
+        if (!supported(suitePath))
+            throw new IllegalArgumentException(
+                    "الحزمة دي متاحة محليًا فقط؛ اختار حزمة رئيسية أو شاشة من الأقسام لـGitHub");
+    }
+
+    static boolean supported(String path) {
+        return Set.of(
+                                "suites/levels/smoke-testng.xml",
+                                "suites/levels/sanity-testng.xml",
+                                "suites/levels/e2e-testng.xml",
+                                "suites/levels/regression-testng.xml")
+                        .contains(path)
+                || (path.startsWith("suites/modules/") || path.startsWith("suites/business/"))
+                        && path.endsWith("-testng.xml")
+                        && !path.contains("..")
+                        && !path.contains("|")
+                        && !path.contains("\\");
+    }
+
+    static boolean validRepository(String value) {
+        return value.matches("[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+")
+                && !Set.of(".", "..").contains(value.substring(value.indexOf('/') + 1));
+    }
+
+    JSONObject payload() {
+        var business = draft.business();
+        String suite =
+                switch (suitePath) {
+                    case "suites/levels/smoke-testng.xml" -> "Smoke";
+                    case "suites/levels/sanity-testng.xml" -> "Sanity";
+                    case "suites/levels/e2e-testng.xml" -> "E2E";
+                    case "suites/levels/regression-testng.xml" -> "Regression";
+                    default -> "Custom XML";
+                };
+        var inputs =
+                new JSONObject()
+                        .put("suite", suite)
+                        .put("xml_path", suite.equals("Custom XML") ? suitePath : "")
+                        .put("environment", draft.environment())
+                        .put("tenant", draft.tenant())
+                        .put("activity", business.activity().name())
+                        .put("tax", business.tax().name())
+                        .put("discount", business.discount().name())
+                        .put("stocktaking", business.stocktaking().name())
+                        .put("additional_tax", business.additionalTax())
+                        .put("browsers", Integer.toString(draft.workers()))
+                        .put("runner", runner);
+        return new JSONObject().put("ref", branch).put("inputs", inputs);
+    }
+
+    static String encode(String value) {
+        return URLEncoder.encode(value, StandardCharsets.UTF_8).replace("+", "%20");
+    }
+}

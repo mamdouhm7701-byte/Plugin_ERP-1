@@ -1,10 +1,12 @@
 # Feature workflow and deliverable contract
 
-Revision 3, 2026-11-01. Use the formal package when the user requests a User Story/review-first workflow; routine improvements/fixes proceed within user authorization without forced document approval. Discuss work in Egyptian Arabic. Write USER_STORY.md and MANUAL_TEST_CASES.md in professional Arabic throughout, including headings, requirements, business rules, acceptance criteria, steps and expected results. Keep other technical documentation, code, identifiers and file/class/method names in English. The requested User Story is the only routine approval gate; this supersedes the original dual-document and separate-execution gates for scope already authorized by the Story or user instructions.
+Revision 4, 2026-11-04. Use the formal package when the user requests a User Story/review-first workflow; routine improvements/fixes proceed within user authorization without forced document approval. Discuss work in Egyptian Arabic. Write USER_STORY.md and MANUAL_TEST_CASES.md in professional Arabic throughout, including headings, requirements, business rules, acceptance criteria, steps and expected results. Keep other technical documentation, code, identifiers and file/class/method names in English. The requested User Story is the only routine approval gate, including its named UI/UX/design scope; this supersedes the original dual-document and separate-execution gates for scope already authorized by the Story or user instructions.
 
 Use Arabic equivalents of As a / I want / So that and Given / When / Then in the User Story. Keep requirement, acceptance and test IDs stable in their existing Latin identifier format for traceability.
 
 ## Lifecycle
+
+Proportional default: a straightforward feature is reviewed through a short Arabic Story in chat, a simple annotated screen/modal and concise test cases. Supporting impact, traceability and implementation notes can be compact/combined. The file list below is a content reference, not a requirement to create a large review package for every task. Keep implementation details out of user-facing copy and avoid extra UI stages/controls without a business need. This explicit simplicity preference supersedes earlier exhaustive packaging defaults.
 
 `DRAFT` -> `BUSINESS_REVIEW` -> `USER_STORY_READY` -> `AWAITING_APPROVAL` -> `APPROVED_FOR_AUTOMATION` -> `AUTOMATION_IN_PROGRESS` -> `AUTOMATION_READY` -> `VERIFIED`.
 
@@ -23,8 +25,16 @@ Use `BLOCKED` when a feature cannot progress, with its reason and next dependenc
 | `AUTOMATION_PLAN.md` | Existing components, candidate scenarios, changed-file plan, fixture/isolation/cleanup, waits/locators/assertions, dependencies, parallel safety and execution risks. In the requested Story workflow, implementation follows Story approval only. |
 | `APPROVAL.md` | Exact User Story revision/hash and actual response/approver/time/evidence; authorized scope and material Story invalidation history. Default Story approval to PENDING. Manual Test Cases are NOT REQUIRED for approval; retain revisions/hashes only for traceability. Record execution scope/readiness rather than another routine approval request. |
 | `AUTOMATION_REPORT.md` | Actual changed files, reuse, manual mapping, pending dependencies, readiness/risks. During authorized execution append actual scope/revision/results/logs/evidence and cleanup outcomes. Never invent results during discovery. |
+| `UX_REVIEW.md` (when useful for UI work) | Current screen/journey evidence, roles/tasks, friction, usability/accessibility/RTL/responsive findings, recommendations, risks and explicit unknowns. No invented user research or claim of live observation. |
+| `UI_DESIGN.md` (when useful for UI work) | Revisioned flow/wireframe/mockup/prototype or annotated layout/state specification and actual artifact links; existing components/visual language, labels/actions, financial data presentation, accessibility, RTL/viewports and developer handoff. Record whether each design is proposed or implemented. |
 
 Business analysis, risks and open questions belong in IMPACT_ANALYSIS and USER_STORY; separate duplicate documents are unnecessary unless the feature needs them. All files must identify the feature/revision and source or approved requirement provenance.
+
+## UI/UX and design in a requested Story
+
+For user-facing changes, follow [UI/UX design standards](../project/UI_UX_DESIGN_STANDARDS.md). Include relevant journey/state coverage and measurable UX acceptance criteria in USER_STORY.md. If the change materially affects layout or interaction, present a useful revisioned design/reference before Story approval. Record the exact design revision in the Story/approval scope; Story approval is the only approval gate. Optional supporting design documents remain English; proposed on-screen Arabic copy and the Arabic Story/manual cases remain readable for the user.
+
+Cover relevant loading/empty/error/success/permission/unsaved/concurrency states, form/table usability, accessibility, RTL/mixed numerical content and supported viewports. Map UX criteria to manual/automation coverage and assess visual fidelity separately from business correctness. Routine within-scope design refinements are autonomous; material changes to approved business behavior, workflow/navigation scope or permissions require revised Story approval. Do not add UI documents to non-UI tasks or implement imaginary frontend code in this QA repository.
 
 ## Manual test design
 

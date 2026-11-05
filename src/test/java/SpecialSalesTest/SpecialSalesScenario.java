@@ -19,9 +19,30 @@ public abstract class SpecialSalesScenario extends BaseTest {
 
     protected abstract SpecialSalesPage createPage();
 
+    protected boolean requiresRestaurantProfile() {
+        return false;
+    }
+
     @BeforeClass(alwaysRun = true)
     public void fixtures() {
         requirePreparedSession();
+        if (requiresRestaurantProfile()) {
+            var profile =
+                    Plugin_ERP.BranchProfiles.BranchProfiles.selected()
+                            .orElseThrow(
+                                    () ->
+                                            new IllegalStateException(
+                                                    "TEST_CONFIGURATION: شغّل حالات سياسة المطعم من ERP - Business run "
+                                                            + "واختر المطاعم؛ إعادة الحالة وحدها لا تسترجع إعدادات الفرع."));
+            if (profile.expected().activityType()
+                    != Plugin_ERP.BranchProfiles.BranchPolicies.ActivityType.RESTAURANT)
+                throw new IllegalStateException(
+                        "TEST_CONFIGURATION: الحالة تحتاج فرع مطاعم مختارًا.");
+            String additional = System.getProperty("business.additionalTax");
+            if (!Set.of("true", "false").contains(Objects.toString(additional, "")))
+                throw new IllegalStateException(
+                        "TEST_CONFIGURATION: حدد تفعيل الإضافية من إعدادات البيزنس.");
+        }
         page = createPage();
         page.awaitSession();
         data = new SpecialSalesTestData(driver);
@@ -35,6 +56,9 @@ public abstract class SpecialSalesScenario extends BaseTest {
     @BeforeMethod(alwaysRun = true)
     public void scenario() {
         requirePreparedSession();
+        if (data == null)
+            throw new org.testng.SkipException(
+                    "لم تبدأ الحالة لأن تجهيز المطعم لم يكتمل؛ راجع فشل إعداد الكلاس الأصلي.");
         data.beginScenario();
         customer = data.customer();
         org.testng.Assert.assertEquals(

@@ -4,3 +4,4 @@ FinancialMovementsTest.FinancialSuitePolicy
 ProductsTest.ProductsSuitePolicy
 StoreTest.StoreSuitePolicy
 Invoice.SalesSuitePolicy
+SuiteSupport.FailedRunReplayListener

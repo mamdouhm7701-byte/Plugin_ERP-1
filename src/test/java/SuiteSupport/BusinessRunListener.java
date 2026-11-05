@@ -95,8 +95,12 @@ public class BusinessRunListener extends NativeInteractiveSuiteListener {
                                     .getFreeMemorySize()
                             / (1024d * 1024 * 1024);
             int workers =
-                    resourceWorkerLimit(
-                            choice.workers(), freeGb, Runtime.getRuntime().availableProcessors());
+                    choice.resourceProtection()
+                            ? resourceWorkerLimit(
+                                    choice.workers(),
+                                    freeGb,
+                                    Runtime.getRuntime().availableProcessors())
+                            : choice.workers();
             Path output = project.resolve("target/validation/business-" + UUID.randomUUID());
             runOutput = output;
             pinEvidenceOutput(output);
@@ -112,7 +116,9 @@ public class BusinessRunListener extends NativeInteractiveSuiteListener {
                                             "requestedBrowsers",
                                             choice.workers(),
                                             "selectedBrowsers",
-                                            workers))
+                                            workers,
+                                            "resourceProtection",
+                                            choice.resourceProtection()))
                             .toString(2));
             var profile = prepare(choice.business(), project, output.resolve("preparation"));
             ownedProfile = profile;
@@ -132,6 +138,8 @@ public class BusinessRunListener extends NativeInteractiveSuiteListener {
                                                 choice.workers(),
                                                 "selectedBrowsers",
                                                 workers,
+                                                "resourceProtection",
+                                                choice.resourceProtection(),
                                                 "reason",
                                                 "Available store headroom limits concurrent fixture"
                                                         + " setup"))
@@ -158,10 +166,13 @@ public class BusinessRunListener extends NativeInteractiveSuiteListener {
                                     choice.level(),
                                     choice.execution(),
                                     choice.target(),
-                                    workers),
+                                    workers,
+                                    choice.resourceProtection()),
                             output);
             suites.clear();
             suites.addAll(planned);
+            set("erp.rerun.context", "");
+            FailedRunStore.capture(choice, output);
             System.out.println("Business verified: " + choice.business().fields());
             System.out.println(
                     "Target: "

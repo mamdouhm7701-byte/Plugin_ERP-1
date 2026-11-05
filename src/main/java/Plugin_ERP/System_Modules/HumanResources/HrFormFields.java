@@ -114,11 +114,17 @@ final class HrFormFields {
     }
 
     void type(String key, String value) {
+        if (key.toLowerCase(java.util.Locale.ROOT).contains("date")
+                && new AppDatePicker(driver).selectField(key, value)) return;
         interactions.type(
                 field(key, "input"), value, true, FormInteractions.InputMode.CLICK_REPLACE);
     }
 
     String value(String key) {
+        if (key.toLowerCase(java.util.Locale.ROOT).contains("date")) {
+            String selected = new AppDatePicker(driver).fieldValue(key);
+            if (selected != null) return selected;
+        }
         return wait.ignoring(StaleElementReferenceException.class)
                 .until(
                         d ->

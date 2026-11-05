@@ -1,0 +1,450 @@
+{
+  "feature_id": "SALES-IMPORT-001",
+  "revision": "r1",
+  "date": "2026-11-04",
+  "captured_at_utc": "2026-11-04T07:49:22+00:00",
+  "evidence_type": "Focused static source/document review and explicit user clarification answers",
+  "previous_global_analyzed_commit": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+  "current_commit": "7a0a67717d1ae8b448e8a25a24b47f86b0991431",
+  "branch": "TestCodeex",
+  "reviewed_files": [
+    {
+      "path": "src/main/java/Plugin_ERP/BranchProfiles/BranchPolicies.java",
+      "sha256": "5b3f73191bed2c51a44dd81ea8c2cb9277a87306f07126184bed54b15b65f9e2",
+      "lines": 78,
+      "same_raw_bytes_as_initial_manifest": true,
+      "review_scope": "Relevant current declarations/actions/assertions or previously reviewed unchanged implementation; not a full line-by-line audit."
+    },
+    {
+      "path": "src/main/java/Plugin_ERP/Models/DiscountType.java",
+      "sha256": "07c6a2d9cf29b37d9e0c800d0c129dfd7c1b180a6bc2d1223b7b89834b308b1b",
+      "lines": 8,
+      "same_raw_bytes_as_initial_manifest": true,
+      "review_scope": "Relevant current declarations/actions/assertions or previously reviewed unchanged implementation; not a full line-by-line audit."
+    },
+    {
+      "path": "src/main/java/Plugin_ERP/Models/TaxMode.java",
+      "sha256": "e0b0467f3cb2d7fdddc77d82d67269261d7961efcd557e07b85feef8849ad5ce",
+      "lines": 8,
+      "same_raw_bytes_as_initial_manifest": true,
+      "review_scope": "Relevant current declarations/actions/assertions or previously reviewed unchanged implementation; not a full line-by-line audit."
+    },
+    {
+      "path": "src/main/java/Plugin_ERP/Business/Calculator/BranchInvoiceCalculator.java",
+      "sha256": "1fd180c6e41a3dce69e0a865d767ecfdb56b8538e9c92d53c5904b5351a9ffb9",
+      "lines": 154,
+      "same_raw_bytes_as_initial_manifest": true,
+      "review_scope": "Relevant current declarations/actions/assertions or previously reviewed unchanged implementation; not a full line-by-line audit."
+    },
+    {
+      "path": "src/main/java/Plugin_ERP/Business/Calculator/PolicyInvoiceLine.java",
+      "sha256": "a68f32e662294f03f14db6244c13db96561c7ea34020107d8a437a4b5210e289",
+      "lines": 42,
+      "same_raw_bytes_as_initial_manifest": true,
+      "review_scope": "Relevant current declarations/actions/assertions or previously reviewed unchanged implementation; not a full line-by-line audit."
+    },
+    {
+      "path": "src/main/java/Plugin_ERP/System_Modules/Login/Invoice/SalesDocumentForm.java",
+      "sha256": "0e78d3419e01a198344ec395e05fc7398e3d461a06f65bc042498be37a50e535",
+      "lines": 149,
+      "same_raw_bytes_as_initial_manifest": true,
+      "review_scope": "Relevant current declarations/actions/assertions or previously reviewed unchanged implementation; not a full line-by-line audit."
+    },
+    {
+      "path": "src/main/java/Plugin_ERP/System_Modules/Login/Invoice/SalesModulePage.java",
+      "sha256": "81c9a3cef2b43fe6d406b50348ff59d93afb7495b3453900592d5c2028523687",
+      "lines": 391,
+      "same_raw_bytes_as_initial_manifest": true,
+      "review_scope": "Relevant current declarations/actions/assertions or previously reviewed unchanged implementation; not a full line-by-line audit."
+    },
+    {
+      "path": "src/main/java/Plugin_ERP/System_Modules/Login/Invoice/SalesDocumentLines.java",
+      "sha256": "6bb659015005cb7fd1027cd98f2fa2730152c9f2eb7989e3805e9044d5a1077b",
+      "lines": 220,
+      "same_raw_bytes_as_initial_manifest": true,
+      "review_scope": "Relevant current declarations/actions/assertions or previously reviewed unchanged implementation; not a full line-by-line audit."
+    },
+    {
+      "path": "src/main/java/Plugin_ERP/System_Modules/Login/Invoice/SalesCostCenterAllocationPage.java",
+      "sha256": "333f1e31399de924b921618f4b25e4410bc5df7ea10ade1784073d3cc3df105e",
+      "lines": 101,
+      "same_raw_bytes_as_initial_manifest": false,
+      "review_scope": "Relevant current declarations/actions/assertions or previously reviewed unchanged implementation; not a full line-by-line audit."
+    },
+    {
+      "path": "src/main/java/Plugin_ERP/System_Modules/Login/Invoice/SalesDocumentList.java",
+      "sha256": "59aa147ba1f0e8b7bc29cf080e5f2c0aa36dd8eec4f648b44c929d5144d75ab7",
+      "lines": 140,
+      "same_raw_bytes_as_initial_manifest": false,
+      "review_scope": "Relevant current declarations/actions/assertions or previously reviewed unchanged implementation; not a full line-by-line audit."
+    },
+    {
+      "path": "src/main/java/Plugin_ERP/System_Modules/Login/DocumentPaymentControls.java",
+      "sha256": "dd4f5d426281aea0d740f99e92c271b1cb2783a9a7ceb335f8d9f9182a78a5cb",
+      "lines": 52,
+      "same_raw_bytes_as_initial_manifest": true,
+      "review_scope": "Relevant current declarations/actions/assertions or previously reviewed unchanged implementation; not a full line-by-line audit."
+    },
+    {
+      "path": "src/main/java/Plugin_ERP/System_Modules/Login/SalesFormControls.java",
+      "sha256": "046d4681595dc12bd7ac9b577976229ffebce0c8e72a9d1cd175f39fddc8c980",
+      "lines": 122,
+      "same_raw_bytes_as_initial_manifest": true,
+      "review_scope": "Relevant current declarations/actions/assertions or previously reviewed unchanged implementation; not a full line-by-line audit."
+    },
+    {
+      "path": "src/test/java/Invoice/SalesScenarioTest.java",
+      "sha256": "da5fdfb06cb1083e630339ed781aba03d945784011bcfc68ca8b5a2cc56a8987",
+      "lines": 397,
+      "same_raw_bytes_as_initial_manifest": true,
+      "review_scope": "Relevant current declarations/actions/assertions or previously reviewed unchanged implementation; not a full line-by-line audit."
+    },
+    {
+      "path": "src/test/java/Invoice/SalesPersistenceChecks.java",
+      "sha256": "9b15095f27fe2f1df4b64056a792a0f3002117668f35f9f4355e1e0c505196b3",
+      "lines": 96,
+      "same_raw_bytes_as_initial_manifest": true,
+      "review_scope": "Relevant current declarations/actions/assertions or previously reviewed unchanged implementation; not a full line-by-line audit."
+    },
+    {
+      "path": "src/test/java/Invoice/SalesFormActions.java",
+      "sha256": "0493251e2c0da1f4eb732290188ffd309311bf1e6933d22fdd397e35bcd65ea4",
+      "lines": 253,
+      "same_raw_bytes_as_initial_manifest": true,
+      "review_scope": "Relevant current declarations/actions/assertions or previously reviewed unchanged implementation; not a full line-by-line audit."
+    },
+    {
+      "path": "src/test/java/Invoice/SalesFixtureDefinitions.java",
+      "sha256": "1556d5c13abd104bfd1cd287293c58b8692e97ec9f93067654730e954af159f1",
+      "lines": 315,
+      "same_raw_bytes_as_initial_manifest": false,
+      "review_scope": "Relevant current declarations/actions/assertions or previously reviewed unchanged implementation; not a full line-by-line audit."
+    },
+    {
+      "path": "src/test/java/Invoice/SalesTestData.java",
+      "sha256": "fd8031fca33f986577d1a8769bf225677c7db50c4259b374046eb4469cdbadb6",
+      "lines": 387,
+      "same_raw_bytes_as_initial_manifest": false,
+      "review_scope": "Relevant current declarations/actions/assertions or previously reviewed unchanged implementation; not a full line-by-line audit."
+    },
+    {
+      "path": "src/test/java/Invoice/SalesSettlementEndToEndTest.java",
+      "sha256": "fde1b3e5835a89bd1899bb557bcc352666f2e1a095aa9751f2ee84c4e0c04739",
+      "lines": 104,
+      "same_raw_bytes_as_initial_manifest": true,
+      "review_scope": "Relevant current declarations/actions/assertions or previously reviewed unchanged implementation; not a full line-by-line audit."
+    },
+    {
+      "path": "src/test/java/Invoice/SalesDocumentKind.java",
+      "sha256": "3e9ab4347869be92ef32998e9027efb9ad951e49f9891cd7fb876ba06adbd251",
+      "lines": 21,
+      "same_raw_bytes_as_initial_manifest": true,
+      "review_scope": "Relevant current declarations/actions/assertions or previously reviewed unchanged implementation; not a full line-by-line audit."
+    },
+    {
+      "path": "src/test/java/Invoice/SelectedBranchSalesPolicyTest.java",
+      "sha256": "53ea5b690ba413f0fbbe12c13f3952eaefb79ba433142da0a8b4ecb01ca4816f",
+      "lines": 102,
+      "same_raw_bytes_as_initial_manifest": true,
+      "review_scope": "Relevant current declarations/actions/assertions or previously reviewed unchanged implementation; not a full line-by-line audit."
+    },
+    {
+      "path": "src/main/java/Plugin_ERP/System_Modules/HumanResources/HrEmployeeImportPage.java",
+      "sha256": "9be191a520d07edcb014a4a8a1fbbe7b99545821079a5afc5f966d24a5ea5d51",
+      "lines": 119,
+      "same_raw_bytes_as_initial_manifest": true,
+      "review_scope": "Relevant current declarations/actions/assertions or previously reviewed unchanged implementation; not a full line-by-line audit."
+    },
+    {
+      "path": "src/test/java/HumanResourcesTest/HrImportWorkbook.java",
+      "sha256": "81136af31bcb7d96720c5cac5805926bc346c01a70378aa576eab9109cd8b464",
+      "lines": 117,
+      "same_raw_bytes_as_initial_manifest": true,
+      "review_scope": "Relevant current declarations/actions/assertions or previously reviewed unchanged implementation; not a full line-by-line audit."
+    },
+    {
+      "path": "src/main/java/Plugin_ERP/System_Modules/Login/Invoice/InvoiceListExport.java",
+      "sha256": "8fe5edbff995d3a6d7bc359ab1461e6f8c5d6d76a41274970928fb2bae9e7e95",
+      "lines": 87,
+      "same_raw_bytes_as_initial_manifest": true,
+      "review_scope": "Relevant current declarations/actions/assertions or previously reviewed unchanged implementation; not a full line-by-line audit."
+    },
+    {
+      "path": "src/test/java/Invoice/SalesExportAssertions.java",
+      "sha256": "197872fa657e22955a37ca6fbc8be049c16ff73fe38967a08291aec9b3c3f28a",
+      "lines": 106,
+      "same_raw_bytes_as_initial_manifest": true,
+      "review_scope": "Relevant current declarations/actions/assertions or previously reviewed unchanged implementation; not a full line-by-line audit."
+    },
+    {
+      "path": "src/test/java/FinancialMovementsTest/FinancialWorkflow.java",
+      "sha256": "b7657b15358582ce97854836b8fcd97fb4942d5a56bc70402170c50466d3c7d7",
+      "lines": 153,
+      "same_raw_bytes_as_initial_manifest": true,
+      "review_scope": "Relevant current declarations/actions/assertions or previously reviewed unchanged implementation; not a full line-by-line audit."
+    },
+    {
+      "path": "src/main/java/Plugin_ERP/Util/DecimalAmountComparison.java",
+      "sha256": "76780c9bc8e2c6d8b32a50a36267d2eadc3a78089f22cad8fcf490f14d9692a7",
+      "lines": 36,
+      "same_raw_bytes_as_initial_manifest": true,
+      "review_scope": "Relevant current declarations/actions/assertions or previously reviewed unchanged implementation; not a full line-by-line audit."
+    },
+    {
+      "path": "docs/sales/README.md",
+      "sha256": "f4e317cfa1ea12bb82f97cdeaf36ac371946708e9128522966e88a3ef35aece6",
+      "lines": 31,
+      "same_raw_bytes_as_initial_manifest": true,
+      "review_scope": "Relevant current declarations/actions/assertions or previously reviewed unchanged implementation; not a full line-by-line audit."
+    },
+    {
+      "path": "docs/sales/COVERAGE.md",
+      "sha256": "00c2f24cf214dc09ac4f7dcfabf1bd61d150c01478d4f0efddb5ddba83be711b",
+      "lines": 20,
+      "same_raw_bytes_as_initial_manifest": true,
+      "review_scope": "Relevant current declarations/actions/assertions or previously reviewed unchanged implementation; not a full line-by-line audit."
+    },
+    {
+      "path": "docs/testing/BRANCH_FINANCE_CONTRACT_AR.md",
+      "sha256": "78cb78d0ab06f4084dc552c8d91318fa06824ada1258388c2432cf5ce6e23526",
+      "lines": 60,
+      "same_raw_bytes_as_initial_manifest": true,
+      "review_scope": "Relevant current declarations/actions/assertions or previously reviewed unchanged implementation; not a full line-by-line audit."
+    }
+  ],
+  "relevant_committed_path_deltas_since_global_baseline": [
+    "A\tsrc/main/java/Plugin_ERP/System_Modules/Login/Invoice/SalesActionsPage.java",
+    "A\tsrc/main/java/Plugin_ERP/System_Modules/Login/Invoice/SalesCostCenterAllocationPage.java",
+    "M\tsrc/main/java/Plugin_ERP/System_Modules/Login/Invoice/SalesDocumentList.java",
+    "A\tsrc/test/java/Invoice/AccountingReportContentTest.java",
+    "M\tsrc/test/java/Invoice/ActionsCoverageTest.java",
+    "A\tsrc/test/java/Invoice/ActionsSearchCoverageTest.java",
+    "A\tsrc/test/java/Invoice/AdvanceConsumptionReportContentTest.java",
+    "M\tsrc/test/java/Invoice/CarShowroomSalesTest.java",
+    "M\tsrc/test/java/Invoice/ConcreteOperationalReportTest.java",
+    "M\tsrc/test/java/Invoice/ConcreteOwnedReportScenario.java",
+    "A\tsrc/test/java/Invoice/CostCenterReportContentTest.java",
+    "A\tsrc/test/java/Invoice/CreditLimitReportContentTest.java",
+    "A\tsrc/test/java/Invoice/CustomerMonthlySalesContentTest.java",
+    "A\tsrc/test/java/Invoice/FinancialStatementReportContentTest.java",
+    "A\tsrc/test/java/Invoice/ItemBarcodeReportContentTest.java",
+    "A\tsrc/test/java/Invoice/ItemStagnationReportContentTest.java",
+    "A\tsrc/test/java/Invoice/ItemThresholdReportContentTest.java",
+    "A\tsrc/test/java/Invoice/MainLedgerReportContentTest.java",
+    "A\tsrc/test/java/Invoice/OwnedReportPosting.java",
+    "A\tsrc/test/java/Invoice/PlanningProgressReportContentTest.java",
+    "A\tsrc/test/java/Invoice/PostedStatementFixture.java",
+    "M\tsrc/test/java/Invoice/PostingCoverageTest.java",
+    "A\tsrc/test/java/Invoice/ReservationProgressReportContentTest.java",
+    "A\tsrc/test/java/Invoice/SalesAccountFixtures.java",
+    "M\tsrc/test/java/Invoice/SalesBranchStores.java",
+    "M\tsrc/test/java/Invoice/SalesFixtureDefinitions.java",
+    "M\tsrc/test/java/Invoice/SalesListActions.java",
+    "A\tsrc/test/java/Invoice/SalesPlanningListValuesTest.java",
+    "A\tsrc/test/java/Invoice/SalesRecordDeletion.java",
+    "A\tsrc/test/java/Invoice/SalesRelatedReportContentTest.java",
+    "A\tsrc/test/java/Invoice/SalesReportContentTest.java",
+    "A\tsrc/test/java/Invoice/SalesTaxReportContentTest.java",
+    "M\tsrc/test/java/Invoice/SalesTestData.java",
+    "A\tsrc/test/java/Invoice/StatementAccountFixtureTest.java",
+    "A\tsrc/test/java/Invoice/StatementRecipe.java",
+    "A\tsrc/test/java/Invoice/StatementRecipeTest.java",
+    "A\tsrc/test/java/Invoice/StockMovementReportContentTest.java",
+    "A\tsrc/test/java/Invoice/StockReportContentTest.java",
+    "A\tsrc/test/java/Invoice/WorkerStoreProvider.java"
+  ],
+  "limits": [
+    "No live app, UI screenshot or backend implementation inspected",
+    "No sales-import endpoint/locator verified",
+    "New report/infrastructure changes not all semantically reviewed; no global baseline advance",
+    "Reference workbook generation/inspection is documentation artifact QA, not ERP test execution"
+  ],
+  "user_confirmed_decisions": [
+    "Ordinary sales invoices; activity-specific requirements depend on branch",
+    "Both Value/Percentage representation and Items/Transaction discount level",
+    "Preview then user-confirmed save",
+    "Any preview validation error blocks all file saving",
+    "Credit can include immediate partial collection",
+    "ItemBased transaction discount allocates proportionally across taxable and exempt lines"
+  ],
+  "business_rule_conflict": {
+    "current_source": "BranchInvoiceCalculator.calculateMovementDiscount rejects ItemBased; selected-discount test uses one line",
+    "new_intent": "Proportional mixed taxable/exempt transaction discount confirmed by user; current oracle support must not be claimed"
+  },
+  "tests_executed": false,
+  "browsers_launched": false,
+  "application_or_automation_implementation_modified": false,
+  "global_baseline_advanced": false,
+  "template_correction_review": {
+    "at_utc": "2026-11-04T08:36:48.163077+00:00",
+    "status": "R1_TEMPLATE_REJECTED_WITHDRAWN",
+    "branch": "TestCodeex",
+    "commit": "7a0a67717d1ae8b448e8a25a24b47f86b0991431",
+    "scope": "Static invoice-source and workbook-header comparison only",
+    "findings": "EXCEL_SCHEMA.md correction section",
+    "reviewed_files": [
+      {
+        "path": "src/main/java/Plugin_ERP/System_Modules/Login/Invoice/Invoice.java",
+        "sha256": "cb7e8bef372a1bcb4a4d1c2336cdeee36036615f11c2344fd86a25791ae23879"
+      },
+      {
+        "path": "src/main/java/Plugin_ERP/System_Modules/Login/Invoice/SalesModulePage.java",
+        "sha256": "81c9a3cef2b43fe6d406b50348ff59d93afb7495b3453900592d5c2028523687"
+      },
+      {
+        "path": "src/main/java/Plugin_ERP/System_Modules/Login/Invoice/SalesDocumentForm.java",
+        "sha256": "0e78d3419e01a198344ec395e05fc7398e3d461a06f65bc042498be37a50e535"
+      },
+      {
+        "path": "src/main/java/Plugin_ERP/System_Modules/Login/Invoice/SalesDocumentLines.java",
+        "sha256": "6bb659015005cb7fd1027cd98f2fa2730152c9f2eb7989e3805e9044d5a1077b"
+      },
+      {
+        "path": "src/main/java/Plugin_ERP/System_Modules/Login/DocumentPaymentControls.java",
+        "sha256": "dd4f5d426281aea0d740f99e92c271b1cb2783a9a7ceb335f8d9f9182a78a5cb"
+      },
+      {
+        "path": "src/main/java/Plugin_ERP/System_Modules/Login/SalesInvoiceRows.java",
+        "sha256": "7b4c2ffa0c5dc289e6ccc3c3bc04923b20e95893d52c1ca9065061e20ac7b08e"
+      },
+      {
+        "path": "src/test/java/Invoice/SalesScenarioTest.java",
+        "sha256": "da5fdfb06cb1083e630339ed781aba03d945784011bcfc68ca8b5a2cc56a8987"
+      },
+      {
+        "path": "src/test/java/Invoice/SalesFormActions.java",
+        "sha256": "0493251e2c0da1f4eb732290188ffd309311bf1e6933d22fdd397e35bcd65ea4"
+      },
+      {
+        "path": "src/test/java/Invoice/SalesInvoiceTestCases.java",
+        "sha256": "1094cbbbce3c9586a18d1408b8a87dc8d608a01e1bda9e539089a4bb43efd4ed"
+      },
+      {
+        "path": "src/test/java/Invoice/SalesSeedInvoices.java",
+        "sha256": "7da435543e0d075770465ed2cbfaa3591262530ac2efde654ad7a2a04b037d77"
+      },
+      {
+        "path": "src/test/java/Invoice/SalesPersistenceChecks.java",
+        "sha256": "9b15095f27fe2f1df4b64056a792a0f3002117668f35f9f4355e1e0c505196b3"
+      },
+      {
+        "path": "src/main/java/Plugin_ERP/BranchProfiles/BranchPolicies.java",
+        "sha256": "5b3f73191bed2c51a44dd81ea8c2cb9277a87306f07126184bed54b15b65f9e2"
+      },
+      {
+        "path": "src/main/java/Plugin_ERP/Business/Calculator/BranchInvoiceCalculator.java",
+        "sha256": "1fd180c6e41a3dce69e0a865d767ecfdb56b8538e9c92d53c5904b5351a9ffb9"
+      },
+      {
+        "path": "docs/features/SALES-IMPORT-001/artifacts/Sales_Invoice_Import_Template_r1.xlsx",
+        "sha256": "57229093f4bda9602346cdba4eba247c6fd3f7399310025c1f479bdf3124b430"
+      }
+    ],
+    "current_form_verified": false,
+    "replacement_issued": false,
+    "story_approval": "PENDING",
+    "execution": "NONE",
+    "prior_feature_source_hashes_changed": false,
+    "global_baseline_advanced": false
+  },
+  "template_r2_preparation": {
+    "at_utc": "2026-11-04T09:04:39.532792+00:00",
+    "previous_review_commit": "7a0a67717d1ae8b448e8a25a24b47f86b0991431",
+    "current_commit": "c8a09a491af9ef95dd7ec6075a5d2a9362484c82",
+    "branch": "TestCodeex",
+    "scoped_committed_changes": [],
+    "reviewed_files": [
+      {
+        "path": "src/main/java/Plugin_ERP/System_Modules/Login/Invoice/Invoice.java",
+        "sha256": "cb7e8bef372a1bcb4a4d1c2336cdeee36036615f11c2344fd86a25791ae23879"
+      },
+      {
+        "path": "src/main/java/Plugin_ERP/System_Modules/Login/Invoice/SalesModulePage.java",
+        "sha256": "81c9a3cef2b43fe6d406b50348ff59d93afb7495b3453900592d5c2028523687"
+      },
+      {
+        "path": "src/main/java/Plugin_ERP/System_Modules/Login/Invoice/SalesDocumentForm.java",
+        "sha256": "0e78d3419e01a198344ec395e05fc7398e3d461a06f65bc042498be37a50e535"
+      },
+      {
+        "path": "src/main/java/Plugin_ERP/System_Modules/Login/Invoice/SalesDocumentLines.java",
+        "sha256": "6bb659015005cb7fd1027cd98f2fa2730152c9f2eb7989e3805e9044d5a1077b"
+      },
+      {
+        "path": "src/main/java/Plugin_ERP/System_Modules/Login/DocumentPaymentControls.java",
+        "sha256": "dd4f5d426281aea0d740f99e92c271b1cb2783a9a7ceb335f8d9f9182a78a5cb"
+      },
+      {
+        "path": "src/main/java/Plugin_ERP/System_Modules/Login/SalesInvoiceRows.java",
+        "sha256": "7b4c2ffa0c5dc289e6ccc3c3bc04923b20e95893d52c1ca9065061e20ac7b08e"
+      },
+      {
+        "path": "src/test/java/Invoice/SalesScenarioTest.java",
+        "sha256": "da5fdfb06cb1083e630339ed781aba03d945784011bcfc68ca8b5a2cc56a8987"
+      },
+      {
+        "path": "src/test/java/Invoice/SalesFormActions.java",
+        "sha256": "0493251e2c0da1f4eb732290188ffd309311bf1e6933d22fdd397e35bcd65ea4"
+      },
+      {
+        "path": "src/test/java/Invoice/SalesInvoiceTestCases.java",
+        "sha256": "1094cbbbce3c9586a18d1408b8a87dc8d608a01e1bda9e539089a4bb43efd4ed"
+      },
+      {
+        "path": "src/test/java/Invoice/SalesSeedInvoices.java",
+        "sha256": "7da435543e0d075770465ed2cbfaa3591262530ac2efde654ad7a2a04b037d77"
+      },
+      {
+        "path": "src/test/java/Invoice/SalesPersistenceChecks.java",
+        "sha256": "9b15095f27fe2f1df4b64056a792a0f3002117668f35f9f4355e1e0c505196b3"
+      },
+      {
+        "path": "src/main/java/Plugin_ERP/BranchProfiles/BranchPolicies.java",
+        "sha256": "5b3f73191bed2c51a44dd81ea8c2cb9277a87306f07126184bed54b15b65f9e2"
+      },
+      {
+        "path": "src/main/java/Plugin_ERP/Business/Calculator/BranchInvoiceCalculator.java",
+        "sha256": "1fd180c6e41a3dce69e0a865d767ecfdb56b8538e9c92d53c5904b5351a9ffb9"
+      },
+      {
+        "path": "src/test/java/Invoice/SalesSettlementEndToEndTest.java",
+        "sha256": "fde1b3e5835a89bd1899bb557bcc352666f2e1a095aa9751f2ee84c4e0c04739"
+      },
+      {
+        "path": "src/test/java/Invoice/SalesFixtureDefinitions.java",
+        "sha256": "1556d5c13abd104bfd1cd287293c58b8692e97ec9f93067654730e954af159f1"
+      },
+      {
+        "path": "src/main/java/Plugin_ERP/System_Modules/Login/Invoice/SalesItemSelection.java",
+        "sha256": "d9aaeb3793790f5d84413f1ae3ada3821758295f0ad2a829d132a8d85fa9edf9"
+      }
+    ],
+    "artifact": "outputs/sales-import-20261104-r2/Sales_Invoice_Import_Template_r2.xlsx",
+    "verification": {
+      "file": "Sales_Invoice_Import_Template_r2.xlsx",
+      "sha256": "fe720519ad32b1b399169ad77fda6d48f3bd410b0532bbe78d5f2b3eeb01edf7",
+      "sheets": 3,
+      "blank_input_rows": "6:25",
+      "rtl": true,
+      "frozen_headers": true,
+      "dropdowns": 4,
+      "no_formulas_or_external_links": true,
+      "artifact_render_review": "Three sheet headers/input ranges and invoice notes inspected; renderer Arabic shaping differs from Excel",
+      "native_excel_interaction": false,
+      "application_import_execution": false,
+      "status": "SOURCE_MAPPED_REVIEW_DRAFT",
+      "open_contracts": [
+        "name resolution and duplicates",
+        "due-date editing/default",
+        "price-list vs explicit price",
+        "treasury payment binding",
+        "immediate partial credit collection"
+      ]
+    },
+    "story_revision": "r2",
+    "story_approval": "PENDING",
+    "application_implementation": false,
+    "erp_execution": false,
+    "global_baseline_advanced": false
+  }
+}

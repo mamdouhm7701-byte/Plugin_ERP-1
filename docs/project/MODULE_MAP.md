@@ -1,5 +1,7 @@
 # ERP module map
 
+Planned addition (2026-11-04): [SALES-IMPORT-001](../features/SALES-IMPORT-001/README.md), ordinary sales invoice Excel template/upload/preview/save with policy/discount/payment/credit coverage. Story r2 approval pending; **not implemented or executed**. Application frontend/backend source and import contracts are not provided by this QA repository. Keep this separate from existing sales Excel export and HR employee import.
+
 Revision 1, 2026-11-01. Labels follow [ARCHITECTURE.md](ARCHITECTURE.md). All workflow/validation claims below are SRC/TEST expectations unless explicitly DOC. None were reverified LIVE. Permission matrices, accounting rules and backend validations not represented in source remain OPEN; an administrative fixture session is not evidence of ordinary-user permission.
 
 ## Core modules

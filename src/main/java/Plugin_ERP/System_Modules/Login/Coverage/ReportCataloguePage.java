@@ -134,14 +134,7 @@ public final class ReportCataloguePage implements AutoCloseable {
 
     @Step("إدخال {value} في حقل التقرير {label}")
     public void text(String label, String value) {
-        var field =
-                By.xpath(
-                        "//*[self::label or self::legend][normalize-space(.)="
-                                + ScreenPage.literal(label)
-                                + "]/following::input[not(@type='hidden')][1]");
-        screen.type(field, value);
-        ready.withMessage("حقل التقرير لم يحتفظ بالقيمة المطلوبة: " + label)
-                .until(d -> value.equals(screen.value(field)));
+        ReportDateControls.text(driver, screen, ready, dateChoices, label, value);
     }
 
     @Step("إضافة الصنف {name} من قائمة اختيار أصناف التقرير")
@@ -188,6 +181,10 @@ public final class ReportCataloguePage implements AutoCloseable {
     @Step("اختيار {label} في التقرير: {isoDate}")
     public void date(String label, String isoDate) {
         String expected = java.time.LocalDate.parse(isoDate).toString();
+        if (ReportDateControls.select(driver, label, expected)) {
+            dateChoices.put(label, expected);
+            return;
+        }
         dateInput(label);
         screen.type(dateLocator(label), expected);
         ready.ignoring(StaleElementReferenceException.class)
@@ -206,6 +203,11 @@ public final class ReportCataloguePage implements AutoCloseable {
         dateChoices.put(label, expected);
     }
 
+    @Step("مراجعة الديون حتى {to}، مع تضمين فواتير التجربة من {from}")
+    public boolean asOfDate(String from, String to) {
+        return ReportDateControls.asOf(driver, from, to, dateChoices, () -> date("الي تاريخ", to));
+    }
+
     @Step("عرض التقرير باستخدام زر {button}")
     public void show(String button) {
         if (main != null) throw new IllegalStateException("أغلق التقرير الحالي قبل فتح تقرير آخر");
@@ -213,7 +215,9 @@ public final class ReportCataloguePage implements AutoCloseable {
         choices.forEach((label, value) -> displayed.put(label, awaitChoice(label, value)));
         dateChoices.forEach(
                 (label, expected) -> {
-                    String actual = dateInput(label).getDomProperty("value");
+                    String actual =
+                            ReportDateControls.value(
+                                    driver, label, () -> dateInput(label).getDomProperty("value"));
                     if (!Plugin_ERP.Util.DocumentDates.parse(actual).toString().equals(expected))
                         throw new AssertionError("تاريخ التقرير تغير قبل العرض: " + label);
                     displayed.put(label, actual);

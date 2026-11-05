@@ -78,7 +78,9 @@ public class LoginTest {
         LoginPage page = new LoginPage(browsers.get());
         // Avoid failed-password attempts against a real account or saved invalid data.
         page.Login(
-                "qa-login-" + UUID.randomUUID() + "@example.invalid", UUID.randomUUID().toString());
+                Plugin_ERP.Util.LoginUsernames.withinSameCompany(
+                        PropertyReader.getValidUsername(), "qa-login-" + UUID.randomUUID()),
+                UUID.randomUUID().toString());
         page.assertLoginRejected(
                 System.getProperty("Login.UnknownUserMessage", "User.UserNotFound"));
     }

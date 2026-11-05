@@ -17,6 +17,11 @@ import org.testng.Assert;
 import org.testng.annotations.*;
 
 public final class RestaurantAdditionalTaxReturnTest extends SpecialSalesScenario {
+    @Override
+    protected boolean requiresRestaurantProfile() {
+        return true;
+    }
+
     private static final String RETURN_ENDPOINT = "ItemTransactions-ReturnSales";
     private SalesModulePage returnPage;
     private String returnMarker;

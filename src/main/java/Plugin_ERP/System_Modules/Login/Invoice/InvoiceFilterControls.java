@@ -274,6 +274,10 @@ final class InvoiceFilterControls {
     }
 
     String getInvoiceFilterValue(String label) {
+        ensureInvoiceFiltersVisible();
+        if (Plugin_ERP.Util.AppDatePicker.isBoundary(label)
+                && Plugin_ERP.Util.AppDatePicker.hasRange(driver))
+            return new Plugin_ERP.Util.AppDatePicker(driver).boundary(label);
         String normalizedLabel = label.toLowerCase(Locale.ROOT);
         if (normalizedLabel.contains("السداد") || normalizedLabel.contains("payment status"))
             return getSelectedRadioValue(1);

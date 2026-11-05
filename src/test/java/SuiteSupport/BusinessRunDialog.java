@@ -13,11 +13,21 @@ final class BusinessRunDialog {
             String level,
             String execution,
             BusinessRunTarget target,
-            int workers) {
+            int workers,
+            boolean resourceProtection) {
         Selection {
             if (workers < 1 || workers > 6)
                 throw new IllegalArgumentException("اختر من1 إلى6 متصفحات");
             java.util.Objects.requireNonNull(target);
+        }
+
+        Selection(
+                BusinessRunRequest business,
+                String level,
+                String execution,
+                BusinessRunTarget target,
+                int workers) {
+            this(business, level, execution, target, workers, true);
         }
 
         Selection(BusinessRunRequest business, String level, String execution, boolean demo) {
@@ -25,11 +35,11 @@ final class BusinessRunDialog {
                     business,
                     level,
                     execution,
-                    demo
-                            ? BusinessRunTarget.configured("Cloud", "Demo")
-                            : BusinessRunTarget.configured(
-                                    Plugin_ERP.Util.PropertyReader.getProperty("Environment"),
-                                    Plugin_ERP.Util.PropertyReader.getProperty("Tenant")),
+                    BusinessRunTarget.configured(
+                            demo
+                                    ? "Cloud"
+                                    : Plugin_ERP.Util.PropertyReader.getProperty("Environment"),
+                            demo ? "Demo" : Plugin_ERP.Util.PropertyReader.getProperty("Tenant")),
                     1);
         }
     }
@@ -47,15 +57,25 @@ final class BusinessRunDialog {
     }
 
     static Selection choose(boolean xmlSelection) throws Exception {
+        return choose(xmlSelection, false);
+    }
+
+    static Selection chooseRegressionMatrix() throws Exception {
+        return choose(false, true);
+    }
+
+    private static Selection choose(boolean xmlSelection, boolean matrix) throws Exception {
         var catalog = XmlSuiteCatalog.load(java.nio.file.Path.of(""));
         var result = new java.util.concurrent.CompletableFuture<Selection>();
         SwingUtilities.invokeLater(
                 () -> {
                     var frame =
                             new JFrame(
-                                    xmlSelection
-                                            ? "ERP - XML review / اختيار ملف التشغيل"
-                                            : "ERP - Business run / تشغيل حسب النشاط");
+                                    matrix
+                                            ? "ERP - Regression all business combinations / ريجريشن كل التركيبات"
+                                            : xmlSelection
+                                                    ? "ERP - XML review / اختيار ملف التشغيل"
+                                                    : "ERP - Business run / تشغيل حسب النشاط");
                     frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
                     var activity =
                             new JComboBox<>(
@@ -107,6 +127,10 @@ final class BusinessRunDialog {
                     var username = new JTextField(25);
                     var password = new JPasswordField(25);
                     var workers = new JSpinner(new SpinnerNumberModel(1, 1, 6, 1));
+                    var protection =
+                            new JCheckBox(
+                                    "تلقائي — تقليل العدد حسب RAM وCPU (ألغِ العلامة للعدد اليدوي)",
+                                    true);
                     Runnable refreshTenants =
                             () -> {
                                 String env = environment.getSelectedItem().toString();
@@ -145,6 +169,12 @@ final class BusinessRunDialog {
                                         "Qualification",
                                         "Choose screens / modules"
                                     });
+                    if (matrix) {
+                        level.setSelectedItem("Regression");
+                        level.setEnabled(false);
+                        level.setToolTipText(
+                                "ريجريشن أولًا ثم باقي التركيبات؛ الحزمة ثابتة لهذا التشغيل");
+                    }
                     var xml =
                             new XmlSuitePicker(
                                     catalog,
@@ -225,9 +255,7 @@ final class BusinessRunDialog {
                                     password,
                                     new JLabel("أقصى عدد متصفحات متزامنة (1–6)"),
                                     workers,
-                                    new JLabel(
-                                            "الحالات التي تغيّر إعدادات مشتركة تعمل منفردة؛ العدد"
-                                                    + " الفعلي حسب الحالات والرام."),
+                                    protection,
                                     new JLabel("النشاط"),
                                     activity,
                                     new JLabel("مستوى الخصم"),
@@ -319,7 +347,8 @@ final class BusinessRunDialog {
                                                     InteractiveTestLauncher.executionType(
                                                             display.getSelectedItem().toString()),
                                                     target,
-                                                    ((Number) workers.getValue()).intValue()));
+                                                    ((Number) workers.getValue()).intValue(),
+                                                    protection.isSelected()));
                                     password.setText("");
                                     frame.dispose();
                                 } catch (IllegalArgumentException invalid) {

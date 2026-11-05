@@ -113,11 +113,12 @@ public final class DealerDebtAgeBoundaryTest extends FinancialScenarioTest {
                     supplier ? "تقرير أعمار ديون الموردين" : "تقرير أعمار ديون العملاء",
                     supplier ? "supplierDebtAgingReport" : "customerDebtAgingReport");
             report.choose(supplier ? "المورد" : "العميل", input.party().name());
-            report.date("الي تاريخ", asOf.toString());
+            boolean period = report.asOfDate(input.date().toString(), asOf.toString());
             report.show("استعراض");
             var filters = (Map<?, ?>) report.requestedFilters().get("filters");
             Assert.assertEquals(filters.get("dealerId"), input.party().id());
             Assert.assertEquals(filters.get("toDate"), asOf.toString());
+            if (period) Assert.assertEquals(filters.get("fromDate"), input.date().toString());
             var cells = report.allPages(10);
             var row =
                     ReportTableAssertions.row(

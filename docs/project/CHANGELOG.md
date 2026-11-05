@@ -1,5 +1,39 @@
 # Project knowledge changelog
 
+## 2026-11-04 - Sales import template correction
+
+- Continued the user's requested correction autonomously: issued a three-sheet r2 review draft from actual invoice/source concepts, added price-list/due-date representation and explicit treasury/payment-method columns, removed technical retry/line references and separate guide tab. Grouping uses one simple file invoice number.
+- Verified the artifact's table content, blank input ranges, validation lists, text/date/decimal formats and RTL/freeze metadata. Application contracts remain OPEN; no native Excel or ERP execution claimed. Story r2 remains pending, and global source baseline is retained. Source comparison moved from feature review HEAD 7a0a677 to current 0fd461a with no changes in the scoped invoice source.
+
+- Withdrew the rejected r1 workbook from matching-template delivery. Compared workbook headers with invoice Page Objects, tests, fixtures and payment assertions. Recorded missing price-list/due-date mapping and unverified payment/input assumptions in EXCEL_SCHEMA.md.
+- Current form appearance and immediate partial collection remain unverified. No replacement workbook, Story approval, implementation, tests or live ERP activity claimed. Global source baseline unchanged; unrelated working changes preserved.
+
+## 1.2.2 - 2026-11-04
+
+- Applied explicit user feedback that r1 overcomplicated a simple task. SALES-IMPORT-001 r2 now presents a short Arabic Story, one-screen upload/inline review/save design and 10 practical manual scenarios; 8 requirements/8 criteria retain the confirmed business rules.
+- Kept detailed financial/technical safeguards in developer references, removed unrequested user-facing workflow/technical vocabulary and preserved r1 snapshots/PDF as historical only. No new PDF produced.
+- Updated prompt/instructions to scale documentation/design to the task and default to a concise chat review. Story r2 approval remains pending; no implementation or execution performed. Initial source baseline retained.
+
+## 1.2.1 — 2026-11-04
+
+- Addressed review readability with a 33-page Arabic RTL PDF: plain-language overview, full Story r1, full manual cases and financial example cards, searchable text, clickable contents and page numbers. Converted wide Markdown requirement tables into readable cards without changing source requirements.
+- Verified all pages visually through rendered contact sheets and representative detailed pages; PDF text includes all 16 requirement IDs, 15 acceptance IDs and 31 manual-case IDs. Canonical Story/manual hashes and pending Story approval are unchanged.
+- Saved source/presentation metadata and indexed the readable copy. Updated delivery guidance to pair substantial review packages with a readable presentation and Arabic chat summary. Document rendering used a local HTML-only headless session with network blocked; no ERP session or project tests occurred. Initial source baseline retained.
+
+## 1.2.0 — 2026-11-04
+
+- Prepared SALES-IMPORT-001 review package for ordinary sales invoices via Excel, including the user's confirmed tax/discount/payment/credit and all-file-preflight decisions. Mixed taxable/exempt transaction discount allocation is explicit new intended behavior, not existing oracle support.
+- Added Arabic Story r1 and 31 manual scenario families, exact financial recipes covering 72 policy/discount/payment combinations, impact/schema/UX/design/traceability/automation plan, approval record and focused source evidence. Supplied a blank Arabic reference workbook with four sheets; it is not an implemented importer.
+- Retained Story-only approval. Recorded unresolved application interfaces, cent/rounding parity, zero-net saves, configured limits and activity-specific mandatory fields; no invented routes/selectors/results. No automation/ERP code or project tests/browser/live operations, commits or pushes performed by this task.
+- Updated module/rule/coverage/project knowledge and synchronization metadata without advancing the incomplete global source baseline or modifying unrelated local changes.
+
+## 1.1.0 — 2026-11-04
+
+- Added UI/UX, product/visual design and design-review responsibilities to the reusable prompt and AGENTS.md. Added UI_UX_DESIGN_STANDARDS.md for evidence-led discovery, journeys, visual language, screen states, accessibility, Arabic RTL, responsive layout, developer handoff and separate visual/functional/usability evidence.
+- Extended the feature contract with optional UX_REVIEW.md/UI_DESIGN.md for user-facing work and exact design references/UX criteria inside the Arabic Story. Retained Story-only approval; no extra design/manual-test approval gate, and no UI package required for non-UI changes.
+- Linked the design guidance from project overview and automation standards; corrected the obsolete instruction to wait for the first feature after historical onboarding. Recorded DEC-012 and scoped synchronization metadata.
+- Work was prompt/documentation only. Existing implementation, pending feature decisions and execution history were preserved. No application change, actual design artifact, browser, test, commit/push or source-baseline advancement was performed. Current HEAD differs substantially from the initial source baseline; this change does not claim a completed source synchronization.
+
 ## Automatic enablement — 2026-11-01
 
 - User requested ordinary runs to use the qualified improvement automatically. Set worker store scope as the checked-in default for the six exact classes in registered run-owned business branches. Reference/non-business profiles keep legacy lifetime; no eligibility expansion. Full local regression verification follows the default change. Earlier default-class descriptions are historical.
@@ -440,3 +474,43 @@ User explicitly requests GitHub browser selections 3..6 without automatic hardwa
 The user's run 41737934375 used main at 873f6d40 and failed on the old unquoted Maven property. The successful prior run used TestCodeex at 98bb4b3f. GitHub web dispatch requires no local shell; documentation now distinguishes the selected branch from PowerShell executing internally on the runner. Main integration remains a separate merge authorization boundary.
 
 GitHub worker policy verification: full offline Maven CI verify passed; workflow YAML choice validation and git diff checks passed. Live concurrency 3..6 is implemented, not claimed performance-qualified. Local hardware ceiling remains unchanged. The initial focused verify passed tests but caught an EOF formatting change introduced while that command was running; final formatter/full verify resolves it.
+
+### 2026-11-04 — PR62 platform check recovery
+
+At 52a9913d, Ubuntu CI failed because ScenarioCaseDescriptionTest converted Windows path separators only before Class.forName. Fixed both separator forms with an actual class-resolution regression check; no description/coverage assertion removed. Scoped commit 7a0a6771 pushed, preserving concurrent user documentation changes. Focused local verify passed 10 tests. Remote run 41791605277 succeeded on Ubuntu (90s) and Windows (176s). PR62 marked ready for user review/merge; agent did not merge or start live ERP tests. Historical analysis baseline unchanged.
+
+### 2026-11-04 — Sanity framework remediation
+
+Scoped fixes for run 41792390709: condition-wait for loaded adjustment item (failure screenshot already contains it), GitHub-only Arabic case/configuration progress and heartbeat, retained audit artifact paths, pending recovery path evidence and inventory-audit-masters protection. Existing POS-CREDIT-001 and REST-RETURN-001/002 expectations preserved. 1,441 offline tests passed; the final formatting-only gate passed after documentation normalization; maintainability zero. No live rerun or forced cleanup. Original branch deletion remains unverified with cleaned=false. See docs/testing/evidence/github-sanity-remediation-2026-11-04.md. Concurrent user documentation changes preserved; broad analysis baseline unchanged.
+
+### 2026-11-04 — Focused report date filter XML
+
+Added src/test/resources/report-date-range-testng.xml selecting seven existing enabled methods: two advance-consumption date exclusions, quotation start-date exclusion, order end-date exclusion, two item-stagnation end-date boundaries, and restaurant discount end-date exclusion. Existing business-profile applicability listener reused without adding a business.level or expanding other suites. No new business assertions or live execution. Public/NET_BASED item stagnation and restaurant discount groups require their respective activities; without a selected profile run the appropriate XML test group only. Loyalty date filtering remains excluded due to the existing cleanup blocker; HR stays separate. Reflection/XML verification confirmed seven unique enabled methods. Source baseline unchanged; unrelated local documentation edits preserved.
+
+### 2026-11-04 — Regression business matrix preparation
+
+Added an independent regression-business-matrix-testng.xml/IntelliJ entry. Planner enumerates 72 unique valid combinations, beginning with the user's choice; first-round method scope exactly equals the existing applicable Regression plan. Shared general methods run once; operational financial/stock and activity-contract methods are conservatively keyed by full combination. No same method/combination duplication; original data providers remain intact. Existing BusinessStabilityChild gains optional exact matrix-method restriction and validates final scope before executing; ordinary stability requests retain unchanged behavior. Each child reuses owned branch provisioning and cleanup and isolates report folders; uncertain cleanup stops subsequent rounds. No global unsafe scheduling and no live run.
+
+Documentation: docs/testing/BUSINESS_REGRESSION_MATRIX_AR.md. Tests cover all 72 combinations, original first-round scope, one-time general method selection, all-round profile checks and filtering without empty-class re-enablement. Focused Maven verify passed (target/business-matrix-plan-verify.log). Broad analysis baseline unchanged. Known audit-history cleanup blockers may prevent finishing the live matrix; do not force-delete them or claim full product coverage. This entry is local only and excluded from nested XML selection to prevent nested branch locks.
+
+Matrix dialog clarity correction: dedicated chooseRegressionMatrix entry now displays the matrix run title and fixes/disables the Regression package selector. Ordinary Business/XML dialogs retain their existing behavior. Scoped local tests and formatter evidence: target/business-matrix-dialog-verify.log and target/business-matrix-dialog-format.log. No live execution initiated.
+
+### Native IntelliJ matrix and authorized restart
+
+Replaced the matrix XML subprocess bootstrap with native TestNG suite planning/listeners, preserving branch setup/cleanup and stopping future execution after uncertain cleanup. Full offline CI passed 1,448 tests. User-authorized old run recovery confirmed owned branch deletion. Started the replacement through IntelliJ and visually verified individual case tree/results (3 passed / 1,176 first-suite methods). Requested three Headless browsers was locally resource-capped to one; left running for user handoff. See docs/testing/evidence/native-intellij-matrix-handoff-2026-11-04.md. No all-round pass claim; no baseline advancement.
+
+### 2026-11-04 — Optional local hardware protection verified
+
+Local Business/XML/matrix/stability selections now carry resourceProtection, default true for backward compatibility. Unchecking automatic RAM/CPU reduction preserves the chosen 1..6 count. Native local selector and script entry support the same opt-out; script uses -DisableResourceProtection. GitHub remains independently 3..6 without hardware reduction. Capacity, ownership, branch locks, cleanup and exclusive scheduling remain unchanged.
+
+The earlier full-check log has no conclusive completion marker and is not claimed successful. Final isolated-build verification passed 29 focused tests with zero failures/errors/skips and Maven BUILD SUCCESS: target/optional-resource-final-check.log. This verification used target/optional-resource-final-check to avoid changing a user-started IntelliJ run's loaded class directories. PowerShell AST and maintainability checks passed. No live run stopped or started by this task; existing execution does not inherit changed choices. Historical baseline unchanged.
+- 2026-11-04: Added Start-ERP.cmd, Start-ERPDesktop.ps1 and a standalone RTL desktop launcher with searchable suite descriptions, business/environment/browser settings and streamed logs. Reused BusinessStabilityChild, BusinessRunListener and progress listener behind an opt-in desktop flag. Credentials travel over stdin; per-run artifacts and isolated build directory are preserved. See docs/testing/DESKTOP_LAUNCHER.md. Historical analysis baseline unchanged; no live suite started.
+- 2026-11-05: Diagnosed native matrix blocked-round configuration failure cascade after first-round recovery remained pending. Stopped the confirmed non-executing process, preserved all evidence, and added method interception plus blocker/unstarted-round summary fields. Added 72-round synthetic coverage; no external cleanup or new live run. See matrix-block-cascade-2026-11-05 evidence.
+- 2026-11-05: Added native matrix audit-phase isolation/retention and shared AppDatePicker migration for observed new range/single-date controls. Full isolated local CI: 1458 passed, no failures/skips. Read-only sales/purchase/form/report date probes passed with no documents saved. Generated separate first-round report preserving original results and genuine failures; historical baseline unchanged. See date-picker-and-audit-retention-2026-11-05 evidence.
+- 2026-11-05: ERP Studio revision 2 replaces the generic desktop form with RTL suite cards, grouped settings, a persistent summary, local progress and GitHub run monitoring. GitHub integration reuses erp-live.yml and stored CLI/Git authentication, excludes ERP secrets, follows the exact dispatch run identity and never automatically resends uncertain requests. Read-only live GitHub checks passed; active IntelliJ run preserved. See DESKTOP_LAUNCHER.md and DESKTOP_UI_DESIGN.md. Historical analysis baseline unchanged.
+
+- 2026-11-05: Corrected shared old/new date routing for legacy placeholder selectors, voucher/stock readback, financial entry, partial debt-report ranges and native reversed-range checks. Retained legacy paths and financial assertions. Added offline compatibility contracts; see docs/testing/evidence/date-picker-compatibility-2026-11-05.md. No new live execution or baseline advancement.
+
+- 2026-11-05: Corrected report text-date routing, invoice header identity/date aliases and numeric/date ordering; added page-size 15 coverage; moved empty-branch draft calculations onto existing owned API fixture/scenario cleanup; qualified unknown-login names through LoginUsernames. Kept unresolved partial-code, persisted-tax, wrong-activity replay and report/network failures visible. See docs/testing/evidence/filter-and-draft-corrections-2026-11-05.md. No live run started or baseline advanced.
+
+- 2026-11-05: Scoped reservation progress to Concrete with NetBased tax, applied existing business applicability rules before failed-run branch planning, and recorded omitted methods separately. Declared the two draft suites' existing discount/tax requirements. Added request evidence to partial-code filtering while preserving its row checks. Focused verification passed 23 tests.

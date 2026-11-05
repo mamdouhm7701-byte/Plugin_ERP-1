@@ -5374,7 +5374,9 @@
       "label": "تقرير الحجوزات والمنفذ منها",
       "module": "المبيعات",
       "kind": "شاشة",
-      "activities": [],
+      "activities": [
+        "Concrete"
+      ],
       "count": 3,
       "methods": [
         "Invoice.ReservationProgressReportContentTest#fullyDeliveredReservationShowsTwoDeliveredAndZeroRemaining",
@@ -8014,7 +8016,9 @@
       "activities": []
     },
     "Invoice.ReservationProgressReportContentTest": {
-      "activities": [],
+      "activities": [
+        "Concrete"
+      ],
       "profile": true,
       "taxes": [
         "NetBased"
@@ -8041,6 +8045,9 @@
       "activities": [],
       "taxes": [
         "NetBased"
+      ],
+      "discounts": [
+        "Transaction"
       ]
     },
     "Invoice.SalesOrderTest": {
@@ -8167,7 +8174,13 @@
       "activities": []
     },
     "Purches.PurchaseNetBasedDraftTest": {
-      "activities": []
+      "activities": [],
+      "taxes": [
+        "NetBased"
+      ],
+      "discounts": [
+        "Transaction"
+      ]
     },
     "Purches.PurchaseOrderCoverageTest": {
       "activities": []

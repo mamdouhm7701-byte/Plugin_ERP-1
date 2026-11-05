@@ -1,12 +1,18 @@
 # Project overview
 
-Knowledge base version: 1.0.3. Initial analysis: 2026-11-01 (Africa/Cairo). Scope: the current working tree on branch `TestCodeex`, based on commit `a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a`, including local HR changes. Exact state: [SYNC_STATE.json](SYNC_STATE.json).
+Knowledge base version: 1.2.2. Initial source analysis: 2026-11-01 (Africa/Cairo), branch `TestCodeex`, baseline commit `a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a` plus the then-analyzed local HR changes. That historical baseline is not the current HEAD; subsequent source changes need their own completed incremental review before advancing it. Latest feature/design update: 2026-11-04. Exact recorded state: [SYNC_STATE.json](SYNC_STATE.json).
 
 User language preference: User Stories and Manual Test Cases are written in professional Arabic, including requirements, acceptance criteria, execution steps and expected results. Other technical documentation, code and identifiers remain in English; discussion is in Egyptian Arabic. See [AGENTS.md](../../AGENTS.md) and the [feature workflow](../features/README.md).
+
+Review presentation: default to a short Arabic Story in chat, familiar words and a simple screen/modal. Keep detailed technical checks as developer references. Long PDFs and large review packages are useful only when the task needs them; the SALES-IMPORT-001 r1 PDF is historical and superseded by the compact r2 Story.
+
+Sales template correction: the rejected r1 workbook is historical only. A three-sheet r2 source-mapped review draft is available through the feature README/EXCEL_SCHEMA; price-list/due-date/payment bindings still need application-contract verification. This is preparation, not live import readiness. Story r2 remains pending.
 
 ## What this repository is
 
 Current workflow: routine authorized improvements/fixes proceed autonomously; a requested User Story is the only routine approval gate. Manual tests, plans and implementation refinements do not require separate approval. Include local/live verification boundaries in the Story or user authorization; clarify missing live environment/data scope without inventing permission or requesting redundant approval. Reusable entry prompt: [ERP_PARTNER_PROMPT.md](ERP_PARTNER_PROMPT.md).
+
+UI/UX and product/visual design are part of the partner's responsibilities for user-facing work: task journeys, information/visual hierarchy, forms/tables, relevant screen states, accessibility, responsive behavior and Arabic RTL. Material interface changes receive a revisioned design/specification linked to the requested Story; its approval is the only design gate. [UI_UX_DESIGN_STANDARDS.md](UI_UX_DESIGN_STANDARDS.md) is operating guidance, not evidence of a completed UI audit or existing design system.
 
 Plugin ERP is an automated QA client for an external ERP application, with an additional HR workspace. Java source under `src/main` contains test infrastructure, browser Page Objects, calculation oracles and reporting; it is not evidence of the ERP server's implementation. Maven identifies the artifact as `org.example:POM:1.0-SNAPSHOT`, targets Java 21, and integrates Selenium, TestNG, REST Assured and Allure. Sources: [pom.xml](../../pom.xml), [BaseTest](../../src/test/java/Plugin_ERP/Tests/LoginTest/BaseTest.java), [HrBaseTest](../../src/test/java/HumanResourcesTest/HrBaseTest.java).
 
@@ -19,6 +25,7 @@ Plugin ERP is an automated QA client for an external ERP application, with an ad
 | Existing expectations and uncertain business rules | [BUSINESS_RULES.md](BUSINESS_RULES.md) |
 | Browser, POM, fixture, runner and reporting flow | [AUTOMATION_ARCHITECTURE.md](AUTOMATION_ARCHITECTURE.md) |
 | Coding and automation constraints | [AUTOMATION_STANDARDS.md](AUTOMATION_STANDARDS.md) |
+| UI/UX review, product/visual design, RTL and design handoff | [UI_UX_DESIGN_STANDARDS.md](UI_UX_DESIGN_STANDARDS.md) |
 | Verified reusable components and locations | [REUSABLE_COMPONENTS.md](REUSABLE_COMPONENTS.md) |
 | Coverage and evidence limitations | [TEST_COVERAGE.md](TEST_COVERAGE.md) |
 | Declared dependencies, configuration and tooling | [DEPENDENCIES.md](DEPENDENCIES.md) |
@@ -36,6 +43,8 @@ Plugin ERP is an automated QA client for an external ERP application, with an ad
 - Current readiness is **STATICALLY REVIEWED / NOT EXECUTED DURING ONBOARDING**. No new feature or approval record was created. Live behavior and current pass/fail status were not reverified.
 
 ## Current feature after onboarding
+
+[SALES-IMPORT-001](../features/SALES-IMPORT-001/USER_STORY.md) is now a compact r2 Story following the user's simplicity feedback: one screen for template download/file upload, row errors or inline invoice summary and save confirmation. Confirmed three tax policies, both discount dimensions and cash/credit/partial collection remain. Ten practical manual cases and UI-D2 support it; r1 PDF/extended proposals are historical references. **Awaiting Story r2 approval / Not implemented / Not executed**. The prior performance feature below retains its separate historical evidence.
 
 [PERF-STORE-001](../features/PERF-STORE-001/AUTOMATION_REPORT.md) implements opt-in owned store reuse for six ERP classes. One native representative method from each class passed on Demo Cloud. One complete three-case comparison measured 307.924s in class mode versus 226.113s in worker mode (26.57% in that pair). Actual two-worker round: 2 cases passed, 2 skipped due to Chrome renderer setup navigation timeouts; full parallel qualification remains incomplete. All six task-created branches are confirmed deleted and task pool journals empty. Final local CI: 1,134 passed, zero failures/skips. The user subsequently requested automatic enablement: worker scope is now the configured default for the same six exact classes in registry-verified run-owned branches; reference/manual branches retain legacy behavior. An unintended local-CI mail delivery exposed an ignored disable flag; guard corrected and final CI delivery disabled. See the report/evidence for limits and preserved historical trials.
 

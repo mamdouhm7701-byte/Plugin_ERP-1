@@ -59,6 +59,25 @@ public final class BusinessBranchPreparation {
             Path output,
             java.util.function.Consumer<BranchProfile> confirmedCreation)
             throws Exception {
+        return prepare(request, project, output, confirmedCreation, false);
+    }
+
+    static BranchProfile prepareAudit(
+            BusinessRunRequest request,
+            Path project,
+            Path output,
+            java.util.function.Consumer<BranchProfile> confirmedCreation)
+            throws Exception {
+        return prepare(request, project, output, confirmedCreation, true);
+    }
+
+    private static BranchProfile prepare(
+            BusinessRunRequest request,
+            Path project,
+            Path output,
+            java.util.function.Consumer<BranchProfile> confirmedCreation,
+            boolean audit)
+            throws Exception {
         Files.createDirectories(output);
         Files.writeString(
                 output.resolve("request.json"),
@@ -78,7 +97,15 @@ public final class BusinessBranchPreparation {
             login.AssertLoginPageTitle();
             var original = BranchProfileReader.capture(driver, Duration.ofSeconds(30));
             verifyCreationOrigin(original.origin(), PropertyReader.getApplicationUrl());
-            CapacityPreflight.verify(driver, output);
+            Path identityScope = audit ? AuditBranchRetention.identityScope(project) : output;
+            boolean reusingAudit =
+                    audit
+                            && Files.exists(
+                                    registryPath(
+                                            project,
+                                            creationKey(
+                                                    request, original.origin(), identityScope)));
+            CapacityPreflight.verify(driver, output, !reusingAudit);
             Files.copy(
                     output.resolve("capacity-preflight.json"),
                     output.resolve("capacity-before-branch.json"));
@@ -92,7 +119,9 @@ public final class BusinessBranchPreparation {
                             profiles,
                             output,
                             original.origin(),
-                            confirmedCreation);
+                            confirmedCreation,
+                            audit,
+                            identityScope);
             // Newly created branches enter the header menu only after session hydration.
             driver.get(original.origin() + "/#/");
             driver.navigate().refresh();
@@ -181,14 +210,18 @@ public final class BusinessBranchPreparation {
             Path profiles,
             Path output,
             String origin,
-            java.util.function.Consumer<BranchProfile> confirmedCreation)
+            java.util.function.Consumer<BranchProfile> confirmedCreation,
+            boolean audit,
+            Path identityScope)
             throws Exception {
-        String key = creationKey(request, origin, output);
+        String key = creationKey(request, origin, identityScope);
         String name = "QA-BUS-" + key;
         String profileName = "business-" + key;
         Path registry = registryPath(project, key);
         if (Files.exists(registry)) {
             var pending = new org.json.JSONObject(Files.readString(registry));
+            if (audit && !"AUDIT".equals(pending.optString("purpose")))
+                throw new IllegalStateException("Dedicated audit branch purpose mismatch");
             if (!origin.equals(pending.optString("origin"))
                     || !name.equals(pending.optString("owner"))
                     || !profileName.equals(pending.optString("profile")))
@@ -250,6 +283,10 @@ public final class BusinessBranchPreparation {
                                 "retained",
                                 true));
         Files.writeString(registry, ownership.toString(2), StandardOpenOption.CREATE_NEW);
+        if (audit) {
+            ownership.put("purpose", "AUDIT");
+            Files.writeString(registry, ownership.toString(2));
+        }
         Files.writeString(
                 output.resolve("create-intent.json"),
                 new org.json.JSONObject(payload).toString(2),

@@ -39,7 +39,7 @@ def slug(value):
 def scope(name):
     short = name.split(".")[-1]
     if "ConstructionContract" in short: return ["Construction"]
-    if short.startswith(("Concrete", "CastingTypes", "CementTypes", "MaxTemperatures")): return ["Concrete"]
+    if short.startswith(("Concrete", "CastingTypes", "CementTypes", "MaxTemperatures")) or short == "ReservationProgressReportContentTest": return ["Concrete"]
     if short.startswith(("CarColors", "CarShowroom")): return ["CarShowroom"]
     if short == "ActivityMasterLifecycleTest": return ["Concrete", "CarShowroom"]
     if short == "ActivitySpecificScreenAccessTest": return ["Construction", "Concrete", "CarShowroom"]
@@ -122,7 +122,8 @@ for item in source:
     code=(ROOT/"src/test/java"/(name.replace(".","/")+".java")).read_text(encoding="utf-8-sig")
     if re.search(r"BranchProfiles\.selected\(\)\s*\.orElseThrow",code) or "TaxReviewTest" in short:
         rule["profile"]=True
-    if short=="SalesNetBasedDraftTest":rule["taxes"]=["NetBased"]
+    if short in ("SalesNetBasedDraftTest", "PurchaseNetBasedDraftTest"):
+        rule.update(taxes=["NetBased"], discounts=["Transaction"])
     if short in ("RestaurantDiscountReferenceTest","RestaurantDiscountReportContentTest","TableQrReportContentTest"):
         rule.update(taxes=["NetBased"],additional=False)
     if short in ("ConcreteOperationalReportTest","ConcreteReservationReportTest","ReservationProgressReportContentTest","ItemStagnationReportContentTest","CostCenterReportContentTest","AdvanceConsumptionReportContentTest"):

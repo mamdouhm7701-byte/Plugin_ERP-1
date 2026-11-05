@@ -40,6 +40,7 @@ public final class BusinessStabilityLauncher {
             request.put("level", choice.level());
             request.put("execution", choice.execution());
             request.put("workers", choice.workers());
+            request.put("resourceProtection", choice.resourceProtection());
             Path config = output.resolve("request.json");
             Files.writeString(config, new JSONObject(request).toString(2));
             var rounds = new ArrayList<Map<String, Object>>();

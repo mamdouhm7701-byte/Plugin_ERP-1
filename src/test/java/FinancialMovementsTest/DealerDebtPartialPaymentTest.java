@@ -89,11 +89,12 @@ public final class DealerDebtPartialPaymentTest extends FinancialScenarioTest {
                     supplier ? "تقرير أعمار ديون الموردين" : "تقرير أعمار ديون العملاء",
                     supplier ? "supplierDebtAgingReport" : "customerDebtAgingReport");
             report.choose(supplier ? "المورد" : "العميل", dealer.name());
-            report.date("الي تاريخ", date);
+            boolean period = report.asOfDate(date, date);
             report.show("استعراض");
             var filters = (Map<?, ?>) report.requestedFilters().get("filters");
             Assert.assertEquals(filters.get("dealerId"), dealer.id());
             Assert.assertEquals(filters.get("toDate"), date);
+            if (period) Assert.assertEquals(filters.get("fromDate"), date);
             var cells = report.allPages(10);
             if (full) {
                 ReportTableAssertions.excludes(cells, dealer.name());

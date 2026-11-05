@@ -1,5 +1,7 @@
 # Test coverage and evidence
 
+Current review package (2026-11-04): [SALES-IMPORT-001 manual tests r2](../features/SALES-IMPORT-001/MANUAL_TEST_CASES.md) contains 10 practical scenario families supporting the short Story and one-screen design. All remain Designed / Not implemented / Not executed. The earlier 31-family/72-combination r1 matrix is archived developer reference, not a mandatory user-review or execution count. [Traceability r2](../features/SALES-IMPORT-001/TRACEABILITY_MATRIX.md) maps 8 requirements and 8 acceptance criteria.
+
 Revision 1, 2026-11-01. This is a static inventory and coverage map, not a test result. All current scenarios remain **NOT EXECUTED DURING ONBOARDING**. Baseline details and raw-file fingerprints: [SOURCE_BASELINE.json](SOURCE_BASELINE.json).
 
 ## Source inventory

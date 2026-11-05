@@ -1,0 +1,33 @@
+{
+  "feature_id": "SALES-IMPORT-001",
+  "source_revision": "r1",
+  "date": "2026-11-04",
+  "purpose": "Readable Arabic presentation only; no requirement or approval change",
+  "source_hashes": {
+    "USER_STORY.md": "948ee7745f6f23648b99dc0826db0de2be75c4514588d2fadd6005d673b415bc",
+    "MANUAL_TEST_CASES.md": "53a7f29d36da977ed74511e9b66c6f0f1064256b0c0dbe7e892351a5e73f4c04"
+  },
+  "presentation_pdf": "artifacts/SALES_IMPORT_001_r1_Arabic_Review.pdf",
+  "presentation_sha256": "f390375992b15bafc60156f98106c751e6208ec8e3c8ade816f286de39cc535c",
+  "pages": 33,
+  "sections": {
+    "summary": "1",
+    "full_story": "2-13",
+    "manual_cases": "14-30",
+    "financial_examples": "31-33"
+  },
+  "visual_review": "33 rendered pages inspected via three contact sheets and representative detail; RTL glyphs, cards, margins and footers readable",
+  "text_integrity": {
+    "requirement_ids": 16,
+    "acceptance_ids": 15,
+    "manual_case_ids": 31,
+    "clickable_links": 3
+  },
+  "rendering": "Local headless HTML-to-PDF for Arabic shaping; network blocked; no ERP interaction",
+  "project_tests_executed": false,
+  "requirements_changed": false,
+  "approval_granted": false,
+  "status": "HISTORICAL_SUPERSEDED",
+  "superseded_by": "User Story r2 / UI-D2",
+  "reason": "User requested a compact Story and simpler screen; r1 PDF is no longer current review."
+}

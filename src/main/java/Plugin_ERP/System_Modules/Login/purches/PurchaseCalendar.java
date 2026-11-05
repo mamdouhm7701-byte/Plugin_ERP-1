@@ -125,6 +125,11 @@ final class PurchaseCalendar {
 
     void selectListFilter(String name, String value, Runnable awaitListReady, WebDriverWait ready) {
         awaitListReady.run();
+        if (Plugin_ERP.Util.AppDatePicker.hasRange(driver)) {
+            new Plugin_ERP.Util.AppDatePicker(driver).selectBoundary(name, value);
+            awaitListReady.run();
+            return;
+        }
         WebElement hidden = driver.findElement(By.cssSelector("input[name='" + name + "']"));
         if (value.equals(hidden.getDomProperty("value"))) return;
         selectDate(hidden, value);

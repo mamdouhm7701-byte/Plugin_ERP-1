@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: يجمع حالات التقارير الموجودة التي تغير من تاريخ أو إلى تاريخ وتتأكد أن الحركة تظهر أو تختفي حسب الفترة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  7 حالات مستقلة، مع تجهيز وتنظيف البيانات الأصليين لكل كلاس.
+  لا يشمل اختبار فتح التقارير فقط أو مطابقة تاريخ داخل صف دون تغيير الفترة.
+  تشغيل التقارير المشتركة: اختر Common reports.
+  ركود الأصناف: نشاط عام وضريبة على الصافي؛ اختر Public item stagnation فقط.
+  خصومات المطاعم: نشاط مطاعم؛ اختر Restaurant discounts فقط.
+  لا تشغل الأجزاء الخاصة بالنشاطين على نفس الفرع؛ هذا الملف لا يغير نوع النشاط.
+  حالة تاريخ الولاء غير مضافة لأن تنظيف حركات الولاء محجوب بمشكلة معروفة.
+  HR مستقل ولا يدخل هذا الملف.
+-->
+<suite name="Report date range filters" parallel="none" configfailurepolicy="continue">
+    <!-- With a selected business profile, reuse the existing activity/tax applicability rules. -->
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy"/>
+    </listeners>
+    <test name="Common reports" preserve-order="true">
+        <classes>
+            <class name="Invoice.AdvanceConsumptionReportContentTest">
+                <methods>
+                    <include name="earlierEndDateExcludesPreviouslyVisibleCashOrder"/>
+                    <include name="laterStartDateExcludesPreviouslyVisibleCashOrder"/>
+                </methods>
+            </class>
+            <class name="Invoice.PlanningProgressReportContentTest">
+                <methods>
+                    <include name="quotationFromDateExcludesEarlierSource"/>
+                    <include name="salesOrderToDateExcludesLaterSource"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    <test name="Public item stagnation" preserve-order="true">
+        <classes>
+            <class name="Invoice.ItemStagnationReportContentTest">
+                <methods>
+                    <include name="earlierEndDateRemovesPreviouslyVisibleSale"/>
+                    <include name="sameDayEndDateIncludesPreviouslyVisibleSale"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    <test name="Restaurant discounts" preserve-order="true">
+        <classes>
+            <class name="SpecialSalesTest.RestaurantDiscountReportContentTest">
+                <methods>
+                    <include name="earlierEndDateRemovesPreviouslyVisibleDiscountInvoice"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

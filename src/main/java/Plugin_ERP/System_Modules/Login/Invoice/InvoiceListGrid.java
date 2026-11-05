@@ -142,8 +142,7 @@ final class InvoiceListGrid {
                                     || column.contains("code")
                                     || column.contains("تاريخ")
                                     || column.contains("date")
-                            ? normalizeComparableText(values.get(i - 1))
-                                    .compareTo(normalizeComparableText(values.get(i)))
+                            ? compareOrderedValues(column, values.get(i - 1), values.get(i))
                             : compareCellValues(values.get(i - 1), values.get(i));
             if (ascending ? comparison > 0 : comparison < 0) {
                 return false;
@@ -244,10 +243,8 @@ final class InvoiceListGrid {
         int visibleIndex = 0;
         for (int i = 0; i < headers.size(); i++) {
             if (!isDisplayed(headers.get(i)) || headers.get(i).getText().trim().isEmpty()) continue;
-            String headerText = cleanHeaderText(headers.get(i).getText());
-            if (headerText.equalsIgnoreCase(columnName)
-                    || headerText.contains(columnName)
-                    || columnName.contains(headerText)) {
+            String headerText = columnKey(headers.get(i).getText());
+            if (headerText.equals(columnKey(columnName))) {
                 return visibleIndex;
             }
             visibleIndex++;
@@ -295,19 +292,41 @@ final class InvoiceListGrid {
     }
 
     WebElement findColumnHeader(String columnName) {
-        return driver.findElements(GRID_HEADERS).stream()
-                .filter(InvoiceListGrid::isDisplayed)
-                .filter(
-                        header ->
-                                cleanHeaderText(header.getText())
-                                                .contains(cleanHeaderText(columnName))
-                                        || cleanHeaderText(columnName)
-                                                .contains(cleanHeaderText(header.getText())))
-                .findFirst()
-                .orElseThrow(
-                        () ->
-                                new IllegalStateException(
-                                        "Invoice table column not found: " + columnName));
+        var visible =
+                driver.findElements(GRID_HEADERS).stream()
+                        .filter(InvoiceListGrid::isDisplayed)
+                        .filter(header -> !cleanHeaderText(header.getText()).isBlank())
+                        .toList();
+        String requested = columnKey(columnName);
+        var exact =
+                visible.stream()
+                        .filter(header -> columnKey(header.getText()).equals(requested))
+                        .toList();
+        var matches =
+                exact.isEmpty()
+                        ? visible.stream()
+                                .filter(
+                                        header ->
+                                                columnKey(header.getText()).contains(requested)
+                                                        || requested.contains(
+                                                                columnKey(header.getText())))
+                                .toList()
+                        : exact;
+        if (matches.size() != 1)
+            throw new IllegalStateException("اسم عمود الفواتير غير واضح: " + columnName);
+        return matches.getFirst();
+    }
+
+    private String columnKey(String text) {
+        String key = cleanHeaderText(text);
+        return java.util.Set.of("التاريخ", "تاريخ الحركة").contains(key) ? "transactionDate" : key;
+    }
+
+    int compareOrderedValues(String column, String left, String right) {
+        if (column.contains("تاريخ") || column.contains("date"))
+            return Plugin_ERP.Util.DocumentDates.parse(left)
+                    .compareTo(Plugin_ERP.Util.DocumentDates.parse(right));
+        return compareCellValues(left, right);
     }
 
     String cleanHeaderText(String text) {

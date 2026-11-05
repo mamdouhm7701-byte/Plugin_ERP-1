@@ -138,7 +138,11 @@ public class NativeInteractiveSuiteListener implements IAlterSuiteListener, IExe
                             / (1024d * 1024 * 1024);
             int requested = Integer.parseInt(choice[1]);
             int workers =
-                    safeWorkers(requested, freeGb, Runtime.getRuntime().availableProcessors());
+                    WorkerResourcePolicy.select(
+                            requested,
+                            freeGb,
+                            Runtime.getRuntime().availableProcessors(),
+                            choice.length < 4 || Boolean.parseBoolean(choice[3]));
             Path output = project.resolve("target/validation/native-" + UUID.randomUUID());
             pinEvidenceOutput(output);
             var profile = Plugin_ERP.BranchProfiles.BranchProfiles.selected();

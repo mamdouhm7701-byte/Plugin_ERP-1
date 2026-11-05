@@ -161,7 +161,8 @@ public class PointOfSaleTest extends SpecialSalesScenario {
                 stored.get("transactionChannel").toString().toLowerCase(java.util.Locale.ROOT),
                 "pos",
                 "مطابقة قناة البيع");
-        number(data.balance(item, 1), "999");
+        StockBalanceWait.await(
+                () -> data.balance(item, 1), "999", java.time.Duration.ofSeconds(30));
         try {
             customerBalance(stored.get("net").toString());
         } catch (AssertionError failure) {

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: يعرض حالات الريجريشن وتركيبات البيزنس في شجرة TestNG الأصلية داخل IntelliJ مع تجهيز وتنظيف فرع لكل جولة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Regression and remaining business combinations" parallel="none" configfailurepolicy="continue">
+    <listeners><listener class-name="SuiteSupport.BusinessMatrixSuiteListener"/></listeners>
+</suite>

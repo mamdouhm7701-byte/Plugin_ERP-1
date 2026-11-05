@@ -350,6 +350,10 @@ public class SalesModulePage extends AbstractForSales {
         documentList.slListText(name, text);
     }
 
+    public Map<String, Object> slCodeFilterEvidence(String expected) {
+        return documentList.slCodeFilterEvidence(expected);
+    }
+
     @Step("اختيار {value} من فلتر {group}")
     public void slListRadio(String group, String value) {
         documentList.slListRadio(group, value);

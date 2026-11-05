@@ -25,6 +25,10 @@ Revision 1, 2026-11-01. SRC describes the automation client, TEST describes exis
 | BR-HR-004 | Do not infer automatic salary deduction merely from absence/vacation. Advance deduction follows recorded schedule. Employee gender is optional per documented owner clarification. | DOC: [HR rules](../hr/BUSINESS_RULES_AR.md). Verify exact workflow/required markers in relevant source and approved request. |
 | BR-HR-005 | Payroll detail net/gross field labels temporarily follow documented display interpretation; independent final-pay checks remain separate. | DOC: [HR rules](../hr/BUSINESS_RULES_AR.md). Temporary interpretation is not final approval of labels or proof of an application defect. |
 
+## Planned sales import — user-confirmed intent (2026-11-04)
+
+[SALES-IMPORT-001 Story r2](../features/SALES-IMPORT-001/USER_STORY.md) preserves the user-confirmed ordinary-invoice import, three tax policies, both discount dimensions, preview/save, all-file validation blocking and partial credit collection. Proportional ItemBased mixed taxable/exempt transaction discount remains intended new behavior; the current oracle does not implement it. The simplified Story introduces no additional user-facing workflow or specific new rounding architecture. Existing financial/service rules must be verified during preparation. Story r2 approval is pending.
+
 ## Unresolved business areas
 
 - Full permission/role matrix, segregation of duties and approval state transitions are not established by the available targeted tests.

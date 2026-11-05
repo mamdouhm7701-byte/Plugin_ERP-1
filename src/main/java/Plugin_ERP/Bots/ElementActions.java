@@ -176,6 +176,7 @@ public class ElementActions {
     }
 
     public void typeTextAndVerify(By locator, String value) {
+        if (Plugin_ERP.Util.AppDatePicker.selectForLocator(driver, locator, value)) return;
         textEntry.enter(locator, value, true);
     }
 

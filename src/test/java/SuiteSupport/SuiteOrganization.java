@@ -74,9 +74,13 @@ final class SuiteOrganization {
             return array(rule, "activities").isEmpty()
                     && !rule.optBoolean("profile")
                     && !rule.has("additional")
+                    && !rule.has("discounts")
                     && !rule.has("taxes");
         var activities = array(rule, "activities").toList();
         if (!activities.isEmpty() && !activities.contains(request.activity().code())) return false;
+        if (rule.has("discounts")
+                && !array(rule, "discounts").toList().contains(request.discount().code()))
+            return false;
         if (rule.has("taxes")
                 && !rule.getJSONArray("taxes").toList().contains(request.tax().code()))
             return false;
@@ -112,6 +116,12 @@ final class SuiteOrganization {
                     + array(rule, "taxes")
                     + "؛ المختار "
                     + request.tax().code();
+        if (rule.has("discounts")
+                && !array(rule, "discounts").toList().contains(request.discount().code()))
+            return "تحتاج نوع خصم مختلف: "
+                    + array(rule, "discounts")
+                    + "؛ المختار "
+                    + request.discount().code();
         return "تحتاج "
                 + (rule.optBoolean("additional") ? "تفعيل" : "إيقاف")
                 + " الضريبة الإضافية للمطاعم.";

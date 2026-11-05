@@ -102,6 +102,7 @@ public class InvoiceListTestCases extends SalesListActions {
             if (data.read(r).get("code").toString().contains(part)) expected.add(r.id());
         Assert.assertFalse(expected.isEmpty());
         page.slListText("filteredCode", part);
+        verifySubmittedCodeFilter(part);
         page.slWaitListIds(expected);
     }
 
@@ -135,12 +136,12 @@ public class InvoiceListTestCases extends SalesListActions {
     }
 
     @Test
-    @Story("خيارات حجم الصفحة تساوي خمسة وعشرين وخمسين ومائة وخمسمائة")
+    @Story("خيارات حجم الصفحة تساوي خمسة عشر وخمسة وعشرين وخمسين ومائة وخمسمائة")
     public void InvoicePageSizeOptionsAreExpected() {
         var a = seed(1);
         scoped(a);
         Assert.assertEquals(
-                new HashSet<>(list().getInvoicePageSizeOptions()), Set.of(25, 50, 100, 500));
+                new HashSet<>(list().getInvoicePageSizeOptions()), Set.of(15, 25, 50, 100, 500));
     }
 
     @Test

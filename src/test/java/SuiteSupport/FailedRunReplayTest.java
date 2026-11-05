@@ -12,9 +12,13 @@ import org.testng.xml.*;
 
 public class FailedRunReplayTest {
     @Test
-    public void automaticReplayIsLimitedToIdeAndFailedSuiteFiles() {
-        Assert.assertTrue(
-                FailedRunReplayListener.retryFile("C:\\workspace\\temp-testng-customsuite.xml"));
+    public void automaticReplayRequiresAnExplicitFailedSuiteIdentity() {
+        var suite = new XmlSuite();
+        suite.setFileName("C:\\workspace\\temp-testng-customsuite.xml");
+        suite.setName("Default Suite");
+        Assert.assertFalse(FailedRunReplayListener.retrySuite(suite));
+        suite.setName("Failed suite [Default Suite]");
+        Assert.assertTrue(FailedRunReplayListener.retrySuite(suite));
         Assert.assertTrue(
                 FailedRunReplayListener.retryFile("target/test-output/testng-failed.xml"));
         Assert.assertFalse(

@@ -2664,5 +2664,20 @@
     "verification_log": "target/replay-scope-fixes-verify.log",
     "open": "Partial-code result semantics require live replay. The expected rows are unchanged.",
     "baseline_advanced": false
+  },
+  "ide_replay_guard_update": {
+    "source_head": "2ea7eebead1077f9899c6a77d42634a6cbab747f",
+    "scope": "Ordinary IntelliJ temporary suites bypass saved failed-run context. Recognized failed suites and the explicit replay configuration retain replay behavior.",
+    "verification": "target/ide-replay-guard.log and target/ide-replay-guard-format.log",
+    "baseline_advanced": false
+  },
+  "github_visual_monitoring": {
+    "date": "2026-11-05",
+    "source_head": "2ea7eebead1077f9899c6a77d42634a6cbab747f",
+    "scope": "Private authenticated visual artifacts, desktop existing-run monitoring and actual TestNG counters",
+    "verification": "1511 local tests passed; final formatting checked separately; two Node transport contracts passed",
+    "remote_evidence": "Latest inspected Cloud smoke completed successfully. Previous Test authentication received no HTTP response before tests or branch creation.",
+    "unverified": "Visual artifact publication requires a new workflow after pushing changes. No CI dispatch or live ERP operation performed.",
+    "baseline_advanced": false
   }
 }

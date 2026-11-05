@@ -1,0 +1,5 @@
+name: ERP visual run
+description: Runs the existing ERP entry and publishes authenticated visual snapshots during execution.
+runs:
+  using: node24
+  main: index.cjs

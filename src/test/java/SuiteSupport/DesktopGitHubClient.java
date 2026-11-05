@@ -11,6 +11,29 @@ final class DesktopGitHubClient implements AutoCloseable {
 
     record Receipt(String repository, long id, String url) {}
 
+    static Receipt reference(String repository, String entered) {
+        String value = entered.strip();
+        if (value.matches("[0-9]+")) {
+            if (!DesktopGitHubRequest.validRepository(repository))
+                throw new IllegalArgumentException("اكتب اسم المستودع أو استخدم رابط الرن كاملًا");
+        } else {
+            var match =
+                    java.util.regex.Pattern.compile(
+                                    "https://github\\.com/([^/]+/[^/]+)/actions/runs/([0-9]+)(?:\\?[^#]*)?")
+                            .matcher(value);
+            if (!match.matches())
+                throw new IllegalArgumentException("استخدم رابط رن GitHub أو رقمه");
+            repository = match.group(1);
+            value = match.group(2);
+            if (!DesktopGitHubRequest.validRepository(repository))
+                throw new IllegalArgumentException("رابط المستودع غير صحيح");
+        }
+        long id = Long.parseLong(value);
+        if (id < 1) throw new IllegalArgumentException("رقم الرن غير صحيح");
+        return new Receipt(
+                repository, id, "https://github.com/" + repository + "/actions/runs/" + id);
+    }
+
     record Progress(String status, String conclusion, String step, String url) {
         boolean completed() {
             return status.equals("completed");
@@ -20,6 +43,77 @@ final class DesktopGitHubClient implements AutoCloseable {
     private final DesktopCommands.Executor executor;
     private final Map<String, String> authentication = new HashMap<>();
     private boolean authenticated;
+    private long previewArtifact;
+    private DesktopLiveSnapshot previewSnapshot;
+
+    Optional<DesktopLiveSnapshot> preview(Receipt receipt) throws Exception {
+        var run =
+                new JSONObject(
+                        api(
+                                "repos/" + receipt.repository() + "/actions/runs/" + receipt.id(),
+                                "GET",
+                                null));
+        if (run.getLong("id") != receipt.id())
+            throw new IllegalStateException("Different preview run");
+        String name = "erp-live-preview-" + receipt.id() + "-" + run.getInt("run_attempt");
+        var artifacts =
+                new JSONObject(
+                        api(
+                                "repos/"
+                                        + receipt.repository()
+                                        + "/actions/runs/"
+                                        + receipt.id()
+                                        + "/artifacts?per_page=100",
+                                "GET",
+                                null));
+        JSONObject selected = null;
+        for (Object item : artifacts.getJSONArray("artifacts")) {
+            var artifact = (JSONObject) item;
+            if (name.equals(artifact.optString("name"))
+                    && !artifact.optBoolean("expired")
+                    && artifact.optLong("size_in_bytes") <= 8_000_000
+                    && (selected == null || artifact.getLong("id") > selected.getLong("id")))
+                selected = artifact;
+        }
+        if (selected == null) return Optional.empty();
+        long id = selected.getLong("id");
+        if (id == previewArtifact && previewSnapshot != null) return Optional.of(previewSnapshot);
+        var folder =
+                java.nio.file.Path.of(
+                                "target/github-preview-cache",
+                                Long.toString(receipt.id()),
+                                Long.toString(id))
+                        .toAbsolutePath();
+        java.nio.file.Files.createDirectories(folder);
+        var result =
+                executor.run(
+                        List.of(
+                                DesktopCommands.gh(),
+                                "run",
+                                "download",
+                                Long.toString(receipt.id()),
+                                "--repo",
+                                receipt.repository(),
+                                "--name",
+                                name,
+                                "--dir",
+                                folder.toString()),
+                        authentication,
+                        "");
+        if (result.exit() != 0) return Optional.empty();
+        previewSnapshot = DesktopLiveSnapshot.read(folder);
+        previewArtifact = id;
+        try (var files = java.nio.file.Files.list(folder)) {
+            for (var file : files.toList())
+                if (java.nio.file.Files.isRegularFile(file)
+                        && (file.getFileName().toString().equals("state.json")
+                                || file.getFileName()
+                                        .toString()
+                                        .matches("browser-[0-9]+\\.(jpg|json)")))
+                    java.nio.file.Files.deleteIfExists(file);
+        }
+        return Optional.of(previewSnapshot);
+    }
 
     DesktopGitHubClient() {
         this(DesktopCommands::run);

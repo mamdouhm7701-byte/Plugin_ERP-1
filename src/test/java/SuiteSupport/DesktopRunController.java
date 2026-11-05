@@ -21,6 +21,54 @@ final class DesktopRunController {
     private DesktopGitHubClient.Receipt receipt;
     private Timer poll;
 
+    private record RemoteUpdate(
+            DesktopGitHubClient.Progress progress, DesktopLiveSnapshot preview) {}
+
+    void watch() {
+        if (busy) return;
+        String entered =
+                JOptionPane.showInputDialog(
+                        parent,
+                        "حط رابط رن GitHub أو رقمه",
+                        "متابعة تشغيل موجود",
+                        JOptionPane.PLAIN_MESSAGE);
+        if (entered == null || entered.isBlank()) return;
+        final DesktopGitHubClient.Receipt selected;
+        try {
+            selected = DesktopGitHubClient.reference(github.repository(), entered);
+        } catch (IllegalArgumentException invalid) {
+            JOptionPane.showMessageDialog(parent, invalid.getMessage());
+            return;
+        }
+        busy = true;
+        remoteActive = true;
+        monitor.start(true, "جاري الاتصال بالتشغيل المختار على GitHub");
+        showMonitor.run();
+        changed.run();
+        new SwingWorker<DesktopGitHubClient.Progress, Void>() {
+            protected DesktopGitHubClient.Progress doInBackground() throws Exception {
+                return client.progress(selected);
+            }
+
+            protected void done() {
+                try {
+                    var state = get();
+                    receipt = selected;
+                    monitor.remote(state);
+                    summary.status("متابعة الرن المختار. إعدادات الاختيار تخص التشغيل القادم.");
+                    openState(true, "افتح الرن على GitHub");
+                    poll = new Timer(15000, event -> refreshRemote());
+                    poll.start();
+                    refreshRemote();
+                } catch (Exception failure) {
+                    busy = false;
+                    monitor.error(DesktopGitHubPanel.message(failure));
+                }
+                changed.run();
+            }
+        }.execute();
+    }
+
     DesktopRunController(
             Component parent,
             DesktopRunForm form,
@@ -172,16 +220,27 @@ final class DesktopRunController {
     private void refreshRemote() {
         if (polling || receipt == null || receipt.id() == 0) return;
         polling = true;
-        new SwingWorker<DesktopGitHubClient.Progress, Void>() {
-            protected DesktopGitHubClient.Progress doInBackground() throws Exception {
-                return client.progress(receipt);
+        new SwingWorker<RemoteUpdate, Void>() {
+            protected RemoteUpdate doInBackground() throws Exception {
+                var progress = client.progress(receipt);
+                DesktopLiveSnapshot snapshot = null;
+                try {
+                    snapshot = client.preview(receipt).orElse(null);
+                } catch (Exception unavailable) {
+                    Plugin_ERP.Bots.LogUtils.debug(
+                            "GitHub visual update unavailable: "
+                                    + unavailable.getClass().getSimpleName());
+                }
+                return new RemoteUpdate(progress, snapshot);
             }
 
             protected void done() {
                 polling = false;
                 try {
-                    var progress = get();
+                    var update = get();
+                    var progress = update.progress();
                     monitor.remote(progress);
+                    if (update.preview() != null) monitor.preview(update.preview());
                     if (progress.completed()) {
                         poll.stop();
                         busy = false;

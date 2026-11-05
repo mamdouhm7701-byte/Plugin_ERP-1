@@ -514,3 +514,11 @@ The earlier full-check log has no conclusive completion marker and is not claime
 - 2026-11-05: Corrected report text-date routing, invoice header identity/date aliases and numeric/date ordering; added page-size 15 coverage; moved empty-branch draft calculations onto existing owned API fixture/scenario cleanup; qualified unknown-login names through LoginUsernames. Kept unresolved partial-code, persisted-tax, wrong-activity replay and report/network failures visible. See docs/testing/evidence/filter-and-draft-corrections-2026-11-05.md. No live run started or baseline advanced.
 
 - 2026-11-05: Scoped reservation progress to Concrete with NetBased tax, applied existing business applicability rules before failed-run branch planning, and recorded omitted methods separately. Declared the two draft suites' existing discount/tax requirements. Added request evidence to partial-code filtering while preserving its row checks. Focused verification passed 23 tests.
+
+- 2026-11-05: Fixed IntelliJ single-test launches being intercepted as saved failed-run replays. Temporary suites require an explicit failed-suite identity. Focused local tests and formatting passed.
+
+## 2026-11-05 - Private GitHub visual monitoring
+
+- Added authenticated periodic browser snapshots, actual test counters and attach-by-run-link monitoring to ERP Studio. Login screens are excluded; the existing Java run/cleanup entry remains in use.
+- Read-only GitHub inspection confirmed the latest Cloud smoke succeeded. Previous Test authentication failed without an HTTP response before any test or branch creation.
+- Local suite: 1511 tests passed; two Node contracts passed. Remote publication remains unverified until a new workflow runs with these changes. No commit, push, CI dispatch or live ERP mutation. Historical baseline retained; unrelated working changes preserved.

@@ -60,6 +60,8 @@ public final class BrowserSessionHealth {
                             Object result) {
                         if (recorder != null)
                             recorder.afterAnyCall(target.getOriginal(), method, args, result);
+                        if (!method.getName().equals("quit"))
+                            LiveBrowserPreview.capture(session.raw());
                     }
                 };
         var decorated = decorator.decorate(session.raw());

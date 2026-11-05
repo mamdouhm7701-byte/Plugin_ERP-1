@@ -31,6 +31,14 @@ The API contract follows [GitHub's workflow dispatch documentation](https://docs
 - The window refuses normal closure during a local run; it does not force-kill the test or skip cleanup. Closing remote monitoring stops polling without cancelling GitHub. Unexpected local process termination still requires the existing recovery procedure.
 - The completion label uses the existing verified round marker, so process exit alone cannot claim successful cleanup. The files button opens that run's output folder; it is not a generated HTML report button.
 
+## Visual GitHub monitoring
+
+The monitoring page includes `المتصفحات مباشرة`. Private-repository workflows publish a replacement `erp-live-preview-<run>-<attempt>` artifact about every 15 seconds. The desktop polls the exact run and attempt, reads the matching artifact, and displays browser images, per-image capture time, current cases and actual TestNG counters. Transfer delays can extend refresh time. `تابع رن موجود` accepts a GitHub run link or a run number for the entered repository. Older workflows provide their normal job status until a workflow containing visual publication runs.
+
+The local JavaScript action reuses the existing SHA-pinned `upload-artifact` executable downloaded by the GitHub runner. Its installed path is checked. A missing uploader or a failed preview transfer produces a warning while the existing `GitHubBusinessRun` entry continues. Java dependencies and cleanup orchestration use their existing paths. The transport sends the state and at most eight recent browser images. Preview files have one-day retention and use GitHub artifact access controls.
+
+Screenshots are sampled on the owning Selenium thread after normal browser commands, resized to 1000 pixels wide, and skip login URLs and visible password fields. This is a periodically refreshed visual preview. The current implementation does not provide an interactive remote browser or continuous video. Frame capture times remain visible when a browser has finished its work. Actual GitHub publication needs verification after pushing these changes. Local verification covers image selection, timestamps, login/password exclusion, attempt identity, input validation and the snapshot transport.
+
 ## Initial scope and limits
 
 Revision 2 local verification completed on 2026-11-05: `mvn -Derp.build.directory=target/desktop-studio-build -Pci verify` passed all 1474 tests with zero failures, errors or skips. The isolated output log is `target/desktop-studio-final-verify.log`. A final button-label-only adjustment removes a font-dependent arrow glyph.

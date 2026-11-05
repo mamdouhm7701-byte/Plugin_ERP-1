@@ -10,6 +10,7 @@ final class DesktopGitHubPanel extends DesktopTheme.Card {
     private final JComboBox<String> runner =
             new JComboBox<>(new String[] {"جهاز GitHub العادي", "جهاز خاص متصل بـGitHub"});
     private final JButton check = DesktopTheme.button("تحقق من الاتصال", false);
+    final JButton watch = DesktopTheme.button("تابع رن موجود", false);
     private final JLabel state =
             DesktopTheme.label("الاتصال لم يتم التحقق منه", 13, DesktopTheme.MUTED, false);
     private final DesktopGitHubClient client;
@@ -31,7 +32,10 @@ final class DesktopGitHubPanel extends DesktopTheme.Card {
                         "GitHub بيشغّل النسخة المرفوعة على الفرع المختار. بيانات دخول ERP بتتاخد من أسرار Cloud أو Test على GitHub، مش من جهازك."),
                 BorderLayout.CENTER);
         var footer = DesktopTheme.transparent(new BorderLayout(12, 0));
-        footer.add(check, BorderLayout.LINE_END);
+        var buttons = DesktopTheme.transparent(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        buttons.add(check);
+        buttons.add(watch);
+        footer.add(buttons, BorderLayout.LINE_END);
         footer.add(state, BorderLayout.CENTER);
         body.add(footer, BorderLayout.SOUTH);
         add(body, BorderLayout.CENTER);
@@ -130,6 +134,10 @@ final class DesktopGitHubPanel extends DesktopTheme.Card {
 
     boolean ready() {
         return checked.equals(identity()) && !checked.isBlank();
+    }
+
+    String repository() {
+        return repository.getText().strip();
     }
 
     void onChange(Runnable callback) {

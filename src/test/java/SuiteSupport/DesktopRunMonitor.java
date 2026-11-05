@@ -18,6 +18,8 @@ final class DesktopRunMonitor extends JPanel {
     private final JTextArea log = new JTextArea();
     private final DefaultListModel<String> events = new DefaultListModel<>();
     private final JProgressBar progress = new JProgressBar();
+    private final JTabbedPane tabs = new JTabbedPane();
+    private final DesktopLiveView live = new DesktopLiveView();
     private Instant started;
     private int passedCount, failedCount, skippedCount;
     private final Timer clock;
@@ -43,7 +45,7 @@ final class DesktopRunMonitor extends JPanel {
         counters.add(metric("فشلت", failed));
         counters.add(metric("لم تُنفّذ", skipped));
         middle.add(counters, BorderLayout.NORTH);
-        var tabs = new JTabbedPane();
+        tabs.addTab("المتصفحات مباشرة", live);
         var recent = new JList<>(events);
         recent.setFixedCellHeight(43);
         recent.setBackground(Color.WHITE);
@@ -107,6 +109,9 @@ final class DesktopRunMonitor extends JPanel {
     }
 
     void start(boolean remote, String summary) {
+        live.reset();
+        tabs.setEnabledAt(0, remote);
+        tabs.setSelectedIndex(remote ? 0 : 1);
         passedCount = failedCount = skippedCount = 0;
         passed.setText(remote ? "—" : "0");
         failed.setText(remote ? "—" : "0");
@@ -163,6 +168,20 @@ final class DesktopRunMonitor extends JPanel {
                                 + " — افتح تشغيل GitHub للتقرير والملفات"
                         : state.step());
         if (state.completed()) stop();
+    }
+
+    void preview(DesktopLiveSnapshot snapshot) {
+        live.showSnapshot(snapshot);
+        var state = snapshot.state();
+        passed.setText(Integer.toString(state.optInt("passed")));
+        failed.setText(Integer.toString(state.optInt("failed")));
+        skipped.setText(Integer.toString(state.optInt("skipped")));
+        String message = state.optString("problem");
+        if (message.isBlank()) message = state.optString("phase");
+        var active = state.optJSONArray("active");
+        if (active != null && !active.isEmpty())
+            message += "\n" + active.getJSONObject(0).optString("label");
+        current.setText(message);
     }
 
     void acceptedWithoutIdentity() {

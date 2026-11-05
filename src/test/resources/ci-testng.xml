@@ -142,6 +142,8 @@
             <class name="Plugin_ERP.System_Modules.Login.Coverage.ReportDateControlsTest"/>
             <class name="Plugin_ERP.System_Modules.Login.Invoice.InvoiceListGridTest"/>
             <class name="Plugin_ERP.System_Modules.Login.Invoice.SalesCodeFilterEvidenceTest"/>
+            <class name="Plugin_ERP.Util.LiveBrowserPreviewTest"/>
+            <class name="SuiteSupport.DesktopLivePreviewTest"/>
             <class name="SuiteSupport.BrowserLifecycleTest"/>
             <class name="SuiteSupport.ParallelIsolationTest"/>
             <class name="SuiteSupport.ParallelSuitePlannerTest"/>

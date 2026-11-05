@@ -71,6 +71,7 @@ jobs:
     timeout-minutes: ${{ inputs.runner == 'self-hosted' && 1440 || 360 }}
     env:
       ERP_RUN_OPTIONS: ${{ toJSON(inputs) }}
+      ERP_PRIVATE_REPOSITORY: ${{ github.event.repository.private }}
       ERP_URL: ${{ secrets[format('ERP_{0}_URL', inputs.tenant)] || secrets.ERP_URL }}
       ERP_USERNAME: ${{ secrets[format('ERP_{0}_USERNAME', inputs.tenant)] || secrets.ERP_USERNAME }}
       ERP_PASSWORD: ${{ secrets[format('ERP_{0}_PASSWORD', inputs.tenant)] || secrets.ERP_PASSWORD }}
@@ -104,11 +105,7 @@ jobs:
           mvn --batch-mode --no-transfer-progress dependency:build-classpath '-Dmdep.includeScope=test' '-Dmdep.outputFile=target/github-classpath.txt'
           exit $LASTEXITCODE
       - name: Run selected ERP tests and owned cleanup
-        shell: pwsh
-        run: |
-          $taskCp=(Join-Path $PWD 'target/test-classes')+[IO.Path]::PathSeparator+(Join-Path $PWD 'target/classes')+[IO.Path]::PathSeparator+(Get-Content target/github-classpath.txt -Raw).Trim()
-          & java -Xmx1536m '-Dfile.encoding=UTF-8' '-Dallure.results.directory=target/allure-results' '-Dallure.report.directory=target/allure-report' '-Dreport.mail.enabled=false' '-Dallure.report.generate=true' '-Dallure.report.open=false' -cp $taskCp SuiteSupport.GitHubBusinessRun
-          exit $LASTEXITCODE
+        uses: ./.github/actions/erp-live-preview
       - name: Preserve reports and owned recovery state even on failure
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
@@ -118,6 +115,7 @@ jobs:
           include-hidden-files: false
           if-no-files-found: warn
           path: |
+            target/github-live-preview/
             target/github-run/${{ github.run_id }}-${{ github.run_attempt }}/
             target/validation/
             target/*fixtures*/

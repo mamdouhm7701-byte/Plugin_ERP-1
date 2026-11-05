@@ -61,19 +61,17 @@ final class PurchaseDocumentList {
         page.puButton("عرض التصفية");
         ready.until(
                 d ->
-                        !d.findElements(By.cssSelector("input[name='fromDate']")).isEmpty()
-                                && !d.findElements(By.cssSelector("input[name='toDate']"))
-                                        .isEmpty());
+                        Plugin_ERP.Util.AppDatePicker.hasRange(d)
+                                || !d.findElements(By.cssSelector("input[name='fromDate']"))
+                                                .isEmpty()
+                                        && !d.findElements(By.cssSelector("input[name='toDate']"))
+                                                .isEmpty());
         var from =
                 java.time.LocalDate.parse(
-                        driver.findElement(By.cssSelector("input[name='fromDate']"))
-                                .getDomProperty("value")
-                                .substring(0, 10));
+                        Plugin_ERP.Util.AppDatePicker.readBoundary(driver, "fromDate"));
         var to =
                 java.time.LocalDate.parse(
-                        driver.findElement(By.cssSelector("input[name='toDate']"))
-                                .getDomProperty("value")
-                                .substring(0, 10));
+                        Plugin_ERP.Util.AppDatePicker.readBoundary(driver, "toDate"));
         if (to.isBefore(from))
             throw new AssertionError("Default purchase list date range is invalid");
         var today = java.time.LocalDate.now();

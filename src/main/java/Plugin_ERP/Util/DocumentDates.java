@@ -24,6 +24,16 @@ public final class DocumentDates {
                                     digit >= 0 ? '0' + digit : c == '/' ? '-' : c);
                         });
         String value = normalized.toString();
+        String[] arabicMonths = {
+            "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر",
+            "أكتوبر", "نوفمبر", "ديسمبر"
+        };
+        for (int index = 0; index < arabicMonths.length; index++)
+            if (value.contains(arabicMonths[index]))
+                value =
+                        value.replace(arabicMonths[index], Integer.toString(index + 1))
+                                .strip()
+                                .replaceAll("\\s+", "-");
         DateTimeFormatter iso =
                 DateTimeFormatter.ofPattern("uuuu-M-d", Locale.ROOT)
                         .withResolverStyle(ResolverStyle.STRICT);

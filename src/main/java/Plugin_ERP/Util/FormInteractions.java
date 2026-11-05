@@ -56,6 +56,7 @@ public final class FormInteractions {
     public void type(By locator, String value, boolean blur, InputMode mode) {
         ready.until(
                 driver -> {
+                    if (AppDatePicker.selectForLocator(driver, locator, value)) return true;
                     for (WebElement element : driver.findElements(locator)) {
                         scroll.accept(element);
                         if (!element.isDisplayed() || !element.isEnabled()) continue;

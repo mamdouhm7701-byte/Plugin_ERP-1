@@ -150,12 +150,13 @@ public final class DealerDebtGroupFilterTest extends FinancialScenarioTest {
                     supplier ? "supplierDebtAgingReport" : "customerDebtAgingReport");
             report.choose(supplier ? "المورد" : "العميل", input.party().name());
             report.choose(group.label, chosen.name());
-            report.date("الي تاريخ", input.date());
+            boolean period = report.asOfDate(input.date(), input.date());
             report.show("استعراض");
             var filters = (Map<?, ?>) report.requestedFilters().get("filters");
             Assert.assertEquals(filters.get("dealerId"), input.party().id());
             Assert.assertEquals(filters.get(group.parameter), chosen.id());
             Assert.assertEquals(filters.get("toDate"), input.date());
+            if (period) Assert.assertEquals(filters.get("fromDate"), input.date());
             Assert.assertNull(filters.get(group == Group.AGENT ? "areaId" : "agentId"));
             var cells = report.allPages(10);
             ReportTableAssertions.excludes(cells, input.controlName());

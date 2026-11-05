@@ -1,6 +1,6 @@
 # Automation standards
 
-Revision 3, 2026-11-01. For a requested User Story workflow, only the Story requires approval. Routine authorized fixes/improvements do not require a feature-document gate. This standards update itself does not approve a feature or authorize execution.
+Revision 4, 2026-11-04. For a requested User Story workflow, only the Story requires approval, including referenced UI/UX/design scope. Routine authorized fixes/improvements do not require a feature-document gate. This standards update itself does not approve a feature or authorize execution.
 
 ## Existing conventions (SRC)
 
@@ -19,6 +19,10 @@ Revision 3, 2026-11-01. For a requested User Story workflow, only the Story requ
 6. Monetary assertions must state oracle, tax policy, rounding precision and whether tolerance is allowed. Reuse BigDecimal calculations. `DecimalAmountComparison` is not a blanket license to ignore rounding errors; exact financial scenarios must retain their approved comparison contract.
 7. Reference each automated scenario's manual test ID and approved requirement/acceptance criterion. Record mapping and gaps; never mark all requirements covered merely because each has a test name.
 8. Preserve isolation and runtime performance through existing setup, stable-reference reuse, scheduling and measured evidence. Necessary refinements within authorized scope do not need a second approval; unrelated global changes are outside scope. Do not add arbitrary retries, weaken waits or globally enable unsafe parallelism.
+
+## UI and design verification
+
+For user-facing features, use [UI/UX design standards](UI_UX_DESIGN_STANDARDS.md). Map approved design/interaction criteria and screen states to Arabic manual cases and suitable automation. Keep visual comparison, interaction/data correctness and usability evidence distinct. Use real verified selectors and scoped viewport/state evidence; do not invent a frontend, a pixel-diff framework or a passing visual check from a mockup alone. Design documents/prototypes describe proposals until implementation is observed and verified. Visual refinements within approved scope need no separate approval; retain original business assertions and accessibility/RTL requirements.
 
 ## Readiness and execution boundaries
 

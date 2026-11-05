@@ -76,6 +76,7 @@ public final class HrEmployeePersonalPage {
     }
 
     public void date(String key, String value) {
+        if (new Plugin_ERP.Util.AppDatePicker(driver).selectField(key, value)) return;
         if (key.equals("hireDate")) new HrFormFields(driver).type(key, value);
         else
             new HrCalendar(driver)

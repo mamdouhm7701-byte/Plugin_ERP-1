@@ -33,7 +33,9 @@ final class ProductSaveCapture {
         if(owned){cap.pending++;cap.attempts.push({endpoint:payload.url,values:sent});}
         return dispatch(action,payload,...rest).then(result=>{if(owned){cap.pending--;const entity=result?.data||result;
           cap.saves.push({endpoint:payload.url,id:sent.id||entity?.id||(typeof entity==='string'?entity:null),values:sent});}return result;
-        }).catch(error=>{if(owned){cap.pending--;cap.errors.push(String(error));}throw error;});};
+        }).catch(error=>{if(owned){cap.pending--;const details=error?.response?.data||error?.data;
+          cap.errors.push(JSON.stringify({status:error?.response?.status||error?.status||null,
+            details:details||error?.message||String(error)}));}throw error;});};
       """,
                 marker);
     }

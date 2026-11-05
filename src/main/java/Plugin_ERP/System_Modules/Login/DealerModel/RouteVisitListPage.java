@@ -31,6 +31,8 @@ public final class RouteVisitListPage extends ScreenPage {
     }
 
     public String enteredStartDate() {
+        String selected = new AppDatePicker(driver).fieldValue("fromDate");
+        if (selected != null) return selected;
         return driver.findElement(By.cssSelector("#sidebar-add-new-event input[name='fromDate']"))
                 .getDomProperty("value");
     }

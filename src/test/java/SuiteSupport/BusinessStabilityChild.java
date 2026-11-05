@@ -45,11 +45,21 @@ public final class BusinessStabilityChild {
                         values.getString("level"),
                         values.getString("execution"),
                         target,
-                        values.getInt("workers"));
-        var listener = new RoundListener(choice, output);
+                        values.getInt("workers"),
+                        values.optBoolean("resourceProtection", true));
+        Set<String> matrixMethods = null;
+        if (values.has("matrixMethods")) {
+            matrixMethods = new TreeSet<>();
+            for (Object method : values.getJSONArray("matrixMethods"))
+                matrixMethods.add(method.toString());
+            if (matrixMethods.isEmpty()) throw new IllegalArgumentException("Empty matrix round");
+        }
+        var listener = new RoundListener(choice, output, matrixMethods);
         int exit;
         try {
             var testng = engine();
+            if (Boolean.getBoolean("desktop.run.progress"))
+                testng.addListener(new GitHubRunProgress());
             testng.addListener(listener);
             testng.addListener(new BranchIsolationListener());
             testng.setOutputDirectory(output.resolve("testng").toString());
@@ -88,10 +98,16 @@ public final class BusinessStabilityChild {
         private final BusinessRunDialog.Selection choice;
         private final Path output;
         private boolean cleaned;
+        private final Set<String> matrixMethods;
 
         RoundListener(BusinessRunDialog.Selection choice, Path output) {
+            this(choice, output, null);
+        }
+
+        RoundListener(BusinessRunDialog.Selection choice, Path output, Set<String> matrixMethods) {
             this.choice = choice;
             this.output = output;
+            this.matrixMethods = matrixMethods;
         }
 
         @Override
@@ -103,6 +119,12 @@ public final class BusinessStabilityChild {
         List<XmlSuite> plan(Path project, BusinessRunDialog.Selection selection, Path folder)
                 throws Exception {
             var suites = super.plan(project, selection, folder);
+            if (matrixMethods != null) {
+                BusinessRegressionMatrix.restrict(suites, matrixMethods);
+                if (!BusinessRegressionMatrix.methods(suites).equals(matrixMethods))
+                    throw new IllegalStateException(
+                            "Matrix method scope changed; refusing execution");
+            }
             StabilitySelectionEvidence.write(output, suites, "CAPTURED_BEFORE_RUN");
             var fields = new LinkedHashMap<String, Object>(selection.business().fields());
             fields.putAll(selection.target().description());

@@ -127,6 +127,8 @@ public final class InteractiveTestLauncher {
                     window.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
                     JComboBox<String> level = new JComboBox<>(LEVELS.toArray(String[]::new));
                     JSpinner workers = new JSpinner(new SpinnerNumberModel(3, 1, 6, 1));
+                    JCheckBox protection =
+                            new JCheckBox("Auto-adjust browsers to available RAM/CPU", true);
                     JComboBox<String> displayMode =
                             new JComboBox<>(new String[] {"Headless", "Visible browsers"});
                     JPanel panel = new JPanel(new GridLayout(0, 1, 6, 6));
@@ -134,12 +136,13 @@ public final class InteractiveTestLauncher {
                     panel.add(level);
                     panel.add(new JLabel("Maximum parallel browsers (1â€“6)"));
                     panel.add(workers);
+                    panel.add(protection);
                     panel.add(new JLabel("Browser display"));
                     panel.add(displayMode);
                     panel.add(new JLabel("Independent cases overlap; exceptions stay sequential."));
                     panel.add(
                             new JLabel(
-                                    "Available memory may reduce the actual number; see the Run"
+                                    "Automatic mode may reduce the actual number; see the Run"
                                             + " console."));
                     JButton start = new JButton("Start tests");
                     JButton cancel = new JButton("Cancel");
@@ -163,7 +166,8 @@ public final class InteractiveTestLauncher {
                                         new String[] {
                                             Objects.toString(level.getSelectedItem()),
                                             workers.getValue().toString(),
-                                            Objects.toString(displayMode.getSelectedItem())
+                                            Objects.toString(displayMode.getSelectedItem()),
+                                            Boolean.toString(protection.isSelected())
                                         });
                                 window.dispose();
                             });
@@ -199,17 +203,19 @@ public final class InteractiveTestLauncher {
             System.out.println("Canceled. No tests started.");
             return;
         }
+        var arguments =
+                new ArrayList<>(
+                        command(
+                                powershell(),
+                                project,
+                                selected[0],
+                                Integer.parseInt(selected[1]),
+                                selected[2],
+                                System.getProperty("branch.profile")));
+        if (selected.length > 3 && !Boolean.parseBoolean(selected[3]))
+            arguments.add("-DisableResourceProtection");
         ProcessBuilder builder =
-                new ProcessBuilder(
-                                command(
-                                        powershell(),
-                                        project,
-                                        selected[0],
-                                        Integer.parseInt(selected[1]),
-                                        selected[2],
-                                        System.getProperty("branch.profile")))
-                        .directory(project.toFile())
-                        .inheritIO();
+                new ProcessBuilder(arguments).directory(project.toFile()).inheritIO();
         builder.environment().put("JAVA_HOME", System.getProperty("java.home"));
         prepareMavenPath(builder.environment());
         System.out.println(

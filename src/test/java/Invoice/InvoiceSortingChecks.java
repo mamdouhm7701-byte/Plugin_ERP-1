@@ -47,6 +47,12 @@ final class InvoiceSortingChecks {
     void InvalidInvoiceDateRangeDoesNotReturnMisleadingRows() {
         var a = owner.seed(1);
         owner.scoped(a);
+        String later = java.time.LocalDate.parse(owner.seedDate).plusDays(1).toString();
+        if (owner.list().normalizesReversedDateRange(later, owner.seedDate)) {
+            owner.list().applyInvoiceFilters();
+            owner.page.slWaitListIds(Set.of(a.id()));
+            return;
+        }
         owner.list()
                 .setInvoiceTextFilter(
                         "من تاريخ",

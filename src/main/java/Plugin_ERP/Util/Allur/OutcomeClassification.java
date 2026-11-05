@@ -79,6 +79,10 @@ public final class OutcomeClassification {
                     Kind.ENVIRONMENT,
                     "دليل الخطأ يشير إلى اتصال أو توافق تشغيل المتصفح؛ لا يثبت خللًا في حسابات التطبيق.");
         String stack = trace == null ? "" : trace.stripLeading().toLowerCase(Locale.ROOT);
+        if (text.contains("test_configuration:"))
+            return new Decision(
+                    Kind.TEST_DEFECT,
+                    "إعدادات تشغيل الحالة غير مكتملة؛ اختر ملف البيزنس المطلوب قبل إعادة التشغيل. هذا لا يثبت عيب تطبيق.");
         if (text.contains("scenario_not_applicable:"))
             return new Decision(
                     Kind.TEST_DEFECT,

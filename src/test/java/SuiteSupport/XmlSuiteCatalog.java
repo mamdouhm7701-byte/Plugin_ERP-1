@@ -75,6 +75,8 @@ final class XmlSuiteCatalog {
                 && !path.contains("/legacy/")
                 && !path.contains("interactive")
                 && !path.equals("ci-testng.xml")
+                && !path.equals("regression-business-matrix-testng.xml")
+                && !path.equals("rerun-failed-testng.xml")
                 && !path.contains("refactor")
                 && !path.contains("fixture-lifecycle")
                 && !path.contains("browser-isolation");

@@ -65,6 +65,15 @@ public class InvoicListPage extends SalesModulePage {
         filters.setInvoiceTextFilter(label, value);
     }
 
+    @Step("اختيار تاريخ نهاية قبل البداية ومراجعة ترتيب الفترة تلقائيًا")
+    public boolean normalizesReversedDateRange(String later, String earlier) {
+        slAwaitListReady();
+        filters.ensureInvoiceFiltersVisible();
+        if (!Plugin_ERP.Util.AppDatePicker.hasRange(driver)) return false;
+        new Plugin_ERP.Util.AppDatePicker(driver).selectRangeInClickOrder(later, earlier);
+        return true;
+    }
+
     @Step("تطبيق فلاتر قائمة الفواتير")
     public void applyInvoiceFilters() {
         filters.applyInvoiceFilters();

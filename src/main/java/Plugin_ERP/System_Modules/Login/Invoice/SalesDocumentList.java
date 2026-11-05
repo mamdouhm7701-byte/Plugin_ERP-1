@@ -63,14 +63,10 @@ final class SalesDocumentList {
         page.slButton("عرض التصفية");
         var from =
                 java.time.LocalDate.parse(
-                        driver.findElement(By.cssSelector("input[name='fromDate']"))
-                                .getDomProperty("value")
-                                .substring(0, 10));
+                        Plugin_ERP.Util.AppDatePicker.readBoundary(driver, "fromDate"));
         var to =
                 java.time.LocalDate.parse(
-                        driver.findElement(By.cssSelector("input[name='toDate']"))
-                                .getDomProperty("value")
-                                .substring(0, 10));
+                        Plugin_ERP.Util.AppDatePicker.readBoundary(driver, "toDate"));
         if (to.isBefore(from)) throw new AssertionError("Default sales list date range is invalid");
         var today = java.time.LocalDate.now();
         return (today.isBefore(from) ? from : today.isAfter(to) ? to : today).toString();
@@ -110,6 +106,37 @@ final class SalesDocumentList {
         slAwaitListReady();
         page.slType(By.cssSelector("input[name='" + name + "']"), text, false);
         slApplyListFilters();
+    }
+
+    @SuppressWarnings("unchecked")
+    Map<String, Object> slCodeFilterEvidence(String expected) {
+        return ready.withMessage("فلتر الكود لم يصل بالقيمة المطلوبة إلى طلب استعراض المبيعات")
+                .until(
+                        d -> {
+                            var evidence =
+                                    (Map<String, Object>)
+                                            page.js(
+                                                    """
+                        const q=[erpVue.root()];let owner;
+                        while(q.length){const vm=q.shift();q.push(...(erpVue.children(vm)||[]));
+                          if(vm.$options.methods?.invoiceProvider)owner=vm;}
+                        const input=[...document.querySelectorAll("input[name='filteredCode']")]
+                          .find(e=>e.getClientRects().length);
+                        const requests=performance.getEntriesByType('resource').filter(r=>{
+                          try{return /\\/SalesTransactions$/i.test(new URL(r.name).pathname)}catch(e){return false}});
+                        const last=requests.at(-1),query=last?new URL(last.name).searchParams:null;
+                        return {entered:input?.value??null,bound:owner?.filter?.Code??null,
+                          submitted:query?.get('Code')??null,dealerId:query?.get('dealerId')??null};
+                        """);
+                            return java.util.List.of("entered", "bound", "submitted").stream()
+                                            .allMatch(
+                                                    key ->
+                                                            expected.equals(
+                                                                    Objects.toString(
+                                                                            evidence.get(key), "")))
+                                    ? evidence
+                                    : null;
+                        });
     }
 
     void slListRadio(String group, String value) {

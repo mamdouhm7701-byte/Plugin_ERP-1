@@ -154,8 +154,10 @@ public class StoreModulePage extends AbstractForStore {
 
     public java.time.LocalDate smCurrentDate() {
         return Plugin_ERP.Util.DocumentDates.parse(
-                driver.findElement(By.cssSelector("form input[placeholder='YYYY-MM-DD']"))
-                        .getDomProperty("value")
+                Plugin_ERP.Util.AppDatePicker.readField(
+                                driver,
+                                "date",
+                                By.cssSelector("form input[placeholder='YYYY-MM-DD']"))
                         .replace('/', '-'));
     }
 

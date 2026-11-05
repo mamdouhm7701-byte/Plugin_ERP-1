@@ -1,5 +1,4 @@
-/* شرح الملف: اختبار حساب ضريبة مسودة البيع بعد الخصم والتأكد من حفظ البيانات وظهور النتيجة
- * المطلوبة.
+/* شرح الملف: يجهز صنفين وعميلًا ومخزنًا خاصين بالتجربة، ثم يقارن إجمالي مسودة البيع والخصم وضريبة ١٥٪ بأرقام مستقلة دون حفظها. ينظف بيانات التجهيز بعد المجموعة.
  */
 package Invoice;
 
@@ -7,8 +6,6 @@ import Plugin_ERP.BranchProfiles.*;
 import Plugin_ERP.BranchProfiles.BranchPolicies.*;
 import Plugin_ERP.Business.Calculator.*;
 import Plugin_ERP.Models.DiscountType;
-import Plugin_ERP.System_Modules.Login.Invoice.SalesModulePage;
-import Plugin_ERP.Tests.LoginTest.BaseTest;
 import io.qameta.allure.Allure;
 import java.math.BigDecimal;
 import java.time.Duration;
@@ -18,7 +15,14 @@ import org.openqa.selenium.*;
 import org.testng.Assert;
 import org.testng.annotations.*;
 
-public final class SalesNetBasedDraftTest extends BaseTest {
+public final class SalesNetBasedDraftTest extends SalesScenarioTest {
+    private SalesDocumentKind selected = SalesDocumentKind.INVOICE;
+
+    @Override
+    protected SalesDocumentKind kind() {
+        return selected;
+    }
+
     @DataProvider
     public Object[][] documents() {
         return new Object[][] {{"invoice"}, {"quotation"}, {"sales-order"}, {"return-sales"}};
@@ -36,10 +40,16 @@ public final class SalesNetBasedDraftTest extends BaseTest {
                 baseline.discountLevel(),
                 DiscountLevel.TRANSACTION,
                 "This explicit live contract requires movement discounts");
-        var page = new SalesModulePage(driver);
-        page.slOpen(route + "/new");
-        page.slFormReady();
-        var names = page.slAddFirstTwoExistingItems();
+        selected =
+                java.util.Arrays.stream(SalesDocumentKind.values())
+                        .filter(kind -> kind.route.equals(route))
+                        .findFirst()
+                        .orElseThrow();
+        prepare("Credit");
+        var second = ownItem(2);
+        add(item, "picker");
+        add(second, "picker");
+        var names = List.of(item.name(), second.name());
         for (String name : names) {
             page.slQuantity(name, "1");
             page.slSetLine(name, "السعر", "100");

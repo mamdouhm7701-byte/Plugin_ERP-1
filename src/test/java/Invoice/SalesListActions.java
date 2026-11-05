@@ -19,6 +19,19 @@ public abstract class SalesListActions extends SalesScenarioTest {
         Assert.assertEquals(page.slListRows().size(), 2);
     }
 
+    protected void verifySubmittedCodeFilter(String part) {
+        var filterEvidence = page.slCodeFilterEvidence(part);
+        Assert.assertEquals(
+                Objects.toString(filterEvidence.get("dealerId"), ""),
+                data.customer().id().toString(),
+                "طلب البحث يجب أن يظل على عميل التجربة نفسه");
+        io.qameta.allure.Allure.addAttachment(
+                "قيمة فلتر الكود المكتوبة والمرسلة للبرنامج",
+                "application/json",
+                new org.json.JSONObject(filterEvidence).toString(2),
+                ".json");
+    }
+
     protected void exactCodeFilterFindsOwnedDocument() {
         var a = seed(1);
         seed(2);
@@ -46,7 +59,7 @@ public abstract class SalesListActions extends SalesScenarioTest {
     }
 
     public Object[][] pageSizes() {
-        return new Object[][] {{25}, {50}, {100}, {500}};
+        return new Object[][] {{15}, {25}, {50}, {100}, {500}};
     }
 
     protected void pageSizeKeepsOwnedResults(int size) {

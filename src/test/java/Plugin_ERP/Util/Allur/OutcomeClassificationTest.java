@@ -11,6 +11,18 @@ import org.testng.annotations.Test;
 
 public final class OutcomeClassificationTest {
     @Test
+    public void missingBusinessConfigurationIsAnExecutionConfigurationDefect() {
+        Assert.assertEquals(
+                OutcomeClassification.classify(
+                                "broken",
+                                "TEST_CONFIGURATION: missing restaurant profile",
+                                "",
+                                null)
+                        .kind(),
+                Kind.TEST_DEFECT);
+    }
+
+    @Test
     public void explicitDatabaseTimeoutIsDifferentFromAnUnexplainedUiTimeout() {
         String serverTimeout =
                 "Execution Timeout Expired. The timeout period elapsed prior to completion of the operation or the server is not responding.";

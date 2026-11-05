@@ -53,6 +53,9 @@
             <class name="SuiteSupport.XmlSuiteCatalogTest"/>
             <class name="SuiteSupport.SuiteOrganizationTest"/>
             <class name="SuiteSupport.GitHubBusinessRunTest"/>
+            <class name="SuiteSupport.BusinessRegressionMatrixTest"/>
+            <class name="SuiteSupport.WorkerResourcePolicyTest"/>
+            <class name="SuiteSupport.BusinessMatrixSuiteListenerTest"/>
             <class name="SuiteSupport.GitHubRunProgressTest"/>
             <class name="SuiteSupport.AccountGroupSuiteSelectionTest"/>
             <class name="SuiteSupport.BasicMasterFilterSuiteSelectionTest"/>
@@ -128,6 +131,17 @@
             <class name="Plugin_ERP.Bots.ReportReadinessTest"/>
             <class name="SuiteSupport.RuntimeCompatibilityTest"/>
             <class name="SuiteSupport.BusinessStabilityLauncherTest"/>
+            <class name="SuiteSupport.DesktopRunProcessTest"/>
+            <class name="SuiteSupport.DesktopGitHubClientTest"/>
+            <class name="SuiteSupport.DesktopWorkspaceStatusTest"/>
+            <class name="SuiteSupport.AuditBranchRetentionTest"/>
+            <class name="SuiteSupport.FailedRunReplayTest"/>
+            <class name="SuiteSupport.FailedRunApplicabilityTest"/>
+            <class name="Plugin_ERP.Util.AppDatePickerTest"/>
+            <class name="Plugin_ERP.Util.AppDatePickerCompatibilityTest"/>
+            <class name="Plugin_ERP.System_Modules.Login.Coverage.ReportDateControlsTest"/>
+            <class name="Plugin_ERP.System_Modules.Login.Invoice.InvoiceListGridTest"/>
+            <class name="Plugin_ERP.System_Modules.Login.Invoice.SalesCodeFilterEvidenceTest"/>
             <class name="SuiteSupport.BrowserLifecycleTest"/>
             <class name="SuiteSupport.ParallelIsolationTest"/>
             <class name="SuiteSupport.ParallelSuitePlannerTest"/>

@@ -233,6 +233,8 @@ public class VouchersPage extends Abstract {
 
     @Step("هل التاريخ صالح وفق المتصفح")
     public boolean isVoucherDateValid() {
+        Boolean validDate = new Plugin_ERP.Util.AppDatePicker(driver).fieldValidity("date");
+        if (validDate != null) return validDate;
         WebElement date =
                 driver.findElement(By.cssSelector("form fieldset[label-text='date'] input"));
         Object valid =
@@ -258,8 +260,8 @@ public class VouchersPage extends Abstract {
 
     @Step("قراءة تاريخ القيد في النموذج")
     public String getVoucherDate() {
-        return driver.findElement(By.cssSelector("form fieldset[label-text='date'] input"))
-                .getAttribute("value");
+        return Plugin_ERP.Util.AppDatePicker.readField(
+                driver, "date", By.cssSelector("form fieldset[label-text='date'] input"));
     }
 
     @Step("قراءة إجمالي المدين")

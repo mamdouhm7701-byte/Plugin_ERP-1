@@ -108,7 +108,12 @@ public class XmlReviewSuiteListener extends NativeInteractiveSuiteListener
                                 : matrix ? 1 : choice.workers();
                 var selection =
                         new BusinessRunDialog.Selection(
-                                request, choice.level(), choice.execution(), target, workers);
+                                request,
+                                choice.level(),
+                                choice.execution(),
+                                target,
+                                workers,
+                                choice.resourceProtection());
                 Path roundOutput = folder.resolve(tax.name());
                 var selected =
                         matrix

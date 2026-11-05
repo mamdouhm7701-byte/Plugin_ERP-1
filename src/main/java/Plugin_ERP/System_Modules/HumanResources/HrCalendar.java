@@ -34,6 +34,13 @@ public final class HrCalendar {
     }
 
     public void select(String pickerId, String isoDate) {
+        String field = pickerId.replaceFirst("-datepicker$", "");
+        if (Plugin_ERP.Util.AppDatePicker.hasRange(driver)
+                && Plugin_ERP.Util.AppDatePicker.isBoundary(field)) {
+            new Plugin_ERP.Util.AppDatePicker(driver).selectBoundary(field, isoDate);
+            return;
+        }
+        if (new Plugin_ERP.Util.AppDatePicker(driver).selectField(field, isoDate)) return;
         LocalDate target = LocalDate.parse(isoDate);
         YearMonth targetMonth = YearMonth.from(target);
         var picker = wait.until(ExpectedConditions.elementToBeClickable(By.id(pickerId)));

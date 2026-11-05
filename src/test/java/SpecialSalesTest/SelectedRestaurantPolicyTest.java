@@ -13,6 +13,11 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public final class SelectedRestaurantPolicyTest extends SpecialSalesScenario {
+    @Override
+    protected boolean requiresRestaurantProfile() {
+        return true;
+    }
+
     protected SpecialSalesPage createPage() {
         return new RestaurantInvoicePage(driver);
     }

@@ -8,7 +8,8 @@ param(
     [ValidatePattern('^$|^[a-z0-9][a-z0-9_-]{0,63}$')][string]$BranchProfile = '',
     [switch]$ApplyBranchProfile,
     [switch]$SelectBranchProfile,
-    [switch]$IncludeRestaurantAdditionalTaxSmoke
+    [switch]$IncludeRestaurantAdditionalTaxSmoke,
+    [switch]$DisableResourceProtection
 )
 
 $ErrorActionPreference = 'Stop'
@@ -63,6 +64,7 @@ try {
         $memoryLimit=if($freeGB -ge 6){6}elseif($freeGB -ge 4.5){4}elseif($freeGB -ge 2.75){3}elseif($freeGB -ge 2.0){2}else{1}
         $cpuLimit=[Math]::Max(1,[Math]::Floor([Environment]::ProcessorCount/2))
         $effectiveWorkers=[int][Math]::Min($Workers,[Math]::Min($memoryLimit,$cpuLimit))
+        if($DisableResourceProtection){$effectiveWorkers=$Workers}
         [pscustomobject]@{Requested=$Workers;Effective=$effectiveWorkers;FreeMemoryGB=[Math]::Round($freeGB,2);Policy='Conservative memory guard; isolated classes only; branch-default and operator classes exclusive'} |
             ConvertTo-Json | Set-Content -LiteralPath (Join-Path $runRoot 'worker-decision.json') -Encoding UTF8
         Write-Host "Parallel workers: requested $Workers, selected $effectiveWorkers; free memory $([Math]::Round($freeGB,2)) GB."

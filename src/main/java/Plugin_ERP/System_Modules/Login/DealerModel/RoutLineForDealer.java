@@ -160,12 +160,14 @@ public class RoutLineForDealer extends AbstractForDealer {
     @Step("ادخال من تاريخ")
     public void AddFromDate() {
         String todayDate = utilites.Utility().TypeTodayDate("yyyy-MM-dd");
+        if (new Plugin_ERP.Util.AppDatePicker(driver).selectField("fromDate", todayDate)) return;
         utilites.ClickElement(FromDateBtn);
         utilites.ClickElement(getDayCell(todayDate));
     }
 
     @Step("ادخال الى تاريخ")
     public void AddToDate(String ToDate) {
+        if (new Plugin_ERP.Util.AppDatePicker(driver).selectField("toDate", ToDate)) return;
         utilites.typeTextAndVerify(ToDateBtn, ToDate);
     }
 

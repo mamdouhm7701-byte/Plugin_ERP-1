@@ -34,8 +34,10 @@ final class FinancialFieldValues {
         return String(vm.currentYear.startDate).slice(0,10);}}
       throw new Error('Active fiscal year not available');
       """);
-        WebElement input = driver.findElement(By.cssSelector("input[placeholder='YYYY-MM-DD']"));
         java.time.LocalDate previous = java.time.LocalDate.parse(date).minusDays(1);
+        if (new Plugin_ERP.Util.AppDatePicker(driver).selectField("date", previous.toString()))
+            return;
+        WebElement input = driver.findElement(By.cssSelector("input[placeholder='YYYY-MM-DD']"));
         String current = input.getDomProperty("value").replaceAll("[\\p{Cf}]", "");
         String separator = current.contains("/") ? "/" : "-";
         String pattern =
@@ -48,6 +50,7 @@ final class FinancialFieldValues {
     }
 
     void type(By locator, String value) {
+        if (Plugin_ERP.Util.AppDatePicker.selectForLocator(driver, locator, value)) return;
         ready.until(
                 d -> {
                     WebElement e =

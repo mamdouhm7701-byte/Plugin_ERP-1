@@ -57,6 +57,12 @@ final class InvoiceListFilters {
     void setInvoiceTextFilter(String label, String value) {
         slAwaitListReady();
         captureFilterGridBaseline();
+        ensureInvoiceFiltersVisible();
+        if (Plugin_ERP.Util.AppDatePicker.isBoundary(label)
+                && Plugin_ERP.Util.AppDatePicker.hasRange(driver)) {
+            new Plugin_ERP.Util.AppDatePicker(driver).selectBoundary(label, value);
+            return;
+        }
         WebElement input = findFilterControl(label);
         if ("hidden".equalsIgnoreCase(input.getAttribute("type"))) {
             setDateFilter(input, value);

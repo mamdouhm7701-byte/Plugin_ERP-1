@@ -1,4 +1,4 @@
-/* شرح الملف: اختبار ضريبة مسودة المشتريات والتأكد من حفظ البيانات وظهور النتيجة المطلوبة.
+/* شرح الملف: يجهز صنفين وموردًا خاضعًا للضريبة ومخزنًا خاصين بالتجربة، ثم يقارن إجمالي مسودة الشراء والخصم وضريبة ١٥٪ بأرقام مستقلة دون حفظها. ينظف بيانات التجهيز بعد المجموعة.
  */
 package Purches;
 
@@ -6,8 +6,6 @@ import Plugin_ERP.BranchProfiles.*;
 import Plugin_ERP.BranchProfiles.BranchPolicies.*;
 import Plugin_ERP.Business.Calculator.*;
 import Plugin_ERP.Models.DiscountType;
-import Plugin_ERP.System_Modules.Login.purches.PurchaseModulePage;
-import Plugin_ERP.Tests.LoginTest.BaseTest;
 import io.qameta.allure.Allure;
 import java.math.BigDecimal;
 import java.time.Duration;
@@ -17,7 +15,19 @@ import org.openqa.selenium.*;
 import org.testng.Assert;
 import org.testng.annotations.*;
 
-public final class PurchaseNetBasedDraftTest extends BaseTest {
+public final class PurchaseNetBasedDraftTest extends PurchaseScenarioTest {
+    private PurchaseDocumentKind selected = PurchaseDocumentKind.INVOICE;
+
+    @Override
+    protected PurchaseDocumentKind kind() {
+        return selected;
+    }
+
+    @Override
+    protected PurchaseTestData.Record preparedScenarioSupplier() {
+        return new PurchaseFixtureDefinitions(data).supplier(true);
+    }
+
     @DataProvider
     public Object[][] documents() {
         return new Object[][] {{"purch-invoice"}, {"purchOrder"}, {"return-purch"}};
@@ -35,10 +45,16 @@ public final class PurchaseNetBasedDraftTest extends BaseTest {
                 baseline.discountLevel(),
                 DiscountLevel.TRANSACTION,
                 "This explicit live contract requires movement discounts");
-        var page = new PurchaseModulePage(driver);
-        page.puOpen(route + "/new");
-        page.puFormReady();
-        var names = page.puAddFirstTwoExistingItems();
+        selected =
+                java.util.Arrays.stream(PurchaseDocumentKind.values())
+                        .filter(kind -> kind.route.equals(route))
+                        .findFirst()
+                        .orElseThrow();
+        prepare("Credit");
+        var second = ownItem(2);
+        add(item, "picker");
+        add(second, "picker");
+        var names = List.of(item.name(), second.name());
         for (String name : names) {
             page.puQuantity(name, "1");
             page.puSetLine(name, route.equals("purch-invoice") ? "سعر الشراء" : "السعر", "100");

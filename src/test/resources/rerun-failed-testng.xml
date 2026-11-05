@@ -1,0 +1,5 @@
+<!-- شرح الملف: يعيد حالات الفشل والتعطل المحفوظة فقط، بنفس اختيارات البيئة والبيزنس والمتصفحات، مع تجهيز بيانات جديدة وفصل سجلات الجرد والخزينة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="إعادة الفاشل بنفس إعدادات التشغيل" parallel="none">
+    <parameter name="erp.rerun.failed" value="true"/>
+</suite>

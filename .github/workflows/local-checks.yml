@@ -51,6 +51,8 @@ jobs:
           mvn --batch-mode --no-transfer-progress -Pci
           "-Dallure.run.id=${{ github.run_id }}-${{ github.run_attempt }}-${{ runner.os }}"
           verify
+      - name: Check visual preview transport contracts
+        run: node --test .github/actions/erp-live-preview/index.test.cjs
       - name: Retain test reports even on failure
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

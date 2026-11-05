@@ -86,6 +86,7 @@ public final class ErpDesktopLauncher {
         suites.onChange(this::update);
         github.onChange(this::update);
         summary.start.addActionListener(event -> controller.launch(remote));
+        github.watch.addActionListener(event -> controller.watch());
         local.addActionListener(event -> mode(false));
         remoteButton.addActionListener(event -> mode(true));
         window.addWindowListener(
@@ -245,6 +246,7 @@ public final class ErpDesktopLauncher {
         } catch (IllegalArgumentException invalid) {
             valid = false;
         }
+        github.watch.setEnabled(!busy);
         summary.start.setEnabled(
                 !busy
                         && valid

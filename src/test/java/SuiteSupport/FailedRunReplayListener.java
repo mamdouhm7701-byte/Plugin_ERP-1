@@ -49,9 +49,18 @@ public class FailedRunReplayListener
     static boolean retryFile(String file) {
         if (file == null) return false;
         String name = file.replace('\\', '/');
-        return name.endsWith("/temp-testng-customsuite.xml")
-                || name.endsWith("/testng-failed.xml")
-                || name.equals("testng-failed.xml");
+        return name.endsWith("/testng-failed.xml") || name.equals("testng-failed.xml");
+    }
+
+    static boolean retrySuite(XmlSuite suite) {
+        if (retryFile(suite.getFileName())) return true;
+        String file = Objects.toString(suite.getFileName(), "").replace('\\', '/');
+        String name = Objects.toString(suite.getName(), "");
+        // IntelliJ uses this filename for ordinary Run/Debug selections as well.
+        return (file.equals("temp-testng-customsuite.xml")
+                        || file.endsWith("/temp-testng-customsuite.xml"))
+                && name.startsWith("Failed suite [")
+                && name.endsWith("]");
     }
 
     @Override
@@ -60,7 +69,7 @@ public class FailedRunReplayListener
                 suites.stream()
                         .anyMatch(suite -> "true".equals(suite.getParameter("erp.rerun.failed")));
         if (!explicit && hasRunner(suites)) return;
-        if (!explicit && suites.stream().noneMatch(suite -> retryFile(suite.getFileName()))) return;
+        if (!explicit && suites.stream().noneMatch(FailedRunReplayListener::retrySuite)) return;
         var wanted = selectedMethods(suites);
         if (!explicit
                 && (wanted.isEmpty()

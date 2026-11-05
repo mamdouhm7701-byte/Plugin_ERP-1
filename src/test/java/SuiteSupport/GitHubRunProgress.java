@@ -9,7 +9,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import org.testng.*;
 
 final class GitHubRunProgress implements ITestListener, IInvokedMethodListener, AutoCloseable {
-    private record Active(String label, long started) {}
+    private record Active(String label, long started, long thread) {}
 
     private final PrintStream output;
     private final ConcurrentMap<ITestResult, Active> active = new ConcurrentHashMap<>();
@@ -18,7 +18,14 @@ final class GitHubRunProgress implements ITestListener, IInvokedMethodListener, 
     private final AtomicInteger failed = new AtomicInteger();
     private final AtomicInteger skipped = new AtomicInteger();
     private final ScheduledExecutorService heartbeat;
-    private volatile Active phase = new Active("تجهيز التشغيل", System.nanoTime());
+    private volatile Active phase = new Active("تجهيز التشغيل", System.nanoTime(), 0);
+    private volatile boolean completed;
+    private volatile String problem = "";
+
+    void problem(String message) {
+        problem = message;
+        preview();
+    }
 
     GitHubRunProgress() {
         this(System.out);
@@ -37,8 +44,9 @@ final class GitHubRunProgress implements ITestListener, IInvokedMethodListener, 
     }
 
     void phase(String label) {
-        phase = new Active(label, System.nanoTime());
+        phase = new Active(label, System.nanoTime(), 0);
         output.println("[التقدم] " + label);
+        preview();
     }
 
     private static String label(ITestResult result) {
@@ -68,13 +76,15 @@ final class GitHubRunProgress implements ITestListener, IInvokedMethodListener, 
     @Override
     public void onTestStart(ITestResult result) {
         String label = label(result);
-        active.put(result, new Active(label, System.nanoTime()));
+        active.put(result, new Active(label, System.nanoTime(), Thread.currentThread().threadId()));
         output.println("[بدأت الحالة " + started.incrementAndGet() + "] " + label);
+        preview();
     }
 
     private void finish(ITestResult result, String status, AtomicInteger counter) {
         counter.incrementAndGet();
         Active running = active.remove(result);
+        preview();
         output.println(
                 "["
                         + status
@@ -115,7 +125,8 @@ final class GitHubRunProgress implements ITestListener, IInvokedMethodListener, 
                                     + result.getTestClass().getRealClass().getSimpleName()
                                     + " / "
                                     + method.getTestMethod().getMethodName(),
-                            System.nanoTime()));
+                            System.nanoTime(),
+                            Thread.currentThread().threadId()));
     }
 
     @Override
@@ -146,10 +157,51 @@ final class GitHubRunProgress implements ITestListener, IInvokedMethodListener, 
                                                 + seconds(item)
                                                 + " ثانية"));
         output.flush();
+        preview();
+    }
+
+    private synchronized void preview() {
+        var folder = Plugin_ERP.Util.LiveBrowserPreview.directory();
+        if (folder == null) return;
+        try {
+            java.nio.file.Files.createDirectories(folder);
+            var cases =
+                    active.values().stream()
+                            .map(
+                                    item ->
+                                            java.util.Map.of(
+                                                    "label",
+                                                    item.label(),
+                                                    "thread",
+                                                    item.thread(),
+                                                    "seconds",
+                                                    seconds(item)))
+                            .toList();
+            var state =
+                    new org.json.JSONObject()
+                            .put("updatedAt", java.time.Instant.now().toString())
+                            .put("phase", phase.label())
+                            .put("passed", passed.get())
+                            .put("failed", failed.get())
+                            .put("skipped", skipped.get())
+                            .put("completed", completed)
+                            .put("active", cases);
+            state.put("problem", problem);
+            var temporary = folder.resolve("state.tmp");
+            java.nio.file.Files.writeString(temporary, state.toString());
+            java.nio.file.Files.move(
+                    temporary,
+                    folder.resolve("state.json"),
+                    java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        } catch (java.io.IOException unavailable) {
+            output.println("تعذر تحديث المعاينة المرئية؛ حالة الاختبارات مسجلة في النتائج");
+        }
     }
 
     @Override
     public void close() {
+        completed = true;
+        preview();
         heartbeat.shutdownNow();
         output.println(
                 "[ملخص الحالات] نجح "

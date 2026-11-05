@@ -131,6 +131,12 @@ public final class GitHubBusinessRun {
             engine.run();
             exit = engine.getStatus() == 0 ? 0 : 1;
         } catch (Exception | AssertionError failure) {
+            String reason =
+                    failure instanceof Plugin_ERP.Util.ApiLoginFailure
+                            ? failure.getMessage()
+                            : "توقف تجهيز أو تنفيذ التشغيل: " + failure.getClass().getSimpleName();
+            progress.problem(reason);
+            System.err.println(reason);
             System.err.println(
                     "GitHub run stopped: "
                             + failure.getClass().getSimpleName()

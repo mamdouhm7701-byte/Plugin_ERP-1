@@ -163,3 +163,7 @@ New report calendars may replace whole-day start/end time boundaries, with stric
 ### 2026-11-05 — Failed-run applicability and code-filter evidence
 
 Apply the current activity and policy rules to each original replay selection before preparing branches. Record the requested, scheduled and inapplicable methods with reasons in the replay plan. Keep the original saved context. Partial-code behavior remains open pending an application run that compares the visible input, bound value, sent query and owned result rows.
+
+## 2026-11-05 - GitHub visual monitoring transport
+
+Use private GitHub artifacts for periodically refreshed browser images and actual run state. Reuse the existing pinned uploader with a checked installed path; preview failure must not stop the ERP suite. Do not introduce a public tunnel, Java dependency or alternative cleanup lifecycle. Remote publication remains pending a new workflow containing the implementation.

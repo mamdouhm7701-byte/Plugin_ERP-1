@@ -19,6 +19,9 @@ final class BusinessRunSuites {
     static List<XmlSuite> plan(
             Path project, BusinessRunRequest request, String level, int workers, Path output)
             throws Exception {
+        if (level.equals("XML:" + XmlSuiteCatalog.SALES_POLICY_REVIEW))
+            throw new IllegalArgumentException(
+                    "شغّل مراجعة الفواتير من ERP - XML review أو ملف مصفوفة الفواتير حتى تتنفذ التركيبات الست.");
         if (workers < 1 || workers > 6) throw new IllegalArgumentException("Choose 1–6 browsers");
         List<XmlSuite> result;
         var initialApplicability = new ArrayList<Map<String, Object>>();

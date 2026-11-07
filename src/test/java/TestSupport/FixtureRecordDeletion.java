@@ -9,20 +9,68 @@ import java.util.function.*;
 public final class FixtureRecordDeletion {
     private FixtureRecordDeletion() {}
 
+    private static final java.util.concurrent.locks.ReentrantLock UNIT_DELETION =
+            new java.util.concurrent.locks.ReentrantLock(true);
     private static final java.util.concurrent.locks.ReentrantLock ACCOUNT_DELETION =
             new java.util.concurrent.locks.ReentrantLock(true);
+
+    public static <R extends OwnedFixtureRecord> void deleteNamedUnit(
+            R record, Function<R, Map<String, Object>> read, Consumer<R> remove) {
+        if (!"Units".equals(record.endpoint()))
+            throw new IllegalArgumentException("Expected an owned unit");
+        delete(
+                record,
+                read,
+                (r, stored) ->
+                        r.name().startsWith("QA-")
+                                && Objects.equals(r.id(), stored.get("id"))
+                                && (r.name().equals(stored.get("arabicName"))
+                                        || r.name().equals(stored.get("englishName"))
+                                        || r.name().equals(stored.get("notes"))),
+                remove);
+    }
 
     public static <R extends OwnedFixtureRecord> void delete(
             R record,
             Function<R, Map<String, Object>> read,
             BiPredicate<R, Map<String, Object>> owns,
             Consumer<R> remove) {
+        if ("Units".equalsIgnoreCase(record.endpoint())) {
+            long started = System.nanoTime();
+            try {
+                UNIT_DELETION.lockInterruptibly();
+            } catch (InterruptedException interrupted) {
+                Thread.currentThread().interrupt();
+                throw new IllegalStateException(
+                        "Unit cleanup interrupted; recovery journal retained", interrupted);
+            } finally {
+                FixtureCleanupTiming.waited("unitLock", started);
+                Plugin_ERP.Util.RunPerformance.lockWait(
+                        "unit-cleanup", System.nanoTime() - started);
+            }
+            try {
+                deleteVerified(record, read, owns, remove);
+            } finally {
+                UNIT_DELETION.unlock();
+            }
+            return;
+        }
+        if ("Stores".equalsIgnoreCase(record.endpoint())) {
+            long started = System.nanoTime();
+            synchronized (BranchMutationLock.monitor()) {
+                FixtureCleanupTiming.waited("storeLock", started);
+                Plugin_ERP.Util.RunPerformance.lockWait(
+                        "store-cleanup", System.nanoTime() - started);
+                deleteVerified(record, read, owns, remove);
+            }
+            return;
+        }
         if ("Accounts".equalsIgnoreCase(record.endpoint())
                 && !"false"
                         .equalsIgnoreCase(
                                 System.getProperty("fixture.accounts.serializeCleanup"))) {
             long started = System.nanoTime();
-            ACCOUNT_DELETION.lock();
+            FixtureCleanupTiming.measure("accountLock", ACCOUNT_DELETION::lock);
             try {
                 Plugin_ERP.Util.RunPerformance.lockWait(
                         "account-cleanup", System.nanoTime() - started);
@@ -69,6 +117,7 @@ public final class FixtureRecordDeletion {
                         new AssertionError(
                                 "Delete response timed out for " + record.endpoint(), failure);
             }
+            FixtureSqlBackoff.beforeReadback(lastFailure, attempt);
             // A timed-out DELETE may have committed. Read back before sending another DELETE.
             Map<String, Object> existing;
             try {

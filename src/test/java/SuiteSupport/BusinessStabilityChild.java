@@ -47,6 +47,10 @@ public final class BusinessStabilityChild {
                         target,
                         values.getInt("workers"),
                         values.optBoolean("resourceProtection", true));
+        if (choice.level().equals("XML:" + XmlSuiteCatalog.SALES_POLICY_REVIEW)) {
+            System.exit(runInvoiceReview(choice, output));
+            return;
+        }
         Set<String> matrixMethods = null;
         if (values.has("matrixMethods")) {
             matrixMethods = new TreeSet<>();
@@ -84,6 +88,41 @@ public final class BusinessStabilityChild {
                 output.resolve("round-completion.json"),
                 new JSONObject(Map.of("cleaned", listener.cleaned, "exitCode", exit)).toString(2));
         System.exit(exit);
+    }
+
+    static int runInvoiceReview(BusinessRunDialog.Selection choice, Path output) throws Exception {
+        var listener =
+                new XmlReviewSuiteListener() {
+                    @Override
+                    BusinessRunDialog.Selection selection() {
+                        return choice;
+                    }
+
+                    @Override
+                    Path output(Path project) {
+                        return output;
+                    }
+                };
+        int exit = 2;
+        boolean cleaned = false;
+        try {
+            var testng = engine();
+            if (Boolean.getBoolean("desktop.run.progress"))
+                testng.addListener(new GitHubRunProgress());
+            testng.addListener(listener);
+            testng.setOutputDirectory(output.resolve("testng").toString());
+            testng.run();
+            cleaned = listener.allRoundsCleaned();
+            if (cleaned) exit = testng.getStatus() == 0 ? 0 : 1;
+        } catch (Exception | AssertionError failure) {
+            System.err.println("Invoice review stopped: " + failure.getMessage());
+        } finally {
+            choice.target().clearSecrets();
+        }
+        Files.writeString(
+                output.resolve("round-completion.json"),
+                new JSONObject(Map.of("cleaned", cleaned, "exitCode", exit)).toString(2));
+        return exit;
     }
 
     static TestNG engine() {

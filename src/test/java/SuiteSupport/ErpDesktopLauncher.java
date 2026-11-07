@@ -219,7 +219,11 @@ public final class ErpDesktopLauncher {
         boolean active = !preview && DesktopWorkspaceStatus.active(Path.of(""));
         boolean busy = controller.busy();
         if (configureNav != null) configureNav.setEnabled(!busy);
-        if (!busy) summary.update(suites, form, remote);
+        if (!busy) {
+            form.invoiceMatrix(
+                    !remote && suites.path().equals(XmlSuiteCatalog.SALES_POLICY_REVIEW));
+            summary.update(suites, form, remote);
+        }
         local.setEnabled(!busy);
         remoteButton.setEnabled(!busy);
         local.setForeground(!remote ? DesktopTheme.PURPLE : DesktopTheme.MUTED);

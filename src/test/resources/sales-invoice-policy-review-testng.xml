@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: حالات مراجعة المبيعات ونقاط البيع والمطعم فقط لكل إعداد. لتشغيل التركيبات الست استخدم sales-invoice-policy-matrix-testng.xml أو اختر هذا الملف من ERP - XML review.
+     يغطي الإضافة والطباعة والأرقام والإعفاء عند ضريبة الأصناف، والتعديل والحذف لنقاط البيع والمطعم، ومنع تعديل وحذف المبيعات المحفوظة.
+     يتضمن خصمًا فعليًا في المبيعات؛ حالات نقاط البيع والمطعم الحالية تقارن الأرقام دون إدخال خصم غير صفري. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Sales invoices review - selected tax and discount" parallel="none" configfailurepolicy="continue">
+  <listeners><listener class-name="SuiteSupport.BranchIsolationListener"/></listeners>
+  <test name="Sales, POS and restaurant invoice review" preserve-order="true">
+    <classes>
+      <class name="SuiteSupport.BusinessProfileVerificationTest"/>
+      <class name="Invoice.SalesInvoiceTaxReviewTest"/>
+      <class name="Invoice.SelectedBranchSalesPolicyTest">
+        <methods><include name="selectedDiscountLevelReducesTaxableBaseBeforeVat"/></methods>
+      </class>
+      <class name="SpecialSalesTest.PosInvoiceTaxReviewTest"/>
+      <class name="SpecialSalesTest.RestaurantInvoiceTaxReviewTest"/>
+    </classes>
+  </test>
+</suite>

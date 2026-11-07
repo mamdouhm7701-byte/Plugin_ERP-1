@@ -189,9 +189,17 @@ final class BusinessRunDialog {
                                 .filter(
                                         entry ->
                                                 entry.path()
-                                                        .equals("suites/levels/smoke-testng.xml"))
+                                                        .equals(
+                                                                System.getProperty(
+                                                                        "xml.review.default",
+                                                                        "suites/levels/smoke-testng.xml")))
                                 .findFirst()
-                                .ifPresent(xml::setSelectedItem);
+                                .ifPresent(
+                                        entry -> {
+                                            xml.setSelectedItem(entry);
+                                            if (System.getProperty("xml.review.default") != null)
+                                                xml.lockSelection();
+                                        });
                     }
                     var explanation = new JTextArea(5, 55);
                     explanation.setEditable(false);
@@ -202,12 +210,12 @@ final class BusinessRunDialog {
                                 if (xml.getSelectedItem() instanceof XmlSuiteCatalog.Entry entry) {
                                     explanation.setText(xml.description());
                                     explanation.setCaretPosition(0);
-                                    tax.setEnabled(
-                                            !entry.path().equals(XmlSuiteCatalog.INVOICE_REVIEW));
+                                    InvoiceReviewChoice.configure(
+                                            entry.path(), activity, discount, tax);
                                 } else {
                                     explanation.setText(
                                             "اختر شاشة أو موديولًا أو مستوى تشغيل لعرض محتواه.");
-                                    tax.setEnabled(true);
+                                    InvoiceReviewChoice.configure("", activity, discount, tax);
                                 }
                             };
                     xml.addActionListener(e -> describe.run());
@@ -303,20 +311,12 @@ final class BusinessRunDialog {
                                             selectedXml
                                                     ? "XML:" + xml.selectedPaths()
                                                     : level.getSelectedItem().toString();
-                                    if (!xmlSelection
-                                            && selectedLevel.equals(
-                                                    "XML:" + XmlSuiteCatalog.INVOICE_REVIEW))
-                                        throw new IllegalArgumentException(
-                                                "مراجعة السياسات الثلاث تُشغل من نافذة ERP - XML"
-                                                        + " review المستقلة.");
-                                    if (selectedXml
-                                            && xml.getSelectedItem()
-                                                    instanceof XmlSuiteCatalog.Entry entry
-                                            && entry.path().equals(XmlSuiteCatalog.INVOICE_REVIEW)
-                                            && ((Option<?>) activity.getSelectedItem()).value()
-                                                    != ActivityType.RESTAURANT)
-                                        throw new IllegalArgumentException(
-                                                "اختر نشاط المطاعم لمراجعة الشاشات الأربع معًا.");
+                                    InvoiceReviewChoice.validate(
+                                            xmlSelection,
+                                            selectedLevel,
+                                            (ActivityType)
+                                                    ((Option<?>) activity.getSelectedItem())
+                                                            .value());
                                     target =
                                             new BusinessRunTarget(
                                                     environment.getSelectedItem().toString(),

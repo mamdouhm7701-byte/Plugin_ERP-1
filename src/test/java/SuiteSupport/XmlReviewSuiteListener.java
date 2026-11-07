@@ -75,9 +75,10 @@ public class XmlReviewSuiteListener extends NativeInteractiveSuiteListener
 
     List<XmlSuite> plan(Path project, BusinessRunDialog.Selection choice, Path folder)
             throws Exception {
-        boolean matrix = choice.level().equals("XML:" + XmlSuiteCatalog.INVOICE_REVIEW);
+        boolean matrix = XmlReviewPolicies.matrix(choice.level());
+        boolean bothDiscounts = choice.level().equals("XML:" + XmlSuiteCatalog.SALES_POLICY_REVIEW);
         if (matrix && choice.business().activity() != ActivityType.RESTAURANT)
-            throw new IllegalArgumentException("مراجعة الفواتير الأربع تحتاج نشاط المطاعم");
+            throw new IllegalArgumentException("مراجعة الفواتير معًا تحتاج نشاط المطاعم");
         var credentials = choice.target().settings();
         var result = new ArrayList<XmlSuite>();
         try {
@@ -85,12 +86,17 @@ public class XmlReviewSuiteListener extends NativeInteractiveSuiteListener
                     choice.target().description().get("environment").equals("Test")
                             ? "Test"
                             : choice.target().description().get("tenant");
-            for (var tax : XmlReviewPolicies.policies(matrix, choice.business().tax())) {
+            for (var combination :
+                    XmlReviewPolicies.combinations(
+                            choice.level(),
+                            choice.business().tax(),
+                            choice.business().discount())) {
+                var tax = combination.tax();
                 var original = choice.business();
                 var request =
                         new BusinessRunRequest(
                                 original.activity(),
-                                original.discount(),
+                                combination.discount(),
                                 tax,
                                 original.stocktaking(),
                                 original.additionalTax());
@@ -114,7 +120,10 @@ public class XmlReviewSuiteListener extends NativeInteractiveSuiteListener
                                 target,
                                 workers,
                                 choice.resourceProtection());
-                Path roundOutput = folder.resolve(tax.name());
+                Path roundOutput =
+                        bothDiscounts
+                                ? folder.resolve(tax.name()).resolve(combination.discount().name())
+                                : folder.resolve(tax.name());
                 var selected =
                         matrix
                                 ? XmlSuiteCatalog.plan(
@@ -125,11 +134,19 @@ public class XmlReviewSuiteListener extends NativeInteractiveSuiteListener
                 BusinessActivityApplicability.apply(request.activity(), selected);
                 // A policy owns one root suite so its branch survives all nested XML suites.
                 var root = new XmlSuite();
-                root.setName("XML / " + tax.code());
+                root.setName(
+                        "XML / "
+                                + tax.code()
+                                + (bothDiscounts ? " / " + combination.discount().code() : ""));
                 root.setParallel(XmlSuite.ParallelMode.NONE);
                 for (var child : selected) {
                     child.setParentSuite(root);
-                    child.setName(tax.code() + " / " + child.getName());
+                    child.setName(
+                            tax.code()
+                                    + (bothDiscounts ? " / " + combination.discount().code() : "")
+                                    + " / "
+                                    + child.getName());
+                    if (bothDiscounts) XmlReviewPolicies.tagParameters(child, combination);
                 }
                 root.getChildSuites().addAll(selected);
                 var round = new Round(selection, roundOutput);
@@ -258,6 +275,12 @@ public class XmlReviewSuiteListener extends NativeInteractiveSuiteListener
         }
     }
 
+    boolean allRoundsCleaned() {
+        return blocked == null
+                && !rounds.isEmpty()
+                && rounds.values().stream().allMatch(r -> r.finished);
+    }
+
     private void writeSummary() {
         if (output == null) return;
         try {
@@ -278,6 +301,11 @@ public class XmlReviewSuiteListener extends NativeInteractiveSuiteListener
                                                                             r.selection
                                                                                     .business()
                                                                                     .tax()
+                                                                                    .name(),
+                                                                            "discount",
+                                                                            r.selection
+                                                                                    .business()
+                                                                                    .discount()
                                                                                     .name(),
                                                                             "prepared",
                                                                             r.ready,

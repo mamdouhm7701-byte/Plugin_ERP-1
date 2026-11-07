@@ -118,6 +118,7 @@ public final class RunFailureOverview {
                                 .put("case", name)
                                 .put("title", test.optString("name", name))
                                 .put("status", status)
+                                .put("policy", ReadableFailure.invoicePolicy(test))
                                 .put("outcome", outcome)
                                 .put("classificationReason", classification.reason())
                                 .put("step", step)
@@ -281,7 +282,7 @@ public final class RunFailureOverview {
                         "<!doctype html><html lang='ar' dir='rtl'>"
                                 + "<meta charset='UTF-8'><title>ملخص الفشل وإعادة الاختبار</title>"
                                 + "<style>body{font-family:Tahoma,Arial;margin:32px;line-height:1.9}"
-                                + "article{border:1px solid #ccc;padding:20px;margin:20px 0;overflow-wrap:anywhere}</style>"
+                                + "article{border:1px solid #ccc;padding:20px;margin:20px 0;overflow-wrap:anywhere}.reason{white-space:pre-line}summary{cursor:pointer}</style>"
                                 + "<h1>ملخص الفشل وإعادة الاختبار</h1>");
         out.append("<p>ناجح: ")
                 .append(summary.getInt("passed"))
@@ -312,12 +313,19 @@ public final class RunFailureOverview {
         for (int i = 0; i < rows.length(); i++) {
             JSONObject row = rows.getJSONObject(i);
             out.append("<article><h2>").append(escape(row.getString("title"))).append("</h2>");
+            if (!row.optString("policy").isBlank())
+                out.append("<p>").append(escape(row.getString("policy"))).append("</p>");
+            out.append("<p><strong>")
+                    .append(escape(row.getString("outcome")))
+                    .append("</strong></p><p class='reason'>")
+                    .append(escape(row.getString("reason")))
+                    .append("</p>");
+            if (!row.optString("step").isBlank())
+                out.append("<p>آخر خطوة: ").append(escape(row.getString("step"))).append("</p>");
+            out.append("<details><summary>تفاصيل المتابعة والأدلة</summary>");
             for (String field :
                     List.of(
-                            "outcome",
                             "classificationReason",
-                            "reason",
-                            "step",
                             "rule",
                             "issue",
                             "tracking",
@@ -348,7 +356,7 @@ public final class RunFailureOverview {
                             .append(escape(attachment.getString("name")))
                             .append("</a></p>");
                 }
-            out.append("</article>");
+            out.append("</details></article>");
         }
         return out.append("</html>").toString();
     }

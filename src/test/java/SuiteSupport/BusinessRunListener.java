@@ -157,7 +157,7 @@ public class BusinessRunListener extends NativeInteractiveSuiteListener {
                     output.resolve("branch-profile.json"),
                     profile.fingerprint());
             TestSupport.WorkerStoreRuntime.startRun(
-                    output.getFileName().toString(), profile, project, output);
+                    output.getFileName().toString(), profile, project, output, workers);
             var planned =
                     plan(
                             project,

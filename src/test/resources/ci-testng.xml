@@ -10,6 +10,7 @@
     <test name="Configuration, arithmetic and owned fixture recovery" preserve-order="true">
         <classes>
             <class name="TestSupport.WorkerStorePoolTest"/>
+            <class name="TestSupport.WorkerStoreCleanupTest"/>
             <class name="TestSupport.WorkerStoreHealthTest"/>
             <class name="TestSupport.WorkerStoreRuntimeTest"/>
             <class name="Plugin_ERP.System_Modules.Login.Products.ProductNewFormTest"/>
@@ -25,6 +26,9 @@
             <class name="FinancialMovementsTest.FinancialListAssertionsTest"/>
             <class name="FinancialMovementsTest.FinancialScenarioSelectionTest"/>
             <class name="TestSupport.AccountCleanupSchedulingTest"/>
+            <class name="TestSupport.StoreCleanupSchedulingTest"/>
+            <class name="TestSupport.UnitCleanupSchedulingTest"/>
+            <class name="TestSupport.FixtureSqlBackoffTest"/>
             <class name="Plugin_ERP.Util.ApiLoginSessionTest"/>
             <class name="Plugin_ERP.Util.ApiLoginRequestTest"/>
             <class name="Plugin_ERP.Util.Allur.ReportSourceIssueClassificationTest"/>
@@ -73,6 +77,7 @@
             <class name="FinancialMovementsTest.FinancialInvoiceIdentityTest"/>
             <class name="FinancialMovementsTest.DealerDebtAgeBucketsTest"/>
             <class name="SuiteSupport.XmlReviewSuiteListenerTest"/>
+            <class name="SuiteSupport.SalesInvoicePolicyMatrixTest"/>
             <class name="SpecialSalesTest.InvoiceReviewRecipeTest"/>
             <class name="Invoice.SalesSeedInvoicesTest"/>
             <class name="Purches.PurchaseSeedInvoicesTest"/>
@@ -84,6 +89,7 @@
             <class name="TestSupport.FixtureRecoveryJournalTest"/>
             <class name="TestSupport.FixtureAttemptCaptureTest"/>
             <class name="TestSupport.FixtureCleanupTest"/>
+            <class name="TestSupport.FixtureCleanupTimingTest"/>
             <class name="TestSupport.FixtureAccountPoolTest"/>
             <class name="Invoice.SalesAccountReuseTest"/>
             <class name="Invoice.StatementAccountFixtureTest"/>

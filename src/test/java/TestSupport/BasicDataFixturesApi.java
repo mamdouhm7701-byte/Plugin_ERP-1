@@ -32,25 +32,38 @@ final class BasicDataFixturesApi {
 
     private Map<String, Object> callOnce(
             String action, String endpoint, Map<String, Object> values) {
-        Plugin_ERP.BranchProfiles.VerificationSnapshot.verify(
-                driver,
+        TestSupport.FixtureCleanupTiming.measure(
+                "guard",
                 () -> {
-                    profileGuard.verify(driver);
-                    contextGuard.run();
+                    Plugin_ERP.BranchProfiles.VerificationSnapshot.verify(
+                            driver,
+                            () -> {
+                                profileGuard.verify(driver);
+                                contextGuard.run();
+                            });
                 });
         Plugin_ERP.Util.RunEnvironmentGate.beforeCreate(action);
-        driver.manage()
-                .timeouts()
-                .scriptTimeout(Duration.ofSeconds(action.equals("delete") ? 60 : 30));
+        TestSupport.FixtureCleanupTiming.measure(
+                "timeoutConfiguration",
+                () -> {
+                    driver.manage()
+                            .timeouts()
+                            .scriptTimeout(Duration.ofSeconds(action.equals("delete") ? 60 : 30));
+                });
         Object result =
-                Plugin_ERP.Util.VueComponentAccess.executeAsync(
-                        driver,
-                        """
-                        const [action, endpoint, values, done] = arguments;
+                TestSupport.FixtureCleanupTiming.request(
+                        action,
+                        () ->
+                                Plugin_ERP.Util.VueComponentAccess.executeAsync(
+                                        driver,
+                                        """
+                        const [action, endpoint, values, respond] = arguments;
+        let fixtureDispatchStarted = null;
+        const done = response => respond({...response, _fixtureDispatchMs: fixtureDispatchStarted === null ? null : performance.now() - fixtureDispatchStarted});
                         const root = erpVue.root();
                         if (!root?.$store) { done({error:'Authenticated ERP session is not ready'}); return; }
                         const queue = [root]; let branchId = null;
-                        while (queue.length) {
+                        while (action === 'create' && queue.length) {
                           const vm = queue.shift();
                           if (vm.currentBranch?.id) { branchId = vm.currentBranch.id; break; }
                           queue.push(...(erpVue.children(vm) || []));
@@ -64,7 +77,8 @@ final class BasicDataFixturesApi {
                           if (!branchId) { done({error:'No current branch selected'}); return; }
                           args.data = {...values, branchId};
                         } else if (!pathRead) { args.id = values.id; }
-                        root.$store.dispatch('app/' + action, args).then(result => {
+                        fixtureDispatchStarted = performance.now();
+        root.$store.dispatch('app/' + action, args).then(result => {
                           if (action === 'delete') { done({ok:true}); return; }
                           const entity = result?.data || result;
                           done({id: entity?.id || (typeof entity === 'string' || typeof entity === 'number' ? entity : null),
@@ -73,9 +87,9 @@ final class BasicDataFixturesApi {
                         }).catch(error => done({status: error?.response?.status || error?.status || error?.data?.status || 0,
                           error: JSON.stringify(error?.response?.data || error?.data || {status:error?.status, message:String(error)})}));
                         """,
-                        action,
-                        endpoint,
-                        values);
+                                        action,
+                                        endpoint,
+                                        values));
         Map<String, Object> response = (Map<String, Object>) result;
         if (response.get("error") != null) {
             Plugin_ERP.Util.RunEnvironmentGate.observe(action, endpoint, response.get("error"));

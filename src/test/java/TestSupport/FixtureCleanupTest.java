@@ -10,6 +10,25 @@ public final class FixtureCleanupTest {
             implements OwnedFixtureRecord {}
 
     @Test
+    public void successfulCleanupPersistsEachRemovalWithoutRewritingIdenticalFinalState() {
+        var first = new Row("Items", "first", "QA-first", Map.of());
+        var second = new Row("Items", "second", "QA-second", Map.of());
+        var records = new ArrayList<>(List.of(first, second));
+        var fixtures = new LinkedHashMap<>(Map.of("first", first, "second", second));
+        var snapshots = new ArrayList<List<Row>>();
+        FixtureCleanup.run(
+                records,
+                fixtures,
+                List.of(second, first),
+                r -> {},
+                () -> snapshots.add(List.copyOf(records)));
+        Assert.assertEquals(snapshots, List.of(List.of(first), List.of()));
+        FixtureCleanup.run(
+                records, fixtures, List.of(), r -> {}, () -> snapshots.add(List.copyOf(records)));
+        Assert.assertEquals(snapshots.size(), 3, "Empty recovery must still persist confirmation");
+    }
+
+    @Test
     public void removesOwnedRowsInProvidedOrderAndPersistsProgress() {
         var parent = new Row("Items", "parent", "QA-parent", Map.of());
         var child = new Row("Sales", "child", "QA-child", Map.of("itemId", "parent"));

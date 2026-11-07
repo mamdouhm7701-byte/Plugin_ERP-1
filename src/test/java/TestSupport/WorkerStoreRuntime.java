@@ -23,13 +23,15 @@ public final class WorkerStoreRuntime {
         final String id;
         final BranchProfile profile;
         final Path project, output;
+        final int cleanupWorkers;
         final Map<Long, WorkerStorePool> pools = new ConcurrentHashMap<>();
 
-        Run(String id, BranchProfile profile, Path project, Path output) {
+        Run(String id, BranchProfile profile, Path project, Path output, int cleanupWorkers) {
             this.id = id;
             this.profile = profile;
             this.project = project.toAbsolutePath().normalize();
             this.output = output;
+            this.cleanupWorkers = cleanupWorkers;
         }
     }
 
@@ -49,11 +51,18 @@ public final class WorkerStoreRuntime {
 
     public static synchronized void startRun(
             String id, BranchProfile profile, Path project, Path output) throws Exception {
+        startRun(id, profile, project, output, 1);
+    }
+
+    public static synchronized void startRun(
+            String id, BranchProfile profile, Path project, Path output, int workers)
+            throws Exception {
+        if (workers < 1 || workers > 6) throw new IllegalArgumentException("Choose 1–6 workers");
         if (!workerMode()) return;
         if (!profile.name().matches("business-[a-f0-9]{16}")) return;
         if (current != null) throw new IllegalStateException("Another worker store run is active");
         verifyOwnedBranch(project, profile);
-        current = new Run(id, profile, project, output);
+        current = new Run(id, profile, project, output, workers);
     }
 
     private static void verifyOwnedBranch(Path project, BranchProfile profile) throws Exception {
@@ -178,7 +187,11 @@ public final class WorkerStoreRuntime {
 
     /** Called before the branch is removed or its profile is switched. */
     public static void finishRun() throws Exception {
-        finishRun(WorkerStoreRecovery::clean);
+        int workers;
+        synchronized (WorkerStoreRuntime.class) {
+            workers = current == null ? 1 : current.cleanupWorkers;
+        }
+        finishRun(pools -> WorkerStoreRecovery.clean(pools, workers));
     }
 
     @FunctionalInterface
@@ -199,8 +212,9 @@ public final class WorkerStoreRuntime {
         Throwable original = null;
         try {
             for (var pool : pools) pool.requireReleased();
-            if (pools.stream().anyMatch(p -> !p.journal.slots.isEmpty())) cleanup.clean(pools);
-            else for (var pool : pools) pool.clean(new EmptyAccess());
+            var pending = pools.stream().filter(pool -> !pool.journal.slots.isEmpty()).toList();
+            if (!pending.isEmpty()) cleanup.clean(pending);
+            for (var pool : pools) if (pool.journal.slots.isEmpty()) pool.clean(new EmptyAccess());
         } catch (Exception | AssertionError failure) {
             original = failure;
             throw failure;

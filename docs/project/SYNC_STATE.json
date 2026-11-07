@@ -2679,5 +2679,116 @@
     "remote_evidence": "Latest inspected Cloud smoke completed successfully. Previous Test authentication received no HTTP response before tests or branch creation.",
     "unverified": "Visual artifact publication requires a new workflow after pushing changes. No CI dispatch or live ERP operation performed.",
     "baseline_advanced": false
+  },
+  "cleanup_timing_review": {
+    "date": "2026-11-06",
+    "previous_task_head": "2ea7eebead1077f9899c6a77d42634a6cbab747f",
+    "source_head": "4af091ecf9c1596db056b282a408dfe3a7f7e691",
+    "scope": "Eight core ERP fixture transports, record cleanup timing, safe basic-data retry read reuse and dealer HTTP error status preservation. HR lifecycle and parallel isolation unchanged.",
+    "current_run_evidence": "Legacy total-only record timings cannot distinguish server/network/WebDriver retrospectively. Read-only snapshot has 258 records and 875.641 summed seconds; not wall-clock duration.",
+    "verification": "Full isolated Maven CI verify: 1515 tests passed, zero failures/errors/skips, BUILD SUCCESS; 19 embedded JavaScript contracts and 3 Python summary tests passed; maintainability and credential checks passed.",
+    "execution_boundary": "Existing IntelliJ process left running. Local builds isolated in target/cleanup-timing-build. No live probes, suite starts, recovery, external cleanup, commit, push or CI dispatch.",
+    "documentation": "docs/testing/CLEANUP_TIMING.md",
+    "baseline_advanced": false,
+    "verification_log": "target/cleanup-timing-full-verify.log"
+  },
+  "final_worker_cleanup_optimization": {
+    "date": "2026-11-06",
+    "source_head": "4af091ecf9c1596db056b282a408dfe3a7f7e691",
+    "scope": "Final cleanup of existing run-owned worker stores; bounded independent browser sessions, unchanged per-pool dependencies/account serialization/branch lock and early report opening. No eligibility expansion or new mutable fixture reuse.",
+    "evidence": "Completed Smoke had three independent pools with two stores each. Pool cleanup was sequential in one recovery browser. Lifecycle tail was approximately 199 seconds, including 30.596 seconds of branch cleanup.",
+    "implemented": "Bound by selected run browsers and maximum three cleanup sessions. Prove disjoint owner resources/references and exact context; fallback sequential for uncertainty; await every started group before branch deletion, including failure/interruption. Avoid empty-pool browsers and duplicate final journal callbacks.",
+    "verification": "Final isolated Maven CI verify BUILD SUCCESS: 1526 local tests passed, zero failures/errors/skips. Nineteen embedded JavaScript contracts and three Python summary contracts passed; formatting, maintainability and credential policies passed.",
+    "execution_boundary": "Only static review, read-only existing evidence and isolated local builds. No live run, probe, external cleanup, commit, push or CI dispatch.",
+    "baseline_advanced": false,
+    "verification_log": "target/final-cleanup-final-verify.log",
+    "live_status": "Post-change Smoke executed with explicit user authorization on the same target/settings: 12 tests passed, but two of six final pooled store deletions failed with HTTP 500 after approximately 92 seconds each. Two pools and branch retained; parallel store cleanup is NOT QUALIFIED. No recovery started.",
+    "live_comparison": {
+      "date": "2026-11-07",
+      "case_phase_old_seconds": 391,
+      "case_phase_new_seconds": 321,
+      "finalization_old_seconds": 199,
+      "finalization_new_seconds": 141,
+      "limit": "New finalization failed and omitted branch deletion, so the shorter tail is not a successful speed comparison. IntelliJ total includes longer settings-dialog time in the new launch.",
+      "next_action": "Do not approve parallel store deletion from this result. Preserve journals; serialize backend-conflicting store operations before another qualification."
+    }
+  },
+  "store_cleanup_conflict_correction": {
+    "date": "2026-11-07",
+    "source_head": "4af091ecf9c1596db056b282a408dfe3a7f7e691",
+    "scope": "Serialize shared-helper Stores deletion with other Stores deletion and branch membership updates using existing BranchMutationLock. Preserve independent cleanup overlap and early report opening.",
+    "evidence": "Last authorized Smoke: 12 cases passed; two final stores received HTTP 500 entity-save failures and were retained with accounts/branch. Server root cause is unverified.",
+    "verification": "Full isolated Maven CI verify BUILD SUCCESS: 1528 local tests passed, zero failures/errors/skips. Twenty-four focused contracts passed. Formatting, maintainability and credential checks passed.",
+    "execution_boundary": "No live run, browser probe, recovery, external cleanup, commit, push or CI dispatch. Existing journals and external data retained.",
+    "baseline_advanced": false,
+    "verification_log": "target/store-cleanup-fix-full-verify.log",
+    "live_status": "Same-settings Smoke explicitly launched on 2026-11-07: 12 business cases passed. Cleanup of one Units record failed with HTTP 500 SQL transient-failure detail; retrySalesCleanup and teardown failed, retaining its sales journal. Final store cleanup refused the pending borrower before any pooled stores were removed (0 of 6); branch retained. Store-deletion correction remains unqualified live. No recovery started during inspection.",
+    "latest_comparison": {
+      "case_phase_seconds": 320,
+      "previous_case_phase_seconds": 321,
+      "final_pool_cleanup": "Blocked before deletion by pending sales journal; not comparable as a successful cleanup duration.",
+      "outcome": "Business assertions passed; cleanup unsuccessful; journals preserved."
+    }
+  },
+  "unit_cleanup_contention_correction": {
+    "date": "2026-11-07",
+    "source_head": "4af091ecf9c1596db056b282a408dfe3a7f7e691",
+    "evidence": "Latest authorized Smoke: 12 business cases passed. One owned unit exhausted three DELETE attempts with HTTP 500 SQL transient-failure detail during overlapping cleanup; borrower stayed pending and final pool deletion did not run.",
+    "scope": "Core Units cleanup now shares a fair lock and the original verified deletion recipe across modules. Generated marker/exact ID ownership, API context guards, dependencies, recovery and per-case data isolation retained. HR unchanged.",
+    "sql_cooldown": "Known HTTP 500 SQL transient/deadlock-victim responses only; 250ms/500ms before required readback within the existing maximum of three attempts. No blind extra DELETE and no hidden failure.",
+    "verification": "Full isolated Maven CI verify BUILD SUCCESS: 1534 local tests passed, zero failures/errors/skips. Fifty-five focused contracts passed. Formatting, maintainability and credential checks passed.",
+    "execution_boundary": "No new live run, probe, recovery, external cleanup, commit, push or CI dispatch. Retained data and journals unchanged.",
+    "baseline_advanced": false,
+    "verification_log": "target/unit-cleanup-fix-full-verify.log",
+    "live_status": "User-run same-settings restaurant Smoke completed successfully: 12 cases passed; eight Units DELETE calls with zero failed calls; all 97 cleanup record attempts succeeded; all six pooled stores removed and owned branch DELETED. One recovered item-delete attempt remains visible in performance evidence. Earlier retained runs were not recovered.",
+    "live_comparison": {
+      "date": "2026-11-07",
+      "baseline_case_phase_seconds": 391,
+      "current_case_phase_seconds": 371,
+      "baseline_post_case_tail_seconds": 199,
+      "current_post_case_tail_seconds": 202,
+      "current_worker_finalization_seconds": 138.0101,
+      "baseline_branch_cleanup_seconds": 30.5965,
+      "current_branch_cleanup_seconds": 56.3637,
+      "baseline_settings_to_finish_seconds": 605,
+      "current_settings_to_finish_seconds": 589,
+      "interpretation": "This run qualifies successful cleanup for these selected Smoke settings only. Stability improved; total elapsed improvement is modest, and final cleanup tail did not shrink. Variable server/network branch deletion time offsets gains. No broad regression/stability guarantee from one run."
+    }
+  },
+  "sales_invoice_policy_matrix": {
+    "date": "2026-11-07",
+    "source_head": "4af091ecf9c1596db056b282a408dfe3a7f7e691",
+    "scope": "Dedicated native TestNG entry for sales invoice, POS invoice and restaurant invoice review across three tax policies and both branch discount levels. Existing purchase-inclusive three-tax review and normal suites retained.",
+    "entry_xml": "src/test/resources/sales-invoice-policy-matrix-testng.xml",
+    "case_xml": "src/test/resources/sales-invoice-policy-review-testng.xml",
+    "run_configuration": "ERP - Sales invoice policies",
+    "reuse": "Existing XmlReviewSuiteListener per-round branch preparation, ownership/isolation/cleanup and existing invoice review classes. Added tax/discount parameters to prevent Allure retry merging between combinations.",
+    "coverage_limit": "Nonzero discount is verified by existing selected-policy sales case. Existing POS/restaurant lifecycle numeric cases use zero discount under both configured branch discount levels; nonzero discount UI coverage for those screens remains open, not claimed as complete.",
+    "verification": "Full isolated Maven CI verify BUILD SUCCESS: 1541 local tests passed, zero failures/errors/skips. Twenty-four focused contracts passed, including native six-round lifecycle/cleanup blocking and distinct Allure history IDs. Formatting, maintainability and credential checks passed.",
+    "execution_boundary": "No agent-started live run, probe, recovery, external writes, commit, push or CI dispatch. Existing user IntelliJ run was left untouched; local output isolated in target/invoice-policies-build. Recovery journals and previous local changes preserved.",
+    "baseline_advanced": false,
+    "verification_log": "target/invoice-policies-full-verify.log",
+    "desktop": {
+      "source_head": "4af091ecf9c1596db056b282a408dfe3a7f7e691",
+      "scope": "Local ERP Studio shortcut and searchable suite entry. Uses native six-round XML lifecycle in the desktop child and requires cleanup of every round before writing a clean completion marker. Remote GitHub remains outside this entry.",
+      "verification_log": "target/desktop-invoice-final.log",
+      "live_status": "Local verification only.",
+      "verification": "42 focused local tests passed with zero failures/errors/skips. Verified six-round cleanup success/failure, catalog selection and existing desktop child contracts."
+    }
+  },
+  "invoice_readable_reporting": {
+    "source_head": "4af091ecf9c1596db056b282a408dfe3a7f7e691",
+    "scope": "Group invoice monetary assertions per stage in Allure and show every mismatch in the Arabic HTML failure summary, with expandable existing evidence. Preserve monetary tolerance and original UI wait failures.",
+    "verification_log": "target/readable-invoices-final.log",
+    "baseline_advanced": false,
+    "verification": "30 focused local tests passed, including grouped invoice differences, preserved visible-net timeout and HTML output. No live ERP run."
+  },
+  "shared_readable_reporting": {
+    "source_head": "4af091ecf9c1596db056b282a408dfe3a7f7e691",
+    "scope": "Compact consecutive successful recorded checks in shared Allure result writing. Preserve actions, evidence and failed comparisons. Format TestNG hard and soft comparison details in Arabic. Include Coverage and HR checks that use the standard listener.",
+    "limit": "Works for recorded checks. Existing fail-fast assertions stop at their original location. Unexecuted checks cannot be represented as matched. No live ERP/HR execution.",
+    "verification_log": "target/compact-report-final.log",
+    "baseline_advanced": false,
+    "verification": "47 focused local tests passed, covering assertion grouping, failure position, original evidence, invoice numbers and Arabic HTML expected/actual values."
   }
 }

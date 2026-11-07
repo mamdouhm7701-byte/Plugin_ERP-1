@@ -167,3 +167,23 @@ Apply the current activity and policy rules to each original replay selection be
 ## 2026-11-05 - GitHub visual monitoring transport
 
 Use private GitHub artifacts for periodically refreshed browser images and actual run state. Reuse the existing pinned uploader with a checked installed path; preview failure must not stop the ERP suite. Do not introduce a public tunnel, Java dependency or alternative cleanup lifecycle. Remote publication remains pending a new workflow containing the implementation.
+
+## 2026-11-06 - Attribute cleanup latency before broad concurrency changes
+
+The user authorized cleanup timing review and safe code improvements while explicitly retaining the active run and test isolation. Keep dependency ordering, live context guards, durable progress and unresolved journals. Browser dispatch duration includes application, server and network; do not label it server-only. Legacy aggregate rows cannot provide missing phases retrospectively. No new deletion parallelism or mutable fixture sharing introduced. Compare a subsequent matching live run before claiming time savings.
+
+## 2026-11-06 - Parallelize only proven-independent final store scopes
+
+The user explicitly authorized final-cleanup optimization after confirming early report opening is useful. Keep that timing. Use separate owner-thread browser sessions only for disjoint pools in one exact run/workspace/profile; cap concurrency at three and never above the run-selected browser maximum. Keep each pool sequential, branch membership locked, accounts serialized and all original health/absence/journal checks. Uncertain owners, pending creates, shared resources or references retain sequential cleanup; foreign identity/context is refused. Await all started work before propagating failure/interruption or deleting the branch. This prepares code and local tests; no live execution is claimed.
+
+## 2026-11-07 - Treat final store deletion as a conflicting operation
+
+The live parallel finalizer passed the test cases but failed two store deletions with HTTP 500. Do not present this as a speed or cleanup success. Serialize shared-helper Stores read/delete/readback with each other and with existing branch membership writes. Preserve parallel independent work and the user-requested early report opening. Server-side causality remains unverified, and another live qualification is required. Do not recover or remove retained journals merely to obtain a clean comparison.
+
+## 2026-11-07 - Avoid immediate overlapping unit cleanup retries
+
+The user authorized fixing cleanup without weakening isolation. Coordinate core unit cleanup through a fair JVM-local gate, with ownership checked after acquisition and no sharing of data or browsers. Add only a finite cooldown for recognized SQL transient HTTP 500 responses within existing retry limits; keep readback before any further DELETE and retain all failures/journals when uncertain. Cross-entity/server contention remains a live qualification question. This preparation authorizes no new ERP run or recovery; previously retained data stays intact.
+
+## 2026-11-07 - Compose the requested invoice review from verified coverage
+
+The user requested one XML for sales, POS and restaurant invoices across three tax policies and both branch discount levels. Provide a dedicated native entry and six sequential isolated rounds using the existing XML review lifecycle. Keep the purchase-inclusive older review separate, and retain legal sales edit/delete prevention. XML tax/discount parameters must distinguish repeated cases in Allure. Do not claim nonzero cashier discount coverage from zero-discount cases or invent missing UI selectors; record that limit explicitly. Additional tax and stocktaking remain the user-selected settings, with restaurant-only additional-tax application in existing cases.

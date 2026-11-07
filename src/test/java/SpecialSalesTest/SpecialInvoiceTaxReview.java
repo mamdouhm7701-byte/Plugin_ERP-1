@@ -60,17 +60,20 @@ public abstract class SpecialInvoiceTaxReview extends SpecialSalesScenario {
                 action,
                 policy,
                 exempt,
-                item.name(),
+                item.name());
+        InvoiceReviewRecipe.verifyAfterNetWait(
+                "أرقام الفاتورة على الشاشة قبل الحفظ",
+                () -> page.waitNet(expected.net().toPlainString()),
+                page::document,
                 expected.beforeVat(),
                 expected.vat(),
-                expected.net());
-        page.waitNet(expected.net().toPlainString());
-        amounts(page.document(), expected);
+                expected.net(),
+                expected.additionalTax());
         pay(firstPayment, expected.net());
         prepareSave();
         savePayment();
         var invoice = saved();
-        amounts(data.read(invoice), expected);
+        amounts("أرقام الفاتورة بعد الحفظ", data.read(invoice), expected);
         number(data.balance(item, 1), "999");
         if (action.equals("تعديل")) {
             invoices();
@@ -78,8 +81,14 @@ public abstract class SpecialInvoiceTaxReview extends SpecialSalesScenario {
             page.awaitInvoice(invoice.id());
             page.quantity(item.name(), "3");
             var updatedExpected = expected(policy, price, exempt, additional, 3);
-            page.waitNet(updatedExpected.net().toPlainString());
-            amounts(page.document(), updatedExpected);
+            InvoiceReviewRecipe.verifyAfterNetWait(
+                    "أرقام الفاتورة بعد تغيير الكمية",
+                    () -> page.waitNet(updatedExpected.net().toPlainString()),
+                    page::document,
+                    updatedExpected.beforeVat(),
+                    updatedExpected.vat(),
+                    updatedExpected.net(),
+                    updatedExpected.additionalTax());
             BigDecimal paid =
                     ((List<?>) page.document().get("payments"))
                             .stream()
@@ -98,7 +107,7 @@ public abstract class SpecialInvoiceTaxReview extends SpecialSalesScenario {
             page.awaitSaveCount(count + 1);
             var updated = saved();
             Assert.assertEquals(updated.id(), invoice.id());
-            amounts(data.read(updated), updatedExpected);
+            amounts("أرقام الفاتورة المحفوظة بعد التعديل", data.read(updated), updatedExpected);
             number(data.balance(item, 1), "997");
         } else if (action.equals("حذف")) {
             invoices();
@@ -133,7 +142,7 @@ public abstract class SpecialInvoiceTaxReview extends SpecialSalesScenario {
                     containsAmount(text, expected.net()),
                     "الإيصال يجب أن يعرض الصافي المتوقع: " + expected.net());
             Assert.assertEquals(page.saves().size(), saves);
-            amounts(data.read(invoice), expected);
+            amounts("ثبات أرقام الفاتورة بعد الطباعة", data.read(invoice), expected);
             number(data.balance(item, 1), "999");
         }
         number(data.balance(item, 2), "1000");
@@ -208,13 +217,16 @@ public abstract class SpecialInvoiceTaxReview extends SpecialSalesScenario {
     }
 
     private void amounts(
-            Map<String, Object> actual, RestaurantAdditionalTaxCalculator.Totals expected) {
-        InvoiceReviewRecipe.amount(
-                actual.get("netBeforeTaxes"), expected.beforeVat(), "قبل الضريبة");
-        TestSupport.DecimalAmountAssertions.amount(
-                actual.get("totalAdditionalTaxes"), expected.additionalTax().toPlainString());
-        InvoiceReviewRecipe.amount(actual.get("totalTaxes"), expected.vat(), "الضريبة");
-        InvoiceReviewRecipe.amount(actual.get("net"), expected.net(), "الصافي");
+            String stage,
+            Map<String, Object> actual,
+            RestaurantAdditionalTaxCalculator.Totals expected) {
+        InvoiceReviewRecipe.verify(
+                stage,
+                actual,
+                expected.beforeVat(),
+                expected.vat(),
+                expected.net(),
+                expected.additionalTax());
     }
 
     private void pay(SpecialSalesTestData.Record payment, BigDecimal amount) {

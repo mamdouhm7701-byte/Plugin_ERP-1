@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: تشغيل مستقل لمراجعة فواتير المبيعات ونقاط البيع والمطعم على السياسات الثلاث ونوعَي الخصم؛ يفتح اختيار البيئة والمتصفحات والجرد والإضافية، ويجهز وينظف فرعًا لكل تركيبة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="ERP - Sales invoices all tax and discount policies" parallel="none" configfailurepolicy="continue">
+  <listeners><listener class-name="SuiteSupport.SalesInvoicePolicyMatrixListener"/></listeners>
+</suite>

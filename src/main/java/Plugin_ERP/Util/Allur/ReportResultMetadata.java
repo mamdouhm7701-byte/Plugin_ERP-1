@@ -10,6 +10,7 @@ import java.util.*;
 public final class ReportResultMetadata implements TestLifecycleListener {
     @Override
     public void beforeTestWrite(TestResult test) {
+        test.setSteps(ComparisonReportSteps.compact(test.getSteps()));
         String scope = label(test, "review.scope");
         if (!scope.isBlank() && !scope.startsWith("legacy:") && !scope.startsWith("unverified:")) {
             String original = label(test, "report.originalHistoryId");

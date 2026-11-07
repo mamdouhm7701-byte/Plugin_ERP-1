@@ -522,3 +522,49 @@ The earlier full-check log has no conclusive completion marker and is not claime
 - Added authenticated periodic browser snapshots, actual test counters and attach-by-run-link monitoring to ERP Studio. Login screens are excluded; the existing Java run/cleanup entry remains in use.
 - Read-only GitHub inspection confirmed the latest Cloud smoke succeeded. Previous Test authentication failed without an HTTP response before any test or branch creation.
 - Local suite: 1511 tests passed; two Node contracts passed. Remote publication remains unverified until a new workflow runs with these changes. No commit, push, CI dispatch or live ERP mutation. Historical baseline retained; unrelated working changes preserved.
+
+## 2026-11-06 - Cleanup phase attribution and safe reductions
+
+- Inspected active-run evidence read-only; legacy record totals do not establish server-only or wall-clock time. Added per-record guarded reads/deletes, browser dispatch, transport overhead, lock and journal timing, with thread/interval identity and unknown-response counters.
+- Removed create-only component traversal on ERP reads/deletes, reused immediate verified basic-data readback before retries, and preserved nested dealer response status to avoid false transient retries. Existing ownership, branch guards, reverse dependencies and journals remain intact.
+- Added Java/embedded-JavaScript/Python local contracts and a read-only summary command; see docs/testing/CLEANUP_TIMING.md. Active run untouched; isolated build only, no external operations. Historical baseline remains unchanged.
+
+## 2026-11-06 - Bound final worker-store cleanup concurrency
+
+- Preserved early report opening. Reviewed the completed restaurant Smoke tail: three independent two-store scopes were finalized sequentially through one recovery browser.
+- Propagated the selected browser bound to final cleanup, with at most three owner-thread sessions. Added exact-context/disjoint-journal preflight, sequential fallback for shared/uncertain resources, and wait-all failure/interruption handling. Existing branch mutation and account locks remain; manual recovery is unchanged.
+- Empty scopes no longer open a cleanup browser, successful record cleanup avoids an identical final journal callback, and finalization wall time is recorded separately. Added local safety/concurrency contracts; live savings remain unverified. Source HEAD 4af091ec; prior task HEAD 2ea7eebe; historical baseline retained and previous local changes preserved.
+
+## 2026-11-07 - Correct final store cleanup overlap after the live trial
+
+- Compared both authorized Smoke runs: all 12 cases passed, but the new finalizer retained two stores/accounts and their branch after HTTP 500 responses. A shorter failed tail does not qualify parallel deletion; settings-dialog time also affected the IDE comparison.
+- Serialized shared-helper Stores deletion/readback with other Stores operations and branch membership updates under the existing branch monitor. Kept independent cleanup, account locking, early report opening and recovery evidence. Added store-lock timing and two scheduling contracts.
+- Focused local validation passed 24 contracts; full verification is tracked in synchronization state. No additional live activity or recovery. HEAD remains 4af091ec and the historical analysis baseline is unchanged.
+
+## 2026-11-07 - Coordinate unit cleanup after SQL transient failures
+
+- Reviewed last Smoke: 12 business cases passed, but one Units DELETE exhausted three attempts and kept its borrower pending; final stores were not attempted. Recorded overlapping cleanup as evidence without asserting a server root cause.
+- Routed core Units cleanup through one fair, ownership-verified deletion gate across modules. Added recognized-SQL-only 250/500ms cooldown before required readback, retaining the original three-attempt ceiling, context/ownership protection, failure visibility and recovery. Other entity rules and HR remain unchanged.
+- Added local scheduling/backoff contracts; 55 focused checks passed. Full verification is in synchronization state. No additional live activity or recovery; source HEAD and historical baseline unchanged, previous local changes preserved.
+
+## 2026-11-07 - Dedicated three-invoice tax/discount matrix
+
+- Added sales-invoice-policy-matrix-testng.xml and native IntelliJ configuration ERP - Sales invoice policies. Its case XML includes only sales/POS/restaurant invoice reviews and the existing sales selected-discount check; purchases are excluded.
+- Reused the XML review lifecycle for six sequential tax/discount combinations, with existing per-round branch ownership and cleanup gates. Fixed standalone selection to its intended file and restaurant activity. Added distinct nested suite names and tax/discount XML parameters; actual Allure adapter contracts prove six separate history IDs rather than hidden retries. Existing four-invoice/three-tax behavior remains unchanged.
+- Preserved coverage limits explicitly: POS/restaurant numeric lifecycle cases currently apply zero discount even when branch discount type changes. Nonzero discount assertions are supplied only for sales; no unverified cashier locator or ERP behavior was invented.
+- Focused local contracts passed 24 checks; full verification tracked in synchronization state. No live ERP execution, recovery, commit, push or CI dispatch. Historical baseline retained.
+
+## 2026-11-07 - Desktop invoice review entry
+
+- Added a visible local ERP Studio shortcut and searchable label for the six-combination invoice review. The desktop form applies restaurant activity and indicates both discount levels and all tax policies.
+- Routed the selection through the existing XML review listener and verified cleanup of every round before marking desktop completion. Historical baseline retained.
+
+## 2026-11-07 - Readable invoice review results
+
+- Grouped invoice monetary assertions by stage. Passing groups use one step. Failing groups identify each differing field with expected and returned amounts. The invoice wait and amount tolerance retain their existing contracts.
+- Surfaced the direct failure reason and invoice policy combination in the HTML summary, with tracking and evidence available in expandable details. No live ERP run was started for this reporting change.
+
+## 2026-11-07 - Compact shared test reporting
+
+- Condensed consecutive recorded successful checks at the same report level into one summary. Business actions, failure positions and attachments remain visible. Applied the same reporting to Coverage and HR checks that use the shared listener.
+- Shared decimal comparisons now produce a single recorded check. HTML failure summaries retain available hard and soft assertion differences in Arabic. Fail-fast behavior and original evidence remain intact.

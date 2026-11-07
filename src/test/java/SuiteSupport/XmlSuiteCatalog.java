@@ -7,6 +7,8 @@ import org.testng.xml.*;
 import org.testng.xml.internal.Parser;
 
 final class XmlSuiteCatalog {
+    static final String SALES_POLICY_REVIEW = "sales-invoice-policy-review-testng.xml";
+    static final String SALES_POLICY_MATRIX = "sales-invoice-policy-matrix-testng.xml";
     static final String INVOICE_REVIEW = "invoice-tax-review-testng.xml";
 
     record Entry(String path, String description, String label, String module) {
@@ -39,10 +41,17 @@ final class XmlSuiteCatalog {
                                                     SuiteOrganization.description(organized.get(p)),
                                                     organized.get(p).getString("label"),
                                                     organized.get(p).getString("module"))
-                                            : new Entry(
-                                                    p,
-                                                    XmlLegacySuiteDescriptions.describe(
-                                                            resources.resolve(p), p)))
+                                            : p.equals(SALES_POLICY_REVIEW)
+                                                    ? new Entry(
+                                                            p,
+                                                            XmlLegacySuiteDescriptions.describe(
+                                                                    resources.resolve(p), p),
+                                                            "مراجعة الفواتير — ٦ تركيبات",
+                                                            "المبيعات")
+                                                    : new Entry(
+                                                            p,
+                                                            XmlLegacySuiteDescriptions.describe(
+                                                                    resources.resolve(p), p)))
                     .sorted(
                             Comparator.comparingInt((Entry e) -> rank(e.path()))
                                     .thenComparing(Entry::module)
@@ -77,6 +86,7 @@ final class XmlSuiteCatalog {
                 && !path.equals("ci-testng.xml")
                 && !path.equals("regression-business-matrix-testng.xml")
                 && !path.equals("rerun-failed-testng.xml")
+                && !path.equals(SALES_POLICY_MATRIX)
                 && !path.contains("refactor")
                 && !path.contains("fixture-lifecycle")
                 && !path.contains("browser-isolation");
@@ -117,7 +127,7 @@ final class XmlSuiteCatalog {
         // sequential initially.
         sequential(suites);
         boolean parallelReview =
-                selected.equals(INVOICE_REVIEW)
+                (selected.equals(INVOICE_REVIEW) || selected.equals(SALES_POLICY_REVIEW))
                         && workers > 1
                         && parallelReviewEnabled()
                         && suites.stream().allMatch(XmlSuiteCatalog::canPartition);
@@ -146,7 +156,7 @@ final class XmlSuiteCatalog {
                                         parallelReview ? Math.min(2, workers) : 1,
                                         "reason",
                                         parallelReview
-                                                ? "Sales and purchase review classes may run"
+                                                ? "Independent invoice review classes may run"
                                                         + " together; POS and restaurant remain"
                                                         + " exclusive; tax policies remain sequential"
                                                 : "XML review preserves ordering and shared"

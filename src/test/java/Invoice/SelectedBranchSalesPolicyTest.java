@@ -81,12 +81,13 @@ public final class SelectedBranchSalesPolicyTest extends SalesScenarioTest {
         page.slWaitNet(expected.getNet().toPlainString());
         var record = save(false);
         var stored = data.read(record);
-        TestSupport.DecimalAmountAssertions.amount(
-                stored.get("netBeforeTaxes"), expected.getBeforeTax().toPlainString());
-        TestSupport.DecimalAmountAssertions.amount(
-                stored.get("totalTaxes"), expected.getTax().toPlainString());
-        TestSupport.DecimalAmountAssertions.amount(
-                stored.get("net"), expected.getNet().toPlainString());
+        TestSupport.InvoiceReviewRecipe.verify(
+                "أرقام الفاتورة بعد الحفظ",
+                stored,
+                expected.getBeforeTax(),
+                expected.getTax(),
+                expected.getNet(),
+                null);
         sameNumber(data.balance(taxable, 1), "999");
         if (exempt != null) sameNumber(data.balance(exempt, 1), "999");
     }

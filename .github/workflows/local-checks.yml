@@ -43,6 +43,7 @@ jobs:
           python scripts/test_analyze_stability.py
           python scripts/test_run_evidence.py
           python scripts/test_cleanup_layout.py
+          python scripts/test_summarize_cleanup.py
           python scripts/test_case_delegation.py
       - name: Build and run local contracts
         env:
@@ -51,6 +52,8 @@ jobs:
           mvn --batch-mode --no-transfer-progress -Pci
           "-Dallure.run.id=${{ github.run_id }}-${{ github.run_attempt }}-${{ runner.os }}"
           verify
+      - name: Check fixture cleanup transport contracts
+        run: node --test scripts/fixture_transport.test.cjs
       - name: Check visual preview transport contracts
         run: node --test .github/actions/erp-live-preview/index.test.cjs
       - name: Retain test reports even on failure

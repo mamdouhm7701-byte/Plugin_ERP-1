@@ -3,6 +3,7 @@
 package Plugin_ERP.Util.Allur;
 
 import Plugin_ERP.Util.PropertyReader;
+
 import java.nio.file.*;
 import java.time.*;
 import java.time.format.DateTimeFormatter;
@@ -74,7 +75,26 @@ public final class ReportMailTemplate {
             int skipped,
             long start,
             long duration,
-            List<Failure> failures) {}
+            List<Failure> failures,
+            boolean cleanupConfirmed,
+            boolean completedScope) {
+        public Run(
+                String suite,
+                String tenant,
+                String id,
+                int total,
+                int passed,
+                int failed,
+                int broken,
+                int skipped,
+                long start,
+                long duration,
+                List<Failure> failures) {
+            this(
+                    suite, tenant, id, total, passed, failed, broken, skipped, start, duration,
+                    failures, true, true);
+        }
+    }
 
     public static Run read(Path report, Path results) throws Exception {
         JSONObject summary =
@@ -123,6 +143,8 @@ public final class ReportMailTemplate {
     }
 
     private static String status(Run r) {
+        if (!r.cleanupConfirmed()) return "التشغيل يحتاج مراجعة: التنضيف غير مؤكد";
+        if (!r.completedScope()) return "نتائج تشغيل غير مكتمل";
         if (r.total() == 0) return "لا توجد نتائج";
         if (r.failed() + r.broken() > 0) return "التشغيل يحتاج مراجعة";
         if (r.skipped() > 0 || r.passed() != r.total()) return "اكتمل التشغيل مع حالات غير مكتملة";
@@ -201,8 +223,9 @@ public final class ReportMailTemplate {
     }
 
     private static String metric(String label, int count, String color) {
-        return "<td width=\"25%\" style=\"padding:16px 4px;text-align:center;border:1px solid #e5eaf1;border-radius:12px;background:#ffffff\">"
-                + "<div style=\"font-size:28px;font-weight:700;color:"
+        return "<td width=\"25%\" style=\"padding:16px 4px;text-align:center;border:1px solid"
+                + " #e5eaf1;border-radius:12px;background:#ffffff\"><div"
+                + " style=\"font-size:28px;font-weight:700;color:"
                 + color
                 + "\">"
                 + count
@@ -221,26 +244,26 @@ public final class ReportMailTemplate {
         StringBuilder html =
                 new StringBuilder(
                         """
-                <!doctype html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
-                <body style="margin:0;padding:0;background:#f0f3f8;font-family:Tahoma,Arial,sans-serif;color:#172b4d">
-                <div style="display:none;max-height:0;overflow:hidden;mso-hide:all">%s · %s اختبار · التفاصيل والمرفقات بالداخل</div>
-                <table role="presentation" width="100%%" cellspacing="0" cellpadding="0" style="background:#f0f3f8"><tr><td align="center" style="padding:24px 12px">
-                <table role="presentation" width="640" cellspacing="0" cellpadding="0" style="width:100%%;max-width:640px;background:#ffffff;border-radius:20px;overflow:hidden">
-                <tr><td style="background:#101e38;padding:30px 28px;border-top:5px solid #37d4b0">
-                <div dir="ltr" style="color:#ffffff;font-size:22px;font-weight:700;letter-spacing:1px;text-align:right">PLUGIN <span style="color:#37d4b0">ERP</span></div>
-                <div style="color:#b9c8df;font-size:12px;margin-top:8px">تقرير جودة الاختبارات الآلية</div>
-                <div dir="auto" style="color:#ffffff;font-size:15px;margin-top:22px;line-height:1.7">%s</div></td></tr>
-                <tr><td style="padding:28px">
-                <div style="font-size:12px;font-weight:bold;color:%s">نتيجة التشغيل</div>
-                <h1 style="font-size:25px;line-height:1.6;margin:8px 0;color:#101e38">%s</h1>
-                <p style="font-size:14px;line-height:1.9;color:#64748b;margin:0 0 22px">%s</p>
-                <table role="presentation" width="100%%" cellspacing="4" cellpadding="0"><tr>%s%s%s%s</tr></table>
-                <table role="presentation" width="100%%" cellspacing="0" cellpadding="0" style="margin-top:22px"><tr><td style="font-size:13px;color:#475569">نسبة النجاح</td><td align="left" style="font-size:15px;font-weight:bold;color:#087f5b">%d%%</td></tr></table>
-                <table role="presentation" width="100%%" cellspacing="0" cellpadding="0" style="margin-top:10px;background:#e9eef5;border-radius:6px"><tr><td height="8" style="height:8px;font-size:0;background:#11a780;border-radius:6px" width="%d%%"></td><td height="8" style="height:8px;font-size:0" width="%d%%"></td></tr></table>
-                <div style="font-size:12px;color:#64748b;margin-top:10px">إجمالي الاختبارات: <b style="color:#172b4d">%d</b> · الفشل يشمل أخطاء التنفيذ</div>
-                <table role="presentation" width="100%%" cellspacing="0" cellpadding="0" style="margin-top:26px;background:#f7f9fc;border:1px solid #e5eaf1;border-radius:12px"><tr><td style="padding:18px;font-size:13px;line-height:2;color:#475569">
-                التينانت: <b dir="auto">%s</b><br>توقيت القاهرة: <span dir="ltr">%s</span><br>مدة التشغيل: <span dir="ltr">%s</span><br>معرّف التشغيل: <span dir="ltr" style="word-break:break-all">%s</span></td></tr></table>
-                """
+                        <!doctype html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
+                        <body style="margin:0;padding:0;background:#f0f3f8;font-family:Tahoma,Arial,sans-serif;color:#172b4d">
+                        <div style="display:none;max-height:0;overflow:hidden;mso-hide:all">%s · %s اختبار · التفاصيل والمرفقات بالداخل</div>
+                        <table role="presentation" width="100%%" cellspacing="0" cellpadding="0" style="background:#f0f3f8"><tr><td align="center" style="padding:24px 12px">
+                        <table role="presentation" width="640" cellspacing="0" cellpadding="0" style="width:100%%;max-width:640px;background:#ffffff;border-radius:20px;overflow:hidden">
+                        <tr><td style="background:#101e38;padding:30px 28px;border-top:5px solid #37d4b0">
+                        <div dir="ltr" style="color:#ffffff;font-size:22px;font-weight:700;letter-spacing:1px;text-align:right">PLUGIN <span style="color:#37d4b0">ERP</span></div>
+                        <div style="color:#b9c8df;font-size:12px;margin-top:8px">تقرير جودة الاختبارات الآلية</div>
+                        <div dir="auto" style="color:#ffffff;font-size:15px;margin-top:22px;line-height:1.7">%s</div></td></tr>
+                        <tr><td style="padding:28px">
+                        <div style="font-size:12px;font-weight:bold;color:%s">نتيجة التشغيل</div>
+                        <h1 style="font-size:25px;line-height:1.6;margin:8px 0;color:#101e38">%s</h1>
+                        <p style="font-size:14px;line-height:1.9;color:#64748b;margin:0 0 22px">%s</p>
+                        <table role="presentation" width="100%%" cellspacing="4" cellpadding="0"><tr>%s%s%s%s</tr></table>
+                        <table role="presentation" width="100%%" cellspacing="0" cellpadding="0" style="margin-top:22px"><tr><td style="font-size:13px;color:#475569">نسبة النجاح</td><td align="left" style="font-size:15px;font-weight:bold;color:#087f5b">%d%%</td></tr></table>
+                        <table role="presentation" width="100%%" cellspacing="0" cellpadding="0" style="margin-top:10px;background:#e9eef5;border-radius:6px"><tr><td height="8" style="height:8px;font-size:0;background:#11a780;border-radius:6px" width="%d%%"></td><td height="8" style="height:8px;font-size:0" width="%d%%"></td></tr></table>
+                        <div style="font-size:12px;color:#64748b;margin-top:10px">إجمالي الاختبارات: <b style="color:#172b4d">%d</b> · الفشل يشمل أخطاء التنفيذ</div>
+                        <table role="presentation" width="100%%" cellspacing="0" cellpadding="0" style="margin-top:26px;background:#f7f9fc;border:1px solid #e5eaf1;border-radius:12px"><tr><td style="padding:18px;font-size:13px;line-height:2;color:#475569">
+                        التينانت: <b dir="auto">%s</b><br>توقيت القاهرة: <span dir="ltr">%s</span><br>مدة التشغيل: <span dir="ltr">%s</span><br>معرّف التشغيل: <span dir="ltr" style="word-break:break-all">%s</span></td></tr></table>
+                        """
                                 .formatted(
                                         escape(status(r)),
                                         r.total(),
@@ -248,8 +271,10 @@ public final class ReportMailTemplate {
                                         color,
                                         escape(status(r)),
                                         issue
-                                                ? "راجع الحالات التالية لتحديد السبب، ثم افتح التقرير الكامل للتفاصيل."
-                                                : "ملخص التشغيل جاهز. طرق تحميل التقارير موضحة أدناه.",
+                                                ? "راجع الحالات التالية لتحديد السبب، ثم افتح"
+                                                        + " التقرير الكامل للتفاصيل."
+                                                : "ملخص التشغيل جاهز. طرق تحميل التقارير موضحة"
+                                                        + " أدناه.",
                                         metric("ناجح", r.passed(), "#087f5b"),
                                         metric("فاشل", r.failed() + r.broken(), "#b42318"),
                                         metric("متخطّي", r.skipped(), "#946200"),
@@ -264,31 +289,38 @@ public final class ReportMailTemplate {
                                         escape(r.id())));
         if (!r.failures().isEmpty()) {
             html.append(
-                    "<h2 style=\"font-size:17px;margin:28px 0 12px\">الحالات التي تحتاج مراجعة</h2>");
+                    "<h2 style=\"font-size:17px;margin:28px 0 12px\">الحالات التي تحتاج"
+                            + " مراجعة</h2>");
             r.failures().stream()
                     .limit(5)
                     .forEach(
                             f ->
                                     html.append(
-                                                    "<div style=\"border:1px solid #f5d4cf;border-right:4px solid #d94a38;border-radius:10px;padding:15px;margin-bottom:10px;background:#fffafa\"><div dir=\"ltr\" style=\"font-size:12px;font-weight:bold;line-height:1.8;overflow-wrap:anywhere;word-break:break-word;text-align:left\">")
+                                                    "<div style=\"border:1px solid"
+                                                        + " #f5d4cf;border-right:4px solid"
+                                                        + " #d94a38;border-radius:10px;padding:15px;margin-bottom:10px;background:#fffafa\"><div"
+                                                        + " dir=\"ltr\""
+                                                        + " style=\"font-size:12px;font-weight:bold;line-height:1.8;overflow-wrap:anywhere;word-break:break-word;text-align:left\">")
                                             .append(escape(f.name()))
                                             .append(
-                                                    "</div><div dir=\"auto\" style=\"font-size:12px;color:#7a4844;line-height:1.9;margin-top:8px;word-break:break-word\">")
+                                                    "</div><div dir=\"auto\""
+                                                        + " style=\"font-size:12px;color:#7a4844;line-height:1.9;margin-top:8px;word-break:break-word\">")
                                             .append(escape(shortMessage(f.message())))
                                             .append("</div></div>"));
             if (r.failures().size() > 5)
                 html.append(
-                        "<p style=\"color:#64748b;font-size:12px\">باقي الحالات متاحة في المرفقات.</p>");
+                        "<p style=\"color:#64748b;font-size:12px\">باقي الحالات متاحة في"
+                                + " المرفقات.</p>");
         }
         return html.append(
                         """
-                <h2 style="font-size:17px;margin:28px 0 12px">تحميل التقارير الكاملة</h2>
-                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border:1px solid #e5eaf1;border-radius:12px"><tr><td style="padding:18px;font-size:13px;line-height:1.9">
-                <!--REPORT_DELIVERY-->
-                </td></tr></table></td></tr>
-                <tr><td style="padding:20px 28px;background:#f7f9fc;border-top:1px solid #e5eaf1;color:#64748b;font-size:11px;line-height:1.8">Plugin ERP · إشعار آلي بنتائج الاختبارات<br>الأرقام تعكس نتيجة التشغيل، ولا تعني خلو النظام من العيوب.</td></tr>
-                </table></td></tr></table></body></html>
-                """)
+                        <h2 style="font-size:17px;margin:28px 0 12px">تحميل التقارير الكاملة</h2>
+                        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border:1px solid #e5eaf1;border-radius:12px"><tr><td style="padding:18px;font-size:13px;line-height:1.9">
+                        <!--REPORT_DELIVERY-->
+                        </td></tr></table></td></tr>
+                        <tr><td style="padding:20px 28px;background:#f7f9fc;border-top:1px solid #e5eaf1;color:#64748b;font-size:11px;line-height:1.8">Plugin ERP · إشعار آلي بنتائج الاختبارات<br>الأرقام تعكس نتيجة التشغيل، ولا تعني خلو النظام من العيوب.</td></tr>
+                        </table></td></tr></table></body></html>
+                        """)
                 .toString();
     }
 }

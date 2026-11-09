@@ -9,13 +9,39 @@ import org.json.*;
 
 public final class WorkerStoreRecovery extends Plugin_ERP.Tests.LoginTest.BaseTest {
     public static void clean(List<WorkerStorePool> pools) throws Exception {
+        clean(pools, 1);
+    }
+
+    public static void clean(List<WorkerStorePool> pools, int workers) throws Exception {
+        long started = System.nanoTime();
+        boolean success = false;
+        try {
+            WorkerStoreCleanup.run(pools, workers, WorkerStoreRecovery::cleanGroup);
+            success = true;
+        } finally {
+            Plugin_ERP.Util.RunPerformance.stage(
+                    "cleanup", "worker-store-finalization", System.nanoTime() - started, !success);
+            Plugin_ERP.Util.RunPerformance.write();
+        }
+    }
+
+    private static void cleanGroup(List<WorkerStorePool> pools) throws Exception {
         var runner = new WorkerStoreRecovery();
+        Throwable original = null;
         try {
             runner.setup();
             var access = new Invoice.WorkerStoreProvider(runner.driver);
             for (var pool : pools) pool.clean(access);
+        } catch (Exception | Error failure) {
+            original = failure;
+            throw failure;
         } finally {
-            runner.tearDown();
+            try {
+                runner.tearDown();
+            } catch (RuntimeException | Error closeFailure) {
+                if (original != null) original.addSuppressed(closeFailure);
+                else throw closeFailure;
+            }
         }
     }
 

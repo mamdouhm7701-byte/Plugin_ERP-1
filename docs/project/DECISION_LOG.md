@@ -1,5 +1,25 @@
 # Decisions, risks and open questions
 
+## 2026-11-09 - Use explicit delivery and recording preferences
+
+Default Studio mail/video off, persist only the choices, and send to existing configured recipients after execution. Keep child auto-mail disabled so the bridge owns one delivery request. Reuse retained report templates/packaging and represent SMTP ambiguity, partial delivery and incomplete cleanup truthfully. Do not test these controls by sending real messages.
+
+Reuse the native failed-method replay planner and require review of the original selection before provisioning another branch. Keep mail/video editable while locking target/policy scope. Associate failures with their exact run's contexts; use exact log evidence for legacy mapping. GitHub evidence may be downloaded for a reviewed local replay; importing it must never dispatch a workflow or perform fixture recovery.
+
+## 2026-11-09 - Separate report readiness from cleanup completion
+
+Expose current local results independently of the active-run lock. Use immutable Allure previews while the run is active so later results do not leave a cached partial final report. Prepare the simplified summary before each Studio-owned cleanup. Viewing reports must not mark cleanup complete or unlock another run. GitHub artifact availability continues to follow its workflow upload timing.
+
+## 2026-11-09 - Delete history entries while retaining recovery evidence
+
+Treat history deletion as durable removal from the list. Store per-run deletion markers, preserving run artifacts and ownership/recovery evidence. Bulk deletion must cover all eligible saved records, including older pages, and must not hide active runs or release pending remote execution guards. New runs are not affected. Require a normal UI confirmation and reuse the existing authenticated loopback bridge.
+
+## 2026-11-09 - Cooperatively stop local Studio runs
+
+Use a run-scoped file signal rather than killing a worker during a financial write. Skip future test setup and preserve teardown and existing ownership-guarded cleanup. Cancel later matrix/policy preparation. Show stopped separately from complete; retain blocked status if cleanup cannot be confirmed. Recovery remains the existing review dialog. Old running binaries require their original process to end before the new behavior can apply. GitHub cancellation remains on GitHub's exact run page.
+
+Sales migration, 2026-11-07: the user requested a separate Playwright/TypeScript project starting with sales and authorized its publication in a separate GitHub repository. Migration evidence and recovery state are owned by the new project. Live qualification is scoped to the explicitly approved Cloud/Demo restaurant profile with three headless workers and owned cleanup.
+
 Template correction, 2026-11-04: user rejected SALES-IMPORT-001 r1 Excel. Do not deliver it as matching the invoice. Derive input/default mapping from evidence before replacement. Price-list/due-date/payment behavior and current visual form still need verification. Workbook grouping/retry fields are proposals, not existing business rules. Story r2 remains pending.
 
 Template continuation, 2026-11-04: user explicitly requested continuing preparation. A source-mapped r2 review draft is authorized without another document gate; it does not imply Story approval, a verified live template or implementation. Keep unsupported application defaults/bindings OPEN. Use three business input tables and a simple grouping number; do not impose technical retry references on users.
@@ -167,3 +187,55 @@ Apply the current activity and policy rules to each original replay selection be
 ## 2026-11-05 - GitHub visual monitoring transport
 
 Use private GitHub artifacts for periodically refreshed browser images and actual run state. Reuse the existing pinned uploader with a checked installed path; preview failure must not stop the ERP suite. Do not introduce a public tunnel, Java dependency or alternative cleanup lifecycle. Remote publication remains pending a new workflow containing the implementation.
+
+## 2026-11-06 - Attribute cleanup latency before broad concurrency changes
+
+The user authorized cleanup timing review and safe code improvements while explicitly retaining the active run and test isolation. Keep dependency ordering, live context guards, durable progress and unresolved journals. Browser dispatch duration includes application, server and network; do not label it server-only. Legacy aggregate rows cannot provide missing phases retrospectively. No new deletion parallelism or mutable fixture sharing introduced. Compare a subsequent matching live run before claiming time savings.
+
+## 2026-11-06 - Parallelize only proven-independent final store scopes
+
+The user explicitly authorized final-cleanup optimization after confirming early report opening is useful. Keep that timing. Use separate owner-thread browser sessions only for disjoint pools in one exact run/workspace/profile; cap concurrency at three and never above the run-selected browser maximum. Keep each pool sequential, branch membership locked, accounts serialized and all original health/absence/journal checks. Uncertain owners, pending creates, shared resources or references retain sequential cleanup; foreign identity/context is refused. Await all started work before propagating failure/interruption or deleting the branch. This prepares code and local tests; no live execution is claimed.
+
+## 2026-11-07 - Treat final store deletion as a conflicting operation
+
+The live parallel finalizer passed the test cases but failed two store deletions with HTTP 500. Do not present this as a speed or cleanup success. Serialize shared-helper Stores read/delete/readback with each other and with existing branch membership writes. Preserve parallel independent work and the user-requested early report opening. Server-side causality remains unverified, and another live qualification is required. Do not recover or remove retained journals merely to obtain a clean comparison.
+
+## 2026-11-07 - Avoid immediate overlapping unit cleanup retries
+
+The user authorized fixing cleanup without weakening isolation. Coordinate core unit cleanup through a fair JVM-local gate, with ownership checked after acquisition and no sharing of data or browsers. Add only a finite cooldown for recognized SQL transient HTTP 500 responses within existing retry limits; keep readback before any further DELETE and retain all failures/journals when uncertain. Cross-entity/server contention remains a live qualification question. This preparation authorizes no new ERP run or recovery; previously retained data stays intact.
+
+## 2026-11-07 - Compose the requested invoice review from verified coverage
+
+The user requested one XML for sales, POS and restaurant invoices across three tax policies and both branch discount levels. Provide a dedicated native entry and six sequential isolated rounds using the existing XML review lifecycle. Keep the purchase-inclusive older review separate, and retain legal sales edit/delete prevention. XML tax/discount parameters must distinguish repeated cases in Allure. Do not claim nonzero cashier discount coverage from zero-discount cases or invent missing UI selectors; record that limit explicitly. Additional tax and stocktaking remain the user-selected settings, with restaurant-only additional-tax application in existing cases.
+
+## 2026-11-07 — Separate React Studio preview
+
+Use the existing Java execution pipeline behind a session-scoped loopback server. Limit the first React preview to local Smoke and keep the existing launcher available for other workflows. Use an Edge app window on the current machine. Tauri packaging depends on Windows native build prerequisites.
+
+## 2026-11-07 — First-time launcher guidance
+
+Use a four-step setup with inline explanations and a complete review immediately before starting. Maintain selected values across Back navigation. Explain the requested browser count as subject to resource protection and suite scheduling. Show stale monitoring state during disconnection and explain report availability independently of cleanup completion.
+
+## 2026-11-07 — Reuse existing studio execution contracts
+
+The React launcher consumes the existing suite catalog and GitHub request/client contracts. GitHub support follows the existing workflow's accepted suite paths. Local-only entries are explained in the same picker. Reuse the matrix listener through an output-directory hook, preserving its original native entry default. Uncertain GitHub dispatch remains locked until exact-run attachment. Show concise package explanations with expandable original catalog descriptions.
+
+## 2026-11-08 - Use observed results in the Arabic Studio dashboard
+
+Reuse the loopback server and both existing execution paths. Use the local output ID or confirmed GitHub run ID to identify history entries. Display case metrics only when the runner supplies them. Keep the displayed history scoped to the current window and use the existing report action.
+
+## 2026-11-08 - Read Studio case totals from TestNG snapshots
+
+Reuse the existing browser capture exclusions and report the capture time per frame. Keep local previews under the owned run directory. Prefer structured counters when available and preserve the console event path. Report actual outcomes without deriving a denominator from the catalog. GitHub counts still depend on the exact run and attempt preview artifact.
+
+## 2026-11-08 - Open portable Allure from completed Studio runs
+
+Use the existing single-file Allure generator with the selected local run's results directory. Keep generated HTML beside the run and expose the latest completed local run with results on restart. For GitHub, use the existing workflow bundle for the exact confirmed run attempt and preserve its access checks. Generation is independent of the recorded test outcome.
+
+## 2026-11-08 - Review retries and cleanup separately
+
+Restore original local run settings only after a recorded clean completion and a matching configured origin. Require the normal guided review before starting another run. Open the existing recovery dialog for local cleanup. Keep branch selection and consent in that dialog. Keep GitHub re-runs on the exact confirmed Actions run page.
+
+## 2026-11-08 - Refresh before a new start after Studio restart
+
+Treat a saved active GitHub snapshot as pending verification. Require exact-run reattachment to observe completion before new starts or local cleanup. Show the cleanup window's process state in Studio and refresh history after it closes. Keep failure and cleanup results in their existing evidence files.

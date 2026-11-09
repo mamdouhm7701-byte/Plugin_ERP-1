@@ -10,6 +10,59 @@ import org.testng.annotations.Test;
 
 public final class FailureReviewTest {
     @Test
+    public void htmlPreservesMultipleRecordedSoftAssertionFailures() throws Exception {
+        Path root = Files.createTempDirectory("soft-check-summary-");
+        Path results = Files.createDirectory(root.resolve("results"));
+        Path output = root.resolve("review");
+        put(
+                results,
+                test(
+                        "failed",
+                        "The following asserts failed:\n"
+                                + "الرصيد expected [100] but found [90],\n"
+                                + "الكمية expected [3] but found [2]\nOUTCOME:NEEDS_REVIEW",
+                        "NetBased"));
+        RunFailureOverview.write(results, output, "soft-checks", new JSONArray());
+        String html = Files.readString(output.resolve("summary.html"));
+        Assert.assertTrue(html.contains("الرصيد المتوقع 100، الفعلي 90"));
+        Assert.assertTrue(html.contains("الكمية المتوقع 3، الفعلي 2"));
+        Assert.assertFalse(html.contains("OUTCOME:NEEDS_REVIEW"));
+    }
+
+    @Test
+    public void summaryShowsEveryInvoiceDifferenceAndTheSelectedPolicy() throws Exception {
+        Path root = Files.createTempDirectory("invoice-failure-summary-");
+        Path results = Files.createDirectory(root.resolve("results"));
+        Path output = root.resolve("review");
+        var result =
+                test(
+                        "failed",
+                        "الأرقام غير مطابقة في أرقام الفاتورة بعد الحفظ\n"
+                                + "باقي الأرقام اللي اتراجعت مطابقة.\n"
+                                + "الضريبة — المتوقع 15، الفعلي 10\nالصافي — المتوقع 115، الفعلي 110",
+                        "NetBased");
+        result.put(
+                "parameters",
+                new JSONArray()
+                        .put(
+                                new JSONObject()
+                                        .put("name", "reviewTaxPolicy")
+                                        .put("value", "NetBased"))
+                        .put(
+                                new JSONObject()
+                                        .put("name", "reviewDiscountLevel")
+                                        .put("value", "Items")));
+        put(results, result);
+        RunFailureOverview.write(results, output, "invoice-review", new JSONArray());
+        String html = Files.readString(output.resolve("summary.html"));
+        Assert.assertTrue(html.contains("ضريبة على الصافي · خصم الأصناف"));
+        Assert.assertTrue(html.contains("الضريبة — المتوقع 15، الفعلي 10"));
+        Assert.assertTrue(html.contains("الصافي — المتوقع 115، الفعلي 110"));
+        Assert.assertTrue(
+                html.indexOf("الصافي — المتوقع") < html.indexOf("تفاصيل المتابعة والأدلة"));
+    }
+
+    @Test
     public void missingAllureContextDuringATestIsNotHiddenAsSetupNoise() {
         var original = io.qameta.allure.Allure.getLifecycle();
         Assert.assertNotNull(org.testng.Reporter.getCurrentTestResult());

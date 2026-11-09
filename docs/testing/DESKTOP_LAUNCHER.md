@@ -48,3 +48,101 @@ This version selects one existing ERP suite through `XmlSuiteCatalog`, including
 Local contract tests and a synthetic-data launcher rendering verify request transfer, secret exclusion, search and layout. They do not prove a live ERP run, actual browser parallelism or successful external cleanup. No live ERP run is authorized or started as part of preparing this UI.
 
 Revision 1 evidence is retained in `target/desktop-final-verify.log` and `target/desktop-preview.png`. Revision 2 adds request mapping across all 72 policy combinations, secret exclusion, read-only preflight, exact run correlation, uncertain dispatch/no-resend handling, failure outcomes and workspace lock tests. `target/desktop-studio-github-check.json` records an actual read-only connection check with no dispatch. Current visual renders use synthetic data in `target/desktop-studio-local.png` and `target/desktop-studio-github.png`; no Run action was pressed. See the revision 2 design note for visual checks. Historical source baseline remains unchanged.
+
+## Sales invoice policy review
+
+In local mode, select **مراجعة الفواتير · ٦ تركيبات ضريبة وخصم** under the main suite cards. The selection is also searchable by name. The form sets Restaurant and applies all six tax and discount combinations. The environment, tenant, inventory method, restaurant additional tax and browser preferences remain selectable. The desktop child uses the existing XML review lifecycle and verifies all six rounds completed cleanup before recording a clean exit. This entry is available in local mode. The invoice coverage limits are documented in [XML review](XML_REVIEW_RUNNER_AR.md).
+
+## React Studio preview
+
+Open `Start-ERP-Studio.cmd` on Windows with Node.js, Java 21 and Maven available. The first launch installs locked frontend dependencies and builds the launcher. Edge opens in app mode. Keep the command window open during the run. Opening the preview does not start a suite.
+
+This preview supports local Smoke. Select a configured Cloud or Test tenant, activity, tax policy, discount, inventory method and one to six browsers. Additional tax is selectable for Restaurant. The existing Java runner applies branch policies and cleanup. The preview separates report availability from cleanup and displays the Arabic HTML summary as soon as it is available.
+
+The existing desktop launcher remains available for other suites and GitHub. Packaging with Tauri remains pending. The loopback service exposes only the preview and is scoped to the launcher session.
+
+## Guided React setup
+
+The React preview now leads a first-time user through four steps: environment/account, branch rules, browser preferences, then review/start. Each selection has an inline explanation. The review lists every requested setting, including inventory, requested browser count, resource protection and restaurant additional tax where applicable. Back navigation retains the selected values. Changing away from Restaurant clears additional tax. The final Start action is unavailable when the workspace is occupied or the bridge is disconnected.
+
+The monitoring page explains setup, tests, cleanup and completion in plain Arabic. Losing the bridge visibly marks the displayed state as potentially stale and disables report opening until reconnect. Returning to setup preserves selections. Failed start requests preserve the review for correction. This preview still offers local Smoke. The native launcher provides the existing other suite and GitHub entries.
+
+Verification on 2026-11-07 used the compiled loopback service with browser-intercepted run/report responses. The browser checks cover navigation, retained edits, activity changes, the submitted payload, failed-start recovery, report availability during cleanup, missing accounts, workspace locks, disconnect/reconnect and a 500-pixel viewport. Screenshots are synthetic evidence in target/react-studio-guided-start.png and target/react-studio-guided-review.png. No live ERP suite was executed.
+
+## Unified React execution
+
+The current React Studio offers the existing ERP XML catalog with searchable screen/module entries, the four primary levels, the local six-policy invoice review and local all-business regression matrix. The first setup step chooses the package and local/GitHub execution. Subsequent steps select the environment and tenant, business policies, browser preferences and final review. Brief descriptions are visible by default; full catalog descriptions are expandable.
+
+Local execution reuses DesktopRunProcess. The matrix child reuses BusinessMatrixSuiteListener, including sequential round cleanup and retained audit branches, with a separate output directory and completion marker. Invoice review retains its existing six-round lifecycle. HR setup and suites retain their separate entry.
+
+GitHub uses the existing DesktopGitHubClient and erp-live.yml workflow. Supported packages are the four levels and existing suites/modules or suites/business XML entries. Local-only catalog entries remain clearly labelled. GitHub requests require a matching repository/branch connection check and three to six browsers. The tenant is entered separately to match the secrets configured on GitHub. Headless and runner resource behavior follow the existing workflow. ERP credentials remain in GitHub environment secrets.
+
+After dispatch, the bridge follows the returned run identity. An uncertain dispatch locks further starts until the user attaches the exact existing run using its link or number. Monitoring preserves the last known state during connection failures, exposes update/image timestamps and shows actual counters when the workflow preview supplies them. The report action opens the exact Actions run containing its reports and artifacts. The visual preview depends on a workflow version that uploads snapshots.
+
+The frontend is split into setup, suite discovery, GitHub connection, business/browser options, guidance, shared state labels and monitoring components. Verification records use simulated GitHub responses and intercepted browser POST actions. No GitHub dispatch or live ERP run is part of this implementation verification. Installer packaging with Tauri remains pending.
+
+Final local verification for this integration passed 40 focused Java tests with zero failures/errors/skips. Evidence is target/react-studio-full-final-tests.log. The production frontend build is recorded in target/react-studio-full-build.log. The intercepted browser journey is recorded in target/react-studio-full-ui-final.log. Screenshots use synthetic accounts and results in target/react-studio-full-local.png, target/react-studio-full-github.png and target/react-studio-full-monitor.png.
+
+## Arabic dashboard and launcher startup
+
+Open `Start-ERP-Studio.cmd` from the project folder. The launcher prefers an installed Java 21 JDK and uses the same JDK for Maven and the loopback server.
+
+The overview reads the catalog and run snapshots from that server. Setup still uses the existing guided local and GitHub paths. History reads saved local runs and the latest observed state of confirmed GitHub runs. The success trend appears after two completed runs with available case counts. Reports open the current local summary or the associated GitHub run.
+
+## Browser previews and case counters
+
+The overview and live monitor show the latest available browser frames and the capture time for each. The local child writes frames and TestNG progress under its own run folder. GitHub uses the preview artifact for the selected run and attempt. The monitor shows total reported outcomes and separates passed, failed and skipped cases. A GitHub run without a readable preview artifact shows unavailable counts.
+
+Browser snapshots begin after a capturable page is available. The existing login and password field exclusions apply. Opening Studio again starts a new monitoring session.
+
+## Allure HTML reports
+
+The Reports tab can open a portable Allure HTML report as soon as the current local Studio run has recorded results, including while cleanup is active. Each opening during an active run copies readable result files and attachments into a fresh immutable preview and generates HTML there. Incomplete JSON is left untouched and omitted until the next opening. The UI explains that the preview represents results available at opening time. After completion, the final report is generated independently and cached in `report-open-directly/index.html`, so a preview never becomes a stale final report. On a fresh session, the most recent completed local run with results is available. The simplified summary is generated before Studio-owned cleanup starts, including policy/matrix rounds, and has its own button. Report availability does not signal confirmed cleanup or release new-run guards.
+
+Verification on 2026-11-09: Maven compilation and 24 focused contracts passed, including actual Allure preview generation, refresh, final-report caching, incomplete-result handling, cleanup state, policy/matrix lifecycle, stop behavior and the previously permission-blocked history/deletion contracts. Frontend type-check, production build and rendered enabled report actions during cleanup passed. These were synthetic local tests; no ERP run or live cleanup was started. Restart Studio after the current run ends to load the updated bridge and frontend.
+
+For a completed GitHub run, Studio resolves the non-expired `erp-<run-id>-<attempt>` artifact. Download and extract the archive, then open `report-open-directly/index.html` inside the run folder if the workflow generated it. GitHub authentication is required for private repository downloads.
+
+## Saved history and recovery
+
+### Gmail, failure video and issue replay
+
+The execution step now has explicit Gmail and failure-video switches; both default off. The final review shows their values and the configured local recipients when mailing is selected. Options are saved in the run request and restored for a reviewed retry. Use the existing `scripts/Set-ReportMail.ps1` to configure local Gmail; secrets are never entered into Studio or recorded in request/history metadata. Failure video uses the existing browser recorder, retains failed cases only, and attaches clips to Allure. Browser preview images remain independent of video recording.
+
+Local automatic mail is queued by the bridge after the child ends. The child always has automatic mail disabled, avoiding a second send through native listeners. History has an explicit send action for retained local and completed GitHub results, with recipient confirmation. GitHub history sending uses local Gmail configuration and downloads only the named artifact for the selected run's latest completed attempt. Report/ownership data is not executed during download. The packaged message uses the selected run's saved metadata and results, includes portable Allure and retained TestNG output (or an explicitly labelled summary when TestNG output is unavailable), and preserves original files. The existing large-attachment delivery policy still applies.
+
+Mail status distinguishes waiting, queued, sending, SMTP acceptance, partial attachment delivery and unconfirmed delivery. Interrupted delivery is not automatically retried on restart. SMTP acceptance is not an inbox receipt. Incomplete/stopped runs and unconfirmed cleanup are labelled in the email and never represented as an overall full-suite success. A stopped historical run with retained results can be emailed when it is no longer active; replay still requires the existing confirmed-cleanup/origin checks.
+
+Issue replay restores the selected local run for review, allows changes only to mail/video, creates a new owned execution and preserves the original evidence. It reuses `FailedRunMatrixListener`, including original business policies, user identity checks, retained audit scope, applicability checks and cleanup. Scope is the recorded failed/skipped test methods; a data-provider method can run all its rows, as explained in the review. New runs keep dedicated replay contexts. Older local runs are mapped only by exact native evidence identities recorded in their own log, never by an unrelated global latest pointer.
+
+For a completed GitHub history entry, **تجهيز إعادة المشاكل على جهازي** downloads the selected run's evidence and prepares a local reviewed replay. Local account identity and configured origin must match before execution. Older artifacts without sufficient original settings or confirmed cleanup cannot be imported for replay. The existing GitHub re-run link remains available for repeating the workflow on GitHub.
+
+The workflow adds optional `send_mail` and `record_video` inputs. Automatic Gmail there requires `REPORT_MAIL_USERNAME`, `REPORT_MAIL_PASSWORD` and `REPORT_MAIL_TO` in the selected GitHub environment. These flags require publishing the updated workflow to the selected branch; Studio detects an old workflow before dispatch when new options are selected. Default requests omit the new fields for compatibility with older workflows. No workflow was dispatched or published during this work.
+
+Verification: Maven compilation and 57 focused local contracts passed, including retained-report packaging with a fake sender, SMTP-ambiguity handling, interrupted/stopped status, MP4 retention, exact GitHub artifact selection/import, replay guards and existing report/history checks. Frontend type-check, production build and rendered option/history/replay controls passed, as did workflow-input, maintainability and credential checks. Tests used synthetic data and fake network/mail transports. No real email, live ERP replay, GitHub dispatch, commit or push was performed. Restart Studio after any active run ends to load the new code.
+
+### Stop and cleanup controls
+
+The top bar exposes **إيقاف وتنضيف** for an active local Studio run and **تنضيف بقايا التشغيل** for recovery after completion. Stopping writes an idempotent signal scoped to the exact current run ID; stale IDs are rejected. The child finishes in-flight work, skips new tests and their setup, preserves always-run teardown, avoids preparing later policy/matrix rounds and runs the existing owned-branch cleanup. Stopping during cleanup lets cleanup finish and prevents another round. Leave Studio open until completion is confirmed; this cooperative action cannot interrupt a hung in-flight operation.
+
+A stopped run has its own outcome rather than a full-suite success. Cleanup failure remains blocked, with recovery journals and reports preserved. The recovery button opens the existing native review dialog and remains locked while a run is active. These controls cover local Studio execution. GitHub cancellation remains on its exact Actions run page and does not imply remote cleanup.
+
+Already-running children from an older build cannot receive the new stop signal. Restart Studio from `Start-ERP-Studio.cmd` after those children have ended. Do not replace their running classes or assume closing the Studio window cleaned their data.
+
+Verification (2026-11-09): frontend type-check/production bundle passed; 16 focused stop, progress and policy/matrix lifecycle contracts passed with synthetic data and no ERP connection. Three saved-history contracts were blocked by this session's Windows `Path.toRealPath` access restriction. The same restriction prevents a clean Maven build here; changed Java sources were compiled using an isolated archive of existing framework classes, with a compiler resource-close error after class generation. This is limited verification, not a successful full Maven build or a live cleanup result.
+
+### Stored run recovery
+
+History provides **حذف من السجل** per row and **حذف كل السجلات** in its toolbar. Both ask for confirmation. These actions remove entries from the Studio list, including the overview and trend, while preserving result files, reports, branch registries and recovery journals. No ERP data or GitHub run is deleted. Deletion is recorded beside each saved run so a later restart or GitHub snapshot refresh does not restore the removed entry.
+
+Bulk deletion scans the full saved history, including entries beyond the 40-row display limit. Active local and remote runs are protected; the bridge also blocks deletion while a current run or a saved remote run still needs completion confirmation. New runs remain visible. The update requires restarting Studio so the new authenticated history endpoint is loaded.
+
+Verification (2026-11-09): frontend type-check, production bundle and rendered row controls passed. Three new focused deletion contracts cover restart persistence, preserved evidence, more than 40 entries, remote refresh, active-run protection and rejected IDs. All six new/existing history contracts could not complete in this session because Windows denies Java canonical-path resolution; their TestNG result is six failures. Isolated compilation generated the changed classes, followed by the same compiler resource-close access error. No real history entry was deleted during verification.
+
+History lists up to 40 recent entries. Local records come from the Studio run folders, including runs created before this feature. Confirmed GitHub snapshots are saved as summaries under `target/studio-github-history`. Reattach to the exact run to refresh its state after the launcher was closed. Saved local Allure reports remain accessible by run.
+
+Local retry restores the original selections in the guided form for review. It requires a verified completion marker with cleanup confirmed and a matching configured origin. Starting from the review step creates a new run and keeps the original evidence. For GitHub, open the exact run and use its native re-run action.
+
+The local cleanup action opens the existing recovery dialog in a separate process. Review the registered branch, tenant and remaining journals before confirming. The existing lock, ownership revalidation, recovery backup and deletion checks apply. This action targets local recovery journals. It does not import remote artifacts or schedule cleanup.
+
+The History tab has a refresh action and refreshes after the cleanup window closes. While that window is open, Studio shows its status and holds new starts. If a saved GitHub run was active when Studio closed, reattach from its history entry to confirm completion before starting another run or opening cleanup. Stored remote entries explicitly display their state as the last saved snapshot.

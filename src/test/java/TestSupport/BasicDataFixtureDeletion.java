@@ -26,12 +26,22 @@ final class BasicDataFixtureDeletion {
     }
 
     void remove(Record record) {
+        if ("Units".equals(record.endpoint())) {
+            TestSupport.FixtureRecordDeletion.deleteNamedUnit(
+                    record,
+                    data::read,
+                    owned -> api.call("delete", owned.endpoint(), fields("id", owned.id())));
+            return;
+        }
         AssertionError lastFailure = null;
+        Map<String, Object> verifiedIdentity = null;
         for (int attempt = 1; attempt <= 3; attempt++) {
             Map<String, Object> verifiedRecord = null;
             boolean readCompleted = false;
             try {
-                Map<String, Object> owned = cleanupIdentity(record);
+                Map<String, Object> owned =
+                        verifiedIdentity == null ? cleanupIdentity(record) : verifiedIdentity;
+                verifiedIdentity = null;
                 if (owned == null) return;
                 if (!FixtureNameIdentity.matches(record.endpoint(), owned, record.name()))
                     throw new AssertionError(
@@ -79,10 +89,13 @@ final class BasicDataFixtureDeletion {
                 if (existing == null) {
                     return;
                 }
+                if (!java.util.Objects.equals(record.id(), existing.get("id")))
+                    throw new AssertionError("Owned fixture identity changed");
                 if (!FixtureNameIdentity.matches(record.endpoint(), existing, record.name())) {
                     throw new AssertionError(
                             "Refusing cleanup: fixture ownership changed for " + record.id());
                 }
+                verifiedIdentity = existing;
             } catch (ApiFailure failure) {
                 if (failure.status == 404 || failure.status == 410) return;
                 if (!retryable(failure)) throw failure;

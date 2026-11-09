@@ -1,11 +1,12 @@
 /* شرح الملف: يبدأ التشغيل المختار في عملية مستقلة ويعرض سجلها، ويحافظ على بيانات الاسترجاع عند حدوث مشكلة. */
 package SuiteSupport;
 
+import org.json.JSONObject;
+
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.util.*;
 import java.util.function.Consumer;
-import org.json.JSONObject;
 
 final class DesktopRunProcess {
     private DesktopRunProcess() {}
@@ -29,6 +30,8 @@ final class DesktopRunProcess {
         return List.of(
                 java,
                 "-Dfile.encoding=UTF-8",
+                "-Dstdout.encoding=UTF-8",
+                "-Dstderr.encoding=UTF-8",
                 "-Ddesktop.run.progress=true",
                 "-Dallure.results.directory=" + folder.resolve("allure-results"),
                 "-Dallure.report.directory=" + folder.resolve("allure-report"),
@@ -43,13 +46,61 @@ final class DesktopRunProcess {
 
     static int run(BusinessRunDialog.Selection choice, Path folder, Consumer<String> progress)
             throws Exception {
+        return run(choice, folder, progress, false);
+    }
+
+    static List<String> studioCommand(Path folder, String classpath, StudioRunOptions options) {
+        var arguments = new ArrayList<>(command(folder, classpath));
+        arguments.addAll(
+                1,
+                List.of(
+                        "-Derp.react.studio=true",
+                        "-Dallure.run.id=" + folder.getFileName(),
+                        "-Derp.studio.preview.dir=" + StudioSmokeRun.previewDirectory(folder),
+                        "-Derp.studio.stop.file=" + folder.resolve(StudioStopControl.FILE),
+                        "-Dvideo.enabled=" + options.recordVideo(),
+                        "-Dvideo.folder=" + folder.resolve("video").toAbsolutePath(),
+                        "-Derp.rerun.store=" + folder.resolve("rerun-context").toAbsolutePath(),
+                        "-Dreport.mail.enabled=" + false));
+        return arguments;
+    }
+
+    static int run(
+            BusinessRunDialog.Selection choice,
+            Path folder,
+            Consumer<String> progress,
+            boolean studio)
+            throws Exception {
+        return run(choice, folder, progress, studio, StudioRunOptions.DEFAULT);
+    }
+
+    static int run(
+            BusinessRunDialog.Selection choice,
+            Path folder,
+            Consumer<String> progress,
+            boolean studio,
+            StudioRunOptions options)
+            throws Exception {
         var credentials = choice.target().settings();
         try {
             Files.createDirectories(folder);
-            Files.writeString(folder.resolve("request.json"), request(choice).toString(2));
-            var builder =
-                    new ProcessBuilder(command(folder, System.getProperty("java.class.path")))
-                            .redirectErrorStream(true);
+            var saved = request(choice);
+            if (studio) {
+                options.json().toMap().forEach(saved::put);
+                if (!options.rerunSource().isEmpty())
+                    saved.put(
+                            "rerunContexts",
+                            StudioFailedReplay.contexts(
+                                    Path.of("").toAbsolutePath(),
+                                    folder.getParent().resolve(options.rerunSource())));
+            }
+            Files.writeString(folder.resolve("request.json"), saved.toString(2));
+            if (studio && options.sendMail()) StudioReportMail.status(folder, "waiting");
+            var arguments =
+                    studio
+                            ? studioCommand(folder, System.getProperty("java.class.path"), options)
+                            : command(folder, System.getProperty("java.class.path"));
+            var builder = new ProcessBuilder(arguments).redirectErrorStream(true);
             builder.environment().put("REPORT_MAIL_ENABLED", "false");
             var process = builder.start();
             try (var input = process.getOutputStream()) {

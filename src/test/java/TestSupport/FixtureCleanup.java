@@ -31,13 +31,13 @@ public final class FixtureCleanup {
                                 + "]: waiting for dependent fixture cleanup");
                 continue;
             }
-            long cleanupStarted = System.nanoTime();
+            var timing = FixtureCleanupTiming.begin();
             boolean removed = false;
             try {
                 remove.accept(record);
                 records.remove(record);
                 fixtures.entrySet().removeIf(entry -> entry.getValue().equals(record));
-                persist.run();
+                FixtureCleanupTiming.measure("journal", persist);
                 removed = true;
             } catch (RuntimeException | AssertionError failure) {
                 pending.add(record);
@@ -50,12 +50,12 @@ public final class FixtureCleanup {
                                 + "]: "
                                 + String.valueOf(failure.getMessage()).split("\\R", 2)[0]);
             } finally {
-                FixtureCleanupTiming.record(record, cleanupStarted, removed);
+                timing.finish(record, removed);
             }
         }
-        records.removeIf(record -> !pending.contains(record));
-        fixtures.entrySet().removeIf(entry -> !pending.contains(entry.getValue()));
-        persist.run();
+        boolean changed = records.removeIf(record -> !pending.contains(record));
+        changed |= fixtures.entrySet().removeIf(entry -> !pending.contains(entry.getValue()));
+        if (changed || ordered.isEmpty() || !failures.isEmpty()) persist.run();
         if (!failures.isEmpty())
             throw new AssertionError("Fixture cleanup failed: " + String.join("; ", failures));
     }

@@ -256,6 +256,16 @@ final class XmlSuitePicker extends JPanel {
         refresh();
     }
 
+    void lockSelection() {
+        advanced.setSelected(true);
+        refresh();
+        list.setEnabled(false);
+        search.setEnabled(false);
+        module.setEnabled(false);
+        kind.setEnabled(false);
+        advanced.setEnabled(false);
+    }
+
     String selectedPaths() {
         if (chosen.isEmpty()) throw new IllegalArgumentException("اختر شاشة أو ملف تشغيل أولًا.");
         if (chosen.size() > 1

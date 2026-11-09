@@ -38,18 +38,14 @@ public final class SalesInvoiceTaxReviewTest extends SalesScenarioTest {
                         InvoiceReviewRecipe.stockedItemForStores(
                                 data.itemValues(), data.store(2).id(), price, exempt));
         prepare("Credit");
-        InvoiceReviewRecipe.explain(
-                "فاتورة المبيعات",
-                action,
-                policy,
-                exempt,
-                item.name(),
-                new BigDecimal("100"),
-                InvoiceReviewRecipe.vat(exempt, 1),
-                InvoiceReviewRecipe.net(exempt, 1));
+        InvoiceReviewRecipe.explain("فاتورة المبيعات", action, policy, exempt, item.name());
         add(item, "picker");
-        page.slWaitNet(InvoiceReviewRecipe.net(exempt, 1).toPlainString());
-        InvoiceReviewRecipe.verify(page.slDocument(), exempt, 1);
+        InvoiceReviewRecipe.verifyAfterNetWait(
+                "أرقام الفاتورة على الشاشة قبل الحفظ",
+                () -> page.slWaitNet(InvoiceReviewRecipe.net(exempt, 1).toPlainString()),
+                page::slDocument,
+                exempt,
+                1);
         printContentAssertions =
                 stored ->
                         Plugin_ERP.Util.PrintedInvoiceAssertions.invoice(
@@ -63,7 +59,7 @@ public final class SalesInvoiceTaxReviewTest extends SalesScenarioTest {
                                                 new BigDecimal(price))),
                                 InvoiceReviewRecipe.net(exempt, 1));
         var invoice = save(action.equals("طباعة"));
-        InvoiceReviewRecipe.verify(data.read(invoice), exempt, 1);
+        InvoiceReviewRecipe.verify("أرقام الفاتورة بعد الحفظ", data.read(invoice), exempt, 1);
         assertStock("1");
         if (action.startsWith("منع")) {
             page.slEdit(kind().route, invoice.id(), invoice.name(), item.name());
@@ -72,7 +68,8 @@ public final class SalesInvoiceTaxReviewTest extends SalesScenarioTest {
                 Assert.assertTrue(page.slLineReadOnly(item.name(), "السعر"));
                 Assert.assertFalse(page.slHasDocumentSaveAction());
             } else Assert.assertFalse(page.slHasDocumentDeleteAction());
-            InvoiceReviewRecipe.verify(data.read(invoice), exempt, 1);
+            InvoiceReviewRecipe.verify(
+                    "ثبات أرقام الفاتورة المحفوظة", data.read(invoice), exempt, 1);
             assertStock("1");
         }
     }

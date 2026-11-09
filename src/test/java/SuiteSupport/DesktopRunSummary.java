@@ -76,6 +76,7 @@ final class DesktopRunSummary extends DesktopTheme.Card {
             case "suites/levels/sanity-testng.xml" -> "Sanity";
             case "suites/levels/e2e-testng.xml" -> "E2E";
             case "suites/levels/regression-testng.xml" -> "Regression";
+            case XmlSuiteCatalog.SALES_POLICY_REVIEW -> "مراجعة الفواتير";
             default -> "مراجعة شاشة";
         };
     }

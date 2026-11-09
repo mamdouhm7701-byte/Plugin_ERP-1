@@ -54,19 +54,15 @@ public final class PurchaseInvoiceTaxReviewTest extends PurchaseScenarioTest {
                 page.puDocument().get("agentId"),
                 agent.id(),
                 "المندوب محدد بعد اختيار مورد مراجعة الضريبة");
-        InvoiceReviewRecipe.explain(
-                "فاتورة المشتريات",
-                action,
-                policy,
-                exempt,
-                item.name(),
-                new BigDecimal("100"),
-                InvoiceReviewRecipe.vat(exempt, 1),
-                InvoiceReviewRecipe.net(exempt, 1));
+        InvoiceReviewRecipe.explain("فاتورة المشتريات", action, policy, exempt, item.name());
         add(item, "picker");
         page.puSetLine(item.name(), "سعر الشراء", exempt ? "100" : price);
-        page.puWaitNet(InvoiceReviewRecipe.net(exempt, 1).toPlainString());
-        InvoiceReviewRecipe.verify(page.puDocument(), exempt, 1);
+        InvoiceReviewRecipe.verifyAfterNetWait(
+                "أرقام الفاتورة على الشاشة قبل الحفظ",
+                () -> page.puWaitNet(InvoiceReviewRecipe.net(exempt, 1).toPlainString()),
+                page::puDocument,
+                exempt,
+                1);
         printContentAssertions =
                 stored ->
                         Plugin_ERP.Util.PrintedInvoiceAssertions.invoice(
@@ -80,17 +76,22 @@ public final class PurchaseInvoiceTaxReviewTest extends PurchaseScenarioTest {
                                                 new BigDecimal(exempt ? "100" : price))),
                                 InvoiceReviewRecipe.net(exempt, 1));
         var invoice = save(action.equals("طباعة"));
-        InvoiceReviewRecipe.verify(data.read(invoice), exempt, 1);
+        InvoiceReviewRecipe.verify("أرقام الفاتورة بعد الحفظ", data.read(invoice), exempt, 1);
         assertStock("1");
         if (action.equals("تعديل")) {
             page.puEdit(kind().route, invoice.id(), marker, item.name());
             page.puCapture(marker, data.store(1).id(), item.id(), kind().endpoint);
             page.puQuantity(item.name(), "2");
-            page.puWaitNet(InvoiceReviewRecipe.net(exempt, 2).toPlainString());
-            InvoiceReviewRecipe.verify(page.puDocument(), exempt, 2);
+            InvoiceReviewRecipe.verifyAfterNetWait(
+                    "أرقام الفاتورة بعد تغيير الكمية",
+                    () -> page.puWaitNet(InvoiceReviewRecipe.net(exempt, 2).toPlainString()),
+                    page::puDocument,
+                    exempt,
+                    2);
             var updated = save(false);
             Assert.assertEquals(updated.id(), invoice.id());
-            InvoiceReviewRecipe.verify(data.read(updated), exempt, 2);
+            InvoiceReviewRecipe.verify(
+                    "أرقام الفاتورة المحفوظة بعد التعديل", data.read(updated), exempt, 2);
             assertStock("2");
         } else if (action.equals("حذف")) {
             page.puDeleteOwned(supplier.name(), data.read(invoice).get("code").toString());

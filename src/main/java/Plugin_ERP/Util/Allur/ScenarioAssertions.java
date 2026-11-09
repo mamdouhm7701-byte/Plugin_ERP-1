@@ -38,7 +38,13 @@ public class ScenarioAssertions {
         if (!ACTIVE.get() || Allure.getLifecycle().getCurrentTestCase().isEmpty()) return;
         String id = UUID.randomUUID().toString();
         String name = ReadableChecks.comparison(message, expected, actual);
-        Allure.getLifecycle().startStep(id, new StepResult().setName(name));
+        Allure.getLifecycle()
+                .startStep(
+                        id,
+                        ComparisonReportSteps.mark(
+                                new StepResult().setName(name),
+                                message,
+                                actual instanceof Number && expected instanceof Number));
         Allure.getLifecycle()
                 .updateStep(
                         id,
@@ -83,7 +89,7 @@ public class ScenarioAssertions {
     }
 
     @Pointcut(
-            "call(public static void org.testng.Assert.assert*(..)) && (within(Plugin_ERP..*) || within(Invoice..*) || within(Purches..*) || within(ProductsTest..*) || within(DealerModelTest..*) || within(StoreTest..*) || within(FinancialMovementsTest..*) || within(SpecialSalesTest..*) || within(GenralAccountantTest..*) || within(TestSupport..*)) && !within(Plugin_ERP.Util.Allur.ScenarioAssertions)")
+            "call(public static void org.testng.Assert.assert*(..)) && (within(Plugin_ERP..*) || within(Invoice..*) || within(Purches..*) || within(ProductsTest..*) || within(DealerModelTest..*) || within(StoreTest..*) || within(FinancialMovementsTest..*) || within(SpecialSalesTest..*) || within(GenralAccountantTest..*) || within(TestSupport..*) || within(CoverageTest..*) || within(HumanResourcesTest..*)) && !within(Plugin_ERP.Util.Allur.ScenarioAssertions)")
     public void assertionCall() {}
 
     @Before("assertionCall()")
@@ -101,11 +107,23 @@ public class ScenarioAssertions {
                     case "assertTrue", "assertFalse", "assertNull", "assertNotNull" -> 1;
                     default -> 2;
                 };
-        if (values.length > messageIndex && values[values.length - 1] instanceof String message)
-            name = message + " — " + name;
+        String message =
+                values.length > messageIndex && values[values.length - 1] instanceof String text
+                        ? text
+                        : "";
+        if (!message.isBlank()) name = message + " — " + name;
         if (values.length > 2 && values[2] instanceof Number tolerance)
             name += "، السماحية " + display(tolerance);
-        Allure.getLifecycle().startStep(id, new StepResult().setName(name));
+        boolean numeric =
+                call.getSignature().getName().startsWith("assertEquals")
+                        && values.length > 1
+                        && values[0] instanceof Number
+                        && values[1] instanceof Number;
+        Allure.getLifecycle()
+                .startStep(
+                        id,
+                        ComparisonReportSteps.mark(
+                                new StepResult().setName(name), message, numeric));
     }
 
     @AfterReturning("assertionCall()")

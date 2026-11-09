@@ -3,11 +3,13 @@ package SuiteSupport;
 
 import Plugin_ERP.BranchProfiles.*;
 import Plugin_ERP.BranchProfiles.BranchPolicies.*;
-import java.nio.file.*;
-import java.util.*;
+
 import org.testng.*;
 import org.testng.annotations.Test;
 import org.testng.xml.*;
+
+import java.nio.file.*;
+import java.util.*;
 
 public final class BusinessMatrixSuiteListenerTest {
     private static final List<String> events = new ArrayList<>();
@@ -34,11 +36,30 @@ public final class BusinessMatrixSuiteListenerTest {
         Assert.assertEquals(events, List.of("prepare", "case", "cleanup"));
     }
 
+    @Test
+    public void stopCleansActiveRoundWithoutPreparingLaterRounds() throws Exception {
+        Path output = Files.createTempDirectory("matrix-stop-");
+        String previous = System.getProperty("erp.studio.stop.file");
+        try {
+            System.setProperty(
+                    "erp.studio.stop.file", output.resolve(StudioStopControl.FILE).toString());
+            run(false, 3, output);
+            Assert.assertEquals(events, List.of("prepare", "case", "cleanup"));
+        } finally {
+            if (previous == null) System.clearProperty("erp.studio.stop.file");
+            else System.setProperty("erp.studio.stop.file", previous);
+        }
+    }
+
     private void run(boolean failCleanup) {
         run(failCleanup, 2);
     }
 
     private void run(boolean failCleanup, int roundCount) {
+        run(failCleanup, roundCount, null);
+    }
+
+    private void run(boolean failCleanup, int roundCount, Path stopOutput) {
         events.clear();
         preparedCases = 0;
         finishedCases = 0;
@@ -124,6 +145,13 @@ public final class BusinessMatrixSuiteListenerTest {
                     @Override
                     public void onTestSuccess(ITestResult result) {
                         reported.add(result.getMethod().getMethodName());
+                        if (stopOutput != null) {
+                            try {
+                                StudioStopControl.request(stopOutput);
+                            } catch (java.io.IOException failure) {
+                                throw new AssertionError(failure);
+                            }
+                        }
                     }
 
                     @Override
@@ -136,24 +164,25 @@ public final class BusinessMatrixSuiteListenerTest {
         } catch (IllegalStateException failure) {
             if (!failCleanup) throw failure;
         }
-        Assert.assertEquals(reported.size(), failCleanup ? 1 : 2);
+        boolean halted = failCleanup || stopOutput != null;
+        Assert.assertEquals(reported.size(), halted ? 1 : 2);
         Assert.assertTrue(reported.stream().allMatch("visibleCase"::equals));
         Assert.assertTrue(
                 skipped.isEmpty(), "Unstarted rounds must not generate per-case skip results");
-        Assert.assertEquals(preparedCases, failCleanup ? 1 : roundCount);
-        Assert.assertEquals(finishedCases, failCleanup ? 1 : roundCount);
+        Assert.assertEquals(preparedCases, halted ? 1 : roundCount);
+        Assert.assertEquals(finishedCases, halted ? 1 : roundCount);
         Assert.assertEquals(
                 providerCalls,
-                failCleanup ? 1 : roundCount,
+                halted ? 1 : roundCount,
                 "Blocked rounds must not evaluate data providers without an active profile");
         try {
             var summary =
                     new org.json.JSONObject(
                             Files.readString(summaryFolder[0].resolve("matrix-summary.json")));
             Assert.assertEquals(summary.getBoolean("blocked"), failCleanup);
-            Assert.assertEquals(
-                    summary.getInt("unstartedRounds"), failCleanup ? roundCount - 1 : 0);
-            Assert.assertEquals(summary.getBoolean("complete"), !failCleanup);
+            Assert.assertEquals(summary.getInt("unstartedRounds"), halted ? roundCount - 1 : 0);
+            Assert.assertEquals(summary.getBoolean("complete"), !halted);
+            Assert.assertEquals(summary.getBoolean("cleanupComplete"), !failCleanup);
             if (failCleanup)
                 Assert.assertTrue(summary.getString("blockReason").contains("cleanup probe"));
         } catch (java.io.IOException failure) {

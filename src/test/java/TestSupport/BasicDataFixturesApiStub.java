@@ -15,6 +15,7 @@ final class BasicDataFixturesApiStub {
     final Map<String, Map<String, Object>> records = new LinkedHashMap<>();
     final List<String> deletes = new ArrayList<>();
     int crashAtDelete;
+    int bankReads;
     boolean failAfterUnitInsert, failPendingLookup;
     String activeBranch = "branch-test";
     int branchUnavailableReads;
@@ -138,6 +139,7 @@ final class BasicDataFixturesApiStub {
         }
         String id = values.get("id").toString();
         if (action.equals("get")) {
+            if (endpoint.equals("Banks")) bankReads++;
             if (customerDetail500 && endpoint.equals("Customers"))
                 return Map.of("error", "Null reference", "status", 500);
             return records.containsKey(id)

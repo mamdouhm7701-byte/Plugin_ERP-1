@@ -10,6 +10,51 @@ import org.testng.annotations.Test;
 
 public final class InvoiceReviewRecipeTest {
     @Test
+    public void groupsMismatchesAndOmitsMatchingValues() {
+        var failure =
+                Assert.expectThrows(
+                        AssertionError.class,
+                        () ->
+                                InvoiceReviewRecipe.verify(
+                                        "أرقام الفاتورة بعد الحفظ",
+                                        Map.of("netBeforeTaxes", 200, "totalTaxes", 15, "net", 215),
+                                        false,
+                                        2));
+        Assert.assertTrue(failure.getMessage().contains("باقي الأرقام اللي اتراجعت مطابقة"));
+        Assert.assertTrue(failure.getMessage().contains("الضريبة — المتوقع 30، الفعلي 15"));
+        Assert.assertTrue(failure.getMessage().contains("الصافي — المتوقع 230، الفعلي 215"));
+        Assert.assertFalse(failure.getMessage().contains("المبلغ قبل الضريبة"));
+    }
+
+    @Test
+    public void keepsTheVisibleNetTimeoutIfTheDocumentSnapshotMatches() {
+        var wait =
+                new AssertionError(
+                        "الصافي الظاهر غير مطابق",
+                        new org.openqa.selenium.TimeoutException("visible net"));
+        var failure =
+                Assert.expectThrows(
+                        AssertionError.class,
+                        () ->
+                                InvoiceReviewRecipe.verifyAfterNetWait(
+                                        "أرقام الفاتورة",
+                                        () -> {
+                                            throw wait;
+                                        },
+                                        () ->
+                                                Map.of(
+                                                        "netBeforeTaxes",
+                                                        100,
+                                                        "totalTaxes",
+                                                        15,
+                                                        "net",
+                                                        115),
+                                        false,
+                                        1));
+        Assert.assertSame(failure, wait);
+    }
+
+    @Test
     public void exemptionOnlyAppliesUnderItemPolicy() {
         Assert.assertTrue(InvoiceReviewRecipe.exempt(TaxPolicy.ITEM_BASED, true));
         Assert.assertFalse(InvoiceReviewRecipe.exempt(TaxPolicy.NET_BASED, true));

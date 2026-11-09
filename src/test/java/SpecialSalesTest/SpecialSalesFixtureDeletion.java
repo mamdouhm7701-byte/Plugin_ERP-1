@@ -31,6 +31,13 @@ final class SpecialSalesFixtureDeletion {
     }
 
     void remove(Record record) {
+        if ("Units".equals(record.endpoint())) {
+            TestSupport.FixtureRecordDeletion.deleteNamedUnit(
+                    record,
+                    data::read,
+                    owned -> api.call("delete", owned.endpoint(), fields("id", owned.id())));
+            return;
+        }
         Map<String, Object> owned = data.read(record);
         if (owned == null) return;
         if (!record.name().equals(owned.get("arabicName"))

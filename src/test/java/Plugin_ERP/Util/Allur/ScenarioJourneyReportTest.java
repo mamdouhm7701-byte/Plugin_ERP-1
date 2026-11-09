@@ -46,6 +46,33 @@ public final class ScenarioJourneyReportTest {
     }
 
     @Test
+    public void reportCompactsSuccessfulChecksWithoutMovingActionsOrHidingFailures()
+            throws Exception {
+        var recorded =
+                report(
+                        () -> {
+                            firstItem();
+                            Assert.assertEquals(100, 100, "الإجمالي");
+                            Assert.assertEquals(15, 15, "الضريبة");
+                            var checks = new ScenarioSoftAssert();
+                            checks.assertEquals(110, 115, "الصافي");
+                            secondItem();
+                            checks.assertEquals(80, 90, "الرصيد");
+                        },
+                        true);
+        var test = new io.qameta.allure.model.TestResult().setSteps(recorded);
+        new ReportResultMetadata().beforeTestWrite(test);
+        var steps = test.getSteps();
+        Assert.assertEquals(steps.size(), 5);
+        Assert.assertEquals(steps.get(0).getName(), "إضافة الصنف الأول");
+        Assert.assertEquals(steps.get(1).getName(), "تمت مطابقة الأرقام اللي اتراجعت (2)");
+        Assert.assertTrue(steps.get(2).getName().contains("المتوقع 115، الفعلي 110"));
+        Assert.assertEquals(steps.get(3).getName(), "إضافة الصنف الثاني");
+        Assert.assertTrue(steps.get(4).getName().contains("المتوقع 90، الفعلي 80"));
+        Assert.assertTrue(steps.stream().allMatch(step -> step.getParameters().isEmpty()));
+    }
+
+    @Test
     public void recordsActualJourneyAndFailureAtItsPosition() throws Exception {
         var result =
                 report(

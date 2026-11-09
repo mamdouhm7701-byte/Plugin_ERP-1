@@ -7,6 +7,21 @@ import org.testng.annotations.Test;
 
 public class BasicDataFixturesTest {
     @Test
+    public void retryReusesOnlyTheJustVerifiedBankIdentity() {
+        var stub = new BasicDataFixturesApiStub();
+        var data = new BasicDataFixtures(stub.driver());
+        data.bank(1);
+        stub.bankReads = 0;
+        stub.timeOutBank = true;
+        data.close();
+        Assert.assertEquals(
+                stub.bankReads,
+                3,
+                "One identity read and one readback per delete; no duplicate GET before retry");
+        Assert.assertTrue(stub.records.isEmpty());
+    }
+
+    @Test
     public void activitySpecificMastersKeepForeignRowsDuringCleanup() {
         var api = new BasicDataFixturesApiStub();
         api.records.put(

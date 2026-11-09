@@ -1,13 +1,29 @@
 /* شرح الملف: يحوّل اختيارات الشاشة إلى مدخلات GitHub المعروفة، بدون إرسال رابط ERP المحلي أو اسم المستخدم أو كلمة السر. */
 package SuiteSupport;
 
+import org.json.JSONObject;
+
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
-import org.json.JSONObject;
 
 record DesktopGitHubRequest(
-        String repository, String branch, String runner, String suitePath, DesktopRunDraft draft) {
+        String repository,
+        String branch,
+        String runner,
+        String suitePath,
+        DesktopRunDraft draft,
+        boolean sendMail,
+        boolean recordVideo) {
+    DesktopGitHubRequest(
+            String repository,
+            String branch,
+            String runner,
+            String suitePath,
+            DesktopRunDraft draft) {
+        this(repository, branch, runner, suitePath, draft, false, false);
+    }
+
     DesktopGitHubRequest {
         repository = repository.strip();
         branch = branch.strip();
@@ -70,6 +86,8 @@ record DesktopGitHubRequest(
                         .put("additional_tax", business.additionalTax())
                         .put("browsers", Integer.toString(draft.workers()))
                         .put("runner", runner);
+        if (sendMail) inputs.put("send_mail", true);
+        if (recordVideo) inputs.put("record_video", true);
         return new JSONObject().put("ref", branch).put("inputs", inputs);
     }
 

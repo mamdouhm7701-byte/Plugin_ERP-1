@@ -58,7 +58,23 @@ final class DesktopSuitePicker extends DesktopTheme.Card {
             cards.put(path, button);
             quick.add(button);
         }
-        body.add(quick, BorderLayout.NORTH);
+        var shortcuts = DesktopTheme.transparent(new BorderLayout(0, 8));
+        shortcuts.add(quick, BorderLayout.NORTH);
+        var invoiceReview = DesktopTheme.button("مراجعة الفواتير · ٦ تركيبات ضريبة وخصم", false);
+        invoiceReview.addActionListener(
+                event ->
+                        catalog.stream()
+                                .filter(
+                                        entry ->
+                                                entry.path()
+                                                        .equals(
+                                                                XmlSuiteCatalog
+                                                                        .SALES_POLICY_REVIEW))
+                                .findFirst()
+                                .ifPresent(this::choose));
+        cards.put(XmlSuiteCatalog.SALES_POLICY_REVIEW, invoiceReview);
+        shortcuts.add(invoiceReview, BorderLayout.CENTER);
+        body.add(shortcuts, BorderLayout.NORTH);
         var details = DesktopTheme.transparent(new BorderLayout(0, 10));
         description.setRows(2);
         description.setPreferredSize(new Dimension(300, 34));
@@ -186,7 +202,11 @@ final class DesktopSuitePicker extends DesktopTheme.Card {
     private void filter() {
         entries.clear();
         catalog.stream()
-                .filter(entry -> advanced.isSelected() || entry.path().startsWith("suites/"))
+                .filter(
+                        entry ->
+                                advanced.isSelected()
+                                        || entry.path().startsWith("suites/")
+                                        || entry.path().equals(XmlSuiteCatalog.SALES_POLICY_REVIEW))
                 .filter(entry -> !remote || DesktopGitHubRequest.supported(entry.path()))
                 .filter(
                         entry ->
@@ -233,6 +253,7 @@ final class DesktopSuitePicker extends DesktopTheme.Card {
 
     void remote(boolean value) {
         remote = value;
+        cards.get(XmlSuiteCatalog.SALES_POLICY_REVIEW).setEnabled(!remote);
         filter();
         choose(selected);
         if (remote && !DesktopGitHubRequest.supported(path()))

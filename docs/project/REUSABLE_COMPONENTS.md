@@ -31,3 +31,13 @@ Revision 1, 2026-11-01. Entries below were verified by source inspection (SRC); 
 ## Files that are not implemented reusable readers/assertions
 
 `Util/CSVReader.java` and `Util/ExcelReader.java` declare empty classes. `Bots/InvoiceValidation.java` contains only a comment. `Valditon/Varification.java` is entirely commented out. Their names and descriptions do not establish working utilities. Use the actual module import/export/assertion implementations and Apache POI test dependency where already applicable. [Legacy reader](../../src/main/java/Plugin_ERP/Util/ExcelReader.java), [commented assertion](../../src/main/java/Plugin_ERP/Valditon/Varification.java).
+
+Cleanup measurement (2026-11-06): `FixtureCleanupTiming` adds record-scoped phase and dispatch counters without sharing state across threads. `scripts/summarize_cleanup.py` summarizes old/new evidence and computes the union of available timestamped record intervals. Definitions and limitations: [Cleanup timing](../testing/CLEANUP_TIMING.md).
+
+Final cleanup scheduling (2026-11-06): `WorkerStoreCleanup` proves independent owner scopes before scheduling up to three separate session groups, bounded by the selected run maximum. Unknown/shared ownership stays sequential; failures/interruption await started groups. `WorkerStoreRecovery` owns every group browser on the same thread. See cleanup timing revision 2.
+
+Store conflict correction (2026-11-07): shared-helper Stores deletion now holds `BranchMutationLock.monitor()` through ownership/readback and retries, preventing overlap with another store deletion or existing branch membership writes. Independent cleanup remains possible. `FixtureCleanupTiming` records `storeLock` waiting. The prior parallel live trial failed final cleanup and is not qualified; see cleanup timing revision 3.
+
+Unit cleanup correction (2026-11-07): `FixtureRecordDeletion.deleteNamedUnit` reuses guarded deletion for core module unit records with a fair unit gate and exact marker/ID validation. `FixtureSqlBackoff` applies recognized-SQL-only cooldown within existing attempt limits, then retains normal readback. Metrics: `unitLock`, `retryBackoff`. See cleanup timing revision 4; live qualification remains pending.
+
+Invoice matrix (2026-11-07): `SalesInvoicePolicyMatrixListener` fixes the native entry to its three-screen case file, while `XmlReviewPolicies.combinations` expands the six tax/discount settings. `XmlReviewSuiteListener` retains per-round preparation/cleanup and captures discount metadata; XML parameters distinguish Allure history IDs. Legacy review remains three tax rounds with its selected discount. Coverage limits and user instructions: [XML review guide](../testing/XML_REVIEW_RUNNER_AR.md).

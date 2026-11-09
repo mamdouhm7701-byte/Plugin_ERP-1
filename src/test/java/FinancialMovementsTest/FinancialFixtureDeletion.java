@@ -26,6 +26,13 @@ final class FinancialFixtureDeletion {
     }
 
     void remove(Record record) {
+        if ("Units".equals(record.endpoint())) {
+            TestSupport.FixtureRecordDeletion.deleteNamedUnit(
+                    record,
+                    data::read,
+                    owned -> api.call("delete", owned.endpoint(), fields("id", owned.id())));
+            return;
+        }
         AssertionError lastFailure = null;
         for (int attempt = 1; attempt <= 3; attempt++) {
             Map<String, Object> verifiedRecord = null;

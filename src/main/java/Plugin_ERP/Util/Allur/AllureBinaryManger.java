@@ -119,10 +119,14 @@ public class AllureBinaryManger {
 
     /** Portable HTML for email, without separate script attachments. */
     public static void generateSingleFileReport(Path destination) throws Exception {
+        generateSingleFileReport(AllureConstants.ALLURE_RESULTS_DIR, destination);
+    }
+
+    public static void generateSingleFileReport(Path results, Path destination) throws Exception {
         runCommand(
                 prepareAllureCLI().toString(),
                 "generate",
-                AllureConstants.ALLURE_RESULTS_DIR.toString(),
+                results.toString(),
                 "-o",
                 destination.toString(),
                 "--single-file",

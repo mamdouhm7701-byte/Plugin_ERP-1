@@ -37,7 +37,8 @@ final class DesktopRunForm extends DesktopColumnPanel {
     private final JLabel browserHint =
             DesktopTheme.label("من ١ إلى ٦ متصفحات على جهازك", 12, DesktopTheme.MUTED, false);
     private Runnable changed = () -> {};
-    private boolean remote;
+    private boolean remote, invoiceMatrix;
+    private int activityBeforeMatrix;
     private int localWorkers = 3, remoteWorkers = 3;
 
     DesktopRunForm() {
@@ -182,6 +183,16 @@ final class DesktopRunForm extends DesktopColumnPanel {
         changed.run();
     }
 
+    void invoiceMatrix(boolean selected) {
+        if (invoiceMatrix == selected) return;
+        invoiceMatrix = selected;
+        if (selected) activityBeforeMatrix = activity.getSelectedIndex();
+        activity.setEnabled(!selected);
+        tax.setEnabled(!selected);
+        discount.setEnabled(!selected);
+        activity.setSelectedIndex(selected ? 1 : activityBeforeMatrix);
+    }
+
     DesktopRunDraft draft() {
         return new DesktopRunDraft(
                 new BusinessRunRequest(
@@ -228,11 +239,15 @@ final class DesktopRunForm extends DesktopColumnPanel {
     }
 
     String businessSummary() {
-        return activity.getSelectedItem() + " · " + tax.getSelectedItem();
+        return invoiceMatrix
+                ? "مطاعم · سياسات الضريبة الثلاث"
+                : activity.getSelectedItem() + " · " + tax.getSelectedItem();
     }
 
     String policySummary() {
-        return "خصم " + discount.getSelectedItem() + " · جرد " + stock.getSelectedItem();
+        return (invoiceMatrix ? "خصم الحركة والأصناف" : "خصم " + discount.getSelectedItem())
+                + " · جرد "
+                + stock.getSelectedItem();
     }
 
     void clearPassword() {

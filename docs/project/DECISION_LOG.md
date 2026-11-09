@@ -1,5 +1,17 @@
 # Decisions, risks and open questions
 
+## 2026-11-09 - Pause local runs at safe boundaries
+
+Use a run-specific pause marker and wait before new test work. Keep teardown available and let a stop request release any paused workers into the existing cleanup path. Resumption uses the same child process and test branch.
+
+## 2026-11-09 - Decouple issue replay from previous cleanup
+
+Issue replay uses a new owned branch, the saved failure scope, and the existing account, origin and workspace checks. The user requested optional cleanup of the previous run. Keep the original recovery evidence and expose cleanup separately. Count planned methods once per group or round and distinguish them from per-row outcomes.
+
+## 2026-11-09 - Keep failed-case replay visible after a cleanup failure
+
+Use the saved run's failure evidence to display the action. Require confirmed cleanup at review and at start. A single-round run may use verified deletion of the exact owned branch recorded in its log and an empty recovery inventory as later confirmation. Keep the original completion evidence intact.
+
 ## 2026-11-09 - Use explicit delivery and recording preferences
 
 Default Studio mail/video off, persist only the choices, and send to existing configured recipients after execution. Keep child auto-mail disabled so the bridge owns one delivery request. Reuse retained report templates/packaging and represent SMTP ambiguity, partial delivery and incomplete cleanup truthfully. Do not test these controls by sending real messages.
@@ -239,3 +251,9 @@ Restore original local run settings only after a recorded clean completion and a
 ## 2026-11-08 - Refresh before a new start after Studio restart
 
 Treat a saved active GitHub snapshot as pending verification. Require exact-run reattachment to observe completion before new starts or local cleanup. Show the cleanup window's process state in Studio and refresh history after it closes. Keep failure and cleanup results in their existing evidence files.
+
+## 2026-11-09 - Place operational cases with their existing screens
+
+Keep the sales list activity review as a curated entry. Use existing business applicability rules for each selected branch and distinguish list filter assertions from follow-up checks on specialized documents.
+
+Add the new Selenium coverage to organized screen and module suites and select each method once in regression. Keep the routine E2E selection at the previous three sales settlement journeys. Restrict additional-tax profit reports to the Restaurant profile with additional tax enabled. Use open stocktaking drafts for quantity and value reports and retain the existing closed-audit branch policy. Treat compiled suite selection and Arabic Allure rendering as local evidence, separate from ERP execution.

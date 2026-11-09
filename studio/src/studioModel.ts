@@ -89,6 +89,7 @@ export type RunState = {
   activeCases?: { thread: number; label: string }[];
   active?: boolean;
   stopRequested?: boolean;
+  pauseRequested?: boolean;
   workspaceBusy?: boolean;
   current?: string;
   passed?: number;
@@ -100,6 +101,9 @@ export type RunState = {
   canRetry?: boolean;
   canMail?: boolean;
   issueCount?: number;
+  canRetryIssues?: boolean;
+  totalCases?: number;
+  remainingCases?: number;
   mailStatus?: string;
   sendMail?: boolean;
   recordVideo?: boolean;

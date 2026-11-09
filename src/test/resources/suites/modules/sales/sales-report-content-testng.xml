@@ -10,6 +10,7 @@
             <class name="Invoice.SalesReportContentTest">
                 <methods>
                     <include name="filteredReportMatchesOwnedInvoiceAndIndependentTotals" />
+                    <include name="profitReportRetainsSaleTimeCostAfterCurrentCostChanges" />
                 </methods>
             </class>
         </classes>

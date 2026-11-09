@@ -10,8 +10,11 @@
             <class name="StoreTest.InventoryReportContentTest">
                 <methods>
                     <include name="cancelCreationPreservesStock" />
+                    <include name="draftCostValueReportMatchesIndependentOverflowAndTotals" />
                     <include name="draftCostValueReportMatchesIndependentShortageValueAndTotals" />
                     <include name="draftQuantityReportMatchesBookActualShortageAndZeroOverflow" />
+                    <include name="draftQuantityReportMatchesOverflowWithZeroShortage" />
+                    <include name="draftSaleValueReportMatchesIndependentOverflowAndTotals" />
                     <include name="draftSaleValueReportMatchesIndependentShortageValueAndTotals" />
                     <include name="reopensCapturedInventoryDocument" />
                     <include name="savesFractionalQuantityAndChecksStockEffect" />

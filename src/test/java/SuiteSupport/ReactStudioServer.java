@@ -85,15 +85,12 @@ public final class ReactStudioServer {
                     case "GET /api/options" -> json(exchange, 200, options());
                     case "GET /api/state" -> json(exchange, 200, state());
                     case "GET /api/history" -> json(exchange, 200, history());
-                    case "POST /api/history/retry" -> json(exchange, 200, retry(body(exchange)));
+                    case "POST /api/history/retry" ->
+                            json(exchange, 200, retry(body(exchange).getString("localId"), false));
                     case "POST /api/history/issues" -> {
                         var input = body(exchange);
                         String source = local.issueSource(input);
-                        json(
-                                exchange,
-                                200,
-                                local.issues(
-                                        retry(new JSONObject().put("localId", source)), source));
+                        json(exchange, 200, local.issues(retry(source, true), source));
                     }
                     case "POST /api/history/mail" -> {
                         local.sendMail(body(exchange));
@@ -102,7 +99,8 @@ public final class ReactStudioServer {
                     case "POST /api/history/cleanup" -> json(exchange, 200, openCleanup());
                     case "POST /api/history/delete" ->
                             json(exchange, 200, deleteHistory(body(exchange)));
-                    case "POST /api/stop" -> json(exchange, 202, stop(body(exchange)));
+                    case "POST /api/stop", "POST /api/pause", "POST /api/resume" ->
+                            json(exchange, 202, controlRun(path, body(exchange)));
                     case "POST /api/github/check" ->
                             json(exchange, 200, github.check(body(exchange)));
                     case "POST /api/github/watch" -> json(exchange, 200, watch(body(exchange)));
@@ -213,8 +211,7 @@ public final class ReactStudioServer {
             throw new IllegalStateException("فيه تشغيل محلي شغال. استنى لما يخلص التنضيف.");
         var preferences = StudioRunOptions.from(input);
         if (!preferences.rerunSource().isEmpty()) {
-            StudioFailedReplay.validateSelection(
-                    input, retry(new JSONObject().put("localId", preferences.rerunSource())));
+            StudioFailedReplay.validateSelection(input, retry(preferences.rerunSource(), true));
             local.issues(new JSONObject(), preferences.rerunSource());
         }
         var choice = selection(input);
@@ -243,10 +240,11 @@ public final class ReactStudioServer {
         return result;
     }
 
-    private synchronized JSONObject stop(JSONObject input) throws IOException {
+    private synchronized JSONObject controlRun(String path, JSONObject input) throws IOException {
         if (remote || run == null || !run.id().equals(input.getString("localId")))
-            throw new IllegalStateException("التشغيل اتغير؛ حدّث المتابعة قبل طلب الإيقاف");
-        run.requestStop();
+            throw new IllegalStateException("التشغيل اتغير. حدّث المتابعة وحاول تاني");
+        if (path.equals("/api/stop")) run.requestStop();
+        else run.setPaused(path.equals("/api/pause"));
         return state();
     }
 
@@ -268,8 +266,8 @@ public final class ReactStudioServer {
                 .put("runs", history.list(activeId, DesktopWorkspaceStatus.active(project)));
     }
 
-    private synchronized JSONObject retry(JSONObject input) throws IOException {
-        var settings = history.retry(input.getString("localId"));
+    private synchronized JSONObject retry(String id, boolean issues) throws IOException {
+        var settings = history.retry(id, issues);
         var selection = selection(settings);
         try {
             String original = BusinessRunTarget.normalizeUrl(settings.getString("originalUrl"));

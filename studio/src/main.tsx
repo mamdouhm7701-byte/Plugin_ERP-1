@@ -60,7 +60,7 @@ function App() {
   const [error, setError] = useState("");
   const [offline, setOffline] = useState(false);
   const [openingAllure, setOpeningAllure] = useState(false);
-  const [stopping, setStopping] = useState(false);
+  const [runAction, setRunAction] = useState<"stop" | "pause" | "resume" | null>(null);
   const [tab, setTab] = useState<(typeof tabs)[number][0]>("overview");
   const [runs, setRuns] = useState<RunState[]>([]);
   const [historyError, setHistoryError] = useState("");
@@ -182,20 +182,20 @@ function App() {
       setError((e as Error).message);
     }
   }
-  async function stopRun() {
+  async function controlRun(action: "stop" | "pause" | "resume") {
     if (actionInFlight.current || !run.localId || !run.active || run.stopRequested) return;
     actionInFlight.current = true;
     revision.current++;
-    setStopping(true);
+    setRunAction(action);
     setError("");
     try {
-      setRun(await api<RunState>("stop", { localId: run.localId }));
+      setRun(await api<RunState>(action, { localId: run.localId }));
       setTab("monitor");
     } catch (e) {
       setError((e as Error).message);
     } finally {
       actionInFlight.current = false;
-      setStopping(false);
+      setRunAction(null);
     }
   }
   async function openAllure(entry = run) {
@@ -326,10 +326,16 @@ function App() {
             </span>
             <div className="run-history-actions studio-run-controls">
               {run.mode !== "github" && run.active && (
-                <button className="secondary stop-run" disabled={offline || stopping || run.stopRequested}
-                  onClick={stopRun}>
-                  {run.stopRequested || stopping ? "جاري الإيقاف والتنضيف…" : "■ إيقاف وتنضيف"}
-                </button>
+                <>
+                  <button className="secondary" disabled={offline || Boolean(runAction) || run.stopRequested}
+                    onClick={() => controlRun(run.pauseRequested ? "resume" : "pause")}>
+                    {run.pauseRequested ? "▶ استئناف" : "⏸ إيقاف مؤقت"}
+                  </button>
+                  <button className="secondary stop-run" disabled={offline || Boolean(runAction) || run.stopRequested}
+                    onClick={() => controlRun("stop")}>
+                    {run.stopRequested || runAction === "stop" ? "جاري الإيقاف والتنضيف…" : "■ إيقاف وتنضيف"}
+                  </button>
+                </>
               )}
               <button className="secondary" disabled={startLocked || run.workspaceBusy || offline || historyAction}
                 onClick={reviewCleanup}>تنضيف بقايا التشغيل</button>
@@ -339,6 +345,11 @@ function App() {
             </span>
             </div>
           </header>
+          {run.pauseRequested && (
+            <div className="notice connection" role="status">
+              <span>الإيقاف المؤقت مفعّل. الخطوات الجارية والتنضيف بيكملوا، وباقي الاختبارات هتستنى الاستئناف في نفس الرن. خليك سايب مشغّل الاستوديو مفتوح.</span>
+            </div>
+          )}
           {run.savedGitHubActive && (
             <div className="notice connection" role="status">
               <span>آخر حالة محفوظة فيها تشغيل GitHub جاري. تابع نفس التشغيل من السجل لتحديث نتيجته.</span>
@@ -415,6 +426,8 @@ function App() {
                   onWatch: watch,
                   onDelete: deleteHistory,
                   onIssues: (entry) => prepareRetry(entry.localId || "", true, entry.runId),
+                  onCleanup: reviewCleanup,
+                  cleanupBusy: startLocked || Boolean(run.workspaceBusy) || offline || historyAction,
                   onMail: mailReport,
                   mailReady: Boolean(options?.mail?.ready),
                 }} />

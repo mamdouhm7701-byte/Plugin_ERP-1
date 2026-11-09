@@ -2902,6 +2902,20 @@
     "verification_log": "target/studio-integration-qa/early-report-contracts.log",
     "verification": "Maven compile/test BUILD SUCCESS: 24 focused contracts, no failures/errors/skips. Actual Allure preview generation, refreshed snapshot, final cache and partial JSON checks passed. Frontend type-check, production build and rendered enabled report buttons during cleanup passed."
   },
+  "selenium_coverage_expansion": {
+    "date": "2026-11-09",
+    "branch": "TestCodeex",
+    "source_head": "366a89ef5390ef870e3c122b6cf4633278efaaab",
+    "baseline_advanced": false,
+    "scope": "Sales and restaurant profit, purchase lists, warehouse issue/manufacturing search and open inventory reports, receipt/payment reopening, and their regression, Studio and Allure registrations.",
+    "verification": "Java 21 build passed with 1,583 local contracts and no failures, errors or skips. After the final warehouse case-state reset, 26 focused checks passed. Reflection verified 19 enabled methods, 29 invocations, 19 Arabic descriptions, stable quick suite selection and restaurant additional-tax applicability.",
+    "verification_logs": [
+      "target/coverage-expansion-20261109/verification/target/local-contracts.log",
+      "target/coverage-expansion-20261109/verification/target/final-focused.log",
+      "target/coverage-expansion-20261109/verification/target/expansion-audit.log"
+    ],
+    "execution_boundary": "Local verification in an isolated copy while the existing TestNG run was left alone. Live ERP qualification, cleanup execution and remote dispatch are pending."
+  },
   "studio_mail_video_replay": {
     "baseline_advanced": false,
     "verification_log": "target/studio-integration-qa/options-contracts.log",
@@ -2911,5 +2925,34 @@
     "source_head": "7fea1e4107ea668bd44a2b7dab8df86b3fd5f98f",
     "replay_scope": "Failed/skipped methods under their original policies; a data-provider method can execute all rows. GitHub history prepares a reviewed local replay with local identity/origin validation.",
     "scope": "Explicit saved Gmail/video choices, post-run delivery, local/GitHub history report sending, native failed-method replay with locked original selection, and reviewed local import of GitHub issues"
+  },
+  "sales_list_activity_review": {
+    "source_head": "366a89ef5390ef870e3c122b6cf4633278efaaab",
+    "baseline_advanced": false,
+    "scope": "Studio local entry for five activity rounds with 73 curated methods. Includes quotation edit and linked invoice drafts for quotations and sales orders. Includes invoice preview, linked-return draft, print, order edit navigation, both delete confirmation outcomes and the empty attachment indicator.",
+    "verification_log": "target/sales-list-demo-verification.log",
+    "live_run_log": "target/sales-list-demo-20261109-230748/run.log",
+    "execution_boundary": "Row controls were mapped from the locally captured application bundle. Live qualification, additional activity-specific row actions, attachment downloads, email sending and other branch-dependent controls remain open."
+  },
+  "studio_replay_visibility": {
+    "baseline_advanced": false,
+    "verification_log": "target/studio-integration-qa/replay-recovery.log",
+    "scope": "Saved failure visibility, cleanup review and exact single-round recovery verification for failed-case replay",
+    "verification": "19 focused TestNG contracts, frontend type-check and bundle, rendered controls, and read-only verification of the user run with one saved failure and unresolved cleanup",
+    "source_head": "366a89ef5390ef870e3c122b6cf4633278efaaab"
+  },
+  "studio_issue_replay_and_progress": {
+    "verification": "Maven build and 32 focused tests passed. TypeScript, production frontend build, and rendered replay/monitor controls passed. Read-only verification prepared replay settings for the latest saved run with unconfirmed cleanup.",
+    "scope": "Optional prior cleanup for failed-case replay, and planned and remaining case counts in monitoring and history",
+    "baseline_advanced": false,
+    "source_head": "366a89ef5390ef870e3c122b6cf4633278efaaab",
+    "verification_log": "target/studio-integration-qa/replay-count.log"
+  },
+  "studio_pause_resume": {
+    "scope": "Local pause and resume at test and round boundaries while retaining run identity, outcomes and teardown",
+    "verification": "27 focused TestNG checks passed, including real synthetic TestNG pause/resume and stop-while-paused contracts. Frontend type-check and production bundle passed. No live ERP execution.",
+    "verification_log": "target/studio-integration-qa/pause.log",
+    "source_head": "366a89ef5390ef870e3c122b6cf4633278efaaab",
+    "baseline_advanced": false
   }
 }

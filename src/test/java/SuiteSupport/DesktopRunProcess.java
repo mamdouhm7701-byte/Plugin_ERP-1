@@ -58,6 +58,7 @@ final class DesktopRunProcess {
                         "-Dallure.run.id=" + folder.getFileName(),
                         "-Derp.studio.preview.dir=" + StudioSmokeRun.previewDirectory(folder),
                         "-Derp.studio.stop.file=" + folder.resolve(StudioStopControl.FILE),
+                        "-Derp.studio.owner.pid=" + ProcessHandle.current().pid(),
                         "-Dvideo.enabled=" + options.recordVideo(),
                         "-Dvideo.folder=" + folder.resolve("video").toAbsolutePath(),
                         "-Derp.rerun.store=" + folder.resolve("rerun-context").toAbsolutePath(),

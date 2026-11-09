@@ -49,6 +49,8 @@ final class StudioRunHistory {
                 if (workspaceBusy && !validCompletion(marker)) continue;
                 boolean confirmed = validCompletion(marker) && marker.getBoolean("cleaned");
                 int code = marker.optInt("exitCode", 2);
+                boolean canRetry = confirmed && code < 2;
+                int issueCount = StudioFailedReplay.count(project, dir);
                 var entry =
                         new JSONObject()
                                 .put("mode", "local")
@@ -64,12 +66,9 @@ final class StudioRunHistory {
                                                         : confirmed && code == 1
                                                                 ? "failed"
                                                                 : "blocked")
-                                .put("canRetry", confirmed && code < 2)
-                                .put(
-                                        "issueCount",
-                                        confirmed && code < 2
-                                                ? StudioFailedReplay.count(project, dir)
-                                                : 0)
+                                .put("canRetry", canRetry)
+                                .put("issueCount", issueCount)
+                                .put("canRetryIssues", issueCount > 0)
                                 .put("mailStatus", StudioReportMail.status(dir))
                                 .put("sendMail", request.optBoolean("sendMail"))
                                 .put("recordVideo", request.optBoolean("recordVideo"))
@@ -80,10 +79,12 @@ final class StudioRunHistory {
                                                         ? completion
                                                         : dir.resolve("request.json")));
                 var summary = read(dir.resolve("failure-review/summary.json"));
+                var preview = read(dir.resolve("live-preview/state.json"));
+                planCounts(entry, preview);
                 if (summary.has("passed")
                         && summary.has("failedOrBroken")
                         && summary.has("skipped")) counts(entry, summary, "failedOrBroken");
-                else counts(entry, read(dir.resolve("live-preview/state.json")), "failed");
+                else counts(entry, preview, "failed");
                 boolean reportAvailable = allure.available(id);
                 entry.put("canMail", reportAvailable);
                 if (validCompletion(marker) && reportAvailable) entry.put("allureRunId", id);
@@ -210,6 +211,7 @@ final class StudioRunHistory {
                         .put("suitePath", state.optString("suitePath"))
                         .put("active", state.optBoolean("active"));
         if (state.optBoolean("countsAvailable")) counts(entry, state, "failed");
+        planCounts(entry, state);
         String fingerprint = entry.toString();
         if (fingerprint.equals(lastRemoteSnapshot)) return;
         entry.put("recordedAt", Instant.now().toString());
@@ -273,14 +275,18 @@ final class StudioRunHistory {
     }
 
     JSONObject retry(String id) throws IOException {
+        return retry(id, false);
+    }
+
+    JSONObject retry(String id, boolean issues) throws IOException {
         Path folder = localFolder(id);
         if (folder == null) throw new IllegalArgumentException("التشغيل المحفوظ غير موجود");
         var completion = read(folder.resolve("round-completion.json"));
-        if (!validCompletion(completion)
-                || !completion.getBoolean("cleaned")
-                || completion.getInt("exitCode") > 1)
-            throw new IllegalStateException("راجع التنضيف الأول؛ اكتماله غير مؤكد للتشغيل ده");
         var request = read(folder.resolve("request.json"));
+        boolean cleanExit =
+                completion.optBoolean("cleaned") && completion.optInt("exitCode", 2) < 2;
+        if (!issues && (!validCompletion(completion) || !cleanExit))
+            throw new IllegalStateException("راجع التنضيف الأول؛ اكتماله غير مؤكد للتشغيل ده");
         return new JSONObject()
                 .put("mode", "local")
                 .put("sendMail", request.optBoolean("sendMail"))
@@ -318,7 +324,14 @@ final class StudioRunHistory {
         String level = request.getString("level");
         if (level.equals("MATRIX")) return StudioSelections.MATRIX;
         if (level.startsWith("XML:")) return level.substring(4);
+        if (Set.of("Smoke", "Sanity", "E2E", "Regression").contains(level))
+            return "suites/levels/" + level.toLowerCase(Locale.ROOT) + "-testng.xml";
         throw new IllegalArgumentException("حزمة التشغيل المحفوظة غير معروفة");
+    }
+
+    private static void planCounts(JSONObject entry, JSONObject source) {
+        entry.put("totalCases", source.opt("totalCases"))
+                .put("remainingCases", source.opt("remainingCases"));
     }
 
     private static void counts(JSONObject entry, JSONObject source, String failedKey) {

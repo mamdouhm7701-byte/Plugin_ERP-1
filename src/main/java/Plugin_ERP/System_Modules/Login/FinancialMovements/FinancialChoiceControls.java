@@ -26,12 +26,25 @@ final class FinancialChoiceControls {
     }
 
     void choose(String label, String name) {
-        By input =
-                By.xpath(
-                        "//*[self::label or self::legend][normalize-space()='"
-                                + label
-                                + "']/following::input[contains(@class,'vs__search')][1]");
-        chooseInput(input, name);
+        chooseInput(input(label, 1), name);
+    }
+
+    void expectSelection(String label, int index, String name) {
+        expectSelection(input(label, index), name);
+    }
+
+    private void expectSelection(By locator, String name) {
+        ready.withMessage("الحقل لم يحتفظ بالاختيار المطلوب: " + name)
+                .until(d -> retainedSelection(locator, name));
+    }
+
+    private static By input(String label, int index) {
+        return By.xpath(
+                "//*[self::label or self::legend][normalize-space()='"
+                        + label
+                        + "']/following::input[contains(@class,'vs__search')]["
+                        + index
+                        + "]");
     }
 
     void chooseInput(By locator, String name) {
@@ -41,8 +54,7 @@ final class FinancialChoiceControls {
                     name,
                     FormInteractions.OptionMatch.EXACT_THEN_CONTAINS,
                     "Ambiguous owned dropdown option: ");
-            ready.withMessage("الحقل لم يحتفظ بالاختيار المطلوب: " + name)
-                    .until(d -> retainedSelection(locator, name));
+            expectSelection(locator, name);
         } catch (TimeoutException failure) {
             try {
                 Object snapshot =
@@ -94,11 +106,7 @@ final class FinancialChoiceControls {
     void payment(String methodName) {
         choose("طريقة الدفع", "اخري");
         // The dependent payment-method picker follows the payment-way picker.
-        By input =
-                By.xpath(
-                        "//*[self::label or self::legend][normalize-space()='طريقة"
-                                + " الدفع']/following::input[contains(@class,'vs__search')][2]");
-        chooseInput(input, methodName);
+        chooseInput(input("طريقة الدفع", 2), methodName);
     }
 
     void transferParty(int side, String type, String name) {

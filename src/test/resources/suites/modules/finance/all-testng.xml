@@ -53,6 +53,8 @@
                     <include name="FM_ListStructure" />
                     <include name="FM_RejectNegativeAmount" />
                     <include name="FM_RejectZeroAmount" />
+                    <include name="reopenedEditedReceiptShowsNewValuesAndSameCode" />
+                    <include name="reopenedReceiptShowsSavedFields" />
                 </methods>
             </class>
             <class name="FinancialMovementsTest.DealerDebtAgeBoundaryTest">
@@ -193,6 +195,8 @@
                     <include name="FM_ListStructure" />
                     <include name="FM_RejectNegativeAmount" />
                     <include name="FM_RejectZeroAmount" />
+                    <include name="reopenedEditedPaymentShowsNewValuesAndSameCode" />
+                    <include name="reopenedPaymentShowsSavedFields" />
                 </methods>
             </class>
             <class name="FinancialMovementsTest.SupplierDiscountNoticeTest">

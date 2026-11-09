@@ -7,7 +7,7 @@
       "module": "ملفات التشغيل الرئيسية",
       "kind": "مستوى تشغيل",
       "activities": [],
-      "count": 1340,
+      "count": 1372,
       "methods": [
         "CoverageTest.AccountGroupFilterValuesTest#clearingFilterRestoresBothOwnedGroups",
         "CoverageTest.AccountGroupFilterValuesTest#codeFilterReturnsOnlyMatchingGroup",
@@ -304,6 +304,8 @@
         "FinancialMovementsTest.CustomerReceiptTest#FM_ListStructure",
         "FinancialMovementsTest.CustomerReceiptTest#FM_RejectNegativeAmount",
         "FinancialMovementsTest.CustomerReceiptTest#FM_RejectZeroAmount",
+        "FinancialMovementsTest.CustomerReceiptTest#reopenedEditedReceiptShowsNewValuesAndSameCode",
+        "FinancialMovementsTest.CustomerReceiptTest#reopenedReceiptShowsSavedFields",
         "FinancialMovementsTest.DealerDebtAgeBoundaryTest#asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
         "FinancialMovementsTest.DealerDebtGroupFilterTest#conflictingGroupExcludesOwnedDealerDebt",
         "FinancialMovementsTest.DealerDebtGroupFilterTest#matchingGroupKeepsOnlyOwnedDebtAndCorrectBucketTotals",
@@ -380,6 +382,8 @@
         "FinancialMovementsTest.SupplierBillOfExchangeTest#FM_ListStructure",
         "FinancialMovementsTest.SupplierBillOfExchangeTest#FM_RejectNegativeAmount",
         "FinancialMovementsTest.SupplierBillOfExchangeTest#FM_RejectZeroAmount",
+        "FinancialMovementsTest.SupplierBillOfExchangeTest#reopenedEditedPaymentShowsNewValuesAndSameCode",
+        "FinancialMovementsTest.SupplierBillOfExchangeTest#reopenedPaymentShowsSavedFields",
         "FinancialMovementsTest.SupplierDiscountNoticeTest#AddSupplierDiscountNoticeAnd_VerifyCalculationsAndCustom",
         "FinancialMovementsTest.SupplierDiscountNoticeTest#AddSupplierDiscountNoticeAnd_VerifyCalculationsAndReport",
         "FinancialMovementsTest.SupplierDiscountNoticeTest#AddSupplierDiscountNoticeAnd_VerifyCalculationsAndSave",
@@ -474,6 +478,7 @@
         "Invoice.AdvanceConsumptionReportContentTest#conflictingCustomerExcludesPreviouslyVisibleCashOrder",
         "Invoice.AdvanceConsumptionReportContentTest#earlierEndDateExcludesPreviouslyVisibleCashOrder",
         "Invoice.AdvanceConsumptionReportContentTest#laterStartDateExcludesPreviouslyVisibleCashOrder",
+        "Invoice.CarShowroomSalesTest#chassisInvoiceMatchesOwnedSalesListFilters",
         "Invoice.CarShowroomSalesTest#chassisSaleCollectionEditDeleteAndFinalPaymentPreserveCarStock",
         "Invoice.CarShowroomSalesTest#linkedReturnRestoresExactSoldChassisColorAndStock",
         "Invoice.CarShowroomSalesTest#ownedChassisSalesReportMatchesSerialColorDateInvoicePriceAndTotals",
@@ -614,18 +619,27 @@
         "Invoice.SalesInvoiceCoverageTest#unicodeNotesPersist",
         "Invoice.SalesInvoiceCoverageTest#zeroQuantityCannotSave",
         "Invoice.SalesInvoiceTaxReviewTest#reviewSalesInvoice",
+        "Invoice.SalesListCoverageTest#cancellingOrderDeletionFromListKeepsTheOrder",
         "Invoice.SalesListCoverageTest#clearingCodeRestoresOwnCustomerScope",
+        "Invoice.SalesListCoverageTest#clearingNotesRestoresBothOwnedInvoices",
+        "Invoice.SalesListCoverageTest#confirmingOrderDeletionFromListRemovesOnlyTheOrder",
+        "Invoice.SalesListCoverageTest#conflictingCodeAndNotesRecoverWhenBothMatch",
         "Invoice.SalesListCoverageTest#dateRangeWithoutOwnRecordsClearsStaleRows",
         "Invoice.SalesListCoverageTest#documentTypeFilterSeparatesOwnedSalesDocuments",
+        "Invoice.SalesListCoverageTest#editActionOpensTheSelectedOwnedOrder",
         "Invoice.SalesListCoverageTest#exactCodeFilterFindsOwnedDocument",
         "Invoice.SalesListCoverageTest#exportsOwnFilteredListToExcel",
         "Invoice.SalesListCoverageTest#exportsOwnFilteredListToPdf",
+        "Invoice.SalesListCoverageTest#invoiceWithoutAttachmentShowsEmptyFolder",
         "Invoice.SalesListCoverageTest#notesFilterFindsOwnedDocument",
         "Invoice.SalesListCoverageTest#ownCustomerFilterReturnsOnlyOwnDocuments",
         "Invoice.SalesListCoverageTest#ownedAgentFilterKeepsOnlyOwnDocuments",
         "Invoice.SalesListCoverageTest#pageSizeKeepsOwnedResults",
         "Invoice.SalesListCoverageTest#paginationHasNoDuplicatesAndReturnsToFirst",
         "Invoice.SalesListCoverageTest#paymentStatusesMatchOwnedAmounts",
+        "Invoice.SalesListCoverageTest#previewOpensTheSelectedOwnedInvoice",
+        "Invoice.SalesListCoverageTest#printActionShowsTheSelectedOwnedInvoice",
+        "Invoice.SalesListCoverageTest#returnActionKeepsTheSelectedInvoiceAsSource",
         "Invoice.SalesListCoverageTest#singleDayDateRangeKeepsOwnDocuments",
         "Invoice.SalesListCoverageTest#sortingCodeKeepsOwnedRecords",
         "Invoice.SalesListCoverageTest#unmatchedCodeShowsNoOwnDocuments",
@@ -654,6 +668,9 @@
         "Invoice.SalesOrderTest#twoOwnedItemsPersist",
         "Invoice.SalesOrderTest#unicodeNotesPersist",
         "Invoice.SalesOrderTest#zeroQuantityCannotSave",
+        "Invoice.SalesPlanningListValuesTest#orderConversionOpensLinkedInvoiceDraftFromList",
+        "Invoice.SalesPlanningListValuesTest#quotationConversionOpensLinkedInvoiceDraftFromList",
+        "Invoice.SalesPlanningListValuesTest#quotationEditOpensOwnedDocumentFromList",
         "Invoice.SalesPlanningListValuesTest#savedPlanningDocumentMatchesItsVisibleRowWithoutStockOrCustomerDebt",
         "Invoice.SalesRelatedReportContentTest#agentCollectionSummaryMatchesQuantityBaseSalesAndZeroCollection",
         "Invoice.SalesRelatedReportContentTest#agentReportKeepsBothAgentsIndependentCreditSalesAndZeroReturns",
@@ -665,6 +682,7 @@
         "Invoice.SalesRelatedReportContentTest#invoiceDebtReportMatchesCustomerAgentDatesAndUnpaidAmounts",
         "Invoice.SalesRelatedReportContentTest#itemSalesReportMatchesInvoiceIdentityQuantityTaxAndNet",
         "Invoice.SalesReportContentTest#filteredReportMatchesOwnedInvoiceAndIndependentTotals",
+        "Invoice.SalesReportContentTest#profitReportRetainsSaleTimeCostAfterCurrentCostChanges",
         "Invoice.SalesReturnTest#cashDocumentUsesOwnedPayment",
         "Invoice.SalesReturnTest#emptyDocumentCannotSave",
         "Invoice.SalesReturnTest#fixedDiscountRecalculates",
@@ -687,6 +705,7 @@
         "Invoice.SalesReturnTest#twoOwnedItemsPersist",
         "Invoice.SalesReturnTest#unicodeNotesPersist",
         "Invoice.SalesReturnTest#zeroQuantityCannotSave",
+        "Invoice.SalesSettlementEndToEndTest#collectionChangesInvoiceListStatusAndAmounts",
         "Invoice.SalesSettlementEndToEndTest#collectionEditAndDeleteRecalculateCustomerDebt",
         "Invoice.SalesSettlementEndToEndTest#creditSaleThenPartialAndFinalCollection",
         "Invoice.SalesSettlementEndToEndTest#fullCollectionThenDeletionRestoresOutstandingDebt",
@@ -987,6 +1006,9 @@
         "Purches.PurchaseListCoverageTest#sortKeepsOwnedDocuments",
         "Purches.PurchaseListCoverageTest#supplierFilterIsOwned",
         "Purches.PurchaseListCoverageTest#unmatchedCodeClearsRows",
+        "Purches.PurchaseListFilterValuesTest#adjacentPagesKeepOwnedRowsDistinct",
+        "Purches.PurchaseListFilterValuesTest#documentTypeShowsOnlyMatchingOwnedRows",
+        "Purches.PurchaseListFilterValuesTest#paymentStatusShowsOnlyMatchingOwnedRows",
         "Purches.PurchaseNetBasedDraftTest#movementDiscountAndVatMatchIndependentRecipe",
         "Purches.PurchaseOrderCoverageTest#cashDocumentUsesOwnedPayment",
         "Purches.PurchaseOrderCoverageTest#cashOrderCreatesReceiptWithoutStockMovement",
@@ -1105,6 +1127,7 @@
         "SpecialSalesTest.RestaurantInvoiceTest#savesPaidExternalOrder",
         "SpecialSalesTest.RestaurantItemBasedAdditionalTaxTest#exemptItemsRemainVatExemptWithAdditionalTax",
         "SpecialSalesTest.RestaurantMinimumAdditionalTaxTest#savesMinimumAdditionalTaxPerUnitBeforeQuantity",
+        "SpecialSalesTest.RestaurantProfitReportTest#additionalTaxDoesNotIncreaseProfit",
         "SpecialSalesTest.RestaurantScreenAccessTest#restaurantSpecificScreenMountsForCurrentActivity",
         "SpecialSalesTest.SelectedRestaurantPolicyTest#selectedVatPolicySavesTaxableItemsAndSupportedExemptions",
         "SpecialSalesTest.TableQrReportContentTest#selectedTableNumberMatchesAndQrElementHasNoRenderingError",
@@ -1207,8 +1230,11 @@
         "StoreTest.ExchangeTransferReportContentTest#exchangeTotalMatchesItemBarcodeUnitAndThreeUnitCost",
         "StoreTest.ExchangeTransferReportContentTest#transferReportMatchesDocumentNotesDateItemUnitAndIndependentCost",
         "StoreTest.InventoryReportContentTest#cancelCreationPreservesStock",
+        "StoreTest.InventoryReportContentTest#draftCostValueReportMatchesIndependentOverflowAndTotals",
         "StoreTest.InventoryReportContentTest#draftCostValueReportMatchesIndependentShortageValueAndTotals",
         "StoreTest.InventoryReportContentTest#draftQuantityReportMatchesBookActualShortageAndZeroOverflow",
+        "StoreTest.InventoryReportContentTest#draftQuantityReportMatchesOverflowWithZeroShortage",
+        "StoreTest.InventoryReportContentTest#draftSaleValueReportMatchesIndependentOverflowAndTotals",
         "StoreTest.InventoryReportContentTest#draftSaleValueReportMatchesIndependentShortageValueAndTotals",
         "StoreTest.InventoryReportContentTest#reopensCapturedInventoryDocument",
         "StoreTest.InventoryReportContentTest#savesFractionalQuantityAndChecksStockEffect",
@@ -1282,8 +1308,14 @@
         "StoreTest.StoreCodeFilterValuesTest#SM_StockBalanceBoundary",
         "StoreTest.StoreCodeFilterValuesTest#SM_ZeroQuantity",
         "StoreTest.StoreCodeFilterValuesTest#clearingCodeRestoresBothOwnedDocumentsAndTheirValues",
+        "StoreTest.StoreCodeFilterValuesTest#clearingExchangeCodeRestoresBothOwnedIssues",
+        "StoreTest.StoreCodeFilterValuesTest#clearingManufacturingCodeRestoresBothOwnedOrders",
         "StoreTest.StoreCodeFilterValuesTest#matchingCodeShowsOnlyItsDocumentAndCorrectVisibleValues",
+        "StoreTest.StoreCodeFilterValuesTest#matchingExchangeCodeShowsOnlyOwnedIssueWithCorrectValues",
+        "StoreTest.StoreCodeFilterValuesTest#matchingManufacturingCodeShowsOnlyOwnedOrderWithCorrectValues",
         "StoreTest.StoreCodeFilterValuesTest#missingCodeClearsThePreviouslyDisplayedDocument",
+        "StoreTest.StoreCodeFilterValuesTest#missingExchangeCodeClearsPreviouslyDisplayedIssue",
+        "StoreTest.StoreCodeFilterValuesTest#missingManufacturingCodeClearsPreviouslyDisplayedOrder",
         "StoreTest.TransBetweenStoreTest#AssertErorrWhenChosenOneStore",
         "StoreTest.TransBetweenStoreTest#AssertToStoreRequired",
         "StoreTest.TransBetweenStoreTest#CantChosenSameStore",
@@ -1535,8 +1567,9 @@
       "activities": [
         "CarShowroom"
       ],
-      "count": 4,
+      "count": 5,
       "methods": [
+        "Invoice.CarShowroomSalesTest#chassisInvoiceMatchesOwnedSalesListFilters",
         "Invoice.CarShowroomSalesTest#chassisSaleCollectionEditDeleteAndFinalPaymentPreserveCarStock",
         "Invoice.CarShowroomSalesTest#linkedReturnRestoresExactSoldChassisColorAndStock",
         "Invoice.CarShowroomSalesTest#ownedChassisSalesReportMatchesSerialColorDateInvoicePriceAndTotals",
@@ -2055,6 +2088,22 @@
       ],
       "examples": [
         "الحد الأدنى للإضافية25 لكل وحدة"
+      ]
+    },
+    {
+      "path": "suites/business/restaurant/restaurant-profit-report-testng.xml",
+      "label": "تقرير أرباح المطاعم والضريبة الإضافية",
+      "module": "بيزنس المطاعم",
+      "kind": "شاشة",
+      "activities": [
+        "Restaurant"
+      ],
+      "count": 1,
+      "methods": [
+        "SpecialSalesTest.RestaurantProfitReportTest#additionalTaxDoesNotIncreaseProfit"
+      ],
+      "examples": [
+        "الضريبة الإضافية المحصلة لا تزيد ربح المطعم"
       ]
     },
     {
@@ -3656,7 +3705,7 @@
       "module": "الحركات المالية",
       "kind": "شاشة",
       "activities": [],
-      "count": 18,
+      "count": 20,
       "methods": [
         "FinancialMovementsTest.CustomerReceiptTest#AddCustomerWithSaveAndCustomerReceiptTest",
         "FinancialMovementsTest.CustomerReceiptTest#AddNewResetWithSaveAndPrint",
@@ -3675,7 +3724,9 @@
         "FinancialMovementsTest.CustomerReceiptTest#FM_ExportPdf",
         "FinancialMovementsTest.CustomerReceiptTest#FM_ListStructure",
         "FinancialMovementsTest.CustomerReceiptTest#FM_RejectNegativeAmount",
-        "FinancialMovementsTest.CustomerReceiptTest#FM_RejectZeroAmount"
+        "FinancialMovementsTest.CustomerReceiptTest#FM_RejectZeroAmount",
+        "FinancialMovementsTest.CustomerReceiptTest#reopenedEditedReceiptShowsNewValuesAndSameCode",
+        "FinancialMovementsTest.CustomerReceiptTest#reopenedReceiptShowsSavedFields"
       ],
       "examples": [
         "سند قبض عميل — إضافة سند قبض عميل مع توزيع على الفواتير",
@@ -3856,7 +3907,7 @@
       "module": "الحركات المالية",
       "kind": "شاشة",
       "activities": [],
-      "count": 18,
+      "count": 20,
       "methods": [
         "FinancialMovementsTest.SupplierBillOfExchangeTest#AddOldDate",
         "FinancialMovementsTest.SupplierBillOfExchangeTest#AddSupplierBillOfExchangeTest",
@@ -3875,7 +3926,9 @@
         "FinancialMovementsTest.SupplierBillOfExchangeTest#FM_ExportPdf",
         "FinancialMovementsTest.SupplierBillOfExchangeTest#FM_ListStructure",
         "FinancialMovementsTest.SupplierBillOfExchangeTest#FM_RejectNegativeAmount",
-        "FinancialMovementsTest.SupplierBillOfExchangeTest#FM_RejectZeroAmount"
+        "FinancialMovementsTest.SupplierBillOfExchangeTest#FM_RejectZeroAmount",
+        "FinancialMovementsTest.SupplierBillOfExchangeTest#reopenedEditedPaymentShowsNewValuesAndSameCode",
+        "FinancialMovementsTest.SupplierBillOfExchangeTest#reopenedPaymentShowsSavedFields"
       ],
       "examples": [
         "سند صرف مورد — التحقق - خطأ عند إدخال تاريخ قديم في سند الصرف",
@@ -4128,7 +4181,7 @@
       "module": "المخازن",
       "kind": "شاشة",
       "activities": [],
-      "count": 27,
+      "count": 30,
       "methods": [
         "StoreTest.ExchangeOrderTest#AddExchangeByBarcode",
         "StoreTest.ExchangeOrderTest#AddExchangeByName",
@@ -4156,7 +4209,10 @@
         "StoreTest.ExchangeOrderTest#SM_RequiredStore",
         "StoreTest.ExchangeOrderTest#SM_SearchAndReset",
         "StoreTest.ExchangeOrderTest#SM_StockBalanceBoundary",
-        "StoreTest.ExchangeOrderTest#SM_ZeroQuantity"
+        "StoreTest.ExchangeOrderTest#SM_ZeroQuantity",
+        "StoreTest.StoreCodeFilterValuesTest#clearingExchangeCodeRestoresBothOwnedIssues",
+        "StoreTest.StoreCodeFilterValuesTest#matchingExchangeCodeShowsOnlyOwnedIssueWithCorrectValues",
+        "StoreTest.StoreCodeFilterValuesTest#missingExchangeCodeClearsPreviouslyDisplayedIssue"
       ],
       "examples": [
         "إذن الصرف — إضافة إذن صرف عن طريق البحث بالباركود",
@@ -4213,22 +4269,27 @@
       "module": "المخازن",
       "kind": "شاشة",
       "activities": [],
-      "count": 6,
+      "count": 9,
       "methods": [
         "StoreTest.InventoryReportContentTest#cancelCreationPreservesStock",
+        "StoreTest.InventoryReportContentTest#draftCostValueReportMatchesIndependentOverflowAndTotals",
         "StoreTest.InventoryReportContentTest#draftCostValueReportMatchesIndependentShortageValueAndTotals",
         "StoreTest.InventoryReportContentTest#draftQuantityReportMatchesBookActualShortageAndZeroOverflow",
+        "StoreTest.InventoryReportContentTest#draftQuantityReportMatchesOverflowWithZeroShortage",
+        "StoreTest.InventoryReportContentTest#draftSaleValueReportMatchesIndependentOverflowAndTotals",
         "StoreTest.InventoryReportContentTest#draftSaleValueReportMatchesIndependentShortageValueAndTotals",
         "StoreTest.InventoryReportContentTest#reopensCapturedInventoryDocument",
         "StoreTest.InventoryReportContentTest#savesFractionalQuantityAndChecksStockEffect"
       ],
       "examples": [
         "محضر الجرد — إلغاء الإنشاء يحافظ على رصيد الصنف",
+        "تقرير الجرد بسعر التكلفة يطابق الفائض والعجز صفر",
         "تقرير الجرد بسعر التكلفة يطابق قيمة العجز وإجمالياته",
         "تقرير مسودة الجرد يطابق الرصيد الدفتري والفعلي والعجز والفائض",
+        "تقرير الجرد يطابق الفائض والعجز صفر",
+        "تقرير الجرد بسعر البيع يطابق الفائض والعجز صفر",
         "تقرير الجرد بسعر البيع يطابق قيمة العجز وإجمالياته",
-        "محضر الجرد — السجل المحفوظ يفتح من القائمة بنفس الرقم",
-        "محضر الجرد — حفظ كمية جرد كسرية لا يرحل المخزون قبل الإغلاق"
+        "محضر الجرد — السجل المحفوظ يفتح من القائمة بنفس الرقم"
       ]
     },
     {
@@ -4274,7 +4335,7 @@
       "module": "المخازن",
       "kind": "شاشة",
       "activities": [],
-      "count": 23,
+      "count": 26,
       "methods": [
         "StoreTest.ManufacturingTest#AddManufacturingByBarcodeTest",
         "StoreTest.ManufacturingTest#AddManufacturingByNameTest",
@@ -4298,7 +4359,10 @@
         "StoreTest.ManufacturingTest#SM_RequiredStore",
         "StoreTest.ManufacturingTest#SM_SearchAndReset",
         "StoreTest.ManufacturingTest#SM_StockBalanceBoundary",
-        "StoreTest.ManufacturingTest#SM_ZeroQuantity"
+        "StoreTest.ManufacturingTest#SM_ZeroQuantity",
+        "StoreTest.StoreCodeFilterValuesTest#clearingManufacturingCodeRestoresBothOwnedOrders",
+        "StoreTest.StoreCodeFilterValuesTest#matchingManufacturingCodeShowsOnlyOwnedOrderWithCorrectValues",
+        "StoreTest.StoreCodeFilterValuesTest#missingManufacturingCodeClearsPreviouslyDisplayedOrder"
       ],
       "examples": [
         "أمر التصنيع — إضافة إذن تصنيع باستخدام الباركود",
@@ -4854,7 +4918,7 @@
       "module": "المشتريات",
       "kind": "شاشة",
       "activities": [],
-      "count": 11,
+      "count": 14,
       "methods": [
         "Purches.PurchaseListCoverageTest#clearCodeRestoresSupplierScope",
         "Purches.PurchaseListCoverageTest#conflictingFiltersAreEmpty",
@@ -4866,7 +4930,10 @@
         "Purches.PurchaseListCoverageTest#referenceFilter",
         "Purches.PurchaseListCoverageTest#sortKeepsOwnedDocuments",
         "Purches.PurchaseListCoverageTest#supplierFilterIsOwned",
-        "Purches.PurchaseListCoverageTest#unmatchedCodeClearsRows"
+        "Purches.PurchaseListCoverageTest#unmatchedCodeClearsRows",
+        "Purches.PurchaseListFilterValuesTest#adjacentPagesKeepOwnedRowsDistinct",
+        "Purches.PurchaseListFilterValuesTest#documentTypeShowsOnlyMatchingOwnedRows",
+        "Purches.PurchaseListFilterValuesTest#paymentStatusShowsOnlyMatchingOwnedRows"
       ],
       "examples": [
         "استعراض المشتريات — مسح فلتر الكود يعيد جميع مستندات مورد الاختبار",
@@ -5332,7 +5399,7 @@
       "module": "المبيعات",
       "kind": "شاشة",
       "activities": [],
-      "count": 23,
+      "count": 25,
       "methods": [
         "Invoice.QuotationTest#cashDocumentUsesOwnedPayment",
         "Invoice.QuotationTest#emptyDocumentCannotSave",
@@ -5356,6 +5423,8 @@
         "Invoice.QuotationTest#twoOwnedItemsPersist",
         "Invoice.QuotationTest#unicodeNotesPersist",
         "Invoice.QuotationTest#zeroQuantityCannotSave",
+        "Invoice.SalesPlanningListValuesTest#quotationConversionOpensLinkedInvoiceDraftFromList",
+        "Invoice.SalesPlanningListValuesTest#quotationEditOpensOwnedDocumentFromList",
         "Invoice.SalesPlanningListValuesTest#savedPlanningDocumentMatchesItsVisibleRowWithoutStockOrCustomerDebt"
       ],
       "examples": [
@@ -5476,7 +5545,7 @@
       "module": "المبيعات",
       "kind": "شاشة",
       "activities": [],
-      "count": 51,
+      "count": 60,
       "methods": [
         "Invoice.InvoiceListTestCases#AdjacentInvoicePagesHaveDistinctRowsAndReturnToFirst",
         "Invoice.InvoiceListTestCases#BroadValidInvoiceDateRangeKeepsTheInvoiceListAvailable",
@@ -5514,18 +5583,27 @@
         "Invoice.InvoiceListTestCases#SortingInvoiceCodeAscendingAndDescending",
         "Invoice.InvoiceListTestCases#SwitchingPageNumberAndPageSizeFromLaterPageWorks",
         "Invoice.InvoiceListTestCases#ValidAndSingleDayInvoiceDateRangesAreAccepted",
+        "Invoice.SalesListCoverageTest#cancellingOrderDeletionFromListKeepsTheOrder",
         "Invoice.SalesListCoverageTest#clearingCodeRestoresOwnCustomerScope",
+        "Invoice.SalesListCoverageTest#clearingNotesRestoresBothOwnedInvoices",
+        "Invoice.SalesListCoverageTest#confirmingOrderDeletionFromListRemovesOnlyTheOrder",
+        "Invoice.SalesListCoverageTest#conflictingCodeAndNotesRecoverWhenBothMatch",
         "Invoice.SalesListCoverageTest#dateRangeWithoutOwnRecordsClearsStaleRows",
         "Invoice.SalesListCoverageTest#documentTypeFilterSeparatesOwnedSalesDocuments",
+        "Invoice.SalesListCoverageTest#editActionOpensTheSelectedOwnedOrder",
         "Invoice.SalesListCoverageTest#exactCodeFilterFindsOwnedDocument",
         "Invoice.SalesListCoverageTest#exportsOwnFilteredListToExcel",
         "Invoice.SalesListCoverageTest#exportsOwnFilteredListToPdf",
+        "Invoice.SalesListCoverageTest#invoiceWithoutAttachmentShowsEmptyFolder",
         "Invoice.SalesListCoverageTest#notesFilterFindsOwnedDocument",
         "Invoice.SalesListCoverageTest#ownCustomerFilterReturnsOnlyOwnDocuments",
         "Invoice.SalesListCoverageTest#ownedAgentFilterKeepsOnlyOwnDocuments",
         "Invoice.SalesListCoverageTest#pageSizeKeepsOwnedResults",
         "Invoice.SalesListCoverageTest#paginationHasNoDuplicatesAndReturnsToFirst",
         "Invoice.SalesListCoverageTest#paymentStatusesMatchOwnedAmounts",
+        "Invoice.SalesListCoverageTest#previewOpensTheSelectedOwnedInvoice",
+        "Invoice.SalesListCoverageTest#printActionShowsTheSelectedOwnedInvoice",
+        "Invoice.SalesListCoverageTest#returnActionKeepsTheSelectedInvoiceAsSource",
         "Invoice.SalesListCoverageTest#singleDayDateRangeKeepsOwnDocuments",
         "Invoice.SalesListCoverageTest#sortingCodeKeepsOwnedRecords",
         "Invoice.SalesListCoverageTest#unmatchedCodeShowsNoOwnDocuments"
@@ -5539,6 +5617,94 @@
         "دمج فلتر الملاحظات والترتيب يحافظ على شرط الفلترة",
         "فلاتر متعارضة تعرض قائمة فارغة",
         "استعراض المبيعات — نطاق تاريخ بلا مستندات يمسح النتائج السابقة"
+      ]
+    },
+    {
+      "path": "suites/modules/sales/sales-list-all-activities-testng.xml",
+      "label": "استعراض المبيعات والفلاتر حسب النشاط",
+      "module": "المبيعات",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 73,
+      "methods": [
+        "Invoice.CarShowroomSalesTest#chassisInvoiceMatchesOwnedSalesListFilters",
+        "Invoice.CarShowroomSalesTest#chassisSaleCollectionEditDeleteAndFinalPaymentPreserveCarStock",
+        "Invoice.ConcreteStockJourneyTest#reservationLeavesStockUnchangedAndAppearsInDeliveryPicker",
+        "Invoice.ConstructionContractLifecycleTest#editsLinkedContractWithoutRewritingItsInvoice",
+        "Invoice.InvoiceListTestCases#AdjacentInvoicePagesHaveDistinctRowsAndReturnToFirst",
+        "Invoice.InvoiceListTestCases#BroadValidInvoiceDateRangeKeepsTheInvoiceListAvailable",
+        "Invoice.InvoiceListTestCases#BrowseInvoiceListShowsDefaultRows",
+        "Invoice.InvoiceListTestCases#ChangingAppliedFilterRefreshesResults",
+        "Invoice.InvoiceListTestCases#CombinedCodeAndDateFilterReturnsOnlyMatchingCode",
+        "Invoice.InvoiceListTestCases#CombinedInvoiceFiltersAndSortingKeepBothConditions",
+        "Invoice.InvoiceListTestCases#ConflictingInvoiceFiltersShowNoResults",
+        "Invoice.InvoiceListTestCases#DateRangeWithoutRecordsShowsNoStaleRows",
+        "Invoice.InvoiceListTestCases#EmptyFiltersAndRefreshKeepInvoiceListHealthy",
+        "Invoice.InvoiceListTestCases#ExportInvoiceListToExcel",
+        "Invoice.InvoiceListTestCases#ExportInvoiceListToPdf",
+        "Invoice.InvoiceListTestCases#FilterCanBeAppliedFromAdvancedPage",
+        "Invoice.InvoiceListTestCases#InvalidInvoiceDateRangeDoesNotReturnMisleadingRows",
+        "Invoice.InvoiceListTestCases#InvoiceDropdownFilterCanSelectAnExistingOption",
+        "Invoice.InvoiceListTestCases#InvoiceListTableShowsColumnsAndAlignedRows",
+        "Invoice.InvoiceListTestCases#InvoiceMovementTypeCanBeFilteredAndResetToAll",
+        "Invoice.InvoiceListTestCases#InvoicePageSizeCanBeSelected",
+        "Invoice.InvoiceListTestCases#InvoicePageSizeOptionsAreExpected",
+        "Invoice.InvoiceListTestCases#InvoiceRowsDoNotRepeatAcrossAdjacentPages",
+        "Invoice.InvoiceListTestCases#InvoiceTablePageSizeCanExceedSmallResultSet",
+        "Invoice.InvoiceListTestCases#LastInvoicePageDisablesNext",
+        "Invoice.InvoiceListTestCases#NotFoundInvoiceTextFiltersShowEmptyState",
+        "Invoice.InvoiceListTestCases#PageSizeWorksWithFilterAndSortAndSmallResultSet",
+        "Invoice.InvoiceListTestCases#PaginationCanOpenAnExplicitPageNumber",
+        "Invoice.InvoiceListTestCases#PaginationMovesForwardAndBack",
+        "Invoice.InvoiceListTestCases#PaginationPreservesFilterAndSortAndResetsPageForNewFilter",
+        "Invoice.InvoiceListTestCases#PartialCodeFilterReturnsOnlyMatchingRows",
+        "Invoice.InvoiceListTestCases#PaymentStatusAllRestoresUnrestrictedResults",
+        "Invoice.InvoiceListTestCases#PaymentStatusFilterShowsOnlySelectedStatus",
+        "Invoice.InvoiceListTestCases#PreviousIsDisabledOnFirstInvoicePage",
+        "Invoice.InvoiceListTestCases#RefreshAfterApplyingFilterKeepsAConsistentState",
+        "Invoice.InvoiceListTestCases#ResetInvoiceFiltersReturnsToDefaultResults",
+        "Invoice.InvoiceListTestCases#SortingByDateColumn",
+        "Invoice.InvoiceListTestCases#SortingInvoiceCodeAscendingAndDescending",
+        "Invoice.InvoiceListTestCases#SwitchingPageNumberAndPageSizeFromLaterPageWorks",
+        "Invoice.InvoiceListTestCases#ValidAndSingleDayInvoiceDateRangesAreAccepted",
+        "Invoice.SalesListCoverageTest#cancellingOrderDeletionFromListKeepsTheOrder",
+        "Invoice.SalesListCoverageTest#clearingCodeRestoresOwnCustomerScope",
+        "Invoice.SalesListCoverageTest#clearingNotesRestoresBothOwnedInvoices",
+        "Invoice.SalesListCoverageTest#confirmingOrderDeletionFromListRemovesOnlyTheOrder",
+        "Invoice.SalesListCoverageTest#conflictingCodeAndNotesRecoverWhenBothMatch",
+        "Invoice.SalesListCoverageTest#dateRangeWithoutOwnRecordsClearsStaleRows",
+        "Invoice.SalesListCoverageTest#documentTypeFilterSeparatesOwnedSalesDocuments",
+        "Invoice.SalesListCoverageTest#editActionOpensTheSelectedOwnedOrder",
+        "Invoice.SalesListCoverageTest#exactCodeFilterFindsOwnedDocument",
+        "Invoice.SalesListCoverageTest#exportsOwnFilteredListToExcel",
+        "Invoice.SalesListCoverageTest#exportsOwnFilteredListToPdf",
+        "Invoice.SalesListCoverageTest#invoiceWithoutAttachmentShowsEmptyFolder",
+        "Invoice.SalesListCoverageTest#notesFilterFindsOwnedDocument",
+        "Invoice.SalesListCoverageTest#ownCustomerFilterReturnsOnlyOwnDocuments",
+        "Invoice.SalesListCoverageTest#ownedAgentFilterKeepsOnlyOwnDocuments",
+        "Invoice.SalesListCoverageTest#pageSizeKeepsOwnedResults",
+        "Invoice.SalesListCoverageTest#paginationHasNoDuplicatesAndReturnsToFirst",
+        "Invoice.SalesListCoverageTest#paymentStatusesMatchOwnedAmounts",
+        "Invoice.SalesListCoverageTest#previewOpensTheSelectedOwnedInvoice",
+        "Invoice.SalesListCoverageTest#printActionShowsTheSelectedOwnedInvoice",
+        "Invoice.SalesListCoverageTest#returnActionKeepsTheSelectedInvoiceAsSource",
+        "Invoice.SalesListCoverageTest#singleDayDateRangeKeepsOwnDocuments",
+        "Invoice.SalesListCoverageTest#sortingCodeKeepsOwnedRecords",
+        "Invoice.SalesListCoverageTest#unmatchedCodeShowsNoOwnDocuments",
+        "Invoice.SalesPlanningListValuesTest#quotationConversionOpensLinkedInvoiceDraftFromList",
+        "Invoice.SalesPlanningListValuesTest#quotationEditOpensOwnedDocumentFromList",
+        "Invoice.SalesPlanningListValuesTest#orderConversionOpensLinkedInvoiceDraftFromList",
+        "Invoice.SalesPlanningListValuesTest#savedPlanningDocumentMatchesItsVisibleRowWithoutStockOrCustomerDebt",
+        "Invoice.SalesSettlementEndToEndTest#collectionChangesInvoiceListStatusAndAmounts",
+        "Invoice.UnderReviewCoverageTest#reopensSavedDocumentByCapturedId",
+        "SpecialSalesTest.PointOfSaleTest#editingSavedQuantityAppliesOnlyDifference",
+        "SpecialSalesTest.RestaurantInvoiceTest#reopeningHoldKeepsItems",
+        "SpecialSalesTest.RestaurantInvoiceTest#reopeningHoldKeepsNotes"
+      ],
+      "examples": [
+        "تصفية بالكود والملاحظات والعميل والمندوب والتاريخ ونوع الحركة وحالة السداد",
+        "مطابقة نتائج الاستعراض بعد تخصيص سند قبض وحذفه",
+        "استكمال مراجعات متابعة المستندات حسب نشاط الفرع"
       ]
     },
     {
@@ -5561,7 +5727,7 @@
       "module": "المبيعات",
       "kind": "شاشة",
       "activities": [],
-      "count": 25,
+      "count": 26,
       "methods": [
         "Invoice.SalesOrderTest#cashDocumentUsesOwnedPayment",
         "Invoice.SalesOrderTest#cashOrderRecordsCustomerAdvanceWithoutStockMovement",
@@ -5587,6 +5753,7 @@
         "Invoice.SalesOrderTest#twoOwnedItemsPersist",
         "Invoice.SalesOrderTest#unicodeNotesPersist",
         "Invoice.SalesOrderTest#zeroQuantityCannotSave",
+        "Invoice.SalesPlanningListValuesTest#orderConversionOpensLinkedInvoiceDraftFromList",
         "Invoice.SalesPlanningListValuesTest#savedPlanningDocumentMatchesItsVisibleRowWithoutStockOrCustomerDebt"
       ],
       "examples": [
@@ -5635,12 +5802,14 @@
       "module": "المبيعات",
       "kind": "شاشة",
       "activities": [],
-      "count": 1,
+      "count": 2,
       "methods": [
-        "Invoice.SalesReportContentTest#filteredReportMatchesOwnedInvoiceAndIndependentTotals"
+        "Invoice.SalesReportContentTest#filteredReportMatchesOwnedInvoiceAndIndependentTotals",
+        "Invoice.SalesReportContentTest#profitReportRetainsSaleTimeCostAfterCurrentCostChanges"
       ],
       "examples": [
-        "مطابقة بيانات تقرير المبيعات وأرقامه واستبعاد عميل آخر"
+        "مطابقة بيانات تقرير المبيعات وأرقامه واستبعاد عميل آخر",
+        "تقارير الأرباح تحتفظ بتكلفة الصنف وقت البيع"
       ]
     },
     {
@@ -5691,13 +5860,15 @@
       "module": "المبيعات",
       "kind": "شاشة",
       "activities": [],
-      "count": 3,
+      "count": 4,
       "methods": [
+        "Invoice.SalesSettlementEndToEndTest#collectionChangesInvoiceListStatusAndAmounts",
         "Invoice.SalesSettlementEndToEndTest#collectionEditAndDeleteRecalculateCustomerDebt",
         "Invoice.SalesSettlementEndToEndTest#creditSaleThenPartialAndFinalCollection",
         "Invoice.SalesSettlementEndToEndTest#fullCollectionThenDeletionRestoresOutstandingDebt"
       ],
       "examples": [
+        "استعراض المبيعات يحدّث حالة الفاتورة بعد تخصيص القبض وحذفه",
         "تعديل سند القبض وحذفه يعيدان حساب مديونية العميل",
         "رحلة تسوية المبيعات بين شاشات متعددة — تحصيل جزئي ثم كامل لفاتورة بيع آجلة",
         "رحلة تسوية المبيعات بين شاشات متعددة — بيع آجل ثم تحصيل كامل ثم حذف التحصيل يعيد المديونية"
@@ -5879,7 +6050,7 @@
       "activities": [
         "CarShowroom"
       ],
-      "count": 19,
+      "count": 20,
       "methods": [
         "CoverageTest.CarColorsBusinessTest#createReopenEditAndDeleteOwnedColor",
         "CoverageTest.CarColorsCoverageTest#abandoningFormDoesNotSave",
@@ -5896,6 +6067,7 @@
         "CoverageTest.CarColorsListValuesTest#exactNameSearchShowsOnlySelectedRecord",
         "CoverageTest.CarColorsListValuesTest#listMatchesBothOwnedNamesAndCodes",
         "CoverageTest.CarColorsListValuesTest#missingNameSearchReturnsNoRecords",
+        "Invoice.CarShowroomSalesTest#chassisInvoiceMatchesOwnedSalesListFilters",
         "Invoice.CarShowroomSalesTest#chassisSaleCollectionEditDeleteAndFinalPaymentPreserveCarStock",
         "Invoice.CarShowroomSalesTest#linkedReturnRestoresExactSoldChassisColorAndStock",
         "Invoice.CarShowroomSalesTest#ownedChassisSalesReportMatchesSerialColorDateInvoicePriceAndTotals",
@@ -6037,7 +6209,7 @@
       "activities": [
         "Restaurant"
       ],
-      "count": 40,
+      "count": 41,
       "methods": [
         "CoverageTest.TablesCoverageTest#abandoningFormDoesNotSave",
         "CoverageTest.TablesCoverageTest#cancelDeletionKeepsOwnedRecord",
@@ -6076,6 +6248,7 @@
         "SpecialSalesTest.RestaurantInvoiceTest#savesPaidExternalOrder",
         "SpecialSalesTest.RestaurantItemBasedAdditionalTaxTest#exemptItemsRemainVatExemptWithAdditionalTax",
         "SpecialSalesTest.RestaurantMinimumAdditionalTaxTest#savesMinimumAdditionalTaxPerUnitBeforeQuantity",
+        "SpecialSalesTest.RestaurantProfitReportTest#additionalTaxDoesNotIncreaseProfit",
         "SpecialSalesTest.RestaurantScreenAccessTest#restaurantSpecificScreenMountsForCurrentActivity",
         "SpecialSalesTest.SelectedRestaurantPolicyTest#selectedVatPolicySavesTaxableItemsAndSupportedExemptions",
         "SpecialSalesTest.TableQrReportContentTest#selectedTableNumberMatchesAndQrElementHasNoRenderingError"
@@ -6613,7 +6786,7 @@
       "module": "الحركات المالية",
       "kind": "موديول كامل",
       "activities": [],
-      "count": 162,
+      "count": 166,
       "methods": [
         "FinancialMovementsTest.AllocationReportContentTest#allocatedInvoiceReportMatchesIndependentNetAllocatedAndRemaining",
         "FinancialMovementsTest.AllocationReportContentTest#allocatedReportMatchesExactPaymentInvoiceAmountAndExcludesOtherDealer",
@@ -6651,6 +6824,8 @@
         "FinancialMovementsTest.CustomerReceiptTest#FM_ListStructure",
         "FinancialMovementsTest.CustomerReceiptTest#FM_RejectNegativeAmount",
         "FinancialMovementsTest.CustomerReceiptTest#FM_RejectZeroAmount",
+        "FinancialMovementsTest.CustomerReceiptTest#reopenedEditedReceiptShowsNewValuesAndSameCode",
+        "FinancialMovementsTest.CustomerReceiptTest#reopenedReceiptShowsSavedFields",
         "FinancialMovementsTest.DealerDebtAgeBoundaryTest#asOfDatePlacesUnpaidInvoiceInOneBucketAndPreservesTotals",
         "FinancialMovementsTest.DealerDebtGroupFilterTest#conflictingGroupExcludesOwnedDealerDebt",
         "FinancialMovementsTest.DealerDebtGroupFilterTest#matchingGroupKeepsOnlyOwnedDebtAndCorrectBucketTotals",
@@ -6727,6 +6902,8 @@
         "FinancialMovementsTest.SupplierBillOfExchangeTest#FM_ListStructure",
         "FinancialMovementsTest.SupplierBillOfExchangeTest#FM_RejectNegativeAmount",
         "FinancialMovementsTest.SupplierBillOfExchangeTest#FM_RejectZeroAmount",
+        "FinancialMovementsTest.SupplierBillOfExchangeTest#reopenedEditedPaymentShowsNewValuesAndSameCode",
+        "FinancialMovementsTest.SupplierBillOfExchangeTest#reopenedPaymentShowsSavedFields",
         "FinancialMovementsTest.SupplierDiscountNoticeTest#AddSupplierDiscountNoticeAnd_VerifyCalculationsAndCustom",
         "FinancialMovementsTest.SupplierDiscountNoticeTest#AddSupplierDiscountNoticeAnd_VerifyCalculationsAndReport",
         "FinancialMovementsTest.SupplierDiscountNoticeTest#AddSupplierDiscountNoticeAnd_VerifyCalculationsAndSave",
@@ -6785,7 +6962,7 @@
       "module": "المخازن",
       "kind": "موديول كامل",
       "activities": [],
-      "count": 240,
+      "count": 249,
       "methods": [
         "StoreTest.AdditionOrderTest#AddAdditionByBarcode",
         "StoreTest.AdditionOrderTest#AddAdditionOrderTestByName",
@@ -6886,8 +7063,11 @@
         "StoreTest.ExchangeTransferReportContentTest#exchangeTotalMatchesItemBarcodeUnitAndThreeUnitCost",
         "StoreTest.ExchangeTransferReportContentTest#transferReportMatchesDocumentNotesDateItemUnitAndIndependentCost",
         "StoreTest.InventoryReportContentTest#cancelCreationPreservesStock",
+        "StoreTest.InventoryReportContentTest#draftCostValueReportMatchesIndependentOverflowAndTotals",
         "StoreTest.InventoryReportContentTest#draftCostValueReportMatchesIndependentShortageValueAndTotals",
         "StoreTest.InventoryReportContentTest#draftQuantityReportMatchesBookActualShortageAndZeroOverflow",
+        "StoreTest.InventoryReportContentTest#draftQuantityReportMatchesOverflowWithZeroShortage",
+        "StoreTest.InventoryReportContentTest#draftSaleValueReportMatchesIndependentOverflowAndTotals",
         "StoreTest.InventoryReportContentTest#draftSaleValueReportMatchesIndependentShortageValueAndTotals",
         "StoreTest.InventoryReportContentTest#reopensCapturedInventoryDocument",
         "StoreTest.InventoryReportContentTest#savesFractionalQuantityAndChecksStockEffect",
@@ -6961,8 +7141,14 @@
         "StoreTest.StoreCodeFilterValuesTest#SM_StockBalanceBoundary",
         "StoreTest.StoreCodeFilterValuesTest#SM_ZeroQuantity",
         "StoreTest.StoreCodeFilterValuesTest#clearingCodeRestoresBothOwnedDocumentsAndTheirValues",
+        "StoreTest.StoreCodeFilterValuesTest#clearingExchangeCodeRestoresBothOwnedIssues",
+        "StoreTest.StoreCodeFilterValuesTest#clearingManufacturingCodeRestoresBothOwnedOrders",
         "StoreTest.StoreCodeFilterValuesTest#matchingCodeShowsOnlyItsDocumentAndCorrectVisibleValues",
+        "StoreTest.StoreCodeFilterValuesTest#matchingExchangeCodeShowsOnlyOwnedIssueWithCorrectValues",
+        "StoreTest.StoreCodeFilterValuesTest#matchingManufacturingCodeShowsOnlyOwnedOrderWithCorrectValues",
         "StoreTest.StoreCodeFilterValuesTest#missingCodeClearsThePreviouslyDisplayedDocument",
+        "StoreTest.StoreCodeFilterValuesTest#missingExchangeCodeClearsPreviouslyDisplayedIssue",
+        "StoreTest.StoreCodeFilterValuesTest#missingManufacturingCodeClearsPreviouslyDisplayedOrder",
         "StoreTest.TransBetweenStoreTest#AssertErorrWhenChosenOneStore",
         "StoreTest.TransBetweenStoreTest#AssertToStoreRequired",
         "StoreTest.TransBetweenStoreTest#CantChosenSameStore",
@@ -7164,7 +7350,7 @@
       "module": "المشتريات",
       "kind": "موديول كامل",
       "activities": [],
-      "count": 109,
+      "count": 112,
       "methods": [
         "Purches.PurchaseDocumentListValuesTest#savedCreditDocumentMatchesItsVisibleRowStockAndSupplierEffect",
         "Purches.PurchaseEndToEndTest#editedInvoiceThenReturnUsesUpdatedQuantityAndValue",
@@ -7206,6 +7392,9 @@
         "Purches.PurchaseListCoverageTest#sortKeepsOwnedDocuments",
         "Purches.PurchaseListCoverageTest#supplierFilterIsOwned",
         "Purches.PurchaseListCoverageTest#unmatchedCodeClearsRows",
+        "Purches.PurchaseListFilterValuesTest#adjacentPagesKeepOwnedRowsDistinct",
+        "Purches.PurchaseListFilterValuesTest#documentTypeShowsOnlyMatchingOwnedRows",
+        "Purches.PurchaseListFilterValuesTest#paymentStatusShowsOnlyMatchingOwnedRows",
         "Purches.PurchaseNetBasedDraftTest#movementDiscountAndVatMatchIndependentRecipe",
         "Purches.PurchaseOrderCoverageTest#cashDocumentUsesOwnedPayment",
         "Purches.PurchaseOrderCoverageTest#cashOrderCreatesReceiptWithoutStockMovement",
@@ -7283,7 +7472,7 @@
       "module": "المبيعات",
       "kind": "موديول كامل",
       "activities": [],
-      "count": 221,
+      "count": 235,
       "methods": [
         "Invoice.AccountingReportContentTest#ledgerIncludesPostedInvoiceAndExcludesUnpostedInvoiceOnSameAccount",
         "Invoice.ActionsCoverageTest#copiesOwnedInvoiceIntoUnsavedFormWithoutChangingSource",
@@ -7419,18 +7608,27 @@
         "Invoice.SalesInvoiceCoverageTest#unicodeNotesPersist",
         "Invoice.SalesInvoiceCoverageTest#zeroQuantityCannotSave",
         "Invoice.SalesInvoiceTaxReviewTest#reviewSalesInvoice",
+        "Invoice.SalesListCoverageTest#cancellingOrderDeletionFromListKeepsTheOrder",
         "Invoice.SalesListCoverageTest#clearingCodeRestoresOwnCustomerScope",
+        "Invoice.SalesListCoverageTest#clearingNotesRestoresBothOwnedInvoices",
+        "Invoice.SalesListCoverageTest#confirmingOrderDeletionFromListRemovesOnlyTheOrder",
+        "Invoice.SalesListCoverageTest#conflictingCodeAndNotesRecoverWhenBothMatch",
         "Invoice.SalesListCoverageTest#dateRangeWithoutOwnRecordsClearsStaleRows",
         "Invoice.SalesListCoverageTest#documentTypeFilterSeparatesOwnedSalesDocuments",
+        "Invoice.SalesListCoverageTest#editActionOpensTheSelectedOwnedOrder",
         "Invoice.SalesListCoverageTest#exactCodeFilterFindsOwnedDocument",
         "Invoice.SalesListCoverageTest#exportsOwnFilteredListToExcel",
         "Invoice.SalesListCoverageTest#exportsOwnFilteredListToPdf",
+        "Invoice.SalesListCoverageTest#invoiceWithoutAttachmentShowsEmptyFolder",
         "Invoice.SalesListCoverageTest#notesFilterFindsOwnedDocument",
         "Invoice.SalesListCoverageTest#ownCustomerFilterReturnsOnlyOwnDocuments",
         "Invoice.SalesListCoverageTest#ownedAgentFilterKeepsOnlyOwnDocuments",
         "Invoice.SalesListCoverageTest#pageSizeKeepsOwnedResults",
         "Invoice.SalesListCoverageTest#paginationHasNoDuplicatesAndReturnsToFirst",
         "Invoice.SalesListCoverageTest#paymentStatusesMatchOwnedAmounts",
+        "Invoice.SalesListCoverageTest#previewOpensTheSelectedOwnedInvoice",
+        "Invoice.SalesListCoverageTest#printActionShowsTheSelectedOwnedInvoice",
+        "Invoice.SalesListCoverageTest#returnActionKeepsTheSelectedInvoiceAsSource",
         "Invoice.SalesListCoverageTest#singleDayDateRangeKeepsOwnDocuments",
         "Invoice.SalesListCoverageTest#sortingCodeKeepsOwnedRecords",
         "Invoice.SalesListCoverageTest#unmatchedCodeShowsNoOwnDocuments",
@@ -7459,6 +7657,9 @@
         "Invoice.SalesOrderTest#twoOwnedItemsPersist",
         "Invoice.SalesOrderTest#unicodeNotesPersist",
         "Invoice.SalesOrderTest#zeroQuantityCannotSave",
+        "Invoice.SalesPlanningListValuesTest#quotationConversionOpensLinkedInvoiceDraftFromList",
+        "Invoice.SalesPlanningListValuesTest#quotationEditOpensOwnedDocumentFromList",
+        "Invoice.SalesPlanningListValuesTest#orderConversionOpensLinkedInvoiceDraftFromList",
         "Invoice.SalesPlanningListValuesTest#savedPlanningDocumentMatchesItsVisibleRowWithoutStockOrCustomerDebt",
         "Invoice.SalesRelatedReportContentTest#agentCollectionSummaryMatchesQuantityBaseSalesAndZeroCollection",
         "Invoice.SalesRelatedReportContentTest#agentReportKeepsBothAgentsIndependentCreditSalesAndZeroReturns",
@@ -7470,6 +7671,7 @@
         "Invoice.SalesRelatedReportContentTest#invoiceDebtReportMatchesCustomerAgentDatesAndUnpaidAmounts",
         "Invoice.SalesRelatedReportContentTest#itemSalesReportMatchesInvoiceIdentityQuantityTaxAndNet",
         "Invoice.SalesReportContentTest#filteredReportMatchesOwnedInvoiceAndIndependentTotals",
+        "Invoice.SalesReportContentTest#profitReportRetainsSaleTimeCostAfterCurrentCostChanges",
         "Invoice.SalesReturnTest#cashDocumentUsesOwnedPayment",
         "Invoice.SalesReturnTest#emptyDocumentCannotSave",
         "Invoice.SalesReturnTest#fixedDiscountRecalculates",
@@ -7492,6 +7694,7 @@
         "Invoice.SalesReturnTest#twoOwnedItemsPersist",
         "Invoice.SalesReturnTest#unicodeNotesPersist",
         "Invoice.SalesReturnTest#zeroQuantityCannotSave",
+        "Invoice.SalesSettlementEndToEndTest#collectionChangesInvoiceListStatusAndAmounts",
         "Invoice.SalesSettlementEndToEndTest#collectionEditAndDeleteRecalculateCustomerDebt",
         "Invoice.SalesSettlementEndToEndTest#creditSaleThenPartialAndFinalCollection",
         "Invoice.SalesSettlementEndToEndTest#fullCollectionThenDeletionRestoresOutstandingDebt",
@@ -8173,6 +8376,9 @@
     "Purches.PurchaseListCoverageTest": {
       "activities": []
     },
+    "Purches.PurchaseListFilterValuesTest": {
+      "activities": []
+    },
     "Purches.PurchaseNetBasedDraftTest": {
       "activities": [],
       "taxes": [
@@ -8296,6 +8502,12 @@
       ],
       "additional": true
     },
+    "SpecialSalesTest.RestaurantProfitReportTest": {
+      "activities": [
+        "Restaurant"
+      ],
+      "additional": true
+    },
     "SpecialSalesTest.RestaurantScreenAccessTest": {
       "activities": [
         "Restaurant"
@@ -8378,12 +8590,12 @@
     },
     {
       "methods": [
+        "AddInvoice",
+        "AddInvoiceCash",
+        "AddWithOutProduct",
         "AddPurchesBillsWithSaveBuutonTest",
         "AddPurchesBillsByBarcodTest",
-        "AddInvoice",
-        "AddPurchesBillsByNameTest",
-        "AddWithOutProduct",
-        "AddInvoiceCash"
+        "AddPurchesBillsByNameTest"
       ],
       "alias": false,
       "hr": false,
@@ -8392,30 +8604,30 @@
     },
     {
       "methods": [
-        "TC_SI_005_WarehouseOptionsAreAvailable",
-        "TC_SI_010_PriceListOptionsAreAvailable",
-        "TC_SI_025_InvoiceWithPercentageDiscount",
-        "TC_SI_008_SalesAgentOptionsAreAvailable",
-        "TC_SI_007_CustomerOptionsAreAvailable",
-        "TC_SI_029_NewInvoiceResetsCurrentInvoice",
+        "AddInvoice",
         "TC_SI_016_SearchByArabicNameInAddItemsDialog",
+        "AddInvoiceCash",
+        "AddWithOutProduct",
         "AddPurchesBillsWithSaveBuutonTest",
+        "TC_SI_021_ToggleInvoiceFullscreen",
+        "AddPurchesBillsByBarcodTest",
         "TC_SI_012_AddItemByArabicName",
+        "TC_SI_014_FilterItemsByCategory",
+        "TC_SI_004_DefaultPaymentTypeIsCash",
         "TC_SI_013_AddItemsFromDialog",
         "TC_SI_028_EnterInvoiceComment",
-        "TC_SI_021_ToggleInvoiceFullscreen",
-        "TC_SI_004_DefaultPaymentTypeIsCash",
         "TC_SI_020_CreateCreditSalesInvoice",
-        "AddPurchesBillsByBarcodTest",
         "TC_SI_026_InvoiceWithFixedDiscount",
-        "TC_SI_014_FilterItemsByCategory",
-        "TC_SI_015_SearchByBarcodeInAddItemsDialog",
-        "AddInvoice",
-        "TC_SI_001_CreateCompleteSalesInvoice",
         "AddPurchesBillsByNameTest",
         "TC_SI_011_AddItemByBarcode",
-        "AddWithOutProduct",
-        "AddInvoiceCash"
+        "TC_SI_001_CreateCompleteSalesInvoice",
+        "TC_SI_015_SearchByBarcodeInAddItemsDialog",
+        "TC_SI_008_SalesAgentOptionsAreAvailable",
+        "TC_SI_025_InvoiceWithPercentageDiscount",
+        "TC_SI_029_NewInvoiceResetsCurrentInvoice",
+        "TC_SI_010_PriceListOptionsAreAvailable",
+        "TC_SI_005_WarehouseOptionsAreAvailable",
+        "TC_SI_007_CustomerOptionsAreAvailable"
       ],
       "alias": false,
       "hr": false,
@@ -8442,16 +8654,16 @@
     },
     {
       "methods": [
-        "AddPurchesBillsWithSaveBuutonTest",
-        "AddPurchesBillsByBarcodTest",
-        "AddPurchesBillsByPriceWithCashPayTest",
-        "AddPurchesBillsByPriceWithOtherPayTest",
         "DeleteAll",
-        "AddPurchesBillsByNameTest",
-        "TransToReturnPurchesOrder",
+        "AddWithOutSupplier",
         "AddWithOutProduct",
         "PurchaseBillsTest",
-        "AddWithOutSupplier"
+        "AddPurchesBillsWithSaveBuutonTest",
+        "AddPurchesBillsByBarcodTest",
+        "AddPurchesBillsByNameTest",
+        "TransToReturnPurchesOrder",
+        "AddPurchesBillsByPriceWithCashPayTest",
+        "AddPurchesBillsByPriceWithOtherPayTest"
       ],
       "alias": false,
       "hr": false,
@@ -8462,8 +8674,8 @@
       "methods": [
         "matchingPhoneAndTransactionCodeKeepExactMovement",
         "conflictingPhoneAndOtherTransactionCodeExcludeBothInvoices",
-        "phoneStatementMatchesOwnInvoicePointsBalanceAndTotals",
-        "earlierEndDateExcludesPreviouslyVisiblePointsMovement"
+        "earlierEndDateExcludesPreviouslyVisiblePointsMovement",
+        "phoneStatementMatchesOwnInvoicePointsBalanceAndTotals"
       ],
       "alias": false,
       "hr": false,
@@ -8471,8 +8683,8 @@
       "reason": "محجوب: عيب رجوع نقاط الولاء يمنع التنظيف الآمن؛ الدليل محفوظ ولا يُحوّل إلى نجاح."
     }
   ],
-  "erpMethods": 1340,
+  "erpMethods": 1372,
   "hrMethods": 153,
-  "sourceMethods": 1540,
+  "sourceMethods": 1572,
   "legacyCompatibility": "Existing entry paths are retained; the daily picker shows the organized catalogue. Advanced mode exposes review tools."
 }

@@ -102,6 +102,12 @@ public abstract class SalesListActions extends SalesScenarioTest {
         Assert.assertFalse(list.isNextInvoicePageEnabled());
         list.goToFirstInvoicePage();
         page.slWaitListIds(first);
+        list.goToLastInvoicePage();
+        page.slWaitListIds(second);
+        Assert.assertEquals(list.getCurrentInvoicePageNumber(), 2);
+        list.goToPreviousInvoicePage();
+        page.slWaitListIds(first);
+        Assert.assertEquals(list.getCurrentInvoicePageNumber(), 1);
     }
 
     protected void sortingCodeKeepsOwnedRecords() {
@@ -203,6 +209,9 @@ public abstract class SalesListActions extends SalesScenarioTest {
         verifyDisplayed(partial, "40");
         page.slListRadio("status", "");
         page.slWaitListIds(all);
+        verifyDisplayed(unpaid, "0");
+        verifyDisplayed(partial, "40");
+        verifyDisplayed(paid, fullAmount);
     }
 
     protected void documentTypeFilterSeparatesOwnedSalesDocuments() {
@@ -251,7 +260,7 @@ public abstract class SalesListActions extends SalesScenarioTest {
         SalesExportAssertions.assertExportDownloaded(driver, () -> page.slExport(format), format);
     }
 
-    private void verifyDisplayed(SalesTestData.Record record, String paid) {
+    protected void verifyDisplayed(SalesTestData.Record record, String paid) {
         var policy =
                 Plugin_ERP.BranchProfiles.BranchProfileReader.capture(
                                 driver, java.time.Duration.ofSeconds(30))

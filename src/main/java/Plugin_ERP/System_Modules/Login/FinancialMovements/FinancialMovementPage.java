@@ -110,6 +110,16 @@ public class FinancialMovementPage extends Abstract {
         choiceControls.payment(methodName);
     }
 
+    @Step("مطابقة بيانات السند عند فتحه مرة أخرى")
+    public void verifyReopenedPayment(
+            String partyLabel, String party, String agent, String method, String amount) {
+        choiceControls.expectSelection(partyLabel, 1, party);
+        choiceControls.expectSelection("مندوب", 1, agent);
+        choiceControls.expectSelection("طريقة الدفع", 1, "اخري");
+        choiceControls.expectSelection("طريقة الدفع", 2, method);
+        fieldValues.expectAmount(amount);
+    }
+
     @Step("اختيار طرف التحويل {side}: {type} / {name}")
     public void transferParty(int side, String type, String name) {
         choiceControls.transferParty(side, type, name);

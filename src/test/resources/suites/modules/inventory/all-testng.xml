@@ -124,8 +124,11 @@
             <class name="StoreTest.InventoryReportContentTest">
                 <methods>
                     <include name="cancelCreationPreservesStock" />
+                    <include name="draftCostValueReportMatchesIndependentOverflowAndTotals" />
                     <include name="draftCostValueReportMatchesIndependentShortageValueAndTotals" />
                     <include name="draftQuantityReportMatchesBookActualShortageAndZeroOverflow" />
+                    <include name="draftQuantityReportMatchesOverflowWithZeroShortage" />
+                    <include name="draftSaleValueReportMatchesIndependentOverflowAndTotals" />
                     <include name="draftSaleValueReportMatchesIndependentShortageValueAndTotals" />
                     <include name="reopensCapturedInventoryDocument" />
                     <include name="savesFractionalQuantityAndChecksStockEffect" />
@@ -227,8 +230,14 @@
                     <include name="SM_StockBalanceBoundary" />
                     <include name="SM_ZeroQuantity" />
                     <include name="clearingCodeRestoresBothOwnedDocumentsAndTheirValues" />
+                    <include name="clearingExchangeCodeRestoresBothOwnedIssues" />
+                    <include name="clearingManufacturingCodeRestoresBothOwnedOrders" />
                     <include name="matchingCodeShowsOnlyItsDocumentAndCorrectVisibleValues" />
+                    <include name="matchingExchangeCodeShowsOnlyOwnedIssueWithCorrectValues" />
+                    <include name="matchingManufacturingCodeShowsOnlyOwnedOrderWithCorrectValues" />
                     <include name="missingCodeClearsThePreviouslyDisplayedDocument" />
+                    <include name="missingExchangeCodeClearsPreviouslyDisplayedIssue" />
+                    <include name="missingManufacturingCodeClearsPreviouslyDisplayedOrder" />
                 </methods>
             </class>
             <class name="StoreTest.TransBetweenStoreTest">

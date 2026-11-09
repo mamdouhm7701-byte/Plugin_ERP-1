@@ -3,6 +3,7 @@
  */
 package Plugin_ERP.System_Modules.Login.purches;
 
+import Plugin_ERP.Util.DisplayedTableRow;
 import java.util.*;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
@@ -95,16 +96,22 @@ final class PurchaseDocumentList {
                             var actual = new HashSet<Object>();
                             var rows = puListRows();
                             for (var row : rows) actual.add(row.get("id"));
-                            return actual.size() == rows.size()
-                                    && actual.equals(expected)
-                                    && Plugin_ERP.Util.DisplayedTableRow.hasExactCodes(
-                                            driver,
-                                            rows.stream()
-                                                    .map(
-                                                            row ->
-                                                                    Objects.toString(
-                                                                            row.get("code"), ""))
-                                                    .toList());
+                            if (actual.size() != rows.size() || !actual.equals(expected))
+                                return false;
+                            var codes =
+                                    rows.stream()
+                                            .map(row -> Objects.toString(row.get("code"), ""))
+                                            .toList();
+                            if (new HashSet<>(codes).size() == codes.size())
+                                return DisplayedTableRow.hasExactCodes(driver, codes);
+                            // Different document types can have the same code.
+                            var displayed = DisplayedTableRow.visibleRows(driver, "الكود");
+                            if (displayed == null) return false;
+                            return displayed.stream()
+                                    .map(row -> row.get("الكود"))
+                                    .sorted()
+                                    .toList()
+                                    .equals(codes.stream().sorted().toList());
                         });
     }
 
@@ -125,14 +132,22 @@ final class PurchaseDocumentList {
     }
 
     void puListRadio(String group, String value) {
-        String anchor = group.equals("status") ? "2" : "sales";
-        page.puClick(
-                By.xpath(
-                        "//div[@role='radiogroup' and .//input[@value='"
-                                + anchor
-                                + "']]//input[@value='"
-                                + value
-                                + "']/ancestor::label[1]"));
+        String anchor =
+                switch (group) {
+                    case "status" -> "2";
+                    case "type" -> "purch";
+                    default ->
+                            throw new IllegalArgumentException("Unknown purchase filter: " + group);
+                };
+        String radio =
+                "//div[@role='radiogroup' and .//input[@value='"
+                        + anchor
+                        + "']]//input[@value='"
+                        + value
+                        + "']";
+        puAwaitListReady();
+        page.puClick(By.xpath(radio + "/ancestor::label[1]"));
+        ready.until(d -> d.findElement(By.xpath(radio)).isSelected());
     }
 
     List<String> puHeaders() {
@@ -177,15 +192,33 @@ final class PurchaseDocumentList {
                                 + " to first page']"));
     }
 
+    void puPreviousPage() {
+        page.puClick(By.cssSelector(".ps-list-page .page-link[aria-label='Go to previous page']"));
+    }
+
     void puSort(String label) {
-        page.puClick(
-                By.xpath(
-                        "//table//th[.//*[normalize-space()='"
-                                + label
-                                + "'] or normalize-space()='"
-                                + label
-                                + "']"));
+        page.puClick(sortableHeader(label));
         puAwaitListReady();
+    }
+
+    void puSort(String label, boolean ascending) {
+        String direction = ascending ? "ascending" : "descending";
+        By header = sortableHeader(label);
+        puAwaitListReady();
+        for (int attempt = 0; attempt < 3; attempt++) {
+            if (direction.equals(driver.findElement(header).getDomAttribute("aria-sort"))) return;
+            puSort(label);
+        }
+        ready.until(d -> direction.equals(d.findElement(header).getDomAttribute("aria-sort")));
+    }
+
+    private By sortableHeader(String label) {
+        return By.xpath(
+                "//*[contains(concat(' ',normalize-space(@class),' '),' ps-list-page ')]//table//th[.//*[normalize-space()='"
+                        + label
+                        + "'] or normalize-space()='"
+                        + label
+                        + "']");
     }
 
     void puExport(String format) {

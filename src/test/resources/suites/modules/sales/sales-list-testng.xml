@@ -49,6 +49,15 @@
             </class>
             <class name="Invoice.SalesListCoverageTest">
                 <methods>
+                    <include name="editActionOpensTheSelectedOwnedOrder" />
+                    <include name="confirmingOrderDeletionFromListRemovesOnlyTheOrder" />
+                    <include name="previewOpensTheSelectedOwnedInvoice" />
+                    <include name="returnActionKeepsTheSelectedInvoiceAsSource" />
+                    <include name="cancellingOrderDeletionFromListKeepsTheOrder" />
+                    <include name="invoiceWithoutAttachmentShowsEmptyFolder" />
+                    <include name="printActionShowsTheSelectedOwnedInvoice" />
+                    <include name="clearingNotesRestoresBothOwnedInvoices" />
+                    <include name="conflictingCodeAndNotesRecoverWhenBothMatch" />
                     <include name="clearingCodeRestoresOwnCustomerScope" />
                     <include name="dateRangeWithoutOwnRecordsClearsStaleRows" />
                     <include name="documentTypeFilterSeparatesOwnedSalesDocuments" />

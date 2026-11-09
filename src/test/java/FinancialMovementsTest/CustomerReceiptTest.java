@@ -22,6 +22,22 @@ public class CustomerReceiptTest extends FinancialScenarioTest {
     }
 
     @Test(groups = "financial")
+    @Story("إعادة فتح سند القبض تعرض البيانات التي تم حفظها")
+    @Description(
+            "احفظ سند قبض بقيمة ١٢٥٫٥٠. افتحه من الاستعراض وتأكد من العميل والمندوب وطريقة الدفع والقيمة والملاحظات.")
+    public void reopenedReceiptShowsSavedFields() {
+        FinancialReopenAssertions.verify(this, false);
+    }
+
+    @Test(groups = "financial")
+    @Story("تعديل سند القبض يغير قيمته وملاحظاته ويحافظ على كوده")
+    @Description(
+            "احفظ سند قبض بقيمة ١٢٥٫٥٠، ثم عدّل القيمة إلى ١٨٤٫٧٥ وغيّر الملاحظات. أعد فتح السند من الاستعراض بكوده الأصلي وتحقق من البيانات الجديدة وثبات العميل والمندوب وطريقة الدفع.")
+    public void reopenedEditedReceiptShowsNewValuesAndSameCode() {
+        FinancialReopenAssertions.verify(this, true);
+    }
+
+    @Test(groups = "financial")
     @Story("إضافة سند قبض عميل مع توزيع على الفواتير")
     public void AddCustomerWithSaveAndCustomerReceiptTest() {
         create(false, true, false, false, "100");

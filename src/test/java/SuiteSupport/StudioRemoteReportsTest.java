@@ -79,7 +79,7 @@ public final class StudioRemoteReportsTest {
                                                 "{\"level\":\"XML:suites/levels/smoke-testng.xml\"}");
                                         Files.writeString(
                                                 run.resolve("completion.json"),
-                                                "{\"cleaned\":true,\"exitCode\":2}");
+                                                "{\"cleaned\":false,\"exitCode\":2}");
                                         return "42-2";
                                     }
 
@@ -91,6 +91,9 @@ public final class StudioRemoteReportsTest {
         String id = remote.importIssues(42);
         Path imported = project.resolve("target/react-studio-runs").resolve(id);
         Assert.assertTrue(Files.isRegularFile(imported.resolve("request.json")));
+        Assert.assertFalse(
+                new JSONObject(Files.readString(imported.resolve("round-completion.json")))
+                        .getBoolean("cleaned"));
         Assert.assertEquals(
                 new JSONObject(Files.readString(imported.resolve("round-completion.json")))
                         .getInt("exitCode"),

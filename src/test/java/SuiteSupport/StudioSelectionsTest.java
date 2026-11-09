@@ -29,10 +29,45 @@ public final class StudioSelectionsTest {
                     StudioSelections.suite(input().put("suite", entry.path())), entry.path());
             Assert.assertFalse(entry.path().startsWith("hr-"));
         }
-        Assert.assertEquals(catalog.length(), XmlSuiteCatalog.load(Path.of("")).size() + 1);
+        Assert.assertEquals(catalog.length(), XmlSuiteCatalog.load(Path.of("")).size() + 2);
         Assert.assertEquals(
                 StudioSelections.suite(input().put("suite", StudioSelections.MATRIX)),
                 StudioSelections.MATRIX);
+    }
+
+    @Test
+    public void salesListMatrixRunsEachActivityOnceWithItsOwnApplicableCases() throws Exception {
+        var file = SalesListActivityMatrixListener.FILE;
+        Assert.assertEquals(StudioSelections.suite(input().put("suite", file)), file);
+        var first = StudioSelections.draft(input()).business();
+        var rounds =
+                SalesListActivityMatrixListener.plan(
+                        first, java.nio.file.Files.createTempDirectory("sales-list-matrix-"));
+        Assert.assertEquals(rounds.size(), 5);
+        Assert.assertEquals(rounds.getFirst().business(), first);
+        Assert.assertEquals(
+                rounds.stream().map(r -> r.business().activity()).distinct().count(), 5L);
+        for (var round : rounds) {
+            Assert.assertEquals(round.business().tax(), first.tax());
+            Assert.assertEquals(round.business().discount(), first.discount());
+            Assert.assertEquals(round.business().stocktaking(), first.stocktaking());
+            Assert.assertEquals(
+                    round.methods()
+                            .contains(
+                                    "Invoice.SalesListCoverageTest#paymentStatusesMatchOwnedAmounts"),
+                    round.business().activity()
+                            != Plugin_ERP.BranchProfiles.BranchPolicies.ActivityType.CAR_SHOWROOM);
+            Assert.assertEquals(
+                    round.methods().stream()
+                            .anyMatch(m -> m.startsWith("SpecialSalesTest.RestaurantInvoiceTest#")),
+                    round.business().activity() == first.activity());
+            Assert.assertEquals(
+                    round.methods()
+                            .contains(
+                                    "Invoice.CarShowroomSalesTest#chassisInvoiceMatchesOwnedSalesListFilters"),
+                    round.business().activity()
+                            == Plugin_ERP.BranchProfiles.BranchPolicies.ActivityType.CAR_SHOWROOM);
+        }
     }
 
     @Test

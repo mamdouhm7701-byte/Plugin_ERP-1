@@ -30,6 +30,15 @@ final class StudioSelections {
                                 "description",
                                 "يبدأ بالريجريشن بالإعداد المختار، ثم يستكمل الحالات المتأثرة بباقي الأنشطة والضريبة والخصم والجرد. تشغيل طويل، مع فروع المحاضر والخزينة المحفوظة حسب قواعد المشروع.")
                         .put("remote", false));
+        result.put(
+                new JSONObject()
+                        .put("path", SalesListActivityMatrixListener.FILE)
+                        .put("label", "استعراض المبيعات والفلاتر — كل الأنشطة تلقائيًا")
+                        .put("module", "المبيعات")
+                        .put(
+                                "description",
+                                "يشغّل استعراض المبيعات في خمسة أنشطة وراء بعض. يحتفظ بالضريبة والخصم والجرد المختارين ويجهز فرع تجربة لكل نشاط.")
+                        .put("remote", false));
         return result;
     }
 

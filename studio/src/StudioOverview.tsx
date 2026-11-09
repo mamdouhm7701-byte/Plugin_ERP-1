@@ -22,6 +22,8 @@ type HistoryActions = {
   onWatch: (url: string) => void;
   onDelete: (entry: RunState) => void;
   onIssues: (entry: RunState) => void;
+  onCleanup: () => void;
+  cleanupBusy: boolean;
   onMail: (entry: RunState) => void;
   mailReady: boolean;
 };
@@ -41,6 +43,9 @@ export function RunList({ runs, actions }: { runs: RunState[]; actions?: History
             {actions && entry.countsAvailable && (
               <small>{entry.passed} ناجح · {entry.failed} فشل · {entry.skipped} متخطّى</small>
             )}
+            {actions && entry.totalCases !== undefined && (
+              <small>{entry.totalCases} إجمالي الحالات · {entry.remainingCases ?? "—"} متبقي</small>
+            )}
           </div>
           {entry.url ? (
             <a href={entry.url} target="_blank" rel="noreferrer" className="badge">{phases[entry.phase]} ↗</a>
@@ -58,8 +63,17 @@ export function RunList({ runs, actions }: { runs: RunState[]; actions?: History
                 <button className="secondary" disabled={actions.busy}
                   onClick={() => actions.onRetry(entry.localId!)}>إعادة التشغيل</button>
               )}
-              {entry.localId && Boolean(entry.issueCount) && <button className="secondary" disabled={actions.busy}
-                onClick={() => actions.onIssues(entry)}>إعادة المشاكل ({entry.issueCount})</button>}
+              {entry.localId && (Boolean(entry.issueCount) || (entry.failed ?? 0) > 0) && (
+                <>
+                  <button className="secondary" disabled={actions.cleanupBusy || !entry.canRetryIssues}
+                    onClick={() => actions.onIssues(entry)}>
+                    إعادة الفاشل{entry.issueCount ? ` (${entry.issueCount})` : ""}
+                  </button>
+                  {!entry.issueCount && (
+                    <small>التقرير فيه فشل، لكن تفاصيل إعادة الحالات غير متاحة للرن ده.</small>
+                  )}
+                </>
+              )}
               {entry.mode === "github" && !entry.active && <button className="secondary" disabled={actions.busy}
                 onClick={() => actions.onIssues(entry)}>تجهيز إعادة المشاكل على جهازي</button>}
               {(entry.canMail || entry.allureRunId || (entry.mode === "github" && !entry.active)) && <button className="secondary"
@@ -67,7 +81,8 @@ export function RunList({ runs, actions }: { runs: RunState[]; actions?: History
                 onClick={() => actions.onMail(entry)}>{["pending", "sending"].includes(entry.mailStatus || "") ? "جاري إرسال Gmail…" : "إرسال التقرير على Gmail"}</button>}
               {entry.mailStatus && <small role="status">{mailMessages[entry.mailStatus]}</small>}
               {entry.mode === "local" && entry.phase === "blocked" && (
-                <small>راجع التنضيف قبل إعادة التشغيل.</small>
+                <button className="secondary" disabled={actions.cleanupBusy}
+                  onClick={actions.onCleanup}>راجع التنضيف</button>
               )}
               {entry.url && (
                 <>

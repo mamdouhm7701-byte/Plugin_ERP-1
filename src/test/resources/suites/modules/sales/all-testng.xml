@@ -231,6 +231,15 @@
             </class>
             <class name="Invoice.SalesListCoverageTest">
                 <methods>
+                    <include name="editActionOpensTheSelectedOwnedOrder" />
+                    <include name="confirmingOrderDeletionFromListRemovesOnlyTheOrder" />
+                    <include name="previewOpensTheSelectedOwnedInvoice" />
+                    <include name="returnActionKeepsTheSelectedInvoiceAsSource" />
+                    <include name="cancellingOrderDeletionFromListKeepsTheOrder" />
+                    <include name="invoiceWithoutAttachmentShowsEmptyFolder" />
+                    <include name="printActionShowsTheSelectedOwnedInvoice" />
+                    <include name="clearingNotesRestoresBothOwnedInvoices" />
+                    <include name="conflictingCodeAndNotesRecoverWhenBothMatch" />
                     <include name="clearingCodeRestoresOwnCustomerScope" />
                     <include name="dateRangeWithoutOwnRecordsClearsStaleRows" />
                     <include name="documentTypeFilterSeparatesOwnedSalesDocuments" />
@@ -283,6 +292,9 @@
             </class>
             <class name="Invoice.SalesPlanningListValuesTest">
                 <methods>
+                    <include name="quotationEditOpensOwnedDocumentFromList" />
+                    <include name="quotationConversionOpensLinkedInvoiceDraftFromList" />
+                    <include name="orderConversionOpensLinkedInvoiceDraftFromList" />
                     <include name="savedPlanningDocumentMatchesItsVisibleRowWithoutStockOrCustomerDebt" />
                 </methods>
             </class>
@@ -302,6 +314,7 @@
             <class name="Invoice.SalesReportContentTest">
                 <methods>
                     <include name="filteredReportMatchesOwnedInvoiceAndIndependentTotals" />
+                    <include name="profitReportRetainsSaleTimeCostAfterCurrentCostChanges" />
                 </methods>
             </class>
             <class name="Invoice.SalesReturnTest">
@@ -332,6 +345,7 @@
             </class>
             <class name="Invoice.SalesSettlementEndToEndTest">
                 <methods>
+                    <include name="collectionChangesInvoiceListStatusAndAmounts" />
                     <include name="collectionEditAndDeleteRecalculateCustomerDebt" />
                     <include name="creditSaleThenPartialAndFinalCollection" />
                     <include name="fullCollectionThenDeletionRestoresOutstandingDebt" />

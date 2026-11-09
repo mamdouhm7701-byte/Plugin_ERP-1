@@ -489,6 +489,8 @@
                     <include name="FM_ListStructure" />
                     <include name="FM_RejectNegativeAmount" />
                     <include name="FM_RejectZeroAmount" />
+                    <include name="reopenedEditedReceiptShowsNewValuesAndSameCode" />
+                    <include name="reopenedReceiptShowsSavedFields" />
                 </methods>
             </class>
             <class name="FinancialMovementsTest.DealerDebtAgeBoundaryTest">
@@ -629,6 +631,8 @@
                     <include name="FM_ListStructure" />
                     <include name="FM_RejectNegativeAmount" />
                     <include name="FM_RejectZeroAmount" />
+                    <include name="reopenedEditedPaymentShowsNewValuesAndSameCode" />
+                    <include name="reopenedPaymentShowsSavedFields" />
                 </methods>
             </class>
             <class name="FinancialMovementsTest.SupplierDiscountNoticeTest">
@@ -771,6 +775,7 @@
             </class>
             <class name="Invoice.CarShowroomSalesTest">
                 <methods>
+                    <include name="chassisInvoiceMatchesOwnedSalesListFilters" />
                     <include name="chassisSaleCollectionEditDeleteAndFinalPaymentPreserveCarStock" />
                     <include name="linkedReturnRestoresExactSoldChassisColorAndStock" />
                     <include name="ownedChassisSalesReportMatchesSerialColorDateInvoicePriceAndTotals" />
@@ -1011,6 +1016,15 @@
             </class>
             <class name="Invoice.SalesListCoverageTest">
                 <methods>
+                    <include name="editActionOpensTheSelectedOwnedOrder" />
+                    <include name="confirmingOrderDeletionFromListRemovesOnlyTheOrder" />
+                    <include name="previewOpensTheSelectedOwnedInvoice" />
+                    <include name="returnActionKeepsTheSelectedInvoiceAsSource" />
+                    <include name="cancellingOrderDeletionFromListKeepsTheOrder" />
+                    <include name="invoiceWithoutAttachmentShowsEmptyFolder" />
+                    <include name="printActionShowsTheSelectedOwnedInvoice" />
+                    <include name="clearingNotesRestoresBothOwnedInvoices" />
+                    <include name="conflictingCodeAndNotesRecoverWhenBothMatch" />
                     <include name="clearingCodeRestoresOwnCustomerScope" />
                     <include name="dateRangeWithoutOwnRecordsClearsStaleRows" />
                     <include name="documentTypeFilterSeparatesOwnedSalesDocuments" />
@@ -1063,6 +1077,9 @@
             </class>
             <class name="Invoice.SalesPlanningListValuesTest">
                 <methods>
+                    <include name="quotationEditOpensOwnedDocumentFromList" />
+                    <include name="quotationConversionOpensLinkedInvoiceDraftFromList" />
+                    <include name="orderConversionOpensLinkedInvoiceDraftFromList" />
                     <include name="savedPlanningDocumentMatchesItsVisibleRowWithoutStockOrCustomerDebt" />
                 </methods>
             </class>
@@ -1082,6 +1099,7 @@
             <class name="Invoice.SalesReportContentTest">
                 <methods>
                     <include name="filteredReportMatchesOwnedInvoiceAndIndependentTotals" />
+                    <include name="profitReportRetainsSaleTimeCostAfterCurrentCostChanges" />
                 </methods>
             </class>
             <class name="Invoice.SalesReturnTest">
@@ -1112,6 +1130,7 @@
             </class>
             <class name="Invoice.SalesSettlementEndToEndTest">
                 <methods>
+                    <include name="collectionChangesInvoiceListStatusAndAmounts" />
                     <include name="collectionEditAndDeleteRecalculateCustomerDebt" />
                     <include name="creditSaleThenPartialAndFinalCollection" />
                     <include name="fullCollectionThenDeletionRestoresOutstandingDebt" />
@@ -1550,6 +1569,13 @@
                     <include name="unmatchedCodeClearsRows" />
                 </methods>
             </class>
+            <class name="Purches.PurchaseListFilterValuesTest">
+                <methods>
+                    <include name="adjacentPagesKeepOwnedRowsDistinct" />
+                    <include name="documentTypeShowsOnlyMatchingOwnedRows" />
+                    <include name="paymentStatusShowsOnlyMatchingOwnedRows" />
+                </methods>
+            </class>
             <class name="Purches.PurchaseNetBasedDraftTest">
                 <methods>
                     <include name="movementDiscountAndVatMatchIndependentRecipe" />
@@ -1760,6 +1786,11 @@
                     <include name="savesMinimumAdditionalTaxPerUnitBeforeQuantity" />
                 </methods>
             </class>
+            <class name="SpecialSalesTest.RestaurantProfitReportTest">
+                <methods>
+                    <include name="additionalTaxDoesNotIncreaseProfit" />
+                </methods>
+            </class>
             <class name="SpecialSalesTest.RestaurantScreenAccessTest">
                 <methods>
                     <include name="restaurantSpecificScreenMountsForCurrentActivity" />
@@ -1892,8 +1923,11 @@
             <class name="StoreTest.InventoryReportContentTest">
                 <methods>
                     <include name="cancelCreationPreservesStock" />
+                    <include name="draftCostValueReportMatchesIndependentOverflowAndTotals" />
                     <include name="draftCostValueReportMatchesIndependentShortageValueAndTotals" />
                     <include name="draftQuantityReportMatchesBookActualShortageAndZeroOverflow" />
+                    <include name="draftQuantityReportMatchesOverflowWithZeroShortage" />
+                    <include name="draftSaleValueReportMatchesIndependentOverflowAndTotals" />
                     <include name="draftSaleValueReportMatchesIndependentShortageValueAndTotals" />
                     <include name="reopensCapturedInventoryDocument" />
                     <include name="savesFractionalQuantityAndChecksStockEffect" />
@@ -1995,8 +2029,14 @@
                     <include name="SM_StockBalanceBoundary" />
                     <include name="SM_ZeroQuantity" />
                     <include name="clearingCodeRestoresBothOwnedDocumentsAndTheirValues" />
+                    <include name="clearingExchangeCodeRestoresBothOwnedIssues" />
+                    <include name="clearingManufacturingCodeRestoresBothOwnedOrders" />
                     <include name="matchingCodeShowsOnlyItsDocumentAndCorrectVisibleValues" />
+                    <include name="matchingExchangeCodeShowsOnlyOwnedIssueWithCorrectValues" />
+                    <include name="matchingManufacturingCodeShowsOnlyOwnedOrderWithCorrectValues" />
                     <include name="missingCodeClearsThePreviouslyDisplayedDocument" />
+                    <include name="missingExchangeCodeClearsPreviouslyDisplayedIssue" />
+                    <include name="missingManufacturingCodeClearsPreviouslyDisplayedOrder" />
                 </methods>
             </class>
             <class name="StoreTest.TransBetweenStoreTest">

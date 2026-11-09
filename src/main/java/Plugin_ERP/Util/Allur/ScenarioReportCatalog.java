@@ -340,9 +340,19 @@ public final class ScenarioReportCatalog {
                             "StoreTest.WarehouseEndToEndTest",
                             new Entry("المخازن", "رحلة مخازن بين شاشات متعددة")));
 
-    /** Returns null for local checks and classes outside the live business catalog. */
     public static Entry screenFor(String className) {
-        return className == null ? null : SCREENS.get(className);
+        return switch (className) {
+            case null -> null;
+            case "SpecialSalesTest.RestaurantProfitReportTest" ->
+                    new Entry("المطاعم", "تقرير أرباح المطاعم والضريبة الإضافية");
+            case "Purches.PurchaseListFilterValuesTest" ->
+                    new Entry("المشتريات", "استعراض المشتريات");
+            case "StoreTest.StoreCodeFilterValuesTest" ->
+                    new Entry("المخازن", "استعراض حركات المخازن");
+            case "StoreTest.InventoryReportContentTest" -> new Entry("المخازن", "تقارير الجرد");
+            case "Invoice.SalesReportContentTest" -> new Entry("المبيعات", "تقارير المبيعات");
+            default -> SCREENS.get(className);
+        };
     }
 
     public static void apply(TestResult test, String className, Method method) {

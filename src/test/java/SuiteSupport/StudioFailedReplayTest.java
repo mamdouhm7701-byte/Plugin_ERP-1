@@ -75,6 +75,40 @@ public final class StudioFailedReplayTest {
     }
 
     @Test
+    public void savedFailuresCanBeReplayedWithPendingRecovery() throws Exception {
+        Path project = Files.createTempDirectory("studio-replay-recovery-").toAbsolutePath();
+        Path runs = project.resolve("target/react-studio-runs");
+        String id = UUID.randomUUID().toString();
+        Path run = Files.createDirectories(runs.resolve(id));
+        Files.writeString(run.resolve("request.json"), selection().toString());
+        Path completion = run.resolve("round-completion.json");
+        String blocked = "{\"cleaned\":false,\"exitCode\":2}";
+        Files.writeString(completion, blocked);
+        Path store = Files.createDirectories(run.resolve("rerun-context"));
+        String session = "session-" + UUID.randomUUID();
+        Files.writeString(
+                store.resolve("latest.json"), new JSONObject().put("session", session).toString());
+        Files.writeString(
+                Files.createDirectory(store.resolve(session)).resolve("case.json"),
+                context().toString());
+        Path journal =
+                Files.createDirectories(project.resolve("target/test-fixtures"))
+                        .resolve("pending.json");
+        String pending = "[{\"branchId\":\"owned\"}]";
+        Files.writeString(journal, pending);
+        var history = new StudioRunHistory(project, new StudioAllureReport(runs));
+        var saved = history.list("", false).getJSONObject(0);
+        Assert.assertEquals(saved.getInt("issueCount"), 1);
+        Assert.assertTrue(saved.getBoolean("canRetryIssues"));
+        Assert.assertEquals(saved.getString("phase"), "blocked");
+        Assert.assertEquals(history.retry(id, true).getString("suite"), "original.xml");
+        Assert.expectThrows(IllegalStateException.class, () -> history.retry(id));
+        Assert.assertEquals(Files.readString(completion), blocked);
+        Assert.assertEquals(Files.readString(journal), pending);
+        Assert.assertTrue(history.list(id, true).isEmpty());
+    }
+
+    @Test
     public void replayCannotChangeExecutionButMailAndVideoCanChange() {
         var saved = selection().put("suite", "original.xml").put("headless", true);
         var edited =

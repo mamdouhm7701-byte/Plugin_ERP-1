@@ -1,8 +1,9 @@
-/* شرح الملف: ست حالات مستقلة للبحث بكود أذون الاستلام والتحويل بين المخازن: كود مطابق، كود غير موجود، ومسح البحث. يجهز سندين مختلفين لكل شاشة، ويطابق صف النتيجة ويثبت أن البحث لا يغيّر السندات أو المخزون، ثم ينظف البيانات. */
+/* شرح الملف: يراجع البحث بالكود ومسحه في أذون الاستلام والصرف والتصنيع والتحويل. يطابق بيانات السند في النتيجة، ويتأكد من ثبات المستندات والأرصدة، ثم ينظف بيانات التجربة. */
 package StoreTest;
 
 import Plugin_ERP.System_Modules.Login.StoreModel.*;
 import Plugin_ERP.Util.DisplayedTableRow;
+import Plugin_ERP.Util.DocumentDates;
 import TestSupport.DisplayedRowAssertions;
 import io.qameta.allure.Allure;
 import java.math.BigDecimal;
@@ -18,6 +19,18 @@ public final class StoreCodeFilterValuesTest extends StoreScenarioTest {
             new EnumMap<>(StoreMovementKind.class);
     private final Map<StoreMovementKind, StoreTestData.Record> sourceParties =
             new EnumMap<>(StoreMovementKind.class);
+    private final Map<StoreMovementKind, List<OrderSource>> orderSources =
+            new EnumMap<>(StoreMovementKind.class);
+
+    private record OrderSource(
+            StoreTestData.Record record,
+            StoreTestData.Record product,
+            StoreTestData.Record component,
+            String party,
+            String quantity,
+            String code,
+            Map<String, Object> saved,
+            List<BigDecimal> balances) {}
 
     protected StoreMovementKind kind() {
         return selected;
@@ -25,6 +38,13 @@ public final class StoreCodeFilterValuesTest extends StoreScenarioTest {
 
     protected StoreModulePage movementPage() {
         return new StoreModulePage(driver);
+    }
+
+    @Override
+    @BeforeMethod(alwaysRun = true)
+    public void beginStoreScenario() {
+        selected = StoreMovementKind.ADDITION;
+        super.beginStoreScenario();
     }
 
     @DataProvider
@@ -132,8 +152,160 @@ public final class StoreCodeFilterValuesTest extends StoreScenarioTest {
         search.search("999999999999");
         search.waitForCodes(Set.of());
         search.search("");
-        search.waitForCodes(Set.of(code(records.getFirst()), code(records.getLast())));
+        search.waitForOwnedCodes(Set.of(code(records.getFirst()), code(records.getLast())));
         records.forEach(this::row);
         unchanged(records, before);
+    }
+
+    @Test
+    public void matchingExchangeCodeShowsOnlyOwnedIssueWithCorrectValues() {
+        verifyMatchingOrder(StoreMovementKind.EXCHANGE);
+    }
+
+    @Test
+    public void missingExchangeCodeClearsPreviouslyDisplayedIssue() {
+        verifyMissingOrder(StoreMovementKind.EXCHANGE);
+    }
+
+    @Test
+    public void clearingExchangeCodeRestoresBothOwnedIssues() {
+        verifyClearingOrder(StoreMovementKind.EXCHANGE);
+    }
+
+    @Test
+    public void matchingManufacturingCodeShowsOnlyOwnedOrderWithCorrectValues() {
+        verifyMatchingOrder(StoreMovementKind.MANUFACTURING);
+    }
+
+    @Test
+    public void missingManufacturingCodeClearsPreviouslyDisplayedOrder() {
+        verifyMissingOrder(StoreMovementKind.MANUFACTURING);
+    }
+
+    @Test
+    public void clearingManufacturingCodeRestoresBothOwnedOrders() {
+        verifyClearingOrder(StoreMovementKind.MANUFACTURING);
+    }
+
+    private List<OrderSource> prepareOrders(StoreMovementKind kind) {
+        selected = kind;
+        return orderSources.computeIfAbsent(
+                kind,
+                ignored -> {
+                    var first = createOrder("3");
+                    var second = createOrder("2");
+                    Assert.assertNotEquals(first.code(), second.code(), "كودا السندين مختلفان");
+                    return List.of(first, second);
+                });
+    }
+
+    private OrderSource createOrder(String quantity) {
+        data.beginScenario();
+        marker = "QA-ST-" + UUID.randomUUID().toString().substring(0, 12);
+        prepare(null, defaultParty());
+        add(item, "picker");
+        page.smQuantity(item.name(), quantity);
+        var record = save(false);
+        assertEffect(quantity);
+        var saved = data.read(record);
+        var line = (Map<?, ?>) ((List<?>) saved.get("lines")).getFirst();
+        sameNumber(line.get("quantity"), quantity);
+        var component = kind() == StoreMovementKind.MANUFACTURING ? data.item(2) : null;
+        return new OrderSource(
+                record,
+                item,
+                component,
+                selectedParty == null ? "" : selectedParty.name(),
+                quantity,
+                saved.get("code").toString(),
+                saved,
+                currentBalances(item, component));
+    }
+
+    private List<BigDecimal> currentBalances(
+            StoreTestData.Record product, StoreTestData.Record component) {
+        var result = new ArrayList<BigDecimal>();
+        for (int store = 1; store <= 2; store++) {
+            result.add(number(data.balance(product, store)).stripTrailingZeros());
+            if (component != null)
+                result.add(number(data.balance(component, store)).stripTrailingZeros());
+        }
+        return result;
+    }
+
+    private WarehouseCodeSearchPage openOrderSearch(OrderSource first) {
+        find(first.record());
+        return new WarehouseCodeSearchPage(driver, "InventoryTransactions");
+    }
+
+    private void verifyMatchingOrder(StoreMovementKind kind) {
+        var orders = prepareOrders(kind);
+        var search = openOrderSearch(orders.getFirst());
+        var second = orders.getLast();
+        search.search(second.code());
+        search.waitForCodes(Set.of(second.code()));
+        verifyOrderRow(second);
+        verifyOrdersUnchanged(orders);
+    }
+
+    private void verifyMissingOrder(StoreMovementKind kind) {
+        var orders = prepareOrders(kind);
+        var first = orders.getFirst();
+        var search = openOrderSearch(first);
+        search.search(first.code());
+        search.waitForCodes(Set.of(first.code()));
+        search.search("999999999999");
+        search.waitForCodes(Set.of());
+        verifyOrdersUnchanged(orders);
+    }
+
+    private void verifyClearingOrder(StoreMovementKind kind) {
+        var orders = prepareOrders(kind);
+        var first = orders.getFirst();
+        var second = orders.getLast();
+        var search = openOrderSearch(first);
+        search.search(second.code());
+        search.waitForCodes(Set.of(second.code()));
+        search.search("");
+        search.waitForOwnedCodes(Set.of(first.code(), second.code()));
+        orders.forEach(this::verifyOrderRow);
+        verifyOrdersUnchanged(orders);
+    }
+
+    private void verifyOrderRow(OrderSource order) {
+        var row = DisplayedTableRow.findByText(driver, "الكود", order.code());
+        DisplayedRowAssertions.text(row, order.code(), "الكود");
+        Assert.assertEquals(
+                DocumentDates.parse(DisplayedRowAssertions.column(row, "تاريخ الحركة")),
+                DocumentDates.parse(
+                        order.saved().get("transactionDate").toString().substring(0, 10)),
+                "تاريخ صف الإذن يطابق المستند المحفوظ");
+        boolean exchange = kind() == StoreMovementKind.EXCHANGE;
+        DisplayedRowAssertions.text(row, exchange ? "إذن صرف" : "إذن تصنيع", "نوع الحركة");
+        DisplayedRowAssertions.text(row, exchange ? "العملاء" : "", "نوع البند");
+        DisplayedRowAssertions.text(row, order.party(), "المتعامل");
+        DisplayedRowAssertions.amount(row, order.quantity(), "الكمية");
+        Allure.addAttachment(
+                "صف الإذن الظاهر في الاستعراض",
+                "application/json",
+                new org.json.JSONObject(row).toString(),
+                ".json");
+    }
+
+    private void verifyOrdersUnchanged(List<OrderSource> orders) {
+        for (var order : orders) {
+            var stored = data.read(order.record());
+            for (var key :
+                    List.of("code", "storeId", "transactionType", "selectedDestinationId", "notes"))
+                Assert.assertEquals(
+                        stored.get(key), order.saved().get(key), "ثبات بيانات الإذن: " + key);
+            var line = (Map<?, ?>) ((List<?>) stored.get("lines")).getFirst();
+            Assert.assertEquals(line.get("itemId"), order.product().id(), "ثبات صنف الإذن");
+            sameNumber(line.get("quantity"), order.quantity());
+            Assert.assertEquals(
+                    currentBalances(order.product(), order.component()),
+                    order.balances(),
+                    "البحث لا يغير أرصدة الصنف أو مكونات التصنيع في المخزنين");
+        }
     }
 }

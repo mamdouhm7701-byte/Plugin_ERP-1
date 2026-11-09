@@ -101,17 +101,19 @@ export function RunMonitor({
           )}
           <section className="stats studio-case-counts" aria-label="عداد الحالات" aria-live="polite">
             {[
-              [passed + failed + skipped, "إجمالي النتائج", "neutral"],
+              [run.totalCases, "إجمالي الحالات", "neutral"],
+              [run.remainingCases, "المتبقي", "neutral"],
               [passed, "نجحت", "success"],
               [failed, "فشلت", "failure"],
               [skipped, "لم تنفّذ", "neutral"],
             ].map(([count, label, style]) => (
               <div className={"card " + style} key={label}>
-                <strong>{hasCounts ? count : "—"}</strong>
+                <strong>{hasCounts ? count ?? "—" : "—"}</strong>
                 <span>{label}</span>
               </div>
             ))}
           </section>
+          {run.totalCases !== undefined && <p className="hint">المتبقي هو الحالات اللي لسه مفيش نتيجة ليها. الحالة ممكن تسجّل أكتر من نتيجة لو لها أكتر من صف بيانات.</p>}
         </>
       )}
       {run.mailStatus && <p className="inline-note" role="status">{mailMessages[run.mailStatus]}</p>}

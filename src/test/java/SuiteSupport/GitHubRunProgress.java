@@ -2,14 +2,21 @@
 package SuiteSupport;
 
 import Plugin_ERP.Util.Allur.ScenarioCaseDescriptions;
+
+import org.testng.*;
+import org.testng.xml.XmlSuite;
+
 import java.io.PrintStream;
 import java.time.Duration;
+import java.util.List;
+import java.util.Set;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicInteger;
-import org.testng.*;
 
 final class GitHubRunProgress implements ITestListener, IInvokedMethodListener, AutoCloseable {
     private record Active(String label, long started, long thread) {}
+
+    private record CaseKey(String suite, String group, String type, String method) {}
 
     private final PrintStream output;
     private final ConcurrentMap<ITestResult, Active> active = new ConcurrentHashMap<>();
@@ -17,6 +24,8 @@ final class GitHubRunProgress implements ITestListener, IInvokedMethodListener, 
     private final AtomicInteger passed = new AtomicInteger();
     private final AtomicInteger failed = new AtomicInteger();
     private final AtomicInteger skipped = new AtomicInteger();
+    private final Set<CaseKey> awaitingResult = ConcurrentHashMap.newKeySet();
+    private volatile int totalCases = -1;
     private final ScheduledExecutorService heartbeat;
     private volatile Active phase = new Active("تجهيز التشغيل", System.nanoTime(), 0);
     private volatile boolean completed;
@@ -47,6 +56,24 @@ final class GitHubRunProgress implements ITestListener, IInvokedMethodListener, 
         phase = new Active(label, System.nanoTime(), 0);
         output.println("[التقدم] " + label);
         preview();
+    }
+
+    void plan(List<XmlSuite> suites) {
+        addPlannedCases(suites);
+        totalCases = awaitingResult.size();
+        preview();
+    }
+
+    private void addPlannedCases(List<XmlSuite> suites) {
+        for (var suite : suites) {
+            for (var group : suite.getTests())
+                for (var type : group.getXmlClasses())
+                    for (String method : BusinessLevelContracts.methods(type))
+                        awaitingResult.add(
+                                new CaseKey(
+                                        suite.getName(), group.getName(), type.getName(), method));
+            addPlannedCases(suite.getChildSuites());
+        }
     }
 
     private static String label(ITestResult result) {
@@ -84,6 +111,15 @@ final class GitHubRunProgress implements ITestListener, IInvokedMethodListener, 
     private void finish(ITestResult result, String status, AtomicInteger counter) {
         counter.incrementAndGet();
         Active running = active.remove(result);
+        if (totalCases >= 0) {
+            var group = result.getTestContext().getCurrentXmlTest();
+            awaitingResult.remove(
+                    new CaseKey(
+                            group.getSuite().getName(),
+                            group.getName(),
+                            result.getTestClass().getRealClass().getName(),
+                            result.getMethod().getMethodName()));
+        }
         preview();
         output.println(
                 "["
@@ -187,6 +223,10 @@ final class GitHubRunProgress implements ITestListener, IInvokedMethodListener, 
                             .put("completed", completed)
                             .put("active", cases);
             state.put("problem", problem);
+            if (totalCases >= 0) {
+                state.put("totalCases", totalCases);
+                state.put("remainingCases", awaitingResult.size());
+            }
             var temporary = folder.resolve("state.tmp");
             java.nio.file.Files.writeString(temporary, state.toString());
             java.nio.file.Files.move(

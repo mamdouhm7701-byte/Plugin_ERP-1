@@ -1,5 +1,19 @@
 # Project knowledge changelog
 
+## 2026-11-09 - Pause and resume local Studio runs
+
+- Add run-specific pause and resume controls at safe test and round boundaries. Preserve current results, teardown, and the separate stop action.
+
+## 2026-11-09 - Allow issue replay before previous cleanup and show planned progress
+
+- Permit saved issue replay in a fresh owned branch while previous-run cleanup is pending. Keep recovery available separately and preserve the saved outcome and journals.
+- Display planned test methods and those still without a result in monitoring and saved history. Multiple data rows still contribute separate outcome results.
+
+## 2026-11-09 - Show failed-case replay when cleanup needs review
+
+- Separate saved failure visibility from replay eligibility. Link blocked entries to the existing cleanup review and enable replay after the exact single-round branch has verified deletion and no pending recovery.
+- Verified the saved run with one failure, rendered disabled and enabled actions, frontend build, and 19 focused contracts.
+
 ## 2026-11-09 - Add Gmail controls, failed-case replay and video preferences
 
 - Add explicit saved mail/video preferences, post-run local delivery, confirmed history sending for local/GitHub reports, and visible delivery status. Preserve source evidence and identify incomplete cleanup/stopped scope in messages.
@@ -643,3 +657,9 @@ Replaced the React preview's dense form with a four-step Arabic journey, per-fie
 ## 2026-11-07 — Unified React local and GitHub execution
 
 Connected the React Studio to the existing ERP XML catalog, including local invoice-policy review and all-business regression. Added matching GitHub preflight, dispatch, exact-run attachment and visual monitoring through the existing client/workflow. Retained separate HR setup, audit-branch retention and dependency-ordered cleanup. Local synthetic verification is recorded separately from pending live qualification.
+
+## 2026-11-09 - Expand coverage in the original Selenium project
+
+Added the sales list and activity review XML to the Studio picker. The selection combines 60 existing regression methods without duplicating the regression inventory. The payment-filter reset now rechecks all restored amounts.
+
+Added 19 enabled TestNG methods across sales, restaurant profit, purchase lists, warehouses and financial vouchers. The methods expand to 29 cases. Updated the organized screen and module suites, regression, Studio catalog and structured Arabic Allure descriptions. The generator retains the published Concrete reservation report path. The source head for this work is `366a89ef` on `TestCodeex`. The repository-wide analysis baseline remains `a033c5c843`.

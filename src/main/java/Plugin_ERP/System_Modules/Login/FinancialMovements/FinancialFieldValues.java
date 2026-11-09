@@ -108,6 +108,29 @@ final class FinancialFieldValues {
         };
     }
 
+    void expectAmount(String amount) {
+        BigDecimal expected = new BigDecimal(amount);
+        var displayed = new java.util.concurrent.atomic.AtomicReference<>("غير ظاهر");
+        ready.withMessage(() -> "قيمة السند المتوقعة " + amount + "، المعروضة " + displayed.get())
+                .until(
+                        d -> {
+                            var values =
+                                    d.findElements(By.cssSelector("input[name='value']")).stream()
+                                            .filter(WebElement::isDisplayed)
+                                            .toList();
+                            if (values.size() != 1) return false;
+                            String value = values.getFirst().getDomProperty("value");
+                            displayed.set(value);
+                            if (value == null || value.isBlank()) return false;
+                            try {
+                                return new BigDecimal(value).compareTo(expected) == 0;
+                            } catch (NumberFormatException invalid) {
+                                throw new AssertionError(
+                                        "قيمة السند المعروضة غير رقمية " + value, invalid);
+                            }
+                        });
+    }
+
     List<String> validationMessages() {
         return ready.until(
                 d ->

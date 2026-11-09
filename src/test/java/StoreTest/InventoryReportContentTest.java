@@ -1,7 +1,9 @@
-/* شرح الملف: ثلاث حالات مستقلة لتقرير مسودة الجرد: الكميات، وقيمة العجز بسعر البيع، وقيمته بسعر التكلفة. تراجع رصيد١٠٠٠ وفعلي١٫٢٥ وعجز٩٩٨٫٧٥ وفائض صفر، وقيمة بيع٩٩٨٧٥ وتكلفة٧٩٩٠٠ وإجمالياتهما. تحذف كل مسودة دون إقفال أو تغيير المخزون. */
+/* شرح الملف: يراجع تقرير مسودة الجرد في حالتي العجز والفائض. يطابق الكميات والقيمة بسعر البيع والتكلفة والإجماليات، ويتأكد من ثبات المخزون قبل تنظيف المسودة. */
 package StoreTest;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
+import Plugin_ERP.Util.DecimalAmountComparison;
+import Plugin_ERP.Util.PrintedInvoiceAssertions.Cell;
 import TestSupport.ReportTableAssertions;
 import java.math.BigDecimal;
 import java.util.List;
@@ -10,6 +12,8 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public final class InventoryReportContentTest extends InventoryCoverageScenario {
+    private static final BigDecimal BOOK_QUANTITY = new BigDecimal("1000");
+
     protected String endpoint() {
         return "Stocktakings";
     }
@@ -28,32 +32,51 @@ public final class InventoryReportContentTest extends InventoryCoverageScenario 
 
     @Test
     public void draftQuantityReportMatchesBookActualShortageAndZeroOverflow() {
-        review(null);
+        review(null, "1.25");
     }
 
     @Test
     public void draftSaleValueReportMatchesIndependentShortageValueAndTotals() {
-        review("البيع");
+        review("البيع", "1.25");
     }
 
     @Test
     public void draftCostValueReportMatchesIndependentShortageValueAndTotals() {
-        review("التكلفة");
+        review("التكلفة", "1.25");
     }
 
-    private void review(String valuation) {
-        prepare("1.25");
-        Assert.assertEquals(before.compareTo(new BigDecimal("1000")), 0, "رصيد التجهيز ١٠٠٠");
+    @Test
+    public void draftQuantityReportMatchesOverflowWithZeroShortage() {
+        review(null, "1001.25");
+    }
+
+    @Test
+    public void draftSaleValueReportMatchesIndependentOverflowAndTotals() {
+        review("البيع", "1001.25");
+    }
+
+    @Test
+    public void draftCostValueReportMatchesIndependentOverflowAndTotals() {
+        review("التكلفة", "1001.25");
+    }
+
+    private void review(String valuation, String countedQuantity) {
+        var actual = new BigDecimal(countedQuantity);
+        var variance = actual.subtract(BOOK_QUANTITY);
+        var shortage = variance.negate().max(BigDecimal.ZERO);
+        var overflow = variance.max(BigDecimal.ZERO);
+        prepare(countedQuantity);
+        Assert.assertEquals(before.compareTo(BOOK_QUANTITY), 0, "رصيد التجهيز ١٠٠٠");
         var owned = save();
         var saved = documents.read(owned);
         Assert.assertEquals(saved.get("isComplete"), false, "المحضر ما زال مسودة");
+        Assert.assertEquals(saved.get("isPosted"), false, "المحضر غير مرحل");
         var line = (Map<?, ?>) ((List<?>) saved.get("lines")).getFirst();
         Assert.assertEquals(
-                new BigDecimal(line.get("actualQuantity").toString())
-                        .compareTo(new BigDecimal("1.25")),
+                new BigDecimal(line.get("actualQuantity").toString()).compareTo(actual),
                 0,
                 "الرصيد الفعلي المحفوظ");
-        balance(new BigDecimal("1000"));
+        balance(BOOK_QUANTITY);
         String code = saved.get("code").toString();
         String itemCode = refs.read(item).get("code").toString();
         String store = refs.store(1).name();
@@ -68,25 +91,38 @@ public final class InventoryReportContentTest extends InventoryCoverageScenario 
             ReportTableAssertions.labeledText(cells, "حالة المحضر", "مفتوح");
             var row = ReportTableAssertions.row(cells, item.name(), "اسم الصنف");
             ReportTableAssertions.text(cells, row, "كود الصنف", itemCode);
-            ReportTableAssertions.amount(cells, row, "الرصيد الحالي", "1000");
-            ReportTableAssertions.amount(cells, row, "الرصيد الفعلي", "1.25");
-            ReportTableAssertions.amount(cells, row, "العجز", "998.75");
-            ReportTableAssertions.amount(cells, row, "الفائض", "0");
+            exactQuantity(cells, row, "الرصيد الحالي", BOOK_QUANTITY);
+            exactQuantity(cells, row, "الرصيد الفعلي", actual);
+            exactQuantity(cells, row, "العجز", shortage);
+            exactQuantity(cells, row, "الفائض", overflow);
             if (valuation != null) {
-                String shortage = "العجز بسعر " + valuation;
-                String overflow = "الفائض بسعر " + valuation;
-                String expected =
-                        new BigDecimal("998.75")
-                                .multiply(new BigDecimal(valuation.equals("البيع") ? "100" : "80"))
-                                .toPlainString();
-                ReportTableAssertions.amount(cells, row, shortage, expected);
-                ReportTableAssertions.amount(cells, row, overflow, "0");
+                String shortageColumn = "العجز بسعر " + valuation;
+                String overflowColumn = "الفائض بسعر " + valuation;
+                var unitPrice = new BigDecimal(valuation.equals("البيع") ? "100" : "80");
+                String shortageValue = shortage.multiply(unitPrice).toPlainString();
+                String overflowValue = overflow.multiply(unitPrice).toPlainString();
+                ReportTableAssertions.amount(cells, row, shortageColumn, shortageValue);
+                ReportTableAssertions.amount(cells, row, overflowColumn, overflowValue);
                 for (String total : List.of("الاجمالي", "الاجمالي العام")) {
-                    ReportTableAssertions.total(cells, total, shortage, expected);
-                    ReportTableAssertions.total(cells, total, overflow, "0");
+                    ReportTableAssertions.total(cells, total, shortageColumn, shortageValue);
+                    ReportTableAssertions.total(cells, total, overflowColumn, overflowValue);
                 }
             }
         }
-        balance(new BigDecimal("1000"));
+        balance(BOOK_QUANTITY);
+    }
+
+    private static void exactQuantity(
+            List<Cell> cells, Cell row, String heading, BigDecimal expected) {
+        var displayed =
+                DecimalAmountComparison.decimal(ReportTableAssertions.column(cells, row, heading));
+        Assert.assertEquals(
+                displayed.compareTo(expected),
+                0,
+                heading
+                        + " المتوقع "
+                        + expected.toPlainString()
+                        + " والمعروض "
+                        + displayed.toPlainString());
     }
 }

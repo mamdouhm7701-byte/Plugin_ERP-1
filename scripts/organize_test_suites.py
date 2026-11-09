@@ -95,6 +95,11 @@ for item in source:
     if short in ("CarColorsCoverageTest", "CarColorsListValuesTest", "CarColorsBusinessTest"): key_name="CarColors"
     if short in ("SalesInvoiceCoverageTest","SalesInvoiceTaxReviewTest"):key_name="SalesInvoice";label="فاتورة المبيعات"
     if short in ("SalesListCoverageTest","InvoiceListTestCases"):key_name="SalesList";label="استعراض المبيعات"
+    if short in ("PurchaseListCoverageTest", "PurchaseListFilterValuesTest"):
+        key_name = "PurchaseList"
+        label = "استعراض المشتريات"
+    if short == "RestaurantProfitReportTest":
+        label = "تقرير أرباح المطاعم والضريبة الإضافية"
     if short in ("PurchaseInvoiceCoverageTest","PurchaseInvoiceTaxReviewTest"):key_name="PurchaseInvoice";label="فاتورة المشتريات"
     if short in ("PointOfSaleTest","PosInvoiceTaxReviewTest"):key_name="PointOfSale";label="فاتورة نقاط البيع"
     if short in ("RestaurantInvoiceTest","RestaurantInvoiceTaxReviewTest"):key_name="RestaurantInvoice";label="فاتورة المطعم"
@@ -113,7 +118,10 @@ for item in source:
         if short.startswith("HrEmployee"):key_name="Employees";label="الموظفون وتبويبات بياناتهم"
     if short.startswith("ConstructionContract"): key_name="Contracts";label="العقود وتحويلها إلى فواتير"
     folder = "hr/screens" if item["hr"] else "business/"+acts[0].lower() if len(acts)==1 else "business/shared" if acts or module=="policies" else "modules/"+module
-    if len(acts)==1:module_ar="بيزنس "+activities[acts[0]]
+    if short == "ReservationProgressReportContentTest":
+        # Retain the published sales-screen path while keeping the Concrete applicability rule.
+        folder = "modules/sales"
+    elif len(acts)==1:module_ar="بيزنس "+activities[acts[0]]
     elif folder=="business/shared":module_ar="قواعد البيزنس المشتركة"
     key=folder+"/"+slug(key_name)+"-testng.xml"
     group=groups.setdefault(key,dict(path="suites/"+key,label=label,module=module_ar,kind="شاشة",activities=acts,classes={}))
@@ -128,7 +136,7 @@ for item in source:
         rule.update(taxes=["NetBased"],additional=False)
     if short in ("ConcreteOperationalReportTest","ConcreteReservationReportTest","ReservationProgressReportContentTest","ItemStagnationReportContentTest","CostCenterReportContentTest","AdvanceConsumptionReportContentTest"):
         rule["taxes"]=["NetBased"]
-    if "AdditionalTax" in short: rule["additional"]=True
+    if "AdditionalTax" in short or short == "RestaurantProfitReportTest": rule["additional"]=True
     if short=="RestaurantItemBasedAdditionalTaxTest": rule["taxes"]=["ItemBased"]
     if short=="RestaurantAdditionalTaxSmokeTest": rule["taxes"]=["NetBased","PriceIncluded"]
     if short in ("SelectedBranchSalesPolicyTest","SelectedRestaurantPolicyTest","BusinessProfileVerificationTest","ActivityMasterLifecycleTest","ActivitySpecificScreenAccessTest"): rule["profile"]=True
@@ -177,9 +185,16 @@ move_shared(typed,[("FinancialMovementsTest.ExpenseMovementTest","false",all_erp
 other="FinancialMovementsTest.OtherFinancialListValuesTest"
 move_shared(other,[("FinancialMovementsTest.CustomerDiscountNoticeTest","false",["discountListShowsItsOwnDealerDateAndValue"]),("FinancialMovementsTest.SupplierDiscountNoticeTest","true",["discountListShowsItsOwnDealerDateAndValue"]),("FinancialMovementsTest.TransfersAndSettlementsTest",None,[m for m in all_erp[other] if m!="discountListShowsItsOwnDealerDateAndValue"])])
 planning="Invoice.SalesPlanningListValuesTest"
-move_shared(planning,[("Invoice.QuotationTest","QUOTATION",all_erp[planning]),("Invoice.SalesOrderTest","ORDER",all_erp[planning])])
+move_shared(planning,[("Invoice.QuotationTest","QUOTATION",[m for m in all_erp[planning] if not m.startswith("order")]),("Invoice.SalesOrderTest","ORDER",[m for m in all_erp[planning] if not m.startswith("quotation")])])
 warehouse="StoreTest.StoreCodeFilterValuesTest"
-move_shared(warehouse,[("StoreTest.AdditionOrderTest","ADDITION",all_erp[warehouse]),("StoreTest.TransBetweenStoreTest","TRANSFER",all_erp[warehouse])])
+warehouse_code_methods = all_erp[warehouse]
+warehouse_generic = [m for m in warehouse_code_methods if "Exchange" not in m and "Manufacturing" not in m]
+move_shared(warehouse, [
+    ("StoreTest.AdditionOrderTest", "ADDITION", warehouse_generic),
+    ("StoreTest.TransBetweenStoreTest", "TRANSFER", warehouse_generic),
+    ("StoreTest.ExchangeOrderTest", None, [m for m in warehouse_code_methods if "Exchange" in m]),
+    ("StoreTest.ManufacturingTest", None, [m for m in warehouse_code_methods if "Manufacturing" in m]),
+])
 purchase="Purches.PurchaseDocumentListValuesTest"
 move_shared(purchase,[("Purches.PurchaseInvoiceCoverageTest","INVOICE",all_erp[purchase]),("Purches.purchOrderTest","ORDER",all_erp[purchase]),("Purches.ReturnOrderTest","RETURN",all_erp[purchase])])
 
@@ -209,6 +224,16 @@ for level in ("smoke","sanity","e2e","regression"):
     inventory=json.loads((ROOT/"target/documentation-suite-inventory.json").read_text())
     picks=sorted(c+"#"+m for c,ms in all_erp.items() for m in ms) if level=="regression" else sorted(set(next(s["cases"] for s in inventory if s["file"]=="src/test/resources/"+level+"-testng.xml")))
     entries.insert(0,dict(path="suites/levels/"+level+"-testng.xml",label={"smoke":"الاسموك — الأساسيات السريعة","sanity":"السينستي — مراجعة مركزة","e2e":"دورات العمل الكاملة","regression":"الريجريشن — جميع حالات ERP"}[level],module="ملفات التشغيل الرئيسية",kind="مستوى تشغيل",activities=[],count=len(picks),methods=picks))
+sales_review = "suites/modules/sales/sales-list-all-activities-testng.xml"
+review_suite = ET.parse(RES / sales_review).getroot()
+review_methods = sorted(
+    cls.get("name") + "#" + method.get("name")
+    for cls in review_suite.findall("./test/classes/class")
+    for method in cls.findall("./methods/include")
+)
+if len(review_methods) != len(set(review_methods)) or not set(review_methods) <= set(entries[0]["methods"]):
+    raise ValueError("Sales list review must contain unique regression methods")
+entries.append(dict(path=sales_review, label=review_suite.get("name"), module="المبيعات", kind="شاشة", activities=[], count=len(review_methods), methods=review_methods, examples=["تصفية بالكود والملاحظات والعميل والمندوب والتاريخ ونوع الحركة وحالة السداد", "مطابقة نتائج الاستعراض بعد تخصيص سند قبض وحذفه", "استكمال مراجعات متابعة المستندات حسب نشاط الفرع"]))
 catalog=dict(version=1,entries=entries,rules=rules,excluded=omitted,erpMethods=sum(map(len,all_erp.values())),hrMethods=sum(map(len,all_hr.values())),sourceMethods=sum(len(c["methods"]) for c in source),legacyCompatibility="Existing entry paths are retained; the daily picker shows the organized catalogue. Advanced mode exposes review tools.")
 (OUT/"catalog.json").write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
 managed={e["path"] for e in entries}

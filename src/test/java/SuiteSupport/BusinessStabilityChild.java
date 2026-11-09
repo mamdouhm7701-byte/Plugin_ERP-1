@@ -71,6 +71,24 @@ public final class BusinessStabilityChild {
             System.exit(runInvoiceReview(choice, output));
             return;
         }
+        if (choice.level().equals("XML:" + SalesListActivityMatrixListener.FILE)) {
+            System.exit(
+                    executeMatrix(
+                            new SalesListActivityMatrixListener() {
+                                @Override
+                                BusinessRunDialog.Selection choose() {
+                                    return choice;
+                                }
+
+                                @Override
+                                Path outputDirectory() {
+                                    return output;
+                                }
+                            },
+                            choice,
+                            output));
+            return;
+        }
         if (choice.level().equals("MATRIX")) {
             System.exit(runMatrix(choice, output));
             return;
@@ -201,7 +219,16 @@ public final class BusinessStabilityChild {
     }
 
     static TestNG engine() {
-        var testng = new TestNG();
+        var testng =
+                new TestNG() {
+                    @Override
+                    protected List<org.testng.ISuite> runSuites() {
+                        for (var listener : getTestListeners())
+                            if (listener instanceof GitHubRunProgress progress)
+                                progress.plan(m_suites);
+                        return super.runSuites();
+                    }
+                };
         if (Boolean.getBoolean("erp.react.studio")) testng.addListener(new StudioStopControl());
         var suite = new XmlSuite();
         suite.setName("Business stability round");

@@ -22,6 +22,22 @@ public class SupplierBillOfExchangeTest extends FinancialScenarioTest {
     }
 
     @Test(groups = "financial")
+    @Story("إعادة فتح سند الصرف تعرض البيانات التي تم حفظها")
+    @Description(
+            "احفظ سند صرف بقيمة ١٢٥٫٥٠. افتحه من الاستعراض وتأكد من المورد والمندوب وطريقة الدفع والقيمة والملاحظات.")
+    public void reopenedPaymentShowsSavedFields() {
+        FinancialReopenAssertions.verify(this, false);
+    }
+
+    @Test(groups = "financial")
+    @Story("تعديل سند الصرف يغير قيمته وملاحظاته ويحافظ على كوده")
+    @Description(
+            "احفظ سند صرف بقيمة ١٢٥٫٥٠، ثم عدّل القيمة إلى ١٨٤٫٧٥ وغيّر الملاحظات. أعد فتح السند من الاستعراض بكوده الأصلي وتحقق من البيانات الجديدة وثبات المورد والمندوب وطريقة الدفع.")
+    public void reopenedEditedPaymentShowsNewValuesAndSameCode() {
+        FinancialReopenAssertions.verify(this, true);
+    }
+
+    @Test(groups = "financial")
     @Story("إضافة سند صرف مورد مع توزيع على الفواتير")
     public void AddSupplierBillOfExchangeTest() {
         create(false, true, false, false, "10");

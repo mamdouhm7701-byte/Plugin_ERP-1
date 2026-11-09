@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: يشغّل مراجعة استعراض المبيعات في الأنشطة الخمسة من اختيار واحد. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="استعراض المبيعات والفلاتر — كل الأنشطة تلقائيًا" parallel="none" configfailurepolicy="continue">
+    <listeners><listener class-name="SuiteSupport.SalesListActivityMatrixListener"/></listeners>
+</suite>

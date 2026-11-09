@@ -28,6 +28,10 @@ public class BusinessMatrixSuiteListener
         return BusinessRunDialog.chooseRegressionMatrix();
     }
 
+    final Plugin_ERP.BranchProfiles.BusinessRunRequest selectedBusiness() {
+        return selection.business();
+    }
+
     List<BusinessRegressionMatrix.Round> planRounds(Path folder) throws Exception {
         return BusinessRegressionMatrix.plan(
                 Path.of("").toAbsolutePath(), selection.business(), folder);
@@ -178,7 +182,7 @@ public class BusinessMatrixSuiteListener
     @Override
     public synchronized void onStart(ISuite suite) {
         Round round = rounds.get(suite.getName());
-        if (round == null || blocked != null || StudioStopControl.requested()) return;
+        if (round == null || blocked != null || !StudioStopControl.awaitResumeOrStop()) return;
         if (active != null) {
             blocked = new IllegalStateException("Matrix suites must execute sequentially");
             return;

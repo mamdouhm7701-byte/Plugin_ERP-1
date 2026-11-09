@@ -93,9 +93,19 @@ public abstract class PurchaseListPage extends AbstractForPurchases {
         documentList.puFirstPage();
     }
 
+    @Step("العودة للصفحة السابقة")
+    public void puPreviousPage() {
+        documentList.puPreviousPage();
+    }
+
     @Step("ترتيب القائمة حسب {label}")
     public void puSort(String label) {
         documentList.puSort(label);
+    }
+
+    @Step("ترتيب القائمة حسب {label}، تصاعدي: {ascending}")
+    public void puSort(String label, boolean ascending) {
+        documentList.puSort(label, ascending);
     }
 
     @Step("تصدير القائمة بصيغة {format}")

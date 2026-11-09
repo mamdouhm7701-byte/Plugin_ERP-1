@@ -92,6 +92,11 @@
                     <include name="savesMinimumAdditionalTaxPerUnitBeforeQuantity" />
                 </methods>
             </class>
+            <class name="SpecialSalesTest.RestaurantProfitReportTest">
+                <methods>
+                    <include name="additionalTaxDoesNotIncreaseProfit" />
+                </methods>
+            </class>
             <class name="SpecialSalesTest.RestaurantScreenAccessTest">
                 <methods>
                     <include name="restaurantSpecificScreenMountsForCurrentActivity" />

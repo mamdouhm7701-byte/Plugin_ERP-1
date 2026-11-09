@@ -38,6 +38,13 @@
                     <include name="SM_ZeroQuantity" />
                 </methods>
             </class>
+            <class name="StoreTest.StoreCodeFilterValuesTest">
+                <methods>
+                    <include name="clearingExchangeCodeRestoresBothOwnedIssues" />
+                    <include name="matchingExchangeCodeShowsOnlyOwnedIssueWithCorrectValues" />
+                    <include name="missingExchangeCodeClearsPreviouslyDisplayedIssue" />
+                </methods>
+            </class>
         </classes>
     </test>
 </suite>

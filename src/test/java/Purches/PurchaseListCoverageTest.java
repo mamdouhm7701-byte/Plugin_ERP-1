@@ -5,8 +5,12 @@
  */
 package Purches;
 
+import Plugin_ERP.Util.DisplayedTableRow;
 import io.qameta.allure.*;
+import java.math.BigDecimal;
+import java.time.Duration;
 import java.util.*;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.*;
 
@@ -111,18 +115,40 @@ public final class PurchaseListCoverageTest extends PurchaseScenarioTest {
 
     @Test
     @Story("الترتيب تصاعدياً وتنازلياً يحافظ على مستندات مورد الاختبار")
+    @Description(
+            "اعرض فاتورتين لمورد الاختبار. رتب حسب الكود وتأكد أن الأصغر يظهر أولًا، ثم اعكس"
+                    + " الترتيب وتأكد أن الأكبر يظهر أولًا دون تغيير بيانات أي صف.")
     public void sortKeepsOwnedDocuments() {
         var a = seed(1);
         var b = seed(2);
         scope(a, b);
-        page.puSort("الكود");
+        var codes =
+                java.util.stream.Stream.of(a, b)
+                        .map(record -> data.read(record).get("code").toString())
+                        .sorted(Comparator.comparing(BigDecimal::new))
+                        .toList();
+        Assert.assertNotEquals(codes.getFirst(), codes.getLast(), "أكواد فواتير الاختبار مختلفة");
+        page.puSort("الكود", true);
+        verifyDisplayedCodeOrder(codes);
+        page.puSort("الكود", false);
+        verifyDisplayedCodeOrder(codes.reversed());
         page.puWaitListIds(Set.of(a.id(), b.id()));
         verifyDisplayed(a);
         verifyDisplayed(b);
-        page.puSort("الكود");
-        page.puWaitListIds(Set.of(a.id(), b.id()));
-        verifyDisplayed(a);
-        verifyDisplayed(b);
+    }
+
+    private void verifyDisplayedCodeOrder(List<String> expected) {
+        new WebDriverWait(driver, Duration.ofSeconds(30))
+                .withMessage("ترتيب الأكواد المعروض لا يطابق المطلوب: " + expected)
+                .until(
+                        d -> {
+                            var rows = DisplayedTableRow.visibleRows(d, "الكود");
+                            return rows != null
+                                    && rows.stream()
+                                            .map(row -> row.get("الكود"))
+                                            .toList()
+                                            .equals(expected);
+                        });
     }
 
     @Test

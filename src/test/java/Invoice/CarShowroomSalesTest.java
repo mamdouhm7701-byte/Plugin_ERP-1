@@ -14,6 +14,7 @@ import java.math.BigDecimal;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -274,6 +275,32 @@ public final class CarShowroomSalesTest extends SalesScenarioTest {
     public void cleanSalesScenario(org.testng.ITestResult result) {
         for (var settlement : settlements) settlement.capture();
         super.cleanSalesScenario(result);
+    }
+
+    @Test
+    @io.qameta.allure.Story("استعراض المبيعات يعرض فاتورة السيارة تحت فلتر العميل والكود والسداد")
+    @io.qameta.allure.Description(
+            "احفظ فاتورة سيارة آجلة بشاسيه مملوك. صفّ بالعميل والكود وتأكد أن الصافي والمتبقي"
+                    + " يطابقان الفاتورة والمدفوع صفر. اختر مدفوع جزئيًا وتأكد من اختفاء الصف،"
+                    + " ثم ارجع إلى غير مدفوع وتأكد من ظهوره.")
+    public void chassisInvoiceMatchesOwnedSalesListFilters() {
+        var sale = sellOwnedChassis(false);
+        var stored = data.read(sale.invoice());
+        String code = stored.get("code").toString();
+        String net = salesTax.net("100", false);
+        page.slListScope(customer.name());
+        page.slListText("filteredCode", code);
+        page.slListRadio("status", "0");
+        page.slWaitListIds(Set.of(sale.invoice().id()));
+        var row = Plugin_ERP.Util.DisplayedTableRow.findByCode(driver, code);
+        TestSupport.DisplayedRowAssertions.text(row, customer.name(), "المتعامل");
+        TestSupport.DisplayedRowAssertions.amount(row, net, "الصافي", "الصافى");
+        TestSupport.DisplayedRowAssertions.amount(row, "0", "المدفوع");
+        TestSupport.DisplayedRowAssertions.amount(row, net, "الباقي", "المتبقي");
+        page.slListRadio("status", "1");
+        page.slWaitListIds(Set.of());
+        page.slListRadio("status", "0");
+        page.slWaitListIds(Set.of(sale.invoice().id()));
     }
 
     @Override

@@ -27,6 +27,8 @@
                     <include name="FM_ListStructure" />
                     <include name="FM_RejectNegativeAmount" />
                     <include name="FM_RejectZeroAmount" />
+                    <include name="reopenedEditedReceiptShowsNewValuesAndSameCode" />
+                    <include name="reopenedReceiptShowsSavedFields" />
                 </methods>
             </class>
         </classes>

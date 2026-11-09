@@ -19,6 +19,7 @@ final class StudioSmokeRun {
     private String current = "تجهيز فرع التجربة";
     private boolean active = true;
     private boolean stopRequested;
+    private boolean pauseRequested;
     private int passed, failed, skipped;
     private JSONObject preview = new JSONObject();
     private JSONArray frames = new JSONArray();
@@ -57,12 +58,20 @@ final class StudioSmokeRun {
         if (!active || stopRequested) return;
         StudioStopControl.request(output);
         stopRequested = true;
+        pauseRequested = false;
         if (phase.equals("cleanup")) {
             current = "تم طلب الإيقاف؛ بنكمّل التنضيف ومش هنبدأ جولات جديدة";
         } else {
             phase = "stopping";
             current = "تم طلب الإيقاف؛ بنستنى الحالة الجارية وبعدها ننضف بيانات التجربة";
         }
+    }
+
+    synchronized void setPaused(boolean paused) throws java.io.IOException {
+        if (!active || stopRequested)
+            throw new IllegalStateException("التشغيل مش متاح للإيقاف المؤقت أو الاستئناف");
+        StudioStopControl.setPaused(output, paused);
+        pauseRequested = paused;
     }
 
     void execute(BusinessRunDialog.Selection choice) {
@@ -171,11 +180,14 @@ final class StudioSmokeRun {
                 .put("phase", phase)
                 .put("active", active)
                 .put("stopRequested", stopRequested)
+                .put("pauseRequested", active && pauseRequested)
                 .put("mailStatus", StudioReportMail.status(output))
                 .put("current", current)
                 .put("passed", Math.max(passed, preview.optInt("passed")))
                 .put("failed", Math.max(failed, preview.optInt("failed")))
                 .put("skipped", Math.max(skipped, preview.optInt("skipped")))
+                .put("totalCases", preview.opt("totalCases"))
+                .put("remainingCases", preview.opt("remainingCases"))
                 .put("previewUpdatedAt", preview.optString("updatedAt"))
                 .put("activeCases", activeCases == null ? new JSONArray() : activeCases)
                 .put("frames", frames)

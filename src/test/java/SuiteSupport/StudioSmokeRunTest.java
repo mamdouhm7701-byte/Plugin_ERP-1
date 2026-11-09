@@ -13,6 +13,26 @@ import javax.imageio.ImageIO;
 
 public final class StudioSmokeRunTest {
     @Test
+    public void pauseAndResumeKeepTheSameRunAndItsResults() throws Exception {
+        var run = new StudioSmokeRun(Files.createTempDirectory("studio-pause-state-"));
+        String id = run.id();
+        run.progress("[بدأت الحالة 1] فاتورة المبيعات");
+        run.setPaused(true);
+        run.progress("[نجحت] فاتورة المبيعات | 2 ثانية");
+        Assert.assertTrue(run.snapshot().getBoolean("pauseRequested"));
+        Assert.assertTrue(run.snapshot().getBoolean("active"));
+        Assert.assertEquals(run.snapshot().getInt("passed"), 1);
+        run.setPaused(false);
+        Assert.assertEquals(run.snapshot().getString("localId"), id);
+        Assert.assertFalse(run.snapshot().getBoolean("pauseRequested"));
+        Assert.assertEquals(run.snapshot().getInt("passed"), 1);
+        run.setPaused(true);
+        run.requestStop();
+        Assert.assertFalse(run.snapshot().getBoolean("pauseRequested"));
+        Assert.expectThrows(IllegalStateException.class, () -> run.setPaused(false));
+    }
+
+    @Test
     public void stopWaitsForCleanupAndPreservesFailureToConfirmCleanup() throws Exception {
         var output = Files.createTempDirectory("studio-stop-state-");
         var run = new StudioSmokeRun(output);

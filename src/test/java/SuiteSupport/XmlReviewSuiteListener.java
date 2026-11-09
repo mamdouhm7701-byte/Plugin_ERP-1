@@ -208,7 +208,7 @@ public class XmlReviewSuiteListener extends NativeInteractiveSuiteListener
         if (round.ready
                 || round.preparation != null
                 || blocked != null
-                || StudioStopControl.requested()) return;
+                || !StudioStopControl.awaitResumeOrStop()) return;
         if (active != null) {
             blocked = "Overlapping XML policies are not allowed";
             return;

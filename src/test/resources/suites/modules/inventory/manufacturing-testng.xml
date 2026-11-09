@@ -34,6 +34,13 @@
                     <include name="SM_ZeroQuantity" />
                 </methods>
             </class>
+            <class name="StoreTest.StoreCodeFilterValuesTest">
+                <methods>
+                    <include name="clearingManufacturingCodeRestoresBothOwnedOrders" />
+                    <include name="matchingManufacturingCodeShowsOnlyOwnedOrderWithCorrectValues" />
+                    <include name="missingManufacturingCodeClearsPreviouslyDisplayedOrder" />
+                </methods>
+            </class>
         </classes>
     </test>
 </suite>

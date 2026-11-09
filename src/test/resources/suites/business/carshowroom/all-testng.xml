@@ -36,6 +36,7 @@
             </class>
             <class name="Invoice.CarShowroomSalesTest">
                 <methods>
+                    <include name="chassisInvoiceMatchesOwnedSalesListFilters" />
                     <include name="chassisSaleCollectionEditDeleteAndFinalPaymentPreserveCarStock" />
                     <include name="linkedReturnRestoresExactSoldChassisColorAndStock" />
                     <include name="ownedChassisSalesReportMatchesSerialColorDateInvoicePriceAndTotals" />

@@ -73,4 +73,19 @@ public final class WarehouseCodeSearchPage extends ScreenPage {
                                     : null;
                         });
     }
+
+    @Step("التأكد من عودة السندات المطلوبة بعد مسح كود البحث")
+    public void waitForOwnedCodes(Set<String> codes) {
+        ready.withMessage("لم تعد أكواد سندات التجربة بعد مسح البحث " + codes)
+                .until(
+                        d -> {
+                            var rows = DisplayedTableRow.visibleRows(d, "الكود");
+                            if (rows == null) return false;
+                            var ownedRows =
+                                    rows.stream()
+                                            .filter(row -> codes.contains(row.get("الكود")))
+                                            .toList();
+                            return DisplayedTableRow.codesMatch(ownedRows, codes);
+                        });
+    }
 }

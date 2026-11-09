@@ -70,7 +70,7 @@ final class StudioGitHubRun {
         if (!input.optString("rerunSource").isEmpty())
             throw new IllegalArgumentException(
                     "إعادة المشاكل المحفوظة بتتجهّز محليًا؛ جهّز تشغيل GitHub عادي لو عايز تعيد"
-                        + " الحزمة كلها");
+                            + " الحزمة كلها");
         if (active) throw new IllegalStateException("فيه تشغيل GitHub جاري أو طلب إرساله غير مؤكد");
         String suite = StudioSelections.suite(input);
         var request =
@@ -273,7 +273,9 @@ final class StudioGitHubRun {
                         .put("countsAvailable", preview.has("passed"))
                         .put("passed", preview.optInt("passed"))
                         .put("failed", preview.optInt("failed"))
-                        .put("skipped", preview.optInt("skipped"));
+                        .put("skipped", preview.optInt("skipped"))
+                        .put("totalCases", preview.opt("totalCases"))
+                        .put("remainingCases", preview.opt("remainingCases"));
         if (receipt != null && receipt.id() > 0) result.put("runId", receipt.id());
         result.put("previewPhase", preview.optString("phase"));
         result.put("problem", preview.optString("problem"));

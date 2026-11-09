@@ -111,8 +111,6 @@ final class StudioRemoteReports {
             throw new IllegalStateException(
                     "التشغيل القديم لا يحتوي إعدادات كافية لإعادة المشاكل بأمان");
         var completion = new JSONObject(Files.readString(original.resolve("completion.json")));
-        if (!completion.optBoolean("cleaned"))
-            throw new IllegalStateException("راجع تنضيف GitHub الأول؛ اكتماله غير مؤكد");
         String importedId = UUID.randomUUID().toString();
         Path imported =
                 Files.createDirectories(
@@ -131,7 +129,7 @@ final class StudioRemoteReports {
         Files.writeString(
                 imported.resolve("round-completion.json"),
                 new JSONObject()
-                        .put("cleaned", true)
+                        .put("cleaned", completion.optBoolean("cleaned"))
                         .put("exitCode", completion.optInt("exitCode", 2))
                         .toString());
         return importedId;

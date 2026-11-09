@@ -9,6 +9,7 @@
         <classes>
             <class name="Invoice.SalesSettlementEndToEndTest">
                 <methods>
+                    <include name="collectionChangesInvoiceListStatusAndAmounts" />
                     <include name="collectionEditAndDeleteRecalculateCustomerDebt" />
                     <include name="creditSaleThenPartialAndFinalCollection" />
                     <include name="fullCollectionThenDeletionRestoresOutstandingDebt" />

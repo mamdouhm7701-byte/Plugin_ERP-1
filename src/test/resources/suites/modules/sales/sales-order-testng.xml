@@ -39,6 +39,7 @@
             </class>
             <class name="Invoice.SalesPlanningListValuesTest">
                 <methods>
+                    <include name="orderConversionOpensLinkedInvoiceDraftFromList" />
                     <include name="savedPlanningDocumentMatchesItsVisibleRowWithoutStockOrCustomerDebt" />
                 </methods>
             </class>

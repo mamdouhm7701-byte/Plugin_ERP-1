@@ -75,3 +75,7 @@ config/*.local.json
 
 # Generated per-run branch profiles remain local diagnostic artifacts.
 /config/branch-profiles/business-*.properties
+
+# ERP Studio React dependencies and compiled output
+/studio/node_modules/
+/studio/dist/

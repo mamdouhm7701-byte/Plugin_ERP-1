@@ -86,7 +86,7 @@ public final class ReportMail {
         return addresses;
     }
 
-    static Path archive(Path directory, Path destination) throws Exception {
+    public static Path archive(Path directory, Path destination) throws Exception {
         if (!Files.isDirectory(directory))
             throw new IllegalArgumentException("Report directory missing");
         Files.createDirectories(destination.toAbsolutePath().getParent());

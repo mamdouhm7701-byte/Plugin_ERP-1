@@ -138,6 +138,17 @@
             <class name="SuiteSupport.RuntimeCompatibilityTest"/>
             <class name="SuiteSupport.BusinessStabilityLauncherTest"/>
             <class name="SuiteSupport.DesktopRunProcessTest"/>
+            <class name="SuiteSupport.StudioSmokeRunTest"/>
+            <class name="SuiteSupport.StudioRunOptionsTest"/>
+            <class name="SuiteSupport.StudioRemoteReportsTest"/>
+            <class name="SuiteSupport.StudioReportMailTest"/>
+            <class name="SuiteSupport.StudioFailedReplayTest"/>
+            <class name="SuiteSupport.StudioAllureReportTest"/>
+            <class name="SuiteSupport.StudioHistoryDeletionTest"/>
+            <class name="SuiteSupport.StudioRunHistoryTest"/>
+            <class name="SuiteSupport.StudioStopControlTest"/>
+            <class name="SuiteSupport.StudioSelectionsTest"/>
+            <class name="SuiteSupport.StudioGitHubRunTest"/>
             <class name="SuiteSupport.DesktopGitHubClientTest"/>
             <class name="SuiteSupport.DesktopWorkspaceStatusTest"/>
             <class name="SuiteSupport.AuditBranchRetentionTest"/>

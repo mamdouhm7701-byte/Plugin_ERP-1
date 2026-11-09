@@ -78,6 +78,35 @@ public class DesktopGitHubClientTest {
     }
 
     @Test
+    public void opensOnlyTheUnexpiredReportForTheCurrentAttempt() throws Exception {
+        var receipt = DesktopGitHubClient.reference("example/erp", "42");
+        try (var client =
+                new DesktopGitHubClient(
+                        (command, env, input) -> {
+                            Assert.assertFalse(command.contains("POST"));
+                            String path = command.get(2);
+                            String response =
+                                    switch (path) {
+                                        case "user" -> "{\"login\":\"tester\"}";
+                                        case "repos/example/erp/actions/runs/42" ->
+                                                "{\"id\":42,\"run_attempt\":2,\"status\":\"completed\"}";
+                                        case "repos/example/erp/actions/runs/42/artifacts?name=erp-42-2" ->
+                                                """
+                                                {"artifacts":[
+                                                  {"id":6,"name":"erp-42-1","expired":false},
+                                                  {"id":7,"name":"erp-42-2","expired":true},
+                                                  {"id":8,"name":"erp-42-2","expired":false}
+                                                ]}
+                                                """;
+                                        default -> throw new AssertionError(path);
+                                    };
+                            return new DesktopCommands.Result(0, response, "");
+                        })) {
+            Assert.assertEquals(client.reportArtifact(receipt), receipt.url() + "/artifacts/8");
+        }
+    }
+
+    @Test
     public void rejectsUnsupportedSuitesAndUnsafeRepositoryOrRef() {
         Assert.assertFalse(DesktopGitHubRequest.validRepository("../.."));
         Assert.assertFalse(DesktopGitHubRequest.validRepository("example/."));

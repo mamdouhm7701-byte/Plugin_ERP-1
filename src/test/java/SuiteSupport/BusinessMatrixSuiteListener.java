@@ -1,11 +1,12 @@
 /* شرح الملف: يعرض حالات كل جولة في شجرة IntelliJ نفسها، ويجهز فرع الجولة وينظفه قبل الانتقال للتركيبة التالية. */
 package SuiteSupport;
 
-import java.nio.file.*;
-import java.util.*;
 import org.json.*;
 import org.testng.*;
 import org.testng.xml.*;
+
+import java.nio.file.*;
+import java.util.*;
 
 public class BusinessMatrixSuiteListener
         implements IAlterSuiteListener,
@@ -46,9 +47,7 @@ public class BusinessMatrixSuiteListener
             if (selection == null) return;
             credentials = selection.target().settings();
             selection.target().clearSecrets();
-            output =
-                    Path.of("target/validation/native-matrix-" + UUID.randomUUID())
-                            .toAbsolutePath();
+            output = outputDirectory();
             Files.createDirectories(output);
             var plans = planRounds(output.resolve("plan"));
             double free =
@@ -87,6 +86,10 @@ public class BusinessMatrixSuiteListener
             clearSecrets();
             throw new IllegalStateException("تعذر تجهيز مصفوفة TestNG قبل التنفيذ", failure);
         }
+    }
+
+    Path outputDirectory() {
+        return Path.of("target/validation/native-matrix-" + UUID.randomUUID()).toAbsolutePath();
     }
 
     static XmlSuite nativeSuite(int number, String description, List<XmlSuite> source) {
@@ -175,7 +178,7 @@ public class BusinessMatrixSuiteListener
     @Override
     public synchronized void onStart(ISuite suite) {
         Round round = rounds.get(suite.getName());
-        if (round == null || blocked != null) return;
+        if (round == null || blocked != null || StudioStopControl.requested()) return;
         if (active != null) {
             blocked = new IllegalStateException("Matrix suites must execute sequentially");
             return;
@@ -202,11 +205,12 @@ public class BusinessMatrixSuiteListener
     public List<IMethodInstance> intercept(List<IMethodInstance> methods, ITestContext context) {
         // Remove unstarted cases before TestNG schedules their per-case configurations.
         // Throwing SkipException for every invocation creates a misleading failure cascade.
-        return blocked == null ? methods : List.of();
+        return blocked == null && !StudioStopControl.requested() ? methods : List.of();
     }
 
     @Override
     public void beforeInvocation(IInvokedMethod method, ITestResult result) {
+        if (StudioStopControl.requested() && method.isConfigurationMethod()) return;
         if (blocked != null)
             throw new SkipException(
                     "لم تبدأ الحالة لأن تجهيز أو تنظيف جولة البيزنس السابقة لم يكتمل", blocked);
@@ -230,6 +234,7 @@ public class BusinessMatrixSuiteListener
         Round round = rounds.get(suite.getName());
         if (round == null) return;
         boolean executed = active != null;
+        BusinessStabilityChild.reportBeforeCleanup();
         finishActive();
         completed.add(
                 Map.of(
@@ -268,6 +273,18 @@ public class BusinessMatrixSuiteListener
                         .put("plannedRounds", rounds.size())
                         .put("finishedRounds", completed)
                         .put("blocked", blocked != null)
+                        .put(
+                                "cleanupComplete",
+                                blocked == null
+                                        && completed.stream()
+                                                .filter(
+                                                        round ->
+                                                                Boolean.TRUE.equals(
+                                                                        round.get("prepared")))
+                                                .allMatch(
+                                                        round ->
+                                                                Boolean.TRUE.equals(
+                                                                        round.get("cleaned"))))
                         .put("blockReason", blockReason())
                         .put(
                                 "unstartedRounds",
@@ -278,7 +295,15 @@ public class BusinessMatrixSuiteListener
                                                                 Boolean.TRUE.equals(
                                                                         round.get("prepared")))
                                                 .count())
-                        .put("complete", completed.size() == rounds.size() && blocked == null)
+                        .put(
+                                "complete",
+                                completed.size() == rounds.size()
+                                        && blocked == null
+                                        && completed.stream()
+                                                .allMatch(
+                                                        round ->
+                                                                Boolean.TRUE.equals(
+                                                                        round.get("prepared"))))
                         .toString(2));
     }
 

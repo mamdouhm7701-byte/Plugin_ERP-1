@@ -3,9 +3,11 @@ package SuiteSupport;
 
 import Plugin_ERP.BranchProfiles.*;
 import Plugin_ERP.BranchProfiles.BranchPolicies.*;
+
+import org.json.JSONObject;
+
 import java.nio.file.*;
 import java.util.*;
-import org.json.JSONObject;
 
 public final class GitHubBusinessRun {
     private GitHubBusinessRun() {}
@@ -77,10 +79,25 @@ public final class GitHubBusinessRun {
                         ? runKey + "-" + attempt
                         : UUID.randomUUID().toString();
         Path output = Path.of("target/github-run").resolve(runKey);
+        var options = new JSONObject(required(System.getenv(), "ERP_RUN_OPTIONS"));
+        System.setProperty("video.enabled", Boolean.toString(options.optBoolean("record_video")));
+        System.setProperty("video.folder", output.resolve("video").toString());
+        System.setProperty("erp.rerun.store", output.resolve("rerun-context").toString());
+        System.setProperty("report.mail.enabled", "false");
         System.setProperty("allure.results.directory", output.resolve("allure-results").toString());
         System.setProperty("allure.report.directory", output.resolve("allure-report").toString());
+        if (options.optBoolean("send_mail")
+                && !StudioReportMail.configuration().optBoolean("ready"))
+            throw new IllegalStateException(
+                    "GitHub mail requires REPORT_MAIL_USERNAME, REPORT_MAIL_PASSWORD and"
+                            + " REPORT_MAIL_TO secrets");
         var choice = selection(System.getenv());
         Files.createDirectories(output);
+        var saved =
+                DesktopRunProcess.request(choice)
+                        .put("sendMail", options.optBoolean("send_mail"))
+                        .put("recordVideo", options.optBoolean("record_video"));
+        Files.writeString(output.resolve("request.json"), saved.toString(2));
         var created = new java.util.concurrent.atomic.AtomicBoolean();
         var cleaned = new java.util.concurrent.atomic.AtomicBoolean();
         var progress = new GitHubRunProgress();
@@ -178,6 +195,17 @@ public final class GitHubBusinessRun {
                                             cleaned.get()))
                             .toString(2));
             progress.close();
+            if (options.optBoolean("send_mail"))
+                try {
+                    StudioReportMail.send(
+                            output,
+                            runKey,
+                            output.resolve("report-open-directly/index.html"),
+                            Plugin_ERP.Util.Allur.ReportMail::sendPackaged);
+                } catch (Exception unavailable) {
+                    System.err.println(
+                            "Report email delivery is unconfirmed; saved reports are retained.");
+                }
         }
         System.exit(exit);
     }

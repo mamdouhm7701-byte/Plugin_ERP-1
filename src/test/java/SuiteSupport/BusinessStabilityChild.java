@@ -5,17 +5,22 @@ package SuiteSupport;
 
 import Plugin_ERP.BranchProfiles.*;
 import Plugin_ERP.BranchProfiles.BranchPolicies.*;
-import java.nio.file.*;
-import java.util.*;
+
 import org.json.JSONObject;
 import org.testng.TestNG;
 import org.testng.xml.XmlSuite;
+
+import java.nio.file.*;
+import java.util.*;
 
 public final class BusinessStabilityChild {
     private BusinessStabilityChild() {}
 
     public static void main(String[] args) throws Exception {
         Path request = Path.of(args[0]), output = Path.of(args[1]);
+        if (Boolean.getBoolean("erp.react.studio"))
+            System.setProperty(
+                    "erp.studio.stop.file", output.resolve(StudioStopControl.FILE).toString());
         var values = new JSONObject(Files.readString(request));
         var secrets =
                 new JSONObject(
@@ -47,8 +52,27 @@ public final class BusinessStabilityChild {
                         target,
                         values.getInt("workers"),
                         values.optBoolean("resourceProtection", true));
+        if (values.has("rerunContexts")) {
+            var contexts = new ArrayList<JSONObject>();
+            for (Object item : values.getJSONArray("rerunContexts"))
+                contexts.add((JSONObject) item);
+            if (contexts.isEmpty()) throw new IllegalArgumentException("No saved failed cases");
+            var replay =
+                    new FailedRunMatrixListener(contexts, Set.of()) {
+                        @Override
+                        Path outputDirectory() {
+                            return output;
+                        }
+                    };
+            System.exit(executeMatrix(replay, choice, output));
+            return;
+        }
         if (choice.level().equals("XML:" + XmlSuiteCatalog.SALES_POLICY_REVIEW)) {
             System.exit(runInvoiceReview(choice, output));
+            return;
+        }
+        if (choice.level().equals("MATRIX")) {
+            System.exit(runMatrix(choice, output));
             return;
         }
         Set<String> matrixMethods = null;
@@ -86,8 +110,60 @@ public final class BusinessStabilityChild {
         }
         Files.writeString(
                 output.resolve("round-completion.json"),
-                new JSONObject(Map.of("cleaned", listener.cleaned, "exitCode", exit)).toString(2));
+                completion(listener.cleaned, exit).toString(2));
         System.exit(exit);
+    }
+
+    static boolean matrixCompleted(Path output) throws Exception {
+        var summary = new JSONObject(Files.readString(output.resolve("matrix-summary.json")));
+        return summary.getInt("plannedRounds") > 0
+                && summary.getBoolean("complete")
+                && !summary.getBoolean("blocked");
+    }
+
+    static int runMatrix(BusinessRunDialog.Selection choice, Path output) throws Exception {
+        var listener =
+                new BusinessMatrixSuiteListener() {
+                    @Override
+                    BusinessRunDialog.Selection choose() {
+                        return choice;
+                    }
+
+                    @Override
+                    Path outputDirectory() {
+                        return output;
+                    }
+                };
+        return executeMatrix(listener, choice, output);
+    }
+
+    private static int executeMatrix(
+            BusinessMatrixSuiteListener listener, BusinessRunDialog.Selection choice, Path output)
+            throws Exception {
+        int exit = 2;
+        boolean cleaned = false;
+        try {
+            var testng = engine();
+            testng.addListener(new GitHubRunProgress());
+            testng.addListener(listener);
+            testng.setOutputDirectory(output.resolve("testng").toString());
+            testng.run();
+            cleaned =
+                    StudioStopControl.requested()
+                            ? new JSONObject(
+                                            Files.readString(output.resolve("matrix-summary.json")))
+                                    .optBoolean("cleanupComplete")
+                            : matrixCompleted(output);
+            if (cleaned) exit = testng.getStatus() == 0 ? 0 : 1;
+        } catch (Exception | AssertionError failure) {
+            System.err.println("Matrix stopped: " + failure.getClass().getSimpleName());
+        } finally {
+            choice.target().clearSecrets();
+            Plugin_ERP.Util.Allur.RunFailureOverview.generate();
+        }
+        Files.writeString(
+                output.resolve("round-completion.json"), completion(cleaned, exit).toString(2));
+        return exit;
     }
 
     static int runInvoiceReview(BusinessRunDialog.Selection choice, Path output) throws Exception {
@@ -120,17 +196,31 @@ public final class BusinessStabilityChild {
             choice.target().clearSecrets();
         }
         Files.writeString(
-                output.resolve("round-completion.json"),
-                new JSONObject(Map.of("cleaned", cleaned, "exitCode", exit)).toString(2));
+                output.resolve("round-completion.json"), completion(cleaned, exit).toString(2));
         return exit;
     }
 
     static TestNG engine() {
         var testng = new TestNG();
+        if (Boolean.getBoolean("erp.react.studio")) testng.addListener(new StudioStopControl());
         var suite = new XmlSuite();
         suite.setName("Business stability round");
         testng.setXmlSuites(new ArrayList<>(List.of(suite)));
         return testng;
+    }
+
+    static void reportBeforeCleanup() {
+        if (Boolean.getBoolean("erp.react.studio")) {
+            Plugin_ERP.Util.Allur.RunFailureOverview.generate();
+            System.out.println("[Studio] cleanup");
+        }
+    }
+
+    private static JSONObject completion(boolean cleaned, int exit) {
+        return new JSONObject()
+                .put("cleaned", cleaned)
+                .put("exitCode", exit)
+                .put("stopped", StudioStopControl.requested());
     }
 
     private static final class RoundListener extends BusinessRunListener {
@@ -177,6 +267,10 @@ public final class BusinessStabilityChild {
 
         @Override
         public void onExecutionFinish() {
+            if (Boolean.getBoolean("erp.react.studio")
+                    && Files.isRegularFile(output.resolve("effective-settings.json"))) {
+                reportBeforeCleanup();
+            }
             super.onExecutionFinish();
             cleaned = true;
         }

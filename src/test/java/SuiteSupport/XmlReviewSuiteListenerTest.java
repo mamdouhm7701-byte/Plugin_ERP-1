@@ -3,11 +3,13 @@ package SuiteSupport;
 
 import Plugin_ERP.BranchProfiles.*;
 import Plugin_ERP.BranchProfiles.BranchPolicies.*;
-import java.nio.file.*;
-import java.util.*;
+
 import org.testng.*;
 import org.testng.annotations.Test;
 import org.testng.xml.*;
+
+import java.nio.file.*;
+import java.util.*;
 
 public final class XmlReviewSuiteListenerTest {
     static final List<String> events = new ArrayList<>();
@@ -91,9 +93,9 @@ public final class XmlReviewSuiteListenerTest {
         Files.writeString(
                 resources.resolve(XmlSuiteCatalog.INVOICE_REVIEW),
                 """
-            <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-            <suite name="Visible invoice"><test name="Invoice case"><classes><class name="SuiteSupport.XmlReviewSuiteListenerTest$VisibleCase"/></classes></test></suite>
-            """);
+                <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+                <suite name="Visible invoice"><test name="Invoice case"><classes><class name="SuiteSupport.XmlReviewSuiteListenerTest$VisibleCase"/></classes></test></suite>
+                """);
         return root;
     }
 
@@ -110,6 +112,41 @@ public final class XmlReviewSuiteListenerTest {
             Assert.assertTrue(events.get(i * 3).startsWith("prepare:"));
             Assert.assertTrue(events.get(i * 3 + 1).startsWith("test:"));
             Assert.assertTrue(events.get(i * 3 + 2).startsWith("cleanup:"));
+        }
+    }
+
+    @Test
+    public void stopCleansActivePolicyWithoutPreparingTheNextPolicy() throws Exception {
+        events.clear();
+        Path output = Files.createTempDirectory("xml-review-stop-");
+        String previous = System.getProperty("erp.studio.stop.file");
+        try {
+            System.setProperty(
+                    "erp.studio.stop.file", output.resolve(StudioStopControl.FILE).toString());
+            var engine = BusinessStabilityChild.engine();
+            engine.setUseDefaultListeners(false);
+            var probe = new Probe(project(), false);
+            engine.addListener(probe);
+            engine.addListener(new StudioStopControl());
+            engine.addListener(
+                    new org.testng.ITestListener() {
+                        @Override
+                        public void onTestSuccess(org.testng.ITestResult result) {
+                            try {
+                                StudioStopControl.request(output);
+                            } catch (java.io.IOException failure) {
+                                throw new AssertionError(failure);
+                            }
+                        }
+                    });
+            engine.run();
+            Assert.assertEquals(events.stream().filter(e -> e.startsWith("prepare:")).count(), 1L);
+            Assert.assertEquals(events.stream().filter(e -> e.startsWith("test:")).count(), 1L);
+            Assert.assertEquals(events.stream().filter(e -> e.startsWith("cleanup:")).count(), 1L);
+            Assert.assertTrue(probe.allRoundsCleaned());
+        } finally {
+            if (previous == null) System.clearProperty("erp.studio.stop.file");
+            else System.setProperty("erp.studio.stop.file", previous);
         }
     }
 

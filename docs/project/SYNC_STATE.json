@@ -344,7 +344,7 @@
     },
     {
       "date": "2026-11-04",
-      "recorded_at_utc": "2026-11-04T07:50:54+00:00",
+      "recorded_at_utc": "2026-11-04T09:50:54+02:00",
       "version": "1.2.0",
       "scope": "SALES-IMPORT-001 requirements, Arabic Story/manuals, UI/schema/reference workbook, traceability and focused source review",
       "previous_analyzed_commit": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
@@ -402,7 +402,7 @@
     },
     {
       "date": "2026-11-04",
-      "recorded_at_utc": "2026-11-04T08:06:04+00:00",
+      "recorded_at_utc": "2026-11-04T10:06:04+02:00",
       "version": "1.2.1",
       "scope": "Readable Arabic PDF and review delivery preference",
       "previous_analyzed_commit": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
@@ -429,7 +429,7 @@
     },
     {
       "date": "2026-11-04",
-      "recorded_at_utc": "2026-11-04T08:18:49+00:00",
+      "recorded_at_utc": "2026-11-04T10:18:49+02:00",
       "version": "1.2.2",
       "scope": "Simplify feature wording, screen and review package after explicit user feedback",
       "previous_analyzed_commit": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
@@ -478,7 +478,7 @@
   "latest_feature_analysis": {
     "feature_id": "SALES-IMPORT-001",
     "date": "2026-11-04",
-    "analyzed_at_utc": "2026-11-04T07:50:54+00:00",
+    "analyzed_at_utc": "2026-11-04T09:50:54+02:00",
     "status": "AWAITING_STORY_APPROVAL",
     "previous_global_analyzed_commit": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
     "current_commit": "7a0a67717d1ae8b448e8a25a24b47f86b0991431",
@@ -2136,7 +2136,7 @@
   },
   "latest_documentation_sync": {
     "date": "2026-11-04",
-    "recorded_at_utc": "2026-11-04T08:18:49+00:00",
+    "recorded_at_utc": "2026-11-04T10:18:49+02:00",
     "version": "1.2.2",
     "scope": "Simplify feature wording, screen and review package after explicit user feedback",
     "previous_analyzed_commit": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
@@ -2480,7 +2480,7 @@
     "SALES-IMPORT-001": {
       "feature_id": "SALES-IMPORT-001",
       "date": "2026-11-04",
-      "analyzed_at_utc": "2026-11-04T07:50:54+00:00",
+      "analyzed_at_utc": "2026-11-04T09:50:54+02:00",
       "status": "AWAITING_STORY_APPROVAL",
       "previous_global_analyzed_commit": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
       "current_commit": "7a0a67717d1ae8b448e8a25a24b47f86b0991431",
@@ -2552,7 +2552,7 @@
       },
       "historical_r1_financial_invocations_designed": 72,
       "template_review": {
-        "at_utc": "2026-11-04T08:36:48.163077+00:00",
+        "at_utc": "2026-11-04T10:36:48.163077+02:00",
         "status": "R1_WITHDRAWN_R2_SOURCE_MAPPED_DRAFT",
         "branch": "TestCodeex",
         "commit": "7a0a67717d1ae8b448e8a25a24b47f86b0991431",
@@ -2566,7 +2566,7 @@
         "global_baseline_advanced": false
       },
       "template_r2_preparation": {
-        "at_utc": "2026-11-04T09:04:39.532792+00:00",
+        "at_utc": "2026-11-04T11:04:39.532792+02:00",
         "previous_review_commit": "7a0a67717d1ae8b448e8a25a24b47f86b0991431",
         "current_commit": "c8a09a491af9ef95dd7ec6075a5d2a9362484c82",
         "branch": "TestCodeex",
@@ -2790,5 +2790,126 @@
     "verification_log": "target/compact-report-final.log",
     "baseline_advanced": false,
     "verification": "47 focused local tests passed, covering assertion grouping, failure position, original evidence, invoice numbers and Arabic HTML expected/actual values."
+  },
+  "studio_explorer_startup": {
+    "source_head": "7fea1e4107ea668bd44a2b7dab8df86b3fd5f98f",
+    "scope": "Resolve Node in the Windows launcher when the Explorer PATH lacks it.",
+    "verification_log": "target/react-studio-explorer-startup.log",
+    "verification": "Explorer-equivalent machine and user PATH; bridge and React page responded.",
+    "baseline_advanced": false
+  },
+  "sales_playwright_migration": {
+    "repository": "https://github.com/mamdouhm7701-byte/Plugin_ERP_Playwright",
+    "source_head": "7fea1e4107ea668bd44a2b7dab8df86b3fd5f98f",
+    "scope": "Separate TypeScript/Playwright project for initial sales migration. See its sales coverage and qualification notes.",
+    "first_published_head": "e4c7e5e853fd0a27e8e0df99fa426f1744a040ff",
+    "verification": "Fresh clone and locked dependency installation verified. Final TypeScript check and 50 local contract tests passed. Live Cloud/Demo restaurant Smoke passed 6 of 6 with three headless workers, zero run errors and zero unresolved owned records.",
+    "qualified_playwright_code_head": "e6e7524",
+    "continuation": {
+      "scope": "Allure generation and opening, plus item picker, validation, linked returns and sales list filters. The implementation inventory now lists 134 sales cases.",
+      "verification": "50 local checks and three targeted Cloud/Demo restaurant cases passed. The generated Allure report opened in Chrome with exactly three passed cases. Zero unresolved owned records.",
+      "limits": "Other newly implemented cases still need live execution. Java sales remains the source reference; the Java analysis baseline is retained."
+    },
+    "baseline_advanced": false
+  },
+  "react_studio_preview": {
+    "source_head": "7fea1e4107ea668bd44a2b7dab8df86b3fd5f98f",
+    "previous_related_head": "4af091ecf9c1596db056b282a408dfe3a7f7e691",
+    "scope": "Unified RTL React ERP launcher using the existing XML catalog, local desktop child, invoice review and business matrix, plus the existing GitHub request/client/workflow.",
+    "verification_log": "target/react-studio-tests.log",
+    "verification": "13 focused Java tests passed. Windows launcher startup, frontend production build, local loopback checks and browser checks with simulated run and report actions passed.",
+    "limit": "Edge app window. Tauri packaging and live ERP/GitHub qualification remain pending. HR retains separate setup. Invoice review and the business matrix follow their existing local-only workflow support.",
+    "baseline_advanced": false,
+    "guided_setup": {
+      "scope": "Historical first four-step Smoke prototype. Superseded by the five-step full_suite_integration entry.",
+      "verification_log": "target/react-studio-guided-ui.log",
+      "verification": "Production frontend build and browser journey passed with simulated start/report actions. Verified back navigation, retained settings, restaurant additional-tax reset, final payload, rejected start recovery, missing accounts, workspace lock, disconnect/reconnect and narrow viewport.",
+      "live_status": "Historical local simulation evidence. Current scope and pending live qualification are recorded in full_suite_integration."
+    },
+    "full_suite_integration": {
+      "source_head": "7fea1e4107ea668bd44a2b7dab8df86b3fd5f98f",
+      "verification_log": "target/react-studio-full-final-tests.log",
+      "verification": "40 focused Java tests passed with zero failures/errors/skips, covering suite selection, GitHub request/preflight/uncertainty, desktop child contracts, matrix completion, round cleanup and invoice review lifecycle.",
+      "frontend_build": "target/react-studio-full-build.log",
+      "browser_evidence": "target/react-studio-full-ui-final.log",
+      "browser_scope": "Simulated local Sanity and six-policy invoice review, suite discovery/search, GitHub preflight invalidation, remote tenant, three-to-six browsers, uncertain dispatch, exact-run attachment, snapshots and narrow viewport. All browser POST actions intercepted.",
+      "live_status": "No CI dispatch or live ERP execution. No commit or push.",
+      "baseline_advanced": false
+    }
+  },
+  "studio_arabic_dashboard": {
+    "date": "2026-11-08",
+    "source_head": "7fea1e4107ea668bd44a2b7dab8df86b3fd5f98f",
+    "scope": "Arabic Studio overview, existing local and GitHub bridge paths, session history, and Windows launcher Java 21 resolution.",
+    "verification_log": "target/studio-integration-qa/startup.log and target/studio-integration-qa/contracts.log",
+    "verification": "Frontend build and Windows launcher startup passed. Loopback returned the Arabic page, JavaScript, 278 catalog entries and the expected GitHub repository. The session guard rejected an unauthenticated request. All 21 focused tests passed.",
+    "execution_boundary": "Local startup and focused contract checks. Live ERP execution and GitHub dispatch remain unverified for this change.",
+    "baseline_advanced": false
+  },
+  "studio_live_monitor": {
+    "source_head": "7fea1e4107ea668bd44a2b7dab8df86b3fd5f98f",
+    "scope": "Studio overview and monitor, child UTF-8, local TestNG snapshots and existing GitHub preview transport.",
+    "verification": "15 focused tests, JSX rendering with fixture counts and frames, Java stdout probe, TypeScript and Vite build passed.",
+    "verification_log": "target/studio-integration-qa/monitor-contracts.log",
+    "execution_boundary": "Inspected the existing user-run report. No new live ERP or GitHub dispatch was required for verification.",
+    "baseline_advanced": false
+  },
+  "studio_allure_reports": {
+    "source_head": "7fea1e4107ea668bd44a2b7dab8df86b3fd5f98f",
+    "scope": "Local portable Allure generation and discovery, and GitHub artifact download for the selected run attempt.",
+    "verification": "Generated report from 11 recorded local cases. Verified authenticated state and access rejection, rendered controls, production build and 16 focused tests.",
+    "verification_log": "target/studio-integration-qa/allure-contracts.log",
+    "execution_boundary": "Used prior local results and read-only GitHub metadata. Live suites and workflow dispatch were not part of verification.",
+    "baseline_advanced": false
+  },
+  "studio_history_recovery": {
+    "source_head": "7fea1e4107ea668bd44a2b7dab8df86b3fd5f98f",
+    "scope": "Persisted Studio history, original local setup review, GitHub reattachment and existing local cleanup dialog.",
+    "verification": "Two real saved local entries restored across two loopback sessions. Retry loaded settings without starting. Session-key guard rejected unauthorized cleanup. Frontend build and 15 focused tests passed.",
+    "verification_log": "target/studio-integration-qa/history-contracts.log",
+    "execution_boundary": "No live run, CI dispatch or cleanup execution during verification. GitHub re-run uses the native exact run page.",
+    "baseline_advanced": false
+  },
+  "studio_recovery_restart": {
+    "source_head": "7fea1e4107ea668bd44a2b7dab8df86b3fd5f98f",
+    "scope": "Cleanup-window status, saved history refresh and pending GitHub run guard after restart.",
+    "verification": "Frontend build, rendered history controls and 16 focused tests passed. Isolated loopback sessions confirmed startup blocks conflicting actions for a saved active remote run and releases the guard after confirmed completion.",
+    "verification_log": "target/studio-integration-qa/recovery-contracts.log",
+    "execution_boundary": "Local contract and isolated session verification. Live cleanup and remote reruns were not executed.",
+    "baseline_advanced": false
+  },
+  "studio_stop_cleanup": {
+    "source_head": "7fea1e4107ea668bd44a2b7dab8df86b3fd5f98f",
+    "scope": "Local cooperative exact-run stop, preserved teardown, no next-round preparation, stopped outcome, global recovery control",
+    "execution_boundary": "No live ERP or CI run started. Existing process stop returned Access denied. Current run termination and cleanup remain unconfirmed; a guarded user-run stop helper was prepared for the exact legacy run.",
+    "verification": "Frontend type-check and production build passed. 16 local synthetic contracts passed. Three history contracts blocked by Windows Path.toRealPath access restrictions. Full Maven build blocked by the same restriction; isolated source compilation generated patched classes with a resource-close error.",
+    "baseline_advanced": false
+  },
+  "studio_history_deletion": {
+    "scope": "Confirmed individual and bulk history deletion, durable markers, full saved inventory, preserved reports/recovery evidence and active-run guards",
+    "baseline_advanced": false,
+    "source_head": "7fea1e4107ea668bd44a2b7dab8df86b3fd5f98f",
+    "verification": "Frontend type-check, production bundle and rendered row-control checks passed. Six focused history contracts failed under the existing Windows Java canonical-path access restriction. Isolated compilation generated changed classes with a resource-close access error; full Java verification remains incomplete.",
+    "verification_log": "target/studio-integration-qa/history-deletion-ui-build.log",
+    "execution_boundary": "No actual history entry, ERP data, reports or recovery journals deleted. No live run, CI, commit or push.",
+    "followup_verification": "2026-11-09: all six focused history/deletion contracts passed in the early-report Maven run after the permission restriction was removed."
+  },
+  "studio_early_reports": {
+    "baseline_advanced": false,
+    "execution_boundary": "Synthetic local fixtures and report generation only. No ERP run, live cleanup, CI, commit or push. Running Studio bridge is not replaced while its run is active.",
+    "source_head": "7fea1e4107ea668bd44a2b7dab8df86b3fd5f98f",
+    "scope": "Report readiness independent of cleanup; immutable current Allure previews with independent final caching; simplified summary before Studio-owned policy/matrix cleanup",
+    "verification_log": "target/studio-integration-qa/early-report-contracts.log",
+    "verification": "Maven compile/test BUILD SUCCESS: 24 focused contracts, no failures/errors/skips. Actual Allure preview generation, refreshed snapshot, final cache and partial JSON checks passed. Frontend type-check, production build and rendered enabled report buttons during cleanup passed."
+  },
+  "studio_mail_video_replay": {
+    "baseline_advanced": false,
+    "verification_log": "target/studio-integration-qa/options-contracts.log",
+    "execution_boundary": "No real email, live ERP replay, fixture recovery, GitHub dispatch, commit or push. Tests used synthetic local data and fake mail/network transports. Existing running Studio processes were not replaced.",
+    "activation": "Restart Studio after active work ends. GitHub mail/video options require the updated workflow on the selected branch and configured Gmail environment secrets.",
+    "verification": "Maven compile/test BUILD SUCCESS: 57 focused local contracts with zero failures/errors/skips, including fake mail delivery, MP4 retention, exact artifact selection and replay checks. Frontend type-check, production bundle and rendered controls passed. Workflow inputs, maintainability and credential policies passed.",
+    "source_head": "7fea1e4107ea668bd44a2b7dab8df86b3fd5f98f",
+    "replay_scope": "Failed/skipped methods under their original policies; a data-provider method can execute all rows. GitHub history prepares a reviewed local replay with local identity/origin validation.",
+    "scope": "Explicit saved Gmail/video choices, post-run delivery, local/GitHub history report sending, native failed-method replay with locked original selection, and reviewed local import of GitHub issues"
   }
 }

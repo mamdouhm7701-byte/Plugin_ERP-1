@@ -3,10 +3,12 @@ package SuiteSupport;
 
 import Plugin_ERP.BranchProfiles.*;
 import Plugin_ERP.BranchProfiles.BranchPolicies.*;
-import java.nio.file.*;
-import java.util.*;
+
 import org.testng.*;
 import org.testng.xml.XmlSuite;
+
+import java.nio.file.*;
+import java.util.*;
 
 public class XmlReviewSuiteListener extends NativeInteractiveSuiteListener
         implements ISuiteListener, IInvokedMethodListener {
@@ -203,12 +205,16 @@ public class XmlReviewSuiteListener extends NativeInteractiveSuiteListener
     public synchronized void onStart(ISuite suite) {
         var round = round(suite.getXmlSuite());
         if (round == null) return;
-        if (round.ready || round.preparation != null || blocked != null) return;
+        if (round.ready
+                || round.preparation != null
+                || blocked != null
+                || StudioStopControl.requested()) return;
         if (active != null) {
             blocked = "Overlapping XML policies are not allowed";
             return;
         }
         active = round;
+        if (Boolean.getBoolean("erp.react.studio")) System.out.println("[Studio] setup");
         long preparationStarted = System.nanoTime();
         round.startedUtc = java.time.Instant.now().toString();
         round.previousEvidence = System.getProperty("erp.run.evidence.output");
@@ -241,6 +247,7 @@ public class XmlReviewSuiteListener extends NativeInteractiveSuiteListener
 
     @Override
     public void beforeInvocation(IInvokedMethod method, ITestResult result) {
+        if (StudioStopControl.requested() && method.isConfigurationMethod()) return;
         var round = round(result.getTestContext().getSuite().getXmlSuite());
         if (round != null && (!round.ready || round.finished))
             throw new SkipException(
@@ -254,6 +261,7 @@ public class XmlReviewSuiteListener extends NativeInteractiveSuiteListener
         round.completed.add(suite.getXmlSuite());
         if (round.completed.size() != round.expectedSuites) return;
         round.cleanupAttempted = true;
+        BusinessStabilityChild.reportBeforeCleanup();
         long cleanupStarted = System.nanoTime();
         if (round.executionStarted != 0)
             round.suiteMillis = (cleanupStarted - round.executionStarted) / 1_000_000;
@@ -278,7 +286,12 @@ public class XmlReviewSuiteListener extends NativeInteractiveSuiteListener
     boolean allRoundsCleaned() {
         return blocked == null
                 && !rounds.isEmpty()
-                && rounds.values().stream().allMatch(r -> r.finished);
+                && rounds.values().stream()
+                        .allMatch(
+                                r ->
+                                        r.finished
+                                                || (StudioStopControl.requested()
+                                                        && r.preparation == null));
     }
 
     private void writeSummary() {

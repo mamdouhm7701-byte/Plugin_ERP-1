@@ -1,4 +1,4 @@
-/* شرح الملف: يلتقط صورة متجددة من متصفح تشغيل GitHub لعرض ما يحدث، ويتجاوز صفحات الدخول والحقول السرية. */
+/* شرح الملف: يلتقط صورة متجددة من متصفح تشغيل الاستوديو أو GitHub لعرض ما يحدث، ويتجاوز صفحات الدخول والحقول السرية. */
 package Plugin_ERP.Util;
 
 import java.awt.*;
@@ -14,8 +14,12 @@ public final class LiveBrowserPreview {
     private LiveBrowserPreview() {}
 
     public static Path directory() {
-        if (!"true".equals(System.getenv("GITHUB_ACTIONS"))) return null;
-        String configured = System.getenv("ERP_LIVE_PREVIEW_DIR");
+        String configured =
+                Boolean.getBoolean("erp.react.studio")
+                        ? System.getProperty("erp.studio.preview.dir")
+                        : "true".equals(System.getenv("GITHUB_ACTIONS"))
+                                ? System.getenv("ERP_LIVE_PREVIEW_DIR")
+                                : null;
         if (configured == null || configured.isBlank()) return null;
         Path target = Path.of("target").toAbsolutePath().normalize();
         Path folder = Path.of(configured).toAbsolutePath().normalize();

@@ -1,13 +1,18 @@
 /* شرح الملف: يتحقق من اتصال GitHub والفرع، ويرسل تشغيلًا واحدًا ويراقب رقمه الحقيقي، من غير رفع بيانات دخول ERP أو تخمين آخر رن. */
 package SuiteSupport;
 
-import java.util.*;
 import org.json.*;
 
-final class DesktopGitHubClient implements AutoCloseable {
+import java.util.*;
+
+class DesktopGitHubClient implements AutoCloseable {
     static final String WORKFLOW = "erp-live.yml";
 
-    record Connection(String user, String defaultBranch, String commit) {}
+    record Connection(String user, String defaultBranch, String commit, boolean runOptions) {
+        Connection(String user, String defaultBranch, String commit) {
+            this(user, defaultBranch, commit, false);
+        }
+    }
 
     record Receipt(String repository, long id, String url) {}
 
@@ -45,6 +50,25 @@ final class DesktopGitHubClient implements AutoCloseable {
     private boolean authenticated;
     private long previewArtifact;
     private DesktopLiveSnapshot previewSnapshot;
+
+    String reportArtifact(Receipt receipt) throws Exception {
+        String runPath = "repos/" + receipt.repository() + "/actions/runs/" + receipt.id();
+        var run = new JSONObject(api(runPath, "GET", null));
+        if (run.getLong("id") != receipt.id() || !"completed".equals(run.optString("status")))
+            throw new IllegalStateException("تقرير Allure هيظهر بعد اكتمال تشغيل GitHub");
+        String name = "erp-" + receipt.id() + "-" + run.getInt("run_attempt");
+        var artifacts =
+                new JSONObject(api(runPath + "/artifacts?name=" + name, "GET", null))
+                        .getJSONArray("artifacts");
+        for (Object item : artifacts) {
+            var artifact = (JSONObject) item;
+            long id = artifact.optLong("id");
+            if (name.equals(artifact.optString("name"))
+                    && !artifact.optBoolean("expired")
+                    && id > 0) return receipt.url() + "/artifacts/" + id;
+        }
+        throw new IllegalStateException("ملف نتائج التشغيل غير متاح أو انتهت مدة الاحتفاظ بيه");
+    }
 
     Optional<DesktopLiveSnapshot> preview(Receipt receipt) throws Exception {
         var run =
@@ -115,6 +139,49 @@ final class DesktopGitHubClient implements AutoCloseable {
         return Optional.of(previewSnapshot);
     }
 
+    String downloadReport(Receipt receipt, java.nio.file.Path folder) throws Exception {
+        var selected =
+                new JSONObject(
+                        api(
+                                "repos/" + receipt.repository() + "/actions/runs/" + receipt.id(),
+                                "GET",
+                                null));
+        if (selected.optLong("id") != receipt.id()
+                || !".github/workflows/erp-live.yml".equals(selected.optString("path")))
+            throw new IllegalStateException("اختار تشغيل ERP من ملف erp-live.yml");
+        String link = reportArtifact(receipt);
+        String artifactId = link.substring(link.lastIndexOf('/') + 1);
+        var artifact =
+                new JSONObject(
+                        api(
+                                "repos/"
+                                        + receipt.repository()
+                                        + "/actions/artifacts/"
+                                        + artifactId,
+                                "GET",
+                                null));
+        String name = artifact.getString("name");
+        if (!name.matches("erp-" + receipt.id() + "-[1-9][0-9]*") || artifact.optBoolean("expired"))
+            throw new IllegalStateException("ملف التقرير مش مطابق للتشغيل المحدد");
+        var result =
+                executor.run(
+                        List.of(
+                                DesktopCommands.gh(),
+                                "run",
+                                "download",
+                                Long.toString(receipt.id()),
+                                "--repo",
+                                receipt.repository(),
+                                "--name",
+                                name,
+                                "--dir",
+                                folder.toString()),
+                        authentication,
+                        "");
+        if (result.exit() != 0) throw new IllegalStateException("تعذر تنزيل تقرير GitHub المحدد");
+        return name.substring(4);
+    }
+
     DesktopGitHubClient() {
         this(DesktopCommands::run);
     }
@@ -139,7 +206,8 @@ final class DesktopGitHubClient implements AutoCloseable {
                             "");
         } catch (java.io.IOException unavailable) {
             throw new IllegalStateException(
-                    "GitHub CLI مش متاح على الجهاز. ثبّته وسجّل الدخول مرة واحدة، وبعدها اضغط تحقق.");
+                    "GitHub CLI مش متاح على الجهاز. ثبّته وسجّل الدخول مرة واحدة، وبعدها اضغط"
+                            + " تحقق.");
         }
         if (probe.exit() != 0) {
             var stored =
@@ -156,7 +224,8 @@ final class DesktopGitHubClient implements AutoCloseable {
                             .orElse("");
             if (stored.exit() != 0 || token.isBlank())
                 throw new IllegalStateException(
-                        "GitHub مش متصل. سجّل الدخول مرة واحدة باستخدام gh auth login، أو حساب Git المحفوظ");
+                        "GitHub مش متصل. سجّل الدخول مرة واحدة باستخدام gh auth login، أو حساب Git"
+                                + " المحفوظ");
             authentication.put("GH_TOKEN", token);
             probe =
                     executor.run(
@@ -197,8 +266,10 @@ final class DesktopGitHubClient implements AutoCloseable {
         if (result.exit() != 0)
             throw new IllegalStateException(
                     method.equals("POST")
-                            ? "تعذر تأكيد إرسال التشغيل. راجع GitHub قبل إعادة الإرسال لتجنب تشغيل مكرر"
-                            : "تعذر قراءة GitHub؛ راجع الاتصال وصلاحية الحساب واسم المستودع والفرع");
+                            ? "تعذر تأكيد إرسال التشغيل. راجع GitHub قبل إعادة الإرسال لتجنب تشغيل"
+                                    + " مكرر"
+                            : "تعذر قراءة GitHub؛ راجع الاتصال وصلاحية الحساب واسم المستودع"
+                                    + " والفرع");
         return result.output().strip();
     }
 
@@ -231,7 +302,8 @@ final class DesktopGitHubClient implements AutoCloseable {
         return new Connection(
                 user.getString("login"),
                 repo.getString("default_branch"),
-                content.optString("sha"));
+                content.optString("sha"),
+                yaml.contains("send_mail:") && yaml.contains("record_video:"));
     }
 
     Receipt dispatch(DesktopGitHubRequest request) throws Exception {

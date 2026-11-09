@@ -56,6 +56,14 @@ on:
         type: choice
         options: [hosted, self-hosted]
         default: hosted
+      send_mail:
+        description: 'إرسال التقرير على Gmail بعد التشغيل للمستلمين المضبوطين في الأسرار'
+        type: boolean
+        default: false
+      record_video:
+        description: 'تسجيل فيديو والاحتفاظ بالحالات الفاشلة فقط'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -76,6 +84,9 @@ jobs:
       ERP_USERNAME: ${{ secrets[format('ERP_{0}_USERNAME', inputs.tenant)] || secrets.ERP_USERNAME }}
       ERP_PASSWORD: ${{ secrets[format('ERP_{0}_PASSWORD', inputs.tenant)] || secrets.ERP_PASSWORD }}
       REPORT_MAIL_ENABLED: 'false'
+      REPORT_MAIL_USERNAME: ${{ inputs.send_mail && secrets.REPORT_MAIL_USERNAME || '' }}
+      REPORT_MAIL_PASSWORD: ${{ inputs.send_mail && secrets.REPORT_MAIL_PASSWORD || '' }}
+      REPORT_MAIL_TO: ${{ inputs.send_mail && secrets.REPORT_MAIL_TO || '' }}
       REPORT_DRIVE_ENABLED: 'false'
       MAVEN_OPTS: '-Xmx768m'
     steps:

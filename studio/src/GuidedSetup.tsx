@@ -1,0 +1,324 @@
+/* شرح الملف: يرشد المستخدم لاختيار الحزمة ومكان تشغيلها وقواعدها، ويراجعها معه قبل البداية. */
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { motion } from "motion/react";
+import { SuitePicker } from "./SuitePicker";
+import { GitHubSettings, type StudioApi } from "./GitHubSettings";
+import {
+  type Options,
+  type Selection,
+  activities,
+  taxes,
+  discounts,
+  inventory,
+  selected,
+} from "./studioModel";
+import { RunOptions } from "./RunOptions";
+import { RunExtras } from "./RunExtras";
+import { SetupGuide } from "./SetupGuide";
+
+const steps = [
+  "نطاق التشغيل",
+  "مكان التجربة",
+  "قواعد الفرع",
+  "طريقة التشغيل",
+  "راجع وابدأ",
+];
+const guidance = [
+  "اختار الحزمة، وحدد التشغيل على جهازك أو GitHub.",
+  "حدد النسخة والحساب اللي هيتعمل عليهم الاختبار.",
+  "اختار نفس الإعدادات اللي عايز تختبر البرنامج بيها.",
+  "حدد عدد المتصفحات، وهل تحب تشوفها أثناء التجربة.",
+  "بص على الاختيارات مرة أخيرة، وبعدها ابدأ.",
+];
+export function GuidedSetup({
+  options,
+  form,
+  onChange,
+  locked,
+  offline,
+  workspaceBusy,
+  pending,
+  onStart,
+  api,
+  checked,
+  onChecked,
+}: {
+  options?: Options;
+  form: Selection;
+  onChange: (form: Selection) => void;
+  locked: boolean;
+  offline: boolean;
+  workspaceBusy: boolean;
+  pending: boolean;
+  onStart: (event: FormEvent) => Promise<void>;
+  api: StudioApi;
+  checked: string;
+  onChecked: (value: string) => void;
+}) {
+  const [step, setStep] = useState(form.rerunSource ? 3 : 0);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const firstRender = useRef(true);
+  useEffect(() => {
+    if (firstRender.current) firstRender.current = false;
+    else heading.current?.focus();
+  }, [step]);
+  const remote = form.mode === "github";
+  const suite = options?.suites.find((entry) => entry.path === form.suite);
+  const invoiceReview = form.suite === "sales-invoice-policy-review-testng.xml";
+  const identity = form.repository.trim() + "\n" + form.branch.trim();
+  const cannotContinue =
+    locked ||
+    !options ||
+    !suite ||
+    (step > 0 && !form.tenant.trim()) ||
+    (remote && (!suite.remote || checked !== identity));
+  const cannotStart = cannotContinue || offline || (!remote && workspaceBusy) || (!remote && form.sendMail && !options?.mail?.ready);
+  const activity = selected(activities, form.activity);
+  const summary = [
+    ["مكان التشغيل", remote ? "GitHub" : "على جهازي"],
+    ["حزمة الاختبارات", suite?.label || "—"],
+    ...(remote
+      ? [
+          ["المستودع", form.repository],
+          ["الفرع", form.branch],
+          [
+            "جهاز GitHub",
+            form.runner === "hosted" ? "جهاز GitHub العادي" : "جهاز خاص",
+          ],
+        ]
+      : []),
+    ["بيئة التشغيل", form.environment],
+    ["الحساب (التننت)", form.tenant || "لسه ما اخترتش"],
+    ["نوع النشاط", activity],
+    [
+      "سياسة الضريبة",
+      invoiceReview ? "السياسات الثلاث" : selected(taxes, form.tax),
+    ],
+    [
+      "الخصم",
+      invoiceReview ? "نوعا الخصم" : selected(discounts, form.discount),
+    ],
+    ["الجرد", selected(inventory, form.stocktaking)],
+    ["إرسال Gmail", form.sendMail ? "نعم، بعد التشغيل" : "لا"],
+    ...(form.sendMail ? [["المستلمون", remote ? "المضبوطون في أسرار GitHub" : options?.mail?.recipients || "إعدادات Gmail ناقصة"]] : []),
+    ["فيديو المشاكل", form.recordVideo ? "تسجيل والاحتفاظ بالفاشل فقط" : "بدون فيديو"],
+    ["المتصفحات المطلوبة", String(form.workers)],
+    ["ظهور المتصفحات", remote || form.headless ? "في الخلفية" : "ظاهرة قدامك"],
+    [
+      "حماية الموارد",
+      remote
+        ? "إعدادات مشغّل GitHub"
+        : form.resourceProtection
+          ? "مفعّلة"
+          : "مقفولة",
+    ],
+    ...(form.activity === "RESTAURANT"
+      ? [["الضريبة الإضافية", form.additionalTax ? "مفعّلة" : "مقفولة"]]
+      : []),
+  ];
+  function submit(event: FormEvent) {
+    event.preventDefault();
+    if (step < 4) {
+      if (!cannotContinue) setStep(step + 1);
+    } else if (!cannotStart) void onStart(event);
+  }
+  return (
+    <>
+      <section className="hero welcome">
+        <div>
+          <span className="eyebrow">ERP STUDIO · تجربة بخطوات واضحة</span>
+          <h1>من أول اختيار، لحد آخر نتيجة.</h1>
+          <p>اختار أي حزمة، وشغّلها على جهازك أو GitHub في ٥ خطوات بسيطة.</p>
+          <span className="hero-pill">
+            {remote ? "GitHub · تشغيل عن بُعد" : "تشغيل محلي · على جهازك"}
+          </span>
+        </div>
+        <div className="orbit" aria-hidden="true">
+          <span>✓</span>
+          <i />
+          <b>01 → 05</b>
+        </div>
+      </section>
+      <ol className="setup-steps" aria-label="خطوات إعداد التشغيل">
+        {steps.map((name, index) => (
+          <li key={name}>
+            <button
+              type="button"
+              className={
+                index === step ? "current" : index < step ? "complete" : ""
+              }
+              aria-current={index === step ? "step" : undefined}
+              disabled={locked || index > step}
+              onClick={() => setStep(index)}
+            >
+              <span>{index < step ? "✓" : index + 1}</span>
+              <strong>{name}</strong>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <form onSubmit={submit} className="guided-layout">
+        <div className="guided-main">
+          {form.rerunSource && <p className="hint">لو الحالة لها بيانات اختبار متعددة، ممكن تتعاد بكل بياناتها.</p>}
+          {form.rerunSource && <div className="inline-note" role="status">إعادة الحالات المتعثرة بنفس إعدادات التشغيل المحفوظ. تقدر تغيّر البريد والفيديو، والنتيجة الجديدة هتتسجل بشكل منفصل. <button type="button" className="secondary" disabled={locked} onClick={() => onChange({ ...form, rerunSource: "" })}>تجهيز تشغيل عادي</button></div>}
+          <section className="card guided-card">
+            <div className="step-title">
+              <span className="step-number">0{step + 1}</span>
+              <div>
+                <span className="eyebrow">الخطوة {step + 1} من ٥</span>
+                <h2 ref={heading} tabIndex={-1}>
+                  {steps[step]}
+                </h2>
+                <p>{guidance[step]}</p>
+              </div>
+            </div>
+            <fieldset disabled={locked || !options || Boolean(form.rerunSource && step < 3)}>
+              <motion.div
+                key={step}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="step-body"
+              >
+                {step === 0 && (
+                  <>
+                    <div
+                      className="execution-modes"
+                      role="group"
+                      aria-label="مكان التشغيل"
+                    >
+                      <button
+                        type="button"
+                        aria-pressed={!remote}
+                        onClick={() =>
+                          onChange({
+                            ...form,
+                            mode: "local",
+                            tenant: options?.[form.environment].includes(
+                              form.tenant,
+                            )
+                              ? form.tenant
+                              : options?.[form.environment][0] || "",
+                          })
+                        }
+                      >
+                        <strong>على جهازي</strong>
+                        <span>التشغيل والمتصفحات على الكمبيوتر الحالي.</span>
+                      </button>
+                      <button
+                        type="button"
+                        aria-pressed={remote}
+                        onClick={() =>
+                          onChange({
+                            ...form,
+                            mode: "github",
+                            workers: Math.max(3, form.workers),
+                          })
+                        }
+                      >
+                        <strong>على GitHub</strong>
+                        <span>التشغيل على جهاز GitHub ومتابعته من هنا.</span>
+                      </button>
+                    </div>
+                    <SuitePicker
+                      suites={options?.suites || []}
+                      value={form.suite}
+                      remote={remote}
+                      onChange={(suite) =>
+                        onChange({
+                          ...form,
+                          suite,
+                          activity:
+                            suite === "sales-invoice-policy-review-testng.xml"
+                              ? "RESTAURANT"
+                              : form.activity,
+                        })
+                      }
+                    />
+                    {remote && (
+                      <GitHubSettings
+                        form={form}
+                        onChange={onChange}
+                        checked={checked}
+                        onChecked={onChecked}
+                        api={api}
+                      />
+                    )}
+                  </>
+                )}
+                <fieldset disabled={Boolean(form.rerunSource)}><RunOptions
+                  step={step}
+                  form={form}
+                  options={options}
+                  onChange={onChange}
+                /></fieldset>
+                {step === 3 && <RunExtras form={form} options={options} onChange={onChange} />}
+                {step === 4 && (
+                  <>
+                    <div className="review-heading">
+                      <span aria-hidden="true">✓</span>
+                      <div>
+                        <h3>دي التجربة اللي هتبدأ</h3>
+                        <p>
+                          {remote
+                            ? "تشغيل على GitHub بالكود المرفوع والإعدادات دي."
+                            : "تشغيل على جهازك بالإعدادات دي."}
+                        </p>
+                      </div>
+                    </div>
+                    <dl className="review-grid">
+                      {summary.map(([label, value]) => (
+                        <div key={label}>
+                          <dt>{label}</dt>
+                          <dd>
+                            <bdi>{value}</bdi>
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <div className="inline-note">
+                      الاختبار هيضيف بيانات تجربة، وبعد الحالات يبدأ تنضيفها حسب
+                      قواعد المشروع. سيب نافذة التشغيل مفتوحة لحد ما تظهر رسالة
+                      النهاية.
+                    </div>
+                  </>
+                )}
+              </motion.div>
+            </fieldset>
+            <footer className="wizard-actions">
+              <button
+                className="secondary"
+                type="button"
+                disabled={step === 0 || locked}
+                onClick={() => setStep(step - 1)}
+              >
+                رجوع
+              </button>
+              <span>{step + 1} / 5</span>
+              <button
+                className="primary"
+                disabled={step === 4 ? cannotStart : cannotContinue}
+                type="submit"
+              >
+                {step === 4
+                  ? pending
+                    ? "بنبدأ التشغيل…"
+                    : remote
+                      ? "ابدأ على GitHub"
+                      : "ابدأ التشغيل"
+                  : "التالي"}
+                <span aria-hidden="true">←</span>
+              </button>
+            </footer>
+            {!remote && workspaceBusy && !locked && (
+              <p className="inline-note" role="status">
+                فيه رن تاني شغال. تقدر تراجع اختياراتك، وتبدأ بعد ما يخلص
+                التنضيف.
+              </p>
+            )}
+          </section>
+        </div>
+        <SetupGuide form={form} suite={suite} />
+      </form>
+    </>
+  );
+}

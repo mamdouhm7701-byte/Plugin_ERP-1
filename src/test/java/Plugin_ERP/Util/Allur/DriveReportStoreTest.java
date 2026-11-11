@@ -3,13 +3,18 @@
 package Plugin_ERP.Util.Allur;
 
 import com.sun.net.httpserver.HttpServer;
+
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
 import java.net.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
-import org.testng.Assert;
-import org.testng.annotations.Test;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipFile;
+import java.util.zip.ZipOutputStream;
 
 public class DriveReportStoreTest {
     @Test
@@ -212,12 +217,15 @@ public class DriveReportStoreTest {
         var root = Files.createTempDirectory("mail-routing-");
         try {
             Path large = root.resolve("allure.zip"), small = root.resolve("testng.zip");
-            Files.write(large, new byte[20]);
-            Files.write(small, new byte[2]);
+            byte[] largeContents = new byte[2048];
+            new Random(0).nextBytes(largeContents);
+            writeReportArchive(large, Map.of("index.html", largeContents));
+            writeReportArchive(small, Map.of("emailable-report.html", new byte[2]));
+            long budget = Files.size(small);
             var delivery =
                     ReportDelivery.plan(
                             List.of(large, small),
-                            10,
+                            budget,
                             path -> {
                                 throw new java.io.IOException("private token must not be rendered");
                             });
@@ -228,7 +236,7 @@ public class DriveReportStoreTest {
             var success =
                     ReportDelivery.plan(
                             List.of(large, small),
-                            10,
+                            budget,
                             path -> "https://drive.google.com/file/d/file123/view");
             Assert.assertTrue(
                     success.html().contains("https://drive.google.com/file/d/file123/view"));
@@ -238,6 +246,75 @@ public class DriveReportStoreTest {
             try (var paths = Files.walk(root)) {
                 for (Path p : paths.sorted(Comparator.reverseOrder()).toList())
                     Files.deleteIfExists(p);
+            }
+        }
+    }
+
+    @Test
+    public void routesSmallTestngArchiveWithJavascriptToDrive() throws Exception {
+        Path root = Files.createTempDirectory("mail-script-routing-");
+        Path allure = root.resolve("allure-report.zip");
+        Path testng = root.resolve("testng-report.zip");
+        Path fallback = root.resolve("testng-email-report.zip");
+        byte[] emailHtml = "<html><p>TestNG results</p></html>".getBytes(StandardCharsets.UTF_8);
+        try {
+            writeReportArchive(
+                    allure,
+                    Map.of("index.html", "<script></script>".getBytes(StandardCharsets.UTF_8)));
+            writeReportArchive(
+                    testng,
+                    Map.of(
+                            "assets/TestNG-reports.JS",
+                            new byte[2],
+                            "emailable-report.html",
+                            emailHtml));
+            long budget = Files.size(allure) + Files.size(testng);
+            var plan =
+                    ReportDelivery.plan(
+                            List.of(allure, testng),
+                            budget,
+                            file -> {
+                                Assert.assertEquals(file, testng);
+                                return "https://drive.google.com/file/d/testng123/view";
+                            });
+            Assert.assertEquals(plan.attachments(), List.of(allure));
+            Assert.assertTrue(
+                    plan.plain().contains("https://drive.google.com/file/d/testng123/view"));
+            Assert.assertTrue(plan.complete());
+
+            ReportDelivery.Publisher unavailable =
+                    file -> {
+                        Assert.assertEquals(file, testng);
+                        throw new java.io.IOException("Drive unavailable");
+                    };
+            var partial = ReportDelivery.plan(List.of(allure, testng), budget, unavailable);
+            Assert.assertFalse(partial.complete());
+            Assert.assertEquals(partial.attachments(), List.of(allure, fallback));
+            Assert.assertTrue(partial.html().contains("testng-email-report.zip"));
+            try (var archive = new ZipFile(fallback.toFile())) {
+                Assert.assertEquals(archive.size(), 1);
+                try (var html = archive.getInputStream(archive.getEntry("emailable-report.html"))) {
+                    Assert.assertEquals(html.readAllBytes(), emailHtml);
+                }
+            }
+            var noSpace =
+                    ReportDelivery.plan(List.of(allure, testng), Files.size(allure), unavailable);
+            Assert.assertFalse(noSpace.complete());
+            Assert.assertEquals(noSpace.attachments(), List.of(allure));
+        } finally {
+            Files.deleteIfExists(fallback);
+            Files.deleteIfExists(testng);
+            Files.deleteIfExists(allure);
+            Files.deleteIfExists(root);
+        }
+    }
+
+    private static void writeReportArchive(Path file, Map<String, byte[]> files) throws Exception {
+        try (var archive = new ZipOutputStream(Files.newOutputStream(file))) {
+            for (var entry : files.entrySet()) {
+                archive.putNextEntry(new ZipEntry(entry.getKey()));
+                archive.write(entry.getValue());
+                archive.closeEntry();
             }
         }
     }

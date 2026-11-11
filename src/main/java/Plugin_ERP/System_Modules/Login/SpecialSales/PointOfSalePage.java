@@ -85,14 +85,22 @@ public final class PointOfSalePage extends SpecialSalesPage {
                                                 + "return vm.filterItem?.barcode===arguments[0];",
                                         barcode)));
         input.sendKeys(Keys.ENTER);
-        ready.until(
-                d ->
-                        ((java.util.List<?>) document().get("lines"))
-                                .stream()
-                                        .anyMatch(
-                                                v ->
-                                                        ((java.util.Map<?, ?>) v)
-                                                                .containsValue(name)));
+        try {
+            ready.until(
+                    d ->
+                            document().get("lines") instanceof java.util.List<?> lines
+                                    && lines.stream().anyMatch(
+                                            row -> row instanceof java.util.Map<?, ?> line
+                                                    && line.containsValue(name)));
+        } catch (TimeoutException failure) {
+            throw new TimeoutException(
+                    "نقاط البيع: ضغطنا Enter بعد البحث بالباركود "
+                            + barcode
+                            + "، لكن الصنف "
+                            + name
+                            + " لم يظهر في بنود الفاتورة.",
+                    failure);
+        }
         awaitTotals();
     }
 

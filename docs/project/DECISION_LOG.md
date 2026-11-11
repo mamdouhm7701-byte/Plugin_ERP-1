@@ -1,5 +1,17 @@
 # Decisions, risks and open questions
 
+## 2026-11-11 - Apply Gmail report attachment restrictions before sending
+
+Inspect generated ZIP entry names for blocked JavaScript files and use the existing recipient-restricted Drive flow for affected reports. If TestNG cannot be delivered through Drive, attach its standalone email report within budget and keep the full archive available for retry. The previous Studio attempt retained both archives but lacked an SMTP acceptance receipt or reply code. Gmail SMTP authentication worked during diagnosis. The configured Drive OAuth refresh returned HTTP 400.
+
+## 2026-11-11 - Use the shared large-report delivery policy on GitHub
+
+Pass Drive credentials from the selected GitHub environment to the live runner when mail is enabled. The existing sender attaches small archives and gives recipients a private Drive link for larger archives. Missing credentials or failed sharing produce an explicit partial delivery.
+
+## 2026-11-11 - Let users defer final cleanup when stopping
+
+Use the existing cooperative stop for both local Studio actions. Record the mode with the run request, let current work and teardown finish, and apply the selected mode at the final branch cleanup boundary. Preserve recovery records for any deferred branch and worker stores.
+
 ## 2026-11-09 - Pause local runs at safe boundaries
 
 Use a run-specific pause marker and wait before new test work. Keep teardown available and let a stop request release any paused workers into the existing cleanup path. Resumption uses the same child process and test branch.

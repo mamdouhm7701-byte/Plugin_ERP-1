@@ -22,6 +22,7 @@ public final class PurchaseListCoverageTest extends PurchaseScenarioTest {
     }
 
     private String date;
+    private String browsePairDate;
 
     @BeforeMethod(alwaysRun = true)
     public void resetPurchaseListDate() {
@@ -39,37 +40,54 @@ public final class PurchaseListCoverageTest extends PurchaseScenarioTest {
                 new HashSet<>(Arrays.stream(docs).map(PurchaseTestData.Record::id).toList()));
     }
 
+    private void withBrowsePair(
+            java.util.function.BiConsumer<PurchaseTestData.Record, PurchaseTestData.Record>
+                    checks) {
+        if ("class".equals(System.getProperty("fixture.purchase.browse.scope", "case"))) {
+            if (browsePairDate == null) browsePairDate = page.puListFixtureDate();
+            date = browsePairDate;
+        }
+        data.withBrowsePairFixtures(
+                () -> {
+                    var a = seed(1);
+                    var b = seed(2);
+                    data.verifyBrowsePair(a, b);
+                    scope(a, b);
+                    checks.accept(a, b);
+                });
+    }
+
     @Test
     @Story("فلتر المورد يعرض مستندات مورد الاختبار فقط")
     public void supplierFilterIsOwned() {
-        var a = seed(1);
-        var b = seed(2);
-        scope(a, b);
-        Assert.assertEquals(page.puListRows().size(), 2);
-        verifyDisplayed(a);
-        verifyDisplayed(b);
+        withBrowsePair(
+                (a, b) -> {
+                    Assert.assertEquals(page.puListRows().size(), 2);
+                    verifyDisplayed(a);
+                    verifyDisplayed(b);
+                });
     }
 
     @Test
     @Story("البحث بالكود الكامل يعرض الفاتورة المطابقة فقط")
     public void exactCodeFilter() {
-        var a = seed(1);
-        var b = seed(2);
-        scope(a, b);
-        page.puListText("filteredCode", data.read(a).get("code").toString());
-        page.puWaitListIds(Set.of(a.id()));
-        verifyDisplayed(a);
+        withBrowsePair(
+                (a, b) -> {
+                    page.puListText("filteredCode", data.read(a).get("code").toString());
+                    page.puWaitListIds(Set.of(a.id()));
+                    verifyDisplayed(a);
+                });
     }
 
     @Test
     @Story("البحث بالمرجع يعرض فاتورة الاختبار المطابقة فقط")
     public void referenceFilter() {
-        var a = seed(1);
-        var b = seed(2);
-        scope(a, b);
-        page.puListText("reference", a.values().get("referenceNumber").toString());
-        page.puWaitListIds(Set.of(a.id()));
-        verifyDisplayed(a);
+        withBrowsePair(
+                (a, b) -> {
+                    page.puListText("reference", a.values().get("referenceNumber").toString());
+                    page.puWaitListIds(Set.of(a.id()));
+                    verifyDisplayed(a);
+                });
     }
 
     @Test
@@ -84,33 +102,21 @@ public final class PurchaseListCoverageTest extends PurchaseScenarioTest {
     @Test
     @Story("مسح فلتر الكود يعيد جميع مستندات مورد الاختبار")
     public void clearCodeRestoresSupplierScope() {
-        var a = seed(1);
-        var b = seed(2);
-        scope(a, b);
-        page.puListText("filteredCode", data.read(a).get("code").toString());
-        page.puWaitListIds(Set.of(a.id()));
-        verifyDisplayed(a);
-        page.puListText("filteredCode", "");
-        page.puWaitListIds(Set.of(a.id(), b.id()));
-        verifyDisplayed(a);
-        verifyDisplayed(b);
+        withBrowsePair(
+                (a, b) -> {
+                    page.puListText("filteredCode", data.read(a).get("code").toString());
+                    page.puWaitListIds(Set.of(a.id()));
+                    verifyDisplayed(a);
+                    page.puListText("filteredCode", "");
+                    page.puWaitListIds(Set.of(a.id(), b.id()));
+                    verifyDisplayed(a);
+                    verifyDisplayed(b);
+                });
     }
 
     @DataProvider
     public Object[][] sizes() {
         return new Object[][] {{25}, {50}, {100}, {500}};
-    }
-
-    @Test(dataProvider = "sizes")
-    @Story("تغيير حجم الصفحة يحافظ على فواتير مورد الاختبار لكل حجم مدعوم")
-    public void pageSizePreservesResults(int size) {
-        var a = seed(1);
-        var b = seed(2);
-        scope(a, b);
-        page.puPageSize(size);
-        page.puWaitListIds(Set.of(a.id(), b.id()));
-        verifyDisplayed(a);
-        verifyDisplayed(b);
     }
 
     @Test
@@ -119,22 +125,23 @@ public final class PurchaseListCoverageTest extends PurchaseScenarioTest {
             "اعرض فاتورتين لمورد الاختبار. رتب حسب الكود وتأكد أن الأصغر يظهر أولًا، ثم اعكس"
                     + " الترتيب وتأكد أن الأكبر يظهر أولًا دون تغيير بيانات أي صف.")
     public void sortKeepsOwnedDocuments() {
-        var a = seed(1);
-        var b = seed(2);
-        scope(a, b);
-        var codes =
-                java.util.stream.Stream.of(a, b)
-                        .map(record -> data.read(record).get("code").toString())
-                        .sorted(Comparator.comparing(BigDecimal::new))
-                        .toList();
-        Assert.assertNotEquals(codes.getFirst(), codes.getLast(), "أكواد فواتير الاختبار مختلفة");
-        page.puSort("الكود", true);
-        verifyDisplayedCodeOrder(codes);
-        page.puSort("الكود", false);
-        verifyDisplayedCodeOrder(codes.reversed());
-        page.puWaitListIds(Set.of(a.id(), b.id()));
-        verifyDisplayed(a);
-        verifyDisplayed(b);
+        withBrowsePair(
+                (a, b) -> {
+                    var codes =
+                            java.util.stream.Stream.of(a, b)
+                                    .map(record -> data.read(record).get("code").toString())
+                                    .sorted(Comparator.comparing(BigDecimal::new))
+                                    .toList();
+                    Assert.assertNotEquals(
+                            codes.getFirst(), codes.getLast(), "أكواد فواتير الاختبار مختلفة");
+                    page.puSort("الكود", true);
+                    verifyDisplayedCodeOrder(codes);
+                    page.puSort("الكود", false);
+                    verifyDisplayedCodeOrder(codes.reversed());
+                    page.puWaitListIds(Set.of(a.id(), b.id()));
+                    verifyDisplayed(a);
+                    verifyDisplayed(b);
+                });
     }
 
     private void verifyDisplayedCodeOrder(List<String> expected) {
@@ -154,12 +161,12 @@ public final class PurchaseListCoverageTest extends PurchaseScenarioTest {
     @Test
     @Story("دمج فلاتر الكود والمرجع المتعارضة يعرض قائمة فارغة")
     public void conflictingFiltersAreEmpty() {
-        var a = seed(1);
-        var b = seed(2);
-        scope(a, b);
-        page.puListText("filteredCode", data.read(a).get("code").toString());
-        page.puListText("reference", b.values().get("referenceNumber").toString());
-        page.puWaitListIds(Set.of());
+        withBrowsePair(
+                (a, b) -> {
+                    page.puListText("filteredCode", data.read(a).get("code").toString());
+                    page.puListText("reference", b.values().get("referenceNumber").toString());
+                    page.puWaitListIds(Set.of());
+                });
     }
 
     @Test

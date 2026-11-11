@@ -7,6 +7,65 @@ import org.testng.annotations.Test;
 
 public class BasicDataFixturesTest {
     @Test
+    public void voucherRolesShareOnlyParentsAndDeleteVouchersBeforeAccounts() {
+        var stub = new BasicDataFixturesApiStub();
+        try (var data = new BasicDataFixtures(stub.driver())) {
+            data.beginScenario();
+            var firstDebit = data.accountWithParentRole("list-debit", "voucher-read-debit");
+            var firstCredit = data.accountWithParentRole("list-credit", "voucher-read-credit");
+            var firstVoucher = openVoucher(data, firstDebit, firstCredit);
+            data.beginScenario();
+            var secondDebit = data.accountWithParentRole("reopen-debit", "voucher-read-debit");
+            var secondCredit = data.accountWithParentRole("reopen-credit", "voucher-read-credit");
+            var secondVoucher = openVoucher(data, secondDebit, secondCredit);
+            var debitParent = firstDebit.values().get("parentId");
+            var creditParent = firstCredit.values().get("parentId");
+            Assert.assertNotEquals(debitParent, creditParent);
+            Assert.assertEquals(secondDebit.values().get("parentId"), debitParent);
+            Assert.assertEquals(secondCredit.values().get("parentId"), creditParent);
+            Assert.assertEquals(
+                    java.util.Set.of(
+                                    firstDebit.id(),
+                                    firstCredit.id(),
+                                    secondDebit.id(),
+                                    secondCredit.id())
+                            .size(),
+                    4);
+            Assert.assertEquals(stub.records.size(), 8);
+            data.close();
+            Assert.assertTrue(stub.records.isEmpty());
+            Assert.assertEquals(stub.deletes.size(), 8);
+            for (var child :
+                    java.util.List.of(firstDebit, firstCredit, secondDebit, secondCredit)) {
+                var voucher =
+                        child == firstDebit || child == firstCredit ? firstVoucher : secondVoucher;
+                int childOrder = stub.deletes.indexOf(child.id());
+                Assert.assertTrue(stub.deletes.indexOf(voucher.id()) < childOrder);
+                Assert.assertTrue(
+                        childOrder < stub.deletes.indexOf(child.values().get("parentId")));
+            }
+        }
+    }
+
+    private static BasicDataFixtures.Record openVoucher(
+            BasicDataFixtures data,
+            BasicDataFixtures.Record debit,
+            BasicDataFixtures.Record credit) {
+        return data.fixture(
+                "voucher",
+                "Vouchers",
+                BasicDataFixtures.fields(
+                        "voucherType",
+                        "JournalVoucher",
+                        "isClosed",
+                        false,
+                        "lines",
+                        java.util.List.of(
+                                java.util.Map.of("accountId", debit.id()),
+                                java.util.Map.of("accountId", credit.id()))));
+    }
+
+    @Test
     public void retryReusesOnlyTheJustVerifiedBankIdentity() {
         var stub = new BasicDataFixturesApiStub();
         var data = new BasicDataFixtures(stub.driver());

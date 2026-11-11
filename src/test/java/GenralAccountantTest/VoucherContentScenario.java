@@ -17,8 +17,8 @@ abstract class VoucherContentScenario extends VouchersCaseSupport {
             String amount) {}
 
     protected OwnedVoucher createBalancedVoucher(String amount, String role) {
-        var debit = caseData().account(role + "-debit");
-        var credit = caseData().account(role + "-credit");
+        var debit = voucherAccount(role, "debit");
+        var credit = voucherAccount(role, "credit");
         String marker = caseName("Vouchers", role);
         var list = new VoucherListValuesPage(driver);
         list.openList();
@@ -39,6 +39,14 @@ abstract class VoucherContentScenario extends VouchersCaseSupport {
         var owned = new OwnedVoucher(record, debit, credit, marker, amount);
         verifyStored(owned, amount);
         return owned;
+    }
+
+    private BasicDataFixtures.Record voucherAccount(String role, String side) {
+        String key = role + "-" + side;
+        if (("list".equals(role) || "reopen".equals(role))
+                && "class".equals(System.getProperty("fixture.voucher.parents.scope", "case")))
+            return caseData().accountWithParentRole(key, "voucher-read-" + side);
+        return caseData().account(key);
     }
 
     protected void verifyStored(OwnedVoucher owned, String amount) {

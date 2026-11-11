@@ -49,6 +49,19 @@ public final class FixtureReferenceReuseTest {
     }
 
     @Test
+    public void singleStoreFixtureKeepsOpeningBalanceAndOnlyCleansItsOwnStore() {
+        var api = new SalesFixtureApiStub();
+        try (var data = new SalesTestData(api.driver())) {
+            data.beginScenario();
+            var item = data.itemInPrimaryStore();
+            Assert.assertEquals(count(List.copyOf(api.records.keySet()), "Stores-"), 1);
+            Assert.assertEquals(data.balance(item, 1).toString(), "1000");
+            data.close();
+            Assert.assertTrue(api.records.isEmpty());
+        }
+    }
+
+    @Test
     public void threeCasesAvoidTwoCreatesAndTwoDeletesWithoutSharingBalances() {
         var baseline = prepareThreeCases(false);
         var optimized = prepareThreeCases(true);

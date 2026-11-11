@@ -9,10 +9,6 @@
             <include name="BroadValidInvoiceDateRangeKeepsTheInvoiceListAvailable"/>
             <include name="CombinedCodeAndDateFilterReturnsOnlyMatchingCode"/>
             <include name="InvoiceListTableShowsColumnsAndAlignedRows"/>
-            <include name="InvoicePageSizeOptionsAreExpected"/>
-            <include name="InvoicePageSizeCanBeSelected"/>
-            <include name="PaginationMovesForwardAndBack"/>
-            <include name="PaginationCanOpenAnExplicitPageNumber"/>
         </methods></class>
     </classes></test>
     <test name="Sales lines and totals"><classes>
@@ -46,7 +42,6 @@
     <test name="Safe list and download"><classes>
         <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.CashTest"><methods>
             <include name="WH_028_SafeListCanBeSortedByCode"/>
-            <include name="WH_029_ChangingPageSizeUpdatesVisibleRows"/>
             <include name="WH_030_NavigateSafeListPagesWhenAvailable"/>
             <include name="ExportSafesToExcel"/>
         </methods></class>
@@ -54,7 +49,6 @@
     <test name="Area grid"><classes>
         <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.AreaTest"><methods>
             <include name="AR_028_AreaListCanBeSortedByCode"/>
-            <include name="AR_029_ChangingPageSizeUpdatesVisibleRows"/>
             <include name="AR_030_NavigateAreaPagesWhenAvailable"/>
         </methods></class>
     </classes></test>

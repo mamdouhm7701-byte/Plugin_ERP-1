@@ -4,13 +4,47 @@ package SuiteSupport;
 
 import Plugin_ERP.BranchProfiles.*;
 import Plugin_ERP.BranchProfiles.BranchPolicies.*;
-import java.nio.file.*;
-import java.util.*;
+
 import org.testng.*;
 import org.testng.annotations.Test;
 import org.testng.xml.*;
 
+import java.nio.file.*;
+import java.util.*;
+
 public final class BusinessRunListenerTest {
+    @Test
+    public void stopOnlyRetainsOwnedBranchAndStandardStopCleansIt() throws Exception {
+        var profile =
+                BranchProfiles.load("demo-concrete-reference", Path.of("config/branch-profiles"))
+                        .orElseThrow();
+        String property = "erp.studio.stop.file";
+        String previous = System.getProperty(property);
+        try {
+            for (boolean stopOnly : List.of(true, false)) {
+                Path output = Files.createTempDirectory("studio-stop-mode-");
+                System.setProperty(property, output.resolve(StudioStopControl.FILE).toString());
+                var removed = new ArrayList<BranchProfile>();
+                var listener =
+                        new BusinessRunListener() {
+                            @Override
+                            void cleanupOwnedBranch(BranchProfile owned, Path evidence) {
+                                removed.add(owned);
+                            }
+                        };
+                listener.confirmedBranchCreated(profile);
+                StudioStopControl.request(output, stopOnly);
+                StudioStopControl.request(output, !stopOnly);
+                listener.onExecutionFinish();
+                Assert.assertEquals(listener.cleanupDeferred(), stopOnly);
+                Assert.assertEquals(removed, stopOnly ? List.of() : List.of(profile));
+            }
+        } finally {
+            if (previous == null) System.clearProperty(property);
+            else System.setProperty(property, previous);
+        }
+    }
+
     @Test
     public void selectedCloudOrTestTargetAppliesBeforePreparationAndRestoresAllOverrides()
             throws Exception {

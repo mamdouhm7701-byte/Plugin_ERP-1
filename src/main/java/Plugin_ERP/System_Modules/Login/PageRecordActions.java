@@ -26,9 +26,9 @@ final class PageRecordActions {
     private By CloseButton = By.xpath("//button[normalize-space()='إغلاق']");
 
     void ClickNew() {
-        utilites.waits().waitForScreenReady(ClickNew);
+        utilites.waits().waitForOverlayToDisappear("overlay-ready:screen-before-clickable");
         utilites.ClickElement(ClickNew);
-        utilites.waits().waitForOverlayToDisappear();
+        utilites.waits().waitForOverlayToDisappear("overlay-ready:record-new-after-click");
     }
 
     void ClickCloseButton() {

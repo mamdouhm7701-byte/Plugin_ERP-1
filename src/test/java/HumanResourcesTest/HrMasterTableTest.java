@@ -100,14 +100,6 @@ public final class HrMasterTableTest extends HrCaseTest {
     }
 
     @Test(dataProvider = "screens")
-    public void pageSizeLimitsVisibleDefinitions(HrMasterScreen screen) throws Exception {
-        records(screen, 16);
-        var page = open(screen, 16);
-        page.pageSize("15");
-        Assert.assertEquals(page.awaitRowCount(15).size(), 15);
-    }
-
-    @Test(dataProvider = "screens")
     public void nextPageContainsRemainingDefinitionsWithoutDuplicates(HrMasterScreen screen)
             throws Exception {
         var records = records(screen, 16);

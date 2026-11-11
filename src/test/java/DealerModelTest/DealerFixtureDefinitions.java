@@ -48,9 +48,10 @@ final class DealerFixtureDefinitions {
     }
 
     Record account() {
+        var slot = data.profileAccountSlot();
         Record parent =
                 data.fixture(
-                        "account-main",
+                        slot.parentKey(),
                         "Accounts",
                         fields(
                                 "type",
@@ -84,7 +85,7 @@ final class DealerFixtureDefinitions {
                         "nature",
                         "Debit",
                         "code",
-                        parent.values().get("code") + "01",
+                        parent.values().get("code") + slot.childSuffix(),
                         "finalAccountType",
                         "Budget",
                         "parentId",

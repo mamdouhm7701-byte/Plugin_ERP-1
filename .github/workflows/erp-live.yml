@@ -87,7 +87,6 @@ jobs:
       REPORT_MAIL_USERNAME: ${{ inputs.send_mail && secrets.REPORT_MAIL_USERNAME || '' }}
       REPORT_MAIL_PASSWORD: ${{ inputs.send_mail && secrets.REPORT_MAIL_PASSWORD || '' }}
       REPORT_MAIL_TO: ${{ inputs.send_mail && secrets.REPORT_MAIL_TO || '' }}
-      REPORT_DRIVE_ENABLED: 'false'
       MAVEN_OPTS: '-Xmx768m'
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -117,6 +116,10 @@ jobs:
           exit $LASTEXITCODE
       - name: Run selected ERP tests and owned cleanup
         uses: ./.github/actions/erp-live-preview
+        env:
+          REPORT_DRIVE_CLIENT_ID: ${{ inputs.send_mail && secrets.REPORT_DRIVE_CLIENT_ID || '' }}
+          REPORT_DRIVE_CLIENT_SECRET: ${{ inputs.send_mail && secrets.REPORT_DRIVE_CLIENT_SECRET || '' }}
+          REPORT_DRIVE_REFRESH_TOKEN: ${{ inputs.send_mail && secrets.REPORT_DRIVE_REFRESH_TOKEN || '' }}
       - name: Preserve reports and owned recovery state even on failure
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

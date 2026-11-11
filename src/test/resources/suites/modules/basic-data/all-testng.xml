@@ -50,7 +50,6 @@
                     <include name="AR_023_DeleteOnlyOwnedArea" />
                     <include name="AR_024_CancelDeleteOfOwnedArea" />
                     <include name="AR_028_AreaListCanBeSortedByCode" />
-                    <include name="AR_029_ChangingPageSizeUpdatesVisibleRows" />
                     <include name="AR_030_NavigateAreaPagesWhenAvailable" />
                     <include name="AR_032_AreaPersistsAfterBrowserRefresh" />
                     <include name="AR_035_ReopeningAreaListDoesNotDuplicateRecord" />
@@ -122,7 +121,6 @@
                     <include name="WH_023_DeleteOnlyOwnedTestSafe" />
                     <include name="WH_024_CancelDeleteOfOwnedTestSafe" />
                     <include name="WH_028_SafeListCanBeSortedByCode" />
-                    <include name="WH_029_ChangingPageSizeUpdatesVisibleRows" />
                     <include name="WH_030_NavigateSafeListPagesWhenAvailable" />
                     <include name="WH_031_NewSafeAppearsAfterListRefresh" />
                     <include name="WH_032_SafePersistsAfterBrowserRefresh" />

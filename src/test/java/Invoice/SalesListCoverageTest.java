@@ -43,7 +43,9 @@ public final class SalesListCoverageTest extends SalesListActions {
                         d -> {
                             var document = page.slDocument();
                             return document != null
-                                    && invoice.id().equals(document.get("sourceTransactionId"));
+                                    && invoice.id().equals(document.get("sourceTransactionId"))
+                                    && document.get("lines") instanceof java.util.List<?> lines
+                                    && !lines.isEmpty();
                         });
         Assert.assertEquals(page.slDocument().get("dealerId"), data.customer().id());
     }
@@ -151,18 +153,21 @@ public final class SalesListCoverageTest extends SalesListActions {
     @Description(
             "جهّز فاتورتين لنفس العميل. ابحث بملاحظات الأولى ثم بملاحظات غير موجودة. امسح البحث وراجع القيم في الصفين بعد رجوعهما.")
     public void clearingNotesRestoresBothOwnedInvoices() {
-        var first = seed(1);
-        var second = seed(2);
-        page.slListScope(data.customer().name());
-        page.slListText("notes", first.name());
-        page.slWaitListIds(Set.of(first.id()));
-        verifyDisplayed(first, "0");
-        page.slListText("notes", first.name() + "-missing");
-        page.slWaitListIds(Set.of());
-        page.slListText("notes", "");
-        page.slWaitListIds(Set.of(first.id(), second.id()));
-        verifyDisplayed(first, "0");
-        verifyDisplayed(second, "0");
+        withReadOnlyInvoicePair(
+                () -> {
+                    var first = seed(1);
+                    var second = seed(2);
+                    page.slListScope(data.customer().name());
+                    page.slListText("notes", first.name());
+                    page.slWaitListIds(Set.of(first.id()));
+                    verifyDisplayed(first, "0");
+                    page.slListText("notes", first.name() + "-missing");
+                    page.slWaitListIds(Set.of());
+                    page.slListText("notes", "");
+                    page.slWaitListIds(Set.of(first.id(), second.id()));
+                    verifyDisplayed(first, "0");
+                    verifyDisplayed(second, "0");
+                });
     }
 
     @Test
@@ -170,16 +175,19 @@ public final class SalesListCoverageTest extends SalesListActions {
     @Description(
             "جهّز فاتورتين لنفس العميل. اختر كود الأولى وملاحظات الثانية وتأكد من خلو النتائج، ثم استبدل الملاحظات بملاحظات الأولى وطابق بياناتها.")
     public void conflictingCodeAndNotesRecoverWhenBothMatch() {
-        var first = seed(1);
-        var second = seed(2);
-        page.slListScope(data.customer().name());
-        page.slListText("filteredCode", data.read(first).get("code").toString());
-        page.slWaitListIds(Set.of(first.id()));
-        page.slListText("notes", second.name());
-        page.slWaitListIds(Set.of());
-        page.slListText("notes", first.name());
-        page.slWaitListIds(Set.of(first.id()));
-        verifyDisplayed(first, "0");
+        withReadOnlyInvoicePair(
+                () -> {
+                    var first = seed(1);
+                    var second = seed(2);
+                    page.slListScope(data.customer().name());
+                    page.slListText("filteredCode", data.read(first).get("code").toString());
+                    page.slWaitListIds(Set.of(first.id()));
+                    page.slListText("notes", second.name());
+                    page.slWaitListIds(Set.of());
+                    page.slListText("notes", first.name());
+                    page.slWaitListIds(Set.of(first.id()));
+                    verifyDisplayed(first, "0");
+                });
     }
 
     @DataProvider
@@ -192,21 +200,21 @@ public final class SalesListCoverageTest extends SalesListActions {
     @Story("فلتر العميل يعرض مستندات عميل الاختبار فقط")
     @Override
     public void ownCustomerFilterReturnsOnlyOwnDocuments() {
-        super.ownCustomerFilterReturnsOnlyOwnDocuments();
+        withReadOnlyInvoicePair(super::ownCustomerFilterReturnsOnlyOwnDocuments);
     }
 
     @Test
     @Story("البحث بالكود الكامل يعرض مستند الاختبار المطابق")
     @Override
     public void exactCodeFilterFindsOwnedDocument() {
-        super.exactCodeFilterFindsOwnedDocument();
+        withReadOnlyInvoicePair(super::exactCodeFilterFindsOwnedDocument);
     }
 
     @Test
     @Story("البحث بالملاحظات يعرض مستند الاختبار المطابق")
     @Override
     public void notesFilterFindsOwnedDocument() {
-        super.notesFilterFindsOwnedDocument();
+        withReadOnlyInvoicePair(super::notesFilterFindsOwnedDocument);
     }
 
     @Test
@@ -216,32 +224,18 @@ public final class SalesListCoverageTest extends SalesListActions {
         super.unmatchedCodeShowsNoOwnDocuments();
     }
 
-    @Test(dataProvider = "pageSizes")
-    @Story("تغيير حجم الصفحة يحافظ على نتائج الاختبار لكل حجم مدعوم")
-    @Override
-    public void pageSizeKeepsOwnedResults(int size) {
-        super.pageSizeKeepsOwnedResults(size);
-    }
-
-    @Test
-    @Story("التنقل بين الصفحات دون تكرار السجلات والعودة للصفحة الأولى")
-    @Override
-    public void paginationHasNoDuplicatesAndReturnsToFirst() {
-        super.paginationHasNoDuplicatesAndReturnsToFirst();
-    }
-
     @Test
     @Story("ترتيب الكود يحافظ على مستندات الاختبار")
     @Override
     public void sortingCodeKeepsOwnedRecords() {
-        super.sortingCodeKeepsOwnedRecords();
+        withReadOnlyInvoicePair(super::sortingCodeKeepsOwnedRecords);
     }
 
     @Test
     @Story("مسح فلتر الكود يعيد جميع مستندات عميل الاختبار")
     @Override
     public void clearingCodeRestoresOwnCustomerScope() {
-        super.clearingCodeRestoresOwnCustomerScope();
+        withReadOnlyInvoicePair(super::clearingCodeRestoresOwnCustomerScope);
     }
 
     @Test

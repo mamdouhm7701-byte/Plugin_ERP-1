@@ -60,7 +60,7 @@ function App() {
   const [error, setError] = useState("");
   const [offline, setOffline] = useState(false);
   const [openingAllure, setOpeningAllure] = useState(false);
-  const [runAction, setRunAction] = useState<"stop" | "pause" | "resume" | null>(null);
+  const [runAction, setRunAction] = useState<"stop" | "stop-only" | "pause" | "resume" | null>(null);
   const [tab, setTab] = useState<(typeof tabs)[number][0]>("overview");
   const [runs, setRuns] = useState<RunState[]>([]);
   const [historyError, setHistoryError] = useState("");
@@ -182,14 +182,15 @@ function App() {
       setError((e as Error).message);
     }
   }
-  async function controlRun(action: "stop" | "pause" | "resume") {
+  async function controlRun(action: "stop" | "stop-only" | "pause" | "resume") {
     if (actionInFlight.current || !run.localId || !run.active || run.stopRequested) return;
     actionInFlight.current = true;
     revision.current++;
     setRunAction(action);
     setError("");
     try {
-      setRun(await api<RunState>(action, { localId: run.localId }));
+      const endpoint = action === "stop-only" ? "stop" : action;
+      setRun(await api<RunState>(endpoint, { localId: run.localId, stopOnly: action === "stop-only" }));
       setTab("monitor");
     } catch (e) {
       setError((e as Error).message);
@@ -331,9 +332,14 @@ function App() {
                     onClick={() => controlRun(run.pauseRequested ? "resume" : "pause")}>
                     {run.pauseRequested ? "▶ استئناف" : "⏸ إيقاف مؤقت"}
                   </button>
+                  <button className="secondary stop-run"
+                    disabled={offline || Boolean(runAction) || run.stopRequested || run.phase === "cleanup"}
+                    onClick={() => controlRun("stop-only")}>
+                    {runAction === "stop-only" ? "جاري طلب الإيقاف…" : "■ إيقاف فقط"}
+                  </button>
                   <button className="secondary stop-run" disabled={offline || Boolean(runAction) || run.stopRequested}
                     onClick={() => controlRun("stop")}>
-                    {run.stopRequested || runAction === "stop" ? "جاري الإيقاف والتنضيف…" : "■ إيقاف وتنضيف"}
+                    {runAction === "stop" ? "جاري طلب الإيقاف والتنضيف…" : "■ إيقاف وتنضيف"}
                   </button>
                 </>
               )}

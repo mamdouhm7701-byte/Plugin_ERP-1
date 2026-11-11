@@ -39,7 +39,7 @@ public final class UnderReviewCoverageTest extends BaseTest {
     }
 
     private void prepare() {
-        item = refs.item(1);
+        item = refs.itemInPrimaryStore();
         customer = refs.customer();
         var agent = refs.agent();
         before = new BigDecimal(refs.balance(item, 1).toString());

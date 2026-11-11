@@ -9,6 +9,25 @@ import org.testng.annotations.Test;
 
 public class ProductsLifecycleCleanupTest {
     @Test
+    public void readOnlyPriceListSharesItsItemAndCleansBeforeIt() {
+        var api = new ProductsFixtureApiStub();
+        try (var data = new ProductsTestData(api.driver())) {
+            data.beginScenario();
+            var shared = data.sharedPriceList();
+            var itemId =
+                    ((Map<?, ?>) ((List<?>) shared.values().get("items")).getFirst()).get("itemId");
+            Assert.assertNotEquals(data.item(1).id(), itemId);
+            data.beginScenario();
+            Assert.assertSame(data.sharedPriceList(), shared);
+            Assert.assertNotEquals(data.priceList().id(), shared.id());
+            data.close();
+            Assert.assertTrue(api.records.isEmpty());
+            Assert.assertEquals(java.util.Collections.frequency(api.deletes, shared.id()), 1);
+            Assert.assertTrue(api.deletes.indexOf(shared.id()) < api.deletes.indexOf(itemId));
+        }
+    }
+
+    @Test
     @io.qameta.allure.Story(
             "دورة الصفحة الفعلية تحتفظ ببيانات الحالات وتغلق النوافذ وتنظف المجموعة مع فشل الخطوة الأخيرة")
     public void actualCallbacksKeepCasesUntilPageEndEvenAfterFailure() throws Exception {

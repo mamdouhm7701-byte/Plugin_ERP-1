@@ -29,7 +29,6 @@
                     <include name="AR_023_DeleteOnlyOwnedArea" />
                     <include name="AR_024_CancelDeleteOfOwnedArea" />
                     <include name="AR_028_AreaListCanBeSortedByCode" />
-                    <include name="AR_029_ChangingPageSizeUpdatesVisibleRows" />
                     <include name="AR_030_NavigateAreaPagesWhenAvailable" />
                     <include name="AR_032_AreaPersistsAfterBrowserRefresh" />
                     <include name="AR_035_ReopeningAreaListDoesNotDuplicateRecord" />

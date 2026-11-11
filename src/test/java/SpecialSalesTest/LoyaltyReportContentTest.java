@@ -30,8 +30,8 @@ public final class LoyaltyReportContentTest extends SpecialSalesScenario {
 
     @BeforeMethod(alwaysRun = true)
     @Override
-    public void scenario() {
-        if (own == null) super.scenario();
+    public void scenario(java.lang.reflect.Method method) {
+        if (own == null) super.scenario(method);
     }
 
     private void prepareReports() throws Exception {

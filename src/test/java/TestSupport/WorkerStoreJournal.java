@@ -12,7 +12,7 @@ public final class WorkerStoreJournal {
     public static final String OWNER = "worker-store";
     public static final String LEASE = "worker-store-lease";
     static final Set<String> MODULES =
-            Set.of("sales", "purchase", "store", "products", "basic-data");
+            Set.of("sales", "purchase", "store", "products", "basic-data", "financial");
 
     public record Scope(
             String run, String origin, String branchId, String fingerprint, long worker) {

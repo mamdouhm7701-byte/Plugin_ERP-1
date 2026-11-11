@@ -82,10 +82,21 @@ public final class SupplyChainEndToEndTest extends PurchaseFormActions {
     private void stock(BigDecimal source, BigDecimal destination) {
         new WebDriverWait(driver, Duration.ofSeconds(30))
                 .until(
-                        d ->
-                                number(data.balance(item, 1)).compareTo(source) == 0
-                                        && number(data.balance(item, 2)).compareTo(destination)
-                                                == 0);
+                        d -> {
+                            var snapshot = data.read(item);
+                            return number(
+                                                            TestSupport.FixtureStockBalance.read(
+                                                                    snapshot,
+                                                                    () -> data.store(1).id()))
+                                                    .compareTo(source)
+                                            == 0
+                                    && number(
+                                                            TestSupport.FixtureStockBalance.read(
+                                                                    snapshot,
+                                                                    () -> data.store(2).id()))
+                                                    .compareTo(destination)
+                                            == 0;
+                        });
     }
 
     private void customerDebt(String delta) {

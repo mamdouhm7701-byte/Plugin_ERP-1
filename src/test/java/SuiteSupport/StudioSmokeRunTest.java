@@ -13,6 +13,22 @@ import javax.imageio.ImageIO;
 
 public final class StudioSmokeRunTest {
     @Test
+    public void stopOnlyHasItsOwnCompletedStateAfterChildSavesTheOutcome() throws Exception {
+        var output = Files.createTempDirectory("studio-stop-only-state-");
+        var run = new StudioSmokeRun(output);
+        run.setPaused(true);
+        run.requestStop(true);
+        Assert.assertFalse(run.snapshot().getBoolean("pauseRequested"));
+        Assert.assertEquals(run.snapshot().getString("phase"), "stopping");
+        Files.writeString(
+                output.resolve("round-completion.json"),
+                "{\"cleaned\":false,\"stopped\":true,\"stopOnly\":true,\"exitCode\":2}");
+        run.complete(2);
+        Assert.assertEquals(run.snapshot().getString("phase"), "stopped-only");
+        Assert.assertFalse(run.snapshot().getBoolean("active"));
+    }
+
+    @Test
     public void pauseAndResumeKeepTheSameRunAndItsResults() throws Exception {
         var run = new StudioSmokeRun(Files.createTempDirectory("studio-pause-state-"));
         String id = run.id();

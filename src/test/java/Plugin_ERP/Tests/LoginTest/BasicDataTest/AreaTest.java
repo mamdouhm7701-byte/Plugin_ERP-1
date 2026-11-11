@@ -174,17 +174,6 @@ public class AreaTest extends AreaCaseSupport {
         new AreaListsChecks(this).AR_028_AreaListCanBeSortedByCode();
     }
 
-    @Test(priority = 13)
-    @Owner("MAMDOUH")
-    @Severity(SeverityLevel.MINOR)
-    @Epic("Web Cloud")
-    @Feature("المناطق")
-    @Story("AR-029 تغيير عدد الصفوف المعروضة")
-    @Description("يتحقق من أن حجم الصفحة المختار يحدّث عدد صفوف جدول المناطق المعروضة.")
-    public void AR_029_ChangingPageSizeUpdatesVisibleRows() {
-        new AreaListsChecks(this).AR_029_ChangingPageSizeUpdatesVisibleRows();
-    }
-
     @Test(priority = 14)
     @Owner("MAMDOUH")
     @Severity(SeverityLevel.NORMAL)

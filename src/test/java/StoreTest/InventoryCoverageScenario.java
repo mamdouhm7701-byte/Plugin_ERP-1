@@ -46,7 +46,7 @@ public abstract class InventoryCoverageScenario extends BaseTest {
     }
 
     protected void prepare(String quantity) {
-        item = refs.item(1);
+        item = refs.inventoryItem(1);
         before = new BigDecimal(refs.balance(item, 1).toString());
         marker = documents.reserveName(endpoint(), "inventory");
         page.open(route() + "/new", title());

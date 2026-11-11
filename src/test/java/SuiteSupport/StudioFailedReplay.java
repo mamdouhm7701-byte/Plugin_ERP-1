@@ -1,10 +1,9 @@
 package SuiteSupport;
 
-import org.json.*;
-
 import java.nio.file.*;
 import java.util.*;
 import java.util.regex.Pattern;
+import org.json.*;
 
 final class StudioFailedReplay {
     private StudioFailedReplay() {}
@@ -75,6 +74,12 @@ final class StudioFailedReplay {
     }
 
     static void validateSelection(JSONObject input, JSONObject saved) {
+        if (input.optBoolean("shareSalesBrowseData") != saved.optBoolean("shareSalesBrowseData"))
+            throw new IllegalArgumentException(
+                    "إعادة المشاكل بتستخدم إعداد مشاركة بيانات المبيعات الأصلي");
+        if (!input.optString("paginationScope", "case")
+                .equals(saved.optString("paginationScope", "case")))
+            throw new IllegalArgumentException("إعادة المشاكل بتستخدم نطاق Pagination الأصلي");
         for (String key :
                 List.of(
                         "suite",

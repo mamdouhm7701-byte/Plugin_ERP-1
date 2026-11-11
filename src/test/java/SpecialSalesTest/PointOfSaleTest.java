@@ -196,12 +196,20 @@ public class PointOfSaleTest extends SpecialSalesScenario {
         }
     }
 
+    @Override
+    protected SpecialSalesTestData.Record prepareDefaultItem(java.lang.reflect.Method method) {
+        if (!method.getName().equals("savesCashWithOwnedPayment"))
+            return super.prepareDefaultItem(method);
+        // اجعل وسيلة الدفع متاحة عند أول فتح لشاشة نقاط البيع.
+        data.payment();
+        return data.itemInDefaultStore();
+    }
+
     @Test
     @Story("السداد النقدي")
     @Description("حفظ فاتورة نقدية بطريقة الدفع المحددة والتحقق من حفظ مرجع الدفع وخصم المخزون.")
     public void savesCashWithOwnedPayment() {
         var payment = data.payment();
-        restartPage();
         add();
         ((PointOfSalePage) page).showInvoiceDetails();
         page.notes(page.captureMarker());

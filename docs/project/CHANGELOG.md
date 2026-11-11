@@ -1,5 +1,20 @@
 # Project knowledge changelog
 
+## 2026-11-11 - Route TestNG archives with JavaScript through Drive
+
+- Send the full TestNG ZIP as a private Drive link when it contains JavaScript blocked by Gmail. Attach eligible Allure archives directly within the existing budget.
+- Attach the existing standalone TestNG email report within budget if Drive delivery fails, and keep the full report available for retry.
+- Record the mail transport error type and available SMTP reply code in the retained delivery bundle.
+
+## 2026-11-11 - Pass Drive configuration to GitHub report delivery
+
+- Supply the existing Drive secrets to the live runner when Gmail delivery is selected. Desktop and history delivery use the same shared attachment budget and Drive fallback with the local configuration.
+
+## 2026-11-11 - Offer two local Studio stop modes
+
+- Add **إيقاف فقط** alongside **إيقاف وتنضيف**. Stop-only preserves normal teardown and defers final branch and worker-store cleanup for later review.
+- Show a separate stopped-only status in the monitor and history. Preserve saved reports and recovery records.
+
 ## 2026-11-09 - Pause and resume local Studio runs
 
 - Add run-specific pause and resume controls at safe test and round boundaries. Preserve current results, teardown, and the separate stop action.

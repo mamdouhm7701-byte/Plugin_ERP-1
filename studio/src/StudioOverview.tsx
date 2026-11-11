@@ -80,7 +80,7 @@ export function RunList({ runs, actions }: { runs: RunState[]; actions?: History
                 disabled={actions.busy || !actions.mailReady || ["pending", "sending"].includes(entry.mailStatus || "")}
                 onClick={() => actions.onMail(entry)}>{["pending", "sending"].includes(entry.mailStatus || "") ? "جاري إرسال Gmail…" : "إرسال التقرير على Gmail"}</button>}
               {entry.mailStatus && <small role="status">{mailMessages[entry.mailStatus]}</small>}
-              {entry.mode === "local" && entry.phase === "blocked" && (
+              {entry.mode === "local" && (entry.phase === "blocked" || entry.phase === "stopped-only") && (
                 <button className="secondary" disabled={actions.cleanupBusy}
                   onClick={actions.onCleanup}>راجع التنضيف</button>
               )}

@@ -57,6 +57,9 @@ async function main() {
     'INPUT_RETENTION-DAYS': '1', INPUT_OVERWRITE: 'true',
     'INPUT_IF-NO-FILES-FOUND': 'ignore', 'INPUT_COMPRESSION-LEVEL': '1',
     'INPUT_INCLUDE-HIDDEN-FILES': 'false'};
+  for (const name of Object.keys(uploadEnvironment)) {
+    if (name.startsWith('REPORT_MAIL_') || name.startsWith('REPORT_DRIVE_')) delete uploadEnvironment[name];
+  }
   const publish = async () => {
     if (!available) return;
     try {

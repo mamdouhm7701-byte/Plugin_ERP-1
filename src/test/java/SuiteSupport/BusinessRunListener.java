@@ -3,13 +3,16 @@
 package SuiteSupport;
 
 import Plugin_ERP.BranchProfiles.*;
+
+import org.testng.xml.XmlSuite;
+
 import java.nio.file.*;
 import java.util.*;
-import org.testng.xml.XmlSuite;
 
 public class BusinessRunListener extends NativeInteractiveSuiteListener {
     private BranchProfile ownedProfile;
     private Path runOutput;
+    private boolean cleanupDeferred;
     private final Map<String, String> previous = new LinkedHashMap<>();
 
     int resourceWorkerLimit(int requested, double freeGb, int cpus) {
@@ -169,6 +172,7 @@ public class BusinessRunListener extends NativeInteractiveSuiteListener {
                                     workers,
                                     choice.resourceProtection()),
                             output);
+            BusinessSuiteScheduling.orderFinalSelection(planned);
             suites.clear();
             suites.addAll(planned);
             set("erp.rerun.context", "");
@@ -195,6 +199,10 @@ public class BusinessRunListener extends NativeInteractiveSuiteListener {
         }
     }
 
+    boolean cleanupDeferred() {
+        return cleanupDeferred;
+    }
+
     @Override
     public void onExecutionFinish() {
         try {
@@ -202,8 +210,13 @@ public class BusinessRunListener extends NativeInteractiveSuiteListener {
                 var profile = ownedProfile;
                 ownedProfile = null;
                 try {
-                    TestSupport.WorkerStoreRuntime.finishRun();
-                    cleanupOwnedBranch(profile, runOutput);
+                    if (StudioStopControl.stopOnly()) {
+                        cleanupDeferred = true;
+                        TestSupport.WorkerStoreRuntime.preserveRunForRecovery();
+                    } else {
+                        TestSupport.WorkerStoreRuntime.finishRun();
+                        cleanupOwnedBranch(profile, runOutput);
+                    }
                 } catch (Exception | AssertionError failure) {
                     throw new IllegalStateException(
                             "Owned branch cleanup did not complete; preserve recovery evidence",

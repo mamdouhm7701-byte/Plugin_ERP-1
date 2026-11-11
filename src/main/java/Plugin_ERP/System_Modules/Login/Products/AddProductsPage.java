@@ -97,7 +97,6 @@ public class AddProductsPage extends ProductsModulePage {
 
     @Step("الضغط على زر إضافة صنف جديد")
     public void ClickNewProduct() {
-        utilites.waits().waitForOverlayToDisappear();
         utilites.waits().waitForScreenReady(AddProduct);
         utilites.ClickElement(AddProduct);
         utilites.waits().waitForOverlayToDisappear();
@@ -105,7 +104,6 @@ public class AddProductsPage extends ProductsModulePage {
 
     @Step("إدخال اسم الصنف العربي: {arabicName}")
     public void AddProductName(String arabicName) {
-        utilites.waits().waitForOverlayToDisappear();
         utilites.waits().waitForScreenReady(ProductName);
         utilites.typeTextAndVerify(ProductName, arabicName);
     }

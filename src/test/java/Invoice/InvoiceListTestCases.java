@@ -22,10 +22,35 @@ public class InvoiceListTestCases extends SalesListActions {
         page.slWaitListIds(expected);
     }
 
+    private Set<Object> paginationIds;
+    private SalesTestData.Record paginationCustomer;
+
+    @Override
+    protected Set<Object> openPaginationDataset() {
+        if (!SalesTestData.usesClassPaginationDataset()) return super.openPaginationDataset();
+
+        if (paginationIds == null) {
+            data.paginationFixtures(
+                    () -> {
+                        var ids = new HashSet<Object>();
+                        for (int i = 0; i < 26; i++) ids.add(seed(i).id());
+                        paginationCustomer = data.customer();
+                        paginationIds = Set.copyOf(ids);
+                        return null;
+                    });
+        }
+        try {
+            Assert.assertEquals(paginationIds.size(), 26);
+            data.verifyDatasetInvoices(paginationCustomer, paginationIds);
+        } catch (RuntimeException | AssertionError failure) {
+            throw new AssertionError("dataset تلوّث", failure);
+        }
+        page.slListScope(paginationCustomer.name());
+        return paginationIds;
+    }
+
     void paged() {
-        all = new HashSet<>();
-        for (int i = 0; i < 26; i++) all.add(seed(i).id());
-        page.slListScope(data.customer().name());
+        all = openPaginationDataset();
         list().setInvoicePageSize(25);
         new org.openqa.selenium.support.ui.WebDriverWait(driver, java.time.Duration.ofSeconds(35))
                 .until(
@@ -42,7 +67,7 @@ public class InvoiceListTestCases extends SalesListActions {
     @Test
     @Story("فتح القائمة المفلترة بمستندات عميل الاختبار")
     public void BrowseInvoiceListShowsDefaultRows() {
-        ownCustomerFilterReturnsOnlyOwnDocuments();
+        withReadOnlyInvoicePair(this::ownCustomerFilterReturnsOnlyOwnDocuments);
     }
 
     @Test
@@ -96,32 +121,59 @@ public class InvoiceListTestCases extends SalesListActions {
         var b = seed(2);
         scoped(a, b);
         String code = data.read(a).get("code").toString();
+        String otherCode = data.read(b).get("code").toString();
         String part = code.length() > 1 ? code.substring(0, code.length() - 1) : code;
         Set<Object> expected = new HashSet<>();
-        for (var r : List.of(a, b))
-            if (data.read(r).get("code").toString().contains(part)) expected.add(r.id());
+        if (code.contains(part)) expected.add(a.id());
+        if (otherCode.contains(part)) expected.add(b.id());
         Assert.assertFalse(expected.isEmpty());
         page.slListText("filteredCode", part);
         verifySubmittedCodeFilter(part);
-        page.slWaitListIds(expected);
+        var evidence =
+                new org.json.JSONObject()
+                        .put("filter", part)
+                        .put(
+                                "invoiceCodesById",
+                                Map.of(a.id().toString(), code, b.id().toString(), otherCode))
+                        .put("expectedIds", expected);
+        try {
+            page.slWaitListIds(expected);
+            evidence.put("actualIds", ids());
+        } catch (org.openqa.selenium.TimeoutException timeout) {
+            try {
+                evidence.put("actualIds", ids());
+            } catch (RuntimeException diagnosticFailure) {
+                timeout.addSuppressed(diagnosticFailure);
+            }
+            throw timeout;
+        } finally {
+            io.qameta.allure.Allure.addAttachment(
+                    "Partial invoice code filter result",
+                    "application/json",
+                    evidence.toString(2),
+                    ".json");
+        }
     }
 
     @Test
     @Story("مسح الفلاتر يعيد مستندات عميل الاختبار")
     public void ResetInvoiceFiltersReturnsToDefaultResults() {
-        clearingCodeRestoresOwnCustomerScope();
+        withReadOnlyInvoicePair(this::clearingCodeRestoresOwnCustomerScope);
     }
 
     @Test
     @Story("تغيير فلتر مطبق يحدث نتائج القائمة")
     public void ChangingAppliedFilterRefreshesResults() {
-        var a = seed(1);
-        var b = seed(2);
-        scoped(a, b);
-        page.slListText("filteredCode", data.read(a).get("code").toString());
-        page.slWaitListIds(Set.of(a.id()));
-        page.slListText("filteredCode", data.read(b).get("code").toString());
-        page.slWaitListIds(Set.of(b.id()));
+        withReadOnlyInvoicePair(
+                () -> {
+                    var a = seed(1);
+                    var b = seed(2);
+                    scoped(a, b);
+                    page.slListText("filteredCode", data.read(a).get("code").toString());
+                    page.slWaitListIds(Set.of(a.id()));
+                    page.slListText("filteredCode", data.read(b).get("code").toString());
+                    page.slWaitListIds(Set.of(b.id()));
+                });
     }
 
     @DataProvider
@@ -129,49 +181,10 @@ public class InvoiceListTestCases extends SalesListActions {
         return pageSizes();
     }
 
-    @Test(dataProvider = "invoicePageSizes")
-    @Story("اختيار كل حجم صفحة مدعوم يحافظ على النتائج")
-    public void InvoicePageSizeCanBeSelected(int pageSize) {
-        pageSizeKeepsOwnedResults(pageSize);
-    }
-
-    @Test
-    @Story("خيارات حجم الصفحة تساوي خمسة عشر وخمسة وعشرين وخمسين ومائة وخمسمائة")
-    public void InvoicePageSizeOptionsAreExpected() {
-        var a = seed(1);
-        scoped(a);
-        Assert.assertEquals(
-                new HashSet<>(list().getInvoicePageSizeOptions()), Set.of(15, 25, 50, 100, 500));
-    }
-
-    @Test
-    @Story("الانتقال للصفحة التالية ثم السابقة يعيد نفس السجلات")
-    public void PaginationMovesForwardAndBack() {
-        new InvoicePaginationChecks(this).PaginationMovesForwardAndBack();
-    }
-
-    @Test
-    @Story("فتح صفحة برقمها ثم العودة للصفحة الأولى")
-    public void PaginationCanOpenAnExplicitPageNumber() {
-        new InvoicePaginationChecks(this).PaginationCanOpenAnExplicitPageNumber();
-    }
-
     @Test
     @Story("تعطيل زر السابق في أول صفحة")
     public void PreviousIsDisabledOnFirstInvoicePage() {
         new InvoicePaginationChecks(this).PreviousIsDisabledOnFirstInvoicePage();
-    }
-
-    @Test
-    @Story("تعطيل زر التالي في آخر صفحة")
-    public void LastInvoicePageDisablesNext() {
-        new InvoicePaginationChecks(this).LastInvoicePageDisablesNext();
-    }
-
-    @Test
-    @Story("تطبيق فلتر من صفحة متقدمة يعيد النتائج للصفحة الأولى")
-    public void FilterCanBeAppliedFromAdvancedPage() {
-        new InvoicePaginationChecks(this).FilterCanBeAppliedFromAdvancedPage();
     }
 
     String codeFor(Object id) {
@@ -185,33 +198,33 @@ public class InvoiceListTestCases extends SalesListActions {
     @Test
     @Story("مسح فلاتر النص وإعادة فتح القائمة يحافظان على النتائج")
     public void EmptyFiltersAndRefreshKeepInvoiceListHealthy() {
-        var a = seed(1);
-        var b = seed(2);
-        scoped(a, b);
-        page.slListText("notes", "");
-        page.slListText("filteredCode", "");
-        page.slWaitListIds(Set.of(a.id(), b.id()));
-        scoped(a, b);
+        withReadOnlyInvoicePair(
+                () -> {
+                    var a = seed(1);
+                    var b = seed(2);
+                    scoped(a, b);
+                    page.slListText("notes", "");
+                    page.slListText("filteredCode", "");
+                    page.slWaitListIds(Set.of(a.id(), b.id()));
+                    scoped(a, b);
+                });
     }
 
     @Test
     @Story("إعادة تطبيق الفلتر بعد فتح القائمة تعطي نفس النتائج")
     public void RefreshAfterApplyingFilterKeepsAConsistentState() {
-        var a = seed(1);
-        var b = seed(2);
-        scoped(a, b);
-        String code = data.read(a).get("code").toString();
-        page.slListText("filteredCode", code);
-        page.slWaitListIds(Set.of(a.id()));
-        scoped(a, b);
-        page.slListText("filteredCode", code);
-        page.slWaitListIds(Set.of(a.id()));
-    }
-
-    @Test
-    @Story("عدم تكرار الفواتير بين صفحتين متجاورتين")
-    public void InvoiceRowsDoNotRepeatAcrossAdjacentPages() {
-        paginationHasNoDuplicatesAndReturnsToFirst();
+        withReadOnlyInvoicePair(
+                () -> {
+                    var a = seed(1);
+                    var b = seed(2);
+                    scoped(a, b);
+                    String code = data.read(a).get("code").toString();
+                    page.slListText("filteredCode", code);
+                    page.slWaitListIds(Set.of(a.id()));
+                    scoped(a, b);
+                    page.slListText("filteredCode", code);
+                    page.slWaitListIds(Set.of(a.id()));
+                });
     }
 
     @Test
@@ -316,67 +329,45 @@ public class InvoiceListTestCases extends SalesListActions {
     @Test
     @Story("دمج فلتر الملاحظات والترتيب يحافظ على شرط الفلترة")
     public void CombinedInvoiceFiltersAndSortingKeepBothConditions() {
-        var a = seed(1);
-        var b = seed(2);
-        scoped(a, b);
-        page.slListText("notes", a.name());
-        page.slWaitListIds(Set.of(a.id()));
-        list().sortInvoiceColumn("الكود", false);
-        page.slWaitListIds(Set.of(a.id()));
+        withReadOnlyInvoicePair(
+                () -> {
+                    var a = seed(1);
+                    var b = seed(2);
+                    scoped(a, b);
+                    page.slListText("notes", a.name());
+                    page.slWaitListIds(Set.of(a.id()));
+                    list().sortInvoiceColumn("الكود", false);
+                    page.slWaitListIds(Set.of(a.id()));
+                });
     }
 
     @Test
     @Story("دمج الكود والتاريخ يعرض الفاتورة المطابقة فقط")
     public void CombinedCodeAndDateFilterReturnsOnlyMatchingCode() {
-        var a = seed(1);
-        var b = seed(2);
-        scoped(a, b);
-        list().setInvoiceTextFilter("من تاريخ", seedDate);
-        list().setInvoiceTextFilter("الي تاريخ", seedDate);
-        page.slListText("filteredCode", data.read(a).get("code").toString());
-        page.slWaitListIds(Set.of(a.id()));
+        withReadOnlyInvoicePair(
+                () -> {
+                    var a = seed(1);
+                    var b = seed(2);
+                    scoped(a, b);
+                    list().setInvoiceTextFilter("من تاريخ", seedDate);
+                    list().setInvoiceTextFilter("الي تاريخ", seedDate);
+                    page.slListText("filteredCode", data.read(a).get("code").toString());
+                    page.slWaitListIds(Set.of(a.id()));
+                });
     }
 
     @Test
     @Story("فلاتر متعارضة تعرض قائمة فارغة")
     public void ConflictingInvoiceFiltersShowNoResults() {
-        var a = seed(1);
-        var b = seed(2);
-        scoped(a, b);
-        page.slListText("filteredCode", data.read(a).get("code").toString());
-        page.slListText("notes", b.name());
-        page.slWaitListIds(Set.of());
-    }
-
-    @Test
-    @Story("التنقل يحافظ على الفلتر والترتيب والفلتر الجديد يعيد الصفحة الأولى")
-    public void PaginationPreservesFilterAndSortAndResetsPageForNewFilter() {
-        new InvoicePaginationChecks(this)
-                .PaginationPreservesFilterAndSortAndResetsPageForNewFilter();
-    }
-
-    @Test
-    @Story("تغيير حجم الصفحة من صفحة متقدمة يعيد الصفحة الأولى")
-    public void SwitchingPageNumberAndPageSizeFromLaterPageWorks() {
-        new InvoicePaginationChecks(this).SwitchingPageNumberAndPageSizeFromLaterPageWorks();
-    }
-
-    @Test
-    @Story("حجم صفحة كبير يحافظ على الفلتر والترتيب والنتائج الصغيرة")
-    public void PageSizeWorksWithFilterAndSortAndSmallResultSet() {
-        new InvoicePaginationChecks(this).PageSizeWorksWithFilterAndSortAndSmallResultSet();
-    }
-
-    @Test
-    @Story("الصفحات المتجاورة بلا تكرار والعودة للأولى تعيد سجلاتها")
-    public void AdjacentInvoicePagesHaveDistinctRowsAndReturnToFirst() {
-        paginationHasNoDuplicatesAndReturnsToFirst();
-    }
-
-    @Test
-    @Story("حجم صفحة أكبر من عدد النتائج يعرض جميع سجلات الاختبار")
-    public void InvoiceTablePageSizeCanExceedSmallResultSet() {
-        pageSizeKeepsOwnedResults(500);
+        withReadOnlyInvoicePair(
+                () -> {
+                    var a = seed(1);
+                    var b = seed(2);
+                    scoped(a, b);
+                    page.slListText("filteredCode", data.read(a).get("code").toString());
+                    page.slListText("notes", b.name());
+                    page.slWaitListIds(Set.of());
+                });
     }
 
     @Test

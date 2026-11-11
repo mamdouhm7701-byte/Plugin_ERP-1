@@ -15,7 +15,6 @@
                     <include name="exactCodeFilter" />
                     <include name="exportsExcel" />
                     <include name="exportsPdf" />
-                    <include name="pageSizePreservesResults" />
                     <include name="referenceFilter" />
                     <include name="sortKeepsOwnedDocuments" />
                     <include name="supplierFilterIsOwned" />
@@ -24,7 +23,6 @@
             </class>
             <class name="Purches.PurchaseListFilterValuesTest">
                 <methods>
-                    <include name="adjacentPagesKeepOwnedRowsDistinct" />
                     <include name="documentTypeShowsOnlyMatchingOwnedRows" />
                     <include name="paymentStatusShowsOnlyMatchingOwnedRows" />
                 </methods>

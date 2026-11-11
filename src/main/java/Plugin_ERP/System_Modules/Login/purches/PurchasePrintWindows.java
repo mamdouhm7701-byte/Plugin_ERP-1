@@ -35,14 +35,9 @@ final class PurchasePrintWindows {
     }
 
     void puVerifyPrintedReport(String main, String item, Runnable contentAssertions) {
-        new WebDriverWait(driver, Duration.ofSeconds(45))
-                .until(d -> d.getWindowHandles().size() > 1);
-        driver.switchTo()
-                .window(
-                        driver.getWindowHandles().stream()
-                                .filter(w -> !w.equals(main))
-                                .findFirst()
-                                .orElseThrow());
+        String report =
+                Plugin_ERP.Bots.WaitActions.awaitSecondaryTab(driver, main, Duration.ofSeconds(45));
+        driver.switchTo().window(report);
         try {
             owner.utilitesReportReady();
             owner.AssertTextInReport(item);

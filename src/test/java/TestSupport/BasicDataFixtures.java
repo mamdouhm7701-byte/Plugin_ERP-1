@@ -165,6 +165,10 @@ public final class BasicDataFixtures implements AutoCloseable {
         return definitions.account(key);
     }
 
+    public Record accountWithParentRole(String key, String parentRole) {
+        return definitions.account(key, parentRole, false);
+    }
+
     public Record distributableAccount(String key) {
         return definitions.account("distributable-" + key, true);
     }

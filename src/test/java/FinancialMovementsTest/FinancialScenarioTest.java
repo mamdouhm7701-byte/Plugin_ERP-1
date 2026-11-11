@@ -50,28 +50,45 @@ public abstract class FinancialScenarioTest extends BaseTest {
     }
 
     void prepare(boolean accountMode) {
+        prepare(accountMode, null);
+    }
+
+    private void prepare(boolean accountMode, String omitted) {
         directAccountMode = accountMode;
+        boolean needsParty = !"party".equals(omitted);
+        boolean needsPaymentFixture =
+                !"payment".equals(omitted) && !"paymentOption".equals(omitted);
         switch (kind()) {
             case RECEIPT, CUSTOMER_DISCOUNT -> {
-                party = data.customer(1);
+                if (needsParty) party = data.customer(1);
                 data.agent(false);
             }
             case PAYMENT, SUPPLIER_DISCOUNT -> {
-                party = data.supplier(1);
+                if (needsParty) party = data.supplier(1);
                 data.agent(true);
             }
-            case EXPENSE -> party = accountMode ? data.account("expense-direct") : data.expense();
-            case INCOME -> party = accountMode ? data.account("income-direct") : data.income();
+            case EXPENSE -> {
+                if (needsParty)
+                    party = accountMode ? data.account("expense-direct") : data.expense();
+            }
+            case INCOME -> {
+                if (needsParty) party = accountMode ? data.account("income-direct") : data.income();
+            }
             case TRANSFER -> {
                 data.party(fromType, 1);
                 data.party(toType, 2);
             }
         }
-        if (!kind().discount() && kind() != FinancialMovementKind.TRANSFER) data.payment();
+        if (needsPaymentFixture && !kind().discount() && kind() != FinancialMovementKind.TRANSFER)
+            data.payment();
+        openNewMovement();
+        if (accountMode) page.movementType("Accounts");
+    }
+
+    private void openNewMovement() {
         page.openList(kind().route);
         page.openNew();
         page.captureSaves(marker);
-        if (accountMode) page.movementType("Accounts");
     }
 
     void fill(String amount, boolean accountMode, boolean tax) {
@@ -186,7 +203,7 @@ public abstract class FinancialScenarioTest extends BaseTest {
     }
 
     protected void invalid(String field) {
-        prepare(false);
+        prepare(false, field);
         fill("100", false, false, field);
         switch (field) {
             case "value" -> page.amount("0");
@@ -243,7 +260,7 @@ public abstract class FinancialScenarioTest extends BaseTest {
 
     @Story("إغلاق نموذج حركة مالية دون حفظ")
     public void FM_CloseNewWithoutSaving() {
-        prepare(false);
+        openNewMovement();
         page.notes(expectedNotes);
         page.closeWithoutSaving();
         Assert.assertFalse(page.hasRow(marker));

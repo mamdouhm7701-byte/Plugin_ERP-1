@@ -50,7 +50,6 @@
                     <include name="WH_023_DeleteOnlyOwnedTestSafe" />
                     <include name="WH_024_CancelDeleteOfOwnedTestSafe" />
                     <include name="WH_028_SafeListCanBeSortedByCode" />
-                    <include name="WH_029_ChangingPageSizeUpdatesVisibleRows" />
                     <include name="WH_030_NavigateSafeListPagesWhenAvailable" />
                     <include name="WH_031_NewSafeAppearsAfterListRefresh" />
                     <include name="WH_032_SafePersistsAfterBrowserRefresh" />

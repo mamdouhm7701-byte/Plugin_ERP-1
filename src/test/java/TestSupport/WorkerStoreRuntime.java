@@ -4,11 +4,13 @@
 package TestSupport;
 
 import Plugin_ERP.BranchProfiles.*;
+
+import org.json.JSONObject;
+import org.openqa.selenium.WebDriver;
+
 import java.nio.file.*;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
-import org.json.JSONObject;
-import org.openqa.selenium.WebDriver;
 
 public final class WorkerStoreRuntime {
     private static final Set<String> ELIGIBLE =
@@ -16,6 +18,13 @@ public final class WorkerStoreRuntime {
                     "ProductsTest.AddProductsTest", "Invoice.UnderReviewCoverageTest",
                     "Invoice.SalesInvoiceCoverageTest", "Purches.PurchaseInvoiceCoverageTest",
                     "StoreTest.TransBetweenStoreTest", "StoreTest.StocktakingCoverageTest");
+    private static final Set<String> SETTLEMENT_CLASSES =
+            Set.of("Invoice.SalesSettlementEndToEndTest", "Purches.PurchaseSettlementEndToEndTest");
+    private static final String ADDITION_PILOT_CLASS = "StoreTest.AdditionOrderTest";
+    private static final Set<String> ADDITION_PILOT_METHODS =
+            Set.of(
+                    ADDITION_PILOT_CLASS + "#AssertAgentRequired",
+                    "StoreTest.TransBetweenStoreTest#AssertToStoreRequired");
     private static final ThreadLocal<Lease> ACTIVE = new ThreadLocal<>();
     private static Run current;
 
@@ -24,6 +33,7 @@ public final class WorkerStoreRuntime {
         final BranchProfile profile;
         final Path project, output;
         final int cleanupWorkers;
+        boolean additionPilot;
         final Map<Long, WorkerStorePool> pools = new ConcurrentHashMap<>();
 
         Run(String id, BranchProfile profile, Path project, Path output, int cleanupWorkers) {
@@ -47,6 +57,26 @@ public final class WorkerStoreRuntime {
 
     public static boolean eligible(String type) {
         return ELIGIBLE.contains(type);
+    }
+
+    static boolean settlementEligible(String type, int workers) {
+        return workers == 1
+                && Boolean.getBoolean("fixture.stores.settlementSharing")
+                && SETTLEMENT_CLASSES.contains(type);
+    }
+
+    public static synchronized void enableAdditionValidationPilot(
+            Set<String> methods, int workers) {
+        if (current == null
+                || current.cleanupWorkers != 1
+                || !additionPilotSelection(methods, workers))
+            throw new IllegalStateException(
+                    "Worker store pilot requires the exact two validation methods and one worker");
+        current.additionPilot = true;
+    }
+
+    static boolean additionPilotSelection(Set<String> methods, int workers) {
+        return workers == 1 && ADDITION_PILOT_METHODS.equals(methods);
     }
 
     public static synchronized void startRun(
@@ -94,7 +124,11 @@ public final class WorkerStoreRuntime {
         synchronized (WorkerStoreRuntime.class) {
             run = current;
         }
-        if (!workerMode() || !eligible(type) || run == null) return null;
+        if (!workerMode()
+                || run == null
+                || !(eligible(type)
+                        || settlementEligible(type, run.cleanupWorkers)
+                        || (run.additionPilot && ADDITION_PILOT_CLASS.equals(type)))) return null;
         if (ACTIVE.get() != null)
             throw new IllegalStateException(
                     "A worker store class is already active on this thread");
@@ -187,11 +221,11 @@ public final class WorkerStoreRuntime {
 
     /** Called before the branch is removed or its profile is switched. */
     public static void finishRun() throws Exception {
-        int workers;
-        synchronized (WorkerStoreRuntime.class) {
-            workers = current == null ? 1 : current.cleanupWorkers;
-        }
-        finishRun(pools -> WorkerStoreRecovery.clean(pools, workers));
+        finishRun(pools -> WorkerStoreRecovery.clean(pools, 1));
+    }
+
+    public static void preserveRunForRecovery() throws Exception {
+        finishRun(pools -> {});
     }
 
     @FunctionalInterface

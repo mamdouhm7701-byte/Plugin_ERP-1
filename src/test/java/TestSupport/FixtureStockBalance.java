@@ -8,9 +8,12 @@ public final class FixtureStockBalance {
     private FixtureStockBalance() {}
 
     public static Object read(Map<String, Object> item, Supplier<Object> storeId) {
-        for (Object value : (List<?>) item.get("stores")) {
+        List<?> stores = (List<?>) item.get("stores");
+        if (stores.isEmpty()) throw new AssertionError("Owned store balance missing");
+        Object expectedStoreId = storeId.get();
+        for (Object value : stores) {
             Map<?, ?> row = (Map<?, ?>) value;
-            if (storeId.get().equals(row.get("storeId"))) return row.get("currentBalance");
+            if (expectedStoreId.equals(row.get("storeId"))) return row.get("currentBalance");
         }
         throw new AssertionError("Owned store balance missing");
     }

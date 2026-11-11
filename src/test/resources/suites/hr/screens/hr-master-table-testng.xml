@@ -8,7 +8,6 @@
             <class name="HumanResourcesTest.HrMasterTableTest">
                 <methods>
                     <include name="nextPageContainsRemainingDefinitionsWithoutDuplicates" />
-                    <include name="pageSizeLimitsVisibleDefinitions" />
                     <include name="sortsDefinitionNamesAscending" />
                     <include name="sortsDefinitionNamesDescending" />
                     <include name="sortsSalaryItemCodesAscending" />

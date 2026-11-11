@@ -55,15 +55,25 @@ final class StudioSmokeRun {
     }
 
     synchronized void requestStop() throws java.io.IOException {
+        requestStop(false);
+    }
+
+    synchronized void requestStop(boolean stopOnly) throws java.io.IOException {
         if (!active || stopRequested) return;
-        StudioStopControl.request(output);
+        if (stopOnly && phase.equals("cleanup"))
+            throw new IllegalStateException(
+                    "التنضيف بدأ بالفعل. تقدر توقف الجولات التالية بخيار إيقاف وتنضيف");
+        StudioStopControl.request(output, stopOnly);
         stopRequested = true;
         pauseRequested = false;
         if (phase.equals("cleanup")) {
             current = "تم طلب الإيقاف؛ بنكمّل التنضيف ومش هنبدأ جولات جديدة";
         } else {
             phase = "stopping";
-            current = "تم طلب الإيقاف؛ بنستنى الحالة الجارية وبعدها ننضف بيانات التجربة";
+            current =
+                    stopOnly
+                            ? "تم طلب الإيقاف فقط. بنستنى الخطوات الجارية تخلص"
+                            : "تم طلب الإيقاف؛ بنستنى الحالة الجارية وبعدها ننضف بيانات التجربة";
         }
     }
 
@@ -104,6 +114,18 @@ final class StudioSmokeRun {
         if (stopRequested && code < 2) {
             phase = "stopped";
             current = "تم إيقاف التشغيل وتنضيف بيانات التجربة";
+        }
+        if (stopRequested) {
+            try {
+                var marker =
+                        new JSONObject(Files.readString(output.resolve("round-completion.json")));
+                if (StudioStopControl.stoppedWithoutCleanup(marker)) {
+                    phase = "stopped-only";
+                    current = "تم إيقاف التشغيل. تقدر تراجع بقايا التجربة من شاشة التنضيف";
+                }
+            } catch (java.io.IOException | JSONException unavailable) {
+                // Keep the unconfirmed outcome if the child never saved its completion.
+            }
         }
     }
 

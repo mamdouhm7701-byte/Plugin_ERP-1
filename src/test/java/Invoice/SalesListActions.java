@@ -9,6 +9,26 @@ import org.testng.Assert;
 public abstract class SalesListActions extends SalesScenarioTest {
     protected String seedDate;
 
+    protected final void withReadOnlyInvoicePair(Runnable checks) {
+        if (!"class".equals(System.getProperty("fixture.dataset.scope", "case"))) {
+            checks.run();
+            return;
+        }
+        data.classDatasetFixtures(
+                "browse-pair",
+                () -> {
+                    var a = seed(1);
+                    var b = seed(2);
+                    try {
+                        data.verifyDatasetInvoices(data.customer(), Set.of(a.id(), b.id()));
+                    } catch (RuntimeException | AssertionError failure) {
+                        throw new AssertionError("dataset تلوّث", failure);
+                    }
+                    checks.run();
+                    return null;
+                });
+    }
+
     protected void ownCustomerFilterReturnsOnlyOwnDocuments() {
         var a = seed(1);
         var b = seed(2);
@@ -78,9 +98,7 @@ public abstract class SalesListActions extends SalesScenarioTest {
     }
 
     protected void paginationHasNoDuplicatesAndReturnsToFirst() {
-        Set<Object> expected = new HashSet<>();
-        for (int i = 0; i < 26; i++) expected.add(seed(i).id());
-        page.slListScope(data.customer().name());
+        Set<Object> expected = openPaginationDataset();
         var list = new InvoicListPage(driver);
         list.setInvoicePageSize(25);
         new org.openqa.selenium.support.ui.WebDriverWait(driver, java.time.Duration.ofSeconds(35))
@@ -108,6 +126,13 @@ public abstract class SalesListActions extends SalesScenarioTest {
         list.goToPreviousInvoicePage();
         page.slWaitListIds(first);
         Assert.assertEquals(list.getCurrentInvoicePageNumber(), 1);
+    }
+
+    protected Set<Object> openPaginationDataset() {
+        var expected = new HashSet<Object>();
+        for (int i = 0; i < 26; i++) expected.add(seed(i).id());
+        page.slListScope(data.customer().name());
+        return expected;
     }
 
     protected void sortingCodeKeepsOwnedRecords() {

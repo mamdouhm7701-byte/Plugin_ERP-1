@@ -101,12 +101,18 @@ final class PurchaseDocumentForm {
     }
 
     void puFormReady() {
-        ready.until(
+        awaitDocumentDate();
+    }
+
+    private String awaitDocumentDate() {
+        return ready.until(
                 d -> {
                     var doc = owner.puDocument();
                     return doc != null
-                            && doc.get("transactionDate") instanceof String date
-                            && !date.isBlank();
+                                    && doc.get("transactionDate") instanceof String date
+                                    && !date.isBlank()
+                            ? date
+                            : null;
                 });
     }
 
@@ -123,8 +129,7 @@ final class PurchaseDocumentForm {
     }
 
     String puDocumentDate() {
-        owner.puFormReady();
-        return owner.puDocument().get("transactionDate").toString().substring(0, 10);
+        return awaitDocumentDate().substring(0, 10);
     }
 
     void puDiscount(String value, boolean percentage) {

@@ -46,6 +46,19 @@ public class WaitActions extends BaseAction {
                 });
     }
 
+    public static String awaitSecondaryTab(WebDriver driver, String mainTab, Duration timeout) {
+        return new WebDriverWait(driver, timeout)
+                .until(
+                        d -> {
+                            var handles = d.getWindowHandles();
+                            if (handles.size() <= 1) return null;
+                            return handles.stream()
+                                    .filter(h -> !h.equals(mainTab))
+                                    .findFirst()
+                                    .orElse(null);
+                        });
+    }
+
     public void switchToNewTab() {
         switchToNewTab(Set.of(driver.getWindowHandle()));
     }
@@ -76,9 +89,13 @@ public class WaitActions extends BaseAction {
     }
 
     public void waitForOverlayToDisappear() {
+        waitForOverlayToDisappear("overlay-ready");
+    }
+
+    public void waitForOverlayToDisappear(String timingTarget) {
         Plugin_ERP.Util.RunPerformance.request(
                 "ui-wait",
-                "overlay-ready",
+                timingTarget,
                 () -> {
                     awaitOverlay();
                     return null;
@@ -123,14 +140,9 @@ public class WaitActions extends BaseAction {
     }
 
     public void waitForScreenReady(By locator) {
-
-        waitForOverlayToDisappear();
-
-        wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
-
+        waitForOverlayToDisappear("overlay-ready:screen-before-clickable");
         wait.until(ExpectedConditions.elementToBeClickable(locator));
-
-        waitForOverlayToDisappear();
+        waitForOverlayToDisappear("overlay-ready:screen-after-clickable");
     }
 
     // الانتظار هنا للتعديل على الفواتير لانه بينتظر الحفظ والطباعه والصفوف ترجع

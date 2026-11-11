@@ -238,8 +238,11 @@ public class BusinessMatrixSuiteListener
         Round round = rounds.get(suite.getName());
         if (round == null) return;
         boolean executed = active != null;
+        var roundRun = active;
         BusinessStabilityChild.reportBeforeCleanup();
         finishActive();
+        boolean deferred = roundRun != null && roundRun.cleanupDeferred();
+        boolean cleaned = executed && blocked == null && !deferred;
         completed.add(
                 Map.of(
                         "suite",
@@ -247,7 +250,7 @@ public class BusinessMatrixSuiteListener
                         "prepared",
                         executed,
                         "cleaned",
-                        executed && blocked == null,
+                        cleaned,
                         "retainedAudit",
                         round.scope().retainedAudit(),
                         "completion",
@@ -255,19 +258,17 @@ public class BusinessMatrixSuiteListener
                                 ? "NOT_STARTED"
                                 : blocked != null
                                         ? "RECOVERY_REQUIRED"
-                                        : round.scope().retainedAudit()
-                                                ? "RETAINED_AUDIT"
-                                                : "CLEANED"));
+                                        : deferred
+                                                ? "CLEANUP_DEFERRED"
+                                                : round.scope().retainedAudit()
+                                                        ? "RETAINED_AUDIT"
+                                                        : "CLEANED"));
         try {
             saveSummary();
         } catch (Exception failure) {
             blocked = failure;
         }
-        System.out.println(
-                "[انتهت جولة البيزنس] "
-                        + suite.getName()
-                        + " | تنظيف مؤكد: "
-                        + (executed && blocked == null));
+        System.out.println("[انتهت جولة البيزنس] " + suite.getName() + " | تنظيف مؤكد: " + cleaned);
     }
 
     private void saveSummary() throws Exception {

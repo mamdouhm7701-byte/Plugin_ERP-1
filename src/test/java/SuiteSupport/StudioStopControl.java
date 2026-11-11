@@ -14,17 +14,42 @@ final class StudioStopControl implements IInvokedMethodListener, IMethodIntercep
     private static final String STOP_PATH = "erp.studio.stop.file";
 
     static void request(Path output) throws IOException {
+        request(output, false);
+    }
+
+    static void request(Path output, boolean stopOnly) throws IOException {
         Files.createDirectories(output);
+        Path pending = Files.createTempFile(output, "stop-", ".tmp");
         try {
             Files.writeString(
-                    output.resolve(FILE),
+                    pending,
                     new org.json.JSONObject()
                             .put("requestedAt", Instant.now().toString())
-                            .toString(),
-                    StandardOpenOption.CREATE_NEW);
+                            .put("stopOnly", stopOnly)
+                            .toString());
+            Files.move(pending, output.resolve(FILE));
         } catch (FileAlreadyExistsException alreadyRequested) {
-            // Repeated clicks are idempotent; preserve the original request time.
+            // The first request owns the stop mode.
+        } finally {
+            Files.deleteIfExists(pending);
         }
+    }
+
+    static boolean stopOnly() {
+        String file = System.getProperty(STOP_PATH, "");
+        if (file.isBlank() || !Files.isRegularFile(Path.of(file))) return false;
+        try {
+            return new org.json.JSONObject(Files.readString(Path.of(file))).optBoolean("stopOnly");
+        } catch (IOException failure) {
+            throw new java.io.UncheckedIOException(
+                    "Could not read the requested stop mode", failure);
+        }
+    }
+
+    static boolean stoppedWithoutCleanup(org.json.JSONObject completion) {
+        return completion.optBoolean("stopped")
+                && completion.optBoolean("stopOnly")
+                && Boolean.FALSE.equals(completion.opt("cleaned"));
     }
 
     static boolean requested() {

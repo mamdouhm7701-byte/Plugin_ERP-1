@@ -23,8 +23,8 @@ public final class RestaurantDiscountReportContentTest extends SpecialSalesScena
 
     @BeforeMethod(alwaysRun = true)
     @Override
-    public void scenario() {
-        if (!sourceAttempted) super.scenario();
+    public void scenario(java.lang.reflect.Method method) {
+        if (!sourceAttempted) super.scenario(method);
     }
 
     private void prepareReport() {

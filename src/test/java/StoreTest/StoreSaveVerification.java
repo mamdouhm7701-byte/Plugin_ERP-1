@@ -98,15 +98,10 @@ final class StoreSaveVerification {
     }
 
     void verifyReport(StoreTestData.Record record) {
-        new WebDriverWait(owner.caseDriver(), Duration.ofSeconds(40))
-                .until(d -> d.getWindowHandles().size() > 1);
-        owner.caseDriver()
-                .switchTo()
-                .window(
-                        owner.caseDriver().getWindowHandles().stream()
-                                .filter(h -> !h.equals(owner.mainWindow))
-                                .findFirst()
-                                .orElseThrow());
+        String report =
+                Plugin_ERP.Bots.WaitActions.awaitSecondaryTab(
+                        owner.caseDriver(), owner.mainWindow, Duration.ofSeconds(40));
+        owner.caseDriver().switchTo().window(report);
         try {
             owner.page.utilitesReportReady();
             owner.page.AssertTextInReport(owner.item.name());

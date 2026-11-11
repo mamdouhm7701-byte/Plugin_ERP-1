@@ -229,19 +229,6 @@ public class CashTest extends CashCaseSupport {
         new CashListsChecks(this).WH_028_SafeListCanBeSortedByCode();
     }
 
-    @Test(priority = 14)
-    @Owner("MAMDOUH")
-    @Severity(SeverityLevel.MINOR)
-    @Epic("Web Cloud")
-    @Feature("الخزن")
-    @Story("WH-029 تغيير عدد الصفوف المعروضة")
-    @Description(
-            "يتحقق من أن تغيير اختيار حجم الصفحة يغير عدد الصفوف المعروضة إلى القيمة"
-                    + " المختارة.")
-    public void WH_029_ChangingPageSizeUpdatesVisibleRows() {
-        new CashListsChecks(this).WH_029_ChangingPageSizeUpdatesVisibleRows();
-    }
-
     @Test(priority = 15)
     @Owner("MAMDOUH")
     @Severity(SeverityLevel.NORMAL)

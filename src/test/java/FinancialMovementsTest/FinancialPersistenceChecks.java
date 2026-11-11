@@ -91,13 +91,9 @@ final class FinancialPersistenceChecks {
                     0);
         }
         if (print) {
-            new WebDriverWait(owner.caseDriver(), Duration.ofSeconds(30))
-                    .until(d -> d.getWindowHandles().size() > 1);
             String report =
-                    owner.caseDriver().getWindowHandles().stream()
-                            .filter(h -> !h.equals(owner.mainWindow))
-                            .findFirst()
-                            .orElseThrow();
+                    Plugin_ERP.Bots.WaitActions.awaitSecondaryTab(
+                            owner.caseDriver(), owner.mainWindow, Duration.ofSeconds(30));
             owner.caseDriver().switchTo().window(report);
             try {
                 owner.page.awaitReport();

@@ -70,9 +70,7 @@ public class PriceListActions extends BaseAction {
             By buttonLocator =
                     By.xpath("//tr[@aria-rowindex='" + code + "']//td[@aria-colindex='5']//button");
 
-            wait.until(ExpectedConditions.elementToBeClickable(buttonLocator));
-
-            driver.findElement(buttonLocator).click();
+            wait.until(ExpectedConditions.elementToBeClickable(buttonLocator)).click();
         }
     }
 

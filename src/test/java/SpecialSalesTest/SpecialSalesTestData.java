@@ -143,6 +143,10 @@ final class SpecialSalesTestData implements AutoCloseable {
         branchStores().changeBranchStore(link, add);
     }
 
+    Record itemInDefaultStore() {
+        return definitions.item(1, false);
+    }
+
     Map<String, Object> itemValues() {
         return definitions.itemValues();
     }

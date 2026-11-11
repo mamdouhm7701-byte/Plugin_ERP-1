@@ -122,11 +122,13 @@ public class DealerScenarioTest extends BaseTest {
                 || (testClass.equals("SupplierTest")
                         && List.of("AddSupplierFirstPage", "Edit").contains(scenario))) {
             String type = testClass.equals("CustomersTest") ? "Customers" : "Suppliers";
+            String nature = type.equals("Customers") ? "Sales" : "Purch";
+            data().useProfileReferences(nature);
             data().area();
             data().account();
             data().classification(type);
             data().mainDealer(type);
-            data().agent(type.equals("Customers") ? "Sales" : "Purch");
+            data().agent(nature);
         }
     }
 

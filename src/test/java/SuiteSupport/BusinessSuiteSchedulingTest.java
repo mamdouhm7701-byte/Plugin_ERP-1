@@ -119,6 +119,56 @@ public final class BusinessSuiteSchedulingTest {
     }
 
     @Test
+    public void finalOrderingOnlyReordersReviewedParallelClasses() throws Exception {
+        var suites = BusinessSuiteScheduling.partition(source(), 3);
+        var parallel = suites.get(1).getTests().getFirst();
+        var first = parallel.getXmlClasses().getFirst();
+        var second = parallel.getXmlClasses().getLast();
+        var verification = List.copyOf(suites.getFirst().getTests().getFirst().getXmlClasses());
+        var exclusive = List.copyOf(suites.getLast().getTests().getFirst().getXmlClasses());
+        var file = java.nio.file.Files.createTempFile("final-scheduling-", ".json");
+        String previous = System.getProperty("suite.timings.file");
+        String previousOrder = System.getProperty("suite.longestFirst");
+        try {
+            java.nio.file.Files.writeString(
+                    file,
+                    new org.json.JSONObject(
+                                    java.util.Map.of(
+                                            "measurements",
+                                            List.of(
+                                                    java.util.Map.of(
+                                                            "operation",
+                                                            "invocation",
+                                                            "target",
+                                                            second.getName() + ".setup",
+                                                            "totalMilliseconds",
+                                                            500,
+                                                            "failedCalls",
+                                                            0))))
+                            .toString());
+            System.setProperty("suite.timings.file", file.toString());
+            System.setProperty("suite.longestFirst", "true");
+            parallel.setThreadCount(1);
+            BusinessSuiteScheduling.orderFinalSelection(suites);
+            Assert.assertEquals(parallel.getXmlClasses(), List.of(first, second));
+
+            parallel.setThreadCount(3);
+            BusinessSuiteScheduling.orderFinalSelection(suites);
+            Assert.assertSame(parallel.getXmlClasses().getFirst(), second);
+            Assert.assertSame(parallel.getXmlClasses().getLast(), first);
+            Assert.assertEquals(
+                    suites.getFirst().getTests().getFirst().getXmlClasses(), verification);
+            Assert.assertEquals(suites.getLast().getTests().getFirst().getXmlClasses(), exclusive);
+        } finally {
+            if (previous == null) System.clearProperty("suite.timings.file");
+            else System.setProperty("suite.timings.file", previous);
+            if (previousOrder == null) System.clearProperty("suite.longestFirst");
+            else System.setProperty("suite.longestFirst", previousOrder);
+            java.nio.file.Files.delete(file);
+        }
+    }
+
+    @Test
     public void oneWorkerKeepsOriginalOrderAndUnsupportedCountsStop() {
         var source = source();
         Assert.assertSame(BusinessSuiteScheduling.partition(source, 1), source);

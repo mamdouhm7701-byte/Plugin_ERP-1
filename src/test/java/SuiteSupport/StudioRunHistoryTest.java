@@ -71,6 +71,11 @@ public final class StudioRunHistoryTest {
         Assert.assertEquals(history.list("", false).getJSONObject(0).getString("phase"), "stopped");
         Assert.assertTrue(history.list("", false).getJSONObject(0).getBoolean("canRetry"));
 
+        Files.writeString(
+                marker, "{\"cleaned\":false,\"exitCode\":2,\"stopped\":true,\"stopOnly\":true}");
+        Assert.assertEquals(
+                history.list("", false).getJSONObject(0).getString("phase"), "stopped-only");
+
         Files.writeString(marker, "{\"cleaned\":false,\"exitCode\":2}");
         Assert.assertFalse(history.list("", false).getJSONObject(0).getBoolean("canRetry"));
         Assert.expectThrows(IllegalStateException.class, () -> history.retry(RUN));

@@ -6,9 +6,11 @@ import static Purches.PurchaseFixtureEndpoints.*;
 
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -43,6 +45,51 @@ final class PurchaseTestData implements AutoCloseable {
         new TestSupport.FixtureContextGuard(driver, origin, sessionBranchId).verify();
     }
 
+    private boolean browsePairScope;
+
+    void withBrowsePairFixtures(Runnable action) {
+        boolean previous = browsePairScope;
+        browsePairScope =
+                "class".equals(System.getProperty("fixture.purchase.browse.scope", "case"));
+        try {
+            action.run();
+        } finally {
+            browsePairScope = previous;
+        }
+    }
+
+    void verifyBrowsePair(Record a, Record b) {
+        if (!browsePairScope) return;
+        Object supplierId = supplier().id();
+        String dealerId =
+                java.net.URLEncoder.encode(
+                        supplierId.toString(), java.nio.charset.StandardCharsets.UTF_8);
+        Object entity =
+                call(
+                                "get",
+                                "PurchaseLists?pageNumber=1&pageSize=50&transactionType=Purch&dealerId="
+                                        + dealerId,
+                                fields())
+                        .get("entity");
+        if (!(entity instanceof Map<?, ?> result)
+                || !(result.get("totalRecords") instanceof Number total)
+                || total.intValue() != 2
+                || !(result.get("pageData") instanceof List<?> rows)
+                || rows.size() != 2)
+            throw new AssertionError("Purchase browse dataset: expected exactly two invoices");
+        var actual = new HashSet<Object>();
+        for (Object value : rows) if (value instanceof Map<?, ?> row) actual.add(row.get("id"));
+        if (!actual.equals(Set.of(a.id(), b.id())))
+            throw new AssertionError("Purchase browse dataset: unexpected invoice IDs");
+        for (var invoice : List.of(a, b)) {
+            var stored = read(invoice);
+            if (stored == null
+                    || !Boolean.FALSE.equals(stored.get("isPosted"))
+                    || !supplierId.equals(stored.get("dealerId")))
+                throw new AssertionError("Purchase browse dataset: invoice state changed");
+        }
+    }
+
     String fixtureKey(String key) {
         boolean shared =
                 key.startsWith("store-")
@@ -53,7 +100,11 @@ final class PurchaseTestData implements AutoCloseable {
                         || key.startsWith("account-main-pool-")
                         || key.startsWith("account-main-store-")
                         || key.startsWith("account-sub-store-");
-        return shared ? key : scenarioScope + key;
+        return shared ? key : fixtureScope() + key;
+    }
+
+    private String fixtureScope() {
+        return browsePairScope ? "class-browse-pair-" : scenarioScope;
     }
 
     PurchaseTestData(WebDriver driver) {
@@ -218,7 +269,7 @@ final class PurchaseTestData implements AutoCloseable {
                         quantity,
                         paid,
                         salesAgent,
-                        "REF-" + scenarioScope + index + "-" + suffix);
+                        "REF-" + fixtureScope() + index + "-" + suffix);
     }
 
     void deleteOwned(Record record) {

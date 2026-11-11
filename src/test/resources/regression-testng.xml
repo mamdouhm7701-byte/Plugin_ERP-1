@@ -847,7 +847,6 @@
             </class>
             <class name="Invoice.InvoiceListTestCases">
                 <methods>
-                    <include name="AdjacentInvoicePagesHaveDistinctRowsAndReturnToFirst" />
                     <include name="BroadValidInvoiceDateRangeKeepsTheInvoiceListAvailable" />
                     <include name="BrowseInvoiceListShowsDefaultRows" />
                     <include name="ChangingAppliedFilterRefreshesResults" />
@@ -858,21 +857,11 @@
                     <include name="EmptyFiltersAndRefreshKeepInvoiceListHealthy" />
                     <include name="ExportInvoiceListToExcel" />
                     <include name="ExportInvoiceListToPdf" />
-                    <include name="FilterCanBeAppliedFromAdvancedPage" />
                     <include name="InvalidInvoiceDateRangeDoesNotReturnMisleadingRows" />
                     <include name="InvoiceDropdownFilterCanSelectAnExistingOption" />
                     <include name="InvoiceListTableShowsColumnsAndAlignedRows" />
                     <include name="InvoiceMovementTypeCanBeFilteredAndResetToAll" />
-                    <include name="InvoicePageSizeCanBeSelected" />
-                    <include name="InvoicePageSizeOptionsAreExpected" />
-                    <include name="InvoiceRowsDoNotRepeatAcrossAdjacentPages" />
-                    <include name="InvoiceTablePageSizeCanExceedSmallResultSet" />
-                    <include name="LastInvoicePageDisablesNext" />
                     <include name="NotFoundInvoiceTextFiltersShowEmptyState" />
-                    <include name="PageSizeWorksWithFilterAndSortAndSmallResultSet" />
-                    <include name="PaginationCanOpenAnExplicitPageNumber" />
-                    <include name="PaginationMovesForwardAndBack" />
-                    <include name="PaginationPreservesFilterAndSortAndResetsPageForNewFilter" />
                     <include name="PartialCodeFilterReturnsOnlyMatchingRows" />
                     <include name="PaymentStatusAllRestoresUnrestrictedResults" />
                     <include name="PaymentStatusFilterShowsOnlySelectedStatus" />
@@ -881,7 +870,6 @@
                     <include name="ResetInvoiceFiltersReturnsToDefaultResults" />
                     <include name="SortingByDateColumn" />
                     <include name="SortingInvoiceCodeAscendingAndDescending" />
-                    <include name="SwitchingPageNumberAndPageSizeFromLaterPageWorks" />
                     <include name="ValidAndSingleDayInvoiceDateRangesAreAccepted" />
                 </methods>
             </class>
@@ -1034,8 +1022,6 @@
                     <include name="notesFilterFindsOwnedDocument" />
                     <include name="ownCustomerFilterReturnsOnlyOwnDocuments" />
                     <include name="ownedAgentFilterKeepsOnlyOwnDocuments" />
-                    <include name="pageSizeKeepsOwnedResults" />
-                    <include name="paginationHasNoDuplicatesAndReturnsToFirst" />
                     <include name="paymentStatusesMatchOwnedAmounts" />
                     <include name="singleDayDateRangeKeepsOwnDocuments" />
                     <include name="sortingCodeKeepsOwnedRecords" />
@@ -1190,7 +1176,6 @@
                     <include name="AR_023_DeleteOnlyOwnedArea" />
                     <include name="AR_024_CancelDeleteOfOwnedArea" />
                     <include name="AR_028_AreaListCanBeSortedByCode" />
-                    <include name="AR_029_ChangingPageSizeUpdatesVisibleRows" />
                     <include name="AR_030_NavigateAreaPagesWhenAvailable" />
                     <include name="AR_032_AreaPersistsAfterBrowserRefresh" />
                     <include name="AR_035_ReopeningAreaListDoesNotDuplicateRecord" />
@@ -1262,7 +1247,6 @@
                     <include name="WH_023_DeleteOnlyOwnedTestSafe" />
                     <include name="WH_024_CancelDeleteOfOwnedTestSafe" />
                     <include name="WH_028_SafeListCanBeSortedByCode" />
-                    <include name="WH_029_ChangingPageSizeUpdatesVisibleRows" />
                     <include name="WH_030_NavigateSafeListPagesWhenAvailable" />
                     <include name="WH_031_NewSafeAppearsAfterListRefresh" />
                     <include name="WH_032_SafePersistsAfterBrowserRefresh" />
@@ -1562,7 +1546,6 @@
                     <include name="exactCodeFilter" />
                     <include name="exportsExcel" />
                     <include name="exportsPdf" />
-                    <include name="pageSizePreservesResults" />
                     <include name="referenceFilter" />
                     <include name="sortKeepsOwnedDocuments" />
                     <include name="supplierFilterIsOwned" />
@@ -1571,7 +1554,6 @@
             </class>
             <class name="Purches.PurchaseListFilterValuesTest">
                 <methods>
-                    <include name="adjacentPagesKeepOwnedRowsDistinct" />
                     <include name="documentTypeShowsOnlyMatchingOwnedRows" />
                     <include name="paymentStatusShowsOnlyMatchingOwnedRows" />
                 </methods>

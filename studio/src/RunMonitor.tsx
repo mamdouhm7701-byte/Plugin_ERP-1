@@ -42,7 +42,7 @@ export function RunMonitor({
           ? 1
           : run.phase === "cleanup"
             ? 2
-            : run.phase === "blocked"
+            : run.phase === "blocked" || run.phase === "stopped-only"
               ? -1
               : 3;
   return (

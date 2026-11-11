@@ -21,8 +21,8 @@ public final class PointCustomerReportContentTest extends SpecialSalesScenario {
 
     @Override
     @BeforeMethod(alwaysRun = true)
-    public void scenario() {
-        if (control == null) super.scenario();
+    public void scenario(java.lang.reflect.Method method) {
+        if (control == null) super.scenario(method);
         else requirePreparedSession();
     }
 

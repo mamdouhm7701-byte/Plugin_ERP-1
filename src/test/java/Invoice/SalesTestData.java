@@ -6,9 +6,11 @@ import static Invoice.SalesFixtureEndpoints.*;
 
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -43,6 +45,63 @@ final class SalesTestData implements AutoCloseable {
         new TestSupport.FixtureContextGuard(driver, origin, sessionBranchId).verify();
     }
 
+    private String classDatasetScope;
+
+    static boolean usesClassPaginationDataset() {
+        return "class"
+                .equals(
+                        System.getProperty(
+                                "fixture.pagination.scope",
+                                System.getProperty("fixture.dataset.scope", "case")));
+    }
+
+    <T> T paginationFixtures(java.util.function.Supplier<T> fixtures) {
+        return withDatasetScope(
+                usesClassPaginationDataset() ? "class-pagination-" : null, fixtures);
+    }
+
+    <T> T classDatasetFixtures(String dataset, java.util.function.Supplier<T> fixtures) {
+        return withDatasetScope(
+                "class".equals(System.getProperty("fixture.dataset.scope", "case"))
+                        ? "class-" + dataset + "-"
+                        : null,
+                fixtures);
+    }
+
+    private <T> T withDatasetScope(String scope, java.util.function.Supplier<T> fixtures) {
+        String previous = classDatasetScope;
+        classDatasetScope = scope;
+        try {
+            return fixtures.get();
+        } finally {
+            classDatasetScope = previous;
+        }
+    }
+
+    void verifyDatasetInvoices(Record customer, Set<Object> expected) {
+        String dealerId =
+                java.net.URLEncoder.encode(
+                        customer.id().toString(), java.nio.charset.StandardCharsets.UTF_8);
+        Object entity =
+                call(
+                                "get",
+                                "SalesTransactions?pageNumber=1&pageSize=50&dealerId=" + dealerId,
+                                fields())
+                        .get("entity");
+        if (!(entity instanceof Map<?, ?> result)
+                || !(result.get("totalRecords") instanceof Number total)
+                || !(result.get("pageData") instanceof List<?> rows)
+                || total.intValue() != expected.size()
+                || rows.size() != expected.size())
+            throw new AssertionError("Unexpected dataset invoice count");
+        var actual = new HashSet<Object>();
+        for (Object value : rows) {
+            if (!(value instanceof Map<?, ?> row) || !actual.add(row.get("id")))
+                throw new AssertionError("Duplicate or invalid dataset invoice");
+        }
+        if (!actual.equals(expected)) throw new AssertionError("Unexpected dataset invoice IDs");
+    }
+
     String fixtureKey(String key) {
         boolean shared =
                 key.startsWith("store-")
@@ -52,7 +111,7 @@ final class SalesTestData implements AutoCloseable {
                         || key.startsWith("account-main-pool-")
                         || key.startsWith("account-main-store-")
                         || key.startsWith("account-sub-store-");
-        return shared ? key : scenarioScope + key;
+        return shared ? key : (classDatasetScope == null ? scenarioScope : classDatasetScope) + key;
     }
 
     SalesTestData(WebDriver driver) {
@@ -165,6 +224,10 @@ final class SalesTestData implements AutoCloseable {
 
     Map<String, Object> itemValues() {
         return definitions.itemValues();
+    }
+
+    Record itemInPrimaryStore() {
+        return definitions.stockedItem(1, false);
     }
 
     Record item(int index) {

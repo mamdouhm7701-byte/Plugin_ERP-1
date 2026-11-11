@@ -2954,5 +2954,27 @@
     "verification_log": "target/studio-integration-qa/pause.log",
     "source_head": "366a89ef5390ef870e3c122b6cf4633278efaaab",
     "baseline_advanced": false
+  },
+  "studio_stop_options": {
+    "scope": "Local stop-only and stop-and-clean options, retained branch and worker-store recovery, and history outcome",
+    "baseline_advanced": false,
+    "source_head": "33ceea2e33dc1bff32009970214ff173773a7152",
+    "verification": "40 focused TestNG tests, frontend type-check and production bundle passed. The repository-wide maintainability check reports three unrelated existing oversized fixture files. No live ERP execution.",
+    "verification_log": "target/studio-integration-qa/stop-options.log"
+  },
+  "studio_large_report_delivery": {
+    "verification": "16 focused Java contracts, two workflow-action tests, and YAML environment mapping passed. Local Drive configuration keys present. Live Gmail and Drive were not exercised.",
+    "baseline_advanced": false,
+    "scope": "Reuse shared Gmail attachment budget and pass existing Drive secrets to the GitHub live runner when mail is selected",
+    "source_head": "33ceea2e33dc1bff32009970214ff173773a7152",
+    "verification_log": "target/studio-integration-qa/drive-contract.log"
+  },
+  "studio_gmail_testng_delivery": {
+    "baseline_advanced": false,
+    "scope": "Route TestNG ZIPs containing blocked JavaScript through private Drive links; attach the standalone TestNG email report within budget on Drive failure; retain SMTP diagnostics",
+    "source_head": "33ceea2e33dc1bff32009970214ff173773a7152",
+    "verification": "17 focused Java checks, TypeScript and Vite build passed. A local rehearsal on copies of the saved run archives selected Allure ZIP and the standalone TestNG ZIP when Drive failed. Gmail authentication succeeded; Drive OAuth refresh returned HTTP 400.",
+    "verification_log": "target/studio-integration-qa/gmail-script-routing.log",
+    "activation": "Restart Studio and resend from history. Full TestNG links require reauthorizing Drive. No email was submitted and no report was uploaded during verification."
   }
 }

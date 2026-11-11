@@ -53,8 +53,12 @@ public abstract class SpecialSalesScenario extends BaseTest {
         return true;
     }
 
+    protected SpecialSalesTestData.Record prepareDefaultItem(java.lang.reflect.Method method) {
+        return data.item(1);
+    }
+
     @BeforeMethod(alwaysRun = true)
-    public void scenario() {
+    public void scenario(java.lang.reflect.Method method) {
         requirePreparedSession();
         if (data == null)
             throw new org.testng.SkipException(
@@ -65,7 +69,7 @@ public abstract class SpecialSalesScenario extends BaseTest {
                 data.read(customer).get("isTaxable"), Boolean.TRUE, "مطابقة تطبيق الضريبة");
         org.testng.Assert.assertEquals(
                 data.read(customer).get("isOnTheFly"), Boolean.FALSE, "مطابقة نوع العميل");
-        item = useDefaultDraft() ? data.item(1) : null;
+        item = useDefaultDraft() ? prepareDefaultItem(method) : null;
         defaults = data.configureOwnedDefaults(customer);
         if (useDefaultDraft()) restartPage();
     }

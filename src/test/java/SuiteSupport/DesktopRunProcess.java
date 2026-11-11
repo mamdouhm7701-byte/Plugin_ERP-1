@@ -1,12 +1,11 @@
 /* شرح الملف: يبدأ التشغيل المختار في عملية مستقلة ويعرض سجلها، ويحافظ على بيانات الاسترجاع عند حدوث مشكلة. */
 package SuiteSupport;
 
-import org.json.JSONObject;
-
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.util.*;
 import java.util.function.Consumer;
+import org.json.JSONObject;
 
 final class DesktopRunProcess {
     private DesktopRunProcess() {}
@@ -60,6 +59,9 @@ final class DesktopRunProcess {
                         "-Derp.studio.stop.file=" + folder.resolve(StudioStopControl.FILE),
                         "-Derp.studio.owner.pid=" + ProcessHandle.current().pid(),
                         "-Dvideo.enabled=" + options.recordVideo(),
+                        "-Dfixture.pagination.scope=" + options.paginationScope(),
+                        "-Dfixture.dataset.scope="
+                                + (options.shareSalesBrowseData() ? "class" : "case"),
                         "-Dvideo.folder=" + folder.resolve("video").toAbsolutePath(),
                         "-Derp.rerun.store=" + folder.resolve("rerun-context").toAbsolutePath(),
                         "-Dreport.mail.enabled=" + false));

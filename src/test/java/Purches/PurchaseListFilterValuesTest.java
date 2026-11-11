@@ -129,30 +129,6 @@ public final class PurchaseListFilterValuesTest extends PurchaseScenarioTest {
                 date);
     }
 
-    @Test
-    @Story("صفحتي استعراض المشتريات تعرضان فواتير المورد مرة واحدة")
-    @Description(
-            "جهّز 16 فاتورة لمورد واحد، واعرض 15 في الصفحة. راجع أول 15 كودًا بالترتيب، ثم الكود"
-                    + " الباقي في الصفحة التالية. ارجع للصفحة الأولى وتأكد من عودة نفس الأكواد بنفس"
-                    + " ترتيبها.")
-    public void adjacentPagesKeepOwnedRowsDistinct() {
-        String date = page.puListFixtureDate();
-        var rows = new ArrayList<ExpectedRow>();
-        for (int index = 1; index <= PAGE_SIZE + 1; index++)
-            rows.add(seed(index, TypeFilter.INVOICE, date, "0"));
-        rows.sort(Comparator.comparing(row -> new BigDecimal(row.code())));
-        var first = rows.subList(0, PAGE_SIZE);
-        var last = rows.subList(PAGE_SIZE, rows.size());
-        page.puListScope(data.supplier().name());
-        page.puPageSize(PAGE_SIZE);
-        page.puSort("الكود", true);
-        verifyPage(first);
-        page.puNextPage();
-        verifyPage(last);
-        page.puPreviousPage();
-        verifyPage(first);
-    }
-
     private ExpectedRow seed(int index, TypeFilter type, String date, String paid) {
         var record = data.seedPurchase(index, type.kind.endpoint, date, "1", paid);
         var saved = data.read(record);

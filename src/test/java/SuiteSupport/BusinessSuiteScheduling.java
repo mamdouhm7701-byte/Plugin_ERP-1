@@ -24,12 +24,32 @@ final class BusinessSuiteScheduling {
                         independent.add(type);
                     else exclusive.add(type);
                 }
-            ClassTimingOrder.sort(independent);
             add(result, suite.getName() + " / verify", verification, 1);
             add(result, suite.getName() + " / owned parallel", independent, workers);
             add(result, suite.getName() + " / exclusive", exclusive, 1);
         }
         return result;
+    }
+
+    static void orderFinalSelection(List<XmlSuite> suites) {
+        for (var suite : suites) {
+            for (var test : suite.getTests()) {
+                var classes = test.getXmlClasses();
+                if (test.getParallel() == XmlSuite.ParallelMode.CLASSES
+                        && test.getThreadCount() > 1
+                        && classes.size() > 1
+                        && classes.stream()
+                                .allMatch(
+                                        type ->
+                                                BranchIsolationListener.independent(
+                                                        type.getName()))) {
+                    var ordered = new ArrayList<>(classes);
+                    ClassTimingOrder.sort(ordered);
+                    test.setXmlClasses(ordered);
+                }
+            }
+            orderFinalSelection(suite.getChildSuites());
+        }
     }
 
     private static void add(

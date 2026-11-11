@@ -267,7 +267,7 @@ public class XmlReviewSuiteListener extends NativeInteractiveSuiteListener
             round.suiteMillis = (cleanupStarted - round.executionStarted) / 1_000_000;
         try {
             if (round.preparation != null) round.preparation.onExecutionFinish();
-            round.finished = round.ready;
+            round.finished = round.ready && !round.preparation.cleanupDeferred();
             if (Plugin_ERP.Util.RunEnvironmentGate.current().block().isPresent())
                 blocked = "Environment blocked further policies";
         } catch (Exception | AssertionError failure) {

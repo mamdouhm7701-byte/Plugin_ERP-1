@@ -1,10 +1,9 @@
 package SuiteSupport;
 
+import java.nio.file.Path;
 import org.json.JSONObject;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.nio.file.Path;
 
 public final class StudioRunOptionsTest {
     @Test
@@ -59,12 +58,20 @@ public final class StudioRunOptionsTest {
         Assert.assertFalse(defaults.recordVideo());
         var yes =
                 StudioRunOptions.from(
-                        new JSONObject().put("sendMail", true).put("recordVideo", true));
+                        new JSONObject()
+                                .put("sendMail", true)
+                                .put("recordVideo", true)
+                                .put("paginationScope", "class")
+                                .put("shareSalesBrowseData", true));
         Assert.assertEquals(StudioRunOptions.from(yes.json()), yes);
         Path folder = Path.of("target/contract-run");
         var enabled = DesktopRunProcess.studioCommand(folder, "fake-classpath", yes);
         var disabled = DesktopRunProcess.studioCommand(folder, "fake-classpath", defaults);
         Assert.assertTrue(enabled.contains("-Dvideo.enabled=true"));
+        Assert.assertTrue(enabled.contains("-Dfixture.pagination.scope=class"));
+        Assert.assertTrue(disabled.contains("-Dfixture.pagination.scope=case"));
+        Assert.assertTrue(enabled.contains("-Dfixture.dataset.scope=class"));
+        Assert.assertTrue(disabled.contains("-Dfixture.dataset.scope=case"));
         Assert.assertTrue(disabled.contains("-Dvideo.enabled=" + false));
         Assert.assertTrue(enabled.contains("-Dreport.mail.enabled=" + false));
         Assert.assertTrue(

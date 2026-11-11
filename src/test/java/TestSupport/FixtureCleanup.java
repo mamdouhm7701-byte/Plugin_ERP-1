@@ -9,7 +9,7 @@ import java.util.function.Consumer;
 public final class FixtureCleanup {
     private FixtureCleanup() {}
 
-    public static <R extends OwnedFixtureRecord> void run(
+    public static synchronized <R extends OwnedFixtureRecord> void run(
             List<R> records,
             Map<String, R> fixtures,
             List<R> ordered,

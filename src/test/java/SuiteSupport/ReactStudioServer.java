@@ -243,7 +243,7 @@ public final class ReactStudioServer {
     private synchronized JSONObject controlRun(String path, JSONObject input) throws IOException {
         if (remote || run == null || !run.id().equals(input.getString("localId")))
             throw new IllegalStateException("التشغيل اتغير. حدّث المتابعة وحاول تاني");
-        if (path.equals("/api/stop")) run.requestStop();
+        if (path.equals("/api/stop")) run.requestStop(input.optBoolean("stopOnly"));
         else run.setPaused(path.equals("/api/pause"));
         return state();
     }

@@ -36,6 +36,27 @@ public class ProductListTest extends ProductScenarioTest {
         return new ProductListPage(driver);
     }
 
+    @Override
+    protected ProductsTestData.Record readOnlyListSeed() {
+        if (!"class".equals(System.getProperty("fixture.products.price-list.scope", "case")))
+            return super.readOnlyListSeed();
+
+        var record = data.sharedPriceList();
+        var stored = data.read(record);
+        Assert.assertNotNull(stored, "Shared price list is missing");
+        Assert.assertEquals(stored.get("id"), record.id());
+        Assert.assertEquals(stored.get("arabicName"), record.name());
+        var expected = (Map<?, ?>) ((List<?>) record.values().get("items")).getFirst();
+        var lines = (List<?>) stored.get("items");
+        Assert.assertEquals(lines.size(), 1, "Shared price list line count changed");
+        var actual = (Map<?, ?>) lines.getFirst();
+        for (String key : List.of("itemId", "unitId"))
+            Assert.assertEquals(actual.get(key), expected.get(key));
+        for (String key : List.of("salesPrice", "minSalesPrice", "maxSalesPrice"))
+            assertNumber(actual.get(key), expected.get(key).toString());
+        return record;
+    }
+
     @Test(groups = "products")
     @Story("إضافة قائمة بأسعار أصناف الاختبار والطباعة")
     public void AddNewProductList() {

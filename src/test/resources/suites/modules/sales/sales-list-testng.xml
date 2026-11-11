@@ -9,7 +9,6 @@
         <classes>
             <class name="Invoice.InvoiceListTestCases">
                 <methods>
-                    <include name="AdjacentInvoicePagesHaveDistinctRowsAndReturnToFirst" />
                     <include name="BroadValidInvoiceDateRangeKeepsTheInvoiceListAvailable" />
                     <include name="BrowseInvoiceListShowsDefaultRows" />
                     <include name="ChangingAppliedFilterRefreshesResults" />
@@ -20,21 +19,11 @@
                     <include name="EmptyFiltersAndRefreshKeepInvoiceListHealthy" />
                     <include name="ExportInvoiceListToExcel" />
                     <include name="ExportInvoiceListToPdf" />
-                    <include name="FilterCanBeAppliedFromAdvancedPage" />
                     <include name="InvalidInvoiceDateRangeDoesNotReturnMisleadingRows" />
                     <include name="InvoiceDropdownFilterCanSelectAnExistingOption" />
                     <include name="InvoiceListTableShowsColumnsAndAlignedRows" />
                     <include name="InvoiceMovementTypeCanBeFilteredAndResetToAll" />
-                    <include name="InvoicePageSizeCanBeSelected" />
-                    <include name="InvoicePageSizeOptionsAreExpected" />
-                    <include name="InvoiceRowsDoNotRepeatAcrossAdjacentPages" />
-                    <include name="InvoiceTablePageSizeCanExceedSmallResultSet" />
-                    <include name="LastInvoicePageDisablesNext" />
                     <include name="NotFoundInvoiceTextFiltersShowEmptyState" />
-                    <include name="PageSizeWorksWithFilterAndSortAndSmallResultSet" />
-                    <include name="PaginationCanOpenAnExplicitPageNumber" />
-                    <include name="PaginationMovesForwardAndBack" />
-                    <include name="PaginationPreservesFilterAndSortAndResetsPageForNewFilter" />
                     <include name="PartialCodeFilterReturnsOnlyMatchingRows" />
                     <include name="PaymentStatusAllRestoresUnrestrictedResults" />
                     <include name="PaymentStatusFilterShowsOnlySelectedStatus" />
@@ -43,7 +32,6 @@
                     <include name="ResetInvoiceFiltersReturnsToDefaultResults" />
                     <include name="SortingByDateColumn" />
                     <include name="SortingInvoiceCodeAscendingAndDescending" />
-                    <include name="SwitchingPageNumberAndPageSizeFromLaterPageWorks" />
                     <include name="ValidAndSingleDayInvoiceDateRangesAreAccepted" />
                 </methods>
             </class>
@@ -67,8 +55,6 @@
                     <include name="notesFilterFindsOwnedDocument" />
                     <include name="ownCustomerFilterReturnsOnlyOwnDocuments" />
                     <include name="ownedAgentFilterKeepsOnlyOwnDocuments" />
-                    <include name="pageSizeKeepsOwnedResults" />
-                    <include name="paginationHasNoDuplicatesAndReturnsToFirst" />
                     <include name="paymentStatusesMatchOwnedAmounts" />
                     <include name="singleDayDateRangeKeepsOwnDocuments" />
                     <include name="sortingCodeKeepsOwnedRecords" />

@@ -156,13 +156,14 @@ public class DropdownActions extends BaseAction {
 
             String dropdownXpath = "(//div[@data-title='" + label + "'])[last()]";
 
-            WebElement dropdown =
+            WebElement dropdownBeforeScroll =
                     wait.until(ExpectedConditions.elementToBeClickable(By.xpath(dropdownXpath)));
 
             ((JavascriptExecutor) driver)
-                    .executeScript("arguments[0].scrollIntoView(true);", dropdown);
+                    .executeScript("arguments[0].scrollIntoView(true);", dropdownBeforeScroll);
 
-            wait.until(ExpectedConditions.elementToBeClickable(By.xpath(dropdownXpath)));
+            WebElement dropdown =
+                    wait.until(ExpectedConditions.elementToBeClickable(By.xpath(dropdownXpath)));
 
             try {
                 dropdown.click();

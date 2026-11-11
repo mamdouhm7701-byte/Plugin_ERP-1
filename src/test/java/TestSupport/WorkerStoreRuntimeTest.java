@@ -8,10 +8,45 @@ import java.util.*;
 import org.json.JSONObject;
 import org.openqa.selenium.*;
 import org.testng.Assert;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 public final class WorkerStoreRuntimeTest {
     private static final String TYPE = "Invoice.SalesInvoiceCoverageTest";
+
+    @Test
+    public void additionPilotRequiresTheExactTwoMethodsAndOneWorker() {
+        var addition = "StoreTest.AdditionOrderTest#AssertAgentRequired";
+        var transfer = "StoreTest.TransBetweenStoreTest#AssertToStoreRequired";
+        var exact = Set.of(addition, transfer);
+        Assert.assertTrue(WorkerStoreRuntime.additionPilotSelection(exact, 1));
+        Assert.assertFalse(WorkerStoreRuntime.additionPilotSelection(exact, 2));
+        Assert.assertFalse(WorkerStoreRuntime.additionPilotSelection(Set.of(addition), 1));
+        Assert.assertFalse(
+                WorkerStoreRuntime.additionPilotSelection(
+                        Set.of(addition, transfer, "StoreTest.AdditionOrderTest#EditAddition"), 1));
+        Assert.assertFalse(WorkerStoreRuntime.eligible("StoreTest.AdditionOrderTest"));
+    }
+
+    @Test
+    public void settlementSharingRequiresOptInAndOneWorker() {
+        String key = "fixture.stores.settlementSharing";
+        String previous = System.getProperty(key);
+        String purchase = "Purches.PurchaseSettlementEndToEndTest";
+        String sales = "Invoice.SalesSettlementEndToEndTest";
+        try {
+            System.clearProperty(key);
+            Assert.assertFalse(WorkerStoreRuntime.settlementEligible(purchase, 1));
+            System.setProperty(key, "true");
+            Assert.assertTrue(WorkerStoreRuntime.settlementEligible(purchase, 1));
+            Assert.assertTrue(WorkerStoreRuntime.settlementEligible(sales, 1));
+            Assert.assertFalse(WorkerStoreRuntime.settlementEligible(purchase, 2));
+            Assert.assertFalse(WorkerStoreRuntime.settlementEligible(TYPE, 1));
+        } finally {
+            if (previous == null) System.clearProperty(key);
+            else System.setProperty(key, previous);
+        }
+    }
 
     private BranchProfile profile() {
         return new BranchProfile(
@@ -87,11 +122,24 @@ public final class WorkerStoreRuntimeTest {
         }
     }
 
+    @DataProvider
+    public Object[][] sharingClasses() {
+        return new Object[][] {
+            {TYPE, "Purches.PurchaseInvoiceCoverageTest", false},
+            {"Invoice.SalesSettlementEndToEndTest", "Purches.PurchaseSettlementEndToEndTest", true}
+        };
+    }
+
     @Test(
+            dataProvider = "sharingClasses",
             description =
                     "PERF-STORE-001-M02/M18: متصفح جديد في الكلاس التالي يستخدم المخزن نفسه وينظف"
                             + " عند نهاية التشغيل")
-    public void separateClassBrowsersReuseOnlyDurableStoreIdentity() throws Exception {
+    public void separateClassBrowsersReuseOnlyDurableStoreIdentity(
+            String salesClass, String purchaseClass, boolean settlementSharing) throws Exception {
+        String key = "fixture.stores.settlementSharing";
+        String previousSettlementSharing = System.getProperty(key);
+        System.setProperty(key, Boolean.toString(settlementSharing));
         String previous = System.getProperty("fixture.stores.scope");
         var profile = profile();
         var project = project(profile);
@@ -101,16 +149,17 @@ public final class WorkerStoreRuntimeTest {
             WorkerStoreRuntime.startRun("run-a", profile, project, project.resolve("output"));
             Object id;
             var first = driver();
-            try (var lease = WorkerStoreRuntime.open(first, TYPE, d -> access)) {
+            try (var lease = WorkerStoreRuntime.open(first, salesClass, d -> access)) {
                 WorkerStoreRuntime.register(project.resolve("target"), "sales", "12345678-abc");
+                if (settlementSharing)
+                    WorkerStoreRuntime.register(
+                            project.resolve("target"), "financial", "12345678-def");
                 id = WorkerStoreRuntime.borrow(first, 1).id();
                 Assert.expectThrows(
                         IllegalStateException.class, () -> WorkerStoreRuntime.borrow(driver(), 1));
             }
             var second = driver();
-            try (var lease =
-                    WorkerStoreRuntime.open(
-                            second, "Purches.PurchaseInvoiceCoverageTest", d -> access)) {
+            try (var lease = WorkerStoreRuntime.open(second, purchaseClass, d -> access)) {
                 Assert.assertEquals(WorkerStoreRuntime.borrow(second, 1).id(), id);
             }
             WorkerStoreRuntime.finishRun(
@@ -128,6 +177,8 @@ public final class WorkerStoreRuntimeTest {
                         throw new IllegalStateException("Unexpected unfinished local scope");
                     });
             restore(previous);
+            if (previousSettlementSharing == null) System.clearProperty(key);
+            else System.setProperty(key, previousSettlementSharing);
         }
     }
 

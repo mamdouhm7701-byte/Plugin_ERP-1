@@ -47,6 +47,84 @@ public final class ClassTimingOrderTest {
         }
     }
 
+    @Test
+    public void latestPilotDoesNotReplaceMatchingHistoryForAnotherClass() throws Exception {
+        Path root = Files.createTempDirectory("class-timing-history-");
+        String wide = WideSample.class.getName(), small = SmallSample.class.getName();
+        try {
+            history(root, "earlier", 1000, row(wide, "first", 60, 0), row(wide, "second", 40, 0));
+            history(root, "pilot", 2000, row(wide, "first", 1, 0), row(small, "only", 25, 0));
+            history(root, "failed", 3000, row(wide, "first", 300, 0), row(wide, "second", 500, 1));
+            var invalid =
+                    Files.createDirectories(root.resolve("invalid"))
+                            .resolve("performance-completed.json");
+            Files.writeString(invalid, "{");
+            Files.setLastModifiedTime(invalid, java.nio.file.attribute.FileTime.fromMillis(4000));
+
+            var classes =
+                    new ArrayList<>(
+                            List.of(
+                                    new XmlClass(SmallSample.class),
+                                    new XmlClass(WideSample.class)));
+            var times = ClassTimingOrder.recentTimings(root, classes);
+            Assert.assertEquals(times, Map.of(wide, 100.0, small, 25.0));
+            ClassTimingOrder.sort(classes, times);
+            Assert.assertEquals(
+                    classes.stream().map(XmlClass::getName).toList(), List.of(wide, small));
+
+            var selected = new XmlClass(WideSample.class);
+            selected.setIncludedMethods(List.of(new org.testng.xml.XmlInclude("first")));
+            Assert.assertEquals(
+                    ClassTimingOrder.recentTimings(
+                            root, List.of(selected, new XmlClass(SmallSample.class))),
+                    Map.of(wide, 1.0, small, 25.0));
+        } finally {
+            try (var paths = Files.walk(root)) {
+                for (Path path : paths.sorted(Comparator.reverseOrder()).toList())
+                    Files.delete(path);
+            }
+        }
+    }
+
+    @SafeVarargs
+    private static void history(Path root, String name, long time, Map<String, Object>... rows)
+            throws Exception {
+        Path file =
+                Files.createDirectories(root.resolve(name)).resolve("performance-completed.json");
+        Files.writeString(
+                file, new org.json.JSONObject(Map.of("measurements", List.of(rows))).toString());
+        Files.setLastModifiedTime(file, java.nio.file.attribute.FileTime.fromMillis(time));
+    }
+
+    private static Map<String, Object> row(String type, String method, int millis, int failed) {
+        return Map.of(
+                "operation",
+                "invocation",
+                "phase",
+                "execution",
+                "target",
+                type + "." + method,
+                "calls",
+                1,
+                "failedCalls",
+                failed,
+                "totalMilliseconds",
+                millis);
+    }
+
+    public static class WideSample {
+        @Test
+        public void first() {}
+
+        @Test
+        public void second() {}
+    }
+
+    public static class SmallSample {
+        @Test
+        public void only() {}
+    }
+
     public static class NavigationSample {}
 
     public static class SlowSample {}

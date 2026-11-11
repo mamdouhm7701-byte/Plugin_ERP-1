@@ -11,6 +11,40 @@ import org.testng.annotations.Test;
 public class DealerCleanupTest {
 
     @Test
+    public void profileReferencesShareOnlyTheAgentAndParentWithinOneClass() {
+        String key = "fixture.dealer.profile.scope";
+        String previous = System.getProperty(key);
+        var api = new DealerFixtureApiStub();
+        try (var data = new DealerTestData(api.driver())) {
+            System.setProperty(key, "class");
+            data.beginScenario();
+            data.useProfileReferences("Sales");
+            var agent = data.agent("Sales");
+            var first = data.account();
+            data.beginScenario();
+            data.useProfileReferences("Sales");
+            var second = data.account();
+            Assert.assertSame(data.agent("Sales"), agent);
+            Assert.assertNotEquals(first.id(), second.id());
+            Assert.assertNotEquals(first.values().get("code"), second.values().get("code"));
+            var parent = first.values().get("parentId");
+            Assert.assertEquals(second.values().get("parentId"), parent);
+            data.beginScenario();
+            var isolated = data.account();
+            Assert.assertNotEquals(isolated.values().get("parentId"), parent);
+            Assert.assertNotEquals(data.agent("Sales").id(), agent.id());
+            data.close();
+            Assert.assertTrue(api.records.isEmpty());
+            Assert.assertEquals(java.util.Collections.frequency(api.deletes, agent.id()), 1);
+            Assert.assertTrue(api.deletes.indexOf(parent) > api.deletes.indexOf(first.id()));
+            Assert.assertTrue(api.deletes.indexOf(parent) > api.deletes.indexOf(second.id()));
+        } finally {
+            if (previous == null) System.clearProperty(key);
+            else System.setProperty(key, previous);
+        }
+    }
+
+    @Test
     public void retriesUncommittedDeleteBeforeParentAccounts() {
         DealerFixtureApiStub api = new DealerFixtureApiStub();
         api.timeOutStore = true;

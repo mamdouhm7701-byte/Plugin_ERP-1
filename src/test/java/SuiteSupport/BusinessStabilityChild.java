@@ -100,6 +100,7 @@ public final class BusinessStabilityChild {
                 matrixMethods.add(method.toString());
             if (matrixMethods.isEmpty()) throw new IllegalArgumentException("Empty matrix round");
         }
+        System.setProperty("erp.run.evidence.output", output.toAbsolutePath().toString());
         var listener = new RoundListener(choice, output, matrixMethods);
         int exit;
         try {
@@ -239,7 +240,7 @@ public final class BusinessStabilityChild {
     static void reportBeforeCleanup() {
         if (Boolean.getBoolean("erp.react.studio")) {
             Plugin_ERP.Util.Allur.RunFailureOverview.generate();
-            System.out.println("[Studio] cleanup");
+            if (!StudioStopControl.stopOnly()) System.out.println("[Studio] cleanup");
         }
     }
 
@@ -247,7 +248,8 @@ public final class BusinessStabilityChild {
         return new JSONObject()
                 .put("cleaned", cleaned)
                 .put("exitCode", exit)
-                .put("stopped", StudioStopControl.requested());
+                .put("stopped", StudioStopControl.requested())
+                .put("stopOnly", StudioStopControl.stopOnly());
     }
 
     private static final class RoundListener extends BusinessRunListener {
@@ -281,6 +283,9 @@ public final class BusinessStabilityChild {
                     throw new IllegalStateException(
                             "Matrix method scope changed; refusing execution");
             }
+            if (Boolean.getBoolean("fixture.stores.addition-validation-pilot"))
+                TestSupport.WorkerStoreRuntime.enableAdditionValidationPilot(
+                        BusinessRegressionMatrix.methods(suites), selection.workers());
             StabilitySelectionEvidence.write(output, suites, "CAPTURED_BEFORE_RUN");
             var fields = new LinkedHashMap<String, Object>(selection.business().fields());
             fields.putAll(selection.target().description());
@@ -299,7 +304,7 @@ public final class BusinessStabilityChild {
                 reportBeforeCleanup();
             }
             super.onExecutionFinish();
-            cleaned = true;
+            cleaned = !cleanupDeferred();
         }
     }
 }

@@ -3,12 +3,17 @@
 package Plugin_ERP.Util.Allur;
 
 import jakarta.mail.Message;
+import jakarta.mail.MessagingException;
 import jakarta.mail.Session;
 import jakarta.mail.Transport;
 import jakarta.mail.internet.InternetAddress;
 import jakarta.mail.internet.MimeBodyPart;
 import jakarta.mail.internet.MimeMessage;
 import jakarta.mail.internet.MimeMultipart;
+
+import org.eclipse.angus.mail.smtp.SMTPSendFailedException;
+
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
@@ -143,7 +148,7 @@ public final class ReportMail {
         InternetAddress[] to = recipients(config.getProperty("to", ""));
         Path allure = bundle.resolve("allure-report.zip"),
                 testng = bundle.resolve("testng-report.zip");
-        // Initialize Drive lazily: small reports do not require OAuth setup.
+        // Initialize Drive lazily when a report needs a download link.
         var delivery =
                 ReportDelivery.plan(
                         java.util.List.of(allure, testng),
@@ -204,15 +209,22 @@ public final class ReportMail {
                                     : "partial; Drive upload or sharing unavailable"));
             if (!delivery.complete())
                 Plugin_ERP.Bots.LogUtils.error(
-                        "Summary email accepted, but large report delivery is incomplete. Retry"
+                        "Summary email accepted, but Drive report delivery is incomplete. Retry"
                                 + " retained bundle after configuring Drive.");
-        } catch (org.eclipse.angus.mail.smtp.SMTPSendFailedException rejected) {
-            Plugin_ERP.Bots.LogUtils.error(
-                    "SMTP rejected report: "
-                            + rejected.getReturnCode()
-                            + " "
-                            + rejected.getMessage().replace(password, "[redacted]"));
-            throw rejected;
+        } catch (MessagingException failure) {
+            String reason = failure.getClass().getSimpleName();
+            if (failure instanceof SMTPSendFailedException rejected) {
+                reason += " (SMTP " + rejected.getReturnCode() + ")";
+            }
+            Plugin_ERP.Bots.LogUtils.error("SMTP delivery error: " + reason);
+            try {
+                Files.writeString(
+                        bundle.resolve("delivery-error.txt"),
+                        java.time.Instant.now() + " " + reason);
+            } catch (IOException diagnosticFailure) {
+                failure.addSuppressed(diagnosticFailure);
+            }
+            throw failure;
         }
     }
 }

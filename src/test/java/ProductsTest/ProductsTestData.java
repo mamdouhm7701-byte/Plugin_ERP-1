@@ -60,6 +60,17 @@ final class ProductsTestData implements AutoCloseable {
         scenarioScope = "case-" + (++scenarioSequence) + "-";
     }
 
+    private boolean priceListScope;
+
+    Record sharedPriceList() {
+        priceListScope = true;
+        try {
+            return priceList();
+        } finally {
+            priceListScope = false;
+        }
+    }
+
     private String fixtureKey(String key) {
         return key.startsWith("QA-PR-")
                         || key.startsWith("unit-")
@@ -69,7 +80,7 @@ final class ProductsTestData implements AutoCloseable {
                         || key.startsWith("account-main-store-")
                         || key.startsWith("account-sub-store-")
                 ? key
-                : scenarioScope + key;
+                : (priceListScope ? "class-price-list-" : scenarioScope) + key;
     }
 
     static ProductsTestData resume(WebDriver driver, String suffix) throws java.io.IOException {

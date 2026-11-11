@@ -249,6 +249,14 @@ export function RunOptions({
               onChange={(value) => update("resourceProtection", value)}
             />
           )}
+          {!remote && (
+            <Switch
+              label="مشاركة بيانات قراءة استعراض المبيعات"
+              hint="الحالات المؤهلة بتشارك فاتورتين داخل كل كلاس. باقي الحالات بتحتفظ ببياناتها الخاصة."
+              checked={form.shareSalesBrowseData}
+              onChange={(value) => update("shareSalesBrowseData", value)}
+            />
+          )}
           <div className="inline-note">
             عايز تشوف خطوات الاختبار في المتصفحات؟ اقفل «شغّل في الخلفية».
           </div>

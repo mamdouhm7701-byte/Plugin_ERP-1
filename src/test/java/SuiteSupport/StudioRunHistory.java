@@ -50,6 +50,8 @@ final class StudioRunHistory {
                 boolean confirmed = validCompletion(marker) && marker.getBoolean("cleaned");
                 int code = marker.optInt("exitCode", 2);
                 boolean canRetry = confirmed && code < 2;
+                boolean stoppedOnly =
+                        validCompletion(marker) && StudioStopControl.stoppedWithoutCleanup(marker);
                 int issueCount = StudioFailedReplay.count(project, dir);
                 var entry =
                         new JSONObject()
@@ -59,13 +61,17 @@ final class StudioRunHistory {
                                 .put("suitePath", suite(request))
                                 .put(
                                         "phase",
-                                        confirmed && code < 2 && marker.optBoolean("stopped")
-                                                ? "stopped"
-                                                : confirmed && code == 0
-                                                        ? "done"
-                                                        : confirmed && code == 1
-                                                                ? "failed"
-                                                                : "blocked")
+                                        stoppedOnly
+                                                ? "stopped-only"
+                                                : confirmed
+                                                                && code < 2
+                                                                && marker.optBoolean("stopped")
+                                                        ? "stopped"
+                                                        : confirmed && code == 0
+                                                                ? "done"
+                                                                : confirmed && code == 1
+                                                                        ? "failed"
+                                                                        : "blocked")
                                 .put("canRetry", canRetry)
                                 .put("issueCount", issueCount)
                                 .put("canRetryIssues", issueCount > 0)
@@ -303,6 +309,8 @@ final class StudioRunHistory {
                 .put("headless", "LocalHeadless".equals(request.getString("execution")))
                 .put("additionalTax", request.getBoolean("additionalTax"))
                 .put("resourceProtection", request.optBoolean("resourceProtection", true))
+                .put("paginationScope", request.optString("paginationScope", "case"))
+                .put("shareSalesBrowseData", request.optBoolean("shareSalesBrowseData"))
                 .put("originalUrl", request.getString("url"));
     }
 

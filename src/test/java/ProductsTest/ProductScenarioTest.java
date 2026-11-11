@@ -77,6 +77,10 @@ public abstract class ProductScenarioTest extends BaseTest {
 
     protected void openNew() {
         prerequisites();
+        openNewForm();
+    }
+
+    private void openNewForm() {
         page.prOpen(kind().route);
         page.prNew();
         page.prCapture(marker);
@@ -257,7 +261,7 @@ public abstract class ProductScenarioTest extends BaseTest {
     }
 
     protected void commonCancelNew() {
-        openNew();
+        openNewForm();
         page.prArabic(marker);
         page.prDiscard();
         Assert.assertTrue(page.prSaves().isEmpty());
@@ -282,6 +286,10 @@ public abstract class ProductScenarioTest extends BaseTest {
         Assert.assertTrue(page.prHasRow(record.name()));
     }
 
+    protected ProductsTestData.Record readOnlyListSeed() {
+        return seed();
+    }
+
     protected void commonSearch() {
         ProductsTestData.Record record = seed();
         locate(record);
@@ -293,13 +301,13 @@ public abstract class ProductScenarioTest extends BaseTest {
     }
 
     protected void commonList() {
-        ProductsTestData.Record record = seed();
+        ProductsTestData.Record record = readOnlyListSeed();
         locate(record);
         new ProductListAssertions(this).verifySeed(record);
     }
 
     protected void commonExport(String format) {
-        ProductsTestData.Record record = seed();
+        ProductsTestData.Record record = readOnlyListSeed();
         locate(record);
         ProductsExportAssertions.assertExportDownloaded(
                 driver, () -> page.prExport(format), format);

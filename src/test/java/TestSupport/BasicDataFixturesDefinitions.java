@@ -21,7 +21,11 @@ final class BasicDataFixturesDefinitions {
     }
 
     Record account(String key, boolean distributable) {
-        var slot = data.accounts.account(key, data.fixtureKey("account-sub-" + key));
+        return account(key, key, distributable);
+    }
+
+    Record account(String key, String parentRole, boolean distributable) {
+        var slot = data.accounts.account(parentRole, data.fixtureKey("account-sub-" + key));
         Record parent =
                 data.fixture(
                         slot.parentKey(),

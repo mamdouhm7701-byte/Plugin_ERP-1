@@ -7,6 +7,53 @@ import org.testng.annotations.Test;
 
 public final class PurchaseAccountReuseTest {
     @Test
+    public void browsePairSharesOnlyItsOwnedDraftInvoices() {
+        String key = "fixture.purchase.browse.scope";
+        String previous = System.getProperty(key);
+        var api = new PurchaseFixtureApiStub();
+        try (var data = new PurchaseTestData(api.driver())) {
+            System.setProperty(key, "class");
+            data.beginScenario();
+            var ids = new java.util.HashSet<Object>();
+            for (int i = 0; i < 2; i++) {
+                data.withBrowsePairFixtures(
+                        () -> {
+                            var a = data.seedPurchase(1, "Purchases", "2026-01-01", "1", "0");
+                            var b = data.seedPurchase(2, "Purchases", "2026-01-01", "1", "0");
+                            data.verifyBrowsePair(a, b);
+                            ids.add(a.id());
+                            ids.add(b.id());
+                        });
+                Assert.assertTrue(data.fixtureKey("seed-1").startsWith("case-"));
+                data.beginScenario();
+            }
+            Assert.assertEquals(ids.size(), 2);
+            data.withBrowsePairFixtures(
+                    () -> {
+                        var a = data.seedPurchase(1, "Purchases", "2026-01-01", "1", "0");
+                        var b = data.seedPurchase(2, "Purchases", "2026-01-01", "1", "0");
+                        api.records.get(a.id()).put("isPosted", true);
+                        try {
+                            Assert.expectThrows(
+                                    AssertionError.class, () -> data.verifyBrowsePair(a, b));
+                        } finally {
+                            api.records.get(a.id()).put("isPosted", false);
+                        }
+                    });
+            System.setProperty(key, "case");
+            data.withBrowsePairFixtures(
+                    () -> Assert.assertTrue(data.fixtureKey("seed-1").startsWith("case-")));
+            data.close();
+            for (Object id : ids)
+                Assert.assertEquals(java.util.Collections.frequency(api.deletes, id), 1);
+            Assert.assertTrue(api.records.isEmpty());
+        } finally {
+            if (previous == null) System.clearProperty(key);
+            else System.setProperty(key, previous);
+        }
+    }
+
+    @Test
     public void customerLedgersStayIndependentAndTheSharedParentIsDeletedLast() {
         String previous = System.getProperty("fixture.accounts.sharedParents");
         System.setProperty("fixture.accounts.sharedParents", "true");

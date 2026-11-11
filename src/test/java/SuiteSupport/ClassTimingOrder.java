@@ -7,6 +7,8 @@ import org.json.JSONObject;
 import org.testng.xml.XmlClass;
 
 final class ClassTimingOrder {
+    private static final int HISTORY_LIMIT = 32;
+
     private ClassTimingOrder() {}
 
     static void sort(List<XmlClass> classes) {
@@ -15,8 +17,11 @@ final class ClassTimingOrder {
             return;
         String explicit = System.getProperty("suite.timings.file", "");
         try {
-            Path source = explicit.isBlank() ? latest() : Path.of(explicit);
-            if (source != null) sort(classes, read(source));
+            var times =
+                    explicit.isBlank()
+                            ? recentTimings(Path.of("target", "validation"), classes)
+                            : read(Path.of(explicit));
+            if (!times.isEmpty()) sort(classes, times);
         } catch (Exception failure) {
             System.err.println(
                     "Class timing history unavailable; preserving XML order ("
@@ -25,9 +30,16 @@ final class ClassTimingOrder {
         }
     }
 
-    private static Path latest() throws java.io.IOException {
-        Path root = Path.of("target", "validation");
-        if (!Files.isDirectory(root)) return null;
+    static Map<String, Double> recentTimings(Path root, List<XmlClass> classes)
+            throws java.io.IOException {
+        if (classes.size() < 2 || !Files.isDirectory(root)) return Map.of();
+        var remaining = new HashMap<String, Set<String>>();
+        for (var type : classes) {
+            var methods = BusinessLevelContracts.methods(type);
+            if (!methods.isEmpty()) remaining.put(type.getName(), methods);
+        }
+        var times = new HashMap<String, Double>();
+        if (remaining.isEmpty()) return times;
         try (var paths =
                 Files.find(
                         root,
@@ -37,12 +49,36 @@ final class ClassTimingOrder {
                                         && p.getFileName()
                                                 .toString()
                                                 .equals("performance-completed.json"))) {
-            return paths.max(Comparator.comparingLong(p -> p.toFile().lastModified())).orElse(null);
+            var newest =
+                    paths.sorted(
+                                    Comparator.comparingLong((Path p) -> p.toFile().lastModified())
+                                            .reversed()
+                                            .thenComparing(Path::toString))
+                            .limit(HISTORY_LIMIT)
+                            .toList();
+            for (Path file : newest) {
+                Map<String, Double> matched;
+                try {
+                    matched = read(file, remaining);
+                } catch (java.io.IOException | org.json.JSONException invalidHistory) {
+                    continue;
+                }
+                times.putAll(matched);
+                matched.keySet().forEach(remaining::remove);
+                if (remaining.isEmpty()) break;
+            }
         }
+        return times;
     }
 
     static Map<String, Double> read(Path source) throws java.io.IOException {
+        return read(source, Map.of());
+    }
+
+    private static Map<String, Double> read(Path source, Map<String, Set<String>> expected)
+            throws java.io.IOException {
         var data = new JSONObject(Files.readString(source));
+        var executed = new HashMap<String, Set<String>>();
         var totals = new HashMap<String, Double>();
         var invalid = new HashSet<String>();
         for (Object item : data.getJSONArray("measurements")) {
@@ -52,12 +88,18 @@ final class ClassTimingOrder {
             int dot = target.lastIndexOf('.');
             if (dot < 0) continue;
             String type = target.substring(0, dot);
-            double duration = row.optDouble("totalMilliseconds", 0);
+            if (!expected.isEmpty() && !expected.containsKey(type)) continue;
+            double duration = row.optDouble("totalMilliseconds", Double.NaN);
+            if ("execution".equals(row.optString("phase")) && row.optLong("calls") > 0)
+                executed.computeIfAbsent(type, ignored -> new HashSet<>())
+                        .add(target.substring(dot + 1));
             if (row.optLong("failedCalls") > 0 || !Double.isFinite(duration) || duration < 0)
                 invalid.add(type);
             else totals.merge(type, duration, Double::sum);
         }
         invalid.forEach(totals::remove);
+        if (!expected.isEmpty())
+            totals.keySet().removeIf(type -> !expected.get(type).equals(executed.get(type)));
         return totals;
     }
 

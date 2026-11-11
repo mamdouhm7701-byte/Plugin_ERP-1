@@ -27,13 +27,15 @@ export const initial = {
   resourceProtection: true,
   sendMail: false,
   recordVideo: false,
+  paginationScope: "case",
+  shareSalesBrowseData: false,
   rerunSource: "",
 };
 export type Selection = typeof initial;
 export const mailMessages: Record<string, string> = {
   waiting: "إرسال Gmail مفعّل؛ التقرير هيتبعت بعد انتهاء التشغيل",
   pending: "التقرير في انتظار الإرسال", sending: "جاري إرسال التقرير على Gmail",
-  sent: "تم قبول التقرير للإرسال على Gmail", partial: "اترسل الملخص وبعض المرفقات؛ راجع إعدادات الملفات الكبيرة",
+  sent: "تم قبول التقرير للإرسال على Gmail", partial: "تم قبول الإرسال بتقارير جزئية. راجع إعداد Google Drive",
   unconfirmed: "الإرسال غير مؤكد؛ راجع البريد قبل المحاولة تاني",
 };
 export const activities = [
@@ -67,6 +69,7 @@ export type Phase =
   | "cleanup"
   | "stopping"
   | "stopped"
+  | "stopped-only"
   | "done"
   | "failed"
   | "blocked";
@@ -122,6 +125,7 @@ export const phases: Record<Phase, string> = {
   cleanup: "جاري التنضيف",
   stopping: "جاري الإيقاف",
   stopped: "تم الإيقاف والتنضيف",
+  "stopped-only": "تم الإيقاف فقط",
   done: "اكتمل التشغيل",
   failed: "اكتمل وفيه حالات فشلت",
   blocked: "التشغيل توقف",
@@ -133,6 +137,7 @@ export const phaseHelp: Record<Phase, string> = {
   running: "الحالات بتتنفّذ دلوقتي. الأرقام بتتحدّث مع كل حالة تخلص.",
   stopping: "طلب الإيقاف اتسجل. بنستنى الحالة الجارية تخلص، وبنمنع الحالات والجولات الجديدة، وبعدها ننضف بيانات التجربة. سيب الاستوديو مفتوح.",
   stopped: "التشغيل اتوقف بناءً على طلبك والتنضيف اكتمل. النتائج المنفّذة محفوظة في السجل والتقارير.",
+  "stopped-only": "النتائج محفوظة. تقدر تراجع بقايا فرع التجربة وتنضفها وقت ما تحتاج.",
   cleanup:
     "الاختبارات خلصت، وبنزيل بيانات التجربة. سيب نافذة التشغيل مفتوحة لحد رسالة النهاية.",
   done: "التشغيل والتنضيف خلصوا بنجاح. تقدر تراجع التقرير أو تجهّز تجربة جديدة.",

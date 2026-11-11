@@ -46,18 +46,35 @@ final class DealerTestData implements AutoCloseable {
                                                 + " Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)"));
     }
 
+    private final TestSupport.FixtureAccountPool accounts = new TestSupport.FixtureAccountPool();
+    private String profileAgentNature;
     private int scenarioSequence;
     private String scenarioScope = "";
 
     /** Stable references belong to this page; mutable/searchable records belong to the case. */
     void beginScenario() {
+        profileAgentNature = null;
         session.verify();
         recoverPendingFixtures();
         scenarioScope = "case-" + (++scenarioSequence) + "-";
     }
 
+    void useProfileReferences(String nature) {
+        if ("class".equals(System.getProperty("fixture.dealer.profile.scope", "case")))
+            profileAgentNature = nature;
+    }
+
+    TestSupport.FixtureAccountPool.Slot profileAccountSlot() {
+        return profileAgentNature == null
+                ? new TestSupport.FixtureAccountPool.Slot("account-main", "01")
+                : accounts.account("dealer-profile", fixtureKey("account-sub"));
+    }
+
     private String fixtureKey(String key) {
+        if (profileAgentNature != null && key.equals("agent-" + profileAgentNature))
+            return "class-profile-" + key;
         return key.startsWith("QA-")
+                        || key.startsWith("account-main-pool-")
                         || key.equals("area")
                         || key.startsWith("class-")
                         || key.startsWith("main-")

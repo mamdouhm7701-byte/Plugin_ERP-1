@@ -97,6 +97,10 @@ final class SpecialSalesFixtureDefinitions {
     }
 
     Map<String, Object> itemValues() {
+        return itemValues(true);
+    }
+
+    private Map<String, Object> itemValues(boolean includeControlStore) {
         return fields(
                 "categoryId",
                 category().id(),
@@ -153,43 +157,28 @@ final class SpecialSalesFixtureDefinitions {
                 "discounts",
                 List.of(),
                 "stores",
-                List.of(
-                        fields(
-                                "storeId",
-                                data.store(1).id(),
-                                "itemPlace",
-                                "QA",
-                                "openingBalance",
-                                1000,
-                                "currentBalance",
-                                1000,
-                                "minimumLimit",
-                                0,
-                                "reorderLimit",
-                                0,
-                                "costPrice",
-                                80,
-                                "isActive",
-                                true),
-                        fields(
-                                "storeId",
-                                data.store(2).id(),
-                                "openingBalance",
-                                1000,
-                                "currentBalance",
-                                1000,
-                                "minimumLimit",
-                                0,
-                                "reorderLimit",
-                                0,
-                                "costPrice",
-                                80,
-                                "isActive",
-                                true)));
+                includeControlStore ? List.of(stockAt(1), stockAt(2)) : List.of(stockAt(1)));
+    }
+
+    private Map<String, Object> stockAt(int index) {
+        var stock = fields(
+                "storeId", data.store(index).id(),
+                "openingBalance", 1000,
+                "currentBalance", 1000,
+                "minimumLimit", 0,
+                "reorderLimit", 0,
+                "costPrice", 80,
+                "isActive", true);
+        if (index == 1) stock.put("itemPlace", "QA");
+        return stock;
     }
 
     Record item(int index) {
-        return data.fixture("item-" + index, "Items", itemValues());
+        return item(index, true);
+    }
+
+    Record item(int index, boolean includeControlStore) {
+        return data.fixture("item-" + index, "Items", itemValues(includeControlStore));
     }
 
     Record customer() {

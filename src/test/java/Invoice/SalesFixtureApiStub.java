@@ -2,16 +2,19 @@
  */
 package Invoice;
 
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.TimeoutException;
+import org.openqa.selenium.WebDriver;
+
 import java.lang.reflect.Proxy;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.TimeoutException;
-import org.openqa.selenium.WebDriver;
 
 final class SalesFixtureApiStub {
+    boolean timeoutInvoiceAfterCommit;
+    int invoiceCreates;
     String origin = "offline", activeBranch = "branch-test";
     int branchUnavailableReads;
     boolean usedAccountTree;
@@ -134,6 +137,13 @@ final class SalesFixtureApiStub {
                 throw new TimeoutException("Movement create is still pending");
             }
             records.put(id, saved);
+            if (endpoint.equals("ItemTransactions-Sales")) {
+                invoiceCreates++;
+                if (timeoutInvoiceAfterCommit) {
+                    timeoutInvoiceAfterCommit = false;
+                    throw new TimeoutException("Invoice committed but its response was lost");
+                }
+            }
             if (endpoint.equals("Items") && failAfterItemInsert)
                 return Map.of("error", "Failed after insert", "status", 500);
             if (endpoint.equals("Stores") && failAfterStoreInsert)

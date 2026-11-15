@@ -184,6 +184,10 @@ public class InvoiceListTestCases extends SalesListActions {
     @Test
     @Story("تعطيل زر السابق في أول صفحة")
     public void PreviousIsDisabledOnFirstInvoicePage() {
+        if (!Boolean.getBoolean("tests.pagination.enabled"))
+            throw new org.testng.SkipException(
+                    "NOT_EXECUTED: مستبعد بقرار صاحب المشروع لتكلفة فحوص التنقل بين الصفحات؛"
+                            + " لإعادته استخدم -Dtests.pagination.enabled=true");
         new InvoicePaginationChecks(this).PreviousIsDisabledOnFirstInvoicePage();
     }
 

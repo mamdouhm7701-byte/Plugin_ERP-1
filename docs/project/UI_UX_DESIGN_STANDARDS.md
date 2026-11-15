@@ -1,6 +1,6 @@
 # UI/UX and product design standards
 
-Revision 1, 2026-11-04. These are operating/design-review instructions requested by the user, not findings from a completed UI audit or evidence of an existing ERP design system. Discussion is Egyptian Arabic; User Stories and Manual Test Cases are professional Arabic; technical design documents/code/identifiers are English. Proposed screen copy follows the verified or explicitly proposed target interface language.
+Revision 2, 2026-11-14. These are operating/design-review instructions requested by the user, not findings from a completed UI audit or evidence of an existing ERP design system. Discussion is Egyptian Arabic; User Stories and Manual Test Cases are professional Arabic; technical design documents/code/identifiers are English. Proposed screen copy follows the verified or explicitly proposed target interface language.
 
 ## Scope and evidence
 
@@ -54,11 +54,11 @@ For a material UI layout/interaction change, provide a wireframe, annotated mock
 
 Recommend one design with rationale and concise meaningful alternatives when a genuine tradeoff exists. Name/revision the design and link the exact artifact(s), affected screens, key interactions/states, field/action behavior, responsive/RTL details and unresolved questions. Mark drafts and unimplemented UI clearly. Link to actual artifact paths; do not invent Figma URLs or pretend a wireframe exists.
 
-For a requested Story, put testable UX requirements/acceptance criteria and references to the exact design revision inside the Arabic User Story before requesting approval. UI_DESIGN.md can hold detailed English handoff; UX_REVIEW.md can hold evidence/friction/recommendations. Avoid repeating requirements in multiple authoritative documents. Trace design decisions back to the Story.
+For a requested Story, put testable UX outcomes in the Arabic User Story. After Story approval and authorized inspection, link the exact design revision to the approved Story. UI_DESIGN.md can hold detailed English handoff; UX_REVIEW.md can hold evidence/friction/recommendations. Avoid repeating requirements in multiple authoritative documents. Trace design decisions back to the Story.
 
 ## Approval and autonomous refinements
 
-The existing **User Story-only** gate also covers its named UI/UX/design scope. No separate mockup, design, manual-case or code-readiness approval is required. Technical/aesthetic refinements within approved outcomes and design boundaries can proceed autonomously, with a revision/change record.
+In the requested review-first workflow, approve the Story before inspecting the running application. Present the proposed UI/UX based on the observed screen and obtain design approval before preparing Arabic Manual Test Cases. Manual-case approval precedes automation preparation. Technical and aesthetic refinements within approved boundaries can proceed autonomously with a change record.
 
 A material change to approved business outcomes, workflow/navigation scope, permission rules or another stated design requirement needs a revised Story and renewed Story approval. Do not freeze every pixel as a new approval gate. If no Story workflow was requested, follow the user's authorized design/improvement task directly. A generic design-role update does not approve a pending feature, authorize app source edits or permit a live session.
 

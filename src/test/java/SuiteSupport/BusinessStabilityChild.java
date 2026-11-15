@@ -21,6 +21,7 @@ public final class BusinessStabilityChild {
         if (Boolean.getBoolean("erp.react.studio"))
             System.setProperty(
                     "erp.studio.stop.file", output.resolve(StudioStopControl.FILE).toString());
+        RunCodeFingerprint.write(Path.of("").toAbsolutePath(), output);
         var values = new JSONObject(Files.readString(request));
         var secrets =
                 new JSONObject(
@@ -52,6 +53,13 @@ public final class BusinessStabilityChild {
                         target,
                         values.getInt("workers"),
                         values.optBoolean("resourceProtection", true));
+        if (choice.level().startsWith("XML:") && StudioHrRun.isHr(choice.level().substring(4))) {
+            if (values.has("rerunContexts") || values.has("matrixMethods"))
+                throw new IllegalArgumentException(
+                        "HR does not run in ERP replay or policy matrices");
+            System.exit(StudioHrRun.run(choice, output));
+            return;
+        }
         if (values.has("rerunContexts")) {
             var contexts = new ArrayList<JSONObject>();
             for (Object item : values.getJSONArray("rerunContexts"))
@@ -101,12 +109,52 @@ public final class BusinessStabilityChild {
             if (matrixMethods.isEmpty()) throw new IllegalArgumentException("Empty matrix round");
         }
         System.setProperty("erp.run.evidence.output", output.toAbsolutePath().toString());
-        var listener = new RoundListener(choice, output, matrixMethods);
+        var companion =
+                Boolean.getBoolean("erp.levels.include.hr") && matrixMethods == null
+                        ? StudioHrRun.companion(choice.level())
+                        : Optional.<String>empty();
+        var combinedLock = companion.isPresent() ? new NativeInteractiveSuiteListener() : null;
+        var progress = Boolean.getBoolean("desktop.run.progress") ? new GitHubRunProgress() : null;
+        int exit;
+        try {
+            if (combinedLock != null) {
+                var project = Path.of("").toAbsolutePath();
+                var hrPlan = StudioHrRun.plan(project, companion.orElseThrow());
+                combinedLock.acquire(project);
+                if (progress != null) progress.plan(hrPlan);
+            }
+            exit = runErp(choice, output, matrixMethods, combinedLock != null, progress);
+            if (companion.isPresent())
+                exit =
+                        StudioHrRun.runAfterErp(
+                                choice,
+                                output,
+                                companion.orElseThrow(),
+                                secrets,
+                                fallback,
+                                exit,
+                                progress);
+            BranchLifecycleView.report(Path.of("").toAbsolutePath(), output);
+        } finally {
+            if (progress != null) progress.close();
+            if (combinedLock != null) combinedLock.onExecutionFinish();
+            target.clearSecrets();
+        }
+        System.exit(exit);
+    }
+
+    private static int runErp(
+            BusinessRunDialog.Selection choice,
+            Path output,
+            Set<String> matrixMethods,
+            boolean combined,
+            GitHubRunProgress progress)
+            throws Exception {
+        var listener = new RoundListener(choice, output, matrixMethods, combined);
         int exit;
         try {
             var testng = engine();
-            if (Boolean.getBoolean("desktop.run.progress"))
-                testng.addListener(new GitHubRunProgress());
+            if (progress != null) testng.addListener(progress);
             testng.addListener(listener);
             testng.addListener(new BranchIsolationListener());
             testng.setOutputDirectory(output.resolve("testng").toString());
@@ -124,13 +172,13 @@ public final class BusinessStabilityChild {
                             + failure.getClass().getSimpleName()
                             + "; preserve logs and recovery journals.");
             exit = 2;
-        } finally {
-            target.clearSecrets();
         }
         Files.writeString(
-                output.resolve("round-completion.json"),
+                output.resolve(combined ? "erp-completion.json" : "round-completion.json"),
                 completion(listener.cleaned, exit).toString(2));
-        System.exit(exit);
+        BranchLifecycleView.report(Path.of("").toAbsolutePath(), output);
+        TestSupport.InvoiceCreationGuard.report(output);
+        return exit;
     }
 
     static boolean matrixCompleted(Path output) throws Exception {
@@ -257,15 +305,22 @@ public final class BusinessStabilityChild {
         private final Path output;
         private boolean cleaned;
         private final Set<String> matrixMethods;
+        private final boolean combined;
 
-        RoundListener(BusinessRunDialog.Selection choice, Path output) {
-            this(choice, output, null);
-        }
-
-        RoundListener(BusinessRunDialog.Selection choice, Path output, Set<String> matrixMethods) {
+        RoundListener(
+                BusinessRunDialog.Selection choice,
+                Path output,
+                Set<String> matrixMethods,
+                boolean combined) {
             this.choice = choice;
             this.output = output;
             this.matrixMethods = matrixMethods;
+            this.combined = combined;
+        }
+
+        @Override
+        void acquire(Path project) throws Exception {
+            if (!combined) super.acquire(project);
         }
 
         @Override
@@ -277,6 +332,11 @@ public final class BusinessStabilityChild {
         List<XmlSuite> plan(Path project, BusinessRunDialog.Selection selection, Path folder)
                 throws Exception {
             var suites = super.plan(project, selection, folder);
+            BranchLifecycleView.sources(
+                    project.toAbsolutePath(),
+                    output,
+                    folder,
+                    System.getProperty("branch.profile", ""));
             if (matrixMethods != null) {
                 BusinessRegressionMatrix.restrict(suites, matrixMethods);
                 if (!BusinessRegressionMatrix.methods(suites).equals(matrixMethods))

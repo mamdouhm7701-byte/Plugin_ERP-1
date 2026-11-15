@@ -55,6 +55,19 @@ public class FinancialMovementPage extends Abstract {
         dismissPopup();
     }
 
+    public void ensureListOpen(Pages route) {
+        String expected = PropertyReader.getApplicationUrl() + route.getRoute();
+        if (expected.equals(listUrl)
+                && expected.equals(driver.getCurrentUrl())
+                && !isFormVisible()
+                && driver.findElements(By.cssSelector("button[data-action-type='new']")).stream()
+                        .anyMatch(button -> button.isDisplayed() && button.isEnabled())) {
+            dismissPopup();
+            return;
+        }
+        openList(route);
+    }
+
     @Step("فتح نموذج حركة مالية جديدة")
     public void openNew() {
         String before = driver.getCurrentUrl();

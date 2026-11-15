@@ -4,7 +4,7 @@ Current review: **User Story r2**, pending approval. The user requested shorter 
 
 **Template correction (2026-11-04):** the user rejected the r1 workbook; preserve it as history only. A [corrected r2 review workbook](../../../outputs/sales-import-20261104-r2/Sales_Invoice_Import_Template_r2.xlsx) now has three input sheets, price-list/due-date fields and explicit treasury/payment-method columns, without user-entered retry references. [EXCEL_SCHEMA.md](EXCEL_SCHEMA.md) maps the inputs to source and records remaining application-contract gaps. This is a draft for review, not a verified live import format.
 
-Start with [the short Arabic Story](USER_STORY.md) and [one-screen design UI-D2](UI_DESIGN.md). [Ten practical manual cases](MANUAL_TEST_CASES.md) support it; no separate test/design approval is needed.
+Start with [the short Arabic Story](USER_STORY.md) and [one-screen design UI-D2](UI_DESIGN.md). [Ten practical manual cases](MANUAL_TEST_CASES.md) are prior drafts. Review the current screen and proposed design after Story approval, and review manual cases after design approval.
 
 Developer references: [traceability](TRACEABILITY_MATRIX.md), [preparation notes](AUTOMATION_PLAN.md), [financial examples](FINANCIAL_EXAMPLES.md), [source evidence](SOURCE_REVIEW.json), and [approval record](APPROVAL.md). Detailed earlier impact/schema notes and the workbook remain reference proposals, not extra approved scope or additional product screens.
 

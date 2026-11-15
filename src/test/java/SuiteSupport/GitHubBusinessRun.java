@@ -101,8 +101,15 @@ public final class GitHubBusinessRun {
         var created = new java.util.concurrent.atomic.AtomicBoolean();
         var cleaned = new java.util.concurrent.atomic.AtomicBoolean();
         var progress = new GitHubRunProgress();
+        var companion = StudioHrRun.companion(choice.level());
+        var combinedLock = companion.isPresent() ? new NativeInteractiveSuiteListener() : null;
         var listener =
                 new GitHubRunListener() {
+                    @Override
+                    void acquire(Path project) throws Exception {
+                        if (combinedLock == null) super.acquire(project);
+                    }
+
                     @Override
                     BranchProfile prepare(BusinessRunRequest request, Path project, Path folder)
                             throws Exception {
@@ -140,6 +147,10 @@ public final class GitHubBusinessRun {
                     choice.level(),
                     choice.workers(),
                     output.resolve("preflight"));
+            if (combinedLock != null) {
+                progress.plan(StudioHrRun.plan(Path.of(""), companion.orElseThrow()));
+                combinedLock.acquire(Path.of("").toAbsolutePath());
+            }
             var engine = BusinessStabilityChild.engine();
             engine.addListener(progress);
             engine.addListener(listener);
@@ -166,6 +177,43 @@ public final class GitHubBusinessRun {
                 exit = 2;
                 System.err.println("Cleanup incomplete; recovery evidence must be retained.");
             }
+            exit =
+                    completionExit(
+                            exit,
+                            created.get(),
+                            cleaned.get(),
+                            Plugin_ERP.Util.RunEnvironmentGate.current().block().isPresent());
+            if (companion.isPresent() && StudioHrRun.canStart(exit)) {
+                progress.phase("تشغيل شؤون الموظفين");
+                var hrTarget =
+                        new BusinessRunTarget(
+                                choice.target().description().get("environment"),
+                                choice.target().description().get("tenant"),
+                                required(System.getenv(), "ERP_URL"),
+                                required(System.getenv(), "ERP_USERNAME"),
+                                required(System.getenv(), "ERP_PASSWORD").toCharArray());
+                var hrChoice =
+                        new BusinessRunDialog.Selection(
+                                choice.business(),
+                                "XML:" + companion.orElseThrow(),
+                                choice.execution(),
+                                hrTarget,
+                                1,
+                                false);
+                try {
+                    exit = Math.max(exit, StudioHrRun.run(hrChoice, output, progress, true));
+                    var hrResult =
+                            new JSONObject(Files.readString(output.resolve("hr-completion.json")));
+                    cleaned.set(cleaned.get() && hrResult.getBoolean("cleaned"));
+                    if (!hrResult.optString("problem").isBlank())
+                        progress.problem(hrResult.getString("problem"));
+                } catch (Exception | AssertionError failure) {
+                    exit = 2;
+                    cleaned.set(false);
+                    progress.problem("تعذر إكمال تشغيل شؤون الموظفين. راجع سجل التشغيل.");
+                }
+            }
+            if (combinedLock != null) combinedLock.onExecutionFinish();
             try {
                 progress.phase("تجهيز تقرير HTML يفتح مباشرة بعد تنزيله");
                 Plugin_ERP.Util.Allur.AllureBinaryManger.generateSingleFileReport(

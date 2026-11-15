@@ -59,7 +59,9 @@ final class SuiteOrganization {
                 + "\n"
                 + purpose
                 + "\nالعدد المفهرس قبل تطبيق الإعدادات: "
-                + entry.optInt("count")
+                + (Boolean.getBoolean("tests.pagination.enabled")
+                        ? entry.optInt("count")
+                        : entry.optInt("defaultRunnableMethodCount", entry.optInt("count")))
                 + " حالة أو عائلة حالات، دون اعتباره إثباتًا لاكتمال التغطية أو النجاح.\n"
                 + "تُطبق إعدادات النشاط والضريبة والخصم والجرد التي تختارها، وتُنظف بيانات التجربة"
                 + " المملوكة.\n"

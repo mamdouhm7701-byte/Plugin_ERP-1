@@ -12,6 +12,7 @@ final class DesktopRunProcess {
 
     static JSONObject request(BusinessRunDialog.Selection choice) {
         var request = new JSONObject(choice.target().description());
+        request.put("codeFingerprint", RunCodeFingerprint.capture(Path.of("").toAbsolutePath()));
         request.put("activity", choice.business().activity().name());
         request.put("discount", choice.business().discount().name());
         request.put("tax", choice.business().tax().name());
@@ -32,6 +33,7 @@ final class DesktopRunProcess {
                 "-Dstdout.encoding=UTF-8",
                 "-Dstderr.encoding=UTF-8",
                 "-Ddesktop.run.progress=true",
+                "-Derp.levels.include.hr=true",
                 "-Dallure.results.directory=" + folder.resolve("allure-results"),
                 "-Dallure.report.directory=" + folder.resolve("allure-report"),
                 "-Dallure.report.generate=false",

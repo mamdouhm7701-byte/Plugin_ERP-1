@@ -7,11 +7,13 @@ import Plugin_ERP.Drivers.WebDriverFactory;
 import Plugin_ERP.System_Modules.Login.Coverage.ScreenPage;
 import Plugin_ERP.System_Modules.Login.Login.LoginPage;
 import Plugin_ERP.Util.*;
+
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
 import java.nio.file.*;
 import java.time.Duration;
 import java.util.*;
-import org.openqa.selenium.*;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 public final class BusinessBranchPreparation {
     private BusinessBranchPreparation() {}
@@ -86,7 +88,7 @@ public final class BusinessBranchPreparation {
         migrateLegacyRegistries(project);
         var driver = WebDriverFactory.initDriver();
         try {
-            driver.get(PropertyReader.getApplicationUrl().replaceAll("/+$", "") + "/#/login");
+            openLogin(driver, PropertyReader.getApplicationUrl());
             var login = new LoginPage(driver);
             if ("api".equalsIgnoreCase(PropertyReader.getProperty("login.mode")))
                 ApiLoginSession.login(
@@ -164,6 +166,16 @@ public final class BusinessBranchPreparation {
         } finally {
             WebDriverFactory.quitDriver();
         }
+    }
+
+    static void openLogin(WebDriver driver, String url) {
+        var timeouts = driver.manage().timeouts();
+        Duration previous = timeouts.getPageLoadTimeout();
+        // The first document loads ERP's uncached scripts before branch setup can begin.
+        timeouts.pageLoadTimeout(Duration.ofSeconds(120));
+        driver.get(url.replaceAll("/+$", "") + "/#/login");
+        // A failed navigation discards this browser in prepare's finally block.
+        timeouts.pageLoadTimeout(previous);
     }
 
     static Path registryPath(Path project, String key) throws java.io.IOException {

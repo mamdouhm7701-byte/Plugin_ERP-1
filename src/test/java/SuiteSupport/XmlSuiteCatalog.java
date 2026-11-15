@@ -183,7 +183,7 @@ final class XmlSuiteCatalog {
                                                 && test.getLocalParameters().isEmpty());
     }
 
-    private static void sequential(List<XmlSuite> suites) {
+    static void sequential(List<XmlSuite> suites) {
         for (var suite : suites) {
             suite.setParallel(XmlSuite.ParallelMode.NONE);
             suite.setThreadCount(1);

@@ -1,5 +1,41 @@
 # Decisions, risks and open questions
 
+## 2026-11-15 - Keep current linked return behavior
+
+The user confirmed that the existing discount and other return rules stay in scope for regression, without a new calculation rule. Compare equivalent partial returns using the current removal flow and the proposed selection flow. Full Story r2 approval is pending.
+
+## 2026-11-15 - Preserve return quantity entry
+
+The user chose to keep current quantity entry and prevent over-returns at save. Apply the existing remaining-quantity rule to each selected source line. The decision is recorded separately from approval of the complete Story r2.
+
+## 2026-11-15 - Add plugins when the task needs them
+
+The user authorized proactive selection and installation of useful plugins through supported tooling. Prefer available capabilities and use platform consent or sign-in when required. Feature-stage approvals and environment scope still apply.
+
+## 2026-11-15 - Restart linked return feature review
+
+The user reopened review at the Story stage. Draft r2 discusses initial selection and quantity prefill before approval and calls for verifying existing partial-return discount handling. Prior approvals remain historical for their exact revisions.
+
+## 2026-11-15 - Approve linked return selection design
+
+The user approved UI-D1 in context. Prepared manual-case revision r1 for review. Repeated source lines apply where supported by ordinary invoice entry. Existing return rules govern quantities, stock and financial effects.
+
+## 2026-11-15 - Approve linked return Story and review design
+
+The user approved Story r1 and the empty initial selection. Cloud Demo inspection of an owned invoice confirmed automatic line population and per-row removal. UI-D1 proposes selection on the same grid and awaits approval before manual test design.
+
+## 2026-11-15 - Linked sales return selection proposal
+
+The user requested selecting lines individually or in bulk. Story r1 proposes an empty initial selection for approval. Preserve source links and existing return limits. Confirm screen details during authorized inspection after Story approval.
+
+## 2026-11-15 - Review Story, UI/UX and manual cases in sequence
+
+The new review sequence supersedes the approval portions of DEC-011 and DEC-012. Present a concise Arabic Story, inspect the authorized application screen after Story approval, and present UI/UX for approval before preparing Arabic manual cases. Obtain manual-case approval before automation preparation. Design approval applies where there is UI impact. Treat the supplied application architecture summary as documented context and verify specific behavior when needed.
+
+## 2026-11-12 - Keep an unstarted issue replay retryable
+
+The latest two issue replay attempts selected the saved cases but stopped during initial login navigation with renderer timeouts and zero executed cases. Reuse the saved input contexts only when completed matrix evidence confirms all planned rounds were unstarted and no new context session exists. Show the preparation cause and keep the existing selection checks. Increase only the initial branch-preparation page-load allowance to 120 seconds.
+
 ## 2026-11-11 - Apply Gmail report attachment restrictions before sending
 
 Inspect generated ZIP entry names for blocked JavaScript files and use the existing recipient-restricted Drive flow for affected reports. If TestNG cannot be delivered through Drive, attach its standalone email report within budget and keep the full archive available for retry. The previous Studio attempt retained both archives but lacked an SMTP acceptance receipt or reply code. Gmail SMTP authentication worked during diagnosis. The configured Drive OAuth refresh returned HTTP 400.
@@ -269,3 +305,65 @@ Treat a saved active GitHub snapshot as pending verification. Require exact-run 
 Keep the sales list activity review as a curated entry. Use existing business applicability rules for each selected branch and distinguish list filter assertions from follow-up checks on specialized documents.
 
 Add the new Selenium coverage to organized screen and module suites and select each method once in regression. Keep the routine E2E selection at the previous three sales settlement journeys. Restrict additional-tax profit reports to the Restaurant profile with additional tax enabled. Use open stocktaking drafts for quantity and value reports and retain the existing closed-audit branch policy. Treat compiled suite selection and Arabic Allure rendering as local evidence, separate from ERP execution.
+
+
+## 2026-11-12 — استبعاد مراجعة التنقل بين الصفحات
+
+بقرار صاحب المشروع تُستبعد مراجعة Pagination بسبب التكلفة. فحص زر السابق المتبقي
+يُسجل NOT_EXECUTED بواسطة SkipException قبل تجهيز فواتيره. يمكن إعادته بالسطر
+-Dtests.pagination.enabled=true. حالات التنقل الكبيرة غير مختارة في XML الحالي.
+القالب الاختياري موجود، ونطاق CASE هو الافتراضي. لا تعديل لمسارات Studio حاليًا.
+
+قياس حذف 14 فاتورة مبيعات أكد طلب حذف واحد وقراءتين لكل فاتورة. الوسيط الكلي
+9593 مللي ثانية، ووسيط القراءات مجتمعة 1721 مللي ثانية. readConfirmed لا ينتظر
+في المسار الناجح. إعادة القراءة محدودة بثلاث محاولات عند أخطاء مؤقتة فقط.
+مهلة SQL المنفصلة 250 ثم 500 مللي ثانية عند خطأ SQL 500 معروف.
+لا تغيير في منطق الحذف أو تأكيد الملكية أو تأكيد الاختفاء.
+
+تقدير 12 method بفاتورتين لكل منها هو 24 فاتورة مقابل فاتورتين مشتركتين،
+أي 220 ثانية حذف تقريبًا بافتراض 10 ثوانٍ للفاتورة. هذا تقدير مشروط بالنطاق
+الفعلي للحالات، ولا يشمل زمن الإنشاء أو اختلاف التوازي.
+
+
+## 2026-11-12 — مراجعة زوج فواتير الاستعراض
+
+المشاركة اختيارية للحالات التي تستعرض فاتورتين في اليوم نفسه. CASE هو الافتراضي.
+في المبيعات توجد 15 method موزعة على كلاسين؛ تقدير عدد الفواتير عند تشغيلها
+هو 30 في CASE مقابل 4 في CLASS (زوج لكل كلاس)، أي توفير تقديري 260 ثانية
+حذف عند افتراض 10 ثوانٍ لكل فاتورة. في المشتريات 6 methods مناسبة؛ التقدير
+12 فاتورة في CASE مقابل 2 في CLASS، أي توفير تقديري 100 ثانية حذف.
+هذه أرقام تقديرية لا تشمل إنشاء البيانات أو تكلفة guard ولا تمثل قياس رن حي.
+
+يُفعّل الزوج بـ -Dfixture.dataset.scope=class. مفتاح
+-Dfixture.dataset.scope=case يوقف مشاركة المشتريات حتى لو كان
+fixture.purchase.browse.scope=class. تظل معاملات المورد/العميل والفواتير المالية
+للحالات المعدّلة خارج نطاق الزوج، وكذلك PartialCodeFilter والفاتورة الواحدة
+وحالات التاريخين. كل كلاس يحتفظ بزوج مستقل ويستخدم guard داخل جسم الحالة.
+
+يفحص guard العدد والمعرفات والملكية وحالة الترحيل، ويحفظ نسخة مستقلة من
+مبالغ الفاتورة وتاريخها وبنودها ودفعاتها للتحقق من ثباتها قبل الخطوات وبعدها.
+قراءات guard تخص الاستعراض المشترك. منطق حذف البيانات وقراءتا تأكيد الحذف
+لم يتغيرا. التحقق الحالي محلي باستخدام API بديل دون ERP أو cleanup خارجي.
+
+
+## 2026-11-12 — اعتماد عينة المبيعات وتأجيل المشتريات
+
+اعتمد صاحب المشروع عينة واحدة للمبيعات: 15 method في كلاسين بمتصفح هيدلس واحد،
+Cloud/Demo، نشاط عام، ضريبة على الصافي، خصم حركة وجرد دوري. عدد الفواتير
+المقاس 30 في CASE مقابل 4 في CLASS. الزمن المقاس شامل التنضيف
+1168.694694301 ثانية مقابل 752.3936191 ثانية، أي انخفاض 35.6%.
+كل الحالات نجحت والتنضيف اكتمل في الجولتين. هذه عينة واحدة ولا تعمم على
+الريجريشن أو الأنشطة أو أعداد المتصفحات الأخرى.
+
+المشتريات مؤجلة بقرار صاحب المشروع. لا توجد مقارنة مشتريات معتمدة ولا موافقة
+على إضافة مشاركة جديدة لها. يبقى CASE الافتراضي. تظل الشفرة المحلية السابقة
+معروضة للمراجعة، ولا يعني وجود خيار CLASS اعتماد تشغيله.
+مراجعة الإنشاء عند timeout مسموحة للتشخيص وعرض إصلاح فقط، والتنفيذ ينتظر
+موافقة منفصلة. العمل التشغيلي وrecovery متوقفان حسب البند 8 حتى الرد على
+تشخيص الإنشاء وحالة السجلات وتقسيم الشجرة المحلية.
+
+## 2026-11-14 — HR in the normal Studio picker
+
+The Studio entry point is shared with ERP. HR package membership, session setup, and serial execution remain independent of ERP branch creation and ERP policy matrices. The runner uses the active branch after login, so the selected account must be a test account with suitable HR permissions. On Studio launches, the HR origin must match the authenticated ERP workspace link; a redirect to another origin is rejected. Keep run-created recovery journals and report an unconfirmed cleanup on pending journals or failed teardown. Live HR qualification on additional tenant environments and automated remote execution were not part of this change.
+
+The user subsequently requested HR as a primary card and coverage inside all four normal levels. Desktop/Studio and GitHub normal level runs now append the appropriate HR stage after ERP cleanup, under the same workspace lock. The selected account is reused for HR. Stopped or cleanup-blocked ERP runs do not start the next stage. HR failure results are retained in Allure and the HR TestNG output. The existing saved ERP issue replay remains scoped to its captured ERP cases.

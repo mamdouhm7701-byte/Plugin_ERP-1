@@ -6,10 +6,12 @@ import Plugin_ERP.BranchProfiles.*;
 import Plugin_ERP.Drivers.WebDriverFactory;
 import Plugin_ERP.System_Modules.Login.Login.LoginPage;
 import Plugin_ERP.Util.*;
+
+import org.json.*;
+
 import java.nio.file.*;
 import java.time.Duration;
 import java.util.*;
-import org.json.*;
 
 final class BusinessBranchCleanup {
     private BusinessBranchCleanup() {}
@@ -55,6 +57,19 @@ final class BusinessBranchCleanup {
         return pending.stream().sorted().toList();
     }
 
+    static void recordPending(Path project, BranchProfile profile, Path output) throws Exception {
+        var pending = pendingRecoveryFiles(project, profile.expected().branchId());
+        if (pending.isEmpty()) return;
+        Files.createDirectories(output);
+        Files.writeString(
+                output.resolve("branch-cleanup.json"),
+                new JSONObject()
+                        .put("status", "RECOVERY_REQUIRED")
+                        .put("branchId", profile.expected().branchId())
+                        .put("journals", pending)
+                        .toString(2));
+    }
+
     static void remove(Path project, BranchProfile profile, Path output) throws Exception {
         if (!profile.name().matches("business-[a-f0-9]{16}")) return;
         Path registry =
@@ -97,18 +112,18 @@ final class BusinessBranchCleanup {
                     VueComponentAccess.executeAsync(
                             driver,
                             """
-                const done=arguments[arguments.length-1],id=arguments[0],owner=arguments[1],s=erpVue.root().$store;
-                s.dispatch('app/get',{url:'Branches',id}).then(async raw=>{
-                  const b=raw?.data||raw;
-                  if(!b||b.id!==id||b.arabicName!==owner||b.englishName!==owner||b.isMaster===true)
-                    return done({status:'OWNERSHIP_REFUSED'});
-                  try {await s.dispatch('app/delete',{url:'Branches',id});
-                    try {const raw=await s.dispatch('app/get',{url:'Branches',id}),b=raw?.data||raw;
-                      done({status:!b||b===''||!b.id?'DELETED':'STILL_PRESENT'});
-                    }catch(e){done({status:[404,410].includes(e?.response?.status||e?.status)?'DELETED':'READBACK_UNCERTAIN'});}
-                  }catch(e){done({status:'DELETE_REFUSED',error:JSON.stringify(e?.response?.data||e?.data||{message:e?.message})});}
-                },e=>done({status:'READ_REFUSED',error:String(e)}));
-                """,
+                            const done=arguments[arguments.length-1],id=arguments[0],owner=arguments[1],s=erpVue.root().$store;
+                            s.dispatch('app/get',{url:'Branches',id}).then(async raw=>{
+                              const b=raw?.data||raw;
+                              if(!b||b.id!==id||b.arabicName!==owner||b.englishName!==owner||b.isMaster===true)
+                                return done({status:'OWNERSHIP_REFUSED'});
+                              try {await s.dispatch('app/delete',{url:'Branches',id});
+                                try {const raw=await s.dispatch('app/get',{url:'Branches',id}),b=raw?.data||raw;
+                                  done({status:!b||b===''||!b.id?'DELETED':'STILL_PRESENT'});
+                                }catch(e){done({status:[404,410].includes(e?.response?.status||e?.status)?'DELETED':'READBACK_UNCERTAIN'});}
+                              }catch(e){done({status:'DELETE_REFUSED',error:JSON.stringify(e?.response?.data||e?.data||{message:e?.message})});}
+                            },e=>done({status:'READ_REFUSED',error:String(e)}));
+                            """,
                             id,
                             state.getString("owner"));
             var evidence = new JSONObject((Map<?, ?>) result).put("branchId", id);

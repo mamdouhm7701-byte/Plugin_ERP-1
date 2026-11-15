@@ -1,5 +1,43 @@
 # Project knowledge changelog
 
+## 2026-11-15 - Preserve linked return calculations
+
+- Clarified Story r2: only line selection changes. Validate financial parity against the existing workflow for equivalent selected lines and quantities.
+
+## 2026-11-15 - Finalize linked return Story r2 for review
+
+- Captured the user decision to preserve quantity entry and reject over-returns on save. Existing partial-return discount behavior requires evidence before assigning numeric manual expectations.
+
+## 2026-11-15 - Use task-relevant plugins proactively
+
+- Recorded the user's preference to discover and add plugins when current tools lack a capability needed for ERP work.
+
+## 2026-11-15 - Reopen linked return Story discussion
+
+- Started Story r2 discussion at the user’s request. Identified initial selection, quantity prefill, source-line identity and partial-return discount risks. Preserved the approved r1 snapshot and the prior design, manual and Demo records as review history.
+
+## 2026-11-15 - Prepare linked return manual cases
+
+- Recorded UI-D1 approval and prepared six Arabic manual cases traced to Story r1 and UI-D1. Cases await approval before automation preparation.
+
+## 2026-11-15 - Review linked return selection on Cloud Demo
+
+- Recorded Story r1 approval and inspected a linked return draft from a two-line owned Demo invoice. Both lines were populated with per-line removal. Prepared UI-D1 for review with individual and bulk selection.
+
+## 2026-11-15 - Draft linked sales return selection Story
+
+- Prepared SALES-RETURN-SELECT-001 r1 for Story approval, with individual and bulk selection and existing return constraints. Based on user-reported workflow and focused QA source review. Screen inspection and downstream deliverables await the applicable approvals.
+
+## 2026-11-15 - Update ERP feature review stages
+
+- Use the supplied application architecture summary alongside the QA source and business knowledge.
+- Record separate Story, applicable UI/UX and manual-case approvals. Screen inspection follows Story approval and automation preparation follows manual-case approval.
+
+## 2026-11-12 - Recover Studio issue replay after preparation failure
+
+- Preserve the inherited failed-method selection when saved matrix evidence confirms no round started. Keep current-run replay evidence authoritative and validate the original execution settings.
+- Display preparation failures in the monitor and history. Allow 120 seconds for initial branch-preparation login navigation and restore the previous timeout after success.
+
 ## 2026-11-11 - Route TestNG archives with JavaScript through Drive
 
 - Send the full TestNG ZIP as a private Drive link when it contains JavaScript blocked by Gmail. Attach eligible Allure archives directly within the existing budget.
@@ -678,3 +716,9 @@ Connected the React Studio to the existing ERP XML catalog, including local invo
 Added the sales list and activity review XML to the Studio picker. The selection combines 60 existing regression methods without duplicating the regression inventory. The payment-filter reset now rechecks all restored amounts.
 
 Added 19 enabled TestNG methods across sales, restaurant profit, purchase lists, warehouses and financial vouchers. The methods expand to 29 cases. Updated the organized screen and module suites, regression, Studio catalog and structured Arabic Allure descriptions. The generator retains the published Concrete reservation report path. The source head for this work is `366a89ef` on `TestCodeex`. The repository-wide analysis baseline remains `a033c5c843`.
+
+## 2026-11-14 — HR selection in React Studio
+
+Added local HR regression, review, journeys and individual screens to the normal Studio picker. HR uses the selected Cloud/Test account and its configured or explicitly entered ERP login URL. The independent HR runner preserves serial execution, workspace locking, and the existing fixture cleanup. Corrected stale HR catalogue counts after the earlier removal of one table method. ERP suite membership and default standalone HR settings are unchanged. Source HEAD: `cfabae3a`; the repository-wide analysis baseline stays `a033c5c843`.
+
+Added the centered HR primary card and HR coverage to normal desktop/Studio and GitHub levels. The runner executes one employee-creation method for Smoke, eight focused methods for Sanity, three journeys for E2E, and the full 152-method package for Regression. It retains combined counters and failure status while verifying each stage's cleanup.

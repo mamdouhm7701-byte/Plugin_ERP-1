@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="HR Sanity" parallel="none">
+    <test name="Employee, vacation and payroll checks">
+        <classes>
+            <class name="HumanResourcesTest.HrEmployeeLifecycleTest">
+                <methods>
+                    <include name="createsEmployeeWithSelectedReferences"/>
+                    <include name="reopensEmployeeValues"/>
+                    <include name="updatesEmployeeBasicSalary"/>
+                    <include name="rejectsMissingRequiredField"/>
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrVacationRequestTest">
+                <methods>
+                    <include name="createsTwoDayVacationRequest"/>
+                    <include name="rejectsVacationBeyondAvailableBalance"/>
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrPayrollCasesTest">
+                <methods>
+                    <include name="earningIncreasesSalary"/>
+                    <include name="deductionReducesSalary"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

@@ -133,6 +133,8 @@ jobs:
             target/github-run/${{ github.run_id }}-${{ github.run_attempt }}/
             target/validation/
             target/*fixtures*/
+            target/hr-case-movements/
+            target/hr-case-payrolls/
             target/*attempts*/
             target/*recovery*/
             target/inventory-audit-documents/

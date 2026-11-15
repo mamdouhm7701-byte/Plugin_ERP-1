@@ -235,6 +235,17 @@ if len(review_methods) != len(set(review_methods)) or not set(review_methods) <=
     raise ValueError("Sales list review must contain unique regression methods")
 entries.append(dict(path=sales_review, label=review_suite.get("name"), module="المبيعات", kind="شاشة", activities=[], count=len(review_methods), methods=review_methods, examples=["تصفية بالكود والملاحظات والعميل والمندوب والتاريخ ونوع الحركة وحالة السداد", "مطابقة نتائج الاستعراض بعد تخصيص سند قبض وحذفه", "استكمال مراجعات متابعة المستندات حسب نشاط الفرع"]))
 catalog=dict(version=1,entries=entries,rules=rules,excluded=omitted,erpMethods=sum(map(len,all_erp.values())),hrMethods=sum(map(len,all_hr.values())),sourceMethods=sum(len(c["methods"]) for c in source),legacyCompatibility="Existing entry paths are retained; the daily picker shows the organized catalogue. Advanced mode exposes review tools.")
+pagination_case = "Invoice.InvoiceListTestCases#PreviousIsDisabledOnFirstInvoicePage"
+catalog["intentionalNotExecuted"] = [
+    dict(method=pagination_case, status="NOT_EXECUTED",
+         reason="مستبعد بقرار صاحب المشروع لتكلفة Pagination",
+         restore="-Dtests.pagination.enabled=true")
+]
+for entry in entries:
+    omitted_count = entry.get("methods", []).count(pagination_case)
+    if omitted_count:
+        entry["intentionalNotExecutedCount"] = omitted_count
+        entry["defaultRunnableMethodCount"] = entry["count"] - omitted_count
 (OUT/"catalog.json").write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
 managed={e["path"] for e in entries}
 for stale in OUT.rglob("*-testng.xml"):

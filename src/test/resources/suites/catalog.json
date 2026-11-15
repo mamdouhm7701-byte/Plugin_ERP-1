@@ -7,7 +7,7 @@
       "module": "ملفات التشغيل الرئيسية",
       "kind": "مستوى تشغيل",
       "activities": [],
-      "count": 1372,
+      "count": 1354,
       "methods": [
         "CoverageTest.AccountGroupFilterValuesTest#clearingFilterRestoresBothOwnedGroups",
         "CoverageTest.AccountGroupFilterValuesTest#codeFilterReturnsOnlyMatchingGroup",
@@ -1363,7 +1363,9 @@
         "StoreTest.WarehouseReportContentTest#receiptDetailCodeFilterMatchesSupplierLineAndCostTotals",
         "StoreTest.WarehouseReportContentTest#receiptTotalCodeFilterMatchesItemUnitQuantityAndCostValue",
         "SuiteSupport.BusinessProfileVerificationTest#selectedBranchRetainsRequestedPolicies"
-      ]
+      ],
+      "intentionalNotExecutedCount": 1,
+      "defaultRunnableMethodCount": 1353
     },
     {
       "path": "suites/levels/e2e-testng.xml",
@@ -2506,7 +2508,7 @@
       "module": "شؤون الموظفين",
       "kind": "شاشة",
       "activities": [],
-      "count": 6,
+      "count": 5,
       "methods": [
         "HumanResourcesTest.HrMasterTableTest#nextPageContainsRemainingDefinitionsWithoutDuplicates",
         "HumanResourcesTest.HrMasterTableTest#sortsDefinitionNamesAscending",
@@ -2516,7 +2518,6 @@
       ],
       "examples": [
         "الانتقال بين صفحات التعريفات",
-        "تحديد عدد التعريفات في الصفحة",
         "ترتيب أسماء التعريفات تصاعديًا",
         "ترتيب أسماء التعريفات تنازليًا",
         "بنود الراتب — ترتيب الأكواد تصاعديًا",
@@ -5580,7 +5581,9 @@
         "دمج فلتر الملاحظات والترتيب يحافظ على شرط الفلترة",
         "فلاتر متعارضة تعرض قائمة فارغة",
         "استعراض المبيعات — نطاق تاريخ بلا مستندات يمسح النتائج السابقة"
-      ]
+      ],
+      "intentionalNotExecutedCount": 1,
+      "defaultRunnableMethodCount": 59
     },
     {
       "path": "suites/modules/sales/sales-list-all-activities-testng.xml",
@@ -5654,7 +5657,9 @@
         "تصفية بالكود والملاحظات والعميل والمندوب والتاريخ ونوع الحركة وحالة السداد",
         "مطابقة نتائج الاستعراض بعد تخصيص سند قبض وحذفه",
         "استكمال مراجعات متابعة المستندات حسب نشاط الفرع"
-      ]
+      ],
+      "intentionalNotExecutedCount": 1,
+      "defaultRunnableMethodCount": 72
     },
     {
       "path": "suites/modules/sales/sales-net-based-draft-testng.xml",
@@ -6222,7 +6227,7 @@
       "module": "شؤون الموظفين",
       "kind": "موديول كامل",
       "activities": [],
-      "count": 153,
+      "count": 152,
       "methods": [
         "HumanResourcesTest.HrAdjustmentLifecycleTest#cancellingDeleteKeepsAdjustment",
         "HumanResourcesTest.HrAdjustmentLifecycleTest#createsAdjustmentUsingBasicSalary",
@@ -7639,7 +7644,9 @@
         "Invoice.UnderReviewCoverageTest#reopensSavedDocumentByCapturedId",
         "Invoice.UnderReviewCoverageTest#savesUnderReviewWithoutPostingInventory",
         "Invoice.UnderReviewCoverageTest#zeroQuantityCannotPersist"
-      ]
+      ],
+      "intentionalNotExecutedCount": 1,
+      "defaultRunnableMethodCount": 234
     },
     {
       "path": "suites/modules/settings/all-testng.xml",
@@ -8613,8 +8620,39 @@
       "reason": "محجوب: عيب رجوع نقاط الولاء يمنع التنظيف الآمن؛ الدليل محفوظ ولا يُحوّل إلى نجاح."
     }
   ],
-  "erpMethods": 1372,
-  "hrMethods": 153,
-  "sourceMethods": 1572,
-  "legacyCompatibility": "Existing entry paths are retained; the daily picker shows the organized catalogue. Advanced mode exposes review tools."
+  "erpMethods": 1354,
+  "hrMethods": 152,
+  "sourceMethods": 1571,
+  "legacyCompatibility": "Existing entry paths are retained; the daily picker shows the organized catalogue. Advanced mode exposes review tools.",
+  "intentionalNotExecuted": [
+    {
+      "method": "Invoice.InvoiceListTestCases#PreviousIsDisabledOnFirstInvoicePage",
+      "status": "NOT_EXECUTED",
+      "reason": "مستبعد بقرار صاحب المشروع لتكلفة Pagination",
+      "restore": "-Dtests.pagination.enabled=true"
+    }
+  ],
+  "datasetPerformanceEvidence": {
+    "sales": {
+      "status": "APPROVED_SINGLE_SAMPLE",
+      "sampleCount": 1,
+      "scope": "15 read-only methods in two classes, one headless browser, Cloud/Demo Public NetBased Transaction Periodic",
+      "caseInvoices": 30,
+      "classInvoices": 4,
+      "caseSeconds": 1168.694694301,
+      "classSeconds": 752.3936191,
+      "savingPercent": 35.62102893347958,
+      "allSelectedCasesPassed": true,
+      "bothRoundsCleaned": true,
+      "source": "target/browse-pair-live-comparison-20261112/comparison-summary.json",
+      "limitation": "One measured sample. No generalization to other suites, activities or browser counts."
+    },
+    "purchases": {
+      "status": "DEFERRED",
+      "approvedComparison": false,
+      "additionalSharingApproved": false,
+      "reason": "Initial CASE sorting failure and subsequent CASE/CLASS preparation timeouts. Recovery remains incomplete.",
+      "defaultScope": "case"
+    }
+  }
 }

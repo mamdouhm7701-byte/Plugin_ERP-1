@@ -2,10 +2,12 @@
 package Plugin_ERP.System_Modules.HumanResources;
 
 import Plugin_ERP.Util.*;
-import java.time.Duration;
-import java.util.*;
+
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
+
+import java.time.Duration;
+import java.util.*;
 
 public final class HrMovementRecords {
     public enum Kind {
@@ -32,9 +34,7 @@ public final class HrMovementRecords {
     }
 
     private void checkOrigin() {
-        if (!HrWorkspace.sameOrigin(
-                driver.getCurrentUrl(), PropertyReader.getProperty("hr.application.url")))
-            throw new IllegalStateException("تغيرت بيئة HR؛ لن نقرأ أو نحذف حركات على بيئة مختلفة");
+        HrWorkspace.requireOrigin(driver);
     }
 
     private Object read(String url) {

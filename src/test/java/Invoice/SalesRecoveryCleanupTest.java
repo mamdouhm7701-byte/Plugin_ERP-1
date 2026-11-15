@@ -3,11 +3,13 @@
 package Invoice;
 
 import io.qameta.allure.Story;
+
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import org.testng.Assert;
-import org.testng.annotations.Test;
 
 public class SalesRecoveryCleanupTest {
     @Test
@@ -146,10 +148,9 @@ public class SalesRecoveryCleanupTest {
         SalesTestData data = new SalesTestData(api.driver());
         api.delayMovementCreate = true;
         Assert.expectThrows(
-                org.openqa.selenium.TimeoutException.class,
-                () -> data.seedInvoice(1, "Sales", "2026-01-01", "1", "40"));
+                AssertionError.class, () -> data.seedInvoice(1, "Sales", "2026-01-01", "1", "40"));
         var failure = Assert.expectThrows(AssertionError.class, data::close);
-        Assert.assertTrue(failure.getMessage().contains("still unresolved"));
+        Assert.assertTrue(failure.getMessage().contains("UNRESOLVED"));
         Assert.assertTrue(
                 api.deletes.isEmpty(), "A pending create can still reference its parents");
         String marker = api.delayedMovement.get("notes").toString();

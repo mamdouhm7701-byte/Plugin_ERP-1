@@ -3,9 +3,11 @@ package HumanResourcesTest;
 
 import Plugin_ERP.System_Modules.HumanResources.*;
 import Plugin_ERP.Util.*;
+
+import org.openqa.selenium.WebDriver;
+
 import java.nio.file.*;
 import java.util.*;
-import org.openqa.selenium.WebDriver;
 
 final class HrTestData implements AutoCloseable {
     record Record(String endpoint, String name, Map<String, Object> values)
@@ -94,10 +96,7 @@ final class HrTestData implements AutoCloseable {
 
     private void origin() {
         session.verify();
-        if (!HrWorkspace.sameOrigin(
-                driver.getCurrentUrl(), PropertyReader.getProperty("hr.application.url")))
-            throw new IllegalStateException(
-                    "تغيرت بيئة HR؛ سجل التجربة محفوظ ولن ننفذ طلبًا على بيئة مختلفة");
+        HrWorkspace.requireOrigin(driver);
     }
 
     private void persist() throws Exception {

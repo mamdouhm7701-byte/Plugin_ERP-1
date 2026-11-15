@@ -57,6 +57,10 @@ In local mode, select **مراجعة الفواتير · ٦ تركيبات ضر�
 
 Open `Start-ERP-Studio.cmd` on Windows with Node.js, Java 21 and Maven available. The first launch installs locked frontend dependencies and builds the launcher. Edge opens in app mode. Keep the command window open during the run. Opening the preview does not start a suite.
 
+The current React launcher also offers **شؤون الموظفين** in local mode. Choose the full HR package or a screen, then select a Cloud/Test tenant or enter a tenant with locally configured credentials and its ERP login URL. It uses the active branch after login and opens HR from that ERP session. HR stays serial, with its own fixture cleanup and journals. See [HR Studio instructions](../hr/README_AR.md#التشغيل-من-erp-studio).
+
+HR is a primary card beneath the four level cards. The normal desktop/Studio and GitHub level runners include HR after ERP cleanup, with employee creation in Smoke, eight focused methods in Sanity, three journeys in E2E, and full HR Regression. They share one workspace lock, result counters and Allure output. HR TestNG results are retained under `testng/hr`. A blocked cleanup or stop prevents the next stage from starting.
+
 This preview supports local Smoke. Select a configured Cloud or Test tenant, activity, tax policy, discount, inventory method and one to six browsers. Additional tax is selectable for Restaurant. The existing Java runner applies branch policies and cleanup. The preview separates report availability from cleanup and displays the Arabic HTML summary as soon as it is available.
 
 The existing desktop launcher remains available for other suites and GitHub. Packaging with Tauri remains pending. The loopback service exposes only the preview and is scoped to the launcher session.
@@ -118,6 +122,10 @@ Local automatic mail is queued by the bridge after the child ends. The child alw
 Mail status distinguishes waiting, queued, sending, SMTP acceptance, partial attachment delivery and unconfirmed delivery. Interrupted delivery is not automatically retried on restart. SMTP acceptance is not an inbox receipt. Incomplete/stopped runs and unconfirmed cleanup are labelled in the email and never represented as an overall full-suite success. A stopped historical run with retained results can be emailed when it is no longer active. Issue replay validates the original origin and account.
 
 Issue replay restores the selected local run for review, allows changes only to mail/video, creates a new owned execution and preserves the original evidence. It reuses `FailedRunMatrixListener`, including original business policies, user identity checks, retained audit scope, applicability checks and cleanup. Scope is the recorded failed/skipped test methods; a data-provider method can run all its rows, as explained in the review. New runs keep dedicated replay contexts. Older local runs are mapped only by exact native evidence identities recorded in their own log, never by an unrelated global latest pointer.
+
+If a local issue replay fails during preparation before any round starts, its history entry retains the saved issue selection and the **إعادة الفاشل** action. The monitor and history show a preparation failure message, including a specific explanation for a browser renderer timeout. Newly captured replay results take precedence over the inherited selection.
+
+Initial login navigation during branch preparation allows up to 120 seconds for uncached application assets. Successful navigation restores the browser's previous page-load timeout. A navigation failure remains a failed preparation and the owning lifecycle closes its browser.
 
 For a completed GitHub history entry, **تجهيز إعادة المشاكل على جهازي** downloads the selected run's evidence and prepares a local reviewed replay. Local account identity and configured origin must match before execution. Artifacts need sufficient original settings and saved replay evidence. The existing GitHub re-run link remains available for repeating the workflow on GitHub.
 

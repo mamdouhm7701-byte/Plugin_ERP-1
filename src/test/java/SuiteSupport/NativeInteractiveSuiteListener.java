@@ -22,10 +22,14 @@ public class NativeInteractiveSuiteListener implements IAlterSuiteListener, IExe
 
     protected final void pinEvidenceOutput(Path output) {
         String value = System.getProperty("erp.run.evidence.output");
-        if (value != null && !value.isBlank()) return;
+        if (value != null && !value.isBlank()) {
+            RunCodeFingerprint.write(Path.of("").toAbsolutePath(), Path.of(value));
+            return;
+        }
         previousEvidenceOutput = value;
         evidencePinned = true;
         System.setProperty("erp.run.evidence.output", output.toString());
+        RunCodeFingerprint.write(Path.of("").toAbsolutePath(), output);
     }
 
     static int safeWorkers(int requested, double freeGb, int cpus) {

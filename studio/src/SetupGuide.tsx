@@ -25,14 +25,14 @@ export function SetupGuide({
               </bdi>
             </dd>
           </div>
-          <div>
+          {!suite?.hr && <div>
             <dt>النشاط</dt>
             <dd>{activity}</dd>
-          </div>
-          <div>
+          </div>}
+          {!suite?.hr && <div>
             <dt>الضريبة</dt>
             <dd>{selected(taxes, form.tax)}</dd>
-          </div>
+          </div>}
         </dl>
         <span className="local-label">
           {remote ? "على GitHub" : "على الجهاز الحالي"}
@@ -43,7 +43,7 @@ export function SetupGuide({
         <ol>
           <li>
             <strong>تجهيز</strong>
-            <span>تجهيز فرع وبيانات التجربة.</span>
+            <span>{suite?.hr ? "الدخول لشؤون الموظفين على الحساب المختار." : "تجهيز فرع وبيانات التجربة."}</span>
           </li>
           <li>
             <strong>اختبار</strong>

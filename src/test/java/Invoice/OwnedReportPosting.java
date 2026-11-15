@@ -3,13 +3,16 @@ package Invoice;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ScreenPage;
 import Plugin_ERP.Util.VueComponentAccess;
+
 import TestSupport.*;
-import java.nio.file.*;
-import java.time.Duration;
-import java.util.*;
+
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
+
+import java.nio.file.*;
+import java.time.Duration;
+import java.util.*;
 
 final class OwnedReportPosting implements AutoCloseable {
     private final WebDriver driver;
@@ -21,6 +24,7 @@ final class OwnedReportPosting implements AutoCloseable {
     private final SalesTestData.Record revenueAccount, costAccount;
     private Object voucherId;
     private boolean submitted, restored;
+    private boolean unpostAttempted;
 
     OwnedReportPosting(
             WebDriver driver,
@@ -172,7 +176,7 @@ final class OwnedReportPosting implements AutoCloseable {
                                     VueComponentAccess.execute(
                                             d,
                                             "return"
-                                                    + " window.__reportPosting?.operations.filter(op=>op.url===arguments[0]).at(-1)||null",
+                                                + " window.__reportPosting?.operations.filter(op=>op.url===arguments[0]).at(-1)||null",
                                             url);
                             if (!(result instanceof Map<?, ?> op)) return false;
                             if ("rejected".equals(op.get("state"))
@@ -221,6 +225,9 @@ final class OwnedReportPosting implements AutoCloseable {
     @Override
     public void close() throws Exception {
         if (restored) return;
+        if (unpostAttempted)
+            throw new IllegalStateException(
+                    "إلغاء الترحيل السابق غير محسوم؛ راجع الـjournal، ولا إعادة تلقائية");
         if (submitted) {
             io.qameta.allure.Allure.step(
                     "إلغاء ترحيل الفاتورة " + code + " وتنظيف قيدها الملغى قبل الحسابات");
@@ -228,12 +235,29 @@ final class OwnedReportPosting implements AutoCloseable {
                     VueComponentAccess.execute(
                             driver,
                             "return"
-                                    + " !!window.__reportPosting?.operations.some(op=>op.state==='pending')");
+                                + " !!window.__reportPosting?.operations.some(op=>op.state==='pending')");
             if (Boolean.TRUE.equals(pending)) await("Posting/post");
             var screen = open();
-            screen.click("الغاء الترحيل");
-            screen.confirm(true);
-            await("Posting/unPost");
+            unpostAttempted = true;
+            try {
+                screen.click("الغاء الترحيل");
+                screen.confirm(true);
+                await("Posting/unPost");
+            } catch (Exception | AssertionError failure) {
+                Object posted = null;
+                try {
+                    posted = data.read(source).get("isPosted");
+                } catch (Exception | AssertionError readFailure) {
+                    failure.addSuppressed(readFailure);
+                }
+                try {
+                    PostingFailureState.preserve(
+                            journal, posted, failure.getClass().getSimpleName());
+                } catch (Exception evidenceFailure) {
+                    failure.addSuppressed(evidenceFailure);
+                }
+                throw failure;
+            }
             new WebDriverWait(driver, Duration.ofSeconds(30))
                     .until(d -> Boolean.FALSE.equals(data.read(source).get("isPosted")));
             screen.dismissSuccess();

@@ -1,10 +1,11 @@
 /* شرح الملف: يضيف تعريفًا للموظفين من الواجهة ويقرأه ويعدله ويحذفه بالاسم والمعرف المحددين، مع مراجعة بيانات الاستعراض. */
 package Plugin_ERP.System_Modules.HumanResources;
 
-import java.time.Duration;
-import java.util.*;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
+
+import java.time.Duration;
+import java.util.*;
 
 public final class HrMasterPage {
     private final WebDriver driver;
@@ -172,9 +173,9 @@ public final class HrMasterPage {
                 Plugin_ERP.Util.VueComponentAccess.executeAsync(
                         driver,
                         """
-   const done=arguments[arguments.length-1];
-   erpVue.root().$store.dispatch('app/get',{url:arguments[0]}).then(rows=>done({ok:true,rows})).catch(e=>done({ok:false,status:e?.status||0}));
-   """,
+                        const done=arguments[arguments.length-1];
+                        erpVue.root().$store.dispatch('app/get',{url:arguments[0]}).then(rows=>done({ok:true,rows})).catch(e=>done({ok:false,status:e?.status||0}));
+                        """,
                         screen.endpoint);
         if (!(result instanceof Map<?, ?> data)
                 || !Boolean.TRUE.equals(data.get("ok"))
@@ -208,7 +209,9 @@ public final class HrMasterPage {
                         d
                                 .findElements(
                                         By.cssSelector(
-                                                ".b-sidebar input[id='arabicName'].is-invalid,.b-sidebar input[id='arabicName'][aria-invalid='true']"))
+                                                ".b-sidebar"
+                                                    + " input[id='arabicName'].is-invalid,.b-sidebar"
+                                                    + " input[id='arabicName'][aria-invalid='true']"))
                                 .stream()
                                 .anyMatch(WebElement::isDisplayed));
     }
@@ -216,10 +219,7 @@ public final class HrMasterPage {
     public void cleanupInvalidRecord(HrMasterScreen screen, String englishMarker) {
         if (!englishMarker.matches("QA-HR-[a-f0-9-]+-invalid"))
             throw new IllegalArgumentException("اسم تنظيف غير صالح");
-        if (!HrWorkspace.sameOrigin(
-                driver.getCurrentUrl(),
-                Plugin_ERP.Util.PropertyReader.getProperty("hr.application.url")))
-            throw new IllegalStateException("بيئة HR تغيرت قبل التنظيف");
+        HrWorkspace.requireOrigin(driver);
         var owned =
                 records(screen).stream()
                         .filter(r -> englishMarker.equals(r.get("englishName")))
@@ -230,8 +230,8 @@ public final class HrMasterPage {
                     Plugin_ERP.Util.VueComponentAccess.executeAsync(
                             driver,
                             """
-                const done=arguments[arguments.length-1];erpVue.root().$store.dispatch('app/delete',{url:arguments[0],id:arguments[1]}).then(()=>done({ok:true})).catch(e=>done({ok:false,status:e?.status||0}));
-                """,
+                            const done=arguments[arguments.length-1];erpVue.root().$store.dispatch('app/delete',{url:arguments[0],id:arguments[1]}).then(()=>done({ok:true})).catch(e=>done({ok:false,status:e?.status||0}));
+                            """,
                             screen.endpoint,
                             id);
             // Read back even if the response failed: a committed delete must not be repeated.

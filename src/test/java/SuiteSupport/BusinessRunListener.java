@@ -150,6 +150,7 @@ public class BusinessRunListener extends NativeInteractiveSuiteListener {
                 System.out.println(
                         "Browser limit reduced to " + workers + " by available store capacity.");
             }
+            set("erp.active.owned.branch", profile.expected().branchId());
             set("branch.profile", profile.name());
             set("branch.profile.fingerprint", profile.fingerprint());
             set("branch.profile.select", "true");
@@ -218,6 +219,12 @@ public class BusinessRunListener extends NativeInteractiveSuiteListener {
                         cleanupOwnedBranch(profile, runOutput);
                     }
                 } catch (Exception | AssertionError failure) {
+                    try {
+                        BusinessBranchCleanup.recordPending(
+                                Path.of("").toAbsolutePath(), profile, runOutput);
+                    } catch (Exception evidenceFailure) {
+                        failure.addSuppressed(evidenceFailure);
+                    }
                     throw new IllegalStateException(
                             "Owned branch cleanup did not complete; preserve recovery evidence",
                             failure);

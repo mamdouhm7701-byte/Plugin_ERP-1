@@ -59,6 +59,13 @@ export function RunMonitor({
         </div>
         <span className="badge">{phases[run.phase]}</span>
       </section>
+      {run.branchLifecycle?.label && (
+        <div className="phase-help" role="status">
+          <p>{run.branchLifecycle.label}
+            {run.branchLifecycle.hold ? " — الفرع محجوز لحين حل البيانات المعلقة." : ""}
+          </p>
+        </div>
+      )}
       {!reportsOnly && (
         <>
           <section className="card studio-current">
@@ -77,7 +84,7 @@ export function RunMonitor({
                   : run.active
                     ? "المتابعة بتتحدث تلقائيًا. افتح تشغيل GitHub لمراجعة اللوج الكامل والتقارير والملفات."
                     : "GitHub أنهى التشغيل. افتح رابط الرن لمراجعة النتيجة والملفات."
-                : phaseHelp[run.phase]}
+                : run.problem || phaseHelp[run.phase]}
             </p>
             {run.phase === "idle" && (
               <button className="secondary" onClick={onSetup}>

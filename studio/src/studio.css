@@ -949,6 +949,13 @@ input[type="search"],
   gap: 12px;
   margin-bottom: 20px;
 }
+.suite-quick > button:last-child:nth-child(5) {
+  grid-column: 1 / -1;
+}
+.suite-quick > button:last-child:nth-child(5) strong,
+.suite-quick > button:last-child:nth-child(5) span {
+  text-align: center;
+}
 .execution-modes button,
 .suite-quick button,
 .suite-results button {

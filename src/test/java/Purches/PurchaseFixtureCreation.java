@@ -8,6 +8,7 @@ import static Purches.PurchaseTestData.fields;
 
 import Purches.PurchaseFixtureApi.ApiFailure;
 import Purches.PurchaseTestData.Record;
+
 import java.util.*;
 
 final class PurchaseFixtureCreation {
@@ -34,6 +35,27 @@ final class PurchaseFixtureCreation {
 
         if (fixtures.containsKey(key)) return fixtures.get(key);
         String name = key.startsWith("QA-PU-") ? key : "QA-PU-" + key + "-" + suffix;
+        boolean invoice = TestSupport.InvoiceCreationGuard.invoice(endpoint);
+        if (invoice) {
+            for (var pending : new ArrayList<>(uncertainDocuments)) {
+                if (endpoint.equals(pending.get("endpoint"))
+                        && name.equals(pending.get("name"))
+                        && TestSupport.InvoiceCreationGuard.manages(pending)) {
+                    var adopted = data.resolveInvoiceAttempt(pending);
+                    if (Boolean.TRUE.equals(adopted.get("resolvedAbsent")))
+                        throw new AssertionError(
+                                "Invoice create is RESOLVED_ABSENT; creation will not be retried in"
+                                    + " this case");
+                    var storedValues = (Map<String, Object>) pending.get("values");
+                    var record = new Record(endpoint, adopted.get("id"), name, storedValues);
+                    fixtures.put(key, record);
+                    uncertainDocuments.remove(pending);
+                    data.journalAttempts();
+                    return record;
+                }
+            }
+            TestSupport.InvoiceCreationGuard.reference(endpoint, suffix, key, values);
+        }
         values.put("arabicName", name);
         values.put("englishName", name);
         values.put("notes", MOVEMENTS.contains(endpoint) ? name : "Owned Sales test fixture");
@@ -45,7 +67,21 @@ final class PurchaseFixtureCreation {
                                 : null;
         Map<String, Object> response;
         try {
-            response = createFixture(endpoint, values);
+            response =
+                    invoice
+                            ? new TestSupport.InvoiceCreationGuard()
+                                    .create(
+                                            attempt,
+                                            () -> data.call("create", endpoint, values),
+                                            () -> data.findInvoiceByReference(attempt),
+                                            stored ->
+                                                    data.trackCreatedInvoice(
+                                                            endpoint,
+                                                            stored.get("id"),
+                                                            name,
+                                                            stored),
+                                            data::journalAttempts)
+                            : data.call("create", endpoint, values);
         } catch (ApiFailure | org.openqa.selenium.TimeoutException failure) {
             // Retain a partial commit for cleanup; the original creation still fails.
             if (endpoint.equals("Items"))
@@ -60,17 +96,16 @@ final class PurchaseFixtureCreation {
         Object id = response.get("id");
         if (id == null) throw new AssertionError("Fixture API did not return an ID: " + endpoint);
         Record record = new Record(endpoint, id, name, values);
-        created.add(record);
-        data.journal();
+        if (invoice) data.trackCreatedInvoice(endpoint, id, name, values);
+        else {
+            created.add(record);
+            data.journal();
+        }
         if (attempt != null) {
             uncertainDocuments.remove(attempt);
             data.journalAttempts();
         }
         fixtures.put(key, record);
         return record;
-    }
-
-    private Map<String, Object> createFixture(String endpoint, Map<String, Object> values) {
-        return data.call("create", endpoint, values);
     }
 }

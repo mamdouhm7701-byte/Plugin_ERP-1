@@ -75,6 +75,7 @@ final class StudioRunHistory {
                                 .put("canRetry", canRetry)
                                 .put("issueCount", issueCount)
                                 .put("canRetryIssues", issueCount > 0)
+                                .put("problem", StudioFailedReplay.preparationProblem(dir))
                                 .put("mailStatus", StudioReportMail.status(dir))
                                 .put("sendMail", request.optBoolean("sendMail"))
                                 .put("recordVideo", request.optBoolean("recordVideo"))
@@ -84,6 +85,8 @@ final class StudioRunHistory {
                                                 Files.isRegularFile(completion)
                                                         ? completion
                                                         : dir.resolve("request.json")));
+                entry.put(
+                        "branchLifecycle", BranchLifecycleView.read(project.toAbsolutePath(), dir));
                 var summary = read(dir.resolve("failure-review/summary.json"));
                 var preview = read(dir.resolve("live-preview/state.json"));
                 planCounts(entry, preview);
@@ -299,6 +302,8 @@ final class StudioRunHistory {
                 .put("recordVideo", request.optBoolean("recordVideo"))
                 .put("rerunSource", "")
                 .put("suite", suite(request))
+                .put("loginUrl", StudioHrRun.isHr(suite(request))
+                        ? request.getString("url") : "")
                 .put("environment", request.getString("environment"))
                 .put("tenant", request.getString("tenant"))
                 .put("activity", request.getString("activity"))

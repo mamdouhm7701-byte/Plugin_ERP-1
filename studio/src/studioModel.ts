@@ -17,6 +17,7 @@ export const initial = {
   runner: "hosted",
   environment: "Cloud" as "Cloud" | "Test",
   tenant: "",
+  loginUrl: "",
   activity: "PUBLIC",
   discount: "TRANSACTION",
   tax: "NET_BASED",
@@ -86,6 +87,7 @@ export type RunState = {
   runId?: number;
   localId?: string;
   suitePath?: string;
+  hrStage?: boolean;
   suiteName?: string;
   countsAvailable?: boolean;
   frames?: { worker: string; image: string; capturedAt: string }[];
@@ -112,6 +114,7 @@ export type RunState = {
   recordVideo?: boolean;
   historyWarning?: string;
   cleanupOpen?: boolean;
+  branchLifecycle?: { status?: string; label?: string; hold?: boolean };
   savedGitHubActive?: boolean;
   savedSnapshot?: boolean;
   seconds?: number;

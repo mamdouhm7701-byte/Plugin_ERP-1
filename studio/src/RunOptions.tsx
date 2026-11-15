@@ -82,6 +82,7 @@ export function RunOptions({
   onChange: (value: Selection) => void;
 }) {
   const remote = form.mode === "github";
+  const hr = Boolean(options?.suites.find((suite) => suite.path === form.suite)?.hr);
   const invoiceReview = form.suite === "sales-invoice-policy-review-testng.xml";
   function update<K extends keyof Selection>(name: K, value: Selection[K]) {
     onChange({ ...form, [name]: value });
@@ -107,6 +108,7 @@ export function RunOptions({
                   ...form,
                   environment,
                   tenant: options?.[environment][0] || "",
+                  loginUrl: "",
                 });
               }}
             />
@@ -127,7 +129,21 @@ export function RunOptions({
             ) : (
               <>
                 {" "}
-                <Choice
+                {hr ? (
+                  <label className="field">
+                    <span>الحساب (التننت)</span>
+                    <input
+                      dir="ltr"
+                      list="studio-hr-tenants"
+                      value={form.tenant}
+                      onChange={(event) => onChange({ ...form, tenant: event.target.value, loginUrl: "" })}
+                    />
+                    <datalist id="studio-hr-tenants">
+                      {options?.[form.environment].map((tenant) => <option key={tenant} value={tenant} />)}
+                    </datalist>
+                    <small>اختار حساب محفوظ، أو اكتب اسم تننت عندك بيانات دخوله في الإعدادات المحلية.</small>
+                  </label>
+                ) : <Choice
                   label="الحساب (التننت)"
                   hint="ده الحساب اللي الاختبار هيدخل عليه ببيانات الدخول المحفوظة."
                   value={form.tenant}
@@ -137,10 +153,28 @@ export function RunOptions({
                   ])}
                   ltr
                   onChange={(value) => update("tenant", value)}
-                />
+                />}
+                {hr && (
+                  <label className="field">
+                    <span>رابط دخول ERP</span>
+                    <input
+                      type="url"
+                      dir="ltr"
+                      value={form.loginUrl}
+                      required={!options?.[form.environment].includes(form.tenant.trim())}
+                      onChange={(event) => update("loginUrl", event.target.value)}
+                      placeholder="الرابط المحفوظ للتننت"
+                    />
+                    <small>
+                      {options?.[form.environment].includes(form.tenant.trim())
+                        ? "سيبه فاضي عشان تستخدم الرابط المحفوظ، أو اكتب رابط الحساب اللي عايز تختبره."
+                        : "اكتب رابط دخول الحساب. الاستوديو هيستخدم بيانات التننت المختار."}
+                    </small>
+                  </label>
+                )}
               </>
             )}
-            <Choice
+            {!hr && <Choice
               label="النشاط"
               disabled={invoiceReview}
               hint="النشاط بيحدد الشاشات والحالات المناسبة اللي الرن هيختارها."
@@ -153,7 +187,7 @@ export function RunOptions({
                   additionalTax: value === "RESTAURANT" && form.additionalTax,
                 })
               }
-            />
+            />}
           </div>
           {!options && (
             <div className="inline-note" role="status">
@@ -168,7 +202,13 @@ export function RunOptions({
           )}
         </>
       )}
-      {step === 2 && (
+      {step === 2 && hr && (
+        <p className="inline-note">
+          شؤون الموظفين بتشتغل على الفرع النشط بعد الدخول. مش هيتعمل فرع ERP جديد
+          ومش هتتغير إعدادات النشاط أو الضريبة أو الخصم أو الجرد.
+        </p>
+      )}
+      {step === 2 && !hr && (
         <>
           {invoiceReview && (
             <p className="inline-note">
@@ -217,7 +257,7 @@ export function RunOptions({
       )}
       {step === 3 && (
         <>
-          <Choice
+          {hr ? <p className="inline-note">اختبارات شؤون الموظفين بتشتغل بالتتابع بمتصفح واحد.</p> : <Choice
             label="عدد المتصفحات"
             hint={
               remote
@@ -232,7 +272,7 @@ export function RunOptions({
               ],
             )}
             onChange={(value) => update("workers", Number(value))}
-          />
+          />}
           {!remote && (
             <Switch
               label="شغّل في الخلفية (هيدلس)"
@@ -241,7 +281,7 @@ export function RunOptions({
               onChange={(value) => update("headless", value)}
             />
           )}
-          {!remote && (
+          {!remote && !hr && (
             <Switch
               label="ضبط العدد حسب موارد الجهاز"
               hint="يسمح للمشغّل يقلل عدد المتصفحات لو موارد الجهاز مش كفاية."
@@ -249,7 +289,7 @@ export function RunOptions({
               onChange={(value) => update("resourceProtection", value)}
             />
           )}
-          {!remote && (
+          {!remote && !hr && (
             <Switch
               label="مشاركة بيانات قراءة استعراض المبيعات"
               hint="الحالات المؤهلة بتشارك فاتورتين داخل كل كلاس. باقي الحالات بتحتفظ ببياناتها الخاصة."

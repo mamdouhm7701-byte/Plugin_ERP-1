@@ -25,6 +25,7 @@ final class GitHubRunProgress implements ITestListener, IInvokedMethodListener, 
     private final AtomicInteger failed = new AtomicInteger();
     private final AtomicInteger skipped = new AtomicInteger();
     private final Set<CaseKey> awaitingResult = ConcurrentHashMap.newKeySet();
+    private final Set<CaseKey> planned = ConcurrentHashMap.newKeySet();
     private volatile int totalCases = -1;
     private final ScheduledExecutorService heartbeat;
     private volatile Active phase = new Active("تجهيز التشغيل", System.nanoTime(), 0);
@@ -60,7 +61,7 @@ final class GitHubRunProgress implements ITestListener, IInvokedMethodListener, 
 
     void plan(List<XmlSuite> suites) {
         addPlannedCases(suites);
-        totalCases = awaitingResult.size();
+        totalCases = planned.size();
         preview();
     }
 
@@ -69,11 +70,15 @@ final class GitHubRunProgress implements ITestListener, IInvokedMethodListener, 
             for (var group : suite.getTests())
                 for (var type : group.getXmlClasses())
                     for (String method : BusinessLevelContracts.methods(type))
-                        awaitingResult.add(
+                        addPlannedCase(
                                 new CaseKey(
                                         suite.getName(), group.getName(), type.getName(), method));
             addPlannedCases(suite.getChildSuites());
         }
+    }
+
+    private void addPlannedCase(CaseKey key) {
+        if (planned.add(key)) awaitingResult.add(key);
     }
 
     private static String label(ITestResult result) {

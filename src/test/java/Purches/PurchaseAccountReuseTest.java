@@ -1,11 +1,33 @@
 /* شرح الملف: يتأكد أن مشاركة الحساب الرئيسي تقلل التجهيز، مع بقاء العميل وحسابه الفرعي مستقلين وتنظيف الحساب الرئيسي بعد أبنائه فقط. */
 package Purches;
 
-import java.util.Map;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import java.util.Map;
+
 public final class PurchaseAccountReuseTest {
+    @Test
+    public void generalCaseSwitchOverridesPurchaseSharingAndDefaultsStayCase() {
+        String general = System.getProperty("fixture.dataset.scope");
+        String purchase = System.getProperty("fixture.purchase.browse.scope");
+        try {
+            System.clearProperty("fixture.dataset.scope");
+            System.clearProperty("fixture.purchase.browse.scope");
+            Assert.assertFalse(PurchaseTestData.usesClassBrowsePair());
+            System.setProperty("fixture.dataset.scope", "class");
+            Assert.assertTrue(PurchaseTestData.usesClassBrowsePair());
+            System.setProperty("fixture.purchase.browse.scope", "class");
+            System.setProperty("fixture.dataset.scope", "case");
+            Assert.assertFalse(PurchaseTestData.usesClassBrowsePair());
+        } finally {
+            if (general == null) System.clearProperty("fixture.dataset.scope");
+            else System.setProperty("fixture.dataset.scope", general);
+            if (purchase == null) System.clearProperty("fixture.purchase.browse.scope");
+            else System.setProperty("fixture.purchase.browse.scope", purchase);
+        }
+    }
+
     @Test
     public void browsePairSharesOnlyItsOwnedDraftInvoices() {
         String key = "fixture.purchase.browse.scope";
@@ -15,7 +37,7 @@ public final class PurchaseAccountReuseTest {
             System.setProperty(key, "class");
             data.beginScenario();
             var ids = new java.util.HashSet<Object>();
-            for (int i = 0; i < 2; i++) {
+            for (int i = 0; i < 6; i++) {
                 data.withBrowsePairFixtures(
                         () -> {
                             var a = data.seedPurchase(1, "Purchases", "2026-01-01", "1", "0");

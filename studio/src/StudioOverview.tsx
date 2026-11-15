@@ -46,6 +46,7 @@ export function RunList({ runs, actions }: { runs: RunState[]; actions?: History
             {actions && entry.totalCases !== undefined && (
               <small>{entry.totalCases} إجمالي الحالات · {entry.remainingCases ?? "—"} متبقي</small>
             )}
+            {entry.problem && <small>{entry.problem}</small>}
           </div>
           {entry.url ? (
             <a href={entry.url} target="_blank" rel="noreferrer" className="badge">{phases[entry.phase]} ↗</a>

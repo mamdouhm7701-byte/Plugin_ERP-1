@@ -1,8 +1,6 @@
 /* شرح الملف: يخدم واجهة الاستوديو على نفس الجهاز ويربط اختيارات التشغيل بمشغّل المشروع أو GitHub ونتائجهما. */
 package SuiteSupport;
 
-import Plugin_ERP.BranchProfiles.BranchPolicies.*;
-import Plugin_ERP.BranchProfiles.BusinessRunRequest;
 import Plugin_ERP.Util.PropertyReader;
 
 import com.sun.net.httpserver.*;
@@ -151,35 +149,7 @@ public final class ReactStudioServer {
     }
 
     static BusinessRunDialog.Selection selection(JSONObject input) {
-        String environment = input.getString("environment");
-        String tenant = input.getString("tenant");
-        if (!Set.of("Cloud", "Test").contains(environment)
-                || !BusinessRunTarget.tenants(PropertyReader.loadProperties(), environment)
-                        .contains(tenant))
-            throw new IllegalArgumentException("اختار بيئة وتننت من القائمة");
-        int workers = input.getInt("workers");
-        if (workers < 1 || workers > 6)
-            throw new IllegalArgumentException("اختار من 1 إلى 6 متصفحات");
-        var business =
-                new BusinessRunRequest(
-                        ActivityType.valueOf(input.getString("activity")),
-                        DiscountLevel.valueOf(input.getString("discount")),
-                        TaxPolicy.valueOf(input.getString("tax")),
-                        StocktakingMethod.valueOf(input.getString("stocktaking")),
-                        input.getBoolean("additionalTax"));
-        String suite = StudioSelections.suite(input);
-        if (suite.equals(XmlSuiteCatalog.SALES_POLICY_REVIEW)
-                && business.activity() != ActivityType.RESTAURANT)
-            throw new IllegalArgumentException(
-                    "مراجعة الفواتير بالتركيبات الست تتطلب اختيار المطاعم");
-        var target = BusinessRunTarget.configured(environment, tenant);
-        return new BusinessRunDialog.Selection(
-                business,
-                suite.equals(StudioSelections.MATRIX) ? "MATRIX" : "XML:" + suite,
-                input.getBoolean("headless") ? "LocalHeadless" : "Local",
-                target,
-                workers,
-                input.getBoolean("resourceProtection"));
+        return StudioSelections.selection(input);
     }
 
     private synchronized JSONObject watch(JSONObject input) throws Exception {

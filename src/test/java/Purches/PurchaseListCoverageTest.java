@@ -6,13 +6,16 @@
 package Purches;
 
 import Plugin_ERP.Util.DisplayedTableRow;
+
 import io.qameta.allure.*;
-import java.math.BigDecimal;
-import java.time.Duration;
-import java.util.*;
+
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.*;
+
+import java.math.BigDecimal;
+import java.time.Duration;
+import java.util.*;
 
 @Epic("Web Cloud")
 @Feature("قائمة المشتريات")
@@ -43,7 +46,7 @@ public final class PurchaseListCoverageTest extends PurchaseScenarioTest {
     private void withBrowsePair(
             java.util.function.BiConsumer<PurchaseTestData.Record, PurchaseTestData.Record>
                     checks) {
-        if ("class".equals(System.getProperty("fixture.purchase.browse.scope", "case"))) {
+        if (PurchaseTestData.usesClassBrowsePair()) {
             if (browsePairDate == null) browsePairDate = page.puListFixtureDate();
             date = browsePairDate;
         }
@@ -54,6 +57,7 @@ public final class PurchaseListCoverageTest extends PurchaseScenarioTest {
                     data.verifyBrowsePair(a, b);
                     scope(a, b);
                     checks.accept(a, b);
+                    data.verifyBrowsePair(a, b);
                 });
     }
 

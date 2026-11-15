@@ -192,7 +192,7 @@
     "do_not_advance_baseline_if_analysis_incomplete": true,
     "pending_feature_request": false,
     "active_feature_id": "SALES-IMPORT-001",
-    "next_action": "Review the short Story r2 and UI-D2 in chat; Story approval only. Keep the simple one-screen flow and user-confirmed financial rules. r1 PDF is superseded; do not present it as current or infer approval from simplification feedback."
+    "next_action": "Review the short sales-import Story r2 first. After approval, inspect the current screen in the authorized environment, then present UI/UX and manual cases for their respective approvals before automation preparation."
   },
   "deliverable_language_policy": {
     "discussion": "Egyptian Arabic",
@@ -513,7 +513,7 @@
       "manual_test_cases": {
         "revision": "r2",
         "sha256": "501687c0fe09e7cf30b2e15d4b0ad0fff7a20a2851a3b118a10b53ac7f84c47c",
-        "status": "NOT_REQUIRED"
+        "status": "PRIOR_DRAFT_AWAITING_DESIGN_APPROVAL"
       }
     },
     "design_reference": "UI-D2 / r2",
@@ -550,16 +550,17 @@
     "historical_r1_financial_invocations_designed": 72
   },
   "approval_policy": {
-    "effective_date": "2026-11-01",
-    "decision": "DEC-011",
-    "requested_story_workflow_gate": "User Story only, identified feature/revision",
-    "manual_test_case_approval_required": false,
+    "effective_date": "2026-11-15",
+    "decision": "2026-11-15 - Review Story, UI/UX and manual cases in sequence",
+    "requested_story_workflow_gate": "Story approval before authorized screen inspection, applicable UI/UX approval before manual cases, manual-case approval before automation preparation",
+    "manual_test_case_approval_required": true,
     "routine_fix_improvement_document_gate_required": false,
     "ordinary_design_code_refinements_require_approval": false,
     "new_story_approval_trigger": "Material change to approved business behavior, accounting/security rules or scope",
     "execution": "Continue within Story/task-authorized scope; clarify missing live environment/selections/data limits, without redundant approval for already authorized scope",
     "policy_change_approves_pending_features": false,
-    "policy_change_authorizes_tests": false
+    "policy_change_authorizes_tests": false,
+    "ui_ux_approval_required_when_applicable": true
   },
   "pending_incremental_analysis": {
     "paths": [
@@ -2113,8 +2114,8 @@
     "baseline_advanced": false
   },
   "ui_ux_design_policy": {
-    "effective_date": "2026-11-04",
-    "decision": "DEC-012",
+    "effective_date": "2026-11-15",
+    "decision": "2026-11-15 - Review Story, UI/UX and manual cases in sequence",
     "guidance": "docs/project/UI_UX_DESIGN_STANDARDS.md",
     "capabilities": [
       "UX discovery and evidence-led review",
@@ -2129,7 +2130,7 @@
       "UX_REVIEW.md",
       "UI_DESIGN.md"
     ],
-    "approval": "Referenced design revision/criteria are included in requested User Story; no separate design approval gate",
+    "approval": "Review the current screen after Story approval in the authorized environment. Approve the proposed design separately before preparing manual cases.",
     "implementation_boundary": "QA repository; frontend changes remain proposals/handoff until application source and authorization are available",
     "language": "Arabic Story/manual cases and target-language UI copy; English technical design documents/code/identifiers",
     "current_task_performed_ui_audit_or_live_inspection": false
@@ -2515,7 +2516,7 @@
         "manual_test_cases": {
           "revision": "r2",
           "sha256": "501687c0fe09e7cf30b2e15d4b0ad0fff7a20a2851a3b118a10b53ac7f84c47c",
-          "status": "NOT_REQUIRED"
+          "status": "PRIOR_DRAFT_AWAITING_DESIGN_APPROVAL"
         },
         "hash_normalization": "UTF-8 text with LF line endings; current CRLF copies normalize identically"
       },
@@ -2976,5 +2977,122 @@
     "verification": "17 focused Java checks, TypeScript and Vite build passed. A local rehearsal on copies of the saved run archives selected Allure ZIP and the standalone TestNG ZIP when Drive failed. Gmail authentication succeeded; Drive OAuth refresh returned HTTP 400.",
     "verification_log": "target/studio-integration-qa/gmail-script-routing.log",
     "activation": "Restart Studio and resend from history. Full TestNG links require reauthorizing Drive. No email was submitted and no report was uploaded during verification."
+  },
+  "studio_replay_preparation_failure": {
+    "baseline_advanced": false,
+    "source_head": "cfabae3ac2b461cfe045a6d338c77d9909a45402",
+    "previous_task_head": "33ceea2e33dc1bff32009970214ff173773a7152",
+    "scope": "Retain inherited issue selection after an entirely unstarted matrix replay, show preparation failures, and allow 120 seconds for initial branch-preparation login navigation",
+    "verification": "25 replay/history/monitor/selection checks and two login navigation checks passed. TypeScript and Vite build passed. Read-only checks recovered the same 16 methods from both saved failed attempts. Login-only browser diagnosis reproduced the navigation timeout and reached the form in 45 seconds with a 120-second allowance.",
+    "verification_log": "target/studio-integration-qa/replay-startup/contracts.log",
+    "navigation_verification_log": "target/studio-integration-qa/replay-startup/navigation-contracts.log",
+    "activation": "Restart Studio to load the updated runner and UI. No ERP login submission, case replay, cleanup, mail, CI, commit or push was performed."
+  },
+  "studio_hr_selection": {
+    "date": "2026-11-14",
+    "branch": "TestCodeex",
+    "source_head": "cfabae3ac2b461cfe045a6d338c77d9909a45402",
+    "compared_baseline": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+    "baseline_advanced": false,
+    "scope": "Local React Studio picker, HR setup and origin checks, existing HR suites and cleanup evidence. ERP levels are unchanged.",
+    "verification": "62 focused Java contracts passed, followed by 7 final HR selection and origin contracts. TypeScript and production Vite build passed. Synthetic browser flow verified HR selection, custom tenant and URL, review, request payload and stop control.",
+    "verification_logs": ["target/studio-hr-contracts.log", "target/studio-hr-final-focused.log", "target/studio-hr-ui-build.log", "target/studio-hr-ui-probe-final.log"],
+    "activation": "Close and reopen React Studio after any active run completes.",
+    "execution_boundary": "Local contracts and mocked Studio API only. Real HR handoff, tenant permissions, active branch behavior and external cleanup remain unverified. No live ERP/HR run, CI, commit, merge or push."
+  },
+  "studio_hr_levels": {
+    "date": "2026-11-14",
+    "branch": "TestCodeex",
+    "source_head": "cfabae3ac2b461cfe045a6d338c77d9909a45402",
+    "compared_baseline": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+    "baseline_advanced": false,
+    "scope": "Centered primary HR card and HR stages in normal desktop/Studio and GitHub level runners. Smoke selects 1 method, Sanity 8, E2E 3 and Regression 152. Shared workspace locking, aggregate progress, retained failure status, per-stage cleanup and GitHub HR recovery artifacts are included.",
+    "impacted_modules": ["Studio picker and settings", "Desktop child runner", "GitHub runner and artifacts", "HR suite selection", "Progress and cleanup evidence"],
+    "verification": "54 focused Java contracts passed, followed by 21 final checks after the final source edits. TypeScript and production build passed. A mocked browser flow verified all five primary cards, desktop/mobile layout, normal-level review and request payload, and HR stage controls.",
+    "verification_logs": ["target/studio-hr-levels-contracts.log", "target/studio-hr-levels-final.log", "target/studio-hr-levels-ui-build.log", "target/studio-hr-levels-ui-probe.log"],
+    "maintainability": "Only the three pre-existing oversized fixture classes remain reported: SalesTestData, ProductsTestData and PurchaseTestData. Log: target/studio-hr-levels-maintainability.log.",
+    "activation": "Restart Studio after active work completes. GitHub execution requires these source and artifact-path changes on the selected remote branch.",
+    "execution_boundary": "Local contracts and mocked Studio browser requests only. Live tenant entry, branch behavior, HR cleanup and actual GitHub execution remain unverified. Existing saved issue replay is scoped to its recorded ERP cases. No live ERP/HR run, external cleanup, mail, CI, commit, merge or push."
+  },
+  "linked_sales_return_selection_review": {
+    "date": "2026-11-15",
+    "feature_id": "SALES-RETURN-SELECT-001",
+    "stage": "AWAITING_STORY_APPROVAL",
+    "revision": "r2",
+    "story_sha256_utf8_lf": "6a9590545ae62202f657b9fc1893959ae4a1fffd8e055cf9b5612c55376564d9",
+    "module": "Sales / linked sales returns",
+    "branch": "TestCodeex",
+    "current_commit": "cfabae3ac2b461cfe045a6d338c77d9909a45402",
+    "last_analyzed_commit": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+    "source_baseline_advanced": false,
+    "open_points": [
+      "Capture the current partial-return discount, tax and net for a like-for-like regression case"
+    ],
+    "next_step": "Obtain approval of Story r2 before design review.",
+    "prior_review": {
+      "date": "2026-11-15",
+      "feature_id": "SALES-RETURN-SELECT-001",
+      "stage": "AWAITING_MANUAL_CASE_APPROVAL",
+      "revision": "r1",
+      "story_sha256_utf8_lf": "9d6cb6f5c529de26be1943fdbc53e36de857519c2312507c5086b213e2c08f26",
+      "module": "Sales / linked sales returns",
+      "branch": "TestCodeex",
+      "current_commit": "cfabae3ac2b461cfe045a6d338c77d9909a45402",
+      "last_analyzed_commit": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+      "source_baseline_advanced": false,
+      "next_step": "After approval of Manual Test Cases r1, prepare the automation scope and case mapping.",
+      "story_approval": {
+        "date": "2026-11-15",
+        "response": "موافق",
+        "approver": "requesting user"
+      },
+      "screen_review_scope": "Cloud Demo: owned test branch, master data and stock, one ordinary test invoice, inspect unsaved linked return",
+      "design": {
+        "revision": "UI-D1",
+        "status": "APPROVED",
+        "sha256_utf8_lf": "8e00ddf5438fed30c57f7687309efc6a9869544ff94105c012b43057b3ebcefd",
+        "approval": {
+          "date": "2026-11-15",
+          "response": "تمام مناسب",
+          "approver": "requesting user"
+        }
+      },
+      "screen_evidence": "target/linked-return-ui-review/linked-return-draft.png",
+      "owned_branch_cleanup_evidence": "target/validation/business-9f372cc7-7e37-4711-8ca1-149c77dc565d/branch-cleanup.json",
+      "manual_test_cases": {
+        "revision": "r1",
+        "status": "PENDING",
+        "sha256_utf8_lf": "bc5e1353da01e098d3d2b063ed9eac45e89c50e13d8774dc0a6e3856e24b9d45",
+        "designed": 6,
+        "executed": 0
+      }
+    },
+    "quantity_decision": {
+      "date": "2026-11-15",
+      "response": "كمل تمام وهنسيب ان الحفظ يمنع التجاوز",
+      "rule": "Keep current quantity entry; reject save if any selected quantity exceeds the remaining eligible quantity"
+    },
+    "behavior_decision": {
+      "date": "2026-11-15",
+      "response": "الخصم بنفس السلوك الحالى احنا مش هنغير اى سلوك",
+      "rule": "Only the selection workflow changes; preserve return rules including discount"
+    }
+  },
+  "plugin_selection_preference": {
+    "date": "2026-11-15",
+    "mode": "proactive_task_relevant_plugins",
+    "user_authorized_discovery_and_supported_installation": true,
+    "requires_platform_consent_when_applicable": true,
+    "installed_in_this_update": []
+  },
+  "review_workflow_update": {
+    "date": "2026-11-15",
+    "branch": "TestCodeex",
+    "current_commit": "cfabae3ac2b461cfe045a6d338c77d9909a45402",
+    "last_analyzed_commit": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+    "scope": "Guidance and application architecture reference only",
+    "application_reference": "Plugin_ERP_Prompt (2).md; user-provided architecture summary",
+    "source_baseline_advanced": false,
+    "feature_approval_granted": false
   }
 }

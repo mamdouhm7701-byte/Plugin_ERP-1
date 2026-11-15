@@ -10,11 +10,15 @@ Sales template correction: the rejected r1 workbook is historical only. A three-
 
 ## What this repository is
 
-Current workflow: routine authorized improvements/fixes proceed autonomously; a requested User Story is the only routine approval gate. Manual tests, plans and implementation refinements do not require separate approval. Include local/live verification boundaries in the Story or user authorization; clarify missing live environment/data scope without inventing permission or requesting redundant approval. Reusable entry prompt: [ERP_PARTNER_PROMPT.md](ERP_PARTNER_PROMPT.md).
+For requested review-first work, present a concise Arabic Story, then inspect the current screen after Story approval and present UI/UX for approval, then present Arabic Manual Test Cases for approval before automation preparation. Confirm the necessary live access before screen inspection. Routine authorized fixes proceed autonomously. Reusable entry prompt: [ERP_PARTNER_PROMPT.md](ERP_PARTNER_PROMPT.md).
 
-UI/UX and product/visual design are part of the partner's responsibilities for user-facing work: task journeys, information/visual hierarchy, forms/tables, relevant screen states, accessibility, responsive behavior and Arabic RTL. Material interface changes receive a revisioned design/specification linked to the requested Story; its approval is the only design gate. [UI_UX_DESIGN_STANDARDS.md](UI_UX_DESIGN_STANDARDS.md) is operating guidance, not evidence of a completed UI audit or existing design system.
+UI/UX and product design are part of the partner's responsibilities for user-facing work. Present a revisioned design after Story approval and inspection of the current screen. Review the design before preparing manual cases. [UI_UX_DESIGN_STANDARDS.md](UI_UX_DESIGN_STANDARDS.md)
 
 Plugin ERP is an automated QA client for an external ERP application, with an additional HR workspace. Java source under `src/main` contains test infrastructure, browser Page Objects, calculation oracles and reporting; it is not evidence of the ERP server's implementation. Maven identifies the artifact as `org.example:POM:1.0-SNAPSHOT`, targets Java 21, and integrates Selenium, TestNG, REST Assured and Allure. Sources: [pom.xml](../../pom.xml), [BaseTest](../../src/test/java/Plugin_ERP/Tests/LoginTest/BaseTest.java), [HrBaseTest](../../src/test/java/HumanResourcesTest/HrBaseTest.java).
+
+## Application architecture reference
+
+The user-supplied `Plugin_ERP_Prompt (2).md` (reviewed 2026-11-14) describes a .NET 9 modular backend, Vue 2.7/Vuex frontend and SQL Server/SSDT data layer. It describes shared sales transaction logic across backend handlers and frontend mixins, branch activity settings and module boundaries. Use the summary as a discovery map alongside the Java QA repository and business knowledge. Confirm exact screen behavior, fields, permissions and calculations from the relevant application source or authorized observation.
 
 ## Knowledge navigation
 

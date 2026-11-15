@@ -109,6 +109,61 @@ public final class StudioFailedReplayTest {
     }
 
     @Test
+    public void replayPreparationFailureRetainsSavedCasesAndShowsTheCause() throws Exception {
+        Path project = Files.createTempDirectory("studio-replay-startup-").toAbsolutePath();
+        String id = UUID.randomUUID().toString();
+        Path run = Files.createDirectories(project.resolve("target/react-studio-runs").resolve(id));
+        var request = selection().put("rerunContexts", new JSONArray().put(context()));
+        Files.writeString(run.resolve("request.json"), request.toString());
+        Files.writeString(
+                run.resolve("round-completion.json"), "{\"cleaned\":false,\"exitCode\":2}");
+        var round = new JSONObject().put("prepared", false).put("completion", "NOT_STARTED");
+        var summary =
+                new JSONObject()
+                        .put("plannedRounds", 1)
+                        .put("finishedRounds", new JSONArray().put(round))
+                        .put("blocked", true)
+                        .put(
+                                "blockReason",
+                                "TimeoutException: Timed out receiving message from renderer");
+        Path matrix = run.resolve("matrix-summary.json");
+        Files.writeString(matrix, summary.toString());
+        Assert.assertEquals(StudioFailedReplay.count(project, run), 1);
+        var history = new StudioRunHistory(project, new StudioAllureReport(run.getParent()));
+        var saved = history.list("", false).getJSONObject(0);
+        Assert.assertTrue(saved.getBoolean("canRetryIssues"));
+        Assert.assertEquals(saved.getString("phase"), "blocked");
+        Assert.assertTrue(saved.getString("problem").contains("صفحة الدخول"));
+        var monitor = new StudioSmokeRun(run);
+        monitor.complete(2);
+        Assert.assertEquals(monitor.snapshot().getString("problem"), saved.getString("problem"));
+
+        Files.writeString(
+                run.resolve("request.json"),
+                new JSONObject(request.toString()).put("workers", 6).toString());
+        Assert.expectThrows(
+                IllegalStateException.class, () -> StudioFailedReplay.contexts(project, run));
+        Files.writeString(run.resolve("request.json"), request.toString());
+
+        round.put("prepared", true).put("completion", "RECOVERY_REQUIRED");
+        Files.writeString(matrix, summary.toString());
+        Assert.assertEquals(StudioFailedReplay.count(project, run), 0);
+        Assert.assertEquals(StudioFailedReplay.preparationProblem(run), "");
+
+        round.put("prepared", false).put("completion", "NOT_STARTED");
+        Files.writeString(matrix, summary.toString());
+        String session = "session-" + UUID.randomUUID();
+        Path store = Files.createDirectories(run.resolve("rerun-context").resolve(session));
+        Files.writeString(
+                store.getParent().resolve("latest.json"),
+                new JSONObject().put("session", session).toString());
+        Files.writeString(
+                store.resolve("current.json"),
+                context().put("failedMethods", new JSONArray()).toString());
+        Assert.assertEquals(StudioFailedReplay.count(project, run), 0);
+    }
+
+    @Test
     public void replayCannotChangeExecutionButMailAndVideoCanChange() {
         var saved = selection().put("suite", "original.xml").put("headless", true);
         var edited =

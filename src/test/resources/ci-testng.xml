@@ -148,6 +148,8 @@
             <class name="SuiteSupport.StudioRunHistoryTest"/>
             <class name="SuiteSupport.StudioStopControlTest"/>
             <class name="SuiteSupport.StudioSelectionsTest"/>
+            <class name="SuiteSupport.StudioHrLevelsTest"/>
+            <class name="Plugin_ERP.System_Modules.HumanResources.HrWorkspaceEntryTest"/>
             <class name="SuiteSupport.StudioGitHubRunTest"/>
             <class name="SuiteSupport.DesktopGitHubClientTest"/>
             <class name="SuiteSupport.DesktopWorkspaceStatusTest"/>

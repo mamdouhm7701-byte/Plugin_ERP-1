@@ -2,9 +2,10 @@
  */
 package Purches;
 
+import org.openqa.selenium.WebDriver;
+
 import java.time.Duration;
 import java.util.Map;
-import org.openqa.selenium.WebDriver;
 
 final class PurchaseFixtureApi {
     private final Plugin_ERP.BranchProfiles.BranchProfileGuard profileGuard =
@@ -62,33 +63,46 @@ final class PurchaseFixtureApi {
                                 Plugin_ERP.Util.VueComponentAccess.executeAsync(
                                         driver,
                                         """
-        const [action, endpoint, values, expectedOrigin, expectedBranch, respond] = arguments;
-        let fixtureDispatchStarted = null;
-        const done = response => respond({...response, _fixtureDispatchMs: fixtureDispatchStarted === null ? null : performance.now() - fixtureDispatchStarted});
-        const root = erpVue.root();
-        if (!root?.$store) { done({error:'Authenticated ERP session is not ready'}); return; }
-        if(location.origin!==expectedOrigin||root.$store.getters['app/currentBranch']?.id!==expectedBranch){done({error:'ERP origin or branch changed; refusing fixture access'});return;}
-        const queue = [root]; let branchId = null;
-        while (action === 'create' && queue.length) {
-          const vm = queue.shift();
-          if (vm.currentBranch?.id) { branchId = vm.currentBranch.id; break; }
-          queue.push(...(erpVue.children(vm) || []));
-        }
-        const args = {url:endpoint};
-        if (action === 'create') {
-          if (!branchId) { done({error:'No current branch selected'}); return; }
-          args.data = {...values, branchId};
-        } else if(action === 'update') {args.data=values;} else { args.id = values.id; }
-        fixtureDispatchStarted = performance.now();
-        root.$store.dispatch('app/' + action, args).then(result => {
-          if (action === 'delete') { done({ok:true}); return; }
-          const entity = result?.data || result;
-          done({id: entity?.id || (typeof entity === 'string' || typeof entity === 'number' ? entity : null),
-            code: entity?.code || null,
-            entity: action === 'get' ? JSON.parse(JSON.stringify(entity)) : null});
-        }).catch(error => done({status: error?.response?.status || error?.status || error?.data?.status || 0,
-          error: JSON.stringify(error?.response?.data || error?.data || {status:error?.status, message:String(error)})}));
-        """,
+                                        const [action, endpoint, values, expectedOrigin, expectedBranch, respond] = arguments;
+                                        let fixtureDispatchStarted = null;
+                                        const invoiceCall = action==='create' && ['ItemTransactions-Sales','ItemTransactions-ConcreteSales','Purchases'].includes(endpoint) && values.referenceNumber;
+                                        const timings = window.__invoiceCreateTimings ||= {};
+                                        const timing = invoiceCall ? {startedAt:new Date().toISOString(),startedMs:performance.now(),completed:false} : null;
+                                        if(timing){
+                                          timings[values.referenceNumber]=timing;
+                                          const keys=Object.keys(timings);
+                                          if(keys.length>20)delete timings[keys[0]];
+                                        }
+                                        const done = response => {
+                                          if(timing)Object.assign(timing,{completed:true,finishedAt:new Date().toISOString(),
+                                            durationMs:performance.now()-timing.startedMs,status:response.status||(!response.error?200:0),
+                                            outcome:response.error?'ERROR':'SUCCESS'});
+                                          respond({...response, _fixtureDispatchMs: fixtureDispatchStarted === null ? null : performance.now() - fixtureDispatchStarted});
+                                        };
+                                        const root = erpVue.root();
+                                        if (!root?.$store) { done({error:'Authenticated ERP session is not ready'}); return; }
+                                        if(location.origin!==expectedOrigin||root.$store.getters['app/currentBranch']?.id!==expectedBranch){done({error:'ERP origin or branch changed; refusing fixture access'});return;}
+                                        const queue = [root]; let branchId = null;
+                                        while (action === 'create' && queue.length) {
+                                          const vm = queue.shift();
+                                          if (vm.currentBranch?.id) { branchId = vm.currentBranch.id; break; }
+                                          queue.push(...(erpVue.children(vm) || []));
+                                        }
+                                        const args = {url:endpoint};
+                                        if (action === 'create') {
+                                          if (!branchId) { done({error:'No current branch selected'}); return; }
+                                          args.data = {...values, branchId};
+                                        } else if(action === 'update') {args.data=values;} else { args.id = values.id; }
+                                        fixtureDispatchStarted = performance.now();
+                                        root.$store.dispatch('app/' + action, args).then(result => {
+                                          if (action === 'delete') { done({ok:true}); return; }
+                                          const entity = result?.data || result;
+                                          done({id: entity?.id || (typeof entity === 'string' || typeof entity === 'number' ? entity : null),
+                                            code: entity?.code || null,
+                                            entity: action === 'get' ? JSON.parse(JSON.stringify(entity)) : null});
+                                        }).catch(error => done({status: error?.response?.status || error?.status || error?.data?.status || 0,
+                                          error: JSON.stringify(error?.response?.data || error?.data || {status:error?.status, message:String(error)})}));
+                                        """,
                                         action,
                                         endpoint,
                                         values,

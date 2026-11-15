@@ -332,11 +332,11 @@ function App() {
                     onClick={() => controlRun(run.pauseRequested ? "resume" : "pause")}>
                     {run.pauseRequested ? "▶ استئناف" : "⏸ إيقاف مؤقت"}
                   </button>
-                  <button className="secondary stop-run"
+                  {!run.hrStage && <button className="secondary stop-run"
                     disabled={offline || Boolean(runAction) || run.stopRequested || run.phase === "cleanup"}
                     onClick={() => controlRun("stop-only")}>
                     {runAction === "stop-only" ? "جاري طلب الإيقاف…" : "■ إيقاف فقط"}
-                  </button>
+                  </button>}
                   <button className="secondary stop-run" disabled={offline || Boolean(runAction) || run.stopRequested}
                     onClick={() => controlRun("stop")}>
                     {runAction === "stop" ? "جاري طلب الإيقاف والتنضيف…" : "■ إيقاف وتنضيف"}
@@ -401,7 +401,7 @@ function App() {
               <section className="card">
                 {options ? (
                   <SuitePicker suites={options.suites} value={form.suite} remote={false}
-                    onChange={(suite) => setForm({ ...form, suite, mode: "local", rerunSource: "" })} />
+                    onChange={(suite) => setForm({ ...form, suite, mode: "local", rerunSource: "", loginUrl: "" })} />
                 ) : <p className="hint">كتالوج الاختبارات غير متاح حاليًا.</p>}
               </section>
             </div>

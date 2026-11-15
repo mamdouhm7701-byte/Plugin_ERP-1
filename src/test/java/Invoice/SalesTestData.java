@@ -4,6 +4,9 @@ package Invoice;
 
 import static Invoice.SalesFixtureEndpoints.*;
 
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -12,8 +15,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 final class SalesTestData implements AutoCloseable {
     record Record(String endpoint, Object id, String name, Map<String, Object> values)
@@ -46,6 +47,8 @@ final class SalesTestData implements AutoCloseable {
     }
 
     private String classDatasetScope;
+    private final TestSupport.ReadOnlyInvoiceSnapshot browseSnapshot =
+            new TestSupport.ReadOnlyInvoiceSnapshot();
 
     static boolean usesClassPaginationDataset() {
         return "class"
@@ -100,6 +103,23 @@ final class SalesTestData implements AutoCloseable {
                 throw new AssertionError("Duplicate or invalid dataset invoice");
         }
         if (!actual.equals(expected)) throw new AssertionError("Unexpected dataset invoice IDs");
+        if ("class-browse-pair-".equals(classDatasetScope)) {
+            for (Object id : expected) {
+                var record =
+                        created.stream()
+                                .filter(
+                                        value ->
+                                                value.id().equals(id)
+                                                        && value.endpoint()
+                                                                .equals("ItemTransactions-Sales"))
+                                .findFirst()
+                                .orElseThrow(
+                                        () ->
+                                                new AssertionError(
+                                                        "dataset تلوّث: فاتورة غير مملوكة"));
+                browseSnapshot.verify(id, read(record), customer.id());
+            }
+        }
     }
 
     String fixtureKey(String key) {
@@ -131,7 +151,7 @@ final class SalesTestData implements AutoCloseable {
                                 Plugin_ERP.Util.VueComponentAccess.execute(
                                         d,
                                         "return"
-                                                + " Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)"));
+                                            + " Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)"));
         Object currentOrigin =
                 Plugin_ERP.Util.VueComponentAccess.execute(driver, "return location.origin");
         origin = currentOrigin instanceof String value ? value : "offline";
@@ -376,6 +396,55 @@ final class SalesTestData implements AutoCloseable {
         state.capture().remember(attempts, saves, marker);
     }
 
+    void trackCreatedInvoice(String endpoint, Object id, String name, Map<String, Object> values) {
+        boolean alreadyRecorded =
+                created.stream()
+                        .anyMatch(
+                                record ->
+                                        endpoint.equals(record.endpoint())
+                                                && id.equals(record.id()));
+        if (!alreadyRecorded) track(endpoint, id, name, values);
+    }
+
+    List<TestSupport.InvoiceCreationGuard.Candidate> findInvoiceByReference(
+            Map<String, Object> attempt) {
+        String endpoint = (String) attempt.get("endpoint");
+        String name = (String) attempt.get("name");
+        var expected = (Map<String, Object>) attempt.get("values");
+        try {
+            Object timing =
+                    Plugin_ERP.Util.VueComponentAccess.execute(
+                            driver,
+                            "return window.__invoiceCreateTimings?.[arguments[0]] ||"
+                                    + " {available:false};",
+                            expected.get("referenceNumber"));
+            if (timing != null) attempt.put("browserTiming", timing);
+        } catch (RuntimeException timingUnavailable) {
+            attempt.put("browserTiming", Map.of("available", false));
+        }
+        return TestSupport.InvoiceReferenceLookup.find(
+                attempt,
+                (url, query) -> call("get", url, query),
+                id -> read(new Record(endpoint, id, name, expected)),
+                stored -> owns(new Record(endpoint, stored.get("id"), name, expected), stored),
+                stored -> trackCreatedInvoice(endpoint, stored.get("id"), name, stored));
+    }
+
+    Map<String, Object> resolveInvoiceAttempt(Map<String, Object> attempt) {
+        return new TestSupport.InvoiceCreationGuard()
+                .resolve(
+                        attempt,
+                        () -> findInvoiceByReference(attempt),
+                        stored ->
+                                trackCreatedInvoice(
+                                        (String) attempt.get("endpoint"),
+                                        stored.get("id"),
+                                        (String) attempt.get("name"),
+                                        stored),
+                        this::journalAttempts,
+                        false);
+    }
+
     void journalAttempts() {
         state.persistAttempts();
     }
@@ -427,7 +496,8 @@ final class SalesTestData implements AutoCloseable {
                 recoverFixtureAttempt(attempt);
                 continue;
             }
-            movements.recover(attempt);
+            if (TestSupport.InvoiceCreationGuard.manages(attempt)) resolveInvoiceAttempt(attempt);
+            else movements.recover(attempt);
             uncertainDocuments.remove(attempt);
             journalAttempts();
         }

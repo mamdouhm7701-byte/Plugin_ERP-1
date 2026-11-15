@@ -1,11 +1,47 @@
 package Invoice;
 
-import java.util.HashSet;
-import java.util.Set;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import java.util.HashSet;
+import java.util.Set;
+
 public final class SalesPaginationReuseTest {
+    @Test
+    public void browseGuardRejectsChangedInvoiceWhileCaseSwitchKeepsCustomersSeparate() {
+        String previous = System.getProperty("fixture.dataset.scope");
+        var api = new SalesFixtureApiStub();
+        try (var data = new SalesTestData(api.driver())) {
+            System.setProperty("fixture.dataset.scope", "class");
+            data.beginScenario();
+            data.classDatasetFixtures(
+                    "browse-pair",
+                    () -> {
+                        var a = data.seedInvoice(1, "Sales", "2026-01-01", "1", "0");
+                        var b = data.seedInvoice(2, "Sales", "2026-01-01", "1", "0");
+                        var ids = Set.of(a.id(), b.id());
+                        data.verifyDatasetInvoices(data.customer(), ids);
+                        Object original = api.records.get(a.id()).put("net", 999);
+                        try {
+                            Assert.expectThrows(
+                                    AssertionError.class,
+                                    () -> data.verifyDatasetInvoices(data.customer(), ids));
+                        } finally {
+                            api.records.get(a.id()).put("net", original);
+                        }
+                        return null;
+                    });
+            System.setProperty("fixture.dataset.scope", "case");
+            var first = data.classDatasetFixtures("browse-pair", data::customer);
+            data.beginScenario();
+            Assert.assertNotEquals(
+                    data.classDatasetFixtures("browse-pair", data::customer).id(), first.id());
+        } finally {
+            if (previous == null) System.clearProperty("fixture.dataset.scope");
+            else System.setProperty("fixture.dataset.scope", previous);
+        }
+    }
+
     @Test
     public void dedicatedPaginationScopeIsIndependentOfBrowsePairs() {
         String pagination = "fixture.pagination.scope";

@@ -6,12 +6,15 @@ import Plugin_ERP.Drivers.WebDriverFactory;
 import Plugin_ERP.Listeners.TestNGListeners;
 import Plugin_ERP.System_Modules.Login.Login.LoginPage;
 import Plugin_ERP.Util.PropertyReader;
+
 import io.qameta.allure.Step;
 import io.qameta.allure.testng.AllureTestNg;
-import java.time.Duration;
+
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.*;
+
+import java.time.Duration;
 
 @Listeners({AllureTestNg.class, TestNGListeners.class})
 public class BaseTest implements Plugin_ERP.Util.RunEnvironmentGate.ProtectedScenario {
@@ -51,8 +54,24 @@ public class BaseTest implements Plugin_ERP.Util.RunEnvironmentGate.ProtectedSce
             Plugin_ERP.Util.RunEnvironmentGate.current().beforeScenario();
             PropertyReader.loadProperties();
             branchProfile = Plugin_ERP.BranchProfiles.BranchProfiles.selected().orElse(null);
-            if (branchProfile != null)
+            if (branchProfile != null) {
+                if (!java.util.Set.of(
+                                "Invoice.SalesFixtureRecovery",
+                                "Purches.PurchaseFixtureRecovery",
+                                "SpecialSalesTest.SpecialSalesRecovery",
+                                "StoreTest.StoreFixtureRecovery",
+                                "FinancialMovementsTest.FinancialFixtureRecovery",
+                                "ProductsTest.ProductsFixtureRecovery",
+                                "TestSupport.BasicDataFixturesRecovery",
+                                "TestSupport.WorkerStoreRecovery",
+                                "DealerModelTest.DealerFixtureRecovery",
+                                "SuiteSupport.InvoiceComparisonDryRun")
+                        .contains(getClass().getName()))
+                    SuiteSupport.BranchLifecycleView.requireUsable(
+                            java.nio.file.Path.of("").toAbsolutePath(),
+                            branchProfile.expected().branchId());
                 profileScope = Plugin_ERP.BranchProfiles.BranchProfileScope.bind(branchProfile);
+            }
             driver = createDriver();
             if ("LocalHeadless".equalsIgnoreCase(PropertyReader.getProperty("ExecutionType"))) {
                 driver.manage().window().setSize(new Dimension(1920, 1080));

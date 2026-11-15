@@ -48,7 +48,7 @@ public final class FinancialWorkflow implements AutoCloseable {
     public Movement pay(String amount) {
         capture(); // لا تضيع استجابة سند سابق عند إعادة تحميل القائمة.
         var payment = data.payment();
-        page.openList(kind.route);
+        page.ensureListOpen(kind.route);
         page.openNew();
         marker = "QA-FM-E2E-" + UUID.randomUUID().toString().substring(0, 12);
         page.captureSaves(marker);

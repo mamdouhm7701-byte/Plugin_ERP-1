@@ -15,6 +15,54 @@ import java.util.List;
 
 public final class GitHubRunProgressTest {
     @Test
+    public void keepsCombinedTotalsAcrossErpAndHrEnginesWithoutReaddingCompletedCases()
+            throws Exception {
+        Path preview =
+                Files.createTempDirectory(
+                        Files.createDirectories(Path.of("target")), "hr-level-progress-");
+        String previousStudio = System.getProperty("erp.react.studio");
+        String previousPreview = System.getProperty("erp.studio.preview.dir");
+        try {
+            System.setProperty("erp.react.studio", "true");
+            System.setProperty("erp.studio.preview.dir", preview.toString());
+            var plans = new java.util.ArrayList<XmlSuite>();
+            for (String stage : List.of("ERP", "HR")) {
+                var suite = new XmlSuite();
+                suite.setName(stage);
+                var group = new XmlTest(suite);
+                group.setName(stage);
+                group.setXmlClasses(List.of(new XmlClass(PlanCase.class)));
+                plans.add(suite);
+            }
+            try (var progress = new GitHubRunProgress()) {
+                progress.plan(List.of(plans.get(1)));
+                for (var suite : plans) {
+                    var engine = BusinessStabilityChild.engine();
+                    engine.setUseDefaultListeners(false);
+                    engine.setXmlSuites(List.of(suite));
+                    engine.addListener(progress);
+                    engine.run();
+                    Assert.assertEquals(engine.getStatus(), 0);
+                    var state = new JSONObject(Files.readString(preview.resolve("state.json")));
+                    Assert.assertEquals(state.getInt("totalCases"), 2);
+                    Assert.assertEquals(
+                            state.getInt("remainingCases"), suite.getName().equals("ERP") ? 1 : 0);
+                }
+                progress.plan(plans);
+                var state = new JSONObject(Files.readString(preview.resolve("state.json")));
+                Assert.assertEquals(state.getInt("totalCases"), 2);
+                Assert.assertEquals(state.getInt("remainingCases"), 0);
+                Assert.assertEquals(state.getInt("passed"), 4);
+            }
+        } finally {
+            if (previousStudio == null) System.clearProperty("erp.react.studio");
+            else System.setProperty("erp.react.studio", previousStudio);
+            if (previousPreview == null) System.clearProperty("erp.studio.preview.dir");
+            else System.setProperty("erp.studio.preview.dir", previousPreview);
+        }
+    }
+
+    @Test
     public void publishesTheWholePlanBeforeExecutionAndCountsMultipleRowsOnce() throws Exception {
         Path preview =
                 Files.createTempDirectory(

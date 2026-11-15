@@ -1,9 +1,10 @@
 package SuiteSupport;
 
+import org.json.*;
+
 import java.nio.file.*;
 import java.util.*;
 import java.util.regex.Pattern;
-import org.json.*;
 
 final class StudioFailedReplay {
     private StudioFailedReplay() {}
@@ -44,7 +45,17 @@ final class StudioFailedReplay {
             if (!file.toRealPath().equals(file.toAbsolutePath().normalize())
                     || Files.size(file) > 2 * 1024 * 1024)
                 throw new IllegalStateException("Invalid saved replay evidence");
-            var context = new JSONObject(Files.readString(file));
+            contexts.add(new JSONObject(Files.readString(file)));
+        }
+        if (files.isEmpty()
+                && !Files.exists(store.resolve("latest.json"))
+                && request.has("rerunContexts")
+                && preparationFailedBeforeTests(run)) {
+            for (Object item : request.getJSONArray("rerunContexts"))
+                contexts.add((JSONObject) item);
+        }
+        var failures = new ArrayList<JSONObject>();
+        for (var context : contexts) {
             var original = context.getJSONObject("selection");
             for (String key :
                     List.of(
@@ -57,10 +68,48 @@ final class StudioFailedReplay {
                 if (!Objects.equals(original.opt(key), request.opt(key)))
                     throw new IllegalStateException(
                             "إعدادات المشاكل المحفوظة مش مطابقة للتشغيل المحدد");
-            var failures = context.getJSONArray("failedMethods");
-            if (!failures.isEmpty()) contexts.add(context);
+            if (!context.getJSONArray("failedMethods").isEmpty()) failures.add(context);
         }
-        return contexts;
+        return failures;
+    }
+
+    static boolean preparationFailedBeforeTests(Path run) throws java.io.IOException {
+        Path file = run.resolve("matrix-summary.json");
+        if (!Files.isRegularFile(file)) return false;
+        var summary = new JSONObject(Files.readString(file));
+        var finished = summary.optJSONArray("finishedRounds");
+        if (!summary.optBoolean("blocked")
+                || summary.optInt("plannedRounds") < 1
+                || finished == null
+                || finished.length() != summary.optInt("plannedRounds")) return false;
+        for (Object item : finished) {
+            var round = (JSONObject) item;
+            if (round.optBoolean("prepared")
+                    || !"NOT_STARTED".equals(round.optString("completion"))) return false;
+        }
+        return true;
+    }
+
+    static String preparationProblem(Path run) {
+        try {
+            Path completion = run.resolve("round-completion.json");
+            if (Files.isRegularFile(completion)) {
+                String problem = new JSONObject(Files.readString(completion)).optString("problem");
+                if (!problem.isBlank()) return problem;
+            }
+            if (!preparationFailedBeforeTests(run)) return "";
+            String reason =
+                    new JSONObject(Files.readString(run.resolve("matrix-summary.json")))
+                            .optString("blockReason")
+                            .toLowerCase(Locale.ROOT);
+            if (reason.contains("timed out receiving message from renderer"))
+                return "المتصفح علّق أثناء تحميل صفحة الدخول. حالات الاختبار لم تبدأ. تقدر تعيد"
+                           + " الفاشل من السجل بعد مراجعة اتصال الموقع.";
+            return "تجهيز التشغيل توقف قبل بدء حالات الاختبار. راجع سجل التشغيل، وتقدر تعيد الفاشل"
+                       + " من السجل.";
+        } catch (java.io.IOException | JSONException unavailable) {
+            return "";
+        }
     }
 
     static int count(Path project, Path run) {

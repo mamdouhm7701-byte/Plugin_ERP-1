@@ -3,8 +3,10 @@
 package Invoice;
 
 import Plugin_ERP.System_Modules.Login.Invoice.InvoicListPage;
-import java.util.*;
+
 import org.testng.Assert;
+
+import java.util.*;
 
 public abstract class SalesListActions extends SalesScenarioTest {
     protected String seedDate;
@@ -25,6 +27,7 @@ public abstract class SalesListActions extends SalesScenarioTest {
                         throw new AssertionError("dataset تلوّث", failure);
                     }
                     checks.run();
+                    data.verifyDatasetInvoices(data.customer(), Set.of(a.id(), b.id()));
                     return null;
                 });
     }

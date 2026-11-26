@@ -19,6 +19,7 @@ final class PurchaseFixtureApiStub {
     int branchUnavailableReads;
     boolean usedAccountTree;
     boolean sparseMovementList;
+    boolean omitCompletionFromDetails;
     int deadlockCreates, createCalls;
     int crashAtDelete;
     boolean customerGetAlways500, customerGet500WhenMissing;
@@ -161,9 +162,20 @@ final class PurchaseFixtureApiStub {
         }
         if (action.equals("get") && endpoint.startsWith("PurchaseLists?")) {
             if (failMovementLookup) return Map.of("error", "Lookup unavailable", "status", 503);
+            String dealer =
+                    endpoint.contains("dealerId=")
+                            ? java.net.URLDecoder.decode(
+                                    endpoint.split("dealerId=", 2)[1].split("&", 2)[0],
+                                    java.nio.charset.StandardCharsets.UTF_8)
+                            : null;
             var rows =
                     records.values().stream()
                             .filter(r -> r.containsKey("lines"))
+                            .filter(
+                                    r ->
+                                            dealer == null
+                                                    || dealer.equals(
+                                                            String.valueOf(r.get("dealerId"))))
                             .map(r -> sparseMovementList ? Map.of("id", r.get("id")) : r)
                             .toList();
             return Map.of("entity", Map.of("pageData", rows, "totalRecords", rows.size()));
@@ -208,6 +220,13 @@ final class PurchaseFixtureApiStub {
                     && (customerGetAlways500
                             || (customerGet500WhenMissing && !records.containsKey(id))))
                 return Map.of("error", "Customer lookup failed", "status", 500);
+            if (omitCompletionFromDetails
+                    && records.containsKey(id)
+                    && records.get(id).containsKey("lines")) {
+                var detail = new LinkedHashMap<>(records.get(id));
+                detail.remove("isComplete");
+                return Map.of("entity", detail);
+            }
             return records.containsKey(id)
                     ? Map.of("entity", records.get(id))
                     : defaultDeletedMasterDto

@@ -160,7 +160,7 @@ final class XmlSuitePicker extends JPanel {
             String activity,
             boolean advanced,
             Map<String, org.json.JSONObject> metadata) {
-        if (!advanced && !entry.path().startsWith("suites/")) return false;
+        if (!advanced && (!entry.path().startsWith("suites/") || entry.path().contains("/reviews/"))) return false;
         if (!module.equals("كل الموديولات") && !module.equals(entry.module())) return false;
         var info = metadata.get(entry.path());
         if (info != null) {
@@ -237,7 +237,7 @@ final class XmlSuitePicker extends JPanel {
     }
 
     private static boolean standalone(String path) {
-        return !path.startsWith("suites/modules/") && !path.startsWith("suites/business/");
+        return path.contains("/reviews/") || (!path.startsWith("suites/modules/") && !path.startsWith("suites/business/"));
     }
 
     String description() {
@@ -272,7 +272,7 @@ final class XmlSuitePicker extends JPanel {
                 && chosen.keySet().stream()
                         .anyMatch(
                                 p ->
-                                        !p.startsWith("suites/modules/")
+                                        p.contains("/reviews/") || !p.startsWith("suites/modules/")
                                                 && !p.startsWith("suites/business/")))
             throw new IllegalArgumentException(
                     "ملفات المستويات والمراجعات المتقدمة تُشغل منفردة؛ يمكنك جمع الشاشات"

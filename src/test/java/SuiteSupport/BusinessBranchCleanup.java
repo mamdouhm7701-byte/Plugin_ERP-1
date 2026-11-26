@@ -36,6 +36,8 @@ final class BusinessBranchCleanup {
                                                             .endsWith("attempts")
                                                     || Set.of(
                                                                     "dealer-page-records",
+                                                                    "hr-case-movements",
+                                                                    "hr-case-payrolls",
                                                                     "posting-recovery",
                                                                     "treasury-audit",
                                                                     "treasury-audit-masters",
@@ -112,13 +114,17 @@ final class BusinessBranchCleanup {
                     VueComponentAccess.executeAsync(
                             driver,
                             """
-                            const done=arguments[arguments.length-1],id=arguments[0],owner=arguments[1],s=erpVue.root().$store;
-                            s.dispatch('app/get',{url:'Branches',id}).then(async raw=>{
+                            const respond=arguments[arguments.length-1],id=arguments[0],owner=arguments[1],s=erpVue.root().$store;
+                            const samples=[],done=value=>respond({...value,_performanceRequests:samples});
+                            const dispatch=async(action,data)=>{const start=performance.now();let failed=true;
+                              try{const result=await s.dispatch(action,data);failed=false;return result;}
+                              finally{samples.push({action:action.slice(4),milliseconds:performance.now()-start,failed});}};
+                            dispatch('app/get',{url:'Branches',id}).then(async raw=>{
                               const b=raw?.data||raw;
                               if(!b||b.id!==id||b.arabicName!==owner||b.englishName!==owner||b.isMaster===true)
                                 return done({status:'OWNERSHIP_REFUSED'});
-                              try {await s.dispatch('app/delete',{url:'Branches',id});
-                                try {const raw=await s.dispatch('app/get',{url:'Branches',id}),b=raw?.data||raw;
+                              try {await dispatch('app/delete',{url:'Branches',id});
+                                try {const raw=await dispatch('app/get',{url:'Branches',id}),b=raw?.data||raw;
                                   done({status:!b||b===''||!b.id?'DELETED':'STILL_PRESENT'});
                                 }catch(e){done({status:[404,410].includes(e?.response?.status||e?.status)?'DELETED':'READBACK_UNCERTAIN'});}
                               }catch(e){done({status:'DELETE_REFUSED',error:JSON.stringify(e?.response?.data||e?.data||{message:e?.message})});}
@@ -127,6 +133,8 @@ final class BusinessBranchCleanup {
                             id,
                             state.getString("owner"));
             var evidence = new JSONObject((Map<?, ?>) result).put("branchId", id);
+            RunPerformance.branchRequests(((Map<?, ?>) result).get("_performanceRequests"));
+            evidence.remove("_performanceRequests");
             Files.createDirectories(output);
             Files.writeString(output.resolve("branch-cleanup.json"), evidence.toString(2));
             if (!"DELETED".equals(evidence.optString("status")))

@@ -12,6 +12,18 @@
                     <include name="AddRoutLine" />
                 </methods>
             </class>
+            <class name="DealerModelTest.RouteVisitListValuesTest">
+                <methods>
+                    <include name="clearingTitleRestoresBothOwnedRoutes" />
+                    <include name="conflictingCustomerAndReferenceFiltersExcludeBothRoutes" />
+                    <include name="differentAgentExcludesThePreviouslyMatchedRoute" />
+                    <include name="expandedVisitsShowExactCustomerStatusCodesAndEnteredDates" />
+                    <include name="groupedRouteShowsItsOwnTitleAndBothVisitDates" />
+                    <include name="matchingReferenceFilterKeepsOnlyItsOwnedRoute" />
+                    <include name="matchingTitleShowsOnlyTheRequestedRouteWithCorrectDates" />
+                    <include name="missingTitleClearsThePreviouslyDisplayedRoute" />
+                </methods>
+            </class>
         </classes>
     </test>
 </suite>

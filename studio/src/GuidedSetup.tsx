@@ -64,16 +64,13 @@ export function GuidedSetup({
   }, [step]);
   const remote = form.mode === "github";
   const suite = options?.suites.find((entry) => entry.path === form.suite);
-  const hr = Boolean(suite?.hr);
-  const needsHrUrl = hr && !options?.[form.environment].includes(form.tenant.trim());
-  const invoiceReview = form.suite === "sales-invoice-policy-review-testng.xml";
+  const invoiceReview = form.suite === "additional/internal/reviews/modules/sales/sales-invoice-policy-review-testng.xml";
   const identity = form.repository.trim() + "\n" + form.branch.trim();
   const cannotContinue =
     locked ||
     !options ||
     !suite ||
-    (step > 0 && !form.tenant.trim()) ||
-    (step > 0 && needsHrUrl && !form.loginUrl.trim()) ||
+    (step > 0 && (!form.tenant.trim() || (!remote && !form.loginUrl && !options?.[form.environment].includes(form.tenant)))) ||
     (remote && (!suite.remote || checked !== identity));
   const cannotStart = cannotContinue || offline || (!remote && workspaceBusy) || (!remote && form.sendMail && !options?.mail?.ready);
   const activity = selected(activities, form.activity);
@@ -92,29 +89,25 @@ export function GuidedSetup({
       : []),
     ["بيئة التشغيل", form.environment],
     ["الحساب (التننت)", form.tenant || "لسه ما اخترتش"],
-    ...(suite?.includesHr ? [["شؤون الموظفين", "ضمن التشغيل على نفس الحساب"]] : []),
-    ...(hr
-      ? [["رابط دخول ERP", form.loginUrl.trim() || "الرابط المحفوظ للتننت"]]
-      : [
-          ["نوع النشاط", activity],
-          ["سياسة الضريبة", invoiceReview ? "السياسات الثلاث" : selected(taxes, form.tax)],
-          ["الخصم", invoiceReview ? "نوعا الخصم" : selected(discounts, form.discount)],
-          ["الجرد", selected(inventory, form.stocktaking)],
-        ]),
+    ...(!remote && form.loginUrl ? [["رابط التشغيل", form.loginUrl]] : []),
+    ["نوع النشاط", activity],
+    ["سياسة الضريبة", invoiceReview ? "السياسات الثلاث" : selected(taxes, form.tax)],
+    ["الخصم", invoiceReview ? "نوعا الخصم" : selected(discounts, form.discount)],
+    ["الجرد", selected(inventory, form.stocktaking)],
     ["إرسال Gmail", form.sendMail ? "نعم، بعد التشغيل" : "لا"],
     ...(form.sendMail ? [["المستلمون", remote ? "المضبوطون في أسرار GitHub" : options?.mail?.recipients || "إعدادات Gmail ناقصة"]] : []),
     ["فيديو المشاكل", form.recordVideo ? "تسجيل والاحتفاظ بالفاشل فقط" : "بدون فيديو"],
-    ["المتصفحات المطلوبة", suite?.hr ? "1" : String(form.workers)],
+    ["المتصفحات المطلوبة", String(form.workers)],
     ["ظهور المتصفحات", remote || form.headless ? "في الخلفية" : "ظاهرة قدامك"],
-    ...(!suite?.hr ? [[
+    [
       "حماية الموارد",
       remote
         ? "إعدادات مشغّل GitHub"
         : form.resourceProtection
           ? "مفعّلة"
           : "مقفولة",
-    ]] : []),
-    ...(!suite?.hr && form.activity === "RESTAURANT"
+    ],
+    ...(form.activity === "RESTAURANT"
       ? [["الضريبة الإضافية", form.additionalTax ? "مفعّلة" : "مقفولة"]]
       : []),
   ];
@@ -197,7 +190,6 @@ export function GuidedSetup({
                             mode: "local",
                             tenant: !remote || options?.[form.environment].includes(form.tenant)
                               ? form.tenant : options?.[form.environment][0] || "",
-                            loginUrl: remote ? "" : form.loginUrl,
                           })
                         }
                       >
@@ -211,6 +203,7 @@ export function GuidedSetup({
                           onChange({
                             ...form,
                             mode: "github",
+                            loginUrl: "",
                             workers: Math.max(3, form.workers),
                           })
                         }
@@ -227,9 +220,8 @@ export function GuidedSetup({
                         onChange({
                           ...form,
                           suite,
-                          loginUrl: "",
                           activity:
-                            suite === "sales-invoice-policy-review-testng.xml"
+                            suite === "additional/internal/reviews/modules/sales/sales-invoice-policy-review-testng.xml"
                               ? "RESTAURANT"
                               : form.activity,
                         })

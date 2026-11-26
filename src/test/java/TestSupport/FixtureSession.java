@@ -2,9 +2,10 @@
  */
 package TestSupport;
 
+import org.openqa.selenium.WebDriver;
+
 import java.util.Map;
 import java.util.Objects;
-import org.openqa.selenium.WebDriver;
 
 public final class FixtureSession {
     private final WebDriver driver;
@@ -39,6 +40,11 @@ public final class FixtureSession {
                                         "ERP origin or branch changed; refusing fixture access");
                             return Objects.equals(branchId, branch);
                         });
+    }
+
+    public void requireBranch(String expected) {
+        if (!expected.equals(Objects.toString(branchId)))
+            throw new IllegalStateException("HR session did not open the prepared run branch");
     }
 
     public void verify(Map<String, Object> row) {

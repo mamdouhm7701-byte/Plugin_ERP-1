@@ -16,13 +16,24 @@ import java.util.*;
 public final class BusinessStabilityChild {
     private BusinessStabilityChild() {}
 
+    static void validateSharing(JSONObject values) {
+        var expected = values.optJSONObject("expectedSharingSettings");
+        if (values.has("rerunContexts")
+                && (expected == null
+                        || !expected.similar(
+                                new JSONObject(Plugin_ERP.Util.FixtureSharingSettings.snapshot()))))
+            throw new IllegalArgumentException(
+                    "إعدادات المشاركة الفعلية اتغيرت؛ ابدأ تشغيلًا جديدًا بالإعدادات الحالية");
+    }
+
     public static void main(String[] args) throws Exception {
         Path request = Path.of(args[0]), output = Path.of(args[1]);
         if (Boolean.getBoolean("erp.react.studio"))
             System.setProperty(
                     "erp.studio.stop.file", output.resolve(StudioStopControl.FILE).toString());
-        RunCodeFingerprint.write(Path.of("").toAbsolutePath(), output);
+        RunCodeFingerprint.verifyLaunch(Path.of("").toAbsolutePath(), output);
         var values = new JSONObject(Files.readString(request));
+        validateSharing(values);
         var secrets =
                 new JSONObject(
                         new String(
@@ -53,13 +64,6 @@ public final class BusinessStabilityChild {
                         target,
                         values.getInt("workers"),
                         values.optBoolean("resourceProtection", true));
-        if (choice.level().startsWith("XML:") && StudioHrRun.isHr(choice.level().substring(4))) {
-            if (values.has("rerunContexts") || values.has("matrixMethods"))
-                throw new IllegalArgumentException(
-                        "HR does not run in ERP replay or policy matrices");
-            System.exit(StudioHrRun.run(choice, output));
-            return;
-        }
         if (values.has("rerunContexts")) {
             var contexts = new ArrayList<JSONObject>();
             for (Object item : values.getJSONArray("rerunContexts"))
@@ -109,48 +113,20 @@ public final class BusinessStabilityChild {
             if (matrixMethods.isEmpty()) throw new IllegalArgumentException("Empty matrix round");
         }
         System.setProperty("erp.run.evidence.output", output.toAbsolutePath().toString());
-        var companion =
-                Boolean.getBoolean("erp.levels.include.hr") && matrixMethods == null
-                        ? StudioHrRun.companion(choice.level())
-                        : Optional.<String>empty();
-        var combinedLock = companion.isPresent() ? new NativeInteractiveSuiteListener() : null;
-        var progress = Boolean.getBoolean("desktop.run.progress") ? new GitHubRunProgress() : null;
+        boolean includeHr = Boolean.getBoolean("erp.levels.include.hr") && matrixMethods == null;
+        var listener = new RoundListener(choice, output, matrixMethods, includeHr);
         int exit;
-        try {
-            if (combinedLock != null) {
-                var project = Path.of("").toAbsolutePath();
-                var hrPlan = StudioHrRun.plan(project, companion.orElseThrow());
-                combinedLock.acquire(project);
-                if (progress != null) progress.plan(hrPlan);
-            }
-            exit = runErp(choice, output, matrixMethods, combinedLock != null, progress);
-            if (companion.isPresent())
-                exit =
-                        StudioHrRun.runAfterErp(
-                                choice,
-                                output,
-                                companion.orElseThrow(),
-                                secrets,
-                                fallback,
-                                exit,
-                                progress);
-            BranchLifecycleView.report(Path.of("").toAbsolutePath(), output);
+        try (var progress =
+                Boolean.getBoolean("desktop.run.progress") ? new GitHubRunProgress() : null) {
+            exit = runRound(output, listener, progress);
         } finally {
-            if (progress != null) progress.close();
-            if (combinedLock != null) combinedLock.onExecutionFinish();
             target.clearSecrets();
         }
         System.exit(exit);
     }
 
-    private static int runErp(
-            BusinessRunDialog.Selection choice,
-            Path output,
-            Set<String> matrixMethods,
-            boolean combined,
-            GitHubRunProgress progress)
+    private static int runRound(Path output, RoundListener listener, GitHubRunProgress progress)
             throws Exception {
-        var listener = new RoundListener(choice, output, matrixMethods, combined);
         int exit;
         try {
             var testng = engine();
@@ -174,7 +150,7 @@ public final class BusinessStabilityChild {
             exit = 2;
         }
         Files.writeString(
-                output.resolve(combined ? "erp-completion.json" : "round-completion.json"),
+                output.resolve("round-completion.json"),
                 completion(listener.cleaned, exit).toString(2));
         BranchLifecycleView.report(Path.of("").toAbsolutePath(), output);
         TestSupport.InvoiceCreationGuard.report(output);
@@ -287,7 +263,15 @@ public final class BusinessStabilityChild {
 
     static void reportBeforeCleanup() {
         if (Boolean.getBoolean("erp.react.studio")) {
-            Plugin_ERP.Util.Allur.RunFailureOverview.generate();
+            String folder = System.getProperty("erp.run.evidence.output", "");
+            try (var report =
+                    folder.isBlank()
+                            ? null
+                            : Plugin_ERP.Util.RunPerformance.timeline(
+                                            Path.of(folder), "Report outside accepted run boundary")
+                                    .reporting()) {
+                Plugin_ERP.Util.Allur.RunFailureOverview.generate();
+            }
             if (!StudioStopControl.stopOnly()) System.out.println("[Studio] cleanup");
         }
     }
@@ -305,22 +289,17 @@ public final class BusinessStabilityChild {
         private final Path output;
         private boolean cleaned;
         private final Set<String> matrixMethods;
-        private final boolean combined;
+        private final boolean includeHr;
 
         RoundListener(
                 BusinessRunDialog.Selection choice,
                 Path output,
                 Set<String> matrixMethods,
-                boolean combined) {
+                boolean includeHr) {
             this.choice = choice;
             this.output = output;
             this.matrixMethods = matrixMethods;
-            this.combined = combined;
-        }
-
-        @Override
-        void acquire(Path project) throws Exception {
-            if (!combined) super.acquire(project);
+            this.includeHr = includeHr;
         }
 
         @Override
@@ -331,7 +310,7 @@ public final class BusinessStabilityChild {
         @Override
         List<XmlSuite> plan(Path project, BusinessRunDialog.Selection selection, Path folder)
                 throws Exception {
-            var suites = super.plan(project, selection, folder);
+            var suites = StudioHrRun.planRun(project, selection, folder, includeHr);
             BranchLifecycleView.sources(
                     project.toAbsolutePath(),
                     output,
@@ -346,14 +325,6 @@ public final class BusinessStabilityChild {
             if (Boolean.getBoolean("fixture.stores.addition-validation-pilot"))
                 TestSupport.WorkerStoreRuntime.enableAdditionValidationPilot(
                         BusinessRegressionMatrix.methods(suites), selection.workers());
-            StabilitySelectionEvidence.write(output, suites, "CAPTURED_BEFORE_RUN");
-            var fields = new LinkedHashMap<String, Object>(selection.business().fields());
-            fields.putAll(selection.target().description());
-            fields.put("workers", selection.workers());
-            fields.put("level", selection.level());
-            fields.put("execution", selection.execution());
-            Files.writeString(
-                    output.resolve("effective-settings.json"), new JSONObject(fields).toString(2));
             return suites;
         }
 

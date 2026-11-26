@@ -1,0 +1,267 @@
+{
+  "date": "2026-11-16",
+  "branch": "TestCodeex",
+  "head": "0efb364b6d0927b4d4c6ebee0e613b143a0f5576",
+  "baseline": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+  "baselineAdvanced": false,
+  "run": "d977389d-fc8e-457e-972c-bdc247a5fff9",
+  "suite": "hr-regression-testng.xml",
+  "originalResult": {
+    "passed": 512,
+    "failed": 31,
+    "skipped": 16,
+    "total": 559,
+    "cleaned": true
+  },
+  "failureReview": "Checked new service responses, calculation readbacks, filter results versus displayed rows, report cells, export values, and validation evidence against existing expectations.",
+  "failureGroups": [
+    {
+      "issue": "HR-ADJ-001",
+      "count": 3,
+      "methods": [
+        "HumanResourcesTest.HrAdjustmentLifecycleTest.updatesAdjustmentValue"
+      ],
+      "attachments": [
+        "6127bdc0-41e2-470a-962c-dd097a4661a5-attachment.json",
+        "7c33f046-c4f1-41d8-a45c-98ee8619f48a-attachment.png",
+        "afffddd2-e1db-4219-9803-3dd63bafaa0e-attachment.json",
+        "86f22435-1821-48de-8b09-c09e72c514aa-attachment.png",
+        "c5424db2-8a17-4800-b4f6-109f1455569a-attachment.json",
+        "a8f7408e-e3d8-4e39-b551-da344cfbfc80-attachment.png"
+      ]
+    },
+    {
+      "issue": "HR-EXP-002",
+      "count": 2,
+      "methods": [
+        "HumanResourcesTest.HrMovementExportTest.movementExcelMatchesEveryDisplayedColumn"
+      ],
+      "attachments": [
+        "b2bea8aa-f02b-4a3f-8b14-3622a35a30d5-attachment.xlsx",
+        "4890779f-1630-4134-aa04-ff62cf4e3e59-attachment.png",
+        "5a507d04-1620-43ce-aa41-b5a6792e5e98-attachment.xlsx",
+        "ac1abd32-b7c6-4033-916c-0b09b6967077-attachment.png"
+      ]
+    },
+    {
+      "issue": "HR-EXP-003",
+      "count": 1,
+      "methods": [
+        "HumanResourcesTest.HrPayrollOutputTest.payrollExcelMatchesEveryDisplayedColumn"
+      ],
+      "attachments": [
+        "17354a5e-b466-4a99-8e96-367e50d4c5c9-attachment.xlsx",
+        "861ee82e-c1e6-49f0-bd7a-0bc4bd0fd4e7-attachment.png"
+      ]
+    },
+    {
+      "issue": "HR-FILTER-001",
+      "count": 4,
+      "methods": [
+        "HumanResourcesTest.HrEmployeeFiltersTest.filterReturnsMatchingEmployee"
+      ],
+      "attachments": [
+        "f0a6b2eb-ec75-4ee5-a383-5e6c5e4b9d3c-attachment.json",
+        "0e029139-0833-4ddc-82e1-b66dfc7d70e5-attachment.json",
+        "e514f1bd-2144-4b55-a924-6a427f922011-attachment.png",
+        "064345df-d277-4295-90bd-cf5ac97bdb29-attachment.json",
+        "580dea45-2561-46a7-a552-020bc7fa5609-attachment.json",
+        "80e43ece-9cce-4e9c-83e3-bd06f3521b09-attachment.png",
+        "8761dfb3-6cac-455a-bf44-ea67bce0475d-attachment.json",
+        "ea51ebbe-0d15-4122-9678-04eb268ce1cc-attachment.json",
+        "5b94b4b7-7436-42c5-9bd9-78f8c86885ba-attachment.png",
+        "dea68040-8492-49d1-bfb7-38d7f85b25be-attachment.json",
+        "253e6aee-0ccd-4307-9f7a-2a4ea688ed63-attachment.json",
+        "0e51ddbb-4757-4223-a96f-4a5699a211bd-attachment.png"
+      ]
+    },
+    {
+      "issue": "HR-FILTER-002",
+      "count": 1,
+      "methods": [
+        "HumanResourcesTest.HrEmployeeFiltersTest.hidingFiltersResetsTheirValues"
+      ],
+      "attachments": [
+        "31429219-2682-4382-9f3c-6dd9f16e00be-attachment.json",
+        "85c02c61-45c5-4c6b-b7ec-24ee74d688ca-attachment.png"
+      ]
+    },
+    {
+      "issue": "HR-IMP-001",
+      "count": 1,
+      "methods": [
+        "HumanResourcesTest.HrEmployeeImportTest.importsOneOwnedEmployee"
+      ],
+      "attachments": [
+        "5814738b-b907-44b4-aedf-f42a3ab969a4-attachment.json",
+        "329fb229-4489-46b8-aaf3-caea5e3388ed-attachment.png"
+      ]
+    },
+    {
+      "issue": "HR-IMP-002",
+      "count": 6,
+      "methods": [
+        "HumanResourcesTest.HrEmployeeImportTest.rejectsInvalidEmployeeWorkbook"
+      ],
+      "attachments": [
+        "ad91ac22-9db4-450b-8ed9-db4bdece329a-attachment.json",
+        "4e4b8cb3-b03c-4871-854e-e9b3cfc0501a-attachment.png",
+        "6d916dd5-c9d1-43fa-8c7f-d2732c5329c7-attachment.json",
+        "7cf8aff9-f0c1-4a60-85df-f2e95e61bbf4-attachment.png",
+        "0936b08b-1090-441c-8a7f-fe19e9f3e2d6-attachment.json",
+        "47700fa6-da55-4b59-ac40-d01cf1d623b3-attachment.png",
+        "43c976e3-7a1b-483f-8145-05680b2eaa93-attachment.json",
+        "34e9ae5a-e580-4b14-bf26-e60abeac75be-attachment.png",
+        "c4ba2c1d-b826-4a0a-8295-f1bcf035a00f-attachment.json",
+        "f02e2f3e-2f3b-49be-898e-2753a3bf4ff7-attachment.png",
+        "136e33a6-ad21-4c16-a004-2a13e6cd745a-attachment.json",
+        "82b6f2e0-f85a-4e4a-b97c-1c47c1545b6d-attachment.png"
+      ]
+    },
+    {
+      "issue": "HR-PAY-001",
+      "count": 1,
+      "methods": [
+        "HumanResourcesTest.HrPayrollHireDateTest.partialFirstMonthMatchesIndependentAnnualDailyRate"
+      ],
+      "attachments": [
+        "f48f4bd8-091e-408b-81d8-86fc3b131437-attachment.json",
+        "1e5183b5-07b1-44f4-8921-b0a836dc0c82-attachment.png"
+      ]
+    },
+    {
+      "issue": "HR-RPT-002",
+      "count": 3,
+      "methods": [
+        "HumanResourcesTest.HrMovementReportsTest.movementReportContainsOwnedAmount"
+      ],
+      "attachments": [
+        "7b5dfc9f-2f5c-4c48-acff-bad1bb15c577-attachment.json",
+        "7b1cd4b7-9085-46d7-9fd2-6de295a29af7-attachment.json",
+        "19b43e5c-f9d6-4dc8-bb8d-7b6c89bc3242-attachment.png",
+        "14f676a6-fc0f-44c6-a196-2ee7d0ad6b0e-attachment.json",
+        "f60bd688-8ccb-475f-87b2-35c2a2b2d554-attachment.json",
+        "b07890ee-c1b9-4f4f-8818-c86738e2c7f2-attachment.png",
+        "ce1550ac-206a-461a-8886-9d8904a2a9ca-attachment.json",
+        "94a14082-53b7-40f7-a34a-f12a0e0cc525-attachment.json",
+        "910a2965-4f85-4e3e-942a-350134264f3c-attachment.png"
+      ]
+    },
+    {
+      "issue": "HR-RPT-009",
+      "count": 1,
+      "methods": [
+        "HumanResourcesTest.HrAnnualSalaryReportTest.annualReportSeparatesMonthsAndSumsEmployeeSalary"
+      ],
+      "attachments": [
+        "055bc035-5a49-48a6-8c7b-c342915cd637-attachment.json",
+        "86d12428-4d33-47ca-bd9c-7e30dc308be4-attachment.json",
+        "7efd8301-f5df-4001-b2ce-b15c2e413907-attachment.png"
+      ]
+    },
+    {
+      "issue": "HR-SEARCH-001",
+      "count": 1,
+      "methods": [
+        "HumanResourcesTest.HrMovementSearchTest.unmatchedMovementSearchIsEmpty"
+      ],
+      "attachments": [
+        "63fd3aa7-38db-4421-86d0-d97bc34b4494-attachment.json",
+        "e3e287e4-1799-40b1-b1a0-3da9a027fb8a-attachment.png"
+      ]
+    },
+    {
+      "issue": "HR-SEARCH-002",
+      "count": 1,
+      "methods": [
+        "HumanResourcesTest.HrMovementSearchTest.clearingMovementSearchRestoresRow"
+      ],
+      "attachments": [
+        "2c27015d-05d7-4142-a61d-2344ea8d20fa-attachment.json",
+        "1e6af476-cdf8-40a5-a882-b6149e0a8fd3-attachment.png"
+      ]
+    },
+    {
+      "issue": "HR-SEARCH-003",
+      "count": 1,
+      "methods": [
+        "HumanResourcesTest.HrMovementSearchTest.searchesMovementByEmployee"
+      ],
+      "attachments": [
+        "21b935e7-ff3b-406a-b830-43620bfb1472-attachment.json",
+        "4dc5ca81-0c71-453c-adef-18ca7ffe138b-attachment.png"
+      ]
+    },
+    {
+      "issue": "HR-UI-001",
+      "count": 2,
+      "methods": [
+        "HumanResourcesTest.HrMovementRequiredFieldsTest.rejectsMissingRequiredChoice"
+      ],
+      "attachments": [
+        "f75e5af4-7361-4b09-90cc-62207fd46da0-attachment.txt",
+        "aad0e94c-26ed-47c7-a05c-58843963bd8b-attachment.png",
+        "a75e1518-08df-4cda-9681-b22c40d842cc-attachment.txt",
+        "5e77e57a-2416-4e18-9a6a-0c4dd8d72d8f-attachment.png"
+      ]
+    },
+    {
+      "issue": "HR-VAL-001",
+      "count": 1,
+      "methods": [
+        "HumanResourcesTest.HrMovementRequiredFieldsTest.rejectsMissingRequiredChoice"
+      ],
+      "attachments": [
+        "65eb0a2d-7f49-4164-9262-56ca0c82274b-attachment.json",
+        "100835f8-3a49-4e11-a555-a06c8bdf8257-attachment.png"
+      ]
+    },
+    {
+      "issue": "HR-VAL-002",
+      "count": 1,
+      "methods": [
+        "HumanResourcesTest.HrMovementRequiredFieldsTest.rejectsMissingRequiredChoice"
+      ],
+      "attachments": [
+        "443f0a12-84fc-4127-becd-9a683b32b60e-attachment.json",
+        "14b002b5-4657-43b0-a352-be11392cae19-attachment.png"
+      ]
+    },
+    {
+      "issue": "HR-VAL-003",
+      "count": 1,
+      "methods": [
+        "HumanResourcesTest.HrEmployeeLifecycleTest.rejectsMissingRequiredField"
+      ],
+      "attachments": [
+        "e2c0cbd6-fbce-49b5-b9a9-6014567fc5a3-attachment.json",
+        "cc165df8-18cd-44f1-8cba-3715a4c8d75e-attachment.png"
+      ]
+    }
+  ],
+  "environmentFailure": "The 16 movement attachment invocations shared one Chrome session creation failure: unable to connect to renderer. They are tracked separately from application failures.",
+  "recovery": "One initial local session creation retry is limited to this renderer error. Earlier failures remain in the saved full run.",
+  "followUp": {
+    "run": "a7740317-53c6-4ec0-b598-337f7d251813",
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "cleaned": true,
+    "branchDeletion": "DELETED",
+    "invocationCoverage": "All 16 original skipped fullName+data-provider argument identities matched successful replay invocations exactly."
+  },
+  "consolidated": {
+    "totalExecuted": 559,
+    "passed": 528,
+    "applicationFailureInvocations": 31,
+    "applicationIssueIds": 17,
+    "unresolvedSkipped": 0,
+    "note": "These are consolidated results from the full run and its complete 16-invocation environment recovery replay. The original full-run skips remain visible in its evidence."
+  },
+  "localVerification": {
+    "tests": 19,
+    "failed": 0,
+    "skipped": 0,
+    "log": "target/hr-full-confirm-recovery-build.log"
+  }
+}

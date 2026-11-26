@@ -6,23 +6,19 @@ export type Suite = {
   module: string;
   description: string;
   remote: boolean;
-  hr?: boolean;
-  includesHr?: boolean;
 };
-export const hrRegression = "hr-regression-testng.xml";
 export function suiteBrief(suite?: Suite) {
   if (!suite) return "اختار حزمة عشان يظهر شرحها هنا.";
-  if (suite.hr) return "اختبارات شؤون الموظفين على الحساب والرابط اللي هتختارهم.";
   const descriptions: Record<string, string> = {
     "suites/levels/smoke-testng.xml":
-      "الأساسيات المناسبة للنشاط المختار، ومعاها إضافة موظف ومراجعة بياناته.",
+      "الأساسيات السريعة المناسبة للنشاط المختار.",
     "suites/levels/sanity-testng.xml":
-      "مراجعة مركزة، ومعاها تعديل الموظف والحقول المطلوبة والإجازة وتأثير البنود على الراتب.",
+      "مراجعة مركزة للوظائف المهمة والحالات السلبية.",
     "suites/levels/e2e-testng.xml":
-      "رحلات عمل كاملة، منها الموظف والاستحقاق والسلفة والراتب، والإجازات وأرصدتها.",
+      "رحلات عمل كاملة بتربط أكتر من شاشة.",
     "suites/levels/regression-testng.xml":
-      "كل الحالات المناسبة للنشاط والإعدادات المختارة، ومعاها حزمة شؤون الموظفين الكاملة.",
-    "sales-invoice-policy-review-testng.xml":
+      "الحزمة الشاملة للحالات المناسبة للنشاط والإعدادات المختارة.",
+    "additional/internal/reviews/modules/sales/sales-invoice-policy-review-testng.xml":
       "مراجعة المبيعات ونقاط البيع والمطعم مع السياسات الثلاث ونوعي الخصم في ٦ تركيبات.",
     "regression-business-matrix-testng.xml":
       "الريجريشن أولًا، وبعده الحالات المتأثرة بباقي تركيبات البيزنس. تشغيل طويل.",
@@ -73,24 +69,13 @@ export function SuitePicker({
                     "الأساسيات السريعة",
                     "مراجعة مركزة",
                     "رحلة عمل كاملة",
-                    "كل الحالات وشؤون الموظفين",
+                    "الحزمة الشاملة",
                   ][index]
                 }
               </span>
             </button>
           );
         })}
-        {suites.some((suite) => suite.path === hrRegression) && (
-          <button
-            type="button"
-            aria-pressed={hrRegression === value}
-            disabled={remote}
-            onClick={() => onChange(hrRegression)}
-          >
-            <strong>شؤون الموظفين</strong>
-            <span>مراجعة HR كاملة</span>
-          </button>
-        )}
       </div>
       <div className="suite-explainer">
         <span>اختيارك الحالي</span>
@@ -102,7 +87,6 @@ export function SuitePicker({
             <p>{chosen.description}</p>
           </details>
         )}
-        {chosen?.includesHr && <p>التشغيل ده بيشمل شؤون الموظفين على نفس الحساب.</p>}
         {remote && chosen && !chosen.remote && (
           <p role="alert">
             الحزمة دي تشغيلها محلي. اختار حزمة رئيسية أو شاشة تدعم GitHub.
@@ -111,7 +95,7 @@ export function SuitePicker({
       </div>
       <details className="suite-browse">
         <summary>
-          عايز شاشة أو مراجعة فواتير أو ريجريشن كل التركيبات؟ ابحث هنا
+          اختار موديول أو شاشة
         </summary>
         <div className="suite-filters">
           <label className="field">

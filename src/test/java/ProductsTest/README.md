@@ -15,7 +15,7 @@ New cases include cancelling creation/edit/delete, searching and clearing no-res
 Run sequentially on Java 21 using the current tenant/login configuration:
 
 ```powershell
-mvn '-DExecutionType=LocalHeadless' '-DargLine=-Xmx384m' '-Dsurefire.suiteXmlFiles=src/test/resources/products-testng.xml' test
+mvn '-DExecutionType=LocalHeadless' '-DargLine=-Xmx384m' '-Dsurefire.suiteXmlFiles=src/test/resources/suites/modules/products/reviews/products-testng.xml' test
 ```
 
 The legacy `Test-Data/ProductCategories.xml` points to the same complete suite. `ProductsSuitePolicy` keeps cleanup failures visible while allowing independent product cases to continue. A product-only login wait verifies the current branch after the shared login helper and handles a submit click made before Vue finishes loading; it does not change login settings.

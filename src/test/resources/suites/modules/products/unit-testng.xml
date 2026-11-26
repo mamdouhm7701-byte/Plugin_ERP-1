@@ -7,6 +7,14 @@
     </listeners>
     <test name="الوحدات" preserve-order="true">
         <classes>
+            <class name="ProductsTest.UnitListFilterValuesTest">
+                <methods>
+                    <include name="clearingSearchRestoresBothUnitsWithCorrectCodes" />
+                    <include name="exactNameSearchKeepsOnlySelectedOwnedUnit" />
+                    <include name="listMatchesCodesAndNamesOfBothOwnedUnits" />
+                    <include name="missingNameSearchRemovesBothPreviouslyVisibleUnits" />
+                </methods>
+            </class>
             <class name="ProductsTest.UnitTest">
                 <methods>
                     <include name="AddNewUnite" />

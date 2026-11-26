@@ -1,9 +1,10 @@
 package SuiteSupport;
 
-import java.nio.file.Path;
 import org.json.JSONObject;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import java.nio.file.Path;
 
 public final class StudioRunOptionsTest {
     @Test
@@ -66,12 +67,29 @@ public final class StudioRunOptionsTest {
         Assert.assertEquals(StudioRunOptions.from(yes.json()), yes);
         Path folder = Path.of("target/contract-run");
         var enabled = DesktopRunProcess.studioCommand(folder, "fake-classpath", yes);
-        var disabled = DesktopRunProcess.studioCommand(folder, "fake-classpath", defaults);
+        var disabledOptions =
+                StudioRunOptions.from(new JSONObject().put("shareSalesBrowseData", false));
+        var disabled = DesktopRunProcess.studioCommand(folder, "fake-classpath", disabledOptions);
+        Assert.assertTrue(defaults.shareSalesBrowseData());
+        Assert.assertFalse(
+                StudioRunOptions.from(new JSONObject().put("mode", "github"))
+                        .shareSalesBrowseData());
+        Assert.assertTrue(
+                DesktopRunProcess.studioCommand(folder, "fake-classpath", defaults)
+                        .contains("-Dfixture.sales.browse.scope=measured"));
         Assert.assertTrue(enabled.contains("-Dvideo.enabled=true"));
         Assert.assertTrue(enabled.contains("-Dfixture.pagination.scope=class"));
         Assert.assertTrue(disabled.contains("-Dfixture.pagination.scope=case"));
-        Assert.assertTrue(enabled.contains("-Dfixture.dataset.scope=class"));
-        Assert.assertTrue(disabled.contains("-Dfixture.dataset.scope=case"));
+        Assert.assertTrue(enabled.contains("-Dfixture.sales.browse.scope=measured"));
+        Assert.assertTrue(disabled.contains("-Dfixture.sales.browse.scope=case"));
+        Assert.assertTrue(
+                enabled.stream().noneMatch(value -> value.startsWith("-Dfixture.dataset.scope=")));
+        Assert.assertTrue(
+                disabled.stream()
+                        .noneMatch(value -> value.startsWith("-Dfixture.purchase.browse.scope=")));
+        Assert.assertEquals(
+                yes.json().getInt("sharingSettingsVersion"),
+                Plugin_ERP.Util.FixtureSharingSettings.VERSION);
         Assert.assertTrue(disabled.contains("-Dvideo.enabled=" + false));
         Assert.assertTrue(enabled.contains("-Dreport.mail.enabled=" + false));
         Assert.assertTrue(

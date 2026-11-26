@@ -2,14 +2,15 @@
  */
 package TestSupport;
 
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.TimeoutException;
+import org.openqa.selenium.WebDriver;
+
 import java.lang.reflect.Proxy;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.TimeoutException;
-import org.openqa.selenium.WebDriver;
 
 final class BasicDataFixturesApiStub {
     final Map<String, Map<String, Object>> records = new LinkedHashMap<>();
@@ -92,6 +93,7 @@ final class BasicDataFixturesApiStub {
             String id = endpoint + "-" + (records.size() + 1);
             Map<String, Object> saved = new LinkedHashMap<>(values);
             saved.put("id", id);
+            saved.putIfAbsent("code", Integer.toString(records.size() + 1));
             records.put(id, saved);
             if (endpoint.equals("Units") && failAfterUnitInsert)
                 return Map.of("error", "Lost unit create response", "status", 500);

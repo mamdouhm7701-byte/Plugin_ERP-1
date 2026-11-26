@@ -10,7 +10,7 @@ import org.testng.annotations.Test;
 public final class XmlSuiteCatalogTest {
     @Test
     public void accountGroupListIsIncludedOnceWithoutRepeatingItsCrudClass() throws Exception {
-        for (String file : List.of("coverage-expansion-testng.xml", "list-data-depth-testng.xml")) {
+        for (String file : List.of("additional/internal/reviews/modules/settings/coverage-expansion-testng.xml", "additional/internal/reviews/modules/inventory/list-data-depth-testng.xml")) {
             var suites =
                     XmlSuiteCatalog.plan(
                             Path.of(""), file, 3, Files.createTempDirectory("group-list-plan-"));
@@ -34,7 +34,7 @@ public final class XmlSuiteCatalogTest {
         var suites =
                 XmlSuiteCatalog.plan(
                         Path.of(""),
-                        "accounting-report-content-testng.xml",
+                        "additional/internal/reviews/modules/sales/accounting-report-content-testng.xml",
                         3,
                         Files.createTempDirectory("accounting-content-plan-"));
         var classes =
@@ -51,7 +51,7 @@ public final class XmlSuiteCatalogTest {
         var sales =
                 XmlSuiteCatalog.plan(
                         Path.of(""),
-                        "sales-testng.xml",
+                        "additional/internal/reviews/modules/sales/sales-testng.xml",
                         3,
                         Files.createTempDirectory("accounting-sales-plan-"));
         Assert.assertEquals(
@@ -68,7 +68,7 @@ public final class XmlSuiteCatalogTest {
 
     @Test
     public void masterListContentAppearsOnceInBasicModuleAndDepthReview() throws Exception {
-        for (String file : List.of("basic-data-testng.xml", "list-data-depth-testng.xml")) {
+        for (String file : List.of("additional/internal/reviews/modules/basic-data/basic-data-testng.xml", "additional/internal/reviews/modules/inventory/list-data-depth-testng.xml")) {
             var suites =
                     XmlSuiteCatalog.plan(
                             Path.of(""), file, 3, Files.createTempDirectory("master-list-plan-"));
@@ -100,7 +100,7 @@ public final class XmlSuiteCatalogTest {
         var suites =
                 XmlSuiteCatalog.plan(
                         Path.of(""),
-                        "stock-report-content-testng.xml",
+                        "additional/internal/reviews/modules/sales/stock-report-content-testng.xml",
                         3,
                         Files.createTempDirectory("stock-content-plan-"));
         var names =
@@ -119,7 +119,7 @@ public final class XmlSuiteCatalogTest {
         var module =
                 XmlSuiteCatalog.plan(
                         Path.of(""),
-                        "store-testng.xml",
+                        "additional/internal/reviews/modules/inventory/store-testng.xml",
                         3,
                         Files.createTempDirectory("stock-module-plan-"));
         Assert.assertEquals(
@@ -138,8 +138,8 @@ public final class XmlSuiteCatalogTest {
     public void moduleSuitesSelectEachNewContentClassOnce() throws Exception {
         for (var entry :
                 java.util.Map.of(
-                                "store-testng.xml", "Invoice.StockReportContentTest",
-                                "financial-movements-testng.xml",
+                                "additional/internal/reviews/modules/inventory/store-testng.xml", "Invoice.StockReportContentTest",
+                                "additional/internal/reviews/modules/finance/financial-movements-testng.xml",
                                         "FinancialMovementsTest.FinancialReportContentTest")
                         .entrySet()) {
             var suites =
@@ -155,7 +155,7 @@ public final class XmlSuiteCatalogTest {
                             .filter(type -> type.getName().equals(entry.getValue()))
                             .toList();
             Assert.assertEquals(selected.size(), 1, entry.getKey());
-            if (entry.getKey().equals("financial-movements-testng.xml")) {
+            if (entry.getKey().equals("additional/internal/reviews/modules/finance/financial-movements-testng.xml")) {
                 Assert.assertEquals(
                         selected.getFirst().getIncludedMethods().stream()
                                 .map(org.testng.xml.XmlInclude::getName)
@@ -170,7 +170,7 @@ public final class XmlSuiteCatalogTest {
         var suite =
                 XmlSuiteCatalog.plan(
                                 Path.of(""),
-                                "financial-report-content-testng.xml",
+                                "additional/internal/reviews/modules/finance/financial-report-content-testng.xml",
                                 3,
                                 Files.createTempDirectory("financial-content-plan-"))
                         .getFirst();
@@ -193,8 +193,8 @@ public final class XmlSuiteCatalogTest {
             throws Exception {
         for (var entry :
                 java.util.Map.of(
-                                "sales-report-content-testng.xml", "Invoice.SalesReportContentTest",
-                                "purchase-report-content-testng.xml",
+                                "additional/internal/reviews/modules/sales/sales-report-content-testng.xml", "Invoice.SalesReportContentTest",
+                                "additional/internal/reviews/modules/purchases/purchase-report-content-testng.xml",
                                         "Purches.PurchaseReportContentTest")
                         .entrySet()) {
             var suites =
@@ -221,7 +221,7 @@ public final class XmlSuiteCatalogTest {
         var suite =
                 XmlSuiteCatalog.plan(
                                 Path.of(""),
-                                "list-data-depth-testng.xml",
+                                "additional/internal/reviews/modules/inventory/list-data-depth-testng.xml",
                                 3,
                                 Files.createTempDirectory("list-depth-plan-"))
                         .getFirst();
@@ -285,13 +285,10 @@ public final class XmlSuiteCatalogTest {
     @Test
     public void catalogContainsInvoiceReviewAndExplainsSalesRestrictions() {
         var entries = XmlSuiteCatalog.load(Path.of(""));
-        var review =
-                entries.stream()
-                        .filter(e -> e.path().equals(XmlSuiteCatalog.INVOICE_REVIEW))
-                        .findFirst()
-                        .orElseThrow();
-        Assert.assertTrue(review.description().contains("منع التعديل والحذف"));
-        Assert.assertTrue(review.description().contains("السياسات الثلاث"));
+        Assert.assertTrue(entries.stream().noneMatch(
+                e -> e.path().equals(XmlSuiteCatalog.INVOICE_REVIEW)));
+        Assert.assertTrue(entries.stream().anyMatch(
+                e -> e.path().equals("suites/modules/sales/sales-invoice-testng.xml")));
         Assert.assertFalse(
                 entries.stream()
                         .anyMatch(

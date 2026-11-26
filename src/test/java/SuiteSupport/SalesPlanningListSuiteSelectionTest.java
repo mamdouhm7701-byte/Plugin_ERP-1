@@ -12,7 +12,7 @@ public final class SalesPlanningListSuiteSelectionTest {
 
     @Test
     public void selectsOnlyTheTwoPlanningDocumentRows() throws Exception {
-        for (String file : List.of("sales-planning-list-review-testng.xml", "sales-testng.xml")) {
+        for (String file : List.of("additional/internal/reviews/modules/sales/sales-planning-list-review-testng.xml", "additional/internal/reviews/modules/sales/sales-testng.xml")) {
             var found = entries(file).stream().filter(c -> c.getName().equals(TYPE)).toList();
             Assert.assertEquals(found.size(), 1);
             Assert.assertEquals(

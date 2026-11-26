@@ -20,6 +20,11 @@ public final class RestaurantAdditionalTaxSmokeTest extends SpecialSalesScenario
         return new RestaurantInvoicePage(driver);
     }
 
+    @Override
+    protected boolean useDefaultDraft() {
+        return false;
+    }
+
     @Test
     @Story("الصنف الخاضع للإضافية 100% يدخل الإضافية في وعاء ضريبة 15%")
     public void subjectItemAdditionalTaxMatchesIndependentOracle() {
@@ -184,7 +189,7 @@ public final class RestaurantAdditionalTaxSmokeTest extends SpecialSalesScenario
     }
 
     private SpecialSalesTestData.Record taxItem(String key, String price, boolean subject) {
-        var values = new LinkedHashMap<>(data.itemValues());
+        var values = new LinkedHashMap<>(data.itemValuesInDefaultStore());
         values.put("salesPrice", new BigDecimal(price));
         values.put("minSalesPrice", 0);
         values.put("maxSalesPrice", 1000);

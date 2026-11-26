@@ -12,6 +12,8 @@ Both destinations share five activities, two discounts, three tax policies, two 
 
 Choose GitHub Actions, enter the repository and branch, then use the connection check. It reads the account, repository, active workflow and workflow file on that branch without dispatching. This does not certify environment secrets or Actions write permission. ERP credentials must already be configured in the selected GitHub environment; they are never copied from the local login fields. The selected tenant must match those secret settings.
 
+The connection check distinguishes a missing published branch, an unavailable workflow or repository, denied access, rejected authentication and rate limits when GitHub CLI supplies that detail. Copy the branch name exactly from GitHub. The app displays fixed guidance and keeps raw command output out of the UI.
+
 GitHub CLI is required for this destination. The app uses its existing authentication, or obtains the existing github.com Git credential in memory and passes it only in child-process environment variables. It never persists or displays tokens, and pins API requests to github.com. If no account is available, the UI explains the one-time `gh auth login` setup. Repository/ref validation and structured process arguments avoid shell command interpolation.
 
 Only pressing the GitHub start button posts to the existing `erp-live.yml` workflow. Main suite paths map to Smoke/Sanity/E2E/Regression; eligible organized screen/business XML maps to Custom XML. Local-only tools are excluded from the GitHub selector. The server executes the pushed code on the chosen branch, not uncommitted workstation changes. No commit, push or workflow modification is performed by the desktop UI.
@@ -57,9 +59,7 @@ In local mode, select **مراجعة الفواتير · ٦ تركيبات ضر�
 
 Open `Start-ERP-Studio.cmd` on Windows with Node.js, Java 21 and Maven available. The first launch installs locked frontend dependencies and builds the launcher. Edge opens in app mode. Keep the command window open during the run. Opening the preview does not start a suite.
 
-The current React launcher also offers **شؤون الموظفين** in local mode. Choose the full HR package or a screen, then select a Cloud/Test tenant or enter a tenant with locally configured credentials and its ERP login URL. It uses the active branch after login and opens HR from that ERP session. HR stays serial, with its own fixture cleanup and journals. See [HR Studio instructions](../hr/README_AR.md#التشغيل-من-erp-studio).
-
-HR is a primary card beneath the four level cards. The normal desktop/Studio and GitHub level runners include HR after ERP cleanup, with employee creation in Smoke, eight focused methods in Sanity, three journeys in E2E, and full HR Regression. They share one workspace lock, result counters and Allure output. HR TestNG results are retained under `testng/hr`. A blocked cleanup or stop prevents the next stage from starting.
+**شؤون الموظفين** is listed under the module selector in React Studio for local and GitHub use. A local run request with `loginUrl` uses that URL for every suite. If the request omits it, Studio uses the selected tenant's configured URL. HR participates in the same TestNG plan for the four main levels and uses the prepared run branch. HR failures and journals appear through standard reporting, replay and cleanup evidence. See [HR Studio instructions](../hr/README_AR.md#التشغيل-من-erp-studio).
 
 This preview supports local Smoke. Select a configured Cloud or Test tenant, activity, tax policy, discount, inventory method and one to six browsers. Additional tax is selectable for Restaurant. The existing Java runner applies branch policies and cleanup. The preview separates report availability from cleanup and displays the Arabic HTML summary as soon as it is available.
 
@@ -162,3 +162,49 @@ Local retry restores the original selections in the guided form for review. It r
 The local cleanup action opens the existing recovery dialog in a separate process. Review the registered branch, tenant and remaining journals before confirming. The existing lock, ownership revalidation, recovery backup and deletion checks apply. This action targets local recovery journals. It does not import remote artifacts or schedule cleanup.
 
 The History tab has a refresh action and refreshes after the cleanup window closes. While that window is open, Studio shows its status and holds new starts. If a saved GitHub run was active when Studio closed, reattach from its history entry to confirm completion before starting another run or opening cleanup. Stored remote entries explicitly display their state as the last saved snapshot.
+
+### Optional build verification before a measured Studio run
+
+For a controlled benchmark, compile the current checkout into a new Maven build directory
+(`-Derp.build.directory=<new-directory>`). Keep source files stable throughout the build.
+From the repository root, using that build's test and main output directories first on the
+classpath, invoke `SuiteSupport.RunCodeFingerprint <reference-json>` to save the reference.
+Start the Desktop or React Studio JVM with
+`-Derp.run.codeFingerprintReference=<absolute-reference-json>`. It forwards the reference to
+the business runner. The child records the comparison in `code-fingerprint.json` and exits
+before branch preparation if the Git snapshot or any of the eight recorded classes differs.
+Use the fresh classpath for the Studio JVM as well. The reference verifies only the listed
+classes and the Git snapshot, with ignored files excluded from the snapshot. It contains no
+source text or configuration values. Ordinary launches do not require this reference.
+
+## Sales sharing and replay compatibility - MIN-PERF-D1, 2026-11-17
+
+Local Studio's sales-browse switch passes `fixture.sales.browse.scope=case|class`. It no longer derives the general `fixture.dataset.scope` property. Purchase fixtures keep their previous explicit/general precedence; the sales switch no longer changes purchases as a side effect. Pagination remains independent.
+
+GitHub rejects enabled local-only sharing options before dispatch. New request/effective-sharing evidence is version 2. Issue replay requires compatible saved effective settings and validates actual child settings before preparation; legacy or insufficient evidence requires an ordinary new run. History remains readable and is not rewritten. Existing cleanup and code/target guards still apply. See [MIN-PERF-D1](MIN_PERF_D1.md).
+
+
+## Measured sales sharing default - 2026-11-18
+
+The local sales-browse sharing switch starts enabled for only the seven measured methods on Invoice.SalesListCoverageTest. It passes `fixture.sales.browse.scope=measured`, which resolves to class for those exact cases and case elsewhere. Turning the switch off passes case. Purchasing and pagination settings stay independent. Explicit legacy JVM case/class settings remain supported on native paths. New saved sharing evidence uses version 3; old v2 issue replay is rejected rather than reinterpreted. No new control or workflow dispatch is introduced.
+
+## Optional ERP feature tour — 2026-11-18
+
+The failed Test preparation at `target/react-studio-runs/c756c9cf-38a4-45fe-924e-32faa9539cf5` retained a screenshot of ERP's feature tour covering the new-branch screen; no test invocation started. Current Test client assets confirm `.introjs-tooltip.plugin-tour-tooltip`, a Close control hidden until the last step, and a Next control on earlier steps.
+
+The initial native-only check before click/typing was insufficient: the subsequent run `78f8f893-5dfc-4b1f-9770-5b899d6278ed` recorded nine failed test invocations. Seven retained failure screenshots show the feature tour (three customer cases, three chart-of-accounts cases and the treasury-ledger case); their readiness paths can wait without reaching another native action. Purchase edit failed inside the five-second tour handler while the viewport was scrolled down. POS credit failed independently because the customer balance remained zero instead of 115; that assertion is preserved. The run also has configuration failures and `cleaned=false`; its journals and evidence remain intact, and this fix does not perform recovery.
+
+`FeatureTourDismissal` now installs `browser/feature-tour-watch.js` once per document through the existing browser decorator after navigation, refresh, tab/frame switching and native actions. Its narrow `MutationObserver` closes the verified ERP tour even while Selenium is waiting or executing one asynchronous command. It fires only that tooltip's Next/Close handlers, including offscreen controls, allowing Intro.js to release its own scroll lock. Idle absence starts no timer. A visible tour is bounded to five seconds; an unresponsive tour remains failure evidence. There is no DOM removal, preference/storage change, background WebDriver thread or generic modal dismissal. The native path remains for drivers without JavaScript support.
+
+If the tour appears between the pre-action check and a native click, only an `ElementClickInterceptedException` explicitly naming a tour receiver permits one retry of that undelivered click. Business errors and repeated failures still propagate, preserving the first interception as suppressed evidence.
+
+Verification of the follow-up: 41 focused Java contracts, ten watcher JavaScript contracts (29 including the existing fixture transport set), and six checks in a real headless Chrome session against a synthetic local page passed. The browser proof covers delayed appearance during readiness waiting and a single blocked async command, offscreen controls, exactly one business click, normal scroll-lock cleanup, unrelated confirmation preservation, full refresh and a new tab. Evidence: `target/feature-tour-late-appearance-fix/`. No ERP/HR live rerun or recovery was performed; original failed-run evidence remains intact. The earlier 36-contract result remains historical evidence for the superseded initial approach.
+
+On 2026-11-19, the user authorized a read-only Test check using the built browser decorator, native login and the sales-list filter toggle. A fresh session showed no automatic tour after login, and the filter opened normally. On the sales list, the probe invoked the application's real tour in the disposable tab before the first filter click and again one second into an in-flight browser wait. Both runs of the tour recorded Next, Close and tooltip removal. The expected filter action then succeeded with the overlay and scroll lock gone. A separate attempt to induce the tour on the landing page produced no tooltip during its observation window. This verifies the observed sales-list cases and the absence path; a spontaneous landing-page appearance remains unobserved. Evidence is retained under `target/feature-tour-live-test-20261119/`. No branch, fixture or application preference was changed.
+
+
+## إعدادات الأداء المحلية بإصدار 4 — 2026-11-18
+
+الإعدادات المحلية المحفوظة الجديدة: `masterBrowseScope=class`، `purchaseFilterScope=case`، `parallelActivityMasters=false`. تمر إلى العملية كخصائص `fixture.master.browse.scope` و`fixture.purchase.filters.scope` و`suite.activityMasters.parallel`. تدعم قيمتا النطاق `case|class` الرجوع، وتبقى سياسة المبيعات `measured` وPagination مستقلتين. لا توجد عناصر واجهة جديدة؛ يحفظ السجل الإعدادات ويعيدها، والطلب المحلي المنظم يستطيع اختيارها.
+
+لا تُرسل هذه الخيارات المحلية في طلب GitHub، ويرفض الخادم إرسالها صراحةً إلى dispatch. عقد الأدلة الحالي `FixtureSharingSettings.VERSION=4`؛ قراءة السجلات القديمة متاحة، لكن إعادة المشاكل باختلاف الإصدار أو الإعدادات مرفوضة. لا يعاد كتابة دليل قديم. [نطاق التأهيل المقترح](NON_HR_PERFORMANCE_20261118.md) ينتظر موافقة حية منفصلة.

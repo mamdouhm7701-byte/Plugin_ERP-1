@@ -3,23 +3,32 @@
  */
 package Purches;
 
-import Plugin_ERP.Util.DisplayedTableRow;
 import Plugin_ERP.Util.DocumentDates;
+
 import TestSupport.DecimalAmountAssertions;
 import TestSupport.DisplayedRowAssertions;
+
 import io.qameta.allure.Allure;
 import io.qameta.allure.Description;
 import io.qameta.allure.Story;
-import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.util.*;
-import java.util.stream.Collectors;
+
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.*;
+import java.util.stream.Collectors;
+
 public final class PurchaseListFilterValuesTest extends PurchaseScenarioTest {
     private static final int PAGE_SIZE = 15;
+    private PurchaseFilterFixtures filterFixtures;
+
+    private PurchaseFilterFixtures filters() {
+        if (filterFixtures == null) filterFixtures = new PurchaseFilterFixtures(data);
+        return filterFixtures;
+    }
 
     @Override
     protected PurchaseDocumentKind kind() {
@@ -69,29 +78,40 @@ public final class PurchaseListFilterValuesTest extends PurchaseScenarioTest {
     @Story("فلتر السداد يعرض فواتير المشتريات المطابقة ومبالغها")
     @Description(
             "جهّز ثلاث فواتير لمورد واحد، صافي كل فاتورة 100. اجعل المدفوع 0 و40 و100، ثم اختر حالة"
-                    + " السداد المطلوبة. راجع الفاتورة المطابقة والمتبقي، وعند اختيار الكل راجع رجوع"
-                    + " الفواتير الثلاث دون تكرار.")
+                + " السداد المطلوبة. راجع الفاتورة المطابقة والمتبقي، وعند اختيار الكل راجع رجوع"
+                + " الفواتير الثلاث دون تكرار.")
     public void paymentStatusShowsOnlyMatchingOwnedRows(PaymentFilter filter) {
-        String date = page.puListFixtureDate();
-        var unpaid = seed(1, TypeFilter.INVOICE, date, PaymentFilter.UNPAID.paid);
-        var partial = seed(2, TypeFilter.INVOICE, date, PaymentFilter.PARTIAL.paid);
-        var paid = seed(3, TypeFilter.INVOICE, date, PaymentFilter.PAID.paid);
-        var all = List.of(unpaid, partial, paid);
-        page.puListScope(data.supplier().name());
-        verifyRows(all, date);
-        if (filter == PaymentFilter.ALL) {
-            select("status", PaymentFilter.PARTIAL.value, PaymentFilter.PARTIAL.title);
-            verifyRows(List.of(partial), date);
-        }
-        select("status", filter.value, filter.title);
-        verifyRows(
-                switch (filter) {
-                    case UNPAID -> List.of(unpaid);
-                    case PARTIAL -> List.of(partial);
-                    case PAID -> List.of(paid);
-                    case ALL -> all;
-                },
-                date);
+        filters()
+                .run(
+                        "payment-status",
+                        () -> {
+                            String date = filters().date(page::puListFixtureDate);
+                            var unpaid =
+                                    seed(1, TypeFilter.INVOICE, date, PaymentFilter.UNPAID.paid);
+                            var partial =
+                                    seed(2, TypeFilter.INVOICE, date, PaymentFilter.PARTIAL.paid);
+                            var paid = seed(3, TypeFilter.INVOICE, date, PaymentFilter.PAID.paid);
+                            var all = List.of(unpaid, partial, paid);
+                            filters().verify();
+                            page.puListScope(data.supplier().name());
+                            verifyRows(all, date);
+                            if (filter == PaymentFilter.ALL) {
+                                select(
+                                        "status",
+                                        PaymentFilter.PARTIAL.value,
+                                        PaymentFilter.PARTIAL.title);
+                                verifyRows(List.of(partial), date);
+                            }
+                            select("status", filter.value, filter.title);
+                            verifyRows(
+                                    switch (filter) {
+                                        case UNPAID -> List.of(unpaid);
+                                        case PARTIAL -> List.of(partial);
+                                        case PAID -> List.of(paid);
+                                        case ALL -> all;
+                                    },
+                                    date);
+                        });
     }
 
     @DataProvider
@@ -105,32 +125,39 @@ public final class PurchaseListFilterValuesTest extends PurchaseScenarioTest {
     @Story("فلتر نوع حركة المشتريات يفرق بين الفاتورة والأمر والمرتجع")
     @Description(
             "جهّز فاتورة وأمر شراء ومرتجعًا لمورد الاختبار. اختر نوعًا واحدًا وتأكد من ظهور مستنده"
-                    + " فقط بالقيم الصحيحة. عند اختيار الكل بعد التصفية تأكد من عودة الأنواع الثلاثة.")
+                + " فقط بالقيم الصحيحة. عند اختيار الكل بعد التصفية تأكد من عودة الأنواع الثلاثة.")
     public void documentTypeShowsOnlyMatchingOwnedRows(TypeFilter filter) {
-        String date = page.puListFixtureDate();
-        var invoice = seed(1, TypeFilter.INVOICE, date, "0");
-        var order = seed(2, TypeFilter.ORDER, date, "0");
-        var returned = seed(3, TypeFilter.RETURN, date, "0");
-        var all = List.of(invoice, order, returned);
-        page.puListScope(data.supplier().name());
-        verifyRows(all, date);
-        if (filter == TypeFilter.ALL) {
-            select("type", TypeFilter.ORDER.value, TypeFilter.ORDER.title);
-            verifyRows(List.of(order), date);
-        }
-        select("type", filter.value, filter.title);
-        verifyRows(
-                switch (filter) {
-                    case INVOICE -> List.of(invoice);
-                    case ORDER -> List.of(order);
-                    case RETURN -> List.of(returned);
-                    case ALL -> all;
-                },
-                date);
+        filters()
+                .run(
+                        "document-type",
+                        () -> {
+                            String date = filters().date(page::puListFixtureDate);
+                            var invoice = seed(1, TypeFilter.INVOICE, date, "0");
+                            var order = seed(2, TypeFilter.ORDER, date, "0");
+                            var returned = seed(3, TypeFilter.RETURN, date, "0");
+                            var all = List.of(invoice, order, returned);
+                            filters().verify();
+                            page.puListScope(data.supplier().name());
+                            verifyRows(all, date);
+                            if (filter == TypeFilter.ALL) {
+                                select("type", TypeFilter.ORDER.value, TypeFilter.ORDER.title);
+                                verifyRows(List.of(order), date);
+                            }
+                            select("type", filter.value, filter.title);
+                            verifyRows(
+                                    switch (filter) {
+                                        case INVOICE -> List.of(invoice);
+                                        case ORDER -> List.of(order);
+                                        case RETURN -> List.of(returned);
+                                        case ALL -> all;
+                                    },
+                                    date);
+                        });
     }
 
     private ExpectedRow seed(int index, TypeFilter type, String date, String paid) {
         var record = data.seedPurchase(index, type.kind.endpoint, date, "1", paid);
+        filters().remember(record);
         var saved = data.read(record);
         Assert.assertEquals(saved.get("dealerId"), data.supplier().id(), "مورد الفاتورة المحفوظة");
         Assert.assertTrue(
@@ -140,10 +167,42 @@ public final class PurchaseListFilterValuesTest extends PurchaseScenarioTest {
                         + " والفعلي "
                         + saved.get("transactionType"));
         DecimalAmountAssertions.amount(saved.get("net"), "100");
-        DecimalAmountAssertions.amount(saved.get("paid"), paid);
+        Object supplierId = data.supplier().id();
+        String dealer =
+                java.net.URLEncoder.encode(
+                        supplierId.toString(), java.nio.charset.StandardCharsets.UTF_8);
+        Object list =
+                data.call(
+                                "get",
+                                "PurchaseLists?pageNumber=1&pageSize=50&dealerId="
+                                        + dealer
+                                        + "&transactionType="
+                                        + type.kind.type,
+                                Map.of())
+                        .get("entity");
+        DecimalAmountAssertions.amount(listPaid(list, record.id(), data.supplier().name()), paid);
         String code = Objects.toString(saved.get("code"), "");
         Assert.assertFalse(code.isBlank(), "المستند المحفوظ له كود واضح");
         return new ExpectedRow(record.id(), code, type, paid);
+    }
+
+    static Number listPaid(Object entity, Object invoiceId, String supplierName) {
+        if (!(entity instanceof Map<?, ?> page) || !(page.get("pageData") instanceof List<?> rows))
+            throw new AssertionError("Purchase list response has no rows");
+        var matches =
+                rows.stream()
+                        .filter(
+                                row ->
+                                        row instanceof Map<?, ?> values
+                                                && invoiceId.equals(values.get("id")))
+                        .map(row -> (Map<?, ?>) row)
+                        .toList();
+        if (matches.size() != 1 || !supplierName.equals(matches.getFirst().get("dealerArabicName")))
+            throw new AssertionError(
+                    "Expected exactly one purchase list row for the owned invoice and supplier");
+        if (!(matches.getFirst().get("paid") instanceof Number paid))
+            throw new AssertionError("Owned purchase list row has no numeric paid amount");
+        return paid;
     }
 
     private void select(String group, String value, String title) {
@@ -152,9 +211,7 @@ public final class PurchaseListFilterValuesTest extends PurchaseScenarioTest {
 
     private List<Map<String, String>> renderedRows(List<ExpectedRow> expected) {
         Set<Object> ids = expected.stream().map(ExpectedRow::id).collect(Collectors.toSet());
-        page.puWaitListIds(ids);
-        var rows = DisplayedTableRow.visibleRows(driver, "الكود");
-        Assert.assertNotNull(rows, "جدول المشتريات لم يكتمل بعد تطبيق الفلتر");
+        var rows = page.puAwaitRenderedRows(ids);
         Assert.assertEquals(rows.size(), expected.size(), "عدد الصفوف المعروضة");
         return rows;
     }

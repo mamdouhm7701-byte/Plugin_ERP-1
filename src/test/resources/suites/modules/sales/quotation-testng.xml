@@ -37,8 +37,8 @@
             </class>
             <class name="Invoice.SalesPlanningListValuesTest">
                 <methods>
-                    <include name="quotationEditOpensOwnedDocumentFromList" />
                     <include name="quotationConversionOpensLinkedInvoiceDraftFromList" />
+                    <include name="quotationEditOpensOwnedDocumentFromList" />
                     <include name="savedPlanningDocumentMatchesItsVisibleRowWithoutStockOrCustomerDebt" />
                 </methods>
             </class>

@@ -55,9 +55,11 @@ final class HrTestData implements AutoCloseable {
     private int scenario;
     private String scenarioScope = "";
 
-    HrTestData(WebDriver driver) throws Exception {
+    HrTestData(WebDriver driver, String selectedHrBranch) throws Exception {
         this.driver = driver;
         session = new TestSupport.FixtureSession(driver);
+        String ownedBranch = System.getProperty("erp.active.owned.branch", "");
+        if (!ownedBranch.isBlank()) session.requireBranch(selectedHrBranch);
         api = new HrFixtureApi(driver, session);
         capture = new HrUiCapture(driver, marker, ENDPOINTS);
         journal = Path.of("target", "hr-case-fixtures", marker + ".json");
@@ -105,6 +107,7 @@ final class HrTestData implements AutoCloseable {
             var row = new LinkedHashMap<String, Object>(entry);
             row.put("origin", session.origin);
             row.put("branchId", session.branchId);
+            row.put("erpRunBranchId", System.getProperty("erp.active.owned.branch", ""));
             row.put("marker", marker);
             rows.add(row);
         }

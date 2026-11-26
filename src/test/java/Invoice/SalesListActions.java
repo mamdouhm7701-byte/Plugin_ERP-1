@@ -11,8 +11,13 @@ import java.util.*;
 public abstract class SalesListActions extends SalesScenarioTest {
     protected String seedDate;
 
+    @org.testng.annotations.BeforeMethod(alwaysRun = true)
+    public void selectBrowsePairScope(java.lang.reflect.Method method) {
+        if (data != null) data.browsePairContext(getClass().getName(), method.getName());
+    }
+
     protected final void withReadOnlyInvoicePair(Runnable checks) {
-        if (!"class".equals(System.getProperty("fixture.dataset.scope", "case"))) {
+        if (!data.sharesBrowsePair()) {
             checks.run();
             return;
         }

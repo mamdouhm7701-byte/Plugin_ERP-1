@@ -14,9 +14,9 @@ public final class ItemThresholdReportSuiteSelectionTest {
     public void selectsTheThreeItemContentMethodsOnce() throws Exception {
         for (String file :
                 List.of(
-                        "item-threshold-report-review-testng.xml",
-                        "store-testng.xml",
-                        "stock-report-content-testng.xml")) {
+                        "additional/internal/reviews/modules/sales/item-threshold-report-review-testng.xml",
+                        "additional/internal/reviews/modules/inventory/store-testng.xml",
+                        "additional/internal/reviews/modules/sales/stock-report-content-testng.xml")) {
             var matches = entries(file).stream().filter(c -> c.getName().equals(TYPE)).toList();
             Assert.assertEquals(matches.size(), 1);
             Assert.assertEquals(

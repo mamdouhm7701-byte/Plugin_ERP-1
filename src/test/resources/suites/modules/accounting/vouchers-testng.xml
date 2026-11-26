@@ -7,6 +7,15 @@
     </listeners>
     <test name="قيود اليومية" preserve-order="true">
         <classes>
+            <class name="GenralAccountantTest.VoucherContentTest">
+                <methods>
+                    <include name="deletingOneVoucherKeepsTheSeparateOwnedComparison" />
+                    <include name="editingUpdatesTheSameVoucherAndItsVisibleAmount" />
+                    <include name="printedVoucherMatchesBothAccountsLineNotesAndIndependentTotals" />
+                    <include name="reopeningRetainsBothAccountsAmountsAndLineNotes" />
+                    <include name="savedBalancedVoucherShowsItsExactDateValueAndNotes" />
+                </methods>
+            </class>
             <class name="GenralAccountantTest.VouchersTest">
                 <methods>
                     <include name="AccountSearchAvailableInLinesTest" />

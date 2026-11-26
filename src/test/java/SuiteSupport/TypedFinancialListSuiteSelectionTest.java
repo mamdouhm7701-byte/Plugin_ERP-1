@@ -20,8 +20,8 @@ public final class TypedFinancialListSuiteSelectionTest {
                         "untaxableExpenseShowsCrossAndKeepsEnteredValue");
         for (String file :
                 List.of(
-                        "typed-financial-list-review-testng.xml",
-                        "financial-movements-testng.xml")) {
+                        "additional/internal/reviews/modules/finance/typed-financial-list-review-testng.xml",
+                        "additional/internal/reviews/modules/finance/financial-movements-testng.xml")) {
             var matches = entries(file).stream().filter(e -> TYPE.equals(e.getName())).toList();
             Assert.assertEquals(matches.size(), 1);
             var names =

@@ -22,6 +22,11 @@ public final class SelectedRestaurantPolicyTest extends SpecialSalesScenario {
         return new RestaurantInvoicePage(driver);
     }
 
+    @Override
+    protected boolean useDefaultDraft() {
+        return false;
+    }
+
     @Test
     public void selectedVatPolicySavesTaxableItemsAndSupportedExemptions() {
         var profile = BranchProfiles.selected().orElseThrow();
@@ -93,7 +98,8 @@ public final class SelectedRestaurantPolicyTest extends SpecialSalesScenario {
     }
 
     private SpecialSalesTestData.Record taxItem(String key, String price, boolean exempt) {
-        var values = TestSupport.PolicyItemRecipe.create(data.itemValues(), price, exempt);
+        var values =
+                TestSupport.PolicyItemRecipe.create(data.itemValuesInDefaultStore(), price, exempt);
         var record = data.fixture(key, "Items", values);
         var stored = data.read(record);
         Assert.assertEquals(stored.get("isTaxable"), !exempt);

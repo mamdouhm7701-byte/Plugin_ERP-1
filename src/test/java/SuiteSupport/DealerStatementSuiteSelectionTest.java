@@ -12,7 +12,7 @@ public final class DealerStatementSuiteSelectionTest {
         String type = "FinancialMovementsTest.DealerStatementReportContentTest";
         String method = "savedMovementMatchesDealerStatementAndExcludesOtherDealer";
         for (String file :
-                List.of("dealer-statement-review-testng.xml", "financial-movements-testng.xml")) {
+                List.of("additional/internal/reviews/modules/finance/dealer-statement-review-testng.xml", "additional/internal/reviews/modules/finance/financial-movements-testng.xml")) {
             var matches = new ArrayList<org.testng.xml.XmlClass>();
             for (var suite : new Parser("src/test/resources/" + file).parseToList())
                 for (var test : suite.getTests())
@@ -43,8 +43,8 @@ public final class DealerStatementSuiteSelectionTest {
                         "conflictingMasterAgentExcludesTheOwnedMovement");
         for (String file :
                 List.of(
-                        "dealer-statement-filter-review-testng.xml",
-                        "financial-movements-testng.xml")) {
+                        "additional/internal/reviews/modules/finance/dealer-statement-filter-review-testng.xml",
+                        "additional/internal/reviews/modules/finance/financial-movements-testng.xml")) {
             var matches = new ArrayList<org.testng.xml.XmlClass>();
             for (var suite : new Parser("src/test/resources/" + file).parseToList())
                 for (var test : suite.getTests())
@@ -74,8 +74,8 @@ public final class DealerStatementSuiteSelectionTest {
                         "laterPeriodCarriesPreviousBalanceWithoutRepeatingMovement");
         for (String file :
                 List.of(
-                        "dealer-statement-date-review-testng.xml",
-                        "financial-movements-testng.xml")) {
+                        "additional/internal/reviews/modules/finance/dealer-statement-date-review-testng.xml",
+                        "additional/internal/reviews/modules/finance/financial-movements-testng.xml")) {
             var selected = new ArrayList<org.testng.xml.XmlClass>();
             for (var suite : new Parser("src/test/resources/" + file).parseToList())
                 for (var test : suite.getTests())
@@ -103,8 +103,8 @@ public final class DealerStatementSuiteSelectionTest {
                         "conflictingGroupExcludesOwnedDealerMovement");
         for (String file :
                 List.of(
-                        "dealer-statement-grouping-review-testng.xml",
-                        "financial-movements-testng.xml")) {
+                        "additional/internal/reviews/modules/finance/dealer-statement-grouping-review-testng.xml",
+                        "additional/internal/reviews/modules/finance/financial-movements-testng.xml")) {
             var matches = new ArrayList<org.testng.xml.XmlClass>();
             for (var suite : new Parser("src/test/resources/" + file).parseToList())
                 for (var test : suite.getTests())
@@ -130,7 +130,7 @@ public final class DealerStatementSuiteSelectionTest {
     public void debtReviewSelectsOnlyTwoContentCases() throws Exception {
         String type = "FinancialMovementsTest.DealerDebtReportContentTest";
         for (String file :
-                List.of("dealer-debt-review-testng.xml", "financial-movements-testng.xml")) {
+                List.of("additional/internal/reviews/modules/finance/dealer-debt-review-testng.xml", "additional/internal/reviews/modules/finance/financial-movements-testng.xml")) {
             var matches = new ArrayList<org.testng.xml.XmlClass>();
             for (var suite : new Parser("src/test/resources/" + file).parseToList())
                 for (var test : suite.getTests())
@@ -153,8 +153,8 @@ public final class DealerStatementSuiteSelectionTest {
         String type = "FinancialMovementsTest.DealerDebtAgeBoundaryTest";
         for (String file :
                 List.of(
-                        "dealer-debt-age-boundary-review-testng.xml",
-                        "financial-movements-testng.xml")) {
+                        "additional/internal/reviews/modules/finance/dealer-debt-age-boundary-review-testng.xml",
+                        "additional/internal/reviews/modules/finance/financial-movements-testng.xml")) {
             var matches = new ArrayList<org.testng.xml.XmlClass>();
             for (var suite : new Parser("src/test/resources/" + file).parseToList())
                 for (var test : suite.getTests())
@@ -177,9 +177,9 @@ public final class DealerStatementSuiteSelectionTest {
         String type = "FinancialMovementsTest.DealerDebtPartialPaymentTest";
         for (String file :
                 List.of(
-                        "dealer-debt-partial-payment-review-testng.xml",
-                        "dealer-debt-full-payment-review-testng.xml",
-                        "financial-movements-testng.xml")) {
+                        "additional/internal/reviews/modules/finance/dealer-debt-partial-payment-review-testng.xml",
+                        "additional/internal/reviews/modules/finance/dealer-debt-full-payment-review-testng.xml",
+                        "additional/internal/reviews/modules/finance/financial-movements-testng.xml")) {
             var matches = new ArrayList<org.testng.xml.XmlClass>();
             for (var suite : new Parser("src/test/resources/" + file).parseToList())
                 for (var test : suite.getTests())
@@ -190,12 +190,12 @@ public final class DealerStatementSuiteSelectionTest {
                     matches.getFirst().getIncludedMethods().stream()
                             .map(org.testng.xml.XmlInclude::getName)
                             .toList(),
-                    file.equals("financial-movements-testng.xml")
+                    file.equals("additional/internal/reviews/modules/finance/financial-movements-testng.xml")
                             ? List.of(
                                     "allocatedPartialPaymentMatchesRemainingDebtAndReportTotals",
                                     "allocatedFullPaymentLeavesNoOutstandingDealerDebt")
                             : List.of(
-                                    file.equals("dealer-debt-full-payment-review-testng.xml")
+                                    file.equals("additional/internal/reviews/modules/finance/dealer-debt-full-payment-review-testng.xml")
                                             ? "allocatedFullPaymentLeavesNoOutstandingDealerDebt"
                                             : "allocatedPartialPaymentMatchesRemainingDebtAndReportTotals"));
         }
@@ -209,8 +209,8 @@ public final class DealerStatementSuiteSelectionTest {
         String type = "FinancialMovementsTest.DealerDebtMultipleInvoicePaymentTest";
         for (String file :
                 List.of(
-                        "dealer-debt-multiple-invoice-review-testng.xml",
-                        "financial-movements-testng.xml")) {
+                        "additional/internal/reviews/modules/finance/dealer-debt-multiple-invoice-review-testng.xml",
+                        "additional/internal/reviews/modules/finance/financial-movements-testng.xml")) {
             var matches = new ArrayList<org.testng.xml.XmlClass>();
             for (var suite : new Parser("src/test/resources/" + file).parseToList())
                 for (var test : suite.getTests())
@@ -240,8 +240,8 @@ public final class DealerStatementSuiteSelectionTest {
                         "conflictingGroupExcludesOwnedDealerDebt");
         for (String file :
                 List.of(
-                        "dealer-debt-group-filter-review-testng.xml",
-                        "financial-movements-testng.xml")) {
+                        "additional/internal/reviews/modules/finance/dealer-debt-group-filter-review-testng.xml",
+                        "additional/internal/reviews/modules/finance/financial-movements-testng.xml")) {
             var matches = new ArrayList<org.testng.xml.XmlClass>();
             for (var suite : new Parser("src/test/resources/" + file).parseToList())
                 for (var test : suite.getTests())

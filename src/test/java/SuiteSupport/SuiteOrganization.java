@@ -10,6 +10,17 @@ import org.testng.xml.*;
 final class SuiteOrganization {
     private SuiteOrganization() {}
 
+    static String canonicalPath(Path project, String path) {
+        Path aliases = project.resolve("src/test/resources/suites/path-aliases.json");
+        try {
+            return Files.isRegularFile(aliases)
+                    ? new JSONObject(Files.readString(aliases)).optString(path, path)
+                    : path;
+        } catch (java.io.IOException failure) {
+            throw new IllegalStateException("Could not read suite path aliases", failure);
+        }
+    }
+
     static JSONArray array(JSONObject value, String key) {
         var found = value.optJSONArray(key);
         return found == null ? new JSONArray() : found;

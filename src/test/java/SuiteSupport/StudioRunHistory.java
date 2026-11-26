@@ -302,8 +302,9 @@ final class StudioRunHistory {
                 .put("recordVideo", request.optBoolean("recordVideo"))
                 .put("rerunSource", "")
                 .put("suite", suite(request))
-                .put("loginUrl", StudioHrRun.isHr(suite(request))
-                        ? request.getString("url") : "")
+                .put(
+                        "loginUrl",
+                        request.optBoolean("customLoginUrl") ? request.getString("url") : "")
                 .put("environment", request.getString("environment"))
                 .put("tenant", request.getString("tenant"))
                 .put("activity", request.getString("activity"))
@@ -315,7 +316,12 @@ final class StudioRunHistory {
                 .put("additionalTax", request.getBoolean("additionalTax"))
                 .put("resourceProtection", request.optBoolean("resourceProtection", true))
                 .put("paginationScope", request.optString("paginationScope", "case"))
+                .put("masterBrowseScope", request.optString("masterBrowseScope", "class"))
+                .put("purchaseFilterScope", request.optString("purchaseFilterScope", "case"))
+                .put("parallelActivityMasters", request.optBoolean("parallelActivityMasters"))
                 .put("shareSalesBrowseData", request.optBoolean("shareSalesBrowseData"))
+                .put("sharingSettingsVersion", request.optInt("sharingSettingsVersion", 1))
+                .put("sharingSettings", StudioFailedReplay.sharingSettings(folder))
                 .put("originalUrl", request.getString("url"));
     }
 

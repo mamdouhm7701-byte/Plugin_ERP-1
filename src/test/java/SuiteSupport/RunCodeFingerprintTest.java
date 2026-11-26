@@ -55,4 +55,22 @@ public final class RunCodeFingerprintTest {
                 second.getJSONObject("loadedClassSha256")
                         .has("TestSupport/InvoiceCreationGuard.class"));
     }
+
+    @Test
+    public void rejectsStaleMissingOrDifferentSourceBeforeRun() throws Exception {
+        Path project = Files.createTempDirectory("fingerprint-verification-");
+        var reference = RunCodeFingerprint.capture(project, git("+patch", true, ""));
+        var actual = RunCodeFingerprint.capture(project, git("+patch", true, ""));
+        Assert.assertTrue(RunCodeFingerprint.differences(reference, actual).isEmpty());
+
+        var classes = actual.getJSONObject("loadedClassSha256");
+        String stale = "Invoice/OwnedReportPosting.class";
+        String missing = "TestSupport/InvoiceCreationGuard.class";
+        classes.put(stale, "0".repeat(64));
+        classes.remove(missing);
+        actual.put("localPatchSha256", "f".repeat(64));
+        Assert.assertEquals(
+                Set.copyOf(RunCodeFingerprint.differences(reference, actual)),
+                Set.of(stale, missing, "localPatchSha256"));
+    }
 }

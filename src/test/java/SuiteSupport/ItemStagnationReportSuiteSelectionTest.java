@@ -12,7 +12,7 @@ public final class ItemStagnationReportSuiteSelectionTest {
 
     @Test
     public void selectsSixIndependentStagnationMethodsOnce() throws Exception {
-        for (String file : List.of("item-stagnation-report-review-testng.xml")) {
+        for (String file : List.of("additional/internal/reviews/modules/sales/item-stagnation-report-review-testng.xml")) {
             var matches = entries(file).stream().filter(c -> c.getName().equals(TYPE)).toList();
             Assert.assertEquals(matches.size(), 1);
             Assert.assertEquals(

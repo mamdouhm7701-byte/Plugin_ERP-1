@@ -13,7 +13,7 @@ Allocation scenarios create their own credit invoice, item, unit, category and s
 Run on Java 21 using the existing tenant/login configuration:
 
 ```powershell
-mvn '-DExecutionType=LocalHeadless' '-DargLine=-Xmx384m' '-Dsurefire.suiteXmlFiles=src/test/resources/financial-movements-testng.xml' test
+mvn '-DExecutionType=LocalHeadless' '-DargLine=-Xmx384m' '-Dsurefire.suiteXmlFiles=src/test/resources/suites/modules/finance/reviews/financial-movements-testng.xml' test
 ```
 
 The legacy `Test-Data/FinanicalMovment.xml` is also updated: Customer Discount is included and the duplicate Other Revenue entry is removed. Tests remain sequential because the repository's BaseTest shares one WebDriver. Configuration cleanup failures remain failures and do not silently skip subsequent cases.

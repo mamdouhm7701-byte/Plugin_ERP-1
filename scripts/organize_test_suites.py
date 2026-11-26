@@ -198,6 +198,102 @@ move_shared(warehouse, [
 purchase="Purches.PurchaseDocumentListValuesTest"
 move_shared(purchase,[("Purches.PurchaseInvoiceCoverageTest","INVOICE",all_erp[purchase]),("Purches.purchOrderTest","ORDER",all_erp[purchase]),("Purches.ReturnOrderTest","RETURN",all_erp[purchase])])
 
+
+# One public suite per screen. Supporting scenario families join the screen selection.
+screen_merges = {
+    "business/restaurant/restaurant-minimum-additional-tax-testng.xml": "business/restaurant/restaurant-invoice-testng.xml",
+    "business/restaurant/restaurant-additional-tax-smoke-testng.xml": "business/restaurant/restaurant-invoice-testng.xml",
+    "business/restaurant/restaurant-item-based-additional-tax-testng.xml": "business/restaurant/restaurant-invoice-testng.xml",
+    "modules/accounting/voucher-content-testng.xml": "modules/accounting/vouchers-testng.xml",
+    "modules/dealers/route-visit-testng.xml": "modules/dealers/rout-line-testng.xml",
+    "modules/inventory/stocktaking-draft-testng.xml": "modules/inventory/stocktaking-testng.xml",
+    "modules/inventory/warehouse-end-to-end-testng.xml": "modules/inventory/trans-between-store-testng.xml",
+    "modules/products/unit-list-testng.xml": "modules/products/unit-testng.xml",
+    "modules/sales/actions-search-testng.xml": "modules/sales/actions-testng.xml",
+}
+
+screen_merges.update({
+    "modules/basic-data/taype-of-discount-testng.xml": "modules/basic-data/discount-type-testng.xml",
+    "modules/sales/sales-final-rounding-testng.xml": "modules/sales/sales-invoice-testng.xml",
+    "modules/sales/sales-net-based-draft-testng.xml": "modules/sales/sales-invoice-testng.xml",
+    "modules/sales/selected-branch-sales-policy-testng.xml": "modules/sales/sales-invoice-testng.xml",
+    "modules/sales/linked-sales-return-testng.xml": "modules/sales/sales-return-testng.xml",
+    "modules/purchases/purchase-net-based-draft-testng.xml": "modules/purchases/purchase-invoice-testng.xml",
+    "modules/purchases/purchase-smoke-testng.xml": "modules/purchases/purchase-invoice-testng.xml",
+    "modules/purchases/purchase-linked-testng.xml": "modules/purchases/purchase-return-testng.xml",
+    "business/restaurant/restaurant-additional-tax-boundary-testng.xml": "business/restaurant/restaurant-invoice-testng.xml",
+    "business/restaurant/restaurant-discount-reference-testng.xml": "business/restaurant/restaurant-invoice-testng.xml",
+    "business/restaurant/selected-restaurant-policy-testng.xml": "business/restaurant/restaurant-invoice-testng.xml",
+    "modules/sales/stocktaking-accounting-testng.xml": "modules/inventory/stocktaking-testng.xml",
+    "hr/screens/hr-dashboard-financial-testng.xml": "hr/screens/hr-dashboard-testng.xml",
+    "hr/screens/hr-master-export-testng.xml": "hr/screens/hr-master-lifecycle-testng.xml",
+    "hr/screens/hr-master-fields-testng.xml": "hr/screens/hr-master-lifecycle-testng.xml",
+    "hr/screens/hr-master-table-testng.xml": "hr/screens/hr-master-lifecycle-testng.xml",
+    "hr/screens/hr-movement-export-testng.xml": "hr/screens/hr-movement-documents-testng.xml",
+    "hr/screens/hr-movement-printing-testng.xml": "hr/screens/hr-movement-documents-testng.xml",
+    "hr/screens/hr-movement-required-fields-testng.xml": "hr/screens/hr-movement-documents-testng.xml",
+    "hr/screens/hr-movement-search-testng.xml": "hr/screens/hr-movement-documents-testng.xml",
+    "hr/screens/hr-calculated-movement-protection-testng.xml": "hr/screens/hr-movement-documents-testng.xml",
+    "hr/screens/hr-payroll-hire-date-testng.xml": "hr/screens/hr-payroll-cases-testng.xml",
+    "hr/screens/hr-payroll-output-testng.xml": "hr/screens/hr-payroll-cases-testng.xml",
+    "hr/screens/hr-report-parameter-filters-testng.xml": "hr/screens/hr-reports-testng.xml",
+    "hr/screens/hr-movement-reports-testng.xml": "hr/screens/hr-reports-testng.xml",
+    "hr/screens/hr-annual-salary-report-testng.xml": "hr/screens/hr-reports-testng.xml",
+})
+for previous, current in screen_merges.items():
+    if previous not in groups:
+        continue
+    source_group = groups.pop(previous)
+    target_group = groups[current]
+    for cls, methods in source_group["classes"].items():
+        target_group["classes"].setdefault(cls, []).extend(methods)
+        target_group["classes"][cls] = sorted(set(target_group["classes"][cls]))
+    for cls, token in source_group.get("rows", {}).items():
+        existing = target_group.setdefault("rows", {}).get(cls, token)
+        if existing != token:
+            raise ValueError("Conflicting data-row scope for " + cls)
+        target_group["rows"][cls] = token
+
+
+module_only = {}
+for key in list(groups):
+    # Multi-screen journeys and infrastructure contracts belong to the module selection.
+    if "-end-to-end-" in key or key.endswith((
+        "/business-profile-verification-testng.xml", "/activity-specific-screen-access-testng.xml",
+        "/activity-master-lifecycle-testng.xml", "/restaurant-screen-access-testng.xml",
+        "/financial-fixture-testng.xml", "/dealer-test-data-testng.xml")):
+        group = groups.pop(key)
+        folder = key.rsplit("/", 1)[0]
+        module_only.setdefault(folder, {"module": group["module"], "classes": {}})
+        for cls, methods in group["classes"].items():
+            module_only[folder]["classes"].setdefault(cls, set()).update(methods)
+
+screen_labels = {
+    "hr/screens/hr-dashboard-testng.xml": "لوحة معلومات شؤون الموظفين",
+    "hr/screens/hr-master-lifecycle-testng.xml": "تعريفات شؤون الموظفين",
+    "hr/screens/hr-movement-documents-testng.xml": "حركات الموظفين",
+    "hr/screens/hr-payroll-cases-testng.xml": "الرواتب",
+    "hr/screens/hr-reports-testng.xml": "تقارير شؤون الموظفين",
+    "hr/screens/hr-advance-payment-testng.xml": "سلف الموظفين",
+    "hr/screens/hr-adjustment-lifecycle-testng.xml": "الاستحقاقات والاستقطاعات",
+    "hr/screens/hr-salary-item-lifecycle-testng.xml": "بنود الرواتب",
+    "hr/screens/hr-vacation-request-testng.xml": "طلبات الإجازات",
+    "business/restaurant/table-qr-report-content-testng.xml": "تقرير QR الطاولات",
+    "business/restaurant/restaurant-discount-report-content-testng.xml": "تقرير خصومات المطاعم",
+    "modules/point-of-sale/point-customer-report-content-testng.xml": "تقرير عملاء نقاط البيع",
+    "modules/sales/accounting-report-content-testng.xml": "تقرير حسابات الفواتير",
+    "modules/sales/cost-center-report-content-testng.xml": "تقرير مراكز التكلفة",
+    "modules/sales/financial-statement-report-content-testng.xml": "القوائم المالية",
+    "modules/sales/advance-consumption-report-content-testng.xml": "تقرير استهلاك الدفعات المقدمة",
+    "modules/sales/item-stagnation-report-content-testng.xml": "تقرير الأصناف الراكدة",
+    "modules/sales/stock-movement-report-content-testng.xml": "تقرير حركة المخزون",
+    "modules/sales/stock-report-content-testng.xml": "تقرير رصيد المخزون",
+    "modules/settings/report-navigation-testng.xml": "دليل التقارير",
+}
+for key, label in screen_labels.items():
+    if key in groups:
+        groups[key]["label"] = label
+
 aggregates=defaultdict(dict)
 for key,g in sorted(groups.items()):
     if not g["classes"]:continue
@@ -207,6 +303,12 @@ for key,g in sorted(groups.items()):
     entries.append({k:v for k,v in g.items() if k not in ("classes","rows")}|dict(count=len(methods),methods=methods,examples=examples))
     for cls,picks in g["classes"].items():
         aggregates[key.rsplit("/",1)[0]].setdefault(cls,set()).update(picks)
+for folder, extra in module_only.items():
+    classes = aggregates.setdefault(folder, {})
+    for cls, methods in extra["classes"].items():
+        classes.setdefault(cls, set()).update(methods)
+    if not any(k.startswith(folder + "/") for k in groups):
+        groups[folder + "/__module_metadata"] = dict(module=extra["module"], activities=[], classes={})
 for folder,classes in sorted(aggregates.items()):
     label="كل شاشات — "+next(g["module"] for k,g in groups.items() if k.startswith(folder+"/"))
     if folder.startswith("business/"):label="كل بيزنس — "+activities.get(next((g["activities"][0] for k,g in groups.items() if k.startswith(folder+"/") and len(g["activities"])==1),""),"قواعد مشتركة")
@@ -224,17 +326,7 @@ for level in ("smoke","sanity","e2e","regression"):
     inventory=json.loads((ROOT/"target/documentation-suite-inventory.json").read_text())
     picks=sorted(c+"#"+m for c,ms in all_erp.items() for m in ms) if level=="regression" else sorted(set(next(s["cases"] for s in inventory if s["file"]=="src/test/resources/"+level+"-testng.xml")))
     entries.insert(0,dict(path="suites/levels/"+level+"-testng.xml",label={"smoke":"الاسموك — الأساسيات السريعة","sanity":"السينستي — مراجعة مركزة","e2e":"دورات العمل الكاملة","regression":"الريجريشن — جميع حالات ERP"}[level],module="ملفات التشغيل الرئيسية",kind="مستوى تشغيل",activities=[],count=len(picks),methods=picks))
-sales_review = "suites/modules/sales/sales-list-all-activities-testng.xml"
-review_suite = ET.parse(RES / sales_review).getroot()
-review_methods = sorted(
-    cls.get("name") + "#" + method.get("name")
-    for cls in review_suite.findall("./test/classes/class")
-    for method in cls.findall("./methods/include")
-)
-if len(review_methods) != len(set(review_methods)) or not set(review_methods) <= set(entries[0]["methods"]):
-    raise ValueError("Sales list review must contain unique regression methods")
-entries.append(dict(path=sales_review, label=review_suite.get("name"), module="المبيعات", kind="شاشة", activities=[], count=len(review_methods), methods=review_methods, examples=["تصفية بالكود والملاحظات والعميل والمندوب والتاريخ ونوع الحركة وحالة السداد", "مطابقة نتائج الاستعراض بعد تخصيص سند قبض وحذفه", "استكمال مراجعات متابعة المستندات حسب نشاط الفرع"]))
-catalog=dict(version=1,entries=entries,rules=rules,excluded=omitted,erpMethods=sum(map(len,all_erp.values())),hrMethods=sum(map(len,all_hr.values())),sourceMethods=sum(len(c["methods"]) for c in source),legacyCompatibility="Existing entry paths are retained; the daily picker shows the organized catalogue. Advanced mode exposes review tools.")
+catalog=dict(version=1,entries=entries,rules=rules,excluded=omitted,erpMethods=sum(map(len,all_erp.values())),hrMethods=sum(map(len,all_hr.values())),sourceMethods=sum(len(c["methods"]) for c in source),legacyCompatibility="Former root review paths resolve through path-aliases.json; review XML lives under its module. Advanced mode exposes review tools.")
 pagination_case = "Invoice.InvoiceListTestCases#PreviousIsDisabledOnFirstInvoicePage"
 catalog["intentionalNotExecuted"] = [
     dict(method=pagination_case, status="NOT_EXECUTED",
@@ -246,10 +338,14 @@ for entry in entries:
     if omitted_count:
         entry["intentionalNotExecutedCount"] = omitted_count
         entry["defaultRunnableMethodCount"] = entry["count"] - omitted_count
+alias_file = OUT / "path-aliases.json"
+aliases = json.loads(alias_file.read_text(encoding="utf8")) if alias_file.exists() else {}
+aliases.update({"suites/" + old: "suites/" + new for old, new in screen_merges.items()})
+alias_file.write_text(json.dumps(aliases, indent=2) + "\n", encoding="utf8")
 (OUT/"catalog.json").write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
 managed={e["path"] for e in entries}
 for stale in OUT.rglob("*-testng.xml"):
-    if stale.relative_to(RES).as_posix() not in managed and "جميع الحالات المتاحة حاليًا" in stale.read_text(encoding="utf8"):
+    if stale.relative_to(RES).as_posix() not in managed and "/reviews/" not in stale.as_posix() and "جميع الحالات المتاحة حاليًا" in stale.read_text(encoding="utf8"):
         stale.unlink()
 (ROOT/"target/suite-reorganization-validation.json").write_text(json.dumps(dict(erp=catalog["erpMethods"],hr=catalog["hrMethods"],source=catalog["sourceMethods"],excluded=sum(len(c["methods"]) for c in omitted),screens=len(groups),entries=len(entries)),indent=2)+"\n")
 print(json.dumps(dict(erp=catalog["erpMethods"],hr=catalog["hrMethods"],entries=len(entries))))

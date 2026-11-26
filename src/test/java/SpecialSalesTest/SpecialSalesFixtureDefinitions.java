@@ -100,6 +100,10 @@ final class SpecialSalesFixtureDefinitions {
         return itemValues(true);
     }
 
+    Map<String, Object> itemValuesInDefaultStore() {
+        return itemValues(false);
+    }
+
     private Map<String, Object> itemValues(boolean includeControlStore) {
         return fields(
                 "categoryId",

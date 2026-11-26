@@ -47,6 +47,18 @@ final class SalesTestData implements AutoCloseable {
     }
 
     private String classDatasetScope;
+    private String browseTestClass = "", browseTestMethod = "";
+
+    void browsePairContext(String testClass, String method) {
+        browseTestClass = testClass;
+        browseTestMethod = method;
+    }
+
+    boolean sharesBrowsePair() {
+        return Plugin_ERP.Util.FixtureSharingSettings.sharedSalesBrowse(
+                browseTestClass, browseTestMethod);
+    }
+
     private final TestSupport.ReadOnlyInvoiceSnapshot browseSnapshot =
             new TestSupport.ReadOnlyInvoiceSnapshot();
 
@@ -65,7 +77,12 @@ final class SalesTestData implements AutoCloseable {
 
     <T> T classDatasetFixtures(String dataset, java.util.function.Supplier<T> fixtures) {
         return withDatasetScope(
-                "class".equals(System.getProperty("fixture.dataset.scope", "case"))
+                (dataset.equals("browse-pair")
+                                ? sharesBrowsePair()
+                                : "class"
+                                        .equals(
+                                                System.getProperty(
+                                                        "fixture.dataset.scope", "case")))
                         ? "class-" + dataset + "-"
                         : null,
                 fixtures);

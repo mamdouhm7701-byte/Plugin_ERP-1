@@ -52,6 +52,7 @@ final class HrMovementTestData implements AutoCloseable {
         var entry = new LinkedHashMap<String, Object>();
         entry.put("origin", session.origin);
         entry.put("branchId", session.branchId);
+        entry.put("erpRunBranchId", System.getProperty("erp.active.owned.branch", ""));
         entry.put("kind", kind.name());
         entry.put("employeeId", employee.id());
         entry.put("employeeName", employee.name());

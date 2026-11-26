@@ -45,7 +45,44 @@ public final class BrowserSessionHealth {
                         if (session.blocked().get() && !method.getName().equals("quit"))
                             throw unavailable();
                         try {
-                            return super.call(target, method, args);
+                            if ((target.getOriginal() instanceof org.openqa.selenium.WebElement
+                                            && Set.of("click", "sendKeys", "clear")
+                                                    .contains(method.getName()))
+                                    || method.getName().equals("perform"))
+                                FeatureTourDismissal.dismissIfPresent(session.raw());
+                            try {
+                                return super.call(target, method, args);
+                            } catch (Throwable actionFailure) {
+                                Throwable cause =
+                                        actionFailure
+                                                        instanceof
+                                                        InvocationTargetException invocation
+                                                ? invocation.getTargetException()
+                                                : actionFailure;
+                                // An intercepted native click was not delivered. Retry only that
+                                // click, once, when its reported receiver is the feature tour.
+                                if (!(cause
+                                                instanceof
+                                                org.openqa.selenium.ElementClickInterceptedException
+                                                        blocked)
+                                        || !(target.getOriginal()
+                                                instanceof org.openqa.selenium.WebElement)
+                                        || !method.getName().equals("click")
+                                        || !FeatureTourDismissal.recoverInterceptedClick(
+                                                session.raw(), blocked)) throw actionFailure;
+                                try {
+                                    return super.call(target, method, args);
+                                } catch (Throwable retryFailure) {
+                                    Throwable retryCause =
+                                            retryFailure
+                                                            instanceof
+                                                            InvocationTargetException invocation
+                                                    ? invocation.getTargetException()
+                                                    : retryFailure;
+                                    retryCause.addSuppressed(blocked);
+                                    throw retryFailure;
+                                }
+                            }
                         } catch (Throwable failure) {
                             if (terminal(failure)) session.blocked().set(true);
                             throw failure;
@@ -58,6 +95,27 @@ public final class BrowserSessionHealth {
                             Method method,
                             Object[] args,
                             Object result) {
+                        Object original = target.getOriginal();
+                        if ((original instanceof WebDriver && method.getName().equals("get"))
+                                || original instanceof WebDriver.Navigation
+                                || (original instanceof WebDriver.TargetLocator
+                                        && Set.of(
+                                                        "window",
+                                                        "newWindow",
+                                                        "frame",
+                                                        "parentFrame",
+                                                        "defaultContent")
+                                                .contains(method.getName()))
+                                || (original instanceof org.openqa.selenium.WebElement
+                                        && Set.of("click", "sendKeys").contains(method.getName()))
+                                || method.getName().equals("perform")) {
+                            try {
+                                FeatureTourDismissal.installWatcher(session.raw());
+                            } catch (WebDriverException failure) {
+                                if (terminal(failure)) session.blocked().set(true);
+                                throw failure;
+                            }
+                        }
                         if (recorder != null)
                             recorder.afterAnyCall(target.getOriginal(), method, args, result);
                         if (!method.getName().equals("quit"))

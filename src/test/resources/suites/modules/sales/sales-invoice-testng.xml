@@ -7,6 +7,11 @@
     </listeners>
     <test name="فاتورة المبيعات" preserve-order="true">
         <classes>
+            <class name="Invoice.SalesFinalRoundingTest">
+                <methods>
+                    <include name="savedInvoiceRoundsFinalNetWithoutRoundingEveryInput" />
+                </methods>
+            </class>
             <class name="Invoice.SalesInvoiceCoverageTest">
                 <methods>
                     <include name="barcodeApiFallbackAddsOwnedItemAbsentFromCache" />
@@ -38,6 +43,17 @@
             <class name="Invoice.SalesInvoiceTaxReviewTest">
                 <methods>
                     <include name="reviewSalesInvoice" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesNetBasedDraftTest">
+                <methods>
+                    <include name="movementDiscountAndVatMatchIndependentRecipe" />
+                </methods>
+            </class>
+            <class name="Invoice.SelectedBranchSalesPolicyTest">
+                <methods>
+                    <include name="selectedDiscountLevelReducesTaxableBaseBeforeVat" />
+                    <include name="taxableItemsAndSupportedExemptionsSaveUsingSelectedTaxPolicy" />
                 </methods>
             </class>
         </classes>

@@ -2,15 +2,25 @@
  */
 package SuiteSupport;
 
+import org.testng.IClassListener;
+import org.testng.ITestClass;
+
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Set;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
-import org.testng.IClassListener;
-import org.testng.ITestClass;
 
 public final class BranchIsolationListener implements IClassListener {
+    private static final Set<String> ACTIVITY_MASTER_BROWSE =
+            Set.of(
+                    "CoverageTest.CarColorsListValuesTest",
+                    "CoverageTest.CastingTypesListValuesTest",
+                    "CoverageTest.CementTypesListValuesTest",
+                    "CoverageTest.MaxTemperaturesListValuesTest",
+                    "CoverageTest.ConcreteCarsListValuesTest",
+                    "CoverageTest.ConcreteDriversListValuesTest",
+                    "CoverageTest.ConcreteProjectsListValuesTest");
     private static final Set<String> INDEPENDENT =
             Set.of(
                     "Invoice.SalesInvoiceTaxReviewTest",
@@ -64,7 +74,9 @@ public final class BranchIsolationListener implements IClassListener {
     private final ThreadLocal<Deque<Lock>> heldLocks = ThreadLocal.withInitial(ArrayDeque::new);
 
     public static boolean independent(String className) {
-        return INDEPENDENT.contains(className);
+        return INDEPENDENT.contains(className)
+                || (Plugin_ERP.Util.FixtureSharingSettings.parallelActivityMasters()
+                        && ACTIVITY_MASTER_BROWSE.contains(className));
     }
 
     @Override

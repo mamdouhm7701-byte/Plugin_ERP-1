@@ -1,10 +1,11 @@
 /* شرح الملف: يثبت أن تشغيل GitHub يقرأ الاختيارات كاملة والأسرار من البيئة فقط، ويرفض أي اختيار غير صالح قبل تجهيز الفرع. */
 package SuiteSupport;
 
-import java.util.*;
 import org.json.JSONObject;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import java.util.*;
 
 public final class GitHubBusinessRunTest {
     @Test
@@ -113,7 +114,12 @@ public final class GitHubBusinessRunTest {
         } finally {
             choice.target().clearSecrets();
         }
-        options.put("xml_path", "hr-regression-testng.xml");
+        options.put("xml_path", "additional/internal/reviews/hr/hr-regression-testng.xml");
+        env.put("ERP_RUN_OPTIONS", options.toString());
+        var hr = GitHubBusinessRun.selection(env);
+        Assert.assertEquals(hr.level(), "XML:additional/internal/reviews/hr/hr-regression-testng.xml");
+        hr.target().clearSecrets();
+        options.put("xml_path", "suites/hr/screens/../../../smoke-testng.xml");
         env.put("ERP_RUN_OPTIONS", options.toString());
         Assert.expectThrows(IllegalArgumentException.class, () -> GitHubBusinessRun.selection(env));
     }

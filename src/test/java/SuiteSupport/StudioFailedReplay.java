@@ -9,6 +9,18 @@ import java.util.regex.Pattern;
 final class StudioFailedReplay {
     private StudioFailedReplay() {}
 
+    static JSONObject sharingSettings(Path run) throws java.io.IOException {
+        for (String name : List.of("effective-settings.json", "matrix-summary.json")) {
+            Path file = run.resolve(name);
+            if (Files.isRegularFile(file)) {
+                var settings =
+                        new JSONObject(Files.readString(file)).optJSONObject("sharingSettings");
+                if (settings != null) return settings;
+            }
+        }
+        return null;
+    }
+
     static List<JSONObject> contexts(Path project, Path run) throws Exception {
         var request = new JSONObject(Files.readString(run.resolve("request.json")));
         var files = new ArrayList<Path>();
@@ -104,9 +116,9 @@ final class StudioFailedReplay {
                             .toLowerCase(Locale.ROOT);
             if (reason.contains("timed out receiving message from renderer"))
                 return "المتصفح علّق أثناء تحميل صفحة الدخول. حالات الاختبار لم تبدأ. تقدر تعيد"
-                           + " الفاشل من السجل بعد مراجعة اتصال الموقع.";
+                        + " الفاشل من السجل بعد مراجعة اتصال الموقع.";
             return "تجهيز التشغيل توقف قبل بدء حالات الاختبار. راجع سجل التشغيل، وتقدر تعيد الفاشل"
-                       + " من السجل.";
+                    + " من السجل.";
         } catch (java.io.IOException | JSONException unavailable) {
             return "";
         }
@@ -123,7 +135,19 @@ final class StudioFailedReplay {
     }
 
     static void validateSelection(JSONObject input, JSONObject saved) {
-        if (input.optBoolean("shareSalesBrowseData") != saved.optBoolean("shareSalesBrowseData"))
+        var actual = saved.optJSONObject("sharingSettings");
+        var proposed = new JSONObject(StudioRunOptions.from(input).sharingSettings());
+        if (saved.optInt("sharingSettingsVersion", 1)
+                        != Plugin_ERP.Util.FixtureSharingSettings.VERSION
+                || actual == null
+                || !actual.similar(proposed))
+            throw new IllegalArgumentException(
+                    "إعدادات المشاركة في التشغيل القديم مختلفة أو غير مكتملة. ابدأ تشغيلًا جديدًا"
+                            + " بالإعدادات الحالية");
+        if (!input.optString("loginUrl").strip().equals(saved.optString("loginUrl")))
+            throw new IllegalArgumentException("إعادة المشاكل بتستخدم رابط التشغيل الأصلي");
+        if (StudioRunOptions.from(input).shareSalesBrowseData()
+                != StudioRunOptions.from(saved).shareSalesBrowseData())
             throw new IllegalArgumentException(
                     "إعادة المشاكل بتستخدم إعداد مشاركة بيانات المبيعات الأصلي");
         if (!input.optString("paginationScope", "case")

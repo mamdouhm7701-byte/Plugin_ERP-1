@@ -7,6 +7,11 @@
     </listeners>
     <test name="كل شاشات — المخازن" preserve-order="true">
         <classes>
+            <class name="Invoice.StocktakingAccountingTest">
+                <methods>
+                    <include name="postedSaleMatchesIndependentPeriodicOrContinuousJournal" />
+                </methods>
+            </class>
             <class name="StoreTest.AdditionOrderTest">
                 <methods>
                     <include name="AddAdditionByBarcode" />

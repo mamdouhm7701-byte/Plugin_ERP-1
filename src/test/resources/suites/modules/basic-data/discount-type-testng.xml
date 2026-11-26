@@ -12,6 +12,16 @@
                     <include name="listShowsOwnedDiscountActivationAndPendingInvoiceEffect" />
                 </methods>
             </class>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.TaypeOfDiscountTest">
+                <methods>
+                    <include name="AssertArabicNameRequired" />
+                    <include name="AssertPercentageRequired" />
+                    <include name="AssertSecretCodeRequired" />
+                    <include name="DeleteTypeOfDiscount" />
+                    <include name="EditTypeOfDiscount" />
+                    <include name="ValidTaypeOfDiscountTest" />
+                </methods>
+            </class>
         </classes>
     </test>
 </suite>

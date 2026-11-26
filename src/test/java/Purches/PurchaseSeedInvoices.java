@@ -6,6 +6,7 @@ package Purches;
 import static Purches.PurchaseTestData.fields;
 
 import Purches.PurchaseTestData.Record;
+
 import java.util.*;
 
 final class PurchaseSeedInvoices {
@@ -23,7 +24,7 @@ final class PurchaseSeedInvoices {
             String paid,
             Record salesAgent,
             String referenceNumber) {
-        Record item = data.item(1), customer = data.supplier();
+        Record item = data.seededItem(), customer = data.supplier();
         java.math.BigDecimal qty = new java.math.BigDecimal(quantity),
                 total = qty.multiply(new java.math.BigDecimal("100")),
                 amount = new java.math.BigDecimal(paid);

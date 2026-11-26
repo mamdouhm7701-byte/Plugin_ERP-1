@@ -13,7 +13,7 @@ public final class WarehouseReportSuiteSelectionTest {
     @Test
     public void selectsFourIndependentWarehouseReportMethodsOnce() throws Exception {
         for (String file :
-                List.of("warehouse-report-content-review-testng.xml", "store-testng.xml")) {
+                List.of("additional/internal/reviews/modules/inventory/warehouse-report-content-review-testng.xml", "additional/internal/reviews/modules/inventory/store-testng.xml")) {
             var matches = entries(file).stream().filter(c -> c.getName().equals(TYPE)).toList();
             Assert.assertEquals(matches.size(), 1);
             Assert.assertEquals(

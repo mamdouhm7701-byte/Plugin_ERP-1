@@ -14,6 +14,13 @@
                     <include name="savedCreditDocumentMatchesItsVisibleRowStockAndSupplierEffect" />
                 </methods>
             </class>
+            <class name="Purches.PurchaseLinkedCoverageTest">
+                <methods>
+                    <include name="linkedReturnCannotExceedSourceQuantity" />
+                    <include name="linkedReturnKeepsOriginalQuantity" />
+                    <include name="ownedOrderConvertsToPurchase" />
+                </methods>
+            </class>
             <class name="Purches.PurchaseReturnCoverageTest">
                 <methods>
                     <include name="cashDocumentUsesOwnedPayment" />

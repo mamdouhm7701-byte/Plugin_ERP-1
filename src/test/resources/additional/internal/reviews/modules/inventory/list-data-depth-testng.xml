@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: يراجع نتائج فلاتر البيع والشراء وبيانات صفوفها، وبيانات سندات المخازن والقبض والصرف. ليس مراجعة لمحتوى التقارير. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="List filters and displayed document values" parallel="none" configfailurepolicy="continue">
+  <test name="Sales and purchase list filters" preserve-order="true">
+    <classes>
+      <class name="Invoice.SalesListCoverageTest"/>
+      <class name="Purches.PurchaseListCoverageTest"/>
+    </classes>
+  </test>
+  <test name="Warehouse document codes and notes" preserve-order="true">
+    <classes>
+      <class name="StoreTest.ExchangeOrderTest"><methods><include name="SM_ListStructure"/></methods></class>
+      <class name="StoreTest.AdditionOrderTest"><methods><include name="SM_ListStructure"/></methods></class>
+      <class name="StoreTest.ManufacturingTest"><methods><include name="SM_ListStructure"/></methods></class>
+      <class name="StoreTest.DamageAdjustmentTest"><methods><include name="SM_ListStructure"/></methods></class>
+      <class name="StoreTest.TransBetweenStoreTest"><methods><include name="SM_ListStructure"/></methods></class>
+    </classes>
+  </test>
+  <test name="Product barcode name price category balance and master codes" preserve-order="true">
+    <classes>
+      <class name="ProductsTest.AddProductsTest"><methods><include name="PR_ListStructure"/></methods></class>
+      <class name="ProductsTest.ProductCategoriesTest"><methods><include name="PR_ListStructure"/></methods></class>
+      <class name="ProductsTest.UnitTest"><methods><include name="PR_ListStructure"/></methods></class>
+      <class name="ProductsTest.ProductListTest"><methods><include name="PR_ListStructure"/></methods></class>
+    </classes>
+  </test>
+  <test name="Dealer names and codes under their own list columns" preserve-order="true">
+    <classes><class name="DealerModelTest.DealerListValuesTest"/></classes>
+  </test>
+  <test name="Basic master values discount states and bank filters" preserve-order="true">
+    <classes>
+      <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest"/>
+            <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest"/>
+      <class name="CoverageTest.AccountGroupListValuesTest"/>
+      <class name="CoverageTest.AccountGroupFilterValuesTest"/>
+      <class name="CoverageTest.AccountTreeValuesTest"/>
+            <class name="CoverageTest.AccountTableValuesTest"/>
+      <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.RouteStatusListValuesTest"/>
+      <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.BankListFilterValuesTest"/>
+      <class name="Plugin_ERP.Tests.LoginTest.BasicDataTest.DiscountTypeListValuesTest"/>
+    </classes>
+  </test>
+  <suite-files><suite-file path="../finance/financial-list-review-testng.xml"/></suite-files>
+</suite>

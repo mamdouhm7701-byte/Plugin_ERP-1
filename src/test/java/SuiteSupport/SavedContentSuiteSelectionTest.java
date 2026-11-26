@@ -31,10 +31,10 @@ public final class SavedContentSuiteSelectionTest {
                 Map.of(
                         "GenralAccountantTest.VoucherContentTest",
                         List.of(
-                                "journal-voucher-content-review-testng.xml",
-                                "general-accounting-testng.xml"),
+                                "additional/internal/reviews/modules/accounting/journal-voucher-content-review-testng.xml",
+                                "additional/internal/reviews/modules/accounting/general-accounting-testng.xml"),
                         "CoverageTest.UsersListValuesTest",
-                        List.of("users-list-review-testng.xml", "coverage-expansion-testng.xml"));
+                        List.of("additional/internal/reviews/modules/settings/users-list-review-testng.xml", "additional/internal/reviews/modules/settings/coverage-expansion-testng.xml"));
         for (var entry : files.entrySet())
             for (String file : entry.getValue()) {
                 var found =

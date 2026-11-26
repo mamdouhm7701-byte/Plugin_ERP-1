@@ -198,11 +198,16 @@ public class PointOfSaleTest extends SpecialSalesScenario {
 
     @Override
     protected SpecialSalesTestData.Record prepareDefaultItem(java.lang.reflect.Method method) {
-        if (!method.getName().equals("savesCashWithOwnedPayment"))
-            return super.prepareDefaultItem(method);
-        // اجعل وسيلة الدفع متاحة عند أول فتح لشاشة نقاط البيع.
-        data.payment();
-        return data.itemInDefaultStore();
+        return switch (method.getName()) {
+            case "savesCashWithOwnedPayment" -> {
+                // اجعل وسيلة الدفع متاحة عند أول فتح لشاشة نقاط البيع.
+                data.payment();
+                yield data.itemInDefaultStore();
+            }
+            case "savesCreditAndDeductsStock", "cancellingDeleteKeepsInvoice" ->
+                    data.itemInDefaultStore();
+            default -> super.prepareDefaultItem(method);
+        };
     }
 
     @Test

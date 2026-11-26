@@ -2,9 +2,10 @@
  */
 package SuiteSupport;
 
-import java.nio.file.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import java.nio.file.*;
 
 public final class BusinessBranchCleanupTest {
     @Test
@@ -12,6 +13,8 @@ public final class BusinessBranchCleanupTest {
         String workflow = Files.readString(Path.of(".github/workflows/erp-live.yml"));
         for (String folder :
                 java.util.List.of(
+                        "hr-case-movements",
+                        "hr-case-payrolls",
                         "dealer-page-records",
                         "posting-recovery",
                         "treasury-audit",
@@ -31,6 +34,9 @@ public final class BusinessBranchCleanupTest {
     public void retainedFinancialAndAuditHistoryPreventsBranchDeletion() throws Exception {
         for (String name :
                 java.util.List.of(
+                        "hr-case-fixtures",
+                        "hr-case-movements",
+                        "hr-case-payrolls",
                         "dealer-page-records",
                         "posting-recovery",
                         "treasury-audit",

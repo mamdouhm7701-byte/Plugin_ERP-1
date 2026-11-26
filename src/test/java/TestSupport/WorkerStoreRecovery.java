@@ -3,9 +3,10 @@
  */
 package TestSupport;
 
+import org.json.*;
+
 import java.nio.file.*;
 import java.util.*;
-import org.json.*;
 
 public final class WorkerStoreRecovery extends Plugin_ERP.Tests.LoginTest.BaseTest {
     public static void clean(List<WorkerStorePool> pools) throws Exception {
@@ -28,7 +29,11 @@ public final class WorkerStoreRecovery extends Plugin_ERP.Tests.LoginTest.BaseTe
     private static void cleanGroup(List<WorkerStorePool> pools) throws Exception {
         var runner = new WorkerStoreRecovery();
         Throwable original = null;
-        try {
+        String folder = System.getProperty("erp.run.evidence.output", "");
+        try (var measurements =
+                folder.isBlank()
+                        ? null
+                        : Plugin_ERP.Util.RunPerformance.requests(Path.of(folder), "cleanup")) {
             runner.setup();
             var access = new Invoice.WorkerStoreProvider(runner.driver);
             for (var pool : pools) pool.clean(access);

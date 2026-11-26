@@ -19,8 +19,8 @@ public final class FinancialStatementSuiteSelectionTest {
     public void statementReviewIsSelectedOnceAndNotPromotedToParallelOrQuickSuites()
             throws Exception {
         String type = "Invoice.FinancialStatementReportContentTest";
-        Assert.assertEquals(classes("financial-statement-review-testng.xml"), List.of(type));
-        Assert.assertEquals(Collections.frequency(classes("sales-testng.xml"), type), 1);
+        Assert.assertEquals(classes("additional/internal/reviews/modules/sales/financial-statement-review-testng.xml"), List.of(type));
+        Assert.assertEquals(Collections.frequency(classes("additional/internal/reviews/modules/sales/sales-testng.xml"), type), 1);
         Assert.assertFalse(
                 BranchIsolationListener.independent(type),
                 "المراجعات المالية التي تربط حسابات الفرع تظل حصرية");

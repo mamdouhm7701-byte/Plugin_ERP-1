@@ -4,14 +4,17 @@ package CoverageTest;
 import Plugin_ERP.System_Modules.Login.Coverage.ScreenPage;
 import Plugin_ERP.Util.DisplayedTableRow;
 import Plugin_ERP.Util.SearchInput;
+
 import TestSupport.BasicDataFixtures;
 import TestSupport.BasicDataScenarioTest;
-import java.time.Duration;
-import java.util.*;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import java.time.Duration;
+import java.util.*;
 
 public abstract class ActivityNamedMasterListScenario extends BasicDataScenarioTest {
     protected abstract String endpoint();
@@ -34,14 +37,18 @@ public abstract class ActivityNamedMasterListScenario extends BasicDataScenarioT
     private record Pair(BasicDataFixtures.Record first, BasicDataFixtures.Record second) {}
 
     private ScreenPage page;
-    private final List<BasicDataFixtures.Record> openedRecords = new ArrayList<>();
+    private final Set<BasicDataFixtures.Record> openedRecords = new LinkedHashSet<>();
     private String query;
 
     private Pair openRecords() {
         var pair =
                 new Pair(
-                        basicData().fixture("list-one", endpoint(), fixtureValues()),
-                        basicData().fixture("list-two", endpoint(), fixtureValues()));
+                        basicData()
+                                .readOnlyMasters()
+                                .fixture("list-one", endpoint(), this::fixtureValues),
+                        basicData()
+                                .readOnlyMasters()
+                                .fixture("list-two", endpoint(), this::fixtureValues));
         openedRecords.add(pair.first());
         openedRecords.add(pair.second());
         page = new ScreenPage(driver);
@@ -49,6 +56,11 @@ public abstract class ActivityNamedMasterListScenario extends BasicDataScenarioT
         verify(pair.first());
         verify(pair.second());
         return pair;
+    }
+
+    @org.testng.annotations.AfterMethod(alwaysRun = true)
+    public void verifySharedMasterDataset() {
+        if (!openedRecords.isEmpty()) basicData().readOnlyMasters().verify();
     }
 
     private void verify(BasicDataFixtures.Record record) {

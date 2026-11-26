@@ -7,6 +7,23 @@
     </listeners>
     <test name="فاتورة المطعم" preserve-order="true">
         <classes>
+            <class name="SpecialSalesTest.RestaurantAdditionalTaxBoundaryTest">
+                <methods>
+                    <include name="savedBoundaryAndFractionalTotalsMatchIndependentRecipe" />
+                </methods>
+            </class>
+            <class name="SpecialSalesTest.RestaurantAdditionalTaxSmokeTest">
+                <methods>
+                    <include name="discountPrecedesAdditionalTax" />
+                    <include name="mixedItemsExcludeNonSubjectItemFromAdditionalTax" />
+                    <include name="subjectItemAdditionalTaxMatchesIndependentOracle" />
+                </methods>
+            </class>
+            <class name="SpecialSalesTest.RestaurantDiscountReferenceTest">
+                <methods>
+                    <include name="closedPaidRestaurantInvoicePreservesSelectedDiscountType" />
+                </methods>
+            </class>
             <class name="SpecialSalesTest.RestaurantInvoiceTaxReviewTest">
                 <methods>
                     <include name="reviewSpecialInvoice" />
@@ -29,6 +46,21 @@
                     <include name="reopeningHoldKeepsNotes" />
                     <include name="savesAndPrintsOneInvoice" />
                     <include name="savesPaidExternalOrder" />
+                </methods>
+            </class>
+            <class name="SpecialSalesTest.RestaurantItemBasedAdditionalTaxTest">
+                <methods>
+                    <include name="exemptItemsRemainVatExemptWithAdditionalTax" />
+                </methods>
+            </class>
+            <class name="SpecialSalesTest.RestaurantMinimumAdditionalTaxTest">
+                <methods>
+                    <include name="savesMinimumAdditionalTaxPerUnitBeforeQuantity" />
+                </methods>
+            </class>
+            <class name="SpecialSalesTest.SelectedRestaurantPolicyTest">
+                <methods>
+                    <include name="selectedVatPolicySavesTaxableItemsAndSupportedExemptions" />
                 </methods>
             </class>
         </classes>

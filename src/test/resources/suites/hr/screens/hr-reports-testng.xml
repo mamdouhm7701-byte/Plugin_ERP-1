@@ -1,10 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- شرح الملف: تقرير موظف يعرض بياناته وحده؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!-- شرح الملف: تقارير شؤون الموظفين؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="تقرير موظف يعرض بياناته وحده" parallel="none" configfailurepolicy="continue">
+<suite name="تقارير شؤون الموظفين" parallel="none" configfailurepolicy="continue">
     <listeners />
-    <test name="تقرير موظف يعرض بياناته وحده" preserve-order="true">
+    <test name="تقارير شؤون الموظفين" preserve-order="true">
         <classes>
+            <class name="HumanResourcesTest.HrAnnualSalaryReportTest">
+                <methods>
+                    <include name="annualReportSeparatesMonthsAndSumsEmployeeSalary" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrMovementReportsTest">
+                <methods>
+                    <include name="movementReportContainsOwnedAmount" />
+                    <include name="payrollReportContainsCalculatedSalary" />
+                    <include name="vacationReportContainsEmployeeBalance" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrReportParameterFiltersTest">
+                <methods>
+                    <include name="selectedFilterReachesOpenedReport" />
+                </methods>
+            </class>
             <class name="HumanResourcesTest.HrReportsTest">
                 <methods>
                     <include name="employeeReportHonoursSelectedEmployee" />

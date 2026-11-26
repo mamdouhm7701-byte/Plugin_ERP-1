@@ -12,7 +12,7 @@ public final class RestaurantDiscountReferenceSuiteSelectionTest {
 
     @Test
     public void selectsOnlyClosedDiscountReferenceMethodOnce() throws Exception {
-        for (String file : List.of("restaurant-discount-reference-review-testng.xml")) {
+        for (String file : List.of("additional/internal/reviews/business/restaurant/restaurant-discount-reference-review-testng.xml")) {
             var matches = entries(file).stream().filter(c -> c.getName().equals(TYPE)).toList();
             Assert.assertEquals(matches.size(), 1);
             Assert.assertEquals(

@@ -4,6 +4,6 @@
 <!-- Compatibility entry: the canonical suite owns the class selections. -->
 <suite name="Basic data compatibility entry" parallel="none">
     <suite-files>
-        <suite-file path="../basic-data-testng.xml"/>
+        <suite-file path="../additional/internal/reviews/modules/basic-data/basic-data-testng.xml"/>
     </suite-files>
 </suite>

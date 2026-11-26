@@ -45,6 +45,10 @@ record DesktopGitHubRequest(
     }
 
     static boolean supported(String path) {
+        if (StudioHrRun.isHr(path))
+            return StudioHrRun.entries(java.nio.file.Path.of("")).stream()
+                    .anyMatch(entry -> entry.path().equals(path));
+        if (path.contains("/reviews/")) return false;
         return Set.of(
                                 "suites/levels/smoke-testng.xml",
                                 "suites/levels/sanity-testng.xml",

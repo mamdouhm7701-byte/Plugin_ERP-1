@@ -66,6 +66,18 @@ public final class StudioRunHistoryTest {
         Assert.assertEquals(saved.getInt("workers"), 3);
         Assert.assertTrue(saved.getBoolean("headless"));
         Assert.assertFalse(saved.getBoolean("resourceProtection"));
+        Assert.assertTrue(saved.getString("loginUrl").isEmpty());
+        Files.writeString(
+                run.resolve("request.json"), request.put("customLoginUrl", true).toString());
+        var explicitRetry = history.retry(RUN);
+        Assert.assertEquals(explicitRetry.getString("loginUrl"), request.getString("url"));
+        Assert.expectThrows(
+                IllegalArgumentException.class,
+                () ->
+                        StudioFailedReplay.validateSelection(
+                                new JSONObject(explicitRetry.toString())
+                                        .put("loginUrl", "https://different.invalid"),
+                                explicitRetry));
 
         Files.writeString(marker, "{\"cleaned\":true,\"exitCode\":1,\"stopped\":true}");
         Assert.assertEquals(history.list("", false).getJSONObject(0).getString("phase"), "stopped");

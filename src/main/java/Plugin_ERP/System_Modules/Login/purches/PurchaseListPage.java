@@ -4,11 +4,14 @@
 package Plugin_ERP.System_Modules.Login.purches;
 
 import Plugin_ERP.System_Modules.Login.AbstractForPurchases;
+
 import io.qameta.allure.Step;
-import java.time.Duration;
-import java.util.*;
+
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
+
+import java.time.Duration;
+import java.util.*;
 
 public abstract class PurchaseListPage extends AbstractForPurchases {
     protected final WebDriverWait ready;
@@ -62,6 +65,10 @@ public abstract class PurchaseListPage extends AbstractForPurchases {
 
     public void puWaitListIds(Set<Object> expected) {
         documentList.puWaitListIds(expected);
+    }
+
+    public List<Map<String, String>> puAwaitRenderedRows(Set<Object> expected) {
+        return documentList.puAwaitRenderedRows(expected);
     }
 
     @Step("إدخال فلتر {name}: {text}")

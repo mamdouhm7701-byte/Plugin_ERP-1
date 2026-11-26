@@ -7,9 +7,23 @@
     </listeners>
     <test name="محضر الجرد" preserve-order="true">
         <classes>
+            <class name="Invoice.StocktakingAccountingTest">
+                <methods>
+                    <include name="postedSaleMatchesIndependentPeriodicOrContinuousJournal" />
+                </methods>
+            </class>
             <class name="StoreTest.StocktakingCoverageTest">
                 <methods>
                     <include name="cancelCreationPreservesStock" />
+                    <include name="reopensCapturedInventoryDocument" />
+                    <include name="savesFractionalQuantityAndChecksStockEffect" />
+                </methods>
+            </class>
+            <class name="StoreTest.StocktakingDraftListValuesTest">
+                <methods>
+                    <include name="cancelCreationPreservesStock" />
+                    <include name="draftRowShowsItsCodeDateStoreAndNewStatusWithoutChangingStock" />
+                    <include name="reopenedDraftRetainsFractionalActualQuantityAndNotesWithoutChangingStock" />
                     <include name="reopensCapturedInventoryDocument" />
                     <include name="savesFractionalQuantityAndChecksStockEffect" />
                 </methods>

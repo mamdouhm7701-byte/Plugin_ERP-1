@@ -1,9 +1,8 @@
 /* شرح الملف: يتحقق من اتصال GitHub والفرع، ويرسل تشغيلًا واحدًا ويراقب رقمه الحقيقي، من غير رفع بيانات دخول ERP أو تخمين آخر رن. */
 package SuiteSupport;
 
-import org.json.*;
-
 import java.util.*;
+import org.json.*;
 
 class DesktopGitHubClient implements AutoCloseable {
     static final String WORKFLOW = "erp-live.yml";
@@ -268,8 +267,7 @@ class DesktopGitHubClient implements AutoCloseable {
                     method.equals("POST")
                             ? "تعذر تأكيد إرسال التشغيل. راجع GitHub قبل إعادة الإرسال لتجنب تشغيل"
                                     + " مكرر"
-                            : "تعذر قراءة GitHub؛ راجع الاتصال وصلاحية الحساب واسم المستودع"
-                                    + " والفرع");
+                            : DesktopCommands.githubReadError(path, result.error()));
         return result.output().strip();
     }
 

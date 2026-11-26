@@ -12,7 +12,7 @@ public final class CostCenterReportSuiteSelectionTest {
 
     @Test
     public void selectsFourIndependentCostCenterViewsOnce() throws Exception {
-        for (String file : List.of("cost-center-report-review-testng.xml")) {
+        for (String file : List.of("additional/internal/reviews/modules/accounting/cost-center-report-review-testng.xml")) {
             var matches = entries(file).stream().filter(c -> c.getName().equals(TYPE)).toList();
             Assert.assertEquals(matches.size(), 1);
             Assert.assertEquals(

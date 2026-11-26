@@ -5,6 +5,22 @@ import org.testng.annotations.Test;
 
 public final class HrWorkspaceEntryTest {
     @Test
+    public void permitsStandardHttpsUpgradeButRequiresExplicitTrustForAnotherOrigin() {
+        String link = "http://hr.example.invalid";
+        String redirect = "https://workspace.example.invalid";
+        Assert.assertTrue(
+                HrWorkspace.trustedEntryOrigin(
+                        "https://hr.example.invalid/#/employees", link, null));
+        Assert.assertFalse(
+                HrWorkspace.trustedEntryOrigin(link, "https://hr.example.invalid", null));
+        Assert.assertFalse(
+                HrWorkspace.trustedEntryOrigin("https://hr.example.invalid:8443", link, null));
+        Assert.assertFalse(HrWorkspace.trustedEntryOrigin(redirect, link, null));
+        Assert.assertTrue(
+                HrWorkspace.trustedEntryOrigin(redirect + "/#/employees", link, redirect));
+    }
+
+    @Test
     public void hrHandoffPinsLinkOriginWithoutRetainingSsoParameters() {
         String erp = "https://tenant.example.invalid/erp/#/dashboard";
         String expected =

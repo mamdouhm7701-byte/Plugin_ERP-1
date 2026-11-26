@@ -12,7 +12,7 @@ public final class CreditLimitReportSuiteSelectionTest {
 
     @Test
     public void selectsCreditLimitValuesAndAgentMethodsOnce() throws Exception {
-        for (String file : List.of("credit-limit-report-review-testng.xml", "sales-testng.xml")) {
+        for (String file : List.of("additional/internal/reviews/modules/sales/credit-limit-report-review-testng.xml", "additional/internal/reviews/modules/sales/sales-testng.xml")) {
             var matches = entries(file).stream().filter(c -> c.getName().equals(TYPE)).toList();
             Assert.assertEquals(matches.size(), 1);
             Assert.assertEquals(

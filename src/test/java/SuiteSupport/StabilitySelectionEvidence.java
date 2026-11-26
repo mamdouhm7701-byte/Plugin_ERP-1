@@ -3,10 +3,11 @@
  */
 package SuiteSupport;
 
-import java.nio.file.*;
-import java.util.*;
 import org.json.JSONObject;
 import org.testng.xml.*;
+
+import java.nio.file.*;
+import java.util.*;
 
 public final class StabilitySelectionEvidence {
     private StabilitySelectionEvidence() {}
@@ -14,7 +15,24 @@ public final class StabilitySelectionEvidence {
     static void write(Path output, List<XmlSuite> suites, String provenance) throws Exception {
         var expected = new TreeSet<String>();
         var excluded = new TreeSet<String>();
-        for (var suite : suites)
+        collect(suites, expected, excluded);
+        excluded.removeAll(expected);
+        Files.writeString(
+                output.resolve("selection-manifest.json"),
+                new JSONObject(
+                                Map.of(
+                                        "expectedMethods",
+                                        expected,
+                                        "explicitlyExcludedMethods",
+                                        excluded,
+                                        "provenance",
+                                        provenance))
+                        .toString(2));
+    }
+
+    private static void collect(List<XmlSuite> suites, Set<String> expected, Set<String> excluded)
+            throws ClassNotFoundException {
+        for (var suite : suites) {
             for (var test : suite.getTests())
                 for (var type : test.getXmlClasses()) {
                     var includes =
@@ -31,16 +49,7 @@ public final class StabilitySelectionEvidence {
                         else excluded.add(identity);
                     }
                 }
-        Files.writeString(
-                output.resolve("selection-manifest.json"),
-                new JSONObject(
-                                Map.of(
-                                        "expectedMethods",
-                                        expected,
-                                        "explicitlyExcludedMethods",
-                                        excluded,
-                                        "provenance",
-                                        provenance))
-                        .toString(2));
+            collect(suite.getChildSuites(), expected, excluded);
+        }
     }
 }

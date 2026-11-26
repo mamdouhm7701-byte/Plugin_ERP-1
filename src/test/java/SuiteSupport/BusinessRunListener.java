@@ -13,6 +13,9 @@ public class BusinessRunListener extends NativeInteractiveSuiteListener {
     private BranchProfile ownedProfile;
     private Path runOutput;
     private boolean cleanupDeferred;
+    private Plugin_ERP.Util.RunPerformanceTimeline timing;
+    private Path measurementOutput;
+    private boolean preparationFailed;
     private final Map<String, String> previous = new LinkedHashMap<>();
 
     int resourceWorkerLimit(int requested, double freeGb, int cpus) {
@@ -44,6 +47,9 @@ public class BusinessRunListener extends NativeInteractiveSuiteListener {
         try {
             BusinessBranchCleanup.remove(Path.of("").toAbsolutePath(), profile, output);
             success = true;
+        } catch (org.openqa.selenium.TimeoutException uncertain) {
+            Plugin_ERP.Util.RunPerformance.unknownBranchResponse();
+            throw uncertain;
         } finally {
             Plugin_ERP.Util.RunPerformance.stage(
                     "cleanup", "owned-branch", System.nanoTime() - started, !success);
@@ -60,6 +66,9 @@ public class BusinessRunListener extends NativeInteractiveSuiteListener {
                             request, project, output, this::confirmedBranchCreated);
             success = true;
             return profile;
+        } catch (org.openqa.selenium.TimeoutException uncertain) {
+            Plugin_ERP.Util.RunPerformance.unknownBranchResponse();
+            throw uncertain;
         } finally {
             Plugin_ERP.Util.RunPerformance.stage(
                     "setup", "owned-branch", System.nanoTime() - started, !success);
@@ -75,6 +84,7 @@ public class BusinessRunListener extends NativeInteractiveSuiteListener {
     @Override
     public void alter(List<XmlSuite> suites) {
         Plugin_ERP.Util.Allur.AllureContextNoiseFilter.install();
+        Plugin_ERP.Util.RunPerformance.RequestScope measurements = null;
         try {
             var choice = selectBusiness();
             if (choice == null) {
@@ -82,6 +92,11 @@ public class BusinessRunListener extends NativeInteractiveSuiteListener {
                 System.out.println("Canceled. No business settings or tests changed.");
                 return;
             }
+            timing =
+                    new Plugin_ERP.Util.RunPerformanceTimeline(
+                            "Accepted run settings before planning/branch preparation; excludes"
+                                    + " user dialog time");
+            Plugin_ERP.Util.FixtureSharingSettings.sharedSalesBrowse();
             Path project = Path.of(System.getProperty("user.dir")).toAbsolutePath().normalize();
             acquire(project);
             TestSupport.WorkerStoreRuntime.workerMode();
@@ -104,9 +119,17 @@ public class BusinessRunListener extends NativeInteractiveSuiteListener {
                                     freeGb,
                                     Runtime.getRuntime().availableProcessors())
                             : choice.workers();
+            int resourceWorkers = workers;
             Path output = project.resolve("target/validation/business-" + UUID.randomUUID());
             runOutput = output;
             pinEvidenceOutput(output);
+            measurementOutput =
+                    Path.of(System.getProperty("erp.run.evidence.output", output.toString()));
+            Plugin_ERP.Util.RunPerformance.attachTimeline(measurementOutput, timing);
+            timing =
+                    Plugin_ERP.Util.RunPerformance.timeline(
+                            measurementOutput, "Accepted run settings");
+            measurements = Plugin_ERP.Util.RunPerformance.requests(measurementOutput, "setup");
             Files.createDirectories(output);
             Files.writeString(
                     output.resolve("run-settings.json"),
@@ -174,6 +197,9 @@ public class BusinessRunListener extends NativeInteractiveSuiteListener {
                                     choice.resourceProtection()),
                             output);
             BusinessSuiteScheduling.orderFinalSelection(planned);
+            RunSettingsEvidence.write(
+                    measurementOutput, choice, profile, resourceWorkers, workers, planned);
+            timing.mark("executionSchedulingStarted");
             suites.clear();
             suites.addAll(planned);
             set("erp.rerun.context", "");
@@ -190,6 +216,7 @@ public class BusinessRunListener extends NativeInteractiveSuiteListener {
                     "Branch: " + profile.expected().branchId() + "; profile: " + profile.name());
             System.out.println("Native TestNG run; evidence and coverage limits: " + output);
         } catch (Exception | AssertionError failure) {
+            preparationFailed = true;
             try {
                 onExecutionFinish();
             } catch (Exception | AssertionError cleanupFailure) {
@@ -197,6 +224,8 @@ public class BusinessRunListener extends NativeInteractiveSuiteListener {
             }
             throw new IllegalStateException(
                     "توقف التشغيل قبل بدء الاختبارات: " + failure.getMessage(), failure);
+        } finally {
+            if (measurements != null) measurements.close();
         }
     }
 
@@ -204,8 +233,18 @@ public class BusinessRunListener extends NativeInteractiveSuiteListener {
         return cleanupDeferred;
     }
 
+    String cleanedStatus() {
+        return "CLEANED";
+    }
+
     @Override
     public void onExecutionFinish() {
+        String completion = preparationFailed ? "SETUP_FAILED" : "NO_OWNED_BRANCH";
+        if (timing != null) timing.mark("finalCleanupStarted");
+        var measurements =
+                measurementOutput == null
+                        ? null
+                        : Plugin_ERP.Util.RunPerformance.requests(measurementOutput, "cleanup");
         try {
             if (ownedProfile != null) {
                 var profile = ownedProfile;
@@ -213,12 +252,18 @@ public class BusinessRunListener extends NativeInteractiveSuiteListener {
                 try {
                     if (StudioStopControl.stopOnly()) {
                         cleanupDeferred = true;
+                        completion = "CLEANUP_DEFERRED";
                         TestSupport.WorkerStoreRuntime.preserveRunForRecovery();
                     } else {
                         TestSupport.WorkerStoreRuntime.finishRun();
                         cleanupOwnedBranch(profile, runOutput);
+                        completion =
+                                preparationFailed
+                                        ? "SETUP_FAILED_" + cleanedStatus()
+                                        : cleanedStatus();
                     }
                 } catch (Exception | AssertionError failure) {
+                    completion = "RECOVERY_REQUIRED";
                     try {
                         BusinessBranchCleanup.recordPending(
                                 Path.of("").toAbsolutePath(), profile, runOutput);
@@ -231,6 +276,11 @@ public class BusinessRunListener extends NativeInteractiveSuiteListener {
                 }
             }
         } finally {
+            if (measurements != null) measurements.close();
+            if (timing != null && measurementOutput != null) {
+                timing.finish(completion);
+                Plugin_ERP.Util.RunPerformance.complete(measurementOutput);
+            }
             super.onExecutionFinish();
             previous.forEach(
                     (key, value) -> {

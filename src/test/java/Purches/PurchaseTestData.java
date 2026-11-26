@@ -47,6 +47,18 @@ final class PurchaseTestData implements AutoCloseable {
     }
 
     private boolean browsePairScope;
+    private String filterDatasetScope;
+
+    void withFilterFixtures(String group, Runnable action) {
+        String previous = filterDatasetScope;
+        filterDatasetScope = "class-filter-" + group + "-";
+        try {
+            action.run();
+        } finally {
+            filterDatasetScope = previous;
+        }
+    }
+
     private final TestSupport.ReadOnlyInvoiceSnapshot browseSnapshot =
             new TestSupport.ReadOnlyInvoiceSnapshot();
 
@@ -117,7 +129,9 @@ final class PurchaseTestData implements AutoCloseable {
     }
 
     private String fixtureScope() {
-        return browsePairScope ? "class-browse-pair-" : scenarioScope;
+        return filterDatasetScope != null
+                ? filterDatasetScope
+                : browsePairScope ? "class-browse-pair-" : scenarioScope;
     }
 
     PurchaseTestData(WebDriver driver) {
@@ -209,6 +223,10 @@ final class PurchaseTestData implements AutoCloseable {
 
     Record item(int index) {
         return definitions.item(index);
+    }
+
+    Record seededItem() {
+        return filterDatasetScope == null ? item(1) : definitions.stockedItem(1, false);
     }
 
     Record agent() {

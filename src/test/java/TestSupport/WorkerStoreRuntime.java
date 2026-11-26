@@ -47,6 +47,10 @@ public final class WorkerStoreRuntime {
 
     private WorkerStoreRuntime() {}
 
+    public static synchronized boolean active() {
+        return current != null;
+    }
+
     public static boolean workerMode() {
         String mode = Plugin_ERP.Util.PropertyReader.getProperty("fixture.stores.scope");
         mode = mode == null || mode.isBlank() ? "class" : mode.trim();
@@ -208,7 +212,23 @@ public final class WorkerStoreRuntime {
         if (lease == null) return null;
         if (lease.driver != driver)
             throw new IllegalStateException("Worker store access uses another class browser");
-        return lease.pool.borrow(lease.token, index, lease.access);
+        Run run;
+        synchronized (WorkerStoreRuntime.class) {
+            run = current;
+        }
+        int candidates =
+                run == null
+                        ? 0
+                        : (int)
+                                run.pools.values().stream()
+                                        .filter(pool -> pool != lease.pool)
+                                        .map(WorkerStorePool::availability)
+                                        .filter(
+                                                state ->
+                                                        state.releasedHealthy()
+                                                                && state.slots().contains(index))
+                                        .count();
+        return lease.pool.borrow(lease.token, index, lease.access, candidates);
     }
 
     public static void register(Path root, String module, String suffix) {
@@ -263,14 +283,22 @@ public final class WorkerStoreRuntime {
                                                 run.id,
                                                 "mode",
                                                 "worker",
+                                                "poolCount",
+                                                pools.size(),
                                                 "scopes",
                                                 pools.stream()
                                                         .map(WorkerStorePool::metrics)
                                                         .toList()))
                                 .toString(2));
             } catch (Exception | AssertionError evidenceFailure) {
+                Plugin_ERP.Util.RunPerformance.incomplete(run.output);
+                String evidence = System.getProperty("erp.run.evidence.output", "");
+                if (!evidence.isBlank())
+                    Plugin_ERP.Util.RunPerformance.incomplete(Path.of(evidence));
                 if (original != null) original.addSuppressed(evidenceFailure);
-                else throw evidenceFailure;
+                else
+                    Plugin_ERP.Bots.LogUtils.warn(
+                            "Worker store diagnostics incomplete; cleanup result unchanged");
             } finally {
                 synchronized (WorkerStoreRuntime.class) {
                     if (current == run) current = null;

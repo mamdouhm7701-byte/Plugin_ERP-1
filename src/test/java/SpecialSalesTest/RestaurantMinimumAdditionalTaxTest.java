@@ -24,6 +24,11 @@ public final class RestaurantMinimumAdditionalTaxTest extends SpecialSalesScenar
         return new Object[][] {{1}, {3}};
     }
 
+    @Override
+    protected boolean useDefaultDraft() {
+        return false;
+    }
+
     @Test(dataProvider = "quantities")
     public void savesMinimumAdditionalTaxPerUnitBeforeQuantity(int quantity) {
         var branch = BranchProfileReader.capture(driver, Duration.ofSeconds(30));
@@ -36,7 +41,8 @@ public final class RestaurantMinimumAdditionalTaxTest extends SpecialSalesScenar
         Assert.assertEquals(configuration.get("enabled"), true);
         number(configuration.get("rate"), "100");
         String price = branch.taxPolicy() == TaxPolicy.PRICE_INCLUDED ? "11.5" : "10";
-        var values = TestSupport.PolicyItemRecipe.create(data.itemValues(), price, false);
+        var values =
+                TestSupport.PolicyItemRecipe.create(data.itemValuesInDefaultStore(), price, false);
         values.put("isAdditionalTaxable", true);
         var subject = data.fixture("minimum-additional-item", "Items", values);
         var storedItem = data.read(subject);

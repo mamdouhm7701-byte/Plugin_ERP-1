@@ -44,6 +44,16 @@
                     <include name="reviewPurchaseInvoice" />
                 </methods>
             </class>
+            <class name="Purches.PurchaseNetBasedDraftTest">
+                <methods>
+                    <include name="movementDiscountAndVatMatchIndependentRecipe" />
+                </methods>
+            </class>
+            <class name="Purches.PurchaseSmokeTest">
+                <methods>
+                    <include name="savesOwnedCreditPurchase" />
+                </methods>
+            </class>
         </classes>
     </test>
 </suite>

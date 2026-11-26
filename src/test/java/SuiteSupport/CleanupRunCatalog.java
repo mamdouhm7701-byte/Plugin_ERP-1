@@ -2,9 +2,11 @@
 package SuiteSupport;
 
 import Plugin_ERP.BranchProfiles.*;
+
+import org.json.*;
+
 import java.nio.file.*;
 import java.util.*;
-import org.json.*;
 
 final class CleanupRunCatalog {
     record Journal(
@@ -75,6 +77,8 @@ final class CleanupRunCatalog {
 
     record Inventory(List<Entry> entries, List<String> warnings) {}
 
+    private static final Set<String> HR_JOURNALS =
+            Set.of("hr-case-fixtures", "hr-case-movements", "hr-case-payrolls");
     private static final Set<String> AUDITS =
             Set.of(
                     "dealer-page-records",
@@ -197,6 +201,7 @@ final class CleanupRunCatalog {
                 String folder = dir.getFileName().toString();
                 if (!folder.endsWith("-fixtures")
                         && !folder.endsWith("-attempts")
+                        && !HR_JOURNALS.contains(folder)
                         && !AUDITS.contains(folder)) continue;
                 try (var paths = Files.list(dir)) {
                     for (var file :
@@ -230,7 +235,10 @@ final class CleanupRunCatalog {
             for (Object value : rows) {
                 var row = (JSONObject) value;
                 boolean same =
-                        profile.expected().origin().equals(row.optString("origin"))
+                        (HR_JOURNALS.contains(folder)
+                                        || profile.expected()
+                                                .origin()
+                                                .equals(row.optString("origin")))
                                 && profile.expected().branchId().equals(row.optString("branchId"));
                 matches |= same;
                 mixed |= !same;
@@ -250,7 +258,7 @@ final class CleanupRunCatalog {
             }
             if (!matches) continue;
             String module =
-                    AUDITS.contains(folder)
+                    AUDITS.contains(folder) || HR_JOURNALS.contains(folder)
                             ? folder
                             : folder.replaceFirst("-(fixtures|attempts)$", "");
             String suffix = file.getFileName().toString().replaceFirst("\\.json$", "");
@@ -358,6 +366,9 @@ final class CleanupRunCatalog {
             case "basic-data" -> "البيانات الأساسية";
             case "worker-store-lease" -> "ملكية مخازن التجهيز المشتركة";
             case "worker-store" -> "مخازن التجهيز وحساباتها";
+            case "hr-case-fixtures" -> "بيانات شؤون الموظفين";
+            case "hr-case-movements" -> "حركات شؤون الموظفين";
+            case "hr-case-payrolls" -> "رواتب شؤون الموظفين";
             default -> "سجل يحتاج مراجعة: " + module;
         };
     }

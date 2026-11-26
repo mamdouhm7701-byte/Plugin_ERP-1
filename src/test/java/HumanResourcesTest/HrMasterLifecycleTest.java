@@ -98,7 +98,17 @@ public final class HrMasterLifecycleTest extends HrCaseTest {
         String updated = data.name("changed-notes");
         page.notes(updated);
         page.save();
-        var actual = page.record(screen, saved.name());
+        var actual =
+                new org.openqa.selenium.support.ui.WebDriverWait(
+                                driver, java.time.Duration.ofSeconds(20))
+                        .withMessage("Updated definition notes were not persisted")
+                        .until(
+                                d -> {
+                                    var record = page.record(screen, saved.name());
+                                    return record != null && updated.equals(record.get("notes"))
+                                            ? record
+                                            : null;
+                                });
         Assert.assertEquals(actual.get("id"), saved.id());
         Assert.assertEquals(actual.get("notes"), updated);
     }

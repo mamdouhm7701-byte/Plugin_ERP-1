@@ -37,25 +37,25 @@
             </class>
             <class name="Invoice.SalesListCoverageTest">
                 <methods>
-                    <include name="editActionOpensTheSelectedOwnedOrder" />
-                    <include name="confirmingOrderDeletionFromListRemovesOnlyTheOrder" />
-                    <include name="previewOpensTheSelectedOwnedInvoice" />
-                    <include name="returnActionKeepsTheSelectedInvoiceAsSource" />
                     <include name="cancellingOrderDeletionFromListKeepsTheOrder" />
-                    <include name="invoiceWithoutAttachmentShowsEmptyFolder" />
-                    <include name="printActionShowsTheSelectedOwnedInvoice" />
-                    <include name="clearingNotesRestoresBothOwnedInvoices" />
-                    <include name="conflictingCodeAndNotesRecoverWhenBothMatch" />
                     <include name="clearingCodeRestoresOwnCustomerScope" />
+                    <include name="clearingNotesRestoresBothOwnedInvoices" />
+                    <include name="confirmingOrderDeletionFromListRemovesOnlyTheOrder" />
+                    <include name="conflictingCodeAndNotesRecoverWhenBothMatch" />
                     <include name="dateRangeWithoutOwnRecordsClearsStaleRows" />
                     <include name="documentTypeFilterSeparatesOwnedSalesDocuments" />
+                    <include name="editActionOpensTheSelectedOwnedOrder" />
                     <include name="exactCodeFilterFindsOwnedDocument" />
                     <include name="exportsOwnFilteredListToExcel" />
                     <include name="exportsOwnFilteredListToPdf" />
+                    <include name="invoiceWithoutAttachmentShowsEmptyFolder" />
                     <include name="notesFilterFindsOwnedDocument" />
                     <include name="ownCustomerFilterReturnsOnlyOwnDocuments" />
                     <include name="ownedAgentFilterKeepsOnlyOwnDocuments" />
                     <include name="paymentStatusesMatchOwnedAmounts" />
+                    <include name="previewOpensTheSelectedOwnedInvoice" />
+                    <include name="printActionShowsTheSelectedOwnedInvoice" />
+                    <include name="returnActionKeepsTheSelectedInvoiceAsSource" />
                     <include name="singleDayDateRangeKeepsOwnDocuments" />
                     <include name="sortingCodeKeepsOwnedRecords" />
                     <include name="unmatchedCodeShowsNoOwnDocuments" />

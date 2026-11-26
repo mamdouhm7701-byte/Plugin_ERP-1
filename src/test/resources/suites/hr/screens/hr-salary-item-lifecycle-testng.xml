@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- شرح الملف: تعديل نوع وطبيعة بند راتب؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!-- شرح الملف: بنود الرواتب؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="تعديل نوع وطبيعة بند راتب" parallel="none" configfailurepolicy="continue">
+<suite name="بنود الرواتب" parallel="none" configfailurepolicy="continue">
     <listeners />
-    <test name="تعديل نوع وطبيعة بند راتب" preserve-order="true">
+    <test name="بنود الرواتب" preserve-order="true">
         <classes>
             <class name="HumanResourcesTest.HrSalaryItemLifecycleTest">
                 <methods>

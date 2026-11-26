@@ -1,5 +1,33 @@
 # Decisions, risks and open questions
 
+## 2026-11-26 — Public selection is one file per screen and module
+
+The user explicitly requested one file per screen, one per module and Smoke, Sanity, E2E and Regression. Supporting scenario families join their screen selection. Journeys spanning multiple screens join the module aggregate and applicable main levels. Compatibility XML that existing launchers or focused planning contracts still consume is retained under internal maintenance, outside the public catalogue. A module with one screen retains both requested entries even when their method selections match. Historical selections remain readable; selecting a retired public review requires choosing the current screen or module.
+
+## 2026-11-26 — Retain distinct review selections under their modules
+
+A subset of an existing screen suite is still useful when it carries independent method filters, parameters or lifecycle listeners. Move such selections into reviews beneath their owning module, business activity or HR area. Keep operational launchers at the root and preserve their dependencies. Reject generic ERP review combinations and remote dispatch that were unsupported before the move. Preserve old saved selection names through an explicit path alias map.
+
+## 2026-11-19 — Feature-tour timing verification on Test
+
+Use the read-only sales-list filter toggle as the functional continuation check. Treat deliberate invocation of the real tour in a disposable tab as controlled timing evidence. A landing-page appearance must be observed before it can be reported as spontaneous. The probe operated within Test and used no business fixture or preference changes.
+
+## 2026-11-19 — GitHub connection diagnostics
+
+Use the failing read endpoint and GitHub CLI's HTTP status to distinguish connection issues. A confirmed missing ref gets exact-branch guidance. Ambiguous 404 responses retain both absence and access as possibilities. UI messages use fixed text instead of exposing raw CLI output. Dispatch behavior remains subject to the existing ambiguous-send guard.
+
+## 2026-11-18 - Custom bouquet composition in mixed POS invoices
+
+The user approved the simple bouquet Story, confirming fixed existing flower prices times chosen quantities, an editable printed group name, group name/total only in print, and inventory consumption from the flowers. The user then explicitly required ordinary items alongside grouped items in the same invoice; r1.1 records this instruction without changing the earlier approved pricing rules.
+
+Read-only inspection was on Cloud Demo. The user corrected the missing-default-customer setup; the assistant did not alter tenant data. UI-D1 proposes one composition dialog and per-group editing. It awaits design approval before manual cases. Component stock/cost/tax links must survive visual grouping; current backend transaction-specific composition support and full print templates remain unverified. See [Story](../features/POS-BOUQUET-001/USER_STORY.md), [approval](../features/POS-BOUQUET-001/APPROVAL.md), and [design](../features/POS-BOUQUET-001/UI_DESIGN.md).
+
+## 2026-11-17 - Approve and implement MIN-PERF-D1 locally
+
+The user approved chat design MIN-PERF-D1 and authorized its implementation plus appropriate local tests only. Preserve purchase/general-property precedence and existing worker allocation/cleanup protections. The sales switch now controls sales only; historical issue replay requires compatible effective sharing evidence rather than silently adopting new semantics.
+
+Add observability to existing components before deciding on logical leases. Candidate resources are metadata observations, not safety proof or measured savings. No new live qualification or performance gain is established. HR optimization, broader sharing and live/CI/commit/push remain outside this authorization. See [implementation and verification](../testing/MIN_PERF_D1.md).
+
 ## 2026-11-15 - Keep current linked return behavior
 
 The user confirmed that the existing discount and other return rules stay in scope for regression, without a new calculation rule. Compare equivalent partial returns using the current removal flow and the proposed selection flow. Full Story r2 approval is pending.
@@ -367,3 +395,76 @@ Cloud/Demo، نشاط عام، ضريبة على الصافي، خصم حركة 
 The Studio entry point is shared with ERP. HR package membership, session setup, and serial execution remain independent of ERP branch creation and ERP policy matrices. The runner uses the active branch after login, so the selected account must be a test account with suitable HR permissions. On Studio launches, the HR origin must match the authenticated ERP workspace link; a redirect to another origin is rejected. Keep run-created recovery journals and report an unconfirmed cleanup on pending journals or failed teardown. Live HR qualification on additional tenant environments and automated remote execution were not part of this change.
 
 The user subsequently requested HR as a primary card and coverage inside all four normal levels. Desktop/Studio and GitHub normal level runs now append the appropriate HR stage after ERP cleanup, under the same workspace lock. The selected account is reused for HR. Stopped or cleanup-blocked ERP runs do not start the next stage. HR failure results are retained in Allure and the HR TestNG output. The existing saved ERP issue replay remains scoped to its captured ERP cases.
+
+## 2026-11-15 — HR follows the normal run lifecycle
+
+The user requested the same treatment as the other integrated modules. Desktop, Studio and GitHub now prepare one branch and include HR in the normal success, failure, stop, reporting and cleanup lifecycle. HR verifies the prepared branch before and after entering its workspace. Shared HR fixtures retain serial scheduling. Cross-origin HR journals are displayed by the owned branch ID for review, while the standard cleanup action preserves them for HR recovery.
+
+The user removed the manual Studio login URL field and chose standard module placement for HR. The saved tenant determines the local target. Historical replays retain the original URL comparison to prevent a change of target.
+
+The user clarified that removing the field must preserve URL handling in the run request. An explicit local request URL takes precedence over tenant configuration for every module. The original target remains locked for saved failure replay.
+
+HR startup recovery is limited to one fresh browser attempt after a timeout and runs before any scenario fixtures are created. Dashboard readiness requires the mounted view and authenticated session.
+
+The user specified that recovery must keep the ERP session and click the HR link again. Reopen only when the original ERP window and exactly one newly opened HR window can be identified.
+
+The recorded HR E2E run reopened the tab in both failing class setups and then timed out at workspace entry again. Keep the origin and authentication checks. Capture a sanitized entry classification before changing recovery behavior further.
+
+The recovery click now runs after reloading the original ERP page and checking that its session is authenticated. Clear Chromium HTTP cache when available. Preserve cookies and browser storage.
+
+The next saved run reported an unexpected HR origin before and after recovery. Permit standard same-host HTTPS upgrades and explicitly configured tenant HR origins. Pin the final verified origin and retain ERP branch verification before fixtures. The saved run does not identify the actual destination.
+
+Authorized live verification showed that HR has a separate branch menu and may open its default branch after ERP selects a test branch. Selecting the prepared branch in that menu and reloading did not confirm activation. Keep the existing fixture guard until the test branch can be verified in the HR session.
+
+The follow-up confirmed that a native pointer click activated the exact generated branch name while HR returned a different ID. Use the unique generated branch name to verify activation, pin the HR identity for fixture operations, and retain the ERP identity for branch cleanup.
+
+The subsequent full-run review found 117 dependent skips from one branch activation timeout. Permit one navigation recovery before fixtures, keep exact branch identity guards, and retain the first error if recovery fails. Payroll detail print evidence must be interpreted as an employee block with a labeled total. The table-row assumption generated two false failures.
+
+The authorized complete HR replay encountered a transient Chrome renderer session-creation failure before 16 attachment invocations. Permit one retry for that specific initial local session error. Do not classify it as an application defect. Preserve the full run and match each skipped invocation to its successful recovery replay when reporting consolidated results.
+
+The latest Test Smoke destination differs from its anchor origin by port. Use the observed destination as an explicit local trust setting. After correcting that setting, the HR service still rejects ERP host authentication with HTTP 400. Preserve that rejection and branch guards while obtaining a matching HR deployment or application authentication configuration.
+
+
+## 2026-11-18 — Stop MIN-PERF-D1 comparison on baseline cleanup failure
+
+Follow the explicit six-run authorization and fail-closed cleanup condition. Fourth run (pre-D1 A2) passed all 12 cases but left four of six stores without confirmed removal and six recovery journals; branch cleanup is RECOVERY_REQUIRED. Preserve exact ownership evidence and original journals, stop the remaining two runs, and make no speedup claim from one complete pair. Do not infer a D1 regression or run recovery from this failure. Detailed exception message was not captured by the temporary adapter; root cause remains unverified. The global source baseline is not advanced.
+
+
+## 2026-11-18 — Preserve failed timing and recover only exact fourth-run ownership
+
+Apply the new explicit recovery/continuation authorization only to the fourth run and remaining two runs. Existing guarded recovery succeeded; preserve the original failed lifecycle as failed and record recovery separately. Service HTTP 500 is proven from the original journal, but its hidden database inner cause is not. Correct the temporary observer logging without speculative retries, fixture changes or application edits. Continue only after deletion and memory gate confirmation. Final state: six runs executed, all owned branches deleted, two valid paired lifecycle samples; no three-pair speedup conclusion.
+
+
+## 2026-11-18 — Keep the measured browse-pair sharing scope isolated
+
+SALES-BROWSE-AB-B1 produced three positive paired observations (25.47–31.71% total wall savings) with unchanged pinned B code, 14 versus two browse invoices, successful dataset integrity checks and all six normal cleanups. Prefer the existing opt-in sales browse switch for this measured scope; do not infer full Regression/purchase certification, change defaults or broaden eligibility from this experiment. Resource pauses/host load limit causal claims. Keep Logical Leases deferred; the experiment measures sales fixture sharing and does not establish an additional pool-allocation saving. Preserve prior Smoke recovery evidence and the global analysis baseline.
+
+
+## 2026-11-18 — Bind the approved sales default to concrete cases
+
+User authorized default class sharing only for the seven measured cases. Use exact concrete class plus method qualification, bound to each fixture instance; do not globally set class scope or expand InvoiceListTestCases/other methods by default. Existing explicit case opt-out and legacy class opt-ins remain. Record policy metadata as sharing version 3 and refuse incompatible v2 replay. Keep purchasing, pagination, worker allocation, locks, ownership and recovery protections unchanged. Verify locally only; benchmark history stays pinned to its old B snapshot and no new live result is inferred.
+
+
+## 2026-11-18 — Apply explicit resource override to one qualification only
+
+The user instructed disabling the resource blocker for the authorized new-default live round. Pass ResourceProtection false to that run choice, without changing global resource policy or bypassing workspace/data/capacity/cleanup protections. Verify the actual default with no sales/general overrides; preserve exact ten-case scope. Observed ten passes and complete normal cleanup. All seven qualified browse methods resolved to shared class data; the unqualified sales control did not. Purchase resolver stayed case. Record the changed resource setting as a limit on performance comparisons; no broader qualification inferred.
+
+
+## 2026-11-18 — حدود NON-HR-PERF-D1
+
+تنفيذ التحسينات المثبتة بالعقود فقط: `fixture.master.browse.scope=class` للاستدعاءات الصريحة في سبعة كلاسات قراءة؛ `fixture.purchase.filters.scope=case` افتراضيًا مع `class` اختياري؛ `suite.activityMasters.parallel=false` افتراضيًا مع قائمة سبعة كلاسات فقط عند التفعيل. مفتاح العزل العام `case` يلغي مشاركتي البيانات الجديدتين. لا مشاركة لحساب فرعي أو رصيد صنف أو مستند قابل للتعديل. المخزن الثاني يظل شاهدًا في الاختبارات التي تتحقق من عدم التأثير عليه.
+
+المراجع في E2E مجهزة عبر API بالفعل؛ خطوات المستندات في رحلة UI نفسها لا تُحذف، ولا يُخمن payload للقيد أو الجرد. لا توسيع عام للأقفال ولا حذف لقراءة تأكيد أو سجل استرجاع. إصدار عقد المشاركة 4 يمنع replay مختلف الإعدادات. التأهيل الحي ذو المراحل الثلاث و37 تشغيلًا اقتراح غير منفذ؛ لا يُستنتج تحسن زمني من انخفاض عدد سجلات stub. انظر [تفاصيل التنفيذ](../testing/NON_HR_PERFORMANCE_20261118.md).
+
+## 2026-11-18 — Dismiss the optional feature tour through its own controls
+
+User requested closing the new-feature tour whenever present and proceeding normally when absent. Use the verified ERP-specific Intro.js tooltip and native Next/Close sequence in the existing browser decorator, covering late appearance without changing each Page Object. Do not click generic confirmation buttons, remove DOM overlays, invoke private tour APIs or persist dismissal preferences. Absent-tour handling has no added wait; a stuck visible tour fails after five seconds. Local synthetic contracts passed; current assets were inspected read-only, and no live suite was rerun. Keep original failure evidence and the repository-wide historical analysis baseline.
+
+Follow-up: retained failures demonstrate that checking only before native actions does not cover readiness waits, and native clicks can fail when scroll lock leaves the tour offscreen. Supersede that mechanism with a document-local observer invoking only the verified tooltip's own Next/Close handlers. This narrow scripted interaction is limited to optional test-interfering application chrome; business interactions remain native, generic confirmations remain untouched, and the application's exit handler performs cleanup. No private API, DOM removal or stored opt-out is used. Reinstall after document/context changes; never use a competing WebDriver thread. Permit one retry only for a native click explicitly intercepted by a tour receiver, retaining the original failure if the retry fails. Synthetic real-browser proof covers the previously missed wait-only timing path; existing ERP failures and incomplete cleanup remain historical, unresolved evidence.
+
+
+## 2026-11-19 — توقف NON-HR-PERF-Q1 عند خط الأساس
+
+المستخدم وافق على خطة 37 تشغيلًا، ثم استثنى حماية الموارد صراحةً لهذه الخطة. طُبق `resourceProtection=false` على اختيار التشغيل فقط، دون تغيير الافتراضي العام أو حواجز السعة والملكية والتنظيف.
+
+أول A فشل في متطلبات فلاتر المشتريات: `saved.get("paid")` أعطى null قبل تحقق UI في الحالات الثمانية. نجحت حالات ضبط الحفظ والعزل والمبيعات والسياسات، واكتمل تنظيف الفرع والمخازن دون معلقات. توقف التأهيل طبقًا لشرط نجاح المرحلة؛ لا بدء B أو الـ36 الباقية. لا تعويض null بصفر أو إضعاف assertion، ولا استنتاج سبب ERP الخلفي أو سرعة من هذه العينة. يلزم توثيق عقد قراءة المدفوع قبل إعادة المقارنة بنسخة ثابتة. [الأدلة والحدود](../testing/NON_HR_PERF_Q1_20261119.md).

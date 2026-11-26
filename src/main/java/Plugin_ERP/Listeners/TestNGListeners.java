@@ -10,16 +10,18 @@ import Plugin_ERP.Util.Allur.AllureEnvironment;
 import Plugin_ERP.Util.Allur.AllureReportPolicy;
 import Plugin_ERP.Util.PropertyReader;
 import Plugin_ERP.Util.ScreenShotsUtils;
+
+import org.openqa.selenium.WebDriver;
+import org.testng.IExecutionListener;
+import org.testng.ITestListener;
+import org.testng.ITestResult;
+
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
-import org.openqa.selenium.WebDriver;
-import org.testng.IExecutionListener;
-import org.testng.ITestListener;
-import org.testng.ITestResult;
 
 public class TestNGListeners
         implements IExecutionListener,
@@ -52,9 +54,10 @@ public class TestNGListeners
             String outputDirectory) {
         if (suites.stream().allMatch(suite -> suite.getAllMethods().isEmpty())) {
             System.out.println(
-                    "No test cases were selected. IntelliJ may have rerun configuration "
-                            + "methods only (setup/fixtures/cleanup). Use Alt+Shift+F10 > ERP - Business run "
-                            + "or run an actual @Test method; no business checks ran in this selection.");
+                    "No test cases were selected. IntelliJ may have rerun configuration methods"
+                        + " only (setup/fixtures/cleanup). Use Alt+Shift+F10 > ERP - Business run"
+                        + " or run an actual @Test method; no business checks ran in this"
+                        + " selection.");
             return;
         }
         if (!Plugin_ERP.Util.Allur.ReportMail.enabled() || !hasAllureResults()) return;
@@ -70,7 +73,8 @@ public class TestNGListeners
                 LogUtils.info(
                         "sent".equals(System.getProperty("report.mail.last.status"))
                                 ? "SMTP accepted summary and Allure/TestNG delivery."
-                                : "SMTP accepted summary; large report delivery incomplete. See target/report-mail/deliveries.");
+                                : "SMTP accepted summary; large report delivery incomplete. See"
+                                        + " target/report-mail/deliveries.");
             } finally {
                 try (var paths = Files.walk(mailReport)) {
                     for (Path path : paths.sorted(java.util.Comparator.reverseOrder()).toList())
@@ -83,7 +87,8 @@ public class TestNGListeners
             LogUtils.error(
                     "Report email failed ("
                             + failure.getClass().getSimpleName()
-                            + "). Check mail configuration, connectivity and attachment size; reports remain local.");
+                            + "). Check mail configuration, connectivity and attachment size;"
+                            + " reports remain local.");
         }
     }
 
@@ -155,7 +160,9 @@ public class TestNGListeners
     public void onExecutionFinish() {
         Plugin_ERP.Util.RunPerformance.complete();
         System.out.println(">>> Execution Finished");
-        Plugin_ERP.Util.Allur.RunFailureOverview.generate();
+        try (var reporting = Plugin_ERP.Util.RunPerformance.reporting("failure-summary")) {
+            Plugin_ERP.Util.Allur.RunFailureOverview.generate();
+        }
 
         try {
             WebDriverFactory.quitDriver();
@@ -168,7 +175,8 @@ public class TestNGListeners
         if (!AllureReportPolicy.current().generate()) {
             LogUtils.info("Automatic Allure HTML generation disabled; raw results retained.");
         } else if (hasAllureResults()) {
-            try {
+            try (var reporting =
+                    Plugin_ERP.Util.RunPerformance.reporting("allure-detached-launch")) {
                 AllureBinaryManger.generateAndOpenDetached();
             } catch (Exception e) {
                 LogUtils.error(
@@ -177,6 +185,7 @@ public class TestNGListeners
         } else {
             LogUtils.info("No Allure test results were produced; report generation skipped.");
         }
+        Plugin_ERP.Util.RunPerformance.complete();
     }
 
     private boolean hasAllureResults() {

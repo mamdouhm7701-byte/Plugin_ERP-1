@@ -10,7 +10,29 @@ import java.util.*;
 import java.util.function.Function;
 
 public final class RunCodeFingerprint {
+    static final String REFERENCE_PROPERTY = "erp.run.codeFingerprintReference";
+
+    private static final List<String> VERIFIED_CLASSES =
+            List.of(
+                    "SuiteSupport/BusinessStabilityChild.class",
+                    "SuiteSupport/RunCodeFingerprint.class",
+                    "TestSupport/InvoiceCreationGuard.class",
+                    "TestSupport/InvoiceReferenceLookup.class",
+                    "Invoice/SalesFixtureCreation.class",
+                    "Purches/PurchaseFixtureCreation.class",
+                    "Invoice/OwnedReportPosting.class",
+                    "Invoice/PostingFailureState.class");
+
     private RunCodeFingerprint() {}
+
+    // Run from the project root with the fresh Maven output first on the classpath.
+    public static void main(String[] args) throws Exception {
+        var reference = capture(Path.of("").toAbsolutePath());
+        var differences = differences(reference, reference);
+        if (!differences.isEmpty())
+            throw new IllegalStateException("Incomplete code fingerprint: " + differences);
+        Files.writeString(Path.of(args[0]), reference.toString(2), StandardOpenOption.CREATE_NEW);
+    }
 
     static JSONObject capture(Path project) {
         try {
@@ -48,13 +70,7 @@ public final class RunCodeFingerprint {
             if (Files.isRegularFile(file)) hash.update(Files.readAllBytes(file));
         }
         var loaded = new JSONObject();
-        for (String resource :
-                List.of(
-                        "SuiteSupport/BusinessStabilityChild.class",
-                        "TestSupport/InvoiceCreationGuard.class",
-                        "TestSupport/InvoiceReferenceLookup.class",
-                        "Invoice/SalesFixtureCreation.class",
-                        "Purches/PurchaseFixtureCreation.class")) {
+        for (String resource : VERIFIED_CLASSES) {
             try (var bytes =
                     RunCodeFingerprint.class.getClassLoader().getResourceAsStream(resource)) {
                 if (bytes != null)
@@ -74,9 +90,55 @@ public final class RunCodeFingerprint {
                 .put(
                         "patchScope",
                         "git diff HEAD including staged changes, plus untracked paths and contents;"
-                            + " excludes ignored files")
+                                + " excludes ignored files")
                 .put("loadedClassSha256", loaded)
                 .put("capturedAt", java.time.Instant.now().toString());
+    }
+
+    static List<String> differences(JSONObject reference, JSONObject actual) {
+        if (!reference.optBoolean("available") || !actual.optBoolean("available"))
+            return List.of("Git fingerprint unavailable");
+
+        var mismatches = new ArrayList<String>();
+        for (String field : List.of("gitSha", "dirty", "localPatchSha256")) {
+            if (!reference.has(field) || !Objects.equals(reference.opt(field), actual.opt(field)))
+                mismatches.add(field);
+        }
+        var expectedClasses = reference.optJSONObject("loadedClassSha256");
+        var actualClasses = actual.optJSONObject("loadedClassSha256");
+        for (String name : VERIFIED_CLASSES) {
+            String expected = expectedClasses == null ? "" : expectedClasses.optString(name);
+            String observed = actualClasses == null ? "" : actualClasses.optString(name);
+            if (!expected.matches("[a-f0-9]{64}") || !expected.equals(observed))
+                mismatches.add(name);
+        }
+        return mismatches;
+    }
+
+    static void verifyLaunch(Path project, Path output) throws Exception {
+        String referencePath = System.getProperty(REFERENCE_PROPERTY, "");
+        if (referencePath.isBlank()) {
+            write(project, output);
+            return;
+        }
+
+        var actual = capture(project);
+        var reference = new JSONObject(Files.readString(Path.of(referencePath)));
+        var mismatches = differences(reference, actual);
+        var verification =
+                new JSONObject()
+                        .put("matched", mismatches.isEmpty())
+                        .put("differences", mismatches)
+                        .put("reference", reference)
+                        .put("execution", actual);
+        Files.createDirectories(output);
+        Files.writeString(
+                output.resolve("code-fingerprint.json"),
+                verification.toString(2),
+                StandardOpenOption.CREATE_NEW);
+        if (!mismatches.isEmpty())
+            throw new IllegalStateException(
+                    "Run blocked by code fingerprint mismatch: " + mismatches);
     }
 
     public static void write(Path project, Path output) {

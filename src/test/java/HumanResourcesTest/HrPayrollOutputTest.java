@@ -44,8 +44,7 @@ public final class HrPayrollOutputTest extends HrCaseTest {
                                                             employee.name()
                                                                     .replaceAll("\\s+", ""))),
                     "طباعة صف الراتب لا تعرض بيانات موظف التجربة");
-            HrReportAssertions.rowAmount(
-                    cells, HrReportAssertions.employeeRow(cells, employee.name()), "3000");
+            HrReportAssertions.payrollDetail(cells, employee.name(), "3000");
         }
     }
 }

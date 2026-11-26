@@ -67,6 +67,14 @@ final class StudioGitHubRun {
     }
 
     synchronized JSONObject start(JSONObject input) {
+        if (input.optBoolean("shareSalesBrowseData")
+                || !"case".equals(input.optString("paginationScope", "case"))
+                || input.has("masterBrowseScope")
+                || input.has("purchaseFilterScope")
+                || input.has("parallelActivityMasters"))
+            throw new IllegalArgumentException(
+                    "مشاركة بيانات الاستعراض وPagination متاحة محليًا فقط؛ اقفلها قبل تشغيل"
+                            + " GitHub");
         if (!input.optString("rerunSource").isEmpty())
             throw new IllegalArgumentException(
                     "إعادة المشاكل المحفوظة بتتجهّز محليًا؛ جهّز تشغيل GitHub عادي لو عايز تعيد"

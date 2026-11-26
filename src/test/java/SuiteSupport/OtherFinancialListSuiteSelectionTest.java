@@ -21,8 +21,8 @@ public final class OtherFinancialListSuiteSelectionTest {
                         "supplierToCustomerTransferDisplaysBothDealersInTheirOwnColumns");
         for (String file :
                 List.of(
-                        "other-financial-list-review-testng.xml",
-                        "financial-movements-testng.xml")) {
+                        "additional/internal/reviews/modules/finance/other-financial-list-review-testng.xml",
+                        "additional/internal/reviews/modules/finance/financial-movements-testng.xml")) {
             var matches = entries(file).stream().filter(c -> c.getName().equals(TYPE)).toList();
             Assert.assertEquals(matches.size(), 1);
             var names =

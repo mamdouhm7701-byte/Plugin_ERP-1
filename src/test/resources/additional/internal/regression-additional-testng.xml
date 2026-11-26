@@ -9,8 +9,8 @@
 -->
 <suite name="Regression - Basic data and general journal" parallel="none" configfailurepolicy="continue">
     <suite-files>
-        <suite-file path="../../basic-data-testng.xml"/>
-        <suite-file path="../../general-accounting-testng.xml"/>
+        <suite-file path="reviews/modules/basic-data/basic-data-testng.xml"/>
+        <suite-file path="reviews/modules/accounting/general-accounting-testng.xml"/>
     </suite-files>
 
 </suite>

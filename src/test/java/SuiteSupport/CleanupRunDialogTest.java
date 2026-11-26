@@ -1,11 +1,12 @@
 /* شرح الملف: يثبت دون الاتصال بالبرنامج أن التنظيف يقتصر على الفرع المسجل، ويحافظ على السجلات عند الفشل ويرفض تشغيلًا متداخلًا أو معاينة قديمة. */
 package SuiteSupport;
 
-import java.nio.file.*;
-import java.util.*;
 import org.json.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import java.nio.file.*;
+import java.util.*;
 
 public final class CleanupRunDialogTest {
     private static final String PROFILE = "business-0123456789abcdef",
@@ -21,7 +22,11 @@ public final class CleanupRunDialogTest {
                         + ORIGIN
                         + "\nbranchId="
                         + BRANCH
-                        + "\nactivityType=Restaurant\ndiscountLevel=Transaction\ntaxPolicy=NetBased\nstocktakingMethod=Periodic\n");
+                        + "\n"
+                        + "activityType=Restaurant\n"
+                        + "discountLevel=Transaction\n"
+                        + "taxPolicy=NetBased\n"
+                        + "stocktakingMethod=Periodic\n");
         Path registry = Files.createDirectories(root.resolve("config/business-branch-state"));
         Files.writeString(
                 registry.resolve("0123456789abcdef.json"),
@@ -121,6 +126,22 @@ public final class CleanupRunDialogTest {
         var refused = CleanupRunCatalog.load(root);
         Assert.assertTrue(refused.entries().isEmpty());
         Assert.assertFalse(refused.warnings().isEmpty());
+    }
+
+    @Test
+    public void hrJournalFromWorkspaceOriginIsShownAndHoldsTheErpBranch() throws Exception {
+        Path root = project();
+        Path file = journal(root, "hr-case-payrolls", BRANCH);
+        var rows = new JSONArray(Files.readString(file));
+        rows.getJSONObject(0).put("origin", "https://hr.example.invalid");
+        Files.writeString(file, rows.toString());
+        journal(root, "hr-case-movements", "other-branch");
+
+        var entry = CleanupRunCatalog.load(root).entries().getFirst();
+        Assert.assertEquals(entry.journals().size(), 1);
+        Assert.assertEquals(entry.journals().getFirst().module(), "hr-case-payrolls");
+        Assert.assertFalse(entry.journals().getFirst().supported());
+        Assert.assertTrue(BusinessBranchCleanup.pendingRecovery(root, BRANCH));
     }
 
     @Test

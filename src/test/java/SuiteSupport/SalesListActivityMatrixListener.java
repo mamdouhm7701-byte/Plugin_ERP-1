@@ -12,7 +12,7 @@ import org.testng.xml.XmlSuite;
 public class SalesListActivityMatrixListener extends BusinessMatrixSuiteListener {
     static final String FILE = "sales-list-activity-matrix-testng.xml";
     private static final String REVIEW =
-            "XML:suites/modules/sales/sales-list-all-activities-testng.xml";
+            "XML:additional/internal/sales-list-all-activities-testng.xml";
 
     @Override
     List<BusinessRegressionMatrix.Round> planRounds(Path folder) throws Exception {

@@ -12,6 +12,12 @@
                     <include name="copiesOwnedInvoiceIntoUnsavedFormWithoutChangingSource" />
                 </methods>
             </class>
+            <class name="Invoice.ActionsSearchCoverageTest">
+                <methods>
+                    <include name="codeSearchReturnsOnlyOwnedInvoiceWithCorrectTypeDateAndPayment" />
+                    <include name="missingCodeClearsThePreviouslyDisplayedInvoice" />
+                </methods>
+            </class>
         </classes>
     </test>
 </suite>

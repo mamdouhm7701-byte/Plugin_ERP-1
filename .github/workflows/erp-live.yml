@@ -10,7 +10,7 @@ on:
         options: [Smoke, Sanity, E2E, Regression, Business checks, Custom XML]
         default: Smoke
       xml_path:
-        description: 'Custom XML فقط: مسار من suites/modules أو suites/business؛ | لاختيار عدة ملفات'
+        description: 'Custom XML فقط: مسار شاشة ERP أو حزمة شؤون الموظفين من دليل التشغيل'
         type: string
         default: ''
       environment:

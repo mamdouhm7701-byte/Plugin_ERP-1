@@ -148,6 +148,11 @@ public class BusinessMatrixSuiteListener
             }
 
             @Override
+            String cleanedStatus() {
+                return audit ? "RETAINED_AUDIT" : super.cleanedStatus();
+            }
+
+            @Override
             BusinessRunDialog.Selection selectBusiness() {
                 return choice;
             }
@@ -275,6 +280,10 @@ public class BusinessMatrixSuiteListener
         Files.writeString(
                 output.resolve("matrix-summary.json"),
                 new JSONObject()
+                        .put(
+                                "sharingSettingsVersion",
+                                Plugin_ERP.Util.FixtureSharingSettings.VERSION)
+                        .put("sharingSettings", Plugin_ERP.Util.FixtureSharingSettings.snapshot())
                         .put("plannedRounds", rounds.size())
                         .put("finishedRounds", completed)
                         .put("blocked", blocked != null)

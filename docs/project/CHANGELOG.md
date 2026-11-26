@@ -1,5 +1,39 @@
 # Project knowledge changelog
 
+## 2026-11-26 — Screens, modules and four public levels
+
+Simplified the public catalogue from 189 to 139 entries: 119 screens, 16 module/activity aggregates and four levels. Consolidated tax, rounding, list, export, print and payroll families into their screen files, removing superseded generated XML. Multi-screen journeys remain in module aggregates and levels. Moved 109 compatibility/review inputs under internal maintenance and removed special matrices and legacy review choices from Studio. Verified preservation of all 1,506 included method families and XML dependencies. Updated the generator so regeneration retains this layout.
+
+## 2026-11-26 — Module suite layout and Studio catalogue
+
+Moved 109 former root suite files into module, activity and HR review folders and removed their old root copies. Retained 11 operational root launchers. Updated executable references, relative suite dependencies and IDE selections. Regenerated the catalogue from compiled methods (189 entries, 1,354 ERP and 152 HR methods). Review plans retain their sequential or explicitly limited scheduling and advanced-picker classification. Saved root paths resolve through suites/path-aliases.json. Studio frontend rebuilt and local runner verification recorded under target/xml-layout-20261126.
+
+## 2026-11-19 — Feature-tour check on Test
+
+The authorized Selenium check signed in on Test and opened and closed sales-list filters. It verified the absent-tour path and closed the actual ERP tour when deliberately triggered before the first filter click and during a delayed browser wait. The tour did not appear spontaneously after login in the observed sessions. [Verification details](../testing/DESKTOP_LAUNCHER.md#optional-erp-feature-tour--2026-11-18).
+
+## 2026-11-19 — Clarify GitHub connection failures
+
+The Studio connection check now distinguishes missing published refs, workflow or repository visibility, authentication, access and rate limiting when the GitHub CLI response identifies the cause. Read-only checks verified the published `main` and `TestCodeex` refs and reproduced the previous generic message with an intentionally invalid ref. The fix affects the shared Studio and desktop GitHub client. [Connection guide](../testing/DESKTOP_LAUNCHER.md).
+
+## 2026-11-18 - Review custom bouquet POS design
+
+- Recorded approved Story `POS-BOUQUET-001` and the user's explicit mixed-invoice clarification: fixed component-price totals, editable group name, grouped printing and stock consumption from flowers; ordinary items remain separate in the same invoice.
+- Read-only Cloud Demo POS inspection after the user corrected its missing default customer. Saved current-screen evidence and proposed UI-D1 with an interactive composition/edit/print demonstration. Local prototype browser checks confirmed 130+25=155, edit to 150+25=175, and adding a second group gives 215.
+- UI-D1 awaits approval. No application implementation, manual cases, automation preparation, tenant data writes, CI, commit or push. Review limited to this feature; global baseline remains `a033c5c843`, current HEAD `0efb364b` on `TestCodeex`. See [design and evidence](../features/POS-BOUQUET-001/UI_DESIGN.md).
+
+## 2026-11-17 - Implement approved MIN-PERF-D1
+
+- Separated Studio sales-browse sharing from the general property; purchase resolver and fixtures are unchanged. Added explicit unsupported-remote rejection and versioned effective-sharing checks for issue replay, including child-side validation before preparation.
+- Extended existing effective settings and performance evidence with actual plan ceilings/reduction reasons, wall/report boundaries, scoped fixture/branch request measurements and non-mutating worker reuse diagnostics. Allocation, recovery schema, financial checks, locks and cleanup scheduling are unchanged.
+- Final focused local verification: 123 Java contracts passed, 0 failures/skips; 9 branch-script and 19 fixture-transport contracts passed; TypeScript and production UI build passed. Five pre-existing maintainability findings remain. No live ERP/HR/browser, external mutation, delivery, CI dispatch, commit or push.
+- Design/implementation: [MIN_PERF_D1](../testing/MIN_PERF_D1.md). Logs: `target/min-perf-d1`. HEAD remains `0efb364b`; repository-wide baseline remains `a033c5c843`.
+
+## 2026-11-16 - Review current project documentation
+
+- Cross-checked recent Studio, GitHub and HR working-tree changes against the launcher guide, HR README and automation architecture. Those guides cover the shared run plan, explicit local request URL, HR tab recovery and optional build verification before a measured run.
+- Updated the project overview's stale date and linked the current module guides. Documented local POS and restaurant test-data setup changes in the special-sales coverage guide. This was a focused source and documentation review at `0efb364b` on `TestCodeex`. The repository-wide baseline remains `a033c5c843`.
+
 ## 2026-11-15 - Preserve linked return calculations
 
 - Clarified Story r2: only line selection changes. Validate financial parity against the existing workflow for equivalent selected lines and quantities.
@@ -722,3 +756,84 @@ Added 19 enabled TestNG methods across sales, restaurant profit, purchase lists,
 Added local HR regression, review, journeys and individual screens to the normal Studio picker. HR uses the selected Cloud/Test account and its configured or explicitly entered ERP login URL. The independent HR runner preserves serial execution, workspace locking, and the existing fixture cleanup. Corrected stale HR catalogue counts after the earlier removal of one table method. ERP suite membership and default standalone HR settings are unchanged. Source HEAD: `cfabae3a`; the repository-wide analysis baseline stays `a033c5c843`.
 
 Added the centered HR primary card and HR coverage to normal desktop/Studio and GitHub levels. The runner executes one employee-creation method for Smoke, eight focused methods for Sanity, three journeys for E2E, and the full 152-method package for Regression. It retains combined counters and failure status while verifying each stage's cleanup.
+
+## 2026-11-15 — Align HR with ordinary run settings and lifecycle
+
+HR selections use the normal Studio settings and the desktop and GitHub run lifecycle. Combined levels include HR in one TestNG plan on the prepared branch. HR cases share reporting, failure capture and replay. Cleanup review includes HR fixture, movement and payroll journals.
+
+Moved the dedicated HR quick card into the standard module selector. Local Studio resolves login URLs from saved tenant configuration.
+
+Restored explicit local request URLs across all Studio modules. History restores the explicit URL for replay, and the run uses the saved tenant URL only when the request omits the URL.
+
+## 2026-11-16 — HR dashboard readiness
+
+Verify the mounted HR dashboard before case setup and allow one fresh browser attempt on a startup timeout.
+
+Replaced fresh-browser retries with one HR tab reopen from the same ERP session.
+
+Recorded the latest HR E2E startup failures and added sanitized entry diagnostics for blank tabs, browser errors, unexpected origins and incomplete workspace initialization.
+
+Refresh the authenticated ERP page and clear supported Chromium HTTP cache before reopening HR in the same session.
+
+Added guarded HTTPS upgrade and explicit tenant HR origin support after the next saved E2E run identified an origin mismatch.
+
+The authorized live run identified the final workspace origin and the default-branch handoff. Configured the tenant-specific origin locally and confirmed dashboard readiness. Branch selection experiments did not activate the prepared branch and were removed. The fixture guard still blocks cases on a mismatched branch.
+
+Integrated the verified native HR branch selection into prepared Studio runs. The fixture guard pins the HR workspace ID, and recovery journals retain the owning ERP branch ID.
+
+Reviewed run 28c5564a-a896-47ee-a062-9128a9e71eca. All 117 skipped invocations shared a branch activation setup timeout. Added guarded same-session branch reselection and corrected two payroll print assertions that assumed a table for the detail layout. Saved the grouped evidence inventory in docs/hr/evidence/run-review-2026-11-16.json.
+
+Full HR regression d977389d-fc8e-457e-972c-bdc247a5fff9 completed with 512 passes, 31 application failure invocations and 16 attachment skips caused by a Chrome renderer startup failure. Added one narrowly scoped initial HR session retry. Replay a7740317-53c6-4ec0-b598-337f7d251813 executed all 16 matching invocations successfully. Both branches were deleted. Consolidated results are 528 passes and 31 application failure invocations with no unresolved skips. Evidence is in docs/hr/evidence/full-confirmation-2026-11-16.json.
+
+On 2026-11-17, investigated HR startup in Smoke run dbcdef19-1612-434a-98d5-f5dd1c5044a8. Configured the observed Test HR destination locally using the existing origin override. The focused replay then exposed a host-authentication request rejected with HTTP 400 and User.NotAuthenticatedErrorMessage. The case remains blocked. Added route and authentication rejection fields to readiness diagnostics. Evidence is in docs/hr/evidence/smoke-entry-review-2026-11-17.json.
+
+
+## 2026-11-18 — MIN-PERF-D1 authorized Smoke comparison stopped
+
+Four of six authorized sequential Cloud / Demo ERP Smoke runs executed with the same 12 invocations and three-browser limit. All 48 invocations passed. A1/B1/B2 confirmed all six stores and branch removed; A2 confirmed only two of six stores removed and retained six recovery journals. Stopped immediately without A3/B3 or recovery. Evidence and source snapshots are retained under `target/smoke-ab-d1-20261118-01` and the detached A/B worktrees. No performance conclusion, HR, CI, commit or push. See `docs/testing/MIN_PERF_D1.md`.
+
+
+## 2026-11-18 — Exact fourth-run recovery and final Smoke runs
+
+Recovered only the fourth benchmark run with existing ownership, dependency and balance guards, retained original failure snapshots, and confirmed branch deletion. The direct failure was Stores DELETE HTTP 500 with a hidden inner exception; normal exact recovery succeeded. Fixed the ignored benchmark observer to retain full causal stacks. No fixture or application code changed. Resumed 05-A (625.069s) and 06-B (641.778s), both 12/12 passed and 6/6 stores/branch removed. All six branches deleted; 72 passes, zero failures/skips/configuration failures. Fourth original lifecycle remains invalid; no aggregate speedup claim. No HR/CI/commit/push.
+
+
+## 2026-11-18 — SALES-BROWSE-AB-B1 six-run comparison
+
+Executed the user-approved pinned-B Cloud / Demo case/class comparison with unchanged purchases, three-browser limit and existing cleanup safeguards. All 60 invocations passed; all six branches deleted, pending journals empty. Browse invoice counts were 14/case run versus two/class run, with observed median paired total saving 212.051s (30.51%). No fixture/application source or default changed. Resource pauses, including a 2h32m gap before the final run, are documented as confounds. Scoped helper compilation, exact selection/settings/source/build integrity and fixture-identity cleanup verification passed. No HR, CI, commit or push.
+
+
+## 2026-11-18 — Default sharing for seven measured sales cases
+
+Added measured sales policy: class sharing only for the exact seven qualified Invoice.SalesListCoverageTest methods, case elsewhere, explicit case opt-out and existing explicit legacy overrides preserved. Local Studio switch defaults on for this limited policy. Sharing evidence/replay version 3 records exact qualification and rejects old meaning. Purchasing and fixture/worker recovery source behavior preserved. Updated the local API stub's existing dealer filter for mixed fixture tests. All 95 focused local Java tests, TypeScript/UI build and scoped formatting passed. No live run, HR, CI, commit or push.
+
+
+## 2026-11-18 — Measured-default live qualification
+
+Executed one explicitly authorized Cloud / Demo ten-invocation round using the new measured default without sales/general overrides. Ten passed; two browse invoices reused across all seven qualified methods, fixed purchase case/save control passed. All four shared worker stores and branch deleted, pending journals empty. User explicitly disabled resource protection for this round only; data/capacity/locking/cleanup safeguards unchanged. Elapsed 605.296s; no comparative speed claim. No source change, recovery, HR, CI, commit or push.
+
+
+## 2026-11-18 — NON-HR-PERF-D1
+
+- HEAD الحالي `0efb364b6d0927b4d4c6ebee0e613b143a0f5576`، والمرجع التاريخي `a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a` محفوظ.
+- تنفيذ مشاركة محروسة لقوائم النشاط، وفلاتر مشتريات اختيارية، وتقليل المخزن الثاني داخل نطاق الفلاتر فقط، وتوازٍ اختياري للكلاسات السبعة. لا تغيير لافتراضي المبيعات المقاس أو المشتريات العادية أو رحلة E2E.
+- تمرير الإعدادات المحلية وحفظها في Studio وإعادة المحاولة، ورفع `FixtureSharingSettings.VERSION` إلى 4؛ الأدلة القديمة محفوظة ورفض إعادة تفسيرها.
+- التحقق المحلي: 251 Java + 28 JavaScript، وTypeScript وبناء Studio؛ لا تشغيل HR أو Regression أو ERP حي أو CI، ولا commit/push.
+- [التقرير والاقتراح الحي](../testing/NON_HR_PERFORMANCE_20261118.md). التوثيق والإضافات المحلية الأخرى محفوظة، والخط العام لم يتقدم.
+
+## 2026-11-18 — Optional feature tour no longer blocks native actions
+
+Added `FeatureTourDismissal` through the existing browser decorator: scoped native Next/Close handling, immediate absence path, late/repeated-tour checks and bounded failure without dismissing business dialogs. Test client assets and the retained failed-preparation screenshot establish the control contract. Added ten regression contracts to the local suite; 36 focused contracts passed. Studio child build refreshed locally; no live ERP/HR suite, recovery, mail, CI, commit or push. Historical baseline `a033c5c8` and current `TestCodeex` HEAD `0efb364b` remain unchanged; unrelated working-tree changes preserved. [Evidence and limits](../testing/DESKTOP_LAUNCHER.md#optional-erp-feature-tour--2026-11-18).
+
+## 2026-11-18 — Delayed feature tours during readiness waits
+
+The next run retained seven screenshots with the tour, a purchase-edit timeout in its native handler and an independent POS balance failure. Replaced action-only handling with a scoped per-document watcher that uses the tour's own handlers and remains active while Selenium waits; added one safe retry only for an explicitly tour-intercepted click. Preserved application assertions and unresolved run cleanup evidence. Verification: 41 focused Java contracts, 29 JavaScript contracts including ten watcher cases, and six synthetic real-Chrome checks passed. Updated the local Studio child build and local-checks test selection; no CI triggered or ERP/HR live rerun/recovery. Baseline `a033c5c8`, HEAD `0efb364b`, unrelated changes and historical evidence preserved. [Details](../testing/DESKTOP_LAUNCHER.md#optional-erp-feature-tour--2026-11-18).
+
+
+## 2026-11-19 — NON-HR-PERF-Q1: توقف وظيفي مع تنظيف مؤكد
+
+- موافقة المستخدم على مراحل التأهيل الـ37 على Cloud / Demo، ثم توجيهه الصريح بتعطيل حماية الموارد لهذه الخطة وحدها. بقيت حواجز الملكية والسعة والفرع والتنظيف.
+- إعادة تجميع النسخة الحالية و49 اختبارًا مركزًا ناجحًا؛ تدقيق 37 خطة اختيار محلية و3165 بصمة مصدر وbytecode.
+- التشغيل الوحيد `01-PURCHASE-A`: ‏13 invocation؛ خمسة نجاح، ثمانية فشل مبكر عند قراءة `paid` في تجهيز الفلاتر، صفر skipped/configuration/observer failures. حالتا حفظ المشتريات الضابطتان وحالتا المبيعات والتحقق من السياسات نجحت.
+- تنظيف طبيعي كامل: المخزنان المشتركان والفرع محذوفون، ولا جورنالات معلقة. `STOPPED_FUNCTIONAL_FAILURE_CLEANED`؛ بقية الـ36 لم تبدأ. لا عينة مقارنة أو نسبة سرعة.
+- حفظ الأدلة وبصمات 264 ملفًا؛ لا تغيير assertions، ولا استرداد أو تنظيف واسع، ولا HR/Regression/CI/commit/push. [التقرير](../testing/NON_HR_PERF_Q1_20261119.md).

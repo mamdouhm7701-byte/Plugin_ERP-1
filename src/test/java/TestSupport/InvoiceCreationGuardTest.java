@@ -325,18 +325,56 @@ public final class InvoiceCreationGuardTest {
                                 false));
         Assert.assertEquals(attempt.get("creationStatus"), "UNRESOLVED");
     }
+
     @Test
     public void absenceSettlementUsesTimeoutAtAndCannotBeAdvancedByOtherTimestamps() {
         var attempt = attempt();
         attempt.put("timeoutAt", "2026-11-12T09:59:59Z");
         attempt.put("uncertainAt", "2026-11-12T09:00:00Z");
         attempt.put("requestStartedAt", "2026-11-12T09:00:00Z");
-        Assert.expectThrows(AssertionError.class,
+        Assert.expectThrows(
+                AssertionError.class,
                 () -> guard.resolve(attempt, List::of, row -> Assert.fail(), () -> {}, false));
         Assert.assertEquals(attempt.get("creationStatus"), "UNRESOLVED");
         attempt.remove("timeoutAt");
-        Assert.expectThrows(AssertionError.class,
+        Assert.expectThrows(
+                AssertionError.class,
                 () -> guard.resolve(attempt, List::of, row -> Assert.fail(), () -> {}, false));
     }
 
+    @Test
+    public void uncertainHttpErrorSettlesFromFailureTimeOnlyDuringRecovery() {
+        var attempt = attempt();
+        attempt.put("creationTimedOut", false);
+        attempt.put("creationUncertain", true);
+        attempt.put("uncertainAt", "2026-11-12T09:59:59Z");
+        Assert.expectThrows(
+                AssertionError.class,
+                () -> guard.resolve(attempt, List::of, row -> Assert.fail(), () -> {}, false));
+        Assert.assertEquals(attempt.get("lookupOutcome"), "NOT_FOUND_SETTLING");
+        attempt.put("uncertainAt", "2026-11-12T09:58:00Z");
+        Assert.expectThrows(
+                AssertionError.class,
+                () -> guard.resolve(attempt, List::of, row -> Assert.fail(), () -> {}, true));
+        Assert.assertEquals(attempt.get("lookupOutcome"), "NOT_FOUND_AFTER_SETTLEMENT");
+        Assert.assertEquals(
+                guard.resolve(attempt, List::of, row -> Assert.fail(), () -> {}, false),
+                Map.of("resolvedAbsent", true));
+    }
+
+    @Test
+    public void sharedPurchaseFiltersUseTheShortReferenceWithUniqueSuffixes() {
+        var references = new HashSet<Object>();
+        for (String group : List.of("payment-status", "document-type")) {
+            for (int i = 0; i < 2; i++) {
+                var values = new HashMap<String, Object>();
+                InvoiceCreationGuard.reference(
+                        "Purchases", "12345678-abc", "class-filter-" + group + "-seed-1", values);
+                String reference = (String) values.get("referenceNumber");
+                Assert.assertEquals(reference.length(), 46);
+                Assert.assertTrue(reference.startsWith("FI-12345678-abc-case-1-seed-1-"));
+                Assert.assertTrue(references.add(reference));
+            }
+        }
+    }
 }

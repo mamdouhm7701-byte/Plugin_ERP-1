@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-17",
+  "branch": "TestCodeex",
+  "head": "0efb364b6d0927b4d4c6ebee0e613b143a0f5576",
+  "baseline": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+  "baselineAdvanced": false,
+  "originalRun": "dbcdef19-1612-434a-98d5-f5dd1c5044a8",
+  "originalProblem": "HR button destination differs from its link origin by port; the readiness guard rejected it.",
+  "localCorrection": "Configured the observed HR destination through the existing ignored TestURL.HrWorkspaceUrl setting.",
+  "replayRun": "4c366573-3910-4bb2-9b4e-8315e9e97e3b",
+  "replayResult": "One HR Smoke invocation remained blocked by ERP-to-HR authentication rejection; matrix cleanup complete.",
+  "observed": {
+    "pageRoute": "/host-access",
+    "notification": "User.NotAuthenticatedErrorMessage",
+    "requestPath": "/api/Users/auth/host",
+    "responseStatus": 400,
+    "authenticated": false,
+    "normalLoginRoute": "Redirected back to host-access with no login form."
+  },
+  "diagnostics": "Added route and host-access rejection state to HR readiness diagnostics, without recording tokens or credentials.",
+  "evidence": [
+    "target/hr-test-origin-handoff-probe.log",
+    "target/hr-test-origin-direct-probe.log",
+    "target/hr-smoke-auth-diagnostic-build.log"
+  ],
+  "pending": "The HR service rejects host authentication. A matching HR deployment or the application authentication configuration/source is needed to resolve the remaining blocker.",
+  "handoffVerification": {
+    "erpRequestPath": "/Users/auth/hr",
+    "erpStatus": 200,
+    "navigationParameters": [
+      "tempToken",
+      "system"
+    ],
+    "bothParametersPresent": true,
+    "placeholderValues": false,
+    "hrRequestPath": "/api/Users/auth/host",
+    "hrStatus": 400,
+    "log": "target/hr-test-handoff-parameters.log"
+  },
+  "demoReference": {
+    "scope": "Fresh read-only login against the previously authorized Demo target.",
+    "hrStatus": 500,
+    "hrRequestPath": "/api/Users/auth/host",
+    "authenticated": false,
+    "log": "target/hr-environment-compare-demo.log"
+  },
+  "localVerification": {
+    "tests": 10,
+    "failed": 0,
+    "skipped": 0,
+    "log": "target/hr-smoke-auth-diagnostic-build.log"
+  }
+}

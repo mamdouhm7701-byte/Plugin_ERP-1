@@ -9,6 +9,20 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 public final class StudioSelectionsTest {
+    @org.testng.annotations.Test
+    public void formerRootSelectionsResolveToExistingOrganizedFiles() throws Exception {
+        var project = java.nio.file.Path.of("");
+        var aliases = new org.json.JSONObject(
+                java.nio.file.Files.readString(project.resolve("src/test/resources/suites/path-aliases.json")));
+        for (String previous : aliases.keySet()) {
+            String current = SuiteOrganization.canonicalPath(project, previous);
+            org.testng.Assert.assertNotEquals(current, previous);
+            org.testng.Assert.assertTrue(java.nio.file.Files.isRegularFile(
+                    project.resolve("src/test/resources").resolve(current)), current);
+            org.testng.Assert.assertFalse(java.nio.file.Files.exists(
+                    project.resolve("src/test/resources").resolve(previous)), previous);
+        }
+    }
     static JSONObject input() {
         return new JSONObject()
                 .put("environment", "Cloud")
@@ -26,38 +40,38 @@ public final class StudioSelectionsTest {
     @Test
     public void exposesEveryExistingErpSuiteAndSeparateHrPackages() {
         var catalog = StudioSelections.catalog(Path.of(""));
-        for (var entry : XmlSuiteCatalog.load(Path.of(""))) {
-            Assert.assertEquals(
-                    StudioSelections.suite(input().put("suite", entry.path())), entry.path());
-            Assert.assertFalse(entry.path().startsWith("hr-"));
+        var organized = SuiteOrganization.entries(Path.of(""));
+        Assert.assertEquals(catalog.length(), organized.size());
+        for (Object row : catalog) {
+            var entry = (JSONObject) row;
+            String path = entry.getString("path");
+            Assert.assertTrue(organized.containsKey(path), path);
+            Assert.assertFalse(path.contains("/reviews/") || path.contains("/internal/"), path);
+            Assert.assertEquals(StudioSelections.suite(input().put("suite", path)), path);
         }
-        Assert.assertEquals(
-                catalog.length(),
-                XmlSuiteCatalog.load(Path.of("")).size()
-                        + StudioHrRun.entries(Path.of("")).size()
-                        + 2);
-        Assert.assertEquals(
-                StudioSelections.suite(input().put("suite", StudioSelections.MATRIX)),
-                StudioSelections.MATRIX);
+        Assert.expectThrows(IllegalArgumentException.class,
+                () -> StudioSelections.suite(input().put("suite", StudioSelections.MATRIX)));
+
     }
 
     @Test
-    public void hrChoicesAreLocalSerialAndKeepTheirExistingMethods() throws Exception {
+    public void hrChoicesUseBothRunnersAndKeepTheirExistingMethods() throws Exception {
         Path project = Path.of("").toAbsolutePath();
         var catalog = StudioSelections.catalog(project);
         var hr =
                 java.util.stream.IntStream.range(0, catalog.length())
                         .mapToObj(catalog::getJSONObject)
-                        .filter(item -> item.optBoolean("hr"))
+                        .filter(item -> StudioHrRun.MODULE.equals(item.optString("module")))
                         .toList();
         Assert.assertTrue(hr.size() > 10);
         Assert.assertTrue(
                 hr.stream()
-                        .anyMatch(item -> item.getString("path").equals(StudioHrRun.REGRESSION)));
+                        .anyMatch(item -> item.getString("path").equals("suites/hr/screens/all-testng.xml")));
         for (var entry : hr) {
             String path = entry.getString("path");
             Assert.assertEquals(StudioSelections.suite(input().put("suite", path)), path);
-            Assert.assertFalse(entry.getBoolean("remote"));
+            Assert.assertTrue(entry.getBoolean("remote"));
+            Assert.assertTrue(DesktopGitHubRequest.supported(path));
             var suites = StudioHrRun.plan(project, path);
             assertSerial(suites);
             var methods = BusinessRegressionMatrix.methods(suites);
@@ -77,8 +91,7 @@ public final class StudioSelectionsTest {
         var run =
                 new StudioSmokeRun(
                         Files.createTempDirectory("studio-hr-stop-"), StudioHrRun.REGRESSION);
-        Assert.expectThrows(IllegalArgumentException.class, () -> run.requestStop(true));
-        run.requestStop(false);
+        run.requestStop(true);
         Assert.assertTrue(run.snapshot().getBoolean("stopRequested"));
     }
 
@@ -92,7 +105,7 @@ public final class StudioSelectionsTest {
     }
 
     @Test
-    public void hrSelectionUsesChosenCloudAndTestTargetsAndKeepsSecretsOutOfTheRequest() {
+    public void hrAndErpPreferSuppliedTargetsAndOnlyFallBackWhenTheUrlIsAbsent() {
         for (String environment : java.util.List.of("Cloud", "Test")) {
             String tenant =
                     environment.equals("Cloud") ? "StudioHrContract" : "StudioHrContractTestURL";
@@ -107,33 +120,37 @@ public final class StudioSelectionsTest {
             var previous = new java.util.HashMap<String, String>();
             properties.forEach((key, value) -> previous.put(key, System.setProperty(key, value)));
             try {
-                var input =
-                        input().put("suite", StudioHrRun.REGRESSION)
-                                .put("environment", environment)
-                                .put("tenant", tenant);
-                var defaultChoice = ReactStudioServer.selection(input);
-                Assert.assertEquals(
-                        defaultChoice.target().description().get("url"),
-                        "https://configured.example.invalid/erp");
-                input.put("loginUrl", "https://override.example.invalid:8443/erp/#/login");
-                var choice = ReactStudioServer.selection(input);
-                var saved = DesktopRunProcess.request(choice);
-                Assert.assertEquals(
-                        saved.getString("url"), "https://override.example.invalid:8443/erp");
-                Assert.assertEquals(saved.getString("tenant"), tenant);
-                Assert.assertEquals(saved.getInt("workers"), 1);
-                Assert.assertFalse(saved.toString().contains("contract-password"));
-                String prefix = environment.equals("Cloud") ? tenant : "Test";
-                Assert.assertEquals(
-                        choice.target().settings().get(prefix + ".Username"), "contract-user");
-                input.put("loginUrl", "https://user:secret@override.example.invalid");
-                Assert.expectThrows(
-                        IllegalArgumentException.class, () -> ReactStudioServer.selection(input));
-                System.clearProperty(tenant);
-                input.put("loginUrl", "https://override.example.invalid/erp");
-                Assert.assertEquals(
-                        ReactStudioServer.selection(input).target().description().get("tenant"),
-                        tenant);
+                for (String suite :
+                        java.util.List.of(
+                                "suites/hr/screens/all-testng.xml", "suites/levels/smoke-testng.xml")) {
+                    var input =
+                            input().put("suite", suite)
+                                    .put("environment", environment)
+                                    .put("tenant", tenant)
+                                    .put("loginUrl", "https://override.example.invalid/erp");
+                    var choice = ReactStudioServer.selection(input);
+                    var saved = DesktopRunProcess.request(choice);
+                    Assert.assertEquals(
+                            saved.getString("url"), "https://override.example.invalid/erp");
+                    String urlKey = environment.equals("Test") ? "TestURL" : tenant;
+                    Assert.assertEquals(
+                            choice.target().settings().get(urlKey), saved.getString("url"));
+                    Assert.assertEquals(saved.getString("tenant"), tenant);
+                    Assert.assertEquals(saved.getInt("workers"), 3);
+                    Assert.assertFalse(saved.toString().contains("contract-password"));
+                    input.put("loginUrl", "file:///not-a-login");
+                    Assert.expectThrows(
+                            IllegalArgumentException.class,
+                            () -> ReactStudioServer.selection(input));
+                    input.remove("loginUrl");
+                    Assert.assertEquals(
+                            ReactStudioServer.selection(input).target().description().get("url"),
+                            "https://configured.example.invalid/erp");
+                    input.put("tenant", "UnconfiguredStudioContract");
+                    Assert.expectThrows(
+                            IllegalArgumentException.class,
+                            () -> ReactStudioServer.selection(input));
+                }
             } finally {
                 previous.forEach(
                         (key, value) -> {
@@ -148,7 +165,8 @@ public final class StudioSelectionsTest {
     @Test
     public void salesListMatrixRunsEachActivityOnceWithItsOwnApplicableCases() throws Exception {
         var file = SalesListActivityMatrixListener.FILE;
-        Assert.assertEquals(StudioSelections.suite(input().put("suite", file)), file);
+        Assert.expectThrows(IllegalArgumentException.class,
+                () -> StudioSelections.suite(input().put("suite", file)));
         var first = StudioSelections.draft(input()).business();
         var rounds =
                 SalesListActivityMatrixListener.plan(

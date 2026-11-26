@@ -1560,6 +1560,7 @@
         "Invoice.CarShowroomSalesTest#sellsOwnedChassisAndPreservesItsColorAndStockIdentity"
       ],
       "examples": [
+        "استعراض المبيعات يعرض فاتورة السيارة تحت فلتر العميل والكود والسداد",
         "تحصيل قيمة سيارة وتعديل التحصيل وحذفه",
         "مرتجع السيارة يعيد نفس الشاسيه واللون والمخزون",
         "تقرير مبيعات السيارات يطابق الشاسيه واللون والفاتورة وسعر البيع",
@@ -1899,22 +1900,6 @@
       ]
     },
     {
-      "path": "suites/business/restaurant/restaurant-additional-tax-boundary-testng.xml",
-      "label": "RestaurantAdditionalTaxBoundaryTest",
-      "module": "بيزنس المطاعم",
-      "kind": "شاشة",
-      "activities": [
-        "Restaurant"
-      ],
-      "count": 1,
-      "methods": [
-        "SpecialSalesTest.RestaurantAdditionalTaxBoundaryTest#savedBoundaryAndFractionalTotalsMatchIndependentRecipe"
-      ],
-      "examples": [
-        "حدود الإضافية وكميات الأصناف والتقريب النهائي لفاتورة المطعم"
-      ]
-    },
-    {
       "path": "suites/business/restaurant/restaurant-additional-tax-order-testng.xml",
       "label": "RestaurantAdditionalTaxOrderTest",
       "module": "بيزنس المطاعم",
@@ -1947,44 +1932,8 @@
       ]
     },
     {
-      "path": "suites/business/restaurant/restaurant-additional-tax-smoke-testng.xml",
-      "label": "المبيعات المتخصصة",
-      "module": "بيزنس المطاعم",
-      "kind": "شاشة",
-      "activities": [
-        "Restaurant"
-      ],
-      "count": 3,
-      "methods": [
-        "SpecialSalesTest.RestaurantAdditionalTaxSmokeTest#discountPrecedesAdditionalTax",
-        "SpecialSalesTest.RestaurantAdditionalTaxSmokeTest#mixedItemsExcludeNonSubjectItemFromAdditionalTax",
-        "SpecialSalesTest.RestaurantAdditionalTaxSmokeTest#subjectItemAdditionalTaxMatchesIndependentOracle"
-      ],
-      "examples": [
-        "الإضافية تتحسب بعد الخصم",
-        "الإضافية تطبق على الصنف الخاضع فقط",
-        "الصنف الخاضع للإضافية يدخل في حساب الضريبة"
-      ]
-    },
-    {
-      "path": "suites/business/restaurant/restaurant-discount-reference-testng.xml",
-      "label": "المبيعات المتخصصة",
-      "module": "بيزنس المطاعم",
-      "kind": "شاشة",
-      "activities": [
-        "Restaurant"
-      ],
-      "count": 1,
-      "methods": [
-        "SpecialSalesTest.RestaurantDiscountReferenceTest#closedPaidRestaurantInvoicePreservesSelectedDiscountType"
-      ],
-      "examples": [
-        "سداد طلب المطعم المعلق يحتفظ بنوع الخصم المختار بعد الإقفال"
-      ]
-    },
-    {
       "path": "suites/business/restaurant/restaurant-discount-report-content-testng.xml",
-      "label": "تقارير المبيعات",
+      "label": "تقرير خصومات المطاعم",
       "module": "بيزنس المطاعم",
       "kind": "شاشة",
       "activities": [
@@ -2012,8 +1961,13 @@
       "activities": [
         "Restaurant"
       ],
-      "count": 16,
+      "count": 24,
       "methods": [
+        "SpecialSalesTest.RestaurantAdditionalTaxBoundaryTest#savedBoundaryAndFractionalTotalsMatchIndependentRecipe",
+        "SpecialSalesTest.RestaurantAdditionalTaxSmokeTest#discountPrecedesAdditionalTax",
+        "SpecialSalesTest.RestaurantAdditionalTaxSmokeTest#mixedItemsExcludeNonSubjectItemFromAdditionalTax",
+        "SpecialSalesTest.RestaurantAdditionalTaxSmokeTest#subjectItemAdditionalTaxMatchesIndependentOracle",
+        "SpecialSalesTest.RestaurantDiscountReferenceTest#closedPaidRestaurantInvoicePreservesSelectedDiscountType",
         "SpecialSalesTest.RestaurantInvoiceTaxReviewTest#reviewSpecialInvoice",
         "SpecialSalesTest.RestaurantInvoiceTest#addingToHoldDeductsOnlyIncrement",
         "SpecialSalesTest.RestaurantInvoiceTest#catalogAddsItem",
@@ -2029,49 +1983,20 @@
         "SpecialSalesTest.RestaurantInvoiceTest#reopeningHoldKeepsItems",
         "SpecialSalesTest.RestaurantInvoiceTest#reopeningHoldKeepsNotes",
         "SpecialSalesTest.RestaurantInvoiceTest#savesAndPrintsOneInvoice",
-        "SpecialSalesTest.RestaurantInvoiceTest#savesPaidExternalOrder"
+        "SpecialSalesTest.RestaurantInvoiceTest#savesPaidExternalOrder",
+        "SpecialSalesTest.RestaurantItemBasedAdditionalTaxTest#exemptItemsRemainVatExemptWithAdditionalTax",
+        "SpecialSalesTest.RestaurantMinimumAdditionalTaxTest#savesMinimumAdditionalTaxPerUnitBeforeQuantity",
+        "SpecialSalesTest.SelectedRestaurantPolicyTest#selectedVatPolicySavesTaxableItemsAndSupportedExemptions"
       ],
       "examples": [
+        "حدود الإضافية وكميات الأصناف والتقريب النهائي لفاتورة المطعم",
+        "الإضافية تتحسب بعد الخصم",
+        "الإضافية تطبق على الصنف الخاضع فقط",
+        "الصنف الخاضع للإضافية يدخل في حساب الضريبة",
+        "سداد طلب المطعم المعلق يحتفظ بنوع الخصم المختار بعد الإقفال",
         "مراجعة فاتورة المطعم والأرقام والحفظ",
         "زيادة المعلق تخصم الكمية المضافة فقط",
-        "اختيار صنف من الكتالوج لا يحفظه تلقائيًا",
-        "حذف طلب مدفوع يعيد الكمية",
-        "فاتورة المطعم — نوع الطلب",
-        "فاتورة المطعم — الكمية الكسرية",
-        "تعليق طلب داخلي يخصم وحدة فورًا",
-        "فتح المطعم يستخدم المخزن والعميل المعتمدين"
-      ]
-    },
-    {
-      "path": "suites/business/restaurant/restaurant-item-based-additional-tax-testng.xml",
-      "label": "المبيعات المتخصصة",
-      "module": "بيزنس المطاعم",
-      "kind": "شاشة",
-      "activities": [
-        "Restaurant"
-      ],
-      "count": 1,
-      "methods": [
-        "SpecialSalesTest.RestaurantItemBasedAdditionalTaxTest#exemptItemsRemainVatExemptWithAdditionalTax"
-      ],
-      "examples": [
-        "الصنف المعفى يظل بدون VAT حتى مع الإضافية"
-      ]
-    },
-    {
-      "path": "suites/business/restaurant/restaurant-minimum-additional-tax-testng.xml",
-      "label": "فاتورة المطعم",
-      "module": "بيزنس المطاعم",
-      "kind": "شاشة",
-      "activities": [
-        "Restaurant"
-      ],
-      "count": 1,
-      "methods": [
-        "SpecialSalesTest.RestaurantMinimumAdditionalTaxTest#savesMinimumAdditionalTaxPerUnitBeforeQuantity"
-      ],
-      "examples": [
-        "الحد الأدنى للإضافية25 لكل وحدة"
+        "اختيار صنف من الكتالوج لا يحفظه تلقائيًا"
       ]
     },
     {
@@ -2091,40 +2016,8 @@
       ]
     },
     {
-      "path": "suites/business/restaurant/restaurant-screen-access-testng.xml",
-      "label": "المبيعات المتخصصة",
-      "module": "بيزنس المطاعم",
-      "kind": "شاشة",
-      "activities": [
-        "Restaurant"
-      ],
-      "count": 1,
-      "methods": [
-        "SpecialSalesTest.RestaurantScreenAccessTest#restaurantSpecificScreenMountsForCurrentActivity"
-      ],
-      "examples": [
-        "فتح شاشة النشاط الصحيحة"
-      ]
-    },
-    {
-      "path": "suites/business/restaurant/selected-restaurant-policy-testng.xml",
-      "label": "SelectedRestaurantPolicyTest",
-      "module": "بيزنس المطاعم",
-      "kind": "شاشة",
-      "activities": [
-        "Restaurant"
-      ],
-      "count": 1,
-      "methods": [
-        "SpecialSalesTest.SelectedRestaurantPolicyTest#selectedVatPolicySavesTaxableItemsAndSupportedExemptions"
-      ],
-      "examples": [
-        "فاتورة المطعم تستخدم سياسة الضريبة المختارة"
-      ]
-    },
-    {
       "path": "suites/business/restaurant/table-qr-report-content-testng.xml",
-      "label": "المبيعات المتخصصة",
+      "label": "تقرير QR الطاولات",
       "module": "بيزنس المطاعم",
       "kind": "شاشة",
       "activities": [
@@ -2164,55 +2057,6 @@
         "الطاولات — تعديل الطاولات بنفس الكود",
         "الطاولات — رفض الحفظ دون عدد الكراسي",
         "الطاولات — استمرار الملاحظات في الطاولات"
-      ]
-    },
-    {
-      "path": "suites/business/shared/activity-master-lifecycle-testng.xml",
-      "label": "دورة البيانات الخاصة بالنشاط",
-      "module": "قواعد البيزنس المشتركة",
-      "kind": "شاشة",
-      "activities": [
-        "Concrete",
-        "CarShowroom"
-      ],
-      "count": 1,
-      "methods": [
-        "CoverageTest.ActivityMasterLifecycleTest#ownedMasterCreateReopenUpdateAndDeletePreservesIdentity"
-      ],
-      "examples": [
-        "إضافة سجل النشاط وفتحه وتعديله ثم حذفه"
-      ]
-    },
-    {
-      "path": "suites/business/shared/activity-specific-screen-access-testng.xml",
-      "label": "الشاشات الخاصة بالنشاط",
-      "module": "قواعد البيزنس المشتركة",
-      "kind": "شاشة",
-      "activities": [
-        "Construction",
-        "Concrete",
-        "CarShowroom"
-      ],
-      "count": 1,
-      "methods": [
-        "CoverageTest.ActivitySpecificScreenAccessTest#specificRouteMountsWithoutSubmitting"
-      ],
-      "examples": [
-        "فتح شاشة النشاط الصحيحة"
-      ]
-    },
-    {
-      "path": "suites/business/shared/business-profile-verification-testng.xml",
-      "label": "BusinessProfileVerificationTest",
-      "module": "قواعد البيزنس المشتركة",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 1,
-      "methods": [
-        "SuiteSupport.BusinessProfileVerificationTest#selectedBranchRetainsRequestedPolicies"
-      ],
-      "examples": [
-        "مراجعة الفرع وإعداداته قبل تنفيذ الحالات"
       ]
     },
     {
@@ -2299,7 +2143,7 @@
     },
     {
       "path": "suites/hr/screens/hr-adjustment-lifecycle-testng.xml",
-      "label": "تعديل قيمة استحقاق أو استقطاع",
+      "label": "الاستحقاقات والاستقطاعات",
       "module": "شؤون الموظفين",
       "kind": "شاشة",
       "activities": [],
@@ -2327,7 +2171,7 @@
     },
     {
       "path": "suites/hr/screens/hr-advance-payment-testng.xml",
-      "label": "تعديل مبلغ السلفة إلى 800",
+      "label": "سلف الموظفين",
       "module": "شؤون الموظفين",
       "kind": "شاشة",
       "activities": [],
@@ -2354,129 +2198,40 @@
       ]
     },
     {
-      "path": "suites/hr/screens/hr-annual-salary-report-testng.xml",
-      "label": "تقارير الموظفين — رواتب السنة موزعة على الشهور",
+      "path": "suites/hr/screens/hr-dashboard-testng.xml",
+      "label": "لوحة معلومات شؤون الموظفين",
       "module": "شؤون الموظفين",
       "kind": "شاشة",
       "activities": [],
-      "count": 1,
-      "methods": [
-        "HumanResourcesTest.HrAnnualSalaryReportTest#annualReportSeparatesMonthsAndSumsEmployeeSalary"
-      ],
-      "examples": [
-        "تقارير الموظفين — رواتب السنة موزعة على الشهور"
-      ]
-    },
-    {
-      "path": "suites/hr/screens/hr-calculated-movement-protection-testng.xml",
-      "label": "توضيح سبب منع حذف سلفة دخلت في الراتب",
-      "module": "شؤون الموظفين",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 3,
-      "methods": [
-        "HumanResourcesTest.HrCalculatedMovementProtectionTest#calculatedAdjustmentCannotBeDeleted",
-        "HumanResourcesTest.HrCalculatedMovementProtectionTest#calculatedAdjustmentCannotBeEdited",
-        "HumanResourcesTest.HrCalculatedMovementProtectionTest#calculatedAdvanceDeletionExplainsRefusal"
-      ],
-      "examples": [
-        "منع حذف بند دخل في الراتب",
-        "منع تعديل بند دخل في الراتب",
-        "توضيح سبب منع حذف سلفة دخلت في الراتب"
-      ]
-    },
-    {
-      "path": "suites/hr/screens/hr-dashboard-financial-testng.xml",
-      "label": "مبلغ بطاقة إحصائيات الموظفين",
-      "module": "شؤون الموظفين",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 4,
+      "count": 5,
       "methods": [
         "HumanResourcesTest.HrDashboardFinancialTest#allBranchesStillRespectsDepartmentFilter",
         "HumanResourcesTest.HrDashboardFinancialTest#dateRangeExcludesOutsideMovements",
         "HumanResourcesTest.HrDashboardFinancialTest#divisionFilterExcludesOtherDivision",
-        "HumanResourcesTest.HrDashboardFinancialTest#moneyCardMatchesOwnedData"
+        "HumanResourcesTest.HrDashboardFinancialTest#moneyCardMatchesOwnedData",
+        "HumanResourcesTest.HrDashboardTest#dashboardCountMatchesOwnedEmployees"
       ],
       "examples": [
         "اختيار جميع الفروع مع إدارة محددة",
         "استبعاد حركات خارج فترة الإحصائيات",
         "عزل موظفي القسم في الإحصائيات",
-        "مبلغ بطاقة إحصائيات الموظفين"
-      ]
-    },
-    {
-      "path": "suites/hr/screens/hr-dashboard-testng.xml",
-      "label": "مراجعة عدد الموظفين في بطاقة الإحصائيات",
-      "module": "شؤون الموظفين",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 1,
-      "methods": [
-        "HumanResourcesTest.HrDashboardTest#dashboardCountMatchesOwnedEmployees"
-      ],
-      "examples": [
+        "مبلغ بطاقة إحصائيات الموظفين",
         "مراجعة عدد الموظفين في بطاقة الإحصائيات"
       ]
     },
     {
-      "path": "suites/hr/screens/hr-end-to-end-testng.xml",
-      "label": "طلب إجازة مرفوض لا يؤثر في راتب الموظف",
+      "path": "suites/hr/screens/hr-master-lifecycle-testng.xml",
+      "label": "تعريفات شؤون الموظفين",
       "module": "شؤون الموظفين",
       "kind": "شاشة",
       "activities": [],
-      "count": 2,
+      "count": 23,
       "methods": [
-        "HumanResourcesTest.HrEndToEndTest#employeeEarningAdvanceAndPayrollJourney",
-        "HumanResourcesTest.HrEndToEndTest#rejectedVacationCannotReduceSalary"
-      ],
-      "examples": [
-        "رحلة موظف باستحقاق وسلفة حتى صافي الراتب",
-        "طلب إجازة مرفوض لا يؤثر في راتب الموظف"
-      ]
-    },
-    {
-      "path": "suites/hr/screens/hr-master-export-testng.xml",
-      "label": "تصدير تعريف الموظفين إلى إكسيل",
-      "module": "شؤون الموظفين",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 1,
-      "methods": [
-        "HumanResourcesTest.HrMasterExportTest#excelContainsAllOwnedDefinitionValues"
-      ],
-      "examples": [
-        "تصدير تعريف الموظفين إلى إكسيل"
-      ]
-    },
-    {
-      "path": "suites/hr/screens/hr-master-fields-testng.xml",
-      "label": "تعديل الاسم الإنجليزي للتعريف",
-      "module": "شؤون الموظفين",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 4,
-      "methods": [
+        "HumanResourcesTest.HrMasterExportTest#excelContainsAllOwnedDefinitionValues",
         "HumanResourcesTest.HrMasterFieldsTest#automaticDefinitionCodeIsReadOnly",
         "HumanResourcesTest.HrMasterFieldsTest#createsDefinitionWithoutEnglishName",
         "HumanResourcesTest.HrMasterFieldsTest#updatesDefinitionCode",
-        "HumanResourcesTest.HrMasterFieldsTest#updatesDefinitionEnglishName"
-      ],
-      "examples": [
-        "تعريفات الموظفين — الكود التلقائي للعرض فقط",
-        "إضافة تعريف دون اسم إنجليزي",
-        "تعديل كود التعريف",
-        "تعديل الاسم الإنجليزي للتعريف"
-      ]
-    },
-    {
-      "path": "suites/hr/screens/hr-master-lifecycle-testng.xml",
-      "label": "تعديل ملاحظات تعريف الموظفين",
-      "module": "شؤون الموظفين",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 13,
-      "methods": [
+        "HumanResourcesTest.HrMasterFieldsTest#updatesDefinitionEnglishName",
         "HumanResourcesTest.HrMasterLifecycleTest#cancelDeleteKeepsDefinition",
         "HumanResourcesTest.HrMasterLifecycleTest#clearingSearchRestoresDefinition",
         "HumanResourcesTest.HrMasterLifecycleTest#createsDefinition",
@@ -2489,27 +2244,7 @@
         "HumanResourcesTest.HrMasterLifecycleTest#searchesByEnglishName",
         "HumanResourcesTest.HrMasterLifecycleTest#unmatchedSearchIsEmpty",
         "HumanResourcesTest.HrMasterLifecycleTest#updatesDefinition",
-        "HumanResourcesTest.HrMasterLifecycleTest#updatesDefinitionNotes"
-      ],
-      "examples": [
-        "إلغاء حذف تعريف",
-        "مسح البحث",
-        "إضافة تعريف جديد",
-        "حذف تعريف غير مستخدم",
-        "بيانات التعريف في الاستعراض",
-        "رفض تعريف بلا اسم عربي",
-        "فتح بيانات التعريف",
-        "البحث بالاسم العربي"
-      ]
-    },
-    {
-      "path": "suites/hr/screens/hr-master-table-testng.xml",
-      "label": "بنود الراتب — ترتيب الأكواد تنازليًا",
-      "module": "شؤون الموظفين",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 5,
-      "methods": [
+        "HumanResourcesTest.HrMasterLifecycleTest#updatesDefinitionNotes",
         "HumanResourcesTest.HrMasterTableTest#nextPageContainsRemainingDefinitionsWithoutDuplicates",
         "HumanResourcesTest.HrMasterTableTest#sortsDefinitionNamesAscending",
         "HumanResourcesTest.HrMasterTableTest#sortsDefinitionNamesDescending",
@@ -2517,122 +2252,58 @@
         "HumanResourcesTest.HrMasterTableTest#sortsSalaryItemCodesDescending"
       ],
       "examples": [
-        "الانتقال بين صفحات التعريفات",
-        "ترتيب أسماء التعريفات تصاعديًا",
-        "ترتيب أسماء التعريفات تنازليًا",
-        "بنود الراتب — ترتيب الأكواد تصاعديًا",
-        "بنود الراتب — ترتيب الأكواد تنازليًا"
+        "تصدير تعريف الموظفين إلى إكسيل",
+        "تعريفات الموظفين — الكود التلقائي للعرض فقط",
+        "إضافة تعريف دون اسم إنجليزي",
+        "تعديل كود التعريف",
+        "تعديل الاسم الإنجليزي للتعريف",
+        "إلغاء حذف تعريف",
+        "مسح البحث",
+        "إضافة تعريف جديد"
       ]
     },
     {
       "path": "suites/hr/screens/hr-movement-documents-testng.xml",
-      "label": "حركات الموظفين — حفظ مرفق الحركة",
+      "label": "حركات الموظفين",
       "module": "شؤون الموظفين",
       "kind": "شاشة",
       "activities": [],
-      "count": 4,
+      "count": 15,
       "methods": [
+        "HumanResourcesTest.HrCalculatedMovementProtectionTest#calculatedAdjustmentCannotBeDeleted",
+        "HumanResourcesTest.HrCalculatedMovementProtectionTest#calculatedAdjustmentCannotBeEdited",
+        "HumanResourcesTest.HrCalculatedMovementProtectionTest#calculatedAdvanceDeletionExplainsRefusal",
         "HumanResourcesTest.HrMovementDocumentsTest#cancelsPendingMovementAttachment",
         "HumanResourcesTest.HrMovementDocumentsTest#rejectsOversizedMovementAttachment",
         "HumanResourcesTest.HrMovementDocumentsTest#rejectsUnsupportedMovementAttachment",
-        "HumanResourcesTest.HrMovementDocumentsTest#savesMovementAttachment"
-      ],
-      "examples": [
-        "حركات الموظفين — إلغاء المرفق قبل حفظ الحركة",
-        "حركات الموظفين — رفض مرفق الحركة الأكبر من 5 ميجابايت",
-        "حركات الموظفين — رفض صيغة مرفق غير مدعومة",
-        "حركات الموظفين — حفظ مرفق الحركة"
-      ]
-    },
-    {
-      "path": "suites/hr/screens/hr-movement-export-testng.xml",
-      "label": "حركات الموظفين — مطابقة كل أعمدة إكسيل بالاستعراض",
-      "module": "شؤون الموظفين",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 1,
-      "methods": [
-        "HumanResourcesTest.HrMovementExportTest#movementExcelMatchesEveryDisplayedColumn"
-      ],
-      "examples": [
-        "حركات الموظفين — مطابقة كل أعمدة إكسيل بالاستعراض"
-      ]
-    },
-    {
-      "path": "suites/hr/screens/hr-movement-printing-testng.xml",
-      "label": "حركات الموظفين — طباعة الحركة الصحيحة ومراجعة بياناتها",
-      "module": "شؤون الموظفين",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 1,
-      "methods": [
-        "HumanResourcesTest.HrMovementPrintingTest#printedMovementContainsSavedEmployeeAndValues"
-      ],
-      "examples": [
-        "حركات الموظفين — طباعة الحركة الصحيحة ومراجعة بياناتها"
-      ]
-    },
-    {
-      "path": "suites/hr/screens/hr-movement-reports-testng.xml",
-      "label": "أرقام رصيد الإجازة في التقرير",
-      "module": "شؤون الموظفين",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 3,
-      "methods": [
-        "HumanResourcesTest.HrMovementReportsTest#movementReportContainsOwnedAmount",
-        "HumanResourcesTest.HrMovementReportsTest#payrollReportContainsCalculatedSalary",
-        "HumanResourcesTest.HrMovementReportsTest#vacationReportContainsEmployeeBalance"
-      ],
-      "examples": [
-        "بيانات تقرير حركة الموظف",
-        "بيانات طباعة راتب الموظف",
-        "أرقام رصيد الإجازة في التقرير"
-      ]
-    },
-    {
-      "path": "suites/hr/screens/hr-movement-required-fields-testng.xml",
-      "label": "حركات الموظف — رفض ترك كل اختيار مطلوب فارغًا",
-      "module": "شؤون الموظفين",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 2,
-      "methods": [
+        "HumanResourcesTest.HrMovementDocumentsTest#savesMovementAttachment",
+        "HumanResourcesTest.HrMovementExportTest#movementExcelMatchesEveryDisplayedColumn",
+        "HumanResourcesTest.HrMovementPrintingTest#printedMovementContainsSavedEmployeeAndValues",
         "HumanResourcesTest.HrMovementRequiredFieldsTest#rejectsMissingRequiredAmount",
-        "HumanResourcesTest.HrMovementRequiredFieldsTest#rejectsMissingRequiredChoice"
-      ],
-      "examples": [
-        "حركات الموظف — رفض القيمة المطلوبة الفارغة",
-        "حركات الموظف — رفض ترك كل اختيار مطلوب فارغًا"
-      ]
-    },
-    {
-      "path": "suites/hr/screens/hr-movement-search-testng.xml",
-      "label": "بحث حركة بقيمة غير موجودة",
-      "module": "شؤون الموظفين",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 4,
-      "methods": [
+        "HumanResourcesTest.HrMovementRequiredFieldsTest#rejectsMissingRequiredChoice",
         "HumanResourcesTest.HrMovementSearchTest#clearingMovementSearchRestoresRow",
         "HumanResourcesTest.HrMovementSearchTest#searchesMovementByCode",
         "HumanResourcesTest.HrMovementSearchTest#searchesMovementByEmployee",
         "HumanResourcesTest.HrMovementSearchTest#unmatchedMovementSearchIsEmpty"
       ],
       "examples": [
-        "إعادة حركة الموظف بعد مسح البحث",
-        "البحث برقم حركة الموظف",
-        "البحث باسم الموظف في استعراض الحركات",
-        "بحث حركة بقيمة غير موجودة"
+        "منع حذف بند دخل في الراتب",
+        "منع تعديل بند دخل في الراتب",
+        "توضيح سبب منع حذف سلفة دخلت في الراتب",
+        "حركات الموظفين — إلغاء المرفق قبل حفظ الحركة",
+        "حركات الموظفين — رفض مرفق الحركة الأكبر من 5 ميجابايت",
+        "حركات الموظفين — رفض صيغة مرفق غير مدعومة",
+        "حركات الموظفين — حفظ مرفق الحركة",
+        "حركات الموظفين — مطابقة كل أعمدة إكسيل بالاستعراض"
       ]
     },
     {
       "path": "suites/hr/screens/hr-payroll-cases-testng.xml",
-      "label": "مراجعة تفاصيل راتب الموظف لشهر محدد",
+      "label": "الرواتب",
       "module": "شؤون الموظفين",
       "kind": "شاشة",
       "activities": [],
-      "count": 7,
+      "count": 10,
       "methods": [
         "HumanResourcesTest.HrPayrollCasesTest#advanceInstallmentReducesSalary",
         "HumanResourcesTest.HrPayrollCasesTest#deductionReducesSalary",
@@ -2640,7 +2311,10 @@
         "HumanResourcesTest.HrPayrollCasesTest#displaysPayrollColumns",
         "HumanResourcesTest.HrPayrollCasesTest#earningIncreasesSalary",
         "HumanResourcesTest.HrPayrollCasesTest#fullMonthKeepsMonthlyBasic",
-        "HumanResourcesTest.HrPayrollCasesTest#opensExactEmployeePayrollDetails"
+        "HumanResourcesTest.HrPayrollCasesTest#opensExactEmployeePayrollDetails",
+        "HumanResourcesTest.HrPayrollHireDateTest#partialFirstMonthMatchesIndependentAnnualDailyRate",
+        "HumanResourcesTest.HrPayrollOutputTest#payrollExcelMatchesEveryDisplayedColumn",
+        "HumanResourcesTest.HrPayrollOutputTest#printsExactEmployeePayrollFromItsRow"
       ],
       "examples": [
         "خصم قسط السلفة من الراتب",
@@ -2649,70 +2323,37 @@
         "بيانات الراتب في الاستعراض",
         "أثر الاستحقاق على الراتب",
         "راتب شهر كامل دون حركات",
-        "مراجعة تفاصيل راتب الموظف لشهر محدد"
-      ]
-    },
-    {
-      "path": "suites/hr/screens/hr-payroll-hire-date-testng.xml",
-      "label": "حساب أول راتب حسب تاريخ التعيين وأساس 365",
-      "module": "شؤون الموظفين",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 1,
-      "methods": [
-        "HumanResourcesTest.HrPayrollHireDateTest#partialFirstMonthMatchesIndependentAnnualDailyRate"
-      ],
-      "examples": [
+        "مراجعة تفاصيل راتب الموظف لشهر محدد",
         "حساب أول راتب حسب تاريخ التعيين وأساس 365"
       ]
     },
     {
-      "path": "suites/hr/screens/hr-payroll-output-testng.xml",
-      "label": "طباعة راتب موظف من صف الاستعراض",
-      "module": "شؤون الموظفين",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 2,
-      "methods": [
-        "HumanResourcesTest.HrPayrollOutputTest#payrollExcelMatchesEveryDisplayedColumn",
-        "HumanResourcesTest.HrPayrollOutputTest#printsExactEmployeePayrollFromItsRow"
-      ],
-      "examples": [
-        "مطابقة ملف إكسيل الرواتب بكل أعمدة الاستعراض",
-        "طباعة راتب موظف من صف الاستعراض"
-      ]
-    },
-    {
-      "path": "suites/hr/screens/hr-report-parameter-filters-testng.xml",
-      "label": "وصول اختيار فلتر التقرير إلى نتيجته",
-      "module": "شؤون الموظفين",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 1,
-      "methods": [
-        "HumanResourcesTest.HrReportParameterFiltersTest#selectedFilterReachesOpenedReport"
-      ],
-      "examples": [
-        "وصول اختيار فلتر التقرير إلى نتيجته"
-      ]
-    },
-    {
       "path": "suites/hr/screens/hr-reports-testng.xml",
-      "label": "تقرير موظف يعرض بياناته وحده",
+      "label": "تقارير شؤون الموظفين",
       "module": "شؤون الموظفين",
       "kind": "شاشة",
       "activities": [],
-      "count": 1,
+      "count": 6,
       "methods": [
+        "HumanResourcesTest.HrAnnualSalaryReportTest#annualReportSeparatesMonthsAndSumsEmployeeSalary",
+        "HumanResourcesTest.HrMovementReportsTest#movementReportContainsOwnedAmount",
+        "HumanResourcesTest.HrMovementReportsTest#payrollReportContainsCalculatedSalary",
+        "HumanResourcesTest.HrMovementReportsTest#vacationReportContainsEmployeeBalance",
+        "HumanResourcesTest.HrReportParameterFiltersTest#selectedFilterReachesOpenedReport",
         "HumanResourcesTest.HrReportsTest#employeeReportHonoursSelectedEmployee"
       ],
       "examples": [
+        "تقارير الموظفين — رواتب السنة موزعة على الشهور",
+        "بيانات تقرير حركة الموظف",
+        "بيانات طباعة راتب الموظف",
+        "أرقام رصيد الإجازة في التقرير",
+        "وصول اختيار فلتر التقرير إلى نتيجته",
         "تقرير موظف يعرض بياناته وحده"
       ]
     },
     {
       "path": "suites/hr/screens/hr-salary-item-lifecycle-testng.xml",
-      "label": "تعديل نوع وطبيعة بند راتب",
+      "label": "بنود الرواتب",
       "module": "شؤون الموظفين",
       "kind": "شاشة",
       "activities": [],
@@ -2731,22 +2372,8 @@
       ]
     },
     {
-      "path": "suites/hr/screens/hr-vacation-payroll-end-to-end-testng.xml",
-      "label": "رحلة الإجازة ورصيدها والراتب",
-      "module": "شؤون الموظفين",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 1,
-      "methods": [
-        "HumanResourcesTest.HrVacationPayrollEndToEndTest#savedVacationUpdatesBalanceWithoutAutomaticSalaryDeduction"
-      ],
-      "examples": [
-        "رحلة الإجازة ورصيدها والراتب"
-      ]
-    },
-    {
       "path": "suites/hr/screens/hr-vacation-request-testng.xml",
-      "label": "أثر إجازة يومين على الرصيد",
+      "label": "طلبات الإجازات",
       "module": "شؤون الموظفين",
       "kind": "شاشة",
       "activities": [],
@@ -2836,28 +2463,6 @@
       ]
     },
     {
-      "path": "suites/modules/accounting/voucher-content-testng.xml",
-      "label": "قيود اليومية",
-      "module": "الحسابات العامة",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 5,
-      "methods": [
-        "GenralAccountantTest.VoucherContentTest#deletingOneVoucherKeepsTheSeparateOwnedComparison",
-        "GenralAccountantTest.VoucherContentTest#editingUpdatesTheSameVoucherAndItsVisibleAmount",
-        "GenralAccountantTest.VoucherContentTest#printedVoucherMatchesBothAccountsLineNotesAndIndependentTotals",
-        "GenralAccountantTest.VoucherContentTest#reopeningRetainsBothAccountsAmountsAndLineNotes",
-        "GenralAccountantTest.VoucherContentTest#savedBalancedVoucherShowsItsExactDateValueAndNotes"
-      ],
-      "examples": [
-        "حذف قيد يومية محدد يحافظ على قيد مقارنة منفصل",
-        "تعديل القيد اليومي يحدّث القيد نفسه إلى150.75",
-        "طباعة قيد اليومية تعرض الحسابين وملاحظاتهما والمبالغ والإجماليات الصحيحة",
-        "إعادة فتح قيد اليومية تحافظ على الحسابين والمبالغ وملاحظات البنود",
-        "قيد اليومية المحفوظ يظهر برقمه وتاريخه وقيمته وملاحظاته الصحيحة"
-      ]
-    },
-    {
       "path": "suites/modules/accounting/voucher-report-content-testng.xml",
       "label": "تقرير القيود اليومية",
       "module": "الحسابات العامة",
@@ -2877,8 +2482,13 @@
       "module": "الحسابات العامة",
       "kind": "شاشة",
       "activities": [],
-      "count": 30,
+      "count": 35,
       "methods": [
+        "GenralAccountantTest.VoucherContentTest#deletingOneVoucherKeepsTheSeparateOwnedComparison",
+        "GenralAccountantTest.VoucherContentTest#editingUpdatesTheSameVoucherAndItsVisibleAmount",
+        "GenralAccountantTest.VoucherContentTest#printedVoucherMatchesBothAccountsLineNotesAndIndependentTotals",
+        "GenralAccountantTest.VoucherContentTest#reopeningRetainsBothAccountsAmountsAndLineNotes",
+        "GenralAccountantTest.VoucherContentTest#savedBalancedVoucherShowsItsExactDateValueAndNotes",
         "GenralAccountantTest.VouchersTest#AccountSearchAvailableInLinesTest",
         "GenralAccountantTest.VouchersTest#AddingLinePreservesPreviousValuesTest",
         "GenralAccountantTest.VouchersTest#AmountFieldsAreNumericTest",
@@ -2911,14 +2521,14 @@
         "GenralAccountantTest.VouchersTest#ZeroAmountsKeepZeroDraftTotalsTest"
       ],
       "examples": [
+        "حذف قيد يومية محدد يحافظ على قيد مقارنة منفصل",
+        "تعديل القيد اليومي يحدّث القيد نفسه إلى150.75",
+        "طباعة قيد اليومية تعرض الحسابين وملاحظاتهما والمبالغ والإجماليات الصحيحة",
+        "إعادة فتح قيد اليومية تحافظ على الحسابين والمبالغ وملاحظات البنود",
+        "قيد اليومية المحفوظ يظهر برقمه وتاريخه وقيمته وملاحظاته الصحيحة",
         "قيود اليومية — البحث في خيارات حساب البند",
         "إضافة حساب ثانٍ دون تغيير مبلغ الأول",
-        "المدين والدائن يستخدمان حقول إدخال رقمية",
-        "قيد متوازن بسطرين يظهر فرق صفر",
-        "إغلاق نافذة الحسابات يبقي السطر المختار",
-        "إدخال ملاحظة مختلطة في سطر المسودة",
-        "جمع الكسور في ثلاثة أسطر متوازنة",
-        "تنظيف سجلات التحقق التجريبية المتبقية"
+        "المدين والدائن يستخدمان حقول إدخال رقمية"
       ]
     },
     {
@@ -2959,7 +2569,7 @@
       "module": "البيانات الأساسية",
       "kind": "شاشة",
       "activities": [],
-      "count": 25,
+      "count": 24,
       "methods": [
         "Plugin_ERP.Tests.LoginTest.BasicDataTest.AreaTest#AR_001_AreaListStructureIsDisplayed",
         "Plugin_ERP.Tests.LoginTest.BasicDataTest.AreaTest#AR_002_AreaCreationFormControlsAreDisplayed",
@@ -3041,7 +2651,7 @@
       "module": "البيانات الأساسية",
       "kind": "شاشة",
       "activities": [],
-      "count": 35,
+      "count": 34,
       "methods": [
         "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest#clearingSearchRestoresOriginalVisibleRows",
         "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest#exactNameFilterReturnsOnlyOwnedRecordWithItsValues",
@@ -3129,12 +2739,24 @@
       "module": "البيانات الأساسية",
       "kind": "شاشة",
       "activities": [],
-      "count": 1,
+      "count": 7,
       "methods": [
-        "Plugin_ERP.Tests.LoginTest.BasicDataTest.DiscountTypeListValuesTest#listShowsOwnedDiscountActivationAndPendingInvoiceEffect"
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.DiscountTypeListValuesTest#listShowsOwnedDiscountActivationAndPendingInvoiceEffect",
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.TaypeOfDiscountTest#AssertArabicNameRequired",
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.TaypeOfDiscountTest#AssertPercentageRequired",
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.TaypeOfDiscountTest#AssertSecretCodeRequired",
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.TaypeOfDiscountTest#DeleteTypeOfDiscount",
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.TaypeOfDiscountTest#EditTypeOfDiscount",
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.TaypeOfDiscountTest#ValidTaypeOfDiscountTest"
       ],
       "examples": [
-        "مطابقة حالة نوع الخصم وتأثيره في الفواتير المعلقة"
+        "مطابقة حالة نوع الخصم وتأثيره في الفواتير المعلقة",
+        "أنواع الخصومات — اسم نوع الخصم مطلوب",
+        "أنواع الخصومات — نسبة نوع الخصم مطلوبة",
+        "أنواع الخصومات — رمز نوع الخصم مطلوب",
+        "أنواع الخصومات — حذف نوع خصم خاص بالتجربة غير مستخدم",
+        "أنواع الخصومات — تغيير نسبة الخصم والمستخدم المصرح",
+        "أنواع الخصومات — إنشاء نوع خصم بمستخدم مصرح"
       ]
     },
     {
@@ -3330,30 +2952,6 @@
       ]
     },
     {
-      "path": "suites/modules/basic-data/taype-of-discount-testng.xml",
-      "label": "أنواع الخصومات",
-      "module": "البيانات الأساسية",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 6,
-      "methods": [
-        "Plugin_ERP.Tests.LoginTest.BasicDataTest.TaypeOfDiscountTest#AssertArabicNameRequired",
-        "Plugin_ERP.Tests.LoginTest.BasicDataTest.TaypeOfDiscountTest#AssertPercentageRequired",
-        "Plugin_ERP.Tests.LoginTest.BasicDataTest.TaypeOfDiscountTest#AssertSecretCodeRequired",
-        "Plugin_ERP.Tests.LoginTest.BasicDataTest.TaypeOfDiscountTest#DeleteTypeOfDiscount",
-        "Plugin_ERP.Tests.LoginTest.BasicDataTest.TaypeOfDiscountTest#EditTypeOfDiscount",
-        "Plugin_ERP.Tests.LoginTest.BasicDataTest.TaypeOfDiscountTest#ValidTaypeOfDiscountTest"
-      ],
-      "examples": [
-        "أنواع الخصومات — اسم نوع الخصم مطلوب",
-        "أنواع الخصومات — نسبة نوع الخصم مطلوبة",
-        "أنواع الخصومات — رمز نوع الخصم مطلوب",
-        "أنواع الخصومات — حذف نوع خصم خاص بالتجربة غير مستخدم",
-        "أنواع الخصومات — تغيير نسبة الخصم والمستخدم المصرح",
-        "أنواع الخصومات — إنشاء نوع خصم بمستخدم مصرح"
-      ]
-    },
-    {
       "path": "suites/modules/basic-data/treasury-handover-testng.xml",
       "label": "إستلام الخزينة",
       "module": "البيانات الأساسية",
@@ -3489,20 +3087,6 @@
       ]
     },
     {
-      "path": "suites/modules/dealers/dealer-test-data-testng.xml",
-      "label": "DealerTestDataTest",
-      "module": "المتعاملون",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 1,
-      "methods": [
-        "DealerModelTest.DealerTestDataTest#createLinkedFixturesInCurrentTenant"
-      ],
-      "examples": [
-        "تجهيز بيانات متعامل مترابطة"
-      ]
-    },
-    {
       "path": "suites/modules/dealers/main-dealer-testng.xml",
       "label": "المتعامل الرئيسي",
       "module": "المتعاملون",
@@ -3542,12 +3126,27 @@
       "module": "المتعاملون",
       "kind": "شاشة",
       "activities": [],
-      "count": 1,
+      "count": 9,
       "methods": [
-        "DealerModelTest.RoutLineTest#AddRoutLine"
+        "DealerModelTest.RoutLineTest#AddRoutLine",
+        "DealerModelTest.RouteVisitListValuesTest#clearingTitleRestoresBothOwnedRoutes",
+        "DealerModelTest.RouteVisitListValuesTest#conflictingCustomerAndReferenceFiltersExcludeBothRoutes",
+        "DealerModelTest.RouteVisitListValuesTest#differentAgentExcludesThePreviouslyMatchedRoute",
+        "DealerModelTest.RouteVisitListValuesTest#expandedVisitsShowExactCustomerStatusCodesAndEnteredDates",
+        "DealerModelTest.RouteVisitListValuesTest#groupedRouteShowsItsOwnTitleAndBothVisitDates",
+        "DealerModelTest.RouteVisitListValuesTest#matchingReferenceFilterKeepsOnlyItsOwnedRoute",
+        "DealerModelTest.RouteVisitListValuesTest#matchingTitleShowsOnlyTheRequestedRouteWithCorrectDates",
+        "DealerModelTest.RouteVisitListValuesTest#missingTitleClearsThePreviouslyDisplayedRoute"
       ],
       "examples": [
-        "خط السير — إضافة خط سير وربط المندوب بالأحداث اليومية"
+        "خط السير — إضافة خط سير وربط المندوب بالأحداث اليومية",
+        "مسح بحث عنوان خط السير يعيد خطي التجربة",
+        "تعارض عميل خط السير مع المندوب أو المنطقة أو الحالة يخلي النتيجة",
+        "تغيير المندوب يستبعد خط السير الذي ظهر بالمندوب السابق",
+        "تفاصيل زيارة خط السير تعرض العميل والحالة والتواريخ الصحيحة",
+        "خط السير المجمع يعرض عنوانه وتاريخي الزيارة الصحيحين",
+        "فلتر مرجع خط السير يعرض الخط المرتبط به وحده",
+        "بحث عنوان خط السير يعرض الخط المطلوب وحده"
       ]
     },
     {
@@ -3562,34 +3161,6 @@
       ],
       "examples": [
         "تقرير خط السير يعرض زيارتين صحيحتين ويستبعد خط المقارنة"
-      ]
-    },
-    {
-      "path": "suites/modules/dealers/route-visit-testng.xml",
-      "label": "خط السير",
-      "module": "المتعاملون",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 8,
-      "methods": [
-        "DealerModelTest.RouteVisitListValuesTest#clearingTitleRestoresBothOwnedRoutes",
-        "DealerModelTest.RouteVisitListValuesTest#conflictingCustomerAndReferenceFiltersExcludeBothRoutes",
-        "DealerModelTest.RouteVisitListValuesTest#differentAgentExcludesThePreviouslyMatchedRoute",
-        "DealerModelTest.RouteVisitListValuesTest#expandedVisitsShowExactCustomerStatusCodesAndEnteredDates",
-        "DealerModelTest.RouteVisitListValuesTest#groupedRouteShowsItsOwnTitleAndBothVisitDates",
-        "DealerModelTest.RouteVisitListValuesTest#matchingReferenceFilterKeepsOnlyItsOwnedRoute",
-        "DealerModelTest.RouteVisitListValuesTest#matchingTitleShowsOnlyTheRequestedRouteWithCorrectDates",
-        "DealerModelTest.RouteVisitListValuesTest#missingTitleClearsThePreviouslyDisplayedRoute"
-      ],
-      "examples": [
-        "مسح بحث عنوان خط السير يعيد خطي التجربة",
-        "تعارض عميل خط السير مع المندوب أو المنطقة أو الحالة يخلي النتيجة",
-        "تغيير المندوب يستبعد خط السير الذي ظهر بالمندوب السابق",
-        "تفاصيل زيارة خط السير تعرض العميل والحالة والتواريخ الصحيحة",
-        "خط السير المجمع يعرض عنوانه وتاريخي الزيارة الصحيحين",
-        "فلتر مرجع خط السير يعرض الخط المرتبط به وحده",
-        "بحث عنوان خط السير يعرض الخط المطلوب وحده",
-        "عنوان خط سير غير موجود يخفي النتيجة السابقة"
       ]
     },
     {
@@ -3812,20 +3383,6 @@
         "حركة المصروفات — التحقق - نوع المصروف إلزامي",
         "حركة المصروفات — التحقق - المبلغ إلزامي في حركة المصروف",
         "حركة المصروفات — حذف حركة مصروف"
-      ]
-    },
-    {
-      "path": "suites/modules/finance/financial-fixture-testng.xml",
-      "label": "الحركات المالية",
-      "module": "الحركات المالية",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 1,
-      "methods": [
-        "FinancialMovementsTest.FinancialFixtureTest#createdFixturesAppearInFinancialLookups"
-      ],
-      "examples": [
-        "ظهور بيانات التجربة في اختيارات الحركات المالية"
       ]
     },
     {
@@ -4273,43 +3830,6 @@
       ]
     },
     {
-      "path": "suites/modules/inventory/manufacturing-sales-end-to-end-testng.xml",
-      "label": "رحلة تصنيع وبيع بين شاشات متعددة",
-      "module": "المخازن",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 17,
-      "methods": [
-        "StoreTest.ManufacturingSalesEndToEndTest#SM_CancelCreation",
-        "StoreTest.ManufacturingSalesEndToEndTest#SM_CancelDelete",
-        "StoreTest.ManufacturingSalesEndToEndTest#SM_CancelEdit",
-        "StoreTest.ManufacturingSalesEndToEndTest#SM_DecimalQuantity",
-        "StoreTest.ManufacturingSalesEndToEndTest#SM_DuplicateItem",
-        "StoreTest.ManufacturingSalesEndToEndTest#SM_ExportExcel",
-        "StoreTest.ManufacturingSalesEndToEndTest#SM_ExportPdf",
-        "StoreTest.ManufacturingSalesEndToEndTest#SM_LineCalculations",
-        "StoreTest.ManufacturingSalesEndToEndTest#SM_ListStructure",
-        "StoreTest.ManufacturingSalesEndToEndTest#SM_NegativeQuantity",
-        "StoreTest.ManufacturingSalesEndToEndTest#SM_RemoveItem",
-        "StoreTest.ManufacturingSalesEndToEndTest#SM_RequiredStore",
-        "StoreTest.ManufacturingSalesEndToEndTest#SM_SearchAndReset",
-        "StoreTest.ManufacturingSalesEndToEndTest#SM_StockBalanceBoundary",
-        "StoreTest.ManufacturingSalesEndToEndTest#SM_ZeroQuantity",
-        "StoreTest.ManufacturingSalesEndToEndTest#manufacturingThenSellingConsumesComponentsOnlyOnce",
-        "StoreTest.ManufacturingSalesEndToEndTest#manufacturingTransferAndFractionalSaleRetainUnsoldProduct"
-      ],
-      "examples": [
-        "أمر التصنيع — إلغاء إنشاء سند دون تغيير الرصيد",
-        "إلغاء حذف السند",
-        "أمر التصنيع — إلغاء تعديل السند يحافظ على بياناته ورصيده",
-        "أمر التصنيع — قبول كمية كسرية ونتأكد من أثرها على الرصيد",
-        "أمر التصنيع — إضافة نفس الصنف لا تنشئ سطرين متطابقين",
-        "أمر التصنيع — تصدير Excel فعلي لقائمة السندات",
-        "أمر التصنيع — تصدير PDF فعلي لقائمة السندات",
-        "أمر التصنيع — حساب إجمالي التكلفة وسعر البيع حسب أعمدة الشاشة"
-      ]
-    },
-    {
       "path": "suites/modules/inventory/manufacturing-testng.xml",
       "label": "أمر تصنيع",
       "module": "المخازن",
@@ -4392,13 +3912,17 @@
       ]
     },
     {
-      "path": "suites/modules/inventory/stocktaking-draft-testng.xml",
+      "path": "suites/modules/inventory/stocktaking-testng.xml",
       "label": "محضر الجرد",
       "module": "المخازن",
       "kind": "شاشة",
       "activities": [],
-      "count": 5,
+      "count": 9,
       "methods": [
+        "Invoice.StocktakingAccountingTest#postedSaleMatchesIndependentPeriodicOrContinuousJournal",
+        "StoreTest.StocktakingCoverageTest#cancelCreationPreservesStock",
+        "StoreTest.StocktakingCoverageTest#reopensCapturedInventoryDocument",
+        "StoreTest.StocktakingCoverageTest#savesFractionalQuantityAndChecksStockEffect",
         "StoreTest.StocktakingDraftListValuesTest#cancelCreationPreservesStock",
         "StoreTest.StocktakingDraftListValuesTest#draftRowShowsItsCodeDateStoreAndNewStatusWithoutChangingStock",
         "StoreTest.StocktakingDraftListValuesTest#reopenedDraftRetainsFractionalActualQuantityAndNotesWithoutChangingStock",
@@ -4406,29 +3930,12 @@
         "StoreTest.StocktakingDraftListValuesTest#savesFractionalQuantityAndChecksStockEffect"
       ],
       "examples": [
+        "قيد المبيعات يطابق المبيعات والضريبة وتكلفة المخزون",
         "محضر الجرد — إلغاء الإنشاء يحافظ على رصيد الصنف",
+        "محضر الجرد — السجل المحفوظ يفتح من القائمة بنفس الرقم",
+        "محضر الجرد — حفظ كمية جرد كسرية لا يرحل المخزون قبل الإغلاق",
         "استعراض مسودة الجرد يعرض الكود والتاريخ والمخزن وحالة جديد",
-        "مسودة محضر الجرد تحتفظ بالكمية الكسرية والملاحظات بعد فتحها",
-        "محضر الجرد — السجل المحفوظ يفتح من القائمة بنفس الرقم",
-        "محضر الجرد — حفظ كمية جرد كسرية لا يرحل المخزون قبل الإغلاق"
-      ]
-    },
-    {
-      "path": "suites/modules/inventory/stocktaking-testng.xml",
-      "label": "محضر الجرد",
-      "module": "المخازن",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 3,
-      "methods": [
-        "StoreTest.StocktakingCoverageTest#cancelCreationPreservesStock",
-        "StoreTest.StocktakingCoverageTest#reopensCapturedInventoryDocument",
-        "StoreTest.StocktakingCoverageTest#savesFractionalQuantityAndChecksStockEffect"
-      ],
-      "examples": [
-        "محضر الجرد — إلغاء الإنشاء يحافظ على رصيد الصنف",
-        "محضر الجرد — السجل المحفوظ يفتح من القائمة بنفس الرقم",
-        "محضر الجرد — حفظ كمية جرد كسرية لا يرحل المخزون قبل الإغلاق"
+        "مسودة محضر الجرد تحتفظ بالكمية الكسرية والملاحظات بعد فتحها"
       ]
     },
     {
@@ -4437,7 +3944,7 @@
       "module": "المخازن",
       "kind": "شاشة",
       "activities": [],
-      "count": 43,
+      "count": 63,
       "methods": [
         "StoreTest.StoreCodeFilterValuesTest#SM_CancelCreation",
         "StoreTest.StoreCodeFilterValuesTest#SM_CancelDelete",
@@ -4481,27 +3988,7 @@
         "StoreTest.TransBetweenStoreTest#SM_ZeroQuantity",
         "StoreTest.TransBetweenStoreTest#TransBetweenStoreAddWWithBarcodeTest",
         "StoreTest.TransBetweenStoreTest#TransBetweenStoreAddWithNameTest",
-        "StoreTest.TransBetweenStoreTest#TransBetweenStoreTest"
-      ],
-      "examples": [
-        "إذن الإضافة — إلغاء إنشاء سند دون تغيير الرصيد",
-        "إلغاء حذف السند",
-        "إذن الإضافة — إلغاء تعديل السند يحافظ على بياناته ورصيده",
-        "إذن الإضافة — قبول كمية كسرية ونتأكد من أثرها على الرصيد",
-        "إذن الإضافة — إضافة نفس الصنف لا تنشئ سطرين متطابقين",
-        "إذن الإضافة — تصدير Excel فعلي لقائمة السندات",
-        "إذن الإضافة — تصدير PDF فعلي لقائمة السندات",
-        "إذن الإضافة — حساب إجمالي التكلفة وسعر البيع حسب أعمدة الشاشة"
-      ]
-    },
-    {
-      "path": "suites/modules/inventory/warehouse-end-to-end-testng.xml",
-      "label": "تحويل بين المخازن",
-      "module": "المخازن",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 20,
-      "methods": [
+        "StoreTest.TransBetweenStoreTest#TransBetweenStoreTest",
         "StoreTest.WarehouseEndToEndTest#SM_CancelCreation",
         "StoreTest.WarehouseEndToEndTest#SM_CancelDelete",
         "StoreTest.WarehouseEndToEndTest#SM_CancelEdit",
@@ -4575,7 +4062,7 @@
     },
     {
       "path": "suites/modules/point-of-sale/point-customer-report-content-testng.xml",
-      "label": "المبيعات المتخصصة",
+      "label": "تقرير عملاء نقاط البيع",
       "module": "نقاط البيع",
       "kind": "شاشة",
       "activities": [],
@@ -4762,33 +4249,17 @@
       ]
     },
     {
-      "path": "suites/modules/products/unit-list-testng.xml",
-      "label": "الوحدات",
-      "module": "الأصناف",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 4,
-      "methods": [
-        "ProductsTest.UnitListFilterValuesTest#clearingSearchRestoresBothUnitsWithCorrectCodes",
-        "ProductsTest.UnitListFilterValuesTest#exactNameSearchKeepsOnlySelectedOwnedUnit",
-        "ProductsTest.UnitListFilterValuesTest#listMatchesCodesAndNamesOfBothOwnedUnits",
-        "ProductsTest.UnitListFilterValuesTest#missingNameSearchRemovesBothPreviouslyVisibleUnits"
-      ],
-      "examples": [
-        "مسح بحث الوحدات يعيد السجلين ببياناتهما الصحيحة",
-        "البحث باسم وحدة يعرضها ويخفي الوحدة الأخرى",
-        "استعراض الوحدات يعرض الاسم والكود الصحيحين",
-        "البحث عن وحدة غير موجودة لا يعرض وحدات التجربة"
-      ]
-    },
-    {
       "path": "suites/modules/products/unit-testng.xml",
       "label": "الوحدات",
       "module": "الأصناف",
       "kind": "شاشة",
       "activities": [],
-      "count": 12,
+      "count": 16,
       "methods": [
+        "ProductsTest.UnitListFilterValuesTest#clearingSearchRestoresBothUnitsWithCorrectCodes",
+        "ProductsTest.UnitListFilterValuesTest#exactNameSearchKeepsOnlySelectedOwnedUnit",
+        "ProductsTest.UnitListFilterValuesTest#listMatchesCodesAndNamesOfBothOwnedUnits",
+        "ProductsTest.UnitListFilterValuesTest#missingNameSearchRemovesBothPreviouslyVisibleUnits",
         "ProductsTest.UnitTest#AddNewUnite",
         "ProductsTest.UnitTest#AddUniteWithoutArabicName",
         "ProductsTest.UnitTest#DeleteUnite",
@@ -4803,32 +4274,14 @@
         "ProductsTest.UnitTest#PR_SearchAndReset"
       ],
       "examples": [
+        "مسح بحث الوحدات يعيد السجلين ببياناتهما الصحيحة",
+        "البحث باسم وحدة يعرضها ويخفي الوحدة الأخرى",
+        "استعراض الوحدات يعرض الاسم والكود الصحيحين",
+        "البحث عن وحدة غير موجودة لا يعرض وحدات التجربة",
         "الوحدات — إنشاء وحدة قطعة",
         "الوحدات — رفض وحدة دون اسم عربي",
         "الوحدات — حذف وحدة غير مستخدمة",
-        "الوحدات — تعديل اسم الوحدة",
-        "الوحدات — إلغاء حذف بيانات التجربة",
-        "الوحدات — إلغاء التعديل دون حفظ",
-        "الوحدات — إغلاق دون حفظ",
-        "الوحدات — تصدير Excel صالح"
-      ]
-    },
-    {
-      "path": "suites/modules/purchases/purchase-end-to-end-testng.xml",
-      "label": "رحلة مشتريات بين شاشات متعددة",
-      "module": "المشتريات",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 3,
-      "methods": [
-        "Purches.PurchaseEndToEndTest#editedInvoiceThenReturnUsesUpdatedQuantityAndValue",
-        "Purches.PurchaseEndToEndTest#fractionalPurchaseThenLinkedReturnRestoresBalances",
-        "Purches.PurchaseEndToEndTest#orderThenInvoiceThenReturnRestoresSupplierAndStock"
-      ],
-      "examples": [
-        "رحلة مشتريات بين شاشات متعددة — تعديل فاتورة شراء ثم مرتجع مرتبط يستخدم الكمية والقيمة المعدلتين",
-        "رحلة مشتريات بين شاشات متعددة — شراء بكمية كسرية ثم مرتجع مرتبط يعيد الرصيد دون فقد كسور",
-        "رحلة مشتريات بين شاشات متعددة — أمر شراء ثم فاتورة ثم مرتجع كامل يعيد المخزون ورصيد المورد"
+        "الوحدات — تعديل اسم الوحدة"
       ]
     },
     {
@@ -4837,7 +4290,7 @@
       "module": "المشتريات",
       "kind": "شاشة",
       "activities": [],
-      "count": 23,
+      "count": 25,
       "methods": [
         "Purches.PurchaseDocumentListValuesTest#savedCreditDocumentMatchesItsVisibleRowStockAndSupplierEffect",
         "Purches.PurchaseInvoiceCoverageTest#cashDocumentUsesOwnedPayment",
@@ -4861,7 +4314,9 @@
         "Purches.PurchaseInvoiceCoverageTest#twoOwnedItemsPersist",
         "Purches.PurchaseInvoiceCoverageTest#unicodeNotesPersist",
         "Purches.PurchaseInvoiceCoverageTest#zeroQuantityCannotSave",
-        "Purches.PurchaseInvoiceTaxReviewTest#reviewPurchaseInvoice"
+        "Purches.PurchaseInvoiceTaxReviewTest#reviewPurchaseInvoice",
+        "Purches.PurchaseNetBasedDraftTest#movementDiscountAndVatMatchIndependentRecipe",
+        "Purches.PurchaseSmokeTest#savesOwnedCreditPurchase"
       ],
       "examples": [
         "مستند الشراء الآجل يظهر في الاستعراض ببياناته وأرقامه الصحيحة",
@@ -4875,30 +4330,12 @@
       ]
     },
     {
-      "path": "suites/modules/purchases/purchase-linked-testng.xml",
-      "label": "مرتجع مشتريات",
-      "module": "المشتريات",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 3,
-      "methods": [
-        "Purches.PurchaseLinkedCoverageTest#linkedReturnCannotExceedSourceQuantity",
-        "Purches.PurchaseLinkedCoverageTest#linkedReturnKeepsOriginalQuantity",
-        "Purches.PurchaseLinkedCoverageTest#ownedOrderConvertsToPurchase"
-      ],
-      "examples": [
-        "رفض تجاوز كمية فاتورة الشراء",
-        "مرتجع مشتريات جزئي من ثلاثة لوحدتين",
-        "مرتجع المشتريات — تحويل أمر الشراء إلى فاتورة دون تكرار أثر المخزون"
-      ]
-    },
-    {
       "path": "suites/modules/purchases/purchase-list-testng.xml",
       "label": "استعراض المشتريات",
       "module": "المشتريات",
       "kind": "شاشة",
       "activities": [],
-      "count": 14,
+      "count": 12,
       "methods": [
         "Purches.PurchaseListCoverageTest#clearCodeRestoresSupplierScope",
         "Purches.PurchaseListCoverageTest#conflictingFiltersAreEmpty",
@@ -4920,22 +4357,8 @@
         "استعراض المشتريات — البحث بالكود الكامل يعرض الفاتورة المطابقة فقط",
         "استعراض المشتريات — تصدير فواتير مورد الاختبار إلى ملف Excel فعلي",
         "استعراض المشتريات — تصدير فواتير مورد الاختبار إلى ملف PDF فعلي",
-        "استعراض المشتريات — تغيير حجم الصفحة يحافظ على فواتير مورد الاختبار لكل حجم مدعوم",
-        "استعراض المشتريات — البحث بالمرجع يعرض فاتورة الاختبار المطابقة فقط"
-      ]
-    },
-    {
-      "path": "suites/modules/purchases/purchase-net-based-draft-testng.xml",
-      "label": "المشتريات",
-      "module": "المشتريات",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 1,
-      "methods": [
-        "Purches.PurchaseNetBasedDraftTest#movementDiscountAndVatMatchIndependentRecipe"
-      ],
-      "examples": [
-        "حساب خصم 10 وضريبة 15% على الصافي"
+        "استعراض المشتريات — البحث بالمرجع يعرض فاتورة الاختبار المطابقة فقط",
+        "استعراض المشتريات — الترتيب تصاعدياً وتنازلياً يحافظ على مستندات مورد الاختبار"
       ]
     },
     {
@@ -5007,9 +4430,12 @@
       "module": "المشتريات",
       "kind": "شاشة",
       "activities": [],
-      "count": 30,
+      "count": 33,
       "methods": [
         "Purches.PurchaseDocumentListValuesTest#savedCreditDocumentMatchesItsVisibleRowStockAndSupplierEffect",
+        "Purches.PurchaseLinkedCoverageTest#linkedReturnCannotExceedSourceQuantity",
+        "Purches.PurchaseLinkedCoverageTest#linkedReturnKeepsOriginalQuantity",
+        "Purches.PurchaseLinkedCoverageTest#ownedOrderConvertsToPurchase",
         "Purches.PurchaseReturnCoverageTest#cashDocumentUsesOwnedPayment",
         "Purches.PurchaseReturnCoverageTest#deletesOnlyOwnedDocument",
         "Purches.PurchaseReturnCoverageTest#emptyDocumentCannotSave",
@@ -5042,74 +4468,18 @@
       ],
       "examples": [
         "مستند الشراء الآجل يظهر في الاستعراض ببياناته وأرقامه الصحيحة",
+        "رفض تجاوز كمية فاتورة الشراء",
+        "مرتجع مشتريات جزئي من ثلاثة لوحدتين",
+        "مرتجع المشتريات — تحويل أمر الشراء إلى فاتورة دون تكرار أثر المخزون",
         "حفظ مستند نقدي باستخدام وسيلة دفع أنشأها الاختبار",
         "مرتجع المشتريات — حذف المستند الخاص بالتجربة وعكس أثره",
         "منع حفظ مستند مشتريات بدون أصناف",
-        "مرتجع المشتريات — إعادة حساب المستند بعد خصم بالقيمة",
-        "حفظ كمية كسرية ونتأكد من بياناتها وأثرها على المخزون",
-        "مرتجع المشتريات — نتأكد من إلزامية المخزن ومنع الحفظ بدونه",
-        "مرتجع المشتريات — نتأكد من إلزامية المورد ومنع الحفظ بدونه"
-      ]
-    },
-    {
-      "path": "suites/modules/purchases/purchase-settlement-end-to-end-testng.xml",
-      "label": "رحلة تسوية المشتريات بين شاشات متعددة",
-      "module": "المشتريات",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 3,
-      "methods": [
-        "Purches.PurchaseSettlementEndToEndTest#creditPurchaseThenPartialAndFinalPayment",
-        "Purches.PurchaseSettlementEndToEndTest#fullPaymentThenDeletionRestoresSupplierDebt",
-        "Purches.PurchaseSettlementEndToEndTest#paymentEditAndDeleteRecalculateSupplierDebt"
-      ],
-      "examples": [
-        "رحلة تسوية المشتريات بين شاشات متعددة — سداد جزئي ثم كامل لفاتورة شراء",
-        "رحلة تسوية المشتريات بين شاشات متعددة — سداد فاتورة شراء كاملة ثم حذف السداد يعيد مستحق المورد",
-        "تعديل سند الصرف وحذفه يعيدان حساب مستحق المورد"
-      ]
-    },
-    {
-      "path": "suites/modules/purchases/purchase-smoke-testng.xml",
-      "label": "فاتورة مشتريات",
-      "module": "المشتريات",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 1,
-      "methods": [
-        "Purches.PurchaseSmokeTest#savesOwnedCreditPurchase"
-      ],
-      "examples": [
-        "فاتورة المشتريات — حفظ فاتورة مشتريات آجلة ببيانات الفاتورة ونتأكد من زيادة المخزون ورصيد المورد"
-      ]
-    },
-    {
-      "path": "suites/modules/purchases/supply-chain-end-to-end-testng.xml",
-      "label": "رحلة سلسلة الإمداد بين شاشات متعددة",
-      "module": "المشتريات",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 6,
-      "methods": [
-        "Purches.SupplyChainEndToEndTest#bothReturnsAndReverseTransferRestoreTheWholeChain",
-        "Purches.SupplyChainEndToEndTest#fractionalSupplyChainPreservesQuantitiesAndAmounts",
-        "Purches.SupplyChainEndToEndTest#partialSaleReturnKeepsRemainingDestinationStockAndDebt",
-        "Purches.SupplyChainEndToEndTest#partialTransferAndSaleRetainUnsoldStockInBothStores",
-        "Purches.SupplyChainEndToEndTest#purchaseTransferAndSaleKeepStockAndPartyLedgersConsistent",
-        "Purches.SupplyChainEndToEndTest#supplyChainThenCollectionAndSupplierPaymentClearBothDebts"
-      ],
-      "examples": [
-        "رحلة سلسلة الإمداد بين شاشات متعددة — شراء ونقل وبيع ثم عكس الرحلة بمرتجع بيع ونقل عكسي ومرتجع شراء",
-        "رحلة سلسلة الإمداد بين شاشات متعددة — شراء ونقل وبيع بكمية كسرية يثبت الدقة بين الموديولات",
-        "رحلة سلسلة الإمداد بين شاشات متعددة — بيع جزئي من الكمية المنقولة ثم مرتجع جزئي يصحح مخزون الوجهة والمديونية",
-        "رحلة سلسلة الإمداد بين شاشات متعددة — شراء3 ونقل2 وبيع1 يحافظ على المخزون المتبقي في المخزنين",
-        "رحلة سلسلة الإمداد بين شاشات متعددة — شراء ثم تحويل ثم بيع من الوجهة بنفس الصنف والمخازن",
-        "رحلة سلسلة الإمداد بين شاشات متعددة — شراء ونقل وبيع ثم تحصيل العميل وسداد المورد لنفس الفواتير"
+        "مرتجع المشتريات — إعادة حساب المستند بعد خصم بالقيمة"
       ]
     },
     {
       "path": "suites/modules/sales/accounting-report-content-testng.xml",
-      "label": "تقارير الحسابات",
+      "label": "تقرير حسابات الفواتير",
       "module": "المبيعات",
       "kind": "شاشة",
       "activities": [],
@@ -5122,38 +4492,26 @@
       ]
     },
     {
-      "path": "suites/modules/sales/actions-search-testng.xml",
-      "label": "الاجراءات",
-      "module": "المبيعات",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 2,
-      "methods": [
-        "Invoice.ActionsSearchCoverageTest#codeSearchReturnsOnlyOwnedInvoiceWithCorrectTypeDateAndPayment",
-        "Invoice.ActionsSearchCoverageTest#missingCodeClearsThePreviouslyDisplayedInvoice"
-      ],
-      "examples": [
-        "البحث في الإجراءات يعرض بيانات الفاتورة الصحيحة",
-        "البحث بكود مختلف يزيل نتيجة الفاتورة القديمة"
-      ]
-    },
-    {
       "path": "suites/modules/sales/actions-testng.xml",
       "label": "الاجراءات",
       "module": "المبيعات",
       "kind": "شاشة",
       "activities": [],
-      "count": 1,
+      "count": 3,
       "methods": [
-        "Invoice.ActionsCoverageTest#copiesOwnedInvoiceIntoUnsavedFormWithoutChangingSource"
+        "Invoice.ActionsCoverageTest#copiesOwnedInvoiceIntoUnsavedFormWithoutChangingSource",
+        "Invoice.ActionsSearchCoverageTest#codeSearchReturnsOnlyOwnedInvoiceWithCorrectTypeDateAndPayment",
+        "Invoice.ActionsSearchCoverageTest#missingCodeClearsThePreviouslyDisplayedInvoice"
       ],
       "examples": [
-        "إجراءات المبيعات — نسخ فاتورة خاصة بالتجربة إلى نموذج غير محفوظ دون تعديل المصدر أو المخزون"
+        "إجراءات المبيعات — نسخ فاتورة خاصة بالتجربة إلى نموذج غير محفوظ دون تعديل المصدر أو المخزون",
+        "البحث في الإجراءات يعرض بيانات الفاتورة الصحيحة",
+        "البحث بكود مختلف يزيل نتيجة الفاتورة القديمة"
       ]
     },
     {
       "path": "suites/modules/sales/advance-consumption-report-content-testng.xml",
-      "label": "تقارير المبيعات",
+      "label": "تقرير استهلاك الدفعات المقدمة",
       "module": "المبيعات",
       "kind": "شاشة",
       "activities": [],
@@ -5173,7 +4531,7 @@
     },
     {
       "path": "suites/modules/sales/cost-center-report-content-testng.xml",
-      "label": "تقارير الحسابات",
+      "label": "تقرير مراكز التكلفة",
       "module": "المبيعات",
       "kind": "شاشة",
       "activities": [],
@@ -5229,7 +4587,7 @@
     },
     {
       "path": "suites/modules/sales/financial-statement-report-content-testng.xml",
-      "label": "تقارير الحسابات",
+      "label": "القوائم المالية",
       "module": "المبيعات",
       "kind": "شاشة",
       "activities": [],
@@ -5261,7 +4619,7 @@
     },
     {
       "path": "suites/modules/sales/item-stagnation-report-content-testng.xml",
-      "label": "تقارير الأصناف",
+      "label": "تقرير الأصناف الراكدة",
       "module": "المبيعات",
       "kind": "شاشة",
       "activities": [],
@@ -5299,26 +4657,6 @@
         "تقرير الأصناف يعرض باركود واسم وفئة ووحدة الصنف الصحيح",
         "تقرير الحد الأدنى يطابق رصيد كل صنف وحده الأدنى",
         "تقرير الأصناف التي تعدت الحد الأدنى يعرض النقص 500 فقط"
-      ]
-    },
-    {
-      "path": "suites/modules/sales/linked-sales-return-testng.xml",
-      "label": "مرتجع المبيعات المرتبط",
-      "module": "المبيعات",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 4,
-      "methods": [
-        "Invoice.LinkedSalesReturnTest#cumulativeLinkedReturnsCannotExceedSoldQuantity",
-        "Invoice.LinkedSalesReturnTest#fullLinkedReturnRestoresSoldQuantity",
-        "Invoice.LinkedSalesReturnTest#linkedReturnCannotExceedOriginalQuantity",
-        "Invoice.LinkedSalesReturnTest#partialLinkedReturnRestoresOnlyReturnedQuantity"
-      ],
-      "examples": [
-        "حد المرتجعات التراكمية عبر مستندين",
-        "مرتجع كامل يعيد مخزون المصدر",
-        "رفض إرجاع أكثر من المصدر",
-        "مرتجع جزئي يعيد الكمية المرتجعة فقط"
       ]
     },
     {
@@ -5437,49 +4775,14 @@
       ]
     },
     {
-      "path": "suites/modules/sales/sales-end-to-end-testng.xml",
-      "label": "رحلة مبيعات بين شاشات متعددة",
-      "module": "المبيعات",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 5,
-      "methods": [
-        "Invoice.SalesEndToEndTest#cancelledReturnDoesNotPostBeforeTheConfirmedReturn",
-        "Invoice.SalesEndToEndTest#fractionalSaleThenReturnRestoresExactBalances",
-        "Invoice.SalesEndToEndTest#invoiceThenLinkedReturnRestoresStockAndCustomerBalance",
-        "Invoice.SalesEndToEndTest#partialReturnThenOverReturnIsRejectedWithoutSideEffects",
-        "Invoice.SalesEndToEndTest#saleThenTwoPartialReturnsRestoreOriginalBalances"
-      ],
-      "examples": [
-        "رحلة مبيعات بين شاشات متعددة — بيع ثم إلغاء مسودة المرتجع يبقي أثر البيع ثم يحفظ المرتجع الصحيح",
-        "رحلة مبيعات بين شاشات متعددة — بيع بكمية كسرية ثم مرتجع كامل يحافظ على الكسور والأرصدة",
-        "رحلة مبيعات بين شاشات متعددة — إنشاء فاتورة بيع ثم مرتجع كامل مرتبط يعيد المخزون ورصيد العميل",
-        "رحلة مبيعات بين شاشات متعددة — بيع ثم مرتجع جزئي ثم رفض تجاوز المتبقي مع ثبات الأرصدة",
-        "رحلة مبيعات بين شاشات متعددة — بيع ثم مرتجع جزئي ثم باقي الكمية يعيدان الرصيد بالكامل"
-      ]
-    },
-    {
-      "path": "suites/modules/sales/sales-final-rounding-testng.xml",
-      "label": "SalesFinalRoundingTest",
-      "module": "المبيعات",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 1,
-      "methods": [
-        "Invoice.SalesFinalRoundingTest#savedInvoiceRoundsFinalNetWithoutRoundingEveryInput"
-      ],
-      "examples": [
-        "تقريب صافي الفاتورة في النهاية فقط"
-      ]
-    },
-    {
       "path": "suites/modules/sales/sales-invoice-testng.xml",
       "label": "فاتورة المبيعات",
       "module": "المبيعات",
       "kind": "شاشة",
       "activities": [],
-      "count": 25,
+      "count": 29,
       "methods": [
+        "Invoice.SalesFinalRoundingTest#savedInvoiceRoundsFinalNetWithoutRoundingEveryInput",
         "Invoice.SalesInvoiceCoverageTest#barcodeApiFallbackAddsOwnedItemAbsentFromCache",
         "Invoice.SalesInvoiceCoverageTest#cashDocumentUsesOwnedPayment",
         "Invoice.SalesInvoiceCoverageTest#emptyDocumentCannotSave",
@@ -5504,17 +4807,20 @@
         "Invoice.SalesInvoiceCoverageTest#twoOwnedItemsPersist",
         "Invoice.SalesInvoiceCoverageTest#unicodeNotesPersist",
         "Invoice.SalesInvoiceCoverageTest#zeroQuantityCannotSave",
-        "Invoice.SalesInvoiceTaxReviewTest#reviewSalesInvoice"
+        "Invoice.SalesInvoiceTaxReviewTest#reviewSalesInvoice",
+        "Invoice.SalesNetBasedDraftTest#movementDiscountAndVatMatchIndependentRecipe",
+        "Invoice.SelectedBranchSalesPolicyTest#selectedDiscountLevelReducesTaxableBaseBeforeVat",
+        "Invoice.SelectedBranchSalesPolicyTest#taxableItemsAndSupportedExemptionsSaveUsingSelectedTaxPolicy"
       ],
       "examples": [
+        "تقريب صافي الفاتورة في النهاية فقط",
         "فاتورة المبيعات — إضافة صنف جديد بالباركود عبر البحث في الخادم عند غيابه عن الذاكرة المحلية",
         "نتأكد من الدفع النقدي بالبيانات المدخلة وأثره حسب نوع المستند وعدم تسجيل دفعات لعرض السعر",
         "منع حفظ مستند بدون أصناف",
         "فاتورة المبيعات — إعادة حساب صافي المستند بعد الخصم بالقيمة",
         "حفظ كمية كسرية ونتأكد من بقائها دون تغيير",
         "فاتورة المبيعات — منع الحفظ بدون اختيار العميل",
-        "فاتورة المبيعات — منع الحفظ بدون اختيار المخزن",
-        "فاتورة المبيعات — منع الحفظ بسعر سالب"
+        "فاتورة المبيعات — منع الحفظ بدون اختيار المخزن"
       ]
     },
     {
@@ -5523,7 +4829,7 @@
       "module": "المبيعات",
       "kind": "شاشة",
       "activities": [],
-      "count": 60,
+      "count": 46,
       "methods": [
         "Invoice.InvoiceListTestCases#BroadValidInvoiceDateRangeKeepsTheInvoiceListAvailable",
         "Invoice.InvoiceListTestCases#BrowseInvoiceListShowsDefaultRows",
@@ -5573,107 +4879,17 @@
         "Invoice.SalesListCoverageTest#unmatchedCodeShowsNoOwnDocuments"
       ],
       "examples": [
-        "استعراض المبيعات — التنقل بين الصفحات دون تكرار السجلات والعودة للصفحة الأولى",
         "نطاق تاريخ السنة يعرض فاتورة الاختبار",
         "استعراض المبيعات — فلتر العميل يعرض مستندات عميل الاختبار فقط",
         "تغيير فلتر مطبق يحدث نتائج القائمة",
         "دمج الكود والتاريخ يعرض الفاتورة المطابقة فقط",
         "دمج فلتر الملاحظات والترتيب يحافظ على شرط الفلترة",
         "فلاتر متعارضة تعرض قائمة فارغة",
-        "استعراض المبيعات — نطاق تاريخ بلا مستندات يمسح النتائج السابقة"
+        "استعراض المبيعات — نطاق تاريخ بلا مستندات يمسح النتائج السابقة",
+        "مسح فلاتر النص وإعادة فتح القائمة يحافظان على النتائج"
       ],
       "intentionalNotExecutedCount": 1,
-      "defaultRunnableMethodCount": 59
-    },
-    {
-      "path": "suites/modules/sales/sales-list-all-activities-testng.xml",
-      "label": "استعراض المبيعات والفلاتر حسب النشاط",
-      "module": "المبيعات",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 73,
-      "methods": [
-        "Invoice.CarShowroomSalesTest#chassisInvoiceMatchesOwnedSalesListFilters",
-        "Invoice.CarShowroomSalesTest#chassisSaleCollectionEditDeleteAndFinalPaymentPreserveCarStock",
-        "Invoice.ConcreteStockJourneyTest#reservationLeavesStockUnchangedAndAppearsInDeliveryPicker",
-        "Invoice.ConstructionContractLifecycleTest#editsLinkedContractWithoutRewritingItsInvoice",
-        "Invoice.InvoiceListTestCases#BroadValidInvoiceDateRangeKeepsTheInvoiceListAvailable",
-        "Invoice.InvoiceListTestCases#BrowseInvoiceListShowsDefaultRows",
-        "Invoice.InvoiceListTestCases#ChangingAppliedFilterRefreshesResults",
-        "Invoice.InvoiceListTestCases#CombinedCodeAndDateFilterReturnsOnlyMatchingCode",
-        "Invoice.InvoiceListTestCases#CombinedInvoiceFiltersAndSortingKeepBothConditions",
-        "Invoice.InvoiceListTestCases#ConflictingInvoiceFiltersShowNoResults",
-        "Invoice.InvoiceListTestCases#DateRangeWithoutRecordsShowsNoStaleRows",
-        "Invoice.InvoiceListTestCases#EmptyFiltersAndRefreshKeepInvoiceListHealthy",
-        "Invoice.InvoiceListTestCases#ExportInvoiceListToExcel",
-        "Invoice.InvoiceListTestCases#ExportInvoiceListToPdf",
-        "Invoice.InvoiceListTestCases#InvalidInvoiceDateRangeDoesNotReturnMisleadingRows",
-        "Invoice.InvoiceListTestCases#InvoiceDropdownFilterCanSelectAnExistingOption",
-        "Invoice.InvoiceListTestCases#InvoiceListTableShowsColumnsAndAlignedRows",
-        "Invoice.InvoiceListTestCases#InvoiceMovementTypeCanBeFilteredAndResetToAll",
-        "Invoice.InvoiceListTestCases#NotFoundInvoiceTextFiltersShowEmptyState",
-        "Invoice.InvoiceListTestCases#PartialCodeFilterReturnsOnlyMatchingRows",
-        "Invoice.InvoiceListTestCases#PaymentStatusAllRestoresUnrestrictedResults",
-        "Invoice.InvoiceListTestCases#PaymentStatusFilterShowsOnlySelectedStatus",
-        "Invoice.InvoiceListTestCases#PreviousIsDisabledOnFirstInvoicePage",
-        "Invoice.InvoiceListTestCases#RefreshAfterApplyingFilterKeepsAConsistentState",
-        "Invoice.InvoiceListTestCases#ResetInvoiceFiltersReturnsToDefaultResults",
-        "Invoice.InvoiceListTestCases#SortingByDateColumn",
-        "Invoice.InvoiceListTestCases#SortingInvoiceCodeAscendingAndDescending",
-        "Invoice.InvoiceListTestCases#ValidAndSingleDayInvoiceDateRangesAreAccepted",
-        "Invoice.SalesListCoverageTest#cancellingOrderDeletionFromListKeepsTheOrder",
-        "Invoice.SalesListCoverageTest#clearingCodeRestoresOwnCustomerScope",
-        "Invoice.SalesListCoverageTest#clearingNotesRestoresBothOwnedInvoices",
-        "Invoice.SalesListCoverageTest#confirmingOrderDeletionFromListRemovesOnlyTheOrder",
-        "Invoice.SalesListCoverageTest#conflictingCodeAndNotesRecoverWhenBothMatch",
-        "Invoice.SalesListCoverageTest#dateRangeWithoutOwnRecordsClearsStaleRows",
-        "Invoice.SalesListCoverageTest#documentTypeFilterSeparatesOwnedSalesDocuments",
-        "Invoice.SalesListCoverageTest#editActionOpensTheSelectedOwnedOrder",
-        "Invoice.SalesListCoverageTest#exactCodeFilterFindsOwnedDocument",
-        "Invoice.SalesListCoverageTest#exportsOwnFilteredListToExcel",
-        "Invoice.SalesListCoverageTest#exportsOwnFilteredListToPdf",
-        "Invoice.SalesListCoverageTest#invoiceWithoutAttachmentShowsEmptyFolder",
-        "Invoice.SalesListCoverageTest#notesFilterFindsOwnedDocument",
-        "Invoice.SalesListCoverageTest#ownCustomerFilterReturnsOnlyOwnDocuments",
-        "Invoice.SalesListCoverageTest#ownedAgentFilterKeepsOnlyOwnDocuments",
-        "Invoice.SalesListCoverageTest#paymentStatusesMatchOwnedAmounts",
-        "Invoice.SalesListCoverageTest#previewOpensTheSelectedOwnedInvoice",
-        "Invoice.SalesListCoverageTest#printActionShowsTheSelectedOwnedInvoice",
-        "Invoice.SalesListCoverageTest#returnActionKeepsTheSelectedInvoiceAsSource",
-        "Invoice.SalesListCoverageTest#singleDayDateRangeKeepsOwnDocuments",
-        "Invoice.SalesListCoverageTest#sortingCodeKeepsOwnedRecords",
-        "Invoice.SalesListCoverageTest#unmatchedCodeShowsNoOwnDocuments",
-        "Invoice.SalesPlanningListValuesTest#quotationConversionOpensLinkedInvoiceDraftFromList",
-        "Invoice.SalesPlanningListValuesTest#quotationEditOpensOwnedDocumentFromList",
-        "Invoice.SalesPlanningListValuesTest#orderConversionOpensLinkedInvoiceDraftFromList",
-        "Invoice.SalesPlanningListValuesTest#savedPlanningDocumentMatchesItsVisibleRowWithoutStockOrCustomerDebt",
-        "Invoice.SalesSettlementEndToEndTest#collectionChangesInvoiceListStatusAndAmounts",
-        "Invoice.UnderReviewCoverageTest#reopensSavedDocumentByCapturedId",
-        "SpecialSalesTest.PointOfSaleTest#editingSavedQuantityAppliesOnlyDifference",
-        "SpecialSalesTest.RestaurantInvoiceTest#reopeningHoldKeepsItems",
-        "SpecialSalesTest.RestaurantInvoiceTest#reopeningHoldKeepsNotes"
-      ],
-      "examples": [
-        "تصفية بالكود والملاحظات والعميل والمندوب والتاريخ ونوع الحركة وحالة السداد",
-        "مطابقة نتائج الاستعراض بعد تخصيص سند قبض وحذفه",
-        "استكمال مراجعات متابعة المستندات حسب نشاط الفرع"
-      ],
-      "intentionalNotExecutedCount": 1,
-      "defaultRunnableMethodCount": 72
-    },
-    {
-      "path": "suites/modules/sales/sales-net-based-draft-testng.xml",
-      "label": "المبيعات",
-      "module": "المبيعات",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 1,
-      "methods": [
-        "Invoice.SalesNetBasedDraftTest#movementDiscountAndVatMatchIndependentRecipe"
-      ],
-      "examples": [
-        "حساب خصم 10 وضريبة 15% على الصافي"
-      ]
+      "defaultRunnableMethodCount": 45
     },
     {
       "path": "suites/modules/sales/sales-order-testng.xml",
@@ -5772,8 +4988,12 @@
       "module": "المبيعات",
       "kind": "شاشة",
       "activities": [],
-      "count": 22,
+      "count": 26,
       "methods": [
+        "Invoice.LinkedSalesReturnTest#cumulativeLinkedReturnsCannotExceedSoldQuantity",
+        "Invoice.LinkedSalesReturnTest#fullLinkedReturnRestoresSoldQuantity",
+        "Invoice.LinkedSalesReturnTest#linkedReturnCannotExceedOriginalQuantity",
+        "Invoice.LinkedSalesReturnTest#partialLinkedReturnRestoresOnlyReturnedQuantity",
         "Invoice.SalesReturnTest#cashDocumentUsesOwnedPayment",
         "Invoice.SalesReturnTest#emptyDocumentCannotSave",
         "Invoice.SalesReturnTest#fixedDiscountRecalculates",
@@ -5798,34 +5018,14 @@
         "Invoice.SalesReturnTest#zeroQuantityCannotSave"
       ],
       "examples": [
+        "حد المرتجعات التراكمية عبر مستندين",
+        "مرتجع كامل يعيد مخزون المصدر",
+        "رفض إرجاع أكثر من المصدر",
+        "مرتجع جزئي يعيد الكمية المرتجعة فقط",
         "نتأكد من الدفع النقدي بالبيانات المدخلة وأثره حسب نوع المستند وعدم تسجيل دفعات لعرض السعر",
         "منع حفظ مستند بدون أصناف",
         "مرتجع المبيعات — إعادة حساب صافي المستند بعد الخصم بالقيمة",
-        "حفظ كمية كسرية ونتأكد من بقائها دون تغيير",
-        "مرتجع المبيعات — حفظ مرتجع حر بسعر مدخل يدوياً ونتأكد من الإجمالي وزيادة المخزون وأثر رصيد العميل",
-        "مرتجع المبيعات — منع الحفظ بدون اختيار العميل",
-        "مرتجع المبيعات — منع الحفظ بدون اختيار المخزن",
-        "مرتجع المبيعات — منع الحفظ بسعر سالب"
-      ]
-    },
-    {
-      "path": "suites/modules/sales/sales-settlement-end-to-end-testng.xml",
-      "label": "رحلة تسوية المبيعات بين شاشات متعددة",
-      "module": "المبيعات",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 4,
-      "methods": [
-        "Invoice.SalesSettlementEndToEndTest#collectionChangesInvoiceListStatusAndAmounts",
-        "Invoice.SalesSettlementEndToEndTest#collectionEditAndDeleteRecalculateCustomerDebt",
-        "Invoice.SalesSettlementEndToEndTest#creditSaleThenPartialAndFinalCollection",
-        "Invoice.SalesSettlementEndToEndTest#fullCollectionThenDeletionRestoresOutstandingDebt"
-      ],
-      "examples": [
-        "استعراض المبيعات يحدّث حالة الفاتورة بعد تخصيص القبض وحذفه",
-        "تعديل سند القبض وحذفه يعيدان حساب مديونية العميل",
-        "رحلة تسوية المبيعات بين شاشات متعددة — تحصيل جزئي ثم كامل لفاتورة بيع آجلة",
-        "رحلة تسوية المبيعات بين شاشات متعددة — بيع آجل ثم تحصيل كامل ثم حذف التحصيل يعيد المديونية"
+        "حفظ كمية كسرية ونتأكد من بقائها دون تغيير"
       ]
     },
     {
@@ -5843,24 +5043,8 @@
       ]
     },
     {
-      "path": "suites/modules/sales/selected-branch-sales-policy-testng.xml",
-      "label": "SelectedBranchSalesPolicyTest",
-      "module": "المبيعات",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 2,
-      "methods": [
-        "Invoice.SelectedBranchSalesPolicyTest#selectedDiscountLevelReducesTaxableBaseBeforeVat",
-        "Invoice.SelectedBranchSalesPolicyTest#taxableItemsAndSupportedExemptionsSaveUsingSelectedTaxPolicy"
-      ],
-      "examples": [
-        "الخصم يقلل المبلغ الذي نحسب عليه الضريبة",
-        "حساب الضريبة حسب إعداد الفرع"
-      ]
-    },
-    {
       "path": "suites/modules/sales/stock-movement-report-content-testng.xml",
-      "label": "تقارير الأصناف",
+      "label": "تقرير حركة المخزون",
       "module": "المبيعات",
       "kind": "شاشة",
       "activities": [],
@@ -5874,7 +5058,7 @@
     },
     {
       "path": "suites/modules/sales/stock-report-content-testng.xml",
-      "label": "تقارير الأصناف",
+      "label": "تقرير رصيد المخزون",
       "module": "المبيعات",
       "kind": "شاشة",
       "activities": [],
@@ -5886,20 +5070,6 @@
       "examples": [
         "تغيير المخزن يعرض الصنف ورصيده وتقييمه الخاص بالمخزن الجديد",
         "مطابقة رصيد المخزن وتقييمه واستبعاد صنف مخزن آخر"
-      ]
-    },
-    {
-      "path": "suites/modules/sales/stocktaking-accounting-testng.xml",
-      "label": "StocktakingAccountingTest",
-      "module": "المبيعات",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 1,
-      "methods": [
-        "Invoice.StocktakingAccountingTest#postedSaleMatchesIndependentPeriodicOrContinuousJournal"
-      ],
-      "examples": [
-        "قيد المبيعات يطابق المبيعات والضريبة وتكلفة المخزون"
       ]
     },
     {
@@ -5940,7 +5110,7 @@
     },
     {
       "path": "suites/modules/settings/report-navigation-testng.xml",
-      "label": "تقارير الحسابات",
+      "label": "دليل التقارير",
       "module": "الإعدادات والصلاحيات",
       "kind": "شاشة",
       "activities": [],
@@ -6459,7 +5629,7 @@
       "module": "البيانات الأساسية",
       "kind": "موديول كامل",
       "activities": [],
-      "count": 168,
+      "count": 166,
       "methods": [
         "CoverageTest.AccountGroupFilterValuesTest#clearingFilterRestoresBothOwnedGroups",
         "CoverageTest.AccountGroupFilterValuesTest#codeFilterReturnsOnlyMatchingGroup",
@@ -6913,8 +6083,9 @@
       "module": "المخازن",
       "kind": "موديول كامل",
       "activities": [],
-      "count": 249,
+      "count": 250,
       "methods": [
+        "Invoice.StocktakingAccountingTest#postedSaleMatchesIndependentPeriodicOrContinuousJournal",
         "StoreTest.AdditionOrderTest#AddAdditionByBarcode",
         "StoreTest.AdditionOrderTest#AddAdditionOrderTestByName",
         "StoreTest.AdditionOrderTest#AddOldDate",
@@ -7301,7 +6472,7 @@
       "module": "المشتريات",
       "kind": "موديول كامل",
       "activities": [],
-      "count": 112,
+      "count": 110,
       "methods": [
         "Purches.PurchaseDocumentListValuesTest#savedCreditDocumentMatchesItsVisibleRowStockAndSupplierEffect",
         "Purches.PurchaseEndToEndTest#editedInvoiceThenReturnUsesUpdatedQuantityAndValue",
@@ -7421,7 +6592,7 @@
       "module": "المبيعات",
       "kind": "موديول كامل",
       "activities": [],
-      "count": 235,
+      "count": 220,
       "methods": [
         "Invoice.AccountingReportContentTest#ledgerIncludesPostedInvoiceAndExcludesUnpostedInvoiceOnSameAccount",
         "Invoice.ActionsCoverageTest#copiesOwnedInvoiceIntoUnsavedFormWithoutChangingSource",
@@ -7592,9 +6763,9 @@
         "Invoice.SalesOrderTest#twoOwnedItemsPersist",
         "Invoice.SalesOrderTest#unicodeNotesPersist",
         "Invoice.SalesOrderTest#zeroQuantityCannotSave",
+        "Invoice.SalesPlanningListValuesTest#orderConversionOpensLinkedInvoiceDraftFromList",
         "Invoice.SalesPlanningListValuesTest#quotationConversionOpensLinkedInvoiceDraftFromList",
         "Invoice.SalesPlanningListValuesTest#quotationEditOpensOwnedDocumentFromList",
-        "Invoice.SalesPlanningListValuesTest#orderConversionOpensLinkedInvoiceDraftFromList",
         "Invoice.SalesPlanningListValuesTest#savedPlanningDocumentMatchesItsVisibleRowWithoutStockOrCustomerDebt",
         "Invoice.SalesRelatedReportContentTest#agentCollectionSummaryMatchesQuantityBaseSalesAndZeroCollection",
         "Invoice.SalesRelatedReportContentTest#agentReportKeepsBothAgentsIndependentCreditSalesAndZeroReturns",
@@ -7639,14 +6810,13 @@
         "Invoice.StockMovementReportContentTest#stockMovementReportMatchesSavedSaleAndKnownRemainingBalance",
         "Invoice.StockReportContentTest#changingStoreReplacesPrimaryItemWithOtherStoresKnownBalance",
         "Invoice.StockReportContentTest#stockReportMatchesKnownBalanceAndValuationAndExcludesOtherStore",
-        "Invoice.StocktakingAccountingTest#postedSaleMatchesIndependentPeriodicOrContinuousJournal",
         "Invoice.UnderReviewCoverageTest#leavingNewFormDoesNotCreateDocument",
         "Invoice.UnderReviewCoverageTest#reopensSavedDocumentByCapturedId",
         "Invoice.UnderReviewCoverageTest#savesUnderReviewWithoutPostingInventory",
         "Invoice.UnderReviewCoverageTest#zeroQuantityCannotPersist"
       ],
       "intentionalNotExecutedCount": 1,
-      "defaultRunnableMethodCount": 234
+      "defaultRunnableMethodCount": 219
     },
     {
       "path": "suites/modules/settings/all-testng.xml",
@@ -8527,12 +7697,12 @@
     },
     {
       "methods": [
-        "AddInvoice",
+        "AddPurchesBillsByNameTest",
         "AddInvoiceCash",
         "AddWithOutProduct",
+        "AddInvoice",
         "AddPurchesBillsWithSaveBuutonTest",
-        "AddPurchesBillsByBarcodTest",
-        "AddPurchesBillsByNameTest"
+        "AddPurchesBillsByBarcodTest"
       ],
       "alias": false,
       "hr": false,
@@ -8541,30 +7711,30 @@
     },
     {
       "methods": [
-        "AddInvoice",
         "TC_SI_016_SearchByArabicNameInAddItemsDialog",
-        "AddInvoiceCash",
-        "AddWithOutProduct",
-        "AddPurchesBillsWithSaveBuutonTest",
-        "TC_SI_021_ToggleInvoiceFullscreen",
-        "AddPurchesBillsByBarcodTest",
-        "TC_SI_012_AddItemByArabicName",
-        "TC_SI_014_FilterItemsByCategory",
-        "TC_SI_004_DefaultPaymentTypeIsCash",
-        "TC_SI_013_AddItemsFromDialog",
-        "TC_SI_028_EnterInvoiceComment",
-        "TC_SI_020_CreateCreditSalesInvoice",
-        "TC_SI_026_InvoiceWithFixedDiscount",
+        "TC_SI_007_CustomerOptionsAreAvailable",
+        "TC_SI_029_NewInvoiceResetsCurrentInvoice",
+        "TC_SI_015_SearchByBarcodeInAddItemsDialog",
+        "TC_SI_005_WarehouseOptionsAreAvailable",
+        "TC_SI_001_CreateCompleteSalesInvoice",
+        "TC_SI_008_SalesAgentOptionsAreAvailable",
+        "TC_SI_010_PriceListOptionsAreAvailable",
+        "TC_SI_025_InvoiceWithPercentageDiscount",
         "AddPurchesBillsByNameTest",
         "TC_SI_011_AddItemByBarcode",
-        "TC_SI_001_CreateCompleteSalesInvoice",
-        "TC_SI_015_SearchByBarcodeInAddItemsDialog",
-        "TC_SI_008_SalesAgentOptionsAreAvailable",
-        "TC_SI_025_InvoiceWithPercentageDiscount",
-        "TC_SI_029_NewInvoiceResetsCurrentInvoice",
-        "TC_SI_010_PriceListOptionsAreAvailable",
-        "TC_SI_005_WarehouseOptionsAreAvailable",
-        "TC_SI_007_CustomerOptionsAreAvailable"
+        "AddInvoiceCash",
+        "AddWithOutProduct",
+        "AddInvoice",
+        "TC_SI_004_DefaultPaymentTypeIsCash",
+        "AddPurchesBillsWithSaveBuutonTest",
+        "TC_SI_026_InvoiceWithFixedDiscount",
+        "TC_SI_013_AddItemsFromDialog",
+        "AddPurchesBillsByBarcodTest",
+        "TC_SI_014_FilterItemsByCategory",
+        "TC_SI_021_ToggleInvoiceFullscreen",
+        "TC_SI_012_AddItemByArabicName",
+        "TC_SI_020_CreateCreditSalesInvoice",
+        "TC_SI_028_EnterInvoiceComment"
       ],
       "alias": false,
       "hr": false,
@@ -8592,15 +7762,15 @@
     {
       "methods": [
         "DeleteAll",
-        "AddWithOutSupplier",
+        "AddPurchesBillsByPriceWithOtherPayTest",
+        "AddPurchesBillsByPriceWithCashPayTest",
+        "TransToReturnPurchesOrder",
+        "AddPurchesBillsByNameTest",
         "AddWithOutProduct",
+        "AddWithOutSupplier",
         "PurchaseBillsTest",
         "AddPurchesBillsWithSaveBuutonTest",
-        "AddPurchesBillsByBarcodTest",
-        "AddPurchesBillsByNameTest",
-        "TransToReturnPurchesOrder",
-        "AddPurchesBillsByPriceWithCashPayTest",
-        "AddPurchesBillsByPriceWithOtherPayTest"
+        "AddPurchesBillsByBarcodTest"
       ],
       "alias": false,
       "hr": false,
@@ -8611,8 +7781,8 @@
       "methods": [
         "matchingPhoneAndTransactionCodeKeepExactMovement",
         "conflictingPhoneAndOtherTransactionCodeExcludeBothInvoices",
-        "earlierEndDateExcludesPreviouslyVisiblePointsMovement",
-        "phoneStatementMatchesOwnInvoicePointsBalanceAndTotals"
+        "phoneStatementMatchesOwnInvoicePointsBalanceAndTotals",
+        "earlierEndDateExcludesPreviouslyVisiblePointsMovement"
       ],
       "alias": false,
       "hr": false,
@@ -8622,8 +7792,8 @@
   ],
   "erpMethods": 1354,
   "hrMethods": 152,
-  "sourceMethods": 1571,
-  "legacyCompatibility": "Existing entry paths are retained; the daily picker shows the organized catalogue. Advanced mode exposes review tools.",
+  "sourceMethods": 1553,
+  "legacyCompatibility": "Former root review paths resolve through path-aliases.json; review XML lives under its module. Advanced mode exposes review tools.",
   "intentionalNotExecuted": [
     {
       "method": "Invoice.InvoiceListTestCases#PreviousIsDisabledOnFirstInvoicePage",
@@ -8631,28 +7801,5 @@
       "reason": "مستبعد بقرار صاحب المشروع لتكلفة Pagination",
       "restore": "-Dtests.pagination.enabled=true"
     }
-  ],
-  "datasetPerformanceEvidence": {
-    "sales": {
-      "status": "APPROVED_SINGLE_SAMPLE",
-      "sampleCount": 1,
-      "scope": "15 read-only methods in two classes, one headless browser, Cloud/Demo Public NetBased Transaction Periodic",
-      "caseInvoices": 30,
-      "classInvoices": 4,
-      "caseSeconds": 1168.694694301,
-      "classSeconds": 752.3936191,
-      "savingPercent": 35.62102893347958,
-      "allSelectedCasesPassed": true,
-      "bothRoundsCleaned": true,
-      "source": "target/browse-pair-live-comparison-20261112/comparison-summary.json",
-      "limitation": "One measured sample. No generalization to other suites, activities or browser counts."
-    },
-    "purchases": {
-      "status": "DEFERRED",
-      "approvedComparison": false,
-      "additionalSharingApproved": false,
-      "reason": "Initial CASE sorting failure and subsequent CASE/CLASS preparation timeouts. Recovery remains incomplete.",
-      "defaultScope": "case"
-    }
-  }
+  ]
 }

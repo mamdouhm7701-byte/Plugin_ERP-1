@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: يراجع بيانات صفوف استعراض فواتير البيع والشراء، ثم إضافة وتعديل سندات القبض والصرف ومطابقة بياناتها المعروضة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Rendered list data - invoices and financial movements" parallel="none" configfailurepolicy="continue">
+ <test name="Invoice list exact owned row and displayed party date net paid and outstanding" preserve-order="true"><classes>
+  <class name="Invoice.SalesListCoverageTest"><methods><include name="exactCodeFilterFindsOwnedDocument"/></methods></class>
+  <class name="Purches.PurchaseListCoverageTest"><methods><include name="exactCodeFilter"/></methods></class>
+ </classes></test>
+ <suite-files><suite-file path="../finance/financial-list-review-testng.xml"/></suite-files>
+</suite>

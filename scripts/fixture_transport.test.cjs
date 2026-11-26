@@ -16,8 +16,9 @@ for (const source of sources) {
     const vm = {$store: {getters: {'app/currentBranch': {id: foreign ? 'foreign' : 'owned'}}, dispatch},
       get currentBranch() { traversals++; return {id: 'owned'}; }};
     const erpVue = {root: () => vm, children: () => []};
-    const factory = new Function('erpVue', 'performance', 'location', 'return function(){' + script + '}');
-    const command = factory(erpVue, {now: () => 123}, {origin: 'https://offline.invalid'});
+    const factory = new Function('erpVue', 'performance', 'location', 'window', 'return function(){' + script + '}');
+    // Each offline invocation gets its own browser-like timing store; no global window leaks.
+    const command = factory(erpVue, {now: () => 123}, {origin: 'https://offline.invalid'}, {});
     const values = ['get', 'delete'].includes(action) ? {id: 'record'} : {arabicName: 'QA-owned'};
     const args = [action, 'Items', values];
     if (context) args.push('https://offline.invalid', 'owned');

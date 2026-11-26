@@ -311,13 +311,15 @@ public final class BusinessBranchPreparation {
                         VueComponentAccess.executeAsync(
                                 driver,
                                 """
-                                const done=arguments[arguments.length-1];
+                                const respond=arguments[arguments.length-1],started=performance.now();
+                                const done=value=>respond({...value,_performanceRequests:[{action:'create',milliseconds:performance.now()-started,failed:!!value.error}]});
                                 erpVue.root().$store.dispatch('app/create',{url:'Branches',data:arguments[0]}).then(result=>{
                                   const value=result?.data||result;
                                   done({id:value?.id||(typeof value==='string'||typeof value==='number'?value:null)});
                                 },error=>done({error:JSON.stringify(error?.response?.data||error?.data||{status:error?.status,message:error?.message,errors:error?.errors})}));
                                 """,
                                 payload);
+        RunPerformance.branchRequests(response.get("_performanceRequests"));
         Files.writeString(
                 output.resolve("create-response.json"),
                 new org.json.JSONObject(response).toString(2),
@@ -385,10 +387,12 @@ public final class BusinessBranchPreparation {
                         VueComponentAccess.executeAsync(
                                 driver,
                                 """
-                                const done=arguments[arguments.length-1];erpVue.root().$store.dispatch('app/get',{url:'Branches',id:arguments[0]})
+                                const respond=arguments[arguments.length-1],started=performance.now(),done=value=>respond({...value,_performanceRequests:[{action:'get',milliseconds:performance.now()-started,failed:!!value.error}]});
+                                erpVue.root().$store.dispatch('app/get',{url:'Branches',id:arguments[0]})
                                   .then(value=>done({value:value?.data||value}),error=>done({error:String(error)}));
                                 """,
                                 id);
+        RunPerformance.branchRequests(result.get("_performanceRequests"));
         if (!(result.get("value") instanceof Map<?, ?>))
             throw new IllegalStateException("Cannot read selected branch " + id);
         return (Map<String, Object>) result.get("value");

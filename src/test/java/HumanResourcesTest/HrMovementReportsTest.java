@@ -62,8 +62,12 @@ public final class HrMovementReportsTest extends HrCaseTest {
                     "طباعة راتب يناير 2026 للموظف " + employee.name() + "؛ الأساسي والصافي 3000");
             report.show(employee.id(), mode);
             var cells = report.cells();
-            var row = HrReportAssertions.employeeRow(cells, employee.name());
-            HrReportAssertions.rowAmount(cells, row, "3000");
+            if (mode.equals("printDetails")) {
+                HrReportAssertions.payrollDetail(cells, employee.name(), "3000");
+            } else {
+                var row = HrReportAssertions.employeeRow(cells, employee.name());
+                HrReportAssertions.rowAmount(cells, row, "3000");
+            }
         }
     }
 

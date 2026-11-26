@@ -27,18 +27,18 @@ public final class SalesRelatedReportSuiteSelectionTest {
                         "authorityStatusReportReadsUnsentInvoiceValueWithoutSubmittingIt");
         for (String file :
                 List.of(
-                        "sales-related-report-review-testng.xml",
-                        "sales-testng.xml",
-                        "agent-stagnation-report-review-testng.xml")) {
+                        "additional/internal/reviews/modules/sales/sales-related-report-review-testng.xml",
+                        "additional/internal/reviews/modules/sales/sales-testng.xml",
+                        "additional/internal/reviews/modules/sales/agent-stagnation-report-review-testng.xml")) {
             var matches = entries(file).stream().filter(c -> c.getName().equals(TYPE)).toList();
             Assert.assertEquals(matches.size(), 1);
             Assert.assertEquals(
                     matches.getFirst().getIncludedMethods().stream()
                             .map(org.testng.xml.XmlInclude::getName)
                             .toList(),
-                    file.equals("sales-testng.xml")
+                    file.equals("additional/internal/reviews/modules/sales/sales-testng.xml")
                             ? java.util.stream.Stream.concat(base.stream(), next.stream()).toList()
-                            : file.equals("agent-stagnation-report-review-testng.xml")
+                            : file.equals("additional/internal/reviews/modules/sales/agent-stagnation-report-review-testng.xml")
                                     ? next
                                     : base);
         }

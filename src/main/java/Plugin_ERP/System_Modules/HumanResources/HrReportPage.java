@@ -37,14 +37,20 @@ public final class HrReportPage implements AutoCloseable {
     public void open(Report report) {
         new HrWorkspace(driver).open("employees-reports");
         String label = new HrTablePage(driver).label(report.key);
-        wait.until(
-                        ExpectedConditions.elementToBeClickable(
-                                By.xpath(
-                                        "//li[contains(@class,'nav-item-report')][normalize-space(.)="
-                                                + Plugin_ERP.System_Modules.Login.Coverage
-                                                        .ScreenPage.literal(label)
-                                                + "]")))
-                .click();
+        By reportLink =
+                By.xpath(
+                        "//li[contains(@class,'nav-item-report')][normalize-space(.)="
+                                + Plugin_ERP.System_Modules.Login.Coverage.ScreenPage.literal(label)
+                                + "]");
+        wait.ignoring(StaleElementReferenceException.class)
+                .ignoring(ElementClickInterceptedException.class)
+                .until(
+                        d -> {
+                            var link = ExpectedConditions.elementToBeClickable(reportLink).apply(d);
+                            if (link == null) return false;
+                            link.click();
+                            return true;
+                        });
         VueComponentAccess.executeAsync(
                 driver,
                 "const done=arguments[arguments.length-1];erpVue.root().$nextTick(()=>done(true));");

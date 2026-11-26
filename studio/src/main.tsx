@@ -145,7 +145,13 @@ function App() {
     setPending(true);
     setError("");
     try {
-      setRun(await api<RunState>("run", form));
+      setRun(await api<RunState>("run", {
+        ...form,
+        shareSalesBrowseData: form.mode === "local" && form.shareSalesBrowseData,
+        masterBrowseScope: form.mode === "local" ? form.masterBrowseScope : undefined,
+        purchaseFilterScope: form.mode === "local" ? form.purchaseFilterScope : undefined,
+        parallelActivityMasters: form.mode === "local" ? form.parallelActivityMasters : undefined,
+      }));
       setTab("monitor");
     } catch (e) {
       setError((e as Error).message);
@@ -332,11 +338,11 @@ function App() {
                     onClick={() => controlRun(run.pauseRequested ? "resume" : "pause")}>
                     {run.pauseRequested ? "▶ استئناف" : "⏸ إيقاف مؤقت"}
                   </button>
-                  {!run.hrStage && <button className="secondary stop-run"
+                  <button className="secondary stop-run"
                     disabled={offline || Boolean(runAction) || run.stopRequested || run.phase === "cleanup"}
                     onClick={() => controlRun("stop-only")}>
                     {runAction === "stop-only" ? "جاري طلب الإيقاف…" : "■ إيقاف فقط"}
-                  </button>}
+                  </button>
                   <button className="secondary stop-run" disabled={offline || Boolean(runAction) || run.stopRequested}
                     onClick={() => controlRun("stop")}>
                     {runAction === "stop" ? "جاري طلب الإيقاف والتنضيف…" : "■ إيقاف وتنضيف"}
@@ -401,7 +407,7 @@ function App() {
               <section className="card">
                 {options ? (
                   <SuitePicker suites={options.suites} value={form.suite} remote={false}
-                    onChange={(suite) => setForm({ ...form, suite, mode: "local", rerunSource: "", loginUrl: "" })} />
+                    onChange={(suite) => setForm({ ...form, suite, mode: "local", rerunSource: "" })} />
                 ) : <p className="hint">كتالوج الاختبارات غير متاح حاليًا.</p>}
               </section>
             </div>

@@ -151,6 +151,10 @@ final class SpecialSalesTestData implements AutoCloseable {
         return definitions.itemValues();
     }
 
+    Map<String, Object> itemValuesInDefaultStore() {
+        return definitions.itemValuesInDefaultStore();
+    }
+
     Record item(int index) {
         return definitions.item(index);
     }

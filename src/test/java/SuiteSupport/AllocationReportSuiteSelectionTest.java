@@ -27,9 +27,9 @@ public final class AllocationReportSuiteSelectionTest {
     public void exactContentSelectionAndTwoDealerKinds() throws Exception {
         for (String file :
                 List.of(
-                        "allocation-report-content-review-testng.xml",
-                        "financial-movements-testng.xml",
-                        "allocated-invoice-report-review-testng.xml")) {
+                        "additional/internal/reviews/modules/finance/allocation-report-content-review-testng.xml",
+                        "additional/internal/reviews/modules/finance/financial-movements-testng.xml",
+                        "additional/internal/reviews/modules/finance/allocated-invoice-report-review-testng.xml")) {
             var entries = new ArrayList<org.testng.xml.XmlClass>();
             for (var suite : new Parser("src/test/resources/" + file).parseToList())
                 for (var test : suite.getTests()) entries.addAll(test.getXmlClasses());
@@ -46,12 +46,12 @@ public final class AllocationReportSuiteSelectionTest {
                     selected.getFirst().getIncludedMethods().stream()
                             .map(org.testng.xml.XmlInclude::getName)
                             .toList(),
-                    file.equals("financial-movements-testng.xml")
+                    file.equals("additional/internal/reviews/modules/finance/financial-movements-testng.xml")
                             ? List.of(
                                     "allocatedReportMatchesExactPaymentInvoiceAmountAndExcludesOtherDealer",
                                     "allocatedInvoiceReportMatchesIndependentNetAllocatedAndRemaining")
                             : List.of(
-                                    file.equals("allocated-invoice-report-review-testng.xml")
+                                    file.equals("additional/internal/reviews/modules/finance/allocated-invoice-report-review-testng.xml")
                                             ? "allocatedInvoiceReportMatchesIndependentNetAllocatedAndRemaining"
                                             : "allocatedReportMatchesExactPaymentInvoiceAmountAndExcludesOtherDealer"));
         }

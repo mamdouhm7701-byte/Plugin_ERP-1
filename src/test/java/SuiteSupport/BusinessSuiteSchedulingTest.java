@@ -23,7 +23,7 @@ public final class BusinessSuiteSchedulingTest {
                             activity
                                     == Plugin_ERP.BranchProfiles.BranchPolicies.ActivityType
                                             .RESTAURANT);
-            for (String level : List.of("Business checks", "Smoke")) {
+            for (String level : List.of("Business checks", "Smoke", "Sanity")) {
                 var serial =
                         BusinessRunSuites.plan(
                                 java.nio.file.Path.of(""),

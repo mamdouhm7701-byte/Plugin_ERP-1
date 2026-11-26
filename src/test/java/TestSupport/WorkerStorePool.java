@@ -23,6 +23,9 @@ public final class WorkerStorePool {
 
     final WorkerStoreJournal journal;
     private boolean cleaned;
+    private final WorkerStoreDiagnostics diagnostics = new WorkerStoreDiagnostics();
+    private volatile WorkerStoreDiagnostics.Availability availability =
+            new WorkerStoreDiagnostics.Availability(false, Set.of());
 
     public WorkerStorePool(Path project, WorkerStoreJournal.Scope scope) {
         journal = new WorkerStoreJournal(project, WorkerStoreJournal.nextSuffix(), scope);
@@ -39,6 +42,8 @@ public final class WorkerStorePool {
         String token = WorkerStoreJournal.nextSuffix();
         journal.borrowers.put(token, new WorkerStoreJournal.Borrower(type));
         journal.persist();
+        diagnostics.begin(token, type);
+        publishAvailability();
         return token;
     }
 
@@ -50,10 +55,16 @@ public final class WorkerStorePool {
     }
 
     public synchronized WorkerStoreJournal.Store borrow(String token, int index, Access access) {
+        return borrow(token, index, access, 0);
+    }
+
+    synchronized WorkerStoreJournal.Store borrow(
+            String token, int index, Access access, int candidates) {
         requireHealthy();
         if (borrower(token).released) throw refuse("Worker store borrower is already released");
         if (index < 1 || index > 2) throw new IllegalArgumentException("Choose store slot 1 or 2");
         var slot = journal.slots.get(index);
+        diagnostics.demand(token, index, slot != null && slot.store != null, candidates);
         try {
             if (slot == null) {
                 slot = new WorkerStoreJournal.Slot(WorkerStoreJournal.nextSuffix());
@@ -71,6 +82,7 @@ public final class WorkerStorePool {
                 throw refuse("Worker store creation is unresolved; exact recovery required");
             return slot.store;
         } catch (RuntimeException | AssertionError failure) {
+            diagnostics.refused("borrow");
             block(failure);
             throw failure;
         }
@@ -88,6 +100,7 @@ public final class WorkerStorePool {
             }
             journal.persist();
         } catch (RuntimeException | AssertionError failure) {
+            diagnostics.refused("validateForClass");
             block(failure);
             throw failure;
         }
@@ -105,7 +118,10 @@ public final class WorkerStorePool {
             }
             borrower.released = true;
             journal.persist();
+            diagnostics.release(token);
+            publishAvailability();
         } catch (RuntimeException | AssertionError failure) {
+            diagnostics.refused("release");
             block(failure);
             throw failure;
         }
@@ -148,6 +164,7 @@ public final class WorkerStorePool {
             }
             FixtureJournals.write(journal.path(), List.of());
             cleaned = true;
+            publishAvailability();
         } catch (RuntimeException | AssertionError failure) {
             block(failure);
             throw failure;
@@ -167,6 +184,7 @@ public final class WorkerStorePool {
     }
 
     private IllegalStateException refuse(String reason) {
+        diagnostics.refused("scope-refused");
         journal.refusals++;
         journal.persist();
         return new IllegalStateException(reason);
@@ -179,6 +197,7 @@ public final class WorkerStorePool {
                             + ": "
                             + String.valueOf(failure.getMessage()).split("\\R", 2)[0];
         journal.refusals++;
+        publishAvailability();
         try {
             journal.persist();
         } catch (RuntimeException | AssertionError persistence) {
@@ -195,20 +214,39 @@ public final class WorkerStorePool {
     }
 
     public synchronized Map<String, Object> metrics() {
-        return Map.of(
-                "scope",
-                journal.suffix,
-                "worker",
-                journal.scope.worker(),
-                "storesCreated",
-                journal.creates,
-                "storesRemoved",
-                journal.removals,
-                "reuseChecks",
-                journal.hits,
-                "refusals",
-                journal.refusals,
-                "cleaned",
-                cleaned);
+        var result =
+                new LinkedHashMap<String, Object>(
+                        Map.of(
+                                "scope",
+                                journal.suffix,
+                                "worker",
+                                journal.scope.worker(),
+                                "storesCreated",
+                                journal.creates,
+                                "storesRemoved",
+                                journal.removals,
+                                "reuseChecks",
+                                journal.hits,
+                                "refusals",
+                                journal.refusals,
+                                "cleaned",
+                                cleaned));
+        result.put("diagnostics", diagnostics.snapshot());
+        return result;
+    }
+
+    WorkerStoreDiagnostics.Availability availability() {
+        return availability;
+    }
+
+    private void publishAvailability() {
+        boolean reusable =
+                !cleaned
+                        && journal.blocked.isEmpty()
+                        && !journal.borrowers.isEmpty()
+                        && journal.borrowers.values().stream().allMatch(b -> b.released);
+        availability =
+                new WorkerStoreDiagnostics.Availability(
+                        reusable, reusable ? Set.copyOf(journal.slots.keySet()) : Set.of());
     }
 }

@@ -22,6 +22,28 @@ final class DesktopCommands {
         return Files.isRegularFile(installed) ? installed.toString() : "gh";
     }
 
+    static String githubReadError(String path, String error) {
+        String message = error.toLowerCase(Locale.ROOT);
+        if (message.contains("(http 401)"))
+            return "GitHub رفض تسجيل الدخول. راجع حساب GitHub المحفوظ واضغط تحقق تاني.";
+        if (message.contains("(http 429)") || message.contains("rate limit"))
+            return "GitHub وصل للحد المؤقت للطلبات. استنى شوية وجرب التحقق تاني.";
+        if (message.contains("(http 403)"))
+            return "GitHub رفض الوصول للحساب الحالي. راجع صلاحية قراءة المستودع وActions.";
+        if (message.contains("(http 404)")) {
+            if (path.contains("/contents/.github/workflows/") && path.contains("?ref=")) {
+                if (message.contains("no commit found for the ref"))
+                    return "الفرع المرفوع مش موجود على GitHub. راجع الاسم والحروف زي ما هي على GitHub.";
+                return "ملف erp-live.yml مش ظاهر على الفرع المختار. راجع الفرع وصلاحية قراءة الملف.";
+            }
+            if (path.endsWith("/actions/workflows/" + DesktopGitHubClient.WORKFLOW))
+                return "ملف تشغيل ERP مش ظاهر في GitHub Actions. راجع وجوده وصلاحية قراءة Actions.";
+            if (path.matches("repos/[^/]+/[^/]+"))
+                return "المستودع مش موجود أو الحساب الحالي ملوش صلاحية عليه. راجع owner/repository.";
+        }
+        return "تعذر قراءة GitHub؛ راجع الاتصال وصلاحية الحساب واسم المستودع والفرع";
+    }
+
     static Result run(List<String> command, Map<String, String> environment, String input)
             throws Exception {
         var builder = new ProcessBuilder(command);

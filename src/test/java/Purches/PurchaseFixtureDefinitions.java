@@ -5,6 +5,7 @@ package Purches;
 import static Purches.PurchaseTestData.fields;
 
 import Purches.PurchaseTestData.Record;
+
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -166,45 +167,37 @@ final class PurchaseFixtureDefinitions {
     }
 
     Record item(int index) {
-        Map<String, Object> values = itemValues();
+        return stockedItem(index, true);
+    }
+
+    Record stockedItem(int index, boolean includeControlStore) {
+        var values = itemValues();
         values.put(
                 "stores",
-                List.of(
-                        fields(
-                                "storeId",
-                                data.store(1).id(),
-                                "itemPlace",
-                                "QA",
-                                "openingBalance",
-                                1000,
-                                "currentBalance",
-                                1000,
-                                "minimumLimit",
-                                0,
-                                "reorderLimit",
-                                0,
-                                "costPrice",
-                                80,
-                                "isActive",
-                                true),
-                        fields(
-                                "storeId",
-                                data.store(2).id(),
-                                "itemPlace",
-                                "QA",
-                                "openingBalance",
-                                0,
-                                "currentBalance",
-                                0,
-                                "minimumLimit",
-                                0,
-                                "reorderLimit",
-                                0,
-                                "costPrice",
-                                80,
-                                "isActive",
-                                true)));
+                includeControlStore
+                        ? List.of(stockAt(1, 1000), stockAt(2, 0))
+                        : List.of(stockAt(1, 1000)));
         return data.fixture("item-" + index, "Items", values);
+    }
+
+    private Map<String, Object> stockAt(int index, int opening) {
+        return fields(
+                "storeId",
+                data.store(index).id(),
+                "itemPlace",
+                "QA",
+                "openingBalance",
+                opening,
+                "currentBalance",
+                opening,
+                "minimumLimit",
+                0,
+                "reorderLimit",
+                0,
+                "costPrice",
+                80,
+                "isActive",
+                true);
     }
 
     Record agent() {

@@ -185,11 +185,9 @@ public final class SuiteOrganizationTest {
                 XmlSuitePicker.matches(restaurant, "", "كل الموديولات", "Public", false, info));
         Assert.assertTrue(
                 XmlSuitePicker.matches(restaurant, "", "كل الموديولات", "Restaurant", false, info));
-        var old =
-                entries.stream()
-                        .filter(e -> e.path().equals("invoice-tax-review-testng.xml"))
-                        .findFirst()
-                        .orElseThrow();
+        var old = new XmlSuiteCatalog.Entry(
+                "additional/internal/reviews/modules/sales/invoice-tax-review-testng.xml",
+                "Internal compatibility input");
         Assert.assertFalse(
                 XmlSuitePicker.matches(old, "", "كل الموديولات", "Restaurant", false, info));
         Assert.assertTrue(

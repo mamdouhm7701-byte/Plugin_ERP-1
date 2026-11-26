@@ -1,10 +1,11 @@
 /* شرح الملف: يقرأ القيم التي يراها المستخدم تحت أعمدة صف محدد بالكود، ويرفض خلط الأعمدة أو الصفوف. */
 package Plugin_ERP.Util;
 
-import java.time.Duration;
-import java.util.*;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
+import java.util.*;
 
 public final class DisplayedTableRow {
     private DisplayedTableRow() {}
@@ -77,13 +78,19 @@ public final class DisplayedTableRow {
     /** Null means loading or ambiguous structure; an empty list means a rendered empty table. */
     @SuppressWarnings("unchecked")
     public static List<Map<String, String>> visibleRows(WebDriver driver, String heading) {
+        return visibleRows(driver, heading, "table");
+    }
+
+    @SuppressWarnings("unchecked")
+    public static List<Map<String, String>> visibleRows(
+            WebDriver driver, String heading, String tableSelector) {
         Object raw =
                 VueComponentAccess.execute(
                         driver,
                         """
                         const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden';
                         if([...document.querySelectorAll('.b-overlay,.b-table-busy-slot,table[aria-busy="true"]')].some(visible))return null;
-                        const tables=[...document.querySelectorAll('table')].filter(visible)
+                        const tables=[...document.querySelectorAll(arguments[1])].filter(visible)
                           .filter(table=>[...table.querySelectorAll('thead th')].some(h=>h.innerText.includes(arguments[0])));
                         if(tables.length!==1)return null;
                         return {headers:[...tables[0].querySelectorAll('thead th')].map(e=>e.innerText),
@@ -91,7 +98,8 @@ public final class DisplayedTableRow {
                             .filter(row=>!row.classList.contains('b-table-empty-row'))
                             .map(row=>[...row.querySelectorAll('td')].map(e=>e.innerText))};
                         """,
-                        heading);
+                        heading,
+                        tableSelector);
         if (!(raw instanceof Map<?, ?> snapshot)) return null;
         var headers = (List<String>) snapshot.get("headers");
         var rows = (List<List<String>>) snapshot.get("rows");

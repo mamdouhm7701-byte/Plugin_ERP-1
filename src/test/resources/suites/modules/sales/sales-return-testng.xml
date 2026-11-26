@@ -7,6 +7,14 @@
     </listeners>
     <test name="مرتجع المبيعات" preserve-order="true">
         <classes>
+            <class name="Invoice.LinkedSalesReturnTest">
+                <methods>
+                    <include name="cumulativeLinkedReturnsCannotExceedSoldQuantity" />
+                    <include name="fullLinkedReturnRestoresSoldQuantity" />
+                    <include name="linkedReturnCannotExceedOriginalQuantity" />
+                    <include name="partialLinkedReturnRestoresOnlyReturnedQuantity" />
+                </methods>
+            </class>
             <class name="Invoice.SalesReturnTest">
                 <methods>
                     <include name="cashDocumentUsesOwnedPayment" />

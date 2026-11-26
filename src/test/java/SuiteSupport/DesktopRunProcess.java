@@ -1,17 +1,19 @@
 /* شرح الملف: يبدأ التشغيل المختار في عملية مستقلة ويعرض سجلها، ويحافظ على بيانات الاسترجاع عند حدوث مشكلة. */
 package SuiteSupport;
 
+import org.json.JSONObject;
+
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.util.*;
 import java.util.function.Consumer;
-import org.json.JSONObject;
 
 final class DesktopRunProcess {
     private DesktopRunProcess() {}
 
     static JSONObject request(BusinessRunDialog.Selection choice) {
         var request = new JSONObject(choice.target().description());
+        request.put("sharingSettingsVersion", Plugin_ERP.Util.FixtureSharingSettings.VERSION);
         request.put("codeFingerprint", RunCodeFingerprint.capture(Path.of("").toAbsolutePath()));
         request.put("activity", choice.business().activity().name());
         request.put("discount", choice.business().discount().name());
@@ -27,22 +29,33 @@ final class DesktopRunProcess {
 
     static List<String> command(Path folder, String classpath) {
         String java = Path.of(System.getProperty("java.home"), "bin", "java").toString();
-        return List.of(
-                java,
-                "-Dfile.encoding=UTF-8",
-                "-Dstdout.encoding=UTF-8",
-                "-Dstderr.encoding=UTF-8",
-                "-Ddesktop.run.progress=true",
-                "-Derp.levels.include.hr=true",
-                "-Dallure.results.directory=" + folder.resolve("allure-results"),
-                "-Dallure.report.directory=" + folder.resolve("allure-report"),
-                "-Dallure.report.generate=false",
-                "-Dallure.report.open=false",
-                "-cp",
-                classpath,
-                BusinessStabilityChild.class.getName(),
-                folder.resolve("request.json").toString(),
-                folder.toString());
+        var arguments =
+                new ArrayList<>(
+                        List.of(
+                                java,
+                                "-Dfile.encoding=UTF-8",
+                                "-Dstdout.encoding=UTF-8",
+                                "-Dstderr.encoding=UTF-8",
+                                "-Ddesktop.run.progress=true",
+                                "-Derp.levels.include.hr=true",
+                                "-Dallure.results.directory=" + folder.resolve("allure-results"),
+                                "-Dallure.report.directory=" + folder.resolve("allure-report"),
+                                "-Dallure.report.generate=false",
+                                "-Dallure.report.open=false",
+                                "-cp",
+                                classpath,
+                                BusinessStabilityChild.class.getName(),
+                                folder.resolve("request.json").toString(),
+                                folder.toString()));
+        String reference = System.getProperty(RunCodeFingerprint.REFERENCE_PROPERTY, "");
+        if (!reference.isBlank())
+            arguments.add(
+                    1,
+                    "-D"
+                            + RunCodeFingerprint.REFERENCE_PROPERTY
+                            + "="
+                            + Path.of(reference).toAbsolutePath());
+        return arguments;
     }
 
     static int run(BusinessRunDialog.Selection choice, Path folder, Consumer<String> progress)
@@ -62,8 +75,11 @@ final class DesktopRunProcess {
                         "-Derp.studio.owner.pid=" + ProcessHandle.current().pid(),
                         "-Dvideo.enabled=" + options.recordVideo(),
                         "-Dfixture.pagination.scope=" + options.paginationScope(),
-                        "-Dfixture.dataset.scope="
-                                + (options.shareSalesBrowseData() ? "class" : "case"),
+                        "-Dfixture.master.browse.scope=" + options.masterBrowseScope(),
+                        "-Dfixture.purchase.filters.scope=" + options.purchaseFilterScope(),
+                        "-Dsuite.activityMasters.parallel=" + options.parallelActivityMasters(),
+                        "-Dfixture.sales.browse.scope="
+                                + (options.shareSalesBrowseData() ? "measured" : "case"),
                         "-Dvideo.folder=" + folder.resolve("video").toAbsolutePath(),
                         "-Derp.rerun.store=" + folder.resolve("rerun-context").toAbsolutePath(),
                         "-Dreport.mail.enabled=" + false));
@@ -92,12 +108,19 @@ final class DesktopRunProcess {
             var saved = request(choice);
             if (studio) {
                 options.json().toMap().forEach(saved::put);
-                if (!options.rerunSource().isEmpty())
+                if (!options.rerunSource().isEmpty()) {
+                    Path original = folder.getParent().resolve(options.rerunSource());
+                    saved.put(
+                            "expectedSharingSettings",
+                            Objects.requireNonNull(
+                                    StudioFailedReplay.sharingSettings(original),
+                                    "Saved effective sharing settings are required for replay"));
                     saved.put(
                             "rerunContexts",
                             StudioFailedReplay.contexts(
                                     Path.of("").toAbsolutePath(),
                                     folder.getParent().resolve(options.rerunSource())));
+                }
             }
             Files.writeString(folder.resolve("request.json"), saved.toString(2));
             if (studio && options.sendMail()) StudioReportMail.status(folder, "waiting");

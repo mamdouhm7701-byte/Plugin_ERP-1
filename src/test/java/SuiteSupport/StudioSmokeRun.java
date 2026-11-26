@@ -20,7 +20,6 @@ final class StudioSmokeRun {
     private boolean active = true;
     private boolean stopRequested;
     private boolean pauseRequested;
-    private boolean hrStage;
     private int passed, failed, skipped;
     private JSONObject preview = new JSONObject();
     private JSONArray frames = new JSONArray();
@@ -37,8 +36,6 @@ final class StudioSmokeRun {
         this.output = output;
         this.suitePath = suitePath;
         this.options = options;
-        hrStage = StudioHrRun.isHr(suitePath);
-        if (hrStage) current = "تجهيز الدخول لشؤون الموظفين";
     }
 
     static Path previewDirectory(Path output) {
@@ -63,8 +60,6 @@ final class StudioSmokeRun {
 
     synchronized void requestStop(boolean stopOnly) throws java.io.IOException {
         if (!active || stopRequested) return;
-        if (stopOnly && hrStage)
-            throw new IllegalArgumentException("شؤون الموظفين بتوقف بعد تنضيف بيانات الحالة");
         if (stopOnly && phase.equals("cleanup"))
             throw new IllegalStateException(
                     "التنضيف بدأ بالفعل. تقدر توقف الجولات التالية بخيار إيقاف وتنضيف");
@@ -151,13 +146,6 @@ final class StudioSmokeRun {
             current = "تنضيف فرع وبيانات التجربة";
             return;
         }
-        if (line.equals("[Studio] hr")) {
-            hrStage = true;
-            phase = "setup";
-            current = "تجهيز الدخول لشؤون الموظفين";
-            running.clear();
-            return;
-        }
         if (line.startsWith("[بدأت الحالة")) {
             phase = "running";
             current = line.substring(line.indexOf(']') + 1).strip();
@@ -211,7 +199,6 @@ final class StudioSmokeRun {
         return new JSONObject()
                 .put("localId", id())
                 .put("suitePath", suitePath)
-                .put("hrStage", hrStage)
                 .put(
                         "branchLifecycle",
                         BranchLifecycleView.read(Path.of("").toAbsolutePath(), output))

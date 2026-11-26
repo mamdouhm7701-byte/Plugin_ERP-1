@@ -60,6 +60,30 @@
                     <include name="TransBetweenStoreTest" />
                 </methods>
             </class>
+            <class name="StoreTest.WarehouseEndToEndTest">
+                <methods>
+                    <include name="SM_CancelCreation" />
+                    <include name="SM_CancelDelete" />
+                    <include name="SM_CancelEdit" />
+                    <include name="SM_DecimalQuantity" />
+                    <include name="SM_DuplicateItem" />
+                    <include name="SM_ExportExcel" />
+                    <include name="SM_ExportPdf" />
+                    <include name="SM_LineCalculations" />
+                    <include name="SM_ListStructure" />
+                    <include name="SM_NegativeQuantity" />
+                    <include name="SM_RemoveItem" />
+                    <include name="SM_RequiredStore" />
+                    <include name="SM_SearchAndReset" />
+                    <include name="SM_StockBalanceBoundary" />
+                    <include name="SM_ZeroQuantity" />
+                    <include name="fractionalRoundTripPreservesBothStoreBalances" />
+                    <include name="manufactureThenTransferThenIssueFinishedProduct" />
+                    <include name="receiptThenTransferThenIssueFromDestination" />
+                    <include name="receiptTransferAndDamagePreserveUnrelatedStock" />
+                    <include name="transferThenReverseTransferRestoresBothStores" />
+                </methods>
+            </class>
         </classes>
     </test>
 </suite>

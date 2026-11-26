@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- شرح الملف: تقارير الأصناف؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!-- شرح الملف: تقرير الأصناف الراكدة؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="تقارير الأصناف" parallel="none" configfailurepolicy="continue">
+<suite name="تقرير الأصناف الراكدة" parallel="none" configfailurepolicy="continue">
     <listeners>
         <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
     </listeners>
-    <test name="تقارير الأصناف" preserve-order="true">
+    <test name="تقرير الأصناف الراكدة" preserve-order="true">
         <classes>
             <class name="Invoice.ItemStagnationReportContentTest">
                 <methods>

@@ -13,7 +13,7 @@ public final class HrScenarioDescriptionTest {
     public void everySelectedHrCaseHasPlainStepsAndExpectedResult() throws Exception {
         var selected =
                 ParallelSuitePlanner.selected(
-                        Path.of("src/test/resources/hr-regression-testng.xml"));
+                        Path.of("src/test/resources/additional/internal/reviews/hr/hr-regression-testng.xml"));
         Assert.assertFalse(selected.isEmpty(), "حزمة HR يجب أن تختار حالات فعلية");
         var missing = new TreeSet<String>();
         for (var entry : selected.entrySet()) {

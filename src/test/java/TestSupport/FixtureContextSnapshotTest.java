@@ -31,6 +31,8 @@ public final class FixtureContextSnapshotTest {
                                     throw new AssertionError("Unexpected command");
                                 });
         var session = new FixtureSession(driver);
+        session.requireBranch("owned");
+        Assert.expectThrows(IllegalStateException.class, () -> session.requireBranch("another"));
         Assert.assertEquals(reads.get(), 1);
         session.verify();
         Assert.assertEquals(reads.get(), 2);

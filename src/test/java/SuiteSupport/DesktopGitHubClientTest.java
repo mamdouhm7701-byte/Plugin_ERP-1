@@ -110,7 +110,7 @@ public class DesktopGitHubClientTest {
     public void rejectsUnsupportedSuitesAndUnsafeRepositoryOrRef() {
         Assert.assertFalse(DesktopGitHubRequest.validRepository("../.."));
         Assert.assertFalse(DesktopGitHubRequest.validRepository("example/."));
-        Assert.assertFalse(DesktopGitHubRequest.supported("invoice-tax-review-testng.xml"));
+        Assert.assertFalse(DesktopGitHubRequest.supported("additional/internal/reviews/modules/sales/invoice-tax-review-testng.xml"));
         Assert.assertFalse(DesktopGitHubRequest.supported("suites/modules/../secrets-testng.xml"));
         Assert.assertTrue(DesktopGitHubRequest.supported("suites/business/restaurant-testng.xml"));
         Assert.expectThrows(
@@ -174,6 +174,34 @@ public class DesktopGitHubClientTest {
         Assert.assertTrue(commands.stream().noneMatch(command -> command.contains("POST")));
         Assert.assertTrue(
                 commands.stream().noneMatch(command -> command.toString().contains("dispatches")));
+    }
+
+    @Test
+    public void missingPublishedBranchIsReportedWithoutEchoingGitHubOutput() throws Exception {
+        try (var client =
+                new DesktopGitHubClient(
+                        (command, env, input) -> {
+                            Assert.assertFalse(command.contains("POST"));
+                            return switch (command.get(2)) {
+                                case "user" -> ok("{\"login\":\"example-user\"}");
+                                case "repos/example/erp" -> ok("{\"default_branch\":\"main\"}");
+                                case "repos/example/erp/actions/workflows/erp-live.yml" ->
+                                        ok("{\"state\":\"active\"}");
+                                case "repos/example/erp/contents/.github/workflows/erp-live.yml?ref=TestCodeX" ->
+                                        new DesktopCommands.Result(
+                                                1,
+                                                "",
+                                                "gh: No commit found for the ref TestCodeX (HTTP 404)");
+                                default -> throw new AssertionError(command.get(2));
+                            };
+                        })) {
+            var failure =
+                    Assert.expectThrows(
+                            IllegalStateException.class,
+                            () -> client.check("example/erp", "TestCodeX"));
+            Assert.assertTrue(failure.getMessage().contains("الفرع المرفوع مش موجود"));
+            Assert.assertFalse(failure.getMessage().contains("TestCodeX"));
+        }
     }
 
     @Test

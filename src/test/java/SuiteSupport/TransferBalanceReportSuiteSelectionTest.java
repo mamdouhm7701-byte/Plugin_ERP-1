@@ -14,8 +14,8 @@ public final class TransferBalanceReportSuiteSelectionTest {
     public void selectsThreeReportContentMethodsOnce() throws Exception {
         for (String file :
                 List.of(
-                        "transfer-balance-report-review-testng.xml",
-                        "financial-movements-testng.xml")) {
+                        "additional/internal/reviews/modules/finance/transfer-balance-report-review-testng.xml",
+                        "additional/internal/reviews/modules/finance/financial-movements-testng.xml")) {
             var matches = entries(file).stream().filter(c -> c.getName().equals(TYPE)).toList();
             Assert.assertEquals(matches.size(), 1);
             Assert.assertEquals(

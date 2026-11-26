@@ -4,9 +4,11 @@
 package Plugin_ERP.System_Modules.Login.purches;
 
 import Plugin_ERP.Util.DisplayedTableRow;
-import java.util.*;
+
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
+
+import java.util.*;
 
 final class PurchaseDocumentList {
     private final PurchaseListPage page;
@@ -35,10 +37,10 @@ final class PurchaseDocumentList {
         return Boolean.TRUE.equals(
                 page.js(
                         "const q=[erpVue.root()];let table,owner;while(q.length){const"
-                                + " v=q.shift();q.push(...(erpVue.children(v)||[]));if(v.$options.methods?.invoiceProvider)owner=v;if(v.$options.name==='BTable'&&v.$el?.getClientRects().length&&v.$el.closest('.ps-list-page'))table=v;}return"
-                                + " Boolean(table&&owner&&!table.computedBusy&&!owner.isTableBusy&&performance.getEntriesByType('resource').some(r=>{try{return"
-                                + " /\\/PurchaseLists$/i.test(new URL(r.name).pathname)}catch(e){return"
-                                + " false}}))"));
+                            + " v=q.shift();q.push(...(erpVue.children(v)||[]));if(v.$options.methods?.invoiceProvider)owner=v;if(v.$options.name==='BTable'&&v.$el?.getClientRects().length&&v.$el.closest('.ps-list-page'))table=v;}return"
+                            + " Boolean(table&&owner&&!table.computedBusy&&!owner.isTableBusy&&performance.getEntriesByType('resource').some(r=>{try{return"
+                            + " /\\/PurchaseLists$/i.test(new URL(r.name).pathname)}catch(e){return"
+                            + " false}}))"));
     }
 
     void puApplyListFilters() {
@@ -83,8 +85,8 @@ final class PurchaseDocumentList {
         return (List<Map<String, Object>>)
                 page.js(
                         "const q=[erpVue.root()];while(q.length){const"
-                                + " v=q.shift();q.push(...(erpVue.children(v)||[]));if(v.$options.name==='BTable'&&v.$el?.getClientRects().length&&v.$el.closest('.ps-list-page')&&Array.isArray(v.$data.localItems))return"
-                                + " JSON.parse(JSON.stringify(v.$data.localItems));}return []");
+                            + " v=q.shift();q.push(...(erpVue.children(v)||[]));if(v.$options.name==='BTable'&&v.$el?.getClientRects().length&&v.$el.closest('.ps-list-page')&&Array.isArray(v.$data.localItems))return"
+                            + " JSON.parse(JSON.stringify(v.$data.localItems));}return []");
     }
 
     void puWaitListIds(Set<Object> expected) {
@@ -112,6 +114,39 @@ final class PurchaseDocumentList {
                                     .sorted()
                                     .toList()
                                     .equals(codes.stream().sorted().toList());
+                        });
+    }
+
+    List<Map<String, String>> puAwaitRenderedRows(Set<Object> expected) {
+        return ready.ignoring(StaleElementReferenceException.class)
+                .withMessage("لم يكتمل جدول المشتريات للمستندات المطلوبة")
+                .until(
+                        d -> {
+                            if (!puListReady()) return null;
+                            var model = puListRows();
+                            if (model.size() != expected.size()
+                                    || !new HashSet<>(
+                                                    model.stream()
+                                                            .map(row -> row.get("id"))
+                                                            .toList())
+                                            .equals(expected)) return null;
+                            var displayed =
+                                    DisplayedTableRow.visibleRows(
+                                            d, "الكود", ".ps-list-page table");
+                            if (displayed == null) return null;
+                            var codes =
+                                    model.stream()
+                                            .map(row -> Objects.toString(row.get("code"), ""))
+                                            .sorted()
+                                            .toList();
+                            var shown =
+                                    displayed.stream()
+                                            .map(row -> Objects.toString(row.get("الكود"), ""))
+                                            .sorted()
+                                            .toList();
+                            return codes.equals(shown) && codes.stream().noneMatch(String::isBlank)
+                                    ? displayed
+                                    : null;
                         });
     }
 
@@ -214,7 +249,8 @@ final class PurchaseDocumentList {
 
     private By sortableHeader(String label) {
         return By.xpath(
-                "//*[contains(concat(' ',normalize-space(@class),' '),' ps-list-page ')]//table//th[.//*[normalize-space()='"
+                "//*[contains(concat(' ',normalize-space(@class),' '),' ps-list-page"
+                    + " ')]//table//th[.//*[normalize-space()='"
                         + label
                         + "'] or normalize-space()='"
                         + label

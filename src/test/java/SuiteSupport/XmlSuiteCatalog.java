@@ -1,19 +1,20 @@
 /* شرح الملف: يعرض ملفات تشغيل الواجهة مع وصف محتواها ويمنع اختيار ملفات داخلية أو خارج المشروع. */
 package SuiteSupport;
 
-import java.nio.file.*;
-import java.util.*;
 import org.testng.xml.*;
 import org.testng.xml.internal.Parser;
 
+import java.nio.file.*;
+import java.util.*;
+
 final class XmlSuiteCatalog {
-    static final String SALES_POLICY_REVIEW = "sales-invoice-policy-review-testng.xml";
-    static final String SALES_POLICY_MATRIX = "sales-invoice-policy-matrix-testng.xml";
-    static final String INVOICE_REVIEW = "invoice-tax-review-testng.xml";
+    static final String SALES_POLICY_REVIEW = "additional/internal/reviews/modules/sales/sales-invoice-policy-review-testng.xml";
+    static final String SALES_POLICY_MATRIX = "additional/internal/reviews/modules/sales/sales-invoice-policy-matrix-testng.xml";
+    static final String INVOICE_REVIEW = "additional/internal/reviews/modules/sales/invoice-tax-review-testng.xml";
 
     record Entry(String path, String description, String label, String module) {
         Entry(String path, String description) {
-            this(path, description, path, "أدوات متقدمة");
+            this(path, description, Path.of(path).getFileName().toString(), reviewModule(path));
         }
 
         public String toString() {
@@ -23,7 +24,33 @@ final class XmlSuiteCatalog {
 
     private XmlSuiteCatalog() {}
 
+    private static String reviewModule(String path) {
+        String[] parts = path.split("/");
+        if (parts.length < 4 || !path.contains("/reviews/")) return "أدوات متقدمة";
+        return switch (parts[2]) {
+            case "sales" -> "المبيعات";
+            case "purchases" -> "المشتريات";
+            case "inventory" -> "المخازن";
+            case "finance" -> "الحركات المالية";
+            case "accounting" -> "الحسابات العامة";
+            case "dealers" -> "المتعاملون";
+            case "products" -> "الأصناف";
+            case "basic-data" -> "البيانات الأساسية";
+            case "settings" -> "الإعدادات والصلاحيات";
+            case "point-of-sale" -> "نقاط البيع";
+            case "restaurant" -> "بيزنس المطاعم";
+            case "concrete" -> "بيزنس الخرسانة";
+            case "carshowroom" -> "بيزنس معرض السيارات";
+            case "construction" -> "بيزنس المقاولات";
+            default -> "مراجعات مشتركة";
+        };
+    }
+
     static List<Entry> load(Path project) {
+        return load(project, false);
+    }
+
+    private static List<Entry> load(Path project, boolean includeInternal) {
         Path resources = project.toAbsolutePath().normalize().resolve("src/test/resources");
         var organized = SuiteOrganization.entries(project.toAbsolutePath().normalize());
         try (var paths = Files.walk(resources)) {
@@ -32,6 +59,7 @@ final class XmlSuiteCatalog {
                     .map(resources::relativize)
                     .map(p -> p.toString().replace('\\', '/'))
                     .filter(XmlSuiteCatalog::selectable)
+                    .filter(p -> includeInternal || organized.containsKey(p))
                     .sorted()
                     .map(
                             p ->
@@ -80,7 +108,7 @@ final class XmlSuiteCatalog {
     private static boolean selectable(String path) {
         return !path.startsWith("hr-")
                 && !path.startsWith("suites/hr/")
-                && !path.contains("/internal/")
+                && (!path.contains("/internal/") || path.startsWith("additional/internal/reviews/") || path.equals("additional/internal/sales-list-all-activities-testng.xml"))
                 && !path.contains("/legacy/")
                 && !path.contains("interactive")
                 && !path.equals("ci-testng.xml")
@@ -95,6 +123,8 @@ final class XmlSuiteCatalog {
 
     static List<XmlSuite> plan(Path project, String selected, int workers, Path output)
             throws Exception {
+        String canonical = SuiteOrganization.canonicalPath(project, selected);
+        if (!canonical.equals(selected)) return plan(project, canonical, workers, output);
         if (workers < 1 || workers > 6) throw new IllegalArgumentException("Choose 1–6 browsers");
         if (selected.contains("|"))
             return XmlSuiteSelections.combine(project, selected, workers, output);
@@ -111,7 +141,7 @@ final class XmlSuiteCatalog {
             return NativeInteractiveSuiteListener.buildSuites(project, name, workers, output);
         }
         var entry =
-                load(project).stream()
+                load(project, true).stream()
                         .filter(e -> e.path().equals(selected))
                         .findFirst()
                         .orElseThrow(
@@ -135,6 +165,7 @@ final class XmlSuiteCatalog {
         if (parallelReview)
             suites = BusinessSuiteScheduling.partition(suites, Math.min(2, workers));
         if (selected.startsWith("suites/")
+                && !selected.contains("/reviews/")
                 && workers > 1
                 && suites.stream()
                         .allMatch(
@@ -154,14 +185,14 @@ final class XmlSuiteCatalog {
                                         "requestedBrowsers",
                                         workers,
                                         "selectedBrowsers",
-                                        parallelReview ? Math.min(2, workers) : 1,
+                                        RunSettingsEvidence.plannedBrowsers(suites),
                                         "reason",
                                         parallelReview
                                                 ? "Independent invoice review classes may run"
-                                                        + " together; POS and restaurant remain"
-                                                        + " exclusive; tax policies remain sequential"
-                                                : "XML review preserves ordering and shared"
-                                                        + " settings"))
+                                                      + " together; POS and restaurant remain"
+                                                      + " exclusive; tax policies remain sequential"
+                                                : "Planned browser ceiling; not measured"
+                                                        + " utilization"))
                         .toString(2));
         return suites;
     }

@@ -35,11 +35,11 @@ public final class HrWorkspaceContractTest {
         String launch =
                 java.nio.file.Files.readString(
                         java.nio.file.Path.of(".run", "HR - Review.run.xml"));
-        Assert.assertTrue(launch.contains("hr-review-testng.xml"));
+        Assert.assertTrue(launch.contains("additional/internal/reviews/hr/hr-review-testng.xml"));
         Assert.assertFalse(launch.contains("business-interactive"));
         String hr =
                 java.nio.file.Files.readString(
-                        java.nio.file.Path.of("src/test/resources/hr-review-testng.xml"));
+                        java.nio.file.Path.of("src/test/resources/additional/internal/reviews/hr/hr-review-testng.xml"));
         Assert.assertFalse(
                 hr.contains("BusinessRunListener") || hr.contains("XmlReviewSuiteListener"));
     }

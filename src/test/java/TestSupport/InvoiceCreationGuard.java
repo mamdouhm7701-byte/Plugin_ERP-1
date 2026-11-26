@@ -51,6 +51,9 @@ public final class InvoiceCreationGuard {
             String endpoint, String owner, String key, Map<String, Object> values) {
         if (!invoice(endpoint)) return;
         String caseKey = key.replaceAll("[^A-Za-z0-9-]", "");
+        if ("Purchases".equals(endpoint)
+                && key.matches("class-filter-(payment-status|document-type)-seed-[0-9]+"))
+            caseKey = "case-1-" + key.substring(key.lastIndexOf("seed-"));
         if (caseKey.length() > 24) caseKey = caseKey.substring(0, 24);
         values.put(
                 "referenceNumber",
@@ -180,11 +183,12 @@ public final class InvoiceCreationGuard {
 
     private boolean settled(Map<String, Object> attempt) {
         try {
-            return clock.millis()
-                            - Instant.parse(
-                                            String.valueOf(
-                                                    attempt.get("timeoutAt")))
-                                    .toEpochMilli()
+            Object started = attempt.get("timeoutAt");
+            if (!attempt.containsKey("timeoutAt")
+                    && Boolean.FALSE.equals(attempt.get("creationTimedOut"))
+                    && Boolean.TRUE.equals(attempt.get("creationUncertain")))
+                started = attempt.get("uncertainAt");
+            return clock.millis() - Instant.parse(String.valueOf(started)).toEpochMilli()
                     >= SETTLEMENT_MILLIS;
         } catch (RuntimeException unknownTime) {
             return false;

@@ -30,6 +30,7 @@
             <class name="TestSupport.UnitCleanupSchedulingTest"/>
             <class name="TestSupport.FixtureSqlBackoffTest"/>
             <class name="Plugin_ERP.Util.ApiLoginSessionTest"/>
+            <class name="Plugin_ERP.Util.FeatureTourDismissalTest"/>
             <class name="Plugin_ERP.Util.ApiLoginRequestTest"/>
             <class name="Plugin_ERP.Util.Allur.ReportSourceIssueClassificationTest"/>
             <class name="SuiteSupport.ClassTimingOrderTest"/>

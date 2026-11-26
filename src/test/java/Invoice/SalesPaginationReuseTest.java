@@ -8,6 +8,38 @@ import java.util.Set;
 
 public final class SalesPaginationReuseTest {
     @Test
+    public void salesOverrideChangesOnlyBrowsePairAndKeepsPaginationIndependent() {
+        String key = Plugin_ERP.Util.FixtureSharingSettings.SALES;
+        String previous = System.getProperty(key);
+        String general = System.getProperty("fixture.dataset.scope");
+        var api = new SalesFixtureApiStub();
+        try (var data = new SalesTestData(api.driver())) {
+            System.setProperty("fixture.dataset.scope", "case");
+            System.setProperty(key, "class");
+            data.beginScenario();
+            var customer = data.classDatasetFixtures("browse-pair", data::customer);
+            data.beginScenario();
+            Assert.assertSame(data.classDatasetFixtures("browse-pair", data::customer), customer);
+            Assert.assertNotEquals(data.paginationFixtures(data::customer).id(), customer.id());
+            System.setProperty("fixture.dataset.scope", "class");
+            System.setProperty(key, "case");
+            var first = data.classDatasetFixtures("browse-pair", data::customer);
+            data.beginScenario();
+            Assert.assertNotEquals(
+                    data.classDatasetFixtures("browse-pair", data::customer).id(), first.id());
+            System.setProperty(key, "invalid");
+            Assert.expectThrows(
+                    IllegalArgumentException.class,
+                    () -> data.classDatasetFixtures("browse-pair", data::customer));
+        } finally {
+            if (previous == null) System.clearProperty(key);
+            else System.setProperty(key, previous);
+            if (general == null) System.clearProperty("fixture.dataset.scope");
+            else System.setProperty("fixture.dataset.scope", general);
+        }
+    }
+
+    @Test
     public void browseGuardRejectsChangedInvoiceWhileCaseSwitchKeepsCustomersSeparate() {
         String previous = System.getProperty("fixture.dataset.scope");
         var api = new SalesFixtureApiStub();

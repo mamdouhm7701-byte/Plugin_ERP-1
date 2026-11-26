@@ -29,7 +29,10 @@ export const initial = {
   sendMail: false,
   recordVideo: false,
   paginationScope: "case",
-  shareSalesBrowseData: false,
+  shareSalesBrowseData: true,
+  masterBrowseScope: "class",
+  purchaseFilterScope: "case",
+  parallelActivityMasters: false,
   rerunSource: "",
 };
 export type Selection = typeof initial;
@@ -87,7 +90,6 @@ export type RunState = {
   runId?: number;
   localId?: string;
   suitePath?: string;
-  hrStage?: boolean;
   suiteName?: string;
   countsAvailable?: boolean;
   frames?: { worker: string; image: string; capturedAt: string }[];

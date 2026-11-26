@@ -15,11 +15,9 @@ public abstract class HrCaseTest extends HrBaseTest {
         Plugin_ERP.Util.BrowserSessionHealth.require(driver);
         driver.switchTo().window(hrWindow);
         Plugin_ERP.System_Modules.HumanResources.HrMessages.close(driver);
-        if (!driver.getCurrentUrl().contains("#/employees-dashboard"))
-            new Plugin_ERP.System_Modules.HumanResources.HrWorkspace(driver)
-                    .open("employees-dashboard");
+        new Plugin_ERP.System_Modules.HumanResources.HrWorkspace(driver).ensureDashboard();
         windows = java.util.Set.copyOf(driver.getWindowHandles());
-        if (data == null) data = new HrTestData(driver);
+        if (data == null) data = new HrTestData(driver, selectedHrBranch);
         data.beginScenario();
     }
 

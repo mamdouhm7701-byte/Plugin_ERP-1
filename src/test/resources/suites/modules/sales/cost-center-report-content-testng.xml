@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- شرح الملف: تقارير الحسابات؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!-- شرح الملف: تقرير مراكز التكلفة؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="تقارير الحسابات" parallel="none" configfailurepolicy="continue">
+<suite name="تقرير مراكز التكلفة" parallel="none" configfailurepolicy="continue">
     <listeners>
         <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
     </listeners>
-    <test name="تقارير الحسابات" preserve-order="true">
+    <test name="تقرير مراكز التكلفة" preserve-order="true">
         <classes>
             <class name="Invoice.CostCenterReportContentTest">
                 <methods>

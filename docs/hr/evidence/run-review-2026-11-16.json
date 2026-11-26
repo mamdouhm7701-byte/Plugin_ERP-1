@@ -1,0 +1,195 @@
+{
+  "date": "2026-11-16",
+  "sourceHead": "0efb364b",
+  "run": "28c5564a-a896-47ee-a062-9128a9e71eca",
+  "original": {
+    "passed": 406,
+    "failed": 36,
+    "skipped": 117,
+    "configurationFailures": 1,
+    "cleaned": true
+  },
+  "scope": "Review saved failure evidence and replay run-owned HR definitions and payroll reports using the same selected target.",
+  "skippedReason": "All 117 skipped invocations belong to HrMasterLifecycleTest and share one branch activation setup timeout.",
+  "failureGroups": [
+    {
+      "method": "HumanResourcesTest.HrAdjustmentLifecycleTest.updatesAdjustmentValue",
+      "count": 5,
+      "review": "APPLICATION_EVIDENCE",
+      "evidence": [
+        "96650747-bc65-4e54-8827-7e5e63f2deec-attachment.json",
+        "24e00680-648e-45e1-80fe-9611797452a2-attachment.json",
+        "2bfb3129-376b-4573-ad88-5904f8098d0e-attachment.json",
+        "132c3eb9-b12e-449a-a3cd-930b12f3fb7b-attachment.json",
+        "a5d4e4d2-d0b6-44af-adf7-989ae496dd8f-attachment.json"
+      ]
+    },
+    {
+      "method": "HumanResourcesTest.HrAnnualSalaryReportTest.annualReportSeparatesMonthsAndSumsEmployeeSalary",
+      "count": 1,
+      "review": "APPLICATION_EVIDENCE",
+      "evidence": [
+        "724055f8-f077-439e-974f-80913f82e32c-attachment.json",
+        "2cdd726b-14c9-4421-b8f0-074b1362d449-attachment.json"
+      ]
+    },
+    {
+      "method": "HumanResourcesTest.HrEmployeeFiltersTest.filterReturnsMatchingEmployee",
+      "count": 5,
+      "review": "APPLICATION_EVIDENCE",
+      "evidence": [
+        "931b71a6-43c1-4803-883f-57f6c496ec82-attachment.json",
+        "6c1b8d0d-a1b7-4f8c-bf23-9e1cf7b1a81d-attachment.json",
+        "2b605eb8-c568-489c-b574-4820e98b865c-attachment.json",
+        "94746826-99de-4c99-8b81-bcde8cf14019-attachment.json",
+        "ea2bf887-fd82-4a1d-8689-745819d29a58-attachment.json",
+        "3630dda2-693e-4850-acaa-f3822fca50a7-attachment.json",
+        "5d65e1fe-3fe6-4041-80ec-7b96264aae98-attachment.json",
+        "cbf81fc1-d26a-436d-b6a1-041a06e147eb-attachment.json",
+        "51ea7a39-41a2-4f84-879c-73adb4ffdfa4-attachment.json",
+        "c5d88b20-d89e-4b0d-9e68-f3324eeeeba2-attachment.json"
+      ]
+    },
+    {
+      "method": "HumanResourcesTest.HrEmployeeFiltersTest.hidingFiltersResetsTheirValues",
+      "count": 1,
+      "review": "APPLICATION_EVIDENCE",
+      "evidence": [
+        "b304edd8-cde1-4166-835c-c4439b8aa649-attachment.json"
+      ]
+    },
+    {
+      "method": "HumanResourcesTest.HrEmployeeImportTest.importsOneOwnedEmployee",
+      "count": 1,
+      "review": "APPLICATION_EVIDENCE",
+      "evidence": [
+        "ebb77b8e-81ac-47e7-83d9-e9709ec23d43-attachment.json"
+      ]
+    },
+    {
+      "method": "HumanResourcesTest.HrEmployeeImportTest.rejectsInvalidEmployeeWorkbook",
+      "count": 6,
+      "review": "APPLICATION_EVIDENCE",
+      "evidence": [
+        "d3e1152c-defe-4771-92ca-e7bcb99f760c-attachment.json",
+        "6e17c0e8-5991-4be8-a559-ff8f182e089f-attachment.json",
+        "0fde7bb6-dab9-4565-a050-654a16ce6d77-attachment.json",
+        "a2b67588-0bb8-488d-83a2-b68430ccd491-attachment.json",
+        "5ca02d53-3930-4f10-bbb7-f3dee2843504-attachment.json",
+        "41e13e71-ea6c-49c7-a33a-80263a633373-attachment.json"
+      ]
+    },
+    {
+      "method": "HumanResourcesTest.HrEmployeeLifecycleTest.rejectsMissingRequiredField",
+      "count": 1,
+      "review": "APPLICATION_EVIDENCE",
+      "evidence": [
+        "c9f0b0a5-6b7c-4873-b2f6-3c315c6b3ecf-attachment.json"
+      ]
+    },
+    {
+      "method": "HumanResourcesTest.HrMovementExportTest.movementExcelMatchesEveryDisplayedColumn",
+      "count": 2,
+      "review": "APPLICATION_EVIDENCE",
+      "evidence": [
+        "70eb4d76-7c7a-41ca-9633-3fdcc195a77b-attachment.xlsx",
+        "58feed40-16ae-4cf0-af05-f5d3a402ab67-attachment.xlsx"
+      ]
+    },
+    {
+      "method": "HumanResourcesTest.HrMovementReportsTest.movementReportContainsOwnedAmount",
+      "count": 3,
+      "review": "APPLICATION_EVIDENCE",
+      "evidence": [
+        "5adb21d8-456c-4599-b0fa-ecc9c54f9a46-attachment.json",
+        "8c1e55b1-4e1f-417a-a635-8072eadc2a07-attachment.json",
+        "a14e39c0-f65e-4464-8244-9fecde1e0e58-attachment.json",
+        "d80426d4-2817-47c9-acda-05e74e79e2f9-attachment.json",
+        "f74cfefa-feb0-4e55-9e4c-344b547c3eb2-attachment.json",
+        "ba1f908b-cb56-4ad2-8319-e63d571ec7ac-attachment.json"
+      ]
+    },
+    {
+      "method": "HumanResourcesTest.HrMovementReportsTest.payrollReportContainsCalculatedSalary",
+      "count": 1,
+      "review": "AUTOMATION_ASSERTION",
+      "evidence": [
+        "2febcdf2-5b2d-40a6-bfbc-ad90113efe1c-attachment.json",
+        "e1d6d3cc-e0eb-4b7d-a92e-89ef240f7dfa-attachment.json"
+      ]
+    },
+    {
+      "method": "HumanResourcesTest.HrMovementRequiredFieldsTest.rejectsMissingRequiredChoice",
+      "count": 4,
+      "review": "APPLICATION_EVIDENCE",
+      "evidence": [
+        "8b84a5af-db69-49b8-a762-0591c495058a-attachment.txt",
+        "4b7f8216-780a-408a-bf83-70b847551c01-attachment.json",
+        "14f076d9-3ce1-4200-b77c-50e332d21948-attachment.txt",
+        "6d62f9ab-d65b-4c8f-bc32-7a4022ea430e-attachment.json"
+      ]
+    },
+    {
+      "method": "HumanResourcesTest.HrMovementSearchTest.clearingMovementSearchRestoresRow",
+      "count": 1,
+      "review": "APPLICATION_EVIDENCE",
+      "evidence": [
+        "bb9808da-fd70-4c41-b1b4-72f71a6bc30b-attachment.json"
+      ]
+    },
+    {
+      "method": "HumanResourcesTest.HrMovementSearchTest.searchesMovementByEmployee",
+      "count": 1,
+      "review": "APPLICATION_EVIDENCE",
+      "evidence": [
+        "f28a9b34-7fca-493a-8024-66bf28741e2f-attachment.json"
+      ]
+    },
+    {
+      "method": "HumanResourcesTest.HrMovementSearchTest.unmatchedMovementSearchIsEmpty",
+      "count": 1,
+      "review": "APPLICATION_EVIDENCE",
+      "evidence": [
+        "7ecbc135-f2d3-4884-94a4-281104a1d3da-attachment.json"
+      ]
+    },
+    {
+      "method": "HumanResourcesTest.HrPayrollHireDateTest.partialFirstMonthMatchesIndependentAnnualDailyRate",
+      "count": 1,
+      "review": "APPLICATION_EVIDENCE",
+      "evidence": [
+        "5728604f-2dd2-4719-9a01-51a7abca6c99-attachment.json"
+      ]
+    },
+    {
+      "method": "HumanResourcesTest.HrPayrollOutputTest.payrollExcelMatchesEveryDisplayedColumn",
+      "count": 1,
+      "review": "APPLICATION_EVIDENCE",
+      "evidence": [
+        "ab0cadba-6bef-4551-8a2b-63e0f92f71dd-attachment.xlsx"
+      ]
+    },
+    {
+      "method": "HumanResourcesTest.HrPayrollOutputTest.printsExactEmployeePayrollFromItsRow",
+      "count": 1,
+      "review": "AUTOMATION_ASSERTION",
+      "evidence": [
+        "e1b6233c-650a-43d1-a52a-5dabcf719c10-attachment.json",
+        "21251b4b-af3d-4d0a-a625-c2a846a62793-attachment.json"
+      ]
+    }
+  ],
+  "limitation": "Application evidence describes the saved run. Backend root causes are not inferred from exception labels. Live follow-up run paths are in SYNC_STATE.json.",
+  "followUp": {
+    "definitionReplay": "51d21f83-91e4-48a6-9f21-fb17559de73d",
+    "definitionResult": "116 passed, 1 immediate notes readback failure, 0 skipped, cleaned",
+    "notesReplay": "7edd6eeb-95aa-41e8-97e1-015c5cfe38a8",
+    "notesResult": "9 passed, no skips, cleanup confirmed after waiting for persisted notes",
+    "payrollOutputReplay": "f164e14e-c483-4988-b67f-b95043563e16",
+    "payrollOutputResult": "Individual payroll print passed; export FALSE translation failure reproduced; cleaned",
+    "finalReportReplay": "db7a0566-aea1-40a0-bed7-aaa83bc2b8aa",
+    "finalReportResult": "Both payroll modes and vacation balance passed; three empty movement report failures reproduced; no skips; cleaned",
+    "localContracts": 19,
+    "scopeLimit": "The entire 559-invocation suite was not repeated. The remaining original failures were assessed from their saved assertions, service evidence, exports, report cells, and established expectations."
+  }
+}

@@ -11,9 +11,9 @@ public final class ActivityMasterDepthSuiteSelectionTest {
     public void focusedSuitesSelectIndependentEightCaseMasterContracts() throws Exception {
         var files =
                 Map.of(
-                        "car-colors-depth-review-testng.xml",
+                        "additional/internal/reviews/business/carshowroom/car-colors-depth-review-testng.xml",
                         Set.of("CoverageTest.CarColorsCoverageTest"),
-                        "concrete-masters-depth-review-testng.xml",
+                        "additional/internal/reviews/business/concrete/concrete-masters-depth-review-testng.xml",
                         Set.of(
                                 "CoverageTest.CastingTypesCoverageTest",
                                 "CoverageTest.CementTypesCoverageTest"));
@@ -124,7 +124,7 @@ public final class ActivityMasterDepthSuiteSelectionTest {
 
     @Test
     public void concreteListSuiteSelectsSixSeparateCasesForEachObservedScreen() throws Exception {
-        var selected = classes("concrete-master-list-review-testng.xml");
+        var selected = classes("additional/internal/reviews/business/concrete/concrete-master-list-review-testng.xml");
         Assert.assertEquals(
                 selected.stream()
                         .map(org.testng.xml.XmlClass::getName)
@@ -156,7 +156,7 @@ public final class ActivityMasterDepthSuiteSelectionTest {
     public void carColorListUsesSixIndependentCasesAndOnlyShowroomBusinessScope() throws Exception {
         String type = "CoverageTest.CarColorsListValuesTest";
         Assert.assertEquals(
-                classes("car-color-list-review-testng.xml").stream()
+                classes("additional/internal/reviews/business/carshowroom/car-color-list-review-testng.xml").stream()
                         .map(org.testng.xml.XmlClass::getName)
                         .toList(),
                 List.of(type));
@@ -188,7 +188,7 @@ public final class ActivityMasterDepthSuiteSelectionTest {
     @Test
     public void extendedConcreteMasterXmlUsesFourClassesWithEightIndependentCasesEach()
             throws Exception {
-        var entries = classes("concrete-extended-masters-review-testng.xml");
+        var entries = classes("additional/internal/reviews/business/concrete/concrete-extended-masters-review-testng.xml");
         Assert.assertEquals(
                 entries.stream()
                         .map(org.testng.xml.XmlClass::getName)
@@ -211,7 +211,7 @@ public final class ActivityMasterDepthSuiteSelectionTest {
 
     @Test
     public void extendedConcreteListXmlSelectsFourObservedScreenLists() throws Exception {
-        var entries = classes("concrete-extended-master-lists-review-testng.xml");
+        var entries = classes("additional/internal/reviews/business/concrete/concrete-extended-master-lists-review-testng.xml");
         Assert.assertEquals(
                 entries.stream()
                         .map(org.testng.xml.XmlClass::getName)
@@ -237,7 +237,7 @@ public final class ActivityMasterDepthSuiteSelectionTest {
             throws Exception {
         String type = "CoverageTest.ConcreteDriverNatureTest";
         Assert.assertEquals(
-                classes("concrete-driver-nature-review-testng.xml").stream()
+                classes("additional/internal/reviews/business/concrete/concrete-driver-nature-review-testng.xml").stream()
                         .map(org.testng.xml.XmlClass::getName)
                         .toList(),
                 List.of(type));
@@ -261,7 +261,7 @@ public final class ActivityMasterDepthSuiteSelectionTest {
     @Test
     public void sortingReviewSelectsOnlyTwoIndependentSortsForSixConcreteScreens()
             throws Exception {
-        var entries = classes("concrete-master-sort-review-testng.xml");
+        var entries = classes("additional/internal/reviews/business/concrete/concrete-master-sort-review-testng.xml");
         Assert.assertEquals(entries.size(), 6);
         Assert.assertEquals(
                 entries.stream()
@@ -286,7 +286,7 @@ public final class ActivityMasterDepthSuiteSelectionTest {
 
     @Test
     public void carDriverDetailReviewSelectsFiveIndependentFieldChangeCases() throws Exception {
-        var entries = classes("concrete-car-driver-details-review-testng.xml");
+        var entries = classes("additional/internal/reviews/business/concrete/concrete-car-driver-details-review-testng.xml");
         Assert.assertEquals(
                 entries.stream().map(org.testng.xml.XmlClass::getName).toList(),
                 List.of(

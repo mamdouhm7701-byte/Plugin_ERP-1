@@ -17,7 +17,7 @@ public final class WarehouseListSuiteSelectionTest {
                         "StoreTest.ManufacturingTest",
                         "StoreTest.TransBetweenStoreTest",
                         "StoreTest.DamageAdjustmentTest");
-        var classes = entries("warehouse-list-values-review-testng.xml");
+        var classes = entries("additional/internal/reviews/modules/inventory/warehouse-list-values-review-testng.xml");
         Assert.assertEquals(classes.size(), 5);
         Assert.assertEquals(
                 classes.stream()
@@ -30,7 +30,7 @@ public final class WarehouseListSuiteSelectionTest {
                             .map(org.testng.xml.XmlInclude::getName)
                             .toList(),
                     List.of("SM_ListStructure"));
-        var original = entries("store-testng.xml");
+        var original = entries("additional/internal/reviews/modules/inventory/store-testng.xml");
         for (String name : expected)
             Assert.assertEquals(
                     original.stream().filter(c -> c.getName().equals(name)).count(), 1L);

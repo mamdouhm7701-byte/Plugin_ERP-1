@@ -13,7 +13,7 @@ public final class PointCustomerReportSuiteSelectionTest {
     @Test
     public void selectsThreeContactValuesAndFilterMethodsOnce() throws Exception {
         for (String file :
-                List.of("point-customer-report-review-testng.xml", "special-sales-testng.xml")) {
+                List.of("additional/internal/reviews/modules/point-of-sale/point-customer-report-review-testng.xml", "additional/internal/reviews/modules/point-of-sale/special-sales-testng.xml")) {
             var matches = entries(file).stream().filter(c -> c.getName().equals(TYPE)).toList();
             Assert.assertEquals(matches.size(), 1);
             Assert.assertEquals(

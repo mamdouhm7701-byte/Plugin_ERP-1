@@ -13,7 +13,7 @@ public final class CustomerMonthlySalesSuiteSelectionTest {
     @Test
     public void selectsOnlyMonthlyCustomerContentOnce() throws Exception {
         for (String file :
-                List.of("customer-monthly-sales-review-testng.xml", "sales-testng.xml")) {
+                List.of("additional/internal/reviews/modules/sales/customer-monthly-sales-review-testng.xml", "additional/internal/reviews/modules/sales/sales-testng.xml")) {
             var matches = entries(file).stream().filter(c -> c.getName().equals(TYPE)).toList();
             Assert.assertEquals(matches.size(), 1);
             Assert.assertEquals(

@@ -169,9 +169,16 @@ final class SalesFixtureApiStub {
                         || endpoint.startsWith("ConcreteDelivery?")
                         || endpoint.startsWith("PurchaseLists?"))) {
             if (failMovementLookup) return Map.of("error", "Lookup unavailable", "status", 503);
+            String dealer =
+                    endpoint.contains("dealerId=")
+                            ? java.net.URLDecoder.decode(
+                                    endpoint.split("dealerId=", 2)[1].split("&", 2)[0],
+                                    java.nio.charset.StandardCharsets.UTF_8)
+                            : null;
             var rows =
                     records.values().stream()
                             .filter(r -> r.containsKey("lines"))
+                            .filter(r -> dealer == null || dealer.equals(r.get("dealerId")))
                             .filter(
                                     r ->
                                             !endpoint.startsWith("ConcreteDelivery?")

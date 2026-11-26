@@ -2,14 +2,16 @@
 package TestSupport;
 
 import Plugin_ERP.BranchProfiles.*;
-import java.lang.reflect.Proxy;
-import java.nio.file.*;
-import java.util.*;
+
 import org.json.JSONObject;
 import org.openqa.selenium.*;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
+
+import java.lang.reflect.Proxy;
+import java.nio.file.*;
+import java.util.*;
 
 public final class WorkerStoreRuntimeTest {
     private static final String TYPE = "Invoice.SalesInvoiceCoverageTest";
@@ -185,5 +187,95 @@ public final class WorkerStoreRuntimeTest {
     private void restore(String previous) {
         if (previous == null) System.clearProperty("fixture.stores.scope");
         else System.setProperty("fixture.stores.scope", previous);
+    }
+
+    @Test
+    public void diagnosticWriteFailureCannotMaskCleanupOutcome() throws Exception {
+        String previous = System.getProperty("fixture.stores.scope");
+        var profile = profile();
+        var project = project(profile);
+        var output = Files.createTempFile("min-perf-diagnostic-output-", ".file");
+        var access = new WorkerStoreTestData.Access();
+        System.setProperty("fixture.stores.scope", "worker");
+        try (var bound = BranchProfileScope.bind(profile)) {
+            WorkerStoreRuntime.startRun("diagnostic-write-failure", profile, project, output);
+            var browser = driver();
+            try (var lease = WorkerStoreRuntime.open(browser, TYPE, d -> access)) {
+                WorkerStoreRuntime.borrow(browser, 1);
+            }
+            WorkerStoreRuntime.finishRun(
+                    pools -> {
+                        for (var pool : pools) pool.clean(access);
+                    });
+            Assert.assertFalse(WorkerStoreRuntime.active());
+            Assert.assertEquals(access.deletes.size(), 1);
+            Assert.assertTrue(Plugin_ERP.Util.RunPerformance.measurementIncomplete(output));
+        } finally {
+            WorkerStoreRuntime.finishRun(
+                    pools -> {
+                        throw new IllegalStateException("Unfinished local diagnostic");
+                    });
+            restore(previous);
+        }
+    }
+
+    @Test
+    public void diagnosesOtherThreadCandidateWithoutMovingResourcesBetweenThreads()
+            throws Exception {
+        String previous = System.getProperty("fixture.stores.scope");
+        var profile = profile();
+        var project = project(profile);
+        var access = new WorkerStoreTestData.Access();
+        System.setProperty("fixture.stores.scope", "worker");
+        try (var cleanupProfile = BranchProfileScope.bind(profile)) {
+            WorkerStoreRuntime.startRun(
+                    "diagnostic-run", profile, project, project.resolve("output"), 3);
+            var ids = new ArrayList<Object>();
+            for (int i = 0; i < 2; i++) {
+                var task =
+                        new java.util.concurrent.FutureTask<Object>(
+                                () -> {
+                                    var browser = driver();
+                                    try (var bound = BranchProfileScope.bind(profile);
+                                            var lease =
+                                                    WorkerStoreRuntime.open(
+                                                            browser, TYPE, d -> access)) {
+                                        return WorkerStoreRuntime.borrow(browser, 1).id();
+                                    }
+                                });
+                // The native browser is represented only by the existing in-memory driver proxy.
+                var worker = new Thread(task);
+                worker.start();
+                ids.add(task.get());
+                worker.join();
+            }
+            Assert.assertNotEquals(ids.get(0), ids.get(1));
+            WorkerStoreRuntime.finishRun(
+                    pools -> {
+                        Assert.assertEquals(pools.size(), 2);
+                        long candidates =
+                                pools.stream()
+                                        .map(WorkerStorePool::metrics)
+                                        .map(
+                                                row ->
+                                                        new JSONObject(row)
+                                                                .getJSONObject("diagnostics"))
+                                        .mapToLong(
+                                                row ->
+                                                        row.getLong(
+                                                                "createsWithOtherReleasedCandidate"))
+                                        .sum();
+                        Assert.assertEquals(candidates, 1L);
+                        for (var pool : pools) pool.clean(access);
+                    });
+            Assert.assertEquals(access.creates, 2);
+            Assert.assertEquals(access.deletes.size(), 2);
+        } finally {
+            WorkerStoreRuntime.finishRun(
+                    pools -> {
+                        throw new IllegalStateException("Unexpected unfinished diagnostic scope");
+                    });
+            restore(previous);
+        }
     }
 }

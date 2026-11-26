@@ -16,7 +16,7 @@ final class XmlSuiteSelections {
         var listeners = new LinkedHashSet<String>();
         String[] paths = selection.split("\\|", -1);
         for (int i = 0; i < paths.length; i++) {
-            if (!paths[i].startsWith("suites/modules/") && !paths[i].startsWith("suites/business/"))
+            if (paths[i].contains("/reviews/") || (!paths[i].startsWith("suites/modules/") && !paths[i].startsWith("suites/business/")))
                 throw new IllegalArgumentException("اجمع ملفات الشاشات والموديولات فقط.");
             var plan = XmlSuiteCatalog.plan(project, paths[i], 1, output.resolve("selection-" + i));
             for (var suite : plan)

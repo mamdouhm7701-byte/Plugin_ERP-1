@@ -24,7 +24,7 @@ public final class UnitListFilterSuiteSelectionTest {
                         "exactNameSearchKeepsOnlySelectedOwnedUnit",
                         "missingNameSearchRemovesBothPreviouslyVisibleUnits",
                         "clearingSearchRestoresBothUnitsWithCorrectCodes"));
-        for (String file : List.of("unit-list-filter-review-testng.xml", "products-testng.xml"))
+        for (String file : List.of("additional/internal/reviews/modules/products/unit-list-filter-review-testng.xml", "additional/internal/reviews/modules/products/products-testng.xml"))
             Assert.assertEquals(
                     classes(file).stream().filter(c -> c.getName().equals(TYPE)).count(), 1L, file);
     }

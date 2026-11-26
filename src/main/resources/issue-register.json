@@ -259,7 +259,8 @@
     "method": "HumanResourcesTest.HrAdjustmentLifecycleTest.updatesAdjustmentValue",
     "failureContains": [
       "إجمالي البند المتوقع 150.00، والمعروض 300",
-      "إجمالي البند المتوقع 12.33، والمعروض 24.66"
+      "إجمالي البند المتوقع 12.33، والمعروض 24.66",
+      "إجمالي البند المتوقع 98.63، والمعروض 197.26"
     ],
     "rule": "تعديل استحقاق النسبة من 10% إلى 5% لموظف أساسيه 3000 يعيد الإجمالي من 300 إلى 150 قبل الحفظ.",
     "state": "OPEN",
@@ -401,9 +402,9 @@
     "ticket": "",
     "fixedIn": "",
     "verifiedIn": "",
-    "notes": "النافذة فتحت والفلاتر ظهرت لكن جدول البيانات لم يعرض صف الموظف المعروف. الدليل docs/hr/evidence/additional-report-empty-data-2026-11-01.json. الحالة لا تعتمد مجرد ظهور الاسم في عنوان الفلتر. السبب التفصيلي داخل خدمة التقارير يحتاج إصلاح التطبيق أو إعداد خدمته.",
-    "kind": "APPLICATION_DEFECT",
-    "confirmed": true
+    "notes": "Review 2026-11-16: the saved printDetails evidence contains an employee detail block and labeled total 3000. A table-row assertion misclassified this layout. The assertion now validates detail identity and labeled total. A fresh live replay is recorded in project synchronization state. The earlier application classification requires reevaluation.",
+    "kind": "NEEDS_REVIEW",
+    "confirmed": false
   },
   {
     "id": "HR-RPT-004",

@@ -1,6 +1,8 @@
 # Project overview
 
-Knowledge base version: 1.2.2. Initial source analysis: 2026-11-01 (Africa/Cairo), branch `TestCodeex`, baseline commit `a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a` plus the then-analyzed local HR changes. That historical baseline is not the current HEAD; subsequent source changes need their own completed incremental review before advancing it. Latest feature/design update: 2026-11-04. Exact recorded state: [SYNC_STATE.json](SYNC_STATE.json).
+Knowledge base version: 1.2.2. Initial source analysis: 2026-11-01 (Africa/Cairo), branch `TestCodeex`, baseline commit `a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a` plus the then-analyzed local HR changes. This is the repository-wide analysis baseline. Later focused work and evidence are recorded separately in [SYNC_STATE.json](SYNC_STATE.json).
+
+Latest documentation review: 2026-11-16 on `TestCodeex` at `0efb364b`, with local changes. For recent changes, start with the [changelog](CHANGELOG.md). For current behavior in the areas reviewed, see [ERP Studio and GitHub runs](../testing/DESKTOP_LAUNCHER.md), [HR](../hr/README_AR.md), and [POS and restaurant test data](../testing/special-sales-coverage.md#دورة-حياة-البيانات).
 
 User language preference: User Stories and Manual Test Cases are written in professional Arabic, including requirements, acceptance criteria, execution steps and expected results. Other technical documentation, code and identifiers remain in English; discussion is in Egyptian Arabic. See [AGENTS.md](../../AGENTS.md) and the [feature workflow](../features/README.md).
 
@@ -55,3 +57,32 @@ The user-supplied `Plugin_ERP_Prompt (2).md` (reviewed 2026-11-14) describes a .
 ## Existing documentation to retain
 
 [Learning guide](../learning/README_AR.md) and its [source atlas](../learning/atlas/README_AR.md) describe the earlier architecture in depth; their snapshot is dated 2026-10-24 and must be checked against current source. [Testing documentation](../testing/TEST_LEVELS_AR.md), [sales](../sales/README.md), [purchasing](../purchases/README.md), [HR](../hr/README_AR.md), and per-module `src/test/resources/Test-Data` coverage documents remain the detailed references. Historical evidence is retained under `docs/testing/evidence` and `docs/hr/evidence`; ignored generated reports and `target` files may be machine-local or from a different revision.
+
+## MIN-PERF-D1 follow-up - 2026-11-17
+
+The approved limited infrastructure design is implemented and locally verified at unchanged HEAD `0efb364b` plus working-tree changes. Sales-browse settings are isolated from purchasing; existing effective settings, timing and worker diagnostics are extended. Purchase fixture behavior and recovery schema are unchanged. Final verification: 123 local Java contracts and 28 in-memory transport checks passed; TypeScript/UI build passed. No live performance or full Regression qualification is claimed. See [MIN-PERF-D1](../testing/MIN_PERF_D1.md) and the focused synchronization record. The repository-wide baseline is not advanced.
+
+
+The authorized 2026-11-18 ERP Smoke A/B comparison stopped after the fourth of six planned runs: 48 functional passes, first three cleanups confirmed, fourth baseline A cleanup RECOVERY_REQUIRED with six journals preserved. Last two runs did not start; no speedup conclusion or recovery. See [execution evidence and limits](../testing/MIN_PERF_D1.md#authorized-smoke-comparison---2026-11-18).
+
+
+Follow-up authorization recovered only the fourth run and completed 05-A/06-B. Final result: 72 passes, all six branches confirmed deleted, no task-owned pending journals, original failure evidence preserved. The direct store-delete HTTP 500 did not recur during guarded recovery; its backend inner cause remains unverified. The ignored observer now preserves full exception chains. The original failed fourth timing is excluded; only two valid paired lifecycle samples remain. See the [recovery and completion record](../testing/MIN_PERF_D1.md#fourth-run-recovery-and-completion---2026-11-18).
+
+
+SALES-BROWSE-AB-B1 completed six pinned-B Cloud / Demo case/class runs: 60 passes, six confirmed branch deletions, no pending task journals or recovery. Browse invoices fell from 14 to two per run; observed median paired wall saving was 30.51% (212.051s), with long resource-pause/host-load limitations. Purchase case resolution and fixed controls were unchanged. No source/default change, Logical Leases, HR, CI, commit or push. See [the executed comparison](../testing/MIN_PERF_D1.md#sales-browse-ab-b1-executed-comparison---2026-11-18).
+
+
+The user subsequently authorized the measured-only default: the exact seven Invoice.SalesListCoverageTest methods now share the class browse pair by default; other methods/classes remain case-scoped. Local Studio's existing switch defaults on for that qualification and can disable it. Explicit legacy overrides remain, purchases/worker recovery are unchanged, and saved sharing policy version is 3. All 95 focused local Java tests plus TypeScript/UI build passed. This new integration was not run live. See [the default policy](../testing/MIN_PERF_D1.md#measured-sales-default---2026-11-18).
+
+
+A subsequent authorized live round verified the new default on Cloud / Demo: ten passes, the same two invoice IDs across all seven qualified browse methods, unqualified sales control unshared, purchasing case/save control passed, four shared worker stores and the branch deleted, no pending journals. Resource protection was disabled for this single round at the user's explicit instruction; global settings and other guards were preserved. See [live qualification](../testing/MIN_PERF_D1.md#measured-default-live-qualification---2026-11-18).
+
+
+## تحسين الأداء خارج HR — 2026-11-18
+
+اكتملت موجات محلية لمشاركة قوائم النشاط السبعة، وتجهيز فلاتر المشتريات الاختياري بمخزن واحد، وقائمة توازٍ اختيارية محدودة، مع عقد أدلة وإعادة محاولة بإصدار 4. لا تغيير في تسلسل E2E أو العزل المالي أو قواعد التنظيف. نجح 251 اختبار Java و28 اختبار JavaScript وTypeScript وبناء Studio. لا تشغيل حي لهذه المبادرة؛ خطة 37 تشغيلًا على Cloud / Demo تنتظر الموافقة. التفاصيل والحدود والملفات في [تقرير المبادرة](../testing/NON_HR_PERFORMANCE_20261118.md). لا تقدم لخط التحليل التاريخي العام.
+
+
+## نتيجة بدء التأهيل الحي — 2026-11-19
+
+بعد الموافقة على 37 تشغيلًا، بدأ `NON-HR-PERF-Q1` بالجولة `01-PURCHASE-A` على Cloud / Demo بسقف 3 متصفحات. طلب المستخدم تعطيل حماية الموارد لهذه الخطة فقط. انتهت الجولة بخمس حالات ناجحة وثماني حالات فاشلة في تجهيز فلاتر المشتريات لأن قراءة `paid` أعطت null. تأكد حذف المخزنين المشتركين والفرع، دون جورنالات معلقة. توقفت الخطة عند خط الأساس حسب شرط نجاح المرحلة؛ لم يبدأ B أو أي من التشغيلات الـ36 التالية، ولا توجد مقارنة أداء صالحة. [النتيجة والأدلة](../testing/NON_HR_PERF_Q1_20261119.md). لم تتغير assertions أو مصادر المشروع أو افتراضيات الموارد العامة، ولا تقدم للخط العام.

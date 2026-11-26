@@ -12,7 +12,7 @@ public final class SalesTaxReportSuiteSelectionTest {
 
     @Test
     public void selectsOnlyTaxReportContentOnce() throws Exception {
-        for (String file : List.of("sales-tax-report-review-testng.xml", "sales-testng.xml")) {
+        for (String file : List.of("additional/internal/reviews/modules/sales/sales-tax-report-review-testng.xml", "additional/internal/reviews/modules/sales/sales-testng.xml")) {
             var matches = entries(file).stream().filter(c -> c.getName().equals(TYPE)).toList();
             Assert.assertEquals(matches.size(), 1);
             Assert.assertEquals(

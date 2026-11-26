@@ -166,6 +166,13 @@ public final class StudioFailedReplayTest {
     @Test
     public void replayCannotChangeExecutionButMailAndVideoCanChange() {
         var saved = selection().put("suite", "original.xml").put("headless", true);
+        saved.put("shareSalesBrowseData", false)
+                .put("sharingSettingsVersion", Plugin_ERP.Util.FixtureSharingSettings.VERSION)
+                .put(
+                        "sharingSettings",
+                        new JSONObject(
+                                Plugin_ERP.Util.FixtureSharingSettings.studioSnapshot(
+                                        false, "case")));
         var edited =
                 new JSONObject(saved.toString()).put("sendMail", true).put("recordVideo", true);
         StudioFailedReplay.validateSelection(edited, saved);

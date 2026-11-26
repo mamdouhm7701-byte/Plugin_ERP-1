@@ -4,7 +4,7 @@
 <!-- Live acceptance gate, separate from offline CI; owned fixtures are cleaned per class. -->
 <suite name="Authentication and core ERP acceptance" parallel="none" configfailurepolicy="continue">
     <suite-files>
-        <suite-file path="../../login-testng.xml"/>
+        <suite-file path="../internal/reviews/modules/basic-data/login-testng.xml"/>
         <suite-file path="../../smoke-testng.xml"/>
     </suite-files>
 </suite>

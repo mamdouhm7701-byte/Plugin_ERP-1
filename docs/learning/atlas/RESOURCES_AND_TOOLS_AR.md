@@ -382,7 +382,7 @@ GitHub Actions للفحوص المحلية على Windows وUbuntu ورفع أد
 
 ## src/test/resources/basic-data-testng.xml
 
-**الملف:** [basic-data-testng.xml](../../../src/test/resources/basic-data-testng.xml)
+**الملف:** [basic-data-testng.xml](../../../src/test/resources/additional/internal/reviews/modules/basic-data/basic-data-testng.xml)
 
 اختيار حالات TestNG؛ راجع مرجع suites لعدده ومكوناته وأسماء الحالات الفعلية.
 
@@ -398,7 +398,7 @@ GitHub Actions للفحوص المحلية على Windows وUbuntu ورفع أد
 
 ## src/test/resources/coverage-expansion-testng.xml
 
-**الملف:** [coverage-expansion-testng.xml](../../../src/test/resources/coverage-expansion-testng.xml)
+**الملف:** [coverage-expansion-testng.xml](../../../src/test/resources/additional/internal/reviews/modules/settings/coverage-expansion-testng.xml)
 
 اختيار حالات TestNG؛ راجع مرجع suites لعدده ومكوناته وأسماء الحالات الفعلية.
 
@@ -406,7 +406,7 @@ GitHub Actions للفحوص المحلية على Windows وUbuntu ورفع أد
 
 ## src/test/resources/coverage-observations-testng.xml
 
-**الملف:** [coverage-observations-testng.xml](../../../src/test/resources/coverage-observations-testng.xml)
+**الملف:** [coverage-observations-testng.xml](../../../src/test/resources/additional/internal/reviews/modules/finance/coverage-observations-testng.xml)
 
 اختيار حالات TestNG؛ راجع مرجع suites لعدده ومكوناته وأسماء الحالات الفعلية.
 
@@ -414,7 +414,7 @@ GitHub Actions للفحوص المحلية على Windows وUbuntu ورفع أد
 
 ## src/test/resources/coverage-recovery-testng.xml
 
-**الملف:** [coverage-recovery-testng.xml](../../../src/test/resources/coverage-recovery-testng.xml)
+**الملف:** [coverage-recovery-testng.xml](../../../src/test/resources/additional/internal/reviews/modules/settings/coverage-recovery-testng.xml)
 
 اختيار حالات TestNG؛ راجع مرجع suites لعدده ومكوناته وأسماء الحالات الفعلية.
 
@@ -422,7 +422,7 @@ GitHub Actions للفحوص المحلية على Windows وUbuntu ورفع أد
 
 ## src/test/resources/coverage-verification-testng.xml
 
-**الملف:** [coverage-verification-testng.xml](../../../src/test/resources/coverage-verification-testng.xml)
+**الملف:** [coverage-verification-testng.xml](../../../src/test/resources/additional/internal/reviews/modules/shared/coverage-verification-testng.xml)
 
 اختيار حالات TestNG؛ راجع مرجع suites لعدده ومكوناته وأسماء الحالات الفعلية.
 
@@ -430,7 +430,7 @@ GitHub Actions للفحوص المحلية على Windows وUbuntu ورفع أد
 
 ## src/test/resources/dealer-model-testng.xml
 
-**الملف:** [dealer-model-testng.xml](../../../src/test/resources/dealer-model-testng.xml)
+**الملف:** [dealer-model-testng.xml](../../../src/test/resources/additional/internal/reviews/modules/dealers/dealer-model-testng.xml)
 
 اختيار حالات TestNG؛ راجع مرجع suites لعدده ومكوناته وأسماء الحالات الفعلية.
 
@@ -446,7 +446,7 @@ GitHub Actions للفحوص المحلية على Windows وUbuntu ورفع أد
 
 ## src/test/resources/financial-movements-testng.xml
 
-**الملف:** [financial-movements-testng.xml](../../../src/test/resources/financial-movements-testng.xml)
+**الملف:** [financial-movements-testng.xml](../../../src/test/resources/additional/internal/reviews/modules/finance/financial-movements-testng.xml)
 
 اختيار حالات TestNG؛ راجع مرجع suites لعدده ومكوناته وأسماء الحالات الفعلية.
 
@@ -454,7 +454,7 @@ GitHub Actions للفحوص المحلية على Windows وUbuntu ورفع أد
 
 ## src/test/resources/general-accounting-testng.xml
 
-**الملف:** [general-accounting-testng.xml](../../../src/test/resources/general-accounting-testng.xml)
+**الملف:** [general-accounting-testng.xml](../../../src/test/resources/additional/internal/reviews/modules/accounting/general-accounting-testng.xml)
 
 اختيار حالات TestNG؛ راجع مرجع suites لعدده ومكوناته وأسماء الحالات الفعلية.
 
@@ -462,7 +462,7 @@ GitHub Actions للفحوص المحلية على Windows وUbuntu ورفع أد
 
 ## src/test/resources/login-testng.xml
 
-**الملف:** [login-testng.xml](../../../src/test/resources/login-testng.xml)
+**الملف:** [login-testng.xml](../../../src/test/resources/additional/internal/reviews/modules/basic-data/login-testng.xml)
 
 اختيار حالات TestNG؛ راجع مرجع suites لعدده ومكوناته وأسماء الحالات الفعلية.
 
@@ -476,7 +476,7 @@ GitHub Actions للفحوص المحلية على Windows وUbuntu ورفع أد
 
 ## src/test/resources/products-testng.xml
 
-**الملف:** [products-testng.xml](../../../src/test/resources/products-testng.xml)
+**الملف:** [products-testng.xml](../../../src/test/resources/additional/internal/reviews/modules/products/products-testng.xml)
 
 اختيار حالات TestNG؛ راجع مرجع suites لعدده ومكوناته وأسماء الحالات الفعلية.
 
@@ -484,7 +484,7 @@ GitHub Actions للفحوص المحلية على Windows وUbuntu ورفع أد
 
 ## src/test/resources/purchases-testng.xml
 
-**الملف:** [purchases-testng.xml](../../../src/test/resources/purchases-testng.xml)
+**الملف:** [purchases-testng.xml](../../../src/test/resources/additional/internal/reviews/modules/purchases/purchases-testng.xml)
 
 اختيار حالات TestNG؛ راجع مرجع suites لعدده ومكوناته وأسماء الحالات الفعلية.
 
@@ -506,7 +506,7 @@ GitHub Actions للفحوص المحلية على Windows وUbuntu ورفع أد
 
 ## src/test/resources/sales-testng.xml
 
-**الملف:** [sales-testng.xml](../../../src/test/resources/sales-testng.xml)
+**الملف:** [sales-testng.xml](../../../src/test/resources/additional/internal/reviews/modules/sales/sales-testng.xml)
 
 اختيار حالات TestNG؛ راجع مرجع suites لعدده ومكوناته وأسماء الحالات الفعلية.
 
@@ -530,7 +530,7 @@ GitHub Actions للفحوص المحلية على Windows وUbuntu ورفع أد
 
 ## src/test/resources/special-sales-testng.xml
 
-**الملف:** [special-sales-testng.xml](../../../src/test/resources/special-sales-testng.xml)
+**الملف:** [special-sales-testng.xml](../../../src/test/resources/additional/internal/reviews/modules/point-of-sale/special-sales-testng.xml)
 
 اختيار حالات TestNG؛ راجع مرجع suites لعدده ومكوناته وأسماء الحالات الفعلية.
 
@@ -538,7 +538,7 @@ GitHub Actions للفحوص المحلية على Windows وUbuntu ورفع أد
 
 ## src/test/resources/store-testng.xml
 
-**الملف:** [store-testng.xml](../../../src/test/resources/store-testng.xml)
+**الملف:** [store-testng.xml](../../../src/test/resources/additional/internal/reviews/modules/inventory/store-testng.xml)
 
 اختيار حالات TestNG؛ راجع مرجع suites لعدده ومكوناته وأسماء الحالات الفعلية.
 

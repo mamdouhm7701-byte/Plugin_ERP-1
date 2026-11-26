@@ -18,7 +18,7 @@ Business enum values such as Customers/Suppliers, Sales/Purch, and percentage co
 Run all 80 Dealer scenarios, excluding Route Line:
 
 ```powershell
-mvn '-Dsurefire.suiteXmlFiles=src/test/resources/dealer-model-testng.xml' test
+mvn '-Dsurefire.suiteXmlFiles=src/test/resources/suites/modules/dealers/reviews/dealer-model-testng.xml' test
 ```
 
 Verify prerequisite creation, persisted relationships and cleanup separately:

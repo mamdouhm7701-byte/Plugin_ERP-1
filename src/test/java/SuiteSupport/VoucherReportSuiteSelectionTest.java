@@ -14,8 +14,8 @@ public final class VoucherReportSuiteSelectionTest {
     public void selectsOnlyJournalContentOnce() throws Exception {
         for (String file :
                 List.of(
-                        "journal-report-content-review-testng.xml",
-                        "general-accounting-testng.xml")) {
+                        "additional/internal/reviews/modules/accounting/journal-report-content-review-testng.xml",
+                        "additional/internal/reviews/modules/accounting/general-accounting-testng.xml")) {
             var matches = entries(file).stream().filter(c -> c.getName().equals(TYPE)).toList();
             Assert.assertEquals(matches.size(), 1);
             Assert.assertEquals(

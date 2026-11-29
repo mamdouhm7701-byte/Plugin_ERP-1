@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- شرح الملف: كل شاشات — شؤون الموظفين؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!-- شرح الملف: شؤون الموظفين — جميع الاختبارات؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="كل شاشات — شؤون الموظفين" parallel="none" configfailurepolicy="continue">
+<suite name="شؤون الموظفين — جميع الاختبارات" parallel="none" configfailurepolicy="continue">
     <listeners />
-    <test name="كل شاشات — شؤون الموظفين" preserve-order="true">
+    <test name="شؤون الموظفين — جميع الاختبارات" preserve-order="true">
         <classes>
             <class name="HumanResourcesTest.HrAdjustmentLifecycleTest">
                 <methods>
@@ -164,6 +164,12 @@
                 <methods>
                     <include name="employeeEarningAdvanceAndPayrollJourney" />
                     <include name="rejectedVacationCannotReduceSalary" />
+                </methods>
+            </class>
+            <class name="HumanResourcesTest.HrHomeNavigationTest">
+                <methods>
+                    <include name="employeesMenuKeepsAuthenticatedHrSession" />
+                    <include name="homeMenuReturnsFromEmployeesWithoutLeavingHr" />
                 </methods>
             </class>
             <class name="HumanResourcesTest.HrMasterExportTest">

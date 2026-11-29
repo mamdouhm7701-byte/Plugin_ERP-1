@@ -11,7 +11,7 @@ public final class StudioHrLevelsTest {
     @Test
     public void primaryLevelsSelectRelevantHrCasesAndFullRegression() throws Exception {
         var levels = List.of("Smoke", "Sanity", "E2E", "Regression");
-        var expectedCounts = List.of(1, 8, 3, 152);
+        var expectedCounts = List.of(2, 10, 3, 154);
         var selections = new LinkedHashMap<String, Set<String>>();
         for (int index = 0; index < levels.size(); index++) {
             String level = levels.get(index);
@@ -32,6 +32,16 @@ public final class StudioHrLevelsTest {
             selections.put(level, methods);
         }
         Assert.assertTrue(selections.get("Sanity").containsAll(selections.get("Smoke")));
+        Assert.assertTrue(
+                selections
+                        .get("Smoke")
+                        .contains(
+                                "HumanResourcesTest.HrHomeNavigationTest#employeesMenuKeepsAuthenticatedHrSession"));
+        Assert.assertTrue(
+                selections
+                        .get("Sanity")
+                        .contains(
+                                "HumanResourcesTest.HrHomeNavigationTest#homeMenuReturnsFromEmployeesWithoutLeavingHr"));
         Assert.assertTrue(
                 selections
                         .get("Sanity")
@@ -59,7 +69,9 @@ public final class StudioHrLevelsTest {
         var draft = StudioSelections.draft(input);
         var target = new BusinessRunTarget("Cloud", "Example", "https://example.invalid", "", null);
         for (String level :
-                List.of("XML:suites/levels/smoke-testng.xml", "XML:additional/internal/reviews/hr/hr-regression-testng.xml")) {
+                List.of(
+                        "XML:suites/levels/smoke-testng.xml",
+                        "XML:additional/internal/reviews/hr/hr-regression-testng.xml")) {
             var choice =
                     new BusinessRunDialog.Selection(
                             draft.business(), level, "LocalHeadless", target, 3);

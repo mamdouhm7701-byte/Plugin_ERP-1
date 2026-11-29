@@ -163,18 +163,25 @@ public final class PurchaseListCoverageTest extends PurchaseScenarioTest {
     }
 
     @Test
-    @Story("دمج فلاتر الكود والمرجع المتعارضة يعرض قائمة فارغة")
+    @Story("تعارض الكود والمرجع يخفي الفواتير ومسح التعارض يعيد النتائج الصحيحة")
     public void conflictingFiltersAreEmpty() {
         withBrowsePair(
                 (a, b) -> {
                     page.puListText("filteredCode", data.read(a).get("code").toString());
                     page.puListText("reference", b.values().get("referenceNumber").toString());
                     page.puWaitListIds(Set.of());
+                    page.puListText("reference", "");
+                    page.puWaitListIds(Set.of(a.id()));
+                    verifyDisplayed(a);
+                    page.puListText("filteredCode", "");
+                    page.puWaitListIds(Set.of(a.id(), b.id()));
+                    verifyDisplayed(a);
+                    verifyDisplayed(b);
                 });
     }
 
     @Test
-    @Story("نطاق تاريخ يوم واحد يعرض فاتورة الاختبار ثم نطاق خال يمسحها")
+    @Story("تغيير فترة المشتريات يخفي الفاتورة ثم يعيدها عند استعادة يومها")
     public void dateRangeDoesNotLeaveStaleRows() {
         var a = seed(1);
         scope(a);
@@ -186,6 +193,10 @@ public final class PurchaseListCoverageTest extends PurchaseScenarioTest {
         page.puListText("fromDate", before);
         page.puListText("toDate", before);
         page.puWaitListIds(Set.of());
+        page.puListText("toDate", date);
+        page.puListText("fromDate", date);
+        page.puWaitListIds(Set.of(a.id()));
+        verifyDisplayed(a);
     }
 
     @Test

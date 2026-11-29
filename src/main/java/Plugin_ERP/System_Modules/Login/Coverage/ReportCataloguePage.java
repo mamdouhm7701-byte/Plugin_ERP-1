@@ -2,13 +2,17 @@
 package Plugin_ERP.System_Modules.Login.Coverage;
 
 import Plugin_ERP.Bots.WaitActions;
+import Plugin_ERP.Util.DocumentDates;
 import Plugin_ERP.Util.PrintedInvoiceAssertions;
 import Plugin_ERP.Util.VueComponentAccess;
+
 import io.qameta.allure.Step;
-import java.time.Duration;
-import java.util.*;
+
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
+import java.util.*;
 
 public final class ReportCataloguePage implements AutoCloseable {
     private final WebDriver driver;
@@ -44,8 +48,8 @@ public final class ReportCataloguePage implements AutoCloseable {
                                         VueComponentAccess.execute(
                                                 d,
                                                 "const"
-                                                        + " vm=erpVue.root().$router.currentRoute.matched.at(-1).instances.default;return"
-                                                        + " vm.selectedReport===arguments[0]",
+                                                    + " vm=erpVue.root().$router.currentRoute.matched.at(-1).instances.default;return"
+                                                    + " vm.selectedReport===arguments[0]",
                                                 reportKey)));
     }
 
@@ -69,7 +73,7 @@ public final class ReportCataloguePage implements AutoCloseable {
                                             .findElements(
                                                     By.xpath(
                                                             "//*[self::label or"
-                                                                    + " self::legend][normalize-space(.)="
+                                                                + " self::legend][normalize-space(.)="
                                                                     + ScreenPage.literal(label)
                                                                     + "]/following::input[contains(@class,'vs__search')][1]"))
                                             .stream()
@@ -80,10 +84,10 @@ public final class ReportCataloguePage implements AutoCloseable {
                                                                     .findElement(
                                                                             By.xpath(
                                                                                     "ancestor::div[contains(concat('"
-                                                                                            + " ',normalize-space(@class),'"
-                                                                                            + " '),'"
-                                                                                            + " v-select"
-                                                                                            + " ')][1]"))
+                                                                                        + " ',normalize-space(@class),'"
+                                                                                        + " '),'"
+                                                                                        + " v-select"
+                                                                                        + " ')][1]"))
                                                                     .findElements(
                                                                             By.cssSelector(
                                                                                     ".vs__selected"))
@@ -196,11 +200,14 @@ public final class ReportCataloguePage implements AutoCloseable {
                             String actual = input.getDomProperty("value");
                             return actual != null
                                     && !actual.isBlank()
-                                    && Plugin_ERP.Util.DocumentDates.parse(actual)
-                                            .toString()
-                                            .equals(expected);
+                                    && DocumentDates.parse(actual).toString().equals(expected);
                         });
         dateChoices.put(label, expected);
+    }
+
+    @Step("اختيار فترة التقرير من {from} إلى {to}")
+    public void period(String from, String to) {
+        ReportDateControls.period(driver, dateChoices, from, to, this::date);
     }
 
     @Step("مراجعة الديون حتى {to}، مع تضمين فواتير التجربة من {from}")
@@ -218,7 +225,7 @@ public final class ReportCataloguePage implements AutoCloseable {
                     String actual =
                             ReportDateControls.value(
                                     driver, label, () -> dateInput(label).getDomProperty("value"));
-                    if (!Plugin_ERP.Util.DocumentDates.parse(actual).toString().equals(expected))
+                    if (!DocumentDates.parse(actual).toString().equals(expected))
                         throw new AssertionError("تاريخ التقرير تغير قبل العرض: " + label);
                     displayed.put(label, actual);
                 });
@@ -259,33 +266,10 @@ public final class ReportCataloguePage implements AutoCloseable {
         new WaitActions(driver).waitForReportReady(60);
     }
 
-    @SuppressWarnings("unchecked")
     public Map<String, Object> requestedFilters() {
         if (main == null || !opened.contains(driver.getWindowHandle()))
             throw new IllegalStateException("افتح نافذة التقرير قبل قراءة اختياراته");
-        return (Map<String, Object>)
-                VueComponentAccess.execute(
-                        driver,
-                        """
-                        const u=new URL(location.href),q=u.searchParams.get('q');
-                        if(!q)return {reportName:u.searchParams.get('reportName'),parameterKeys:[]};
-                        const p=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(q),c=>c.charCodeAt(0))));
-                        const allowed=['branchId','branchIds','branchIdList','hideZeroBalances','dealerId','dealerIds','customerId','customerIds',
-                          'supplierId','supplierIds','agentId','areaId','mainDealerId','expenseId','incomeId','paymentMethodId','storeId',
-                          'itemId','accountId','code','fromCode','toCode','fromDate','toDate','dateFrom','dateTo',
-                          'groupBy','isDetailed','isTotal'];
-                        const shape=v=>({kind:v===null?'null':Array.isArray(v)?'array':typeof v,
-                          keys:v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v):[],
-                          identity:v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(
-                            ['id','value','key','dealerId','customerId','supplierId'].filter(k=>Object.hasOwn(v,k))
-                              .filter(k=>v[k]==null||['string','number','boolean'].includes(typeof v[k]))
-                              .map(k=>[k,v[k]])):null});
-                        return {reportName:u.searchParams.get('reportName'),parameterKeys:Object.keys(p),
-                          filterShapes:Object.fromEntries(allowed.filter(k=>Object.hasOwn(p,k)).map(k=>[k,shape(p[k])])),
-                          filters:Object.fromEntries(allowed.filter(k=>Object.hasOwn(p,k)).map(k=>[k,p[k]])
-                            .filter(([k,v])=>v==null||['string','number','boolean'].includes(typeof v)||
-                              Array.isArray(v)&&v.every(x=>['string','number','boolean'].includes(typeof x))))};
-                        """);
+        return ReportRequestInspection.read(driver);
     }
 
     @Step("قراءة صفوف التقرير وأعمدته وأرقامه الظاهرة للمراجعة")

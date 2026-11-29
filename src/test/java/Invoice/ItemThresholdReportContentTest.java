@@ -8,7 +8,7 @@ import java.util.List;
 import org.testng.annotations.Test;
 
 public final class ItemThresholdReportContentTest extends SalesScenarioTest {
-    private SalesTestData.Record below, above, control;
+    private SalesTestData.Record below, above, atMinimum, control;
 
     private SalesTestData.Record create(String key, int store, int balance, int minimum) {
         var recipe = data.itemValues();
@@ -39,6 +39,7 @@ public final class ItemThresholdReportContentTest extends SalesScenarioTest {
         if (below == null) {
             below = create("report-below", 1, 1000, 1500);
             above = create("report-above", 1, 2000, 1500);
+            atMinimum = create("report-at-minimum", 1, 1500, 1500);
             control = create("report-other-store", 2, 17, 0);
         }
     }
@@ -72,7 +73,7 @@ public final class ItemThresholdReportContentTest extends SalesScenarioTest {
         try (var report = openReport("تقرير الاصناف", "itemReport")) {
             var cells = report.cells();
             scope(cells, "الوحدة");
-            for (var item : List.of(below, above)) {
+            for (var item : List.of(below, above, atMinimum)) {
                 var row = itemRow(cells, item);
                 ReportTableAssertions.text(cells, row, "الفئة", category);
                 ReportTableAssertions.text(cells, row, "الوحدة", unit);
@@ -92,6 +93,9 @@ public final class ItemThresholdReportContentTest extends SalesScenarioTest {
             ReportTableAssertions.amount(cells, high, "رصيد", "2000");
             ReportTableAssertions.amount(cells, low, "حد ادنى", "1500");
             ReportTableAssertions.amount(cells, high, "حد ادنى", "1500");
+            var equal = itemRow(cells, atMinimum);
+            ReportTableAssertions.amount(cells, equal, "رصيد", "1500");
+            ReportTableAssertions.amount(cells, equal, "حد ادنى", "1500");
         }
     }
 
@@ -103,6 +107,7 @@ public final class ItemThresholdReportContentTest extends SalesScenarioTest {
             var cells = report.cells();
             scope(cells, "حد ادنى");
             ReportTableAssertions.excludes(cells, above.name());
+            ReportTableAssertions.excludes(cells, atMinimum.name());
             var row = itemRow(cells, below);
             ReportTableAssertions.amount(cells, row, "رصيد", "1000");
             ReportTableAssertions.amount(cells, row, "حد ادنى", "1500");

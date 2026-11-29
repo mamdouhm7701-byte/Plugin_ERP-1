@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- شرح الملف: كل شاشات — البيانات الأساسية؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!-- شرح الملف: البيانات الأساسية — جميع الاختبارات؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="كل شاشات — البيانات الأساسية" parallel="none" configfailurepolicy="continue">
+<suite name="البيانات الأساسية — جميع الاختبارات" parallel="none" configfailurepolicy="continue">
     <listeners>
         <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
     </listeners>
-    <test name="كل شاشات — البيانات الأساسية" preserve-order="true">
+    <test name="البيانات الأساسية — جميع الاختبارات" preserve-order="true">
         <classes>
             <class name="CoverageTest.AccountGroupFilterValuesTest">
                 <methods>

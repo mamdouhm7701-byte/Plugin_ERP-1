@@ -9,6 +9,8 @@ ACTIVITY = ROOT / "docs/testing/ACTIVITY_SCREEN_COVERAGE.csv"
 OUT = ROOT / "docs/testing/SCREEN_DEPTH_AUDIT.csv"
 # Verified against each class's current screen/kind, not inferred from its name.
 CLASS_ROUTE_CORRECTIONS = {
+    "#/cars-types": {"remove": set(), "add": {"CoverageTest.CarTypesCoverageTest", "CoverageTest.CarTypesListValuesTest"}},
+    "#/taxs": {"remove": set(), "add": {"CoverageTest.TaxTypesCoverageTest", "CoverageTest.TaxTypesListValuesTest"}},
     "#/cars": {"remove": set(), "add": {"CoverageTest.ConcreteCarsCoverageTest", "CoverageTest.ConcreteCarsListValuesTest"}},
     "#/drivers": {"remove": set(), "add": {"CoverageTest.ConcreteDriversCoverageTest", "CoverageTest.ConcreteDriversListValuesTest", "CoverageTest.ConcreteDriverNatureTest"}},
     "#/projects": {"remove": set(), "add": {"CoverageTest.ConcreteProjectsCoverageTest", "CoverageTest.ConcreteProjectsListValuesTest"}},

@@ -2,11 +2,14 @@
 package Plugin_ERP.System_Modules.HumanResources;
 
 import Plugin_ERP.Util.PropertyReader;
+import Plugin_ERP.Util.VueComponentAccess;
 
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
 
 import java.time.Duration;
+import java.util.Map;
+import java.util.Set;
 
 public final class HrWorkspace {
     private record Entry(WebDriver driver, String origin) {}
@@ -57,33 +60,53 @@ public final class HrWorkspace {
         By option = By.xpath("//a[@role='menuitem']" + match);
         By toggle = By.xpath("//li[.//a[@role='menuitem']" + match + "]/a[@aria-haspopup='true']");
         var wait = new WebDriverWait(driver, Duration.ofSeconds(20));
-        wait.until(d -> uniqueDisplayed(d, toggle)).click();
-        WebElement link = wait.until(d -> uniqueDisplayed(d, option));
-        new org.openqa.selenium.interactions.Actions(driver)
-                .scrollToElement(link)
-                .moveToElement(link)
-                .click()
-                .perform();
+        wait.ignoring(StaleElementReferenceException.class)
+                .ignoring(ElementClickInterceptedException.class);
+        wait.until(
+                d -> {
+                    requireOrigin(d);
+                    WebElement control = uniqueDisplayed(d, toggle);
+                    if (control == null) return false;
+                    control.click();
+                    return true;
+                });
+        wait.until(
+                d -> {
+                    requireOrigin(d);
+                    WebElement link = uniqueDisplayed(d, option);
+                    if (link == null) return false;
+                    new org.openqa.selenium.interactions.Actions(d)
+                            .scrollToElement(link)
+                            .moveToElement(link)
+                            .click()
+                            .perform();
+                    return true;
+                });
         return wait.withMessage("HR did not activate the prepared branch")
                 .until(d -> activeRunBranchId(name));
     }
 
     private String activeRunBranchId(String name) {
         requireOrigin(driver);
-        Object id = Plugin_ERP.Util.VueComponentAccess.execute(driver, """
-            const store=erpVue.root()?.$store, branch=store?.getters['app/currentBranch'];
-            const matches=Object.values(store?.getters['app/branches'] ?? {})
-                .filter(b=>b?.arabicName===arguments[0] && b?.englishName===arguments[0]);
-            return matches.length===1 && branch?.arabicName===arguments[0]
-                && branch?.englishName===arguments[0]
-                && String(branch.id)===String(matches[0].id)
-                ? String(branch.id ?? '') : '';
-            """, name);
+        Object id =
+                VueComponentAccess.execute(
+                        driver,
+                        """
+                        const store=erpVue.root()?.$store, branch=store?.getters['app/currentBranch'];
+                        const matches=Object.values(store?.getters['app/branches'] ?? {})
+                            .filter(b=>b?.arabicName===arguments[0] && b?.englishName===arguments[0]);
+                        return matches.length===1 && branch?.arabicName===arguments[0]
+                            && branch?.englishName===arguments[0]
+                            && String(branch.id)===String(matches[0].id)
+                            ? String(branch.id ?? '') : '';
+                        """,
+                        name);
         return id instanceof String value && !value.isBlank() ? value : null;
     }
 
     private static WebElement uniqueDisplayed(WebDriver driver, By locator) {
-        var matches = driver.findElements(locator).stream().filter(WebElement::isDisplayed).toList();
+        var matches =
+                driver.findElements(locator).stream().filter(WebElement::isDisplayed).toList();
         if (matches.size() > 1) throw new IllegalStateException("Ambiguous HR run branch menu");
         return matches.isEmpty() ? null : matches.getFirst();
     }
@@ -91,7 +114,7 @@ public final class HrWorkspace {
     private void enter(String erpUrl) {
         String erpWindow = driver.getWindowHandle();
         String erpPage = driver.getCurrentUrl();
-        var before = java.util.Set.copyOf(driver.getWindowHandles());
+        var before = Set.copyOf(driver.getWindowHandles());
         try {
             openWorkspace(erpUrl, before);
         } catch (TimeoutException first) {
@@ -120,7 +143,7 @@ public final class HrWorkspace {
         requireOrigin(driver.getCurrentUrl(), erpPage);
         if (driver instanceof org.openqa.selenium.chromium.HasCdp cdp) {
             try {
-                cdp.executeCdpCommand("Network.clearBrowserCache", java.util.Map.of());
+                cdp.executeCdpCommand("Network.clearBrowserCache", Map.of());
             } catch (WebDriverException unavailable) {
                 Plugin_ERP.Bots.LogUtils.warn(
                         "Browser cache clear unavailable; refreshing ERP before reopening HR.");
@@ -135,13 +158,13 @@ public final class HrWorkspace {
                         d -> {
                             requireOrigin(d.getCurrentUrl(), erpPage);
                             return Boolean.TRUE.equals(
-                                    Plugin_ERP.Util.VueComponentAccess.execute(
+                                    VueComponentAccess.execute(
                                             d,
                                             "return !!erpVue.root()?.$store?.state?.auth?.token"));
                         });
     }
 
-    private void openWorkspace(String erpUrl, java.util.Set<String> before) {
+    private void openWorkspace(String erpUrl, Set<String> before) {
         String[] expected = {PropertyReader.getProperty("hr.application.url")};
         String alternate =
                 erpUrl == null
@@ -213,7 +236,7 @@ public final class HrWorkspace {
         }
         if (originMatches) {
             Object state =
-                    Plugin_ERP.Util.VueComponentAccess.execute(
+                    VueComponentAccess.execute(
                             driver,
                             """
                             const root=erpVue.root();return {documentState:document.readyState,
@@ -223,7 +246,7 @@ public final class HrWorkspace {
                             authenticationRejected:root?.$route?.path==='/host-access' && !root?.$store?.state?.auth?.token,
                             employeeRouteRegistered:!!root?.$router?.options?.routes?.some(r=>r.path==='/employees')};
                             """);
-            if (state instanceof java.util.Map<?, ?> details) evidence.put("workspace", details);
+            if (state instanceof Map<?, ?> details) evidence.put("workspace", details);
         }
         Plugin_ERP.Bots.LogUtils.warn("HR entry readiness: " + evidence);
         io.qameta.allure.Allure.addAttachment(
@@ -263,7 +286,7 @@ public final class HrWorkspace {
     private static boolean ready(WebDriver driver, String expected, String alternate) {
         return trustedEntryOrigin(driver.getCurrentUrl(), expected, alternate)
                 && Boolean.TRUE.equals(
-                        Plugin_ERP.Util.VueComponentAccess.execute(
+                        VueComponentAccess.execute(
                                 driver,
                                 "return !!erpVue.root()?.$store?.state?.auth?.token &&"
                                     + " !!erpVue.root()?.$router?.options?.routes?.some(r=>r.path==='/employees')"));
@@ -323,73 +346,18 @@ public final class HrWorkspace {
     }
 
     public void open(String route) {
-        open(route, java.util.Map.of());
+        new HrWorkspaceNavigation(driver).open(route);
     }
 
     public void ensureDashboard() {
-        requireOrigin(driver);
-        if (!screenReady(driver, "employees-dashboard")) open("employees-dashboard");
+        new HrWorkspaceNavigation(driver).ensureDashboard();
     }
 
-    public void open(String route, java.util.Map<String, String> query) {
-        requireOrigin(driver);
-        Plugin_ERP.Util.VueComponentAccess.execute(
-                driver,
-                """
-                const s=erpVue.root()?.$store;
-                if(!s?.state?.auth?.token)throw Error('HR session is not authenticated');
-                const search=new URLSearchParams(location.search);
-                if(search.has('tempToken')||search.has('TempToken'))
-                    history.replaceState(history.state,'',location.pathname+location.hash);
-                """);
-        Object navigation =
-                Plugin_ERP.Util.VueComponentAccess.executeAsync(
-                        driver,
-                        """
-                        const route='/'+arguments[0],query=arguments[1],done=arguments[arguments.length-1],root=erpVue.root(),router=root.$router;
-                        const current=router.currentRoute.path.replace(/\\/+$/g,'');
-                        const move=async()=>{
-                          if(current===route.replace(/\\/+$/g,'')){
-                            await router.push(route==='/employees-dashboard'?'/employees':'/employees-dashboard');
-                            await root.$nextTick();
-                          }
-                          await router.push({path:route,query});done({ok:true});
-                        };
-                        move().catch(e=>done({ok:e?.name==='NavigationDuplicated',error:e?.name||'NavigationError'}));
-                        """,
-                        route,
-                        query);
-        if (!(navigation instanceof java.util.Map<?, ?> result)
-                || !Boolean.TRUE.equals(result.get("ok")))
-            throw new IllegalStateException("تعذر فتح شاشة HR المطلوبة: " + route);
-        new WebDriverWait(driver, Duration.ofSeconds(30))
-                .withMessage("شاشة HR المطلوبة لم تكتمل: " + route)
-                .until(d -> screenReady(d, route));
-    }
-
-    private static boolean screenReady(WebDriver driver, String route) {
-        return Boolean.TRUE.equals(
-                Plugin_ERP.Util.VueComponentAccess.execute(
-                        driver,
-                        """
-                        const r=erpVue.root()?.$router?.currentRoute,v=r?.matched?.at(-1)?.instances?.default;
-                        return !!erpVue.root()?.$store?.state?.auth?.token&&r?.path.replace(/\\/+$/g,'')==='/'+arguments[0].replace(/\\/+$/g,'')&&v?._isMounted&&v.$el?.isConnected;
-                        """,
-                        route));
+    public void open(String route, Map<String, String> query) {
+        new HrWorkspaceNavigation(driver).open(route, query);
     }
 
     public void awaitRecord(Object id) {
-        new WebDriverWait(driver, Duration.ofSeconds(30))
-                .withMessage("لم تكتمل بيانات سجل HR المطلوب: " + id)
-                .until(
-                        d ->
-                                Boolean.TRUE.equals(
-                                        Plugin_ERP.Util.VueComponentAccess.execute(
-                                                d,
-                                                """
-                                                const view=erpVue.root()?.$router?.currentRoute?.matched?.at(-1)?.instances?.default;
-                                                return view?._isMounted&&String(view.selectedItem?.id)===String(arguments[0]);
-                                                """,
-                                                id)));
+        new HrWorkspaceNavigation(driver).awaitRecord(id);
     }
 }

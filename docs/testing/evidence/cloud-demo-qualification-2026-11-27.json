@@ -1,0 +1,206 @@
+{
+  "/company": {
+    "status": "PARTIAL_LIVE_QUALIFICATION",
+    "run": "56757722-6a71-49ac-8958-090d9adeeb05",
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "16 saved-field readbacks; unsaved English-name edit discarded on reload. No company saves.",
+    "remaining": "Save validation, logo, fiscal-year and other control behavior remain unqualified.",
+    "cleanupEvidence": "target/cleanup/d014dbe5-3e2f-48cf-8f10-f9d4c630eb03/summary.json",
+    "cleaned": true,
+    "cleanupConfirmation": "ALREADY_ABSENT: exact ID and owned name absent from complete branch pagination. No repeat DELETE issued."
+  },
+  "/cars-types": {
+    "status": "BLOCKED_ENDPOINT_IN_CAR_SHOWROOM",
+    "run": "297cba14-38c3-4e93-aadf-cc868b4b65f1",
+    "passed": 1,
+    "automationFailures": 6,
+    "setupSkipped": 6,
+    "automationFix": "Browse endpoint allowlist corrected; 32 fixture contracts passed. No live requalification yet.",
+    "evidence": "target/demo-screen-coverage-20261127/car-activity-endpoint-probe.json",
+    "remaining": "Endpoint availability and native expanded-menu access require investigation. Retain recovery journals. No full CRUD/list qualification.",
+    "observedActivity": "CarShowroom",
+    "applicabilityReview": "User-confirmed CarShowroom requirement applied. Profile verified; native CarTypes request and direct read-only requests returned 404, while CarColors returned 200 in the same session.",
+    "requiredActivity": "CarShowroom",
+    "confirmedRequirement": "User confirmed in the current chat that the screens require CarShowroom.",
+    "failed": 1,
+    "notExecuted": 12,
+    "cleaned": false
+  },
+  "/taxs": {
+    "status": "BLOCKED_ENDPOINT_IN_CAR_SHOWROOM",
+    "evidence": "target/demo-screen-coverage-20261127/car-activity-endpoint-probe.json",
+    "remaining": "Endpoint availability and native expanded-menu access require investigation. Retain recovery journals. No full CRUD/list qualification.",
+    "observedActivity": "CarShowroom",
+    "applicabilityReview": "User-confirmed CarShowroom requirement applied. Profile verified; native CarTypes request and direct read-only requests returned 404, while CarColors returned 200 in the same session.",
+    "requiredActivity": "CarShowroom",
+    "confirmedRequirement": "User confirmed in the current chat that the screens require CarShowroom.",
+    "execution": "Full TaxTypes suite has not started."
+  },
+  "/point-of-sale-v2": {
+    "status": "REDIRECT_REQUIRES_REVIEW",
+    "remaining": "Observed redirect to /point-of-sale; verify whether this is a supported alias before counting it separately."
+  },
+  "/analytical-reports": {
+    "status": "REDIRECT_REQUIRES_REVIEW",
+    "remaining": "Observed redirect to home; inspect individual analytical reports separately."
+  },
+  "/logs": {
+    "status": "HISTORICALLY_REMOVED_REDIRECT_OBSERVED",
+    "remaining": "User previously confirmed removal. Current navigation redirects home; do not add dummy coverage."
+  },
+  "/loyalty-points": {
+    "status": "PARTIAL_LIVE_QUALIFICATION",
+    "run": "08abaa10-eab1-417b-862a-203b5d329017",
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "cleaned": true,
+    "scope": "Four conversion field readbacks and four unsaved-edit/reload cases. Current source also supports the unconfigured state.",
+    "remaining": "Actual save, validation and financial redemption effects remain unqualified."
+  },
+  "/customers-and-suppliers": {
+    "status": "PARTIAL_LIVE_QUALIFICATION",
+    "qualifiedReport": {
+      "name": "Customer credit-limit exceeded",
+      "run": "1226b5f7-f2d0-4e4e-bc82-e9a3d587c6d3",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cleaned": true,
+      "scope": "Above, below and exact-equality balance controls; matching and other-agent customers."
+    },
+    "monthlyFirstRun": {
+      "run": "6f548bff-4c64-468b-8b48-9449cdc0581a",
+      "passed": 2,
+      "failed": 4,
+      "skipped": 0,
+      "automationFailures": 3,
+      "fix": "Use row-aware customer exclusion by code/name, verify outgoing date filters, and select the same-day period in one native range operation. Live replay pending.",
+      "applicationFailure": "WITHDRAWN: selected customer appears only as a filter caption above the table; no customer data row. Whole-document string exclusion produced a false positive.",
+      "cleaned": true,
+      "dateFixContracts": {
+        "passed": 34,
+        "failed": 0,
+        "skipped": 0,
+        "log": "target/demo-next-qualification-contracts-20261127.log"
+      },
+      "classificationCorrectionEvidence": {
+        "batch": "target/demo-qualification-batch2-20261127/progress.json",
+        "customerCaptionY": 351,
+        "tableHeaderY": 402,
+        "filterCaptionsNotRows": true
+      }
+    },
+    "remaining": "Other report functions and policies remain open. Previous monthly false-positive classification withdrawn; corrected six-case replay passed.",
+    "monthlyQualified": {
+      "run": "a47d6030-ea59-462e-bbdb-b8ba9351c945",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "cleaned": true,
+      "scope": "Agent and customer rows; inclusive period boundaries and same-day selection; outgoing date verification."
+    }
+  },
+  "/items-reports": {
+    "status": "PARTIAL_LIVE_QUALIFICATION",
+    "stockMovement": {
+      "run": "05046f8c-8313-4c90-aa59-b387a8e82890",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "cleaned": true,
+      "scope": "Total/detail sale quantity, amounts and balances; store-switch exclusion targets movement rows rather than item headings."
+    },
+    "remaining": "Other item report functions, transaction kinds and policies remain open."
+  },
+  "/branches": {
+    "status": "PARTIAL_LIVE_QUALIFICATION",
+    "run": "2c878025-b31f-4b8d-8930-a513980dd0ae",
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "cleaned": true,
+    "scope": "Arabic/English owned names; four visible policy selections; unsaved name edit/reload.",
+    "remaining": "Branch list, create validation and further form controls require review."
+  },
+  "/sales-dashboard": {
+    "status": "PARTIAL_LIVE_QUALIFICATION",
+    "run": "ed6a2b2b-d35e-42d7-af5b-a8675a646423",
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "cleaned": true,
+    "scope": "Owned sale: baseline plus independently calculated net; unrelated cards unchanged.",
+    "remaining": "Other screen functions and policies remain open."
+  },
+  "/purchase-dashboard": {
+    "status": "PARTIAL_LIVE_QUALIFICATION",
+    "run": "5531d01e-bc1c-445e-b054-81ced0f35d0e",
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "cleaned": true,
+    "scope": "Owned purchase: baseline plus 300 net; unrelated cards unchanged.",
+    "remaining": "Other screen functions and policies remain open."
+  },
+  "/analytical-items-reports": {
+    "status": "PARTIAL_LIVE_QUALIFICATION",
+    "run": "75960f7b-2053-4a4f-9230-1b2763c4b039",
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "cleaned": true,
+    "scope": "Twelve independent stock KPI values and empty-store switch; owned stock balances unchanged.",
+    "remaining": "Other screen functions and policies remain open."
+  },
+  "/storage-transfer-acceptance": {
+    "status": "PARTIAL_LIVE_QUALIFICATION",
+    "sourceMethodFamilies": 4,
+    "run": "3cd59715-943d-4bb7-8161-0ac16e9ff9a4",
+    "scope": "Exact code filtering, empty-result clearing, reset restoration and owned preview identity/store/notes readback. Source/destination balances and critical document fields must remain unchanged.",
+    "remaining": "Accept/reject transitions, status/store/date filters, sorting, export, print and permission boundaries are not qualified by these read-only cases.",
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "cleaned": true,
+    "fixtureStatus": "Both same-branch transfers were automatically Accepted; approval transitions were not executed."
+  },
+  "/mediatorSystem": {
+    "status": "FIXED_FIXTURE_REQUALIFICATION_RUNNING",
+    "sourceMethodFamilies": 13,
+    "scope": "Native customer/supplier mediator create/readback/edit, required fields, discarded form/edits, cancel/confirm deletion, list values/search/reset/code sorting.",
+    "remaining": "Live qualification and provider-specific outcomes pending; linked-dealer restrictions and permission variants remain open.",
+    "fixtureContracts": {
+      "passed": 33,
+      "failed": 0,
+      "skipped": 0
+    },
+    "originalRun": "09458adb-4fd6-459c-9cdb-6c6e42251628",
+    "originalPassed": 9,
+    "originalFailed": 6,
+    "originalSkipped": 0,
+    "originalCleaned": false,
+    "run": "ce5c032c-ee60-444b-8f4e-a759f574cdcf",
+    "fixtureCorrection": "Supply mediatorAgreementNature with the source-verified valid browse DTO. Original UI cases supplied all details and passed.",
+    "retainedRecovery": "target/basic-data-fixtures/1e6798f2-098.json",
+    "serviceEvidence": {
+      "read": "target/demo-screen-coverage-20261127/mediator-owned-null-readback.json",
+      "update": "target/demo-screen-coverage-20261127/mediator-exact-owned-repair-with-branch.json",
+      "delete": "target/demo-screen-coverage-20261127/mediator-exact-owned-cleanup.json",
+      "finding": "Created owned mediator is list-readable, but detail/update/delete return HTTP500 Data is Null. Missing agreement is the suspected field; native untouched-field omission has not been reproduced. Exact identity was proven; no force cleanup or journal deletion."
+    }
+  },
+  "/vouchers/closedVoucher": {
+    "status": "IMPLEMENTED_PENDING_LIVE_QUALIFICATION",
+    "sourceMethodFamilies": 3,
+    "scope": "Closing draft reversal of known owned income balance, selected fiscal-year end date and unsaved amount discard. Original journal and income balance must remain unchanged. No closing voucher save.",
+    "remaining": "Actual closing save, edit/delete, posting, reports/print, permissions and other business boundaries remain open.",
+    "fixtureContracts": {
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0
+    }
+  }
+}

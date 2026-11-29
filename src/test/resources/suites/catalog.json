@@ -3,11 +3,11 @@
   "entries": [
     {
       "path": "suites/levels/regression-testng.xml",
-      "label": "الريجريشن — جميع حالات ERP",
+      "label": "Regression — اختبارات شاملة",
       "module": "ملفات التشغيل الرئيسية",
       "kind": "مستوى تشغيل",
       "activities": [],
-      "count": 1354,
+      "count": 1426,
       "methods": [
         "CoverageTest.AccountGroupFilterValuesTest#clearingFilterRestoresBothOwnedGroups",
         "CoverageTest.AccountGroupFilterValuesTest#codeFilterReturnsOnlyMatchingGroup",
@@ -33,6 +33,9 @@
         "CoverageTest.AccountTreeValuesTest#unmatchedSearchDoesNotHighlightEitherRoot",
         "CoverageTest.ActivityMasterLifecycleTest#ownedMasterCreateReopenUpdateAndDeletePreservesIdentity",
         "CoverageTest.ActivitySpecificScreenAccessTest#specificRouteMountsWithoutSubmitting",
+        "CoverageTest.BranchSettingsReadbackTest#nameFieldMatchesOwnedBranchIdentity",
+        "CoverageTest.BranchSettingsReadbackTest#reloadDiscardsUnsavedBranchNameAndKeepsPolicies",
+        "CoverageTest.BranchSettingsReadbackTest#visiblePolicyMatchesRequestedBranchConfiguration",
         "CoverageTest.CarColorsBusinessTest#createReopenEditAndDeleteOwnedColor",
         "CoverageTest.CarColorsCoverageTest#abandoningFormDoesNotSave",
         "CoverageTest.CarColorsCoverageTest#cancelDeletionKeepsOwnedRecord",
@@ -48,6 +51,20 @@
         "CoverageTest.CarColorsListValuesTest#exactNameSearchShowsOnlySelectedRecord",
         "CoverageTest.CarColorsListValuesTest#listMatchesBothOwnedNamesAndCodes",
         "CoverageTest.CarColorsListValuesTest#missingNameSearchReturnsNoRecords",
+        "CoverageTest.CarTypesCoverageTest#abandoningFormDoesNotSave",
+        "CoverageTest.CarTypesCoverageTest#cancelDeletionKeepsOwnedRecord",
+        "CoverageTest.CarTypesCoverageTest#cancelEditingKeepsOriginalNamesAndStoredDetails",
+        "CoverageTest.CarTypesCoverageTest#confirmDeletionRemovesOwnedRecord",
+        "CoverageTest.CarTypesCoverageTest#createsAndReadsBackExactOwnedRecord",
+        "CoverageTest.CarTypesCoverageTest#editsOwnedRecordWithoutCreatingAnother",
+        "CoverageTest.CarTypesCoverageTest#missingRequiredFieldCannotPersist",
+        "CoverageTest.CarTypesCoverageTest#savedNotesSurviveReopening",
+        "CoverageTest.CarTypesListValuesTest#ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+        "CoverageTest.CarTypesListValuesTest#clearingSearchRestoresBothRecordsWithCorrectCodes",
+        "CoverageTest.CarTypesListValuesTest#descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+        "CoverageTest.CarTypesListValuesTest#exactNameSearchShowsOnlySelectedRecord",
+        "CoverageTest.CarTypesListValuesTest#listMatchesBothOwnedNamesAndCodes",
+        "CoverageTest.CarTypesListValuesTest#missingNameSearchReturnsNoRecords",
         "CoverageTest.CastingTypesCoverageTest#abandoningFormDoesNotSave",
         "CoverageTest.CastingTypesCoverageTest#cancelDeletionKeepsOwnedRecord",
         "CoverageTest.CastingTypesCoverageTest#cancelEditingKeepsOriginalNamesAndStoredDetails",
@@ -83,6 +100,8 @@
         "CoverageTest.ChartOfAccountsCoverageTest#editsOwnedRecordWithoutCreatingAnother",
         "CoverageTest.ChartOfAccountsCoverageTest#missingRequiredFieldCannotPersist",
         "CoverageTest.ChartOfAccountsCoverageTest#savedNotesSurviveReopening",
+        "CoverageTest.CompanySettingsReadbackTest#eachCompanyFieldMatchesItsSavedValue",
+        "CoverageTest.CompanySettingsReadbackTest#reloadingUnsavedCompanyNamePreservesStoredIdentity",
         "CoverageTest.ConcreteCarDetailsTest#abandoningPlateEditKeepsSavedPlateAndAllCarDetails",
         "CoverageTest.ConcreteCarDetailsTest#changingPlateUpdatesSameCarAndKeepsOtherDetails",
         "CoverageTest.ConcreteCarDetailsTest#reopeningShowsExactCarNamesTypeAndPlate",
@@ -141,6 +160,8 @@
         "CoverageTest.CostCentersCoverageTest#editsOwnedRecordWithoutCreatingAnother",
         "CoverageTest.CostCentersCoverageTest#missingRequiredFieldCannotPersist",
         "CoverageTest.CostCentersCoverageTest#savedNotesSurviveReopening",
+        "CoverageTest.LoyaltySettingsReadbackTest#conversionFieldMatchesItsSavedValue",
+        "CoverageTest.LoyaltySettingsReadbackTest#reloadDiscardsUnsavedConversionChange",
         "CoverageTest.MaxTemperaturesCoverageTest#abandoningFormDoesNotSave",
         "CoverageTest.MaxTemperaturesCoverageTest#cancelDeletionKeepsOwnedRecord",
         "CoverageTest.MaxTemperaturesCoverageTest#cancelEditingKeepsOriginalNamesAndStoredDetails",
@@ -155,6 +176,19 @@
         "CoverageTest.MaxTemperaturesListValuesTest#exactNameSearchShowsOnlySelectedRecord",
         "CoverageTest.MaxTemperaturesListValuesTest#listMatchesBothOwnedNamesAndCodes",
         "CoverageTest.MaxTemperaturesListValuesTest#missingNameSearchReturnsNoRecords",
+        "CoverageTest.MediatorSystemCoverageTest#abandoningEditKeepsAllSavedMediatorDetails",
+        "CoverageTest.MediatorSystemCoverageTest#abandoningFormDoesNotSaveMediator",
+        "CoverageTest.MediatorSystemCoverageTest#cancelDeletionKeepsOwnedMediator",
+        "CoverageTest.MediatorSystemCoverageTest#confirmedDeletionPreservesOtherOwnedMediator",
+        "CoverageTest.MediatorSystemCoverageTest#createsAndReopensBothMediatorTypesWithExactDetails",
+        "CoverageTest.MediatorSystemCoverageTest#editsOwnedMediatorWithoutCreatingAnotherRecord",
+        "CoverageTest.MediatorSystemCoverageTest#missingRequiredFieldCannotPersist",
+        "CoverageTest.MediatorSystemListValuesTest#ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+        "CoverageTest.MediatorSystemListValuesTest#clearingSearchRestoresBothRecordsWithCorrectCodes",
+        "CoverageTest.MediatorSystemListValuesTest#descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+        "CoverageTest.MediatorSystemListValuesTest#exactNameSearchShowsOnlySelectedRecord",
+        "CoverageTest.MediatorSystemListValuesTest#listMatchesBothOwnedNamesAndCodes",
+        "CoverageTest.MediatorSystemListValuesTest#missingNameSearchReturnsNoRecords",
         "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenProtectedRouteOrReadApi",
         "CoverageTest.PermissionsCoverageTest#unauthenticatedDirectRouteRequiresLogin",
         "CoverageTest.ReportNavigationCoverageTest#reportCatalogueHasVisibleDestinations",
@@ -165,6 +199,20 @@
         "CoverageTest.TablesCoverageTest#editsOwnedRecordWithoutCreatingAnother",
         "CoverageTest.TablesCoverageTest#missingRequiredFieldCannotPersist",
         "CoverageTest.TablesCoverageTest#savedNotesSurviveReopening",
+        "CoverageTest.TaxTypesCoverageTest#abandoningFormDoesNotSave",
+        "CoverageTest.TaxTypesCoverageTest#cancelDeletionKeepsOwnedRecord",
+        "CoverageTest.TaxTypesCoverageTest#cancelEditingKeepsOriginalNamesAndStoredDetails",
+        "CoverageTest.TaxTypesCoverageTest#confirmDeletionRemovesOwnedRecord",
+        "CoverageTest.TaxTypesCoverageTest#createsAndReadsBackExactOwnedRecord",
+        "CoverageTest.TaxTypesCoverageTest#editsOwnedRecordWithoutCreatingAnother",
+        "CoverageTest.TaxTypesCoverageTest#missingRequiredFieldCannotPersist",
+        "CoverageTest.TaxTypesCoverageTest#savedNotesSurviveReopening",
+        "CoverageTest.TaxTypesListValuesTest#ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+        "CoverageTest.TaxTypesListValuesTest#clearingSearchRestoresBothRecordsWithCorrectCodes",
+        "CoverageTest.TaxTypesListValuesTest#descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+        "CoverageTest.TaxTypesListValuesTest#exactNameSearchShowsOnlySelectedRecord",
+        "CoverageTest.TaxTypesListValuesTest#listMatchesBothOwnedNamesAndCodes",
+        "CoverageTest.TaxTypesListValuesTest#missingNameSearchReturnsNoRecords",
         "CoverageTest.UsersCoverageTest#createsLimitedUserAndReadsBack",
         "CoverageTest.UsersCoverageTest#invalidUserNameCannotSave",
         "CoverageTest.UsersCoverageTest#leavingFormDoesNotCreateAccount",
@@ -176,6 +224,10 @@
         "CoverageTest.UsersListValuesTest#loginNameSearchExcludesTheOtherOwnedUser",
         "CoverageTest.UsersListValuesTest#missingSearchRemovesThePreviouslyDisplayedOwnedUser",
         "CoverageTest.ZatcaConfigurationCoverageTest#rendersConfigurationStateWithoutExternalRegistration",
+        "CoverageTest.ZatcaSendDraftCoverageTest#dateAndCodeRangeUpdatesDraftWithoutSending",
+        "CoverageTest.ZatcaSendDraftCoverageTest#documentKindCheckboxControlsOnlyItsOwnRequestFlag",
+        "CoverageTest.ZatcaSendDraftCoverageTest#initialDraftUsesTodayAndNeitherDocumentKindSelected",
+        "CoverageTest.ZatcaSendDraftCoverageTest#reloadDiscardsUnsubmittedRangeAndFlags",
         "DealerModelTest.AgentTest#AG_001_AgentListStructure",
         "DealerModelTest.AgentTest#AG_002_CloseAgentFormWithoutSaving",
         "DealerModelTest.AgentTest#AG_003_CancelAgentEditWithoutSaving",
@@ -270,6 +322,8 @@
         "DealerModelTest.SupplierTest#SU_005_OwnedSupplierCreateEditDelete",
         "FinancialMovementsTest.AllocationReportContentTest#allocatedInvoiceReportMatchesIndependentNetAllocatedAndRemaining",
         "FinancialMovementsTest.AllocationReportContentTest#allocatedReportMatchesExactPaymentInvoiceAmountAndExcludesOtherDealer",
+        "FinancialMovementsTest.AnalyticalCustomerReportSelectionTest#changingCustomerReplacesPreviouslySelectedCustomer",
+        "FinancialMovementsTest.AnalyticalCustomerReportSelectionTest#selectedCustomerAndOwnedBranchReachAnalyticalReport",
         "FinancialMovementsTest.CustomerDiscountNoticeTest#AddCustomerDiscountNoticeAnd_VerifyCalculationsAndCustom",
         "FinancialMovementsTest.CustomerDiscountNoticeTest#AddCustomerDiscountNoticeAnd_VerifyCalculationsAndReport",
         "FinancialMovementsTest.CustomerDiscountNoticeTest#AddCustomerDiscountNoticeAnd_VerifyCalculationsAndSave",
@@ -434,6 +488,11 @@
         "FinancialMovementsTest.TransfersAndSettlementsTest#fromSupplierToCash",
         "FinancialMovementsTest.TransfersAndSettlementsTest#fromSupplierToSupplier",
         "FinancialMovementsTest.TreasuryLedgerCoverageTest#reconcilesIndependentCashAndOtherPaymentLedgerInScreenAndPrint",
+        "GenralAccountantTest.AnalyticalAccountReportSelectionTest#changingAccountReplacesPreviouslySelectedAccount",
+        "GenralAccountantTest.AnalyticalAccountReportSelectionTest#selectedAccountAndOwnedBranchReachAnalyticalReport",
+        "GenralAccountantTest.ClosedVoucherPreviewTest#closingDateUsesLastDayOfSelectedFiscalYear",
+        "GenralAccountantTest.ClosedVoucherPreviewTest#closingDraftReversesKnownIncomeBalanceWithoutSaving",
+        "GenralAccountantTest.ClosedVoucherPreviewTest#reopeningDiscardsUnsavedClosingAmountWithoutChangingLedger",
         "GenralAccountantTest.VoucherContentTest#deletingOneVoucherKeepsTheSeparateOwnedComparison",
         "GenralAccountantTest.VoucherContentTest#editingUpdatesTheSameVoucherAndItsVisibleAmount",
         "GenralAccountantTest.VoucherContentTest#printedVoucherMatchesBothAccountsLineNotesAndIndependentTotals",
@@ -478,6 +537,8 @@
         "Invoice.AdvanceConsumptionReportContentTest#conflictingCustomerExcludesPreviouslyVisibleCashOrder",
         "Invoice.AdvanceConsumptionReportContentTest#earlierEndDateExcludesPreviouslyVisibleCashOrder",
         "Invoice.AdvanceConsumptionReportContentTest#laterStartDateExcludesPreviouslyVisibleCashOrder",
+        "Invoice.AnalyticalStockMovementReportContentTest#changingStoreExcludesPreviouslyVisibleSaleWithoutChangingBalances",
+        "Invoice.AnalyticalStockMovementReportContentTest#stockMovementReportMatchesSavedSaleAndKnownRemainingBalance",
         "Invoice.CarShowroomSalesTest#chassisInvoiceMatchesOwnedSalesListFilters",
         "Invoice.CarShowroomSalesTest#chassisSaleCollectionEditDeleteAndFinalPaymentPreserveCarStock",
         "Invoice.CarShowroomSalesTest#linkedReturnRestoresExactSoldChassisColorAndStock",
@@ -502,6 +563,8 @@
         "Invoice.CustomerMonthlySalesContentTest#conflictingAgentRemovesPreviouslyVisibleCustomer",
         "Invoice.CustomerMonthlySalesContentTest#customerMonthMatchesIndependentNetAndOtherMonthsAreZero",
         "Invoice.CustomerMonthlySalesContentTest#earlierEndDateRemovesPreviouslyVisibleMonthlySale",
+        "Invoice.CustomerMonthlySalesContentTest#invoiceDayIsIncludedAtBothDateBoundaries",
+        "Invoice.CustomerMonthlySalesContentTest#laterStartDateRemovesPreviouslyVisibleMonthlySale",
         "Invoice.CustomerMonthlySalesContentTest#matchingAgentKeepsOwnCustomerAndAllMonthlyTotals",
         "Invoice.FinancialStatementReportContentTest#balanceSheetAccountRowsAndBothSidesMatchIndependentRecipe",
         "Invoice.FinancialStatementReportContentTest#incomeStatementLeafRowsAndProfitMatchIndependentPostingRecipe",
@@ -576,6 +639,8 @@
         "Invoice.ReservationProgressReportContentTest#fullyDeliveredReservationShowsTwoDeliveredAndZeroRemaining",
         "Invoice.ReservationProgressReportContentTest#partiallyDeliveredReservationShowsOneDeliveredAndOneRemaining",
         "Invoice.ReservationProgressReportContentTest#unexecutedReservationShowsOriginalTwoAndRemainingTwoWithZeroDelivered",
+        "Invoice.SalesDashboardContentTest#savedInvoiceContributesItsIndependentNetToSalesDashboard",
+        "Invoice.SalesDashboardContentTest#savedInvoiceDoesNotInflateOtherSalesDocumentCards",
         "Invoice.SalesEndToEndTest#cancelledReturnDoesNotPostBeforeTheConfirmedReturn",
         "Invoice.SalesEndToEndTest#fractionalSaleThenReturnRestoresExactBalances",
         "Invoice.SalesEndToEndTest#invoiceThenLinkedReturnRestoresStockAndCustomerBalance",
@@ -698,6 +763,7 @@
         "Invoice.SalesTaxReportContentTest#invoiceCodeFilterMatchesIndependentTaxMagnitudesAndTotals",
         "Invoice.SelectedBranchSalesPolicyTest#selectedDiscountLevelReducesTaxableBaseBeforeVat",
         "Invoice.SelectedBranchSalesPolicyTest#taxableItemsAndSupportedExemptionsSaveUsingSelectedTaxPolicy",
+        "Invoice.StockMovementReportContentTest#changingStoreExcludesPreviouslyVisibleSaleWithoutChangingBalances",
         "Invoice.StockMovementReportContentTest#stockMovementReportMatchesSavedSaleAndKnownRemainingBalance",
         "Invoice.StockReportContentTest#changingStoreReplacesPrimaryItemWithOtherStoresKnownBalance",
         "Invoice.StockReportContentTest#stockReportMatchesKnownBalanceAndValuationAndExcludesOtherStore",
@@ -950,6 +1016,8 @@
         "ProductsTest.UnitTest#PR_ListStructure",
         "ProductsTest.UnitTest#PR_OptionalEnglish",
         "ProductsTest.UnitTest#PR_SearchAndReset",
+        "Purches.PurchaseDashboardContentTest#savedInvoiceContributesItsIndependentNetToPurchaseDashboard",
+        "Purches.PurchaseDashboardContentTest#savedInvoiceDoesNotInflateOtherPurchaseDocumentCards",
         "Purches.PurchaseDocumentListValuesTest#savedCreditDocumentMatchesItsVisibleRowStockAndSupplierEffect",
         "Purches.PurchaseEndToEndTest#editedInvoiceThenReturnUsesUpdatedQuantityAndValue",
         "Purches.PurchaseEndToEndTest#fractionalPurchaseThenLinkedReturnRestoresBalances",
@@ -1323,6 +1391,10 @@
         "StoreTest.TransBetweenStoreTest#TransBetweenStoreAddWWithBarcodeTest",
         "StoreTest.TransBetweenStoreTest#TransBetweenStoreAddWithNameTest",
         "StoreTest.TransBetweenStoreTest#TransBetweenStoreTest",
+        "StoreTest.TransferAcceptanceCoverageTest#clearingCodeRestoresBothOwnedTransfers",
+        "StoreTest.TransferAcceptanceCoverageTest#codeFilterShowsOnlyOwnedTransferWithCorrectStores",
+        "StoreTest.TransferAcceptanceCoverageTest#missingCodeRemovesPreviouslyVisibleTransfer",
+        "StoreTest.TransferAcceptanceCoverageTest#ownedPreviewMatchesSavedIdentityNotesAndStores",
         "StoreTest.WarehouseEndToEndTest#SM_CancelCreation",
         "StoreTest.WarehouseEndToEndTest#SM_CancelDelete",
         "StoreTest.WarehouseEndToEndTest#SM_CancelEdit",
@@ -1365,11 +1437,11 @@
         "SuiteSupport.BusinessProfileVerificationTest#selectedBranchRetainsRequestedPolicies"
       ],
       "intentionalNotExecutedCount": 1,
-      "defaultRunnableMethodCount": 1353
+      "defaultRunnableMethodCount": 1425
     },
     {
       "path": "suites/levels/e2e-testng.xml",
-      "label": "دورات العمل الكاملة",
+      "label": "E2E — دورة عمل كاملة",
       "module": "ملفات التشغيل الرئيسية",
       "kind": "مستوى تشغيل",
       "activities": [],
@@ -1420,7 +1492,7 @@
     },
     {
       "path": "suites/levels/sanity-testng.xml",
-      "label": "السينستي — مراجعة مركزة",
+      "label": "Sanity — فحص مركّز",
       "module": "ملفات التشغيل الرئيسية",
       "kind": "مستوى تشغيل",
       "activities": [],
@@ -1487,7 +1559,7 @@
     },
     {
       "path": "suites/levels/smoke-testng.xml",
-      "label": "الاسموك — الأساسيات السريعة",
+      "label": "Smoke — فحص سريع",
       "module": "ملفات التشغيل الرئيسية",
       "kind": "مستوى تشغيل",
       "activities": [],
@@ -1545,7 +1617,7 @@
     },
     {
       "path": "suites/business/carshowroom/car-showroom-sales-testng.xml",
-      "label": "فاتورة مبيعات",
+      "label": "فاتورة مبيعات السيارات",
       "module": "بيزنس معرض السيارات",
       "kind": "شاشة",
       "activities": [
@@ -1565,6 +1637,78 @@
         "مرتجع السيارة يعيد نفس الشاسيه واللون والمخزون",
         "تقرير مبيعات السيارات يطابق الشاسيه واللون والفاتورة وسعر البيع",
         "بيع السيارة يحافظ على رقم الشاسيه واللون"
+      ]
+    },
+    {
+      "path": "suites/business/carshowroom/car-types-testng.xml",
+      "label": "أنواع السيارات",
+      "module": "بيزنس معرض السيارات",
+      "kind": "شاشة",
+      "activities": [
+        "CarShowroom"
+      ],
+      "count": 14,
+      "methods": [
+        "CoverageTest.CarTypesCoverageTest#abandoningFormDoesNotSave",
+        "CoverageTest.CarTypesCoverageTest#cancelDeletionKeepsOwnedRecord",
+        "CoverageTest.CarTypesCoverageTest#cancelEditingKeepsOriginalNamesAndStoredDetails",
+        "CoverageTest.CarTypesCoverageTest#confirmDeletionRemovesOwnedRecord",
+        "CoverageTest.CarTypesCoverageTest#createsAndReadsBackExactOwnedRecord",
+        "CoverageTest.CarTypesCoverageTest#editsOwnedRecordWithoutCreatingAnother",
+        "CoverageTest.CarTypesCoverageTest#missingRequiredFieldCannotPersist",
+        "CoverageTest.CarTypesCoverageTest#savedNotesSurviveReopening",
+        "CoverageTest.CarTypesListValuesTest#ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+        "CoverageTest.CarTypesListValuesTest#clearingSearchRestoresBothRecordsWithCorrectCodes",
+        "CoverageTest.CarTypesListValuesTest#descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+        "CoverageTest.CarTypesListValuesTest#exactNameSearchShowsOnlySelectedRecord",
+        "CoverageTest.CarTypesListValuesTest#listMatchesBothOwnedNamesAndCodes",
+        "CoverageTest.CarTypesListValuesTest#missingNameSearchReturnsNoRecords"
+      ],
+      "examples": [
+        "أنواع السيارات: إغلاق نموذج الإضافة لا يحفظ السجل",
+        "أنواع السيارات: إلغاء الحذف يحتفظ بالسجل",
+        "أنواع السيارات — إلغاء التعديل يحافظ على البيانات الأصلية",
+        "أنواع السيارات: حذف سجل لا يؤثر على سجل آخر",
+        "أنواع السيارات: إضافة سجل جديد ومطابقة بياناته",
+        "أنواع السيارات: تعديل السجل يحافظ على هويته",
+        "أنواع السيارات: رفض الحفظ دون الاسم العربي",
+        "أنواع السيارات: إعادة فتح السجل تعرض الملاحظة المحفوظة"
+      ]
+    },
+    {
+      "path": "suites/business/carshowroom/tax-types-testng.xml",
+      "label": "الضرائب",
+      "module": "بيزنس معرض السيارات",
+      "kind": "شاشة",
+      "activities": [
+        "CarShowroom"
+      ],
+      "count": 14,
+      "methods": [
+        "CoverageTest.TaxTypesCoverageTest#abandoningFormDoesNotSave",
+        "CoverageTest.TaxTypesCoverageTest#cancelDeletionKeepsOwnedRecord",
+        "CoverageTest.TaxTypesCoverageTest#cancelEditingKeepsOriginalNamesAndStoredDetails",
+        "CoverageTest.TaxTypesCoverageTest#confirmDeletionRemovesOwnedRecord",
+        "CoverageTest.TaxTypesCoverageTest#createsAndReadsBackExactOwnedRecord",
+        "CoverageTest.TaxTypesCoverageTest#editsOwnedRecordWithoutCreatingAnother",
+        "CoverageTest.TaxTypesCoverageTest#missingRequiredFieldCannotPersist",
+        "CoverageTest.TaxTypesCoverageTest#savedNotesSurviveReopening",
+        "CoverageTest.TaxTypesListValuesTest#ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+        "CoverageTest.TaxTypesListValuesTest#clearingSearchRestoresBothRecordsWithCorrectCodes",
+        "CoverageTest.TaxTypesListValuesTest#descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+        "CoverageTest.TaxTypesListValuesTest#exactNameSearchShowsOnlySelectedRecord",
+        "CoverageTest.TaxTypesListValuesTest#listMatchesBothOwnedNamesAndCodes",
+        "CoverageTest.TaxTypesListValuesTest#missingNameSearchReturnsNoRecords"
+      ],
+      "examples": [
+        "تعريفات الضرائب: إغلاق نموذج الإضافة لا يحفظ السجل",
+        "تعريفات الضرائب: إلغاء الحذف يحتفظ بالسجل",
+        "تعريف الضرائب — إلغاء التعديل يحافظ على البيانات الأصلية",
+        "تعريفات الضرائب: حذف سجل لا يؤثر على سجل آخر",
+        "تعريفات الضرائب: إضافة سجل جديد ومطابقة بياناته",
+        "تعريفات الضرائب: تعديل السجل يحافظ على هويته",
+        "تعريفات الضرائب: رفض الحفظ دون الاسم العربي",
+        "تعريفات الضرائب: إعادة فتح السجل تعرض الملاحظة المحفوظة"
       ]
     },
     {
@@ -1721,7 +1865,7 @@
     },
     {
       "path": "suites/business/concrete/concrete-operational-report-testng.xml",
-      "label": "ConcreteOperationalReportTest",
+      "label": "تقارير حركة سيارات وسائقي ومشاريع الخرسانة",
       "module": "بيزنس الخرسانة",
       "kind": "شاشة",
       "activities": [
@@ -1737,7 +1881,7 @@
     },
     {
       "path": "suites/business/concrete/concrete-projects-testng.xml",
-      "label": "المشاريع",
+      "label": "مشاريع الخرسانة",
       "module": "بيزنس الخرسانة",
       "kind": "شاشة",
       "activities": [
@@ -1773,7 +1917,7 @@
     },
     {
       "path": "suites/business/concrete/concrete-report-request-testng.xml",
-      "label": "ConcreteReportRequestTest",
+      "label": "معاينة تقارير الخرسانة والفرع المحدد",
       "module": "بيزنس الخرسانة",
       "kind": "شاشة",
       "activities": [
@@ -1789,7 +1933,7 @@
     },
     {
       "path": "suites/business/concrete/concrete-reservation-report-testng.xml",
-      "label": "ConcreteReservationReportTest",
+      "label": "تقرير حجوزات الخرسانة",
       "module": "بيزنس الخرسانة",
       "kind": "شاشة",
       "activities": [
@@ -1825,7 +1969,7 @@
     },
     {
       "path": "suites/business/concrete/max-temperatures-testng.xml",
-      "label": "اقصي درجة حرارة",
+      "label": "أقصى درجة حرارة",
       "module": "بيزنس الخرسانة",
       "kind": "شاشة",
       "activities": [
@@ -1901,7 +2045,7 @@
     },
     {
       "path": "suites/business/restaurant/restaurant-additional-tax-order-testng.xml",
-      "label": "RestaurantAdditionalTaxOrderTest",
+      "label": "طلبات المطعم — الضريبة الإضافية والمخزون",
       "module": "بيزنس المطاعم",
       "kind": "شاشة",
       "activities": [
@@ -1917,7 +2061,7 @@
     },
     {
       "path": "suites/business/restaurant/restaurant-additional-tax-return-testng.xml",
-      "label": "RestaurantAdditionalTaxReturnTest",
+      "label": "مرتجع المطعم — استرداد الضريبة الإضافية",
       "module": "بيزنس المطاعم",
       "kind": "شاشة",
       "activities": [
@@ -2220,6 +2364,22 @@
       ]
     },
     {
+      "path": "suites/hr/screens/hr-home-navigation-testng.xml",
+      "label": "HrHomeNavigationTest",
+      "module": "شؤون الموظفين",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 2,
+      "methods": [
+        "HumanResourcesTest.HrHomeNavigationTest#employeesMenuKeepsAuthenticatedHrSession",
+        "HumanResourcesTest.HrHomeNavigationTest#homeMenuReturnsFromEmployeesWithoutLeavingHr"
+      ],
+      "examples": [
+        "شؤون الموظفين — الانتقال من الرئيسية إلى الموظفين",
+        "شؤون الموظفين — العودة إلى الرئيسية من قائمة الموظفين"
+      ]
+    },
+    {
       "path": "suites/hr/screens/hr-master-lifecycle-testng.xml",
       "label": "تعريفات شؤون الموظفين",
       "module": "شؤون الموظفين",
@@ -2400,6 +2560,22 @@
       ]
     },
     {
+      "path": "suites/modules/accounting/analytical-account-report-selection-testng.xml",
+      "label": "كشف الأستاذ التحليلي — الاختيار",
+      "module": "الحسابات العامة",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 2,
+      "methods": [
+        "GenralAccountantTest.AnalyticalAccountReportSelectionTest#changingAccountReplacesPreviouslySelectedAccount",
+        "GenralAccountantTest.AnalyticalAccountReportSelectionTest#selectedAccountAndOwnedBranchReachAnalyticalReport"
+      ],
+      "examples": [
+        "التقارير التحليلية — تغيير الحساب واستبدال عرض كشف الأستاذ التحليلي السابق",
+        "التقارير التحليلية — اختيار حساب وفرع التشغيل في كشف الأستاذ التحليلي"
+      ]
+    },
+    {
       "path": "suites/modules/accounting/chart-of-accounts-testng.xml",
       "label": "دليل الحسابات",
       "module": "الحسابات العامة",
@@ -2434,6 +2610,24 @@
         "مسح بحث شجرة الحسابات ومراكز التكلفة",
         "بحث شجرة الحسابات ومراكز التكلفة بالكود",
         "بحث شجرة الحسابات ومراكز التكلفة بالاسم"
+      ]
+    },
+    {
+      "path": "suites/modules/accounting/closed-voucher-preview-testng.xml",
+      "label": "قيد إغلاق السنة المالية — المسودة",
+      "module": "الحسابات العامة",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 3,
+      "methods": [
+        "GenralAccountantTest.ClosedVoucherPreviewTest#closingDateUsesLastDayOfSelectedFiscalYear",
+        "GenralAccountantTest.ClosedVoucherPreviewTest#closingDraftReversesKnownIncomeBalanceWithoutSaving",
+        "GenralAccountantTest.ClosedVoucherPreviewTest#reopeningDiscardsUnsavedClosingAmountWithoutChangingLedger"
+      ],
+      "examples": [
+        "مسودة قيد الإغلاق — تاريخ نهاية السنة المالية لمسودة الإغلاق",
+        "مسودة قيد الإغلاق — عكس رصيد قائمة الدخل في مسودة الإغلاق",
+        "مسودة قيد الإغلاق — إلغاء تعديل مبلغ الإغلاق غير المحفوظ"
       ]
     },
     {
@@ -2529,6 +2723,26 @@
         "قيود اليومية — البحث في خيارات حساب البند",
         "إضافة حساب ثانٍ دون تغيير مبلغ الأول",
         "المدين والدائن يستخدمان حقول إدخال رقمية"
+      ]
+    },
+    {
+      "path": "suites/modules/accounting/zatca-send-draft-testng.xml",
+      "label": "إرسال فواتير الهيئة — المسودة",
+      "module": "الحسابات العامة",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 4,
+      "methods": [
+        "CoverageTest.ZatcaSendDraftCoverageTest#dateAndCodeRangeUpdatesDraftWithoutSending",
+        "CoverageTest.ZatcaSendDraftCoverageTest#documentKindCheckboxControlsOnlyItsOwnRequestFlag",
+        "CoverageTest.ZatcaSendDraftCoverageTest#initialDraftUsesTodayAndNeitherDocumentKindSelected",
+        "CoverageTest.ZatcaSendDraftCoverageTest#reloadDiscardsUnsubmittedRangeAndFlags"
+      ],
+      "examples": [
+        "مسودة إرسال فواتير الهيئة — نطاق الأكواد والتاريخ في المسودة",
+        "مسودة إرسال فواتير الهيئة — ربط علامة نوع المستند بالحقل الصحيح",
+        "مسودة إرسال فواتير الهيئة — القيم الابتدائية لمسودة إرسال الفواتير",
+        "مسودة إرسال فواتير الهيئة — إلغاء نطاق الإرسال غير المرسل"
       ]
     },
     {
@@ -2735,7 +2949,7 @@
     },
     {
       "path": "suites/modules/basic-data/discount-type-testng.xml",
-      "label": "انوع الخصومات",
+      "label": "أنواع الخصومات",
       "module": "البيانات الأساسية",
       "kind": "شاشة",
       "activities": [],
@@ -2953,7 +3167,7 @@
     },
     {
       "path": "suites/modules/basic-data/treasury-handover-testng.xml",
-      "label": "إستلام الخزينة",
+      "label": "استلام الخزينة",
       "module": "البيانات الأساسية",
       "kind": "شاشة",
       "activities": [],
@@ -3005,6 +3219,22 @@
         "المناديب — إضافة مندوب - عمولة أصناف لكل الأصناف",
         "المناديب — إضافة مندوب - عمولة أصناف عن طريق البحث",
         "المناديب — حفظ البيانات الأساسية في المناديب"
+      ]
+    },
+    {
+      "path": "suites/modules/dealers/analytical-customer-report-selection-testng.xml",
+      "label": "كشف حساب العملاء التحليلي — الاختيار",
+      "module": "المتعاملون",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 2,
+      "methods": [
+        "FinancialMovementsTest.AnalyticalCustomerReportSelectionTest#changingCustomerReplacesPreviouslySelectedCustomer",
+        "FinancialMovementsTest.AnalyticalCustomerReportSelectionTest#selectedCustomerAndOwnedBranchReachAnalyticalReport"
+      ],
+      "examples": [
+        "التقارير التحليلية — تغيير العميل واستبدال عرض التقرير التحليلي السابق",
+        "التقارير التحليلية — اختيار عميل وفرع التشغيل في كشف الحساب التحليلي"
       ]
     },
     {
@@ -3121,6 +3351,39 @@
       ]
     },
     {
+      "path": "suites/modules/dealers/mediator-system-testng.xml",
+      "label": "نظام الوسيط",
+      "module": "المتعاملون",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 13,
+      "methods": [
+        "CoverageTest.MediatorSystemCoverageTest#abandoningEditKeepsAllSavedMediatorDetails",
+        "CoverageTest.MediatorSystemCoverageTest#abandoningFormDoesNotSaveMediator",
+        "CoverageTest.MediatorSystemCoverageTest#cancelDeletionKeepsOwnedMediator",
+        "CoverageTest.MediatorSystemCoverageTest#confirmedDeletionPreservesOtherOwnedMediator",
+        "CoverageTest.MediatorSystemCoverageTest#createsAndReopensBothMediatorTypesWithExactDetails",
+        "CoverageTest.MediatorSystemCoverageTest#editsOwnedMediatorWithoutCreatingAnotherRecord",
+        "CoverageTest.MediatorSystemCoverageTest#missingRequiredFieldCannotPersist",
+        "CoverageTest.MediatorSystemListValuesTest#ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+        "CoverageTest.MediatorSystemListValuesTest#clearingSearchRestoresBothRecordsWithCorrectCodes",
+        "CoverageTest.MediatorSystemListValuesTest#descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+        "CoverageTest.MediatorSystemListValuesTest#exactNameSearchShowsOnlySelectedRecord",
+        "CoverageTest.MediatorSystemListValuesTest#listMatchesBothOwnedNamesAndCodes",
+        "CoverageTest.MediatorSystemListValuesTest#missingNameSearchReturnsNoRecords"
+      ],
+      "examples": [
+        "نظام الوسيط — إلغاء تعديلات الوسيط غير المحفوظة",
+        "نظام الوسيط — مغادرة إنشاء الوسيط دون حفظ",
+        "نظام الوسيط — إلغاء حذف الوسيط",
+        "نظام الوسيط — حذف وسيط مع الاحتفاظ بسجل المقارنة",
+        "نظام الوسيط — إنشاء وسيط للعملاء والموردين وإعادة فتح كل بياناته",
+        "نظام الوسيط — تعديل بيانات الوسيط ونوعه بنفس الهوية",
+        "نظام الوسيط — رفض غياب الاسم العربي أو نوع الوسيط",
+        "نظام الوسيط — ترتيب كود الوسيط تصاعديًا"
+      ]
+    },
+    {
       "path": "suites/modules/dealers/rout-line-testng.xml",
       "label": "خط السير",
       "module": "المتعاملون",
@@ -3215,7 +3478,7 @@
     },
     {
       "path": "suites/modules/finance/customer-discount-notice-testng.xml",
-      "label": "اشعار خصم عميل",
+      "label": "إشعار خصم عميل",
       "module": "الحركات المالية",
       "kind": "شاشة",
       "activities": [],
@@ -3480,7 +3743,7 @@
     },
     {
       "path": "suites/modules/finance/supplier-discount-notice-testng.xml",
-      "label": "اشعار خصم مورد",
+      "label": "إشعار خصم مورد",
       "module": "الحركات المالية",
       "kind": "شاشة",
       "activities": [],
@@ -3667,6 +3930,22 @@
         "إذن الإضافة — التحقق - المورد إلزامي عند اختيار نوع البند (موردين)",
         "إذن الإضافة — التحقق - جهة الصرف إلزامية عند اختيار نوع البند (جهات الصرف)",
         "إذن الإضافة — منع حفظ حركة بلا بنود"
+      ]
+    },
+    {
+      "path": "suites/modules/inventory/analytical-stock-movement-report-content-testng.xml",
+      "label": "تقارير الأصناف التحليلية",
+      "module": "المخازن",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 2,
+      "methods": [
+        "Invoice.AnalyticalStockMovementReportContentTest#changingStoreExcludesPreviouslyVisibleSaleWithoutChangingBalances",
+        "Invoice.AnalyticalStockMovementReportContentTest#stockMovementReportMatchesSavedSaleAndKnownRemainingBalance"
+      ],
+      "examples": [
+        "تقارير الأصناف التحليلية — تغيير المخزن يلغي أثر البيع من المؤشرات",
+        "تقارير الأصناف التحليلية — مطابقة مؤشرات البيع والتكلفة والربح"
       ]
     },
     {
@@ -4022,6 +4301,26 @@
       ]
     },
     {
+      "path": "suites/modules/inventory/transfer-acceptance-testng.xml",
+      "label": "موافقات التحويلات المخزنية",
+      "module": "المخازن",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 4,
+      "methods": [
+        "StoreTest.TransferAcceptanceCoverageTest#clearingCodeRestoresBothOwnedTransfers",
+        "StoreTest.TransferAcceptanceCoverageTest#codeFilterShowsOnlyOwnedTransferWithCorrectStores",
+        "StoreTest.TransferAcceptanceCoverageTest#missingCodeRemovesPreviouslyVisibleTransfer",
+        "StoreTest.TransferAcceptanceCoverageTest#ownedPreviewMatchesSavedIdentityNotesAndStores"
+      ],
+      "examples": [
+        "موافقات التحويلات — مسح تصفية كود التحويل",
+        "موافقات التحويلات — البحث بكود التحويل",
+        "موافقات التحويلات — البحث بكود غير موجود",
+        "موافقات التحويلات — معاينة بيانات التحويل"
+      ]
+    },
+    {
       "path": "suites/modules/inventory/warehouse-report-content-testng.xml",
       "label": "تقارير أذون الاستلام والتالف",
       "module": "المخازن",
@@ -4285,6 +4584,22 @@
       ]
     },
     {
+      "path": "suites/modules/purchases/purchase-dashboard-content-testng.xml",
+      "label": "إحصائيات المشتريات",
+      "module": "المشتريات",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 2,
+      "methods": [
+        "Purches.PurchaseDashboardContentTest#savedInvoiceContributesItsIndependentNetToPurchaseDashboard",
+        "Purches.PurchaseDashboardContentTest#savedInvoiceDoesNotInflateOtherPurchaseDocumentCards"
+      ],
+      "examples": [
+        "إحصائيات المشتريات — أثر الفاتورة الجديدة على الصافي",
+        "إحصائيات المشتريات — عدم زيادة المرتجعات وأوامر الشراء"
+      ]
+    },
+    {
       "path": "suites/modules/purchases/purchase-invoice-testng.xml",
       "label": "فاتورة المشتريات",
       "module": "المشتريات",
@@ -4493,7 +4808,7 @@
     },
     {
       "path": "suites/modules/sales/actions-testng.xml",
-      "label": "الاجراءات",
+      "label": "إجراءات فواتير المبيعات",
       "module": "المبيعات",
       "kind": "شاشة",
       "activities": [],
@@ -4571,17 +4886,21 @@
       "module": "المبيعات",
       "kind": "شاشة",
       "activities": [],
-      "count": 4,
+      "count": 6,
       "methods": [
         "Invoice.CustomerMonthlySalesContentTest#conflictingAgentRemovesPreviouslyVisibleCustomer",
         "Invoice.CustomerMonthlySalesContentTest#customerMonthMatchesIndependentNetAndOtherMonthsAreZero",
         "Invoice.CustomerMonthlySalesContentTest#earlierEndDateRemovesPreviouslyVisibleMonthlySale",
+        "Invoice.CustomerMonthlySalesContentTest#invoiceDayIsIncludedAtBothDateBoundaries",
+        "Invoice.CustomerMonthlySalesContentTest#laterStartDateRemovesPreviouslyVisibleMonthlySale",
         "Invoice.CustomerMonthlySalesContentTest#matchingAgentKeepsOwnCustomerAndAllMonthlyTotals"
       ],
       "examples": [
         "مبيعات العميل بالشهور لا تظهر مع مندوب مختلف",
         "مبيعات العميل بالشهور تطابق شهر الفاتورة وإجمالي السنة",
         "تاريخ نهاية أقدم من البيع يستبعد مبيعات العميل بالشهور",
+        "مبيعات العملاء بالشهور — شمول يوم الفاتورة بين حدي الفترة",
+        "مبيعات العملاء بالشهور — استبعاد البيع السابق لتاريخ البداية",
         "مبيعات العميل بالشهور تظل صحيحة عند اختيار مندوبه"
       ]
     },
@@ -4697,7 +5016,7 @@
     },
     {
       "path": "suites/modules/sales/posting-testng.xml",
-      "label": "قيد وترحيل",
+      "label": "قيد وترحيل فواتير المبيعات",
       "module": "المبيعات",
       "kind": "شاشة",
       "activities": [],
@@ -4772,6 +5091,22 @@
         "تقرير الحجز بعد التسليم الكامل يعرض المتبقي صفرًا",
         "تقرير الحجز بعد تسليم وحدة يعرض وحدة منفذة ووحدة متبقية",
         "تقرير الحجز قبل التسليم يعرض المتبقي كاملًا"
+      ]
+    },
+    {
+      "path": "suites/modules/sales/sales-dashboard-content-testng.xml",
+      "label": "إحصائيات المبيعات",
+      "module": "المبيعات",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 2,
+      "methods": [
+        "Invoice.SalesDashboardContentTest#savedInvoiceContributesItsIndependentNetToSalesDashboard",
+        "Invoice.SalesDashboardContentTest#savedInvoiceDoesNotInflateOtherSalesDocumentCards"
+      ],
+      "examples": [
+        "إحصائيات المبيعات — أثر الفاتورة الجديدة على الصافي",
+        "إحصائيات المبيعات — عدم زيادة بطاقات الأنواع الأخرى"
       ]
     },
     {
@@ -5048,11 +5383,13 @@
       "module": "المبيعات",
       "kind": "شاشة",
       "activities": [],
-      "count": 1,
+      "count": 2,
       "methods": [
+        "Invoice.StockMovementReportContentTest#changingStoreExcludesPreviouslyVisibleSaleWithoutChangingBalances",
         "Invoice.StockMovementReportContentTest#stockMovementReportMatchesSavedSaleAndKnownRemainingBalance"
       ],
       "examples": [
+        "حركة الأصناف — تغيير المخزن يستبعد حركة المخزن السابق",
         "مطابقة حركة بيع ثلاث وحدات في تقريري حركة الأصناف"
       ]
     },
@@ -5074,7 +5411,7 @@
     },
     {
       "path": "suites/modules/sales/under-review-testng.xml",
-      "label": "فاتورة تحت الأجراء new",
+      "label": "فاتورة مبيعات تحت الإجراء",
       "module": "المبيعات",
       "kind": "شاشة",
       "activities": [],
@@ -5090,6 +5427,56 @@
         "فاتورة تحت الإجراء — إعادة فتح فاتورة تحت الإجراء المحفوظة",
         "فاتورة تحت الإجراء — حفظ فاتورة تحت الإجراء بالعميل والصنف الصحيحين دون صرف المخزون",
         "فاتورة تحت الإجراء — رفض الكمية الصفرية في فاتورة تحت الإجراء"
+      ]
+    },
+    {
+      "path": "suites/modules/settings/branch-settings-readback-testng.xml",
+      "label": "الفروع — الإعدادات",
+      "module": "الإعدادات والصلاحيات",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 3,
+      "methods": [
+        "CoverageTest.BranchSettingsReadbackTest#nameFieldMatchesOwnedBranchIdentity",
+        "CoverageTest.BranchSettingsReadbackTest#reloadDiscardsUnsavedBranchNameAndKeepsPolicies",
+        "CoverageTest.BranchSettingsReadbackTest#visiblePolicyMatchesRequestedBranchConfiguration"
+      ],
+      "examples": [
+        "الفروع — مطابقة الاسم مع حقل اللغة الصحيح",
+        "الفروع — إلغاء تغيير الاسم غير المحفوظ عند تحديث الصفحة",
+        "الفروع — عرض النشاط والخصم والضريبة والجرد الصحيح"
+      ]
+    },
+    {
+      "path": "suites/modules/settings/company-settings-readback-testng.xml",
+      "label": "إعدادات الشركة",
+      "module": "الإعدادات والصلاحيات",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 2,
+      "methods": [
+        "CoverageTest.CompanySettingsReadbackTest#eachCompanyFieldMatchesItsSavedValue",
+        "CoverageTest.CompanySettingsReadbackTest#reloadingUnsavedCompanyNamePreservesStoredIdentity"
+      ],
+      "examples": [
+        "إعدادات الشركة — مطابقة كل حقل مع بيانات الشركة المحفوظة",
+        "إعدادات الشركة — تحديث الصفحة يلغي تعديل اسم الشركة غير المحفوظ"
+      ]
+    },
+    {
+      "path": "suites/modules/settings/loyalty-settings-readback-testng.xml",
+      "label": "إعدادات نقاط الولاء",
+      "module": "الإعدادات والصلاحيات",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 2,
+      "methods": [
+        "CoverageTest.LoyaltySettingsReadbackTest#conversionFieldMatchesItsSavedValue",
+        "CoverageTest.LoyaltySettingsReadbackTest#reloadDiscardsUnsavedConversionChange"
+      ],
+      "examples": [
+        "نقاط الولاء — مطابقة حقول تجميع النقاط واستبدالها مع القيم المحفوظة",
+        "نقاط الولاء — تحديث الصفحة يلغي تعديل التحويل غير المحفوظ"
       ]
     },
     {
@@ -5154,7 +5541,7 @@
     },
     {
       "path": "suites/modules/settings/zatca-configuration-testng.xml",
-      "label": "إعدادات الربط مع الهيئة",
+      "label": "إعدادات الربط مع هيئة الزكاة والضريبة والجمارك",
       "module": "الإعدادات والصلاحيات",
       "kind": "شاشة",
       "activities": [],
@@ -5168,13 +5555,13 @@
     },
     {
       "path": "suites/business/carshowroom/all-testng.xml",
-      "label": "كل بيزنس — معرض السيارات",
+      "label": "معرض السيارات — جميع الاختبارات",
       "module": "بيزنس معرض السيارات",
       "kind": "موديول كامل",
       "activities": [
         "CarShowroom"
       ],
-      "count": 20,
+      "count": 48,
       "methods": [
         "CoverageTest.CarColorsBusinessTest#createReopenEditAndDeleteOwnedColor",
         "CoverageTest.CarColorsCoverageTest#abandoningFormDoesNotSave",
@@ -5191,6 +5578,34 @@
         "CoverageTest.CarColorsListValuesTest#exactNameSearchShowsOnlySelectedRecord",
         "CoverageTest.CarColorsListValuesTest#listMatchesBothOwnedNamesAndCodes",
         "CoverageTest.CarColorsListValuesTest#missingNameSearchReturnsNoRecords",
+        "CoverageTest.CarTypesCoverageTest#abandoningFormDoesNotSave",
+        "CoverageTest.CarTypesCoverageTest#cancelDeletionKeepsOwnedRecord",
+        "CoverageTest.CarTypesCoverageTest#cancelEditingKeepsOriginalNamesAndStoredDetails",
+        "CoverageTest.CarTypesCoverageTest#confirmDeletionRemovesOwnedRecord",
+        "CoverageTest.CarTypesCoverageTest#createsAndReadsBackExactOwnedRecord",
+        "CoverageTest.CarTypesCoverageTest#editsOwnedRecordWithoutCreatingAnother",
+        "CoverageTest.CarTypesCoverageTest#missingRequiredFieldCannotPersist",
+        "CoverageTest.CarTypesCoverageTest#savedNotesSurviveReopening",
+        "CoverageTest.CarTypesListValuesTest#ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+        "CoverageTest.CarTypesListValuesTest#clearingSearchRestoresBothRecordsWithCorrectCodes",
+        "CoverageTest.CarTypesListValuesTest#descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+        "CoverageTest.CarTypesListValuesTest#exactNameSearchShowsOnlySelectedRecord",
+        "CoverageTest.CarTypesListValuesTest#listMatchesBothOwnedNamesAndCodes",
+        "CoverageTest.CarTypesListValuesTest#missingNameSearchReturnsNoRecords",
+        "CoverageTest.TaxTypesCoverageTest#abandoningFormDoesNotSave",
+        "CoverageTest.TaxTypesCoverageTest#cancelDeletionKeepsOwnedRecord",
+        "CoverageTest.TaxTypesCoverageTest#cancelEditingKeepsOriginalNamesAndStoredDetails",
+        "CoverageTest.TaxTypesCoverageTest#confirmDeletionRemovesOwnedRecord",
+        "CoverageTest.TaxTypesCoverageTest#createsAndReadsBackExactOwnedRecord",
+        "CoverageTest.TaxTypesCoverageTest#editsOwnedRecordWithoutCreatingAnother",
+        "CoverageTest.TaxTypesCoverageTest#missingRequiredFieldCannotPersist",
+        "CoverageTest.TaxTypesCoverageTest#savedNotesSurviveReopening",
+        "CoverageTest.TaxTypesListValuesTest#ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+        "CoverageTest.TaxTypesListValuesTest#clearingSearchRestoresBothRecordsWithCorrectCodes",
+        "CoverageTest.TaxTypesListValuesTest#descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+        "CoverageTest.TaxTypesListValuesTest#exactNameSearchShowsOnlySelectedRecord",
+        "CoverageTest.TaxTypesListValuesTest#listMatchesBothOwnedNamesAndCodes",
+        "CoverageTest.TaxTypesListValuesTest#missingNameSearchReturnsNoRecords",
         "Invoice.CarShowroomSalesTest#chassisInvoiceMatchesOwnedSalesListFilters",
         "Invoice.CarShowroomSalesTest#chassisSaleCollectionEditDeleteAndFinalPaymentPreserveCarStock",
         "Invoice.CarShowroomSalesTest#linkedReturnRestoresExactSoldChassisColorAndStock",
@@ -5200,7 +5615,7 @@
     },
     {
       "path": "suites/business/concrete/all-testng.xml",
-      "label": "كل بيزنس — الخرسانة",
+      "label": "الخرسانة — جميع الاختبارات",
       "module": "بيزنس الخرسانة",
       "kind": "موديول كامل",
       "activities": [
@@ -5310,7 +5725,7 @@
     },
     {
       "path": "suites/business/construction/all-testng.xml",
-      "label": "كل بيزنس — المقاولات",
+      "label": "المقاولات — جميع الاختبارات",
       "module": "بيزنس المقاولات",
       "kind": "موديول كامل",
       "activities": [
@@ -5327,7 +5742,7 @@
     },
     {
       "path": "suites/business/restaurant/all-testng.xml",
-      "label": "كل بيزنس — المطاعم",
+      "label": "المطاعم — جميع الاختبارات",
       "module": "بيزنس المطاعم",
       "kind": "موديول كامل",
       "activities": [
@@ -5380,7 +5795,7 @@
     },
     {
       "path": "suites/business/shared/all-testng.xml",
-      "label": "كل بيزنس — قواعد مشتركة",
+      "label": "قواعد الأنشطة المشتركة — جميع الاختبارات",
       "module": "قواعد البيزنس المشتركة",
       "kind": "موديول كامل",
       "activities": [],
@@ -5393,11 +5808,11 @@
     },
     {
       "path": "suites/hr/screens/all-testng.xml",
-      "label": "كل شاشات — شؤون الموظفين",
+      "label": "شؤون الموظفين — جميع الاختبارات",
       "module": "شؤون الموظفين",
       "kind": "موديول كامل",
       "activities": [],
-      "count": 152,
+      "count": 154,
       "methods": [
         "HumanResourcesTest.HrAdjustmentLifecycleTest#cancellingDeleteKeepsAdjustment",
         "HumanResourcesTest.HrAdjustmentLifecycleTest#createsAdjustmentUsingBasicSalary",
@@ -5488,6 +5903,8 @@
         "HumanResourcesTest.HrEmployeeVacationBalanceTest#updatesVacationBalance",
         "HumanResourcesTest.HrEndToEndTest#employeeEarningAdvanceAndPayrollJourney",
         "HumanResourcesTest.HrEndToEndTest#rejectedVacationCannotReduceSalary",
+        "HumanResourcesTest.HrHomeNavigationTest#employeesMenuKeepsAuthenticatedHrSession",
+        "HumanResourcesTest.HrHomeNavigationTest#homeMenuReturnsFromEmployeesWithoutLeavingHr",
         "HumanResourcesTest.HrMasterExportTest#excelContainsAllOwnedDefinitionValues",
         "HumanResourcesTest.HrMasterFieldsTest#automaticDefinitionCodeIsReadOnly",
         "HumanResourcesTest.HrMasterFieldsTest#createsDefinitionWithoutEnglishName",
@@ -5555,11 +5972,11 @@
     },
     {
       "path": "suites/modules/accounting/all-testng.xml",
-      "label": "كل شاشات — الحسابات العامة",
+      "label": "الحسابات العامة — جميع الاختبارات",
       "module": "الحسابات العامة",
       "kind": "موديول كامل",
       "activities": [],
-      "count": 60,
+      "count": 69,
       "methods": [
         "CoverageTest.AccountTableValuesTest#clearingFilterRestoresOriginalVisibleTablePage",
         "CoverageTest.AccountTableValuesTest#codeFilterReturnsOnlyMatchingRootAndItsValues",
@@ -5585,6 +6002,15 @@
         "CoverageTest.CostCentersCoverageTest#editsOwnedRecordWithoutCreatingAnother",
         "CoverageTest.CostCentersCoverageTest#missingRequiredFieldCannotPersist",
         "CoverageTest.CostCentersCoverageTest#savedNotesSurviveReopening",
+        "CoverageTest.ZatcaSendDraftCoverageTest#dateAndCodeRangeUpdatesDraftWithoutSending",
+        "CoverageTest.ZatcaSendDraftCoverageTest#documentKindCheckboxControlsOnlyItsOwnRequestFlag",
+        "CoverageTest.ZatcaSendDraftCoverageTest#initialDraftUsesTodayAndNeitherDocumentKindSelected",
+        "CoverageTest.ZatcaSendDraftCoverageTest#reloadDiscardsUnsubmittedRangeAndFlags",
+        "GenralAccountantTest.AnalyticalAccountReportSelectionTest#changingAccountReplacesPreviouslySelectedAccount",
+        "GenralAccountantTest.AnalyticalAccountReportSelectionTest#selectedAccountAndOwnedBranchReachAnalyticalReport",
+        "GenralAccountantTest.ClosedVoucherPreviewTest#closingDateUsesLastDayOfSelectedFiscalYear",
+        "GenralAccountantTest.ClosedVoucherPreviewTest#closingDraftReversesKnownIncomeBalanceWithoutSaving",
+        "GenralAccountantTest.ClosedVoucherPreviewTest#reopeningDiscardsUnsavedClosingAmountWithoutChangingLedger",
         "GenralAccountantTest.VoucherContentTest#deletingOneVoucherKeepsTheSeparateOwnedComparison",
         "GenralAccountantTest.VoucherContentTest#editingUpdatesTheSameVoucherAndItsVisibleAmount",
         "GenralAccountantTest.VoucherContentTest#printedVoucherMatchesBothAccountsLineNotesAndIndependentTotals",
@@ -5625,7 +6051,7 @@
     },
     {
       "path": "suites/modules/basic-data/all-testng.xml",
-      "label": "كل شاشات — البيانات الأساسية",
+      "label": "البيانات الأساسية — جميع الاختبارات",
       "module": "البيانات الأساسية",
       "kind": "موديول كامل",
       "activities": [],
@@ -5801,12 +6227,25 @@
     },
     {
       "path": "suites/modules/dealers/all-testng.xml",
-      "label": "كل شاشات — المتعاملون",
+      "label": "المتعاملون — جميع الاختبارات",
       "module": "المتعاملون",
       "kind": "موديول كامل",
       "activities": [],
-      "count": 92,
+      "count": 107,
       "methods": [
+        "CoverageTest.MediatorSystemCoverageTest#abandoningEditKeepsAllSavedMediatorDetails",
+        "CoverageTest.MediatorSystemCoverageTest#abandoningFormDoesNotSaveMediator",
+        "CoverageTest.MediatorSystemCoverageTest#cancelDeletionKeepsOwnedMediator",
+        "CoverageTest.MediatorSystemCoverageTest#confirmedDeletionPreservesOtherOwnedMediator",
+        "CoverageTest.MediatorSystemCoverageTest#createsAndReopensBothMediatorTypesWithExactDetails",
+        "CoverageTest.MediatorSystemCoverageTest#editsOwnedMediatorWithoutCreatingAnotherRecord",
+        "CoverageTest.MediatorSystemCoverageTest#missingRequiredFieldCannotPersist",
+        "CoverageTest.MediatorSystemListValuesTest#ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+        "CoverageTest.MediatorSystemListValuesTest#clearingSearchRestoresBothRecordsWithCorrectCodes",
+        "CoverageTest.MediatorSystemListValuesTest#descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns",
+        "CoverageTest.MediatorSystemListValuesTest#exactNameSearchShowsOnlySelectedRecord",
+        "CoverageTest.MediatorSystemListValuesTest#listMatchesBothOwnedNamesAndCodes",
+        "CoverageTest.MediatorSystemListValuesTest#missingNameSearchReturnsNoRecords",
         "DealerModelTest.AgentTest#AG_001_AgentListStructure",
         "DealerModelTest.AgentTest#AG_002_CloseAgentFormWithoutSaving",
         "DealerModelTest.AgentTest#AG_003_CancelAgentEditWithoutSaving",
@@ -5898,12 +6337,14 @@
         "DealerModelTest.SupplierTest#SU_002_CloseSupplierFormWithoutSaving",
         "DealerModelTest.SupplierTest#SU_003_CancelSupplierEditWithoutSaving",
         "DealerModelTest.SupplierTest#SU_004_CancelSupplierDelete",
-        "DealerModelTest.SupplierTest#SU_005_OwnedSupplierCreateEditDelete"
+        "DealerModelTest.SupplierTest#SU_005_OwnedSupplierCreateEditDelete",
+        "FinancialMovementsTest.AnalyticalCustomerReportSelectionTest#changingCustomerReplacesPreviouslySelectedCustomer",
+        "FinancialMovementsTest.AnalyticalCustomerReportSelectionTest#selectedCustomerAndOwnedBranchReachAnalyticalReport"
       ]
     },
     {
       "path": "suites/modules/finance/all-testng.xml",
-      "label": "كل شاشات — الحركات المالية",
+      "label": "الحركات المالية — جميع الاختبارات",
       "module": "الحركات المالية",
       "kind": "موديول كامل",
       "activities": [],
@@ -6079,12 +6520,14 @@
     },
     {
       "path": "suites/modules/inventory/all-testng.xml",
-      "label": "كل شاشات — المخازن",
+      "label": "المخازن — جميع الاختبارات",
       "module": "المخازن",
       "kind": "موديول كامل",
       "activities": [],
-      "count": 250,
+      "count": 256,
       "methods": [
+        "Invoice.AnalyticalStockMovementReportContentTest#changingStoreExcludesPreviouslyVisibleSaleWithoutChangingBalances",
+        "Invoice.AnalyticalStockMovementReportContentTest#stockMovementReportMatchesSavedSaleAndKnownRemainingBalance",
         "Invoice.StocktakingAccountingTest#postedSaleMatchesIndependentPeriodicOrContinuousJournal",
         "StoreTest.AdditionOrderTest#AddAdditionByBarcode",
         "StoreTest.AdditionOrderTest#AddAdditionOrderTestByName",
@@ -6296,6 +6739,10 @@
         "StoreTest.TransBetweenStoreTest#TransBetweenStoreAddWWithBarcodeTest",
         "StoreTest.TransBetweenStoreTest#TransBetweenStoreAddWithNameTest",
         "StoreTest.TransBetweenStoreTest#TransBetweenStoreTest",
+        "StoreTest.TransferAcceptanceCoverageTest#clearingCodeRestoresBothOwnedTransfers",
+        "StoreTest.TransferAcceptanceCoverageTest#codeFilterShowsOnlyOwnedTransferWithCorrectStores",
+        "StoreTest.TransferAcceptanceCoverageTest#missingCodeRemovesPreviouslyVisibleTransfer",
+        "StoreTest.TransferAcceptanceCoverageTest#ownedPreviewMatchesSavedIdentityNotesAndStores",
         "StoreTest.WarehouseEndToEndTest#SM_CancelCreation",
         "StoreTest.WarehouseEndToEndTest#SM_CancelDelete",
         "StoreTest.WarehouseEndToEndTest#SM_CancelEdit",
@@ -6339,7 +6786,7 @@
     },
     {
       "path": "suites/modules/point-of-sale/all-testng.xml",
-      "label": "كل شاشات — نقاط البيع",
+      "label": "نقاط البيع — جميع الاختبارات",
       "module": "نقاط البيع",
       "kind": "موديول كامل",
       "activities": [],
@@ -6368,7 +6815,7 @@
     },
     {
       "path": "suites/modules/products/all-testng.xml",
-      "label": "كل شاشات — الأصناف",
+      "label": "الأصناف — جميع الاختبارات",
       "module": "الأصناف",
       "kind": "موديول كامل",
       "activities": [],
@@ -6468,12 +6915,14 @@
     },
     {
       "path": "suites/modules/purchases/all-testng.xml",
-      "label": "كل شاشات — المشتريات",
+      "label": "المشتريات — جميع الاختبارات",
       "module": "المشتريات",
       "kind": "موديول كامل",
       "activities": [],
-      "count": 110,
+      "count": 112,
       "methods": [
+        "Purches.PurchaseDashboardContentTest#savedInvoiceContributesItsIndependentNetToPurchaseDashboard",
+        "Purches.PurchaseDashboardContentTest#savedInvoiceDoesNotInflateOtherPurchaseDocumentCards",
         "Purches.PurchaseDocumentListValuesTest#savedCreditDocumentMatchesItsVisibleRowStockAndSupplierEffect",
         "Purches.PurchaseEndToEndTest#editedInvoiceThenReturnUsesUpdatedQuantityAndValue",
         "Purches.PurchaseEndToEndTest#fractionalPurchaseThenLinkedReturnRestoresBalances",
@@ -6588,11 +7037,11 @@
     },
     {
       "path": "suites/modules/sales/all-testng.xml",
-      "label": "كل شاشات — المبيعات",
+      "label": "المبيعات — جميع الاختبارات",
       "module": "المبيعات",
       "kind": "موديول كامل",
       "activities": [],
-      "count": 220,
+      "count": 225,
       "methods": [
         "Invoice.AccountingReportContentTest#ledgerIncludesPostedInvoiceAndExcludesUnpostedInvoiceOnSameAccount",
         "Invoice.ActionsCoverageTest#copiesOwnedInvoiceIntoUnsavedFormWithoutChangingSource",
@@ -6611,6 +7060,8 @@
         "Invoice.CustomerMonthlySalesContentTest#conflictingAgentRemovesPreviouslyVisibleCustomer",
         "Invoice.CustomerMonthlySalesContentTest#customerMonthMatchesIndependentNetAndOtherMonthsAreZero",
         "Invoice.CustomerMonthlySalesContentTest#earlierEndDateRemovesPreviouslyVisibleMonthlySale",
+        "Invoice.CustomerMonthlySalesContentTest#invoiceDayIsIncludedAtBothDateBoundaries",
+        "Invoice.CustomerMonthlySalesContentTest#laterStartDateRemovesPreviouslyVisibleMonthlySale",
         "Invoice.CustomerMonthlySalesContentTest#matchingAgentKeepsOwnCustomerAndAllMonthlyTotals",
         "Invoice.FinancialStatementReportContentTest#balanceSheetAccountRowsAndBothSidesMatchIndependentRecipe",
         "Invoice.FinancialStatementReportContentTest#incomeStatementLeafRowsAndProfitMatchIndependentPostingRecipe",
@@ -6685,6 +7136,8 @@
         "Invoice.ReservationProgressReportContentTest#fullyDeliveredReservationShowsTwoDeliveredAndZeroRemaining",
         "Invoice.ReservationProgressReportContentTest#partiallyDeliveredReservationShowsOneDeliveredAndOneRemaining",
         "Invoice.ReservationProgressReportContentTest#unexecutedReservationShowsOriginalTwoAndRemainingTwoWithZeroDelivered",
+        "Invoice.SalesDashboardContentTest#savedInvoiceContributesItsIndependentNetToSalesDashboard",
+        "Invoice.SalesDashboardContentTest#savedInvoiceDoesNotInflateOtherSalesDocumentCards",
         "Invoice.SalesEndToEndTest#cancelledReturnDoesNotPostBeforeTheConfirmedReturn",
         "Invoice.SalesEndToEndTest#fractionalSaleThenReturnRestoresExactBalances",
         "Invoice.SalesEndToEndTest#invoiceThenLinkedReturnRestoresStockAndCustomerBalance",
@@ -6807,6 +7260,7 @@
         "Invoice.SalesTaxReportContentTest#invoiceCodeFilterMatchesIndependentTaxMagnitudesAndTotals",
         "Invoice.SelectedBranchSalesPolicyTest#selectedDiscountLevelReducesTaxableBaseBeforeVat",
         "Invoice.SelectedBranchSalesPolicyTest#taxableItemsAndSupportedExemptionsSaveUsingSelectedTaxPolicy",
+        "Invoice.StockMovementReportContentTest#changingStoreExcludesPreviouslyVisibleSaleWithoutChangingBalances",
         "Invoice.StockMovementReportContentTest#stockMovementReportMatchesSavedSaleAndKnownRemainingBalance",
         "Invoice.StockReportContentTest#changingStoreReplacesPrimaryItemWithOtherStoresKnownBalance",
         "Invoice.StockReportContentTest#stockReportMatchesKnownBalanceAndValuationAndExcludesOtherStore",
@@ -6816,16 +7270,23 @@
         "Invoice.UnderReviewCoverageTest#zeroQuantityCannotPersist"
       ],
       "intentionalNotExecutedCount": 1,
-      "defaultRunnableMethodCount": 219
+      "defaultRunnableMethodCount": 224
     },
     {
       "path": "suites/modules/settings/all-testng.xml",
-      "label": "كل شاشات — الإعدادات والصلاحيات",
+      "label": "الإعدادات والصلاحيات — جميع الاختبارات",
       "module": "الإعدادات والصلاحيات",
       "kind": "موديول كامل",
       "activities": [],
-      "count": 14,
+      "count": 21,
       "methods": [
+        "CoverageTest.BranchSettingsReadbackTest#nameFieldMatchesOwnedBranchIdentity",
+        "CoverageTest.BranchSettingsReadbackTest#reloadDiscardsUnsavedBranchNameAndKeepsPolicies",
+        "CoverageTest.BranchSettingsReadbackTest#visiblePolicyMatchesRequestedBranchConfiguration",
+        "CoverageTest.CompanySettingsReadbackTest#eachCompanyFieldMatchesItsSavedValue",
+        "CoverageTest.CompanySettingsReadbackTest#reloadingUnsavedCompanyNamePreservesStoredIdentity",
+        "CoverageTest.LoyaltySettingsReadbackTest#conversionFieldMatchesItsSavedValue",
+        "CoverageTest.LoyaltySettingsReadbackTest#reloadDiscardsUnsavedConversionChange",
         "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenProtectedRouteOrReadApi",
         "CoverageTest.PermissionsCoverageTest#unauthenticatedDirectRouteRequiresLogin",
         "CoverageTest.ReportNavigationCoverageTest#reportCatalogueHasVisibleDestinations",
@@ -6874,6 +7335,10 @@
       ],
       "profile": true
     },
+    "CoverageTest.BranchSettingsReadbackTest": {
+      "activities": [],
+      "profile": true
+    },
     "CoverageTest.CarColorsBusinessTest": {
       "activities": [
         "CarShowroom"
@@ -6886,6 +7351,16 @@
       ]
     },
     "CoverageTest.CarColorsListValuesTest": {
+      "activities": [
+        "CarShowroom"
+      ]
+    },
+    "CoverageTest.CarTypesCoverageTest": {
+      "activities": [
+        "CarShowroom"
+      ]
+    },
+    "CoverageTest.CarTypesListValuesTest": {
       "activities": [
         "CarShowroom"
       ]
@@ -6911,6 +7386,9 @@
       ]
     },
     "CoverageTest.ChartOfAccountsCoverageTest": {
+      "activities": []
+    },
+    "CoverageTest.CompanySettingsReadbackTest": {
       "activities": []
     },
     "CoverageTest.ConcreteCarDetailsTest": {
@@ -6966,6 +7444,9 @@
     "CoverageTest.CostCentersCoverageTest": {
       "activities": []
     },
+    "CoverageTest.LoyaltySettingsReadbackTest": {
+      "activities": []
+    },
     "CoverageTest.MaxTemperaturesCoverageTest": {
       "activities": [
         "Concrete"
@@ -6975,6 +7456,12 @@
       "activities": [
         "Concrete"
       ]
+    },
+    "CoverageTest.MediatorSystemCoverageTest": {
+      "activities": []
+    },
+    "CoverageTest.MediatorSystemListValuesTest": {
+      "activities": []
     },
     "CoverageTest.PermissionsCoverageTest": {
       "activities": []
@@ -6987,6 +7474,16 @@
         "Restaurant"
       ]
     },
+    "CoverageTest.TaxTypesCoverageTest": {
+      "activities": [
+        "CarShowroom"
+      ]
+    },
+    "CoverageTest.TaxTypesListValuesTest": {
+      "activities": [
+        "CarShowroom"
+      ]
+    },
     "CoverageTest.UsersCoverageTest": {
       "activities": []
     },
@@ -6994,6 +7491,9 @@
       "activities": []
     },
     "CoverageTest.ZatcaConfigurationCoverageTest": {
+      "activities": []
+    },
+    "CoverageTest.ZatcaSendDraftCoverageTest": {
       "activities": []
     },
     "DealerModelTest.AgentTest": {
@@ -7027,6 +7527,9 @@
       "activities": []
     },
     "FinancialMovementsTest.AllocationReportContentTest": {
+      "activities": []
+    },
+    "FinancialMovementsTest.AnalyticalCustomerReportSelectionTest": {
       "activities": []
     },
     "FinancialMovementsTest.CustomerDiscountNoticeTest": {
@@ -7100,6 +7603,12 @@
     "FinancialMovementsTest.TreasuryLedgerCoverageTest": {
       "activities": []
     },
+    "GenralAccountantTest.AnalyticalAccountReportSelectionTest": {
+      "activities": []
+    },
+    "GenralAccountantTest.ClosedVoucherPreviewTest": {
+      "activities": []
+    },
     "GenralAccountantTest.VoucherContentTest": {
       "activities": []
     },
@@ -7161,6 +7670,9 @@
       "activities": []
     },
     "HumanResourcesTest.HrEndToEndTest": {
+      "activities": []
+    },
+    "HumanResourcesTest.HrHomeNavigationTest": {
       "activities": []
     },
     "HumanResourcesTest.HrMasterExportTest": {
@@ -7232,6 +7744,9 @@
       "taxes": [
         "NetBased"
       ]
+    },
+    "Invoice.AnalyticalStockMovementReportContentTest": {
+      "activities": []
     },
     "Invoice.CarShowroomSalesTest": {
       "activities": [
@@ -7333,6 +7848,10 @@
       "taxes": [
         "NetBased"
       ]
+    },
+    "Invoice.SalesDashboardContentTest": {
+      "activities": [],
+      "profile": true
     },
     "Invoice.SalesEndToEndTest": {
       "activities": []
@@ -7463,6 +7982,10 @@
     },
     "ProductsTest.UnitTest": {
       "activities": []
+    },
+    "Purches.PurchaseDashboardContentTest": {
+      "activities": [],
+      "profile": true
     },
     "Purches.PurchaseDocumentListValuesTest": {
       "activities": []
@@ -7674,6 +8197,9 @@
     "StoreTest.TransBetweenStoreTest": {
       "activities": []
     },
+    "StoreTest.TransferAcceptanceCoverageTest": {
+      "activities": []
+    },
     "StoreTest.WarehouseEndToEndTest": {
       "activities": []
     },
@@ -7698,11 +8224,11 @@
     {
       "methods": [
         "AddPurchesBillsByNameTest",
+        "AddInvoice",
         "AddInvoiceCash",
         "AddWithOutProduct",
-        "AddInvoice",
-        "AddPurchesBillsWithSaveBuutonTest",
-        "AddPurchesBillsByBarcodTest"
+        "AddPurchesBillsByBarcodTest",
+        "AddPurchesBillsWithSaveBuutonTest"
       ],
       "alias": false,
       "hr": false,
@@ -7711,28 +8237,28 @@
     },
     {
       "methods": [
+        "AddPurchesBillsByNameTest",
+        "TC_SI_011_AddItemByBarcode",
+        "AddInvoice",
+        "AddInvoiceCash",
+        "AddWithOutProduct",
         "TC_SI_016_SearchByArabicNameInAddItemsDialog",
         "TC_SI_007_CustomerOptionsAreAvailable",
         "TC_SI_029_NewInvoiceResetsCurrentInvoice",
-        "TC_SI_015_SearchByBarcodeInAddItemsDialog",
         "TC_SI_005_WarehouseOptionsAreAvailable",
-        "TC_SI_001_CreateCompleteSalesInvoice",
+        "TC_SI_015_SearchByBarcodeInAddItemsDialog",
         "TC_SI_008_SalesAgentOptionsAreAvailable",
         "TC_SI_010_PriceListOptionsAreAvailable",
+        "TC_SI_001_CreateCompleteSalesInvoice",
         "TC_SI_025_InvoiceWithPercentageDiscount",
-        "AddPurchesBillsByNameTest",
-        "TC_SI_011_AddItemByBarcode",
-        "AddInvoiceCash",
-        "AddWithOutProduct",
-        "AddInvoice",
-        "TC_SI_004_DefaultPaymentTypeIsCash",
-        "AddPurchesBillsWithSaveBuutonTest",
-        "TC_SI_026_InvoiceWithFixedDiscount",
-        "TC_SI_013_AddItemsFromDialog",
         "AddPurchesBillsByBarcodTest",
-        "TC_SI_014_FilterItemsByCategory",
-        "TC_SI_021_ToggleInvoiceFullscreen",
+        "TC_SI_026_InvoiceWithFixedDiscount",
+        "AddPurchesBillsWithSaveBuutonTest",
+        "TC_SI_013_AddItemsFromDialog",
         "TC_SI_012_AddItemByArabicName",
+        "TC_SI_004_DefaultPaymentTypeIsCash",
+        "TC_SI_021_ToggleInvoiceFullscreen",
+        "TC_SI_014_FilterItemsByCategory",
         "TC_SI_020_CreateCreditSalesInvoice",
         "TC_SI_028_EnterInvoiceComment"
       ],
@@ -7762,15 +8288,15 @@
     {
       "methods": [
         "DeleteAll",
-        "AddPurchesBillsByPriceWithOtherPayTest",
-        "AddPurchesBillsByPriceWithCashPayTest",
-        "TransToReturnPurchesOrder",
         "AddPurchesBillsByNameTest",
-        "AddWithOutProduct",
-        "AddWithOutSupplier",
+        "TransToReturnPurchesOrder",
         "PurchaseBillsTest",
-        "AddPurchesBillsWithSaveBuutonTest",
-        "AddPurchesBillsByBarcodTest"
+        "AddWithOutSupplier",
+        "AddWithOutProduct",
+        "AddPurchesBillsByPriceWithCashPayTest",
+        "AddPurchesBillsByPriceWithOtherPayTest",
+        "AddPurchesBillsByBarcodTest",
+        "AddPurchesBillsWithSaveBuutonTest"
       ],
       "alias": false,
       "hr": false,
@@ -7779,10 +8305,10 @@
     },
     {
       "methods": [
-        "matchingPhoneAndTransactionCodeKeepExactMovement",
         "conflictingPhoneAndOtherTransactionCodeExcludeBothInvoices",
         "phoneStatementMatchesOwnInvoicePointsBalanceAndTotals",
-        "earlierEndDateExcludesPreviouslyVisiblePointsMovement"
+        "earlierEndDateExcludesPreviouslyVisiblePointsMovement",
+        "matchingPhoneAndTransactionCodeKeepExactMovement"
       ],
       "alias": false,
       "hr": false,
@@ -7790,9 +8316,9 @@
       "reason": "محجوب: عيب رجوع نقاط الولاء يمنع التنظيف الآمن؛ الدليل محفوظ ولا يُحوّل إلى نجاح."
     }
   ],
-  "erpMethods": 1354,
-  "hrMethods": 152,
-  "sourceMethods": 1553,
+  "erpMethods": 1426,
+  "hrMethods": 154,
+  "sourceMethods": 1627,
   "legacyCompatibility": "Former root review paths resolve through path-aliases.json; review XML lives under its module. Advanced mode exposes review tools.",
   "intentionalNotExecuted": [
     {

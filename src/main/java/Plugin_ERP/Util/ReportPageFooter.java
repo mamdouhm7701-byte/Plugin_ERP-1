@@ -2,6 +2,7 @@
 package Plugin_ERP.Util;
 
 import Plugin_ERP.Util.PrintedInvoiceAssertions.Cell;
+
 import java.util.*;
 
 public final class ReportPageFooter {
@@ -49,7 +50,7 @@ public final class ReportPageFooter {
                                                 && Math.abs(c.y() - label.y()) < 5)
                         .sorted(Comparator.comparingDouble(Cell::x).reversed())
                         .toList();
-        if (footer.size() < 3 || !footer.get(1).text().strip().equals("/"))
+        if (footer.size() < 3 || !Set.of("/", "من").contains(footer.get(1).text().strip()))
             return OptionalInt.empty();
         try {
             int total = Integer.parseInt(footer.get(2).text().strip());

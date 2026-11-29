@@ -1,4 +1,26 @@
 {
+  "official_mcp_20261126": {
+    "url": "https://mcp.plugin-soft.com/mcp",
+    "scope": "plugin:read",
+    "status": "Official OAuth link verified; fresh app-server processes discovered 29 tools and authenticated reads succeeded",
+    "local_gateway": "Stopped and replaced in Codex configuration",
+    "chatgpt": "Use the same vendor-hosted connector URL"
+  },
+  "mcp_connector_20261126": {
+    "branch": "TestCodeex",
+    "head": "20688256bbf40d687caa617e54020da33e13865f",
+    "baseline_advanced": false,
+    "scope": "New mcp component with OAuth connection form and isolated Selenium account workers",
+    "reuse": [
+      "ApiLoginSession",
+      "VueComponentAccess",
+      "existing Selenium dependencies"
+    ],
+    "verification": "TypeScript and Java build; three local test groups including actual Java framing and UTF-8; live Binfares worker login/read; complete Codex OAuth link passed",
+    "live_erp_login": "Passed with existing Binfares local account; native worker read authenticated home; Codex OAuth callback and token exchange completed successfully",
+    "public_chatgpt_deployment": "Pending HTTPS host",
+    "unrelated_changes_preserved": true
+  },
   "schema_version": 1,
   "public_suite_simplification_20261126": {
     "branch": "TestCodeex",
@@ -3862,5 +3884,182 @@
     "regression_executed": false,
     "ci_executed": false,
     "baseline_advanced": false
+  },
+  "coverage_pdf_20261126": {
+    "pdf": "output/pdf/ERP_Project_Coverage_AR_2026-11-26.pdf",
+    "pages": 174,
+    "sha256": "2442a3ad2dab543a127b80ddfe9ba409ef12eef90de1fb9d0edd47f9164d6e5f",
+    "head": "20688256bbf40d687caa617e54020da33e13865f",
+    "branch": "TestCodeex",
+    "modules": 16,
+    "screens": 119,
+    "levels": 4,
+    "uniqueMethods": 1506,
+    "verified_pdf_method_identifiers": 1506,
+    "live_execution": false,
+    "baseline_advanced": false
+  },
+  "studio_suite_labels_20261126": {
+    "head": "20688256bbf40d687caa617e54020da33e13865f",
+    "branch": "TestCodeex",
+    "compared_baseline": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+    "baseline_advanced": false,
+    "scope": "Display labels, generated suite/test names, Studio quick-level descriptions",
+    "labels_updated": 36,
+    "entries_preserved": 139,
+    "unique_method_families_preserved": 1506,
+    "verification": "Studio TypeScript/production build passed; catalogue differs only in labels; 32 XML files differ only in suite/test names; no remaining class-name labels",
+    "evidence": "target/studio-labels-20261126/verification.json",
+    "live_execution": false,
+    "unrelated_changes_preserved": true
+  },
+  "coverage_resumption_20261127": {
+    "date": "2026-11-27",
+    "branch": "TestCodeex",
+    "source_head": "20688256bbf40d687caa617e54020da33e13865f",
+    "compared_baseline": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+    "baseline_advanced": false,
+    "scope": "User requested MD synchronization and resumed test coverage expansion. Selected the recorded credit-limit equality gap as the next bounded increment.",
+    "impact": "CreditLimitReportContentTest only for automation. Existing global and agent-filter selections run the new equality control. Four owned invoice/customer pairs use existing cleanup dependency order.",
+    "studio": "Existing launcher completed frontend and Java build. Local page HTTP 200 and authenticated state endpoint verified. No live suite started.",
+    "verification_log": "target/coverage-resume-20261127-build.log",
+    "live_qualification": "Pending for the new equality boundary.",
+    "evidence_limits": "Historical coverage counts and the 2026-11-26 PDF remain dated snapshots. General source baseline retained."
+  },
+  "coverage_depth_continuation_20261127": {
+    "date": "2026-11-27",
+    "branch": "TestCodeex",
+    "source_head": "20688256bbf40d687caa617e54020da33e13865f",
+    "compared_baseline": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+    "baseline_advanced": false,
+    "scope": "Continued coverage expansion after user rejected stopping at one boundary. Added monthly period boundaries, stock movement store switching and minimum-stock equality controls.",
+    "impact": "Three new TestNG method families and four invocations, existing fixtures and Page Objects, Regression XML, generated Studio catalogue, Arabic Allure descriptions, coverage-gap knowledge. Existing credit-limit equality retained.",
+    "catalog": {
+      "erpMethods": 1357,
+      "hrMethods": 152,
+      "uniqueMethods": 1509,
+      "entries": 139
+    },
+    "local_verification": "Java 21 build, catalogue generation, 11 focused local contracts and explicit new-method selection/description audit passed.",
+    "verification_log": "target/coverage-depth-20261127-contracts.log",
+    "audit": "target/coverage-depth-20261127-audit.json",
+    "generator_fix": "Quoted the Maven includeScope property in Update-Test-Suites.ps1 to preserve it as one PowerShell argument.",
+    "live_execution": false,
+    "remaining": "Live qualification of these new recipes, other stock transaction combinations, multi-month sales, and other gaps in REPORT_CONTENT_GAPS.csv. Deferred agent-commission scope retained.",
+    "purchase_follow_up": "Two existing purchase list methods now verify result restoration after clearing conflicting code/reference filters and after restoring the invoice day. Exact IDs, displayed values and existing browse-pair verification retained.",
+    "purchase_verification_log": "target/coverage-purchase-restore-20261127-contracts.log"
+  },
+  "product_component_fix_20261127": {
+    "head": "20688256bbf40d687caa617e54020da33e13865f",
+    "baseline_advanced": false,
+    "run": "276396ff-2094-41b4-bfe2-851888167f92",
+    "case": "ProductsTest.AddProductsTest.AddComponent",
+    "root_cause": "RawMaterial selected while attempting the finished-product-only components tab",
+    "fix": "Reuse ClickCompletedProduct before prTab; assert persisted type PerfectlyMade alongside component ID and quantity",
+    "verification": {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "evidence": "target/component-fix-20261127/surefire-reports",
+    "live_rerun": false,
+    "unrelated_changes_preserved": true
+  },
+  "cloud_demo_expansion_20261127": {
+    "head": "20688256bbf40d687caa617e54020da33e13865f",
+    "baseline_advanced": false,
+    "approval": "Current chat: Cloud / Demo, all permissions; test-owned data and cleanup",
+    "status": "IN_PROGRESS",
+    "inventory": "docs/testing/evidence/cloud-demo-screen-inventory-2026-11-27.json",
+    "registered_routes": 233,
+    "screen_families": 104,
+    "verified_rendered_routes": 100,
+    "company_run": "56757722-6a71-49ac-8958-090d9adeeb05",
+    "company_results": {
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "cleanup": "Data cleaned; owned branch deletion refused by identity guard; retained for investigation"
+    },
+    "contracts": {
+      "passed": 32,
+      "failed": 0,
+      "skipped": 0
+    },
+    "car_types_run": "97e379cd-06b2-4d95-a42e-ef355cc7b74f",
+    "car_types_result": "1 passed, 6 automation failures (browse allowlist corrected), 6 setup-skipped; backend endpoint 404 confirmed separately. Not qualified.",
+    "endpoint_evidence": "target/demo-screen-coverage-20261127/endpoint-probe.json",
+    "recovery_retained": "target/basic-data-attempts/08e39124-23b.json",
+    "implemented_pending_live": [
+      "CarTypes CRUD/list",
+      "TaxTypes CRUD/list",
+      "LoyaltySettings readback/reload"
+    ],
+    "remaining": "All functional gaps, activity applicability and previous report additions still require qualification. No overall completion claimed."
+  },
+  "cloud_demo_expansion_20261129": {
+    "date": "2026-11-29",
+    "head": "20688256bbf40d687caa617e54020da33e13865f",
+    "compared_baseline": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+    "baseline_advanced": false,
+    "status": "IN_PROGRESS",
+    "catalog": {
+      "erpMethods": 1415,
+      "hrMethods": 154,
+      "uniqueMethods": 1569,
+      "entries": 150
+    },
+    "screen_families": {
+      "erp": 104,
+      "hr": 18,
+      "erp_without_documented_mapping": 17
+    },
+    "monthly_replay": {
+      "run": "a47d6030-ea59-462e-bbdb-b8ba9351c945",
+      "passed": 6,
+      "cleaned": true
+    },
+    "analytical_replay": {
+      "run": "75960f7b-2053-4a4f-9230-1b2763c4b039",
+      "passed": 2,
+      "cleaned": true
+    },
+    "classification_correction": "Monthly customer filter caption is not a data row; prior application-failure classification withdrawn. Analytical output is KPI, not ordinary detail rows.",
+    "company_cleanup": "Resolved: exact owned branch already absent, complete stable-pagination proof; no repeated delete.",
+    "car_scope": "User-confirmed CarShowroom, still HTTP404 in verified activity; journals retained. TaxTypes complete suite not started.",
+    "hr_home": {
+      "run": "74c25ff6-0da8-448e-bb38-45be30a37ed8",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cleaned": true
+    },
+    "remaining": "19 ERP mapping gaps, deeper per-screen/provider coverage, Car endpoints and recovery, HR home qualification. No overall completion.",
+    "active_scope": "ERP only; user explicitly excluded HR from further expansion/review/live runs on 2026-11-29. Preserve completed HR changes and evidence.",
+    "erp_scoped_control_probe": {
+      "observations": 103,
+      "elementScopedScreens": 82,
+      "unverified": 21,
+      "evidence": "target/demo-screen-coverage-20261127/scoped-rendered-screens.json",
+      "limit": "Component/control probing failures and redirects remain unverified; do not infer successful functional access from mounted route metadata alone."
+    },
+    "transfer_acceptance": {
+      "methodFamilies": 4,
+      "run": "3cd59715-943d-4bb7-8161-0ac16e9ff9a4",
+      "status": "PARTIAL_LIVE_QUALIFICATION",
+      "localPlanningContractsPassed": 13,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "cleaned": true,
+      "fixtureStatus": "Automatically Accepted in same-branch transfers; no approval transition executed."
+    },
+    "mediator_system": {
+      "status": "IMPLEMENTED_PENDING_LIVE_QUALIFICATION",
+      "sourceMethodFamilies": 13,
+      "localFixtureContractsPassed": 33,
+      "localPlanningContractsPassed": 8
+    }
   }
 }

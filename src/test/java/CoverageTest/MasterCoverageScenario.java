@@ -37,7 +37,7 @@ public abstract class MasterCoverageScenario extends BasicDataScenarioTest {
                 java.util.concurrent.ThreadLocalRandom.current().nextInt(7000000, 9999999));
     }
 
-    private Map<String, Object> seedValues() {
+    protected Map<String, Object> seedValues() {
         return table()
                 ? fields("code", newCode(), "chairsCount", 4)
                 : tree()

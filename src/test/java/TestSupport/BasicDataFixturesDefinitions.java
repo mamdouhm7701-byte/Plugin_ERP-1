@@ -5,6 +5,7 @@ package TestSupport;
 import static TestSupport.BasicDataFixtures.fields;
 
 import TestSupport.BasicDataFixtures.Record;
+
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.UUID;
@@ -25,6 +26,10 @@ final class BasicDataFixturesDefinitions {
     }
 
     Record account(String key, String parentRole, boolean distributable) {
+        return account(key, parentRole, distributable, "Budget");
+    }
+
+    Record account(String key, String parentRole, boolean distributable, String finalAccountType) {
         var slot = data.accounts.account(parentRole, data.fixtureKey("account-sub-" + key));
         Record parent =
                 data.fixture(
@@ -40,7 +45,7 @@ final class BasicDataFixturesDefinitions {
                                 "nature",
                                 "Debit",
                                 "finalAccountType",
-                                "Budget",
+                                finalAccountType,
                                 "level",
                                 1,
                                 "isDistributable",
@@ -64,7 +69,7 @@ final class BasicDataFixturesDefinitions {
                         "code",
                         parent.values().get("code") + slot.childSuffix(),
                         "finalAccountType",
-                        "Budget",
+                        finalAccountType,
                         "parentId",
                         parent.id(),
                         "level",

@@ -2,12 +2,36 @@
  */
 package SuiteSupport;
 
-import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.*;
 
+import java.util.*;
+
 public final class BusinessSuiteSchedulingTest {
+    @Test
+    public void aggregateAndUnsavedSettingsChecksKeepTheirExclusiveStage() {
+        var classes =
+                List.of(
+                        "Invoice.SalesDashboardContentTest",
+                        "Purches.PurchaseDashboardContentTest",
+                        "CoverageTest.BranchSettingsReadbackTest",
+                        "CoverageTest.CompanySettingsReadbackTest",
+                        "CoverageTest.LoyaltySettingsReadbackTest");
+        var input = new XmlSuite();
+        input.setName("Aggregate and settings isolation");
+        new XmlTest(input).setXmlClasses(classes.stream().map(XmlClass::new).toList());
+        var planned = BusinessSuiteScheduling.partition(List.of(input), 6);
+        Assert.assertEquals(planned.size(), 1);
+        Assert.assertEquals(planned.getFirst().getThreadCount(), 1);
+        Assert.assertEquals(planned.getFirst().getParallel(), XmlSuite.ParallelMode.NONE);
+        Assert.assertEquals(
+                planned.getFirst().getTests().getFirst().getXmlClasses().stream()
+                        .map(XmlClass::getName)
+                        .collect(java.util.stream.Collectors.toSet()),
+                Set.copyOf(classes));
+    }
+
     @Test
     public void businessPlanKeepsEveryCaseWhenBrowserLimitChanges() throws Exception {
         for (var activity :

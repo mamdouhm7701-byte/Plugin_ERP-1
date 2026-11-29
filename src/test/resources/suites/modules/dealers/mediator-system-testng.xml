@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: نظام الوسيط؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="نظام الوسيط" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+    </listeners>
+    <test name="نظام الوسيط" preserve-order="true">
+        <classes>
+            <class name="CoverageTest.MediatorSystemCoverageTest">
+                <methods>
+                    <include name="abandoningEditKeepsAllSavedMediatorDetails" />
+                    <include name="abandoningFormDoesNotSaveMediator" />
+                    <include name="cancelDeletionKeepsOwnedMediator" />
+                    <include name="confirmedDeletionPreservesOtherOwnedMediator" />
+                    <include name="createsAndReopensBothMediatorTypesWithExactDetails" />
+                    <include name="editsOwnedMediatorWithoutCreatingAnotherRecord" />
+                    <include name="missingRequiredFieldCannotPersist" />
+                </methods>
+            </class>
+            <class name="CoverageTest.MediatorSystemListValuesTest">
+                <methods>
+                    <include name="ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="clearingSearchRestoresBothRecordsWithCorrectCodes" />
+                    <include name="descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="exactNameSearchShowsOnlySelectedRecord" />
+                    <include name="listMatchesBothOwnedNamesAndCodes" />
+                    <include name="missingNameSearchReturnsNoRecords" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

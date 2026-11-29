@@ -15,7 +15,7 @@ Push-Location $taskProject
 try {
  & mvn --batch-mode --no-transfer-progress "-Derp.build.directory=$taskBuild" -DskipTests test-compile
  if($LASTEXITCODE -ne 0){throw 'Local compilation failed; suite files were not regenerated.'}
- & mvn --batch-mode --no-transfer-progress dependency:build-classpath -Dmdep.includeScope=test "-Dmdep.outputFile=$taskBuild/dependencies.txt"
+ & mvn --batch-mode --no-transfer-progress dependency:build-classpath '-Dmdep.includeScope=test' "-Dmdep.outputFile=$taskBuild/dependencies.txt"
  if($LASTEXITCODE -ne 0){throw 'Could not resolve the local test classpath.'}
  $taskCp=(Join-Path $taskBuild 'test-classes')+';'+(Join-Path $taskBuild 'classes')+';'+(Get-Content -LiteralPath (Join-Path $taskBuild 'dependencies.txt') -Raw).Trim()
  $taskHelpers=Join-Path $taskBuild 'catalog-helper'

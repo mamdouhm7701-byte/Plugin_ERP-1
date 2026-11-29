@@ -2,8 +2,10 @@
 package TestSupport;
 
 import Plugin_ERP.Util.DisplayedTableRow;
-import java.util.*;
+
 import org.openqa.selenium.*;
+
+import java.util.*;
 
 public final class MasterSortFailureEvidence {
     private MasterSortFailureEvidence() {}
@@ -41,5 +43,17 @@ public final class MasterSortFailureEvidence {
                 && expected.size() == actual.size()
                 && new HashSet<>(expected).equals(new HashSet<>(actual))
                 && !expected.equals(actual);
+    }
+
+    /** Keep foreign rows as evidence while evaluating only the complete owned dataset. */
+    public static Map<String, Object> withOwnedCodeScope(Map<String, Object> state) {
+        if (!(state.get("expectedCodes") instanceof List<?> expected))
+            throw new IllegalArgumentException("Expected owned codes are required");
+        var scoped = new LinkedHashMap<>(state);
+        Object actual = state.get("actualCodes");
+        scoped.put("allVisibleCodes", actual);
+        if (actual instanceof List<?> values)
+            scoped.put("actualCodes", values.stream().filter(expected::contains).toList());
+        return scoped;
     }
 }

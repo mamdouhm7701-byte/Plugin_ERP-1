@@ -3,6 +3,11 @@
 <suite name="HR Smoke" parallel="none">
     <test name="Employee creation">
         <classes>
+            <class name="HumanResourcesTest.HrHomeNavigationTest">
+                <methods>
+                    <include name="employeesMenuKeepsAuthenticatedHrSession"/>
+                </methods>
+            </class>
             <class name="HumanResourcesTest.HrEmployeeLifecycleTest">
                 <methods>
                     <include name="createsEmployeeWithSelectedReferences"/>

@@ -12,6 +12,8 @@
                     <include name="conflictingAgentRemovesPreviouslyVisibleCustomer" />
                     <include name="customerMonthMatchesIndependentNetAndOtherMonthsAreZero" />
                     <include name="earlierEndDateRemovesPreviouslyVisibleMonthlySale" />
+                    <include name="invoiceDayIsIncludedAtBothDateBoundaries" />
+                    <include name="laterStartDateRemovesPreviouslyVisibleMonthlySale" />
                     <include name="matchingAgentKeepsOwnCustomerAndAllMonthlyTotals" />
                 </methods>
             </class>

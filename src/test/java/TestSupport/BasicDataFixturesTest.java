@@ -7,6 +7,26 @@ import org.testng.annotations.Test;
 
 public class BasicDataFixturesTest {
     @Test
+    public void incomeAccountsKeepTheirClassificationAndDoNotReuseBudgetParents() {
+        var api = new BasicDataFixturesApiStub();
+        try (var data = new BasicDataFixtures(api.driver())) {
+            var income = data.incomeStatementAccount("same-role");
+            var budget = data.account("same-role");
+            Assert.assertNotEquals(
+                    income.values().get("parentId"), budget.values().get("parentId"));
+            Assert.assertEquals(data.read(income).get("finalAccountType"), "IncomeList");
+            Assert.assertEquals(data.read(budget).get("finalAccountType"), "Budget");
+            Assert.assertEquals(
+                    api.records.get(income.values().get("parentId")).get("finalAccountType"),
+                    "IncomeList");
+            Assert.assertEquals(
+                    api.records.get(budget.values().get("parentId")).get("finalAccountType"),
+                    "Budget");
+        }
+        Assert.assertTrue(api.records.isEmpty());
+    }
+
+    @Test
     public void voucherRolesShareOnlyParentsAndDeleteVouchersBeforeAccounts() {
         var stub = new BasicDataFixturesApiStub();
         try (var data = new BasicDataFixtures(stub.driver())) {
@@ -90,6 +110,13 @@ public class BasicDataFixturesTest {
         try (var data = new BasicDataFixtures(api.driver())) {
             data.fixture("owned-casting", "CastingTypes", BasicDataFixtures.fields());
             data.fixture("owned-color", "CarColors", BasicDataFixtures.fields());
+            data.fixture("owned-car-type", "CarTypes", BasicDataFixtures.fields());
+            data.fixture(
+                    "owned-mediator",
+                    "MediatorSystems",
+                    BasicDataFixtures.fields("mediatorType", "Customers"));
+            data.fixture(
+                    "owned-tax-type", "TaxTypes", BasicDataFixtures.fields("taxPercentage", 15));
             data.fixture("owned-cement", "CementTypes", BasicDataFixtures.fields());
             data.fixture("owned-temperature", "MaxTemperatures", BasicDataFixtures.fields());
             data.fixture("owned-concrete-car", "Cars", BasicDataFixtures.fields());

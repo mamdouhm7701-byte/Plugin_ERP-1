@@ -1,12 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- شرح الملف: كل شاشات — الإعدادات والصلاحيات؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!-- شرح الملف: الإعدادات والصلاحيات — جميع الاختبارات؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="كل شاشات — الإعدادات والصلاحيات" parallel="none" configfailurepolicy="continue">
+<suite name="الإعدادات والصلاحيات — جميع الاختبارات" parallel="none" configfailurepolicy="continue">
     <listeners>
         <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
     </listeners>
-    <test name="كل شاشات — الإعدادات والصلاحيات" preserve-order="true">
+    <test name="الإعدادات والصلاحيات — جميع الاختبارات" preserve-order="true">
         <classes>
+            <class name="CoverageTest.BranchSettingsReadbackTest">
+                <methods>
+                    <include name="nameFieldMatchesOwnedBranchIdentity" />
+                    <include name="reloadDiscardsUnsavedBranchNameAndKeepsPolicies" />
+                    <include name="visiblePolicyMatchesRequestedBranchConfiguration" />
+                </methods>
+            </class>
+            <class name="CoverageTest.CompanySettingsReadbackTest">
+                <methods>
+                    <include name="eachCompanyFieldMatchesItsSavedValue" />
+                    <include name="reloadingUnsavedCompanyNamePreservesStoredIdentity" />
+                </methods>
+            </class>
+            <class name="CoverageTest.LoyaltySettingsReadbackTest">
+                <methods>
+                    <include name="conversionFieldMatchesItsSavedValue" />
+                    <include name="reloadDiscardsUnsavedConversionChange" />
+                </methods>
+            </class>
             <class name="CoverageTest.PermissionsCoverageTest">
                 <methods>
                     <include name="restrictedUserCannotOpenProtectedRouteOrReadApi" />

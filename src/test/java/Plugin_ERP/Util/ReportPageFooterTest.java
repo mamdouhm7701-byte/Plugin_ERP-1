@@ -2,11 +2,38 @@
 package Plugin_ERP.Util;
 
 import Plugin_ERP.Util.PrintedInvoiceAssertions.Cell;
-import java.util.*;
+
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import java.util.*;
+
 public final class ReportPageFooterTest {
+    @Test
+    public void acceptsArabicOfSeparatorWithoutAcceptingOtherWordsOrInvalidTotals() {
+        for (String separator : List.of("من", "/"))
+            Assert.assertEquals(
+                    ReportPageFooter.totalPages(
+                                    List.of(
+                                            cell("صفحة", 100, 500), cell("1", 89, 500),
+                                            cell(separator, 78, 500), cell("4", 67, 500)))
+                            .orElseThrow(),
+                    4);
+        for (String separator : List.of("إلى", "حساب"))
+            Assert.assertTrue(
+                    ReportPageFooter.totalPages(
+                                    List.of(
+                                            cell("صفحة", 100, 500), cell("1", 89, 500),
+                                            cell(separator, 78, 500), cell("4", 67, 500)))
+                            .isEmpty());
+        Assert.assertTrue(
+                ReportPageFooter.totalPages(
+                                List.of(
+                                        cell("صفحة", 100, 500), cell("5", 89, 500),
+                                        cell("من", 78, 500), cell("4", 67, 500)))
+                        .isEmpty());
+    }
+
     private Cell cell(String text, double x, double y) {
         return new Cell(text, x, y, 10, 16, "document");
     }

@@ -1,4 +1,4 @@
-/* شرح الملف: يراجع عميلًا رصيده أكبر من الحد الائتماني، وعميلًا أقل من الحد، وعميلًا متجاوزًا يتبع مندوبًا آخر. يطابق كود العميل واسمه ورصيده وحده، ثم يختبر فلتر المندوب بحالة مستقلة. تُجهز الفواتير مرة واحدة للمراجعتين وتُنظف بعدها. */
+/* شرح الملف: يراجع عميلًا رصيده أكبر من الحد الائتماني، وعميلًا أقل من الحد، وعميلًا متجاوزًا يتبع مندوبًا آخر. يطابق كود العميل واسمه ورصيده وحده، ثم يختبر فلتر المندوب بحالة مستقلة. تُستبعد حالة مساواة الرصيد بالحد في التقرير العام وفلتر المندوب. تُجهز الفواتير مرة واحدة للمراجعتين وتُنظف بعدها. */
 package Invoice;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
@@ -12,7 +12,7 @@ import org.testng.annotations.Test;
 public final class CreditLimitReportContentTest extends SalesScenarioTest {
     private record Source(String name, String code, String agent, String limit, String balance) {}
 
-    private Source exceeded, belowLimit, otherAgent;
+    private Source exceeded, belowLimit, equalToLimit, otherAgent;
     private final java.util.List<SalesTestData.Record> invoices = new java.util.ArrayList<>();
     private final java.util.List<SalesTestData.Record> customers = new java.util.ArrayList<>();
 
@@ -22,6 +22,8 @@ public final class CreditLimitReportContentTest extends SalesScenarioTest {
         var selectedAgent = data.agent();
         data.beginScenario();
         belowLimit = createCustomer("1000", selectedAgent);
+        data.beginScenario();
+        equalToLimit = createCustomer(salesNet("300"), selectedAgent);
         data.beginScenario();
         otherAgent = createCustomer("50", null);
     }
@@ -69,6 +71,7 @@ public final class CreditLimitReportContentTest extends SalesScenarioTest {
             assertRow(report, exceeded);
             assertRow(report, otherAgent);
             ReportTableAssertions.excludes(report.cells(), belowLimit.name());
+            ReportTableAssertions.excludes(report.cells(), equalToLimit.name());
         }
     }
 
@@ -80,6 +83,7 @@ public final class CreditLimitReportContentTest extends SalesScenarioTest {
             report.show("استعراض");
             assertRow(report, exceeded);
             ReportTableAssertions.excludes(report.cells(), belowLimit.name());
+            ReportTableAssertions.excludes(report.cells(), equalToLimit.name());
             ReportTableAssertions.excludes(report.cells(), otherAgent.name());
         }
     }

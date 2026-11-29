@@ -1,0 +1,2901 @@
+{
+  "environment": "Cloud",
+  "tenant": "Demo",
+  "workspace": "HR",
+  "completion": "IN_PROGRESS",
+  "screenFamilies": 18,
+  "technicalRoutes": [
+    "/host-access"
+  ],
+  "evidenceLimits": [
+    "Authenticated mounted routes establish access, not functional passes.",
+    "Original controls include global layout controls; scope fresh control observations to the route component.",
+    "Shared movement, payroll and report suite methods are not blindly assigned to every related screen.",
+    "Historical Arabic coverage notes are dated evidence and do not qualify the current source revision."
+  ],
+  "screens": [
+    {
+      "route": "/employees",
+      "renderObservation": {
+        "authenticated": true,
+        "tableHeaders": [
+          "الكود (Click to sort Ascending)",
+          "الاسم (Click to sort Ascending)",
+          "الإدارة (Click to sort Ascending)",
+          "القسم (Click to sort Ascending)",
+          "الوظيفة (Click to sort Ascending)",
+          "رقم الجوال (Click to sort Ascending)",
+          ""
+        ],
+        "buttons": [
+          {
+            "type": "button",
+            "disabled": false,
+            "text": "إضافة موظفييـن من ملف إكسيل"
+          },
+          {
+            "type": "button",
+            "disabled": false,
+            "text": "تحميل ملف الإكسيل"
+          },
+          {
+            "type": "button",
+            "disabled": false,
+            "text": "عرض التصفية"
+          },
+          {
+            "type": "button",
+            "disabled": false,
+            "text": "إضافة"
+          },
+          {
+            "type": "submit",
+            "disabled": false,
+            "text": ""
+          },
+          {
+            "type": "button",
+            "disabled": false,
+            "text": ""
+          },
+          {
+            "type": "button",
+            "disabled": false,
+            "text": "1"
+          }
+        ],
+        "route": "/employees",
+        "inputs": [
+          {
+            "name": "",
+            "type": "select-one",
+            "id": "perPageSelect"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_0"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_1"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_2"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_3"
+          },
+          {
+            "name": "",
+            "type": "search",
+            "id": ""
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_0"
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_1"
+          },
+          {
+            "name": "is-vertical-menu-collapsed",
+            "type": "checkbox",
+            "id": "__BVID__147"
+          },
+          {
+            "name": "is-menu-visible",
+            "type": "checkbox",
+            "id": "__BVID__148"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_0"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_1"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_2"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_3"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_0"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_1"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_2"
+          }
+        ],
+        "metaTitle": "الموظفيـن",
+        "titles": [
+          "الموظفيـن"
+        ]
+      },
+      "sourceMappedMethods": [
+        "HumanResourcesTest.HrEmployeeAccountingLinkTest#assignsEmployeeAccountingLink",
+        "HumanResourcesTest.HrEmployeeAccountingLinkTest#clearsOptionalEmployeeAccountingLink",
+        "HumanResourcesTest.HrEmployeeAccountingLinkTest#reopensEmployeeAccountingLink",
+        "HumanResourcesTest.HrEmployeeDependentsTest#addsDependent",
+        "HumanResourcesTest.HrEmployeeDependentsTest#createsEmployeeWithInitialDependent",
+        "HumanResourcesTest.HrEmployeeDependentsTest#displaysDependentColumns",
+        "HumanResourcesTest.HrEmployeeDependentsTest#rejectsInvalidDependentNumber",
+        "HumanResourcesTest.HrEmployeeDependentsTest#rejectsMissingDependentName",
+        "HumanResourcesTest.HrEmployeeDependentsTest#removesDependent",
+        "HumanResourcesTest.HrEmployeeDependentsTest#updatesDependentField",
+        "HumanResourcesTest.HrEmployeeDependentsTest#updatesDependentName",
+        "HumanResourcesTest.HrEmployeeDependentsTest#updatesDependentPhone",
+        "HumanResourcesTest.HrEmployeeDocumentsTest#cancelsPendingEmployeeAttachment",
+        "HumanResourcesTest.HrEmployeeDocumentsTest#rejectsOversizedEmployeeAttachment",
+        "HumanResourcesTest.HrEmployeeDocumentsTest#rejectsUnsupportedEmployeeAttachment",
+        "HumanResourcesTest.HrEmployeeDocumentsTest#savesEmployeeAttachment",
+        "HumanResourcesTest.HrEmployeeDocumentsTest#savesEmployeePhoto",
+        "HumanResourcesTest.HrEmployeeExportTest#employeeExcelContainsEveryColumn",
+        "HumanResourcesTest.HrEmployeeFiltersTest#filterReturnsMatchingEmployee",
+        "HumanResourcesTest.HrEmployeeFiltersTest#hidingFiltersResetsTheirValues",
+        "HumanResourcesTest.HrEmployeeFiltersTest#statusFilterSeparatesActiveAndSuspended",
+        "HumanResourcesTest.HrEmployeeImportTest#downloadsEmployeeTemplate",
+        "HumanResourcesTest.HrEmployeeImportTest#importsOneOwnedEmployee",
+        "HumanResourcesTest.HrEmployeeImportTest#rejectsImportWithoutFile",
+        "HumanResourcesTest.HrEmployeeImportTest#rejectsInvalidEmployeeWorkbook",
+        "HumanResourcesTest.HrEmployeeImportTest#rejectsUnsupportedFile",
+        "HumanResourcesTest.HrEmployeeLifecycleTest#cancellingDeleteKeepsEmployee",
+        "HumanResourcesTest.HrEmployeeLifecycleTest#createsEmployeeWithSelectedReferences",
+        "HumanResourcesTest.HrEmployeeLifecycleTest#createsEmployeeWithoutOptionalGender",
+        "HumanResourcesTest.HrEmployeeLifecycleTest#deletesUnusedEmployee",
+        "HumanResourcesTest.HrEmployeeLifecycleTest#displaysEmployeeReferencesInTheirColumns",
+        "HumanResourcesTest.HrEmployeeLifecycleTest#rejectsMissingRequiredField",
+        "HumanResourcesTest.HrEmployeeLifecycleTest#reopensEmployeeValues",
+        "HumanResourcesTest.HrEmployeeLifecycleTest#updatesEmployeeBasicSalary",
+        "HumanResourcesTest.HrEmployeeLifecycleTest#updatesEmployeeName",
+        "HumanResourcesTest.HrEmployeePersonalFieldsTest#rejectsInvalidEmail",
+        "HumanResourcesTest.HrEmployeePersonalFieldsTest#reopensPersonalField",
+        "HumanResourcesTest.HrEmployeePersonalFieldsTest#updatesEmployeeDate",
+        "HumanResourcesTest.HrEmployeePersonalFieldsTest#updatesEmployeeEnglishName",
+        "HumanResourcesTest.HrEmployeePersonalFieldsTest#updatesEmployeeGender",
+        "HumanResourcesTest.HrEmployeePersonalFieldsTest#updatesEmployeeOption",
+        "HumanResourcesTest.HrEmployeePersonalFieldsTest#updatesEmployeeReference",
+        "HumanResourcesTest.HrEmployeePersonalFieldsTest#updatesEmployeeWorkStatus",
+        "HumanResourcesTest.HrEmployeePersonalFieldsTest#updatesPersonalField",
+        "HumanResourcesTest.HrEmployeeReportFiltersTest#referenceFilterIncludesOnlyItsEmployee",
+        "HumanResourcesTest.HrEmployeeReportFiltersTest#statusFilterMatchesEmployeeWorkStatus",
+        "HumanResourcesTest.HrEmployeeSalaryItemsTest#addsSalaryItemToEmployee",
+        "HumanResourcesTest.HrEmployeeSalaryItemsTest#createsEmployeeWithInitialSalaryItem",
+        "HumanResourcesTest.HrEmployeeSalaryItemsTest#displaysEmployeeSalaryItemColumns",
+        "HumanResourcesTest.HrEmployeeSalaryItemsTest#rejectsDuplicateSalaryItem",
+        "HumanResourcesTest.HrEmployeeSalaryItemsTest#rejectsZeroSalaryItemValue",
+        "HumanResourcesTest.HrEmployeeSalaryItemsTest#removesEmployeeSalaryItem",
+        "HumanResourcesTest.HrEmployeeSalaryItemsTest#updatesEmployeeSalaryItemValue",
+        "HumanResourcesTest.HrEmployeeVacationBalanceTest#addsVacationBalance",
+        "HumanResourcesTest.HrEmployeeVacationBalanceTest#createsEmployeeWithInitialVacationBalance",
+        "HumanResourcesTest.HrEmployeeVacationBalanceTest#displaysVacationBalanceColumns",
+        "HumanResourcesTest.HrEmployeeVacationBalanceTest#rejectsDeletingUsedVacationBalance",
+        "HumanResourcesTest.HrEmployeeVacationBalanceTest#rejectsDuplicateVacationBalance",
+        "HumanResourcesTest.HrEmployeeVacationBalanceTest#rejectsMissingVacationType",
+        "HumanResourcesTest.HrEmployeeVacationBalanceTest#rejectsNonPositiveBalance",
+        "HumanResourcesTest.HrEmployeeVacationBalanceTest#removesUnusedVacationBalance",
+        "HumanResourcesTest.HrEmployeeVacationBalanceTest#updatesVacationBalance"
+      ],
+      "sourceMappedSuites": [
+        "suites/hr/screens/employees-testng.xml"
+      ],
+      "relatedSuitesRequiringPerProviderReview": [],
+      "historicalEvidence": {
+        "route": "/employees",
+        "name": "الموظفون",
+        "coverage_status": "نفذت بيانات الموظف وتبويبات بنود الراتب والتابعين وأرصدة الإجازات، والحقول والفلاتر والربط والمرفقات والاستيراد والتصدير؛ الحالات المصححة أعيدت حيًا؛ تفاصيل العيوب في النتيجة النهائية",
+        "needed": "متابعة عيوب التطبيق المثبتة في KNOWN_ISSUES_AR.md وإعادة الحالات المرتبطة بعد الإصلاح؛ مراجعة الأرقام التي لا ترجع بيانات تظل غير معتمدة"
+      },
+      "qualification": "CURRENT_FUNCTIONAL_REQUALIFICATION_OPEN",
+      "remaining": "Review controls within the route component, provider-specific mappings, permissions and business boundaries; execute the assessed scope."
+    },
+    {
+      "route": "/nationalties",
+      "renderObservation": {
+        "authenticated": true,
+        "tableHeaders": [
+          "الكود (Click to sort Ascending)",
+          "الاسم (Click to sort Ascending)",
+          "الملاحظات (Click to sort Ascending)",
+          ""
+        ],
+        "buttons": [
+          {
+            "type": "button",
+            "disabled": false,
+            "text": "إضافة"
+          },
+          {
+            "type": "submit",
+            "disabled": false,
+            "text": ""
+          },
+          {
+            "type": "button",
+            "disabled": false,
+            "text": "1"
+          }
+        ],
+        "route": "/nationalties",
+        "inputs": [
+          {
+            "name": "",
+            "id": "__BVID__317",
+            "placeholder": "بحث ....",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "type": "select-one",
+            "id": "perPageSelect"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_0"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_1"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_2"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_3"
+          },
+          {
+            "name": "",
+            "type": "search",
+            "id": ""
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_0"
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_1"
+          },
+          {
+            "name": "is-vertical-menu-collapsed",
+            "type": "checkbox",
+            "id": "__BVID__147"
+          },
+          {
+            "name": "is-menu-visible",
+            "type": "checkbox",
+            "id": "__BVID__148"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_0"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_1"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_2"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_3"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_0"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_1"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_2"
+          }
+        ],
+        "metaTitle": "الجنسيات",
+        "titles": [
+          "الجنسيات"
+        ]
+      },
+      "sourceMappedMethods": [
+        "HumanResourcesTest.HrMasterExportTest#excelContainsAllOwnedDefinitionValues",
+        "HumanResourcesTest.HrMasterFieldsTest#automaticDefinitionCodeIsReadOnly",
+        "HumanResourcesTest.HrMasterFieldsTest#createsDefinitionWithoutEnglishName",
+        "HumanResourcesTest.HrMasterFieldsTest#updatesDefinitionEnglishName",
+        "HumanResourcesTest.HrMasterLifecycleTest#cancelDeleteKeepsDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#clearingSearchRestoresDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#createsDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#deletesUnusedDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#displaysDefinitionValues",
+        "HumanResourcesTest.HrMasterLifecycleTest#missingArabicNameCannotCreateDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#reopensDefinitionValues",
+        "HumanResourcesTest.HrMasterLifecycleTest#searchesByArabicName",
+        "HumanResourcesTest.HrMasterLifecycleTest#searchesByCode",
+        "HumanResourcesTest.HrMasterLifecycleTest#searchesByEnglishName",
+        "HumanResourcesTest.HrMasterLifecycleTest#unmatchedSearchIsEmpty",
+        "HumanResourcesTest.HrMasterLifecycleTest#updatesDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#updatesDefinitionNotes",
+        "HumanResourcesTest.HrMasterTableTest#nextPageContainsRemainingDefinitionsWithoutDuplicates",
+        "HumanResourcesTest.HrMasterTableTest#sortsDefinitionNamesAscending",
+        "HumanResourcesTest.HrMasterTableTest#sortsDefinitionNamesDescending"
+      ],
+      "sourceMappedSuites": [
+        "suites/hr/screens/hr-master-lifecycle-testng.xml"
+      ],
+      "relatedSuitesRequiringPerProviderReview": [],
+      "historicalEvidence": {
+        "route": "/nationalties",
+        "name": "الجنسيات",
+        "coverage_status": "نفذت عمليات التعريف وحقوله واستعراضه وبحثه وترتيبه وصفحاته وإكسيله بحالات مستقلة ونجحت في الحزمة المجمعة",
+        "needed": "التحقق خاص بالحساب المستخدم؛ صلاحيات الأدوار الأخرى غير معتمدة بهذا التشغيل"
+      },
+      "qualification": "CURRENT_FUNCTIONAL_REQUALIFICATION_OPEN",
+      "remaining": "Review controls within the route component, provider-specific mappings, permissions and business boundaries; execute the assessed scope."
+    },
+    {
+      "route": "/marital-status",
+      "renderObservation": {
+        "authenticated": true,
+        "tableHeaders": [
+          "الكود (Click to sort Ascending)",
+          "الاسم (Click to sort Ascending)",
+          "الملاحظات (Click to sort Ascending)",
+          ""
+        ],
+        "buttons": [
+          {
+            "type": "button",
+            "disabled": false,
+            "text": "إضافة"
+          },
+          {
+            "type": "submit",
+            "disabled": false,
+            "text": ""
+          },
+          {
+            "type": "button",
+            "disabled": false,
+            "text": "1"
+          }
+        ],
+        "route": "/marital-status",
+        "inputs": [
+          {
+            "name": "",
+            "id": "__BVID__353",
+            "placeholder": "بحث ....",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "type": "select-one",
+            "id": "perPageSelect"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_0"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_1"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_2"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_3"
+          },
+          {
+            "name": "",
+            "type": "search",
+            "id": ""
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_0"
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_1"
+          },
+          {
+            "name": "is-vertical-menu-collapsed",
+            "type": "checkbox",
+            "id": "__BVID__147"
+          },
+          {
+            "name": "is-menu-visible",
+            "type": "checkbox",
+            "id": "__BVID__148"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_0"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_1"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_2"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_3"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_0"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_1"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_2"
+          }
+        ],
+        "metaTitle": "الحالة الإجتماعية",
+        "titles": [
+          "الحالة الإجتماعية"
+        ]
+      },
+      "sourceMappedMethods": [
+        "HumanResourcesTest.HrMasterExportTest#excelContainsAllOwnedDefinitionValues",
+        "HumanResourcesTest.HrMasterFieldsTest#createsDefinitionWithoutEnglishName",
+        "HumanResourcesTest.HrMasterFieldsTest#updatesDefinitionCode",
+        "HumanResourcesTest.HrMasterFieldsTest#updatesDefinitionEnglishName",
+        "HumanResourcesTest.HrMasterLifecycleTest#cancelDeleteKeepsDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#clearingSearchRestoresDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#createsDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#deletesUnusedDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#displaysDefinitionValues",
+        "HumanResourcesTest.HrMasterLifecycleTest#missingArabicNameCannotCreateDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#reopensDefinitionValues",
+        "HumanResourcesTest.HrMasterLifecycleTest#searchesByArabicName",
+        "HumanResourcesTest.HrMasterLifecycleTest#searchesByCode",
+        "HumanResourcesTest.HrMasterLifecycleTest#searchesByEnglishName",
+        "HumanResourcesTest.HrMasterLifecycleTest#unmatchedSearchIsEmpty",
+        "HumanResourcesTest.HrMasterLifecycleTest#updatesDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#updatesDefinitionNotes",
+        "HumanResourcesTest.HrMasterTableTest#nextPageContainsRemainingDefinitionsWithoutDuplicates",
+        "HumanResourcesTest.HrMasterTableTest#sortsDefinitionNamesAscending",
+        "HumanResourcesTest.HrMasterTableTest#sortsDefinitionNamesDescending"
+      ],
+      "sourceMappedSuites": [
+        "suites/hr/screens/hr-master-lifecycle-testng.xml"
+      ],
+      "relatedSuitesRequiringPerProviderReview": [],
+      "historicalEvidence": {
+        "route": "/marital-status",
+        "name": "الحالات الاجتماعية",
+        "coverage_status": "نفذت عمليات التعريف وحقوله واستعراضه وبحثه وترتيبه وصفحاته وإكسيله بحالات مستقلة ونجحت في الحزمة المجمعة",
+        "needed": "التحقق خاص بالحساب المستخدم؛ صلاحيات الأدوار الأخرى غير معتمدة بهذا التشغيل"
+      },
+      "qualification": "CURRENT_FUNCTIONAL_REQUALIFICATION_OPEN",
+      "remaining": "Review controls within the route component, provider-specific mappings, permissions and business boundaries; execute the assessed scope."
+    },
+    {
+      "route": "/salary-items",
+      "renderObservation": {
+        "authenticated": true,
+        "tableHeaders": [
+          "الكود (Click to sort Ascending)",
+          "الاسم",
+          "النوع (Click to sort Ascending)",
+          "طبيعة العنصر (Click to sort Ascending)",
+          "الملاحظات",
+          ""
+        ],
+        "buttons": [
+          {
+            "type": "button",
+            "disabled": false,
+            "text": "إضافة"
+          },
+          {
+            "type": "submit",
+            "disabled": false,
+            "text": ""
+          },
+          {
+            "type": "button",
+            "disabled": false,
+            "text": "1"
+          }
+        ],
+        "route": "/salary-items",
+        "inputs": [
+          {
+            "name": "",
+            "id": "__BVID__394",
+            "placeholder": "بحث ....",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "type": "select-one",
+            "id": "perPageSelect"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_0"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_1"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_2"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_3"
+          },
+          {
+            "name": "",
+            "type": "search",
+            "id": ""
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_0"
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_1"
+          },
+          {
+            "name": "is-vertical-menu-collapsed",
+            "type": "checkbox",
+            "id": "__BVID__147"
+          },
+          {
+            "name": "is-menu-visible",
+            "type": "checkbox",
+            "id": "__BVID__148"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_0"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_1"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_2"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_3"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_0"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_1"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_2"
+          }
+        ],
+        "metaTitle": "الإستحقاق والإستقطاع",
+        "titles": [
+          "الإستحقاق والإستقطاع"
+        ]
+      },
+      "sourceMappedMethods": [
+        "HumanResourcesTest.HrMasterExportTest#excelContainsAllOwnedDefinitionValues",
+        "HumanResourcesTest.HrMasterFieldsTest#automaticDefinitionCodeIsReadOnly",
+        "HumanResourcesTest.HrMasterFieldsTest#createsDefinitionWithoutEnglishName",
+        "HumanResourcesTest.HrMasterFieldsTest#updatesDefinitionEnglishName",
+        "HumanResourcesTest.HrMasterLifecycleTest#cancelDeleteKeepsDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#clearingSearchRestoresDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#createsDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#deletesUnusedDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#displaysDefinitionValues",
+        "HumanResourcesTest.HrMasterLifecycleTest#missingArabicNameCannotCreateDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#reopensDefinitionValues",
+        "HumanResourcesTest.HrMasterLifecycleTest#searchesByArabicName",
+        "HumanResourcesTest.HrMasterLifecycleTest#searchesByCode",
+        "HumanResourcesTest.HrMasterLifecycleTest#searchesByEnglishName",
+        "HumanResourcesTest.HrMasterLifecycleTest#unmatchedSearchIsEmpty",
+        "HumanResourcesTest.HrMasterLifecycleTest#updatesDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#updatesDefinitionNotes",
+        "HumanResourcesTest.HrMasterTableTest#nextPageContainsRemainingDefinitionsWithoutDuplicates",
+        "HumanResourcesTest.HrMasterTableTest#sortsSalaryItemCodesAscending",
+        "HumanResourcesTest.HrMasterTableTest#sortsSalaryItemCodesDescending",
+        "HumanResourcesTest.HrSalaryItemLifecycleTest#createsSalaryItemWithChosenTypeAndNature",
+        "HumanResourcesTest.HrSalaryItemLifecycleTest#rejectsMissingItemNature",
+        "HumanResourcesTest.HrSalaryItemLifecycleTest#rejectsMissingItemType",
+        "HumanResourcesTest.HrSalaryItemLifecycleTest#updatesSalaryItemTypeAndNature"
+      ],
+      "sourceMappedSuites": [
+        "suites/hr/screens/hr-master-lifecycle-testng.xml",
+        "suites/hr/screens/hr-salary-item-lifecycle-testng.xml"
+      ],
+      "relatedSuitesRequiringPerProviderReview": [],
+      "historicalEvidence": {
+        "route": "/salary-items",
+        "name": "بنود الرواتب",
+        "coverage_status": "نفذت عمليات التعريف وحقوله واستعراضه وبحثه وترتيبه وصفحاته وإكسيله بحالات مستقلة ونجحت في الحزمة المجمعة",
+        "needed": "التحقق خاص بالحساب المستخدم؛ صلاحيات الأدوار الأخرى غير معتمدة بهذا التشغيل"
+      },
+      "qualification": "CURRENT_FUNCTIONAL_REQUALIFICATION_OPEN",
+      "remaining": "Review controls within the route component, provider-specific mappings, permissions and business boundaries; execute the assessed scope."
+    },
+    {
+      "route": "/qualification",
+      "renderObservation": {
+        "authenticated": true,
+        "tableHeaders": [
+          "الكود (Click to sort Ascending)",
+          "الاسم (Click to sort Ascending)",
+          "الملاحظات (Click to sort Ascending)",
+          ""
+        ],
+        "buttons": [
+          {
+            "type": "button",
+            "disabled": false,
+            "text": "إضافة"
+          },
+          {
+            "type": "submit",
+            "disabled": false,
+            "text": ""
+          },
+          {
+            "type": "button",
+            "disabled": false,
+            "text": "1"
+          }
+        ],
+        "route": "/qualification",
+        "inputs": [
+          {
+            "name": "",
+            "id": "__BVID__455",
+            "placeholder": "بحث ....",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "type": "select-one",
+            "id": "perPageSelect"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_0"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_1"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_2"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_3"
+          },
+          {
+            "name": "",
+            "type": "search",
+            "id": ""
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_0"
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_1"
+          },
+          {
+            "name": "is-vertical-menu-collapsed",
+            "type": "checkbox",
+            "id": "__BVID__147"
+          },
+          {
+            "name": "is-menu-visible",
+            "type": "checkbox",
+            "id": "__BVID__148"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_0"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_1"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_2"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_3"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_0"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_1"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_2"
+          }
+        ],
+        "metaTitle": "المؤهل",
+        "titles": [
+          "المؤهل"
+        ]
+      },
+      "sourceMappedMethods": [
+        "HumanResourcesTest.HrMasterExportTest#excelContainsAllOwnedDefinitionValues",
+        "HumanResourcesTest.HrMasterFieldsTest#createsDefinitionWithoutEnglishName",
+        "HumanResourcesTest.HrMasterFieldsTest#updatesDefinitionCode",
+        "HumanResourcesTest.HrMasterFieldsTest#updatesDefinitionEnglishName",
+        "HumanResourcesTest.HrMasterLifecycleTest#cancelDeleteKeepsDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#clearingSearchRestoresDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#createsDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#deletesUnusedDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#displaysDefinitionValues",
+        "HumanResourcesTest.HrMasterLifecycleTest#missingArabicNameCannotCreateDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#reopensDefinitionValues",
+        "HumanResourcesTest.HrMasterLifecycleTest#searchesByArabicName",
+        "HumanResourcesTest.HrMasterLifecycleTest#searchesByCode",
+        "HumanResourcesTest.HrMasterLifecycleTest#searchesByEnglishName",
+        "HumanResourcesTest.HrMasterLifecycleTest#unmatchedSearchIsEmpty",
+        "HumanResourcesTest.HrMasterLifecycleTest#updatesDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#updatesDefinitionNotes",
+        "HumanResourcesTest.HrMasterTableTest#nextPageContainsRemainingDefinitionsWithoutDuplicates",
+        "HumanResourcesTest.HrMasterTableTest#sortsDefinitionNamesAscending",
+        "HumanResourcesTest.HrMasterTableTest#sortsDefinitionNamesDescending"
+      ],
+      "sourceMappedSuites": [
+        "suites/hr/screens/hr-master-lifecycle-testng.xml"
+      ],
+      "relatedSuitesRequiringPerProviderReview": [],
+      "historicalEvidence": {
+        "route": "/qualification",
+        "name": "المؤهلات",
+        "coverage_status": "نفذت عمليات التعريف وحقوله واستعراضه وبحثه وترتيبه وصفحاته وإكسيله بحالات مستقلة ونجحت في الحزمة المجمعة",
+        "needed": "التحقق خاص بالحساب المستخدم؛ صلاحيات الأدوار الأخرى غير معتمدة بهذا التشغيل"
+      },
+      "qualification": "CURRENT_FUNCTIONAL_REQUALIFICATION_OPEN",
+      "remaining": "Review controls within the route component, provider-specific mappings, permissions and business boundaries; execute the assessed scope."
+    },
+    {
+      "route": "/sections",
+      "renderObservation": {
+        "authenticated": true,
+        "tableHeaders": [
+          "الكود (Click to sort Ascending)",
+          "الاسم (Click to sort Ascending)",
+          "الملاحظات (Click to sort Ascending)",
+          ""
+        ],
+        "buttons": [
+          {
+            "type": "button",
+            "disabled": false,
+            "text": "إضافة"
+          },
+          {
+            "type": "submit",
+            "disabled": false,
+            "text": ""
+          },
+          {
+            "type": "button",
+            "disabled": false,
+            "text": "1"
+          }
+        ],
+        "route": "/sections",
+        "inputs": [
+          {
+            "name": "",
+            "id": "__BVID__496",
+            "placeholder": "بحث ....",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "type": "select-one",
+            "id": "perPageSelect"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_0"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_1"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_2"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_3"
+          },
+          {
+            "name": "",
+            "type": "search",
+            "id": ""
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_0"
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_1"
+          },
+          {
+            "name": "is-vertical-menu-collapsed",
+            "type": "checkbox",
+            "id": "__BVID__147"
+          },
+          {
+            "name": "is-menu-visible",
+            "type": "checkbox",
+            "id": "__BVID__148"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_0"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_1"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_2"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_3"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_0"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_1"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_2"
+          }
+        ],
+        "metaTitle": "الأقسام",
+        "titles": [
+          "الأقسام"
+        ]
+      },
+      "sourceMappedMethods": [
+        "HumanResourcesTest.HrMasterExportTest#excelContainsAllOwnedDefinitionValues",
+        "HumanResourcesTest.HrMasterFieldsTest#createsDefinitionWithoutEnglishName",
+        "HumanResourcesTest.HrMasterFieldsTest#updatesDefinitionCode",
+        "HumanResourcesTest.HrMasterFieldsTest#updatesDefinitionEnglishName",
+        "HumanResourcesTest.HrMasterLifecycleTest#cancelDeleteKeepsDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#clearingSearchRestoresDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#createsDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#deletesUnusedDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#displaysDefinitionValues",
+        "HumanResourcesTest.HrMasterLifecycleTest#missingArabicNameCannotCreateDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#reopensDefinitionValues",
+        "HumanResourcesTest.HrMasterLifecycleTest#searchesByArabicName",
+        "HumanResourcesTest.HrMasterLifecycleTest#searchesByCode",
+        "HumanResourcesTest.HrMasterLifecycleTest#searchesByEnglishName",
+        "HumanResourcesTest.HrMasterLifecycleTest#unmatchedSearchIsEmpty",
+        "HumanResourcesTest.HrMasterLifecycleTest#updatesDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#updatesDefinitionNotes",
+        "HumanResourcesTest.HrMasterTableTest#nextPageContainsRemainingDefinitionsWithoutDuplicates",
+        "HumanResourcesTest.HrMasterTableTest#sortsDefinitionNamesAscending",
+        "HumanResourcesTest.HrMasterTableTest#sortsDefinitionNamesDescending"
+      ],
+      "sourceMappedSuites": [
+        "suites/hr/screens/hr-master-lifecycle-testng.xml"
+      ],
+      "relatedSuitesRequiringPerProviderReview": [],
+      "historicalEvidence": {
+        "route": "/sections",
+        "name": "الأقسام",
+        "coverage_status": "نفذت عمليات التعريف وحقوله واستعراضه وبحثه وترتيبه وصفحاته وإكسيله بحالات مستقلة ونجحت في الحزمة المجمعة",
+        "needed": "التحقق خاص بالحساب المستخدم؛ صلاحيات الأدوار الأخرى غير معتمدة بهذا التشغيل"
+      },
+      "qualification": "CURRENT_FUNCTIONAL_REQUALIFICATION_OPEN",
+      "remaining": "Review controls within the route component, provider-specific mappings, permissions and business boundaries; execute the assessed scope."
+    },
+    {
+      "route": "/jop-title",
+      "renderObservation": {
+        "authenticated": true,
+        "tableHeaders": [
+          "الكود (Click to sort Ascending)",
+          "الاسم (Click to sort Ascending)",
+          "الملاحظات (Click to sort Ascending)",
+          ""
+        ],
+        "buttons": [
+          {
+            "type": "button",
+            "disabled": false,
+            "text": "إضافة"
+          },
+          {
+            "type": "submit",
+            "disabled": false,
+            "text": ""
+          },
+          {
+            "type": "button",
+            "disabled": false,
+            "text": "1"
+          }
+        ],
+        "route": "/jop-title",
+        "inputs": [
+          {
+            "name": "",
+            "id": "__BVID__537",
+            "placeholder": "بحث ....",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "type": "select-one",
+            "id": "perPageSelect"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_0"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_1"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_2"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_3"
+          },
+          {
+            "name": "",
+            "type": "search",
+            "id": ""
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_0"
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_1"
+          },
+          {
+            "name": "is-vertical-menu-collapsed",
+            "type": "checkbox",
+            "id": "__BVID__147"
+          },
+          {
+            "name": "is-menu-visible",
+            "type": "checkbox",
+            "id": "__BVID__148"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_0"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_1"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_2"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_3"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_0"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_1"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_2"
+          }
+        ],
+        "metaTitle": "المسمى الوظيفي",
+        "titles": [
+          "المسمى الوظيفي"
+        ]
+      },
+      "sourceMappedMethods": [
+        "HumanResourcesTest.HrMasterExportTest#excelContainsAllOwnedDefinitionValues",
+        "HumanResourcesTest.HrMasterFieldsTest#createsDefinitionWithoutEnglishName",
+        "HumanResourcesTest.HrMasterFieldsTest#updatesDefinitionCode",
+        "HumanResourcesTest.HrMasterFieldsTest#updatesDefinitionEnglishName",
+        "HumanResourcesTest.HrMasterLifecycleTest#cancelDeleteKeepsDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#clearingSearchRestoresDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#createsDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#deletesUnusedDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#displaysDefinitionValues",
+        "HumanResourcesTest.HrMasterLifecycleTest#missingArabicNameCannotCreateDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#reopensDefinitionValues",
+        "HumanResourcesTest.HrMasterLifecycleTest#searchesByArabicName",
+        "HumanResourcesTest.HrMasterLifecycleTest#searchesByCode",
+        "HumanResourcesTest.HrMasterLifecycleTest#searchesByEnglishName",
+        "HumanResourcesTest.HrMasterLifecycleTest#unmatchedSearchIsEmpty",
+        "HumanResourcesTest.HrMasterLifecycleTest#updatesDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#updatesDefinitionNotes",
+        "HumanResourcesTest.HrMasterTableTest#nextPageContainsRemainingDefinitionsWithoutDuplicates",
+        "HumanResourcesTest.HrMasterTableTest#sortsDefinitionNamesAscending",
+        "HumanResourcesTest.HrMasterTableTest#sortsDefinitionNamesDescending"
+      ],
+      "sourceMappedSuites": [
+        "suites/hr/screens/hr-master-lifecycle-testng.xml"
+      ],
+      "relatedSuitesRequiringPerProviderReview": [],
+      "historicalEvidence": {
+        "route": "/jop-title",
+        "name": "المسميات الوظيفية",
+        "coverage_status": "نفذت عمليات التعريف وحقوله واستعراضه وبحثه وترتيبه وصفحاته وإكسيله بحالات مستقلة ونجحت في الحزمة المجمعة",
+        "needed": "التحقق خاص بالحساب المستخدم؛ صلاحيات الأدوار الأخرى غير معتمدة بهذا التشغيل"
+      },
+      "qualification": "CURRENT_FUNCTIONAL_REQUALIFICATION_OPEN",
+      "remaining": "Review controls within the route component, provider-specific mappings, permissions and business boundaries; execute the assessed scope."
+    },
+    {
+      "route": "/mangement",
+      "renderObservation": {
+        "authenticated": true,
+        "tableHeaders": [
+          "الكود (Click to sort Ascending)",
+          "الاسم (Click to sort Ascending)",
+          "الملاحظات (Click to sort Ascending)",
+          ""
+        ],
+        "buttons": [
+          {
+            "type": "button",
+            "disabled": false,
+            "text": "إضافة"
+          },
+          {
+            "type": "submit",
+            "disabled": false,
+            "text": ""
+          },
+          {
+            "type": "button",
+            "disabled": false,
+            "text": "1"
+          }
+        ],
+        "route": "/mangement",
+        "inputs": [
+          {
+            "name": "",
+            "id": "__BVID__578",
+            "placeholder": "بحث ....",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "type": "select-one",
+            "id": "perPageSelect"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_0"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_1"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_2"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_3"
+          },
+          {
+            "name": "",
+            "type": "search",
+            "id": ""
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_0"
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_1"
+          },
+          {
+            "name": "is-vertical-menu-collapsed",
+            "type": "checkbox",
+            "id": "__BVID__147"
+          },
+          {
+            "name": "is-menu-visible",
+            "type": "checkbox",
+            "id": "__BVID__148"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_0"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_1"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_2"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_3"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_0"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_1"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_2"
+          }
+        ],
+        "metaTitle": "الإدارة",
+        "titles": [
+          "الإدارة"
+        ]
+      },
+      "sourceMappedMethods": [
+        "HumanResourcesTest.HrMasterExportTest#excelContainsAllOwnedDefinitionValues",
+        "HumanResourcesTest.HrMasterFieldsTest#createsDefinitionWithoutEnglishName",
+        "HumanResourcesTest.HrMasterFieldsTest#updatesDefinitionCode",
+        "HumanResourcesTest.HrMasterFieldsTest#updatesDefinitionEnglishName",
+        "HumanResourcesTest.HrMasterLifecycleTest#cancelDeleteKeepsDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#clearingSearchRestoresDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#createsDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#deletesUnusedDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#displaysDefinitionValues",
+        "HumanResourcesTest.HrMasterLifecycleTest#missingArabicNameCannotCreateDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#reopensDefinitionValues",
+        "HumanResourcesTest.HrMasterLifecycleTest#searchesByArabicName",
+        "HumanResourcesTest.HrMasterLifecycleTest#searchesByCode",
+        "HumanResourcesTest.HrMasterLifecycleTest#searchesByEnglishName",
+        "HumanResourcesTest.HrMasterLifecycleTest#unmatchedSearchIsEmpty",
+        "HumanResourcesTest.HrMasterLifecycleTest#updatesDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#updatesDefinitionNotes",
+        "HumanResourcesTest.HrMasterTableTest#nextPageContainsRemainingDefinitionsWithoutDuplicates",
+        "HumanResourcesTest.HrMasterTableTest#sortsDefinitionNamesAscending",
+        "HumanResourcesTest.HrMasterTableTest#sortsDefinitionNamesDescending"
+      ],
+      "sourceMappedSuites": [
+        "suites/hr/screens/hr-master-lifecycle-testng.xml"
+      ],
+      "relatedSuitesRequiringPerProviderReview": [],
+      "historicalEvidence": {
+        "route": "/mangement",
+        "name": "الإدارات",
+        "coverage_status": "نفذت عمليات التعريف وحقوله واستعراضه وبحثه وترتيبه وصفحاته وإكسيله بحالات مستقلة ونجحت في الحزمة المجمعة",
+        "needed": "التحقق خاص بالحساب المستخدم؛ صلاحيات الأدوار الأخرى غير معتمدة بهذا التشغيل"
+      },
+      "qualification": "CURRENT_FUNCTIONAL_REQUALIFICATION_OPEN",
+      "remaining": "Review controls within the route component, provider-specific mappings, permissions and business boundaries; execute the assessed scope."
+    },
+    {
+      "route": "/religion",
+      "renderObservation": {
+        "authenticated": true,
+        "tableHeaders": [
+          "الكود (Click to sort Ascending)",
+          "الاسم (Click to sort Ascending)",
+          "الملاحظات (Click to sort Ascending)",
+          ""
+        ],
+        "buttons": [
+          {
+            "type": "button",
+            "disabled": false,
+            "text": "إضافة"
+          },
+          {
+            "type": "submit",
+            "disabled": false,
+            "text": ""
+          },
+          {
+            "type": "button",
+            "disabled": false,
+            "text": "1"
+          }
+        ],
+        "route": "/religion",
+        "inputs": [
+          {
+            "name": "",
+            "id": "__BVID__619",
+            "placeholder": "بحث ....",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "type": "select-one",
+            "id": "perPageSelect"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_0"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_1"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_2"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_3"
+          },
+          {
+            "name": "",
+            "type": "search",
+            "id": ""
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_0"
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_1"
+          },
+          {
+            "name": "is-vertical-menu-collapsed",
+            "type": "checkbox",
+            "id": "__BVID__147"
+          },
+          {
+            "name": "is-menu-visible",
+            "type": "checkbox",
+            "id": "__BVID__148"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_0"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_1"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_2"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_3"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_0"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_1"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_2"
+          }
+        ],
+        "metaTitle": "الديانة",
+        "titles": [
+          "الديانة"
+        ]
+      },
+      "sourceMappedMethods": [
+        "HumanResourcesTest.HrMasterExportTest#excelContainsAllOwnedDefinitionValues",
+        "HumanResourcesTest.HrMasterFieldsTest#createsDefinitionWithoutEnglishName",
+        "HumanResourcesTest.HrMasterFieldsTest#updatesDefinitionCode",
+        "HumanResourcesTest.HrMasterFieldsTest#updatesDefinitionEnglishName",
+        "HumanResourcesTest.HrMasterLifecycleTest#cancelDeleteKeepsDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#clearingSearchRestoresDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#createsDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#deletesUnusedDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#displaysDefinitionValues",
+        "HumanResourcesTest.HrMasterLifecycleTest#missingArabicNameCannotCreateDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#reopensDefinitionValues",
+        "HumanResourcesTest.HrMasterLifecycleTest#searchesByArabicName",
+        "HumanResourcesTest.HrMasterLifecycleTest#searchesByCode",
+        "HumanResourcesTest.HrMasterLifecycleTest#searchesByEnglishName",
+        "HumanResourcesTest.HrMasterLifecycleTest#unmatchedSearchIsEmpty",
+        "HumanResourcesTest.HrMasterLifecycleTest#updatesDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#updatesDefinitionNotes",
+        "HumanResourcesTest.HrMasterTableTest#nextPageContainsRemainingDefinitionsWithoutDuplicates",
+        "HumanResourcesTest.HrMasterTableTest#sortsDefinitionNamesAscending",
+        "HumanResourcesTest.HrMasterTableTest#sortsDefinitionNamesDescending"
+      ],
+      "sourceMappedSuites": [
+        "suites/hr/screens/hr-master-lifecycle-testng.xml"
+      ],
+      "relatedSuitesRequiringPerProviderReview": [],
+      "historicalEvidence": {
+        "route": "/religion",
+        "name": "الديانات",
+        "coverage_status": "نفذت عمليات التعريف وحقوله واستعراضه وبحثه وترتيبه وصفحاته وإكسيله بحالات مستقلة ونجحت في الحزمة المجمعة",
+        "needed": "التحقق خاص بالحساب المستخدم؛ صلاحيات الأدوار الأخرى غير معتمدة بهذا التشغيل"
+      },
+      "qualification": "CURRENT_FUNCTIONAL_REQUALIFICATION_OPEN",
+      "remaining": "Review controls within the route component, provider-specific mappings, permissions and business boundaries; execute the assessed scope."
+    },
+    {
+      "route": "/typeVacations",
+      "renderObservation": {
+        "authenticated": true,
+        "tableHeaders": [
+          "الكود (Click to sort Ascending)",
+          "الاسم (Click to sort Ascending)",
+          "الملاحظات (Click to sort Ascending)",
+          ""
+        ],
+        "buttons": [
+          {
+            "type": "button",
+            "disabled": false,
+            "text": "إضافة"
+          },
+          {
+            "type": "submit",
+            "disabled": false,
+            "text": ""
+          },
+          {
+            "type": "button",
+            "disabled": false,
+            "text": "1"
+          }
+        ],
+        "route": "/typeVacations",
+        "inputs": [
+          {
+            "name": "",
+            "id": "__BVID__660",
+            "placeholder": "بحث ....",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "type": "select-one",
+            "id": "perPageSelect"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_0"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_1"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_2"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_3"
+          },
+          {
+            "name": "",
+            "type": "search",
+            "id": ""
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_0"
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_1"
+          },
+          {
+            "name": "is-vertical-menu-collapsed",
+            "type": "checkbox",
+            "id": "__BVID__147"
+          },
+          {
+            "name": "is-menu-visible",
+            "type": "checkbox",
+            "id": "__BVID__148"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_0"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_1"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_2"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_3"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_0"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_1"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_2"
+          }
+        ],
+        "metaTitle": "أنواع الأجازات",
+        "titles": [
+          "أنواع الأجازات"
+        ]
+      },
+      "sourceMappedMethods": [
+        "HumanResourcesTest.HrMasterExportTest#excelContainsAllOwnedDefinitionValues",
+        "HumanResourcesTest.HrMasterFieldsTest#createsDefinitionWithoutEnglishName",
+        "HumanResourcesTest.HrMasterFieldsTest#updatesDefinitionCode",
+        "HumanResourcesTest.HrMasterFieldsTest#updatesDefinitionEnglishName",
+        "HumanResourcesTest.HrMasterLifecycleTest#cancelDeleteKeepsDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#clearingSearchRestoresDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#createsDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#deletesUnusedDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#displaysDefinitionValues",
+        "HumanResourcesTest.HrMasterLifecycleTest#missingArabicNameCannotCreateDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#reopensDefinitionValues",
+        "HumanResourcesTest.HrMasterLifecycleTest#searchesByArabicName",
+        "HumanResourcesTest.HrMasterLifecycleTest#searchesByCode",
+        "HumanResourcesTest.HrMasterLifecycleTest#searchesByEnglishName",
+        "HumanResourcesTest.HrMasterLifecycleTest#unmatchedSearchIsEmpty",
+        "HumanResourcesTest.HrMasterLifecycleTest#updatesDefinition",
+        "HumanResourcesTest.HrMasterLifecycleTest#updatesDefinitionNotes",
+        "HumanResourcesTest.HrMasterTableTest#nextPageContainsRemainingDefinitionsWithoutDuplicates",
+        "HumanResourcesTest.HrMasterTableTest#sortsDefinitionNamesAscending",
+        "HumanResourcesTest.HrMasterTableTest#sortsDefinitionNamesDescending"
+      ],
+      "sourceMappedSuites": [
+        "suites/hr/screens/hr-master-lifecycle-testng.xml"
+      ],
+      "relatedSuitesRequiringPerProviderReview": [],
+      "historicalEvidence": {
+        "route": "/typeVacations",
+        "name": "أنواع الإجازات",
+        "coverage_status": "نفذت عمليات التعريف وحقوله واستعراضه وبحثه وترتيبه وصفحاته وإكسيله بحالات مستقلة ونجحت في الحزمة المجمعة",
+        "needed": "التحقق خاص بالحساب المستخدم؛ صلاحيات الأدوار الأخرى غير معتمدة بهذا التشغيل"
+      },
+      "qualification": "CURRENT_FUNCTIONAL_REQUALIFICATION_OPEN",
+      "remaining": "Review controls within the route component, provider-specific mappings, permissions and business boundaries; execute the assessed scope."
+    },
+    {
+      "route": "/vacationRequest",
+      "renderObservation": {
+        "authenticated": true,
+        "tableHeaders": [
+          "الكود (Click to sort Ascending)",
+          "الموظف (Click to sort Ascending)",
+          "نوع الأجازة (Click to sort Ascending)",
+          "معتمد من (Click to sort Ascending)",
+          "تاريخ بداية الأجازة (Click to sort Ascending)",
+          "تاريخ نهاية الأجازة (Click to sort Ascending)",
+          ""
+        ],
+        "buttons": [
+          {
+            "type": "button",
+            "disabled": false,
+            "text": "إضافة"
+          },
+          {
+            "type": "submit",
+            "disabled": false,
+            "text": ""
+          },
+          {
+            "type": "button",
+            "disabled": false,
+            "text": "1"
+          }
+        ],
+        "route": "/vacationRequest",
+        "inputs": [
+          {
+            "name": "",
+            "id": "__BVID__702",
+            "placeholder": "بحث ....",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "type": "select-one",
+            "id": "perPageSelect"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_0"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_1"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_2"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_3"
+          },
+          {
+            "name": "",
+            "type": "search",
+            "id": ""
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_0"
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_1"
+          },
+          {
+            "name": "is-vertical-menu-collapsed",
+            "type": "checkbox",
+            "id": "__BVID__147"
+          },
+          {
+            "name": "is-menu-visible",
+            "type": "checkbox",
+            "id": "__BVID__148"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_0"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_1"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_2"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_3"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_0"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_1"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_2"
+          }
+        ],
+        "metaTitle": "طلب أجازة",
+        "titles": [
+          "طلب أجازة"
+        ]
+      },
+      "sourceMappedMethods": [
+        "HumanResourcesTest.HrVacationRequestTest#cancellingDeleteKeepsVacation",
+        "HumanResourcesTest.HrVacationRequestTest#createsTwoDayVacationRequest",
+        "HumanResourcesTest.HrVacationRequestTest#deletesVacationRequest",
+        "HumanResourcesTest.HrVacationRequestTest#displaysVacationRequestColumns",
+        "HumanResourcesTest.HrVacationRequestTest#rejectsReversedVacationDates",
+        "HumanResourcesTest.HrVacationRequestTest#rejectsVacationBeyondAvailableBalance",
+        "HumanResourcesTest.HrVacationRequestTest#updatesVacationEndDate",
+        "HumanResourcesTest.HrVacationRequestTest#vacationConsumesOnlyItsDays"
+      ],
+      "sourceMappedSuites": [
+        "suites/hr/screens/hr-vacation-request-testng.xml"
+      ],
+      "relatedSuitesRequiringPerProviderReview": [
+        "suites/hr/screens/hr-movement-documents-testng.xml"
+      ],
+      "historicalEvidence": {
+        "route": "/vacationRequest",
+        "name": "طلبات الإجازة",
+        "coverage_status": "نفذت الإضافة والتعديل والحذف والاستعراض والبحث والرفض وأثر الرصيد والمرفقات والتصدير والطباعة؛ رحلة الإجازة والراتب نجحت؛ طباعة الحركة لا تعرض البيانات",
+        "needed": "متابعة عيوب التطبيق المثبتة في KNOWN_ISSUES_AR.md وإعادة الحالات المرتبطة بعد الإصلاح؛ مراجعة الأرقام التي لا ترجع بيانات تظل غير معتمدة"
+      },
+      "qualification": "CURRENT_FUNCTIONAL_REQUALIFICATION_OPEN",
+      "remaining": "Review controls within the route component, provider-specific mappings, permissions and business boundaries; execute the assessed scope."
+    },
+    {
+      "route": "/benefitsAndDeductions",
+      "renderObservation": {
+        "authenticated": true,
+        "tableHeaders": [
+          "الكود (Click to sort Ascending)",
+          "اسم الموظف (Click to sort Ascending)",
+          "الرقم الوظيفي (Click to sort Ascending)",
+          "النوع (Click to sort Ascending)",
+          "القيمة (Click to sort Ascending)",
+          "من سنة",
+          "من شهر",
+          "الى سنة",
+          "الى شهر",
+          ""
+        ],
+        "buttons": [
+          {
+            "type": "button",
+            "disabled": false,
+            "text": "إضافة"
+          },
+          {
+            "type": "submit",
+            "disabled": false,
+            "text": ""
+          },
+          {
+            "type": "button",
+            "disabled": false,
+            "text": "1"
+          }
+        ],
+        "route": "/benefitsAndDeductions",
+        "inputs": [
+          {
+            "name": "",
+            "id": "__BVID__722",
+            "placeholder": "بحث ....",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "type": "select-one",
+            "id": "perPageSelect"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_0"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_1"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_2"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_3"
+          },
+          {
+            "name": "",
+            "type": "search",
+            "id": ""
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_0"
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_1"
+          },
+          {
+            "name": "is-vertical-menu-collapsed",
+            "type": "checkbox",
+            "id": "__BVID__147"
+          },
+          {
+            "name": "is-menu-visible",
+            "type": "checkbox",
+            "id": "__BVID__148"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_0"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_1"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_2"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_3"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_0"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_1"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_2"
+          }
+        ],
+        "metaTitle": "استحقاقات واستقطاعات",
+        "titles": [
+          "استحقاقات واستقطاعات"
+        ]
+      },
+      "sourceMappedMethods": [
+        "HumanResourcesTest.HrAdjustmentLifecycleTest#cancellingDeleteKeepsAdjustment",
+        "HumanResourcesTest.HrAdjustmentLifecycleTest#createsAdjustmentUsingBasicSalary",
+        "HumanResourcesTest.HrAdjustmentLifecycleTest#deletesAdjustment",
+        "HumanResourcesTest.HrAdjustmentLifecycleTest#displaysAdjustmentColumns",
+        "HumanResourcesTest.HrAdjustmentLifecycleTest#fourHoursOfFiveThousandEqualHalfDay",
+        "HumanResourcesTest.HrAdjustmentLifecycleTest#oneDayOfFiveThousandUsesAverageMonth",
+        "HumanResourcesTest.HrAdjustmentLifecycleTest#tenPercentOfFiveThousandIsFiveHundred",
+        "HumanResourcesTest.HrAdjustmentLifecycleTest#updatesAdjustmentValue"
+      ],
+      "sourceMappedSuites": [
+        "suites/hr/screens/hr-adjustment-lifecycle-testng.xml"
+      ],
+      "relatedSuitesRequiringPerProviderReview": [
+        "suites/hr/screens/hr-movement-documents-testng.xml"
+      ],
+      "historicalEvidence": {
+        "route": "/benefitsAndDeductions",
+        "name": "الاستحقاقات والاستقطاعات",
+        "coverage_status": "نفذت الأنواع الأربعة للاستحقاق والاستقطاع والعمليات والاستعراض والرفض والبحث والمرفقات والطباعة والتصدير وحماية الحركات بعد احتساب الراتب؛ عيب الحساب المتقطع مثبت بعد اكتمال التحميل",
+        "needed": "متابعة عيوب التطبيق المثبتة في KNOWN_ISSUES_AR.md وإعادة الحالات المرتبطة بعد الإصلاح؛ مراجعة الأرقام التي لا ترجع بيانات تظل غير معتمدة"
+      },
+      "qualification": "CURRENT_FUNCTIONAL_REQUALIFICATION_OPEN",
+      "remaining": "Review controls within the route component, provider-specific mappings, permissions and business boundaries; execute the assessed scope."
+    },
+    {
+      "route": "/employeeAdvancePayment",
+      "renderObservation": {
+        "authenticated": true,
+        "tableHeaders": [
+          "رقم الحركة (Click to sort Ascending)",
+          "تاريخ الحركة (Click to sort Ascending)",
+          "اسم الموظف",
+          "قيمة السلفة (Click to sort Ascending)",
+          "عدد الأقساط",
+          "قيمة القسط شهرياً",
+          "من شهر",
+          "من سنة",
+          "الى شهر",
+          "الى سنة",
+          ""
+        ],
+        "buttons": [
+          {
+            "type": "button",
+            "disabled": false,
+            "text": "إضافة"
+          },
+          {
+            "type": "submit",
+            "disabled": false,
+            "text": ""
+          },
+          {
+            "type": "button",
+            "disabled": false,
+            "text": "1"
+          }
+        ],
+        "route": "/employeeAdvancePayment",
+        "inputs": [
+          {
+            "name": "",
+            "id": "__BVID__745",
+            "placeholder": "بحث ....",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "type": "select-one",
+            "id": "perPageSelect"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_0"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_1"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_2"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_3"
+          },
+          {
+            "name": "",
+            "type": "search",
+            "id": ""
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_0"
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_1"
+          },
+          {
+            "name": "is-vertical-menu-collapsed",
+            "type": "checkbox",
+            "id": "__BVID__147"
+          },
+          {
+            "name": "is-menu-visible",
+            "type": "checkbox",
+            "id": "__BVID__148"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_0"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_1"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_2"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_3"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_0"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_1"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_2"
+          }
+        ],
+        "metaTitle": "السلف",
+        "titles": [
+          "السلف"
+        ]
+      },
+      "sourceMappedMethods": [
+        "HumanResourcesTest.HrAdvancePaymentTest#cancellingDeleteKeepsAdvance",
+        "HumanResourcesTest.HrAdvancePaymentTest#createsAdvanceWithExactInstallment",
+        "HumanResourcesTest.HrAdvancePaymentTest#deletesUncalculatedAdvance",
+        "HumanResourcesTest.HrAdvancePaymentTest#displaysAdvanceValues",
+        "HumanResourcesTest.HrAdvancePaymentTest#rejectsZeroAdvance",
+        "HumanResourcesTest.HrAdvancePaymentTest#rejectsZeroInstallments",
+        "HumanResourcesTest.HrAdvancePaymentTest#twoInstallmentsKeepTheCorrectEndYear",
+        "HumanResourcesTest.HrAdvancePaymentTest#updatesAdvanceAmount"
+      ],
+      "sourceMappedSuites": [
+        "suites/hr/screens/hr-advance-payment-testng.xml"
+      ],
+      "relatedSuitesRequiringPerProviderReview": [
+        "suites/hr/screens/hr-movement-documents-testng.xml"
+      ],
+      "historicalEvidence": {
+        "route": "/employeeAdvancePayment",
+        "name": "السلف",
+        "coverage_status": "نفذت العمليات والأقساط والاستعراض والبحث والرفض والمرفقات والطباعة والتصدير ومنع الحذف بعد احتساب الراتب؛ العيوب المتبقية مثبتة في سجل العيوب",
+        "needed": "متابعة عيوب التطبيق المثبتة في KNOWN_ISSUES_AR.md وإعادة الحالات المرتبطة بعد الإصلاح؛ مراجعة الأرقام التي لا ترجع بيانات تظل غير معتمدة"
+      },
+      "qualification": "CURRENT_FUNCTIONAL_REQUALIFICATION_OPEN",
+      "remaining": "Review controls within the route component, provider-specific mappings, permissions and business boundaries; execute the assessed scope."
+    },
+    {
+      "route": "/calculateSalary",
+      "renderObservation": {
+        "authenticated": true,
+        "tableHeaders": [],
+        "buttons": [
+          {
+            "type": "button",
+            "disabled": false,
+            "text": "إرفاق مستند"
+          },
+          {
+            "type": "button",
+            "disabled": false,
+            "text": ""
+          },
+          {
+            "type": "button",
+            "disabled": false,
+            "text": ""
+          },
+          {
+            "type": "submit",
+            "disabled": false,
+            "text": "أحتساب"
+          }
+        ],
+        "route": "/calculateSalary",
+        "inputs": [
+          {
+            "name": "",
+            "type": "search",
+            "id": ""
+          },
+          {
+            "name": "",
+            "type": "search",
+            "id": ""
+          },
+          {
+            "name": "",
+            "type": "search",
+            "id": ""
+          },
+          {
+            "name": "",
+            "type": "search",
+            "id": ""
+          },
+          {
+            "name": "",
+            "type": "search",
+            "id": ""
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_0"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_1"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_2"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_3"
+          },
+          {
+            "name": "",
+            "type": "search",
+            "id": ""
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_0"
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_1"
+          },
+          {
+            "name": "is-vertical-menu-collapsed",
+            "type": "checkbox",
+            "id": "__BVID__147"
+          },
+          {
+            "name": "is-menu-visible",
+            "type": "checkbox",
+            "id": "__BVID__148"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_0"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_1"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_2"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_3"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_0"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_1"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_2"
+          }
+        ],
+        "metaTitle": "أحتساب الرواتب",
+        "titles": [
+          "أحتساب الرواتب"
+        ]
+      },
+      "sourceMappedMethods": [],
+      "sourceMappedSuites": [],
+      "relatedSuitesRequiringPerProviderReview": [
+        "suites/hr/screens/hr-payroll-cases-testng.xml"
+      ],
+      "historicalEvidence": {
+        "route": "/calculateSalary",
+        "name": "احتساب الرواتب",
+        "coverage_status": "نفذت حالات الشهر الكامل وأول شهر والاستحقاق والاستقطاع والسلفة ورحلات الراتب؛ أول شهر يخالف مرجع 365 يومًا؛ E2E الثلاث ناجحة",
+        "needed": "متابعة عيوب التطبيق المثبتة في KNOWN_ISSUES_AR.md وإعادة الحالات المرتبطة بعد الإصلاح؛ مراجعة الأرقام التي لا ترجع بيانات تظل غير معتمدة"
+      },
+      "qualification": "CURRENT_FUNCTIONAL_REQUALIFICATION_OPEN",
+      "remaining": "Review controls within the route component, provider-specific mappings, permissions and business boundaries; execute the assessed scope."
+    },
+    {
+      "route": "/salary",
+      "renderObservation": {
+        "authenticated": true,
+        "tableHeaders": [
+          "الكود (Click to sort Ascending)",
+          "اسم الموظف (Click to sort Ascending)",
+          "شهر (Click to sort Ascending)",
+          "سنة",
+          "صافى الراتب (Click to sort Ascending)",
+          "ترحيل الحسابات",
+          ""
+        ],
+        "buttons": [
+          {
+            "type": "submit",
+            "disabled": false,
+            "text": ""
+          },
+          {
+            "type": "button",
+            "disabled": false,
+            "text": "1"
+          }
+        ],
+        "route": "/salary",
+        "inputs": [
+          {
+            "name": "",
+            "id": "__BVID__821",
+            "placeholder": "بحث ....",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "type": "select-one",
+            "id": "perPageSelect"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_0"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_1"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_2"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_3"
+          },
+          {
+            "name": "",
+            "type": "search",
+            "id": ""
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_0"
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_1"
+          },
+          {
+            "name": "is-vertical-menu-collapsed",
+            "type": "checkbox",
+            "id": "__BVID__147"
+          },
+          {
+            "name": "is-menu-visible",
+            "type": "checkbox",
+            "id": "__BVID__148"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_0"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_1"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_2"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_3"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_0"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_1"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_2"
+          }
+        ],
+        "metaTitle": "أحتساب الرواتب",
+        "titles": [
+          "أحتساب الرواتب"
+        ]
+      },
+      "sourceMappedMethods": [],
+      "sourceMappedSuites": [],
+      "relatedSuitesRequiringPerProviderReview": [
+        "suites/hr/screens/hr-movement-documents-testng.xml",
+        "suites/hr/screens/hr-payroll-cases-testng.xml",
+        "suites/hr/screens/hr-reports-testng.xml"
+      ],
+      "historicalEvidence": {
+        "route": "/salary",
+        "name": "استعراض الرواتب",
+        "coverage_status": "نفذت تفاصيل واستعراض وحذف الراتب غير المرحل والبحث وطباعة الصف وتصدير الأعمدة؛ إخفاق الطباعة ووصف حالة الترحيل في إكسيل مسجلان",
+        "needed": "متابعة عيوب التطبيق المثبتة في KNOWN_ISSUES_AR.md وإعادة الحالات المرتبطة بعد الإصلاح؛ مراجعة الأرقام التي لا ترجع بيانات تظل غير معتمدة"
+      },
+      "qualification": "CURRENT_FUNCTIONAL_REQUALIFICATION_OPEN",
+      "remaining": "Review controls within the route component, provider-specific mappings, permissions and business boundaries; execute the assessed scope."
+    },
+    {
+      "route": "/employees-dashboard",
+      "renderObservation": {
+        "authenticated": true,
+        "tableHeaders": [],
+        "buttons": [
+          {
+            "type": "button",
+            "disabled": false,
+            "text": ""
+          },
+          {
+            "type": "button",
+            "disabled": false,
+            "text": ""
+          },
+          {
+            "type": "button",
+            "disabled": false,
+            "text": ""
+          }
+        ],
+        "route": "/employees-dashboard",
+        "inputs": [
+          {
+            "name": "",
+            "type": "search",
+            "id": ""
+          },
+          {
+            "name": "",
+            "type": "search",
+            "id": ""
+          },
+          {
+            "name": "",
+            "type": "search",
+            "id": ""
+          },
+          {
+            "name": "check-button",
+            "type": "checkbox",
+            "id": "__BVID__870"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_0"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_1"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_2"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_3"
+          },
+          {
+            "name": "",
+            "type": "search",
+            "id": ""
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_0"
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_1"
+          },
+          {
+            "name": "is-vertical-menu-collapsed",
+            "type": "checkbox",
+            "id": "__BVID__147"
+          },
+          {
+            "name": "is-menu-visible",
+            "type": "checkbox",
+            "id": "__BVID__148"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_0"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_1"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_2"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_3"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_0"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_1"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_2"
+          }
+        ],
+        "metaTitle": "إحصائيات الموظفيـن",
+        "titles": [
+          "إحصائيات الموظفيـن"
+        ]
+      },
+      "sourceMappedMethods": [
+        "HumanResourcesTest.HrDashboardFinancialTest#allBranchesStillRespectsDepartmentFilter",
+        "HumanResourcesTest.HrDashboardFinancialTest#dateRangeExcludesOutsideMovements",
+        "HumanResourcesTest.HrDashboardFinancialTest#divisionFilterExcludesOtherDivision",
+        "HumanResourcesTest.HrDashboardFinancialTest#moneyCardMatchesOwnedData",
+        "HumanResourcesTest.HrDashboardTest#dashboardCountMatchesOwnedEmployees"
+      ],
+      "sourceMappedSuites": [
+        "suites/hr/screens/hr-dashboard-testng.xml"
+      ],
+      "relatedSuitesRequiringPerProviderReview": [],
+      "historicalEvidence": {
+        "route": "/employees-dashboard",
+        "name": "إحصائيات الموظفين",
+        "coverage_status": "نفذت فلاتر الإحصائيات ومقارنة الأعداد والمبالغ والفترات ببيانات معلومة؛ الحالات الأربع عشرة نجحت في التشغيل المجمع",
+        "needed": "متابعة عيوب التطبيق المثبتة في KNOWN_ISSUES_AR.md وإعادة الحالات المرتبطة بعد الإصلاح؛ مراجعة الأرقام التي لا ترجع بيانات تظل غير معتمدة"
+      },
+      "qualification": "CURRENT_FUNCTIONAL_REQUALIFICATION_OPEN",
+      "remaining": "Review controls within the route component, provider-specific mappings, permissions and business boundaries; execute the assessed scope."
+    },
+    {
+      "route": "/",
+      "renderObservation": {
+        "authenticated": true,
+        "tableHeaders": [],
+        "buttons": [
+          {
+            "type": "button",
+            "disabled": false,
+            "text": ""
+          },
+          {
+            "type": "button",
+            "disabled": false,
+            "text": ""
+          },
+          {
+            "type": "button",
+            "disabled": false,
+            "text": ""
+          }
+        ],
+        "route": "/",
+        "inputs": [
+          {
+            "name": "",
+            "type": "search",
+            "id": ""
+          },
+          {
+            "name": "",
+            "type": "search",
+            "id": ""
+          },
+          {
+            "name": "",
+            "type": "search",
+            "id": ""
+          },
+          {
+            "name": "check-button",
+            "type": "checkbox",
+            "id": "__BVID__906"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_0"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_1"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_2"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_3"
+          },
+          {
+            "name": "",
+            "type": "search",
+            "id": ""
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_0"
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_1"
+          },
+          {
+            "name": "is-vertical-menu-collapsed",
+            "type": "checkbox",
+            "id": "__BVID__147"
+          },
+          {
+            "name": "is-menu-visible",
+            "type": "checkbox",
+            "id": "__BVID__148"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_0"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_1"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_2"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_3"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_0"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_1"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_2"
+          }
+        ],
+        "metaTitle": "الصفحة الرئيسية",
+        "titles": [
+          "الصفحة الرئيسية"
+        ]
+      },
+      "sourceMappedMethods": [
+        "HumanResourcesTest.HrHomeNavigationTest#employeesMenuKeepsAuthenticatedHrSession",
+        "HumanResourcesTest.HrHomeNavigationTest#homeMenuReturnsFromEmployeesWithoutLeavingHr"
+      ],
+      "sourceMappedSuites": [
+        "suites/hr/screens/hr-home-navigation-testng.xml"
+      ],
+      "relatedSuitesRequiringPerProviderReview": [],
+      "historicalEvidence": null,
+      "qualification": "CURRENT_FUNCTIONAL_REQUALIFICATION_OPEN",
+      "remaining": "Review controls within the route component, provider-specific mappings, permissions and business boundaries; execute the assessed scope."
+    },
+    {
+      "route": "/employees-reports",
+      "renderObservation": {
+        "authenticated": true,
+        "tableHeaders": [],
+        "buttons": [
+          {
+            "type": "submit",
+            "disabled": false,
+            "text": "إستعراض"
+          }
+        ],
+        "route": "/employees-reports",
+        "inputs": [
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "id": "",
+            "placeholder": "YYYY-MM-DD",
+            "type": "text"
+          },
+          {
+            "name": "",
+            "type": "search",
+            "id": ""
+          },
+          {
+            "name": "",
+            "type": "search",
+            "id": ""
+          },
+          {
+            "name": "",
+            "type": "search",
+            "id": ""
+          },
+          {
+            "name": "",
+            "type": "checkbox",
+            "id": "__BVID__955"
+          },
+          {
+            "name": "",
+            "type": "checkbox",
+            "id": "__BVID__957"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_0"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_1"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_2"
+          },
+          {
+            "name": "skin",
+            "type": "radio",
+            "id": "skin-radio-group_BV_option_3"
+          },
+          {
+            "name": "",
+            "type": "search",
+            "id": ""
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_0"
+          },
+          {
+            "name": "layout-type",
+            "type": "radio",
+            "id": "__BVID__144_BV_option_1"
+          },
+          {
+            "name": "is-vertical-menu-collapsed",
+            "type": "checkbox",
+            "id": "__BVID__147"
+          },
+          {
+            "name": "is-menu-visible",
+            "type": "checkbox",
+            "id": "__BVID__148"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_0"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_1"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_2"
+          },
+          {
+            "name": "navbar-type",
+            "type": "radio",
+            "id": "__BVID__151_BV_option_3"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_0"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_1"
+          },
+          {
+            "name": "footer-type",
+            "type": "radio",
+            "id": "__BVID__157_BV_option_2"
+          }
+        ],
+        "metaTitle": "تقارير الموظفيـن",
+        "titles": [
+          "تقارير الموظفيـن",
+          "الموظفيـن"
+        ]
+      },
+      "sourceMappedMethods": [],
+      "sourceMappedSuites": [],
+      "relatedSuitesRequiringPerProviderReview": [
+        "suites/hr/screens/hr-reports-testng.xml"
+      ],
+      "historicalEvidence": {
+        "route": "/employees-reports",
+        "name": "تقارير شئون الموظفين",
+        "coverage_status": "نفذت حالات وصول فلاتر التقارير الـ65 ونجحت؛ حالات محتوى وأرقام وتقارير وطباعة مستقلة نفذت وفشلت عند غياب صفوف البيانات؛ لم تعتمد أرقام الجداول الفارغة",
+        "needed": "متابعة عيوب التطبيق المثبتة في KNOWN_ISSUES_AR.md وإعادة الحالات المرتبطة بعد الإصلاح؛ مراجعة الأرقام التي لا ترجع بيانات تظل غير معتمدة"
+      },
+      "qualification": "CURRENT_FUNCTIONAL_REQUALIFICATION_OPEN",
+      "remaining": "Review controls within the route component, provider-specific mappings, permissions and business boundaries; execute the assessed scope."
+    }
+  ]
+}

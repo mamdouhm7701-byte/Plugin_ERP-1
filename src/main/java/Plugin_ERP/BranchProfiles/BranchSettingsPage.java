@@ -3,10 +3,12 @@
 package Plugin_ERP.BranchProfiles;
 
 import Plugin_ERP.Util.*;
-import java.time.Duration;
-import java.util.*;
+
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
+import java.util.*;
 
 public final class BranchSettingsPage implements BranchConfigurationWorkflow.Settings {
     private final WebDriver driver;
@@ -63,13 +65,13 @@ public final class BranchSettingsPage implements BranchConfigurationWorkflow.Set
                 VueComponentAccess.execute(
                         driver,
                         """
-            const q=[erpVue.root()],seen=new Set();
-            while(q.length){const vm=q.shift();if(!vm||seen.has(vm))continue;seen.add(vm);q.push(...erpVue.children(vm));
-              const value=vm.$data?.selectedItem;
-              if(value&&String(value.id)===arguments[0]&&['activityType','discountLevel','taxPolicy','stocktakingMethod'].every(k=>value[k]!=null))
-                return JSON.parse(JSON.stringify(value));
-            }return null;
-            """,
+                        const q=[erpVue.root()],seen=new Set();
+                        while(q.length){const vm=q.shift();if(!vm||seen.has(vm))continue;seen.add(vm);q.push(...erpVue.children(vm));
+                          const value=vm.$data?.selectedItem;
+                          if(value&&String(value.id)===arguments[0]&&['activityType','discountLevel','taxPolicy','stocktakingMethod'].every(k=>value[k]!=null))
+                            return JSON.parse(JSON.stringify(value));
+                        }return null;
+                        """,
                         identity.branchId());
     }
 
@@ -84,7 +86,8 @@ public final class BranchSettingsPage implements BranchConfigurationWorkflow.Set
                 throw new IllegalStateException(
                         "Branch setting '"
                                 + field
-                                + "' is disabled by the application; no draft edit or save was attempted");
+                                + "' is disabled by the application; no draft edit or save was"
+                                + " attempted");
         }
     }
 
@@ -126,25 +129,14 @@ public final class BranchSettingsPage implements BranchConfigurationWorkflow.Set
                         .noneMatch(WebElement::isDisplayed))
             actions.click(
                     By.xpath(
-                            "//*[@role='tab'][contains(normalize-space(),'البيانات')] | //a[contains(@class,'nav-link')][contains(normalize-space(),'البيانات')]"));
+                            "//*[@role='tab'][contains(normalize-space(),'البيانات')] |"
+                                + " //a[contains(@class,'nav-link')][contains(normalize-space(),'البيانات')]"));
         if (!field.equals("activityType"))
             actions.click(
                     By.xpath(
-                            "//*[self::a or self::button][contains(normalize-space(),'عدادات الفرع')]"));
-        Object label =
-                VueComponentAccess.execute(
-                        driver,
-                        """
-            const q=[erpVue.root()],seen=new Set(),labels=new Set();
-            while(q.length){const vm=q.shift();if(!vm||seen.has(vm))continue;seen.add(vm);q.push(...erpVue.children(vm));
-              for(const key of Object.keys(vm)){const values=vm[key];if(!Array.isArray(values))continue;
-                for(const value of values)if(value?.id===arguments[0]&&typeof value.arabicName==='string')labels.add(value.arabicName);
-              }
-            }
-            if(labels.size!==1)throw new Error('Missing or ambiguous persisted policy option');
-            return [...labels][0];
-            """,
-                        code);
+                            "//*[self::a or self::button][contains(normalize-space(),'عدادات"
+                                + " الفرع')]"));
+        String label = policyLabel(code);
         String selector =
                 field.equals("activityType")
                         ? "//fieldset[./legend[normalize-space()='"
@@ -162,9 +154,80 @@ public final class BranchSettingsPage implements BranchConfigurationWorkflow.Set
             throw new IllegalStateException(
                     "Branch setting '"
                             + field
-                            + "' is disabled by the application; use a configurable test branch. No save was attempted");
+                            + "' is disabled by the application; use a configurable test branch. No"
+                            + " save was attempted");
         actions.choose(By.xpath(selector), label.toString(), FormInteractions.OptionMatch.EXACT);
         ready.until(d -> code.equals(formValues().get(field)));
+    }
+
+    private String policyLabel(String code) {
+        return VueComponentAccess.execute(
+                        driver,
+                        """
+                        const q=[erpVue.root()],seen=new Set(),labels=new Set();
+                        while(q.length){const vm=q.shift();if(!vm||seen.has(vm))continue;seen.add(vm);q.push(...erpVue.children(vm));
+                          for(const key of Object.keys(vm)){const values=vm[key];if(!Array.isArray(values))continue;
+                            for(const value of values)if(value?.id===arguments[0]&&typeof value.arabicName==='string')labels.add(value.arabicName);
+                          }
+                        }
+                        if(labels.size!==1)throw new Error('Missing or ambiguous persisted policy option');
+                        return [...labels][0];
+                        """,
+                        code)
+                .toString();
+    }
+
+    public void awaitDisplayedPolicy(String field, String code) {
+        ready.withMessage("Branch policy is not displayed under its correct field: " + field)
+                .until(
+                        d -> {
+                            identityBranch();
+                            var input = control(field);
+                            String expected = policyLabel(code);
+                            var selected =
+                                    input.findElement(
+                                                    By.xpath(
+                                                            "ancestor::div[contains(concat('"
+                                                                + " ',normalize-space(@class),'"
+                                                                + " '),' v-select ')][1]"))
+                                            .findElements(By.cssSelector(".vs__selected"));
+                            return code.equals(formValues().get(field))
+                                    && selected.stream()
+                                            .filter(WebElement::isDisplayed)
+                                            .anyMatch(e -> expected.equals(e.getText().trim()));
+                        });
+    }
+
+    private void identityBranch() {
+        var actual = current();
+        if (!identity.origin().equals(actual.origin())
+                || !identity.branchId().equals(actual.branchId()))
+            throw new IllegalStateException("Branch settings identity changed");
+    }
+
+    public void awaitName(String field, String expected) {
+        if (!Set.of("arabicName", "englishName").contains(field))
+            throw new IllegalArgumentException("Unsupported branch name field");
+        control("activityType");
+        ready.withMessage("Branch name field differs from its owned identity: " + field)
+                .until(
+                        d -> {
+                            identityBranch();
+                            return d.findElements(By.id(field)).stream()
+                                    .filter(WebElement::isDisplayed)
+                                    .anyMatch(e -> expected.equals(e.getDomProperty("value")));
+                        });
+    }
+
+    public void editEnglishNameWithoutSaving(String value) {
+        identityBranch();
+        control("activityType");
+        actions.type(By.id("englishName"), value, true, FormInteractions.InputMode.CLICK_REPLACE);
+    }
+
+    public void discardUnsavedChanges() {
+        driver.navigate().refresh();
+        openForm();
     }
 
     public void save() {
@@ -177,7 +240,8 @@ public final class BranchSettingsPage implements BranchConfigurationWorkflow.Set
                                         || d
                                                 .findElements(
                                                         By.cssSelector(
-                                                                ".swal2-success, .toast-success, .b-toast-success"))
+                                                                ".swal2-success, .toast-success,"
+                                                                    + " .b-toast-success"))
                                                 .stream()
                                                 .anyMatch(WebElement::isDisplayed));
     }

@@ -5,16 +5,23 @@ import Plugin_ERP.System_Modules.Login.Coverage.ScreenPage;
 import Plugin_ERP.Util.DisplayedTableRow;
 import Plugin_ERP.Util.FormInteractions;
 import Plugin_ERP.Util.VueComponentAccess;
+
 import io.qameta.allure.Step;
-import java.util.*;
+
 import org.openqa.selenium.*;
+
+import java.util.*;
 
 public final class WarehouseCodeSearchPage extends ScreenPage {
     private final String endpoint;
 
     public WarehouseCodeSearchPage(WebDriver driver, String endpoint) {
         super(driver);
-        if (!Set.of("InventoryTransactions", "ItemTransactions-StorageTransfer").contains(endpoint))
+        if (!Set.of(
+                        "InventoryTransactions",
+                        "ItemTransactions-StorageTransfer",
+                        "ItemTransactions-StorageTransfer/storage-transfer-acceptance")
+                .contains(endpoint))
             throw new IllegalArgumentException("Unsupported warehouse search endpoint");
         this.endpoint = endpoint;
     }
@@ -53,7 +60,7 @@ public final class WarehouseCodeSearchPage extends ScreenPage {
                                         VueComponentAccess.execute(
                                                 d,
                                                 "return"
-                                                        + " window.__warehouseCodeSearch.started>0&&window.__warehouseCodeSearch.pending===0")));
+                                                    + " window.__warehouseCodeSearch.started>0&&window.__warehouseCodeSearch.pending===0")));
         if (Boolean.TRUE.equals(
                 VueComponentAccess.execute(driver, "return window.__warehouseCodeSearch.failed")))
             throw new AssertionError("تعذر تحميل نتيجة البحث في سندات المخزن بالكود " + code);

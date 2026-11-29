@@ -1,5 +1,27 @@
 # Project knowledge changelog
 
+## 2026-11-27 — Approved Cloud Demo coverage expansion in progress
+
+Approved full screen coverage expansion in the current chat. Fresh read-only router inventory records 233 definitions / 104 ERP screen families; 100 exact routes mounted, three redirected. Added source-backed CarTypes/TaxTypes CRUD and list cases through existing fixture/scenario components, plus company and loyalty readback/discard cases. Current catalogue: 1,539 ERP+HR method families / 143 entries. Company live qualification: 17 passed, zero failed/skipped; data clean but owned branch deletion refused by identity guard. CarTypes live run exposed an automation allowlist omission (corrected, 32 fixture contracts passed) and current application endpoints CarTypes/TaxTypes returning 404. Its attempt journal is retained. Credit-limit report rerun is in progress after correcting an outdated execution classpath. No global baseline advancement or overall completion. See docs/testing/CLOUD_DEMO_COVERAGE_EXPANSION.md and its linked evidence.
+
+
+## 2026-11-27 — Item component scenario precondition
+
+Reviewed latest retained run 276396ff-2094-41b4-bfe2-851888167f92: AddComponent timed out at the components tab while the failure screenshot still showed Raw Material selected. Reused the existing finished-product selection in prComponent before opening its tab. Added persisted PerfectlyMade assertion while preserving component identity/quantity assertions. Maven compiled the changes and six focused local product contracts passed; no live rerun or application change. General baseline remains unchanged.
+## 2026-11-27 — Studio startup and resumed coverage expansion
+
+Rebuilt Studio through its existing launcher. The local page returned HTTP 200 and its authenticated state endpoint responded. No ERP suite was started for this startup verification.
+
+Resumed test coverage expansion at an explicitly recorded gap in the credit-limit report. The existing global and agent-filter scenarios now create a fourth owned customer whose credit limit exactly equals the independently calculated invoice balance. Both assertions exclude that customer, while preserving the above-limit and below-limit controls. Existing invoice-first and customer-before-agent cleanup is reused. The new boundary is implemented and awaits live qualification.
+
+## 2026-11-26 — Clearer Studio suite names
+
+Updated 36 displayed labels: 16 screen names, 16 module aggregates and four main levels. Replaced five exposed Java class names with source-backed Arabic scope descriptions, clarified sales document labels and corrected spelling. Unified module names as "module — جميع الاختبارات" and levels as Smoke/Sanity/E2E/Regression with concise Arabic descriptions. Updated generator and quick controls, regenerated XML and catalogue, and built Studio successfully. Verified unchanged paths, selections, applicability and all 1,506 unique method families; generated XML changes are names only. No live execution.
+
+## 2026-11-26 — Arabic project coverage PDF
+
+Created a 174-page Arabic RTL PDF inventory of 119 screens, 16 module/activity aggregates, four levels and all 1,506 unique catalogued method families. Includes technical coverage, retained run evidence, registered issues and pending/unimplemented scope. Verified all method identifiers in the rendered PDF and visually sampled layout. No tests or live execution were started. Source fingerprints and document hash are retained in the adjacent manifest; the general analysis baseline is unchanged.
+
 ## 2026-11-26 — Screens, modules and four public levels
 
 Simplified the public catalogue from 189 to 139 entries: 119 screens, 16 module/activity aggregates and four levels. Consolidated tax, rounding, list, export, print and payroll families into their screen files, removing superseded generated XML. Multi-screen journeys remain in module aggregates and levels. Moved 109 compatibility/review inputs under internal maintenance and removed special matrices and legacy review choices from Studio. Verified preservation of all 1,506 included method families and XML dependencies. Updated the generator so regeneration retains this layout.
@@ -837,3 +859,36 @@ The next run retained seven screenshots with the tour, a purchase-edit timeout i
 - التشغيل الوحيد `01-PURCHASE-A`: ‏13 invocation؛ خمسة نجاح، ثمانية فشل مبكر عند قراءة `paid` في تجهيز الفلاتر، صفر skipped/configuration/observer failures. حالتا حفظ المشتريات الضابطتان وحالتا المبيعات والتحقق من السياسات نجحت.
 - تنظيف طبيعي كامل: المخزنان المشتركان والفرع محذوفون، ولا جورنالات معلقة. `STOPPED_FUNCTIONAL_FAILURE_CLEANED`؛ بقية الـ36 لم تبدأ. لا عينة مقارنة أو نسبة سرعة.
 - حفظ الأدلة وبصمات 264 ملفًا؛ لا تغيير assertions، ولا استرداد أو تنظيف واسع، ولا HR/Regression/CI/commit/push. [التقرير](../testing/NON_HR_PERF_Q1_20261119.md).
+
+
+## MCP connector — 2026-11-26
+
+Added mcp/ with an Arabic domain/username/password connection page, OAuth PKCE and isolated Selenium sessions. Local protocol checks passed. Real account linking and public ChatGPT hosting remain pending.
+
+
+MCP native-form origin fix (2026-11-26): changed Referrer-Policy from no-referrer to same-origin. Browser form navigation now retains its source origin. Existing Origin and cookie checks are preserved. Local protocol regression checks and an actual in-app browser form submission against a mock ERP worker passed. Real account relinking remains pending.
+
+
+MCP worker transport repair (2026-11-26): Selenium JSON output was pretty-printed across multiple lines, but the gateway reads line-delimited JSON. Worker replies now use compact JSON and explicit UTF-8. A real Java transport regression test covers success, Arabic/newline content and errors. Safe stage/class diagnostics replace ambiguous login failures. Real Binfares login and authenticated home inspection passed using existing local account configuration. Codex OAuth linking completed successfully. Public ChatGPT hosting remains pending.
+
+
+Official MCP discovery (2026-11-26): user supplied the vendor connector https://mcp.plugin-soft.com/mcp. Verified OAuth metadata and plugin:read scope. Replaced the local Codex endpoint with the vendor endpoint and stopped the task-created local gateway. Official user account linking is pending. This supersedes the custom gateway approach for reporting. The vendor connector currently advertises read access.
+
+
+Official MCP OAuth persistence repair (2026-11-26): CLI login success alone did not establish persistence. A fresh app-server reported notLoggedIn and Auth required. Switched the supported global mcp_oauth_credentials_store from default auto to file, completed official OAuth again, and restricted the credential file ACL to the current Windows user and SYSTEM. Fresh independent app-server processes then discovered 29 vendor tools with oAuth status and no discovery error. Direct authenticated company_info and find_customer calls succeeded. OAuth tokens are now stored in a local file, rather than relying on the prior default store. No credential values are recorded in project documentation.
+
+## 2026-11-27 — Continued test coverage expansion
+
+Expanded monthly customer report date boundaries, stock movement store switching, and minimum-stock equality controls alongside the credit-limit equality increment. Added three independent method families (four invocations), Arabic Allure narratives, Regression selections and regenerated Studio catalogue membership. Reused verified Page Objects and ownership-aware fixtures. Repaired PowerShell quoting of Maven includeScope in Update-Test-Suites.ps1 so catalogue regeneration can complete. Live qualification remains pending.
+
+Extended two purchase list scenarios with recovery of filtered results: clear conflicting reference and code in stages, and restore the invoice date after an empty date range. Each transition checks exact owned invoice IDs and displayed data, using the existing browse-pair fixture verification. Updated their existing Arabic Allure steps and expectations.
+
+
+## Cloud / Demo coverage checkpoint — 2026-11-29
+
+Current HEAD remains `20688256bbf40d687caa617e54020da33e13865f`; historical baseline unchanged. Catalogue: 1,552 method families / 148 entries. ERP104 and HR18 screen inventories distinguish access, mappings and qualification. Monthly six-case and analytical two-case corrected replays passed with cleanup. Prior monthly filter-caption application-defect classification is withdrawn. Company cleanup is resolved by complete owned-identity absence proof. CarTypes/TaxTypes require user-confirmed CarShowroom; HTTP404 persists in the verified activity and journals remain. Native HR home sidebar expansion is corrected and requalification is pending. See `docs/testing/CLOUD_DEMO_COVERAGE_EXPANSION.md`. Overall expansion remains in progress.
+
+
+### ERP-only continuation — 2026-11-29
+
+User excluded HR from further work; completed changes/evidence are retained. Transfer acceptance four-case read-only replay passed with complete cleanup. Mediator native form cases passed nine invocations; six browse preparations failed on an accepted DTO whose detail endpoint returns HTTP500. The browse DTO now supplies agreement nature; replay is in progress. Exact list ownership was proven before bounded update/delete recovery, both refused by the same backend null-data failure; journal `1e6798f2-098` and its branch remain retained. No forced cleanup. Three closing-draft cases reuse voucher controls and an isolated IncomeList fixture classification; 19 fixture contracts passed. No closing voucher save is prepared in this increment. Sixteen registered parent routes are empty RouterView containers whose actual form is `/new`; inventory now records this distinction. Baseline unchanged; overall coverage remains incomplete.

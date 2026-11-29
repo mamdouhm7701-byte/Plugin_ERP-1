@@ -2,11 +2,30 @@
 package TestSupport;
 
 import Plugin_ERP.Util.PrintedInvoiceAssertions.Cell;
-import java.util.*;
+
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import java.util.*;
+
 public final class ReportTableAssertionsTest {
+    @Test
+    public void excludedCustomerIgnoresFilterCaptionButRejectsItsActualTableRow() {
+        var cells =
+                new ArrayList<>(
+                        List.of(
+                                cell("العميل:", 300, 20), cell("QA-CUSTOMER", 100, 20),
+                                cell("الكود", 200, 80), cell("العميل", 100, 80)));
+        ReportTableAssertions.excludesRow(cells, "C-1", "الكود", "العميل", "QA-CUSTOMER");
+        cells.add(cell("C-1", 200, 120));
+        cells.add(cell("QA-CUSTOMER", 100, 120));
+        Assert.expectThrows(
+                AssertionError.class,
+                () ->
+                        ReportTableAssertions.excludesRow(
+                                cells, "C-1", "الكود", "العميل", "QA-CUSTOMER"));
+    }
+
     @Test
     public void excludedDocumentRowIgnoresPageNumberButRejectsMatchingDatedMovement() {
         var cells =

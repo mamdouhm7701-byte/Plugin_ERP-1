@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- شرح الملف: ConcreteOperationalReportTest؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!-- شرح الملف: تقارير حركة سيارات وسائقي ومشاريع الخرسانة؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="ConcreteOperationalReportTest" parallel="none" configfailurepolicy="continue">
+<suite name="تقارير حركة سيارات وسائقي ومشاريع الخرسانة" parallel="none" configfailurepolicy="continue">
     <listeners>
         <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
     </listeners>
-    <test name="ConcreteOperationalReportTest" preserve-order="true">
+    <test name="تقارير حركة سيارات وسائقي ومشاريع الخرسانة" preserve-order="true">
         <classes>
             <class name="Invoice.ConcreteOperationalReportTest">
                 <methods>

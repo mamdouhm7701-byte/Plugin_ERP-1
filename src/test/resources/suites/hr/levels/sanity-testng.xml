@@ -3,6 +3,12 @@
 <suite name="HR Sanity" parallel="none">
     <test name="Employee, vacation and payroll checks">
         <classes>
+            <class name="HumanResourcesTest.HrHomeNavigationTest">
+                <methods>
+                    <include name="employeesMenuKeepsAuthenticatedHrSession"/>
+                    <include name="homeMenuReturnsFromEmployeesWithoutLeavingHr"/>
+                </methods>
+            </class>
             <class name="HumanResourcesTest.HrEmployeeLifecycleTest">
                 <methods>
                     <include name="createsEmployeeWithSelectedReferences"/>

@@ -29,6 +29,9 @@ public final class ReadOnlyMasterFixturesTest {
     public Object[][] endpoints() {
         return new Object[][] {
             {"CarColors"},
+            {"CarTypes"},
+            {"TaxTypes"},
+            {"MediatorSystems"},
             {"CastingTypes"},
             {"CementTypes"},
             {"MaxTemperatures"},

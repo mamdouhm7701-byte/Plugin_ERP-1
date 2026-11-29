@@ -1,0 +1,111 @@
+{
+  "date": "2026-11-26",
+  "head": "20688256bbf40d687caa617e54020da33e13865f",
+  "branch": "TestCodeex",
+  "modules": 16,
+  "screens": 119,
+  "levels": 4,
+  "uniqueMethods": 1506,
+  "listedMethods": 1506,
+  "caseOccurrences": 1560,
+  "missingNarratives": [],
+  "ciClassEntries": 280,
+  "issueRecords": 86,
+  "openIssueRecords": 85,
+  "fingerprints": [
+    {
+      "path": "src/test/resources/suites/catalog.json",
+      "sha256": "c6e78e9c5ac77150b46fd584a5a473005ea4d3b996b3f93d949e9684bb7b5a47"
+    },
+    {
+      "path": "src/test/resources/ci-testng.xml",
+      "sha256": "38eeaf99a8c228ec53c1857f3236172efa37ce0e145768713f88a3c82a4e391e"
+    },
+    {
+      "path": "src/main/resources/issue-register.json",
+      "sha256": "3a88b1dd24000bf93714ba8ba98dd0ab413b3fffd56d905164f174a85104bbc0"
+    },
+    {
+      "path": "src/main/resources/allure-case-descriptions-business.json",
+      "sha256": "9333d1e521e20d5abe816d54b62c896cfc9cb26485a57717304bfd9e73f15b98"
+    },
+    {
+      "path": "src/main/resources/allure-case-descriptions-master.json",
+      "sha256": "74c912783238eaefd9431544905c04af7e7ab5512807e9c7fb3615269b3d9b18"
+    },
+    {
+      "path": "src/main/resources/allure-case-descriptions-remaining.json",
+      "sha256": "58a625d22d8d6fb0f9d5eca077a25526d0a6330288392c6a24359c80278725a1"
+    },
+    {
+      "path": "src/main/resources/allure-case-descriptions-supplement.json",
+      "sha256": "b9bcab87a7eabbaef63f8248a3f0066e8f8800ba3ee5b50ad0708abc4a64a078"
+    },
+    {
+      "path": "src/main/resources/allure-case-descriptions-transactions.json",
+      "sha256": "48160c8301d47a9e3b091351651dcda47526ce3dcfdeaa8b4d7e7f2a43968c4d"
+    }
+  ],
+  "retainedRuns": [
+    {
+      "id": "a5559740-fb1e-4872-9f6c-67d9c7d461c5",
+      "scope": "الاسموك — الأساسيات السريعة",
+      "environment": "Cloud",
+      "date": "2026-11-24T20:26:19 EET",
+      "passed": 11,
+      "failed": 0,
+      "skipped": 1,
+      "configurationFailures": 1,
+      "cleaned": true,
+      "stopped": false
+    },
+    {
+      "id": "5936c079-08d8-45f4-9766-17fc5bc7f4ff",
+      "scope": "فاتورة نقاط البيع",
+      "environment": "Test",
+      "date": "2026-11-23T12:31:02 EET",
+      "passed": 21,
+      "failed": 2,
+      "skipped": 0,
+      "configurationFailures": 0,
+      "cleaned": true,
+      "stopped": false
+    },
+    {
+      "id": "77fff349-6c56-4ec3-8a59-09fac9a86715",
+      "scope": "الموردين",
+      "environment": "Test",
+      "date": "2026-11-21T15:31:49 EET",
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "configurationFailures": 0,
+      "cleaned": true,
+      "stopped": false
+    },
+    {
+      "id": "7004b83e-c09b-4c7b-9932-f69fdb00c573",
+      "scope": "العملاء",
+      "environment": "Test",
+      "date": "2026-11-21T15:19:21 EET",
+      "passed": 28,
+      "failed": 0,
+      "skipped": 0,
+      "configurationFailures": 0,
+      "cleaned": false,
+      "stopped": false
+    },
+    {
+      "id": "913a9c59-6443-443b-845e-51dae378bc01",
+      "scope": "دورات العمل الكاملة",
+      "environment": "Cloud",
+      "date": "2026-11-21T14:55:20 EET",
+      "passed": 20,
+      "failed": 0,
+      "skipped": 11,
+      "configurationFailures": 0,
+      "cleaned": true,
+      "stopped": true
+    }
+  ]
+}

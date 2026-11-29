@@ -172,6 +172,10 @@ public final class BasicDataFixtures implements AutoCloseable {
         return definitions.account(key);
     }
 
+    public Record incomeStatementAccount(String key) {
+        return definitions.account("income-" + key, "income-" + key, false, "IncomeList");
+    }
+
     public Record accountWithParentRole(String key, String parentRole) {
         return definitions.account(key, parentRole, false);
     }

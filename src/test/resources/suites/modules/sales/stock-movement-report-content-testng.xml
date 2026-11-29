@@ -9,6 +9,7 @@
         <classes>
             <class name="Invoice.StockMovementReportContentTest">
                 <methods>
+                    <include name="changingStoreExcludesPreviouslyVisibleSaleWithoutChangingBalances" />
                     <include name="stockMovementReportMatchesSavedSaleAndKnownRemainingBalance" />
                 </methods>
             </class>

@@ -40,7 +40,7 @@ def scope(name):
     short = name.split(".")[-1]
     if "ConstructionContract" in short: return ["Construction"]
     if short.startswith(("Concrete", "CastingTypes", "CementTypes", "MaxTemperatures")) or short == "ReservationProgressReportContentTest": return ["Concrete"]
-    if short.startswith(("CarColors", "CarShowroom")): return ["CarShowroom"]
+    if short.startswith(("CarColors", "CarTypes", "TaxTypes", "CarShowroom")): return ["CarShowroom"]
     if short == "ActivityMasterLifecycleTest": return ["Concrete", "CarShowroom"]
     if short == "ActivitySpecificScreenAccessTest": return ["Construction", "Concrete", "CarShowroom"]
     if any(x in short for x in ("Restaurant", "KitchenOrders", "TableQr")) or short == "TablesCoverageTest": return ["Restaurant"]
@@ -83,10 +83,30 @@ for item in source:
     acts = scope(name)
     if short in ("AccountGroupsCoverageTest", "AccountGroupListValuesTest", "AccountGroupFilterValuesTest"): module,module_ar="basic-data","البيانات الأساسية"
     if short in ("ChartOfAccountsCoverageTest", "AccountTableValuesTest", "AccountTreeValuesTest", "CostCentersCoverageTest"): module,module_ar="accounting","الحسابات العامة"
+    if short.startswith("MediatorSystem"): module,module_ar="dealers","المتعاملون"
+    if short == "AnalyticalCustomerReportSelectionTest": module,module_ar="dealers","المتعاملون"
+    if short == "ZatcaSendDraftCoverageTest": module,module_ar="accounting","الحسابات العامة"
     data = metadata.get(name, {})
     label = data.get("screen", short)
     if item["hr"]: label = short.removeprefix("Hr").removesuffix("Test")
     key_name = re.sub(r"(?:Coverage|FilterValues|ListValues|Details|EditDetails)?Test$", "", short)
+    if key_name == "CarTypes": label = "أنواع السيارات"
+    if key_name == "TaxTypes": label = "الضرائب"
+    if key_name == "CompanySettingsReadback": label = "إعدادات الشركة"
+    if key_name == "LoyaltySettingsReadback": label = "إعدادات نقاط الولاء"
+    if key_name == "TransferAcceptance": label = "موافقات التحويلات المخزنية"
+    if key_name == "MediatorSystem": label = "نظام الوسيط"
+    if key_name == "ClosedVoucherPreview": label = "قيد إغلاق السنة المالية — المسودة"
+    if key_name == "AnalyticalCustomerReportSelection": label = "كشف حساب العملاء التحليلي — الاختيار"
+    if key_name == "AnalyticalAccountReportSelection": label = "كشف الأستاذ التحليلي — الاختيار"
+    if key_name == "ZatcaSendDraft": label = "إرسال فواتير الهيئة — المسودة"
+    if short == "HrHomeNavigationTest": label = "الصفحة الرئيسية — شؤون الموظفين"
+    if short == "SalesDashboardContentTest": label = "إحصائيات المبيعات"
+    if short == "PurchaseDashboardContentTest": label = "إحصائيات المشتريات"
+    if short == "BranchSettingsReadbackTest": label = "الفروع — الإعدادات"
+    if short == "AnalyticalStockMovementReportContentTest":
+        label = "تقارير الأصناف التحليلية"
+        module, module_ar = "inventory", "المخازن"
     if short.startswith("ConcreteCar") and not short.startswith("ConcreteDriver"): key_name="ConcreteCars"
     if short.startswith("ConcreteDriver"): key_name="ConcreteDrivers"
     if short in ("AccountGroupsCoverageTest", "AccountGroupListValuesTest", "AccountGroupFilterValuesTest"): key_name="AccountGroups"
@@ -127,6 +147,7 @@ for item in source:
     group=groups.setdefault(key,dict(path="suites/"+key,label=label,module=module_ar,kind="شاشة",activities=acts,classes={}))
     group["classes"][name]=methods
     rule={"activities":acts}
+    if short in ("SalesDashboardContentTest", "PurchaseDashboardContentTest", "BranchSettingsReadbackTest"): rule["profile"] = True
     code=(ROOT/"src/test/java"/(name.replace(".","/")+".java")).read_text(encoding="utf-8-sig")
     if re.search(r"BranchProfiles\.selected\(\)\s*\.orElseThrow",code) or "TaxReviewTest" in short:
         rule["profile"]=True
@@ -269,6 +290,23 @@ for key in list(groups):
             module_only[folder]["classes"].setdefault(cls, set()).update(methods)
 
 screen_labels = {
+    "business/carshowroom/car-showroom-sales-testng.xml": "فاتورة مبيعات السيارات",
+    "business/concrete/concrete-operational-report-testng.xml": "تقارير حركة سيارات وسائقي ومشاريع الخرسانة",
+    "business/concrete/concrete-report-request-testng.xml": "معاينة تقارير الخرسانة والفرع المحدد",
+    "business/concrete/concrete-reservation-report-testng.xml": "تقرير حجوزات الخرسانة",
+    "business/concrete/concrete-projects-testng.xml": "مشاريع الخرسانة",
+    "business/concrete/max-temperatures-testng.xml": "أقصى درجة حرارة",
+    "business/restaurant/restaurant-additional-tax-order-testng.xml": "طلبات المطعم — الضريبة الإضافية والمخزون",
+    "business/restaurant/restaurant-additional-tax-return-testng.xml": "مرتجع المطعم — استرداد الضريبة الإضافية",
+    "modules/basic-data/discount-type-testng.xml": "أنواع الخصومات",
+    "modules/basic-data/treasury-handover-testng.xml": "استلام الخزينة",
+    "modules/finance/customer-discount-notice-testng.xml": "إشعار خصم عميل",
+    "modules/finance/supplier-discount-notice-testng.xml": "إشعار خصم مورد",
+    "modules/sales/actions-testng.xml": "إجراءات فواتير المبيعات",
+    "modules/sales/posting-testng.xml": "قيد وترحيل فواتير المبيعات",
+    "modules/sales/under-review-testng.xml": "فاتورة مبيعات تحت الإجراء",
+    "modules/settings/zatca-configuration-testng.xml": "إعدادات الربط مع هيئة الزكاة والضريبة والجمارك",
+
     "hr/screens/hr-dashboard-testng.xml": "لوحة معلومات شؤون الموظفين",
     "hr/screens/hr-master-lifecycle-testng.xml": "تعريفات شؤون الموظفين",
     "hr/screens/hr-movement-documents-testng.xml": "حركات الموظفين",
@@ -310,8 +348,10 @@ for folder, extra in module_only.items():
     if not any(k.startswith(folder + "/") for k in groups):
         groups[folder + "/__module_metadata"] = dict(module=extra["module"], activities=[], classes={})
 for folder,classes in sorted(aggregates.items()):
-    label="كل شاشات — "+next(g["module"] for k,g in groups.items() if k.startswith(folder+"/"))
-    if folder.startswith("business/"):label="كل بيزنس — "+activities.get(next((g["activities"][0] for k,g in groups.items() if k.startswith(folder+"/") and len(g["activities"])==1),""),"قواعد مشتركة")
+    module_label = next(g["module"] for k,g in groups.items() if k.startswith(folder+"/"))
+    if folder.startswith("business/"):
+        module_label = module_label.removeprefix("بيزنس ").replace("قواعد البيزنس المشتركة", "قواعد الأنشطة المشتركة")
+    label = module_label + " — جميع الاختبارات"
     write_suite(OUT/folder/"all-testng.xml",label,classes)
     candidates=[g["activities"] for k,g in groups.items() if k.startswith(folder+"/")]
     acts=sorted(set(a for values in candidates for a in values)) if all(candidates) else []
@@ -325,7 +365,7 @@ for level in ("smoke","sanity","e2e","regression"):
     path.write_text('<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">\n<suite name="'+level+'" parallel="none"><suite-files><suite-file path="../../'+level+'-testng.xml"/></suite-files></suite>\n')
     inventory=json.loads((ROOT/"target/documentation-suite-inventory.json").read_text())
     picks=sorted(c+"#"+m for c,ms in all_erp.items() for m in ms) if level=="regression" else sorted(set(next(s["cases"] for s in inventory if s["file"]=="src/test/resources/"+level+"-testng.xml")))
-    entries.insert(0,dict(path="suites/levels/"+level+"-testng.xml",label={"smoke":"الاسموك — الأساسيات السريعة","sanity":"السينستي — مراجعة مركزة","e2e":"دورات العمل الكاملة","regression":"الريجريشن — جميع حالات ERP"}[level],module="ملفات التشغيل الرئيسية",kind="مستوى تشغيل",activities=[],count=len(picks),methods=picks))
+    entries.insert(0,dict(path="suites/levels/"+level+"-testng.xml",label={"smoke":"Smoke — فحص سريع","sanity":"Sanity — فحص مركّز","e2e":"E2E — دورة عمل كاملة","regression":"Regression — اختبارات شاملة"}[level],module="ملفات التشغيل الرئيسية",kind="مستوى تشغيل",activities=[],count=len(picks),methods=picks))
 catalog=dict(version=1,entries=entries,rules=rules,excluded=omitted,erpMethods=sum(map(len,all_erp.values())),hrMethods=sum(map(len,all_hr.values())),sourceMethods=sum(len(c["methods"]) for c in source),legacyCompatibility="Former root review paths resolve through path-aliases.json; review XML lives under its module. Advanced mode exposes review tools.")
 pagination_case = "Invoice.InvoiceListTestCases#PreviousIsDisabledOnFirstInvoicePage"
 catalog["intentionalNotExecuted"] = [

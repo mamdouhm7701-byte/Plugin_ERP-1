@@ -287,3 +287,27 @@ The original Java project adds 19 TestNG methods with 29 case invocations before
 - Financial movements: four independent receipt/payment cases reopen the saved or edited voucher from its own list row. They check the original code, customer or supplier, agent, payment method, displayed amount and notes. The edited case verifies that the saved ID is unchanged.
 
 Implemented and verified locally. Live ERP qualification is pending for these cases, including partial-payment fixture acceptance and report behavior on the selected business profiles. The local audit enumerated provider rows and exercised report descriptions and the Restaurant applicability rule. Evidence and source revision are in [SYNC_STATE.json](SYNC_STATE.json).
+
+## 2026-11-27 — Credit-limit equality boundary
+
+Extended Invoice.CreditLimitReportContentTest with an owned customer whose verified saved balance equals its saved credit limit. Both existing report scenarios exclude that customer from the exceeded-limit results, including under its matching agent filter. Source coverage only until live qualification. The two previously qualified scenarios retain their historical execution evidence. See CHANGELOG.md and SYNC_STATE.json for current verification.
+
+## 2026-11-27 — Continued report boundary and filter coverage
+
+The implemented increment extends four existing report families through their existing Page Objects, fixtures and cleanup.
+
+- Credit-limit reports include a fourth customer exactly at the independently calculated balance limit. Both global and matching-agent reports exclude that customer.
+- Monthly customer sales add a later-start-date exclusion case and a same-day inclusive period case. Each uses the existing independent net calculation, all twelve monthly columns, totals, and comparison-customer exclusion where applicable.
+- Stock movement totals and details add a change-of-store case. The primary sale is first proved present, then excluded after selecting the other store. The case verifies that reporting preserves balances 997 and 17.
+- Item minimum reports include an item at balance 1500 and minimum 1500. Catalogue and minimum reports verify it, while the shortage report excludes it and retains the below-minimum item's difference 500.
+
+Three new method families add four data-provider invocations. Existing credit-limit and item-threshold methods also gain boundary controls. The new methods are registered in Regression and regenerated Studio screen/module selections, with Arabic Allure descriptions. These additions are implemented coverage pending live qualification.
+
+Remaining expansion is still open. Other transaction types and combinations in stock movement reports, multi-month sales recipes, activity-specific operational screens and unresolved rows in REPORT_CONTENT_GAPS.csv require further implementation or qualification. Deferred agent commission reports retain the user's earlier deferral. The historical PDF and source counts remain dated snapshots.
+
+Purchase list continuation in the same increment extends two existing independent methods. Conflicting code/reference filters must restore exactly one invoice after clearing the reference and both owned supplier invoices after clearing the code. The date-range case now restores the invoice day after an empty period and rechecks the exact ID and displayed financial fields. Existing browse-pair verification runs before and after the filter sequence. No new purchase method family or fixture policy was introduced. These extra transitions await live qualification.
+
+
+## 2026-11-27 — Product component precondition correction
+
+The retained AddComponent failure was at the hidden components tab with RawMaterial selected. The page now selects PerfectlyMade through its existing native UI action before opening components; the case additionally checks persisted item type. Compilation and six focused local product contracts passed. Live case outcome remains unverified after this correction. Evidence: target/react-studio-runs/276396ff-2094-41b4-bfe2-851888167f92 and target/component-fix-20261127/surefire-reports.

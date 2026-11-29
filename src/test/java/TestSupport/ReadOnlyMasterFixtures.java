@@ -10,6 +10,9 @@ public final class ReadOnlyMasterFixtures {
     private static final Set<String> ENDPOINTS =
             Set.of(
                     "CarColors",
+                    "CarTypes",
+                    "TaxTypes",
+                    "MediatorSystems",
                     "CastingTypes",
                     "CementTypes",
                     "MaxTemperatures",

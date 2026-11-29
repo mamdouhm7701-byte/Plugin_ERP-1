@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- شرح الملف: اقصي درجة حرارة؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!-- شرح الملف: أقصى درجة حرارة؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="اقصي درجة حرارة" parallel="none" configfailurepolicy="continue">
+<suite name="أقصى درجة حرارة" parallel="none" configfailurepolicy="continue">
     <listeners>
         <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
     </listeners>
-    <test name="اقصي درجة حرارة" preserve-order="true">
+    <test name="أقصى درجة حرارة" preserve-order="true">
         <classes>
             <class name="CoverageTest.MaxTemperaturesCoverageTest">
                 <methods>

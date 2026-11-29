@@ -1,12 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- شرح الملف: كل شاشات — المخازن؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!-- شرح الملف: المخازن — جميع الاختبارات؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="كل شاشات — المخازن" parallel="none" configfailurepolicy="continue">
+<suite name="المخازن — جميع الاختبارات" parallel="none" configfailurepolicy="continue">
     <listeners>
         <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
     </listeners>
-    <test name="كل شاشات — المخازن" preserve-order="true">
+    <test name="المخازن — جميع الاختبارات" preserve-order="true">
         <classes>
+            <class name="Invoice.AnalyticalStockMovementReportContentTest">
+                <methods>
+                    <include name="changingStoreExcludesPreviouslyVisibleSaleWithoutChangingBalances" />
+                    <include name="stockMovementReportMatchesSavedSaleAndKnownRemainingBalance" />
+                </methods>
+            </class>
             <class name="Invoice.StocktakingAccountingTest">
                 <methods>
                     <include name="postedSaleMatchesIndependentPeriodicOrContinuousJournal" />
@@ -272,6 +278,14 @@
                     <include name="TransBetweenStoreAddWWithBarcodeTest" />
                     <include name="TransBetweenStoreAddWithNameTest" />
                     <include name="TransBetweenStoreTest" />
+                </methods>
+            </class>
+            <class name="StoreTest.TransferAcceptanceCoverageTest">
+                <methods>
+                    <include name="clearingCodeRestoresBothOwnedTransfers" />
+                    <include name="codeFilterShowsOnlyOwnedTransferWithCorrectStores" />
+                    <include name="missingCodeRemovesPreviouslyVisibleTransfer" />
+                    <include name="ownedPreviewMatchesSavedIdentityNotesAndStores" />
                 </methods>
             </class>
             <class name="StoreTest.WarehouseEndToEndTest">

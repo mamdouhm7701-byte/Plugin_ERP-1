@@ -5,6 +5,17 @@ import org.testng.annotations.Test;
 
 public final class HrWorkspaceEntryTest {
     @Test
+    public void normalizesHomeAndEmployeePathsWithoutLosingTheRootSlash() {
+        for (String root : java.util.List.of("", "/", "///"))
+            Assert.assertEquals(HrWorkspaceNavigation.normalizedRoute(root), "/");
+        for (String employees : java.util.List.of("employees", "/employees", "employees/"))
+            Assert.assertEquals(HrWorkspaceNavigation.normalizedRoute(employees), "/employees");
+        Assert.assertEquals(
+                HrWorkspaceNavigation.normalizedRoute("/employees/edit/owned/"),
+                "/employees/edit/owned");
+    }
+
+    @Test
     public void permitsStandardHttpsUpgradeButRequiresExplicitTrustForAnotherOrigin() {
         String link = "http://hr.example.invalid";
         String redirect = "https://workspace.example.invalid";

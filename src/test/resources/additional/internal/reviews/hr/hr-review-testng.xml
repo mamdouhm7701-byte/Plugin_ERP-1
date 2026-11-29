@@ -4,6 +4,7 @@
   SYSTEM 'https://testng.org/testng-1.0.dtd'>
 <suite name="HR independent business review" parallel="none">
   <suite-files>
+    <suite-file path="../../../../suites/hr/screens/hr-home-navigation-testng.xml"/>
     <suite-file path="hr-master-review-testng.xml"/>
     <suite-file path="hr-employees-review-testng.xml"/>
     <suite-file path="hr-salary-items-review-testng.xml"/>

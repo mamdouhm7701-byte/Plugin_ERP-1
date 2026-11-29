@@ -183,13 +183,15 @@ public abstract class ActivityNamedMasterListScenario extends BasicDataScenarioT
                                 return rows != null
                                         && rows.stream()
                                                 .map(row -> row.get("الكود"))
+                                                .filter(expected::contains)
                                                 .toList()
                                                 .equals(expected);
                             });
         } catch (org.openqa.selenium.TimeoutException failure) {
             var state =
-                    TestSupport.MasterSortFailureEvidence.capture(
-                            driver, nameHeading(), expected, ascending);
+                    TestSupport.MasterSortFailureEvidence.withOwnedCodeScope(
+                            TestSupport.MasterSortFailureEvidence.capture(
+                                    driver, nameHeading(), expected, ascending));
             io.qameta.allure.Allure.addAttachment(
                     "Native sort direction and owned codes",
                     "application/json",

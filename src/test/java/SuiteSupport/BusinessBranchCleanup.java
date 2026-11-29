@@ -16,6 +16,22 @@ import java.util.*;
 final class BusinessBranchCleanup {
     private BusinessBranchCleanup() {}
 
+    static boolean deletionConfirmed(JSONObject evidence) {
+        if ("DELETED".equals(evidence.optString("status"))) return true;
+        var proof = evidence.optJSONObject("absence");
+        return "ALREADY_ABSENT".equals(evidence.optString("status"))
+                && proof != null
+                && Boolean.TRUE.equals(proof.opt("complete"))
+                && Boolean.FALSE.equals(proof.opt("idFound"))
+                && Boolean.FALSE.equals(proof.opt("ownerFound"))
+                && proof.opt("seen") instanceof Number seen
+                && proof.opt("total") instanceof Number total
+                && seen.longValue() >= 0
+                && seen.doubleValue() == seen.longValue()
+                && total.doubleValue() == total.longValue()
+                && seen.longValue() == total.longValue();
+    }
+
     static boolean pendingRecovery(Path project, String branchId) throws Exception {
         return !pendingRecoveryFiles(project, branchId).isEmpty();
     }
@@ -119,8 +135,31 @@ final class BusinessBranchCleanup {
                             const dispatch=async(action,data)=>{const start=performance.now();let failed=true;
                               try{const result=await s.dispatch(action,data);failed=false;return result;}
                               finally{samples.push({action:action.slice(4),milliseconds:performance.now()-start,failed});}};
+                            const confirmAbsence=async()=>{
+                              const seen=new Set();let total=null,idFound=false,ownerFound=false;
+                              for(let page=1;page<=200;page++){
+                                const dto=await dispatch('app/get',{url:'Branches?pageNumber='+page+'&pageSize=500'});
+                                if(!Array.isArray(dto?.pageData)||!Number.isInteger(dto.totalRecords)||dto.totalRecords<0)
+                                  return done({status:'ABSENCE_UNCERTAIN'});
+                                if(total!==null&&total!==dto.totalRecords)return done({status:'ABSENCE_UNCERTAIN'});
+                                total=dto.totalRecords;let added=0;
+                                for(const branch of dto.pageData){
+                                  if(!branch?.id)return done({status:'ABSENCE_UNCERTAIN'});
+                                  if(!seen.has(branch.id)){seen.add(branch.id);added++;}
+                                  idFound ||= branch.id===id;
+                                  ownerFound ||= branch.arabicName===owner||branch.englishName===owner;
+                                }
+                                if(idFound||ownerFound)return done({status:'OWNERSHIP_REFUSED'});
+                                if(seen.size===total)return done({status:'ALREADY_ABSENT',
+                                  absence:{complete:true,idFound,ownerFound,seen:seen.size,total}});
+                                if(!added||seen.size>total)return done({status:'ABSENCE_UNCERTAIN'});
+                              }
+                              done({status:'ABSENCE_UNCERTAIN'});
+                            };
                             dispatch('app/get',{url:'Branches',id}).then(async raw=>{
                               const b=raw?.data||raw;
+                              if(b==null||b===''||(typeof b==='object'&&!Array.isArray(b)&&Object.keys(b).length===0))
+                                return confirmAbsence();
                               if(!b||b.id!==id||b.arabicName!==owner||b.englishName!==owner||b.isMaster===true)
                                 return done({status:'OWNERSHIP_REFUSED'});
                               try {await dispatch('app/delete',{url:'Branches',id});
@@ -128,16 +167,21 @@ final class BusinessBranchCleanup {
                                   done({status:!b||b===''||!b.id?'DELETED':'STILL_PRESENT'});
                                 }catch(e){done({status:[404,410].includes(e?.response?.status||e?.status)?'DELETED':'READBACK_UNCERTAIN'});}
                               }catch(e){done({status:'DELETE_REFUSED',error:JSON.stringify(e?.response?.data||e?.data||{message:e?.message})});}
-                            },e=>done({status:'READ_REFUSED',error:String(e)}));
+                            },e=>[404,410].includes(e?.response?.status||e?.status)
+                              ?confirmAbsence():done({status:'READ_REFUSED',error:String(e)}))
+                              .catch(e=>done({status:'READ_REFUSED',error:String(e)}));
                             """,
                             id,
                             state.getString("owner"));
             var evidence = new JSONObject((Map<?, ?>) result).put("branchId", id);
+            boolean confirmed = deletionConfirmed(evidence);
+            if (confirmed && "ALREADY_ABSENT".equals(evidence.optString("status")))
+                evidence.put("status", "DELETED").put("confirmation", "ALREADY_ABSENT");
             RunPerformance.branchRequests(((Map<?, ?>) result).get("_performanceRequests"));
             evidence.remove("_performanceRequests");
             Files.createDirectories(output);
             Files.writeString(output.resolve("branch-cleanup.json"), evidence.toString(2));
-            if (!"DELETED".equals(evidence.optString("status")))
+            if (!confirmed)
                 throw new IllegalStateException(
                         "Owned branch cleanup requires recovery: " + evidence);
             state.put("status", "DELETED")

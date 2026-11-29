@@ -56,7 +56,9 @@ public class AddProductsTest extends ProductScenarioTest {
         fill(null);
         ((AddProductsPage) page).prComponent(data.store(1).name(), component.name(), "5");
         var r = save(false);
-        var rows = (List<?>) data.read(r).get("components");
+        var saved = data.read(r);
+        Assert.assertEquals(saved.get("type"), "PerfectlyMade", "حفظ الصنف كمنتج تام الصنع");
+        var rows = (List<?>) saved.get("components");
         Assert.assertEquals(rows.size(), 1);
         var row = (Map<?, ?>) rows.get(0);
         Assert.assertEquals(row.get("componentId"), component.id());

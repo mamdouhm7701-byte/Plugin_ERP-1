@@ -9,6 +9,53 @@ import java.nio.file.*;
 
 public final class BusinessBranchCleanupTest {
     @Test
+    public void absentBranchRequiresCompleteIdentityAndPaginationEvidence() {
+        var valid =
+                new org.json.JSONObject(
+                        """
+                        {"status":"ALREADY_ABSENT","absence":{
+                          "complete":true,"idFound":false,"ownerFound":false,"seen":22,"total":22}}
+                        """);
+        Assert.assertTrue(BusinessBranchCleanup.deletionConfirmed(valid));
+        for (String field :
+                java.util.List.of("complete", "idFound", "ownerFound", "seen", "total")) {
+            var missing = new org.json.JSONObject(valid.toString());
+            missing.getJSONObject("absence").remove(field);
+            Assert.assertFalse(BusinessBranchCleanup.deletionConfirmed(missing), field);
+        }
+        for (var mismatch :
+                java.util.Map.of(
+                                "complete",
+                                false,
+                                "idFound",
+                                true,
+                                "ownerFound",
+                                true,
+                                "seen",
+                                21,
+                                "total",
+                                23)
+                        .entrySet()) {
+            var invalid = new org.json.JSONObject(valid.toString());
+            invalid.getJSONObject("absence").put(mismatch.getKey(), mismatch.getValue());
+            Assert.assertFalse(BusinessBranchCleanup.deletionConfirmed(invalid), mismatch.getKey());
+        }
+        for (Object count : java.util.List.of(-1, 22.5, "22")) {
+            var invalid = new org.json.JSONObject(valid.toString());
+            invalid.getJSONObject("absence").put("seen", count).put("total", count);
+            Assert.assertFalse(BusinessBranchCleanup.deletionConfirmed(invalid));
+        }
+        for (String status :
+                java.util.List.of("OWNERSHIP_REFUSED", "READ_REFUSED", "ABSENCE_UNCERTAIN")) {
+            var refused = new org.json.JSONObject(valid.toString()).put("status", status);
+            Assert.assertFalse(BusinessBranchCleanup.deletionConfirmed(refused));
+        }
+        Assert.assertTrue(
+                BusinessBranchCleanup.deletionConfirmed(
+                        new org.json.JSONObject().put("status", "DELETED")));
+    }
+
+    @Test
     public void githubArtifactsIncludeEveryAuditJournalRequiredForRecovery() throws Exception {
         String workflow = Files.readString(Path.of(".github/workflows/erp-live.yml"));
         for (String folder :

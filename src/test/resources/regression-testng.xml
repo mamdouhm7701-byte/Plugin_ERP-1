@@ -60,6 +60,13 @@
                     <include name="specificRouteMountsWithoutSubmitting" />
                 </methods>
             </class>
+            <class name="CoverageTest.BranchSettingsReadbackTest">
+                <methods>
+                    <include name="nameFieldMatchesOwnedBranchIdentity" />
+                    <include name="reloadDiscardsUnsavedBranchNameAndKeepsPolicies" />
+                    <include name="visiblePolicyMatchesRequestedBranchConfiguration" />
+                </methods>
+            </class>
             <class name="CoverageTest.CarColorsBusinessTest">
                 <methods>
                     <include name="createReopenEditAndDeleteOwnedColor" />
@@ -78,6 +85,28 @@
                 </methods>
             </class>
             <class name="CoverageTest.CarColorsListValuesTest">
+                <methods>
+                    <include name="ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="clearingSearchRestoresBothRecordsWithCorrectCodes" />
+                    <include name="descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="exactNameSearchShowsOnlySelectedRecord" />
+                    <include name="listMatchesBothOwnedNamesAndCodes" />
+                    <include name="missingNameSearchReturnsNoRecords" />
+                </methods>
+            </class>
+            <class name="CoverageTest.CarTypesCoverageTest">
+                <methods>
+                    <include name="abandoningFormDoesNotSave" />
+                    <include name="cancelDeletionKeepsOwnedRecord" />
+                    <include name="cancelEditingKeepsOriginalNamesAndStoredDetails" />
+                    <include name="confirmDeletionRemovesOwnedRecord" />
+                    <include name="createsAndReadsBackExactOwnedRecord" />
+                    <include name="editsOwnedRecordWithoutCreatingAnother" />
+                    <include name="missingRequiredFieldCannotPersist" />
+                    <include name="savedNotesSurviveReopening" />
+                </methods>
+            </class>
+            <class name="CoverageTest.CarTypesListValuesTest">
                 <methods>
                     <include name="ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
                     <include name="clearingSearchRestoresBothRecordsWithCorrectCodes" />
@@ -140,6 +169,12 @@
                     <include name="editsOwnedRecordWithoutCreatingAnother" />
                     <include name="missingRequiredFieldCannotPersist" />
                     <include name="savedNotesSurviveReopening" />
+                </methods>
+            </class>
+            <class name="CoverageTest.CompanySettingsReadbackTest">
+                <methods>
+                    <include name="eachCompanyFieldMatchesItsSavedValue" />
+                    <include name="reloadingUnsavedCompanyNamePreservesStoredIdentity" />
                 </methods>
             </class>
             <class name="CoverageTest.ConcreteCarDetailsTest">
@@ -244,6 +279,12 @@
                     <include name="savedNotesSurviveReopening" />
                 </methods>
             </class>
+            <class name="CoverageTest.LoyaltySettingsReadbackTest">
+                <methods>
+                    <include name="conversionFieldMatchesItsSavedValue" />
+                    <include name="reloadDiscardsUnsavedConversionChange" />
+                </methods>
+            </class>
             <class name="CoverageTest.MaxTemperaturesCoverageTest">
                 <methods>
                     <include name="abandoningFormDoesNotSave" />
@@ -257,6 +298,27 @@
                 </methods>
             </class>
             <class name="CoverageTest.MaxTemperaturesListValuesTest">
+                <methods>
+                    <include name="ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="clearingSearchRestoresBothRecordsWithCorrectCodes" />
+                    <include name="descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="exactNameSearchShowsOnlySelectedRecord" />
+                    <include name="listMatchesBothOwnedNamesAndCodes" />
+                    <include name="missingNameSearchReturnsNoRecords" />
+                </methods>
+            </class>
+            <class name="CoverageTest.MediatorSystemCoverageTest">
+                <methods>
+                    <include name="abandoningEditKeepsAllSavedMediatorDetails" />
+                    <include name="abandoningFormDoesNotSaveMediator" />
+                    <include name="cancelDeletionKeepsOwnedMediator" />
+                    <include name="confirmedDeletionPreservesOtherOwnedMediator" />
+                    <include name="createsAndReopensBothMediatorTypesWithExactDetails" />
+                    <include name="editsOwnedMediatorWithoutCreatingAnotherRecord" />
+                    <include name="missingRequiredFieldCannotPersist" />
+                </methods>
+            </class>
+            <class name="CoverageTest.MediatorSystemListValuesTest">
                 <methods>
                     <include name="ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
                     <include name="clearingSearchRestoresBothRecordsWithCorrectCodes" />
@@ -288,6 +350,28 @@
                     <include name="savedNotesSurviveReopening" />
                 </methods>
             </class>
+            <class name="CoverageTest.TaxTypesCoverageTest">
+                <methods>
+                    <include name="abandoningFormDoesNotSave" />
+                    <include name="cancelDeletionKeepsOwnedRecord" />
+                    <include name="cancelEditingKeepsOriginalNamesAndStoredDetails" />
+                    <include name="confirmDeletionRemovesOwnedRecord" />
+                    <include name="createsAndReadsBackExactOwnedRecord" />
+                    <include name="editsOwnedRecordWithoutCreatingAnother" />
+                    <include name="missingRequiredFieldCannotPersist" />
+                    <include name="savedNotesSurviveReopening" />
+                </methods>
+            </class>
+            <class name="CoverageTest.TaxTypesListValuesTest">
+                <methods>
+                    <include name="ascendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="clearingSearchRestoresBothRecordsWithCorrectCodes" />
+                    <include name="descendingCodeSortKeepsBothRecordsAndTheirCorrectColumns" />
+                    <include name="exactNameSearchShowsOnlySelectedRecord" />
+                    <include name="listMatchesBothOwnedNamesAndCodes" />
+                    <include name="missingNameSearchReturnsNoRecords" />
+                </methods>
+            </class>
             <class name="CoverageTest.UsersCoverageTest">
                 <methods>
                     <include name="createsLimitedUserAndReadsBack" />
@@ -309,6 +393,14 @@
             <class name="CoverageTest.ZatcaConfigurationCoverageTest">
                 <methods>
                     <include name="rendersConfigurationStateWithoutExternalRegistration" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ZatcaSendDraftCoverageTest">
+                <methods>
+                    <include name="dateAndCodeRangeUpdatesDraftWithoutSending" />
+                    <include name="documentKindCheckboxControlsOnlyItsOwnRequestFlag" />
+                    <include name="initialDraftUsesTodayAndNeitherDocumentKindSelected" />
+                    <include name="reloadDiscardsUnsubmittedRangeAndFlags" />
                 </methods>
             </class>
             <class name="DealerModelTest.AgentTest">
@@ -447,6 +539,12 @@
                 <methods>
                     <include name="allocatedInvoiceReportMatchesIndependentNetAllocatedAndRemaining" />
                     <include name="allocatedReportMatchesExactPaymentInvoiceAmountAndExcludesOtherDealer" />
+                </methods>
+            </class>
+            <class name="FinancialMovementsTest.AnalyticalCustomerReportSelectionTest">
+                <methods>
+                    <include name="changingCustomerReplacesPreviouslySelectedCustomer" />
+                    <include name="selectedCustomerAndOwnedBranchReachAnalyticalReport" />
                 </methods>
             </class>
             <class name="FinancialMovementsTest.CustomerDiscountNoticeTest">
@@ -701,6 +799,19 @@
                     <include name="reconcilesIndependentCashAndOtherPaymentLedgerInScreenAndPrint" />
                 </methods>
             </class>
+            <class name="GenralAccountantTest.AnalyticalAccountReportSelectionTest">
+                <methods>
+                    <include name="changingAccountReplacesPreviouslySelectedAccount" />
+                    <include name="selectedAccountAndOwnedBranchReachAnalyticalReport" />
+                </methods>
+            </class>
+            <class name="GenralAccountantTest.ClosedVoucherPreviewTest">
+                <methods>
+                    <include name="closingDateUsesLastDayOfSelectedFiscalYear" />
+                    <include name="closingDraftReversesKnownIncomeBalanceWithoutSaving" />
+                    <include name="reopeningDiscardsUnsavedClosingAmountWithoutChangingLedger" />
+                </methods>
+            </class>
             <class name="GenralAccountantTest.VoucherContentTest">
                 <methods>
                     <include name="deletingOneVoucherKeepsTheSeparateOwnedComparison" />
@@ -773,6 +884,12 @@
                     <include name="laterStartDateExcludesPreviouslyVisibleCashOrder" />
                 </methods>
             </class>
+            <class name="Invoice.AnalyticalStockMovementReportContentTest">
+                <methods>
+                    <include name="changingStoreExcludesPreviouslyVisibleSaleWithoutChangingBalances" />
+                    <include name="stockMovementReportMatchesSavedSaleAndKnownRemainingBalance" />
+                </methods>
+            </class>
             <class name="Invoice.CarShowroomSalesTest">
                 <methods>
                     <include name="chassisInvoiceMatchesOwnedSalesListFilters" />
@@ -835,6 +952,8 @@
                     <include name="conflictingAgentRemovesPreviouslyVisibleCustomer" />
                     <include name="customerMonthMatchesIndependentNetAndOtherMonthsAreZero" />
                     <include name="earlierEndDateRemovesPreviouslyVisibleMonthlySale" />
+                    <include name="invoiceDayIsIncludedAtBothDateBoundaries" />
+                    <include name="laterStartDateRemovesPreviouslyVisibleMonthlySale" />
                     <include name="matchingAgentKeepsOwnCustomerAndAllMonthlyTotals" />
                 </methods>
             </class>
@@ -953,6 +1072,12 @@
                     <include name="fullyDeliveredReservationShowsTwoDeliveredAndZeroRemaining" />
                     <include name="partiallyDeliveredReservationShowsOneDeliveredAndOneRemaining" />
                     <include name="unexecutedReservationShowsOriginalTwoAndRemainingTwoWithZeroDelivered" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesDashboardContentTest">
+                <methods>
+                    <include name="savedInvoiceContributesItsIndependentNetToSalesDashboard" />
+                    <include name="savedInvoiceDoesNotInflateOtherSalesDocumentCards" />
                 </methods>
             </class>
             <class name="Invoice.SalesEndToEndTest">
@@ -1135,6 +1260,7 @@
             </class>
             <class name="Invoice.StockMovementReportContentTest">
                 <methods>
+                    <include name="changingStoreExcludesPreviouslyVisibleSaleWithoutChangingBalances" />
                     <include name="stockMovementReportMatchesSavedSaleAndKnownRemainingBalance" />
                 </methods>
             </class>
@@ -1487,6 +1613,12 @@
                     <include name="PR_ListStructure" />
                     <include name="PR_OptionalEnglish" />
                     <include name="PR_SearchAndReset" />
+                </methods>
+            </class>
+            <class name="Purches.PurchaseDashboardContentTest">
+                <methods>
+                    <include name="savedInvoiceContributesItsIndependentNetToPurchaseDashboard" />
+                    <include name="savedInvoiceDoesNotInflateOtherPurchaseDocumentCards" />
                 </methods>
             </class>
             <class name="Purches.PurchaseDocumentListValuesTest">
@@ -2048,6 +2180,14 @@
                     <include name="TransBetweenStoreAddWWithBarcodeTest" />
                     <include name="TransBetweenStoreAddWithNameTest" />
                     <include name="TransBetweenStoreTest" />
+                </methods>
+            </class>
+            <class name="StoreTest.TransferAcceptanceCoverageTest">
+                <methods>
+                    <include name="clearingCodeRestoresBothOwnedTransfers" />
+                    <include name="codeFilterShowsOnlyOwnedTransferWithCorrectStores" />
+                    <include name="missingCodeRemovesPreviouslyVisibleTransfer" />
+                    <include name="ownedPreviewMatchesSavedIdentityNotesAndStores" />
                 </methods>
             </class>
             <class name="StoreTest.WarehouseEndToEndTest">

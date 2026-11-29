@@ -34,6 +34,7 @@ public class AddProductsPage extends ProductsModulePage {
 
     @Step("إضافة المكون {item} من المخزن {store} بكمية {quantity}")
     public void prComponent(String store, String item, String quantity) {
+        ClickCompletedProduct();
         prTab("المكونات");
         prChoose("المخزن", store);
         prButton("اضافة مكونات");

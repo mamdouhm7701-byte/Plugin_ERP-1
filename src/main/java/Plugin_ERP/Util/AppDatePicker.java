@@ -1,10 +1,11 @@
 /* شرح الملف: يختار التاريخ أو الفترة من التقويم الجديد، ويتأكد أن القيمة الظاهرة هي المطلوبة، مع ترك التقويم القديم للشاشات التي ما زالت تستخدمه. */
 package Plugin_ERP.Util;
 
-import java.time.*;
-import java.util.*;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.*;
+import java.util.*;
 
 public final class AppDatePicker {
     private static final By RANGE = By.cssSelector(".app-date-picker--range");
@@ -51,7 +52,21 @@ public final class AppDatePicker {
         String[] parts = value.strip().split("\\s+-\\s+", -1);
         if (parts.length != 2)
             throw new IllegalArgumentException("الفترة الظاهرة لا تحتوي تاريخ بداية ونهاية واضحين");
-        return List.of(DocumentDates.parse(parts[0]), DocumentDates.parse(parts[1]));
+        return List.of(displayedDay(parts[0]), displayedDay(parts[1]));
+    }
+
+    private static LocalDate displayedDay(String value) {
+        var timestamp =
+                java.util.regex.Pattern.compile(
+                                "^(.+?)[ T](\\p{Nd}{2}):(\\p{Nd}{2})(?::(\\p{Nd}{2}))?$")
+                        .matcher(value.strip().replaceAll("\\p{Cf}", ""));
+        if (!timestamp.matches()) return DocumentDates.parse(value);
+        // Range captions can include time. Validate it before reading the calendar day.
+        LocalTime.of(
+                Integer.parseInt(timestamp.group(2)),
+                Integer.parseInt(timestamp.group(3)),
+                timestamp.group(4) == null ? 0 : Integer.parseInt(timestamp.group(4)));
+        return DocumentDates.parse(timestamp.group(1));
     }
 
     static List<Optional<LocalDate>> partialRange(String value) {
@@ -63,7 +78,7 @@ public final class AppDatePicker {
                         part ->
                                 part.strip().equals("...") || part.strip().equals("…")
                                         ? Optional.<LocalDate>empty()
-                                        : Optional.of(DocumentDates.parse(part)))
+                                        : Optional.of(displayedDay(part)))
                 .toList();
     }
 
@@ -93,7 +108,8 @@ public final class AppDatePicker {
                         .orElseThrow(
                                 () ->
                                         new IllegalStateException(
-                                                "الفترة ناقصة؛ حدّد الطرف الآخر من بيانات الحالة أولًا، أو اختر فترة كاملة"));
+                                                "الفترة ناقصة؛ حدّد الطرف الآخر من بيانات الحالة"
+                                                    + " أولًا، أو اختر فترة كاملة"));
         LocalDate start = first ? chosen : other;
         LocalDate end = first ? other : chosen;
         selectRange(start.toString(), end.toString());

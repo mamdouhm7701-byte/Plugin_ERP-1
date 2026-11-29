@@ -1,5 +1,22 @@
 # Decisions, risks and open questions
 
+## 2026-11-27 — Qualify current screens without inflating coverage
+
+Treat current router registration, mounted pages, implemented methods and executed functional outcomes as separate evidence. Preserve the confirmed CarTypes/TaxTypes endpoint 404 failures and owned recovery journal; do not turn these into passes or remove recovery state to force branch deletion. Reuse master fixtures and scenario contracts; keep company/loyalty singleton observations free of saved changes while qualification is incomplete. Build and catalogue must contain the same source classes before launch; a new catalogue with an older execution classpath can stop unrelated suites during planning. Continue approved Cloud Demo work, including HR, with one live owner at a time.
+
+
+## 2026-11-27 — Component tab requires finished-product selection
+
+Treat the latest AddComponent timeout as an automation precondition defect, based on failure screenshot, call stack and the existing ProductComponents finished-product control. Set product type through the existing UI method; do not force a hidden tab, lengthen the timeout or bypass the UI. The live case awaits an authorized rerun.
+
+## 2026-11-26 — Studio names describe user scope
+
+Keep stable XML paths and method selections while improving visible labels. Screen labels use familiar Arabic names; multi-report or policy selections explicitly describe their scope. Module selections use one consistent "جميع الاختبارات" suffix; main levels retain their English identifiers alongside Arabic purpose. Persist names in the generator so regeneration preserves the improvements.
+
+## 2026-11-26 — Coverage inventory is distinct from execution evidence
+
+For the requested complete PDF, count distinct Class#method identities from current module selections. Parameterized invocations and repeated screen membership do not create additional unique families. Present retained execution results separately and mark pending features explicitly; the catalogue is implementation coverage evidence, not a claim that every case passed.
+
 ## 2026-11-26 — Public selection is one file per screen and module
 
 The user explicitly requested one file per screen, one per module and Smoke, Sanity, E2E and Regression. Supporting scenario families join their screen selection. Journeys spanning multiple screens join the module aggregate and applicable main levels. Compatibility XML that existing launchers or focused planning contracts still consume is retained under internal maintenance, outside the public catalogue. A module with one screen retains both requested entries even when their method selections match. Historical selections remain readable; selecting a retired public review requires choosing the current screen or module.
@@ -468,3 +485,32 @@ Follow-up: retained failures demonstrate that checking only before native action
 المستخدم وافق على خطة 37 تشغيلًا، ثم استثنى حماية الموارد صراحةً لهذه الخطة. طُبق `resourceProtection=false` على اختيار التشغيل فقط، دون تغيير الافتراضي العام أو حواجز السعة والملكية والتنظيف.
 
 أول A فشل في متطلبات فلاتر المشتريات: `saved.get("paid")` أعطى null قبل تحقق UI في الحالات الثمانية. نجحت حالات ضبط الحفظ والعزل والمبيعات والسياسات، واكتمل تنظيف الفرع والمخازن دون معلقات. توقف التأهيل طبقًا لشرط نجاح المرحلة؛ لا بدء B أو الـ36 الباقية. لا تعويض null بصفر أو إضعاف assertion، ولا استنتاج سبب ERP الخلفي أو سرعة من هذه العينة. يلزم توثيق عقد قراءة المدفوع قبل إعادة المقارنة بنسخة ثابتة. [الأدلة والحدود](../testing/NON_HR_PERF_Q1_20261119.md).
+
+
+## MCP connector — 2026-11-26
+
+Use the repository ApiLoginSession in isolated Java workers, with a Node MCP/OAuth gateway. Keep ERP credentials out of MCP tool arguments. Local Codex and hosted ChatGPT share the HTTP contract. Account/browser state is memory-only, while public OAuth client registrations persist. Use general screen tools initially. Dedicated business-operation tools remain future work.
+
+
+MCP native-form origin fix (2026-11-26): changed Referrer-Policy from no-referrer to same-origin. Browser form navigation now retains its source origin. Existing Origin and cookie checks are preserved. Local protocol regression checks and an actual in-app browser form submission against a mock ERP worker passed. Real account relinking remains pending.
+
+
+MCP worker transport repair (2026-11-26): Selenium JSON output was pretty-printed across multiple lines, but the gateway reads line-delimited JSON. Worker replies now use compact JSON and explicit UTF-8. A real Java transport regression test covers success, Arabic/newline content and errors. Safe stage/class diagnostics replace ambiguous login failures. Real Binfares login and authenticated home inspection passed using existing local account configuration. Codex OAuth linking completed successfully. Public ChatGPT hosting remains pending.
+
+
+Official MCP discovery (2026-11-26): user supplied the vendor connector https://mcp.plugin-soft.com/mcp. Verified OAuth metadata and plugin:read scope. Replaced the local Codex endpoint with the vendor endpoint and stopped the task-created local gateway. Official user account linking is pending. This supersedes the custom gateway approach for reporting. The vendor connector currently advertises read access.
+
+
+Official MCP OAuth persistence repair (2026-11-26): CLI login success alone did not establish persistence. A fresh app-server reported notLoggedIn and Auth required. Switched the supported global mcp_oauth_credentials_store from default auto to file, completed official OAuth again, and restricted the credential file ACL to the current Windows user and SYSTEM. Fresh independent app-server processes then discovered 29 vendor tools with oAuth status and no discovery error. Direct authenticated company_info and find_customer calls succeeded. OAuth tokens are now stored in a local file, rather than relying on the prior default store. No credential values are recorded in project documentation.
+
+Coverage continuation on 2026-11-27 uses existing independently calculated amounts and known owned controls for date boundaries, store exclusion and exact-limit boundaries. Catalogue and module registrations must include every newly declared method. Source implementation and local contract results remain distinct from live qualification. Do not infer complete program coverage from the new report cases or historical catalogue counts.
+
+
+## Cloud / Demo coverage checkpoint — 2026-11-29
+
+Current HEAD remains `20688256bbf40d687caa617e54020da33e13865f`; historical baseline unchanged. Catalogue: 1,552 method families / 148 entries. ERP104 and HR18 screen inventories distinguish access, mappings and qualification. Monthly six-case and analytical two-case corrected replays passed with cleanup. Prior monthly filter-caption application-defect classification is withdrawn. Company cleanup is resolved by complete owned-identity absence proof. CarTypes/TaxTypes require user-confirmed CarShowroom; HTTP404 persists in the verified activity and journals remain. Native HR home sidebar expansion is corrected and requalification is pending. See `docs/testing/CLOUD_DEMO_COVERAGE_EXPANSION.md`. Overall expansion remains in progress.
+
+
+### ERP-only continuation — 2026-11-29
+
+User excluded HR from further work; completed changes/evidence are retained. Transfer acceptance four-case read-only replay passed with complete cleanup. Mediator native form cases passed nine invocations; six browse preparations failed on an accepted DTO whose detail endpoint returns HTTP500. The browse DTO now supplies agreement nature; replay is in progress. Exact list ownership was proven before bounded update/delete recovery, both refused by the same backend null-data failure; journal `1e6798f2-098` and its branch remain retained. No forced cleanup. Three closing-draft cases reuse voucher controls and an isolated IncomeList fixture classification; 19 fixture contracts passed. No closing voucher save is prepared in this increment. Sixteen registered parent routes are empty RouterView containers whose actual form is `/new`; inventory now records this distinction. Baseline unchanged; overall coverage remains incomplete.

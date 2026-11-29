@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- شرح الملف: اشعار خصم مورد؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!-- شرح الملف: إشعار خصم مورد؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="اشعار خصم مورد" parallel="none" configfailurepolicy="continue">
+<suite name="إشعار خصم مورد" parallel="none" configfailurepolicy="continue">
     <listeners>
         <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
         <listener class-name="SuiteSupport.ScreenDataRows" />
     </listeners>
-    <test name="اشعار خصم مورد" preserve-order="true">
+    <test name="إشعار خصم مورد" preserve-order="true">
         <parameter name="screen.rows.FinancialMovementsTest.OtherFinancialListValuesTest" value="true" />
         <classes>
             <class name="FinancialMovementsTest.OtherFinancialListValuesTest">

@@ -5,17 +5,36 @@ import Plugin_ERP.BranchProfiles.BranchProfileReader;
 import Plugin_ERP.Business.Calculator.*;
 import Plugin_ERP.Models.DiscountType;
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
+
 import TestSupport.ReportTableAssertions;
+
+import org.testng.annotations.Test;
+
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.util.List;
-import org.testng.annotations.Test;
 
 public final class CustomerMonthlySalesContentTest extends SalesScenarioTest {
     private String date, customerName, customerCode, agentName, otherCustomer, otherAgent;
     private BigDecimal expectedNet;
     private Object controlAgentId;
+
+    private void excludesOwnedCustomerRow(ReportCataloguePage report) {
+        ReportTableAssertions.excludesRow(
+                report.cells(), customerCode, "الكود", "العميل", customerName);
+        ReportTableAssertions.excludes(report.cells(), otherCustomer);
+    }
+
+    private void sentDayMatches(ReportCataloguePage report, String key, String expected) {
+        var filters = (java.util.Map<?, ?>) report.requestedFilters().get("filters");
+        org.testng.Assert.assertNotNull(filters, "Monthly report request filters are unavailable");
+        Object value = filters.get(key);
+        org.testng.Assert.assertTrue(
+                value instanceof String && value.toString().length() >= 10,
+                "Monthly report request omitted date filter: " + key);
+        org.testng.Assert.assertEquals(value.toString().substring(0, 10), expected, key);
+    }
 
     private void prepareReports() {
         if (otherCustomer != null) return;
@@ -114,8 +133,32 @@ public final class CustomerMonthlySalesContentTest extends SalesScenarioTest {
                     "application/json",
                     org.json.simple.JSONValue.toJSONString(report.requestedFilters()),
                     ".json");
-            ReportTableAssertions.excludes(report.cells(), customerName);
-            ReportTableAssertions.excludes(report.cells(), otherCustomer);
+            excludesOwnedCustomerRow(report);
+        }
+    }
+
+    @Test
+    public void invoiceDayIsIncludedAtBothDateBoundaries() {
+        try (var report = open()) {
+            report.period(date, date);
+            report.show("استعراض");
+            sentDayMatches(report, "dateFrom", date);
+            sentDayMatches(report, "dateTo", date);
+            verify(report);
+        }
+    }
+
+    @Test
+    public void laterStartDateRemovesPreviouslyVisibleMonthlySale() {
+        try (var report = open()) {
+            report.show("استعراض");
+            verify(report);
+            report.close();
+            String afterInvoice = LocalDate.parse(date).plusDays(1).toString();
+            report.date("من تاريخ", afterInvoice);
+            report.show("استعراض");
+            sentDayMatches(report, "dateFrom", afterInvoice);
+            excludesOwnedCustomerRow(report);
         }
     }
 
@@ -125,10 +168,11 @@ public final class CustomerMonthlySalesContentTest extends SalesScenarioTest {
             report.show("استعراض");
             verify(report);
             report.close();
-            report.text("الي تاريخ", LocalDate.parse(date).minusDays(1) + " 23:59");
+            String beforeInvoice = LocalDate.parse(date).minusDays(1).toString();
+            report.date("الي تاريخ", beforeInvoice);
             report.show("استعراض");
-            ReportTableAssertions.excludes(report.cells(), customerName);
-            ReportTableAssertions.excludes(report.cells(), otherCustomer);
+            sentDayMatches(report, "dateTo", beforeInvoice);
+            excludesOwnedCustomerRow(report);
         }
     }
 }

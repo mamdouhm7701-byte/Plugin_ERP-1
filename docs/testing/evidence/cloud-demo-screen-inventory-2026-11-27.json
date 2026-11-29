@@ -9933,7 +9933,7 @@
       "navigationRoute": "/underReview/new",
       "routeKind": "FORM_FAMILY_WITH_EMPTY_PARENT",
       "routeDisposition": "FUNCTIONAL_SCREEN_CANDIDATE",
-      "observedActivity": null,
+      "observedActivity": "Public",
       "menuObserved": false,
       "renderObservation": {
         "screen": {
@@ -10371,7 +10371,7 @@
       "navigationRoute": "/concrete-under-review/new",
       "routeKind": "FORM_FAMILY_WITH_EMPTY_PARENT",
       "routeDisposition": "FUNCTIONAL_SCREEN_CANDIDATE",
-      "observedActivity": null,
+      "observedActivity": "Public",
       "menuObserved": false,
       "renderObservation": {
         "screen": {
@@ -10872,7 +10872,7 @@
       "navigationRoute": "/sales-order/new",
       "routeKind": "FORM_FAMILY_WITH_EMPTY_PARENT",
       "routeDisposition": "FUNCTIONAL_SCREEN_CANDIDATE",
-      "observedActivity": null,
+      "observedActivity": "Public",
       "menuObserved": false,
       "renderObservation": {
         "screen": {
@@ -11305,7 +11305,7 @@
       "navigationRoute": "/reservations/new",
       "routeKind": "FORM_FAMILY_WITH_EMPTY_PARENT",
       "routeDisposition": "FUNCTIONAL_SCREEN_CANDIDATE",
-      "observedActivity": null,
+      "observedActivity": "Public",
       "menuObserved": false,
       "renderObservation": {
         "screen": {
@@ -11844,7 +11844,7 @@
       "navigationRoute": "/contracts/new",
       "routeKind": "FORM_FAMILY_WITH_EMPTY_PARENT",
       "routeDisposition": "FUNCTIONAL_SCREEN_CANDIDATE",
-      "observedActivity": null,
+      "observedActivity": "Public",
       "menuObserved": false,
       "renderObservation": {
         "screen": {
@@ -13955,7 +13955,7 @@
       "navigationRoute": "/invoice/new",
       "routeKind": "FORM_FAMILY_WITH_EMPTY_PARENT",
       "routeDisposition": "FUNCTIONAL_SCREEN_CANDIDATE",
-      "observedActivity": null,
+      "observedActivity": "Public",
       "menuObserved": false,
       "renderObservation": {
         "screen": {
@@ -14495,7 +14495,7 @@
       "navigationRoute": "/concrete-sales-invoice/new",
       "routeKind": "FORM_FAMILY_WITH_EMPTY_PARENT",
       "routeDisposition": "FUNCTIONAL_SCREEN_CANDIDATE",
-      "observedActivity": null,
+      "observedActivity": "Public",
       "menuObserved": false,
       "renderObservation": {
         "screen": {
@@ -15007,7 +15007,7 @@
       "navigationRoute": "/quotation/new",
       "routeKind": "FORM_FAMILY_WITH_EMPTY_PARENT",
       "routeDisposition": "FUNCTIONAL_SCREEN_CANDIDATE",
-      "observedActivity": null,
+      "observedActivity": "Public",
       "menuObserved": false,
       "renderObservation": {
         "screen": {
@@ -15433,7 +15433,7 @@
       "navigationRoute": "/exchange-order/new",
       "routeKind": "FORM_FAMILY_WITH_EMPTY_PARENT",
       "routeDisposition": "FUNCTIONAL_SCREEN_CANDIDATE",
-      "observedActivity": null,
+      "observedActivity": "Public",
       "menuObserved": false,
       "renderObservation": {
         "screen": {
@@ -15762,7 +15762,7 @@
       "navigationRoute": "/concrete-exchange-order/new",
       "routeKind": "FORM_FAMILY_WITH_EMPTY_PARENT",
       "routeDisposition": "FUNCTIONAL_SCREEN_CANDIDATE",
-      "observedActivity": null,
+      "observedActivity": "Public",
       "menuObserved": false,
       "renderObservation": {
         "screen": {
@@ -16029,7 +16029,7 @@
       "navigationRoute": "/return-sales/new",
       "routeKind": "FORM_FAMILY_WITH_EMPTY_PARENT",
       "routeDisposition": "FUNCTIONAL_SCREEN_CANDIDATE",
-      "observedActivity": null,
+      "observedActivity": "Public",
       "menuObserved": false,
       "renderObservation": {
         "screen": {
@@ -16771,7 +16771,7 @@
       "navigationRoute": "/purch-invoice/new",
       "routeKind": "FORM_FAMILY_WITH_EMPTY_PARENT",
       "routeDisposition": "FUNCTIONAL_SCREEN_CANDIDATE",
-      "observedActivity": null,
+      "observedActivity": "Public",
       "menuObserved": false,
       "renderObservation": {
         "screen": {
@@ -17696,7 +17696,7 @@
       "navigationRoute": "/purchOrder/new",
       "routeKind": "FORM_FAMILY_WITH_EMPTY_PARENT",
       "routeDisposition": "FUNCTIONAL_SCREEN_CANDIDATE",
-      "observedActivity": null,
+      "observedActivity": "Public",
       "menuObserved": false,
       "renderObservation": {
         "screen": {
@@ -18177,7 +18177,7 @@
       "navigationRoute": "/return-purch/new",
       "routeKind": "FORM_FAMILY_WITH_EMPTY_PARENT",
       "routeDisposition": "FUNCTIONAL_SCREEN_CANDIDATE",
-      "observedActivity": null,
+      "observedActivity": "Public",
       "menuObserved": false,
       "renderObservation": {
         "screen": {
@@ -18664,7 +18664,7 @@
       "navigationRoute": "/",
       "routeKind": "DIRECT_ROUTE",
       "routeDisposition": "FUNCTIONAL_SCREEN_CANDIDATE",
-      "observedActivity": null,
+      "observedActivity": "Public",
       "menuObserved": true,
       "renderObservation": {
         "screen": {
@@ -18868,6 +18868,7 @@
         "requestedRoute": "/"
       },
       "scopedRenderObservation": {
+        "observedActivity": "Public",
         "screen": {
           "authenticated": true,
           "tableHeaders": [],
@@ -18963,7 +18964,7 @@
               "text": ""
             }
           ],
-          "route": "/",
+          "svgCount": 19,
           "controlsScope": "mounted-route-component",
           "inputs": [
             {
@@ -18972,13 +18973,25 @@
               "id": ""
             }
           ],
+          "titles": [],
+          "labels": [
+            {
+              "for": "",
+              "text": "فلتر التاريخ"
+            }
+          ],
+          "route": "/",
           "metaTitle": "الصفحة الرئيسية",
-          "titles": []
+          "visibleText": "🎉\nعرض الإطلاق\nPlugin HR: خصم 50%\n\nإدارة شؤون الموظفين والرواتب وربط قيود الرواتب بـ 200 ريال فقط للسنة الأولى بدلًا من 400 ريال\n\nللتفعيل تواصل معنا\n×\nفلتر التاريخ\nالسنة الحاليه\nتاريخ بداية الأشتراك\n2024-08-31\nتاريخ نهاية الأشتراك\n2027-09-01\nالإحصائيات\nالمشتريات\n0 \nسندات القبض\n0 \nسندات دفع\n0 \nمبيعات\n0 \nاستعراض المبيعات\nاكثر اصناف من حيث قيمة المبيعات\n\nلايوجد اي سجلات\n\nاكثر عملاء من حيث المبيعات\n\nلايوجد اي سجلات\n\nاكثر موردين من حيث الشراء\n\nلايوجد اي سجلات\n\nاكثر عملاء من حيث المديونية\n\nلايوجد اي سجلات\n\nاكثر موردين من حيث المديونية\n\nلايوجد اي سجلات\n\nالتقويم\n(Selected date)\nSunday, November 29, 2026\nNovember 2026\nSun\nMon\nTue\nWed\nThu\nFri\nSat\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n1\n2\n3\n4\n5\nUse cursor keys to navigate calendar dates",
+          "rootTag": "DIV",
+          "tableRows": []
         },
-        "requestedRoute": "/"
+        "profileVerified": true,
+        "requestedRoute": "/",
+        "navigationRoute": "/"
       },
       "controlEvidenceScope": "mounted-route-component",
-      "controlContextVerified": false,
+      "controlContextVerified": true,
       "requiredActivity": "REQUIRES_ACTIVITY_REVIEW",
       "menuEvidenceLimit": "Collapsed or lazy menu absence does not establish screen unavailability.",
       "observedFunctions": {
@@ -19205,7 +19218,7 @@
       "navigationRoute": "/branches-dashboard",
       "routeKind": "DIRECT_ROUTE",
       "routeDisposition": "FUNCTIONAL_SCREEN_CANDIDATE",
-      "observedActivity": null,
+      "observedActivity": "Public",
       "menuObserved": true,
       "renderObservation": {
         "screen": {
@@ -19321,11 +19334,12 @@
         "requestedRoute": "/branches-dashboard"
       },
       "scopedRenderObservation": {
+        "observedActivity": "Public",
         "screen": {
           "authenticated": true,
           "tableHeaders": [],
           "buttons": [],
-          "route": "/branches-dashboard",
+          "svgCount": 2,
           "controlsScope": "mounted-route-component",
           "inputs": [
             {
@@ -19334,16 +19348,27 @@
               "id": ""
             }
           ],
-          "metaTitle": "إحصائيات الفروع",
           "titles": [
             "اكثر اصناف من حيث قيمة المبيعات",
             "مناديب الفروع"
-          ]
+          ],
+          "labels": [
+            {
+              "text": "الفروع"
+            }
+          ],
+          "route": "/branches-dashboard",
+          "metaTitle": "إحصائيات الفروع",
+          "visibleText": "الفروع\nاكثر اصناف من حيث قيمة المبيعات\nلا توجد إحصائيات\nمناديب الفروع\nلا توجد إحصائيات",
+          "rootTag": "DIV",
+          "tableRows": []
         },
-        "requestedRoute": "/branches-dashboard"
+        "profileVerified": true,
+        "requestedRoute": "/branches-dashboard",
+        "navigationRoute": "/branches-dashboard"
       },
       "controlEvidenceScope": "mounted-route-component",
-      "controlContextVerified": false,
+      "controlContextVerified": true,
       "requiredActivity": "REQUIRES_ACTIVITY_REVIEW",
       "menuEvidenceLimit": "Collapsed or lazy menu absence does not establish screen unavailability.",
       "observedFunctions": {
@@ -19378,7 +19403,7 @@
       "navigationRoute": "/usersAndAgents-dashboard",
       "routeKind": "DIRECT_ROUTE",
       "routeDisposition": "FUNCTIONAL_SCREEN_CANDIDATE",
-      "observedActivity": null,
+      "observedActivity": "Public",
       "menuObserved": true,
       "renderObservation": {
         "screen": {
@@ -19515,6 +19540,7 @@
         "requestedRoute": "/usersAndAgents-dashboard"
       },
       "scopedRenderObservation": {
+        "observedActivity": "Public",
         "screen": {
           "authenticated": true,
           "tableHeaders": [],
@@ -19530,7 +19556,7 @@
               "text": ""
             }
           ],
-          "route": "/usersAndAgents-dashboard",
+          "svgCount": 13,
           "controlsScope": "mounted-route-component",
           "inputs": [
             {
@@ -19549,17 +19575,31 @@
               "id": ""
             }
           ],
-          "metaTitle": "إحصائيات المستخدمين",
           "titles": [
             "مبيعات الأصناف",
             "اكثر مستخدمين من حيث المبيعات",
             "المبيعات لكل ساعة"
-          ]
+          ],
+          "labels": [
+            {
+              "text": "نوع البحث"
+            },
+            {
+              "text": "المستخدمين"
+            }
+          ],
+          "route": "/usersAndAgents-dashboard",
+          "metaTitle": "إحصائيات المستخدمين",
+          "visibleText": "نوع البحث\nالمستخدمين\nالمستخدمين\nالسنة الحاليه\n0\nعدد الفواتير\n0\nقيمة الفواتير\n0\nمتوسط المبيعات\nمبيعات الأصناف\nلايوجد اي سجلات\nاكثر مستخدمين من حيث المبيعات\nلايوجد اي سجلات\nالمبيعات لكل ساعة\n5\n4\n3\n2\n1\n0",
+          "rootTag": "SECTION",
+          "tableRows": []
         },
-        "requestedRoute": "/usersAndAgents-dashboard"
+        "profileVerified": true,
+        "requestedRoute": "/usersAndAgents-dashboard",
+        "navigationRoute": "/usersAndAgents-dashboard"
       },
       "controlEvidenceScope": "mounted-route-component",
-      "controlContextVerified": false,
+      "controlContextVerified": true,
       "requiredActivity": "REQUIRES_ACTIVITY_REVIEW",
       "menuEvidenceLimit": "Collapsed or lazy menu absence does not establish screen unavailability.",
       "observedFunctions": {
@@ -21036,7 +21076,7 @@
       "navigationRoute": "/subscription-data",
       "routeKind": "DIRECT_ROUTE",
       "routeDisposition": "FUNCTIONAL_SCREEN_CANDIDATE",
-      "observedActivity": null,
+      "observedActivity": "Public",
       "menuObserved": true,
       "renderObservation": {
         "screen": {
@@ -21149,32 +21189,38 @@
         "requestedRoute": "/subscription-data"
       },
       "scopedRenderObservation": {
+        "observedActivity": "Public",
         "screen": {
           "authenticated": true,
           "tableHeaders": [],
           "buttons": [],
-          "route": "/subscription-data",
+          "svgCount": 6,
           "controlsScope": "mounted-route-component",
           "inputs": [],
-          "metaTitle": "بيانات الإشتراك",
           "titles": [
             "الفروع",
             "المخازن",
-            "رسائل الواتساب المباشر",
             "المستخدمين"
-          ]
+          ],
+          "labels": [],
+          "route": "/subscription-data",
+          "metaTitle": "بيانات الإشتراك",
+          "visibleText": "اسم الشركة :\n\nروضة دنيا الاطفال\n\nاسم الباقة :\n\nذهبية\n\nنوع الإشتراك :\n\nسنوي\n\nالسجل التجاري :\n\n111111\n\nالرقم الضريبي :\n\n310195068700003\n\nتاريخ بداية الاشتراك :\n\n2024-08-31\n\nتاريخ نهاية الأشتراك :\n\n2027-09-01\n\nباقي :\n\n276\nيوم\nالفروع \nالمستخدم\nالباقي\n48.0%\n52.0%\nالفعلي\n50\nالمخازن \nالمستخدم\nالباقي\n47.0%\n53.0%\nالفعلي\n100\nالمستخدمين \nالمستخدم\nالباقي\n8.0%\n92.0%\nالفعلي\n50",
+          "rootTag": "DIV",
+          "tableRows": []
         },
-        "requestedRoute": "/subscription-data"
+        "profileVerified": true,
+        "requestedRoute": "/subscription-data",
+        "navigationRoute": "/subscription-data"
       },
       "controlEvidenceScope": "mounted-route-component",
-      "controlContextVerified": false,
+      "controlContextVerified": true,
       "requiredActivity": "REQUIRES_ACTIVITY_REVIEW",
       "menuEvidenceLimit": "Collapsed or lazy menu absence does not establish screen unavailability.",
       "observedFunctions": {
         "titles": [
           "الفروع",
           "المخازن",
-          "رسائل الواتساب المباشر",
           "المستخدمين"
         ],
         "tableHeaders": [],
@@ -21460,7 +21506,7 @@
       "navigationRoute": "/snaPos-payment-methods",
       "routeKind": "DIRECT_ROUTE",
       "routeDisposition": "FUNCTIONAL_SCREEN_CANDIDATE",
-      "observedActivity": null,
+      "observedActivity": "Public",
       "menuObserved": false,
       "renderObservation": {
         "screen": {
@@ -21593,6 +21639,7 @@
         "requestedRoute": "/snaPos-payment-methods"
       },
       "scopedRenderObservation": {
+        "observedActivity": "Public",
         "screen": {
           "authenticated": true,
           "tableHeaders": [
@@ -21612,7 +21659,7 @@
               "text": "حفظ"
             }
           ],
-          "route": "/snaPos-payment-methods",
+          "svgCount": 2,
           "controlsScope": "mounted-route-component",
           "inputs": [
             {
@@ -21621,13 +21668,26 @@
               "id": ""
             }
           ],
+          "titles": [],
+          "labels": [
+            {
+              "text": "إعداد سناب بوز"
+            }
+          ],
+          "route": "/snaPos-payment-methods",
           "metaTitle": "طرق دفع سناب بوز",
-          "titles": []
+          "visibleText": "إعداد سناب بوز\nجلب طرق الدفع من سناب بوز\nحفظ\nطريقة الدفع\n\t\nاسم الحساب\n\t\nمفعل\n\n\nnoData",
+          "rootTag": "DIV",
+          "tableRows": [
+            "noData"
+          ]
         },
-        "requestedRoute": "/snaPos-payment-methods"
+        "profileVerified": true,
+        "requestedRoute": "/snaPos-payment-methods",
+        "navigationRoute": "/snaPos-payment-methods"
       },
       "controlEvidenceScope": "mounted-route-component",
-      "controlContextVerified": false,
+      "controlContextVerified": true,
       "requiredActivity": "REQUIRES_ACTIVITY_REVIEW",
       "menuEvidenceLimit": "Collapsed or lazy menu absence does not establish screen unavailability.",
       "observedFunctions": {
@@ -27690,12 +27750,12 @@
       ],
       "historicalStatus": "NO_HISTORICAL_MAPPING",
       "historicalQualification": "",
-      "functionalCoverage": "FIXED_FIXTURE_REQUALIFICATION_RUNNING",
+      "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
       "qualification": {
-        "status": "FIXED_FIXTURE_REQUALIFICATION_RUNNING",
+        "status": "PARTIAL_LIVE_QUALIFICATION",
         "sourceMethodFamilies": 13,
         "scope": "Native customer/supplier mediator create/readback/edit, required fields, discarded form/edits, cancel/confirm deletion, list values/search/reset/code sorting.",
-        "remaining": "Live qualification and provider-specific outcomes pending; linked-dealer restrictions and permission variants remain open.",
+        "remaining": "Linked-dealer restrictions, permission variants and other business boundaries remain open. Earlier malformed owned record remains retained; final valid-fixture run cleaned successfully.",
         "fixtureContracts": {
           "passed": 33,
           "failed": 0,
@@ -27706,17 +27766,22 @@
         "originalFailed": 6,
         "originalSkipped": 0,
         "originalCleaned": false,
-        "run": "ce5c032c-ee60-444b-8f4e-a759f574cdcf",
+        "run": "6f87d270-7734-4536-9b9f-b0a12eaaeba1",
         "fixtureCorrection": "Supply mediatorAgreementNature with the source-verified valid browse DTO. Original UI cases supplied all details and passed.",
         "retainedRecovery": "target/basic-data-fixtures/1e6798f2-098.json",
         "serviceEvidence": {
           "read": "target/demo-screen-coverage-20261127/mediator-owned-null-readback.json",
           "update": "target/demo-screen-coverage-20261127/mediator-exact-owned-repair-with-branch.json",
           "delete": "target/demo-screen-coverage-20261127/mediator-exact-owned-cleanup.json",
-          "finding": "Created owned mediator is list-readable, but detail/update/delete return HTTP500 Data is Null. Missing agreement is the suspected field; native untouched-field omission has not been reproduced. Exact identity was proven; no force cleanup or journal deletion."
-        }
+          "finding": "Created owned mediator is list-readable, but detail/update/delete return HTTP500 Data is Null. Missing agreement is the suspected field; native untouched-field omission has not been reproduced. Exact identity was proven; no force cleanup or journal deletion.",
+          "afterRefusedDelete": "target/demo-screen-coverage-20261127/mediator-after-refused-delete-readback.json"
+        },
+        "passed": 15,
+        "failed": 0,
+        "skipped": 0,
+        "cleaned": true
       },
-      "remainingReview": "Live qualification and provider-specific outcomes pending; linked-dealer restrictions and permission variants remain open."
+      "remainingReview": "Linked-dealer restrictions, permission variants and other business boundaries remain open. Earlier malformed owned record remains retained; final valid-fixture run cleaned successfully."
     },
     {
       "route": "/mainDealer",
@@ -28901,7 +28966,7 @@
       "navigationRoute": "/support-tickets",
       "routeKind": "DIRECT_ROUTE",
       "routeDisposition": "FUNCTIONAL_SCREEN_CANDIDATE",
-      "observedActivity": null,
+      "observedActivity": "Public",
       "menuObserved": false,
       "renderObservation": {
         "screen": {
@@ -29041,6 +29106,7 @@
         "requestedRoute": "/support-tickets"
       },
       "scopedRenderObservation": {
+        "observedActivity": "Public",
         "screen": {
           "authenticated": true,
           "tableHeaders": [
@@ -29067,7 +29133,7 @@
               "text": "1"
             }
           ],
-          "route": "/support-tickets",
+          "svgCount": 8,
           "controlsScope": "mounted-route-component",
           "inputs": [
             {
@@ -29081,13 +29147,37 @@
               "id": "perPageSelect"
             }
           ],
+          "titles": [],
+          "labels": [
+            {
+              "text": "الحالة"
+            },
+            {
+              "for": "example-datepicker",
+              "text": "التاريخ"
+            },
+            {
+              "text": "التاريخ"
+            },
+            {
+              "for": "sortBySelect",
+              "text": "عدد الصفوف"
+            }
+          ],
+          "route": "/support-tickets",
           "metaTitle": "تذاكر الدعم",
-          "titles": []
+          "visibleText": "الحالة\nالتاريخ\nالتاريخ\nاختر التاريخ\nجديد\nالتاريخ\n(CLICK TO SORT ASCENDING)\n\t\nعنوان المشكلة\n(CLICK TO SORT ASCENDING)\n\t\nالحالة\n(CLICK TO SORT ASCENDING)\n\t\nالنوع\n(CLICK TO SORT ASCENDING)\n\t\n\nلا يوجد بيانات\nعدد الصفوف\n15\n25\n50\n100\n500\n1",
+          "rootTag": "DIV",
+          "tableRows": [
+            "لا يوجد بيانات"
+          ]
         },
-        "requestedRoute": "/support-tickets"
+        "profileVerified": true,
+        "requestedRoute": "/support-tickets",
+        "navigationRoute": "/support-tickets"
       },
       "controlEvidenceScope": "mounted-route-component",
-      "controlContextVerified": false,
+      "controlContextVerified": true,
       "requiredActivity": "REQUIRES_ACTIVITY_REVIEW",
       "menuEvidenceLimit": "Collapsed or lazy menu absence does not establish screen unavailability.",
       "observedFunctions": {
@@ -29117,15 +29207,36 @@
           }
         ]
       },
-      "documentedTestClasses": [],
+      "documentedTestClasses": [
+        "CoverageTest.SupportTicketDraftCoverageTest"
+      ],
       "candidateTestClassesRequiringReview": [],
-      "selectedMethodFamilies": [],
-      "suitePaths": [],
+      "selectedMethodFamilies": [
+        "CoverageTest.SupportTicketDraftCoverageTest#cancellingDraftClearsFieldsWhenOpeningAnotherTicket",
+        "CoverageTest.SupportTicketDraftCoverageTest#draftFieldsRetainTypedContactTitleAndMessage",
+        "CoverageTest.SupportTicketDraftCoverageTest#eachAvailableTicketTypeUpdatesOnlyUnsentDraft",
+        "CoverageTest.SupportTicketDraftCoverageTest#newTicketOpensEmptyUnsentDraft"
+      ],
+      "suitePaths": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/settings/all-testng.xml",
+        "suites/modules/settings/support-ticket-draft-testng.xml"
+      ],
       "historicalStatus": "NO_HISTORICAL_MAPPING",
       "historicalQualification": "",
-      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
-      "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
+      "qualification": {
+        "status": "PARTIAL_LIVE_QUALIFICATION",
+        "sourceMethodFamilies": 4,
+        "scope": "New draft defaults, field binding, available ticket types and cancel/reopen discard. No ticket creation, message delivery or attachment upload.",
+        "remaining": "Actual support messaging requires explicit authorization; no send or upload executed. Ticket lifecycle and permissions remain open.",
+        "run": "cc15a9cb-1af7-404c-adcb-f643cc7fdbe9",
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "cleaned": true
+      },
+      "remainingReview": "Actual support messaging requires explicit authorization; no send or upload executed. Ticket lifecycle and permissions remain open."
     },
     {
       "route": "/restaurant-orders",
@@ -32373,7 +32484,7 @@
       "navigationRoute": "/bulk-invoices",
       "routeKind": "DIRECT_ROUTE",
       "routeDisposition": "FUNCTIONAL_SCREEN_CANDIDATE",
-      "observedActivity": null,
+      "observedActivity": "Public",
       "menuObserved": true,
       "renderObservation": {
         "screen": {
@@ -32548,6 +32659,7 @@
         "requestedRoute": "/bulk-invoices"
       },
       "scopedRenderObservation": {
+        "observedActivity": "Public",
         "screen": {
           "authenticated": true,
           "tableHeaders": [
@@ -32578,42 +32690,42 @@
               "text": "ترحيل"
             }
           ],
-          "route": "/bulk-invoices",
+          "svgCount": 6,
           "controlsScope": "mounted-route-component",
           "inputs": [
             {
               "name": "fromCode",
-              "id": "__BVID__4201",
+              "id": "__BVID__632",
               "placeholder": "",
               "type": "text"
             },
             {
               "name": "toCode",
-              "id": "__BVID__4206",
+              "id": "__BVID__637",
               "placeholder": "",
               "type": "text"
             },
             {
               "name": "code",
-              "id": "__BVID__4211",
+              "id": "__BVID__642",
               "placeholder": "",
               "type": "text"
             },
             {
               "name": "code",
-              "id": "__BVID__4216",
+              "id": "__BVID__647",
               "placeholder": "",
               "type": "text"
             },
             {
               "name": "code",
-              "id": "__BVID__4221",
+              "id": "__BVID__652",
               "placeholder": "",
               "type": "text"
             },
             {
               "name": "code",
-              "id": "__BVID__4226",
+              "id": "__BVID__657",
               "placeholder": "",
               "type": "text"
             },
@@ -32623,13 +32735,48 @@
               "id": "perPageSelect"
             }
           ],
+          "titles": [],
+          "labels": [
+            {
+              "text": "الفترة"
+            },
+            {
+              "text": "من حركة"
+            },
+            {
+              "text": "الي حركة"
+            },
+            {
+              "text": "عدد الفواتير"
+            },
+            {
+              "text": "إجمالي المبيعات"
+            },
+            {
+              "text": "إجمالي الخصم"
+            },
+            {
+              "text": "إجمالي الضرائب"
+            },
+            {
+              "for": "sortBySelect",
+              "text": "عدد الصفوف"
+            }
+          ],
+          "route": "/bulk-invoices",
           "metaTitle": "الفواتير المجمعه",
-          "titles": []
+          "visibleText": "الفترة\nاختر الفترة\nمن حركة\nالي حركة\nتجميع\nعدد الفواتير\nإجمالي المبيعات\nإجمالي الخصم\nإجمالي الضرائب\nطريقة الدفع\n\t\nنوع السداد\n(CLICK TO SORT ASCENDING)\n\t\nالاجمالى\n(CLICK TO SORT ASCENDING)\n\t\nاسم الحساب\n\n\nلا يوجد بيانات\nعدد الصفوف\n15\n25\n50\n100\n500\n1\nترحيل",
+          "rootTag": "DIV",
+          "tableRows": [
+            "لا يوجد بيانات"
+          ]
         },
-        "requestedRoute": "/bulk-invoices"
+        "profileVerified": true,
+        "requestedRoute": "/bulk-invoices",
+        "navigationRoute": "/bulk-invoices"
       },
       "controlEvidenceScope": "mounted-route-component",
-      "controlContextVerified": false,
+      "controlContextVerified": true,
       "requiredActivity": "REQUIRES_ACTIVITY_REVIEW",
       "menuEvidenceLimit": "Collapsed or lazy menu absence does not establish screen unavailability.",
       "observedFunctions": {
@@ -32649,37 +32796,37 @@
         "inputs": [
           {
             "name": "fromCode",
-            "id": "__BVID__4201",
+            "id": "__BVID__632",
             "placeholder": "",
             "type": "text"
           },
           {
             "name": "toCode",
-            "id": "__BVID__4206",
+            "id": "__BVID__637",
             "placeholder": "",
             "type": "text"
           },
           {
             "name": "code",
-            "id": "__BVID__4211",
+            "id": "__BVID__642",
             "placeholder": "",
             "type": "text"
           },
           {
             "name": "code",
-            "id": "__BVID__4216",
+            "id": "__BVID__647",
             "placeholder": "",
             "type": "text"
           },
           {
             "name": "code",
-            "id": "__BVID__4221",
+            "id": "__BVID__652",
             "placeholder": "",
             "type": "text"
           },
           {
             "name": "code",
-            "id": "__BVID__4226",
+            "id": "__BVID__657",
             "placeholder": "",
             "type": "text"
           },
@@ -32690,15 +32837,31 @@
           }
         ]
       },
-      "documentedTestClasses": [],
+      "documentedTestClasses": [
+        "Invoice.BulkInvoicePreviewContentTest"
+      ],
       "candidateTestClassesRequiringReview": [],
-      "selectedMethodFamilies": [],
-      "suitePaths": [],
+      "selectedMethodFamilies": [
+        "Invoice.BulkInvoicePreviewContentTest#emptyRangeClearsPreviousTotalsAndRestoredRangeRecalculates",
+        "Invoice.BulkInvoicePreviewContentTest#exactCodeIncludesOnlySelectedOwnedInvoice",
+        "Invoice.BulkInvoicePreviewContentTest#inclusiveCodeRangeSumsBothOwnedInvoices"
+      ],
+      "suitePaths": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/accounting/all-testng.xml",
+        "suites/modules/accounting/bulk-invoice-preview-content-testng.xml"
+      ],
       "historicalStatus": "خارج النطاق السابق",
       "historicalQualification": "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس",
-      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
-      "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "functionalCoverage": "LIVE_QUALIFICATION_RUNNING",
+      "qualification": {
+        "status": "LIVE_QUALIFICATION_RUNNING",
+        "run": "5b450556-9255-402e-a6de-8d6b53a7e75e",
+        "sourceMethodFamilies": 3,
+        "scope": "Read-only aggregate of two native owned cash invoices: exact/inclusive code ranges, empty-result clearing/restoration, independent amounts/payment totals and unchanged source documents. No posting.",
+        "remaining": "Final qualification/cleanup pending. Posting, negative validation, date boundaries, permissions and other policies remain open."
+      },
+      "remainingReview": "Final qualification/cleanup pending. Posting, negative validation, date boundaries, permissions and other policies remain open."
     },
     {
       "route": "/sendInvoiceToZatca",
@@ -32740,9 +32903,25 @@
       ],
       "historicalStatus": "خارج النطاق السابق",
       "historicalQualification": "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس",
-      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
-      "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
+      "qualification": {
+        "status": "PARTIAL_LIVE_QUALIFICATION",
+        "sourceMethodFamilies": 4,
+        "scope": "Unsubmitted dates, code boundaries, independent document flags and reload discard. No send click or authority submission.",
+        "initialAttempt": {
+          "run": "eb07f8dc-5e9c-40f4-820a-50a36e855558",
+          "status": "SETUP_FAILED_CLEANED",
+          "executed": 0,
+          "cleaned": true
+        },
+        "run": "4e2f8169-78e4-489c-bbe6-4ca4522a78f1",
+        "remaining": "Actual send, validation, permissions and authority responses remain open. No submission occurred.",
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0,
+        "cleaned": true
+      },
+      "remainingReview": "Actual send, validation, permissions and authority responses remain open. No submission occurred."
     },
     {
       "route": "/vouchers",
@@ -33407,9 +33586,9 @@
       ],
       "historicalStatus": "NO_HISTORICAL_MAPPING",
       "historicalQualification": "",
-      "functionalCoverage": "IMPLEMENTED_PENDING_LIVE_QUALIFICATION",
+      "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
       "qualification": {
-        "status": "IMPLEMENTED_PENDING_LIVE_QUALIFICATION",
+        "status": "PARTIAL_LIVE_QUALIFICATION",
         "sourceMethodFamilies": 3,
         "scope": "Closing draft reversal of known owned income balance, selected fiscal-year end date and unsaved amount discard. Original journal and income balance must remain unchanged. No closing voucher save.",
         "remaining": "Actual closing save, edit/delete, posting, reports/print, permissions and other business boundaries remain open.",
@@ -33417,7 +33596,12 @@
           "passed": 19,
           "failed": 0,
           "skipped": 0
-        }
+        },
+        "run": "931cb845-2d3b-40e0-89c2-54df57c72fee",
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "cleaned": true
       },
       "remainingReview": "Actual closing save, edit/delete, posting, reports/print, permissions and other business boundaries remain open."
     },
@@ -33431,7 +33615,7 @@
       "navigationRoute": "/addition-order/new",
       "routeKind": "FORM_FAMILY_WITH_EMPTY_PARENT",
       "routeDisposition": "FUNCTIONAL_SCREEN_CANDIDATE",
-      "observedActivity": null,
+      "observedActivity": "Public",
       "menuObserved": false,
       "renderObservation": {
         "screen": {
@@ -33771,7 +33955,7 @@
       "navigationRoute": "/manufacturing-order/new",
       "routeKind": "FORM_FAMILY_WITH_EMPTY_PARENT",
       "routeDisposition": "FUNCTIONAL_SCREEN_CANDIDATE",
-      "observedActivity": null,
+      "observedActivity": "Public",
       "menuObserved": false,
       "renderObservation": {
         "screen": {
@@ -37120,9 +37304,18 @@
       ],
       "historicalStatus": "NO_HISTORICAL_MAPPING",
       "historicalQualification": "",
-      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
-      "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
+      "qualification": {
+        "status": "PARTIAL_LIVE_QUALIFICATION",
+        "run": "9c7dc415-e9ca-4229-afd0-eb7b3c6498fa",
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "cleaned": true,
+        "scope": "Ten independently calculated KPI values, selected customer/branch request filters, all-page identity inclusion/exclusion, customer switch and unchanged native source receipts.",
+        "remaining": "Other reports, date boundaries, permissions and policy variants remain open."
+      },
+      "remainingReview": "Other reports, date boundaries, permissions and policy variants remain open."
     },
     {
       "route": "/analytical-concrete-reports",
@@ -37131,7 +37324,7 @@
       "navigationRoute": "/analytical-concrete-reports",
       "routeKind": "DIRECT_ROUTE",
       "routeDisposition": "FUNCTIONAL_SCREEN_CANDIDATE",
-      "observedActivity": null,
+      "observedActivity": "Public",
       "menuObserved": false,
       "renderObservation": {
         "screen": {
@@ -37241,22 +37434,30 @@
         "requestedRoute": "/analytical-concrete-reports"
       },
       "scopedRenderObservation": {
+        "observedActivity": "Public",
         "screen": {
           "authenticated": true,
           "tableHeaders": [],
           "buttons": [],
-          "route": "/analytical-concrete-reports",
+          "svgCount": 0,
           "controlsScope": "mounted-route-component",
           "inputs": [],
-          "metaTitle": "تقارير الخرسانة ",
           "titles": [
             "تقارير الخرسانة"
-          ]
+          ],
+          "labels": [],
+          "route": "/analytical-concrete-reports",
+          "metaTitle": "تقارير الخرسانة ",
+          "visibleText": "تقارير الخرسانة",
+          "rootTag": "DIV",
+          "tableRows": []
         },
-        "requestedRoute": "/analytical-concrete-reports"
+        "profileVerified": true,
+        "requestedRoute": "/analytical-concrete-reports",
+        "navigationRoute": "/analytical-concrete-reports"
       },
       "controlEvidenceScope": "mounted-route-component",
-      "controlContextVerified": false,
+      "controlContextVerified": true,
       "requiredActivity": "REQUIRES_ACTIVITY_REVIEW",
       "menuEvidenceLimit": "Collapsed or lazy menu absence does not establish screen unavailability.",
       "observedFunctions": {
@@ -37562,9 +37763,18 @@
       ],
       "historicalStatus": "NO_HISTORICAL_MAPPING",
       "historicalQualification": "",
-      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
-      "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
+      "qualification": {
+        "status": "PARTIAL_LIVE_QUALIFICATION",
+        "run": "ff078ac3-01c0-4bd8-a9a6-693a50d95e8e",
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "cleaned": true,
+        "scope": "Twelve independently calculated KPI values, selected account/branch request filters, all-page identity inclusion/exclusion, account switch and unchanged native source journals.",
+        "remaining": "Other reports, date boundaries, permissions and policy variants remain open."
+      },
+      "remainingReview": "Other reports, date boundaries, permissions and policy variants remain open."
     },
     {
       "route": "/logs",

@@ -4000,20 +4000,23 @@
   },
   "cloud_demo_expansion_20261129": {
     "date": "2026-11-29",
-    "head": "20688256bbf40d687caa617e54020da33e13865f",
+    "head": "ccd15b934c8e685e87550104b6b0fe91ef6586ad",
     "compared_baseline": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
     "baseline_advanced": false,
     "status": "IN_PROGRESS",
     "catalog": {
-      "erpMethods": 1415,
+      "erpMethods": 1433,
       "hrMethods": 154,
-      "uniqueMethods": 1569,
-      "entries": 150
+      "uniqueMethods": 1587,
+      "entries": 156
     },
     "screen_families": {
       "erp": 104,
       "hr": 18,
-      "erp_without_documented_mapping": 17
+      "erp_without_documented_mapping": 11,
+      "erp_functional_candidates": 101,
+      "element_scoped_observations": 100,
+      "erp_functional_candidates_without_mapping": 8
     },
     "monthly_replay": {
       "run": "a47d6030-ea59-462e-bbdb-b8ba9351c945",
@@ -4035,7 +4038,7 @@
       "skipped": 0,
       "cleaned": true
     },
-    "remaining": "19 ERP mapping gaps, deeper per-screen/provider coverage, Car endpoints and recovery, HR home qualification. No overall completion.",
+    "remaining": "ERP screen gaps and depth review, activity-specific qualification, Car endpoints and retained recovery. HR excluded; overall completion not claimed.",
     "active_scope": "ERP only; user explicitly excluded HR from further expansion/review/live runs on 2026-11-29. Preserve completed HR changes and evidence.",
     "erp_scoped_control_probe": {
       "observations": 103,
@@ -4056,10 +4059,113 @@
       "fixtureStatus": "Automatically Accepted in same-branch transfers; no approval transition executed."
     },
     "mediator_system": {
-      "status": "IMPLEMENTED_PENDING_LIVE_QUALIFICATION",
+      "status": "PARTIAL_LIVE_QUALIFICATION",
       "sourceMethodFamilies": 13,
-      "localFixtureContractsPassed": 33,
-      "localPlanningContractsPassed": 8
+      "scope": "Native customer/supplier mediator create/readback/edit, required fields, discarded form/edits, cancel/confirm deletion, list values/search/reset/code sorting.",
+      "remaining": "Linked-dealer restrictions, permission variants and other business boundaries remain open. Earlier malformed owned record remains retained; final valid-fixture run cleaned successfully.",
+      "fixtureContracts": {
+        "passed": 33,
+        "failed": 0,
+        "skipped": 0
+      },
+      "originalRun": "09458adb-4fd6-459c-9cdb-6c6e42251628",
+      "originalPassed": 9,
+      "originalFailed": 6,
+      "originalSkipped": 0,
+      "originalCleaned": false,
+      "run": "6f87d270-7734-4536-9b9f-b0a12eaaeba1",
+      "fixtureCorrection": "Supply mediatorAgreementNature with the source-verified valid browse DTO. Original UI cases supplied all details and passed.",
+      "retainedRecovery": "target/basic-data-fixtures/1e6798f2-098.json",
+      "serviceEvidence": {
+        "read": "target/demo-screen-coverage-20261127/mediator-owned-null-readback.json",
+        "update": "target/demo-screen-coverage-20261127/mediator-exact-owned-repair-with-branch.json",
+        "delete": "target/demo-screen-coverage-20261127/mediator-exact-owned-cleanup.json",
+        "finding": "Created owned mediator is list-readable, but detail/update/delete return HTTP500 Data is Null. Missing agreement is the suspected field; native untouched-field omission has not been reproduced. Exact identity was proven; no force cleanup or journal deletion.",
+        "afterRefusedDelete": "target/demo-screen-coverage-20261127/mediator-after-refused-delete-readback.json"
+      },
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "cleaned": true
+    },
+    "previous_focused_head": "20688256bbf40d687caa617e54020da33e13865f",
+    "head_change": "Pre-existing external commit observed on continuation; no commit created by this task.",
+    "closing_preview": {
+      "status": "PARTIAL_LIVE_QUALIFICATION",
+      "sourceMethodFamilies": 3,
+      "scope": "Closing draft reversal of known owned income balance, selected fiscal-year end date and unsaved amount discard. Original journal and income balance must remain unchanged. No closing voucher save.",
+      "remaining": "Actual closing save, edit/delete, posting, reports/print, permissions and other business boundaries remain open.",
+      "fixtureContracts": {
+        "passed": 19,
+        "failed": 0,
+        "skipped": 0
+      },
+      "run": "931cb845-2d3b-40e0-89c2-54df57c72fee",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "cleaned": true
+    },
+    "analytical_customers": {
+      "status": "PARTIAL_LIVE_QUALIFICATION",
+      "run": "9c7dc415-e9ca-4229-afd0-eb7b3c6498fa",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cleaned": true,
+      "scope": "Ten independently calculated KPI values, selected customer/branch request filters, all-page identity inclusion/exclusion, customer switch and unchanged native source receipts.",
+      "remaining": "Other reports, date boundaries, permissions and policy variants remain open."
+    },
+    "analytical_accounts": {
+      "status": "PARTIAL_LIVE_QUALIFICATION",
+      "run": "ff078ac3-01c0-4bd8-a9a6-693a50d95e8e",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cleaned": true,
+      "scope": "Twelve independently calculated KPI values, selected account/branch request filters, all-page identity inclusion/exclusion, account switch and unchanged native source journals.",
+      "remaining": "Other reports, date boundaries, permissions and policy variants remain open."
+    },
+    "zatca_draft": {
+      "status": "PARTIAL_LIVE_QUALIFICATION",
+      "sourceMethodFamilies": 4,
+      "scope": "Unsubmitted dates, code boundaries, independent document flags and reload discard. No send click or authority submission.",
+      "initialAttempt": {
+        "run": "eb07f8dc-5e9c-40f4-820a-50a36e855558",
+        "status": "SETUP_FAILED_CLEANED",
+        "executed": 0,
+        "cleaned": true
+      },
+      "run": "4e2f8169-78e4-489c-bbe6-4ca4522a78f1",
+      "remaining": "Actual send, validation, permissions and authority responses remain open. No submission occurred.",
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "cleaned": true
+    },
+    "support_draft": {
+      "status": "PARTIAL_LIVE_QUALIFICATION",
+      "sourceMethodFamilies": 4,
+      "scope": "New draft defaults, field binding, available ticket types and cancel/reopen discard. No ticket creation, message delivery or attachment upload.",
+      "remaining": "Actual support messaging requires explicit authorization; no send or upload executed. Ticket lifecycle and permissions remain open.",
+      "run": "cc15a9cb-1af7-404c-adcb-f643cc7fdbe9",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "cleaned": true
+    },
+    "bulk_preview": {
+      "status": "LIVE_QUALIFICATION_RUNNING",
+      "run": "5b450556-9255-402e-a6de-8d6b53a7e75e",
+      "sourceMethodFamilies": 3,
+      "scope": "Read-only aggregate of two native owned cash invoices: exact/inclusive code ranges, empty-result clearing/restoration, independent amounts/payment totals and unchanged source documents. No posting.",
+      "remaining": "Final qualification/cleanup pending. Posting, negative validation, date boundaries, permissions and other policies remain open."
+    },
+    "remaining_verified_probe": {
+      "observations": 8,
+      "profileVerified": true,
+      "evidence": "target/demo-screen-coverage-20261127/remaining-rendered-screens.json",
+      "finding": "SnaPos integration unconfigured: empty mapping and disabled fetch/save. Analytical concrete route renders title without report tiles. Discovery is not full functional qualification."
     }
   }
 }

@@ -7,7 +7,7 @@
       "module": "ملفات التشغيل الرئيسية",
       "kind": "مستوى تشغيل",
       "activities": [],
-      "count": 1426,
+      "count": 1439,
       "methods": [
         "CoverageTest.AccountGroupFilterValuesTest#clearingFilterRestoresBothOwnedGroups",
         "CoverageTest.AccountGroupFilterValuesTest#codeFilterReturnsOnlyMatchingGroup",
@@ -192,6 +192,16 @@
         "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenProtectedRouteOrReadApi",
         "CoverageTest.PermissionsCoverageTest#unauthenticatedDirectRouteRequiresLogin",
         "CoverageTest.ReportNavigationCoverageTest#reportCatalogueHasVisibleDestinations",
+        "CoverageTest.SnaPosConfigurationReadbackTest#fetchAndSaveAvailabilityMatchesSelectedIntegrationAndMappings",
+        "CoverageTest.SnaPosConfigurationReadbackTest#renderedMappingRowsMatchLoadedNamesAccountsAndActiveFlags",
+        "CoverageTest.SnaPosConfigurationReadbackTest#reopeningPreservesLoadedIntegrationAndMappingState",
+        "CoverageTest.SubscriptionDataReadbackTest#companyAndPlanIdentityMatchLoadedSubscription",
+        "CoverageTest.SubscriptionDataReadbackTest#displayedSubscriptionDatesMatchCurrentProfile",
+        "CoverageTest.SubscriptionDataReadbackTest#nativeQuotaCardShowsIndependentRemainingCalculationAndRestoresChart",
+        "CoverageTest.SupportTicketDraftCoverageTest#cancellingDraftClearsFieldsWhenOpeningAnotherTicket",
+        "CoverageTest.SupportTicketDraftCoverageTest#draftFieldsRetainTypedContactTitleAndMessage",
+        "CoverageTest.SupportTicketDraftCoverageTest#eachAvailableTicketTypeUpdatesOnlyUnsentDraft",
+        "CoverageTest.SupportTicketDraftCoverageTest#newTicketOpensEmptyUnsentDraft",
         "CoverageTest.TablesCoverageTest#abandoningFormDoesNotSave",
         "CoverageTest.TablesCoverageTest#cancelDeletionKeepsOwnedRecord",
         "CoverageTest.TablesCoverageTest#confirmDeletionRemovesOwnedRecord",
@@ -1128,6 +1138,9 @@
         "Purches.purchOrderTest#DeleteAll",
         "Purches.purchOrderTest#TransToPurchaseBill",
         "Purches.purchOrderTest#purchOrderTest",
+        "SpecialSalesTest.BulkInvoicePreviewContentTest#emptyRangeClearsPreviousTotalsAndRestoredRangeRecalculates",
+        "SpecialSalesTest.BulkInvoicePreviewContentTest#exactCodeIncludesOnlySelectedOwnedInvoice",
+        "SpecialSalesTest.BulkInvoicePreviewContentTest#inclusiveCodeRangeSumsBothOwnedInvoices",
         "SpecialSalesTest.KitchenOrdersCoverageTest#preparesDeliversAndClosesOnlyOwnedOrder",
         "SpecialSalesTest.PointCustomerReportContentTest#codeAndPhoneMatchContactIdentityDateNotesAndInvoiceAmounts",
         "SpecialSalesTest.PointCustomerReportContentTest#conflictingPhoneAndInvoiceCodeExcludeBothContactRows",
@@ -1437,7 +1450,7 @@
         "SuiteSupport.BusinessProfileVerificationTest#selectedBranchRetainsRequestedPolicies"
       ],
       "intentionalNotExecutedCount": 1,
-      "defaultRunnableMethodCount": 1425
+      "defaultRunnableMethodCount": 1438
     },
     {
       "path": "suites/levels/e2e-testng.xml",
@@ -2573,6 +2586,24 @@
       "examples": [
         "التقارير التحليلية — تغيير الحساب واستبدال عرض كشف الأستاذ التحليلي السابق",
         "التقارير التحليلية — اختيار حساب وفرع التشغيل في كشف الأستاذ التحليلي"
+      ]
+    },
+    {
+      "path": "suites/modules/accounting/bulk-invoice-preview-content-testng.xml",
+      "label": "تجميع الفواتير — معاينة الحساب",
+      "module": "الحسابات العامة",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 3,
+      "methods": [
+        "SpecialSalesTest.BulkInvoicePreviewContentTest#emptyRangeClearsPreviousTotalsAndRestoredRangeRecalculates",
+        "SpecialSalesTest.BulkInvoicePreviewContentTest#exactCodeIncludesOnlySelectedOwnedInvoice",
+        "SpecialSalesTest.BulkInvoicePreviewContentTest#inclusiveCodeRangeSumsBothOwnedInvoices"
+      ],
+      "examples": [
+        "تجميع الفواتير — مسح النتيجة الفارغة واستعادة النطاق",
+        "تجميع الفواتير — عزل الفاتورة عند تساوي حدّي الكود",
+        "تجميع الفواتير — شمول حدّي نطاق الأكواد"
       ]
     },
     {
@@ -5510,6 +5541,62 @@
       ]
     },
     {
+      "path": "suites/modules/settings/sna-pos-configuration-readback-testng.xml",
+      "label": "إعداد سناب بوز — قراءة الإعدادات",
+      "module": "الإعدادات والصلاحيات",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 3,
+      "methods": [
+        "CoverageTest.SnaPosConfigurationReadbackTest#fetchAndSaveAvailabilityMatchesSelectedIntegrationAndMappings",
+        "CoverageTest.SnaPosConfigurationReadbackTest#renderedMappingRowsMatchLoadedNamesAccountsAndActiveFlags",
+        "CoverageTest.SnaPosConfigurationReadbackTest#reopeningPreservesLoadedIntegrationAndMappingState"
+      ],
+      "examples": [
+        "سناب بوز — إتاحة الجلب والحفظ",
+        "سناب بوز — قراءة طرق الدفع والحسابات والتفعيل",
+        "سناب بوز — ثبات الإعدادات بعد إعادة الفتح"
+      ]
+    },
+    {
+      "path": "suites/modules/settings/subscription-data-readback-testng.xml",
+      "label": "بيانات الاشتراك — العرض والحصص",
+      "module": "الإعدادات والصلاحيات",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 3,
+      "methods": [
+        "CoverageTest.SubscriptionDataReadbackTest#companyAndPlanIdentityMatchLoadedSubscription",
+        "CoverageTest.SubscriptionDataReadbackTest#displayedSubscriptionDatesMatchCurrentProfile",
+        "CoverageTest.SubscriptionDataReadbackTest#nativeQuotaCardShowsIndependentRemainingCalculationAndRestoresChart"
+      ],
+      "examples": [
+        "الاشتراك — هوية الشركة والباقة",
+        "الاشتراك — تاريخا بداية الاشتراك ونهايته",
+        "الاشتراك — تقليب بطاقة الحصة وحساب الباقي"
+      ]
+    },
+    {
+      "path": "suites/modules/settings/support-ticket-draft-testng.xml",
+      "label": "تذاكر الدعم — المسودة",
+      "module": "الإعدادات والصلاحيات",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 4,
+      "methods": [
+        "CoverageTest.SupportTicketDraftCoverageTest#cancellingDraftClearsFieldsWhenOpeningAnotherTicket",
+        "CoverageTest.SupportTicketDraftCoverageTest#draftFieldsRetainTypedContactTitleAndMessage",
+        "CoverageTest.SupportTicketDraftCoverageTest#eachAvailableTicketTypeUpdatesOnlyUnsentDraft",
+        "CoverageTest.SupportTicketDraftCoverageTest#newTicketOpensEmptyUnsentDraft"
+      ],
+      "examples": [
+        "مسودة الدعم — إلغاء مسودة تذكرة الدعم",
+        "مسودة الدعم — ربط حقول مسودة الدعم",
+        "مسودة الدعم — اختيار أنواع تذاكر الدعم",
+        "مسودة الدعم — فتح مسودة تذكرة جديدة"
+      ]
+    },
+    {
       "path": "suites/modules/settings/users-testng.xml",
       "label": "المستخدمون",
       "module": "الإعدادات والصلاحيات",
@@ -5976,7 +6063,7 @@
       "module": "الحسابات العامة",
       "kind": "موديول كامل",
       "activities": [],
-      "count": 69,
+      "count": 72,
       "methods": [
         "CoverageTest.AccountTableValuesTest#clearingFilterRestoresOriginalVisibleTablePage",
         "CoverageTest.AccountTableValuesTest#codeFilterReturnsOnlyMatchingRootAndItsValues",
@@ -6046,7 +6133,10 @@
         "GenralAccountantTest.VouchersTest#UnbalancedEntryTotalsTest",
         "GenralAccountantTest.VouchersTest#VoucherDateFormatTest",
         "GenralAccountantTest.VouchersTest#VoucherDateIsPrepopulatedTest",
-        "GenralAccountantTest.VouchersTest#ZeroAmountsKeepZeroDraftTotalsTest"
+        "GenralAccountantTest.VouchersTest#ZeroAmountsKeepZeroDraftTotalsTest",
+        "SpecialSalesTest.BulkInvoicePreviewContentTest#emptyRangeClearsPreviousTotalsAndRestoredRangeRecalculates",
+        "SpecialSalesTest.BulkInvoicePreviewContentTest#exactCodeIncludesOnlySelectedOwnedInvoice",
+        "SpecialSalesTest.BulkInvoicePreviewContentTest#inclusiveCodeRangeSumsBothOwnedInvoices"
       ]
     },
     {
@@ -7278,7 +7368,7 @@
       "module": "الإعدادات والصلاحيات",
       "kind": "موديول كامل",
       "activities": [],
-      "count": 21,
+      "count": 31,
       "methods": [
         "CoverageTest.BranchSettingsReadbackTest#nameFieldMatchesOwnedBranchIdentity",
         "CoverageTest.BranchSettingsReadbackTest#reloadDiscardsUnsavedBranchNameAndKeepsPolicies",
@@ -7290,6 +7380,16 @@
         "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenProtectedRouteOrReadApi",
         "CoverageTest.PermissionsCoverageTest#unauthenticatedDirectRouteRequiresLogin",
         "CoverageTest.ReportNavigationCoverageTest#reportCatalogueHasVisibleDestinations",
+        "CoverageTest.SnaPosConfigurationReadbackTest#fetchAndSaveAvailabilityMatchesSelectedIntegrationAndMappings",
+        "CoverageTest.SnaPosConfigurationReadbackTest#renderedMappingRowsMatchLoadedNamesAccountsAndActiveFlags",
+        "CoverageTest.SnaPosConfigurationReadbackTest#reopeningPreservesLoadedIntegrationAndMappingState",
+        "CoverageTest.SubscriptionDataReadbackTest#companyAndPlanIdentityMatchLoadedSubscription",
+        "CoverageTest.SubscriptionDataReadbackTest#displayedSubscriptionDatesMatchCurrentProfile",
+        "CoverageTest.SubscriptionDataReadbackTest#nativeQuotaCardShowsIndependentRemainingCalculationAndRestoresChart",
+        "CoverageTest.SupportTicketDraftCoverageTest#cancellingDraftClearsFieldsWhenOpeningAnotherTicket",
+        "CoverageTest.SupportTicketDraftCoverageTest#draftFieldsRetainTypedContactTitleAndMessage",
+        "CoverageTest.SupportTicketDraftCoverageTest#eachAvailableTicketTypeUpdatesOnlyUnsentDraft",
+        "CoverageTest.SupportTicketDraftCoverageTest#newTicketOpensEmptyUnsentDraft",
         "CoverageTest.UsersCoverageTest#createsLimitedUserAndReadsBack",
         "CoverageTest.UsersCoverageTest#invalidUserNameCannotSave",
         "CoverageTest.UsersCoverageTest#leavingFormDoesNotCreateAccount",
@@ -7467,6 +7567,15 @@
       "activities": []
     },
     "CoverageTest.ReportNavigationCoverageTest": {
+      "activities": []
+    },
+    "CoverageTest.SnaPosConfigurationReadbackTest": {
+      "activities": []
+    },
+    "CoverageTest.SubscriptionDataReadbackTest": {
+      "activities": []
+    },
+    "CoverageTest.SupportTicketDraftCoverageTest": {
       "activities": []
     },
     "CoverageTest.TablesCoverageTest": {
@@ -8042,6 +8151,9 @@
     "Purches.SupplyChainEndToEndTest": {
       "activities": []
     },
+    "SpecialSalesTest.BulkInvoicePreviewContentTest": {
+      "activities": []
+    },
     "SpecialSalesTest.KitchenOrdersCoverageTest": {
       "activities": [
         "Restaurant"
@@ -8223,12 +8335,12 @@
     },
     {
       "methods": [
-        "AddPurchesBillsByNameTest",
-        "AddInvoice",
-        "AddInvoiceCash",
-        "AddWithOutProduct",
         "AddPurchesBillsByBarcodTest",
-        "AddPurchesBillsWithSaveBuutonTest"
+        "AddPurchesBillsWithSaveBuutonTest",
+        "AddInvoice",
+        "AddPurchesBillsByNameTest",
+        "AddInvoiceCash",
+        "AddWithOutProduct"
       ],
       "alias": false,
       "hr": false,
@@ -8237,30 +8349,30 @@
     },
     {
       "methods": [
+        "AddPurchesBillsByBarcodTest",
+        "TC_SI_012_AddItemByArabicName",
+        "TC_SI_014_FilterItemsByCategory",
+        "TC_SI_026_InvoiceWithFixedDiscount",
+        "TC_SI_028_EnterInvoiceComment",
+        "TC_SI_021_ToggleInvoiceFullscreen",
+        "TC_SI_020_CreateCreditSalesInvoice",
+        "TC_SI_004_DefaultPaymentTypeIsCash",
+        "TC_SI_013_AddItemsFromDialog",
+        "AddPurchesBillsWithSaveBuutonTest",
+        "AddInvoice",
         "AddPurchesBillsByNameTest",
         "TC_SI_011_AddItemByBarcode",
-        "AddInvoice",
         "AddInvoiceCash",
         "AddWithOutProduct",
         "TC_SI_016_SearchByArabicNameInAddItemsDialog",
-        "TC_SI_007_CustomerOptionsAreAvailable",
-        "TC_SI_029_NewInvoiceResetsCurrentInvoice",
-        "TC_SI_005_WarehouseOptionsAreAvailable",
+        "TC_SI_025_InvoiceWithPercentageDiscount",
+        "TC_SI_010_PriceListOptionsAreAvailable",
         "TC_SI_015_SearchByBarcodeInAddItemsDialog",
         "TC_SI_008_SalesAgentOptionsAreAvailable",
-        "TC_SI_010_PriceListOptionsAreAvailable",
         "TC_SI_001_CreateCompleteSalesInvoice",
-        "TC_SI_025_InvoiceWithPercentageDiscount",
-        "AddPurchesBillsByBarcodTest",
-        "TC_SI_026_InvoiceWithFixedDiscount",
-        "AddPurchesBillsWithSaveBuutonTest",
-        "TC_SI_013_AddItemsFromDialog",
-        "TC_SI_012_AddItemByArabicName",
-        "TC_SI_004_DefaultPaymentTypeIsCash",
-        "TC_SI_021_ToggleInvoiceFullscreen",
-        "TC_SI_014_FilterItemsByCategory",
-        "TC_SI_020_CreateCreditSalesInvoice",
-        "TC_SI_028_EnterInvoiceComment"
+        "TC_SI_007_CustomerOptionsAreAvailable",
+        "TC_SI_005_WarehouseOptionsAreAvailable",
+        "TC_SI_029_NewInvoiceResetsCurrentInvoice"
       ],
       "alias": false,
       "hr": false,
@@ -8288,15 +8400,15 @@
     {
       "methods": [
         "DeleteAll",
-        "AddPurchesBillsByNameTest",
+        "AddPurchesBillsByBarcodTest",
+        "AddPurchesBillsWithSaveBuutonTest",
         "TransToReturnPurchesOrder",
-        "PurchaseBillsTest",
+        "AddPurchesBillsByNameTest",
         "AddWithOutSupplier",
+        "PurchaseBillsTest",
         "AddWithOutProduct",
         "AddPurchesBillsByPriceWithCashPayTest",
-        "AddPurchesBillsByPriceWithOtherPayTest",
-        "AddPurchesBillsByBarcodTest",
-        "AddPurchesBillsWithSaveBuutonTest"
+        "AddPurchesBillsByPriceWithOtherPayTest"
       ],
       "alias": false,
       "hr": false,
@@ -8305,10 +8417,10 @@
     },
     {
       "methods": [
-        "conflictingPhoneAndOtherTransactionCodeExcludeBothInvoices",
+        "matchingPhoneAndTransactionCodeKeepExactMovement",
         "phoneStatementMatchesOwnInvoicePointsBalanceAndTotals",
-        "earlierEndDateExcludesPreviouslyVisiblePointsMovement",
-        "matchingPhoneAndTransactionCodeKeepExactMovement"
+        "conflictingPhoneAndOtherTransactionCodeExcludeBothInvoices",
+        "earlierEndDateExcludesPreviouslyVisiblePointsMovement"
       ],
       "alias": false,
       "hr": false,
@@ -8316,9 +8428,9 @@
       "reason": "محجوب: عيب رجوع نقاط الولاء يمنع التنظيف الآمن؛ الدليل محفوظ ولا يُحوّل إلى نجاح."
     }
   ],
-  "erpMethods": 1426,
+  "erpMethods": 1439,
   "hrMethods": 154,
-  "sourceMethods": 1627,
+  "sourceMethods": 1640,
   "legacyCompatibility": "Former root review paths resolve through path-aliases.json; review XML lives under its module. Advanced mode exposes review tools.",
   "intentionalNotExecuted": [
     {

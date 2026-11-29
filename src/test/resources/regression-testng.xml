@@ -339,6 +339,28 @@
                     <include name="reportCatalogueHasVisibleDestinations" />
                 </methods>
             </class>
+            <class name="CoverageTest.SnaPosConfigurationReadbackTest">
+                <methods>
+                    <include name="fetchAndSaveAvailabilityMatchesSelectedIntegrationAndMappings" />
+                    <include name="renderedMappingRowsMatchLoadedNamesAccountsAndActiveFlags" />
+                    <include name="reopeningPreservesLoadedIntegrationAndMappingState" />
+                </methods>
+            </class>
+            <class name="CoverageTest.SubscriptionDataReadbackTest">
+                <methods>
+                    <include name="companyAndPlanIdentityMatchLoadedSubscription" />
+                    <include name="displayedSubscriptionDatesMatchCurrentProfile" />
+                    <include name="nativeQuotaCardShowsIndependentRemainingCalculationAndRestoresChart" />
+                </methods>
+            </class>
+            <class name="CoverageTest.SupportTicketDraftCoverageTest">
+                <methods>
+                    <include name="cancellingDraftClearsFieldsWhenOpeningAnotherTicket" />
+                    <include name="draftFieldsRetainTypedContactTitleAndMessage" />
+                    <include name="eachAvailableTicketTypeUpdatesOnlyUnsentDraft" />
+                    <include name="newTicketOpensEmptyUnsentDraft" />
+                </methods>
+            </class>
             <class name="CoverageTest.TablesCoverageTest">
                 <methods>
                     <include name="abandoningFormDoesNotSave" />
@@ -1793,6 +1815,13 @@
                     <include name="DeleteAll" />
                     <include name="TransToPurchaseBill" />
                     <include name="purchOrderTest" />
+                </methods>
+            </class>
+            <class name="SpecialSalesTest.BulkInvoicePreviewContentTest">
+                <methods>
+                    <include name="emptyRangeClearsPreviousTotalsAndRestoredRangeRecalculates" />
+                    <include name="exactCodeIncludesOnlySelectedOwnedInvoice" />
+                    <include name="inclusiveCodeRangeSumsBothOwnedInvoices" />
                 </methods>
             </class>
             <class name="SpecialSalesTest.KitchenOrdersCoverageTest">

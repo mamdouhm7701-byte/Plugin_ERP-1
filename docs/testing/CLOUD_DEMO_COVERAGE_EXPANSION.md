@@ -6,7 +6,7 @@ Approved in the current conversation: Cloud / Demo, available permissions, test-
 
 Branch `TestCodeex`, HEAD `20688256bbf40d687caa617e54020da33e13865f`, preserved working-tree changes. Historical baseline `a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a` is unchanged. No commit, push or CI.
 
-The generated catalogue contains 1,569 method families: 1,415 ERP and 154 HR, in 150 entries. These are source counts. Fresh ERP evidence contains 233 route definitions, consolidated into 104 screen families; 17 still have no documented class mapping. HR evidence identifies 18 business screen families and the technical host-access route. Source mapping, successful navigation and functional execution are separate evidence levels.
+The generated catalogue contains 1,584 method families: 1,430 ERP and 154 HR, in 155 entries. These are source counts. Fresh ERP evidence contains 233 route definitions, consolidated into 104 route families and 101 functional screen candidates. Twelve route families lack a documented class mapping: nine functional candidates and three alias/redirect/removed routes. HR is excluded from remaining work. Source mapping, successful navigation and functional execution are separate evidence levels.
 
 Canonical technical inventories:
 
@@ -43,7 +43,7 @@ CarTypes run `297cba14-38c3-4e93-aadf-cc868b4b65f1` stopped with one pass, one s
 
 User explicitly excluded HR from the remaining task on 2026-11-29. Continue ERP expansion only; preserve completed HR changes and evidence. Final HR home replay `74c25ff6-0da8-448e-bb38-45be30a37ed8` passed both cases with zero failures/skips and confirmed cleanup. Its native menu and branch-loading fixes are retained. Relevant selections were added to existing HR companion levels; local planning contracts passed. No further HR execution is planned for this task.
 
-Review the 17 ERP mapping gaps, activity-specific screens, additional transaction/permission/boundary cases and unresolved endpoint availability. A read-only ERP observation is now scoping controls to each mounted route component. Maintain the existing Page Objects, fixtures, exclusive scheduling and ownership guards. Five pre-existing maintainability findings remain (two HR ignored catches and three oversized fixture files). Overall ERP completion is not claimed.
+Review the remaining ERP mapping gaps, activity-specific screens, additional transaction/permission/boundary cases and unresolved endpoint availability. Read-only observations scope controls to each mounted route component. Maintain the existing Page Objects, fixtures, exclusive scheduling and ownership guards. Five pre-existing maintainability findings remain (two HR ignored catches and three oversized fixture files). Overall ERP completion is not claimed.
 
 
 ## ERP-only additions — 2026-11-29
@@ -53,3 +53,14 @@ Transfer acceptance read-only run `3cd59715-943d-4bb7-8161-0ac16e9ff9a4`: four p
 Mediator system now has 13 source method families (nine form invocations and six inherited list cases), using verified `MediatorSystems` DTO fields and customer/supplier enum values. Existing BasicData fixtures/capture/recovery and owned browse datasets are reused. Thirty-three fixture contracts and eight catalogue/planning contracts passed; live qualification is pending. The endpoint is explicitly added to the reviewed fixture allowlists; no production source was modified.
 
 Fresh scoped control observation produced 82 element-based snapshots from 103 attempted route observations. Remaining component failures/redirects are unverified. Initial router snapshots did not pin an activity profile, so these are discovery evidence only; verified branch-profile assertions are required before activity-specific conclusions. Application entry still serves `app.61488518.js` on 2026-11-29.
+
+## Requalification checkpoint — 2026-11-29
+
+On continuation, HEAD was externally advanced to `ccd15b934c8e685e87550104b6b0fe91ef6586ad` from `20688256bbf40d687caa617e54020da33e13865f`. No commit was created by this task. The historical analysis baseline remains unchanged.
+
+- Mediator final replay `6f87d270-7734-4536-9b9f-b0a12eaaeba1`: 15 passed, no failures/skips, cleanup complete. Sorting now evaluates the complete owned-code projection while retaining duplicate/missing/order failures. One malformed record from the earlier run remains retained: exact owned repair/delete return HTTP500; the post-delete read still finds it. This is separate from successful final-run cleanup.
+- Closing preview `931cb845-2d3b-40e0-89c2-54df57c72fee`: three passed, no failures/skips, cleanup complete. Known income reversal, fiscal-year end and discarded draft edit were verified; no closing voucher was saved.
+- Analytical customer `9c7dc415-e9ca-4229-afd0-eb7b3c6498fa` and account `ff078ac3-01c0-4bd8-a9a6-693a50d95e8e`: two passed each, no failures/skips, cleanup complete. Ten/twelve independent KPI values, actual request filters, all-page identity exclusion and selection replacement are checked. Prior page-one-only assumptions and Arabic footer separator parsing were automation failures, now corrected. The interrupted earlier customer cleanup was recovered separately with confirmed data/branch deletion; the interrupted run is not rewritten as successful.
+- ZATCA draft `4e2f8169-78e4-489c-bbe6-4ca4522a78f1`: five passed, no failures/skips, cleanup complete. Four method families include two document-kind invocations. No authority send occurred. The initial attempt stopped before tests during setup and cleaned; it is not an application failure.
+
+Inventory now incorporates 16 profile-verified `/new` forms whose parent routes render an empty router view, plus scoped observations/retries: 100 element-scoped observations. `/point-of-sale-v2` is a source-confirmed redirect alias; `/analytical-reports` is a redirect container requiring review; `/logs` is historically user-confirmed removed. Discovery snapshots with an unpinned activity remain discovery evidence, not activity qualification.

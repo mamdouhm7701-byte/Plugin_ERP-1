@@ -14,12 +14,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 VERIFIED_ROUTE_CLASSES = {
+    "/snaPos-payment-methods": ["CoverageTest.SnaPosConfigurationReadbackTest"],
+    "/subscription-data": ["CoverageTest.SubscriptionDataReadbackTest"],
     "/storage-transfer-acceptance": ["StoreTest.TransferAcceptanceCoverageTest"],
     "/mediatorSystem": ["CoverageTest.MediatorSystemCoverageTest", "CoverageTest.MediatorSystemListValuesTest"],
     "/vouchers/closedVoucher": ["GenralAccountantTest.ClosedVoucherPreviewTest"],
     "/analytical-customers-and-suppliers": ["FinancialMovementsTest.AnalyticalCustomerReportSelectionTest"],
     "/analytical-accounts-reports": ["GenralAccountantTest.AnalyticalAccountReportSelectionTest"],
     "/sendInvoiceToZatca": ["CoverageTest.ZatcaSendDraftCoverageTest"],
+    "/support-tickets": ["CoverageTest.SupportTicketDraftCoverageTest"],
+    "/bulk-invoices": ["SpecialSalesTest.BulkInvoicePreviewContentTest"],
     "/branches": ["CoverageTest.BranchSettingsReadbackTest"],
     "/analytical-items-reports": ["Invoice.AnalyticalStockMovementReportContentTest"],
     "/purchase-dashboard": ["Purches.PurchaseDashboardContentTest"],
@@ -64,6 +68,11 @@ def build(live_path, output):
                 scoped[row["requestedRoute"]] = row
     forms_path = live_path.with_name("form-rendered-screens.json")
     forms = {row["requestedRoute"]: row for row in read_json(forms_path)} if forms_path.exists() else {}
+    remaining_path = live_path.with_name("remaining-rendered-screens.json")
+    if remaining_path.exists():
+        for row in read_json(remaining_path):
+            if row.get("screen") and row.get("profileVerified"):
+                scoped[row["requestedRoute"]] = row
     qualification_path = ROOT / "docs/testing/evidence/cloud-demo-qualification-2026-11-27.json"
     qualifications = read_json(qualification_path) if qualification_path.exists() else {}
     registered = {}
@@ -108,7 +117,7 @@ def build(live_path, output):
                 "/analytical-reports": "REDIRECT_CONTAINER_REQUIRING_REVIEW",
                 "/logs": "USER_CONFIRMED_REMOVED",
             }.get(path, "FUNCTIONAL_SCREEN_CANDIDATE"),
-            "observedActivity": live.get("activity"),
+            "observedActivity": scoped_observation.get("observedActivity", live.get("activity")),
             "menuObserved": path in menu,
             "renderObservation": observation,
             "scopedRenderObservation": scoped_observation or None,

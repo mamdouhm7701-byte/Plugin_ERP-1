@@ -116,6 +116,13 @@
                     <include name="ZeroAmountsKeepZeroDraftTotalsTest" />
                 </methods>
             </class>
+            <class name="SpecialSalesTest.BulkInvoicePreviewContentTest">
+                <methods>
+                    <include name="emptyRangeClearsPreviousTotalsAndRestoredRangeRecalculates" />
+                    <include name="exactCodeIncludesOnlySelectedOwnedInvoice" />
+                    <include name="inclusiveCodeRangeSumsBothOwnedInvoices" />
+                </methods>
+            </class>
         </classes>
     </test>
 </suite>

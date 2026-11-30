@@ -1,0 +1,9 @@
+{
+  "confirmedActive": true,
+  "origin": "http://test.plugin-erp.com:2346",
+  "engine": "New Cost Calculation V2",
+  "basis": "User explicitly confirmed developer attestation that V2 is active on the designated tenant, 2026-11-30 Africa/Cairo.",
+  "evidence": "corrected-scope-discovery-ready-20261130/discovery.json",
+  "confirmationType": "Developer attestation relayed by user",
+  "uiActivationFlagFound": false
+}

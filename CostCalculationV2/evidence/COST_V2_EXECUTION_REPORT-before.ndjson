@@ -1,0 +1,3 @@
+{"kind":"workbook","id":"wb/clldk4","sheets":1,"tables":1}
+{"kind":"sheet","id":"ws/f5k7yp","name":"المتابعة","index":0,"range":"A1:K54","address":"A1:K54","tables":1}
+{"kind":"table","sheet":"المتابعة","address":"A1:K54","rows":54,"cols":11,"values":[["رقم الحالة","الوحدة","الشاشة","سياسة التكلفة","الصرف","الحالة"],["COST-V2-PUR-CREATE","المشتريات","فاتورة مشتريات","كلا السياستين حيث تنطبق","مباشر وغير مباشر حيث ينطبق","تعثر الأتمتة أو التنظيف"],["COST-V2-PUR-UPDATE-QTY","المشتريات","فاتورة مشتريات","كلا السياستين حيث تنطبق","مباشر وغير مباشر حيث ينطبق","لم ينفذ"]],"valuesTruncated":true,"valuesPreviewRows":3,"valuesPreviewCols":6,"valuesPreviewAddress":"A1:F3"}

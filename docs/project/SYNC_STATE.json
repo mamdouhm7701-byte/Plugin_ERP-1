@@ -4167,5 +4167,208 @@
       "evidence": "target/demo-screen-coverage-20261127/remaining-rendered-screens.json",
       "finding": "SnaPos integration unconfigured: empty mapping and disabled fetch/save. Analytical concrete route renders title without report tiles. Discovery is not full functional qualification."
     }
+  },
+  "cloud_demo_expansion_20261130": {
+    "date": "2026-11-30",
+    "head": "4b2848231d1565c38acb55af9689f9e0e3268c4d",
+    "previous_focused_head": "ccd15b934c8e685e87550104b6b0fe91ef6586ad",
+    "compared_baseline": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+    "baseline_advanced": false,
+    "status": "IN_PROGRESS_WITH_CONFIRMED_APPLICATION_DISCREPANCY",
+    "scope": "ERP only, no HR review/execution; resume handover without repeating completed cases.",
+    "qualification": "docs/testing/evidence/cloud-demo-qualification-2026-11-27.json",
+    "completedRuns": [
+      {
+        "run": "f789af4f-7092-4c30-ba69-5094e7ee5095",
+        "passed": 5,
+        "cleaned": true
+      },
+      {
+        "run": "8969b6f5-917d-43e5-8bc5-f71e6428d82d",
+        "passed": 3,
+        "cleaned": true
+      }
+    ],
+    "bulkAttempt": {
+      "run": "a48a444b-3032-4732-9618-4dc82379d502",
+      "broken": 3,
+      "cleaned": true,
+      "classification": "Quantity loading overlay intercepted native source preparation; no aggregate assertions executed"
+    },
+    "pending": "No current live batch remains. Continue next remaining ERP dashboard/depth scope; do not rerun completed readback/bulk/restaurant-dashboard cases without a new reason.",
+    "catalog": {
+      "erpMethods": 1446,
+      "hrMethodsPreserved": 154,
+      "uniqueMethods": 1600,
+      "entries": 161
+    },
+    "verificationLog": "target/replay-fix-20261130-contracts.log",
+    "bulkChannels": {
+      "posRun": "b99bbe00-1b19-47f8-9ae7-ffb8b781c0f1",
+      "restaurantRun": "80a34a75-04aa-496a-916a-460b0dbcab06",
+      "passedEach": 2,
+      "brokenEach": 1,
+      "cleanedBoth": true,
+      "classification": "Exact/inclusive net/VAT/payment checks passed. Empty result nullable paymentsTotals caused test NPE before restoration; native warning acknowledgement now explicit."
+    },
+    "impact": "CounterDocumentLines quantity delegates to existing bounded native text entry; bulk financial oracle uses independent net and explicit empty zeros; shared bulk cases reused by restaurant subclass; home/restaurant dashboard POMs and tests added; no framework, HR or application code changes.",
+    "replayPlannerFix": {
+      "failureRun": "64d55f38-5ba2-49b5-8fce-43fe196e18cb",
+      "executed": 0,
+      "externalDataCreated": false,
+      "completionCleaned": false,
+      "cause": "Single-worker replay returned immutable List.of; final BusinessRegressionMatrix.restrict removeIf threw before suite/branch/browser preparation.",
+      "fix": "FailedRunMatrixListener uses a mutable input list; identity/activity/sharing guards unchanged.",
+      "localContracts": {
+        "passed": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "log": "target/replay-fix-20261130-contracts.log"
+      },
+      "offlineSavedContextPlanning": "IDENTITY_CONTEXT_OK / PLANNED_ROUNDS=1 / ALTER_OK"
+    },
+    "liveBatchProgress": "target/demo-restaurant-dashboard-owned-replay-20261130/progress.json",
+    "bulkEmptyReplays": [
+      {
+        "run": "e109750e-343c-49b3-8af0-ad84ecf88746",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "cleaned": true
+      },
+      {
+        "run": "01bfdc24-b552-4c12-9531-816bf1027bf7",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "cleaned": true
+      }
+    ],
+    "activeLiveRun": false,
+    "verification": {
+      "liveQualifiedInvocations": 16,
+      "localContractsPassed": 16,
+      "localContractsFailed": 0,
+      "localContractsSkipped": 0,
+      "interpretation": "Composite scoped qualification; original failed/broken attempts remain unchanged. Not overall ERP completion or a single all-green historical suite.",
+      "logs": [
+        "target/replay-fix-20261130-contracts.log",
+        "target/kitchen-owned-readback-20261130-contracts.log"
+      ],
+      "maintainability": "Five pre-existing findings only; no new findings (target/demo-continuation-final-maintainability-20261130.log)."
+    },
+    "restaurantDashboard": {
+      "run": "8e5e6dff-6897-4f99-9c99-5154798ec5d6",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cleaned": true
+    },
+    "homeDashboard": {
+      "run": "17f98ffd-b834-4513-bc14-f1caad3c4b4b",
+      "passed": 0,
+      "broken": 2,
+      "originalCleaned": false,
+      "issue": "HOME-DASHBOARD-SALES-001",
+      "expected": "345 immediately on save, user-confirmed; no posting prerequisite",
+      "actual": "model and UI0 before/after native refresh; correct2026 period includes2026-11-30 stored invoice",
+      "cleanupRecovered": true,
+      "cleanupEvidence": "target/cleanup/17e8a99a-8e4c-4bc3-83ed-c36f8db39a05/summary.json"
+    },
+    "remaining": "Four functional candidates without documented mapping (branches/users-agents/concrete dashboards, analytical-concrete reports), mapped-screen depth/permissions/policies, confirmed Home discrepancy, Car endpoints and old retained recovery. HR excluded.",
+    "updatedFiles": [
+      "docs/project/COVERAGE_EXPANSION_HANDOVER.md",
+      "docs/project/PROJECT_OVERVIEW.md",
+      "docs/project/SYNC_STATE.json",
+      "docs/project/BUSINESS_RULES.md",
+      "docs/project/CHANGELOG.md",
+      "docs/project/DECISION_LOG.md",
+      "docs/testing/KNOWN_BUSINESS_ISSUES.md",
+      "docs/testing/CLOUD_DEMO_COVERAGE_EXPANSION.md",
+      "docs/testing/evidence/cloud-demo-qualification-2026-11-27.json",
+      "docs/testing/evidence/cloud-demo-screen-inventory-2026-11-27.json"
+    ],
+    "sourceFiles": [
+      "scripts/build_current_screen_inventory.py",
+      "scripts/organize_test_suites.py",
+      "src/main/java/Plugin_ERP/System_Modules/Login/Coverage/BulkInvoicePreviewPage.java",
+      "src/main/java/Plugin_ERP/System_Modules/Login/Coverage/HomeDashboardPage.java",
+      "src/main/java/Plugin_ERP/System_Modules/Login/Coverage/KitchenOrderCompletionPage.java",
+      "src/main/java/Plugin_ERP/System_Modules/Login/Coverage/RestaurantDashboardPage.java",
+      "src/main/java/Plugin_ERP/System_Modules/Login/SpecialSales/CounterDocumentLines.java",
+      "src/main/resources/allure-case-descriptions-supplement.json",
+      "src/test/java/Invoice/HomeDashboardContentTest.java",
+      "src/test/java/Plugin_ERP/System_Modules/Login/Coverage/KitchenOrderCompletionOwnershipTest.java",
+      "src/test/java/SpecialSalesTest/BulkInvoicePreviewContentTest.java",
+      "src/test/java/SpecialSalesTest/RestaurantBulkInvoicePreviewContentTest.java",
+      "src/test/java/SpecialSalesTest/RestaurantDashboardContentTest.java",
+      "src/test/java/SuiteSupport/FailedRunMatrixListener.java",
+      "src/test/java/SuiteSupport/FailedRunReplayTest.java",
+      "src/test/resources/regression-testng.xml",
+      "src/test/resources/suites/business/restaurant/all-testng.xml",
+      "src/test/resources/suites/business/restaurant/restaurant-bulk-invoice-preview-content-testng.xml",
+      "src/test/resources/suites/business/restaurant/restaurant-dashboard-content-testng.xml",
+      "src/test/resources/suites/catalog.json",
+      "src/test/resources/suites/modules/sales/all-testng.xml",
+      "src/test/resources/suites/modules/sales/home-dashboard-content-testng.xml"
+    ]
+  },
+  "cost_v2_20261130": {
+    "status": "IN_PROGRESS_WITH_CONFIRMED_COST_DISCREPANCY",
+    "baselineAdvanced": false,
+    "workspace": "CostCalculationV2",
+    "executedLiveCases": 2,
+    "businessVerification": "Purchase of 10 at cost10 yielded balance10 and unit cost10",
+    "cleanup": "Two owned Accounts retained in journal729cf193-d44; supplier subaccount credit100 after purchase/supplier deletion, investigation open",
+    "activeLiveRun": "Refresh-before-sale diagnostic, session22567",
+    "localContracts": {
+      "oraclePassed": 6,
+      "purchaseOwnershipPassed": 7,
+      "salesOwnershipPassed": 7
+    },
+    "versionEvidence": "Mission-designated target plus repeated user direction, no explicit UI activation flag discovered",
+    "files": [
+      "src/test/java/Purches/PurchaseTestData.java",
+      "src/test/java/Purches/PurchaseFixtureCreation.java",
+      "src/test/java/Invoice/SalesTestData.java",
+      "src/test/java/Invoice/SalesFixtureCreation.java",
+      "src/test/java/Invoice/SalesWorkflow.java",
+      "CostCalculationV2/java/CostOracle.java",
+      "CostCalculationV2/java/CostOracleTest.java",
+      "CostCalculationV2/java/CostV2FixturePrefixTest.java",
+      "CostCalculationV2/java/CostV2PurchaseSmoke.java",
+      "CostCalculationV2/java/CostV2SalesPrefixTest.java"
+    ],
+    "remaining": "Full live coverage, financial discrepancy investigation, policy/activity combinations, cost history and cross-report checks, full Studio integration and final audit",
+    "parameterizedLiveExecutions": 3,
+    "confirmedDiscrepancy": "Current stock unit cost10 after purchase; saved sale cost80 with initial80 and cost0 with initial0. Zero-initial variant final quantity6 matched.",
+    "issues": [
+      "COST-V2-BUG-001",
+      "COST-V2-BUG-002"
+    ],
+    "retainedJournals": [
+      "729cf193-d44",
+      "a43f719e-45d",
+      "5dd35695-ed5"
+    ]
+  },
+  "cost_stock_v2_corrected_20261130": {
+    "status": "IN_PROGRESS",
+    "scope": "Corrected focused cost/stock regression; four stages; one local Studio suite",
+    "baseline_advanced": false,
+    "current_git_state": "Not inspected: explicit user prohibition on Git/GitHub",
+    "source_comparison": "Nine focused checkpoint hashes matched; existing smoke differed and was inspected/preserved before continuation",
+    "activation": "Developer attestation explicitly relayed by user",
+    "execution": "Local Studio 584d612b-9a65-4de3-a902-72956b104406 active; see CostCalculationV2/COST_V2_PROGRESS.md",
+    "completed_evidence": "Fresh read-only policy discovery; initial local contracts; purchase create weighted average; five warehouse CRUD variants; manufacturing unit-cost discrepancy",
+    "known_defects": [
+      "COST-V2-BUG-001",
+      "COST-V2-BUG-002",
+      "COST-V2-BUG-003"
+    ],
+    "source_migration": "Seven existing isolated Java files relocated to canonical Maven test packages without duplication",
+    "authorization": "Target-only isolated data and owned cleanup, no Git/GitHub/CI/application changes/external reporting",
+    "unrelated_changes_preserved": true
   }
 }

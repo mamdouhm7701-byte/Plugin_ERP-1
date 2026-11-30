@@ -89,6 +89,11 @@ final class BusinessBranchCleanup {
     }
 
     static void remove(Path project, BranchProfile profile, Path output) throws Exception {
+        remove(project,profile,output,null);
+    }
+
+    static void remove(Path project, BranchProfile profile, Path output,
+                       org.openqa.selenium.WebDriver authenticated) throws Exception {
         if (!profile.name().matches("business-[a-f0-9]{16}")) return;
         Path registry =
                 project.resolve("config/business-branch-state")
@@ -116,12 +121,15 @@ final class BusinessBranchCleanup {
             throw new IllegalStateException(
                     "Owned branch retained: pending fixture recovery for " + id);
         }
-        var driver = WebDriverFactory.initDriver();
+        boolean ownsDriver=authenticated==null;
+        var driver = ownsDriver ? WebDriverFactory.initDriver() : authenticated;
         try {
-            driver.get(PropertyReader.getApplicationUrl() + "/#/login");
-            var login = new LoginPage(driver);
-            login.Login(PropertyReader.getValidUsername(), PropertyReader.getValidPassword());
-            login.AssertLoginPageTitle();
+            if (ownsDriver) {
+                driver.get(PropertyReader.getApplicationUrl() + "/#/login");
+                var login = new LoginPage(driver);
+                login.Login(PropertyReader.getValidUsername(), PropertyReader.getValidPassword());
+                login.AssertLoginPageTitle();
+            }
             if (!profile.expected()
                     .origin()
                     .equals(BranchProfileReader.capture(driver, Duration.ofSeconds(30)).origin()))
@@ -189,7 +197,7 @@ final class BusinessBranchCleanup {
                     .put("deletedUtc", java.time.Instant.now().toString());
             Files.writeString(registry, state.toString(2));
         } finally {
-            WebDriverFactory.quitDriver();
+            if (ownsDriver) WebDriverFactory.quitDriver();
         }
     }
 }

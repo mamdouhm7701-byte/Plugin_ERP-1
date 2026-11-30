@@ -1,0 +1,24 @@
+{
+  "caseId": "COST-V2-BRN-LOCK-READONLY-001",
+  "scope": "Read-only leave/reopen/refresh; no field edit or save",
+  "baselineLockedLabels": ["الكود"],
+  "observations": [
+    {
+      "locked": ["الكود"],
+      "step": "leave-and-reopen-1"
+    },
+    {
+      "locked": ["الكود"],
+      "step": "leave-and-reopen-2"
+    },
+    {
+      "locked": ["الكود"],
+      "step": "leave-and-reopen-3"
+    },
+    {
+      "locked": ["الكود"],
+      "step": "refresh"
+    }
+  ],
+  "status": "Passed"
+}

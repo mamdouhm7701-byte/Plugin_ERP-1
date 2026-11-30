@@ -14,7 +14,9 @@ final class DesktopRunProcess {
     static JSONObject request(BusinessRunDialog.Selection choice) {
         var request = new JSONObject(choice.target().description());
         request.put("sharingSettingsVersion", Plugin_ERP.Util.FixtureSharingSettings.VERSION);
-        request.put("codeFingerprint", RunCodeFingerprint.capture(Path.of("").toAbsolutePath()));
+        request.put("codeFingerprint", choice.level().equals(RunCodeFingerprint.COST_V2_LEVEL)
+                ? RunCodeFingerprint.captureLocalCost(Path.of("").toAbsolutePath())
+                : RunCodeFingerprint.capture(Path.of("").toAbsolutePath()));
         request.put("activity", choice.business().activity().name());
         request.put("discount", choice.business().discount().name());
         request.put("tax", choice.business().tax().name());

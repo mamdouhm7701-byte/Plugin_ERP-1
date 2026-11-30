@@ -27,6 +27,7 @@ final class SalesTestData implements AutoCloseable {
     private final String origin;
     private final Object sessionBranchId;
     private final String suffix;
+    final String prefix;
     private final List<Record> created = new ArrayList<>();
     private final Map<String, Record> fixtures = new LinkedHashMap<>();
     private static final String BRANCH_STORE_LINK = "SalesBranchStoreMembership";
@@ -160,6 +161,13 @@ final class SalesTestData implements AutoCloseable {
     }
 
     SalesTestData(WebDriver driver, String suffix, String folder) {
+        this(driver, suffix, folder, "QA-SL-");
+    }
+
+    SalesTestData(WebDriver driver, String suffix, String folder, String prefix) {
+        if (!java.util.Set.of("QA-SL-", "COST_V2_TEST-").contains(prefix))
+            throw new IllegalArgumentException("Unsupported owned sales prefix");
+        this.prefix = prefix;
         this.suffix = suffix;
         this.driver = driver;
         new WebDriverWait(driver, Duration.ofSeconds(30))
@@ -184,7 +192,7 @@ final class SalesTestData implements AutoCloseable {
                                 suffix,
                                 origin,
                                 sessionBranchId,
-                                "QA-SL-"),
+                                prefix),
                         created,
                         uncertainDocuments,
                         Record::new,
@@ -203,7 +211,14 @@ final class SalesTestData implements AutoCloseable {
             throws java.io.IOException {
         if (!suffix.matches("[a-f0-9]{8}-[a-f0-9]{3}"))
             throw new IllegalArgumentException("Invalid sales journal ID");
-        SalesTestData data = new SalesTestData(driver, suffix, folder);
+        return resume(driver,suffix,folder,"QA-SL-");
+    }
+
+    static SalesTestData resume(WebDriver driver, String suffix, String folder, String prefix)
+            throws java.io.IOException {
+        if (!suffix.matches("[a-f0-9]{8}-[a-f0-9]{3}"))
+            throw new IllegalArgumentException("Invalid sales journal ID");
+        SalesTestData data = new SalesTestData(driver, suffix, folder, prefix);
         data.state.resume();
         return data;
     }
@@ -365,7 +380,7 @@ final class SalesTestData implements AutoCloseable {
         TestSupport.PartialItemRecovery.recover(
                 attempts,
                 new TestSupport.PartialItemRecovery.Access<Record>(
-                        "QA-SL-",
+                        prefix,
                         created,
                         (url, query) -> call("get", url, query),
                         Record::new,
@@ -404,7 +419,7 @@ final class SalesTestData implements AutoCloseable {
     }
 
     boolean owns(Record record, Map<String, Object> stored) {
-        return TestSupport.FixtureOwnership.owns("QA-SL-", MOVEMENTS, record, stored, created);
+        return TestSupport.FixtureOwnership.owns(prefix, MOVEMENTS, record, stored, created);
     }
 
     @SuppressWarnings("unchecked")
@@ -479,7 +494,7 @@ final class SalesTestData implements AutoCloseable {
                 TestSupport.FixtureMasterRecovery.find(
                         attempt,
                         new TestSupport.FixtureMasterRecovery.Access<Record>(
-                                "QA-SL-",
+                                prefix,
                                 MASTERS,
                                 sessionBranchId,
                                 (url, query) -> call("get", url, query),

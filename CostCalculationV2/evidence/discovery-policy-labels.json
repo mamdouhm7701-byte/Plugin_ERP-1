@@ -1,0 +1,1460 @@
+{
+  "authenticated": true,
+  "blocked_hosts": [
+    "fonts.googleapis.com",
+    "cdnjs.cloudflare.com",
+    "cdn.jsdelivr.net",
+    "use.fontawesome.com",
+    "cdn.ckeditor.com",
+    "pluginerpstorage.blob.core.windows.net"
+  ],
+  "responses": [
+    [
+      "GET",
+      "/",
+      200
+    ],
+    [
+      "POST",
+      "/Users/auth",
+      200
+    ],
+    [
+      "GET",
+      "…/api/ai/chat/capabilities",
+      200
+    ],
+    [
+      "GET",
+      "/licensing/gl-status",
+      200
+    ],
+    [
+      "GET",
+      "/licensing/hr-status",
+      200
+    ],
+    [
+      "GET",
+      "/licensing/gl-status",
+      200
+    ],
+    [
+      "GET",
+      "/licensing/hr-status",
+      200
+    ],
+    [
+      "GET",
+      "/aggregates/StartUp",
+      200
+    ],
+    [
+      "GET",
+      "/Branches/6fd031bb4b604e4b",
+      200
+    ],
+    [
+      "GET",
+      "/FiscalYears/lookup",
+      200
+    ],
+    [
+      "GET",
+      "/FavoriteRoutes",
+      200
+    ],
+    [
+      "GET",
+      "/licensing/gl-status",
+      200
+    ],
+    [
+      "GET",
+      "/MainDashboard/data",
+      200
+    ],
+    [
+      "GET",
+      "/Companies/@current",
+      200
+    ],
+    [
+      "GET",
+      "/Companies/@current",
+      200
+    ],
+    [
+      "GET",
+      "/Branches/6fd031bb4b604e4b",
+      200
+    ],
+    [
+      "GET",
+      "/Branches/validate-manual-vouchers/6fd031bb4b604e4b",
+      200
+    ],
+    [
+      "POST",
+      "/Branches/validateBranchUsage",
+      200
+    ],
+    [
+      "GET",
+      "/Aggregates/BranchViewModel",
+      200
+    ],
+    [
+      "GET",
+      "/Branches",
+      200
+    ],
+    [
+      "GET",
+      "/Companies/@current",
+      200
+    ],
+    [
+      "GET",
+      "/Stores/lookup",
+      200
+    ],
+    [
+      "GET",
+      "/Stores",
+      200
+    ],
+    [
+      "GET",
+      "/ItemCategories/lookup",
+      200
+    ],
+    [
+      "GET",
+      "/Items/item-summary",
+      200
+    ],
+    [
+      "GET",
+      "/Agents/lookup",
+      200
+    ],
+    [
+      "GET",
+      "/Aggregates/Items",
+      200
+    ]
+  ],
+  "navigation": [
+    [
+      "الصفحة الرئيسية",
+      "#/"
+    ],
+    [
+      "إحصائيات الفروع",
+      "#/branches-dashboard"
+    ],
+    [
+      "إحصائيات المستخدمين",
+      "#/usersAndAgents-dashboard"
+    ],
+    [
+      "إحصائيات المبيعات",
+      "#/sales-dashboard"
+    ],
+    [
+      "إحصائيات المشتريات",
+      "#/purchase-dashboard"
+    ],
+    [
+      "الخزن",
+      "#/safes"
+    ],
+    [
+      "البنوك",
+      "#/banks"
+    ],
+    [
+      "طرق الدفع",
+      "#/payment-methods"
+    ],
+    [
+      "قائمة المخازن",
+      "#/warehouses"
+    ],
+    [
+      "المناطق",
+      "#/areas"
+    ],
+    [
+      "حالة خط السير new",
+      "#/agent-itineraries-status"
+    ],
+    [
+      "أنواع الإيرادات",
+      "#/income-type"
+    ],
+    [
+      "أنواع المصروفات",
+      "#/expense-type"
+    ],
+    [
+      "انوع الخصومات",
+      "#/discount-types/"
+    ],
+    [
+      "إستلام الخزينة",
+      "#/safe-transaction/"
+    ],
+    [
+      "جهات الصرف",
+      "#/exchange-destinations"
+    ],
+    [
+      "الوحدات",
+      "#/units/"
+    ],
+    [
+      "فئات الأصناف",
+      "#/items-category"
+    ],
+    [
+      "قوائم الأسعار",
+      "#/price-list/"
+    ],
+    [
+      "قائمة الاصناف",
+      "#/Items/"
+    ],
+    [
+      "العملاء",
+      "#/customers/"
+    ],
+    [
+      "الموردين",
+      "#/suppliers/"
+    ],
+    [
+      "المناديب",
+      "#/agents/"
+    ],
+    [
+      "خط السير",
+      "#/agentItinerary"
+    ],
+    [
+      "تصنيف المتعاملين",
+      "#/dealersClassification/"
+    ],
+    [
+      "المتعامل الرئيسي",
+      "#/mainDealer/"
+    ],
+    [
+      "استعراض المبيعات",
+      "#/invoice-list"
+    ],
+    [
+      "عرض سعر",
+      "#/quotation/new"
+    ],
+    [
+      "امر بيع",
+      "#/sales-order/new"
+    ],
+    [
+      "فاتورة تحت الأجراء new",
+      "#/underReview/new"
+    ],
+    [
+      "فاتورة مبيعات",
+      "#/invoice/new"
+    ],
+    [
+      "مرتجع مبيعات",
+      "#/return-sales/new"
+    ],
+    [
+      "فاتورة نقاط بيع",
+      "#/point-of-sale"
+    ],
+    [
+      "استعراض المشتريات",
+      "#/purch-invoice-list"
+    ],
+    [
+      "امر شراء",
+      "#/purchOrder/new"
+    ],
+    [
+      "فاتورة مشتريات",
+      "#/purch-invoice/new"
+    ],
+    [
+      "مرتجع مشتريات",
+      "#/return-purch/new"
+    ],
+    [
+      "استعراض الأذونات",
+      "#/orders/"
+    ],
+    [
+      "إذن صرف",
+      "#/exchange-order/new"
+    ],
+    [
+      "اذن استلام",
+      "#/addition-order/new"
+    ],
+    [
+      "إذن تصنيع",
+      "#/manufacturing-order/new"
+    ],
+    [
+      "التحويل بين المخازن",
+      "#/storage-transfer/"
+    ],
+    [
+      "تسوية التوالف",
+      "#/damage-adjustment/"
+    ],
+    [
+      "محضر الجرد",
+      "#/inventory/"
+    ],
+    [
+      "تسوية العجز",
+      "#/shortage-adjustment/"
+    ],
+    [
+      "تسوية الفائض",
+      "#/overflow-adjustment/"
+    ],
+    [
+      "سند قبض عميل",
+      "#/collection-transactions/"
+    ],
+    [
+      "اشعار خصم عميل",
+      "#/customer-discount/"
+    ],
+    [
+      "سند صرف مورد",
+      "#/payment-transactions/"
+    ],
+    [
+      "اشعار خصم مورد",
+      "#/supplier-discount/"
+    ],
+    [
+      "حركة المصروفات",
+      "#/expense-transactions/"
+    ],
+    [
+      "حركة الايرادات",
+      "#/income-transactions/"
+    ],
+    [
+      "تحويلات وتسويات",
+      "#/transfers-and-settlements/"
+    ],
+    [
+      "دليل الحسابات",
+      "#/chart-of-account"
+    ],
+    [
+      "مجموعات الحسابات",
+      "#/accountGroups"
+    ],
+    [
+      "مراكز التكلفة",
+      "#/cost-center"
+    ],
+    [
+      "الترحيل الي الحسابات",
+      "#/post-vouchers"
+    ],
+    [
+      "الفواتير المجمعه",
+      "#/bulk-invoices"
+    ],
+    [
+      "قيود اليومية",
+      "#/vouchers/"
+    ],
+    [
+      "اعدادات الشركة",
+      "#/company"
+    ],
+    [
+      "الفروع",
+      "#/branches/"
+    ],
+    [
+      "المستخدمين",
+      "#/users/"
+    ],
+    [
+      "الربط مع هيئة الزكاة",
+      "#/posConfigurations"
+    ],
+    [
+      "الاجراءات",
+      "#/actions"
+    ],
+    [
+      "ترحيل الفواتير للهيئة",
+      "#/sendInvoiceToZatca"
+    ],
+    [
+      "تقارير المبيعات",
+      "#/sales-reports"
+    ],
+    [
+      "تقارير المشتريات",
+      "#/purchase-reports"
+    ],
+    [
+      "تقارير الأصناف",
+      "#/items-reports"
+    ],
+    [
+      "تقارير العملاء والموردين",
+      "#/customers-and-suppliers"
+    ],
+    [
+      "تقارير الحسابات",
+      "#/accounts-reports"
+    ],
+    [
+      "تقارير الأصناف",
+      "#/analytical-items-reports"
+    ],
+    [
+      "تقارير العملاء والموردين",
+      "#/analytical-customers-and-suppliers"
+    ],
+    [
+      "تقارير الحسابات",
+      "#/analytical-accounts-reports"
+    ],
+    [
+      "بيانات الإشتراك",
+      "#/subscription-data"
+    ]
+  ],
+  "login_form": true,
+  "branch_profiles": {
+    "6fd031bb4b604e4b": {
+      "id": "6fd031bb4b604e4b",
+      "arabicName": "الفرع الرئيسي",
+      "immediatelyUpdateItemBalanceOnSales": true,
+      "immediatelyUpdateItemBalanceOnPurch": true,
+      "costPricePolicy": "PricesAverage",
+      "taxPolicy": "NetBased",
+      "stocktakingMethod": "Periodic",
+      "activityType": "Public"
+    },
+    "8a8d759ea43ac4fb": {
+      "activityType": "Restaurant",
+      "id": "8a8d759ea43ac4fb",
+      "arabicName": "QA-PW-05Z-f43e8b6e-w6-branch-1"
+    },
+    "f4df4e95240d9ca3": {
+      "activityType": "Restaurant",
+      "id": "f4df4e95240d9ca3",
+      "arabicName": "QA-PW-05Z-f43e8b6e-w7-branch-1"
+    },
+    "756bd1367e6cacf1": {
+      "activityType": "Public",
+      "id": "756bd1367e6cacf1",
+      "arabicName": "QA-BUS-91795846c6bf839c"
+    },
+    "c5c829f839f195b4": {
+      "activityType": "Restaurant",
+      "id": "c5c829f839f195b4",
+      "arabicName": "QA-BUS-67708c2246ddaf02"
+    },
+    "4573fe14678b0ca7": {
+      "activityType": "Public",
+      "id": "4573fe14678b0ca7",
+      "arabicName": "QA-BUS-a485d8f2c9f04a01"
+    },
+    "e807832c692ed173": {
+      "activityType": "Public",
+      "id": "e807832c692ed173",
+      "arabicName": "QA-BUS-02196a4f7f44fd94"
+    },
+    "bb8c6fd7c2595570": {
+      "activityType": "Public",
+      "id": "bb8c6fd7c2595570",
+      "arabicName": "QA-BUS-e2bf2c3d7c749f74"
+    },
+    "57cf0bbe0c09fc0d": {
+      "activityType": "Restaurant",
+      "id": "57cf0bbe0c09fc0d",
+      "arabicName": "QA-BUS-d18c3bcc786e2822"
+    },
+    "a00eb0a347a37f88": {
+      "activityType": "Restaurant",
+      "id": "a00eb0a347a37f88",
+      "arabicName": "QA-BUS-ff875b8ba1fe42f5"
+    },
+    "eee64d5691e81774": {
+      "activityType": "Public",
+      "id": "eee64d5691e81774",
+      "arabicName": "QA-BUS-6cc9f7b2cbb0535e"
+    },
+    "de95b4763f1672f6": {
+      "activityType": "Restaurant",
+      "id": "de95b4763f1672f6",
+      "arabicName": "QA-BUS-848fa3e17c3c2d31"
+    },
+    "e455d4eec42458f2": {
+      "activityType": "Restaurant",
+      "id": "e455d4eec42458f2",
+      "arabicName": "QA-BUS-c92392e90cc7fb5f"
+    },
+    "340d1ec74e4147f1": {
+      "activityType": "Public",
+      "id": "340d1ec74e4147f1",
+      "arabicName": "QA-BUS-665862b5832ce0d5"
+    },
+    "584e9eca19489a0e": {
+      "activityType": "Restaurant",
+      "id": "584e9eca19489a0e",
+      "arabicName": "QA-BUS-e641462cad12c827"
+    },
+    "81efa6331cc5c7cc": {
+      "activityType": "Public",
+      "id": "81efa6331cc5c7cc",
+      "arabicName": "QA-BUS-3881f440d6bbd8c0"
+    },
+    "fa87eea6df1dc1ed": {
+      "activityType": "Public",
+      "id": "fa87eea6df1dc1ed",
+      "arabicName": "QA-BUS-e301642296896572"
+    },
+    "c050ba4510c1f2d0": {
+      "activityType": "CarShowroom",
+      "id": "c050ba4510c1f2d0",
+      "arabicName": "QA-BUS-227e174f56e51ede"
+    },
+    "67a673528227af33": {
+      "activityType": "Public",
+      "id": "67a673528227af33",
+      "arabicName": "QA-BUS-a7350a8edd5eb219"
+    },
+    "141daeb0168a031a": {
+      "activityType": "Public",
+      "id": "141daeb0168a031a",
+      "arabicName": "QA-BUS-528e8660af645881"
+    }
+  },
+  "configuration_flags": [
+    {
+      "path": "/aggregates/StartUp",
+      "flags": {
+        "Branches.accounts.soldGoodsCostAccountId": "46beec15bb23ea9f"
+      }
+    },
+    {
+      "path": "/Branches/6fd031bb4b604e4b",
+      "flags": {
+        "enableCostCenters": true,
+        "enableDirectPrinting": true,
+        "immediatelyUpdateItemBalanceOnSales": true,
+        "immediatelyUpdateItemBalanceOnPurch": true,
+        "costPricePolicy": "PricesAverage",
+        "sellingBelowCost": "None",
+        "enablePurchaseCosts": true,
+        "distributionOfCostCentersIsMandatory": false,
+        "enableDirectWhatsAppAtInvoice": true,
+        "accounts.soldGoodsCostAccountId": "92eb44bbf109a9e2"
+      }
+    },
+    {
+      "path": "/Companies/@current",
+      "flags": {}
+    },
+    {
+      "path": "/Companies/@current",
+      "flags": {}
+    },
+    {
+      "path": "/Branches/6fd031bb4b604e4b",
+      "flags": {
+        "enableCostCenters": true,
+        "enableDirectPrinting": true,
+        "immediatelyUpdateItemBalanceOnSales": true,
+        "immediatelyUpdateItemBalanceOnPurch": true,
+        "costPricePolicy": "PricesAverage",
+        "sellingBelowCost": "None",
+        "enablePurchaseCosts": true,
+        "distributionOfCostCentersIsMandatory": false,
+        "enableDirectWhatsAppAtInvoice": true,
+        "accounts.soldGoodsCostAccountId": "92eb44bbf109a9e2"
+      }
+    },
+    {
+      "path": "/Branches/validate-manual-vouchers/6fd031bb4b604e4b",
+      "flags": {}
+    },
+    {
+      "path": "/Branches",
+      "flags": {}
+    },
+    {
+      "path": "/Companies/@current",
+      "flags": {}
+    }
+  ],
+  "route": "#/",
+  "cost_settings": {
+    "app.currentBranch.enableCostCenters": true,
+    "app.currentBranch.costPricePolicy": "PricesAverage",
+    "app.currentBranch.sellingBelowCost": "None",
+    "app.currentBranch.enablePurchaseCosts": true,
+    "app.currentBranch.distributionOfCostCentersIsMandatory": false,
+    "app.currentBranch.accounts.soldGoodsCostAccountId": "92eb44bbf109a9e2"
+  },
+  "version_and_policy": {
+    "company": {},
+    "companyKeys": [
+      "id",
+      "arabicName",
+      "englishName",
+      "notes",
+      "address",
+      "email",
+      "phone1",
+      "phone2",
+      "fax",
+      "logoUrl",
+      "fiscalYearStart",
+      "fiscalYearEnd",
+      "taxPercentage",
+      "timeZoneId",
+      "taxNumber",
+      "commercialRegisterNumber",
+      "posInvoiceDesign",
+      "showNotesInTransactionLines",
+      "invoiceTemplateName",
+      "orderPrepareTime",
+      "country",
+      "city",
+      "neighborhood",
+      "streetName",
+      "buildingNumber",
+      "postalCode",
+      "integrationType",
+      "invoiceType",
+      "businessType",
+      "zatcaPrivateKey",
+      "zatcaRequestID",
+      "zatcaBinarySecurityToken",
+      "zatcaSecret",
+      "isComplianceComplete",
+      "enableZatcaIntegration",
+      "enableSnaPosIntegration",
+      "isNewTenant",
+      "showBranchDataInReports",
+      "previousBalancesSeparation",
+      "printingNotes",
+      "printCount",
+      "dashboardCacheSeconds"
+    ],
+    "branch": {
+      "enableCostCenters": true,
+      "enableDirectPrinting": true,
+      "costPricePolicy": "PricesAverage",
+      "taxPolicy": "NetBased",
+      "sellingBelowCost": "None",
+      "stocktakingMethod": "Periodic",
+      "activityType": "Public",
+      "enablePurchaseCosts": true,
+      "distributionOfCostCentersIsMandatory": false,
+      "enableDirectWhatsAppAtInvoice": true
+    },
+    "forms": []
+  },
+  "settings_screens": [
+    {
+      "route": "branches/edit/6fd031bb4b604e4b",
+      "cost_labels": [
+        "تعديل فرع",
+        " تغيير ",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "نوع الخصم ",
+        "",
+        "",
+        "",
+        "",
+        "سياسة الضريبة ",
+        "",
+        "",
+        "نظام الجرد ",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "تمكين الصرف المباشر من المستودع (مبيعات) ",
+        "",
+        "تمكين الصرف المباشر من المستودع (مشتريات) ",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "تضمين رصيد القيد الافتتاحي في رصيد الاغلاق ",
+        "",
+        "نظام الموافقات على التحويلات المخزنيه ",
+        "",
+        "",
+        "",
+        "فصل سيريال القيود اليومية اليدوية ",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "حفظ",
+        "تخصيص القالب",
+        "نهاري",
+        "محدد",
+        "ليلي",
+        "نصف ليلي",
+        "",
+        "رأسي",
+        "أفقي",
+        "",
+        "",
+        "يطفوا",
+        "ثابت",
+        "ساكن",
+        "مخفي",
+        "ثابت",
+        "ساكن",
+        "مخفي",
+        "",
+        "",
+        "−",
+        "×",
+        "⛶",
+        "مساعد الأعمال",
+        "نطاق التقاريرالفرع الحالي: الفرع الرئيسيكل فروع المنشأة",
+        "التقارير المتاحة",
+        "",
+        "ملخص المبيعاتما إجمالي المبيعات؟↗",
+        "أعلى العملاءمن العملاء الخمسة الأعلى مبيعًا؟↗",
+        "أسعار الأصنافاعرض الأسعار الأساسية الحالية للأصناف↗",
+        "اتجاه المبيعاتاعرض المبيعات شهريًا خلال السنة الحالية↗",
+        " استكشف كل التقارير المتاحة ←",
+        "≡",
+        "↑"
+      ],
+      "visible_tabs": [
+        "البيانات الأساسية",
+        "اعدادات الفرع",
+        "الربط المحاسبى",
+        "الربط المحاسبي الرئيسي"
+      ],
+      "cost_text": [
+        "التكلفة",
+        "سياسة الضريبة ",
+        "ضريبة علي الصافي",
+        "البيع اقل من سعر التكلفة",
+        "نظام الجرد ",
+        "نظام الجرد الدوري",
+        "تمكين مراكز التكلفة",
+        "تمكين الصرف المباشر من المستودع (مبيعات) ",
+        "تمكين الصرف المباشر من المستودع (مشتريات) ",
+        "تمكين تكرار نفس كود الصنف في اذن الصرف"
+      ],
+      "switches": [
+        {
+          "id": "__BVID__782",
+          "checked": true,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__784",
+          "checked": false,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__786",
+          "checked": true,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__788",
+          "checked": false,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__790",
+          "checked": false,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__792",
+          "checked": false,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__892",
+          "checked": false,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__894",
+          "checked": true,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__896",
+          "checked": true,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__898",
+          "checked": true,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__901",
+          "checked": true,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__904",
+          "checked": true,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__906",
+          "checked": true,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__908",
+          "checked": false,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__910",
+          "checked": true,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__912",
+          "checked": false,
+          "disabled": true
+        },
+        {
+          "id": "__BVID__914",
+          "checked": false,
+          "disabled": true
+        },
+        {
+          "id": "__BVID__916",
+          "checked": true,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__918",
+          "checked": false,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__920",
+          "checked": true,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__922",
+          "checked": true,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__924",
+          "checked": false,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__926",
+          "checked": false,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__928",
+          "checked": true,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__930",
+          "checked": false,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__934",
+          "checked": false,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__937",
+          "checked": false,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__939",
+          "checked": false,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__941",
+          "checked": false,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__944",
+          "checked": false,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__528",
+          "checked": false,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__529",
+          "checked": false,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "route": "branches",
+      "cost_labels": [
+        "الفروع",
+        "جديد",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "عدد الصفوف",
+        "1",
+        "تخصيص القالب",
+        "نهاري",
+        "محدد",
+        "ليلي",
+        "نصف ليلي",
+        "",
+        "رأسي",
+        "أفقي",
+        "",
+        "",
+        "يطفوا",
+        "ثابت",
+        "ساكن",
+        "مخفي",
+        "ثابت",
+        "ساكن",
+        "مخفي",
+        "",
+        "",
+        "−",
+        "×",
+        "⛶",
+        "مساعد الأعمال",
+        "نطاق التقاريرالفرع الحالي: الفرع الرئيسيكل فروع المنشأة",
+        "التقارير المتاحة",
+        "",
+        "ملخص المبيعاتما إجمالي المبيعات؟↗",
+        "أعلى العملاءمن العملاء الخمسة الأعلى مبيعًا؟↗",
+        "أسعار الأصنافاعرض الأسعار الأساسية الحالية للأصناف↗",
+        "اتجاه المبيعاتاعرض المبيعات شهريًا خلال السنة الحالية↗",
+        " استكشف كل التقارير المتاحة ←",
+        "≡",
+        "↑"
+      ],
+      "visible_tabs": [],
+      "cost_text": [],
+      "switches": [
+        {
+          "id": "__BVID__528",
+          "checked": false,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__529",
+          "checked": false,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "route": "company",
+      "cost_labels": [
+        "اعدادات الشركة",
+        "تغيير",
+        "بداية السنه المالية",
+        "2024-01-01",
+        "",
+        " يناير 2024 ",
+        "",
+        "31",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "نهاية السنه المالية",
+        "2025-01-01",
+        "",
+        " يناير 2025 ",
+        "",
+        "29",
+        "30",
+        "31",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        " يمكنك استخدام الاوسمه المتاحه لاستبدلها بالقيم الفعليه للفاتورة ",
+        "حفظ",
+        "تخصيص القالب",
+        "نهاري",
+        "محدد",
+        "ليلي",
+        "نصف ليلي",
+        "",
+        "رأسي",
+        "أفقي",
+        "",
+        "",
+        "يطفوا",
+        "ثابت",
+        "ساكن",
+        "مخفي",
+        "ثابت",
+        "ساكن",
+        "مخفي",
+        "",
+        "",
+        "−",
+        "×",
+        "⛶",
+        "مساعد الأعمال",
+        "نطاق التقاريرالفرع الحالي: الفرع الرئيسيكل فروع المنشأة",
+        "التقارير المتاحة",
+        "",
+        "ملخص المبيعاتما إجمالي المبيعات؟↗",
+        "أعلى العملاءمن العملاء الخمسة الأعلى مبيعًا؟↗",
+        "أسعار الأصنافاعرض الأسعار الأساسية الحالية للأصناف↗",
+        "اتجاه المبيعاتاعرض المبيعات شهريًا خلال السنة الحالية↗",
+        " استكشف كل التقارير المتاحة ←",
+        "≡",
+        "↑"
+      ],
+      "visible_tabs": [
+        "البيانات الأساسية",
+        "إعدادات الطبعة الحرارية"
+      ],
+      "cost_text": [
+        "نسبة الضريبة",
+        "الرقم الضريبي",
+        "ضريبية و مبسطة"
+      ],
+      "switches": [
+        {
+          "id": "__BVID__1370",
+          "checked": false,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__1372",
+          "checked": false,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__1374",
+          "checked": true,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__1376",
+          "checked": true,
+          "disabled": true
+        },
+        {
+          "id": "__BVID__528",
+          "checked": false,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__529",
+          "checked": false,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "route": "Items",
+      "cost_labels": [
+        "الأصناف",
+        "تحميل الاكسل شيت",
+        "اضافه ملف",
+        "تعديل اسعار الأصناف",
+        "عرض التصفية ",
+        "جديد",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "عدد الصفوف",
+        "1",
+        "تخصيص القالب",
+        "نهاري",
+        "محدد",
+        "ليلي",
+        "نصف ليلي",
+        "",
+        "رأسي",
+        "أفقي",
+        "",
+        "",
+        "يطفوا",
+        "ثابت",
+        "ساكن",
+        "مخفي",
+        "ثابت",
+        "ساكن",
+        "مخفي",
+        "",
+        "",
+        "−",
+        "×",
+        "⛶",
+        "مساعد الأعمال",
+        "نطاق التقاريرالفرع الحالي: الفرع الرئيسيكل فروع المنشأة",
+        "التقارير المتاحة",
+        "",
+        "ملخص المبيعاتما إجمالي المبيعات؟↗",
+        "أعلى العملاءمن العملاء الخمسة الأعلى مبيعًا؟↗",
+        "أسعار الأصنافاعرض الأسعار الأساسية الحالية للأصناف↗",
+        "اتجاه المبيعاتاعرض المبيعات شهريًا خلال السنة الحالية↗",
+        " استكشف كل التقارير المتاحة ←",
+        "≡",
+        "↑"
+      ],
+      "visible_tabs": [],
+      "cost_text": [],
+      "switches": [
+        {
+          "id": "__BVID__528",
+          "checked": false,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__529",
+          "checked": false,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "route": "items-reports",
+      "cost_labels": [
+        "تقارير الأصناف",
+        "تقرير اجمالي سعر الصنف",
+        "",
+        "",
+        "اضافة صنف",
+        "استعراض",
+        "تخصيص القالب",
+        "نهاري",
+        "محدد",
+        "ليلي",
+        "نصف ليلي",
+        "",
+        "رأسي",
+        "أفقي",
+        "",
+        "",
+        "يطفوا",
+        "ثابت",
+        "ساكن",
+        "مخفي",
+        "ثابت",
+        "ساكن",
+        "مخفي",
+        "",
+        "",
+        "−",
+        "×",
+        "⛶",
+        "مساعد الأعمال",
+        "نطاق التقاريرالفرع الحالي: الفرع الرئيسيكل فروع المنشأة",
+        "التقارير المتاحة",
+        "",
+        "ملخص المبيعاتما إجمالي المبيعات؟↗",
+        "أعلى العملاءمن العملاء الخمسة الأعلى مبيعًا؟↗",
+        "أسعار الأصنافاعرض الأسعار الأساسية الحالية للأصناف↗",
+        "اتجاه المبيعاتاعرض المبيعات شهريًا خلال السنة الحالية↗",
+        " استكشف كل التقارير المتاحة ←",
+        "≡",
+        "↑"
+      ],
+      "visible_tabs": [],
+      "cost_text": [
+        "تقرير جهات الصرف",
+        "تقرير الجرد"
+      ],
+      "switches": [
+        {
+          "id": "__BVID__528",
+          "checked": false,
+          "disabled": false
+        },
+        {
+          "id": "__BVID__529",
+          "checked": false,
+          "disabled": false
+        }
+      ]
+    }
+  ],
+  "branch_tab": [
+    {
+      "tag": "A",
+      "html": "<a role=\"tab\" tabindex=\"-1\" aria-selected=\"false\" aria-setsize=\"4\" aria-posinset=\"2\" href=\"#\" target=\"_self\" class=\"nav-link\" id=\"__BVID__795___BV_tab_button__\" aria-controls=\"__BVID__795\">اعدادات الفرع</a>",
+      "visible": true
+    }
+  ],
+  "branch_policy_options": [
+    [
+      {
+        "arabicName": "متوسط السعر",
+        "englishName": "pricesAverage"
+      },
+      {
+        "arabicName": "اخر سعر",
+        "englishName": "lastPrice "
+      }
+    ],
+    [
+      {
+        "arabicName": "ضريبة علي الصافي",
+        "englishName": "ًNet Based"
+      },
+      {
+        "arabicName": "على مستوي الصنف",
+        "englishName": "Item Based"
+      },
+      {
+        "arabicName": "السعر شامل الضرية",
+        "englishName": "Price Includeed"
+      }
+    ],
+    [
+      {
+        "arabicName": "متوسط السعر",
+        "englishName": "pricesAverage"
+      },
+      {
+        "arabicName": "اخر سعر",
+        "englishName": "lastPrice "
+      }
+    ],
+    [
+      {
+        "arabicName": "ضريبة علي الصافي",
+        "englishName": "ًNet Based"
+      },
+      {
+        "arabicName": "على مستوي الصنف",
+        "englishName": "Item Based"
+      },
+      {
+        "arabicName": "السعر شامل الضرية",
+        "englishName": "Price Includeed"
+      }
+    ]
+  ],
+  "branch_edit_links": []
+}

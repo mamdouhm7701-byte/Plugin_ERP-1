@@ -1,0 +1,3 @@
+{"kind":"workbook","id":"wb/tlwhar","sheets":1,"tables":1}
+{"kind":"sheet","id":"ws/vmsbou","name":"المتابعة","index":0,"range":"A1:L54","address":"A1:L54","tables":1}
+{"kind":"table","sheet":"المتابعة","address":"A1:L54","rows":54,"cols":12,"values":[["رقم الحالة","المتطلب","الوحدة","الشاشة","سياسة التكلفة","سياسة الضريبة"],["COST-V2-PUR-CREATE","COST-V2-BR-04","المشتريات","فاتورة مشتريات","كلا السياستين حيث تنطبق","القائمة الفعلية قيد الاكتشاف"],["COST-V2-PUR-UPDATE-QTY","COST-V2-BR-04","المشتريات","فاتورة مشتريات","كلا السياستين حيث تنطبق","القائمة الفعلية قيد الاكتشاف"]],"valuesTruncated":true,"valuesPreviewRows":3,"valuesPreviewCols":6,"valuesPreviewAddress":"A1:F3"}

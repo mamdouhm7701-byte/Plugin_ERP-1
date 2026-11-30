@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Cost V2 — compatibility entry" parallel="none">
+  <suite-files><suite-file path="../src/test/resources/suites/features/cost-stock-v2-testng.xml"/></suite-files>
+</suite>

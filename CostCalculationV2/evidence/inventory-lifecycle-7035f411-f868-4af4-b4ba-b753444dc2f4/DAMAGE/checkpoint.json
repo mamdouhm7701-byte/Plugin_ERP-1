@@ -1,0 +1,124 @@
+{
+  "inputLines": {
+    "إجمالي سعر البيع": "300",
+    "الباركود": "110",
+    "الوحدة": "",
+    "الكمية": "3",
+    "سعر التكلفة": "80",
+    "سعر البيع": "100",
+    "الاسم": "QA-ST-case-4-item-1-090df844-f6b"
+  },
+  "marker": "QA-ST-b2e85e4c-9c1",
+  "caseId": "COST-V2-DAMAGE-LIFECYCLE-001",
+  "differences": [],
+  "ownedItem": "QA-ST-case-4-item-1-090df844-f6b",
+  "movement": "DAMAGE",
+  "steps": [
+    {
+      "phase": "before",
+      "item": "QA-ST-case-4-item-1-090df844-f6b",
+      "costDifference": 0,
+      "actualQuantity": 1000,
+      "quantityDifference": 0,
+      "expectedQuantity": "1000",
+      "expectedCost": "80",
+      "warehouse": "QA-ST-store-1-090df844-f6b",
+      "actualCost": 80
+    },
+    {
+      "phase": "create",
+      "item": "QA-ST-case-4-item-1-090df844-f6b",
+      "costDifference": 0,
+      "actualQuantity": 997,
+      "quantityDifference": 0,
+      "expectedQuantity": "997",
+      "expectedCost": "80",
+      "warehouse": "QA-ST-store-1-090df844-f6b",
+      "actualCost": 80
+    },
+    {
+      "phase": "update-quantity",
+      "item": "QA-ST-case-4-item-1-090df844-f6b",
+      "costDifference": 0,
+      "actualQuantity": 995,
+      "quantityDifference": 0,
+      "expectedQuantity": "995",
+      "expectedCost": "80",
+      "warehouse": "QA-ST-store-1-090df844-f6b",
+      "actualCost": 80
+    },
+    {
+      "phase": "delete",
+      "item": "QA-ST-case-4-item-1-090df844-f6b",
+      "costDifference": 0,
+      "actualQuantity": 1000,
+      "quantityDifference": 0,
+      "expectedQuantity": "1000",
+      "expectedCost": "80",
+      "warehouse": "QA-ST-store-1-090df844-f6b",
+      "actualCost": 80
+    }
+  ],
+  "updatedDocument": {
+    "transactionType": "DamageAdjustment",
+    "code": "1",
+    "notes": "QA-ST-b2e85e4c-9c1",
+    "id": "a017a8e6fa9a4105",
+    "lines": [{
+      "lineSerial": 1,
+      "unitEnglishName": "QA-ST-unit-1-090df844-f6b",
+      "quantity": 5,
+      "salesPrice": 100,
+      "costPrice": 27,
+      "storeId": "e2d437016b6df078",
+      "itemArabicName": "QA-ST-case-4-item-1-090df844-f6b",
+      "itemId": "a572c4fba8587ec5",
+      "total": 80,
+      "mainUnitBarcode": "ST2737c05e63144ea9b4576f5eaede4d20",
+      "actualQuantity": 0,
+      "price": 80,
+      "unitConversionRate": 1,
+      "unitId": "ffe33dca573e6fba",
+      "unitArabicName": "QA-ST-unit-1-090df844-f6b",
+      "itemEnglishName": "QA-ST-case-4-item-1-090df844-f6b"
+    }],
+    "storeId": "e2d437016b6df078",
+    "transactionDate": "2026-11-30T00:00:00",
+    "transactionTime": "21:26:09"
+  },
+  "policy": {
+    "stocktakingMethod": "Periodic",
+    "branchId": "6fd031bb4b604e4b",
+    "discountLevel": "Transaction",
+    "activityType": "Public",
+    "origin": "http://test.plugin-erp.com:2346",
+    "taxPolicy": "NetBased"
+  },
+  "createdDocument": {
+    "transactionType": "DamageAdjustment",
+    "code": "1",
+    "notes": "QA-ST-b2e85e4c-9c1",
+    "id": "a017a8e6fa9a4105",
+    "lines": [{
+      "lineSerial": 1,
+      "unitEnglishName": "QA-ST-unit-1-090df844-f6b",
+      "quantity": 3,
+      "salesPrice": 100,
+      "costPrice": 80,
+      "storeId": "e2d437016b6df078",
+      "itemArabicName": "QA-ST-case-4-item-1-090df844-f6b",
+      "itemId": "a572c4fba8587ec5",
+      "total": 80,
+      "mainUnitBarcode": "ST2737c05e63144ea9b4576f5eaede4d20",
+      "actualQuantity": 0,
+      "price": 80,
+      "unitConversionRate": 1,
+      "unitId": "ffe33dca573e6fba",
+      "unitArabicName": "QA-ST-unit-1-090df844-f6b",
+      "itemEnglishName": "QA-ST-case-4-item-1-090df844-f6b"
+    }],
+    "storeId": "e2d437016b6df078",
+    "transactionDate": "2026-11-30T00:00:00",
+    "transactionTime": "21:26:09"
+  }
+}

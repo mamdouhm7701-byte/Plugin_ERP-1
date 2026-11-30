@@ -1,0 +1,41 @@
+{
+  "costPricePolicy": {
+    "count": 3,
+    "examples": [
+      "tartDateIsRequired\\\":\\\"تاريخ بداية العمل بتاريخ الاستحقاق مطلوب\\\",\\\"discountLevel\\\":\\\"نوع الخصم\\\",\\\"costPricePolicy\\\":\\\"التكلفة\\\",\\\"minSalesPricePolicy\\\":\\\"سياسة السعر الأدنى للمبيعات\\\",\\\"negativeItemBalancePolicy\\\":\\\"سياسة البيع بالسالب\\\",\\\"minLimitPolic",
+      "artDateIsRequired\\\":\\\"Due date work start date is required\\\",\\\"discountLevel\\\":\\\"discount Level\\\",\\\"costPricePolicy\\\":\\\"cost Price Policy\\\",\\\"minSalesPricePolicy\\\":\\\"min Sales Price Policy\\\",\\\"negativeItemBalancePolicy\\\":\\\"negative Item Balance Policy\\\",\\",
+      "uired\\\":\\\"بەرواری دەستپێکردنی کار بە بەرواری شایستە پێویستە\\\",\\\"discountLevel\\\":\\\"جۆری داشكاندن\\\",\\\"costPricePolicy\\\":\\\"تێچوو\\\",\\\"minSalesPricePolicy\\\":\\\"سیاسەتی کەمترین نرخی فرۆشتن\\\",\\\"negativeItemBalancePolicy\\\":\\\"سیاسەتی فرۆشتنی نەرێنی\\\",\\\"minLimitPoli"
+    ]
+  },
+  "newCost": {
+    "count": 0,
+    "examples": []
+  },
+  "costCalculation": {
+    "count": 0,
+    "examples": []
+  },
+  "costHistory": {
+    "count": 0,
+    "examples": []
+  },
+  "حساب التكلفة": {
+    "count": 0,
+    "examples": []
+  },
+  "تكلفة": {
+    "count": 19,
+    "examples": [
+      "\"تاريخ بداية العمل بتاريخ الاستحقاق مطلوب\\\",\\\"discountLevel\\\":\\\"نوع الخصم\\\",\\\"costPricePolicy\\\":\\\"التكلفة\\\",\\\"minSalesPricePolicy\\\":\\\"سياسة السعر الأدنى للمبيعات\\\",\\\"negativeItemBalancePolicy\\\":\\\"سياسة البيع بالسالب\\\",\\\"minLimitPolicy\\\":\\\"سياسة ",
+      "tingTransactionDates\\\":\\\"تمكين انزال التاريخ يدوي للحراكات \\\",\\\"enableCostCenters\\\":\\\"تمكين مراكز التكلفة\\\",\\\"enablePriceLists\\\":\\\"تمكين قوائم الاسعار\\\",\\\"immediatelyUpdateItemBalanceOnSales\\\":\\\"تمكين الصرف المباشر من المستودع (مبيعات)\\\",\\\"immed",
+      ",\\\"allowBypassCreditLimit\\\":\\\"السماح بتجاوز حد الائتمان\\\",\\\"sellingBelowCost\\\":\\\"البيع اقل من سعر التكلفة\\\",\\\"branch\\\":\\\"حساب الفرع\\\",\\\"salesAccount\\\":\\\"حساب المبيعات\\\",\\\"returnSalesAccount\\\":\\\"حساب مرتجع المبيعات\\\",\\\"purchAccount\\\":\\\"حساب المشت",
+      "ي الفاتورة\\\",\\\"possibilityOfSellingLessThanCostPriceInBranchSettings\\\":\\\"امكانية البيع اقل من سعر التكلفة في اعدادات الفرع\\\",\\\"allInvoice\\\":\\\"الفواتير\\\",\\\"mainUnit\\\":\\\"الوحدة الأساسية\\\",\\\"category\\\":\\\"الفئة\\\",\\\"salesPrice\\\":\\\"سعر البيع\\\",\\\"minSa",
+      "mStores\\\":\\\"مخازن الصنف\\\",\\\"isTaxable\\\":\\\"خاضع للضريبة\\\",\\\"stores\\\":\\\"مخازن\\\",\\\"costPrice\\\":\\\"سعر التكلفة\\\",\\\"minimumLimit\\\":\\\"الحد الأدني\\\",\\\"isActive\\\":\\\"فعال\\\",\\\"itemPlace\\\":\\\"مكان الصنف\\\",\\\"totalPrevBalance\\\":\\\"اجمالي الرصيد السابق\\\",\\\"total",
+      "alAccountType\\\":\\\"تأثير الحساب\\\",\\\"level\\\":\\\"المستوى\\\",\\\"enableAccountCostCenters\\\":\\\"توزيع مراكز التكلفة\\\",\\\"notAllowedNextCommissionLessThanFirst\\\":\\\"لا يمكن ان تكون بداية الشريحة الثانيه اقل من نهاية الشريحة اﻷولي\\\",\\\"notAllowedRangeToMoreTha"
+    ]
+  },
+  "PricesAverage": {
+    "count": 0,
+    "examples": []
+  }
+}

@@ -35,3 +35,8 @@ Revision 1, 2026-11-01. SRC describes the automation client, TEST describes exis
 - Period closing, currency conversion, tax jurisdiction changes, accounting standards compliance and audit retention cannot be inferred from this QA repository.
 - Historical construction remaining quantities, concrete under-review edit state, sales/restaurant rounding and HR report/output/calculation defects are DOC findings. Preserve scope/date and requalify only after execution authorization.
 - [DecimalAmountComparison](../../src/main/java/Plugin_ERP/Util/DecimalAmountComparison.java) is an **assertion policy**, not a business rule: default tolerance is 0.3 for fractional expected amounts after rounding to two decimals; integer expectations are exact. It could hide small discrepancies where used. Any tightening requires impact analysis and approval; exact oracle/rounding checks elsewhere must stay distinct.
+
+
+## BR-DASH-001 — Home sales timing (owner-confirmed 2026-11-30)
+
+The native Home sales card must include an ordinary credit invoice immediately after save, including an unposted invoice. The user explicitly confirmed this during coverage continuation. This does not change posted-only GL report rules. The user also noted an intermittent application issue where refresh restores data. Preserve initial and after-refresh observations, wait for the actual response, and keep the independent monetary expectation unchanged. A refresh workaround is not evidence that the initial loading behavior is correct.

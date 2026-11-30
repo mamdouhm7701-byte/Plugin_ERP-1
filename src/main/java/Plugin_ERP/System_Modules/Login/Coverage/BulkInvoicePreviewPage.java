@@ -89,6 +89,15 @@ public final class BulkInvoicePreviewPage {
     }
 
     public String visiblePayments() {
-        return screen.visibleElement(By.cssSelector("tbody")).getText();
+        // The table remains visible when its empty tbody has no rendered height.
+        return screen.visibleElement(By.cssSelector("table")).getText();
+    }
+
+    public void acknowledgeNoInvoices() {
+        guard.verify(driver);
+        var message = screen.visibleElement(By.cssSelector(".swal2-popup"));
+        if (!message.getText().contains(label("thereIsNoInvoicesToCalc")))
+            throw new IllegalStateException("Unexpected bulk preview warning");
+        screen.confirm(true);
     }
 }

@@ -1,0 +1,62 @@
+{
+  "asset": "/js/src_pages_Purchase_purchInv_Edit_vue.js",
+  "findings": {
+    "saveAndPrint": {
+      "count": 4,
+      "contexts": [
+        "  this.doneAlert({\\n          title: this.$t('savedSuccessfully'),\\n          type: 'success'\\n        });\\n        if (type === 'saveAndPrint') {\\n          this.print(this.currentId || data);\\n        }\\n        if (this.selectedItem.id) this.$router.push({\\n          name: 'purchInvoice-list'\\n        });\\n        if (this.selectedItem.s",
+        "ission\\\"\\n    }],\\n    staticClass: \\\"mx-1 btn-block\\\",\\n    attrs: {\\n      variant: \\\"primary\\\",\\n      \\\"data-action-type\\\": \\\"saveAndPrint\\\",\\n      disabled: _vm.selectedItem.lines.length <= 0 || _vm.isConsumed || !_vm.selectedItem.sourceTransactionId && _vm.selectedItem.isPosted || _vm.selectedItem.isComplete || this.currentBranch.act",
+        "CarShowroom\\\" && this.isSerialRepeated\\n    },\\n    on: {\\n      click: function ($event) {\\n        return _vm.checkDistribute(\\\"saveAndPrint\\\");\\n      }\\n    }\\n  }, [_vm._v(\\\" \\\" + _vm._s(_vm.$t(\\\"saveAndPrint\\\")) + \\\" \\\")]), _c(\\\"b-button\\\", {\\n    directives: [{\\n      name: \\\"permission\\\",\\n      rawName: \\\"v-permission\\\",\\n      val",
+        " function ($event) {\\n        return _vm.checkDistribute(\\\"saveAndPrint\\\");\\n      }\\n    }\\n  }, [_vm._v(\\\" \\\" + _vm._s(_vm.$t(\\\"saveAndPrint\\\")) + \\\" \\\")]), _c(\\\"b-button\\\", {\\n    directives: [{\\n      name: \\\"permission\\\",\\n      rawName: \\\"v-permission\\\",\\n      value: _vm.$route.meta.permission,\\n      expression: \\\"$route.meta.permis"
+      ]
+    },
+    "canSave": {
+      "count": 0,
+      "contexts": []
+    },
+    "disabled": {
+      "count": 26,
+      "contexts": [
+        " \\\"4\\\"\\n    }\\n  }, [_c(\\\"g-field\\\", {\\n    attrs: {\\n      value: _vm.selectedItem.code,\\n      \\\"label-text\\\": \\\"code\\\",\\n      disabled: true\\n    },\\n    on: {\\n      \\\"update:value\\\": function ($event) {\\n        return _vm.$set(_vm.selectedItem, \\\"code\\\", $event);\\n      }\\n    }\\n  })], 1) : _vm._e(), _vm.currentBranch.enableEdit",
+        "\\\"g-field\\\", {\\n    attrs: {\\n      value: _vm.getDate(_vm.selectedItem.transactionDate),\\n      \\\"label-text\\\": \\\"date\\\",\\n      disabled: true,\\n      name: \\\"date\\\"\\n    }\\n  })], 1) : _vm._e(), _c(\\\"b-col\\\", {\\n    attrs: {\\n      md: \\\"4\\\"\\n    }\\n  }, [_c(\\\"g-field\\\", {\\n    attrs: {\\n      value: _vm.selectedItem.transactionTime,",
+        "ransactionTypes,\\n      label: _vm.isRight ? \\\"arabicName\\\" : \\\"englishName\\\",\\n      value: _vm.selectedItem.paymentType,\\n      disabled: _vm.isClosed || _vm.checkPaymentPurchOrder\\n    },\\n    on: {\\n      \\\"update:value\\\": function ($event) {\\n        return _vm.$set(_vm.selectedItem, \\\"paymentType\\\", $event);\\n      }\\n    }\\n  })]",
+        "edItem.storeId,\\n      dir: _vm.isRight ? \\\"rtl\\\" : \\\"ltr\\\",\\n      label: _vm.isRight ? \\\"arabicName\\\" : \\\"englishName\\\",\\n      disabled: _vm.isClosed || _vm.hasSource || _vm.selectedItem.lines && _vm.selectedItem.lines.length > 0\\n    },\\n    on: {\\n      \\\"update:value\\\": function ($event) {\\n        return _vm.$set(_vm.selectedItem",
+        "), _c(\\\"g-field\\\", {\\n    attrs: {\\n      field: \\\"select\\\",\\n      label: _vm.isRight ? \\\"arabicName\\\" : \\\"englishName\\\",\\n      disabled: _vm.isClosed || _vm.hasSource,\\n      value: _vm.selectedItem.dealerId,\\n      dir: _vm.isRight ? \\\"rtl\\\" : \\\"ltr\\\",\\n      options: _vm.lookups.suppliers\\n    },\\n    on: {\\n      \\\"update:value\\\":",
+        "      options: _vm.lookups.agents,\\n      field: \\\"select\\\",\\n      label: _vm.isRight ? \\\"arabicName\\\" : \\\"englishName\\\",\\n      disabled: _vm.isClosed || _vm.hasSource || _vm.disableEdit === true\\n    },\\n    on: {\\n      \\\"update:value\\\": function ($event) {\\n        return _vm.$set(_vm.selectedItem, \\\"agentId\\\", $event);\\n      }\\n ",
+        "_vm.isRight ? _vm.safeTransactions.safeArabicName : _vm.safeTransactions.safeEnglishName,\\n      \\\"label-text\\\": \\\"safe\\\",\\n      disabled: true\\n    }\\n  })], 1) : _vm._e(), _c(\\\"b-col\\\", {\\n    directives: [{\\n      name: \\\"show\\\",\\n      rawName: \\\"v-show\\\",\\n      value: _vm.payemntType !== \\\"Safes\\\",\\n      expression: \\\"payemntTyp"
+      ]
+    },
+    "canUpdate": {
+      "count": 0,
+      "contexts": []
+    },
+    "canEdit": {
+      "count": 0,
+      "contexts": []
+    },
+    "isValid": {
+      "count": 7,
+      "contexts": [
+        "file1.split(',').pop();\\n      });\\n      this.selectedItem.attachmentFileName = URL.createObjectURL(this.file);\\n      if (!this.isValidType(this.file)) {\\n        this.file = '';\\n        this.selectedItem.attachmentFileExtension = '';\\n        this.selectedItem.attachmentBase64Content = '';\\n        this.selectedItem.attachmentFileN",
+        "ip suffix files'),\\n          type: 'error'\\n        });\\n        this.file = '';\\n        return false;\\n      }\\n      if (this.isValidType(this.file) && fileSize > 5) {\\n        this.file = '';\\n        this.selectedItem.attachmentFileExtension = '';\\n        this.selectedItem.attachmentBase64Content = '';\\n        this.selectedItem",
+        "SizeExceedsFiveMiB'),\\n          type: 'error'\\n        });\\n        this.file = '';\\n        return false;\\n      }\\n    },\\n    isValidType(file) {\\n      return /\\\\.(pdf|jpg|jpeg|bmp|png|doc|docx|zip)$/.test(file.name);\\n    },\\n    downloadItem(item) {\\n      const path = item.attachmentUrl.split('.')[1];\\n      if (item.attachment",
+        "  item.attachmentUrl = URL.createObjectURL(this.file);\\n      item.filePath = item.attachmentFileName.slice(-3);\\n      if (!this.isValidType(this.file)) {\\n        this.file = '';\\n        item.attachmentFileExtension = '';\\n        item.attachmentBase64Content = '';\\n        item.attachmentFileName = '';\\n        this.doneAlert({\\n  ",
+        "EG suffix files'),\\n          type: 'error'\\n        });\\n        this.file = '';\\n        return false;\\n      }\\n      if (this.isValidType(this.file) && fileSize > 5) {\\n        this.file = '';\\n        item.attachmentFileExtension = '';\\n        item.attachmentBase64Content = '';\\n        item.attachmentFileName = '';\\n        this",
+        "/ 1024;\\n\\n        // Check if file type is allowed\\n        const fileExtension = file.name.split('.').pop();\\n        if (!this.isValidType(file)) {\\n          this.doneAlert({\\n            text: this.$t('Only supports upload .pdf, .jpg, .jpeg, .png, suffix files'),\\n            type: 'error'\\n          });\\n          // Clear attach",
+        "tachment);\\n      }\\n      this.$refs['attachments-modal'].hide();\\n      return this.clickedItem.attachmentDetails;\\n    },\\n    isValidType(file) {\\n      return /\\\\.(pdf|jpg|jpeg|png|PDF|JPG|JPEG|PNG)$/.test(file.name);\\n    },\\n    clickHandler() {},\\n    onSelected(option) {\\n      this.get({\\n        url: `Items/item-serials?item"
+      ]
+    },
+    "isPosted": {
+      "count": 9,
+      "contexts": [
+        "ansactionType = sourceTransactionType;\\n      this.selectedItem.id = null;\\n      if (this.sourceId) {\\n        this.selectedItem.isPosted = false;\\n        this.selectedItem.postedVoucherId = null;\\n        this.selectedItem.voucherCode = null;\\n      }\\n      this.selectedItem.transactionType = this.transactionType;\\n      this.select",
+        "), !_vm.selectedItem.postedVoucherId ? _c(\\\"b-col\\\", {\\n    attrs: {\\n      cols: \\\"4\\\"\\n    }\\n  }) : _vm._e(), _vm.selectedItem.isPosted ? _c(\\\"b-col\\\", {\\n    staticClass: \\\"text-center\\\",\\n    attrs: {\\n      cols: \\\"4\\\"\\n    }\\n  }, [_vm.transactionType === \\\"purch\\\" ? _c(\\\"b-button\\\", {\\n    staticClass: \\\"mr-1 btn-sm\\\",\\n    attr",
+        "      disabled: _vm.selectedItem.lines.length <= 0 || _vm.isConsumed || !_vm.selectedItem.sourceTransactionId && _vm.selectedItem.isPosted || _vm.selectedItem.isComplete || this.currentBranch.activityType === \\\"CarShowroom\\\" && this.isSerialRepeated\\n    },\\n    on: {\\n      click: function ($event) {\\n        return _vm.checkDistribute",
+        "      disabled: _vm.selectedItem.lines.length <= 0 || _vm.isConsumed || !_vm.selectedItem.sourceTransactionId && _vm.selectedItem.isPosted || _vm.selectedItem.isComplete || this.currentBranch.activityType === \\\"CarShowroom\\\" && this.isSerialRepeated,\\n      variant: \\\"primary\\\"\\n    },\\n    on: {\\n      click: _vm.checkDistribute\\n    }",
+        "      disabled: _vm.selectedItem.lines.length <= 0 || _vm.isConsumed || !_vm.selectedItem.sourceTransactionId && _vm.selectedItem.isPosted || _vm.selectedItem.isComplete\\n    },\\n    on: {\\n      click: _vm.togglePendingItem\\n    }\\n  }, [_vm._v(\\\" \\\" + _vm._s(_vm.$t(\\\"saveAsDraft\\\")) + \\\" \\\")]), _c(\\\"b-button\\\", {\\n    staticClass: \\\"m",
+        "\\n    attrs: {\\n      variant: \\\"outline-microsoft\\\",\\n      \\\"data-action-type\\\": \\\"retrive\\\",\\n      disabled: _vm.selectedItem.isPosted || _vm.pendingItems.length === 0\\n    },\\n    on: {\\n      click: v => {\\n        this.$refs[\\\"invoices-modal\\\"].show();\\n      }\\n    }\\n  }, [_vm._v(\\\" \\\" + _vm._s(_vm.$t(\\\"retrive\\\")) + \\\" \\\")]), ",
+        "\\n        isOffline: false,\\n        transactionSource: 'web',\\n        transactionDate: this.today,\\n        notes: '',\\n        isPosted: false,\\n        postedVoucherId: null,\\n        transactionType: 'purch',\\n        transactionChannel: 'normal',\\n        sourceTransactionId: null,\\n        paymentType: null,\\n        priceListId:"
+      ]
+    }
+  }
+}

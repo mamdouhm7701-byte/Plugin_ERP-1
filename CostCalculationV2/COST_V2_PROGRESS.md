@@ -1,0 +1,40 @@
+# تقدم المهمة
+تم الدخول إلى بيئة الاختبار عبر واجهتها المعتادة. جرى فحص قوائم الشركة والفروع والأصناف والتقارير دون حفظ تغييرات.
+سياسة الفرع المقروءة من الجلسة هي PricesAverage، أي متوسط التكلفة.
+نجحت ٦ اختبارات حسابية محلية. لم تنفذ بعد حالات تحقق تكلفة على حركات فعلية ولم تنشأ بيانات أعمال.
+يجري تأكيد تفعيل V2 وقراءة إعدادات الشركة والفرع. جميع حالات التكلفة الفعلية وتقارير Excel وربط الاستوديو ما زالت مطلوبة.
+
+نجح فحص تبويب إعدادات الفرع بعد إغلاق الجولة التعريفية بأزرارها. حفظت ٥٢ مسودة سيناريو وحالة بداية تفصيلية متعذرة لحين تأكيد V2. تم إنشاء ملفات Excel الأربعة وتقرير HTML عربي مؤقت من مصدر نتائج موحد. لا توجد حركات تكلفة فعلية منفذة.
+
+أثبت اختبار الشراء تكلفة10 ورصيد10. دورة الشراء ثم البيع سجلت تكلفة بيع80 بدل10 لكمية4 في نفس اليوم والمخزن؛ الفرق في تكلفة البيع280. محفوظ كـ COST-V2-BUG-002 ويجري عزل أثر تكلفة البداية. تنظيف الدورة الأولى احتفظ بحسابين، والدورة المتكاملة احتفظت بحسابات ومخزن رفض النظام حذفه. سجلات الملكية محفوظة. إعادة اختبار بتكلفة بداية صفر شغالة في جلسة25379، ولا توجد جولات كتابة أخرى.
+
+
+## Corrected continuation — 2026-11-30
+Historical running-session references above are stale, not active-run evidence. COST_V2_HANDOFF.md and raw attempts supersede earlier progress claims. Plan revised to four stages; one Cost & Stock V2 Studio suite replaces 22 subdivisions. Existing implementations and evidence preserved. No new business execution yet. Current work: fresh read-only version/configuration confirmation and focused local contracts; unresolved version provenance must not be labelled confirmed V2. Git/GitHub explicitly excluded.
+
+## Corrected batch 1 checkpoint
+- Developer activation attestation explicitly relayed by the user; recorded in evidence/version-confirmation.json. No UI activation flag was found.
+- Fresh authenticated discovery confirmed both cost policies and all three tax policy options without changing shared settings.
+- Seven existing Java files relocated, without duplication, to their package paths under src/test/java for normal Maven discovery. Source move mapping retained in source-checkpoint.json.
+- Maven test-compile passed. Focused local oracle/ownership checks: 10 passed; branch deletion evidence contract: 1 passed. Studio selection contracts initially 2 passed/1 failed due to stale/missing compiled unrelated classes; after Maven compilation 3 passed. The failure evidence is retained.
+- Purchase lifecycle attempt 1 stopped before invoice creation because inherited navigation configuration selected a different origin. Owned fixture guards refused cross-origin cleanup. Target configuration precondition added; explicit fresh-session recovery of journal 2706a0ae-bd6 completed, journal empty. No invoice was saved in that attempt. Original evidence remains.
+- One Cost & Stock V2 suite is registered, explicitly includes focused methods only and remains sequential even when multiple workers are requested. Actual Studio execution remains pending.
+- Prepared focused purchase lifecycle and warehouse lifecycle using existing page/scenario/fixture APIs. They are not passed coverage. Tax-bearing costing, history/reset rules, receiving linkage and acceptance workflow remain open.
+- Preparing a suite-specific local fingerprint/Studio path to honor the prohibition on Git; unrelated runner behavior is unchanged.
+- Next: finish local compilation/contracts, execute corrected reference purchase lifecycle, then warehouse lifecycle sequentially; inspect actual results and update reports before expanding configurations.
+
+## Purchase reference / inventory execution checkpoint
+Reference purchase retry created two exempt invoices: 10 at 10, then 10 at 30. Actual quantity 20 and average unit cost 20 matched. Older-invoice quantity edit could not be saved through the native disabled Save button; original timeout/screenshot retained, not classified as a product bug. Owned journal 002966bb-acd retained 8 records after cleanup rejection (supplier account pair and store/dependencies); never compensate ledger balances.
+Inventory batch 7035f411-f868-4af4-b4ba-b753444dc2f4 has executed receiving, manufacturing, exchange and damage CRUD so far; transfer is in progress. Manufacturing exposed COST-V2-BUG-003: per-unit BOM 2 × raw cost 80 = 160, actual finished unit cost stays 80 after create 3 and update 5. Raw/output quantity changes and deletion reversal matched. Other passing assertions are limited scope, not full coverage qualification. New source diagnostics retain native purchase save restrictions before cleanup in future attempts. Next after inventory completes: inspect cleanup, execute isolated LastPrice/indirect purchase configuration, then verify Studio path and remaining feasible modules.
+
+## Studio execution checkpoint — active
+Actual local Studio run 584d612b-9a65-4de3-a902-72956b104406 started through the existing React Studio /api/run endpoint. The controller session is 72700; use `state` to inspect and do not launch another live process. Catalogue discovery and launch were verified in local-only mode with no Git calls; source/binary provenance is in target/react-studio-runs/<run>/code-fingerprint.json. Suite is sequential: purchase/sale smoke, three linked/free return variants, twelve purchase configurations, five warehouse movements, native branch navigation. This is planned invocation scope, not passed coverage. Raw TestNG and local Studio state will provide actual counts.
+Latest isolated branch cleanup proof: first LastPrice/indirect preparation branch deleted after menu-selection failure. Retry selected branch business-ce5b860a3723620e and executed quantity/price/item replacement without cost/stock changes, but edit-date control was unqualified. Its journal 1b70ab0d-2d3 retains 3 records (one store and its account pair), and its branch is retained under guards. Purchase reference journal 002966bb-acd final count is 5, superseding the earlier intermediate count of 8. Warehouse journal 090df844-f6b retains 6 records (two stores and account pairs). The historical 11 records remain separate.
+User confirmed tax cost: entered 100 at 15% yields NetBased 100, ItemBased 100, PriceIncluded 86.96 with normal rounding. Oracle extended by four focused examples. Weighted-average intermediate rounding remains separately unresolved.
+Do not change already selected/compiled suite classes while this run is active. Work on report data and remaining design independently. Next incomplete task: monitor Studio to completion, audit actual configuration/return/branch results and owned journals, then implement and execute remaining feasible stocktaking/concrete/history/acceptance cases using existing components.
+
+### Active Studio safety note
+Studio run 584d612b-9a65-4de3-a902-72956b104406 is ACTIVE. Controller session 72700 accepts `state`; do not close it while active. Child PID 7332. A temporary holder uses the existing target/erp-live-run.lock for this child (tool session 54622) and releases automatically at child exit; Studio state now confirms workspaceBusy=true. After this run, integrate the existing NativeInteractiveSuiteListener acquire/release gate into the suite-specific child path before any later run. Do not change active selected classes/compiled artifacts until completion. The known purchase/sale failure has been retained and the run continued into return variants.
+
+### Cooperative Studio stop requested to repair posting precondition
+The first direct purchase explicitly has isPosted=true and postedVoucherId, so its native Save/Delete restrictions must be respected. Requested supported stop-with-cleanup via stop-requested.json for Studio run 584d612b-9a65-4de3-a902-72956b104406. This stops the batch, not the mission. Do not terminate the active process or start another live operation until it completes cleanup. Next: reuse native accounting unpost flow with exact owned purchase/voucher identity guards; do not delete posted invoices through fixture APIs while their vouchers are still active. No corrective/balancing journal is authorized. Preserve all skipped/not-started configurations as not executed and resume only remaining scope after the automation precondition is fixed.

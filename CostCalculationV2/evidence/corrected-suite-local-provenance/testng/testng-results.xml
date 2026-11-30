@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="4" passed="4" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-11-30T21:18:07 EET" name="Command line suite" finished-at="2026-11-30T21:18:08 EET" duration-ms="758">
+    <groups>
+    </groups>
+    <test started-at="2026-11-30T21:18:07 EET" name="Command line test" finished-at="2026-11-30T21:18:08 EET" duration-ms="758">
+      <class name="SuiteSupport.CostV2SuiteContractTest">
+        <test-method signature="costStudioRequestUsesLocalHashesWithoutGitOrSecrets()[pri:0, instance:SuiteSupport.CostV2SuiteContractTest@16fdec90]" started-at="2026-11-30T21:18:07 EET" name="costStudioRequestUsesLocalHashesWithoutGitOrSecrets" finished-at="2026-11-30T21:18:07 EET" duration-ms="60" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- costStudioRequestUsesLocalHashesWithoutGitOrSecrets -->
+        <test-method signature="focusedSelectionKeepsOnlyCostMethodsWithoutParallelRegression()[pri:0, instance:SuiteSupport.CostV2SuiteContractTest@16fdec90]" started-at="2026-11-30T21:18:07 EET" name="focusedSelectionKeepsOnlyCostMethodsWithoutParallelRegression" finished-at="2026-11-30T21:18:08 EET" duration-ms="469" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- focusedSelectionKeepsOnlyCostMethodsWithoutParallelRegression -->
+        <test-method signature="invalidCostSettingsAreRejectedBeforeOpeningBrowser()[pri:0, instance:SuiteSupport.CostV2SuiteContractTest@16fdec90]" started-at="2026-11-30T21:18:08 EET" name="invalidCostSettingsAreRejectedBeforeOpeningBrowser" finished-at="2026-11-30T21:18:08 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- invalidCostSettingsAreRejectedBeforeOpeningBrowser -->
+        <test-method signature="studioDiscoversExactlyOneFocusedSuite()[pri:0, instance:SuiteSupport.CostV2SuiteContractTest@16fdec90]" started-at="2026-11-30T21:18:08 EET" name="studioDiscoversExactlyOneFocusedSuite" finished-at="2026-11-30T21:18:08 EET" duration-ms="94" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- studioDiscoversExactlyOneFocusedSuite -->
+      </class> <!-- SuiteSupport.CostV2SuiteContractTest -->
+    </test> <!-- Command line test -->
+  </suite> <!-- Command line suite -->
+</testng-results>

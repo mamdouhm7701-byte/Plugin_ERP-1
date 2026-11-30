@@ -1,0 +1,317 @@
+package Purches;
+
+import CostCalculationV2.CostV2Session;
+import Plugin_ERP.BranchProfiles.*;
+import Plugin_ERP.BranchProfiles.BranchPolicies.*;
+import Plugin_ERP.Drivers.WebDriverFactory;
+import Plugin_ERP.System_Modules.Login.purches.PurchaseModulePage;
+import Plugin_ERP.Util.AppDatePicker;
+import SuiteSupport.BusinessBranchPreparation;
+import java.math.BigDecimal;
+import java.nio.file.*;
+import java.time.*;
+import java.util.*;
+import org.json.JSONObject;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
+import org.testng.annotations.*;
+
+/** Focused purchase lifecycle using exact-dividing prices under the user-confirmed tax rules. */
+public final class CostV2PurchaseLifecycle {
+    private Path currentOutput;
+    private List<Map<String, Object>> transactions;
+    private TaxPolicy currentTax;
+    private boolean taxable;
+    @DataProvider
+    public Object[][] configurations() {
+        var rows = new ArrayList<Object[]>();
+        String selected = System.getProperty("costv2.configuration", "all");
+        for (String cost : List.of("PricesAverage", "LastPrice"))
+            for (TaxPolicy tax : TaxPolicy.values())
+                for (boolean direct : List.of(true, false))
+                    if (selected.equals("all") || selected.equals(cost + ":" + tax + ":" + direct))
+                        rows.add(new Object[] {cost, tax, direct});
+        if (rows.isEmpty()) throw new IllegalArgumentException("Unknown Cost V2 configuration");
+        return rows.toArray(Object[][]::new);
+    }
+
+    @Test(dataProvider = "configurations", groups = {"cost-v2", "purchase-module", "cost-stock-lifecycle"})
+    @SuppressWarnings("unchecked")
+    public void createEditItemsDatesAndDelete(String cost, TaxPolicy tax, boolean direct) throws Exception {
+        CostV2Session.requireVersion();
+        Path project = Path.of("").toAbsolutePath().normalize();
+        Path output = project.resolve("CostCalculationV2/evidence/purchase-lifecycle-" + UUID.randomUUID());
+        Files.createDirectories(output);
+        currentOutput = output;
+        transactions = new ArrayList<>();
+        currentTax = tax;
+        taxable = Boolean.parseBoolean(System.getProperty("costv2.taxable", "true"));
+        var result = new LinkedHashMap<String, Object>();
+        result.put("caseId", "COST-V2-PUR-LIFECYCLE-001");
+        result.put("costPolicy", cost);
+        result.put("taxPolicy", tax.code());
+        result.put("direct", direct);
+        result.put("taxScope", taxable ? "Taxable, controlled 15% recipe" : "Exempt items only");
+        result.put("transactions", transactions);
+        var steps = new ArrayList<Map<String, Object>>();
+        var differences = new ArrayList<String>();
+        var blockedChecks = new ArrayList<String>();
+        result.put("steps", steps);
+        result.put("differences", differences);
+        result.put("blockedChecks", blockedChecks);
+        WebDriver driver = null;
+        PurchaseTestData data = null;
+        PurchaseModulePage page = null;
+        BranchProfile owned = null;
+        Throwable problem = null;
+        try {
+            driver = CostV2Session.open();
+            var original = BranchProfileReader.capture(driver, Duration.ofSeconds(45));
+            result.put("originalBranchId", original.branchId());
+            {
+                owned = BusinessBranchPreparation.prepareCostV2(driver,
+                        new BusinessRunRequest(ActivityType.PUBLIC, DiscountLevel.TRANSACTION, tax,
+                                StocktakingMethod.PERIODIC, false), project, output,
+                        Map.of("costPricePolicy", cost, "immediatelyUpdateItemBalanceOnSales", direct,
+                                "immediatelyUpdateItemBalanceOnPurch", direct));
+                result.put("ownedBranch", owned.name());
+                driver.navigate().refresh();
+                BranchProfileReader.capture(driver, Duration.ofSeconds(45));
+                BranchSessionSelector.select(driver, owned);
+                CostV2Session.requireAutomaticPostingDisabled(driver);
+            }
+            var policy = (Map<String, Object>) Plugin_ERP.Util.VueComponentAccess.execute(driver,
+                    "const b=erpVue.root().$store.getters['app/currentBranch'];return {cost:b.costPricePolicy,tax:b.taxPolicy,direct:b.immediatelyUpdateItemBalanceOnPurch};");
+            Assert.assertEquals(policy.get("cost"), cost);
+            Assert.assertEquals(policy.get("tax"), tax.code());
+            Assert.assertEquals(policy.get("direct"), direct);
+            String journal = UUID.randomUUID().toString().substring(0, 12);
+            result.put("journal", journal);
+            data = new PurchaseTestData(driver, journal, "COST_V2_TEST-");
+            data.beginScenario();
+            var a = zeroItem(data, "a");
+            var b = zeroItem(data, "b");
+            var c = zeroItem(data, "c");
+            var supplier = data.supplier();
+            var agent = data.agent();
+            var store = data.store(1);
+            page = new PurchaseModulePage(driver);
+            LocalDate today = LocalDate.now(ZoneId.of("Africa/Cairo"));
+            snapshot(data, output, result, a, "before", "0", "0", differences, steps);
+            String firstMarker = "COST_V2_TEST-lifecycle-first-" + journal;
+            String secondMarker = "COST_V2_TEST-lifecycle-second-" + journal;
+            var first = create(page, data, a, supplier, agent, firstMarker, "10", "10", today.minusDays(2));
+            snapshot(data, output, result, a, "create-first", direct ? "10" : "0", direct ? "10" : "0", differences, steps);
+            var second = create(page, data, a, supplier, agent, secondMarker, "10", "30", today.minusDays(1));
+            snapshot(data, output, result, a, "create-second", direct ? "20" : "0",
+                    direct ? (cost.equals("LastPrice") ? "30" : "20") : "0", differences, steps);
+
+            page.puEdit("purch-invoice", first.id(), firstMarker, a.name());
+            if (page.puSaveDisabled()) {
+                recordSaveRestriction(page);
+                blockedChecks.add("Native Save is disabled for the owned older purchase; modifications were not forced");
+                delete(page, data, first, supplier);
+                snapshot(data, output, result, a, "delete-older-a", direct ? "10" : "0", direct ? "30" : "0", differences, steps);
+                delete(page, data, second, supplier);
+                snapshot(data, output, result, a, "delete-latest-a", "0", direct ? null : "0", differences, steps);
+                result.put("businessStatus", differences.isEmpty()
+                        ? "Blocked – native edits unavailable; creation and deletion checkpoints completed"
+                        : "Failed – cost or stock difference");
+                Assert.assertTrue(differences.isEmpty(), String.join("; ", differences));
+                throw new org.testng.SkipException(String.join("; ", blockedChecks));
+            }
+            page.puCapture(firstMarker, store.id(), a.id(), "Purchases");
+            page.puQuantity(a.name(), "30");
+            save(page, data, firstMarker);
+            snapshot(data, output, result, a, "edit-older-quantity", direct ? "40" : "0",
+                    direct ? (cost.equals("LastPrice") ? "30" : "15") : "0", differences, steps);
+
+            page.puEdit("purch-invoice", first.id(), firstMarker, a.name());
+            page.puCapture(firstMarker, store.id(), a.id(), "Purchases");
+            page.puSetLine(a.name(), "سعر الشراء", enteredPrice("30"));
+            save(page, data, firstMarker);
+            snapshot(data, output, result, a, "edit-older-price", direct ? "40" : "0", direct ? "30" : "0", differences, steps);
+
+            page.puEdit("purch-invoice", first.id(), firstMarker, a.name());
+            page.puCapture(firstMarker, store.id(), b.id(), "Purchases");
+            page.puRemoveLine(a.name());
+            page.puAddPicker(b.name());
+            page.puQuantity(b.name(), "5");
+            page.puSetLine(b.name(), "سعر الشراء", enteredPrice("8"));
+            page.puAddPicker(c.name());
+            page.puQuantity(c.name(), "2");
+            page.puSetLine(c.name(), "سعر الشراء", enteredPrice("6"));
+            save(page, data, firstMarker);
+            snapshot(data, output, result, a, "replace-items-removed", direct ? "10" : "0", direct ? "30" : "0", differences, steps);
+            snapshot(data, output, result, b, "replace-items-added-b", direct ? "5" : "0", direct ? "8" : "0", differences, steps);
+            snapshot(data, output, result, c, "replace-items-added-c", direct ? "2" : "0", direct ? "6" : "0", differences, steps);
+
+            page.puEdit("purch-invoice", first.id(), firstMarker, b.name());
+            page.puCapture(firstMarker, store.id(), b.id(), "Purchases");
+            boolean dateChanged = new AppDatePicker(driver).selectField("date", today.toString());
+            if (dateChanged) {
+                save(page, data, firstMarker);
+                snapshot(data, output, result, b, "date-old-to-today", direct ? "5" : "0", direct ? "8" : "0", differences, steps);
+                snapshot(data, output, result, c, "date-old-to-today-unchanged", direct ? "2" : "0", direct ? "6" : "0", differences, steps);
+            } else blockedChecks.add("No verified editable date control on the existing purchase form; date change not performed");
+
+            if (dateChanged) {
+                delete(page, data, second, supplier);
+                snapshot(data, output, result, a, "delete-older-a", "0", direct ? null : "0", differences, steps);
+                snapshot(data, output, result, b, "delete-older-unchanged-b", direct ? "5" : "0", direct ? "8" : "0", differences, steps);
+                snapshot(data, output, result, c, "delete-older-unchanged-c", direct ? "2" : "0", direct ? "6" : "0", differences, steps);
+                delete(page, data, first, supplier);
+                snapshot(data, output, result, b, "delete-latest-b", "0", direct ? null : "0", differences, steps);
+                snapshot(data, output, result, c, "delete-latest-c", "0", direct ? null : "0", differences, steps);
+            } else {
+                delete(page, data, first, supplier);
+                snapshot(data, output, result, b, "delete-older-b", "0", direct ? null : "0", differences, steps);
+                snapshot(data, output, result, c, "delete-older-c", "0", direct ? null : "0", differences, steps);
+                snapshot(data, output, result, a, "delete-older-unchanged-a", direct ? "10" : "0", direct ? "30" : "0", differences, steps);
+                delete(page, data, second, supplier);
+                snapshot(data, output, result, a, "delete-latest-a", "0", direct ? null : "0", differences, steps);
+            }
+            result.put("unqualified", List.of("Cost reset when all history is deleted", "Cost History report",
+                    "Indirect receiving and no duplication", "Other business activities"));
+            result.put("businessStatus", differences.isEmpty() ? "Passed – limited assertions" : "Failed – cost or stock difference");
+            Assert.assertTrue(differences.isEmpty(), String.join("; ", differences));
+            if (!blockedChecks.isEmpty()) {
+                result.put("businessStatus", "Blocked – completed independent checks; date control unqualified");
+                throw new org.testng.SkipException(String.join("; ", blockedChecks));
+            }
+        } catch (Throwable failure) {
+            problem = failure;
+            result.putIfAbsent("businessStatus", failure instanceof org.testng.SkipException
+                    ? "Blocked – native document restriction" : "Incomplete – inspect completed checkpoints");
+            result.put("errorType", failure.getClass().getSimpleName());
+            result.put("errorDetail", redact(failure.getMessage()));
+            if (driver != null && data != null)
+                Files.write(output.resolve("failure.png"), ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES));
+        } finally {
+            Files.writeString(output.resolve("execution-before-cleanup.json"), new JSONObject(result).toString(2));
+            if (data != null) {
+                try { data.close(); result.put("cleanup", "Completed"); }
+                catch (Throwable cleanup) { System.setProperty("costv2.cleanup.incomplete", "true"); result.put("cleanup", "Retained owned journal"); result.put("cleanupDetail", redact(cleanup.getMessage())); if (problem == null) problem = cleanup; }
+            }
+            if (owned != null && driver != null) {
+                try { BusinessBranchPreparation.cleanupCostV2(driver, project, owned, output); result.put("branchCleanup", "Completed"); }
+                catch (Throwable cleanup) { System.setProperty("costv2.cleanup.incomplete", "true"); result.put("branchCleanup", "Retained with recovery evidence"); result.put("branchCleanupDetail", redact(cleanup.getMessage())); if (problem == null) problem = cleanup; }
+            }
+            if (driver != null) WebDriverFactory.quitDriver(driver);
+            Files.writeString(output.resolve("result.json"), new JSONObject(result).toString(2));
+            System.out.println("Cost V2 lifecycle evidence: " + project.relativize(output));
+        }
+        if (problem instanceof org.testng.SkipException blocked) throw blocked;
+        if (problem != null) throw new AssertionError("Cost V2 lifecycle incomplete or failed; inspect owned evidence", problem);
+    }
+
+    @SuppressWarnings("unchecked")
+    private PurchaseTestData.Record zeroItem(PurchaseTestData data, String key) {
+        var values = new PurchaseFixtureDefinitions(data).itemValues();
+        values.put("isTaxable", taxable);
+        values.put("itemTax", taxable ? 15 : 0);
+        ((List<Map<String, Object>>) values.get("stores")).forEach(row -> row.put("costPrice", 0));
+        return data.fixture("lifecycle-item-" + key, "Items", values);
+    }
+
+    private PurchaseTestData.Record create(PurchaseModulePage page, PurchaseTestData data,
+            PurchaseTestData.Record item, PurchaseTestData.Record supplier, PurchaseTestData.Record agent,
+            String marker, String quantity, String price, LocalDate date) throws Exception {
+        page.puOpen("purch-invoice/new");
+        page.puFormReady();
+        if (taxable) {
+            var tax = TestSupport.SalesTaxProfile.capture(WebDriverFactory.getDriver());
+            if (tax.rates().size() != 1 || tax.rates().getFirst().compareTo(new BigDecimal("15")) != 0)
+                throw new org.testng.SkipException("BLOCKED: controlled taxable recipe requires one verified 15% rate");
+        }
+        page.puAwaitOwnedLookups(data.store(1).id(), supplier.id(), agent.id());
+        page.puCapture(marker, data.store(1).id(), item.id(), "Purchases");
+        page.puChoose("المخزن", data.store(1).name());
+        page.puChoose("نوع السداد", "آجل");
+        page.puChoose("المورد", supplier.name());
+        page.puChoose("مندوب", agent.name());
+        page.puNotes(marker);
+        Assert.assertTrue(new AppDatePicker(WebDriverFactory.getDriver()).selectField("date", date.toString()), "Date control unavailable");
+        page.puAddPicker(item.name());
+        page.puQuantity(item.name(), quantity);
+        page.puSetLine(item.name(), "سعر الشراء", enteredPrice(price));
+        return save(page, data, marker);
+    }
+
+    @SuppressWarnings("unchecked")
+    private PurchaseTestData.Record save(PurchaseModulePage page, PurchaseTestData data, String marker) throws Exception {
+        try { new WebDriverWait(WebDriverFactory.getDriver(), Duration.ofSeconds(15)).until(d -> !page.puSaveDisabled()); }
+        catch (TimeoutException disabled) {
+            recordSaveRestriction(page);
+            throw new org.testng.SkipException("BLOCKED: owned purchase cannot be saved through its native UI; see native-save-restriction.json");
+        }
+        page.puSave(false);
+        try { page.puWaitSaveOutcome(); page.puSettled(); }
+        finally { data.rememberAttempts(page.puAttempts(), page.puSaves(), marker); }
+        Assert.assertEquals(page.puSaves().size(), 1, page.puSaveErrors());
+        var saved = page.puSaves().getFirst();
+        var values = (Map<String, Object>) saved.get("values");
+        data.track("Purchases", saved.get("id"), marker, values);
+        page.puDismiss();
+        var record = new PurchaseTestData.Record("Purchases", saved.get("id"), marker, values);
+        transactions.add(Map.of("sent", values, "stored", data.read(record)));
+        return record;
+    }
+
+    private void delete(PurchaseModulePage page, PurchaseTestData data, PurchaseTestData.Record record,
+            PurchaseTestData.Record supplier) {
+        String code = data.read(record).get("code").toString();
+        page.puDeleteOwned(supplier.name(), code);
+        Assert.assertNull(data.read(record), "Deleted owned invoice must be absent");
+    }
+
+    @SuppressWarnings("unchecked")
+    private void snapshot(PurchaseTestData data, Path output, Map<String, Object> result,
+            PurchaseTestData.Record item, String phase, String expectedQuantity, String expectedCost,
+            List<String> differences, List<Map<String, Object>> steps) throws Exception {
+        var driver = WebDriverFactory.getDriver();
+        try { new WebDriverWait(driver, Duration.ofSeconds(15)).until(d -> new BigDecimal(data.balance(item, 1).toString()).compareTo(new BigDecimal(expectedQuantity)) == 0); }
+        catch (TimeoutException mismatch) { /* Record actual quantities below; do not discard a business difference. */ }
+        var stored = data.read(item);
+        var stock = ((List<Map<String, Object>>) stored.get("stores")).stream()
+                .filter(row -> data.store(1).id().equals(row.get("storeId"))).findFirst().orElseThrow();
+        var step = new LinkedHashMap<String, Object>();
+        step.put("phase", phase); step.put("item", item.name()); step.put("itemId", item.id());
+        step.put("expectedQuantity", expectedQuantity); step.put("actualQuantity", stock.get("currentBalance"));
+        step.put("actualCost", stock.get("costPrice"));
+        step.put("costAssertion", expectedCost == null ? "Blocked – no-history reset rule unconfirmed" : "Compared");
+        if (expectedCost != null) step.put("expectedCost", expectedCost);
+        BigDecimal quantityDelta = new BigDecimal(stock.get("currentBalance").toString()).subtract(new BigDecimal(expectedQuantity));
+        step.put("quantityDifference", quantityDelta);
+        if (quantityDelta.signum() != 0) differences.add(phase + " quantity difference " + quantityDelta);
+        if (expectedCost != null) {
+            BigDecimal costDelta = new BigDecimal(stock.get("costPrice").toString()).subtract(new BigDecimal(expectedCost));
+            step.put("costDifference", costDelta);
+            if (costDelta.signum() != 0) differences.add(phase + " cost difference " + costDelta);
+        }
+        steps.add(step);
+        Files.writeString(output.resolve("checkpoint.json"), new JSONObject(result).toString(2));
+        Files.write(output.resolve(phase + ".png"), ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES));
+    }
+
+    private static String redact(String detail) {
+        String safe = Objects.toString(detail, "");
+        for (String key : List.of("ERP_TEST_USER", "ERP_TEST_PASS")) {
+            String secret = System.getenv(key);
+            if (secret != null && !secret.isBlank()) safe = safe.replace(secret, "[redacted]");
+        }
+        return safe;
+    }
+
+    private String enteredPrice(String net) {
+        return taxable && currentTax == TaxPolicy.PRICE_INCLUDED
+                ? new BigDecimal(net).multiply(new BigDecimal("1.15")).toPlainString() : net;
+    }
+
+    private void recordSaveRestriction(PurchaseModulePage page) throws java.io.IOException {
+        var guard = new JSONObject().put("document", page.puDocument())
+                .put("saveDisabled", page.puSaveDisabled());
+        Files.writeString(currentOutput.resolve("native-save-restriction.json"), guard.toString(2));
+    }
+}

@@ -27,6 +27,7 @@ final class PurchaseTestData implements AutoCloseable {
     private final String origin;
     private final Object sessionBranchId;
     private final String suffix;
+    final String prefix;
     private final List<Record> created = new ArrayList<>();
     private final Map<String, Record> fixtures = new LinkedHashMap<>();
     private static final String BRANCH_STORE_LINK = "PurchaseBranchStoreMembership";
@@ -139,6 +140,13 @@ final class PurchaseTestData implements AutoCloseable {
     }
 
     private PurchaseTestData(WebDriver driver, String suffix) {
+        this(driver, suffix, "QA-PU-");
+    }
+
+    PurchaseTestData(WebDriver driver, String suffix, String prefix) {
+        if (!java.util.Set.of("QA-PU-", "COST_V2_TEST-").contains(prefix))
+            throw new IllegalArgumentException("Unsupported owned fixture prefix");
+        this.prefix = prefix;
         this.suffix = suffix;
         this.driver = driver;
         new WebDriverWait(driver, Duration.ofSeconds(30))
@@ -163,7 +171,7 @@ final class PurchaseTestData implements AutoCloseable {
                                 suffix,
                                 origin,
                                 sessionBranchId,
-                                "QA-PU-"),
+                                prefix),
                         created,
                         uncertainDocuments,
                         Record::new,
@@ -177,7 +185,14 @@ final class PurchaseTestData implements AutoCloseable {
     static PurchaseTestData resume(WebDriver driver, String suffix) throws java.io.IOException {
         if (!suffix.matches("[a-f0-9]{8}-[a-f0-9]{3}"))
             throw new IllegalArgumentException("Invalid sales journal ID");
-        PurchaseTestData data = new PurchaseTestData(driver, suffix);
+        return resume(driver, suffix, "QA-PU-");
+    }
+
+    static PurchaseTestData resume(WebDriver driver, String suffix, String prefix)
+            throws java.io.IOException {
+        if (!suffix.matches("[a-f0-9]{8}-[a-f0-9]{3}"))
+            throw new IllegalArgumentException("Invalid purchase journal ID");
+        PurchaseTestData data = new PurchaseTestData(driver, suffix, prefix);
         data.state.resume();
         return data;
     }
@@ -336,7 +351,7 @@ final class PurchaseTestData implements AutoCloseable {
         TestSupport.PartialItemRecovery.recover(
                 attempts,
                 new TestSupport.PartialItemRecovery.Access<Record>(
-                        "QA-PU-",
+                        prefix,
                         created,
                         (url, query) -> call("get", url, query),
                         Record::new,
@@ -375,7 +390,7 @@ final class PurchaseTestData implements AutoCloseable {
     }
 
     boolean owns(Record record, Map<String, Object> stored) {
-        return TestSupport.FixtureOwnership.owns("QA-PU-", MOVEMENTS, record, stored, created);
+        return TestSupport.FixtureOwnership.owns(prefix, MOVEMENTS, record, stored, created);
     }
 
     @SuppressWarnings("unchecked")
@@ -450,7 +465,7 @@ final class PurchaseTestData implements AutoCloseable {
                 TestSupport.FixtureMasterRecovery.find(
                         attempt,
                         new TestSupport.FixtureMasterRecovery.Access<Record>(
-                                "QA-PU-",
+                                prefix,
                                 MASTERS,
                                 sessionBranchId,
                                 (url, query) -> call("get", url, query),

@@ -1,0 +1,58 @@
+{
+  "journal": "729cf193-d44",
+  "cleanup": "Retained journal; recovery required",
+  "cleanupError": "Fixture cleanup failed: COST_V2_TEST-case-1-account-sub-supplier-729cf193-d44 [Accounts/79a9e41897aa7732]: Fixture delete Accounts: {\"status\":400,\"detail\":\"لا يكن حذف السجل لأنة مستخدم\"}; COST_V2_TEST-account-main-pool-supplier-0-729cf193-d44 [Accounts/6d294264cab7d7b4]: waiting for dependent fixture cleanup",
+  "prefix": "COST_V2_TEST-",
+  "caseId": "COST-V2-PUR-CREATE",
+  "ownedAccountReadback": [
+    {
+      "branchId": "6fd031bb4b604e4b",
+      "englishName": "COST_V2_TEST-account-main-pool-supplier-0-729cf193-d44",
+      "code": "62603634",
+      "notes": "Owned Sales test fixture",
+      "level": 0,
+      "nature": "Debit",
+      "isDistributable": false,
+      "prevDebit": 0,
+      "type": "Main",
+      "isCashAccount": false,
+      "previousBalances": [],
+      "arabicName": "COST_V2_TEST-account-main-pool-supplier-0-729cf193-d44",
+      "balance": 0,
+      "currentCredit": 0,
+      "prevCredit": 0,
+      "currentDebit": 0,
+      "finalAccountType": "Budget",
+      "id": "6d294264cab7d7b4"
+    },
+    {
+      "branchId": "6fd031bb4b604e4b",
+      "englishName": "COST_V2_TEST-case-1-account-sub-supplier-729cf193-d44",
+      "code": "6260363401",
+      "notes": "Owned Sales test fixture",
+      "level": 0,
+      "nature": "Debit",
+      "isDistributable": false,
+      "prevDebit": 0,
+      "type": "Sub",
+      "isCashAccount": false,
+      "parentId": "6d294264cab7d7b4",
+      "previousBalances": [],
+      "arabicName": "COST_V2_TEST-case-1-account-sub-supplier-729cf193-d44",
+      "balance": -100,
+      "currentCredit": 100,
+      "prevCredit": 0,
+      "currentDebit": 0,
+      "finalAccountType": "Budget",
+      "id": "79a9e41897aa7732"
+    }
+  ],
+  "versionEvidence": "User-directed continuation on mission-designated V2 environment; no UI version flag",
+  "cleanupErrorType": "AssertionError",
+  "policy": {
+    "direct": true,
+    "tax": "NetBased",
+    "cost": "PricesAverage"
+  },
+  "status": "Recovery Only"
+}

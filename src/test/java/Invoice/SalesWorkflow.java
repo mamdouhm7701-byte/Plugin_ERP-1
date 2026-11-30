@@ -23,6 +23,7 @@ public final class SalesWorkflow implements AutoCloseable {
     private final WebDriverWait wait;
     private final WorkflowEntity item, store, customer, agent;
     private String marker;
+    private final String prefix;
     private final WebDriver driver;
     private TestSupport.SalesTaxProfile salesTax;
 
@@ -38,12 +39,18 @@ public final class SalesWorkflow implements AutoCloseable {
             WorkflowEntity store,
             WorkflowEntity customer,
             WorkflowEntity agent) {
+        this(driver,item,store,customer,agent,"QA-SL-");
+    }
+
+    public SalesWorkflow(WebDriver driver, WorkflowEntity item, WorkflowEntity store,
+                         WorkflowEntity customer, WorkflowEntity agent, String prefix) {
+        this.prefix = prefix;
         this.driver = driver;
         this.item = item;
         this.store = store;
         this.customer = customer;
         this.agent = agent;
-        data = new SalesTestData(driver);
+        data = new SalesTestData(driver,UUID.randomUUID().toString().substring(0,12),"sales",prefix);
         data.beginScenario();
         page = new SalesModulePage(driver);
         wait = new WebDriverWait(driver, Duration.ofSeconds(45));
@@ -84,8 +91,35 @@ public final class SalesWorkflow implements AutoCloseable {
         return save(quantity, source.id());
     }
 
+    public Document freeReturn(String quantity) {
+        capture();
+        kind = SalesDocumentKind.RETURN;
+        page.slOpen(kind.route + "/new");
+        page.slFormReady();
+        beginCapture();
+        page.slChoose("المخزن", store.name());
+        page.slChoose("نوع السداد", "آجل");
+        page.slChoose("العميل", customer.name());
+        page.slChoose("مندوب", agent.name());
+        salesTax = TestSupport.SalesTaxProfile.capture(driver);
+        page.slNotes(marker);
+        page.slAddPicker(item.name());
+        page.slQuantity(item.name(), quantity);
+        page.slSetLine(item.name(), "السعر", "100");
+        page.slWaitNet(net(new BigDecimal(quantity).multiply(new BigDecimal("100")).toPlainString()));
+        return save(quantity, null);
+    }
+
+    public Map<String, Object> readOwned(Document document) {
+        var record = new SalesTestData.Record(document.endpoint(), document.id(),
+                document.note(), document.values());
+        var stored = data.read(record);
+        Assert.assertTrue(stored != null && data.owns(record, stored), "Refusing unrelated sales readback");
+        return stored;
+    }
+
     private void beginCapture() {
-        marker = "QA-SL-E2E-" + UUID.randomUUID().toString().substring(0, 12);
+        marker = prefix + "E2E-" + UUID.randomUUID().toString().substring(0, 12);
         page.slCapture(marker, store.id(), item.id(), kind.endpoint);
     }
 

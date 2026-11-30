@@ -1,0 +1,20 @@
+[
+  {
+    "asset": "/js/app.js",
+    "word": "canSave",
+    "count": 0,
+    "contexts": []
+  },
+  {
+    "asset": "/js/app.js",
+    "word": "saveDisabled",
+    "count": 0,
+    "contexts": []
+  },
+  {
+    "asset": "/js/app.js",
+    "word": "isSaveDisabled",
+    "count": 0,
+    "contexts": []
+  }
+]

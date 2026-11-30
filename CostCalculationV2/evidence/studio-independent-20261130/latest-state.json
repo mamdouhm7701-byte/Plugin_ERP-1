@@ -1,0 +1,10 @@
+{
+  "localId": "584d612b-9a65-4de3-a902-72956b104406",
+  "phase": "blocked",
+  "active": false,
+  "passed": 1,
+  "failed": 5,
+  "skipped": 10,
+  "current": "التشغيل توقف قبل تأكيد اكتمال التنضيف",
+  "workspaceBusy": false
+}

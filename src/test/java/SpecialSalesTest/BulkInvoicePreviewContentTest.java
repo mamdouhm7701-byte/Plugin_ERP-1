@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Map;
 
 /** Bulk aggregation applies to POS/restaurant invoices, as confirmed by the user. */
-public final class BulkInvoicePreviewContentTest extends SpecialSalesScenario {
+public class BulkInvoicePreviewContentTest extends SpecialSalesScenario {
     private SpecialSalesTestData.Record first, second;
     private String date, firstCode, secondCode, paymentName;
     private Map<String, Object> firstStored, secondStored;
@@ -26,6 +26,14 @@ public final class BulkInvoicePreviewContentTest extends SpecialSalesScenario {
 
     protected SpecialSalesPage createPage() {
         return new PointOfSalePage(driver);
+    }
+
+    protected void openSourcePayment() {
+        ((PointOfSalePage) page).openPayment();
+    }
+
+    protected void saveSourceInvoice() {
+        page.save();
     }
 
     @Override
@@ -36,6 +44,8 @@ public final class BulkInvoicePreviewContentTest extends SpecialSalesScenario {
     }
 
     private Plugin_ERP.Models.InvoiceTotals expected(String quantity) {
+        // An empty aggregate has no invoice lines; PolicyInvoiceLine requires positive quantity.
+        if (new BigDecimal(quantity).signum() == 0) return new Plugin_ERP.Models.InvoiceTotals();
         return BranchInvoiceCalculator.calculate(
                 List.of(
                         new PolicyInvoiceLine(
@@ -60,15 +70,18 @@ public final class BulkInvoicePreviewContentTest extends SpecialSalesScenario {
         page.quantity(item.name(), quantity);
         String net = expected(quantity).getNet().toPlainString();
         page.waitNet(net);
-        ((PointOfSalePage) page).openPayment();
+        openSourcePayment();
         page.addOtherPayment(payment.name(), net);
         page.waitNet(net);
         prepareSave();
-        page.save();
+        saveSourceInvoice();
         var record = saved();
         var stored = data.read(record);
         number(stored.get("net"), net);
-        Assert.assertEquals(stored.get("transactionChannel").toString().toLowerCase(), "pos");
+        Assert.assertEquals(
+                stored.get("transactionChannel").toString().toLowerCase(),
+                page.channel().toLowerCase());
+        number(stored.get("totalTaxes"), expected(quantity).getTax().toPlainString());
         return record;
     }
 
@@ -76,7 +89,7 @@ public final class BulkInvoicePreviewContentTest extends SpecialSalesScenario {
         if (second == null) {
             if (attempted)
                 throw new IllegalStateException(
-                        "Owned POS source preparation did not finish; inspect original failure");
+                        "Owned source preparation did not finish; inspect original failure");
             attempted = true;
             first = invoice("3");
             firstStored = data.read(first);
@@ -101,7 +114,9 @@ public final class BulkInvoicePreviewContentTest extends SpecialSalesScenario {
     @SuppressWarnings("unchecked")
     private void verify(BulkInvoicePreviewPage report, String count, String quantity) {
         var expected = expected(quantity);
-        String sales = expected.getBeforeTax().toPlainString();
+        // Native salesTotal includes tax: retained POS evidence shows 345 sales / 45 tax
+        // and 345 payment for an independently calculated 300-before-tax invoice.
+        String sales = expected.getNet().toPlainString();
         new WebDriverWait(driver, Duration.ofSeconds(30))
                 .withMessage(
                         () ->
@@ -124,8 +139,13 @@ public final class BulkInvoicePreviewContentTest extends SpecialSalesScenario {
         for (String key : List.of("fromDate", "toDate"))
             Assert.assertEquals(filter.get(key).toString().substring(0, 10), date);
         var payments = (List<Map<String, Object>>) snapshot.get("payments");
-        if (count.equals("0")) Assert.assertTrue(payments.isEmpty());
-        else {
+        if (count.equals("0")) {
+            // The native empty response supplies null; no previous payment may remain rendered.
+            Assert.assertTrue(payments == null || payments.isEmpty());
+            report.acknowledgeNoInvoices();
+            Assert.assertFalse(report.visiblePayments().contains(paymentName));
+        } else {
+            Assert.assertNotNull(payments, "Nonempty aggregate must expose payment totals");
             Assert.assertEquals(payments.size(), 1, "Only owned payment method expected");
             number(payments.getFirst().get("total"), expected.getNet().toPlainString());
             Assert.assertEquals(payments.getFirst().get("paymentMethodArabicName"), paymentName);
@@ -141,6 +161,11 @@ public final class BulkInvoicePreviewContentTest extends SpecialSalesScenario {
                         "discountValue",
                         "dealerId",
                         "notes",
+                        "transactionChannel",
+                        "transactionDate",
+                        "payments",
+                        "lines",
+                        "isComplete",
                         "isPosted")) {
             Assert.assertEquals(firstAfter.get(key), firstStored.get(key), key);
             Assert.assertEquals(secondAfter.get(key), secondStored.get(key), key);
@@ -148,7 +173,7 @@ public final class BulkInvoicePreviewContentTest extends SpecialSalesScenario {
     }
 
     @Test
-    @Story("تجميع فواتير نقاط البيع يحسب الفاتورة المحددة وحدها عند تساوي حدّي الكود")
+    @Story("تجميع الفواتير يحسب الفاتورة المحددة وحدها عند تساوي حدّي الكود")
     public void exactCodeIncludesOnlySelectedOwnedInvoice() {
         var report = open();
         report.range(date, firstCode, firstCode);
@@ -157,7 +182,7 @@ public final class BulkInvoicePreviewContentTest extends SpecialSalesScenario {
     }
 
     @Test
-    @Story("تجميع فواتير نقاط البيع يشمل حدّي نطاق الكود ويطابق إجمالي وسيلة الدفع")
+    @Story("تجميع الفواتير يشمل حدّي نطاق الكود ويطابق إجمالي وسيلة الدفع")
     public void inclusiveCodeRangeSumsBothOwnedInvoices() {
         var report = open();
         report.range(date, firstCode, secondCode);
@@ -166,7 +191,7 @@ public final class BulkInvoicePreviewContentTest extends SpecialSalesScenario {
     }
 
     @Test
-    @Story("النطاق الفارغ يمسح نتيجة تجميع نقاط البيع ثم تعود النتيجة عند استعادة النطاق")
+    @Story("النطاق الفارغ يمسح نتيجة التجميع ثم تعود النتيجة عند استعادة النطاق")
     public void emptyRangeClearsPreviousTotalsAndRestoredRangeRecalculates() {
         var report = open();
         report.range(date, firstCode, secondCode);

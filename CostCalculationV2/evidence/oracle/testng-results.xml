@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="6" passed="6" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-11-30T15:24:28 EET" name="Command line suite" finished-at="2026-11-30T15:24:28 EET" duration-ms="194">
+    <groups>
+    </groups>
+    <test started-at="2026-11-30T15:24:28 EET" name="Command line test" finished-at="2026-11-30T15:24:28 EET" duration-ms="194">
+      <class name="CostCalculationV2.CostOracleTest">
+        <test-method signature="acceptedTransferConservesValueAtSourceCost()[pri:0, instance:CostCalculationV2.CostOracleTest@4f25b795]" started-at="2026-11-30T15:24:28 EET" name="acceptedTransferConservesValueAtSourceCost" finished-at="2026-11-30T15:24:28 EET" duration-ms="39" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- acceptedTransferConservesValueAtSourceCost -->
+        <test-method signature="ambiguousHistoryIsRejected()[pri:0, instance:CostCalculationV2.CostOracleTest@4f25b795]" started-at="2026-11-30T15:24:28 EET" name="ambiguousHistoryIsRejected" finished-at="2026-11-30T15:24:28 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ambiguousHistoryIsRejected -->
+        <test-method signature="bomUsesComponentQuantitiesAndYield()[pri:0, instance:CostCalculationV2.CostOracleTest@4f25b795]" started-at="2026-11-30T15:24:28 EET" name="bomUsesComponentQuantitiesAndYield" finished-at="2026-11-30T15:24:28 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- bomUsesComponentQuantitiesAndYield -->
+        <test-method signature="historicalEditAndDelete(CostCalculationV2.CostOracle$Policy,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:CostCalculationV2.CostOracleTest@4f25b795]" started-at="2026-11-30T15:24:28 EET" name="historicalEditAndDelete" data-provider="policies" finished-at="2026-11-30T15:24:28 EET" duration-ms="6" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[AVERAGE]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[15]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[20]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[10]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- historicalEditAndDelete -->
+        <test-method signature="historicalEditAndDelete(CostCalculationV2.CostOracle$Policy,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:CostCalculationV2.CostOracleTest@4f25b795]" started-at="2026-11-30T15:24:28 EET" name="historicalEditAndDelete" data-provider="policies" finished-at="2026-11-30T15:24:28 EET" duration-ms="2" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[LAST_PRICE]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[20]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[30]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[10]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- historicalEditAndDelete -->
+        <test-method signature="negativeSaleRetainsLastKnownUnitCost()[pri:0, instance:CostCalculationV2.CostOracleTest@4f25b795]" started-at="2026-11-30T15:24:28 EET" name="negativeSaleRetainsLastKnownUnitCost" finished-at="2026-11-30T15:24:28 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- negativeSaleRetainsLastKnownUnitCost -->
+      </class> <!-- CostCalculationV2.CostOracleTest -->
+    </test> <!-- Command line test -->
+  </suite> <!-- Command line suite -->
+</testng-results>

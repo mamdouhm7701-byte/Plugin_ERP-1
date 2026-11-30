@@ -3,10 +3,12 @@ package SuiteSupport;
 
 import Plugin_ERP.BranchProfiles.*;
 import Plugin_ERP.BranchProfiles.BranchPolicies.*;
-import java.nio.file.*;
-import java.util.*;
+
 import org.json.*;
 import org.testng.xml.*;
+
+import java.nio.file.*;
+import java.util.*;
 
 class FailedRunMatrixListener extends BusinessMatrixSuiteListener {
     private final List<JSONObject> contexts;
@@ -31,7 +33,8 @@ class FailedRunMatrixListener extends BusinessMatrixSuiteListener {
         if (!FailedRunStore.userHash(settings.get(prefix + ".Username"))
                 .equals(value.getString("userHash")))
             throw new IllegalStateException(
-                    "TEST_CONFIGURATION: مستخدم إعادة التشغيل مختلف عن المستخدم الأصلي؛ راجع بيانات الدخول المحلية");
+                    "TEST_CONFIGURATION: مستخدم إعادة التشغيل مختلف عن المستخدم الأصلي؛ راجع بيانات"
+                        + " الدخول المحلية");
         settings.clear();
         return new BusinessRunDialog.Selection(
                 new BusinessRunRequest(
@@ -117,7 +120,8 @@ class FailedRunMatrixListener extends BusinessMatrixSuiteListener {
                 });
         if (result.isEmpty())
             throw new IllegalStateException(
-                    "لا توجد حالات مناسبة لإعداد إعادة التشغيل؛ راجع ملفات rerun-applicability في مجلد النتائج. الحالات الأصلية محفوظة ولم تُحسب ناجحة.");
+                    "لا توجد حالات مناسبة لإعداد إعادة التشغيل؛ راجع ملفات rerun-applicability في"
+                        + " مجلد النتائج. الحالات الأصلية محفوظة ولم تُحسب ناجحة.");
         return result;
     }
 
@@ -141,6 +145,6 @@ class FailedRunMatrixListener extends BusinessMatrixSuiteListener {
                     types.add(item);
                 });
         test.setXmlClasses(types);
-        return BusinessSuiteScheduling.partition(List.of(suite), workers);
+        return BusinessSuiteScheduling.partition(new ArrayList<>(List.of(suite)), workers);
     }
 }

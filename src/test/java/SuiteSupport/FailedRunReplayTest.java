@@ -3,14 +3,37 @@ package SuiteSupport;
 
 import Plugin_ERP.BranchProfiles.*;
 import Plugin_ERP.BranchProfiles.BranchPolicies.*;
-import java.nio.file.*;
-import java.util.*;
+
 import org.json.*;
 import org.testng.Assert;
 import org.testng.annotations.*;
 import org.testng.xml.*;
 
+import java.nio.file.*;
+import java.util.*;
+
 public class FailedRunReplayTest {
+    @Test
+    public void plannedReplayAllowsFinalRestrictionWithOneOrMultipleWorkers() throws Exception {
+        String method = Probe.class.getName() + "#actualCase";
+        var business =
+                new BusinessRunRequest(
+                        ActivityType.PUBLIC,
+                        DiscountLevel.ITEMS,
+                        TaxPolicy.NET_BASED,
+                        StocktakingMethod.CONTINUOUS,
+                        false);
+        var round = new BusinessRegressionMatrix.Round(business, Set.of(method), false);
+        var listener = new FailedRunMatrixListener(List.of(), Set.of());
+        for (int workers : List.of(1, 2)) {
+            var suites = listener.planSuites(round, workers, Path.of("target/replay-contract"));
+            BusinessRegressionMatrix.restrict(suites, Set.of(method));
+            Assert.assertEquals(BusinessRegressionMatrix.methods(suites), Set.of(method));
+            BusinessRegressionMatrix.restrict(suites, Set.of());
+            Assert.assertTrue(suites.isEmpty(), "No unselected replay suite may survive");
+        }
+    }
+
     @Test
     public void automaticReplayRequiresAnExplicitFailedSuiteIdentity() {
         var suite = new XmlSuite();

@@ -1,0 +1,22 @@
+{
+  "authenticated": false,
+  "blocked_hosts": [
+    "fonts.googleapis.com",
+    "cdnjs.cloudflare.com",
+    "cdn.jsdelivr.net",
+    "use.fontawesome.com",
+    "api.test.plugin-erp.com:2345"
+  ],
+  "responses": [
+    [
+      "GET",
+      "/",
+      200
+    ]
+  ],
+  "navigation": [],
+  "login_form": true,
+  "login_form_after_submit": true,
+  "alerts": [],
+  "route": "#/login"
+}

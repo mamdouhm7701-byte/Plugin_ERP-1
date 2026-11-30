@@ -1,0 +1,90 @@
+package CostCalculationV2;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.List;
+
+/** One item in one warehouse, in base units. Input dates and sequence come from the fixture.
+ * Exact divisions only until the tenant's intermediate rounding rules have been confirmed. */
+public final class CostOracle {
+    public enum Policy { AVERAGE, LAST_PRICE }
+    public enum Kind { RECEIPT, ISSUE, RETURN }
+    public record Movement(String id, LocalDate date, int order, Kind kind,
+                           BigDecimal quantity, BigDecimal price) {
+        public Movement {
+            if (id == null || id.isBlank() || date == null || kind == null
+                    || quantity == null || quantity.signum() <= 0)
+                throw new IllegalArgumentException("Missing movement identity or positive quantity");
+            if (kind == Kind.RECEIPT && (price == null || price.signum() < 0))
+                throw new IllegalArgumentException("A receipt needs a nonnegative net base-unit cost");
+            if (kind != Kind.RECEIPT && price != null)
+                throw new IllegalArgumentException("Issue and current-date return costs are derived");
+        }
+    }
+    public record State(BigDecimal quantity, BigDecimal unitCost) {
+        public BigDecimal valuation() { return quantity.multiply(unitCost); }
+    }
+    public record Step(Movement movement, State before, BigDecimal transactionCost, State after,
+                       boolean inCostHistory) {}
+    public record Component(BigDecimal baseQuantity, BigDecimal historicalUnitCost) {}
+    private CostOracle() {}
+
+    /** User-confirmed purchase tax example: entered 100 with 15% included -> 86.96. */
+    public static BigDecimal purchaseUnitCost(String taxPolicy, BigDecimal price, BigDecimal taxRate) {
+        return switch (taxPolicy) {
+            case "NetBased", "ItemBased" -> price;
+            case "PriceIncluded" -> price.divide(BigDecimal.ONE.add(taxRate.movePointLeft(2)),
+                    2, java.math.RoundingMode.HALF_UP);
+            default -> throw new IllegalArgumentException("Unconfirmed tax policy");
+        };
+    }
+
+    /** Replay from zero after inserting, replacing or removing a document.
+     * RETURN is only used for a return at the end of today's actual chronology. */
+    public static List<Step> replay(Policy policy, List<Movement> movements) {
+        if (policy == null) throw new IllegalArgumentException("Missing cost policy");
+        var sorted = movements.stream().sorted(Comparator.comparing(Movement::date)
+                .thenComparingInt(Movement::order)).toList();
+        var identities = new HashSet<String>();
+        var steps = new ArrayList<Step>();
+        State state = new State(BigDecimal.ZERO, BigDecimal.ZERO);
+        Movement previous = null;
+        for (Movement move : sorted) {
+            if (!identities.add(move.id())) throw new IllegalArgumentException("Duplicate movement");
+            if (previous != null && move.date().equals(previous.date()) && move.order() == previous.order())
+                throw new IllegalArgumentException("Ambiguous same-day order");
+            if (steps.isEmpty() && move.kind() != Kind.RECEIPT)
+                throw new IllegalArgumentException("Missing historical cost");
+            boolean inward = move.kind() != Kind.ISSUE;
+            BigDecimal cost = move.kind() == Kind.RECEIPT ? move.price() : state.unitCost();
+            BigDecimal quantity = state.quantity().add(inward ? move.quantity() : move.quantity().negate());
+            BigDecimal nextCost = state.unitCost();
+            if (inward) {
+                if (state.quantity().signum() < 0)
+                    throw new IllegalArgumentException("Inward movement from negative balance requires clarification");
+                nextCost = policy == Policy.LAST_PRICE ? cost
+                        : state.valuation().add(cost.multiply(move.quantity())).divide(quantity);
+            }
+            State after = new State(quantity, nextCost);
+            steps.add(new Step(move, state, cost, after, inward));
+            state = after;
+            previous = move;
+        }
+        return List.copyOf(steps);
+    }
+
+    public static BigDecimal manufacturingUnitCost(List<Component> components, BigDecimal output) {
+        if (components.isEmpty() || output.signum() <= 0)
+            throw new IllegalArgumentException("Positive output and at least one component required");
+        BigDecimal total = BigDecimal.ZERO;
+        for (Component component : components) {
+            if (component.baseQuantity().signum() <= 0 || component.historicalUnitCost().signum() < 0)
+                throw new IllegalArgumentException("Invalid component");
+            total = total.add(component.baseQuantity().multiply(component.historicalUnitCost()));
+        }
+        return total.divide(output);
+    }
+}

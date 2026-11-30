@@ -2,11 +2,23 @@
 
 Approved in the current conversation: Cloud / Demo, available permissions, test-owned data creation and guarded cleanup. Completion requires an assessed inventory of every actual screen and its functional coverage. Work remains IN_PROGRESS.
 
-## Source and inventory checkpoint — 2026-11-29
+## Continuation outcomes — 2026-11-30
 
-Branch `TestCodeex`, HEAD `20688256bbf40d687caa617e54020da33e13865f`, preserved working-tree changes. Historical baseline `a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a` is unchanged. No commit, push or CI.
+Sixteen scoped live invocations now have successful evidence in this increment: subscription5, unconfigured SnaPos3, POS bulk3 and restaurant bulk3 (two exact/inclusive passes in each original run plus one corrected empty-result replay per channel), and restaurant dashboard2. All new data cleanup is confirmed, including a separate exact Home-store recovery. This is composite per-case qualification; original failed/broken attempts are preserved, not rewritten as a single green historical suite. No completed unrelated scope or HR case was rerun.
 
-The generated catalogue contains 1,584 method families: 1,430 ERP and 154 HR, in 155 entries. These are source counts. Fresh ERP evidence contains 233 route definitions, consolidated into 104 route families and 101 functional screen candidates. Twelve route families lack a documented class mapping: nine functional candidates and three alias/redirect/removed routes. HR is excluded from remaining work. Source mapping, successful navigation and functional execution are separate evidence levels.
+- Subscription `f789af4f-7092-4c30-ba69-5094e7ee5095`: identity/dates and three native quota-card flips; five passed, cleaned true. Alternate subscription layout remains unqualified.
+- SnaPos `8969b6f5-917d-43e5-8bc5-f71e6428d82d`: three unconfigured readbacks passed, cleaned true; no fetch/save or integration setup.
+- Bulk: original exact/inclusive passes `b99bbe00-1b19-47f8-9ae7-ffb8b781c0f1` (POS), `80a34a75-04aa-496a-916a-460b0dbcab06` (restaurant); one-case empty/warning/restoration replays `e109750e-343c-49b3-8af0-ad84ecf88746` and `01bfdc24-b552-4c12-9531-816bf1027bf7` passed, all cleaned. Independent net/VAT/payment assertions remain exact. No bulk posting.
+- Restaurant dashboard `8e5e6dff-6897-4f99-9c99-5154798ec5d6`: two passed, cleaned true. Native paid External orders are completed through the owned kitchen lifecycle, with independent persisted flags and no duplicate stock deduction. Exact net575 / external2 / internal0 / delivery0, empty period, restoration and invariant source maps passed. Average/other chart, type, policy and permission variants remain open.
+- Home `17f98ffd-b834-4513-bc14-f1caad3c4b4b`: two monetary failures remain as HOME-DASHBOARD-SALES-001. Native invoice persisted345 on2026-11-30, but model/card stayed0 before and after native refresh; actual requests correctly cover2026. User confirmed immediate inclusion on save, with no posting prerequisite, and noted intermittent refresh behavior. Preserve the unchanged345 oracle and both observations. Original cleaned:false reflects a store-delete HTTP500; exact guarded recovery `target/cleanup/17e8a99a-8e4c-4bc3-83ed-c36f8db39a05/summary.json` later confirmed data and branch cleanup.
+
+Local Java21 contracts:14 replay/applicability/planning plus2 kitchen ownership contracts passed. The single-worker replay list now permits final restriction; all identity/activity/sharing guards remain. Kitchen writes require independent FixtureOwnership detail proof, matching list ID/code and the owned native card. Five pre-existing maintainability findings remain. Historical dated sections below retain their original outcomes. General baseline is unchanged; overall expansion remains incomplete.
+
+## Source and inventory checkpoint — 2026-11-30
+
+Branch `TestCodeex`, unchanged handover/current HEAD `4b2848231d1565c38acb55af9689f9e0e3268c4d`, preserved working-tree changes. Historical baseline `a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a` is unchanged. No commit, push or CI.
+
+The generated catalogue contains 1,600 method families: 1,446 ERP and 154 preserved HR, in 161 entries. These are source counts. Fresh ERP evidence contains 233 route definitions, consolidated into 104 route families and 101 functional screen candidates. Seven route families lack a documented class mapping: four functional candidates and three alias/redirect/removed routes. HR is excluded from remaining work. Source mapping, successful navigation and functional execution are separate evidence levels.
 
 Canonical technical inventories:
 

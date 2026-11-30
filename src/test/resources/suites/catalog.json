@@ -7,7 +7,7 @@
       "module": "ملفات التشغيل الرئيسية",
       "kind": "مستوى تشغيل",
       "activities": [],
-      "count": 1439,
+      "count": 1446,
       "methods": [
         "CoverageTest.AccountGroupFilterValuesTest#clearingFilterRestoresBothOwnedGroups",
         "CoverageTest.AccountGroupFilterValuesTest#codeFilterReturnsOnlyMatchingGroup",
@@ -579,6 +579,8 @@
         "Invoice.FinancialStatementReportContentTest#balanceSheetAccountRowsAndBothSidesMatchIndependentRecipe",
         "Invoice.FinancialStatementReportContentTest#incomeStatementLeafRowsAndProfitMatchIndependentPostingRecipe",
         "Invoice.FinancialStatementReportContentTest#incomeStatementRevenueParentEqualsOnlyItsOwnPostedChild",
+        "Invoice.HomeDashboardContentTest#creditInvoiceDoesNotInflateUnrelatedHomeFinancialCards",
+        "Invoice.HomeDashboardContentTest#nativeCreditInvoiceContributesIndependentNetToHomeSalesCard",
         "Invoice.InvoiceListTestCases#BroadValidInvoiceDateRangeKeepsTheInvoiceListAvailable",
         "Invoice.InvoiceListTestCases#BrowseInvoiceListShowsDefaultRows",
         "Invoice.InvoiceListTestCases#ChangingAppliedFilterRefreshesResults",
@@ -1167,6 +1169,11 @@
         "SpecialSalesTest.RestaurantAdditionalTaxSmokeTest#discountPrecedesAdditionalTax",
         "SpecialSalesTest.RestaurantAdditionalTaxSmokeTest#mixedItemsExcludeNonSubjectItemFromAdditionalTax",
         "SpecialSalesTest.RestaurantAdditionalTaxSmokeTest#subjectItemAdditionalTaxMatchesIndependentOracle",
+        "SpecialSalesTest.RestaurantBulkInvoicePreviewContentTest#emptyRangeClearsPreviousTotalsAndRestoredRangeRecalculates",
+        "SpecialSalesTest.RestaurantBulkInvoicePreviewContentTest#exactCodeIncludesOnlySelectedOwnedInvoice",
+        "SpecialSalesTest.RestaurantBulkInvoicePreviewContentTest#inclusiveCodeRangeSumsBothOwnedInvoices",
+        "SpecialSalesTest.RestaurantDashboardContentTest#completedExternalOrdersContributeIndependentNetAndTypeCounts",
+        "SpecialSalesTest.RestaurantDashboardContentTest#emptyPeriodClearsCountsAndNetAndRestoredPeriodReturnsOwnedOrders",
         "SpecialSalesTest.RestaurantDiscountReferenceTest#closedPaidRestaurantInvoicePreservesSelectedDiscountType",
         "SpecialSalesTest.RestaurantDiscountReportContentTest#conflictingCustomerRemovesPreviouslyVisibleDiscountInvoice",
         "SpecialSalesTest.RestaurantDiscountReportContentTest#earlierEndDateRemovesPreviouslyVisibleDiscountInvoice",
@@ -1450,7 +1457,7 @@
         "SuiteSupport.BusinessProfileVerificationTest#selectedBranchRetainsRequestedPolicies"
       ],
       "intentionalNotExecutedCount": 1,
-      "defaultRunnableMethodCount": 1438
+      "defaultRunnableMethodCount": 1445
     },
     {
       "path": "suites/levels/e2e-testng.xml",
@@ -2086,6 +2093,44 @@
       ],
       "examples": [
         "المرتجع يعيد الإضافية وضريبة الفاتورة الأصلية"
+      ]
+    },
+    {
+      "path": "suites/business/restaurant/restaurant-bulk-invoice-preview-content-testng.xml",
+      "label": "تجميع فواتير المطعم — معاينة الحساب",
+      "module": "بيزنس المطاعم",
+      "kind": "شاشة",
+      "activities": [
+        "Restaurant"
+      ],
+      "count": 3,
+      "methods": [
+        "SpecialSalesTest.RestaurantBulkInvoicePreviewContentTest#emptyRangeClearsPreviousTotalsAndRestoredRangeRecalculates",
+        "SpecialSalesTest.RestaurantBulkInvoicePreviewContentTest#exactCodeIncludesOnlySelectedOwnedInvoice",
+        "SpecialSalesTest.RestaurantBulkInvoicePreviewContentTest#inclusiveCodeRangeSumsBothOwnedInvoices"
+      ],
+      "examples": [
+        "تجميع فواتير المطعم — مسح النتيجة الفارغة واستعادة النطاق",
+        "تجميع فواتير المطعم — عزل الفاتورة عند تساوي حدّي الكود",
+        "تجميع فواتير المطعم — شمول حدّي نطاق الأكواد"
+      ]
+    },
+    {
+      "path": "suites/business/restaurant/restaurant-dashboard-content-testng.xml",
+      "label": "إحصائيات المطعم — القيم والفترة",
+      "module": "بيزنس المطاعم",
+      "kind": "شاشة",
+      "activities": [
+        "Restaurant"
+      ],
+      "count": 2,
+      "methods": [
+        "SpecialSalesTest.RestaurantDashboardContentTest#completedExternalOrdersContributeIndependentNetAndTypeCounts",
+        "SpecialSalesTest.RestaurantDashboardContentTest#emptyPeriodClearsCountsAndNetAndRestoredPeriodReturnsOwnedOrders"
+      ],
+      "examples": [
+        "إحصائيات المطعم — صافي الفواتير وأعداد أنواع الطلب",
+        "إحصائيات المطعم — استبعاد الفترة واستعادة النتائج"
       ]
     },
     {
@@ -4954,6 +4999,22 @@
       ]
     },
     {
+      "path": "suites/modules/sales/home-dashboard-content-testng.xml",
+      "label": "الصفحة الرئيسية — البطاقات المالية",
+      "module": "المبيعات",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 2,
+      "methods": [
+        "Invoice.HomeDashboardContentTest#creditInvoiceDoesNotInflateUnrelatedHomeFinancialCards",
+        "Invoice.HomeDashboardContentTest#nativeCreditInvoiceContributesIndependentNetToHomeSalesCard"
+      ],
+      "examples": [
+        "الصفحة الرئيسية — عزل المشتريات والمقبوضات والمدفوعات",
+        "الصفحة الرئيسية — زيادة صافي المبيعات"
+      ]
+    },
+    {
       "path": "suites/modules/sales/item-barcode-report-content-testng.xml",
       "label": "تقرير باركود الأصناف",
       "module": "المبيعات",
@@ -5835,7 +5896,7 @@
       "activities": [
         "Restaurant"
       ],
-      "count": 41,
+      "count": 46,
       "methods": [
         "CoverageTest.TablesCoverageTest#abandoningFormDoesNotSave",
         "CoverageTest.TablesCoverageTest#cancelDeletionKeepsOwnedRecord",
@@ -5851,6 +5912,11 @@
         "SpecialSalesTest.RestaurantAdditionalTaxSmokeTest#discountPrecedesAdditionalTax",
         "SpecialSalesTest.RestaurantAdditionalTaxSmokeTest#mixedItemsExcludeNonSubjectItemFromAdditionalTax",
         "SpecialSalesTest.RestaurantAdditionalTaxSmokeTest#subjectItemAdditionalTaxMatchesIndependentOracle",
+        "SpecialSalesTest.RestaurantBulkInvoicePreviewContentTest#emptyRangeClearsPreviousTotalsAndRestoredRangeRecalculates",
+        "SpecialSalesTest.RestaurantBulkInvoicePreviewContentTest#exactCodeIncludesOnlySelectedOwnedInvoice",
+        "SpecialSalesTest.RestaurantBulkInvoicePreviewContentTest#inclusiveCodeRangeSumsBothOwnedInvoices",
+        "SpecialSalesTest.RestaurantDashboardContentTest#completedExternalOrdersContributeIndependentNetAndTypeCounts",
+        "SpecialSalesTest.RestaurantDashboardContentTest#emptyPeriodClearsCountsAndNetAndRestoredPeriodReturnsOwnedOrders",
         "SpecialSalesTest.RestaurantDiscountReferenceTest#closedPaidRestaurantInvoicePreservesSelectedDiscountType",
         "SpecialSalesTest.RestaurantDiscountReportContentTest#conflictingCustomerRemovesPreviouslyVisibleDiscountInvoice",
         "SpecialSalesTest.RestaurantDiscountReportContentTest#earlierEndDateRemovesPreviouslyVisibleDiscountInvoice",
@@ -7131,7 +7197,7 @@
       "module": "المبيعات",
       "kind": "موديول كامل",
       "activities": [],
-      "count": 225,
+      "count": 227,
       "methods": [
         "Invoice.AccountingReportContentTest#ledgerIncludesPostedInvoiceAndExcludesUnpostedInvoiceOnSameAccount",
         "Invoice.ActionsCoverageTest#copiesOwnedInvoiceIntoUnsavedFormWithoutChangingSource",
@@ -7156,6 +7222,8 @@
         "Invoice.FinancialStatementReportContentTest#balanceSheetAccountRowsAndBothSidesMatchIndependentRecipe",
         "Invoice.FinancialStatementReportContentTest#incomeStatementLeafRowsAndProfitMatchIndependentPostingRecipe",
         "Invoice.FinancialStatementReportContentTest#incomeStatementRevenueParentEqualsOnlyItsOwnPostedChild",
+        "Invoice.HomeDashboardContentTest#creditInvoiceDoesNotInflateUnrelatedHomeFinancialCards",
+        "Invoice.HomeDashboardContentTest#nativeCreditInvoiceContributesIndependentNetToHomeSalesCard",
         "Invoice.InvoiceListTestCases#BroadValidInvoiceDateRangeKeepsTheInvoiceListAvailable",
         "Invoice.InvoiceListTestCases#BrowseInvoiceListShowsDefaultRows",
         "Invoice.InvoiceListTestCases#ChangingAppliedFilterRefreshesResults",
@@ -7360,7 +7428,7 @@
         "Invoice.UnderReviewCoverageTest#zeroQuantityCannotPersist"
       ],
       "intentionalNotExecutedCount": 1,
-      "defaultRunnableMethodCount": 224
+      "defaultRunnableMethodCount": 226
     },
     {
       "path": "suites/modules/settings/all-testng.xml",
@@ -7401,6 +7469,25 @@
         "CoverageTest.UsersListValuesTest#loginNameSearchExcludesTheOtherOwnedUser",
         "CoverageTest.UsersListValuesTest#missingSearchRemovesThePreviouslyDisplayedOwnedUser",
         "CoverageTest.ZatcaConfigurationCoverageTest#rendersConfigurationStateWithoutExternalRegistration"
+      ]
+    },
+    {
+      "path": "suites/features/cost-stock-v2-testng.xml",
+      "label": "Cost & Stock V2",
+      "module": "التكلفة والمخزون",
+      "kind": "حزمة مركزة",
+      "activities": [],
+      "count": 5,
+      "methods": [
+        "Purches.CostV2PurchaseSmoke#purchaseThenSaleHasExpectedCostAndBalance",
+        "Purches.CostV2PurchaseSmoke#purchaseSaleAndReturnUseTodayCost",
+        "Purches.CostV2PurchaseLifecycle#createEditItemsDatesAndDelete",
+        "StoreTest.CostV2InventoryLifecycle#costAndStockLifecycle",
+        "CostCalculationV2.BranchLockProbe#lockedFieldsSurviveNativeListReturn"
+      ],
+      "examples": [
+        "الحزمة تستخدم توليفاتها المسجلة للنشاط العام، وتشمل سياسات التكلفة والضريبة والصرف.",
+        "الأعداد عائلات مؤتمتة وليست إثباتًا لاكتمال التغطية. التنفيذ متسلسل."
       ]
     }
   ],
@@ -7919,6 +8006,9 @@
     "Invoice.FinancialStatementReportContentTest": {
       "activities": []
     },
+    "Invoice.HomeDashboardContentTest": {
+      "activities": []
+    },
     "Invoice.InvoiceListTestCases": {
       "activities": []
     },
@@ -8200,6 +8290,16 @@
         "PriceIncluded"
       ]
     },
+    "SpecialSalesTest.RestaurantBulkInvoicePreviewContentTest": {
+      "activities": [
+        "Restaurant"
+      ]
+    },
+    "SpecialSalesTest.RestaurantDashboardContentTest": {
+      "activities": [
+        "Restaurant"
+      ]
+    },
     "SpecialSalesTest.RestaurantDiscountReferenceTest": {
       "activities": [
         "Restaurant"
@@ -8428,9 +8528,9 @@
       "reason": "محجوب: عيب رجوع نقاط الولاء يمنع التنظيف الآمن؛ الدليل محفوظ ولا يُحوّل إلى نجاح."
     }
   ],
-  "erpMethods": 1439,
+  "erpMethods": 1446,
   "hrMethods": 154,
-  "sourceMethods": 1640,
+  "sourceMethods": 1647,
   "legacyCompatibility": "Former root review paths resolve through path-aliases.json; review XML lives under its module. Advanced mode exposes review tools.",
   "intentionalNotExecuted": [
     {

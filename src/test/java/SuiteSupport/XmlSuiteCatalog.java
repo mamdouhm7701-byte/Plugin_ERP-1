@@ -165,6 +165,7 @@ final class XmlSuiteCatalog {
         if (parallelReview)
             suites = BusinessSuiteScheduling.partition(suites, Math.min(2, workers));
         if (selected.startsWith("suites/")
+                && !selected.equals("suites/features/cost-stock-v2-testng.xml")
                 && !selected.contains("/reviews/")
                 && workers > 1
                 && suites.stream()

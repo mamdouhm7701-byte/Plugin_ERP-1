@@ -1,0 +1,25 @@
+{
+  "baselineAdvanced": false,
+  "scope": "Cost V2 incremental work",
+  "files": {
+    "src/test/java/Purches/PurchaseTestData.java": "f95fcaf379eaca6b4ed71d38da5a9e24c1fe573052de31b4b2344b4c80b4cd43",
+    "src/test/java/Purches/PurchaseFixtureCreation.java": "0bb593cff70756586d8541bbc6474e4123ddaab33d792abc6c4b5280e79e8e9e",
+    "src/test/java/Invoice/SalesTestData.java": "2bd8edaa70ae502821814052e229742f301cb0fe003f41819c86104992721fe1",
+    "src/test/java/Invoice/SalesFixtureCreation.java": "ea68709730714e313b31aceb00a951c4c4754296e99c6eeb632888361933c7aa",
+    "src/test/java/Invoice/SalesWorkflow.java": "928e315cca0cb764743e5b978a88fdb712ad27b43def67897ceccb5ff65ada69",
+    "CostCalculationV2/java/CostOracle.java": "b006546bf0d900ba774aef37db0ceb17f605c93dc6968497f6bdbfee6d800fe7",
+    "CostCalculationV2/java/CostOracleTest.java": "be96dc246bc2911410b804e3ef6e517694aa40b67e9c0cfaec56b3a728f3d16a",
+    "CostCalculationV2/java/CostV2FixturePrefixTest.java": "171f4ec4e1d93845bdae05c4e8f8b7d1a7d76de446360aae78909a0d1c73e78e",
+    "CostCalculationV2/java/CostV2PurchaseSmoke.java": "662993f45e5ab2ddb8b360975e6885e234157e4083b389566adabfbce01adaa1",
+    "CostCalculationV2/java/CostV2SalesPrefixTest.java": "745a60bcd8b38f808d50811987a41cc0eb927ddf218e5fe64bfa5c7bda7e3f2e"
+  },
+  "correctedScopeSourceMoves": {
+    "CostCalculationV2/java/BranchLockProbe.java": "src/test/java/CostCalculationV2/BranchLockProbe.java",
+    "CostCalculationV2/java/CostOracle.java": "src/test/java/CostCalculationV2/CostOracle.java",
+    "CostCalculationV2/java/CostOracleTest.java": "src/test/java/CostCalculationV2/CostOracleTest.java",
+    "CostCalculationV2/java/CostV2FixturePrefixTest.java": "src/test/java/Purches/CostV2FixturePrefixTest.java",
+    "CostCalculationV2/java/CostV2PurchaseSmoke.java": "src/test/java/Purches/CostV2PurchaseSmoke.java",
+    "CostCalculationV2/java/CostV2SalesPrefixTest.java": "src/test/java/Invoice/CostV2SalesPrefixTest.java",
+    "CostCalculationV2/java/CostV2Session.java": "src/test/java/CostCalculationV2/CostV2Session.java"
+  }
+}

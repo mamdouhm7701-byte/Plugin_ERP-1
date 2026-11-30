@@ -14,6 +14,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 VERIFIED_ROUTE_CLASSES = {
+    "/": ["Invoice.HomeDashboardContentTest"],
+    "/restaurant-dashboard": ["SpecialSalesTest.RestaurantDashboardContentTest"],
     "/snaPos-payment-methods": ["CoverageTest.SnaPosConfigurationReadbackTest"],
     "/subscription-data": ["CoverageTest.SubscriptionDataReadbackTest"],
     "/storage-transfer-acceptance": ["StoreTest.TransferAcceptanceCoverageTest"],
@@ -23,7 +25,7 @@ VERIFIED_ROUTE_CLASSES = {
     "/analytical-accounts-reports": ["GenralAccountantTest.AnalyticalAccountReportSelectionTest"],
     "/sendInvoiceToZatca": ["CoverageTest.ZatcaSendDraftCoverageTest"],
     "/support-tickets": ["CoverageTest.SupportTicketDraftCoverageTest"],
-    "/bulk-invoices": ["SpecialSalesTest.BulkInvoicePreviewContentTest"],
+    "/bulk-invoices": ["SpecialSalesTest.BulkInvoicePreviewContentTest", "SpecialSalesTest.RestaurantBulkInvoicePreviewContentTest"],
     "/branches": ["CoverageTest.BranchSettingsReadbackTest"],
     "/analytical-items-reports": ["Invoice.AnalyticalStockMovementReportContentTest"],
     "/purchase-dashboard": ["Purches.PurchaseDashboardContentTest"],

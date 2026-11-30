@@ -3,13 +3,12 @@
  */
 package Plugin_ERP.System_Modules.Login.SpecialSales;
 
-import java.util.List;
-import java.util.Map;
 import org.openqa.selenium.By;
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+
+import java.util.List;
+import java.util.Map;
 
 final class CounterDocumentLines {
     private final SpecialSalesPage owner;
@@ -21,25 +20,19 @@ final class CounterDocumentLines {
     }
 
     By line(String name) {
-        return By.xpath(
-                "//section[@id='lines']//div[contains(concat(' ',normalize-space(@class),' '),'"
-                        + " ecommerce-card ')][.//*[normalize-space(text())='"
-                        + name
-                        + "']]");
+        return By.xpath(linePath(name));
+    }
+
+    private String linePath(String name) {
+        return "//section[@id='lines']//div[contains(concat(' ',normalize-space(@class),' '),'"
+                + " ecommerce-card ')][.//*[normalize-space(text())='"
+                + name
+                + "']]";
     }
 
     void quantity(String name, String value) {
-        var card =
-                owner.ready.until(
-                        d ->
-                                d.findElements(owner.line(name)).stream()
-                                        .filter(WebElement::isDisplayed)
-                                        .findFirst()
-                                        .orElse(null));
-        var input = card.findElement(By.cssSelector("input[placeholder='الكمية']"));
-        input.click();
-        input.sendKeys(Keys.CONTROL + "a");
-        input.sendKeys(value);
+        // Reuse native text entry's bounded wait for a loading overlay to release the field.
+        owner.text(By.xpath(linePath(name) + "//input[@placeholder='الكمية']"), value);
         owner.blur();
     }
 
@@ -48,7 +41,7 @@ final class CounterDocumentLines {
         card.findElement(
                         By.xpath(
                                 ".//div[contains(@class,'quantity-input')]//button[.//*[local-name()='svg'"
-                                        + " and contains(@class,'feather-"
+                                    + " and contains(@class,'feather-"
                                         + (plus ? "plus" : "minus")
                                         + "')]]"))
                 .click();

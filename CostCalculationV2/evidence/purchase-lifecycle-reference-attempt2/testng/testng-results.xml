@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="1" passed="0" failed="1" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-11-30T21:18:09 EET" name="Command line suite" finished-at="2026-11-30T21:22:35 EET" duration-ms="265971">
+    <groups>
+      <group name="cost-v2">
+        <method signature="CostV2PurchaseLifecycle.createEditItemsDatesAndDelete(java.lang.String,Plugin_ERP.BranchProfiles.BranchPolicies$TaxPolicy,boolean)[pri:0, instance:Purches.CostV2PurchaseLifecycle@5a709816]" name="createEditItemsDatesAndDelete" class="Purches.CostV2PurchaseLifecycle"/>
+      </group> <!-- cost-v2 -->
+      <group name="purchase-module">
+        <method signature="CostV2PurchaseLifecycle.createEditItemsDatesAndDelete(java.lang.String,Plugin_ERP.BranchProfiles.BranchPolicies$TaxPolicy,boolean)[pri:0, instance:Purches.CostV2PurchaseLifecycle@5a709816]" name="createEditItemsDatesAndDelete" class="Purches.CostV2PurchaseLifecycle"/>
+      </group> <!-- purchase-module -->
+      <group name="cost-stock-lifecycle">
+        <method signature="CostV2PurchaseLifecycle.createEditItemsDatesAndDelete(java.lang.String,Plugin_ERP.BranchProfiles.BranchPolicies$TaxPolicy,boolean)[pri:0, instance:Purches.CostV2PurchaseLifecycle@5a709816]" name="createEditItemsDatesAndDelete" class="Purches.CostV2PurchaseLifecycle"/>
+      </group> <!-- cost-stock-lifecycle -->
+    </groups>
+    <test started-at="2026-11-30T21:18:09 EET" name="Command line test" finished-at="2026-11-30T21:22:35 EET" duration-ms="265971">
+      <class name="Purches.CostV2PurchaseLifecycle">
+        <test-method signature="createEditItemsDatesAndDelete(java.lang.String,Plugin_ERP.BranchProfiles.BranchPolicies$TaxPolicy,boolean)[pri:0, instance:Purches.CostV2PurchaseLifecycle@5a709816]" started-at="2026-11-30T21:18:09 EET" name="createEditItemsDatesAndDelete" data-provider="configurations" finished-at="2026-11-30T21:22:35 EET" duration-ms="265878" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[PricesAverage]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[NET_BASED]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[true]]>
+              </value>
+            </param>
+          </params>
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[Cost V2 lifecycle incomplete or failed; inspect owned evidence]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: Cost V2 lifecycle incomplete or failed; inspect owned evidence
+at Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete(CostV2PurchaseLifecycle.java:160)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+at org.testng.TestRunner.privateRun(TestRunner.java:741)
+at org.testng.TestRunner.run(TestRunner.java:616)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.testng.TestNG.privateMain(TestNG.java:1430)
+at org.testng.TestNG.main(TestNG.java:1394)
+Caused by: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for Plugin_ERP.Util.FormInteractions$$Lambda/0x000000003d3f71e0@49a46f29 (tried for 35 second(s) with 200 milliseconds interval)
+Build info: version: '4.38.0', revision: '6b412e825c*'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '26.0.1'
+Driver info: jdk.proxy3.$Proxy50
+Capabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 158.0.8127.37, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: C:\Users\pcx\AppData\Local\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:51809}, goog:processID: 17144, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:51809/devtoo..., se:cdpVersion: 158.0.8127.37, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 016f4b3d16d6bb0f35bd09d9e063f0fb
+at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
+at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
+at Plugin_ERP.Util.FormInteractions.click(FormInteractions.java:43)
+at Plugin_ERP.System_Modules.Login.purches.PurchaseModulePage.puClick(PurchaseModulePage.java:66)
+at Plugin_ERP.System_Modules.Login.purches.PurchaseDocumentForm.puSave(PurchaseDocumentForm.java:31)
+at Plugin_ERP.System_Modules.Login.purches.PurchaseModulePage.puSave(PurchaseModulePage.java:111)
+at Purches.CostV2PurchaseLifecycle.save(CostV2PurchaseLifecycle.java:191)
+at Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete(CostV2PurchaseLifecycle.java:100)
+... 25 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- createEditItemsDatesAndDelete -->
+      </class> <!-- Purches.CostV2PurchaseLifecycle -->
+    </test> <!-- Command line test -->
+  </suite> <!-- Command line suite -->
+</testng-results>

@@ -1,0 +1,285 @@
+{
+  "sourceSHA256": "08d62fda04e1e0196f0efbb04f67ad3422e1d535b0d39e5ff135aad06461c933",
+  "requirements": [
+    {
+      "id": "COST-V2-REQ-01",
+      "sourceSection": 1,
+      "sourceTitle": "Role & Mission",
+      "status": "Not Executed",
+      "sourceBody": "You are acting as a **Senior QA Automation Engineer**, **ERP Business Analyst**, and **Test Architect** inside the currently open local project `Plugin_ERP`.\n\nYour mission is to design, implement, execute, and report an independent, end-to-end test automation project for the **New Cost Calculation V2** engine.\n\nThe mission includes:\n- Business and requirements analysis.\n- Discovering all affected screens and transactions in the live system.\n- Identifying all valid business scenarios and combinations.\n- Writing comprehensive Test Cases.\n- Implementing full test automation for all feasible cases.\n- Preparing isolated, repeatable test data.\n- Executing the tests against the live test environment.\n- Verifying item cost calculations and inventory stock balances (reconciliation).\n- Discovering, reproducing, and documenting defects.\n- Integrating the new test suites into the existing Test Studio.\n- Producing clear, non-technical, business-friendly reports in **Arabic**.\n- Performing a final coverage audit and closing all identified gaps.\n\nYou must execute the entire mission end-to-end—do not stop at writing a test plan or a limited subset of tests. Operate autonomously without waiting for user approval between execution phases.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-02",
+      "sourceSection": 2,
+      "sourceTitle": "Objective & Business Impact (\"Why\")",
+      "status": "Not Executed",
+      "sourceBody": "The goal is to validate the production readiness of **New Cost Calculation V2** with zero critical defects affecting item costing, inventory balances, financial valuations, or warehouse operations.\n\nCost calculation is one of the most sensitive cores of the ERP; any discrepancy in unit cost or stock balance cascades into Sales, Purchasing, Manufacturing, Profit Margins, and Financial Reports. Therefore, you must validate **real business outcomes and downstream cross-module effects**, not merely UI form submissions or toast notifications.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-03",
+      "sourceSection": 3,
+      "sourceTitle": "Target Environment & Security Constraints",
+      "status": "Not Executed",
+      "sourceBody": "بيئة الاختبار المحددة بالتكليف وخدمة المصادقة التابعة لها. تستخدم بيانات الدخول في الذاكرة فقط."
+    },
+    {
+      "id": "COST-V2-REQ-04",
+      "sourceSection": 4,
+      "sourceTitle": "Local-Only Boundaries & Guardrails",
+      "status": "Not Executed",
+      "sourceBody": "All work must remain strictly local within the open project workspace.\n\n**Strictly Forbidden:**\n- Using `git` or GitHub commands of any kind (`git branch`, `git commit`, `git push`, `git pull`, `git merge`, `git reset`, etc.).\n- Interacting with any remote repository.\n- Uploading files, logs, or reports to any external service.\n- Deleting or rebuilding legacy/existing tests unnecessarily.\n- Modifying application source code to mask or bypass discovered bugs.\n\n**Workspace Isolation:**\n- Create an independent logical workspace inside the current project structure named `CostCalculationV2`.\n- Follow the existing framework architecture while keeping new tests, runners, and reports cleanly separated from existing tests.\n- Reuse existing Page Objects, Utilities, and Helpers wherever possible. If a shared utility requires a minor update, keep it minimal, backward-compatible, and verify it does not break existing tests.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-05",
+      "sourceSection": 5,
+      "sourceTitle": "Cost Version Scope (New Cost Calculation V2 Only)",
+      "status": "Not Executed",
+      "sourceBody": "- Test **New Cost Calculation V2 ONLY**.\n- Do **NOT** execute tests against the Legacy Cost engine.\n- Do **NOT** create test suites for the legacy engine.\n- Do **NOT** run side-by-side comparisons between Legacy Cost and Cost V2.\n- Override any developer comment requesting dual-version cost testing; Legacy Cost is strictly out of scope.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-06",
+      "sourceSection": 6,
+      "sourceTitle": "Coverage Expectations",
+      "status": "Not Executed",
+      "sourceBody": "Execute broad, thorough testing across all combinations affecting item cost and stock reconciliation, covering:\n- **Cost Policies:** Average Cost (`متوسط التكلفة`) and Last Price (`آخر سعر`).\n- **Tax Policies:** All actual tax policies configured in the system.\n- **Disbursement Modes:** Direct Disbursement (`الصرف المباشر`) and Indirect Disbursement (`الصرف غير المباشر`).\n- **Activities:** All relevant business activities configured in the system.\n- **Organizational Scope:** Multi-warehouse and multi-branch operations.\n- **Item Types:** Standard items, raw materials, finished goods, multi-UOM items, and all other item types affecting cost or stock balances.\n- **Transaction Patterns:** Standalone transactions, linked transactions, backdated/historical transactions, and cross-module sequential workflows.\n\nFor every affected screen and transaction, cover:\n- Happy Paths, Edge Cases, Negative Cases, Boundary Values, Business Validation, Integration Scenarios, End-to-End Scenarios, Data Integrity, Stock Reconciliation, and Cost Recalculation.\n- Do not impose an artificial upper limit on the number of test cases; let actual business risk and coverage drive the count.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-07",
+      "sourceSection": 7,
+      "sourceTitle": "Pre-Execution Project Analysis",
+      "status": "Not Executed",
+      "sourceBody": "Perform a targeted inspection of the open project before coding:\n- Review `AGENTS.md` (if present), project guidelines, framework architecture, Screen Inventory, Test Case Inventory, Page Objects, Business Flows, Utilities, Test Data Management, Studio Architecture, execution runners, reporting engine, and any documentation related to New Cost V2.\n- Identify reusable assets vs. new components needed.\n- Discover actual screens and fields directly from the live system; do not rely solely on screen names mentioned in requirements.\n- Avoid repeatedly re-reading the entire codebase.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-08",
+      "sourceSection": 8,
+      "sourceTitle": "Execution Plan",
+      "status": "Not Executed",
+      "sourceBody": "Before writing tests, create a local execution plan (`COST_V2_TEST_PLAN.md`) structured across these 16 phases:\n1. Requirements Analysis\n2. Screen & Transaction Discovery\n3. Policies & System Settings Discovery\n4. Transaction Impact Analysis (Cost & Stock Balance)\n5. Coverage Matrix Design\n6. Test Case Design\n7. Test Data Preparation\n8. Independent Cost Oracle Implementation\n9. Module-Level Test Execution\n10. End-to-End Integration Execution\n11. Studio Integration\n12. Full Live Execution\n13. Defect Analysis & Retesting\n14. Coverage Gap Audit\n15. Final Business Reporting\n16. Production Readiness Assessment\n\nFor every phase, document: **Objective**, **Required Deliverables**, **Affected Screens**, **Current Status**, **Results**, **Remaining Work**, and **Completion Criteria**. Begin execution immediately after creating the plan without waiting for approval, and keep the plan updated throughout execution.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-09",
+      "sourceSection": 9,
+      "sourceTitle": "Core Business Requirements",
+      "status": "Not Executed",
+      "sourceBody": "A historical cost ledger (**Cost History / الملف التاريخي للتكلفة**) records all cost-impacting transactions:\n- Purchase Invoice (only when Direct Disbursement is enabled).\n- Opening Receiving Voucher.\n- Regular Receiving Voucher.\n- Manufacturing Voucher.\n- Stocktaking Voucher (Surplus quantities ONLY).\n- Stock Transfers.\n- Sales Returns.\n\nCost recalculation triggers on **Create, Update, and Delete** according to the active system policy (**Average Cost** or **Last Price**). Treat these rules as the minimum baseline, not an upper bound.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-10",
+      "sourceSection": 10,
+      "sourceTitle": "Cost History (`الملف التاريخي للتكلفة`)",
+      "status": "Not Executed",
+      "sourceBody": "Validate the Cost History ledger thoroughly:\n- All eligible transactions are logged; non-cost-impacting transactions are excluded.\n- Each eligible transaction is recorded exactly once (no duplicate or orphan records).\n- Accuracy of recorded fields: Transaction Type, Transaction Number, Transaction Date, Item, Warehouse & Branch (where applicable), Quantity, Transaction Cost, and Before/After Cost (if displayed).\n- Chronological ordering of historical entries, including multiple transactions on the exact same date.\n- Impact of editing a transaction and deleting a transaction.\n- Accurate cascading recalculation of historical and subsequent transactions per approved business rules.\n- Exact alignment between Cost History, current item unit cost, and inventory balance.\n- **Critical Scenario:** Edit an older transaction sandwiched between several newer transactions (not only the most recent transaction) and verify recalculation across all subsequent entries.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-11",
+      "sourceSection": 11,
+      "sourceTitle": "Purchase Invoice (`فاتورة المشتريات`)",
+      "status": "Not Executed",
+      "sourceBody": "- **Direct Disbursement Enabled:** Purchase Invoice directly impacts item cost.\n- **Direct Disbursement Disabled:** Purchase Invoice itself does not impact item cost; verify the linked Receiving Voucher's impact per business rules.\n- **Test Scenarios:** Create, Update, Delete; changing quantity; changing unit purchase price; backdating to an older date; forward-dating to a newer date; deleting/adding/replacing line items during edit; changing UOM; changing warehouse (if permitted); multi-item invoices with varying unit costs; line/invoice discounts; all tax policies; additional landed costs affecting item cost (if supported); Direct vs. Indirect Disbursement; toggling disbursement mode (if permitted); invoices linked to Receiving Vouchers; invoices with Purchase Returns; transactions locked against edit/delete due to downstream dependencies.\n- Verify **no double-counting** of cost or quantity when both a Purchase Invoice and a linked Receiving Voucher exist.\n- Test all Purchasing module screens/transactions (including non-cost-impacting ones) to confirm stock balance integrity.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-12",
+      "sourceSection": 12,
+      "sourceTitle": "Receiving Voucher (`إذن الاستلام`)",
+      "status": "Not Executed",
+      "sourceBody": "Test thoroughly:\n- Opening Receiving Voucher vs. Regular Receiving Voucher.\n- Standalone vouchers vs. vouchers linked to other transactions (e.g., Purchases).\n- Create, Update, Delete; modifying quantity and unit cost; adding and removing line items during edit; changing transaction date.\n- Multi-warehouse, multi-item, and multi-UOM vouchers.\n- Items with prior cost history, items with no prior cost history, items at zero stock balance, and items at negative stock balance.\n- Verify cost, stock balance, and Cost History entries for every scenario.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-13",
+      "sourceSection": 13,
+      "sourceTitle": "Manufacturing Voucher (`إذن التصنيع`)",
+      "status": "Not Executed",
+      "sourceBody": "Finished good cost is computed from the cost of consumed raw materials based on the transaction date and component quantities.\n- **Test Scenarios:** Create, Update, Delete; finished good with a single component; finished good with multiple components; components with differing unit costs; changing component quantities; changing finished good output quantity; adding/removing components on edit (if allowed); changing raw material cost; manufacturing on current date; backdated manufacturing; editing manufacturing date; ensuring component costs reflect the transaction date; manufacturing after raw material cost changes; manufacturing using raw materials at zero or negative stock balance; multi-level manufacturing (finished goods used as components, if supported); repeated manufacturing runs; partial manufacturing and scrap/waste (if supported); UOM conversions; deleting a manufacturing voucher that has subsequent transactions.\n- Verify individual component consumption costs, total finished good cost, finished good unit cost, and stock balances across all raw materials and finished goods.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-14",
+      "sourceSection": 14,
+      "sourceTitle": "Stocktaking (`محضر الجرد`)",
+      "status": "Not Executed",
+      "sourceBody": "Test the entire Stocktaking lifecycle:\n- Surplus only (`فائض فقط`), Shortage only (`عجز فقط`), Exact matching count (`رصيد مطابق`), and mixed surplus + shortage within the same stocktaking document.\n- Multi-item stocktaking, items with zero balance, items with negative balance, items with no prior cost.\n- Create, Update, Delete; changing counted quantities; adding/removing items; changing date; Approve, Cancel, and Reopen workflows (if available).\n- Stocktaking executed before and after Purchase, Sales, Manufacturing, and Stock Transfer transactions.\n- **Rule Verification:** Confirm that **Surplus ONLY** acts as a cost-impacting transaction per specifications.\n- Validate under both Average Cost and Last Price, and verify stock reconciliation across surplus, shortage, and matching counts.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-15",
+      "sourceSection": 15,
+      "sourceTitle": "Stock Transfers (`التحويلات المخزنية`)",
+      "status": "Not Executed",
+      "sourceBody": "Quantities transferred out of the source warehouse enter the destination warehouse at their full transferred cost per business rules. Test the complete transfer lifecycle, with special focus on **Transfer Acceptance (`قبول التحويل`)**:\n- Create, Update, Delete, Accept, Reject, Cancel, Pending Transfer status, and Partial Acceptance (if supported).\n- Intra-branch transfers and inter-branch transfers (if supported).\n- Destination warehouse with zero stock vs. existing stock; differing item costs between source and destination warehouses.\n- Multi-item transfers, multi-UOM transfers, transferring full available balance, transferring more than available balance, zero or invalid quantities.\n- Changing transfer date; editing or deleting before vs. after acceptance (if permitted); attempting to accept the same transfer more than once.\n- Chained transfers across multiple warehouses; transferring an item and selling it from the destination warehouse; transferring an item back to its original warehouse.\n- Verify the exact lifecycle point at which cost and stock balance update, and audit quantities, unit costs, and total inventory valuation in both warehouses before and after every step (zero lost or duplicated value).\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-16",
+      "sourceSection": 16,
+      "sourceTitle": "Sales Invoice (`فاتورة المبيعات`)",
+      "status": "Not Executed",
+      "sourceBody": "Per business rules:\n- Sales on the current date use today's cost.\n- Backdated sales use the item's cost as of the specified invoice date.\n- Changing an invoice date to a recent date updates it to today's cost per business rules.\n- Negative-balance sales use the item's last recorded cost prior to the invoice date.\n- **Test Scenarios:** Create, Update, Delete; selling from available stock; selling exact remaining stock; selling at zero stock; selling into negative stock; selling quantity greater than available stock; current-date sale, backdated sale, future-dated sale (if permitted); changing date from recent-to-old and old-to-recent; items with multiple prior cost layers vs. no prior cost; item cost changing after a sale occurred; editing an older purchase chronologically linked to subsequent sales; adding/removing items on edit; Direct vs. Indirect Disbursement; all tax policies; standard items and finished goods; multi-warehouse and multi-branch; sales-linked documents.\n- Verify sale transaction cost, stock balance, and COGS (where displayed), clearly distinguishing sale transaction cost from inventory unit cost.\n- Test all Sales module transactions for unintended cost/stock effects.\n- **Ambiguity Note:** The term \"العكس\" (reversal/opposite) referenced in the negative-sale specification card is under-specified; inspect approved business documentation and local calculation logic rather than inventing unverified expected results.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-17",
+      "sourceSection": 17,
+      "sourceTitle": "Sales Return (`مرتجع المبيعات`)",
+      "status": "Not Executed",
+      "sourceBody": "Per business rules:\n- Standalone (free) Sales Return uses today's cost.\n- Linked Sales Return also uses today's cost based on the item's latest cost.\n- Sales Returns are treated as cost-impacting inward movements (similar to purchases) per New Cost V2 rules.\n- **Test Scenarios:** Free return vs. invoice-linked return; full return vs. partial return; multiple partial returns against the same sales invoice; standard items and finished goods; returning an item whose cost changed after the original sale (original sale cost != today's cost); return after manufacturing; return after stock transfer; return when stock balance is negative; return with no prior cost history; returns on varying dates; Update return, Delete return, adding/removing items on edit; attempting to return more than sold quantity; all tax policies; Direct/Indirect Disbursement where applicable.\n- Verify return unit cost, resulting inventory unit cost, stock balance, Cost History entry, and how the latest cost used on return recalculates Weighted Average Cost.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-18",
+      "sourceSection": 18,
+      "sourceTitle": "Concrete Voucher (`إذن الخرسانة`)",
+      "status": "Not Executed",
+      "sourceBody": "Test the Concrete Voucher screen end-to-end, with **highest priority on Deletion**:\n- Create, Update, Delete; raw material components, quantities, and unit costs; transaction date and date modifications; adding and removing items; linked transactions; finished product cost (if applicable); stock reconciliation across all involved items; recalculation after modification; and cascading impact of deletion across all linked transactions and items.\n- Discover the screen's exact operational workflow and verify zero residual cost or stock corruption remains after deletion.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-19",
+      "sourceSection": 19,
+      "sourceTitle": "Item Master (`كارت الصنف`)",
+      "status": "Not Executed",
+      "sourceBody": "Test item creation and modification:\n- New item, existing item, item without prior cost, item with opening cost (if supported), item with opening balance, multi-UOM item, finished good, raw material.\n- Editing general metadata, changing UOMs, modifying BOM/components, and editing an item that already has historical transactions.\n- Verify that non-cost-impacting metadata edits do **not** alter existing item cost or stock balance, and that cost-related fields behave accurately on create and edit.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-20",
+      "sourceSection": 20,
+      "sourceTitle": "Branches (`الفروع`)",
+      "status": "Not Executed",
+      "sourceBody": "Validate the developer bugfix regarding locked fields:\n- Previously, navigating back to the list view before closing edit mode allowed tampering with locked fields.\n- **Test Scenarios:** Open branch in edit mode -> inspect locked/read-only fields -> navigate back to list without completing/closing edit -> reopen record -> repeated navigation -> Save & Cancel -> Browser Refresh -> Browser Back button -> verify locked fields remain protected, unauthorized edits are never persisted, and normal screen functions work properly.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-21",
+      "sourceSection": 21,
+      "sourceTitle": "All Module Transactions Discovery",
+      "status": "Not Executed",
+      "sourceBody": "Do not limit testing to explicitly named screens. Discover all actual transactions across:\n- Sales Module\n- Purchasing Module\n- Inventory Module\n- Manufacturing Module\n- Any other module impacting item cost or stock balances\n\nFor every discovered transaction, document:\n1. Does it impact cost?\n2. Does it impact stock balance?\n3. At what lifecycle stage does the impact trigger?\n4. Is it recorded in Cost History?\n5. What is the impact of editing it?\n6. What is the impact of deleting it?\n7. What transactions are linked to it?\n8. What is the impact of changing its date?\n\nTest both cost-impacting and non-cost-impacting transactions to ensure zero unintended side effects.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-22",
+      "sourceSection": 22,
+      "sourceTitle": "Mandatory CRUD Matrix per Screen",
+      "status": "Not Executed",
+      "sourceBody": "For every affected screen, test all available operations:\n- **Create:** Valid data, invalid data, single-item, multi-item, varying dates, varying policies/settings, boundary values.\n- **Update:** Quantity only, price only, date only, recent-to-old date, old-to-recent date, delete existing line item, add new line item, replace line item, bulk add/delete items, multi-field edit, editing the same transaction multiple times, save without changes, cancel edit, edit transaction with subsequent transactions, edit transaction linked to other transactions.\n- **Delete:** Delete latest transaction, delete earliest transaction, delete middle transaction in a chronological chain, delete old transaction, delete recent transaction, delete linked transaction, delete transaction with subsequent transactions, attempt to delete business-locked transaction, attempt duplicate deletion.\n- Verify cost and stock balance before and after every operation, as well as Approve, Reject, Cancel, and Status transitions where supported.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-23",
+      "sourceSection": 23,
+      "sourceTitle": "Tax Policies (`السياسات الضريبية`)",
+      "status": "Not Executed",
+      "sourceBody": "Discover all actual tax policies configured in the live system without assuming their count or names. Cover all valid policies and combinations, including (where available):\n- Tax-inclusive pricing, tax-exclusive pricing, tax-exempt, zero-rated tax, no tax, multiple taxes, mixed tax rates across line items, discounts applied before vs. after tax, tax on returns, recoverable vs. non-recoverable taxes, decimal precision and rounding.\n- Validate the exact business rule governing how taxes affect item cost (never assume tax-inclusive invoice totals equal item inventory cost).\n- Test tax policies in combination with Average Cost, Last Price, Direct/Indirect Disbursement, Activities, CRUD operations, and Purchases/Sales/Returns/other relevant modules.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-24",
+      "sourceSection": 24,
+      "sourceTitle": "Edge & Negative Cases",
+      "status": "Not Executed",
+      "sourceBody": "Cover comprehensive boundary, edge, and negative conditions:\n- Zero quantity, zero cost, zero balance, negative balance, negative input values, very large quantities, tiny quantities, decimal fractions, rounding/precision differences, UOM conversion factors, duplicate line items, duplicate transactions, multiple transactions on the same date, multiple cost changes on the same day, backdated transactions, future-dated transactions, items with no prior cost history, items with multiple historical cost dates, modifying cost while concurrent/subsequent transactions exist, double-clicking Save, save failures, canceling operations, reopening transactions, screen refresh/reload, inactive items, inactive warehouses, closed financial periods, missing mandatory fields, invalid data types, role/permission restrictions, safe concurrency checks (where safely testable), and policy changes (where safe and permitted).\n- Verify that rejected/invalid transactions never mutate item cost or stock balance.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-25",
+      "sourceSection": 25,
+      "sourceTitle": "End-to-End Integration Scenarios",
+      "status": "Not Executed",
+      "sourceBody": "Execute complete cross-module item lifecycles, such as:\n`Create Item -> Purchase -> Receive -> Manufacture -> Stock Transfer -> Sell -> Sales Return -> Stocktaking -> Edit Old Transaction -> Delete Transaction -> Verify Cost & Balance Recalculation`\n\nInclude all key E2E flows:\n1. Purchase -> Sell -> Edit purchase price.\n2. Purchase -> Sell -> Edit purchase date.\n3. Purchase -> Delete old purchase.\n4. Purchase -> Stock Transfer -> Sell from destination warehouse.\n5. Purchase raw materials -> Manufacture finished good -> Sell finished good.\n6. Manufacture -> Sales Return of finished good.\n7. Manufacture -> Delete manufacturing voucher.\n8. Negative-balance sale -> New purchase arrival.\n9. Multiple purchases at varying costs -> Backdated sale.\n10. Sales return after item cost has changed.\n11. Delete a transaction from the middle of a chronological chain.\n12. Edit an old transaction impacting multiple subsequent transactions.\n13. Stocktaking after a mixed sequence of transactions.\n14. Multi-warehouse and multi-branch chained transfers.\n15. Repeat core E2E flows under both **Average Cost** and **Last Price**.\n16. Repeat core E2E flows across all **Tax Policies** and **Direct/Indirect Disbursement** modes, plus additional flows discovered in the system.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-26",
+      "sourceSection": 26,
+      "sourceTitle": "Independent Cost Oracle",
+      "status": "Not Executed",
+      "sourceBody": "Build or reuse an independent mathematical **Cost Oracle** module implementing approved business rules for:\n- Weighted Average Cost, Last Price, historical point-in-time cost, manufacturing BOM cost, transfer cost, return cost, expected stock balance, financial inventory valuation, and cascading recalculation upon edit/delete.\n- Apply exact financial precision and system rounding rules.\n- **Never** treat actual system outputs as expected values. Define clear initial states and compute expected values independently.\n- For every verified step, log: Before Cost, Before Balance, Transaction Value, Expected After Cost, Actual After Cost, Expected After Balance, Actual After Balance, Variance, Cost History match, and Linked Records.\n- Never alter expected oracle formulas to force a failing test to pass. If a formula is genuinely ambiguous after checking docs/code, document it as requiring clarification and do not mark it as passed.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-27",
+      "sourceSection": 27,
+      "sourceTitle": "Test Data Management",
+      "status": "Not Executed",
+      "sourceBody": "- Create independent, repeatable test data prefixed with `COST_V2_TEST`.\n- Isolate scenario test data to prevent cross-test contamination.\n- Do not rely on uncontrolled pre-existing data that may change.\n- Never delete pre-existing non-test records.\n- Do not modify shared global tenant settings without safety checks, and always restore original settings after execution.\n- Capture screenshots and evidence before any cleanup.\n- Ensure a failure in one scenario does not cascade into unrelated scenarios.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-28",
+      "sourceSection": 28,
+      "sourceTitle": "Automation Implementation Standards",
+      "status": "Not Executed",
+      "sourceBody": "- Use the existing project framework, tech stack, and architecture, reusing existing Page Objects and Utilities.\n- Use Data-Driven Testing (Data Providers / parameterized datasets) to cover valid combinations cleanly without code duplication.\n- Enforce stability, repeatability, test independence, maintainability, real business assertions, failure screenshot/evidence capture, and clean resolution of automation issues.\n- **Strictly Prohibited:** Empty placeholder tests, non-runnable tests, asserting only \"Saved successfully\" messages, disabling assertions, hiding defects, tampering with expected values, counting unexecuted tests as passed, duplicating existing legacy tests, or using retry mechanisms to mask real product bugs.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-29",
+      "sourceSection": 29,
+      "sourceTitle": "Test Studio Integration",
+      "status": "Not Executed",
+      "sourceBody": "Integrate the new suite into the existing Test Studio as a completely standalone suite named **`New Cost Calculation V2`**, runnable independently without executing existing project suites.\n\nProvide all **22 required suite subdivisions**:\n1. `Full Cost V2 Suite`\n2. `Cost Smoke`\n3. `Cost Regression`\n4. `Average Cost`\n5. `Last Price`\n6. `Direct Disbursement`\n7. `Indirect Disbursement`\n8. `All Tax Policies`\n9. `Purchase Module`\n10. `Sales Module`\n11. `Inventory Module`\n12. `Manufacturing`\n13. `Stocktaking`\n14. `Stock Transfers`\n15. `Sales Returns`\n16. `Concrete Voucher`\n17. `Item Master`\n18. `Branches`\n19. `Historical Transactions`\n20. `Stock Reconciliation`\n21. `End-to-End`\n22. `Edge & Negative Cases`\n\nEnsure both full-suite execution (`Full Cost V2 Suite`) and granular execution by module, cost policy, or disbursement mode work smoothly. Verify actual appearance in the Studio and validate execution commands—do not treat config file edits alone as proof of integration.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-30",
+      "sourceSection": 30,
+      "sourceTitle": "Coverage Matrix",
+      "status": "Not Executed",
+      "sourceBody": "Build a comprehensive Coverage Matrix linking:\n- Requirement ID, Screen, Module, Scenario Name, Transaction Type, CRUD Operation (`Create`/`Update`/`Delete`), Cost Policy, Tax Policy, Disbursement Mode, Activity, Item Type, Stock Balance State, Transaction Date, Test Case ID, Execution Status, Test Result, and Linked Bug ID.\n- Document explicit exclusion reasons for any invalid or non-applicable combination.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-31",
+      "sourceSection": 31,
+      "sourceTitle": "Business-Friendly Reports (Mandatory Arabic Output)",
+      "status": "Not Executed",
+      "sourceBody": "**Critical Requirement:** All user-facing reports must be written in **clear, natural Arabic** (using standard English ERP terms only where helpful). Write from a **Business & Manual QA perspective** so any QA Engineer, Developer, Business Analyst, or Product Owner can understand and manually reproduce every test without looking at automation code.\n\n**Strictly Forbidden in Main Business Reports:**\n- Class names, method names, XPath, CSS selectors, stack traces, Selenium exceptions, framework internals, source file paths, raw console logs, code variable names, or TestNG/Maven technical details. (Keep technical diagnostics in separate diagnostic log files).\n\n**Required Structure per Test Case:**\n- Test Case ID, Clear Title, Module, Screen, Test Objective, Cost Policy, Tax Policy, Disbursement Mode, Preconditions, Test Data Used, Initial Item State (Cost & Balance), Detailed Step-by-Step Execution (using **actual UI screen, button, and field names discovered in the live system**—never generic steps like \"perform purchase\"), Expected Result per step, Actual Result per step, Expected vs. Actual Cost, Expected vs. Actual Balance, Status, Notes, and Screenshot references where applicable.\n\n**Calculation & State Breakdowns:**\n- Show clear arithmetic steps for expected cost/balance calculations (e.g., initial qty/cost/value + transaction qty/cost/value = new total qty/value -> expected unit cost, compared against actual system output and variance).\n- For **Update & Delete** cases, explicitly detail: original transaction data, pre-change cost & balance, exact change applied, rationale for expected recalculation, post-change cost & balance, impact on subsequent transactions, impact on Cost History, actual result, and numerical variance.\n- For **Failed Tests (Bugs)**, document: Clear Bug Title, Screen, Business Description, Preconditions, Test Data, Detailed Reproduction Steps, Expected Result, Actual Result, Numerical Variance, Customer/Business Impact, Severity, Screenshot evidence, and Linked Test Case ID. Never write generic messages like \"Assertion Failed\".\n- For **Not Executed / Blocked Cases**, document: Target scenario, clear reason for non-execution, prerequisites needed to unblock, and impact on release readiness.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-32",
+      "sourceSection": 32,
+      "sourceTitle": "Required Local Report Deliverables",
+      "status": "Not Executed",
+      "sourceBody": "Save all outputs locally inside the `CostCalculationV2` workspace:\n- `COST_V2_TEST_PLAN.md`\n- `COST_V2_REQUIREMENTS.md`\n- `COST_V2_TEST_CASES.xlsx` (or UTF-8 BOM `.csv` fallback—see Section 39)\n- `COST_V2_COVERAGE_MATRIX.xlsx` (or UTF-8 BOM `.csv` fallback)\n- `COST_V2_EXECUTION_REPORT.xlsx` (or UTF-8 BOM `.csv` fallback)\n- `COST_V2_BUG_REPORT.xlsx` (or UTF-8 BOM `.csv` fallback)\n- `COST_V2_PROGRESS.md`\n- `COST_V2_FINAL_REPORT.html` (self-contained, cleanly styled Arabic HTML report viewable locally in any browser)\n- `COST_V2_HANDOFF.md`\n\nEnsure spreadsheets are filterable by Screen, Module, Cost Policy, Disbursement Mode, and Status. Maintain a single source of truth for results to prevent discrepancies across reports.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-33",
+      "sourceSection": 33,
+      "sourceTitle": "Token Optimization & Session Continuity",
+      "status": "Not Executed",
+      "sourceBody": "Optimize token usage without sacrificing test coverage or report completeness:\n- Do not re-read completed files or scan the entire repository repeatedly; use targeted searches.\n- Reuse existing inventories, Page Objects, and Utilities.\n- Parameterize repetitive combinations using Data Providers.\n- Do not dump large logs into chat; write detailed outputs to local files and keep chat updates concise.\n- Maintain `COST_V2_PROGRESS.md` and `COST_V2_HANDOFF.md` (covering mission goal, scope, key decisions, important files, completed work, executed tests, current results, active blockers, next step, and remaining work) so work can resume seamlessly in any new session without re-analyzing the project.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-34",
+      "sourceSection": 34,
+      "sourceTitle": "Incremental Live Execution",
+      "status": "Not Executed",
+      "sourceBody": "Execute tests in progressive stages against `http://test.plugin-erp.com:2346`:\n1. Targeted screen-level tests -> validate results -> fix automation issues -> retest.\n2. Module suites (Purchases, Receiving, Manufacturing, Stocktaking, Transfers, Sales, Sales Returns, Concrete Voucher, Item Master, Branches).\n3. Cost Policy suites (Average Cost, Last Price).\n4. Tax Policy suites.\n5. Direct vs. Indirect Disbursement suites.\n6. Historical & backdated recalculation scenarios.\n7. End-to-End integration scenarios.\n8. `Full Cost V2 Suite` and standalone Studio execution verification.\n\nClassify every test result strictly as:\n- `Passed`\n- `Failed – Product Bug`\n- `Failed – Automation Issue`\n- `Blocked`\n- `Skipped`\n- `Not Executed`\n\nFix all resolvable automation issues and document product bugs without altering application code.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-35",
+      "sourceSection": 35,
+      "sourceTitle": "Autonomy & Escalation Rules",
+      "status": "Not Executed",
+      "sourceBody": "- Execute autonomously end-to-end inside the local project and test environment.\n- Never stop at the first bug, first failure, or a blocker on a single screen—isolate the issue, troubleshoot safely, document it if unresolved, and continue testing all remaining modules.\n- If a business rule is unclear, check documentation, approved business rules, and local calculation logic; if still unresolved, document the ambiguity without inventing expected results.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-36",
+      "sourceSection": 36,
+      "sourceTitle": "Final Coverage Audit",
+      "status": "Not Executed",
+      "sourceBody": "After completing execution, conduct an independent coverage audit across:\n- Every requirement item and valid developer comment.\n- Every discovered screen, transaction, and CRUD operation.\n- Every cost policy, tax policy, disbursement mode, activity, and item type.\n- Every historical, stock reconciliation, edge, negative, and E2E scenario.\n- Every blocked/unexecuted case and discovered defect.\n\nAdd, automate, execute, and verify any missing test cases uncovered during the audit.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-37",
+      "sourceSection": 37,
+      "sourceTitle": "Definition of Done",
+      "status": "Not Executed",
+      "sourceBody": "The mission is complete only when all of the following are achieved:\n- Execution plan created and updated.\n- All relevant screens and transactions discovered and mapped.\n- 100% of traceable requirements and valid developer comments covered.\n- Average Cost, Last Price, all Tax Policies, Direct/Indirect Disbursement, Activities, and Item Types covered.\n- All valid Create, Update, and Delete operations, Happy Paths, Edge/Negative Cases, Historical Scenarios, and E2E flows covered.\n- All feasible automation tests implemented and **actually executed** against the live test environment.\n- Independent Cost Oracle verification completed for cost and stock balances.\n- Automation issues resolved; product bugs and blocked cases thoroughly documented.\n- Final coverage audit completed with gaps closed.\n- Standalone `New Cost Calculation V2` suite (with all 22 subdivisions) integrated and verified in the Studio.\n- Clear Arabic business reports and `COST_V2_HANDOFF.md` saved locally.\n- Do not claim 100% completion if blockers or unexecuted tests remain; state any remaining constraints transparently.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-38",
+      "sourceSection": 38,
+      "sourceTitle": "Final Report & Production Readiness Decision",
+      "status": "Not Executed",
+      "sourceBody": "`COST_V2_FINAL_REPORT.html` (in clear Arabic) must include:\n- Executive Summary, Discovered Screens, Tested Screens, Untested Screens (with reasons), Designed Test Cases Count, Automated Count, Executed Count, Passed, Failed, Blocked, Not Executed, Requirements Coverage %, Cost Policy Coverage, Tax Policy Coverage, Disbursement Coverage, Activity Coverage, Stock Reconciliation Audit Results, Cost Calculation Audit Results, Discovered Defects (with severity and business/customer impact), Residual Risks, Studio Execution Guide, Local Report File Paths, and Final Release Recommendation.\n\nConclude with one of three explicit recommendations:\n- **GO:** Ready for production release based on executed test scope.\n- **GO WITH CONDITIONS:** Ready subject to resolving specific documented items.\n- **NO GO:** Not ready for production release due to critical cost/balance defects or major testing gaps.\n\n*(Never recommend `GO` if critical cost calculation errors, stock reconciliation discrepancies, or critical coverage gaps exist.)*\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-39",
+      "sourceSection": 39,
+      "sourceTitle": "Smart Execution & Architecture Guidelines (Conflict Resolution)",
+      "status": "Not Executed",
+      "sourceBody": "Apply these operational rules throughout execution:\n1. **Vertical Slicing First:** Do not defer live execution until all tests are written. Run **1 complete E2E Smoke slice** (`Create Item -> Purchase -> Receive -> Sell -> Verify Cost & Balance`) early against the live environment to confirm login, selectors, and cost inquiry screens before scaling across all modules.\n2. **Controlling Combinatorial Explosion:** Apply full Cartesian combinations to high-risk core transactions (Purchases, Sales, Manufacturing, Stock Transfers, Sales Returns), and use **Pairwise / Orthogonal Data-Driven combinations** for secondary permutations to maximize coverage without exhausting tokens—documenting the reduction rationale in `COST_V2_COVERAGE_MATRIX`.\n3. **Tenant State & Concurrency Safety:** Before modifying any Cost Policy, Tax Policy, or Disbursement setting, inspect whether the setting is scoped to Item/Warehouse or global Tenant/Company level. Serialize tests that mutate global settings (no parallel execution on global state changes), and enforce mandatory `finally` / teardown hooks to restore original settings even on test failure.\n4. **Resolving Ambiguous Business Rules:** When encountering an under-specified rule (such as negative-sale cost reversal or return impact on Weighted Average Cost), inspect local documentation and read-only cost calculation logic in the workspace before classifying a test case as `Blocked`.\n5. **Hybrid Verification:** Use API / Network response inspection or read-only queries (where available) for fast, exact validation of `Cost History` entries and stock balances across high-volume data-driven runs, paired with UI verification and screenshot capture for primary flows and all discovered bugs.\n6. **Spreadsheet Export Resilience:** Use existing Excel libraries in the project (e.g., Apache POI / openpyxl) to generate `.xlsx` files. If no Excel library exists and adding dependencies is restricted, generate `UTF-8 with BOM` `.csv` files (which open cleanly in Excel with Arabic text) and link them directly inside `COST_V2_FINAL_REPORT.html`.\n7. **Studio Integration Discovery:** Inspect the project's actual test runner architecture (e.g., TestNG XML suites/groups or custom Studio runner) and implement all 22 required subdivisions using the project's native mechanism.\n\n---"
+    },
+    {
+      "id": "COST-V2-REQ-40",
+      "sourceSection": 40,
+      "sourceTitle": "Mandatory Execution Efficiency & Business Quality Rules",
+      "status": "Not Executed",
+      "sourceBody": "Apply these rules together with Sections 1–39. Where a coverage-reduction or execution-order instruction conflicts with this section, Section 40 takes precedence. All Local-Only, V2-Only, authorization, and safety boundaries remain mandatory.\n\n### Incremental Completion\n\nExecute the mission in small, complete, independently verifiable batches.\n\nFor each screen or business scenario batch:\n\nDiscover -> Design -> Implement -> Execute -> Validate -> Report -> Update Coverage -> Checkpoint.\n\nDo not postpone actual execution until all test cases are designed or automated. Complete each feasible batch before expanding to the next one. Start with the early vertical-slice smoke test in Section 39, using a valid purchase/receiving flow for the selected disbursement mode and avoiding duplicate stock movements. If a batch is blocked, document it, preserve its state, and continue independent work.\n\n### Mandatory Business Combinations\n\nPairwise testing must not replace mandatory business coverage.\n\nFor every applicable transaction, explicitly cover all valid combinations of:\n\n- Average Cost and Last Price.\n- All actual available Tax Policies.\n- Direct and Indirect Disbursement.\n- Create, Update, and Delete.\n- Relevant business activities.\n\nUse pairwise reduction only for secondary dimensions where the reduction is justified and does not conceal financial or inventory risks. High-risk boundary conditions, historical recalculation, negative stock, and cross-module dependencies must receive explicit coverage wherever they affect expected results.\n\nDocument the applicable combinations, the coverage selection method, and every excluded combination or exclusion rule with its reason. Do not classify an inaccessible valid combination as not applicable; classify it as Blocked or Not Executed as appropriate.\n\n### Cross-Report Reconciliation\n\nDiscover and validate all existing ERP reports affected by item cost and stock movements, including where available:\n\n- Item Movement Reports.\n- Warehouse Balance Reports.\n- Inventory Valuation Reports.\n- Item Cost Reports.\n- Sales Profitability Reports.\n- Manufacturing Cost Reports.\n- Related Financial Reports.\n\nVerify that the same transaction produces consistent and correct business results across all relevant screens and reports, using equivalent dates, filters, units, warehouses, and branches.\n\nDo not assume that correct Item Master values guarantee correct reporting. Use the actual report names and navigation steps discovered in the system in the Arabic business reports.\n\n### Independent Business Truth\n\nApplication implementation and current system behavior are not sufficient sources of truth for expected results.\n\nUse approved requirements, business rules, and independent mathematical calculations. Use application logic only to understand behavior or investigate discrepancies. Do not copy potentially defective application formulas into the Cost Oracle.\n\nIf a business rule cannot be confirmed, document it as a requirement clarification and continue other executable work. Do not classify an unverified assumption as a confirmed product defect or a passed test.\n\n### Prevent Duplicate Execution\n\nImplement reusable tests with unique Test Case IDs and appropriate groups or tags.\n\nA test may belong to multiple Studio categories without duplicating its implementation. Full Cost V2 Suite must not unnecessarily execute the same test case with the same parameters multiple times.\n\nTrack unique test cases separately from parameterized executions and retest attempts. Report final outcomes and preserve prior attempts without counting reruns as additional unique coverage. Necessary verification and retesting must still be performed.\n\n### Data and Environment Safety\n\nNever change shared tenant-wide settings unless their impact has been assessed and the change is safe and authorized. Record original settings before any permitted change. Restore and verify the original settings after execution, including on failure.\n\nIf a policy or configuration cannot be safely tested, mark the affected cases as Blocked and continue other tests.\n\nOnly access authorized APIs, network responses, and read-only data sources within the designated test environment. Do not bypass authentication, authorization, or business validation. Use the existing supported workflows for writes and cleanup, and never modify unrelated records.\n\n### Persistent Checkpoints\n\nUpdate COST_V2_PROGRESS.md and COST_V2_HANDOFF.md after every completed batch.\n\nRecord:\n\n- Completed work.\n- Verified business rules.\n- Executed Test Case IDs.\n- Actual results and evidence references.\n- Remaining coverage gaps.\n- Active blockers.\n- Next actionable task.\n\nIf session context or execution limits are approaching, save a complete checkpoint before stopping. A new session must resume from the next incomplete task without repeating completed work. Do not claim that work will continue after a session ends unless execution is actually available.\n\n### Evidence-Based Completion\n\nDistinguish between:\n\n- Designed coverage.\n- Automated coverage.\n- Executed coverage.\n- Passed coverage.\n- Failed coverage.\n- Blocked coverage.\n- Skipped / Not Executed coverage.\n- Not applicable coverage.\n\nEvery executed test must have traceable evidence of actual execution. Report clear denominators for requirement coverage, valid parameter combinations, execution coverage, and pass rate. Never claim completion based solely on generated files, compilation success, or test case counts.\n\nKeep the business-facing reports in clear Arabic, with exact manual reproduction steps, actual test data, expected and actual numerical results, and relevant evidence. Keep all technical diagnostics separate.\n\n### Communication Efficiency\n\nKeep chat responses extremely concise. Do not repeat requirements, plans, source code, or lengthy logs in chat.\n\nSpend available tokens on discovery, implementation, execution, investigation, and verification. Store detailed business reports and evidence locally.\n\nContinue autonomously within the approved boundaries until all feasible work is completed. If critical blockers remain, report the task as incomplete and do not recommend production release for the affected scope.\n\n---\n\n## Final Execution Directive\n`PLAN -> DISCOVER -> ANALYZE -> DESIGN -> IMPLEMENT -> EXECUTE -> VALIDATE -> AUDIT -> REPORT`\n\nBegin immediately inside the open local `Plugin_ERP` project. Write `COST_V2_TEST_PLAN.md` and proceed directly into discovery, vertical-slice smoke verification, and full execution without pausing for confirmation.\n\n**Local Only | New Cost V2 Only | Full Business Coverage | Independent Studio Execution | Clear Arabic Business Reports | Token-Efficient | No Fake Passes | No Hidden Failures | No Premature Completion.**"
+    }
+  ]
+}

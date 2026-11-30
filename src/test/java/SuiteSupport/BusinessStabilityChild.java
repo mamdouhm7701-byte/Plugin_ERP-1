@@ -31,8 +31,15 @@ public final class BusinessStabilityChild {
         if (Boolean.getBoolean("erp.react.studio"))
             System.setProperty(
                     "erp.studio.stop.file", output.resolve(StudioStopControl.FILE).toString());
-        RunCodeFingerprint.verifyLaunch(Path.of("").toAbsolutePath(), output);
         var values = new JSONObject(Files.readString(request));
+        boolean costV2 = RunCodeFingerprint.COST_V2_LEVEL.equals(values.optString("level"));
+        if (costV2) {
+            System.setProperty("costv2.localOnly", "true");
+            var actual = RunCodeFingerprint.captureLocalCost(Path.of("").toAbsolutePath());
+            var differences = RunCodeFingerprint.differences(values.getJSONObject("codeFingerprint"), actual);
+            Files.writeString(output.resolve("code-fingerprint.json"), actual.toString(2));
+            if (!differences.isEmpty()) throw new IllegalStateException(String.join("; ", differences));
+        } else RunCodeFingerprint.verifyLaunch(Path.of("").toAbsolutePath(), output);
         validateSharing(values);
         var secrets =
                 new JSONObject(
@@ -64,6 +71,29 @@ public final class BusinessStabilityChild {
                         target,
                         values.getInt("workers"),
                         values.optBoolean("resourceProtection", true));
+        if (costV2) {
+            target.settings().forEach(System::setProperty);
+            System.clearProperty("erp.studio.preview.dir");
+            System.setProperty("video.enabled", "false");
+            System.setProperty("report.mail.enabled", "false");
+            System.setProperty("erp.run.evidence.output", output.toAbsolutePath().toString());
+            var workspace = new NativeInteractiveSuiteListener();
+            workspace.acquire(Path.of("").toAbsolutePath());
+            int exit;
+            try (var progress = new GitHubRunProgress()) {
+                var testng = engine();
+                testng.addListener(progress);
+                testng.setXmlSuites(XmlSuiteCatalog.plan(Path.of(""),
+                        "suites/features/cost-stock-v2-testng.xml", 1, output));
+                testng.setOutputDirectory(output.resolve("testng").toString());
+                testng.run();
+                boolean cleaned = !Boolean.getBoolean("costv2.cleanup.incomplete");
+                exit = !cleaned ? 2 : testng.getStatus() == 0 ? 0 : 1;
+                Files.writeString(output.resolve("round-completion.json"), completion(cleaned, exit).toString(2));
+            } finally { workspace.onExecutionFinish(); target.clearSecrets(); }
+            System.exit(exit);
+            return;
+        }
         if (values.has("rerunContexts")) {
             var contexts = new ArrayList<JSONObject>();
             for (Object item : values.getJSONArray("rerunContexts"))

@@ -45,6 +45,19 @@
                     <include name="subjectItemAdditionalTaxMatchesIndependentOracle" />
                 </methods>
             </class>
+            <class name="SpecialSalesTest.RestaurantBulkInvoicePreviewContentTest">
+                <methods>
+                    <include name="emptyRangeClearsPreviousTotalsAndRestoredRangeRecalculates" />
+                    <include name="exactCodeIncludesOnlySelectedOwnedInvoice" />
+                    <include name="inclusiveCodeRangeSumsBothOwnedInvoices" />
+                </methods>
+            </class>
+            <class name="SpecialSalesTest.RestaurantDashboardContentTest">
+                <methods>
+                    <include name="completedExternalOrdersContributeIndependentNetAndTypeCounts" />
+                    <include name="emptyPeriodClearsCountsAndNetAndRestoredPeriodReturnsOwnedOrders" />
+                </methods>
+            </class>
             <class name="SpecialSalesTest.RestaurantDiscountReferenceTest">
                 <methods>
                     <include name="closedPaidRestaurantInvoicePreservesSelectedDiscountType" />

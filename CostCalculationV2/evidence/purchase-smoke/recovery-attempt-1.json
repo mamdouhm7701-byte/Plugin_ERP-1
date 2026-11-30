@@ -1,0 +1,14 @@
+{
+  "journal": "729cf193-d44",
+  "cleanup": "Retained journal; recovery required",
+  "prefix": "COST_V2_TEST-",
+  "caseId": "COST-V2-PUR-CREATE",
+  "versionEvidence": "User-directed continuation on mission-designated V2 environment; no UI version flag",
+  "cleanupErrorType": "AssertionError",
+  "policy": {
+    "direct": true,
+    "tax": "NetBased",
+    "cost": "PricesAverage"
+  },
+  "status": "Recovery Only"
+}

@@ -1,0 +1,27 @@
+{
+  "costPolicy": "PricesAverage",
+  "originalBranchId": "6fd031bb4b604e4b",
+  "taxScope": "Exempt items only; taxable costing is not qualified",
+  "errorType": "TimeoutException",
+  "differences": [],
+  "direct": true,
+  "businessStatus": "Incomplete \u2013 inspect completed checkpoints",
+  "steps": [{
+    "phase": "before",
+    "itemId": "26799757ad31c038",
+    "item": "COST_V2_TEST-case-1-lifecycle-item-a-2706a0ae-bd6",
+    "costDifference": 0,
+    "actualQuantity": 0,
+    "quantityDifference": 0,
+    "expectedQuantity": "0",
+    "expectedCost": "0",
+    "costAssertion": "Compared",
+    "actualCost": 0
+  }],
+  "taxPolicy": "NetBased",
+  "cleanupDetail": "Fixture cleanup failed: COST_V2_TEST-agent-purchase-2706a0ae-bd6 [Agents/3733169688633aac]: ERP origin or branch changed; refusing fixture access; COST_V2_TEST-case-1-supplier-2706a0ae-bd6 [Suppliers/e034a0a7f586ac0c]: ERP origin or branch changed; refusing fixture access; COST_V2_TEST-case-1-account-sub-supplier-2706a0ae-bd6 [Accounts/b5f0ed81943fcb9b]: waiting for dependent fixture cleanup; COST_V2_TEST-account-main-pool-supplier-0-2706a0ae-bd6 [Accounts/3ec7263ef37a1045]: waiting for dependent fixture cleanup; COST_V2_TEST-case-1-lifecycle-item-c-2706a0ae-bd6 [Items/606f89e74e851356]: ERP origin or branch changed; refusing fixture access; COST_V2_TEST-case-1-lifecycle-item-b-2706a0ae-bd6 [Items/04bf370339571373]: ERP origin or branch changed; refusing fixture access; COST_V2_TEST-case-1-lifecycle-item-a-2706a0ae-bd6 [Items/26799757ad31c038]: ERP origin or branch changed; refusing fixture access; COST_V2_TEST-store-1-2706a0ae-bd6 [PurchaseBranchStoreMembership/e7ed06671e64ba5b]: waiting for dependent fixture cleanup; COST_V2_TEST-store-1-2706a0ae-bd6 [Stores/e7ed06671e64ba5b]: waiting for dependent fixture cleanup; COST_V2_TEST-account-sub-store-1-2706a0ae-bd6 [Accounts/f13c6cf5af98e70e]: waiting for dependent fixture cleanup; COST_V2_TEST-account-main-pool-store-1-0-2706a0ae-bd6 [Accounts/58906acf7bab7aed]: waiting for dependent fixture cleanup; COST_V2_TEST-unit-1-2706a0ae-bd6 [Units/b2480e9544eea099]: waiting for dependent fixture cleanup; COST_V2_TEST-category-2706a0ae-bd6 [ItemCategories/8da22f181297ac80]: waiting for dependent fixture cleanup; COST_V2_TEST-category-main-2706a0ae-bd6 [ItemCategories/f3ba80fd5f49bcea]: waiting for dependent fixture cleanup",
+  "journal": "2706a0ae-bd6",
+  "cleanup": "Retained owned journal",
+  "caseId": "COST-V2-PUR-LIFECYCLE-001",
+  "errorDetail": "Expected condition failed: waiting for Plugin_ERP.System_Modules.Login.purches.PurchaseNavigation$$Lambda/0x00000000073edf58@4693a9ef (tried for 60 second(s) with 500 milliseconds interval)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '26.0.1'\nDriver info: jdk.proxy3.$Proxy50\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 158.0.8127.37, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:63541}, goog:processID: 6644, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:63541/devtoo..., se:cdpVersion: 158.0.8127.37, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: 93b7c1faa12be9f45247498d778a9e60"
+}

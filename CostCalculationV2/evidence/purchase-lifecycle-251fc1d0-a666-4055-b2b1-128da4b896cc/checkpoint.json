@@ -1,0 +1,48 @@
+{
+  "costPolicy": "PricesAverage",
+  "originalBranchId": "6fd031bb4b604e4b",
+  "taxScope": "Exempt items only; taxable costing is not qualified",
+  "journal": "002966bb-acd",
+  "caseId": "COST-V2-PUR-LIFECYCLE-001",
+  "differences": [],
+  "direct": true,
+  "steps": [
+    {
+      "phase": "before",
+      "itemId": "e3efa1199757e4a2",
+      "item": "COST_V2_TEST-case-1-lifecycle-item-a-002966bb-acd",
+      "costDifference": 0,
+      "actualQuantity": 0,
+      "quantityDifference": 0,
+      "expectedQuantity": "0",
+      "expectedCost": "0",
+      "costAssertion": "Compared",
+      "actualCost": 0
+    },
+    {
+      "phase": "create-first",
+      "itemId": "e3efa1199757e4a2",
+      "item": "COST_V2_TEST-case-1-lifecycle-item-a-002966bb-acd",
+      "costDifference": 0,
+      "actualQuantity": 10,
+      "quantityDifference": 0,
+      "expectedQuantity": "10",
+      "expectedCost": "10",
+      "costAssertion": "Compared",
+      "actualCost": 10
+    },
+    {
+      "phase": "create-second",
+      "itemId": "e3efa1199757e4a2",
+      "item": "COST_V2_TEST-case-1-lifecycle-item-a-002966bb-acd",
+      "costDifference": 0,
+      "actualQuantity": 20,
+      "quantityDifference": 0,
+      "expectedQuantity": "20",
+      "expectedCost": "20",
+      "costAssertion": "Compared",
+      "actualCost": 20
+    }
+  ],
+  "taxPolicy": "NetBased"
+}

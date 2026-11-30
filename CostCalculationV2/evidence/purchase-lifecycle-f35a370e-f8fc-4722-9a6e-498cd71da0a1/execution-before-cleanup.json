@@ -1,0 +1,14 @@
+{
+  "costPolicy": "LastPrice",
+  "originalBranchId": "6fd031bb4b604e4b",
+  "taxScope": "Taxable, controlled 15% recipe",
+  "errorType": "IllegalStateException",
+  "caseId": "COST-V2-PUR-LIFECYCLE-001",
+  "differences": [],
+  "direct": false,
+  "errorDetail": "Selected branch menu is missing or ambiguous",
+  "businessStatus": "Incomplete \u2013 inspect completed checkpoints",
+  "transactions": [],
+  "steps": [],
+  "taxPolicy": "NetBased"
+}

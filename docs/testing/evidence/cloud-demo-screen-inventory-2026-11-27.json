@@ -89,6 +89,7 @@
       "src/main/java/Plugin_ERP/System_Modules/Login/Products/ProductRecordList.java",
       "src/main/java/Plugin_ERP/System_Modules/Login/Products/ProductSaveCapture.java",
       "src/main/java/Plugin_ERP/System_Modules/Login/Products/ProductsModulePage.java",
+      "src/main/java/Plugin_ERP/System_Modules/Login/SpecialSales/CounterDocumentLines.java",
       "src/main/java/Plugin_ERP/System_Modules/Login/SpecialSales/PointOfSalePage.java",
       "src/main/java/Plugin_ERP/System_Modules/Login/StoreModel/StoreModulePage.java",
       "src/main/java/Plugin_ERP/System_Modules/Login/StoreModel/StoreRecordList.java",
@@ -19009,15 +19010,57 @@
           }
         ]
       },
-      "documentedTestClasses": [],
+      "documentedTestClasses": [
+        "Invoice.HomeDashboardContentTest"
+      ],
       "candidateTestClassesRequiringReview": [],
-      "selectedMethodFamilies": [],
-      "suitePaths": [],
+      "selectedMethodFamilies": [
+        "Invoice.HomeDashboardContentTest#creditInvoiceDoesNotInflateUnrelatedHomeFinancialCards",
+        "Invoice.HomeDashboardContentTest#nativeCreditInvoiceContributesIndependentNetToHomeSalesCard"
+      ],
+      "suitePaths": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/all-testng.xml",
+        "suites/modules/sales/home-dashboard-content-testng.xml"
+      ],
       "historicalStatus": "خارج النطاق السابق",
       "historicalQualification": "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس",
-      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
-      "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "functionalCoverage": "APPLICATION_FINANCIAL_DISCREPANCY_CONFIRMED",
+      "qualification": {
+        "status": "APPLICATION_FINANCIAL_DISCREPANCY_CONFIRMED",
+        "sourceMethodFamilies": 2,
+        "testClass": "Invoice.HomeDashboardContentTest",
+        "scope": "Native saved ordinary credit invoice net345 dated2026-11-30, unposted. Home model/rendered sales0 with actual 2026-01-01..2026-12-31 requests, before and after native full-document refresh. Expected345 remains unchanged.",
+        "remaining": "Application financial discrepancy unresolved. Original run remains failed/broken with cleaned:false; exact later cleanup succeeded. Other Home cards and charts/period/permission variants remain unqualified.",
+        "attempts": [
+          {
+            "run": "987032ba-27c4-4d5e-a1c1-406d2a8f5f49",
+            "cleaned": true,
+            "classification": "AUTOMATION_CONTRACT_FAILURE",
+            "finding": "Leading spaces in native customersNotice/suppliersNotice translations prevented exact normalized-label matching; trimmed locator labels. No source invoice created.",
+            "passed": 0,
+            "broken": 2
+          },
+          {
+            "run": "de340b82-7fbc-4313-bf39-4f1950971b81",
+            "passed": 0,
+            "broken": 2,
+            "cleaned": true,
+            "finding": "Locator correction reached independent monetary checks; home remained0 for stored345. No diagnostic reload collected in this earlier run."
+          }
+        ],
+        "run": "17f98ffd-b834-4513-bc14-f1caad3c4b4b",
+        "passed": 0,
+        "broken": 2,
+        "skipped": 0,
+        "cleaned": false,
+        "requirement": "BR-DASH-001: user explicitly confirmed immediate inclusion on save; no posting prerequisite. Refresh workaround considered and did not recover this run.",
+        "issue": "HOME-DASHBOARD-SALES-001",
+        "cleanupRecovered": true,
+        "cleanupEvidence": "target/cleanup/17e8a99a-8e4c-4bc3-83ed-c36f8db39a05/summary.json",
+        "assessedAt": "2026-11-30"
+      },
+      "remainingReview": "Application financial discrepancy unresolved. Original run remains failed/broken with cleaned:false; exact later cleanup succeeded. Other Home cards and charts/period/permission variants remain unqualified."
     },
     {
       "route": "/restaurant-dashboard",
@@ -19201,15 +19244,70 @@
           }
         ]
       },
-      "documentedTestClasses": [],
+      "documentedTestClasses": [
+        "SpecialSalesTest.RestaurantDashboardContentTest"
+      ],
       "candidateTestClassesRequiringReview": [],
-      "selectedMethodFamilies": [],
-      "suitePaths": [],
+      "selectedMethodFamilies": [
+        "SpecialSalesTest.RestaurantDashboardContentTest#completedExternalOrdersContributeIndependentNetAndTypeCounts",
+        "SpecialSalesTest.RestaurantDashboardContentTest#emptyPeriodClearsCountsAndNetAndRestoredPeriodReturnsOwnedOrders"
+      ],
+      "suitePaths": [
+        "suites/business/restaurant/all-testng.xml",
+        "suites/business/restaurant/restaurant-dashboard-content-testng.xml",
+        "suites/levels/regression-testng.xml"
+      ],
       "historicalStatus": "خارج النطاق السابق",
       "historicalQualification": "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس",
-      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
-      "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
+      "qualification": {
+        "status": "PARTIAL_LIVE_QUALIFICATION",
+        "sourceMethodFamilies": 2,
+        "testClass": "SpecialSalesTest.RestaurantDashboardContentTest",
+        "scope": "Two native paid External restaurant invoices are completed through the identity-checked kitchen lifecycle when current policy keeps them open. Independent net575 and external count2, internal/delivery0, native empty-period clearing/restoration and invariant source maps passed. Independent owned service readbacks precede close; stock is not deducted again.",
+        "remaining": "Average sales definition, chart series, other order types, hour/date boundaries, additional-tax/discount/permission variants and exports remain open.",
+        "attempts": [
+          {
+            "run": "73598418-4682-4344-99a2-8f7d2a484fbe",
+            "cleaned": true,
+            "classification": "AUTOMATION_CONTRACT_FAILURE",
+            "finding": "Detail DTO does not expose restaurantInvoiceType; reuse verified native save capture for type and retain dashboard type-count assertions.",
+            "passed": 0,
+            "failed": 1,
+            "broken": 1
+          },
+          {
+            "run": "27dd0f98-51e0-4f0f-9208-49481b79c21a",
+            "passed": 0,
+            "failed": 1,
+            "broken": 1,
+            "cleaned": true,
+            "classification": "FIXTURE_LIFECYCLE_PRECONDITION",
+            "finding": "Paid External order legitimately remains incomplete when preventKitchenOrders is false. Retained completion assertion; corrected preparation through native kitchen lifecycle."
+          },
+          {
+            "run": "20d58fe5-8e62-4dea-a567-2431ff474094",
+            "passed": 0,
+            "broken": 2,
+            "cleaned": true,
+            "classification": "GUARDED_PREPARATION_STOP",
+            "finding": "Kitchen projection identity fields insufficient for initial guard; no kitchen write performed. New helper requires fresh independent FixtureOwnership detail proof, list ID/code and owned DOM card before every write."
+          }
+        ],
+        "run": "8e5e6dff-6897-4f99-9c99-5154798ec5d6",
+        "passed": 2,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "cleaned": true,
+        "assessedAt": "2026-11-30",
+        "incidentalVisualObservation": {
+          "run": "20d58fe5-8e62-4dea-a567-2431ff474094",
+          "evidence": "target/react-studio-runs/20d58fe5-8e62-4dea-a567-2431ff474094/allure-results/3f6fb252-ea34-446b-b1a5-a0d6897b6cfa-attachment.png",
+          "finding": "Owned External kitchen card displayed NaN:NaN timer. Expected-delivery/timer semantics remain unverified; dashboard cases do not qualify timer behavior."
+        }
+      },
+      "remainingReview": "Average sales definition, chart series, other order types, hour/date boundaries, additional-tax/discount/permission variants and exports remain open."
     },
     {
       "route": "/branches-dashboard",
@@ -19392,9 +19490,18 @@
       "suitePaths": [],
       "historicalStatus": "خارج النطاق السابق",
       "historicalQualification": "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس",
-      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
-      "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "functionalCoverage": "FUNCTIONAL_COVERAGE_OPEN",
+      "qualification": {
+        "status": "FUNCTIONAL_COVERAGE_OPEN",
+        "sourceAssessment": {
+          "date": "2026-11-30",
+          "evidence": "target/demo-screen-coverage-20261127/application-source/9113.aa6dd53e.js",
+          "scope": "Dated downloaded application source only; no new live pass",
+          "finding": "Aggregates/BranchesDashboard supports BranchIdList; item/branch and agent sales/receipt chart series are mapped from the response. Initial placeholder chart data is not evidence of a rendered application defect."
+        },
+        "remaining": "Owned branch filter, clearing/switching, independent item and agent amounts, cross-branch chart/category alignment, empty data and permissions require native qualification."
+      },
+      "remainingReview": "Owned branch filter, clearing/switching, independent item and agent amounts, cross-branch chart/category alignment, empty data and permissions require native qualification."
     },
     {
       "route": "/usersAndAgents-dashboard",
@@ -19634,9 +19741,18 @@
       "suitePaths": [],
       "historicalStatus": "خارج النطاق السابق",
       "historicalQualification": "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس",
-      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
-      "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "functionalCoverage": "FUNCTIONAL_COVERAGE_OPEN",
+      "qualification": {
+        "status": "FUNCTIONAL_COVERAGE_OPEN",
+        "sourceAssessment": {
+          "date": "2026-11-30",
+          "evidence": "target/demo-screen-coverage-20261127/application-source/1296.b1862d4b.js",
+          "scope": "Dated downloaded application source only; no new live pass",
+          "finding": "Aggregates/UsersDashBoardData uses selected Users/Agents type, dates and userId/agentId filters; TopItemsSales maps quantity/value chart series. Native type-option event semantics remain unverified."
+        },
+        "remaining": "Owned invoice/agent controls, selected identity/type request filters, date exclusion/restoration, independent KPI/series values and permissions remain open."
+      },
+      "remainingReview": "Owned invoice/agent controls, selected identity/type request filters, date exclusion/restoration, independent KPI/series values and permissions remain open."
     },
     {
       "route": "/concrete-dashboard",
@@ -19892,9 +20008,18 @@
       "suitePaths": [],
       "historicalStatus": "خارج النطاق السابق",
       "historicalQualification": "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس",
-      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
-      "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "functionalCoverage": "FUNCTIONAL_COVERAGE_OPEN",
+      "qualification": {
+        "status": "FUNCTIONAL_COVERAGE_OPEN",
+        "sourceAssessment": {
+          "date": "2026-11-30",
+          "evidence": "target/demo-screen-coverage-20261127/application-source/6927.76764461.js",
+          "scope": "Dated downloaded application source only; no new live pass",
+          "finding": "ConcreteDashboards daily-production/monthly-production, dated top-drivers and customer projects-position feed independent sections. Project colors distinguish consumed-equal/over/under quantity; no current Concrete activity financial evidence established."
+        },
+        "remaining": "Use existing owned Concrete reservation/casting lifecycle under a verified Concrete branch; verify production, driver, project and stock quantities plus filter/empty/restoration behavior. Do not infer qualification from Public-profile observations."
+      },
+      "remainingReview": "Use existing owned Concrete reservation/casting lifecycle under a verified Concrete branch; verify production, driver, project and stock quantities plus filter/empty/restoration behavior. Do not infer qualification from Public-profile observations."
     },
     {
       "route": "/agentItinerary",
@@ -21227,15 +21352,42 @@
         "buttons": [],
         "inputs": []
       },
-      "documentedTestClasses": [],
+      "documentedTestClasses": [
+        "CoverageTest.SubscriptionDataReadbackTest"
+      ],
       "candidateTestClassesRequiringReview": [],
-      "selectedMethodFamilies": [],
-      "suitePaths": [],
+      "selectedMethodFamilies": [
+        "CoverageTest.SubscriptionDataReadbackTest#companyAndPlanIdentityMatchLoadedSubscription",
+        "CoverageTest.SubscriptionDataReadbackTest#displayedSubscriptionDatesMatchCurrentProfile",
+        "CoverageTest.SubscriptionDataReadbackTest#nativeQuotaCardShowsIndependentRemainingCalculationAndRestoresChart"
+      ],
+      "suitePaths": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/settings/all-testng.xml",
+        "suites/modules/settings/subscription-data-readback-testng.xml"
+      ],
       "historicalStatus": "خارج النطاق السابق",
       "historicalQualification": "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس",
-      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
-      "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
+      "qualification": {
+        "status": "PARTIAL_LIVE_QUALIFICATION",
+        "run": "f789af4f-7092-4c30-ba69-5094e7ee5095",
+        "sourceMethodFamilies": 3,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0,
+        "cleaned": true,
+        "scope": "Legacy layout company/plan identity and dates, three native quota-card flips with independent plan-minus-used calculation and restored chart; values unchanged.",
+        "remaining": "Alternate new subscription layout, other quotas, permissions and business boundaries remain unqualified.",
+        "previousAttempt": {
+          "run": "637a0ae1-c5ca-4bdd-903c-07e59847c6e4",
+          "executed": 0,
+          "cleaned": true,
+          "classification": "Frozen build/catalogue incompatibility; setup failure"
+        },
+        "assessedAt": "2026-11-30"
+      },
+      "remainingReview": "Alternate new subscription layout, other quotas, permissions and business boundaries remain unqualified."
     },
     {
       "route": "/posConfigurations",
@@ -21709,15 +21861,36 @@
           }
         ]
       },
-      "documentedTestClasses": [],
+      "documentedTestClasses": [
+        "CoverageTest.SnaPosConfigurationReadbackTest"
+      ],
       "candidateTestClassesRequiringReview": [],
-      "selectedMethodFamilies": [],
-      "suitePaths": [],
+      "selectedMethodFamilies": [
+        "CoverageTest.SnaPosConfigurationReadbackTest#fetchAndSaveAvailabilityMatchesSelectedIntegrationAndMappings",
+        "CoverageTest.SnaPosConfigurationReadbackTest#renderedMappingRowsMatchLoadedNamesAccountsAndActiveFlags",
+        "CoverageTest.SnaPosConfigurationReadbackTest#reopeningPreservesLoadedIntegrationAndMappingState"
+      ],
+      "suitePaths": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/settings/all-testng.xml",
+        "suites/modules/settings/sna-pos-configuration-readback-testng.xml"
+      ],
       "historicalStatus": "NO_HISTORICAL_MAPPING",
       "historicalQualification": "",
-      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
-      "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
+      "qualification": {
+        "status": "PARTIAL_LIVE_QUALIFICATION",
+        "run": "8969b6f5-917d-43e5-8bc5-f71e6428d82d",
+        "sourceMethodFamilies": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "cleaned": true,
+        "scope": "Unconfigured Demo readback: disabled fetch/save, exact table headings/empty row, unchanged loaded state after reopen. No fetch, save or integration provisioning.",
+        "remaining": "Configured integration/mapping rows and external synchronization require suitable owned integration setup; no credentials invented or global setup changed.",
+        "assessedAt": "2026-11-30"
+      },
+      "remainingReview": "Configured integration/mapping rows and external synchronization require suitable owned integration setup; no credentials invented or global setup changed."
     },
     {
       "route": "/actions",
@@ -31036,6 +31209,8 @@
         "SpecialSalesTest.RestaurantAdditionalTaxOrderTest",
         "SpecialSalesTest.RestaurantAdditionalTaxReturnTest",
         "SpecialSalesTest.RestaurantAdditionalTaxSmokeTest",
+        "SpecialSalesTest.RestaurantBulkInvoicePreviewContentTest",
+        "SpecialSalesTest.RestaurantDashboardContentTest",
         "SpecialSalesTest.RestaurantItemBasedAdditionalTaxTest",
         "SpecialSalesTest.RestaurantMinimumAdditionalTaxTest",
         "SpecialSalesTest.RestaurantProfitReportTest",
@@ -32838,30 +33013,116 @@
         ]
       },
       "documentedTestClasses": [
-        "Invoice.BulkInvoicePreviewContentTest"
+        "SpecialSalesTest.BulkInvoicePreviewContentTest",
+        "SpecialSalesTest.RestaurantBulkInvoicePreviewContentTest"
       ],
       "candidateTestClassesRequiringReview": [],
       "selectedMethodFamilies": [
-        "Invoice.BulkInvoicePreviewContentTest#emptyRangeClearsPreviousTotalsAndRestoredRangeRecalculates",
-        "Invoice.BulkInvoicePreviewContentTest#exactCodeIncludesOnlySelectedOwnedInvoice",
-        "Invoice.BulkInvoicePreviewContentTest#inclusiveCodeRangeSumsBothOwnedInvoices"
+        "SpecialSalesTest.BulkInvoicePreviewContentTest#emptyRangeClearsPreviousTotalsAndRestoredRangeRecalculates",
+        "SpecialSalesTest.BulkInvoicePreviewContentTest#exactCodeIncludesOnlySelectedOwnedInvoice",
+        "SpecialSalesTest.BulkInvoicePreviewContentTest#inclusiveCodeRangeSumsBothOwnedInvoices",
+        "SpecialSalesTest.RestaurantBulkInvoicePreviewContentTest#emptyRangeClearsPreviousTotalsAndRestoredRangeRecalculates",
+        "SpecialSalesTest.RestaurantBulkInvoicePreviewContentTest#exactCodeIncludesOnlySelectedOwnedInvoice",
+        "SpecialSalesTest.RestaurantBulkInvoicePreviewContentTest#inclusiveCodeRangeSumsBothOwnedInvoices"
       ],
       "suitePaths": [
+        "suites/business/restaurant/all-testng.xml",
+        "suites/business/restaurant/restaurant-bulk-invoice-preview-content-testng.xml",
         "suites/levels/regression-testng.xml",
         "suites/modules/accounting/all-testng.xml",
         "suites/modules/accounting/bulk-invoice-preview-content-testng.xml"
       ],
       "historicalStatus": "خارج النطاق السابق",
       "historicalQualification": "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس",
-      "functionalCoverage": "LIVE_QUALIFICATION_RUNNING",
+      "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
       "qualification": {
-        "status": "LIVE_QUALIFICATION_RUNNING",
-        "run": "5b450556-9255-402e-a6de-8d6b53a7e75e",
-        "sourceMethodFamilies": 3,
-        "scope": "Read-only aggregate of two native owned cash invoices: exact/inclusive code ranges, empty-result clearing/restoration, independent amounts/payment totals and unchanged source documents. No posting.",
-        "remaining": "Final qualification/cleanup pending. Posting, negative validation, date boundaries, permissions and other policies remain open."
+        "status": "PARTIAL_LIVE_QUALIFICATION",
+        "run": "01bfdc24-b552-4c12-9531-816bf1027bf7",
+        "sourceMethodFamilies": 6,
+        "scope": "Across the listed runs: POS and completed external restaurant exact/inclusive code ranges, zero-result clearing, native empty warning, restoration, independent net/VAT/payment totals and invariant source documents. No bulk posting.",
+        "remaining": "Other restaurant order types, discounts, additional tax, date/permission boundaries and posting remain unqualified. Preview cases expose no bulk-post action.",
+        "passed": 1,
+        "skipped": 0,
+        "cleaned": true,
+        "historicalAttempts": [
+          {
+            "run": "5b450556-9255-402e-a6de-8d6b53a7e75e",
+            "classification": "Invalid ordinary-sales source assumption; not an application defect",
+            "cleaned": true
+          },
+          {
+            "run": "94723c1b-a309-4337-bd50-1931c2497a1f",
+            "classification": "POS inclusive net displayed as salesTotal; pre-tax expectation incorrect",
+            "broken": 3,
+            "cleaned": true
+          },
+          {
+            "run": "a48a444b-3032-4732-9618-4dc82379d502",
+            "classification": "Source quantity click intercepted; no aggregate assertions",
+            "broken": 3,
+            "cleaned": true
+          }
+        ],
+        "restaurant": {
+          "run": "01bfdc24-b552-4c12-9531-816bf1027bf7",
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "cleaned": true,
+          "qualifiedMethodFamilies": 3,
+          "scope": "One empty-result replay plus two previously successful exact/inclusive cases; see evidenceRuns."
+        },
+        "failed": 0,
+        "qualifiedMethodFamilies": 6,
+        "latestRunScope": "Restaurant empty-result clearing/warning acknowledgement/restoration only; one case.",
+        "evidenceRuns": [
+          {
+            "run": "b99bbe00-1b19-47f8-9ae7-ffb8b781c0f1",
+            "channel": "POS",
+            "passed": 2,
+            "broken": 1,
+            "cleaned": true,
+            "qualificationScope": "Exact/inclusive net/VAT/payment cases only; original empty-case NPE retained."
+          },
+          {
+            "run": "e109750e-343c-49b3-8af0-ad84ecf88746",
+            "channel": "POS",
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "cleaned": true,
+            "qualificationScope": "Only corrected empty-result clearing/warning/restoration case; passed cases not repeated."
+          },
+          {
+            "run": "80a34a75-04aa-496a-916a-460b0dbcab06",
+            "channel": "Restaurant",
+            "passed": 2,
+            "broken": 1,
+            "cleaned": true,
+            "qualificationScope": "Exact/inclusive net/VAT/payment cases only; original empty-case NPE retained."
+          },
+          {
+            "run": "01bfdc24-b552-4c12-9531-816bf1027bf7",
+            "channel": "Restaurant",
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "cleaned": true,
+            "qualificationScope": "Only corrected empty-result clearing/warning/restoration case; passed cases not repeated."
+          }
+        ],
+        "pos": {
+          "run": "e109750e-343c-49b3-8af0-ad84ecf88746",
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "cleaned": true,
+          "qualifiedMethodFamilies": 3,
+          "scope": "One empty-result replay plus two previously successful exact/inclusive cases; see evidenceRuns."
+        },
+        "assessedAt": "2026-11-30"
       },
-      "remainingReview": "Final qualification/cleanup pending. Posting, negative validation, date boundaries, permissions and other policies remain open."
+      "remainingReview": "Other restaurant order types, discounts, additional tax, date/permission boundaries and posting remain unqualified. Preview cases expose no bulk-post action."
     },
     {
       "route": "/sendInvoiceToZatca",

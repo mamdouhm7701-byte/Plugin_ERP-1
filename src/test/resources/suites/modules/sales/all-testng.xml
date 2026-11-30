@@ -62,6 +62,12 @@
                     <include name="incomeStatementRevenueParentEqualsOnlyItsOwnPostedChild" />
                 </methods>
             </class>
+            <class name="Invoice.HomeDashboardContentTest">
+                <methods>
+                    <include name="creditInvoiceDoesNotInflateUnrelatedHomeFinancialCards" />
+                    <include name="nativeCreditInvoiceContributesIndependentNetToHomeSalesCard" />
+                </methods>
+            </class>
             <class name="Invoice.InvoiceListTestCases">
                 <methods>
                     <include name="BroadValidInvoiceDateRangeKeepsTheInvoiceListAvailable" />

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="7" passed="7" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-11-30T15:57:37 EET" name="Command line suite" finished-at="2026-11-30T15:57:38 EET" duration-ms="449">
+    <groups>
+    </groups>
+    <test started-at="2026-11-30T15:57:37 EET" name="Command line test" finished-at="2026-11-30T15:57:38 EET" duration-ms="449">
+      <class name="Purches.PurchaseMovementRecoveryTest">
+        <test-method signature="identifiedOwnedUpdateRecoversWithoutListingOtherDocuments()[pri:0, instance:Purches.PurchaseMovementRecoveryTest@6995bf68]" started-at="2026-11-30T15:57:38 EET" name="identifiedOwnedUpdateRecoversWithoutListingOtherDocuments" finished-at="2026-11-30T15:57:38 EET" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- identifiedOwnedUpdateRecoversWithoutListingOtherDocuments -->
+      </class> <!-- Purches.PurchaseMovementRecoveryTest -->
+      <class name="Purches.CostV2FixturePrefixTest">
+        <test-method signature="customPrefixCanResumeOwnedJournal()[pri:0, instance:Purches.CostV2FixturePrefixTest@7ac0e420]" started-at="2026-11-30T15:57:37 EET" name="customPrefixCanResumeOwnedJournal" finished-at="2026-11-30T15:57:37 EET" duration-ms="94" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- customPrefixCanResumeOwnedJournal -->
+        <test-method signature="customPrefixKeepsOwnershipAndCleanup()[pri:0, instance:Purches.CostV2FixturePrefixTest@7ac0e420]" started-at="2026-11-30T15:57:37 EET" name="customPrefixKeepsOwnershipAndCleanup" finished-at="2026-11-30T15:57:37 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- customPrefixKeepsOwnershipAndCleanup -->
+        <test-method signature="rejectsUnrecognizedPrefixBeforeBrowserAccess()[pri:0, instance:Purches.CostV2FixturePrefixTest@7ac0e420]" started-at="2026-11-30T15:57:37 EET" name="rejectsUnrecognizedPrefixBeforeBrowserAccess" finished-at="2026-11-30T15:57:37 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectsUnrecognizedPrefixBeforeBrowserAccess -->
+      </class> <!-- Purches.CostV2FixturePrefixTest -->
+      <class name="Purches.PurchaseOwnershipCleanupTest">
+        <test-method signature="checksIdentityBeforeFirstDeletion()[pri:0, instance:Purches.PurchaseOwnershipCleanupTest@4c51cf28]" started-at="2026-11-30T15:57:38 EET" name="checksIdentityBeforeFirstDeletion" finished-at="2026-11-30T15:57:38 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- checksIdentityBeforeFirstDeletion -->
+        <test-method signature="rejectsSalesDocumentWithChangedItemIdentity()[pri:0, instance:Purches.PurchaseOwnershipCleanupTest@4c51cf28]" started-at="2026-11-30T15:57:38 EET" name="rejectsSalesDocumentWithChangedItemIdentity" finished-at="2026-11-30T15:57:38 EET" duration-ms="93" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectsSalesDocumentWithChangedItemIdentity -->
+        <test-method signature="rejectsSalesDocumentWithChangedStoreIdentity()[pri:0, instance:Purches.PurchaseOwnershipCleanupTest@4c51cf28]" started-at="2026-11-30T15:57:38 EET" name="rejectsSalesDocumentWithChangedStoreIdentity" finished-at="2026-11-30T15:57:38 EET" duration-ms="60" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectsSalesDocumentWithChangedStoreIdentity -->
+      </class> <!-- Purches.PurchaseOwnershipCleanupTest -->
+    </test> <!-- Command line test -->
+  </suite> <!-- Command line suite -->
+</testng-results>

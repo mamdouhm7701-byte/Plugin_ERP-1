@@ -1,0 +1,9 @@
+{
+  "journal": "6966159c-2ef",
+  "prefix": "COST_V2_TEST-",
+  "errorType": "AssertionError",
+  "caseId": "COST-V2-RECOVERY",
+  "errorDetail": "expected [PricesAverage] but found [null]",
+  "versionEvidence": "User-directed continuation on mission-designated V2 environment; no UI version flag",
+  "status": "Failed \u2013 Needs Classification"
+}

@@ -123,8 +123,8 @@ final class CleanupRunCatalog {
                     if (!name.matches("business-[a-f0-9]{16}")
                             || !file.getFileName().toString().equals(name.substring(9) + ".json"))
                         throw new IllegalArgumentException("Registry identity");
-                    String owner = "QA-BUS-" + name.substring(9);
-                    if (!owner.equals(state.getString("owner")))
+                    String owner = state.getString("owner");
+                    if (!Set.of("QA-BUS-"+name.substring(9),"COST_V2_TEST-"+name.substring(9)).contains(owner))
                         throw new IllegalArgumentException("Registry owner");
                     Path profileFile =
                             project.resolve("config/branch-profiles/" + name + ".properties");

@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="15" total="20" passed="4" failed="1" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-11-30T21:23:12 EET" name="Command line suite" finished-at="2026-11-30T21:31:41 EET" duration-ms="508822">
+    <groups>
+      <group name="cost-v2">
+        <method signature="CostV2InventoryLifecycle.costAndStockLifecycle(StoreTest.StoreMovementKind)[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d]" name="costAndStockLifecycle" class="StoreTest.CostV2InventoryLifecycle"/>
+      </group> <!-- cost-v2 -->
+      <group name="cost-stock-lifecycle">
+        <method signature="CostV2InventoryLifecycle.costAndStockLifecycle(StoreTest.StoreMovementKind)[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d]" name="costAndStockLifecycle" class="StoreTest.CostV2InventoryLifecycle"/>
+      </group> <!-- cost-stock-lifecycle -->
+      <group name="inventory-module">
+        <method signature="CostV2InventoryLifecycle.costAndStockLifecycle(StoreTest.StoreMovementKind)[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d]" name="costAndStockLifecycle" class="StoreTest.CostV2InventoryLifecycle"/>
+      </group> <!-- inventory-module -->
+    </groups>
+    <test started-at="2026-11-30T21:23:12 EET" name="Command line test" finished-at="2026-11-30T21:31:41 EET" duration-ms="508822">
+      <class name="StoreTest.CostV2InventoryLifecycle">
+        <test-method is-config="true" signature="awaitStoreSession()[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d]" started-at="2026-11-30T21:23:12 EET" name="awaitStoreSession" finished-at="2026-11-30T21:24:10 EET" duration-ms="57548" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- awaitStoreSession -->
+        <test-method is-config="true" signature="setup()[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d]" started-at="2026-11-30T21:24:10 EET" name="setup" finished-at="2026-11-30T21:24:10 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setup -->
+        <test-method is-config="true" signature="verifyProfileBeforeScenario()[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d]" started-at="2026-11-30T21:24:10 EET" name="verifyProfileBeforeScenario" finished-at="2026-11-30T21:24:10 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyProfileBeforeScenario -->
+        <test-method is-config="true" signature="beginStoreScenario()[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d]" started-at="2026-11-30T21:24:10 EET" name="beginStoreScenario" finished-at="2026-11-30T21:24:10 EET" duration-ms="28" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- beginStoreScenario -->
+        <test-method signature="costAndStockLifecycle(StoreTest.StoreMovementKind)[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d]" started-at="2026-11-30T21:24:10 EET" name="costAndStockLifecycle" data-provider="movements" finished-at="2026-11-30T21:24:51 EET" duration-ms="40877" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[ADDITION]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- costAndStockLifecycle -->
+        <test-method is-config="true" signature="cleanStoreScenario(org.testng.ITestResult)[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d]" started-at="2026-11-30T21:24:51 EET" name="cleanStoreScenario" finished-at="2026-11-30T21:24:51 EET" duration-ms="18" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=costAndStockLifecycle status=SUCCESS method=CostV2InventoryLifecycle.costAndStockLifecycle(StoreTest.StoreMovementKind)[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanStoreScenario -->
+        <test-method is-config="true" signature="verifyProfileAfterScenario()[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d]" started-at="2026-11-30T21:24:51 EET" name="verifyProfileAfterScenario" finished-at="2026-11-30T21:24:51 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyProfileAfterScenario -->
+        <test-method is-config="true" signature="verifyProfileBeforeScenario()[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d]" started-at="2026-11-30T21:24:51 EET" name="verifyProfileBeforeScenario" finished-at="2026-11-30T21:24:51 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyProfileBeforeScenario -->
+        <test-method is-config="true" signature="beginStoreScenario()[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d]" started-at="2026-11-30T21:24:51 EET" name="beginStoreScenario" finished-at="2026-11-30T21:24:51 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- beginStoreScenario -->
+        <test-method signature="costAndStockLifecycle(StoreTest.StoreMovementKind)[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d]" started-at="2026-11-30T21:24:51 EET" name="costAndStockLifecycle" data-provider="movements" finished-at="2026-11-30T21:25:38 EET" duration-ms="47281" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[MANUFACTURING]]>
+              </value>
+            </param>
+          </params>
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[create cost difference -80; update-quantity cost difference -80 expected [true] but found [false]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: create cost difference -80; update-quantity cost difference -80 expected [true] but found [false]
+at org.testng.Assert.fail(Assert.java:111)
+at org.testng.Assert.failNotEquals(Assert.java:1590)
+at org.testng.Assert.assertTrue(Assert.java:57)
+at StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle(CostV2InventoryLifecycle.java:101)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+at org.testng.TestRunner.privateRun(TestRunner.java:741)
+at org.testng.TestRunner.run(TestRunner.java:616)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.testng.TestNG.privateMain(TestNG.java:1430)
+at org.testng.TestNG.main(TestNG.java:1394)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- costAndStockLifecycle -->
+        <test-method is-config="true" signature="cleanStoreScenario(org.testng.ITestResult)[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d]" started-at="2026-11-30T21:25:38 EET" name="cleanStoreScenario" finished-at="2026-11-30T21:25:38 EET" duration-ms="110" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=costAndStockLifecycle status=FAILURE method=CostV2InventoryLifecycle.costAndStockLifecycle(StoreTest.StoreMovementKind)[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanStoreScenario -->
+        <test-method is-config="true" signature="verifyProfileAfterScenario()[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d]" started-at="2026-11-30T21:25:38 EET" name="verifyProfileAfterScenario" finished-at="2026-11-30T21:25:38 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyProfileAfterScenario -->
+        <test-method is-config="true" signature="verifyProfileBeforeScenario()[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d]" started-at="2026-11-30T21:25:38 EET" name="verifyProfileBeforeScenario" finished-at="2026-11-30T21:25:38 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyProfileBeforeScenario -->
+        <test-method is-config="true" signature="beginStoreScenario()[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d]" started-at="2026-11-30T21:25:38 EET" name="beginStoreScenario" finished-at="2026-11-30T21:25:38 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- beginStoreScenario -->
+        <test-method signature="costAndStockLifecycle(StoreTest.StoreMovementKind)[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d]" started-at="2026-11-30T21:25:38 EET" name="costAndStockLifecycle" data-provider="movements" finished-at="2026-11-30T21:26:06 EET" duration-ms="28300" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[EXCHANGE]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- costAndStockLifecycle -->
+        <test-method is-config="true" signature="cleanStoreScenario(org.testng.ITestResult)[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d]" started-at="2026-11-30T21:26:06 EET" name="cleanStoreScenario" finished-at="2026-11-30T21:26:06 EET" duration-ms="15" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=costAndStockLifecycle status=SUCCESS method=CostV2InventoryLifecycle.costAndStockLifecycle(StoreTest.StoreMovementKind)[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanStoreScenario -->
+        <test-method is-config="true" signature="verifyProfileAfterScenario()[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d]" started-at="2026-11-30T21:26:06 EET" name="verifyProfileAfterScenario" finished-at="2026-11-30T21:26:06 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyProfileAfterScenario -->
+        <test-method is-config="true" signature="verifyProfileBeforeScenario()[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d]" started-at="2026-11-30T21:26:06 EET" name="verifyProfileBeforeScenario" finished-at="2026-11-30T21:26:06 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyProfileBeforeScenario -->
+        <test-method is-config="true" signature="beginStoreScenario()[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d]" started-at="2026-11-30T21:26:06 EET" name="beginStoreScenario" finished-at="2026-11-30T21:26:06 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- beginStoreScenario -->
+        <test-method signature="costAndStockLifecycle(StoreTest.StoreMovementKind)[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d]" started-at="2026-11-30T21:26:06 EET" name="costAndStockLifecycle" data-provider="movements" finished-at="2026-11-30T21:26:35 EET" duration-ms="28129" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[DAMAGE]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- costAndStockLifecycle -->
+        <test-method is-config="true" signature="cleanStoreScenario(org.testng.ITestResult)[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d]" started-at="2026-11-30T21:26:35 EET" name="cleanStoreScenario" finished-at="2026-11-30T21:26:35 EET" duration-ms="9" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=costAndStockLifecycle status=SUCCESS method=CostV2InventoryLifecycle.costAndStockLifecycle(StoreTest.StoreMovementKind)[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanStoreScenario -->
+        <test-method is-config="true" signature="verifyProfileAfterScenario()[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d]" started-at="2026-11-30T21:26:35 EET" name="verifyProfileAfterScenario" finished-at="2026-11-30T21:26:35 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyProfileAfterScenario -->
+        <test-method is-config="true" signature="verifyProfileBeforeScenario()[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d]" started-at="2026-11-30T21:26:35 EET" name="verifyProfileBeforeScenario" finished-at="2026-11-30T21:26:35 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyProfileBeforeScenario -->
+        <test-method is-config="true" signature="beginStoreScenario()[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d]" started-at="2026-11-30T21:26:35 EET" name="beginStoreScenario" finished-at="2026-11-30T21:26:35 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- beginStoreScenario -->
+        <test-method signature="costAndStockLifecycle(StoreTest.StoreMovementKind)[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d]" started-at="2026-11-30T21:26:35 EET" name="costAndStockLifecycle" data-provider="movements" finished-at="2026-11-30T21:27:34 EET" duration-ms="59801" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[TRANSFER]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- costAndStockLifecycle -->
+        <test-method is-config="true" signature="cleanStoreScenario(org.testng.ITestResult)[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d]" started-at="2026-11-30T21:27:34 EET" name="cleanStoreScenario" finished-at="2026-11-30T21:27:34 EET" duration-ms="13" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=costAndStockLifecycle status=SUCCESS method=CostV2InventoryLifecycle.costAndStockLifecycle(StoreTest.StoreMovementKind)[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanStoreScenario -->
+        <test-method is-config="true" signature="verifyProfileAfterScenario()[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d]" started-at="2026-11-30T21:27:34 EET" name="verifyProfileAfterScenario" finished-at="2026-11-30T21:27:34 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyProfileAfterScenario -->
+        <test-method is-config="true" signature="retryStoreCleanup()[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d]" started-at="2026-11-30T21:27:34 EET" name="retryStoreCleanup" finished-at="2026-11-30T21:31:41 EET" duration-ms="246282" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[java.lang.AssertionError: Fixture cleanup failed: QA-ST-store-2-090df844-f6b [Stores/4c69c56cfebdd691]: Fixture delete Stores: {"status":500,"detail":"An error occurred while saving the entity changes. See the inner exception for details."}; QA-ST-account-sub-store-2-090df844-f6b [Accounts/83c1d698e4b676f2]: waiting for dependent fixture cleanup; QA-ST-account-main-pool-store-2-0-090df844-f6b [Accounts/d52ff38e52738cd4]: waiting for dependent fixture cleanup; QA-ST-store-1-090df844-f6b [Stores/e2d437016b6df078]: Fixture delete Stores: {"status":500,"detail":"An error occurred while saving the entity changes. See the inner exception for details."}; QA-ST-account-sub-store-1-090df844-f6b [Accounts/4cdd338226cc13a5]: waiting for dependent fixture cleanup; QA-ST-account-main-pool-store-1-0-090df844-f6b [Accounts/a2edc36efa30182b]: waiting for dependent fixture cleanup]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: java.lang.AssertionError: Fixture cleanup failed: QA-ST-store-2-090df844-f6b [Stores/4c69c56cfebdd691]: Fixture delete Stores: {"status":500,"detail":"An error occurred while saving the entity changes. See the inner exception for details."}; QA-ST-account-sub-store-2-090df844-f6b [Accounts/83c1d698e4b676f2]: waiting for dependent fixture cleanup; QA-ST-account-main-pool-store-2-0-090df844-f6b [Accounts/d52ff38e52738cd4]: waiting for dependent fixture cleanup; QA-ST-store-1-090df844-f6b [Stores/e2d437016b6df078]: Fixture delete Stores: {"status":500,"detail":"An error occurred while saving the entity changes. See the inner exception for details."}; QA-ST-account-sub-store-1-090df844-f6b [Accounts/4cdd338226cc13a5]: waiting for dependent fixture cleanup; QA-ST-account-main-pool-store-1-0-090df844-f6b [Accounts/a2edc36efa30182b]: waiting for dependent fixture cleanup
+at StoreTest.StoreScenarioTest.retryStoreCleanup(StoreScenarioTest.java:322)
+at StoreTest.CostV2InventoryLifecycle.retryStoreCleanup(CostV2InventoryLifecycle.java:159)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassConfigurations(TestMethodWorker.java:238)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassMethods(TestMethodWorker.java:223)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:137)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+at org.testng.TestRunner.privateRun(TestRunner.java:741)
+at org.testng.TestRunner.run(TestRunner.java:616)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.testng.TestNG.privateMain(TestNG.java:1430)
+at org.testng.TestNG.main(TestNG.java:1394)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- retryStoreCleanup -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:StoreTest.CostV2InventoryLifecycle@115667d]" started-at="2026-11-30T21:31:41 EET" name="tearDown" finished-at="2026-11-30T21:31:41 EET" duration-ms="135" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- StoreTest.CostV2InventoryLifecycle -->
+    </test> <!-- Command line test -->
+  </suite> <!-- Command line suite -->
+</testng-results>

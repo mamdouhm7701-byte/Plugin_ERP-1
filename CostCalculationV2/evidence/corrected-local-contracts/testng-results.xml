@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="10" passed="10" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-11-30T21:00:14 EET" name="Command line suite" finished-at="2026-11-30T21:00:15 EET" duration-ms="375">
+    <groups>
+    </groups>
+    <test started-at="2026-11-30T21:00:14 EET" name="Command line test" finished-at="2026-11-30T21:00:15 EET" duration-ms="375">
+      <class name="CostCalculationV2.CostOracleTest">
+        <test-method signature="acceptedTransferConservesValueAtSourceCost()[pri:0, instance:CostCalculationV2.CostOracleTest@5a709816]" started-at="2026-11-30T21:00:14 EET" name="acceptedTransferConservesValueAtSourceCost" finished-at="2026-11-30T21:00:15 EET" duration-ms="49" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- acceptedTransferConservesValueAtSourceCost -->
+        <test-method signature="ambiguousHistoryIsRejected()[pri:0, instance:CostCalculationV2.CostOracleTest@5a709816]" started-at="2026-11-30T21:00:15 EET" name="ambiguousHistoryIsRejected" finished-at="2026-11-30T21:00:15 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ambiguousHistoryIsRejected -->
+        <test-method signature="bomUsesComponentQuantitiesAndYield()[pri:0, instance:CostCalculationV2.CostOracleTest@5a709816]" started-at="2026-11-30T21:00:15 EET" name="bomUsesComponentQuantitiesAndYield" finished-at="2026-11-30T21:00:15 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- bomUsesComponentQuantitiesAndYield -->
+        <test-method signature="historicalEditAndDelete(CostCalculationV2.CostOracle$Policy,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:CostCalculationV2.CostOracleTest@5a709816]" started-at="2026-11-30T21:00:15 EET" name="historicalEditAndDelete" data-provider="policies" finished-at="2026-11-30T21:00:15 EET" duration-ms="7" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[AVERAGE]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[15]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[20]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[10]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- historicalEditAndDelete -->
+        <test-method signature="historicalEditAndDelete(CostCalculationV2.CostOracle$Policy,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:CostCalculationV2.CostOracleTest@5a709816]" started-at="2026-11-30T21:00:15 EET" name="historicalEditAndDelete" data-provider="policies" finished-at="2026-11-30T21:00:15 EET" duration-ms="2" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[LAST_PRICE]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[20]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[30]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[10]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- historicalEditAndDelete -->
+        <test-method signature="negativeSaleRetainsLastKnownUnitCost()[pri:0, instance:CostCalculationV2.CostOracleTest@5a709816]" started-at="2026-11-30T21:00:15 EET" name="negativeSaleRetainsLastKnownUnitCost" finished-at="2026-11-30T21:00:15 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- negativeSaleRetainsLastKnownUnitCost -->
+      </class> <!-- CostCalculationV2.CostOracleTest -->
+      <class name="Invoice.CostV2SalesPrefixTest">
+        <test-method signature="resumesAndCleansCustomPrefix()[pri:0, instance:Invoice.CostV2SalesPrefixTest@4b14918a]" started-at="2026-11-30T21:00:15 EET" name="resumesAndCleansCustomPrefix" finished-at="2026-11-30T21:00:15 EET" duration-ms="25" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- resumesAndCleansCustomPrefix -->
+      </class> <!-- Invoice.CostV2SalesPrefixTest -->
+      <class name="Purches.CostV2FixturePrefixTest">
+        <test-method signature="customPrefixCanResumeOwnedJournal()[pri:0, instance:Purches.CostV2FixturePrefixTest@4748a0f9]" started-at="2026-11-30T21:00:15 EET" name="customPrefixCanResumeOwnedJournal" finished-at="2026-11-30T21:00:15 EET" duration-ms="93" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- customPrefixCanResumeOwnedJournal -->
+        <test-method signature="customPrefixKeepsOwnershipAndCleanup()[pri:0, instance:Purches.CostV2FixturePrefixTest@4748a0f9]" started-at="2026-11-30T21:00:15 EET" name="customPrefixKeepsOwnershipAndCleanup" finished-at="2026-11-30T21:00:15 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- customPrefixKeepsOwnershipAndCleanup -->
+        <test-method signature="rejectsUnrecognizedPrefixBeforeBrowserAccess()[pri:0, instance:Purches.CostV2FixturePrefixTest@4748a0f9]" started-at="2026-11-30T21:00:15 EET" name="rejectsUnrecognizedPrefixBeforeBrowserAccess" finished-at="2026-11-30T21:00:15 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectsUnrecognizedPrefixBeforeBrowserAccess -->
+      </class> <!-- Purches.CostV2FixturePrefixTest -->
+    </test> <!-- Command line test -->
+  </suite> <!-- Command line suite -->
+</testng-results>

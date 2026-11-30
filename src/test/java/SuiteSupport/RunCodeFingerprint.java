@@ -11,6 +11,7 @@ import java.util.function.Function;
 
 public final class RunCodeFingerprint {
     static final String REFERENCE_PROPERTY = "erp.run.codeFingerprintReference";
+    static final String COST_V2_LEVEL = "XML:suites/features/cost-stock-v2-testng.xml";
 
     private static final List<String> VERIFIED_CLASSES =
             List.of(
@@ -35,11 +36,36 @@ public final class RunCodeFingerprint {
     }
 
     static JSONObject capture(Path project) {
+        if (Boolean.getBoolean("costv2.localOnly")) return captureLocalCost(project);
         try {
             return capture(project, args -> git(project, args));
         } catch (Exception failure) {
             return new JSONObject()
                     .put("available", false)
+                    .put("reason", failure.getClass().getSimpleName());
+        }
+    }
+
+    static JSONObject captureLocalCost(Path project) {
+        try {
+            var sources = new JSONObject();
+            var loaded = new JSONObject();
+            for (String name : List.of("CostCalculationV2/CostOracle", "CostCalculationV2/CostV2Session",
+                    "Purches/CostV2PurchaseSmoke", "Purches/CostV2PurchaseLifecycle",
+                    "StoreTest/CostV2InventoryLifecycle", "Purches/PurchaseTestData",
+                    "Invoice/SalesWorkflow", "StoreTest/StoreTestData",
+                    "SuiteSupport/BusinessBranchPreparation", "SuiteSupport/BusinessBranchCleanup")) {
+                byte[] source = Files.readAllBytes(project.resolve("src/test/java/" + name + ".java"));
+                sources.put(name, HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(source)));
+                try (var bytes = RunCodeFingerprint.class.getClassLoader().getResourceAsStream(name + ".class")) {
+                    if (bytes == null) throw new IllegalStateException("Missing Cost V2 compiled class");
+                    loaded.put(name, HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes.readAllBytes())));
+                }
+            }
+            return new JSONObject().put("available", true).put("mode", "LOCAL_COST_V2_NO_GIT")
+                    .put("sourceSha256", sources).put("loadedClassSha256", loaded);
+        } catch (Exception failure) {
+            return new JSONObject().put("available", false).put("mode", "LOCAL_COST_V2_NO_GIT")
                     .put("reason", failure.getClass().getSimpleName());
         }
     }
@@ -96,6 +122,11 @@ public final class RunCodeFingerprint {
     }
 
     static List<String> differences(JSONObject reference, JSONObject actual) {
+        if ("LOCAL_COST_V2_NO_GIT".equals(reference.optString("mode"))
+                || "LOCAL_COST_V2_NO_GIT".equals(actual.optString("mode"))) {
+            return reference.optBoolean("available") && actual.optBoolean("available")
+                    && reference.similar(actual) ? List.of() : List.of("Local Cost V2 fingerprint mismatch");
+        }
         if (!reference.optBoolean("available") || !actual.optBoolean("available"))
             return List.of("Git fingerprint unavailable");
 

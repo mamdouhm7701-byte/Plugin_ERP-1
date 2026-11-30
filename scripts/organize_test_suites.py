@@ -86,7 +86,7 @@ for item in source:
     if short.startswith("MediatorSystem"): module,module_ar="dealers","المتعاملون"
     if short == "AnalyticalCustomerReportSelectionTest": module,module_ar="dealers","المتعاملون"
     if short == "ZatcaSendDraftCoverageTest": module,module_ar="accounting","الحسابات العامة"
-    if short == "BulkInvoicePreviewContentTest": module,module_ar="accounting","الحسابات العامة"
+    if short in ("BulkInvoicePreviewContentTest", "RestaurantBulkInvoicePreviewContentTest"): module,module_ar="accounting","الحسابات العامة"
     data = metadata.get(name, {})
     label = data.get("screen", short)
     if item["hr"]: label = short.removeprefix("Hr").removesuffix("Test")
@@ -105,6 +105,9 @@ for item in source:
     if short == "SubscriptionDataReadbackTest": label = "بيانات الاشتراك — العرض والحصص"
     if short == "SnaPosConfigurationReadbackTest": label = "إعداد سناب بوز — قراءة الإعدادات"
     if short == "BulkInvoicePreviewContentTest": label = "تجميع الفواتير — معاينة الحساب"
+    if short == "RestaurantBulkInvoicePreviewContentTest": label = "تجميع فواتير المطعم — معاينة الحساب"
+    if short == "RestaurantDashboardContentTest": label = "إحصائيات المطعم — القيم والفترة"
+    if short == "HomeDashboardContentTest": label = "الصفحة الرئيسية — البطاقات المالية"
     if short == "HrHomeNavigationTest": label = "الصفحة الرئيسية — شؤون الموظفين"
     if short == "SalesDashboardContentTest": label = "إحصائيات المبيعات"
     if short == "PurchaseDashboardContentTest": label = "إحصائيات المشتريات"

@@ -34,7 +34,7 @@ final class SalesFixtureCreation {
     Record create(String key, String endpoint, Map<String, Object> values) {
 
         if (fixtures.containsKey(key)) return fixtures.get(key);
-        String name = key.startsWith("QA-SL-") ? key : "QA-SL-" + key + "-" + suffix;
+        String name = key.startsWith(data.prefix) ? key : data.prefix + key + "-" + suffix;
         boolean invoice = TestSupport.InvoiceCreationGuard.invoice(endpoint);
         if (invoice) {
             for (var pending : new ArrayList<>(uncertainDocuments)) {

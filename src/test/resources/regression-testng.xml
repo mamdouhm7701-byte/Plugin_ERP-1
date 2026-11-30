@@ -986,6 +986,12 @@
                     <include name="incomeStatementRevenueParentEqualsOnlyItsOwnPostedChild" />
                 </methods>
             </class>
+            <class name="Invoice.HomeDashboardContentTest">
+                <methods>
+                    <include name="creditInvoiceDoesNotInflateUnrelatedHomeFinancialCards" />
+                    <include name="nativeCreditInvoiceContributesIndependentNetToHomeSalesCard" />
+                </methods>
+            </class>
             <class name="Invoice.InvoiceListTestCases">
                 <methods>
                     <include name="BroadValidInvoiceDateRangeKeepsTheInvoiceListAvailable" />
@@ -1880,6 +1886,19 @@
                     <include name="discountPrecedesAdditionalTax" />
                     <include name="mixedItemsExcludeNonSubjectItemFromAdditionalTax" />
                     <include name="subjectItemAdditionalTaxMatchesIndependentOracle" />
+                </methods>
+            </class>
+            <class name="SpecialSalesTest.RestaurantBulkInvoicePreviewContentTest">
+                <methods>
+                    <include name="emptyRangeClearsPreviousTotalsAndRestoredRangeRecalculates" />
+                    <include name="exactCodeIncludesOnlySelectedOwnedInvoice" />
+                    <include name="inclusiveCodeRangeSumsBothOwnedInvoices" />
+                </methods>
+            </class>
+            <class name="SpecialSalesTest.RestaurantDashboardContentTest">
+                <methods>
+                    <include name="completedExternalOrdersContributeIndependentNetAndTypeCounts" />
+                    <include name="emptyPeriodClearsCountsAndNetAndRestoredPeriodReturnsOwnedOrders" />
                 </methods>
             </class>
             <class name="SpecialSalesTest.RestaurantDiscountReferenceTest">

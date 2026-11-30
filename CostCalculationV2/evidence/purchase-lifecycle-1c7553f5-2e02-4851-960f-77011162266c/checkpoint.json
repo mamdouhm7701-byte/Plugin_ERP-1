@@ -1,0 +1,22 @@
+{
+  "costPolicy": "PricesAverage",
+  "originalBranchId": "6fd031bb4b604e4b",
+  "taxScope": "Exempt items only; taxable costing is not qualified",
+  "journal": "2706a0ae-bd6",
+  "caseId": "COST-V2-PUR-LIFECYCLE-001",
+  "differences": [],
+  "direct": true,
+  "steps": [{
+    "phase": "before",
+    "itemId": "26799757ad31c038",
+    "item": "COST_V2_TEST-case-1-lifecycle-item-a-2706a0ae-bd6",
+    "costDifference": 0,
+    "actualQuantity": 0,
+    "quantityDifference": 0,
+    "expectedQuantity": "0",
+    "expectedCost": "0",
+    "costAssertion": "Compared",
+    "actualCost": 0
+  }],
+  "taxPolicy": "NetBased"
+}

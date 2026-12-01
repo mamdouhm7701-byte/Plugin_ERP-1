@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="15" passed="15" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-01T10:31:24 EET" name="Command line suite" finished-at="2026-12-01T10:31:25 EET" duration-ms="1387">
+    <groups>
+    </groups>
+    <test started-at="2026-12-01T10:31:24 EET" name="Command line test" finished-at="2026-12-01T10:31:25 EET" duration-ms="1387">
+      <class name="Purches.PurchaseRecoveryCleanupTest">
+        <test-method signature="interruptedCleanupJournalsOnlyRemainingOwnedRecords()[pri:0, instance:Purches.PurchaseRecoveryCleanupTest@65045a87]" started-at="2026-12-01T10:31:24 EET" name="interruptedCleanupJournalsOnlyRemainingOwnedRecords" finished-at="2026-12-01T10:31:24 EET" duration-ms="27" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- interruptedCleanupJournalsOnlyRemainingOwnedRecords -->
+        <test-method signature="pageTransitionRetainsAndRecoversThePreviousFailedSave()[pri:0, instance:Purches.PurchaseRecoveryCleanupTest@65045a87]" started-at="2026-12-01T10:31:24 EET" name="pageTransitionRetainsAndRecoversThePreviousFailedSave" finished-at="2026-12-01T10:31:24 EET" duration-ms="130" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- pageTransitionRetainsAndRecoversThePreviousFailedSave -->
+        <test-method signature="recoversLostAccountFromItsTreeWithoutDeletingExistingAccounts()[pri:0, instance:Purches.PurchaseRecoveryCleanupTest@65045a87]" started-at="2026-12-01T10:31:24 EET" name="recoversLostAccountFromItsTreeWithoutDeletingExistingAccounts" finished-at="2026-12-01T10:31:24 EET" duration-ms="16" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- recoversLostAccountFromItsTreeWithoutDeletingExistingAccounts -->
+        <test-method signature="recoversLostResponseForEachSalesDocumentKind(java.lang.String,java.lang.String)[pri:0, instance:Purches.PurchaseRecoveryCleanupTest@65045a87]" started-at="2026-12-01T10:31:24 EET" name="recoversLostResponseForEachSalesDocumentKind" data-provider="lostSalesKinds" finished-at="2026-12-01T10:31:25 EET" duration-ms="93" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Purchases]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Purch]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- recoversLostResponseForEachSalesDocumentKind -->
+        <test-method signature="recoversLostResponseForEachSalesDocumentKind(java.lang.String,java.lang.String)[pri:0, instance:Purches.PurchaseRecoveryCleanupTest@65045a87]" started-at="2026-12-01T10:31:25 EET" name="recoversLostResponseForEachSalesDocumentKind" data-provider="lostSalesKinds" finished-at="2026-12-01T10:31:25 EET" duration-ms="125" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[PurchaseOrders]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[PurchOrder]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- recoversLostResponseForEachSalesDocumentKind -->
+        <test-method signature="recoversLostResponseForEachSalesDocumentKind(java.lang.String,java.lang.String)[pri:0, instance:Purches.PurchaseRecoveryCleanupTest@65045a87]" started-at="2026-12-01T10:31:25 EET" name="recoversLostResponseForEachSalesDocumentKind" data-provider="lostSalesKinds" finished-at="2026-12-01T10:31:25 EET" duration-ms="102" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[ReturnPurchases]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[ReturnPurch]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- recoversLostResponseForEachSalesDocumentKind -->
+        <test-method signature="recoversSecondReturnWithoutConfusingKnownFirstReturn()[pri:0, instance:Purches.PurchaseRecoveryCleanupTest@65045a87]" started-at="2026-12-01T10:31:25 EET" name="recoversSecondReturnWithoutConfusingKnownFirstReturn" finished-at="2026-12-01T10:31:25 EET" duration-ms="125" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- recoversSecondReturnWithoutConfusingKnownFirstReturn -->
+        <test-method signature="recoversSparsePurchaseListThroughVerifiedDetails()[pri:0, instance:Purches.PurchaseRecoveryCleanupTest@65045a87]" started-at="2026-12-01T10:31:25 EET" name="recoversSparsePurchaseListThroughVerifiedDetails" finished-at="2026-12-01T10:31:25 EET" duration-ms="137" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- recoversSparsePurchaseListThroughVerifiedDetails -->
+        <test-method signature="recoversStoreCommittedBeforeLostCreateResponse()[pri:0, instance:Purches.PurchaseRecoveryCleanupTest@65045a87]" started-at="2026-12-01T10:31:25 EET" name="recoversStoreCommittedBeforeLostCreateResponse" finished-at="2026-12-01T10:31:25 EET" duration-ms="33" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- recoversStoreCommittedBeforeLostCreateResponse -->
+        <test-method signature="refusesJournalRecoveryInAnotherBranch()[pri:0, instance:Purches.PurchaseRecoveryCleanupTest@65045a87]" started-at="2026-12-01T10:31:25 EET" name="refusesJournalRecoveryInAnotherBranch" finished-at="2026-12-01T10:31:25 EET" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- refusesJournalRecoveryInAnotherBranch -->
+        <test-method signature="refusesJournalRecoveryInAnotherTenant()[pri:0, instance:Purches.PurchaseRecoveryCleanupTest@65045a87]" started-at="2026-12-01T10:31:25 EET" name="refusesJournalRecoveryInAnotherTenant" finished-at="2026-12-01T10:31:25 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- refusesJournalRecoveryInAnotherTenant -->
+      </class> <!-- Purches.PurchaseRecoveryCleanupTest -->
+      <class name="Purches.CostV2FixturePrefixTest">
+        <test-method signature="customPrefixCanResumeOwnedJournal()[pri:0, instance:Purches.CostV2FixturePrefixTest@51972dc7]" started-at="2026-12-01T10:31:24 EET" name="customPrefixCanResumeOwnedJournal" finished-at="2026-12-01T10:31:24 EET" duration-ms="180" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- customPrefixCanResumeOwnedJournal -->
+        <test-method signature="customPrefixKeepsOwnershipAndCleanup()[pri:0, instance:Purches.CostV2FixturePrefixTest@51972dc7]" started-at="2026-12-01T10:31:24 EET" name="customPrefixKeepsOwnershipAndCleanup" finished-at="2026-12-01T10:31:24 EET" duration-ms="15" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- customPrefixKeepsOwnershipAndCleanup -->
+        <test-method signature="recoveredStoreReuseDoesNotCreateDuplicateAccountsOrWarehouse()[pri:0, instance:Purches.CostV2FixturePrefixTest@51972dc7]" started-at="2026-12-01T10:31:24 EET" name="recoveredStoreReuseDoesNotCreateDuplicateAccountsOrWarehouse" finished-at="2026-12-01T10:31:24 EET" duration-ms="62" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- recoveredStoreReuseDoesNotCreateDuplicateAccountsOrWarehouse -->
+        <test-method signature="rejectsUnrecognizedPrefixBeforeBrowserAccess()[pri:0, instance:Purches.CostV2FixturePrefixTest@51972dc7]" started-at="2026-12-01T10:31:24 EET" name="rejectsUnrecognizedPrefixBeforeBrowserAccess" finished-at="2026-12-01T10:31:24 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectsUnrecognizedPrefixBeforeBrowserAccess -->
+      </class> <!-- Purches.CostV2FixturePrefixTest -->
+    </test> <!-- Command line test -->
+  </suite> <!-- Command line suite -->
+</testng-results>

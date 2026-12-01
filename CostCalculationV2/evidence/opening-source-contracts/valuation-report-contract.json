@@ -1,0 +1,130 @@
+[
+  {
+    "term": "storeEvalutionReport",
+    "context": "/Settings/Report/CarsBalancesReport.vue\\\");\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n/* harmony default export */ __webpack_exports__[\\\"default\\\"] = ({\\n  components: {\\n    storeEvalutionReport: _pages_Settings_Report_StoreEvalutionReport_vue__WEBPACK_IMPORTED_MODULE_5__[\\\"default\\\"],\\n    itemPriceOverallReport: _pages_Settings_Report_ItemPriceOverallReport_vue__WEBPACK_IMPORTED_MODULE_6__[\\\"default\\\"],\\n    qrCodeInvoiceReport: _pages_Settings_Report_QrCodeInvoiceReport_vue__WEBPACK_IMPORTED_MODULE_7__[\\\"default\\\"],\\n    itemTransactionsTotalsReport: _pages_Setting"
+  },
+  {
+    "term": "storeEvalutionReport",
+    "context": "safeBalanceReport\\\" ? _c(\\\"safeBalanceReport\\\") : _vm._e(), _vm.selectedReport === \\\"salesItemCustomerRepor\\\" ? _c(\\\"salesItemCustomerRepor\\\") : _vm._e(), _vm.selectedReport === \\\"storeEvalutionReport\\\" || _vm.selectedReport === \\\"StoreItemsTotalBalanceReport\\\" ? _c(\\\"storeEvalutionReport\\\", {\\n    attrs: {\\n      type: _vm.selected\\n    }\\n  }) : _vm._e(), _vm.selectedReport === \\\"taxesReport\\\" ? _c(\\\"taxesReport\\\") : _vm._e(), _vm.selectedReport === \\\"customerAccountStatement\\\" ? _c(\\\"customersAccountStatementReport\\\") : _vm._e(), _vm.selectedReport === \\\"exchangeDestinat"
+  },
+  {
+    "term": "storeEvalutionReport",
+    "context": "sItemCustomerRepor\\\" ? _c(\\\"salesItemCustomerRepor\\\") : _vm._e(), _vm.selectedReport === \\\"storeEvalutionReport\\\" || _vm.selectedReport === \\\"StoreItemsTotalBalanceReport\\\" ? _c(\\\"storeEvalutionReport\\\", {\\n    attrs: {\\n      type: _vm.selected\\n    }\\n  }) : _vm._e(), _vm.selectedReport === \\\"taxesReport\\\" ? _c(\\\"taxesReport\\\") : _vm._e(), _vm.selectedReport === \\\"customerAccountStatement\\\" ? _c(\\\"customersAccountStatementReport\\\") : _vm._e(), _vm.selectedReport === \\\"exchangeDestinationsReport\\\" ? _c(\\\"exchangeDestinationsReport\\\") : _vm._e(), _vm.selectedReport === \\\"it"
+  },
+  {
+    "term": "storeEvalutionReport",
+    "context": "eviewItemBarCodeReport'\\n}, {\\n  title: 'storeBalanceReport',\\n  route: 'store-balance-report',\\n  icon: 'FileTextIcon',\\n  permission: 'reviewStoreBalanceReport'\\n}, {\\n  title: 'storeEvalutionReport',\\n  route: 'store-evalution-report',\\n  icon: 'FileTextIcon',\\n  permission: 'reviewStoreEvalutionReport'\\n}, {\\n  title: 'StoreItemsTotalBalanceReport',\\n  route: 'store-items-total-balance-report',\\n  icon: 'FileTextIcon',\\n  permission: 'reviewStoreItemsTotalBalanceReport'\\n}, {\\n  title: 'qrCodeInvoiceReport',\\n  route: 'qr-code-invoice-report',\\n  icon: 'FileTextIcon',\\n"
+  },
+  {
+    "term": "hideZero",
+    "context": " [],\\n      storeBalances: [],\\n      agents: [],\\n      selectedItem: {\\n        fromDate: null,\\n        toDate: null,\\n        storeId: null,\\n        storeName: null,\\n        hideZeroBalances: false\\n      }\\n    };\\n  },\\n  beforeMount() {\\n    this.fiscalYearStart = JSON.stringify(this.currentYear) !== '{}' ? this.currentYear.startDate : this.company.fiscalYearStart;\\n    this.fiscalYearEnd = JSON.stringify(this.currentYear) !== '{}' ? this.currentYear.endDate : this.company.fiscalYearEnd;\\n  },\\n  mounted() {\\n    this.selectedItem.fromDate = this.getDat"
+  },
+  {
+    "term": "hideZero",
+    "context": "  stores: [],\\n      categories: [],\\n      items: [],\\n      agents: [],\\n      selectedItem: {\\n        categoryId: null,\\n        itemId: null,\\n        storeId: null,\\n        hideZeroBalances: false,\\n        ignoreStartDate: false,\\n        dateFrom: this.today,\\n        dateTo: this.today\\n      }\\n    };\\n  },\\n  computed: {},\\n  beforeMount() {\\n    this.fiscalYearStart = JSON.stringify(this.currentYear) !== '{}' ? this.currentYear.startDate : this.company.fiscalYearStart;\\n    this.fiscalYearEnd = JSON.stringify(this.currentYear) !== '{}' ? this.curren"
+  },
+  {
+    "term": "hideZero",
+    "context": "ctedItem, \\\"toDate\\\", $event);\\n      }\\n    }\\n  })], 1), _c(\\\"b-col\\\", {\\n    attrs: {\\n      md: \\\"2\\\"\\n    }\\n  }, [_c(\\\"b-form-group\\\", {\\n    attrs: {\\n      label: _vm.$t(\\\"hideZeroBalances\\\")\\n    }\\n  }, [_c(\\\"b-form-checkbox\\\", {\\n    staticClass: \\\"custom-control-primary\\\",\\n    model: {\\n      value: _vm.selectedItem.hideZeroBalances,\\n      callback: function ($$v) {\\n        _vm.$set(_vm.selectedItem, \\\"hideZeroBalances\\\", $$v);\\n      },\\n      expression: \\\"selectedItem.hideZeroBalances\\\"\\n    }\\n  })], 1)], 1)], 1), _c(\\\"b-row\\\", [_c(\\\"b-col\\\", "
+  },
+  {
+    "term": "hideZero",
+    "context": "rs: {\\n      label: _vm.$t(\\\"hideZeroBalances\\\")\\n    }\\n  }, [_c(\\\"b-form-checkbox\\\", {\\n    staticClass: \\\"custom-control-primary\\\",\\n    model: {\\n      value: _vm.selectedItem.hideZeroBalances,\\n      callback: function ($$v) {\\n        _vm.$set(_vm.selectedItem, \\\"hideZeroBalances\\\", $$v);\\n      },\\n      expression: \\\"selectedItem.hideZeroBalances\\\"\\n    }\\n  })], 1)], 1)], 1), _c(\\\"b-row\\\", [_c(\\\"b-col\\\", {\\n    attrs: {\\n      cols: \\\"12\\\"\\n    }\\n  }, [_c(\\\"hr\\\")]), _c(\\\"b-col\\\", {\\n    staticClass: \\\"d-flex justify-content-end\\\",\\n    attrs: {\\n      "
+  },
+  {
+    "term": "hideZero",
+    "context": "    staticClass: \\\"custom-control-primary\\\",\\n    model: {\\n      value: _vm.selectedItem.hideZeroBalances,\\n      callback: function ($$v) {\\n        _vm.$set(_vm.selectedItem, \\\"hideZeroBalances\\\", $$v);\\n      },\\n      expression: \\\"selectedItem.hideZeroBalances\\\"\\n    }\\n  })], 1)], 1)], 1), _c(\\\"b-row\\\", [_c(\\\"b-col\\\", {\\n    attrs: {\\n      cols: \\\"12\\\"\\n    }\\n  }, [_c(\\\"hr\\\")]), _c(\\\"b-col\\\", {\\n    staticClass: \\\"d-flex justify-content-end\\\",\\n    attrs: {\\n      cols: \\\"12\\\"\\n    }\\n  }, [_c(\\\"button\\\", {\\n    staticClass: \\\"btn mx-1 btn-primary\\\",\\n "
+  },
+  {
+    "term": "hideZero",
+    "context": "e: _vm.selectedItem.hideZeroBalances,\\n      callback: function ($$v) {\\n        _vm.$set(_vm.selectedItem, \\\"hideZeroBalances\\\", $$v);\\n      },\\n      expression: \\\"selectedItem.hideZeroBalances\\\"\\n    }\\n  })], 1)], 1)], 1), _c(\\\"b-row\\\", [_c(\\\"b-col\\\", {\\n    attrs: {\\n      cols: \\\"12\\\"\\n    }\\n  }, [_c(\\\"hr\\\")]), _c(\\\"b-col\\\", {\\n    staticClass: \\\"d-flex justify-content-end\\\",\\n    attrs: {\\n      cols: \\\"12\\\"\\n    }\\n  }, [_c(\\\"button\\\", {\\n    staticClass: \\\"btn mx-1 btn-primary\\\",\\n    attrs: {\\n      type: \\\"submit\\\"\\n    }\\n  }, [_vm._v(\\\" \\\" + _vm._"
+  },
+  {
+    "term": "hideZero",
+    "context": " \\\"categoryId\\\", $event);\\n      }\\n    }\\n  })], 1)], 1), _c(\\\"b-col\\\", {\\n    attrs: {\\n      md: \\\"2\\\"\\n    }\\n  }, [_c(\\\"b-form-group\\\", {\\n    attrs: {\\n      label: _vm.$t(\\\"hideZeroBalances\\\")\\n    }\\n  }, [_c(\\\"b-form-checkbox\\\", {\\n    staticClass: \\\"custom-control-primary\\\",\\n    model: {\\n      value: _vm.selectedItem.hideZeroBalances,\\n      callback: function ($$v) {\\n        _vm.$set(_vm.selectedItem, \\\"hideZeroBalances\\\", $$v);\\n      },\\n      expression: \\\"selectedItem.hideZeroBalances\\\"\\n    }\\n  })], 1)], 1), _vm.type.route === \\\"store-items-t"
+  },
+  {
+    "term": "hideZero",
+    "context": "rs: {\\n      label: _vm.$t(\\\"hideZeroBalances\\\")\\n    }\\n  }, [_c(\\\"b-form-checkbox\\\", {\\n    staticClass: \\\"custom-control-primary\\\",\\n    model: {\\n      value: _vm.selectedItem.hideZeroBalances,\\n      callback: function ($$v) {\\n        _vm.$set(_vm.selectedItem, \\\"hideZeroBalances\\\", $$v);\\n      },\\n      expression: \\\"selectedItem.hideZeroBalances\\\"\\n    }\\n  })], 1)], 1), _vm.type.route === \\\"store-items-total-balance-report\\\" ? _c(\\\"b-col\\\", {\\n    attrs: {\\n      md: \\\"4\\\"\\n    }\\n  }, [_c(\\\"b-form-group\\\", {\\n    attrs: {\\n      label: _vm.$t(\\\"showFr"
+  },
+  {
+    "term": "hideZero",
+    "context": "    staticClass: \\\"custom-control-primary\\\",\\n    model: {\\n      value: _vm.selectedItem.hideZeroBalances,\\n      callback: function ($$v) {\\n        _vm.$set(_vm.selectedItem, \\\"hideZeroBalances\\\", $$v);\\n      },\\n      expression: \\\"selectedItem.hideZeroBalances\\\"\\n    }\\n  })], 1)], 1), _vm.type.route === \\\"store-items-total-balance-report\\\" ? _c(\\\"b-col\\\", {\\n    attrs: {\\n      md: \\\"4\\\"\\n    }\\n  }, [_c(\\\"b-form-group\\\", {\\n    attrs: {\\n      label: _vm.$t(\\\"showFromStartPeriod\\\")\\n    }\\n  }, [_c(\\\"b-form-checkbox\\\", {\\n    staticClass: \\\"custom-contro"
+  },
+  {
+    "term": "hideZero",
+    "context": "e: _vm.selectedItem.hideZeroBalances,\\n      callback: function ($$v) {\\n        _vm.$set(_vm.selectedItem, \\\"hideZeroBalances\\\", $$v);\\n      },\\n      expression: \\\"selectedItem.hideZeroBalances\\\"\\n    }\\n  })], 1)], 1), _vm.type.route === \\\"store-items-total-balance-report\\\" ? _c(\\\"b-col\\\", {\\n    attrs: {\\n      md: \\\"4\\\"\\n    }\\n  }, [_c(\\\"b-form-group\\\", {\\n    attrs: {\\n      label: _vm.$t(\\\"showFromStartPeriod\\\")\\n    }\\n  }, [_c(\\\"b-form-checkbox\\\", {\\n    staticClass: \\\"custom-control-primary\\\",\\n    model: {\\n      value: _vm.selectedItem.ignoreStartD"
+  },
+  {
+    "term": "CostPrice",
+    "context": "f (this.selectedItem.code === ' ' || this.selectedItem.code === '') {\\n        this.selectedItem.code = null;\\n      }\\n      // this.selectedItem.canViewPrices = this.showSalesAndCostPrice;\\n      if (this.currentLang === 'en') {\\n        this.printReport('AdditionOrderDetails-en', this.selectedItem);\\n      } else {\\n        this.printReport('AdditionOrderDetails-ar', this.selectedItem);\\n      }\\n    },\\n    printTotal() {\\n      this.checkDate();\\n      if (!this.checkForFiscalYearPerm(this.selectedItem.fromDate, this.selectedItem.toDate)) return;\\n      if ("
+  },
+  {
+    "term": "CostPrice",
+    "context": "t({\\n          text: this.$t('fromDateAfterToDate'),\\n          type: 'warning'\\n        });\\n        return;\\n      }\\n      // this.selectedItem.canViewPrices = this.showSalesAndCostPrice;\\n      if (this.currentLang === 'en') {\\n        this.printReport('AdditionOrderTotal-en', this.selectedItem);\\n      } else {\\n        this.printReport('AdditionOrderTotal-ar', this.selectedItem);\\n      }\\n    },\\n    changedTypes(newVal) {\\n      switch (newVal) {\\n        case 'suppliers':\\n          this.changedData = this.lookups.suppliers;\\n          break;\\n        ca"
+  },
+  {
+    "term": "CostPrice",
+    "context": "t({\\n          text: this.$t('fromDateAfterToDate'),\\n          type: 'warning'\\n        });\\n        return;\\n      }\\n      // this.selectedItem.canViewPrices = this.showSalesAndCostPrice;\\n      if (this.currentLang === 'en') {\\n        if (type === 'total') {\\n          this.printReport('DamageAdjustmentTotal-en', this.selectedItem);\\n        }\\n        if (type === 'details') {\\n          this.printReport('DamageAdjustmentDetails-en', this.selectedItem);\\n        }\\n      } else {\\n        if (type === 'total') {\\n          this.printReport('DamageAdjustment"
+  },
+  {
+    "term": "CostPrice",
+    "context": "t({\\n          text: this.$t('fromDateAfterToDate'),\\n          type: 'warning'\\n        });\\n        return;\\n      }\\n      // this.selectedItem.canViewPrices = this.showSalesAndCostPrice;\\n      if (type === 'total') {\\n        if (this.currentLang === 'en') {\\n          this.printReport('ExchangeDestinationTotal-en', this.selectedItem);\\n        } else {\\n          this.printReport('ExchangeDestinationTotal-ar', this.selectedItem);\\n        }\\n      } else {\\n        if (this.currentLang === 'en') {\\n          this.printReport('ExchangeDestinationDetails-en',"
+  },
+  {
+    "term": "CostPrice",
+    "context": "rintReport('ShortageAndOverflowBySalesPriceInventoryReport-en', this.selectedItem);\\n        }\\n        if (number === 'Third') {\\n          this.printReport('ShortageAndOverflowByCostPriceInventoryReport-en', this.selectedItem);\\n        }\\n      } else {\\n        if (number === 'First') {\\n          this.printReport('ShortageAndOverflowInventoryReport-ar', this.selectedItem);\\n        }\\n        if (number === 'Second') {\\n          this.printReport('ShortageAndOverflowBySalesPriceInventoryReport-ar', this.selectedItem);\\n        }\\n        if (number === 'Thir"
+  },
+  {
+    "term": "CostPrice",
+    "context": "rintReport('ShortageAndOverflowBySalesPriceInventoryReport-ar', this.selectedItem);\\n        }\\n        if (number === 'Third') {\\n          this.printReport('ShortageAndOverflowByCostPriceInventoryReport-ar', this.selectedItem);\\n        }\\n      }\\n    }\\n  }\\n});\\n\\n//# sourceURL=webpack://plugin-platform/./src/pages/Settings/Report/InventoryReport.vue?./node_modules/babel-loader/lib/index.js??clonedRuleSet-40.use%5B0%5D!./node_modules/@vue/cli-service/lib/config/vue-loader-v15-resolve-compat/vue-loader.js??vue-loader-options\\n}\");\n\n/***/ }),\n\n/***/ \"./node_mo"
+  },
+  {
+    "term": "CostPrice",
+    "context": "e = 'StoreItemsTotalBalance-ar';else repName = 'StoreEvalutionWithSalesPrice-ar';\\n      }\\n      this.printReport(repName, this.selectedItem);\\n    },\\n    printStoreEvalutionWithCostPrice() {\\n      this.checkDate();\\n      if (!this.checkForFiscalYearPerm(this.selectedItem.dateFrom, this.selectedItem.dateTo)) return;\\n      if (this.items.length > 0) {\\n        const itemIdList = [];\\n        this.items.forEach(element => {\\n          itemIdList.push(element.id);\\n        });\\n        this.selectedItem.itemId = itemIdList.toString();\\n      } else {\\n        t"
+  },
+  {
+    "term": "CostPrice",
+    "context": "      if (this.currentLang === 'en') {\\n        if (this.type.route === 'store-items-total-balance-report') repName = 'StoreItemsTotalBalance-en';else repName = 'StoreEvalutionWithCostPrice-en';\\n      } else {\\n        if (this.type.route === 'store-items-total-balance-report') repName = 'StoreItemsTotalBalance-ar';else repName = 'StoreEvalutionWithCostPrice-ar';\\n      }\\n      this.printReport(repName, this.selectedItem);\\n    }\\n  }\\n});\\n\\n//# sourceURL=webpack://plugin-platform/./src/pages/Settings/Report/StoreEvalutionReport.vue?./node_modules/babel-loader"
+  },
+  {
+    "term": "CostPrice",
+    "context": "tionWithCostPrice-en';\\n      } else {\\n        if (this.type.route === 'store-items-total-balance-report') repName = 'StoreItemsTotalBalance-ar';else repName = 'StoreEvalutionWithCostPrice-ar';\\n      }\\n      this.printReport(repName, this.selectedItem);\\n    }\\n  }\\n});\\n\\n//# sourceURL=webpack://plugin-platform/./src/pages/Settings/Report/StoreEvalutionReport.vue?./node_modules/babel-loader/lib/index.js??clonedRuleSet-40.use%5B0%5D!./node_modules/@vue/cli-service/lib/config/vue-loader-v15-resolve-compat/vue-loader.js??vue-loader-options\\n}\");\n\n/***/ }),\n\n/***"
+  },
+  {
+    "term": "CostPrice",
+    "context": "t({\\n          text: this.$t('fromDateAfterToDate'),\\n          type: 'warning'\\n        });\\n        return;\\n      }\\n      // this.selectedItem.canViewPrices = this.showSalesAndCostPrice;\\n      if (this.currentLang === 'en') {\\n        this.printReport('StoreTransfersReport-en', this.selectedItem);\\n      } else {\\n        this.printReport('StoreTransfersReport-ar', this.selectedItem);\\n      }\\n    }\\n  }\\n});\\n\\n//# sourceURL=webpack://plugin-platform/./src/pages/Settings/Report/StoreTransfersReport.vue?./node_modules/babel-loader/lib/index.js??clonedRuleSe"
+  },
+  {
+    "term": "CostPrice",
+    "context": "ary\\\"\\n    },\\n    on: {\\n      click: function ($event) {\\n        return _vm.print(\\\"Third\\\");\\n      }\\n    }\\n  }, [_vm._v(\\\" \\\" + _vm._s(_vm.$t(\\\"shortageAndOverflowReportWithCostPrice\\\")) + \\\" \\\")])], 1)], 1)], 1);\\n};\\nvar staticRenderFns = [];\\nrender._withStripped = true;\\n\\n\\n//# sourceURL=webpack://plugin-platform/./src/pages/Settings/Report/InventoryReport.vue?./node_modules/babel-loader/lib/index.js??clonedRuleSet-40.use%5B0%5D!./node_modules/@vue/vue-loader-v15/lib/loaders/templateLoader.js??ruleSet%5B1%5D.rules%5B3%5D!./node_modules/@vue/cli-servic"
+  },
+  {
+    "term": "CostPrice",
+    "context": "b-button\\\", {\\n    staticClass: \\\"mx-1\\\",\\n    attrs: {\\n      variant: \\\"primary\\\"\\n    },\\n    on: {\\n      click: function ($event) {\\n        return _vm.printStoreEvalutionWithCostPrice();\\n      }\\n    }\\n  }, [_vm._v(\\\" \\\" + _vm._s(_vm.$t(\\\"reviewStoreEvalutionWithCostPrice\\\")) + \\\" \\\")]) : _vm._e()], 1)], 1)], 1)], 1);\\n};\\nvar staticRenderFns = [];\\nrender._withStripped = true;\\n\\n\\n//# sourceURL=webpack://plugin-platform/./src/pages/Settings/Report/StoreEvalutionReport.vue?./node_modules/babel-loader/lib/index.js??clonedRuleSet-40.use%5B0%5D!./node_modul"
+  },
+  {
+    "term": "CostPrice",
+    "context": "\\n    on: {\\n      click: function ($event) {\\n        return _vm.printStoreEvalutionWithCostPrice();\\n      }\\n    }\\n  }, [_vm._v(\\\" \\\" + _vm._s(_vm.$t(\\\"reviewStoreEvalutionWithCostPrice\\\")) + \\\" \\\")]) : _vm._e()], 1)], 1)], 1)], 1);\\n};\\nvar staticRenderFns = [];\\nrender._withStripped = true;\\n\\n\\n//# sourceURL=webpack://plugin-platform/./src/pages/Settings/Report/StoreEvalutionReport.vue?./node_modules/babel-loader/lib/index.js??clonedRuleSet-40.use%5B0%5D!./node_modules/@vue/vue-loader-v15/lib/loaders/templateLoader.js??ruleSet%5B1%5D.rules%5B3%5D!./node_mo"
+  },
+  {
+    "term": "storeBalanceReport",
+    "context": "tedItem.fromDate = this.getDate(this.fiscalYearStart);\\n    this.selectedItem.toDate = this.getDate(this.fiscalYearEnd);\\n    this.reports = this.menu;\\n    this.selectedReport = 'storeBalanceReport';\\n    this.getAgents();\\n    this.getStores();\\n  },\\n  methods: {\\n    checkDate() {\\n      if (this.selectedItem.fromDate === null) {\\n        this.selectedItem.fromDate = this.getDate(this.fiscalYearStart);\\n      }\\n      if (this.selectedItem.toDate === null) {\\n        this.selectedItem.toDate = this.getDate(this.fiscalYearEnd);\\n      }\\n    },\\n    getAgents() {\\n    "
+  },
+  {
+    "term": "storeBalanceReport",
+    "context": "eReport_vue__WEBPACK_IMPORTED_MODULE_13__[\\\"default\\\"],\\n    storeTransfersReport: _pages_Settings_Report_StoreTransfersReport_vue__WEBPACK_IMPORTED_MODULE_10__[\\\"default\\\"],\\n    storeBalanceReport: _pages_Settings_Report_StoreBalanceReport_vue__WEBPACK_IMPORTED_MODULE_14__[\\\"default\\\"],\\n    exchangeDestinationsReport: _pages_Settings_Report_ExchangeDestinationsReport_vue__WEBPACK_IMPORTED_MODULE_16__[\\\"default\\\"],\\n    inventoryReport: _pages_Settings_Report_InventoryReport_vue__WEBPACK_IMPORTED_MODULE_17__[\\\"default\\\"],\\n    damageAdjustmentReport: _pages_Settings_Rep"
+  },
+  {
+    "term": "storeBalanceReport",
+    "context": "lierAccountStatement\\\" ? _c(\\\"supplierAccountStatement\\\") : _vm._e(), _vm.selectedReport === \\\"itemBarCodeReport\\\" ? _c(\\\"itemBarCodeReport\\\") : _vm._e(), _vm.selectedReport === \\\"storeBalanceReport\\\" ? _c(\\\"storeBalanceReport\\\") : _vm._e(), _vm.selectedReport === \\\"itemStagnationReport\\\" ? _c(\\\"itemStagnationReport\\\") : _vm._e(), _vm.selectedReport === \\\"additionOrderReport\\\" ? _c(\\\"additionOrderReport\\\") : _vm._e(), _vm.selectedReport === \\\"itemReport\\\" ? _c(\\\"itemReport\\\") : _vm._e(), _vm.selectedReport === \\\"carsBalancesReport\\\" ? _c(\\\"carsBalancesReport\\\") : _vm._e()"
+  },
+  {
+    "term": "storeBalanceReport",
+    "context": "\\\"supplierAccountStatement\\\") : _vm._e(), _vm.selectedReport === \\\"itemBarCodeReport\\\" ? _c(\\\"itemBarCodeReport\\\") : _vm._e(), _vm.selectedReport === \\\"storeBalanceReport\\\" ? _c(\\\"storeBalanceReport\\\") : _vm._e(), _vm.selectedReport === \\\"itemStagnationReport\\\" ? _c(\\\"itemStagnationReport\\\") : _vm._e(), _vm.selectedReport === \\\"additionOrderReport\\\" ? _c(\\\"additionOrderReport\\\") : _vm._e(), _vm.selectedReport === \\\"itemReport\\\" ? _c(\\\"itemReport\\\") : _vm._e(), _vm.selectedReport === \\\"carsBalancesReport\\\" ? _c(\\\"carsBalancesReport\\\") : _vm._e()], 1)], 1);\\n};\\nvar staticR"
+  },
+  {
+    "term": "storeBalanceReport",
+    "context": "TransactionsDetailsReport'\\n}, {\\n  title: 'itemBarCodeReport',\\n  route: 'item-barCode-report',\\n  icon: 'FileTextIcon',\\n  permission: 'reviewItemBarCodeReport'\\n}, {\\n  title: 'storeBalanceReport',\\n  route: 'store-balance-report',\\n  icon: 'FileTextIcon',\\n  permission: 'reviewStoreBalanceReport'\\n}, {\\n  title: 'storeEvalutionReport',\\n  route: 'store-evalution-report',\\n  icon: 'FileTextIcon',\\n  permission: 'reviewStoreEvalutionReport'\\n}, {\\n  title: 'StoreItemsTotalBalanceReport',\\n  route: 'store-items-total-balance-report',\\n  icon: 'FileTextIcon',\\n  permissio"
+  }
+]

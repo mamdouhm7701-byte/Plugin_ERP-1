@@ -21,5 +21,102 @@
     "CostCalculationV2/java/CostV2PurchaseSmoke.java": "src/test/java/Purches/CostV2PurchaseSmoke.java",
     "CostCalculationV2/java/CostV2SalesPrefixTest.java": "src/test/java/Invoice/CostV2SalesPrefixTest.java",
     "CostCalculationV2/java/CostV2Session.java": "src/test/java/CostCalculationV2/CostV2Session.java"
+  },
+  "openingExtension20261201": {
+    "status": "In progress",
+    "group": "Opening Balance & Cost Initialization",
+    "preservedOriginalReports": "evidence/reports-before-opening-extension",
+    "localOracle": "22 focused checks passed; 4 current suite integration contracts passed after Maven resource synchronization",
+    "workflowEvidence": "evidence/opening-discovery-20261201-forms/discovery.json",
+    "firstAttempt": "No authenticated session or created business entity: connection timeout before login",
+    "active": "None; both native attempts ended before login with connection timeout; zero business entities",
+    "remaining": "Qualify actual Item Master opening execution, Opening Receiving native checkbox and cost edits, Cost History, remaining 15 families/configurations and full original mission",
+    "baselineAdvanced": false,
+    "environment": "UI and API direct HTTP connection probes timed out; evidence/opening-connectivity-20261201.json",
+    "sourceHashes": {
+      "src/test/java/Purches/CostV2OpeningBalanceLifecycle.java": "2defb1ba1c77bc4ee2ccf3640f4b27ae5cf68b61cd3fdb59d9f718afe6c66a5f",
+      "src/test/java/CostCalculationV2/CostOracle.java": "c7bd27c109b891687c8acb4753680dc86d89b8d9252077e06d52f9c7756ace54",
+      "src/test/resources/suites/features/cost-stock-v2-testng.xml": "98bf180b260750a9409cf60dfbeb7e87e9fb7743cffad007ed3c22e5e0587dd5",
+      "CostCalculationV2/results.json": "1669bacb1df13344202f7fb258dc7a083baa1d3715f36bbee5808f96b76cbcc5"
+    },
+    "latestLocalChecks": "evidence/opening-final-local-checks: 22 passed, zero failures/skips"
+  },
+  "openingResume20261201": {
+    "activeChild": null,
+    "toolSession": 74050,
+    "evidence": "evidence/opening-voucher-history-05d7e989-6be3-4bdf-91fe-54b00f875286",
+    "businessEvidence": "evidence/opening-master-0d757e89-56a7-4f62-a5ca-a593fcb6f660",
+    "state": "Historical LastPrice completed: quantity/unit20 correct, historical COGS0 vs600; sales/voucher cleaned; retained owned parent journal4d6a9a5c-5d8.",
+    "reusedOriginalNativeSave": true,
+    "journal": "e3952b7e-4cd",
+    "historyRule": "User accepts functional numerical verification; no DB access required",
+    "remaining": "Finish cleanup; add independent baseline cost assertion and unaffected control/report verification; continue other opening paths and cases",
+    "latestLocalChecks": "49passed/0failed/0skipped in evidence/opening-both-paths-local-checks"
+  },
+  "openingMasterGuards20261201": {
+    "activeChild": null,
+    "toolSession": null,
+    "evidence": "evidence/opening-master-guards-9958b763-b46e-481f-acaf-97c20d553194",
+    "state": "Completed both policy guard runs; full owned cleanup; BUG002/006 observed; remaining scope in handoff",
+    "localChecks": "18 passed; Maven test-compile succeeded",
+    "baselineAdvanced": false,
+    "files": {
+      "src/test/java/Purches/CostV2OpeningBalanceLifecycle.java": "d9d1e603056c1a9fbca3a11937471808d5d6b3cb6ae8c1683679be7bd3d4f2c1",
+      "src/test/java/Purches/CostV2OpeningMasterGuard.java": "4a29ac2b2bf68ac24a1daadff4ffebaa2e9caa3e03a1c24072ec6133d682211d",
+      "src/test/java/SuiteSupport/CostV2SuiteContractTest.java": "84847858c672ed739023ea641baf3677f9599448db2acc13d0d3bcb06470bbf2",
+      "src/test/java/SuiteSupport/RunCodeFingerprint.java": "52fb73484eadd63373626c74cd02999c4520664839fed3044ec2da6260ad7470",
+      "src/test/resources/suites/features/cost-stock-v2-testng.xml": "1b08b75d326b51a3967d35c838426970ff75670ffbca8020076d49d54ff38446",
+      "CostCalculationV2/results.json": "2ad5df6c8980ee6c0c16cefd864478d1caeb1cbb881092b5f1b0fd2a1a8d50b4"
+    },
+    "lastPriceBusinessEvidence": "CostCalculationV2/evidence/opening-master-e2c511e1-fa8f-4b2d-8370-c1a1240862f9",
+    "cleanup": {
+      "cleanup": "Completed",
+      "salesCleanup": "Completed",
+      "branchCleanup": "Completed",
+      "journal": "5a18bed5-349"
+    }
+  },
+  "openingCombination20261201": {
+    "activeChild": null,
+    "toolSession": null,
+    "evidence": "evidence/opening-combination-68db4594-8c3a-4155-9523-ecfb575cd510",
+    "baselineAdvanced": false,
+    "localChecks": "18 passed; Maven test-compile succeeded",
+    "files": {
+      "src/test/java/Purches/CostV2OpeningBalanceLifecycle.java": "fa44a669f6e66b6f1fd0e88fbbbf3a3a47e69e0aa82986d96292e945c9172253",
+      "src/test/java/Purches/CostV2OpeningCombination.java": "ddd6c4f8769d02f4f2a52e85eff980510c9fe242b6657d65575dc89be5b05190",
+      "src/test/resources/suites/features/cost-stock-v2-testng.xml": "8276cb1629fd0dd409373c00ed10e2b6934fd387a2e1cc2011d8dea0bb3ca4ee",
+      "src/test/java/SuiteSupport/CostV2SuiteContractTest.java": "e9a5e0435bc22d24d56ee71b8dd61d790fec8bef978235194fda910b42d6e196",
+      "src/test/java/SuiteSupport/RunCodeFingerprint.java": "9f7c71ae901ddf10f644bbd9b34f352128f505971c1c48f4cd9213b7ba328194"
+    },
+    "state": "Both policies completed; stock50vs150, BUG007; owned recovery retained"
+  },
+  "studioOpeningAdvanced20261201": {
+    "runId": "0c1ad7dc-a920-42b0-8ccf-cda95bd91c82",
+    "workerPid": 14776,
+    "serverPid": 12016,
+    "toolSession": 5327,
+    "paths": [
+      "paired",
+      "backdated-voucher"
+    ],
+    "evidence": "evidence/studio-opening-advanced-f721aa72-cd0c-4630-9c26-ed2483385980",
+    "state": "Finished; 0 passed / 4 failed / 0 skipped",
+    "localChecks": "21passed/0failed/0skipped",
+    "baselineAdvanced": false
+  },
+  "openingWarehouseUnitsBoundaryBatch": {
+    "type": "Local Studio opening batch",
+    "runId": "eaf1c1d1-82c2-4a37-8c60-4dfb0c1037cf",
+    "openingPaths": [
+      "master-warehouses",
+      "voucher-warehouses",
+      "uom",
+      "master-boundaries",
+      "voucher-boundaries"
+    ],
+    "recipes": "PricesAverage:purchase-sale",
+    "evidence": "evidence/studio-opening-a8bf9da5-1665-4e1d-b64e-1b248e499881",
+    "status": "Running; live state in state.json"
   }
 }

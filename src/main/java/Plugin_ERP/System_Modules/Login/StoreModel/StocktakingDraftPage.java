@@ -28,6 +28,16 @@ public final class StocktakingDraftPage extends ScreenPage {
         open("inventory/edit/" + id, "تعديل محضر");
     }
 
+    public void openCloseDialog(String savedCode) {
+        openDrafts();
+        rowAction(savedCode, "close");
+    }
+
+    public void confirmClosing() {
+        click(By.cssSelector(".modal.show button[data-action-type='save']"));
+        confirm(true);
+    }
+
     @Step("قراءة ملاحظات محضر الجرد")
     public String notesValue() {
         return value(By.cssSelector("textarea"));

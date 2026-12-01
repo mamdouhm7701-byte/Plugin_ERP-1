@@ -1,0 +1,18 @@
+{
+  "costPolicy": "PricesAverage",
+  "taxScope": "Use persisted item flags and document totalTaxes; positive-tax coverage is not implied",
+  "failureDetail": "timeout: Timed out receiving message from renderer: 59.217\n  (Session info: chrome=158.0.8127.37)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: org.openqa.selenium.chrome.ChromeDriver\nCommand: [b795381fe5858b6cc6dc4813a98e86a9, get {url=http://test.plugin-erp.com:2346/#/login}]\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 158.0.8127.37, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:59098}, goog:processID: 5476, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:59098/devtoo..., se:cdpVersion: 158.0.8127.37, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: b795381fe5858b6cc6dc4813a98e86a9",
+  "differences": [],
+  "steps": [],
+  "taxPolicy": "NetBased",
+  "path": "Native master and receiving units",
+  "followUp": "normalized-unit-openings-purchase-and-sales",
+  "journal": "6b25aa0f-64c",
+  "scenario": "uom",
+  "historyVerification": "User-approved functional proxy: reconciled stock/cost/historical transaction values; database rows not inspected",
+  "caseId": "COST-V2-OPEN-13",
+  "failureType": "org.openqa.selenium.TimeoutException",
+  "group": "Opening Balance & Cost Initialization",
+  "blockedChecks": ["Other warehouse/branch controls and remaining configuration coverage not qualified"],
+  "status": "Failed \u2013 pending evidence classification"
+}

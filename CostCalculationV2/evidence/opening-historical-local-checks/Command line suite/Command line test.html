@@ -1,0 +1,325 @@
+<html>
+<head>
+<title>TestNG:  Command line test</title>
+<link href="../testng.css" rel="stylesheet" type="text/css" />
+<link href="../my-testng.css" rel="stylesheet" type="text/css" />
+
+<style type="text/css">
+.log { display: none;} 
+.stack-trace { display: none;} 
+</style>
+<script type="text/javascript">
+<!--
+function flip(e) {
+  current = e.style.display;
+  if (current == 'block') {
+    e.style.display = 'none';
+    return 0;
+  }
+  else {
+    e.style.display = 'block';
+    return 1;
+  }
+}
+
+function toggleBox(szDivId, elem, msg1, msg2)
+{
+  var res = -1;  if (document.getElementById) {
+    res = flip(document.getElementById(szDivId));
+  }
+  else if (document.all) {
+    // this is the way old msie versions work
+    res = flip(document.all[szDivId]);
+  }
+  if(elem) {
+    if(res == 0) elem.innerHTML = msg1; else elem.innerHTML = msg2;
+  }
+
+}
+
+function toggleAllBoxes() {
+  if (document.getElementsByTagName) {
+    d = document.getElementsByTagName('div');
+    for (i = 0; i < d.length; i++) {
+      if (d[i].className == 'log') {
+        flip(d[i]);
+      }
+    }
+  }
+}
+
+// -->
+</script>
+
+</head>
+<body>
+<h2 align='center'>Command line test</h2><table border='1' align="center">
+<tr>
+<td>Tests passed/Failed/Skipped:</td><td>49/0/0</td>
+</tr><tr>
+<td>Started on:</td><td>Tue Dec 01 14:16:25 EET 2026</td>
+</tr>
+<tr><td>Total time:</td><td>4 seconds (4125 ms)</td>
+</tr><tr>
+<td>Included groups:</td><td></td>
+</tr><tr>
+<td>Excluded groups:</td><td></td>
+</tr>
+</table><p/>
+<small><i>(Hover the method name to see the test class name)</i></small><p/>
+<table width='100%' border='1' class='invocation-passed'>
+<tr><td colspan='4' align='center'><b>PASSED TESTS</b></td></tr>
+<tr><td><b>Test method</b></td>
+<td><b>Attribute(s)</b></td>
+<td width="30%"><b>Exception</b></td>
+<td width="10%"><b>Time (seconds)</b></td>
+<td><b>Instance</b></td>
+</tr>
+<tr>
+<td title='StoreTest.CostV2OpeningVoucherPrefixTest.unrecognizedPrefixIsRejectedBeforeBrowserAccess()'><b>unrecognizedPrefixIsRejectedBeforeBrowserAccess</b><br>Test class: StoreTest.CostV2OpeningVoucherPrefixTest</td>
+<td></td>
+<td>0</td>
+<td>StoreTest.CostV2OpeningVoucherPrefixTest@12bd8a64</td></tr>
+<tr>
+<td title='CostCalculationV2.CostOracleTest.purchaseTaxCostMatchesConfirmedExamples()'><b>purchaseTaxCostMatchesConfirmedExamples</b><br>Test class: CostCalculationV2.CostOracleTest<br>Parameters: NetBased, 100, 100</td>
+<td></td>
+<td>0</td>
+<td>CostCalculationV2.CostOracleTest@5e1fa5b1</td></tr>
+<tr>
+<td title='StoreTest.StoreCleanupTest.acceptsVerifiedMissingMovementDefaultDto()'><b>acceptsVerifiedMissingMovementDefaultDto</b><br>Test class: StoreTest.StoreCleanupTest</td>
+<td></td>
+<td>0</td>
+<td>StoreTest.StoreCleanupTest@61e94def</td></tr>
+<tr>
+<td title='CostCalculationV2.CostOracleTest.openingReferenceRetainsPrecisionUntilFinalTotals()'><b>openingReferenceRetainsPrecisionUntilFinalTotals</b><br>Test class: CostCalculationV2.CostOracleTest<br>Parameters: LAST_PRICE, 15, 20, 600, 2400</td>
+<td></td>
+<td>0</td>
+<td>CostCalculationV2.CostOracleTest@5e1fa5b1</td></tr>
+<tr>
+<td title='Purches.PurchaseRecoveryCleanupTest.interruptedCleanupJournalsOnlyRemainingOwnedRecords()'><b>interruptedCleanupJournalsOnlyRemainingOwnedRecords</b><br>Test class: Purches.PurchaseRecoveryCleanupTest</td>
+<td></td>
+<td>0</td>
+<td>Purches.PurchaseRecoveryCleanupTest@19648c40</td></tr>
+<tr>
+<td title='StoreTest.StoreCleanupTest.fixtureCallWaitsForOriginalBranchToHydrateAfterNavigation()'><b>fixtureCallWaitsForOriginalBranchToHydrateAfterNavigation</b><br>Test class: StoreTest.StoreCleanupTest</td>
+<td></td>
+<td>1</td>
+<td>StoreTest.StoreCleanupTest@61e94def</td></tr>
+<tr>
+<td title='Purches.PurchaseRecoveryCleanupTest.recoversLostResponseForEachSalesDocumentKind()'><b>recoversLostResponseForEachSalesDocumentKind</b><br>Test class: Purches.PurchaseRecoveryCleanupTest<br>Parameters: PurchaseOrders, PurchOrder</td>
+<td></td>
+<td>0</td>
+<td>Purches.PurchaseRecoveryCleanupTest@19648c40</td></tr>
+<tr>
+<td title='StoreTest.StoreCleanupTest.retainsStockDependenciesWhenMovementDeletionFails()'><b>retainsStockDependenciesWhenMovementDeletionFails</b><br>Test class: StoreTest.StoreCleanupTest</td>
+<td></td>
+<td>0</td>
+<td>StoreTest.StoreCleanupTest@61e94def</td></tr>
+<tr>
+<td title='Purches.PurchaseRecoveryCleanupTest.recoversSparsePurchaseListThroughVerifiedDetails()'><b>recoversSparsePurchaseListThroughVerifiedDetails</b><br>Test class: Purches.PurchaseRecoveryCleanupTest</td>
+<td></td>
+<td>0</td>
+<td>Purches.PurchaseRecoveryCleanupTest@19648c40</td></tr>
+<tr>
+<td title='Purches.CostV2FixturePrefixTest.customPrefixKeepsOwnershipAndCleanup()'><b>customPrefixKeepsOwnershipAndCleanup</b><br>Test class: Purches.CostV2FixturePrefixTest</td>
+<td></td>
+<td>0</td>
+<td>Purches.CostV2FixturePrefixTest@4aa83f4f</td></tr>
+<tr>
+<td title='StoreTest.StoreCleanupTest.rejectsMissingDeleteWhenOwnedRecordStillExists()'><b>rejectsMissingDeleteWhenOwnedRecordStillExists</b><br>Test class: StoreTest.StoreCleanupTest</td>
+<td></td>
+<td>0</td>
+<td>StoreTest.StoreCleanupTest@61e94def</td></tr>
+<tr>
+<td title='SuiteSupport.CostV2SuiteContractTest.invalidCostSettingsAreRejectedBeforeOpeningBrowser()'><b>invalidCostSettingsAreRejectedBeforeOpeningBrowser</b><br>Test class: SuiteSupport.CostV2SuiteContractTest</td>
+<td></td>
+<td>0</td>
+<td>SuiteSupport.CostV2SuiteContractTest@260e86a1</td></tr>
+<tr>
+<td title='Purches.PurchaseRecoveryCleanupTest.recoversStoreCommittedBeforeLostCreateResponse()'><b>recoversStoreCommittedBeforeLostCreateResponse</b><br>Test class: Purches.PurchaseRecoveryCleanupTest</td>
+<td></td>
+<td>0</td>
+<td>Purches.PurchaseRecoveryCleanupTest@19648c40</td></tr>
+<tr>
+<td title='CostCalculationV2.CostOracleTest.ambiguousHistoryIsRejected()'><b>ambiguousHistoryIsRejected</b><br>Test class: CostCalculationV2.CostOracleTest</td>
+<td></td>
+<td>0</td>
+<td>CostCalculationV2.CostOracleTest@5e1fa5b1</td></tr>
+<tr>
+<td title='StoreTest.StoreCleanupTest.acceptsVerifiedMissingMasterDefaultDto()'><b>acceptsVerifiedMissingMasterDefaultDto</b><br>Test class: StoreTest.StoreCleanupTest</td>
+<td></td>
+<td>0</td>
+<td>StoreTest.StoreCleanupTest@61e94def</td></tr>
+<tr>
+<td title='Purches.CostV2FixturePrefixTest.customPrefixCanResumeOwnedJournal()'><b>customPrefixCanResumeOwnedJournal</b><br>Test class: Purches.CostV2FixturePrefixTest</td>
+<td></td>
+<td>0</td>
+<td>Purches.CostV2FixturePrefixTest@4aa83f4f</td></tr>
+<tr>
+<td title='CostCalculationV2.CostOracleTest.historicalEditAndDelete()'><b>historicalEditAndDelete</b><br>Test class: CostCalculationV2.CostOracleTest<br>Parameters: AVERAGE, 15, 20, 10</td>
+<td></td>
+<td>0</td>
+<td>CostCalculationV2.CostOracleTest@5e1fa5b1</td></tr>
+<tr>
+<td title='Purches.PurchaseRecoveryCleanupTest.recoversSecondReturnWithoutConfusingKnownFirstReturn()'><b>recoversSecondReturnWithoutConfusingKnownFirstReturn</b><br>Test class: Purches.PurchaseRecoveryCleanupTest</td>
+<td></td>
+<td>0</td>
+<td>Purches.PurchaseRecoveryCleanupTest@19648c40</td></tr>
+<tr>
+<td title='CostCalculationV2.CostOracleTest.purchaseTaxCostMatchesConfirmedExamples()'><b>purchaseTaxCostMatchesConfirmedExamples</b><br>Test class: CostCalculationV2.CostOracleTest<br>Parameters: ItemBased, 100, 100</td>
+<td></td>
+<td>0</td>
+<td>CostCalculationV2.CostOracleTest@5e1fa5b1</td></tr>
+<tr>
+<td title='StoreTest.StoreCleanupTest.postedInventoryFixtureCreatesOnlyTheStoreItsAuditNeeds()'><b>postedInventoryFixtureCreatesOnlyTheStoreItsAuditNeeds</b><br>Test class: StoreTest.StoreCleanupTest</td>
+<td></td>
+<td>0</td>
+<td>StoreTest.StoreCleanupTest@61e94def</td></tr>
+<tr>
+<td title='StoreTest.StoreCleanupTest.deletesOwnedMovementBeforeItsItemsAndStores()'><b>deletesOwnedMovementBeforeItsItemsAndStores</b><br>Test class: StoreTest.StoreCleanupTest</td>
+<td></td>
+<td>0</td>
+<td>StoreTest.StoreCleanupTest@61e94def</td></tr>
+<tr>
+<td title='StoreTest.StoreCleanupTest.fixtureCallStillRejectsAnActualBranchChangeBeforeMutation()'><b>fixtureCallStillRejectsAnActualBranchChangeBeforeMutation</b><br>Test class: StoreTest.StoreCleanupTest</td>
+<td></td>
+<td>0</td>
+<td>StoreTest.StoreCleanupTest@61e94def</td></tr>
+<tr>
+<td title='CostCalculationV2.CostOracleTest.openingReferenceRetainsPrecisionUntilFinalTotals()'><b>openingReferenceRetainsPrecisionUntilFinalTotals</b><br>Test class: CostCalculationV2.CostOracleTest<br>Parameters: AVERAGE, 10, 13.333333, 400, 1600</td>
+<td></td>
+<td>0</td>
+<td>CostCalculationV2.CostOracleTest@5e1fa5b1</td></tr>
+<tr>
+<td title='StoreTest.StoreCleanupTest.resumesPendingStoreCreationFromDurableJournal()'><b>resumesPendingStoreCreationFromDurableJournal</b><br>Test class: StoreTest.StoreCleanupTest</td>
+<td></td>
+<td>0</td>
+<td>StoreTest.StoreCleanupTest@61e94def</td></tr>
+<tr>
+<td title='CostCalculationV2.CostOracleTest.openingReferenceRetainsPrecisionUntilFinalTotals()'><b>openingReferenceRetainsPrecisionUntilFinalTotals</b><br>Test class: CostCalculationV2.CostOracleTest<br>Parameters: LAST_PRICE, 10, 20, 600, 2400</td>
+<td></td>
+<td>0</td>
+<td>CostCalculationV2.CostOracleTest@5e1fa5b1</td></tr>
+<tr>
+<td title='Purches.PurchaseRecoveryCleanupTest.refusesJournalRecoveryInAnotherBranch()'><b>refusesJournalRecoveryInAnotherBranch</b><br>Test class: Purches.PurchaseRecoveryCleanupTest</td>
+<td></td>
+<td>0</td>
+<td>Purches.PurchaseRecoveryCleanupTest@19648c40</td></tr>
+<tr>
+<td title='StoreTest.StoreCleanupTest.refusesTrackingUnownedRecord()'><b>refusesTrackingUnownedRecord</b><br>Test class: StoreTest.StoreCleanupTest</td>
+<td></td>
+<td>0</td>
+<td>StoreTest.StoreCleanupTest@61e94def</td></tr>
+<tr>
+<td title='StoreTest.StoreCleanupTest.cleansManufacturingWithoutNotesUsingOwnedStoreAndItems()'><b>cleansManufacturingWithoutNotesUsingOwnedStoreAndItems</b><br>Test class: StoreTest.StoreCleanupTest</td>
+<td></td>
+<td>0</td>
+<td>StoreTest.StoreCleanupTest@61e94def</td></tr>
+<tr>
+<td title='Purches.CostV2FixturePrefixTest.recoveredStoreReuseDoesNotCreateDuplicateAccountsOrWarehouse()'><b>recoveredStoreReuseDoesNotCreateDuplicateAccountsOrWarehouse</b><br>Test class: Purches.CostV2FixturePrefixTest</td>
+<td></td>
+<td>0</td>
+<td>Purches.CostV2FixturePrefixTest@4aa83f4f</td></tr>
+<tr>
+<td title='Purches.PurchaseRecoveryCleanupTest.refusesJournalRecoveryInAnotherTenant()'><b>refusesJournalRecoveryInAnotherTenant</b><br>Test class: Purches.PurchaseRecoveryCleanupTest</td>
+<td></td>
+<td>0</td>
+<td>Purches.PurchaseRecoveryCleanupTest@19648c40</td></tr>
+<tr>
+<td title='Purches.PurchaseRecoveryCleanupTest.recoversLostResponseForEachSalesDocumentKind()'><b>recoversLostResponseForEachSalesDocumentKind</b><br>Test class: Purches.PurchaseRecoveryCleanupTest<br>Parameters: ReturnPurchases, ReturnPurch</td>
+<td></td>
+<td>0</td>
+<td>Purches.PurchaseRecoveryCleanupTest@19648c40</td></tr>
+<tr>
+<td title='CostCalculationV2.CostOracleTest.historicalEditAndDelete()'><b>historicalEditAndDelete</b><br>Test class: CostCalculationV2.CostOracleTest<br>Parameters: LAST_PRICE, 20, 30, 10</td>
+<td></td>
+<td>0</td>
+<td>CostCalculationV2.CostOracleTest@5e1fa5b1</td></tr>
+<tr>
+<td title='CostCalculationV2.CostOracleTest.negativeSaleRetainsLastKnownUnitCost()'><b>negativeSaleRetainsLastKnownUnitCost</b><br>Test class: CostCalculationV2.CostOracleTest</td>
+<td></td>
+<td>0</td>
+<td>CostCalculationV2.CostOracleTest@5e1fa5b1</td></tr>
+<tr>
+<td title='CostCalculationV2.CostOracleTest.acceptedTransferConservesValueAtSourceCost()'><b>acceptedTransferConservesValueAtSourceCost</b><br>Test class: CostCalculationV2.CostOracleTest</td>
+<td></td>
+<td>0</td>
+<td>CostCalculationV2.CostOracleTest@5e1fa5b1</td></tr>
+<tr>
+<td title='CostCalculationV2.CostOracleTest.bomUsesComponentQuantitiesAndYield()'><b>bomUsesComponentQuantitiesAndYield</b><br>Test class: CostCalculationV2.CostOracleTest</td>
+<td></td>
+<td>0</td>
+<td>CostCalculationV2.CostOracleTest@5e1fa5b1</td></tr>
+<tr>
+<td title='SuiteSupport.CostV2SuiteContractTest.costStudioRequestUsesLocalHashesWithoutGitOrSecrets()'><b>costStudioRequestUsesLocalHashesWithoutGitOrSecrets</b><br>Test class: SuiteSupport.CostV2SuiteContractTest</td>
+<td></td>
+<td>0</td>
+<td>SuiteSupport.CostV2SuiteContractTest@260e86a1</td></tr>
+<tr>
+<td title='SuiteSupport.CostV2SuiteContractTest.focusedSelectionKeepsOnlyCostMethodsWithoutParallelRegression()'><b>focusedSelectionKeepsOnlyCostMethodsWithoutParallelRegression</b><br>Test class: SuiteSupport.CostV2SuiteContractTest</td>
+<td></td>
+<td>0</td>
+<td>SuiteSupport.CostV2SuiteContractTest@260e86a1</td></tr>
+<tr>
+<td title='CostCalculationV2.CostOracleTest.openingReferenceRetainsPrecisionUntilFinalTotals()'><b>openingReferenceRetainsPrecisionUntilFinalTotals</b><br>Test class: CostCalculationV2.CostOracleTest<br>Parameters: AVERAGE, 15, 16.666667, 500, 2000</td>
+<td></td>
+<td>0</td>
+<td>CostCalculationV2.CostOracleTest@5e1fa5b1</td></tr>
+<tr>
+<td title='Purches.CostV2FixturePrefixTest.rejectsUnrecognizedPrefixBeforeBrowserAccess()'><b>rejectsUnrecognizedPrefixBeforeBrowserAccess</b><br>Test class: Purches.CostV2FixturePrefixTest</td>
+<td></td>
+<td>0</td>
+<td>Purches.CostV2FixturePrefixTest@4aa83f4f</td></tr>
+<tr>
+<td title='CostCalculationV2.CostOracleTest.purchaseTaxCostMatchesConfirmedExamples()'><b>purchaseTaxCostMatchesConfirmedExamples</b><br>Test class: CostCalculationV2.CostOracleTest<br>Parameters: PriceIncluded, 11.50, 10.00</td>
+<td></td>
+<td>0</td>
+<td>CostCalculationV2.CostOracleTest@5e1fa5b1</td></tr>
+<tr>
+<td title='Invoice.CostV2SalesPrefixTest.resumesAndCleansCustomPrefix()'><b>resumesAndCleansCustomPrefix</b><br>Test class: Invoice.CostV2SalesPrefixTest</td>
+<td></td>
+<td>0</td>
+<td>Invoice.CostV2SalesPrefixTest@43b6123e</td></tr>
+<tr>
+<td title='StoreTest.CostV2OpeningVoucherPrefixTest.costPrefixSurvivesRecoveryAndCleansOnlyOwnedReferences()'><b>costPrefixSurvivesRecoveryAndCleansOnlyOwnedReferences</b><br>Test class: StoreTest.CostV2OpeningVoucherPrefixTest</td>
+<td></td>
+<td>0</td>
+<td>StoreTest.CostV2OpeningVoucherPrefixTest@12bd8a64</td></tr>
+<tr>
+<td title='Purches.PurchaseRecoveryCleanupTest.pageTransitionRetainsAndRecoversThePreviousFailedSave()'><b>pageTransitionRetainsAndRecoversThePreviousFailedSave</b><br>Test class: Purches.PurchaseRecoveryCleanupTest</td>
+<td></td>
+<td>0</td>
+<td>Purches.PurchaseRecoveryCleanupTest@19648c40</td></tr>
+<tr>
+<td title='StoreTest.StoreCleanupTest.acceptsMissingDeleteOnlyAfterReadConfirmsAbsence()'><b>acceptsMissingDeleteOnlyAfterReadConfirmsAbsence</b><br>Test class: StoreTest.StoreCleanupTest</td>
+<td></td>
+<td>0</td>
+<td>StoreTest.StoreCleanupTest@61e94def</td></tr>
+<tr>
+<td title='CostCalculationV2.CostOracleTest.purchaseTaxCostMatchesConfirmedExamples()'><b>purchaseTaxCostMatchesConfirmedExamples</b><br>Test class: CostCalculationV2.CostOracleTest<br>Parameters: PriceIncluded, 100, 86.96</td>
+<td></td>
+<td>0</td>
+<td>CostCalculationV2.CostOracleTest@5e1fa5b1</td></tr>
+<tr>
+<td title='Purches.PurchaseRecoveryCleanupTest.recoversLostAccountFromItsTreeWithoutDeletingExistingAccounts()'><b>recoversLostAccountFromItsTreeWithoutDeletingExistingAccounts</b><br>Test class: Purches.PurchaseRecoveryCleanupTest</td>
+<td></td>
+<td>0</td>
+<td>Purches.PurchaseRecoveryCleanupTest@19648c40</td></tr>
+<tr>
+<td title='SuiteSupport.CostV2SuiteContractTest.studioDiscoversExactlyOneFocusedSuite()'><b>studioDiscoversExactlyOneFocusedSuite</b><br>Test class: SuiteSupport.CostV2SuiteContractTest</td>
+<td></td>
+<td>0</td>
+<td>SuiteSupport.CostV2SuiteContractTest@260e86a1</td></tr>
+<tr>
+<td title='StoreTest.StoreCleanupTest.fixtureCallStillRejectsAnActualOriginChangeBeforeMutation()'><b>fixtureCallStillRejectsAnActualOriginChangeBeforeMutation</b><br>Test class: StoreTest.StoreCleanupTest</td>
+<td></td>
+<td>0</td>
+<td>StoreTest.StoreCleanupTest@61e94def</td></tr>
+<tr>
+<td title='Purches.PurchaseRecoveryCleanupTest.recoversLostResponseForEachSalesDocumentKind()'><b>recoversLostResponseForEachSalesDocumentKind</b><br>Test class: Purches.PurchaseRecoveryCleanupTest<br>Parameters: Purchases, Purch</td>
+<td></td>
+<td>0</td>
+<td>Purches.PurchaseRecoveryCleanupTest@19648c40</td></tr>
+</table><p>
+</body>
+</html>

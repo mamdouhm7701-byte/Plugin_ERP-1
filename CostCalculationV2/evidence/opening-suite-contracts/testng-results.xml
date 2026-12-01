@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="4" passed="2" failed="2" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-01T09:36:54 EET" name="Command line suite" finished-at="2026-12-01T09:36:54 EET" duration-ms="699">
+    <groups>
+    </groups>
+    <test started-at="2026-12-01T09:36:54 EET" name="Command line test" finished-at="2026-12-01T09:36:54 EET" duration-ms="699">
+      <class name="SuiteSupport.CostV2SuiteContractTest">
+        <test-method signature="costStudioRequestUsesLocalHashesWithoutGitOrSecrets()[pri:0, instance:SuiteSupport.CostV2SuiteContractTest@189aa67a]" started-at="2026-12-01T09:36:54 EET" name="costStudioRequestUsesLocalHashesWithoutGitOrSecrets" finished-at="2026-12-01T09:36:54 EET" duration-ms="49" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[expected [true] but found [false]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: expected [true] but found [false]
+at org.testng.Assert.fail(Assert.java:111)
+at org.testng.Assert.failNotEquals(Assert.java:1590)
+at org.testng.Assert.assertTrue(Assert.java:57)
+at org.testng.Assert.assertTrue(Assert.java:67)
+at SuiteSupport.CostV2SuiteContractTest.costStudioRequestUsesLocalHashesWithoutGitOrSecrets(CostV2SuiteContractTest.java:76)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:741)
+at org.testng.TestRunner.run(TestRunner.java:616)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.testng.TestNG.privateMain(TestNG.java:1430)
+at org.testng.TestNG.main(TestNG.java:1394)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- costStudioRequestUsesLocalHashesWithoutGitOrSecrets -->
+        <test-method signature="focusedSelectionKeepsOnlyCostMethodsWithoutParallelRegression()[pri:0, instance:SuiteSupport.CostV2SuiteContractTest@189aa67a]" started-at="2026-12-01T09:36:54 EET" name="focusedSelectionKeepsOnlyCostMethodsWithoutParallelRegression" finished-at="2026-12-01T09:36:54 EET" duration-ms="372" status="FAIL">
+          <exception class="java.lang.IllegalStateException">
+            <message>
+              <![CDATA[تعذر قراءة ملفات التشغيل]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.IllegalStateException: تعذر قراءة ملفات التشغيل
+at SuiteSupport.XmlSuiteCatalog.load(XmlSuiteCatalog.java:89)
+at SuiteSupport.XmlSuiteCatalog.plan(XmlSuiteCatalog.java:144)
+at SuiteSupport.CostV2SuiteContractTest.focusedSelectionKeepsOnlyCostMethodsWithoutParallelRegression(CostV2SuiteContractTest.java:29)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:741)
+at org.testng.TestRunner.run(TestRunner.java:616)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.testng.TestNG.privateMain(TestNG.java:1430)
+at org.testng.TestNG.main(TestNG.java:1394)
+Caused by: java.lang.IllegalStateException: تعذر وصف ملف التشغيل: regression-testng.xml
+at SuiteSupport.XmlLegacySuiteDescriptions.describe(XmlLegacySuiteDescriptions.java:198)
+at SuiteSupport.XmlSuiteCatalog.lambda$load$4(XmlSuiteCatalog.java:81)
+at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at java.base/java.util.stream.SortedOps$RefSortingSink.end(SortedOps.java:395)
+at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
+at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
+at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
+at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
+at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
+at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
+at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
+at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:510)
+at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:575)
+at java.base/java.util.stream.AbstractPipeline.evaluateToArrayNode(AbstractPipeline.java:260)
+at java.base/java.util.stream.ReferencePipeline.toArray(ReferencePipeline.java:616)
+at java.base/java.util.stream.ReferencePipeline.toArray(ReferencePipeline.java:622)
+at java.base/java.util.stream.ReferencePipeline.toList(ReferencePipeline.java:627)
+at SuiteSupport.XmlSuiteCatalog.load(XmlSuiteCatalog.java:87)
+... 27 more
+Caused by: org.testng.TestNGException: 
+Cannot find class in classpath: SpecialSalesTest.RestaurantBulkInvoicePreviewContentTest
+at org.testng.xml.XmlClass.loadClass(XmlClass.java:74)
+at org.testng.xml.XmlClass.init(XmlClass.java:66)
+at org.testng.xml.XmlClass.<init>(XmlClass.java:53)
+at org.testng.xml.TestNGContentHandler.startElement(TestNGContentHandler.java:606)
+at java.xml/com.sun.org.apache.xerces.internal.parsers.AbstractSAXParser.startElement(AbstractSAXParser.java:518)
+at java.xml/com.sun.org.apache.xerces.internal.impl.dtd.XMLDTDValidator.startElement(XMLDTDValidator.java:731)
+at java.xml/com.sun.org.apache.xerces.internal.impl.XMLDocumentFragmentScannerImpl.scanStartElement(XMLDocumentFragmentScannerImpl.java:1407)
+at java.xml/com.sun.org.apache.xerces.internal.impl.XMLDocumentFragmentScannerImpl$FragmentContentDriver.next(XMLDocumentFragmentScannerImpl.java:2726)
+at java.xml/com.sun.org.apache.xerces.internal.impl.XMLDocumentScannerImpl.next(XMLDocumentScannerImpl.java:605)
+at java.xml/com.sun.org.apache.xerces.internal.impl.XMLDocumentFragmentScannerImpl.scanDocument(XMLDocumentFragmentScannerImpl.java:542)
+at java.xml/com.sun.org.apache.xerces.internal.parsers.XML11Configuration.parse(XML11Configuration.java:889)
+at java.xml/com.sun.org.apache.xerces.internal.parsers.XML11Configuration.parse(XML11Configuration.java:825)
+at java.xml/com.sun.org.apache.xerces.internal.parsers.XMLParser.parse(XMLParser.java:141)
+at java.xml/com.sun.org.apache.xerces.internal.parsers.AbstractSAXParser.parse(AbstractSAXParser.java:1224)
+at java.xml/com.sun.org.apache.xerces.internal.jaxp.SAXParserImpl$JAXPSAXParser.parse(SAXParserImpl.java:637)
+at java.xml/com.sun.org.apache.xerces.internal.jaxp.SAXParserImpl.parse(SAXParserImpl.java:326)
+at java.xml/javax.xml.parsers.SAXParser.parse(SAXParser.java:197)
+at org.testng.xml.XMLParser.parse(XMLParser.java:40)
+at org.testng.xml.SuiteXmlParser.parse(SuiteXmlParser.java:16)
+at org.testng.xml.SuiteXmlParser.parse(SuiteXmlParser.java:9)
+at org.testng.xml.internal.Parser.parse(Parser.java:155)
+at org.testng.xml.internal.Parser.parseToList(Parser.java:236)
+at SuiteSupport.XmlLegacySuiteDescriptions.describe(XmlLegacySuiteDescriptions.java:145)
+... 46 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.IllegalStateException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- focusedSelectionKeepsOnlyCostMethodsWithoutParallelRegression -->
+        <test-method signature="invalidCostSettingsAreRejectedBeforeOpeningBrowser()[pri:0, instance:SuiteSupport.CostV2SuiteContractTest@189aa67a]" started-at="2026-12-01T09:36:54 EET" name="invalidCostSettingsAreRejectedBeforeOpeningBrowser" finished-at="2026-12-01T09:36:54 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- invalidCostSettingsAreRejectedBeforeOpeningBrowser -->
+        <test-method signature="studioDiscoversExactlyOneFocusedSuite()[pri:0, instance:SuiteSupport.CostV2SuiteContractTest@189aa67a]" started-at="2026-12-01T09:36:54 EET" name="studioDiscoversExactlyOneFocusedSuite" finished-at="2026-12-01T09:36:54 EET" duration-ms="110" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- studioDiscoversExactlyOneFocusedSuite -->
+      </class> <!-- SuiteSupport.CostV2SuiteContractTest -->
+    </test> <!-- Command line test -->
+  </suite> <!-- Command line suite -->
+</testng-results>

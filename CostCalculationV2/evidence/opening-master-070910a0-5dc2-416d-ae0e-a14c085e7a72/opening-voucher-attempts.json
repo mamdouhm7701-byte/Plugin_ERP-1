@@ -1,0 +1,78 @@
+{
+  "saves": [{
+    "endpoint": "AdditionOrders",
+    "id": "3b25306bfe8fa6e3",
+    "values": {
+      "transactionSource": "Web",
+      "notes": "COST_V2_TEST-opening-voucher-85e9c245-024",
+      "payments": [],
+      "isOpening": true,
+      "taxes": [],
+      "exchangeDestinationType": "Agents",
+      "storeId": "00da9be785943be7",
+      "transactionDate": "2026-12-01",
+      "transactionTime": "14:35:26",
+      "selectedDestinationId": "304c41a155e54d12",
+      "transactionType": "additionOrder",
+      "total": 0,
+      "transactionChannel": "Normal",
+      "isPosted": false,
+      "isOffline": false,
+      "lines": [{
+        "discountPercentage": 0,
+        "itemId": "37c08cfc18cfd8db",
+        "attachmentDetails": [],
+        "lineSerial": 1,
+        "total": 1000,
+        "quantity": "100",
+        "price": 0,
+        "costPrice": "10",
+        "unitId": "e7768c164e16f5ae",
+        "net": 0,
+        "storeId": "00da9be785943be7",
+        "discountValue": 0
+      }],
+      "net": 0,
+      "netBeforeTaxes": 0,
+      "expenses": []
+    }
+  }],
+  "errors": "[]",
+  "attempts": [{
+    "endpoint": "AdditionOrders",
+    "values": {
+      "transactionSource": "Web",
+      "notes": "COST_V2_TEST-opening-voucher-85e9c245-024",
+      "payments": [],
+      "isOpening": true,
+      "taxes": [],
+      "exchangeDestinationType": "Agents",
+      "storeId": "00da9be785943be7",
+      "transactionDate": "2026-12-01",
+      "transactionTime": "14:35:26",
+      "selectedDestinationId": "304c41a155e54d12",
+      "transactionType": "additionOrder",
+      "total": 0,
+      "transactionChannel": "Normal",
+      "isPosted": false,
+      "isOffline": false,
+      "lines": [{
+        "discountPercentage": 0,
+        "itemId": "37c08cfc18cfd8db",
+        "attachmentDetails": [],
+        "lineSerial": 1,
+        "total": 1000,
+        "quantity": "100",
+        "price": 0,
+        "costPrice": "10",
+        "unitId": "e7768c164e16f5ae",
+        "net": 0,
+        "storeId": "00da9be785943be7",
+        "discountValue": 0
+      }],
+      "net": 0,
+      "netBeforeTaxes": 0,
+      "expenses": []
+    }
+  }]
+}

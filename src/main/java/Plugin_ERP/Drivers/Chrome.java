@@ -18,6 +18,7 @@ public class Chrome extends AbstractDriver {
     private ChromeOptions getOptions() { // options
 
         ChromeOptions options = new ChromeOptions();
+        if (Boolean.getBoolean("chrome.noProxyServer")) options.addArguments("--no-proxy-server");
         options.addArguments("--start-maximized");
         options.addArguments("--force-device-scale-factor=0.9");
         options.addArguments("--remote-allow-origins=*");

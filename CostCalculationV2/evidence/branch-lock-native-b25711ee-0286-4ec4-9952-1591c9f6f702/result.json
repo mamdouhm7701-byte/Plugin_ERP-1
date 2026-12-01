@@ -1,0 +1,6 @@
+{
+  "errorType": "IllegalStateException",
+  "caseId": "COST-V2-BRN-LOCK-NATIVE-001",
+  "scope": "Native list return and reopening; observed locked controls across existing tabs; no field writes or Save",
+  "status": "Failed \u2013 Automation Issue"
+}

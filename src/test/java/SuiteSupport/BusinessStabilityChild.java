@@ -73,6 +73,10 @@ public final class BusinessStabilityChild {
                         values.optBoolean("resourceProtection", true));
         if (costV2) {
             target.settings().forEach(System::setProperty);
+            System.setProperty("ExecutionType",choice.execution());
+            System.setProperty("chrome.noProxyServer","true");
+            if(values.has("costV2OpeningPaths") && values.has("costV2OpeningRecipes"))
+                System.setProperty("costv2.opening.selection",values.getString("costV2OpeningRecipes"));
             System.clearProperty("erp.studio.preview.dir");
             System.setProperty("video.enabled", "false");
             System.setProperty("report.mail.enabled", "false");
@@ -83,8 +87,17 @@ public final class BusinessStabilityChild {
             try (var progress = new GitHubRunProgress()) {
                 var testng = engine();
                 testng.addListener(progress);
-                testng.setXmlSuites(XmlSuiteCatalog.plan(Path.of(""),
-                        "suites/features/cost-stock-v2-testng.xml", 1, output));
+                var suites=XmlSuiteCatalog.plan(Path.of(""), "suites/features/cost-stock-v2-testng.xml", 1, output);
+                boolean byName=values.has("costV2TestNames");
+                if(byName && values.has("costV2OpeningPaths")) throw new IllegalArgumentException("Ambiguous Cost V2 test selection");
+                String selectionKey=byName?"costV2TestNames":"costV2OpeningPaths";
+                var selected=CostV2OpeningSelection.apply(suites,values.optJSONArray(selectionKey),byName);
+                if(!selected.isEmpty()) {
+                    Files.writeString(output.resolve(byName?"cost-v2-context-scope.json":"cost-v2-opening-scope.json"),new JSONObject()
+                            .put(byName?"testNames":"paths",values.getJSONArray(selectionKey)).put("contexts",selected).toString(2));
+                    Files.writeString(output.resolve("cost-v2-selected-suite.xml"),suites.getFirst().toXml());
+                }
+                testng.setXmlSuites(suites);
                 testng.setOutputDirectory(output.resolve("testng").toString());
                 testng.run();
                 boolean cleaned = !Boolean.getBoolean("costv2.cleanup.incomplete");

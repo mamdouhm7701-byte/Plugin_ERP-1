@@ -3,9 +3,9 @@
 Corrected mission dated 2026-11-30 supersedes the historical sixteen-stage plan and 22-subdivision requirement. Preserve existing source, reports, original attempts and recovery journals. No Git/GitHub, CI, application changes, unrelated regression or shared setting changes.
 
 ## 1. Review and Discover — in progress
-Reuse the current oracle, purchase/sale smoke, owned fixtures, branch lifecycle, discovery and reporting. Previous evidence: 20 local passing invocations; three unique live IDs across five executions; sale-cost defect, partial branch protection qualification and incomplete cleanup. Independently confirm V2 activation before further cost mutations. Discover actual configurations and valid cost/stock combinations; preserve unresolved rounding, negative inward and same-date ordering questions.
+Reuse the current oracle, purchase/sale smoke, owned fixtures, branch lifecycle, discovery and reporting. Previous evidence: 20 local passing invocations; three unique live IDs across five executions; sale-cost defect, partial branch protection qualification and incomplete cleanup. V2 activation was confirmed by developer attestation explicitly relayed by the user; no UI flag was found. Discover actual configurations and valid cost/stock combinations; preserve unresolved rounding, negative inward and same-date ordering questions.
 
-## 2. Implement and Execute Incrementally — pending version confirmation
+## 2. Implement and Execute Incrementally — in progress; activation confirmed by developer attestation
 Run focused ownership and branch contracts before owned branch creation. Work sequentially in small module batches using existing page/fixture APIs: purchase and receiving; sales and returns; manufacturing; stocktaking; transfers and acceptance; concrete; limited item/branch checks. Check create/update/delete, historical edits/deletes, added/removed/unchanged items, exact independent cost/stock expectations and history. Preserve known failures; separate cleanup outcomes. Retained financial/warehouse records are blockers for their cleanup only, not permission for corrective ledger entries.
 
 ## 3. Complete Coverage and Studio Integration — pending
@@ -19,3 +19,14 @@ Purchase lifecycle beyond create; indirect receiving/no duplication; opening/reg
 
 ## Scope decisions
 Legacy excluded. Full ERP, permissions, UI design and performance excluded. Branches restricted to reported locked-field navigation defect. Additional transactions restricted to actual cost/stock impact. Ambiguous “العكس”, rounding and chronological tie rules remain open; do not invent expected results. Business documentation and source evidence remain distinct.
+
+## Incremental opening coverage — 2026-12-01
+Reuse one existing suite and the dedicated group Opening Balance & Cost Initialization. Traceability: COST-V2-OPEN-01 through 15 to COST-V2-OPEN-REQ-01 through 15 in results.json. Qualify each path independently, then comparisons, combination, warehouse/UOM/backdating and boundary/duplicate-save risks. Before/after every movement record stock, cost, historical source/cost, COGS, valuation and unaffected controls. Historical edits/deletes require an approved support rule; atomic rejection must have unchanged snapshots. Current live opening coverage: zero; local oracle baseline validated separately. No Legacy tests.
+
+
+### 2026-12-01 — Linked Item Master opening restrictions
+User confirms Item Master opening cost modification is unsupported after subsequent movements. Existing case04 now requires native rejection with unchanged stock/unit cost/historical COGS; this does not restrict receiving voucher edits. Cases03/04/05 share one purchase-sale setup per cost policy in the existing suite, no new suite/runner. Nine XML class contexts, six method families,43 planned invocations; runtime coverage remains incomplete. Historical receiving cases08/09/10 executed under both policies: LastPrice inventory20 correct but saved historical COGS0 vs600; Average inventory cost stale6.666667. Native guard implementation local build and18 focused contracts passed; live qualification tracked in Cost V2 handoff. Analysis baseline unchanged; no Git operation.
+
+## Opening and stocktaking execution update
+The focused XML currently contains 17 class contexts and 59 planned parameterized invocations. The separate 59-pass local verification measures contracts only. Finish both cost policies for master/voucher multiwarehouse, normalized purchase/sale in alternative units, and zero/negative/precision/duplicate saves. Include evidence for every saved warehouse balance and historical sale cost. A navigation failure before fixture creation is an environment/setup attempt. Retry only the missed context.
+For stocktaking, use the verified native close dialog from the existing adjustment workflow. Compare 1000 units at cost 80 before draft, after draft edit, and after closing each count. Test 1005/1000, 997/1000, 1000/1000, and 1005/997 in owned warehouses, reconciling generated surplus and shortage per item. Preserve closed audit documents and their dependencies.

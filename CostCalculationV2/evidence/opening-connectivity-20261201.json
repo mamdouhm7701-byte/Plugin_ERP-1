@@ -1,0 +1,12 @@
+[
+  {
+    "origin": "http://test.plugin-erp.com:2346",
+    "error": "URLError",
+    "detail": "<urlopen error timed out>"
+  },
+  {
+    "origin": "http://api.test.plugin-erp.com:2345",
+    "error": "URLError",
+    "detail": "<urlopen error timed out>"
+  }
+]

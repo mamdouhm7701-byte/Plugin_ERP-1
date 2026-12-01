@@ -4360,15 +4360,34 @@
     "current_git_state": "Not inspected: explicit user prohibition on Git/GitHub",
     "source_comparison": "Nine focused checkpoint hashes matched; existing smoke differed and was inspected/preserved before continuation",
     "activation": "Developer attestation explicitly relayed by user",
-    "execution": "Local Studio 584d612b-9a65-4de3-a902-72956b104406 active; see CostCalculationV2/COST_V2_PROGRESS.md",
+    "execution": "Advanced actual Studio0c1ad7dc completed4failed/0passed/0skipped; no stop, cleanedfalse because retained owned recovery. Cases14/15 both policies numerically executed. Current UOM Avg qualification Studio56190812-3cd2-465d-bd37-e9f848d5b5e9/controller31823, one recipe. Warehouse/unit/boundary modes integrated same suite; remaining execution ongoing.",
     "completed_evidence": "Fresh read-only policy discovery; initial local contracts; purchase create weighted average; five warehouse CRUD variants; manufacturing unit-cost discrepancy",
     "known_defects": [
       "COST-V2-BUG-001",
       "COST-V2-BUG-002",
-      "COST-V2-BUG-003"
+      "COST-V2-BUG-003",
+      "COST-V2-BUG-004",
+      "COST-V2-BUG-005",
+      "COST-V2-BUG-006",
+      "COST-V2-BUG-007"
     ],
     "source_migration": "Seven existing isolated Java files relocated to canonical Maven test packages without duplication",
     "authorization": "Target-only isolated data and owned cleanup, no Git/GitHub/CI/application changes/external reporting",
-    "unrelated_changes_preserved": true
+    "unrelated_changes_preserved": true,
+    "local_verification": "Maven full test-compile succeeded;59 scoped local contracts passed; all existing oracle replay behavior preserved, new approved manual initialization vectors added",
+    "opening_batch": {
+      "type": "Local Studio opening batch",
+      "runId": "eaf1c1d1-82c2-4a37-8c60-4dfb0c1037cf",
+      "openingPaths": [
+        "master-warehouses",
+        "voucher-warehouses",
+        "uom",
+        "master-boundaries",
+        "voucher-boundaries"
+      ],
+      "recipes": "PricesAverage:purchase-sale",
+      "evidence": "evidence/studio-opening-a8bf9da5-1665-4e1d-b64e-1b248e499881",
+      "status": "Running; live state in state.json"
+    }
   }
 }

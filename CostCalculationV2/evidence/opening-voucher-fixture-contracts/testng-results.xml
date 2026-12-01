@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="15" passed="15" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-01T10:48:46 EET" name="Command line suite" finished-at="2026-12-01T10:48:48 EET" duration-ms="2531">
+    <groups>
+    </groups>
+    <test started-at="2026-12-01T10:48:46 EET" name="Command line test" finished-at="2026-12-01T10:48:48 EET" duration-ms="2531">
+      <class name="StoreTest.StoreCleanupTest">
+        <test-method signature="acceptsMissingDeleteOnlyAfterReadConfirmsAbsence()[pri:0, instance:StoreTest.StoreCleanupTest@6b3e12b5]" started-at="2026-12-01T10:48:46 EET" name="acceptsMissingDeleteOnlyAfterReadConfirmsAbsence" finished-at="2026-12-01T10:48:46 EET" duration-ms="66" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- acceptsMissingDeleteOnlyAfterReadConfirmsAbsence -->
+        <test-method signature="acceptsVerifiedMissingMasterDefaultDto()[pri:0, instance:StoreTest.StoreCleanupTest@6b3e12b5]" started-at="2026-12-01T10:48:46 EET" name="acceptsVerifiedMissingMasterDefaultDto" finished-at="2026-12-01T10:48:46 EET" duration-ms="25" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- acceptsVerifiedMissingMasterDefaultDto -->
+        <test-method signature="acceptsVerifiedMissingMovementDefaultDto()[pri:0, instance:StoreTest.StoreCleanupTest@6b3e12b5]" started-at="2026-12-01T10:48:46 EET" name="acceptsVerifiedMissingMovementDefaultDto" finished-at="2026-12-01T10:48:46 EET" duration-ms="16" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- acceptsVerifiedMissingMovementDefaultDto -->
+        <test-method signature="cleansManufacturingWithoutNotesUsingOwnedStoreAndItems()[pri:0, instance:StoreTest.StoreCleanupTest@6b3e12b5]" started-at="2026-12-01T10:48:46 EET" name="cleansManufacturingWithoutNotesUsingOwnedStoreAndItems" finished-at="2026-12-01T10:48:46 EET" duration-ms="166" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleansManufacturingWithoutNotesUsingOwnedStoreAndItems -->
+        <test-method signature="deletesOwnedMovementBeforeItsItemsAndStores()[pri:0, instance:StoreTest.StoreCleanupTest@6b3e12b5]" started-at="2026-12-01T10:48:46 EET" name="deletesOwnedMovementBeforeItsItemsAndStores" finished-at="2026-12-01T10:48:47 EET" duration-ms="192" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- deletesOwnedMovementBeforeItsItemsAndStores -->
+        <test-method signature="fixtureCallStillRejectsAnActualBranchChangeBeforeMutation()[pri:0, instance:StoreTest.StoreCleanupTest@6b3e12b5]" started-at="2026-12-01T10:48:47 EET" name="fixtureCallStillRejectsAnActualBranchChangeBeforeMutation" finished-at="2026-12-01T10:48:47 EET" duration-ms="22" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- fixtureCallStillRejectsAnActualBranchChangeBeforeMutation -->
+        <test-method signature="fixtureCallStillRejectsAnActualOriginChangeBeforeMutation()[pri:0, instance:StoreTest.StoreCleanupTest@6b3e12b5]" started-at="2026-12-01T10:48:47 EET" name="fixtureCallStillRejectsAnActualOriginChangeBeforeMutation" finished-at="2026-12-01T10:48:47 EET" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- fixtureCallStillRejectsAnActualOriginChangeBeforeMutation -->
+        <test-method signature="fixtureCallWaitsForOriginalBranchToHydrateAfterNavigation()[pri:0, instance:StoreTest.StoreCleanupTest@6b3e12b5]" started-at="2026-12-01T10:48:47 EET" name="fixtureCallWaitsForOriginalBranchToHydrateAfterNavigation" finished-at="2026-12-01T10:48:48 EET" duration-ms="1073" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- fixtureCallWaitsForOriginalBranchToHydrateAfterNavigation -->
+        <test-method signature="postedInventoryFixtureCreatesOnlyTheStoreItsAuditNeeds()[pri:0, instance:StoreTest.StoreCleanupTest@6b3e12b5]" started-at="2026-12-01T10:48:48 EET" name="postedInventoryFixtureCreatesOnlyTheStoreItsAuditNeeds" finished-at="2026-12-01T10:48:48 EET" duration-ms="79" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- postedInventoryFixtureCreatesOnlyTheStoreItsAuditNeeds -->
+        <test-method signature="refusesTrackingUnownedRecord()[pri:0, instance:StoreTest.StoreCleanupTest@6b3e12b5]" started-at="2026-12-01T10:48:48 EET" name="refusesTrackingUnownedRecord" finished-at="2026-12-01T10:48:48 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- refusesTrackingUnownedRecord -->
+        <test-method signature="rejectsMissingDeleteWhenOwnedRecordStillExists()[pri:0, instance:StoreTest.StoreCleanupTest@6b3e12b5]" started-at="2026-12-01T10:48:48 EET" name="rejectsMissingDeleteWhenOwnedRecordStillExists" finished-at="2026-12-01T10:48:48 EET" duration-ms="20" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectsMissingDeleteWhenOwnedRecordStillExists -->
+        <test-method signature="resumesPendingStoreCreationFromDurableJournal()[pri:0, instance:StoreTest.StoreCleanupTest@6b3e12b5]" started-at="2026-12-01T10:48:48 EET" name="resumesPendingStoreCreationFromDurableJournal" finished-at="2026-12-01T10:48:48 EET" duration-ms="40" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- resumesPendingStoreCreationFromDurableJournal -->
+        <test-method signature="retainsStockDependenciesWhenMovementDeletionFails()[pri:0, instance:StoreTest.StoreCleanupTest@6b3e12b5]" started-at="2026-12-01T10:48:48 EET" name="retainsStockDependenciesWhenMovementDeletionFails" finished-at="2026-12-01T10:48:48 EET" duration-ms="141" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- retainsStockDependenciesWhenMovementDeletionFails -->
+      </class> <!-- StoreTest.StoreCleanupTest -->
+      <class name="StoreTest.CostV2OpeningVoucherPrefixTest">
+        <test-method signature="costPrefixSurvivesRecoveryAndCleansOnlyOwnedReferences()[pri:0, instance:StoreTest.CostV2OpeningVoucherPrefixTest@4dc8caa7]" started-at="2026-12-01T10:48:46 EET" name="costPrefixSurvivesRecoveryAndCleansOnlyOwnedReferences" finished-at="2026-12-01T10:48:46 EET" duration-ms="262" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- costPrefixSurvivesRecoveryAndCleansOnlyOwnedReferences -->
+        <test-method signature="unrecognizedPrefixIsRejectedBeforeBrowserAccess()[pri:0, instance:StoreTest.CostV2OpeningVoucherPrefixTest@4dc8caa7]" started-at="2026-12-01T10:48:46 EET" name="unrecognizedPrefixIsRejectedBeforeBrowserAccess" finished-at="2026-12-01T10:48:46 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- unrecognizedPrefixIsRejectedBeforeBrowserAccess -->
+      </class> <!-- StoreTest.CostV2OpeningVoucherPrefixTest -->
+    </test> <!-- Command line test -->
+  </suite> <!-- Command line suite -->
+</testng-results>

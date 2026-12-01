@@ -1,0 +1,17 @@
+{
+  "costPolicy": "PricesAverage",
+  "taxScope": "Use persisted item flags and document totalTaxes; positive-tax coverage is not implied",
+  "failureDetail": "Cost V2 requires its authorized target in the existing runtime configuration",
+  "differences": [],
+  "steps": [],
+  "taxPolicy": "NetBased",
+  "path": "Item Master",
+  "followUp": "sale",
+  "journal": "7104425e-415",
+  "historyVerification": "User-approved functional proxy: reconciled stock/cost/historical transaction values; database rows not inspected",
+  "caseId": "COST-V2-OPEN-02",
+  "failureType": "java.lang.IllegalStateException",
+  "group": "Opening Balance & Cost Initialization",
+  "blockedChecks": ["Other warehouse/branch controls and remaining configuration coverage not qualified"],
+  "status": "Failed \u2013 pending evidence classification"
+}

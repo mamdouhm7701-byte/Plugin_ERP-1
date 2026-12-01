@@ -24,6 +24,7 @@ final class StoreTestData implements AutoCloseable {
     private final String origin;
     private final Object sessionBranchId;
     private final String suffix;
+    final String prefix;
     private final List<Record> created = new ArrayList<>();
     private final Map<String, Record> fixtures = new LinkedHashMap<>();
     private static final String BRANCH_STORE_LINK = "StoreBranchStoreMembership";
@@ -31,10 +32,12 @@ final class StoreTestData implements AutoCloseable {
     private final TestSupport.OwnedFixtureState<Record> state;
 
     StoreTestData(WebDriver driver) {
-        this(driver, UUID.randomUUID().toString().substring(0, 12));
+        this(driver, UUID.randomUUID().toString().substring(0, 12), "QA-ST-");
     }
-
-    private StoreTestData(WebDriver driver, String suffix) {
+    StoreTestData(WebDriver driver, String suffix, String prefix) {
+        if (!java.util.Set.of("QA-ST-", "COST_V2_TEST-").contains(prefix))
+            throw new IllegalArgumentException("Unsupported warehouse fixture prefix");
+        this.prefix = prefix;
         this.suffix = suffix;
         this.driver = driver;
         new WebDriverWait(driver, Duration.ofSeconds(30))
@@ -59,7 +62,7 @@ final class StoreTestData implements AutoCloseable {
                                 suffix,
                                 origin,
                                 sessionBranchId,
-                                "QA-ST-"),
+                                prefix),
                         created,
                         uncertainDocuments,
                         Record::new,
@@ -71,9 +74,13 @@ final class StoreTestData implements AutoCloseable {
     /** Resume only an explicitly chosen journal, in its original tenant and branch. */
     @SuppressWarnings("unchecked")
     static StoreTestData resume(WebDriver driver, String suffix) throws java.io.IOException {
+        return resume(driver, suffix, "QA-ST-");
+    }
+
+    static StoreTestData resume(WebDriver driver, String suffix, String prefix) throws java.io.IOException {
         if (!suffix.matches("[a-f0-9]{8}-[a-f0-9]{3}"))
             throw new IllegalArgumentException("Invalid warehouse journal ID");
-        StoreTestData data = new StoreTestData(driver, suffix);
+        StoreTestData data = new StoreTestData(driver, suffix, prefix);
         data.state.resume();
         return data;
     }
@@ -219,7 +226,7 @@ final class StoreTestData implements AutoCloseable {
         TestSupport.PartialItemRecovery.recover(
                 attempts,
                 new TestSupport.PartialItemRecovery.Access<Record>(
-                        "QA-ST-",
+                        prefix,
                         created,
                         (url, query) -> call("get", url, query),
                         Record::new,
@@ -291,7 +298,7 @@ final class StoreTestData implements AutoCloseable {
     }
 
     boolean owns(Record record, Map<String, Object> stored) {
-        return TestSupport.FixtureOwnership.owns("QA-ST-", MOVEMENTS, record, stored, created);
+        return TestSupport.FixtureOwnership.owns(prefix, MOVEMENTS, record, stored, created);
     }
 
     @SuppressWarnings("unchecked")
@@ -317,7 +324,7 @@ final class StoreTestData implements AutoCloseable {
                 TestSupport.FixtureMasterRecovery.find(
                         attempt,
                         new TestSupport.FixtureMasterRecovery.Access<Record>(
-                                "QA-ST-",
+                                prefix,
                                 MASTERS,
                                 sessionBranchId,
                                 (url, query) -> call("get", url, query),

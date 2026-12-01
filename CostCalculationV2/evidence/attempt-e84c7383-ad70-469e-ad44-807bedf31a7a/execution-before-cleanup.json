@@ -1,0 +1,10 @@
+{
+  "returnQuantity": "2",
+  "journal": "c7d8a237-3e8",
+  "prefix": "COST_V2_TEST-",
+  "errorType": "IllegalStateException",
+  "caseId": "COST-V2-RET-FREE-001",
+  "errorDetail": "Cost V2 requires its authorized target in the existing runtime configuration",
+  "versionEvidence": "Developer activation attestation relayed by user; evidence/version-confirmation.json",
+  "status": "Failed \u2013 Automation Issue"
+}

@@ -1,0 +1,78 @@
+{
+  "saves": [{
+    "endpoint": "AdditionOrders",
+    "id": "e99d7c8f754a1e57",
+    "values": {
+      "transactionSource": "Web",
+      "notes": "COST_V2_TEST-opening-voucher-9c1d30b5-40e",
+      "payments": [],
+      "isOpening": true,
+      "taxes": [],
+      "exchangeDestinationType": "Agents",
+      "storeId": "f0dac2d28733d030",
+      "transactionDate": "2026-11-30",
+      "transactionTime": "15:43:14",
+      "selectedDestinationId": "e9eddd81e1f48a6f",
+      "transactionType": "additionOrder",
+      "total": 2000,
+      "transactionChannel": "Normal",
+      "isPosted": false,
+      "isOffline": false,
+      "lines": [{
+        "discountPercentage": "0.00",
+        "itemId": "c6827dc519035d6e",
+        "attachmentDetails": [],
+        "lineSerial": 1,
+        "total": 1000,
+        "quantity": "100",
+        "price": 20,
+        "costPrice": "10",
+        "unitId": "5a5ce6c0a73aaacf",
+        "net": 2000,
+        "storeId": "f0dac2d28733d030",
+        "discountValue": 0
+      }],
+      "net": 0,
+      "netBeforeTaxes": 2000,
+      "expenses": []
+    }
+  }],
+  "errors": "[]",
+  "attempts": [{
+    "endpoint": "AdditionOrders",
+    "values": {
+      "transactionSource": "Web",
+      "notes": "COST_V2_TEST-opening-voucher-9c1d30b5-40e",
+      "payments": [],
+      "isOpening": true,
+      "taxes": [],
+      "exchangeDestinationType": "Agents",
+      "storeId": "f0dac2d28733d030",
+      "transactionDate": "2026-11-30",
+      "transactionTime": "15:43:14",
+      "selectedDestinationId": "e9eddd81e1f48a6f",
+      "transactionType": "additionOrder",
+      "total": 2000,
+      "transactionChannel": "Normal",
+      "isPosted": false,
+      "isOffline": false,
+      "lines": [{
+        "discountPercentage": "0.00",
+        "itemId": "c6827dc519035d6e",
+        "attachmentDetails": [],
+        "lineSerial": 1,
+        "total": 1000,
+        "quantity": "100",
+        "price": 20,
+        "costPrice": "10",
+        "unitId": "5a5ce6c0a73aaacf",
+        "net": 2000,
+        "storeId": "f0dac2d28733d030",
+        "discountValue": 0
+      }],
+      "net": 0,
+      "netBeforeTaxes": 2000,
+      "expenses": []
+    }
+  }]
+}

@@ -31,8 +31,7 @@ function replaceTable(sheet,headers,rows){
   sheet.getRangeByIndexes(index,0,1,headers.length).copyFrom(sheet.getRangeByIndexes(1,0,1,headers.length),"all");
   sheet.getRangeByIndexes(index,0,1,headers.length).format.rowHeight=sheet.getRange("A2").format.rowHeight;
  }
- if(width===headers.length && rows.length>height-1) existing.rows.add(null,rows.slice(height-1));
- else if(width!==headers.length){
+ if(width!==headers.length || rows.length!==height-1){
   existing.delete();
   const fresh=sheet.tables.add(`A1:${String.fromCharCode(64+headers.length)}${rows.length+1}`,true,tableName);
   fresh.style=tableStyle;
@@ -54,7 +53,9 @@ for (const [name, headers, row] of definitions) {
   await fs.writeFile(new URL("evidence/"+name+"-before.png",root),new Uint8Array(await image.arrayBuffer()));continue;
  }
  const sheet=wb.worksheets.getItem("المتابعة");
- const rows=(row?data.cases.map(row):data.defects.map(b=>[b.id,b.module,b.screen,b.costPolicy||"متوسط التكلفة",b.disbursement||"مباشر",b.status.startsWith("Confirmed")?"مؤكد ضمن الإعداد المنفذ":"قيد التحقيق",b.title,b.severity==="Critical"?"حرج":"مرتفع",b.preconditions||null,(b.steps||[]).map((s,i)=>(i+1)+". "+s).join("\n"),b.expected,b.actual,b.variance,b.impact,b.remainingInvestigation,b.evidence.join("\n")])).map(values=>values.map(value=>value??null));
+ const caseRows=name==="COST_V2_EXECUTION_REPORT"
+  ? data.cases.flatMap(c=>c.executions?.length?c.executions.map(e=>({...c,...e})): [c]) : data.cases;
+ const rows=(row?caseRows.map(row):data.defects.map(b=>[b.id,b.module,b.screen,b.costPolicy||"متوسط التكلفة",b.disbursement||"مباشر",b.status.startsWith("Confirmed")?"مؤكد ضمن الإعداد المنفذ":"قيد التحقيق",b.title,b.severity==="Critical"?"حرج":"مرتفع",b.preconditions||null,(b.steps||[]).map((s,i)=>(i+1)+". "+s).join("\n"),b.expected,b.actual,b.variance,b.impact,b.remainingInvestigation,b.evidence.join("\n")])).map(values=>values.map(value=>value??null));
  if(name==="COST_V2_EXECUTION_REPORT")for(const values of rows)for(const col of [7,8,10,11]){
   if(typeof values[col]==="string" && /^-?\d+(\.\d+)?$/.test(values[col]))values[col]=Number(values[col]);
  }

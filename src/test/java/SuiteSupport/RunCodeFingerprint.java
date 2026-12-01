@@ -52,12 +52,29 @@ public final class RunCodeFingerprint {
             var loaded = new JSONObject();
             for (String name : List.of("CostCalculationV2/CostOracle", "CostCalculationV2/CostV2Session",
                     "Purches/CostV2PurchaseSmoke", "Purches/CostV2PurchaseLifecycle",
-                    "StoreTest/CostV2InventoryLifecycle", "Purches/PurchaseTestData",
+                    "Purches/CostV2OpeningBalanceLifecycle",
+                    "Purches/PurchaseBranchStores", "StoreTest/CostV2OpeningVoucherWorkflow", "StoreTest/StoreFixtureCreation",
+                    "Purches/CostV2OpeningVoucherHistory",
+                    "Purches/CostV2OpeningMasterGuard",
+                    "Purches/CostV2OpeningCombination",
+                    "Purches/CostV2NativeMasterOpening",
+                    "Purches/CostV2OpeningCheckpoints",
+                    "Purches/CostV2OpeningPaired",
+                    "Purches/CostV2OpeningBackdated",
+                    "Purches/CostV2OpeningWarehouses", "Purches/CostV2OpeningUnits", "Purches/CostV2OpeningBoundaries",
+                    "SuiteSupport/CostV2OpeningSelection",
+                    "SuiteSupport/DesktopRunProcess", "SuiteSupport/BusinessStabilityChild",
+                    "main:Plugin_ERP/Drivers/Chrome", "main:Plugin_ERP/System_Modules/Login/StoreModel/AdditionOrderPage",
+                    "main:Plugin_ERP/System_Modules/Login/StoreModel/StoreRecordList",
+                    "StoreTest/CostV2InventoryLifecycle", "StoreTest/CostV2Stocktaking",
+                    "main:Plugin_ERP/System_Modules/Login/StoreModel/StocktakingDraftPage",
+                    "Purches/PurchaseTestData",
                     "Invoice/SalesWorkflow", "StoreTest/StoreTestData",
                     "SuiteSupport/BusinessBranchPreparation", "SuiteSupport/BusinessBranchCleanup")) {
-                byte[] source = Files.readAllBytes(project.resolve("src/test/java/" + name + ".java"));
+                String resource = name.startsWith("main:") ? name.substring(5) : name;
+                byte[] source = Files.readAllBytes(project.resolve((name.startsWith("main:") ? "src/main/java/" : "src/test/java/") + resource + ".java"));
                 sources.put(name, HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(source)));
-                try (var bytes = RunCodeFingerprint.class.getClassLoader().getResourceAsStream(name + ".class")) {
+                try (var bytes = RunCodeFingerprint.class.getClassLoader().getResourceAsStream(resource + ".class")) {
                     if (bytes == null) throw new IllegalStateException("Missing Cost V2 compiled class");
                     loaded.put(name, HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes.readAllBytes())));
                 }

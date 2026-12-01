@@ -1,0 +1,12 @@
+{
+  "serverPid": 17648,
+  "runId": "56190812-3cd2-465d-bd37-e9f848d5b5e9",
+  "suite": "suites/features/cost-stock-v2-testng.xml",
+  "label": "Cost & Stock V2",
+  "openingPaths": [
+    "uom"
+  ],
+  "openingRecipes": "PricesAverage:purchase-sale",
+  "evidence": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\CostCalculationV2\\evidence\\studio-opening-10515694-47ad-4024-a9a2-fe8bc7f441c1",
+  "localOrigin": "http://127.0.0.1:51698"
+}

@@ -535,3 +535,35 @@ Local isolated CostCalculationV2 workspace created. Existing purchase/sales fixt
 - Native disabled purchase Save and unqualified edit-date controls are recorded as restrictions/automation gaps, not confirmed product bugs. Continue independent eligible deletions and other modules without bypassing controls.
 - Keep current business failures and cleanup outcomes separate. Machine TestNG success on limited assertions is not full requirement qualification. Persist audit/recovery journals; no balancing/correction ledger writes.
 - This continuation uses no Git/GitHub. Source/binary hashes provide scoped traceability; repository-wide baseline and current Git identity are not advanced or assumed equivalent. Local Studio execution is still in progress.
+
+
+### 2026-12-01 — Cost V2 opening scope extension
+Preserved existing cost implementation, raw evidence, journals and original reports. Added the user-requested independent opening paths and 15 traceable scenario families to results.json, existing matrix/report builders and the one focused suite/catalogue group. Native read-only discovery observed Item Master opening quantity/cost and Receiving Voucher opening checkbox. Local opening reference rounds final aggregate totals only; existing exact replay remains unchanged. Historical cascading, internal precision and Cost History remain unresolved and cannot qualify a pass. First native execution failed before login with no business data; target-only retry uses an opt-in Chrome direct-connection argument, default browser configuration unchanged. Analysis baseline not advanced.
+
+
+### 2026-12-01 — User-approved Cost History functional verification
+User states history is database-only and confirms correct returned numbers as sufficient verification. Use stock/cost/historical transaction reconciliation as functional evidence. Do not require DB access or claim direct row/source/duplicate/orphan inspection. This supersedes the earlier direct-history gate; financial recalculation and unaffected-control requirements remain.
+
+
+### 2026-12-01 — Explicit branch automatic-posting authorization
+User permits disabling automatic accounting posting at branch level, re-enabling it or manually posting when a case needs it. Current owned cost branches already require automatic posting=false; no redundant shared-branch change is necessary. Preserve/restore the original flag on any reused branch that is changed. No manual posting/unposting action has been executed in this continuation.
+
+
+### 2026-12-01 — Valuation includes saved stock
+User explicitly confirms cost valuation includes saved inventory without accounting posting. Correctly filtered empty valuation after saved master opening/sale is therefore BUG006, independent of incoming opening-voucher cost BUG005. No manual posting is needed to qualify the requirement and none was performed.
+
+
+### 2026-12-01 — User confirms Item Master cost lock after transactions
+User states Item Master cost modification after subsequent transactions is unsupported. Case04 now expects native prevention/atomic unchanged functional state, not cascading opening-price recalculation. Accepted edits or cost/stock/historical-sale mutation violate this confirmed rule. Scope is Item Master only; Opening Receiving Voucher edit/delete tests remain independently authorized. Canonical manual case updated without deleting original evidence.
+
+
+### 2026-12-01 — Linked Item Master opening restrictions
+User confirms Item Master opening cost modification is unsupported after subsequent movements. Existing case04 now requires native rejection with unchanged stock/unit cost/historical COGS; this does not restrict receiving voucher edits. Cases03/04/05 share one purchase-sale setup per cost policy in the existing suite, no new suite/runner. Nine XML class contexts, six method families,43 planned invocations; runtime coverage remains incomplete. Historical receiving cases08/09/10 executed under both policies: LastPrice inventory20 correct but saved historical COGS0 vs600; Average inventory cost stale6.666667. Native guard implementation local build and18 focused contracts passed; live qualification tracked in Cost V2 handoff. Analysis baseline unchanged; no Git operation.
+
+
+### 2026-12-01 — Item Master opening temporal semantics confirmed
+User states master opening represents the tenant-level beginning of item operation and is unaffected by date. Do not assign fiscal-start or creation-date semantics. Case14 explicit backdated insertion applies to the dated receiving voucher; master has no equivalent date mutation. Case15 compares equivalent initialized quantities/costs with equal subsequent transaction dates; missing master opening calendar date is not a blocking unknown.
+
+
+### 2026-12-01 — Opening boundary rules confirmed
+User confirms negative opening quantities are forbidden; zero quantity with entered cost10 must retain unitcost10; manually entered opening cost rounds to the configured branch decimal places. Discover and record the actual branch setting, apply HALF_UP ordinary rounding, do not assume a fixed precision or change existing calculated-average precision expectations.

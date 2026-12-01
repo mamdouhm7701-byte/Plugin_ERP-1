@@ -30,10 +30,13 @@ public final class CostV2SuiteContractTest {
                     Files.createTempDirectory("cost-v2-selection-"));
             var classes = suites.stream().flatMap(s -> s.getTests().stream())
                     .flatMap(t -> t.getXmlClasses().stream()).toList();
-            Assert.assertEquals(classes.size(), 5);
+            Assert.assertEquals(classes.size(), 19);
+            Assert.assertEquals(classes.stream().filter(c -> c.getIncludedMethods().stream()
+                    .anyMatch(m -> m.getName().equals("countAndReconcile"))).count(), 2L);
             Assert.assertEquals(classes.stream().map(c -> c.getName()).collect(java.util.stream.Collectors.toSet()),
                     java.util.Set.of("Purches.CostV2PurchaseSmoke", "Purches.CostV2PurchaseLifecycle",
-                            "StoreTest.CostV2InventoryLifecycle", "CostCalculationV2.BranchLockProbe"));
+                            "StoreTest.CostV2InventoryLifecycle", "CostCalculationV2.BranchLockProbe",
+                            "Purches.CostV2OpeningBalanceLifecycle"));
             for (var type : classes) Assert.assertEquals(type.getIncludedMethods().size(),
                     type.getName().equals("Purches.CostV2PurchaseSmoke") ? 2 : 1);
             Assert.assertEquals(suites.size(), 1);
@@ -41,6 +44,18 @@ public final class CostV2SuiteContractTest {
                     .filter(t -> t.getXmlClasses().stream().anyMatch(c -> c.getName().equals("StoreTest.CostV2InventoryLifecycle")))
                     .map(t -> t.getLocalParameters().get("costPolicy")).collect(java.util.stream.Collectors.toSet());
             Assert.assertEquals(policies, java.util.Set.of("PricesAverage", "LastPrice"));
+            var paths = suites.stream().flatMap(s -> s.getTests().stream())
+                    .filter(t -> t.getXmlClasses().stream().anyMatch(c -> c.getName().equals("Purches.CostV2OpeningBalanceLifecycle")))
+                    .map(t -> t.getLocalParameters().get("openingPath")).collect(java.util.stream.Collectors.toSet());
+            Assert.assertEquals(paths, java.util.Set.of("master", "voucher", "combined", "paired", "backdated-voucher", "master-warehouses", "voucher-warehouses", "uom", "master-boundaries", "voucher-boundaries"));
+            var history = suites.stream().flatMap(s -> s.getTests().stream())
+                    .filter(t -> "true".equals(t.getLocalParameters().get("openingHistory"))).toList();
+            Assert.assertEquals(history.size(), 1, "Historical baseline must not be duplicated");
+            Assert.assertEquals(history.getFirst().getLocalParameters().get("openingPath"), "voucher");
+            var guards = suites.stream().flatMap(s -> s.getTests().stream())
+                    .filter(t -> "true".equals(t.getLocalParameters().get("openingMasterGuards"))).toList();
+            Assert.assertEquals(guards.size(), 1, "Master restriction setup must not be duplicated");
+            Assert.assertEquals(guards.getFirst().getLocalParameters().get("openingPath"), "master");
             Assert.assertEquals(suites.getFirst().getParallel(), org.testng.xml.XmlSuite.ParallelMode.NONE);
         }
     }

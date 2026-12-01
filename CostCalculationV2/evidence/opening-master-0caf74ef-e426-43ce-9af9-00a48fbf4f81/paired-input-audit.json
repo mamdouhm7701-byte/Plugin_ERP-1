@@ -1,0 +1,30 @@
+{
+  "caseId": "COST-V2-OPEN-15",
+  "sameItemSettings": {
+    "type": true,
+    "mainUnitId": true,
+    "categoryId": true,
+    "isTaxable": true,
+    "itemTax": true,
+    "isStoreItem": true
+  },
+  "dates": {
+    "purchase": [
+      "2026-12-01T00:00:00",
+      "2026-12-01T00:00:00"
+    ],
+    "sale": [
+      "2026-12-01T00:00:00",
+      "2026-12-01T00:00:00"
+    ]
+  },
+  "purchaseTotalTaxes": [
+    0,
+    0
+  ],
+  "saleTotalTaxes": [
+    450,
+    450
+  ],
+  "masterTemporalRule": "User-confirmed tenant item initialization, independent of date"
+}

@@ -1,0 +1,16 @@
+{
+  "serverPid": 20312,
+  "runId": "eaf1c1d1-82c2-4a37-8c60-4dfb0c1037cf",
+  "suite": "suites/features/cost-stock-v2-testng.xml",
+  "label": "Cost & Stock V2",
+  "openingPaths": [
+    "master-warehouses",
+    "voucher-warehouses",
+    "uom",
+    "master-boundaries",
+    "voucher-boundaries"
+  ],
+  "openingRecipes": "PricesAverage:purchase-sale",
+  "evidence": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\CostCalculationV2\\evidence\\studio-opening-a8bf9da5-1665-4e1d-b64e-1b248e499881",
+  "localOrigin": "http://127.0.0.1:58412"
+}

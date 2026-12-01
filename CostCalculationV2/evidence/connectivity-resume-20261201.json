@@ -1,0 +1,11 @@
+[
+  {
+    "origin": "http://test.plugin-erp.com:2346",
+    "status": 200
+  },
+  {
+    "origin": "http://api.test.plugin-erp.com:2345",
+    "error": "HTTPError",
+    "detail": "HTTP Error 404: Not Found"
+  }
+]

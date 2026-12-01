@@ -1,0 +1,74 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "https://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="https://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8"/>
+<title>TestNG Report</title>
+<style type="text/css">table {margin-bottom:10px;border-collapse:collapse;empty-cells:show}th,td {border:1px solid #009;padding:.25em .5em}th {vertical-align:bottom}td {vertical-align:top}table a {font-weight:bold}.stripe td {background-color: #E6EBF9}.num {text-align:right}.passedodd td {background-color: #3F3}.passedeven td {background-color: #0A0}.skippedodd td {background-color: #DDD}.skippedeven td {background-color: #CCC}.failedodd td,.attn {background-color: #F33}.failedeven td,.stripe .attn {background-color: #D00}.stacktrace {white-space:pre;font-family:monospace}.totop {font-size:85%;text-align:center;border-bottom:2px solid #000}.invisible {display:none}</style>
+</head>
+<body>
+<table>
+<tr><th>Test</th><th># Passed</th><th># Skipped</th><th># Retried</th><th># Failed</th><th>Time (ms)</th><th>Included Groups</th><th>Excluded Groups</th></tr>
+<tr><th colspan="8">Command line suite</th></tr>
+<tr><td><a href="#t0">Command line test</a></td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num attn">3</td><td class="num">876,273</td><td></td><td></td></tr>
+</table>
+<table id='summary'><thead><tr><th>Class</th><th>Method</th><th>Start</th><th>Time (ms)</th></tr></thead><tbody><tr><th colspan="4">Command line suite</th></tr></tbody><tbody id="t0"><tr><th colspan="4">Command line test &#8212; failed</th></tr><tr class="failedeven"><td rowspan="3">Purches.CostV2OpeningBalanceLifecycle</td><td><a href="#m0">itemMasterOpeningThenTransactions</a></td><td rowspan="3">1796114569778</td><td rowspan="3">296917</td></tr><tr class="failedeven"><td><a href="#m1">itemMasterOpeningThenTransactions</a></td></tr><tr class="failedeven"><td><a href="#m2">itemMasterOpeningThenTransactions</a></td></tr></tbody>
+</table>
+<h2>Command line test</h2><h3 id="m0">Purches.CostV2OpeningBalanceLifecycle#itemMasterOpeningThenTransactions</h3><table class="result"><tr class="param"><th>Parameter #1</th><th>Parameter #2</th></tr><tr class="param stripe"><td>PricesAverage</td><td>purchase-sale</td></tr><tr><th colspan="2">Exception</th></tr><tr><td colspan="2"><div class="stacktrace">java.lang.AssertionError: Opening path incomplete; inspect CostCalculationV2\evidence\opening-master-f65efee1-4d33-4c53-becd-3c483bea8da4
+	at Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions(CostV2OpeningBalanceLifecycle.java:234)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for Plugin_ERP.Util.FormInteractions$$Lambda/0x0000017a813da440@608df685 (tried for 35 second(s) with 200 milliseconds interval)
+Build info: version: &apos;4.38.0&apos;, revision: &apos;6b412e825c*&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;21.0.12.1&apos;
+Driver info: jdk.proxy4.$Proxy52
+Capabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 158.0.8127.37, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: C:\Users\pcx\AppData\Local\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:52960}, goog:processID: 22484, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:52960/devtoo..., se:cdpVersion: 158.0.8127.37, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 6df16989b304650ea37caabd6c857288
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
+	at Plugin_ERP.Util.FormInteractions.choose(FormInteractions.java:85)
+	at Plugin_ERP.Util.FormInteractions.choose(FormInteractions.java:81)
+	at Plugin_ERP.System_Modules.Login.Invoice.SalesChoiceControls.slChoose(SalesChoiceControls.java:29)
+	at Plugin_ERP.System_Modules.Login.Invoice.SalesModulePage.slChoose(SalesModulePage.java:83)
+	at Invoice.SalesWorkflow.sell(SalesWorkflow.java:68)
+	at Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions(CostV2OpeningBalanceLifecycle.java:186)
+	... 25 more
+... Removed 24 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m1">Purches.CostV2OpeningBalanceLifecycle#itemMasterOpeningThenTransactions</h3><table class="result"><tr class="param"><th>Parameter #1</th><th>Parameter #2</th></tr><tr class="param stripe"><td>PricesAverage</td><td>sale</td></tr><tr><th colspan="2">Exception</th></tr><tr><td colspan="2"><div class="stacktrace">java.lang.AssertionError: Opening path incomplete; inspect CostCalculationV2\evidence\opening-master-92b4687b-78ad-40b3-a99a-6e6f078dbc1e
+	at Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions(CostV2OpeningBalanceLifecycle.java:234)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for Plugin_ERP.Util.FormInteractions$$Lambda/0x0000017a813da440@7dbe858f (tried for 35 second(s) with 200 milliseconds interval)
+Build info: version: &apos;4.38.0&apos;, revision: &apos;6b412e825c*&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;21.0.12.1&apos;
+Driver info: jdk.proxy3.$Proxy49
+Capabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 158.0.8127.37, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: C:\Users\pcx\AppData\Local\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:61022}, goog:processID: 16320, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:61022/devtoo..., se:cdpVersion: 158.0.8127.37, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: ebb1586dbbd191a873e5685e2c37e7ea
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
+	at Plugin_ERP.Util.FormInteractions.choose(FormInteractions.java:85)
+	at Plugin_ERP.Util.FormInteractions.choose(FormInteractions.java:81)
+	at Plugin_ERP.System_Modules.Login.Invoice.SalesChoiceControls.slChoose(SalesChoiceControls.java:29)
+	at Plugin_ERP.System_Modules.Login.Invoice.SalesModulePage.slChoose(SalesModulePage.java:83)
+	at Invoice.SalesWorkflow.sell(SalesWorkflow.java:68)
+	at Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions(CostV2OpeningBalanceLifecycle.java:186)
+	... 25 more
+... Removed 24 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m2">Purches.CostV2OpeningBalanceLifecycle#itemMasterOpeningThenTransactions</h3><table class="result"><tr class="param"><th>Parameter #1</th><th>Parameter #2</th></tr><tr class="param stripe"><td>LastPrice</td><td>purchase-sale</td></tr><tr><th colspan="2">Exception</th></tr><tr><td colspan="2"><div class="stacktrace">java.lang.AssertionError: Opening path incomplete; inspect CostCalculationV2\evidence\opening-master-3d1cb75e-b1f8-4596-bed7-55ea137ae9d1
+	at Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions(CostV2OpeningBalanceLifecycle.java:234)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for Plugin_ERP.Util.FormInteractions$$Lambda/0x0000017a813da440@658e67e1 (tried for 35 second(s) with 200 milliseconds interval)
+Build info: version: &apos;4.38.0&apos;, revision: &apos;6b412e825c*&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;21.0.12.1&apos;
+Driver info: jdk.proxy5.$Proxy53
+Capabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 158.0.8127.37, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: C:\Users\pcx\AppData\Local\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:51651}, goog:processID: 14644, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:51651/devtoo..., se:cdpVersion: 158.0.8127.37, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: cebad077f7ab35640852abdd9a365fd9
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
+	at Plugin_ERP.Util.FormInteractions.choose(FormInteractions.java:85)
+	at Plugin_ERP.Util.FormInteractions.choose(FormInteractions.java:81)
+	at Plugin_ERP.System_Modules.Login.Invoice.SalesChoiceControls.slChoose(SalesChoiceControls.java:29)
+	at Plugin_ERP.System_Modules.Login.Invoice.SalesModulePage.slChoose(SalesModulePage.java:83)
+	at Invoice.SalesWorkflow.sell(SalesWorkflow.java:68)
+	at Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions(CostV2OpeningBalanceLifecycle.java:186)
+	... 25 more
+... Removed 24 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+</body>
+</html>

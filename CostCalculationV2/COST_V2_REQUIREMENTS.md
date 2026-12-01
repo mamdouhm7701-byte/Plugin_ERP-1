@@ -65,3 +65,27 @@
 ## أسئلة تحتاج تحققًا
 
 إشارة تفعيل V2، نطاق إعدادات السياسات، ترتيب حركات اليوم الواحد، دقة التقريب، أثر الاستلام بعد رصيد سالب، وتفسير العكس في البيع السالب. يجري البحث عنها في الوثائق والبيئة، مع استمرار الأعمال المستقلة.
+
+
+## Supplemental opening requirements — 2026-12-01
+COST-V2-OPEN-REQ-01..15 map one-to-one to COST-V2-OPEN-01..15 in results.json and existing reports. Two independent native entry paths are mandatory; neither fixture-created stock nor regular receipt coverage substitutes for opening UI coverage. Apply both cost policies and impactful supported dimensions after qualification; no invented full-cartesian coverage denominator. Six boundary variants (zero/negative quantity, zero cost, duplicate save, precision, linked locks) are attached to both opening creation paths. All before/after source/history/cost/quantity/COGS/valuation/control checks and atomic rejection are mandatory. Unsupported or unresolved expected behavior stays Blocked.
+
+
+### User clarification — database-only Cost History
+Correct stock, item cost and historical transaction values are the approved functional proxy. Database Cost History rows are unavailable for direct inspection; this is a reporting limitation, not an automatic Blocked gate. Never infer direct row integrity checks.
+
+
+### 2026-12-01 — User confirms Item Master cost lock after transactions
+User states Item Master cost modification after subsequent transactions is unsupported. Case04 now expects native prevention/atomic unchanged functional state, not cascading opening-price recalculation. Accepted edits or cost/stock/historical-sale mutation violate this confirmed rule. Scope is Item Master only; Opening Receiving Voucher edit/delete tests remain independently authorized. Canonical manual case updated without deleting original evidence.
+
+
+### 2026-12-01 — Master opening linked-movement rule and observed controls
+Confirmed intended behavior: Item Master cost edit after transactions is unsupported (user answer); case04 requires rejection without mutation. Current target native observation under both PricesAverage and LastPrice: row edit after purchase and after sale returns unableEditingItemAtSelectedStore; store-row removal after sale returns unableDeletingItemAtSelectedStore. Cases03/04/05 captured identical before/after owned stock, purchase lines, sale lines where applicable and control stores, with zero master write attempts. This proves scoped functional atomic rejection, not database-row inspection or all-configuration coverage. Saved sales independently retained initial unitcost10:300 vs400 Average/600 LastPrice after purchase; BUG002. Cases11-15 now have detailed numerical manual steps, remain unexecuted; unverified dates/UOM/cost scope explicitly conditional.
+
+
+### 2026-12-01 — Item Master opening temporal semantics confirmed
+User states master opening represents the tenant-level beginning of item operation and is unaffected by date. Do not assign fiscal-start or creation-date semantics. Case14 explicit backdated insertion applies to the dated receiving voucher; master has no equivalent date mutation. Case15 compares equivalent initialized quantities/costs with equal subsequent transaction dates; missing master opening calendar date is not a blocking unknown.
+
+
+### 2026-12-01 — Opening boundary rules confirmed
+User confirms negative opening quantities are forbidden; zero quantity with entered cost10 must retain unitcost10; manually entered opening cost rounds to the configured branch decimal places. Discover and record the actual branch setting, apply HALF_UP ordinary rounding, do not assume a fixed precision or change existing calculated-average precision expectations.

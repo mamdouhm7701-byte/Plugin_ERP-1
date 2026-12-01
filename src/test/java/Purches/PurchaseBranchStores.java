@@ -33,7 +33,7 @@ final class PurchaseBranchStores {
     Record store(int index) {
         synchronized (TestSupport.BranchMutationLock.monitor()) {
             Record store =
-                    data.fixture(
+                    fixtures.containsKey("store-" + index) ? fixtures.get("store-" + index) : data.fixture(
                             "store-" + index,
                             "Stores",
                             fields("accountId", data.account("store-" + index).id()));

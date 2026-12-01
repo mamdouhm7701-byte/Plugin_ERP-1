@@ -228,6 +228,15 @@ final class PurchaseTestData implements AutoCloseable {
         return branchStores().store(index);
     }
 
+    void reuseRecoveredStore(int index, Record store) {
+        awaitContext();
+        if (index < 1 || !store.endpoint().equals("Stores")
+                || created.stream().noneMatch(r -> r.endpoint().equals("Stores") && r.id().equals(store.id()))
+                || !owns(store, read(store)))
+            throw new IllegalArgumentException("Recovered store ownership could not be verified");
+        fixtures.put("store-" + index, store);
+    }
+
     private void changeBranchStore(Record link, boolean add) {
         branchStores().changeBranchStore(link, add);
     }

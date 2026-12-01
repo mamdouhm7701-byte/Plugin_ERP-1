@@ -27,7 +27,7 @@ final class StoreRecordList {
     }
 
     void smFind(String route, String marker, Object id, Object code) {
-        if (!marker.startsWith("QA-ST-") || id == null)
+        if (!(marker.startsWith("QA-ST-") || marker.startsWith("COST_V2_TEST-")) || id == null)
             throw new AssertionError("Refuse unrelated warehouse row");
         ownedId = id;
         ownedMarker = marker;
@@ -138,7 +138,7 @@ final class StoreRecordList {
     }
 
     void smDeleteOwn(String marker, boolean confirm) {
-        if (!marker.startsWith("QA-ST-") || !marker.equals(ownedMarker) || ownedId == null)
+        if (!(marker.startsWith("QA-ST-") || marker.startsWith("COST_V2_TEST-")) || !marker.equals(ownedMarker) || ownedId == null)
             throw new AssertionError("Refuse unrelated document deletion");
         ready.until(
                 d -> {

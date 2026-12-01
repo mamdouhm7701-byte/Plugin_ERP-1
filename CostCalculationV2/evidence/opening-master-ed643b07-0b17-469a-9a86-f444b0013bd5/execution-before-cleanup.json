@@ -1,0 +1,18 @@
+{
+  "costPolicy": "PricesAverage",
+  "taxScope": "Use persisted item flags and document totalTaxes; positive-tax coverage is not implied",
+  "failureDetail": "timeout: Timed out receiving message from renderer: 59.470\n  (Session info: chrome=158.0.8127.37)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: org.openqa.selenium.chrome.ChromeDriver\nCommand: [8fd080cc4f1190b843188779679880ed, get {url=http://test.plugin-erp.com:2346/#/login}]\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 158.0.8127.37, chrome: {chromedriverVersion: 158.0.8127.88 (0cefb18236a2..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:50463}, goog:processID: 9536, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:50463/devtoo..., se:cdpVersion: 158.0.8127.37, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: 8fd080cc4f1190b843188779679880ed",
+  "differences": [],
+  "steps": [],
+  "taxPolicy": "NetBased",
+  "path": "voucher-boundaries",
+  "followUp": "opening-boundary-variants",
+  "journal": "46a085aa-9cc",
+  "scenario": "voucher-boundaries",
+  "historyVerification": "User-approved functional proxy: reconciled stock/cost/historical transaction values; database rows not inspected",
+  "caseId": "COST-V2-OPEN-06",
+  "failureType": "org.openqa.selenium.TimeoutException",
+  "group": "Opening Balance & Cost Initialization",
+  "blockedChecks": ["Other warehouse/branch controls and remaining configuration coverage not qualified"],
+  "status": "Failed \u2013 pending evidence classification"
+}

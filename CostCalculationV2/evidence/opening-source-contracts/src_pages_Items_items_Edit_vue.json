@@ -1,0 +1,49 @@
+{
+  "asset": "/js/src_pages_Items_items_Edit_vue.js",
+  "findings": [
+    {
+      "term": "oldStoreOpeningBalance",
+      "context": "erOn: [],\\n      isSortDirDesc: false,\\n      sortDirection: 'asc',\\n      searchQuery: '',\\n      codeLengthNotValid: false,\\n      carConditions: _libs_acl_Lookups__WEBPACK_IMPORTED_MODULE_12__.carConditions,\\n      carColors: [],\\n      oldStoreOpeningBalance: 0,\\n      oldStoreCurrentBalance: 0,\\n      filter: {\\n        code: null,\\n        arabicNamePart: '',\\n        englishNamePart: '',\\n        OrderClause: '',\\n        type: '',\\n        storeId: null\\n      },\\n      isUnitUpdated: false,\\n      isOfferUpdated: false,\\n      isDiscountUpdated: false,\\n      selectedItem: {\\n        id: null,\\n        code: null,\\n        arabicName: '',\\n        englishName: '',\\"
+    },
+    {
+      "term": "isItemHasTransaction",
+      "context": "   totalCurrentBalance: 0,\\n      totalOpeningBalance: 0,\\n      cementTypes: [],\\n      isPerfectly: false,\\n      validateItem: false,\\n      validatePurchItem: false,\\n      validateStorageItem: false,\\n      isDataLoaded: false,\\n      isItemHasTransaction: false,\\n      oldData: [],\\n      branchesList: []\\n    };\\n  },\\n  watch: {\\n    'offersAndDiscountsSelected'(newVal) {\\n      if (newVal === 'Offers') {\\n        this.selectedItem.discountPercentage = 0;\\n        this.selectedItem.discountValue = 0;\\n      }\\n      if (newVal === 'Discounts') {\\n        this.selectedItem.offerQuantity = 0;\\n        this.selectedItem.offerFreeQuantity = 0;\\n      }\\n    },\\n    's"
+    },
+    {
+      "term": "isItemHasTransaction",
+      "context": "=== 'Concrete') this.getCementTypes();\\n      if (this.id) {\\n        this.getData();\\n        this.loadUnits();\\n        this.get({\\n          url: `Items/item-transaction-line?itemId=${this.id}`\\n        }).then(data => {\\n          this.isItemHasTransaction = data.isItemHasTransaction;\\n        });\\n      } else {\\n        this.url = 'default_image.jpg';\\n        this.offersAndDiscountsSelected = 'Offers';\\n      }\\n    });\\n  },\\n  methods: {\\n    changeType(v) {\\n      if (v === 'PerfectlyMade') {\\n        this.isPerfectly = true;\\n        this.selectedItem.type = 'PerfectlyMade';\\n      } else {\\n        this.isPerfectly = false;\\n        this.selectedItem.cementTyp"
+    },
+    {
+      "term": "isItemHasTransaction",
+      "context": "ntTypes();\\n      if (this.id) {\\n        this.getData();\\n        this.loadUnits();\\n        this.get({\\n          url: `Items/item-transaction-line?itemId=${this.id}`\\n        }).then(data => {\\n          this.isItemHasTransaction = data.isItemHasTransaction;\\n        });\\n      } else {\\n        this.url = 'default_image.jpg';\\n        this.offersAndDiscountsSelected = 'Offers';\\n      }\\n    });\\n  },\\n  methods: {\\n    changeType(v) {\\n      if (v === 'PerfectlyMade') {\\n        this.isPerfectly = true;\\n        this.selectedItem.type = 'PerfectlyMade';\\n      } else {\\n        this.isPerfectly = false;\\n        this.selectedItem.cementTypeId = null;\\n        this.se"
+    },
+    {
+      "term": "oldStoreOpeningBalance",
+      "context": " (this.validateStorageItem === false) {\\n              this.store.currentBalance = this.store.openingBalance;\\n            }\\n            this.$set(this.selectedItem.stores, index, this.store);\\n            this.totalOpeningBalance -= this.oldStoreOpeningBalance;\\n            this.totalCurrentBalance -= this.oldStoreCurrentBalance; // added\\n            this.totalOpeningBalance += parseFloat(this.store.openingBalance);\\n            this.store.currentBalance = this.store.currentBalance; // added\\n            this.totalCurrentBalance += parseFloat(this.store.currentBalance); // added\\n            this.initStore();\\n            this.validateItem = false;\\n            this.vali"
+    },
+    {
+      "term": "isItemHasTransaction",
+      "context": ";\\n        });\\n      }\\n    },\\n    removeStoreFromTable(store) {\\n      if (this.id) {\\n        this.get({\\n          url: `Items/item-transaction-line?itemId=${this.id}&storeId=${store.id}`\\n        }).then(data => {\\n          if (data.isItemHasTransaction) this.doneAlert({\\n            text: this.$t('unableDeletingItemAtSelectedStore'),\\n            type: 'error'\\n          });else {\\n            this.selectedItem.stores = this.selectedItem.stores.filter(item => item !== store);\\n            this.totalOpeningBalance -= parseFloat(store.openingBalance);\\n            this.totalCurrentBalance -= parseFloat(store.currentBalance);\\n          }\\n        });\\n      } else {"
+    },
+    {
+      "term": "isItemHasTransaction",
+      "context": "modal'].hide();\\n    },\\n    editStore(item) {\\n      if (this.id) {\\n        this.get({\\n          url: `Items/item-transaction-line?itemId=${this.id}&storeId=${item.storeId}`\\n        }).then(data => {\\n          this.validateItem = data.isItemHasTransaction;\\n          this.validateStorageItem = data.isItemHasStorageTransaction;\\n          this.validatePurchItem = data.isItemHasPurchaseTransaction;\\n          if (data.isItemHasTransaction) this.doneAlert({\\n            text: this.$t('unableEditingItemAtSelectedStore'),\\n            type: 'error'\\n          });else {\\n            item.id = item.storeId;\\n            this.store = {\\n              ...item\\n            };\\"
+    },
+    {
+      "term": "isItemHasTransaction",
+      "context": " }).then(data => {\\n          this.validateItem = data.isItemHasTransaction;\\n          this.validateStorageItem = data.isItemHasStorageTransaction;\\n          this.validatePurchItem = data.isItemHasPurchaseTransaction;\\n          if (data.isItemHasTransaction) this.doneAlert({\\n            text: this.$t('unableEditingItemAtSelectedStore'),\\n            type: 'error'\\n          });else {\\n            item.id = item.storeId;\\n            this.store = {\\n              ...item\\n            };\\n            this.store.id = item.storeId;\\n            this.store.oldId = item.storeId;\\n            this.oldStoreOpeningBalance = this.store.openingBalance;\\n            this.oldStore"
+    },
+    {
+      "term": "oldStoreOpeningBalance",
+      "context": "'error'\\n          });else {\\n            item.id = item.storeId;\\n            this.store = {\\n              ...item\\n            };\\n            this.store.id = item.storeId;\\n            this.store.oldId = item.storeId;\\n            this.oldStoreOpeningBalance = this.store.openingBalance;\\n            this.oldStoreCurrentBalance = this.store.currentBalance;\\n          }\\n        });\\n      } else {\\n        item.id = item.storeId;\\n        this.store = {\\n          ...item\\n        };\\n        this.store.id = item.storeId;\\n        this.store.oldId = item.storeId;\\n        this.oldStoreOpeningBalance = this.store.openingBalance;\\n        this.oldStoreCurrentBalance = this"
+    },
+    {
+      "term": "oldStoreOpeningBalance",
+      "context": "urrentBalance;\\n          }\\n        });\\n      } else {\\n        item.id = item.storeId;\\n        this.store = {\\n          ...item\\n        };\\n        this.store.id = item.storeId;\\n        this.store.oldId = item.storeId;\\n        this.oldStoreOpeningBalance = this.store.openingBalance;\\n        this.oldStoreCurrentBalance = this.store.currentBalance;\\n      }\\n    },\\n    initStore() {\\n      this.store = {\\n        storeId: null,\\n        itemPlace: '',\\n        openingBalance: 0,\\n        currentBalance: 0,\\n        minimumLimit: 0,\\n        reorderLimit: 0,\\n        costPrice: 0,\\n        isActive: true\\n      };\\n    },\\n    revalidatePrices() {\\n      this.$nextTi"
+    },
+    {
+      "term": "isItemHasTransaction",
+      "context": ": \\\"InfoIcon\\\"\\n    },\\n    on: {\\n      click: () => {\\n        _vm.goToStep(10);\\n      }\\n    }\\n  })], 1), _c(\\\"b-form-group\\\", [_c(\\\"b-form-checkbox\\\", {\\n    staticClass: \\\"custom-control-primary\\\",\\n    attrs: {\\n      disabled: _vm.isItemHasTransaction\\n    },\\n    model: {\\n      value: _vm.selectedItem.isManufacturingItem,\\n      callback: function ($$v) {\\n        _vm.$set(_vm.selectedItem, \\\"isManufacturingItem\\\", $$v);\\n      },\\n      expression: \\\"selectedItem.isManufacturingItem\\\"\\n    }\\n  })], 1)], 1) : _vm._e(), _c(\\\"b-col\\\", {\\n    staticClass: \\\"d-flex align-items-center justify-content-end mb-1 mb-md-0\\\",\\n    attrs: {\\n      cols: \\\"3\\\"\\n    }\\n  },"
+    }
+  ]
+}

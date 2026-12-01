@@ -22,7 +22,7 @@ public final class CostV2InventoryLifecycle extends StoreScenarioTest {
 
     @BeforeTest(alwaysRun = true)
     @Parameters("costPolicy")
-    public void selectCostPolicy(@Optional("PricesAverage") String value) {
+    public void selectCostPolicy(@org.testng.annotations.Optional("PricesAverage") String value) {
         if (!Set.of("PricesAverage", "LastPrice").contains(value))
             throw new IllegalArgumentException("Unknown cost policy");
         costPolicy = value;
@@ -71,6 +71,17 @@ public final class CostV2InventoryLifecycle extends StoreScenarioTest {
         String requested = System.getProperty("costv2.movements", "ADDITION,MANUFACTURING,EXCHANGE,DAMAGE,TRANSFER");
         return Arrays.stream(requested.split(",")).map(String::trim)
                 .map(value -> new Object[] {StoreMovementKind.valueOf(value)}).toArray(Object[][]::new);
+    }
+
+    @DataProvider
+    public Object[][] counts() {
+        return Arrays.stream(CostV2Stocktaking.Count.values())
+                .map(count -> new Object[] {count}).toArray(Object[][]::new);
+    }
+
+    @Test(dataProvider = "counts", groups = {"cost-v2", "inventory-module", "stocktaking"})
+    public void countAndReconcile(CostV2Stocktaking.Count count) throws Exception {
+        new CostV2Stocktaking(driver, batch.resolve("stocktaking-" + count.name())).execute(count, costPolicy);
     }
 
     @Test(dataProvider = "movements", groups = {"cost-v2", "inventory-module", "cost-stock-lifecycle"})

@@ -103,6 +103,9 @@ def discover():
             }""")
             evidence["route"] = page.evaluate("location.hash.split('?')[0]")
             if evidence["authenticated"]:
+                if os.environ.get("COST_V2_DISCOVERY_SCOPE") == "opening":
+                    inspect_opening(page, evidence)
+                    return
                 evidence["navigation"] = page.locator("a[href*='#/']").evaluate_all(
                     """els => els.map(e => [e.innerText.trim(), e.hash.split('?')[0]])
                        .filter(([text]) => text)""")
@@ -225,12 +228,56 @@ def discover():
                     })
         except Exception as error:
             evidence["failure"] = type(error).__name__
+            evidence["failure_detail"] = str(error).replace(os.environ["ERP_TEST_USER"], "[redacted]").replace(os.environ["ERP_TEST_PASS"], "[redacted]")[:1200]
             evidence["failure_route"] = page.evaluate("location.hash")
             evidence["failure_controls"] = page.locator("button, [role=tab], h4").all_inner_texts()
         finally:
             browser.close()
             (EVIDENCE / "discovery.json").write_text(
                 json.dumps(evidence, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def inspect_opening(page, evidence):
+    """Read actual router/forms without saving, posting or changing branch settings."""
+    routes = page.evaluate("""() => {
+      const router=document.querySelector('#app').__vue__.$router;
+      const output=[];
+      function visit(routes,parent='') { for(const r of routes) {
+        const path=r.path.startsWith('/')?r.path:parent+'/'+r.path;
+        output.push({path,name:r.name||null});visit(r.children||[],path);
+      }}
+      if(typeof router.getRoutes==='function') return router.getRoutes().map(r=>({path:r.path,name:r.name||null}));
+      visit(router.options.routes);return output;
+    }""")
+    relevant = [r for r in routes if any(t in (r['path']+' '+str(r['name'])).lower()
+                for t in ('item', 'addition', 'receiv', 'opening', 'costhistory', 'cost-history'))]
+    evidence['opening_routes'] = relevant
+    evidence['opening_forms'] = []
+    for route in relevant:
+        path=route['path']
+        if path.lower().rstrip('/') not in ('/items/new', '/addition-order/new'):
+            continue
+        page.goto(ORIGIN+'/#'+path, wait_until='domcontentloaded')
+        page.wait_for_function("""expected => {
+          const r=document.querySelector('#app')?.__vue__?.$router?.currentRoute;
+          return r?.path.toLowerCase().replace(/\/$/,'')===expected.toLowerCase().replace(/\/$/,'') && r.matched.length>0;
+        }""", arg=path, timeout=30000)
+        page.locator('form:visible').first.wait_for(timeout=45000)
+        page.screenshot(path=EVIDENCE / ('opening-'+path.strip('/').replace('/','-')+'.png'), full_page=True)
+        form = {'path':path}
+        form['labels'] = page.locator('[data-title],label,button,[role=tab],h4').evaluate_all(
+            "els=>els.filter(e=>e.getClientRects().length).map(e=>({tag:e.tagName,title:e.getAttribute('data-title'),text:e.innerText?.trim()}))")
+        form['fields'] = page.locator('input,select').evaluate_all(
+            "els=>els.filter(e=>e.getClientRects().length).map(e=>({name:e.name,type:e.type,disabled:e.disabled,title:e.closest('[data-title]')?.getAttribute('data-title')}))")
+        form['options'] = page.locator('select option').all_text_contents()
+        form['text'] = page.locator('form:visible').all_inner_texts()
+        form['vue_keys'] = page.evaluate("""() => {
+          const q=[document.querySelector('#app').__vue__],seen=new Set(),out=[];
+          while(q.length){const v=q.shift();if(!v||seen.has(v))continue;seen.add(v);q.push(...(v.$children||[]));
+            const keys=Object.keys(v.$data||{});if(keys.some(k=>/item|order|transaction/i.test(k)))out.push({name:v.$options.name||null,keys});
+          }return out;
+        }""")
+        evidence['opening_forms'].append(form)
 
 
 if __name__ == "__main__":

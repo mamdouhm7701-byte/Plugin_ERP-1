@@ -32,6 +32,31 @@ public final class CostOracle {
     public record Component(BigDecimal baseQuantity, BigDecimal historicalUnitCost) {}
     private CostOracle() {}
 
+    public record OpeningReference(BigDecimal quantity, BigDecimal displayedUnitCost,
+                                   BigDecimal saleCost, BigDecimal inventoryValue) {}
+
+    /** Independent reference for the supplemental opening/purchase/sale baseline.
+     * Divide aggregate values only at the final display boundary; never multiply a rounded
+     * average by sale quantity. This does not prescribe the ERP's intermediate precision. */
+    public static OpeningReference openingReference(Policy policy, BigDecimal openingQuantity,
+            BigDecimal openingCost, BigDecimal purchasedQuantity, BigDecimal purchaseCost,
+            BigDecimal soldQuantity) {
+        if (policy == null || openingQuantity.signum() < 0 || purchasedQuantity.signum() < 0
+                || openingCost.signum() < 0 || purchaseCost.signum() < 0 || soldQuantity.signum() < 0)
+            throw new IllegalArgumentException("Nonnegative baseline inputs required");
+        var total = openingQuantity.add(purchasedQuantity);
+        if (total.signum() <= 0 || soldQuantity.compareTo(total) > 0)
+            throw new IllegalArgumentException("Positive stock and nonnegative remaining stock required");
+        var remaining = total.subtract(soldQuantity);
+        var value = openingQuantity.multiply(openingCost).add(purchasedQuantity.multiply(purchaseCost));
+        var numerator = policy == Policy.AVERAGE ? value
+                : total.multiply(purchasedQuantity.signum() > 0 ? purchaseCost : openingCost);
+        var rounding = java.math.RoundingMode.HALF_UP;
+        return new OpeningReference(remaining, numerator.divide(total, 6, rounding),
+                numerator.multiply(soldQuantity).divide(total, 2, rounding),
+                numerator.multiply(remaining).divide(total, 2, rounding));
+    }
+
     /** User-confirmed purchase tax example: entered 100 with 15% included -> 86.96. */
     public static BigDecimal purchaseUnitCost(String taxPolicy, BigDecimal price, BigDecimal taxRate) {
         return switch (taxPolicy) {
@@ -87,4 +112,12 @@ public final class CostOracle {
         }
         return total.divide(output);
     }
+    public record OpeningInitialization(BigDecimal quantity,BigDecimal unitCost,BigDecimal inventoryValue) {}
+    /** User-approved manual initialization rules; calculated moving-average precision is unchanged. */
+    public static OpeningInitialization openingInitialization(BigDecimal quantity,BigDecimal enteredCost,int branchDigits) {
+        if(quantity.signum()<0 || branchDigits<0)throw new IllegalArgumentException("Negative opening quantity or invalid branch precision");
+        BigDecimal cost=enteredCost.setScale(branchDigits,java.math.RoundingMode.HALF_UP);
+        return new OpeningInitialization(quantity,cost,quantity.multiply(cost));
+    }
+
 }

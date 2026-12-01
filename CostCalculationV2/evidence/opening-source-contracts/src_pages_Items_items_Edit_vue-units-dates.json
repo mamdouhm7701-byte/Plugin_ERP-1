@@ -1,0 +1,44 @@
+{
+  "asset": "/js/src_pages_Items_items_Edit_vue.js",
+  "findings": [
+    {
+      "term": "conversionRate",
+      "occurrences": 18,
+      "contexts": [
+        "    reorderLimit: 0,\n        costPrice: 0,\n        isActive: true\n      },\n      unitItem: {\n        unitId: null,\n        unitArabicName: '',\n        unitEnglishName: '',\n        conversionRate: 0,\n        barcode: '',\n        salesPrice: 0,\n        minSalesPrice: 0,\n        maxSalesPrice: 0\n      },\n      offerItem: {\n        unitId: null,\n        freeItemId: null,\n        freeUnitId: null,\n        offerQuantity: 0,\n        offerFreeQuantity: 0,\n        offerAppliedFromDate: this.today,\n        offerAppliedToDate: this.today,\n        branches: []\n      },\n      discountItem: {\n        unitId: null,\n        discountPercentage: 0,\n        discountValue: 0,\n        discountAppliedFromDa",
+        "tTableColumns() {\n      return [{\n        key: this.isRight ? 'unitArabicName' : 'unitEnglishName',\n        label: this.$t('unit'),\n        sortable: true\n      }, {\n        key: 'conversionRate',\n        label: this.$t('conversionRate'),\n        sortable: true,\n        type: 'number'\n      }, {\n        key: 'barcode',\n        label: this.$t('barcode'),\n        sortable: true\n      }, {\n        key: 'minSalesPrice',\n        label: this.$t('minSalesPrice'),\n        sortable: true,\n        type: 'number'\n      }, {\n        key: 'salesPrice',\n        label: this.$t('salesPrice'),\n        sortable: true,\n        type: 'number'\n      }, {\n        key: 'maxSalesPrice',\n        label: this.$t",
+        " key: this.isRight ? 'unitArabicName' : 'unitEnglishName',\n        label: this.$t('unit'),\n        sortable: true\n      }, {\n        key: 'conversionRate',\n        label: this.$t('conversionRate'),\n        sortable: true,\n        type: 'number'\n      }, {\n        key: 'barcode',\n        label: this.$t('barcode'),\n        sortable: true\n      }, {\n        key: 'minSalesPrice',\n        label: this.$t('minSalesPrice'),\n        sortable: true,\n        type: 'number'\n      }, {\n        key: 'salesPrice',\n        label: this.$t('salesPrice'),\n        sortable: true,\n        type: 'number'\n      }, {\n        key: 'maxSalesPrice',\n        label: this.$t('maxSalesPrice'),\n        sortable: true",
+        "   if (mainUnit) {\n        subUnits.push({\n          unitId: mainUnit.id,\n          unitArabicName: mainUnit.arabicName,\n          unitEnglishName: mainUnit.englishName,\n          conversionRate: 1,\n          isMain: true\n        });\n      }\n      return subUnits;\n    }\n  },\n  // beforeMount() {\n  //   this.loadData();\n  // },\n  async mounted() {\n    await this.loadItems();\n    await this.loadData().then(() => {\n      // this.selectedItem.cementType = 'rawMaterial';\n      // this.selectedItem.type = 'rawMaterial';\n      if (this.$route.query) this.selectedItem.mainUnitBarcode = this.$route.query.barCode;\n      if (this.currentBranch.activityType === 'Concrete') this.getCementTypes();\n "
+      ]
+    },
+    {
+      "term": "addUnitToItem",
+      "occurrences": 3,
+      "contexts": [
+        "dItem.additions.push({\n          additionId: item.id,\n          additionArabicName: item.arabicName,\n          additionEnglishName: item.englishName\n        });\n      }\n    },\n    addUnitToItem() {\n      if (!this.unitItem.unitId) return true;\n      if (!this.validatePrices(this.unitItem)) return false;\n      let errorMsg = '';\n      if (this.selectedItem.subUnits.find(v => v.unitId === this.unitItem.unitId)) errorMsg = this.$t('canNotRepeatTheSameUnit');\n      if (this.selectedItem.subUnits.find(v => v.barcode === this.unitItem.barcode.replace(/\\s/g, ''))) errorMsg = this.$t('canNotRepeatTheSameBarcode');else if (this.unitItem.unitId === this.selectedItem.mainUnitId) errorMsg = this.",
+        "s: \"d-flex justify-content-end\",\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"b-button\", {\n    attrs: {\n      variant: \"primary\"\n    },\n    on: {\n      click: () => {\n        _vm.addUnitToItem();\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.isUnitUpdated === true ? _vm.$t(\"edit\") : _vm.$t(\"addUnit\")) + \" \")])], 1)], 1), _c(\"b-row\", [_c(\"b-col\", {\n    staticClass: \"medium-window\",\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"g-table\", {\n    ref: \"items-table\",\n    attrs: {\n      items: _vm.selectedItem.subUnits,\n      columns: _vm.unitTableColumns,\n      noAction: true,\n      perPage: \"25\",\n      createButton: {\n        visiable: false,\n        text: _vm.$t(\"addUnit\")\n      },\n      s",
+        "e,\n        text: _vm.$t(\"addUnit\")\n      },\n      searchInput: {\n        visiable: true\n      },\n      \"hide-options\": true\n    },\n    on: {\n      \"on-create\": () => {\n        _vm.addUnitToItem();\n      }\n    },\n    scopedSlots: _vm._u([{\n      key: \"actions\",\n      fn: function ({\n        item\n      }) {\n        return [_c(\"div\", {\n          staticClass: \"text-nowrap\"\n        }, [_c(\"b-button\", {\n          directives: [{\n            name: \"b-tooltip\",\n            rawName: \"v-b-tooltip.hover.top\",\n            value: _vm.$t(\"edit\"),\n            expression: \"$t('edit')\",\n            modifiers: {\n              hover: true,\n              top: true\n            }\n          }],\n          sta"
+      ]
+    },
+    {
+      "term": "subUnits",
+      "occurrences": 20,
+      "contexts": [
+        "inUnitId: null,\n        mainUnitBarcode: '',\n        salesPrice: 0,\n        minSalesPrice: 0,\n        maxSalesPrice: 0,\n        isTaxable: true,\n        isStoreItem: true,\n        subUnits: [],\n        stores: [],\n        components: [],\n        additions: [],\n        offers: [],\n        sales: true,\n        purch: true,\n        returnSales: true,\n        returnPurch: true,\n        quotation: true,\n        salesOrder: true,\n        purchOrder: true,\n        storageTransfer: true,\n        additionOrder: true,\n        exchangeOrder: true,\n        damageAdjustment: true,\n        itemTax: 0,\n        isUsed: false,\n        type: 'RawMaterial',\n        discounts: []\n      },\n      // t",
+        "',\n        label: this.$t('discountPercentage'),\n        sortable: true,\n        type: 'number'\n      }, {\n        key: 'actions'\n      }];\n    },\n    allItemUnits() {\n      const subUnits = (this.selectedItem.subUnits || []).map(u => {\n        const full = this.units.find(x => x.id === u.unitId);\n        return {\n          ...u,\n          unitArabicName: full?.arabicName || '',\n          unitEnglishName: full?.englishName || ''\n        };\n      });\n      const mainUnit = this.units.find(x => x.id === this.selectedItem.mainUnitId);\n      if (mainUnit) {\n        subUnits.push({\n          unitId: mainUnit.id,\n          unitArabicName: mainUnit.arabicName,\n          unitEnglishName:",
+        "countPercentage'),\n        sortable: true,\n        type: 'number'\n      }, {\n        key: 'actions'\n      }];\n    },\n    allItemUnits() {\n      const subUnits = (this.selectedItem.subUnits || []).map(u => {\n        const full = this.units.find(x => x.id === u.unitId);\n        return {\n          ...u,\n          unitArabicName: full?.arabicName || '',\n          unitEnglishName: full?.englishName || ''\n        };\n      });\n      const mainUnit = this.units.find(x => x.id === this.selectedItem.mainUnitId);\n      if (mainUnit) {\n        subUnits.push({\n          unitId: mainUnit.id,\n          unitArabicName: mainUnit.arabicName,\n          unitEnglishName: mainUnit.englishName,\n       ",
+        "    unitEnglishName: full?.englishName || ''\n        };\n      });\n      const mainUnit = this.units.find(x => x.id === this.selectedItem.mainUnitId);\n      if (mainUnit) {\n        subUnits.push({\n          unitId: mainUnit.id,\n          unitArabicName: mainUnit.arabicName,\n          unitEnglishName: mainUnit.englishName,\n          conversionRate: 1,\n          isMain: true\n        });\n      }\n      return subUnits;\n    }\n  },\n  // beforeMount() {\n  //   this.loadData();\n  // },\n  async mounted() {\n    await this.loadItems();\n    await this.loadData().then(() => {\n      // this.selectedItem.cementType = 'rawMaterial';\n      // this.selectedItem.type = 'rawMaterial';\n      if (this."
+      ]
+    },
+    {
+      "term": "openingDate",
+      "occurrences": 0,
+      "contexts": []
+    },
+    {
+      "term": "transactionDate",
+      "occurrences": 0,
+      "contexts": []
+    }
+  ]
+}

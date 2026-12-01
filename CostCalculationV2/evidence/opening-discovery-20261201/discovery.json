@@ -1,0 +1,214 @@
+{
+  "authenticated": true,
+  "blocked_hosts": [
+    "fonts.googleapis.com",
+    "cdnjs.cloudflare.com",
+    "cdn.jsdelivr.net",
+    "use.fontawesome.com"
+  ],
+  "responses": [
+    [
+      "GET",
+      "/",
+      200
+    ],
+    [
+      "POST",
+      "/Users/auth",
+      200
+    ],
+    [
+      "GET",
+      "/licensing/gl-status",
+      200
+    ],
+    [
+      "GET",
+      "/licensing/gl-status",
+      200
+    ],
+    [
+      "GET",
+      "/licensing/hr-status",
+      200
+    ],
+    [
+      "GET",
+      "/licensing/hr-status",
+      200
+    ],
+    [
+      "GET",
+      "…/api/ai/chat/capabilities",
+      200
+    ],
+    [
+      "GET",
+      "/aggregates/StartUp",
+      200
+    ],
+    [
+      "GET",
+      "/licensing/gl-status",
+      200
+    ],
+    [
+      "GET",
+      "/FavoriteRoutes",
+      200
+    ]
+  ],
+  "navigation": [],
+  "login_form": true,
+  "branch_profiles": {
+    "6fd031bb4b604e4b": {
+      "activityType": "Public",
+      "id": "6fd031bb4b604e4b",
+      "arabicName": "الفرع الرئيسي"
+    },
+    "8a8d759ea43ac4fb": {
+      "activityType": "Restaurant",
+      "id": "8a8d759ea43ac4fb",
+      "arabicName": "QA-PW-05Z-f43e8b6e-w6-branch-1"
+    },
+    "f4df4e95240d9ca3": {
+      "activityType": "Restaurant",
+      "id": "f4df4e95240d9ca3",
+      "arabicName": "QA-PW-05Z-f43e8b6e-w7-branch-1"
+    },
+    "756bd1367e6cacf1": {
+      "activityType": "Public",
+      "id": "756bd1367e6cacf1",
+      "arabicName": "QA-BUS-91795846c6bf839c"
+    },
+    "c5c829f839f195b4": {
+      "activityType": "Restaurant",
+      "id": "c5c829f839f195b4",
+      "arabicName": "QA-BUS-67708c2246ddaf02"
+    },
+    "4573fe14678b0ca7": {
+      "activityType": "Public",
+      "id": "4573fe14678b0ca7",
+      "arabicName": "QA-BUS-a485d8f2c9f04a01"
+    },
+    "e807832c692ed173": {
+      "activityType": "Public",
+      "id": "e807832c692ed173",
+      "arabicName": "QA-BUS-02196a4f7f44fd94"
+    },
+    "bb8c6fd7c2595570": {
+      "activityType": "Public",
+      "id": "bb8c6fd7c2595570",
+      "arabicName": "QA-BUS-e2bf2c3d7c749f74"
+    },
+    "57cf0bbe0c09fc0d": {
+      "activityType": "Restaurant",
+      "id": "57cf0bbe0c09fc0d",
+      "arabicName": "QA-BUS-d18c3bcc786e2822"
+    },
+    "a00eb0a347a37f88": {
+      "activityType": "Restaurant",
+      "id": "a00eb0a347a37f88",
+      "arabicName": "QA-BUS-ff875b8ba1fe42f5"
+    },
+    "eee64d5691e81774": {
+      "activityType": "Public",
+      "id": "eee64d5691e81774",
+      "arabicName": "QA-BUS-6cc9f7b2cbb0535e"
+    },
+    "de95b4763f1672f6": {
+      "activityType": "Restaurant",
+      "id": "de95b4763f1672f6",
+      "arabicName": "QA-BUS-848fa3e17c3c2d31"
+    },
+    "e455d4eec42458f2": {
+      "activityType": "Restaurant",
+      "id": "e455d4eec42458f2",
+      "arabicName": "QA-BUS-c92392e90cc7fb5f"
+    },
+    "340d1ec74e4147f1": {
+      "activityType": "Public",
+      "id": "340d1ec74e4147f1",
+      "arabicName": "QA-BUS-665862b5832ce0d5"
+    },
+    "584e9eca19489a0e": {
+      "activityType": "Restaurant",
+      "id": "584e9eca19489a0e",
+      "arabicName": "QA-BUS-e641462cad12c827"
+    },
+    "81efa6331cc5c7cc": {
+      "activityType": "Public",
+      "id": "81efa6331cc5c7cc",
+      "arabicName": "QA-BUS-3881f440d6bbd8c0"
+    },
+    "fa87eea6df1dc1ed": {
+      "activityType": "Public",
+      "id": "fa87eea6df1dc1ed",
+      "arabicName": "QA-BUS-e301642296896572"
+    },
+    "c050ba4510c1f2d0": {
+      "activityType": "CarShowroom",
+      "id": "c050ba4510c1f2d0",
+      "arabicName": "QA-BUS-227e174f56e51ede"
+    },
+    "67a673528227af33": {
+      "activityType": "Public",
+      "id": "67a673528227af33",
+      "arabicName": "QA-BUS-a7350a8edd5eb219"
+    },
+    "141daeb0168a031a": {
+      "activityType": "Public",
+      "id": "141daeb0168a031a",
+      "arabicName": "QA-BUS-528e8660af645881"
+    }
+  },
+  "configuration_flags": [
+    {
+      "path": "/aggregates/StartUp",
+      "flags": {
+        "Branches.accounts.soldGoodsCostAccountId": "46beec15bb23ea9f"
+      }
+    }
+  ],
+  "route": "#/",
+  "failure": "Error",
+  "failure_route": "#/",
+  "failure_controls": [
+    "الصفحة الرئيسية",
+    "×",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "استعراض المبيعات",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "تخصيص القالب",
+    "",
+    "",
+    "",
+    "−",
+    "×",
+    "⛶",
+    "مساعد الأعمال",
+    "التقارير المتاحة",
+    "",
+    "ملخص المبيعاتما إجمالي المبيعات؟↗",
+    "أعلى العملاءمن العملاء الخمسة الأعلى مبيعًا؟↗",
+    "أسعار الأصنافاعرض الأسعار الأساسية الحالية للأصناف↗",
+    "اتجاه المبيعاتاعرض المبيعات شهريًا خلال السنة الحالية↗",
+    " استكشف كل التقارير المتاحة ←",
+    "≡",
+    "↑"
+  ]
+}

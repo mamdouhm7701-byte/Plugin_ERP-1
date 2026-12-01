@@ -6,7 +6,7 @@ import Plugin_ERP.System_Modules.Login.Coverage.ScreenPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
-/** Native acceptance list filters and owned-document preview; no status changes. */
+/** Native acceptance list, owned preview, and its visible decision controls. */
 public final class TransferAcceptancePage {
     private final WebDriver driver;
     private final ScreenPage screen;
@@ -47,5 +47,36 @@ public final class TransferAcceptancePage {
 
     public boolean storeSelected(String label, String name) {
         return new StoreModulePage(driver).smChoiceSelected(label, name);
+    }
+
+    public boolean tryDisplayedQuantity(String item,String value) {
+        guard.verify(driver);
+        var cell=By.xpath("//tbody/tr[.//td[contains(normalize-space(),"+ScreenPage.literal(item)
+                +")]]/td[@aria-colindex=ancestor::table/thead/tr/th[normalize-space()='الكمية']/@aria-colindex]");
+        var shown=driver.findElements(cell).stream().filter(org.openqa.selenium.WebElement::isDisplayed).toList();
+        if(shown.size()!=1) throw new IllegalStateException("Owned quantity column unavailable or ambiguous");
+        var inputs=shown.getFirst().findElements(By.cssSelector("input")).stream()
+                .filter(org.openqa.selenium.WebElement::isDisplayed).toList();
+        if(inputs.isEmpty()) return false;
+        if(inputs.size()!=1) throw new IllegalStateException("Ambiguous transfer quantity editor");
+        var input=inputs.getFirst();
+        if(!input.isEnabled() || input.getDomAttribute("readonly")!=null) return false;
+        screen.tableLine(item,"الكمية",value);
+        return true;
+    }
+
+    public boolean decide(String ownedMarker,boolean accept) {
+        guard.verify(driver);
+        if(!ownedMarker.equals(notes())) throw new IllegalStateException("Transfer marker changed before decision");
+        Object translated=Plugin_ERP.Util.VueComponentAccess.execute(driver,
+                "return erpVue.root().$t(arguments[0]);",accept?"accept":"reject");
+        if(!(translated instanceof String label) || label.isBlank()) throw new IllegalStateException("Missing native decision label");
+        var controls=driver.findElements(By.xpath("//button[normalize-space()="+ScreenPage.literal(label)+"]"))
+                .stream().filter(org.openqa.selenium.WebElement::isDisplayed).toList();
+        if(controls.isEmpty()) return false;
+        if(controls.size()!=1) throw new IllegalStateException("Ambiguous transfer decision control");
+        if(!controls.getFirst().isEnabled()) return false;
+        controls.getFirst().click();
+        return true;
     }
 }

@@ -23,6 +23,7 @@ public final class CostV2PurchaseLifecycle {
     private List<Map<String, Object>> transactions;
     private TaxPolicy currentTax;
     private boolean taxable;
+    private List<String> taxDifferences;
 
     PurchaseTestData.Record openingFollowUp(PurchaseModulePage page, PurchaseTestData data,
             PurchaseTestData.Record item, String marker, Path output) throws Exception {
@@ -40,13 +41,14 @@ public final class CostV2PurchaseLifecycle {
     @DataProvider
     public Object[][] configurations() {
         var rows = new ArrayList<Object[]>();
-        String selected = System.getProperty("costv2.configuration", "all");
+        var selected = Set.copyOf(Arrays.asList(System.getProperty("costv2.configuration", "all").split(",")));
         for (String cost : List.of("PricesAverage", "LastPrice"))
             for (TaxPolicy tax : TaxPolicy.values())
                 for (boolean direct : List.of(true, false))
-                    if (selected.equals("all") || selected.equals(cost + ":" + tax + ":" + direct))
+                    if (selected.contains("all") || selected.contains(cost + ":" + tax + ":" + direct))
                         rows.add(new Object[] {cost, tax, direct});
-        if (rows.isEmpty()) throw new IllegalArgumentException("Unknown Cost V2 configuration");
+        if (rows.isEmpty() || (!selected.equals(Set.of("all")) && rows.size() != selected.size()))
+            throw new IllegalArgumentException("Unknown Cost V2 configuration");
         return rows.toArray(Object[][]::new);
     }
 
@@ -70,6 +72,7 @@ public final class CostV2PurchaseLifecycle {
         result.put("transactions", transactions);
         var steps = new ArrayList<Map<String, Object>>();
         var differences = new ArrayList<String>();
+        taxDifferences=differences;
         var blockedChecks = new ArrayList<String>();
         result.put("steps", steps);
         result.put("differences", differences);
@@ -78,6 +81,7 @@ public final class CostV2PurchaseLifecycle {
         PurchaseTestData data = null;
         PurchaseModulePage page = null;
         BranchProfile owned = null;
+        StoreTest.CostV2OpeningVoucherWorkflow linkedReceipt=null;
         Throwable problem = null;
         try {
             driver = CostV2Session.open();
@@ -107,7 +111,7 @@ public final class CostV2PurchaseLifecycle {
             var a = zeroItem(data, "a");
             var b = zeroItem(data, "b");
             var c = zeroItem(data, "c");
-            var supplier = data.supplier();
+            var supplier = new PurchaseFixtureDefinitions(data).supplier(taxable);
             var agent = data.agent();
             var store = data.store(1);
             page = new PurchaseModulePage(driver);
@@ -186,8 +190,31 @@ public final class CostV2PurchaseLifecycle {
                 delete(page, data, second, supplier);
                 snapshot(data, output, result, a, "delete-latest-a", "0", direct ? null : "0", differences, steps);
             }
-            result.put("unqualified", List.of("Cost reset when all history is deleted", "Cost History report",
-                    "Indirect receiving and no duplication", "Other business activities"));
+            if(!direct) {
+                var linkedItem=zeroItem(data,"linked-receipt");
+                snapshot(data,output,result,linkedItem,"before-linked-purchase","0","0",differences,steps);
+                var source=create(page,data,linkedItem,supplier,agent,"COST_V2_TEST-linked-"+journal,"10","20",today);
+                snapshot(data,output,result,linkedItem,"after-indirect-purchase","0","0",differences,steps);
+                var sourceRead=data.read(source);
+                page.puOpenLinkedReceipt(supplier.name(),sourceRead.get("code").toString(),source.id());
+                linkedReceipt=new StoreTest.CostV2OpeningVoucherWorkflow(driver,
+                        new TestSupport.WorkflowEntity(linkedItem.id(),linkedItem.name()),
+                        new TestSupport.WorkflowEntity(store.id(),store.name()),
+                        new TestSupport.WorkflowEntity(agent.id(),agent.name()),output);
+                var received=linkedReceipt.receivePurchase(source.id(),"4");
+                result.put("linkedReceipt",received.values());
+                var line=((List<Map<String,Object>>)received.values().get("lines")).getFirst();
+                Assert.assertEquals(new BigDecimal(line.get("quantity").toString()).compareTo(new BigDecimal("4")),0);
+                snapshot(data,output,result,linkedItem,"after-partial-receipt","4","20",differences,steps);
+                var reread=data.read(source);
+                Assert.assertEquals(((List<Map<String,Object>>)reread.get("lines")).getFirst().get("quantity"),
+                        ((List<Map<String,Object>>)sourceRead.get("lines")).getFirst().get("quantity"));
+                var removed=linkedReceipt.delete(received);
+                Assert.assertNull(removed.after(),"Owned receiving voucher still exists");
+                snapshot(data,output,result,linkedItem,"after-linked-receipt-delete","0",null,differences,steps);
+                delete(page,data,source,supplier);
+            }
+            result.put("unqualified", List.of("Cost reset when all history is deleted", "Other business activities"));
             result.put("businessStatus", differences.isEmpty() ? "Passed – limited assertions" : "Failed – cost or stock difference");
             Assert.assertTrue(differences.isEmpty(), String.join("; ", differences));
             if (!blockedChecks.isEmpty()) {
@@ -203,8 +230,16 @@ public final class CostV2PurchaseLifecycle {
             if (driver != null && data != null)
                 Files.write(output.resolve("failure.png"), ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES));
         } finally {
-            Files.writeString(output.resolve("execution-before-cleanup.json"), new JSONObject(result).toString(2));
-            if (data != null) {
+            Files.writeString(output.resolve("result.json"), new JSONObject(result).toString(2));
+            boolean dependenciesCleared=true;
+            if(linkedReceipt!=null) try {linkedReceipt.close();}
+            catch(Throwable cleanup) {
+                dependenciesCleared=false;
+                result.put("cleanup","Linked receiving journal and purchase parents retained");
+                System.setProperty("costv2.cleanup.incomplete","true");
+                if(problem==null)problem=cleanup;
+            }
+            if (data != null && dependenciesCleared) {
                 try { data.close(); result.put("cleanup", "Completed"); }
                 catch (Throwable cleanup) { System.setProperty("costv2.cleanup.incomplete", "true"); result.put("cleanup", "Retained owned journal"); result.put("cleanupDetail", redact(cleanup.getMessage())); if (problem == null) problem = cleanup; }
             }
@@ -250,7 +285,16 @@ public final class CostV2PurchaseLifecycle {
         page.puAddPicker(item.name());
         page.puQuantity(item.name(), quantity);
         page.puSetLine(item.name(), "سعر الشراء", enteredPrice(price));
-        return save(page, data, marker);
+        var record=save(page,data,marker);
+        if(taxable) {
+            var stored=data.read(record);
+            BigDecimal expectedTax=new BigDecimal(price).multiply(new BigDecimal(quantity))
+                    .multiply(new BigDecimal("0.15")).setScale(2,java.math.RoundingMode.HALF_UP);
+            Object actual=stored.get("totalTaxes");
+            if(actual==null || expectedTax.compareTo(new BigDecimal(actual.toString()))!=0)
+                taxDifferences.add("Invoice "+stored.get("code")+" expected tax "+expectedTax+", saved "+actual);
+        }
+        return record;
     }
 
     @SuppressWarnings("unchecked")
@@ -305,8 +349,7 @@ public final class CostV2PurchaseLifecycle {
             if (costDelta.signum() != 0) differences.add(phase + " cost difference " + costDelta);
         }
         steps.add(step);
-        Files.writeString(output.resolve("checkpoint.json"), new JSONObject(result).toString(2));
-        Files.write(output.resolve(phase + ".png"), ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES));
+        Files.writeString(output.resolve("result.json"), new JSONObject(result).toString(2));
     }
 
     private static String redact(String detail) {

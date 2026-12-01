@@ -317,6 +317,13 @@ public class PurchaseModulePage extends PurchaseListPage {
         transitions.puDeleteOwned(supplier, code);
     }
 
+    public void puOpenLinkedReceipt(String supplier,String code,Object sourceId) {
+        puListScope(supplier);
+        puListText("filteredCode",code);
+        ready.until(d -> puListRows().stream().anyMatch(row -> sourceId.equals(row.get("id")) && code.equals(String.valueOf(row.get("code")))));
+        puClick(By.xpath("//*[@id='invoice-row-"+sourceId+"-fileText-icon']/ancestor::button[1]"));
+    }
+
     public String puWindowHandle() {
         return printing.puWindowHandle();
     }

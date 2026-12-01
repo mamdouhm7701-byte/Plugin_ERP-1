@@ -62,6 +62,24 @@ public final class CostV2OpeningVoucherWorkflow implements AutoCloseable {
         page.costPrice(item.name(), cost);
         Files.writeString(evidence.resolve("opening-voucher-before-save.json"), new JSONObject(Map.of(
                 "marker", marker, "line", page.smLineValues(item.name()), "date", date.toString())).toString(2));
+        return saveReceiving(marker,duplicate,true);
+    }
+
+    public Document receivePurchase(Object sourceId,String quantity) throws Exception {
+        var wait=new WebDriverWait(driver,Duration.ofSeconds(45));
+        wait.until(d -> d.getCurrentUrl().contains("sourceTransactionId="+sourceId)
+                && !d.findElements(By.xpath("//form//tbody/tr//td[contains(normalize-space(),'"+item.name()+"')]")).isEmpty());
+        String marker="COST_V2_TEST-receipt-"+UUID.randomUUID().toString().substring(0,12);
+        page.smCapture(marker,store.id(),item.id());
+        page.smNotes(marker);
+        page.smQuantity(item.name(),quantity);
+        var document=saveReceiving(marker,false,false);
+        Assert.assertEquals(document.values().get("sourceTransactionId"),sourceId);
+        return document;
+    }
+
+    @SuppressWarnings("unchecked")
+    private Document saveReceiving(String marker,boolean duplicate,boolean opening) throws Exception {
         try {
             if(duplicate) {
                 var buttons=driver.findElements(By.cssSelector("form button[data-action-type='save']"))
@@ -80,7 +98,7 @@ public final class CostV2OpeningVoucherWorkflow implements AutoCloseable {
                 if(documents.stream().noneMatch(d -> d.id().equals(saved.get("id"))))
                     documents.add(new StoreTestData.Record("AdditionOrders",saved.get("id"),marker,values));
             }
-            Files.writeString(evidence.resolve("opening-voucher-attempts.json"), new JSONObject(Map.of(
+            if(opening || page.smSaves().isEmpty()) Files.writeString(evidence.resolve(opening?"opening-voucher-attempts.json":"linked-receipt-attempts.json"), new JSONObject(Map.of(
                     "attempts", page.smAttempts(), "saves", page.smSaves(), "errors", page.smSaveErrors())).toString(2));
         }
         if(duplicate) {
@@ -94,9 +112,9 @@ public final class CostV2OpeningVoucherWorkflow implements AutoCloseable {
         var owned = new StoreTestData.Record("AdditionOrders", saved.get("id"), marker, values);
         if(documents.stream().noneMatch(d -> d.id().equals(owned.id())))documents.add(owned);
         var stored = data.read(owned);
-        Files.writeString(evidence.resolve("opening-voucher-readback.json"), new JSONObject(stored).toString(2));
+        if(opening) Files.writeString(evidence.resolve("opening-voucher-readback.json"), new JSONObject(stored).toString(2));
         Assert.assertTrue(data.owns(owned, stored));
-        Assert.assertEquals(stored.get("isOpening"), true, "Receiving must persist the opening flag");
+        Assert.assertEquals(stored.get("isOpening"), opening, "Receiving must persist the requested document type");
         Assert.assertEquals(stored.get("storeId"), store.id());
         var lines = (List<Map<String, Object>>) stored.get("lines");
         Assert.assertEquals(lines.size(), 1);

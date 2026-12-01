@@ -22,7 +22,37 @@
       "expectedBalance": "10",
       "actualBalance": 10,
       "businessVerification": "Passed",
-      "evidence": "evidence/purchase-smoke/original-result.json"
+      "evidence": "evidence/purchase-smoke/original-result.json",
+      "executions": [
+        {
+          "checkpointKey": "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/create-first",
+          "phase": "create-first",
+          "costPolicy": "PricesAverage",
+          "taxPolicy": "ItemBased",
+          "disbursement": "مباشر",
+          "status": "Passed",
+          "expectedCost": "10",
+          "actualCost": 10,
+          "expectedBalance": "10",
+          "actualBalance": 10,
+          "actualResult": "الرصيد الفعلي 10 والمتوقع 10. تكلفة الوحدة الفعلية 10 والمتوقعة 10. ضريبة الفاتورة المحفوظة صفر.",
+          "evidence": "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/result.json"
+        },
+        {
+          "checkpointKey": "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/create-second",
+          "phase": "create-second",
+          "costPolicy": "PricesAverage",
+          "taxPolicy": "ItemBased",
+          "disbursement": "مباشر",
+          "status": "Passed",
+          "expectedCost": "20",
+          "actualCost": 20,
+          "expectedBalance": "20",
+          "actualBalance": 20,
+          "actualResult": "الرصيد الفعلي 20 والمتوقع 20. تكلفة الوحدة الفعلية 20 والمتوقعة 20. ضريبة الفاتورة المحفوظة صفر.",
+          "evidence": "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/result.json"
+        }
+      ]
     },
     {
       "id": "COST-V2-PUR-UPDATE-QTY",
@@ -31,18 +61,49 @@
       "screen": "فاتورة مشتريات",
       "title": "تعديل الكمية",
       "objective": "تغيير الكمية في حركة محفوظة وإعادة حساب الرصيد والتكلفة والحركات اللاحقة.",
-      "status": "Not Executed",
+      "status": "Failed – Product Bug",
       "designStatus": "مسودة تحتاج خطوات الشاشة الفعلية",
       "costPolicy": "كلا السياستين حيث تنطبق",
       "taxPolicy": "القائمة الفعلية قيد الاكتشاف",
       "disbursement": "مباشر وغير مباشر حيث ينطبق",
       "activity": "الأنشطة الفعلية قيد الاكتشاف",
       "preconditions": "إثبات V2؛ بيانات مملوكة ببادئة COST_V2_TEST؛ تسجيل القيم الأصلية وعزل الحالة.",
-      "actualResult": null,
+      "actualResult": "طابقت الكميات 40 ثم 10 و5 و2. بقيت تكلفة الأول 20 عند التعديلين. بقيت تكلفة الصنفين الجديدين صفر عند إعادة القراءة وبعد تغيير التاريخ.",
       "expectedCost": null,
       "actualCost": null,
       "expectedBalance": null,
-      "actualBalance": null
+      "actualBalance": null,
+      "executions": [
+        {
+          "checkpointKey": "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/edit-older-quantity",
+          "phase": "edit-older-quantity",
+          "costPolicy": "PricesAverage",
+          "taxPolicy": "ItemBased",
+          "disbursement": "مباشر",
+          "status": "Failed – Product Bug",
+          "expectedCost": "15",
+          "actualCost": 20,
+          "expectedBalance": "40",
+          "actualBalance": 40,
+          "actualResult": "الرصيد الفعلي 40 والمتوقع 40. تكلفة الوحدة الفعلية 20 والمتوقعة 15. ضريبة الفاتورة المحفوظة صفر.",
+          "evidence": "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/result.json"
+        },
+        {
+          "checkpointKey": "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/edit-older-price",
+          "phase": "edit-older-price",
+          "costPolicy": "PricesAverage",
+          "taxPolicy": "ItemBased",
+          "disbursement": "مباشر",
+          "status": "Failed – Product Bug",
+          "expectedCost": "30",
+          "actualCost": 20,
+          "expectedBalance": "40",
+          "actualBalance": 40,
+          "actualResult": "الرصيد الفعلي 40 والمتوقع 40. تكلفة الوحدة الفعلية 20 والمتوقعة 30. ضريبة الفاتورة المحفوظة صفر.",
+          "evidence": "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/result.json"
+        }
+      ],
+      "evidence": "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/result.json"
     },
     {
       "id": "COST-V2-PUR-UPDATE-DATE",
@@ -51,18 +112,49 @@
       "screen": "فاتورة مشتريات",
       "title": "تعديل تاريخ الحركة",
       "objective": "نقل الحركة بين تاريخين يحيطان بحركات لاحقة والتحقق من ترتيب السجل وتكلفة كل حركة.",
-      "status": "Not Executed",
+      "status": "Failed – Product Bug",
       "designStatus": "مسودة تحتاج خطوات الشاشة الفعلية",
       "costPolicy": "كلا السياستين حيث تنطبق",
       "taxPolicy": "القائمة الفعلية قيد الاكتشاف",
       "disbursement": "مباشر وغير مباشر حيث ينطبق",
       "activity": "الأنشطة الفعلية قيد الاكتشاف",
       "preconditions": "إثبات V2؛ بيانات مملوكة ببادئة COST_V2_TEST؛ تسجيل القيم الأصلية وعزل الحالة.",
-      "actualResult": null,
+      "actualResult": "طابقت الكميات 40 ثم 10 و5 و2. بقيت تكلفة الأول 20 عند التعديلين. بقيت تكلفة الصنفين الجديدين صفر عند إعادة القراءة وبعد تغيير التاريخ.",
       "expectedCost": null,
       "actualCost": null,
       "expectedBalance": null,
-      "actualBalance": null
+      "actualBalance": null,
+      "executions": [
+        {
+          "checkpointKey": "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/date-old-to-today",
+          "phase": "date-old-to-today",
+          "costPolicy": "PricesAverage",
+          "taxPolicy": "ItemBased",
+          "disbursement": "مباشر",
+          "status": "Failed – Product Bug",
+          "expectedCost": "8",
+          "actualCost": 0,
+          "expectedBalance": "5",
+          "actualBalance": 5,
+          "actualResult": "الرصيد الفعلي 5 والمتوقع 5. تكلفة الوحدة الفعلية 0 والمتوقعة 8. ضريبة الفاتورة المحفوظة صفر.",
+          "evidence": "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/result.json"
+        },
+        {
+          "checkpointKey": "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/date-old-to-today-unchanged",
+          "phase": "date-old-to-today-unchanged",
+          "costPolicy": "PricesAverage",
+          "taxPolicy": "ItemBased",
+          "disbursement": "مباشر",
+          "status": "Failed – Product Bug",
+          "expectedCost": "6",
+          "actualCost": 0,
+          "expectedBalance": "2",
+          "actualBalance": 2,
+          "actualResult": "الرصيد الفعلي 2 والمتوقع 2. تكلفة الوحدة الفعلية 0 والمتوقعة 6. ضريبة الفاتورة المحفوظة صفر.",
+          "evidence": "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/result.json"
+        }
+      ],
+      "evidence": "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/result.json"
     },
     {
       "id": "COST-V2-PUR-DELETE-MIDDLE",
@@ -2850,6 +2942,31 @@
         "evidence/opening-master-53e085f3-4d03-4120-8429-26cb42a9e7ba/after-uom-voucher-cartons-sale-stock-observations.json",
         "evidence/opening-master-53e085f3-4d03-4120-8429-26cb42a9e7ba/cost-settings.json"
       ]
+    },
+    {
+      "id": "COST-V2-BUG-009",
+      "module": "المشتريات والمخزون",
+      "screen": "فاتورة المشتريات وكارت الصنف",
+      "title": "تعديل فاتورة شراء أقدم يغيّر الكميات وتبقى تكاليف الأصناف على قيمها السابقة",
+      "severity": "Critical",
+      "status": "Confirmed in saved purchase lines and warehouse reads",
+      "costPolicy": "متوسط التكلفة",
+      "disbursement": "صرف مباشر",
+      "preconditions": "نشاط عام، تحديث المخزون عند الحفظ، سياسة الضريبة على مستوى الصنف. مبلغ الضريبة الفعلي صفر. ثلاثة أصناف لها رصيد وتكلفة ابتدائية صفر.",
+      "steps": [
+        "احفظ شراء 10 وحدات من الصنف الأول بسعر 10، ثم احفظ شراءً أحدث لـ10 وحدات بسعر 30 في نفس المخزن. راجع الرصيد 20 ومتوسط التكلفة 20.",
+        "عدّل كمية الفاتورة الأقدم إلى 30 بسعر 10 ثم أعد قراءة المخزن.",
+        "عدّل سعرها إلى 30 ثم أعد القراءة.",
+        "استبدل سطر الفاتورة الأقدم بسطرين لصنفين جديدين، 5 وحدات بسعر 8 ووحدتان بسعر 6، ثم احفظ. راجع الأصناف الثلاثة وأعد القراءة بعد تغيير تاريخ الفاتورة."
+      ],
+      "expected": "بعد تعديل الكمية: (30×10 + 10×30) ÷ 40 = 15. بعد تعديل السعر: 30. بعد استبدال البنود: رصيد الأول 10 وتكلفته 30، الثاني 5 بتكلفة 8، والثالث 2 بتكلفة 6.",
+      "actual": "طابقت الكميات 40 ثم 10 و5 و2. بقيت تكلفة الأول 20 عند التعديلين. بقيت تكلفة الصنفين الجديدين صفر عند إعادة القراءة وبعد تغيير التاريخ.",
+      "variance": "بعد تعديل الكمية زادت قيمة المخزون المحسوبة 200، وبعد تعديل السعر نقصت 400. بعد الاستبدال نقصت قيمة الصنفين الجديدين 40 و12.",
+      "impact": "خطأ في تقييم الرصيد عند تعديل مشتريات تاريخية متعددة البنود.",
+      "remainingInvestigation": "مقدار الأثر في السياسات والإعدادات الأخرى يتحدد بأدلة كل توليفة. التنظيف اكتمل في التجربة الموثقة.",
+      "evidence": [
+        "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/result.json"
+      ]
     }
   ],
   "localContracts": {
@@ -2905,11 +3022,10 @@
     "evidence": "evidence/sales-prefix-contracts/testng-results.xml"
   },
   "localContractsTotal": {
-    "latestScopedUnion": 59,
+    "latestScopedUnion": 60,
     "failed": 0,
     "skipped": 0,
-    "evidence": "evidence/opening-remaining-local-checks",
-    "note": "Local oracle/ownership/cleanup/suite contracts only; repeated prior checks not summed"
+    "evidence": "evidence/stocktaking-opening-local-checks.log"
   },
   "studioCategories": {
     "suite": "Cost & Stock V2",
@@ -2920,24 +3036,33 @@
     "superseded": "22 subdivisions are no longer required"
   },
   "executionTotals": {
-    "uniqueLiveCaseIds": 3,
-    "parameterizedLiveExecutions": 5,
-    "localContractsPassed": 20,
-    "fullCoverageDenominatorKnown": false
+    "historicalAtFirstCheckpoint": {
+      "uniqueLiveCaseIds": 3,
+      "parameterizedLiveExecutions": 5,
+      "localContractsPassed": 20,
+      "fullCoverageDenominatorKnown": false
+    },
+    "baseCases": 248,
+    "sections": 20,
+    "withIdentifiedSuiteMethod": 57,
+    "byStatus": {
+      "Partial": 20,
+      "Not Executed": 204,
+      "Failed": 24
+    },
+    "distinctSavedResultFiles": 78,
+    "withPostMovementNumericalEvidence": 35
   },
   "activeOperation": {
-    "type": "Local Studio opening batch",
-    "runId": "eaf1c1d1-82c2-4a37-8c60-4dfb0c1037cf",
-    "openingPaths": [
-      "master-warehouses",
-      "voucher-warehouses",
-      "uom",
-      "master-boundaries",
-      "voucher-boundaries"
-    ],
-    "recipes": "PricesAverage:purchase-sale",
-    "evidence": "evidence/studio-opening-a8bf9da5-1665-4e1d-b64e-1b248e499881",
-    "status": "Running; live state in state.json"
+    "type": "Local Studio business scenarios",
+    "runId": "6b586f21-7f34-4b04-992e-04efb02c3939",
+    "stateSource": "target/react-studio-runs/6b586f21-7f34-4b04-992e-04efb02c3939/round-completion.json",
+    "status": "Running",
+    "selection": [
+      "purchase: PricesAverage/NetBased/indirect; LastPrice/PriceIncluded/direct",
+      "inventory: LastPrice",
+      "stocktaking: PricesAverage and LastPrice"
+    ]
   },
   "retainedRecovery": {
     "729cf193-d44": {
@@ -3171,5 +3296,2615 @@
     "negativeQuantity": "Forbidden; require native atomic rejection without item/voucher/stock/cost mutation",
     "zeroQuantityWithCost10": "Expected item unit cost10 even when opening quantity0",
     "manualOpeningUnitCostPrecision": "Round normally to configured branch decimal places; discover exact setting, no hardcoded precision assumption"
+  },
+  "baseChecklist": {
+    "source": "Cost_V2_Interactive_Checklist_Updated.pdf",
+    "sha256": "0a3a0e5dc329e2c533a520072ac9893e713c57da9deb8cd09b8e2ea41655dde8",
+    "counts": {
+      "baseCases": 248,
+      "sections": 20,
+      "withIdentifiedSuiteMethod": 57,
+      "byStatus": {
+        "Partial": 20,
+        "Not Executed": 204,
+        "Failed": 24
+      },
+      "distinctSavedResultFiles": 78,
+      "withPostMovementNumericalEvidence": 35
+    },
+    "rule": "Each approved PDF ID counted once. Partial denotes observed checkpoints with remaining criteria or configurations. Saved result files include setup failures and retries; they are not distinct base cases or passes.",
+    "cases": [
+      {
+        "id": "CV2-001",
+        "title": "أول شراء مباشر",
+        "section": "المشتريات",
+        "category": "Happy / Smoke",
+        "priority": "P0",
+        "page": 1,
+        "status": "Partial",
+        "suiteMethods": [
+          "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+        ],
+        "evidence": [
+          "evidence/purchase-lifecycle-251fc1d0-a666-4055-b2b1-128da4b896cc/result.json",
+          "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/result.json",
+          "evidence/purchase-lifecycle-fface766-6085-4d66-bd33-b764f29f44a5/result.json"
+        ]
+      },
+      {
+        "id": "CV2-002",
+        "title": "شراء بسعر مختلف",
+        "section": "المشتريات",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 1,
+        "status": "Partial",
+        "suiteMethods": [
+          "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+        ],
+        "evidence": [
+          "evidence/purchase-lifecycle-251fc1d0-a666-4055-b2b1-128da4b896cc/result.json",
+          "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/result.json",
+          "evidence/purchase-lifecycle-fface766-6085-4d66-bd33-b764f29f44a5/result.json"
+        ]
+      },
+      {
+        "id": "CV2-003",
+        "title": "تعديل سعر آخر شراء",
+        "section": "المشتريات",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 1,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-004",
+        "title": "تعديل كمية آخر شراء",
+        "section": "المشتريات",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 1,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-005",
+        "title": "حذف آخر شراء",
+        "section": "المشتريات",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 1,
+        "status": "Partial",
+        "suiteMethods": [
+          "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+        ],
+        "evidence": [
+          "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/result.json"
+        ]
+      },
+      {
+        "id": "CV2-006",
+        "title": "حذف أول شراء",
+        "section": "المشتريات",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 1,
+        "status": "Partial",
+        "suiteMethods": [
+          "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+        ],
+        "evidence": [
+          "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/result.json"
+        ]
+      },
+      {
+        "id": "CV2-007",
+        "title": "تغيير ترتيب تواريخ الشراء",
+        "section": "المشتريات",
+        "category": "Historical",
+        "priority": "P0",
+        "page": 1,
+        "status": "Failed",
+        "suiteMethods": [
+          "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+        ],
+        "evidence": [
+          "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/result.json"
+        ]
+      },
+      {
+        "id": "CV2-008",
+        "title": "شراء غير مباشر ثم استلام",
+        "section": "المشتريات",
+        "category": "Integration / Smoke",
+        "priority": "P0",
+        "page": 1,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-009",
+        "title": "منع مضاعفة الكمية والتكلفة",
+        "section": "المشتريات",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 1,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-010",
+        "title": "إضافة وحذف صنف من الفاتورة",
+        "section": "المشتريات",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 1,
+        "status": "Failed",
+        "suiteMethods": [
+          "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+        ],
+        "evidence": [
+          "evidence/purchase-lifecycle-139203dc-dbc2-4b38-993a-b3a2139475cc/result.json",
+          "evidence/purchase-lifecycle-5b3342ea-edc0-4045-b5be-8b2b863c6fbc/result.json",
+          "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/result.json"
+        ]
+      },
+      {
+        "id": "CV2-011",
+        "title": "رصيد افتتاحي",
+        "section": "الاستلام",
+        "category": "Happy / Smoke",
+        "priority": "P0",
+        "page": 2,
+        "status": "Partial",
+        "suiteMethods": [
+          "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+        ],
+        "evidence": [
+          "evidence/opening-master-0050c3b4-320d-4ebe-af0a-b6d6ee281b23/result.json",
+          "evidence/opening-master-070910a0-5dc2-416d-ae0e-a14c085e7a72/result.json",
+          "evidence/opening-master-2d2bfa7a-2c90-436f-9dd7-b25cbc8c9d05/result.json",
+          "evidence/opening-master-5e01d7f8-21a9-4bfb-9e73-32a31f85ba96/result.json",
+          "evidence/opening-master-7f945d37-9352-4266-926f-bc1da9af4766/result.json",
+          "evidence/opening-master-95c2f639-9629-4bc5-b21a-f072a1573f86/result.json",
+          "evidence/opening-master-b3d9a2ad-cb2d-47ca-9faa-e5073e682d1e/result.json"
+        ]
+      },
+      {
+        "id": "CV2-012",
+        "title": "استلام عادي بعد افتتاحي",
+        "section": "الاستلام",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 2,
+        "status": "Partial",
+        "suiteMethods": [
+          "StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle"
+        ],
+        "evidence": [
+          "evidence/inventory-lifecycle-7035f411-f868-4af4-b4ba-b753444dc2f4/ADDITION/result.json"
+        ]
+      },
+      {
+        "id": "CV2-013",
+        "title": "تعديل تكلفة الاستلام",
+        "section": "الاستلام",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 2,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-014",
+        "title": "تعديل كمية الاستلام",
+        "section": "الاستلام",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 2,
+        "status": "Partial",
+        "suiteMethods": [
+          "StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle"
+        ],
+        "evidence": [
+          "evidence/inventory-lifecycle-7035f411-f868-4af4-b4ba-b753444dc2f4/ADDITION/result.json"
+        ]
+      },
+      {
+        "id": "CV2-015",
+        "title": "حذف الاستلام العادي",
+        "section": "الاستلام",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 2,
+        "status": "Partial",
+        "suiteMethods": [
+          "StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle"
+        ],
+        "evidence": [
+          "evidence/inventory-lifecycle-7035f411-f868-4af4-b4ba-b753444dc2f4/ADDITION/result.json"
+        ]
+      },
+      {
+        "id": "CV2-016",
+        "title": "حذف الرصيد الافتتاحي بعد استلام",
+        "section": "الاستلام",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 2,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-017",
+        "title": "تكلفة منتج من خام واحد",
+        "section": "التصنيع",
+        "category": "Happy / Smoke |Regression",
+        "priority": "P0",
+        "page": 2,
+        "status": "Failed",
+        "suiteMethods": [
+          "StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle"
+        ],
+        "evidence": [
+          "evidence/inventory-lifecycle-7035f411-f868-4af4-b4ba-b753444dc2f4/MANUFACTURING/result.json"
+        ]
+      },
+      {
+        "id": "CV2-018",
+        "title": "تكلفة منتج من عدة خامات",
+        "section": "التصنيع",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 2,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-019",
+        "title": "تعديل كمية خام مستهلكة",
+        "section": "التصنيع",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 2,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-020",
+        "title": "تعديل كمية المنتج التام",
+        "section": "التصنيع",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 2,
+        "status": "Failed",
+        "suiteMethods": [
+          "StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle"
+        ],
+        "evidence": [
+          "evidence/inventory-lifecycle-7035f411-f868-4af4-b4ba-b753444dc2f4/MANUFACTURING/result.json"
+        ]
+      },
+      {
+        "id": "CV2-021",
+        "title": "حذف آخر تصنيع",
+        "section": "التصنيع",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 2,
+        "status": "Partial",
+        "suiteMethods": [
+          "StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle"
+        ],
+        "evidence": [
+          "evidence/inventory-lifecycle-7035f411-f868-4af4-b4ba-b753444dc2f4/MANUFACTURING/result.json"
+        ]
+      },
+      {
+        "id": "CV2-022",
+        "title": "التصنيع بتاريخ تكلفة قديمة",
+        "section": "التصنيع",
+        "category": "Historical",
+        "priority": "P0",
+        "page": 2,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-023",
+        "title": "تعديل سعر الخام بعد التصنيع",
+        "section": "التصنيع",
+        "category": "Historical",
+        "priority": "P0",
+        "page": 2,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-024",
+        "title": "جرد فائض فقط",
+        "section": "الجرد",
+        "category": "Happy / Smoke",
+        "priority": "P0",
+        "page": 3,
+        "status": "Not Executed",
+        "suiteMethods": [
+          "StoreTest.CostV2InventoryLifecycle.countAndReconcile"
+        ]
+      },
+      {
+        "id": "CV2-025",
+        "title": "جرد عجز فقط",
+        "section": "الجرد",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 3,
+        "status": "Not Executed",
+        "suiteMethods": [
+          "StoreTest.CostV2InventoryLifecycle.countAndReconcile"
+        ]
+      },
+      {
+        "id": "CV2-026",
+        "title": "جرد مطابق",
+        "section": "الجرد",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 3,
+        "status": "Not Executed",
+        "suiteMethods": [
+          "StoreTest.CostV2InventoryLifecycle.countAndReconcile"
+        ]
+      },
+      {
+        "id": "CV2-027",
+        "title": "جرد مختلط فائض وعجز",
+        "section": "الجرد",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 3,
+        "status": "Not Executed",
+        "suiteMethods": [
+          "StoreTest.CostV2InventoryLifecycle.countAndReconcile"
+        ]
+      },
+      {
+        "id": "CV2-028",
+        "title": "تحويل الفائض إلى عجز",
+        "section": "الجرد",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 3,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-029",
+        "title": "حذف جرد فائض",
+        "section": "الجرد",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 3,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-030",
+        "title": "حذف جرد عجز",
+        "section": "الجرد",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 3,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-031",
+        "title": "تحويل لمخزن رصيده صفر",
+        "section": "التحويل",
+        "category": "Happy / Smoke",
+        "priority": "P0",
+        "page": 3,
+        "status": "Partial",
+        "suiteMethods": [
+          "StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle"
+        ],
+        "evidence": [
+          "evidence/inventory-lifecycle-7035f411-f868-4af4-b4ba-b753444dc2f4/TRANSFER/result.json"
+        ]
+      },
+      {
+        "id": "CV2-032",
+        "title": "تحويل لمخزن بتكلفة مختلفة",
+        "section": "التحويل",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 3,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-033",
+        "title": "رفض تحويل معلق",
+        "section": "التحويل",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 3,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-034",
+        "title": "تعديل كمية قبل القبول",
+        "section": "التحويل",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 3,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-035",
+        "title": "حذف تحويل مقبول",
+        "section": "التحويل",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 3,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-036",
+        "title": "قبول التحويل مرتين",
+        "section": "التحويل",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 4,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-037",
+        "title": "بيع بالتكلفة الحالية",
+        "section": "المبيعات",
+        "category": "Happy / Smoke |Regression",
+        "priority": "P0",
+        "page": 4,
+        "status": "Failed",
+        "suiteMethods": [
+          "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions",
+          "Purches.CostV2PurchaseSmoke.purchaseThenSaleHasExpectedCostAndBalance"
+        ],
+        "evidence": [
+          "evidence/opening-master-0050c3b4-320d-4ebe-af0a-b6d6ee281b23/result.json",
+          "evidence/opening-master-025fe724-ffea-4597-a001-6ea0d74aac7a/result.json",
+          "evidence/opening-master-070910a0-5dc2-416d-ae0e-a14c085e7a72/result.json",
+          "evidence/opening-master-0d10b4df-b606-4ada-959c-c691f5811c15/result.json",
+          "evidence/opening-master-1367d5d0-63d1-41fe-9aa4-8c53c381efc8/result.json",
+          "evidence/opening-master-51377acb-22b0-48e0-a367-0d7495ccbd71/result.json",
+          "evidence/opening-master-5e01d7f8-21a9-4bfb-9e73-32a31f85ba96/result.json",
+          "evidence/opening-master-b3d9a2ad-cb2d-47ca-9faa-e5073e682d1e/result.json",
+          "evidence/opening-master-e2c511e1-fa8f-4b2d-8370-c1a1240862f9/result.json"
+        ]
+      },
+      {
+        "id": "CV2-038",
+        "title": "بيع بتاريخ قديم",
+        "section": "المبيعات",
+        "category": "Historical",
+        "priority": "P0",
+        "page": 4,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-039",
+        "title": "تعديل تاريخ البيع من قديم إلى حديث",
+        "section": "المبيعات",
+        "category": "Historical",
+        "priority": "P0",
+        "page": 4,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-040",
+        "title": "تعديل كمية البيع",
+        "section": "المبيعات",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 4,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-041",
+        "title": "حذف فاتورة البيع",
+        "section": "المبيعات",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 4,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-042",
+        "title": "بيع بالسالب",
+        "section": "المبيعات",
+        "category": "Edge",
+        "priority": "P0",
+        "page": 4,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-043",
+        "title": "مرتجع مرتبط بعد تغير التكلفة",
+        "section": "مرتجع المبيعات",
+        "category": "Happy / Smoke",
+        "priority": "P0",
+        "page": 5,
+        "status": "Failed",
+        "suiteMethods": [
+          "Purches.CostV2PurchaseSmoke.purchaseSaleAndReturnUseTodayCost"
+        ],
+        "evidence": [
+          "evidence/attempt-03f57845-f486-4581-8e73-b30cb8b0b438/result.json",
+          "evidence/attempt-8eb80abc-c836-4906-be00-ae7b4e3901d3/result.json"
+        ]
+      },
+      {
+        "id": "CV2-044",
+        "title": "مرتجع حر",
+        "section": "مرتجع المبيعات",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 5,
+        "status": "Failed",
+        "suiteMethods": [
+          "Purches.CostV2PurchaseSmoke.purchaseSaleAndReturnUseTodayCost"
+        ],
+        "evidence": [
+          "evidence/attempt-b01f0b82-4d0e-4965-aca1-b16821d27852/result.json"
+        ]
+      },
+      {
+        "id": "CV2-045",
+        "title": "تعديل كمية المرتجع",
+        "section": "مرتجع المبيعات",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 5,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-046",
+        "title": "حذف المرتجع",
+        "section": "مرتجع المبيعات",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 5,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-047",
+        "title": "مرتجع أكبر من المباع",
+        "section": "مرتجع المبيعات",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 5,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-048",
+        "title": "إذن صرف ثم حذفه",
+        "section": "الصرف والإهلاك",
+        "category": "Happy / Smoke",
+        "priority": "P0",
+        "page": 5,
+        "status": "Partial",
+        "suiteMethods": [
+          "StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle"
+        ],
+        "evidence": [
+          "evidence/inventory-lifecycle-7035f411-f868-4af4-b4ba-b753444dc2f4/EXCHANGE/result.json"
+        ]
+      },
+      {
+        "id": "CV2-049",
+        "title": "حذف إذن الخرسانة",
+        "section": "الخرسانة",
+        "category": "Happy / Regression",
+        "priority": "P0",
+        "page": 6,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-050",
+        "title": "تغيير كمية مكونات إذن الخرسانة",
+        "section": "الخرسانة",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 6,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-051",
+        "title": "شراء ثم بيع ثم تعديل سعر الشراء",
+        "section": "الحركات المركبة",
+        "category": "E2E",
+        "priority": "P0",
+        "page": 6,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-052",
+        "title": "تعديل شراء في وسط السلسلة",
+        "section": "الحركات المركبة",
+        "category": "E2E",
+        "priority": "P0",
+        "page": 6,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-053",
+        "title": "حذف شراء وسط السلسلة",
+        "section": "الحركات المركبة",
+        "category": "E2E",
+        "priority": "P0",
+        "page": 6,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-054",
+        "title": "شراء ثم تحويل ثم بيع",
+        "section": "الحركات المركبة",
+        "category": "E2E / Smoke",
+        "priority": "P0",
+        "page": 6,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-055",
+        "title": "شراء خام ثم تصنيع ثم بيع التام",
+        "section": "الحركات المركبة",
+        "category": "E2E / Smoke",
+        "priority": "P0",
+        "page": 6,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-056",
+        "title": "تصنيع ثم بيع ثم مرتجع",
+        "section": "الحركات المركبة",
+        "category": "E2E",
+        "priority": "P0",
+        "page": 6,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-057",
+        "title": "شراء ثم صرف ثم استلام ثم جرد",
+        "section": "الحركات المركبة",
+        "category": "E2E",
+        "priority": "P0",
+        "page": 6,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-058",
+        "title": "تحويل متسلسل ثم رجوع للمصدر",
+        "section": "الحركات المركبة",
+        "category": "E2E",
+        "priority": "P0",
+        "page": 6,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-059",
+        "title": "بيع بالسالب ثم شراء",
+        "section": "الحركات المركبة",
+        "category": "E2E",
+        "priority": "P0",
+        "page": 6,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-060",
+        "title": "حذف تصنيع بعد بيع التام",
+        "section": "الحركات المركبة",
+        "category": "E2E",
+        "priority": "P0",
+        "page": 6,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-061",
+        "title": "مطابقة الحركات المؤثرة وغير المؤثرة",
+        "section": "سجل التكلفة",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 7,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-062",
+        "title": "حركات بنفس التاريخ",
+        "section": "سجل التكلفة",
+        "category": "Edge",
+        "priority": "P0",
+        "page": 7,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-063",
+        "title": "مطابقة الكارت والتقارير",
+        "section": "سجل التكلفة",
+        "category": "Happy / Smoke",
+        "priority": "P0",
+        "page": 7,
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+        ]
+      },
+      {
+        "id": "CV2-064",
+        "title": "حركة غير صالحة لا تغير التكلفة",
+        "section": "ضوابط التكلفة",
+        "category": "Sad",
+        "priority": "P1",
+        "page": 7,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-065",
+        "title": "تغيير بيانات كارت الصنف غير المؤثرة",
+        "section": "ضوابط التكلفة",
+        "category": "Happy",
+        "priority": "P1",
+        "page": 7,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-066",
+        "title": "وحدات قياس مختلفة",
+        "section": "ضوابط التكلفة",
+        "category": "Edge",
+        "priority": "P1",
+        "page": 7,
+        "status": "Failed",
+        "suiteMethods": [
+          "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+        ],
+        "evidence": [
+          "evidence/opening-master-53e085f3-4d03-4120-8429-26cb42a9e7ba/result.json"
+        ]
+      },
+      {
+        "id": "CV2-067",
+        "title": "ضريبة أو خصم يؤثران على تكلفة الشراء",
+        "section": "ضوابط التكلفة",
+        "category": "Edge",
+        "priority": "P1",
+        "page": 8,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-068",
+        "title": "شراء بسعر أقل من السابق",
+        "section": "المشتريات",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 1,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-069",
+        "title": "تعديل سعر الشراء الأقدم",
+        "section": "المشتريات",
+        "category": "Historical",
+        "priority": "P0",
+        "page": 1,
+        "status": "Failed",
+        "suiteMethods": [
+          "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+        ],
+        "evidence": [
+          "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/result.json"
+        ]
+      },
+      {
+        "id": "CV2-070",
+        "title": "فاتورة متعددة الأصناف",
+        "section": "المشتريات",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 1,
+        "status": "Failed",
+        "suiteMethods": [
+          "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+        ],
+        "evidence": [
+          "evidence/purchase-lifecycle-139203dc-dbc2-4b38-993a-b3a2139475cc/result.json",
+          "evidence/purchase-lifecycle-5b3342ea-edc0-4045-b5be-8b2b863c6fbc/result.json",
+          "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/result.json"
+        ]
+      },
+      {
+        "id": "CV2-071",
+        "title": "إضافة بند دون المساس بالبند الأصلي",
+        "section": "المشتريات",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 1,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-072",
+        "title": "حذف بند من فاتورة متعددة",
+        "section": "المشتريات",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 1,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-073",
+        "title": "حفظ فاتورة دون تغيير",
+        "section": "المشتريات",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 1,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-074",
+        "title": "شراء مقفل بتبعية لاحقة",
+        "section": "المشتريات",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 1,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-075",
+        "title": "شراء مجاني",
+        "section": "المشتريات",
+        "category": "Edge",
+        "priority": "P0",
+        "page": 1,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-076",
+        "title": "خصم بند",
+        "section": "المشتريات",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 1,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-077",
+        "title": "خصم فاتورة متعدد البنود",
+        "section": "المشتريات",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 1,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-078",
+        "title": "تغيير مخزن فاتورة",
+        "section": "المشتريات",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 1,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-079",
+        "title": "حذف آخر مصدر تكلفة لصنف",
+        "section": "المشتريات",
+        "category": "Boundary",
+        "priority": "P0",
+        "page": 1,
+        "status": "Partial",
+        "suiteMethods": [
+          "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+        ],
+        "evidence": [
+          "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/result.json"
+        ]
+      },
+      {
+        "id": "CV2-080",
+        "title": "شراء غير مباشر دون استلام",
+        "section": "المشتريات",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 1,
+        "status": "Partial",
+        "suiteMethods": [
+          "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+        ],
+        "evidence": [
+          "evidence/purchase-lifecycle-139203dc-dbc2-4b38-993a-b3a2139475cc/result.json",
+          "evidence/purchase-lifecycle-5b3342ea-edc0-4045-b5be-8b2b863c6fbc/result.json"
+        ]
+      },
+      {
+        "id": "CV2-081",
+        "title": "شراء بتكاليف إضافية إن مدعومة",
+        "section": "المشتريات",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 1,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-082",
+        "title": "استلام جزئي من فاتورة",
+        "section": "الاستلام",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 2,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-083",
+        "title": "استلام فوق المتبقي",
+        "section": "الاستلام",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 2,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-084",
+        "title": "نقل الاستلام قبل الشراء",
+        "section": "الاستلام",
+        "category": "Historical",
+        "priority": "P0",
+        "page": 2,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-085",
+        "title": "حذف فاتورة مرتبطة باستلام",
+        "section": "الاستلام",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 2,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-086",
+        "title": "استلام بعد رصيد سالب",
+        "section": "الاستلام",
+        "category": "Edge",
+        "priority": "P0",
+        "page": 2,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-087",
+        "title": "استبدال صنف بإذن الاستلام",
+        "section": "الاستلام",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 2,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-088",
+        "title": "بيع بعد شراءين",
+        "section": "المبيعات",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 4,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-089",
+        "title": "تغيير سعر البيع فقط",
+        "section": "المبيعات",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 4,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-090",
+        "title": "نقل بيع حديث لتاريخ قديم",
+        "section": "المبيعات",
+        "category": "Historical",
+        "priority": "P0",
+        "page": 4,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-091",
+        "title": "حذف بيع بين شراءين",
+        "section": "المبيعات",
+        "category": "Historical",
+        "priority": "P0",
+        "page": 4,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-092",
+        "title": "بيع كل الرصيد",
+        "section": "المبيعات",
+        "category": "Boundary",
+        "priority": "P0",
+        "page": 4,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-093",
+        "title": "بيع بلا أي تاريخ تكلفة",
+        "section": "المبيعات",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 4,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-094",
+        "title": "بيع أعلى من الرصيد مع منع السالب",
+        "section": "المبيعات",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 4,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-095",
+        "title": "استبدال صنف في البيع",
+        "section": "المبيعات",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 5,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-096",
+        "title": "بيع غير مباشر ثم صرف مرتبط",
+        "section": "المبيعات",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 5,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-097",
+        "title": "بيع مستقبلي إن متاح",
+        "section": "المبيعات",
+        "category": "Edge",
+        "priority": "P0",
+        "page": 5,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-098",
+        "title": "مرتجع كامل",
+        "section": "مرتجع المبيعات",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 5,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-099",
+        "title": "مرتجعان جزئيان",
+        "section": "مرتجع المبيعات",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 5,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-100",
+        "title": "تجاوز المباع بعد مرتجع جزئي",
+        "section": "مرتجع المبيعات",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 5,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-101",
+        "title": "زيادة مرتجع فوق المباع",
+        "section": "مرتجع المبيعات",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 5,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-102",
+        "title": "مرتجع بتاريخ قديم بعد تغير التكلفة",
+        "section": "مرتجع المبيعات",
+        "category": "Historical",
+        "priority": "P0",
+        "page": 5,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-103",
+        "title": "مرتجع حر دون تاريخ تكلفة",
+        "section": "مرتجع المبيعات",
+        "category": "Edge",
+        "priority": "P0",
+        "page": 5,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-104",
+        "title": "مرتجع مع رصيد سالب",
+        "section": "مرتجع المبيعات",
+        "category": "Edge",
+        "priority": "P0",
+        "page": 5,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-105",
+        "title": "حذف مرتجع له بيع لاحق",
+        "section": "مرتجع المبيعات",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 5,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-106",
+        "title": "وحدتان لكل منتج وإنتاج عدة وحدات BOM",
+        "section": "التصنيع",
+        "category": "Regression / Regression",
+        "priority": "P0",
+        "page": 2,
+        "status": "Failed",
+        "suiteMethods": [
+          "StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle"
+        ],
+        "evidence": [
+          "evidence/inventory-lifecycle-7035f411-f868-4af4-b4ba-b753444dc2f4/MANUFACTURING/result.json"
+        ]
+      },
+      {
+        "id": "CV2-107",
+        "title": "ثابت BOM زيادة الناتج مع",
+        "section": "التصنيع",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 2,
+        "status": "Failed",
+        "suiteMethods": [
+          "StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle"
+        ],
+        "evidence": [
+          "evidence/inventory-lifecycle-7035f411-f868-4af4-b4ba-b753444dc2f4/MANUFACTURING/result.json"
+        ]
+      },
+      {
+        "id": "CV2-108",
+        "title": "منتج تام له تكلفة سابقة",
+        "section": "التصنيع",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 2,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-109",
+        "title": "تغيير تاريخ التصنيع بعد تغير الخام",
+        "section": "التصنيع",
+        "category": "Historical",
+        "priority": "P0",
+        "page": 2,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-110",
+        "title": "تصنيع متعدد المستويات إن مدعوم",
+        "section": "التصنيع",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 2,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-111",
+        "title": "خام غير كاف ومنع السالب",
+        "section": "التصنيع",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 3,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-112",
+        "title": "صفر ناتج تصنيع",
+        "section": "التصنيع",
+        "category": "Boundary",
+        "priority": "P0",
+        "page": 3,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-113",
+        "title": "تصنيع مع خام سالب",
+        "section": "التصنيع",
+        "category": "Edge",
+        "priority": "P0",
+        "page": 3,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-114",
+        "title": "هالك تصنيع إن مدعوم",
+        "section": "التصنيع",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 3,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-115",
+        "title": "حذف تصنيع بعد بيع ناتج",
+        "section": "التصنيع",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 3,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-116",
+        "title": "تحويل عجز إلى فائض",
+        "section": "الجرد",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 3,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-117",
+        "title": "جرد من صفر بلا تاريخ",
+        "section": "الجرد",
+        "category": "Edge",
+        "priority": "P0",
+        "page": 3,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-118",
+        "title": "جرد رصيد سالب إلى موجب",
+        "section": "الجرد",
+        "category": "Edge",
+        "priority": "P0",
+        "page": 3,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-119",
+        "title": "جرد مسودة ثم اعتماد",
+        "section": "الجرد",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 3,
+        "status": "Not Executed",
+        "suiteMethods": [
+          "StoreTest.CostV2InventoryLifecycle.countAndReconcile"
+        ]
+      },
+      {
+        "id": "CV2-120",
+        "title": "اعتماد جرد مرتين",
+        "section": "الجرد",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 3,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-121",
+        "title": "تغيير تاريخ جرد وسط سلسلة",
+        "section": "الجرد",
+        "category": "Historical",
+        "priority": "P0",
+        "page": 3,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-122",
+        "title": "إلغاء جرد معتمد وإعادة فتحه",
+        "section": "الجرد",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 3,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-123",
+        "title": "تحويل معلق دون قبول",
+        "section": "التحويل",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 4,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-124",
+        "title": "حذف تحويل معلق",
+        "section": "التحويل",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 4,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-125",
+        "title": "تعديل تحويل بعد القبول",
+        "section": "التحويل",
+        "category": "Historical",
+        "priority": "P0",
+        "page": 4,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-126",
+        "title": "تحويل كامل المخزون",
+        "section": "التحويل",
+        "category": "Boundary",
+        "priority": "P0",
+        "page": 4,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-127",
+        "title": "تحويل فوق الرصيد",
+        "section": "التحويل",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 4,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-128",
+        "title": "تحويل لنفس المخزن",
+        "section": "التحويل",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 4,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-129",
+        "title": "تحويل بين فرعين",
+        "section": "التحويل",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 4,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-130",
+        "title": "قبول جزئي إن مدعوم",
+        "section": "التحويل",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 4,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-131",
+        "title": "تحويل بأثر رجعي بين شراءين",
+        "section": "التحويل",
+        "category": "Historical",
+        "priority": "P0",
+        "page": 4,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-132",
+        "title": "تحويل بين فروع بسياسات مختلفة",
+        "section": "التحويل",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 4,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-133",
+        "title": "صرف مستقل بعد شراءين",
+        "section": "الصرف والإهلاك",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 5,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-134",
+        "title": "تعديل إذن صرف",
+        "section": "الصرف والإهلاك",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 5,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-135",
+        "title": "صرف تاريخي",
+        "section": "الصرف والإهلاك",
+        "category": "Historical",
+        "priority": "P0",
+        "page": 5,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-136",
+        "title": "إهلاك مخزون",
+        "section": "الصرف والإهلاك",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 5,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-137",
+        "title": "تعديل إذن إهلاك",
+        "section": "الصرف والإهلاك",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 5,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-138",
+        "title": "صرف فوق الرصيد مع منع السالب",
+        "section": "الصرف والإهلاك",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 5,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-139",
+        "title": "إهلاك فوق الرصيد مع منع السالب",
+        "section": "الصرف والإهلاك",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 5,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-140",
+        "title": "مرتجع شراء بعد تغير التكلفة",
+        "section": "مرتجع المشتريات",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 8,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-141",
+        "title": "زيادة مرتجع شراء",
+        "section": "مرتجع المشتريات",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 8,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-142",
+        "title": "حذف مرتجع شراء",
+        "section": "مرتجع المشتريات",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 8,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-143",
+        "title": "مرتجع شراء فوق المتبقي",
+        "section": "مرتجع المشتريات",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 8,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-144",
+        "title": "مرتجع شراء غير مباشر",
+        "section": "مرتجع المشتريات",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 8,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-145",
+        "title": "إذن خرسانة بخامين",
+        "section": "الخرسانة",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 6,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-146",
+        "title": "تاريخ الخرسانة بعد تغير سعر الخام",
+        "section": "الخرسانة",
+        "category": "Historical",
+        "priority": "P0",
+        "page": 6,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-147",
+        "title": "خرسانة لها مستندات تابعة",
+        "section": "الخرسانة",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 6,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-148",
+        "title": "حفظ خرسانة مع خام غير كاف",
+        "section": "الخرسانة",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 6,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-149",
+        "title": "صنف جديد بلا افتتاحي",
+        "section": "كارت الصنف",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 8,
+        "status": "Partial",
+        "suiteMethods": [
+          "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+        ],
+        "evidence": [
+          "evidence/purchase-lifecycle-139203dc-dbc2-4b38-993a-b3a2139475cc/result.json",
+          "evidence/purchase-lifecycle-5b3342ea-edc0-4045-b5be-8b2b863c6fbc/result.json",
+          "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/result.json",
+          "evidence/purchase-lifecycle-fface766-6085-4d66-bd33-b764f29f44a5/result.json"
+        ]
+      },
+      {
+        "id": "CV2-150",
+        "title": "معامل الوحدة بعد شراء سابق",
+        "section": "كارت الصنف",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 8,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-151",
+        "title": "بعد تصنيع سابق BOM",
+        "section": "كارت الصنف",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 8,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-152",
+        "title": "تعديل حقل تكلفة مقفل",
+        "section": "كارت الصنف",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 8,
+        "status": "Partial",
+        "suiteMethods": [
+          "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+        ],
+        "evidence": [
+          "evidence/opening-master-0d10b4df-b606-4ada-959c-c691f5811c15/result.json",
+          "evidence/opening-master-e2c511e1-fa8f-4b2d-8370-c1a1240862f9/result.json"
+        ]
+      },
+      {
+        "id": "CV2-153",
+        "title": "افتتاحي عبر كارت الصنف إن مدعوم",
+        "section": "كارت الصنف",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 8,
+        "status": "Partial",
+        "suiteMethods": [
+          "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+        ],
+        "evidence": [
+          "evidence/opening-master-0caf74ef-e426-43ce-9af9-00a48fbf4f81/result.json",
+          "evidence/opening-master-0d10b4df-b606-4ada-959c-c691f5811c15/result.json",
+          "evidence/opening-master-2d2bfa7a-2c90-436f-9dd7-b25cbc8c9d05/result.json",
+          "evidence/opening-master-3d1cb75e-b1f8-4596-bed7-55ea137ae9d1/result.json",
+          "evidence/opening-master-51377acb-22b0-48e0-a367-0d7495ccbd71/result.json",
+          "evidence/opening-master-53e085f3-4d03-4120-8429-26cb42a9e7ba/result.json",
+          "evidence/opening-master-6c7126e5-805e-4903-ba54-c7014caefcda/result.json",
+          "evidence/opening-master-7f945d37-9352-4266-926f-bc1da9af4766/result.json",
+          "evidence/opening-master-92b4687b-78ad-40b3-a99a-6e6f078dbc1e/result.json",
+          "evidence/opening-master-e2c511e1-fa8f-4b2d-8370-c1a1240862f9/result.json",
+          "evidence/opening-master-f65efee1-4d33-4c53-becd-3c483bea8da4/result.json"
+        ]
+      },
+      {
+        "id": "CV2-154",
+        "title": "الحقول المقفلة بعد الرجوع لقائمة الفروع",
+        "section": "الفروع والإعدادات",
+        "category": "Regression / Regression",
+        "priority": "P0",
+        "page": 8,
+        "status": "Not Executed",
+        "suiteMethods": [
+          "CostCalculationV2.BranchLockProbe.lockedFieldsSurviveNativeListReturn"
+        ]
+      },
+      {
+        "id": "CV2-155",
+        "title": "الحقول المقفلة بعد التحديث والرجوع",
+        "section": "الفروع والإعدادات",
+        "category": "Regression / Regression",
+        "priority": "P0",
+        "page": 8,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-156",
+        "title": "تغيير سياسة التكلفة بوجود تاريخ إن مسموح",
+        "section": "الفروع والإعدادات",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 8,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-157",
+        "title": "تغيير وضع الصرف بعد شراء سابق",
+        "section": "الفروع والإعدادات",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 8,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-158",
+        "title": "عزل التكلفة بين الفروع",
+        "section": "الفروع والإعدادات",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 8,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-159",
+        "title": "% 15 وضريبة 100 شراء بسعر — NetBased",
+        "section": "الضرائب",
+        "category": "Happy / Smoke",
+        "priority": "P0",
+        "page": 8,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-160",
+        "title": "شراء ضريبي بعد رصيد سابق — NetBased",
+        "section": "الضرائب",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 8,
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+        ]
+      },
+      {
+        "id": "CV2-161",
+        "title": "% 0لى إ % 15 تعديل الضريبة من — NetBased",
+        "section": "الضرائب",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 8,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-162",
+        "title": "حذف شراء ضريبي — NetBased",
+        "section": "الضرائب",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 8,
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+        ]
+      },
+      {
+        "id": "CV2-163",
+        "title": "بيع ومرتجع بعد شراء ضريبي — NetBased",
+        "section": "الضرائب",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 8,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-164",
+        "title": "% 15 وضريبة 100 شراء بسعر — ItemBased",
+        "section": "الضرائب",
+        "category": "Happy / Smoke",
+        "priority": "P0",
+        "page": 8,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-165",
+        "title": "شراء ضريبي بعد رصيد سابق — ItemBased",
+        "section": "الضرائب",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 8,
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+        ]
+      },
+      {
+        "id": "CV2-166",
+        "title": "% 0لى إ % 15 تعديل الضريبة من — ItemBased",
+        "section": "الضرائب",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 8,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-167",
+        "title": "حذف شراء ضريبي — ItemBased",
+        "section": "الضرائب",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 9,
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+        ]
+      },
+      {
+        "id": "CV2-168",
+        "title": "بيع ومرتجع بعد شراء ضريبي — ItemBased",
+        "section": "الضرائب",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 9,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-169",
+        "title": "% 15 وضريبة 100 شراء بسعر — PriceIncluded",
+        "section": "الضرائب",
+        "category": "Happy / Smoke",
+        "priority": "P0",
+        "page": 9,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-170",
+        "title": "شراء ضريبي بعد رصيد سابق — PriceIncluded",
+        "section": "الضرائب",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 9,
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+        ]
+      },
+      {
+        "id": "CV2-171",
+        "title": "% 0لى إ % 15 تعديل الضريبة من — PriceIncluded",
+        "section": "الضرائب",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 9,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-172",
+        "title": "حذف شراء ضريبي — PriceIncluded",
+        "section": "الضرائب",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 9,
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+        ]
+      },
+      {
+        "id": "CV2-173",
+        "title": "بيع ومرتجع بعد شراء ضريبي — PriceIncluded",
+        "section": "الضرائب",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 9,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-174",
+        "title": "اختلاف معدل الضريبة بين البنود",
+        "section": "الضرائب",
+        "category": "Boundary",
+        "priority": "P0",
+        "page": 9,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-175",
+        "title": "خصم مع سعر شامل",
+        "section": "الضرائب",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 9,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-176",
+        "title": "تقريب سعر شامل كسري",
+        "section": "الضرائب",
+        "category": "Boundary",
+        "priority": "P0",
+        "page": 9,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-177",
+        "title": "تغيير سياسة ضريبية تاريخية",
+        "section": "الضرائب",
+        "category": "Historical",
+        "priority": "P0",
+        "page": 9,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-178",
+        "title": "شراءان ثم بيع ثم تغيير تاريخ الشراء",
+        "section": "الحركات المركبة",
+        "category": "E2E",
+        "priority": "P0",
+        "page": 6,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-179",
+        "title": "حذف حركة وسط سلسلة تغير التكلفة",
+        "section": "الحركات المركبة",
+        "category": "E2E",
+        "priority": "P0",
+        "page": 6,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-180",
+        "title": "شراء غير مباشر ثم استلام ثم بيع وصرف",
+        "section": "الحركات المركبة",
+        "category": "E2E",
+        "priority": "P0",
+        "page": 6,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-181",
+        "title": "تصنيع ثم بيع ثم تصنيع أحدث ثم مرتجع",
+        "section": "الحركات المركبة",
+        "category": "E2E",
+        "priority": "P0",
+        "page": 6,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-182",
+        "title": "تعديل خام قديم يؤثر في تصنيع وبيع ومرتجع",
+        "section": "الحركات المركبة",
+        "category": "E2E",
+        "priority": "P0",
+        "page": 6,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-183",
+        "title": "لًا لا بيع سالب ثم شراء يغطي السالب جزئيلًاا ثم كام",
+        "section": "الحركات المركبة",
+        "category": "E2E",
+        "priority": "P0",
+        "page": 6,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-184",
+        "title": "شراء ثم بيع ثم جرد فائض ثم حذف الجرد",
+        "section": "الحركات المركبة",
+        "category": "E2E",
+        "priority": "P0",
+        "page": 6,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-185",
+        "title": "شراء ثم صرف ثم إهلاك ثم استلام",
+        "section": "الحركات المركبة",
+        "category": "E2E",
+        "priority": "P0",
+        "page": 6,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-186",
+        "title": "تعديل شراء المصدر بعد تحويل وبيع الوجهة",
+        "section": "الحركات المركبة",
+        "category": "E2E",
+        "priority": "P0",
+        "page": 7,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-187",
+        "title": "دورة خام وتصنيع وتحويل وبيع ومرتجع وجرد وتعديل تاريخي",
+        "section": "الحركات المركبة",
+        "category": "E2E",
+        "priority": "P0",
+        "page": 7,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-188",
+        "title": "شراء ثم بيع ثم مرتجع ثم حذف البيع المرتبط",
+        "section": "الحركات المركبة",
+        "category": "E2E",
+        "priority": "P0",
+        "page": 7,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-189",
+        "title": "شراء صندوق ثم بيع قطعة ثم تحويل صندوق",
+        "section": "الحركات المركبة",
+        "category": "E2E",
+        "priority": "P0",
+        "page": 7,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-190",
+        "title": "تاريخ شراء يؤثر على صرف وإهلاك",
+        "section": "الحركات المركبة",
+        "category": "E2E",
+        "priority": "P0",
+        "page": 7,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-191",
+        "title": "تطابق تفاصيل كل قيد وارد",
+        "section": "سجل التكلفة",
+        "category": "Regression / Regression",
+        "priority": "P0",
+        "page": 7,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-192",
+        "title": "تعديل حركة في يوم واحد",
+        "section": "سجل التكلفة",
+        "category": "Historical",
+        "priority": "P0",
+        "page": 7,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-193",
+        "title": "عدم ظهور قيد لعملية مرفوضة",
+        "section": "سجل التكلفة",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 7,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-194",
+        "title": "تكلفة تاريخ سابق لا تتأثر بمجرد شراء لاحق",
+        "section": "سجل التكلفة",
+        "category": "Historical",
+        "priority": "P0",
+        "page": 7,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-195",
+        "title": "التاريخ بعد حذف المستند وإعادة إنشائه",
+        "section": "سجل التكلفة",
+        "category": "Regression / Regression",
+        "priority": "P0",
+        "page": 7,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-196",
+        "title": "فصل التاريخ لصنفين في المستند نفسه",
+        "section": "سجل التكلفة",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 7,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-197",
+        "title": "فصل مخزنين وفروع في التاريخ",
+        "section": "سجل التكلفة",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 7,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-198",
+        "title": "مطابقة كارت الصنف مع حركة المخزون",
+        "section": "مطابقة التقارير",
+        "category": "Smoke / Smoke",
+        "priority": "P0",
+        "page": 9,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-199",
+        "title": "مطابقة الأرباح مع تكلفة البيع",
+        "section": "مطابقة التقارير",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 9,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-200",
+        "title": "مطابقة تقرير التصنيع",
+        "section": "مطابقة التقارير",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 9,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-201",
+        "title": "تقرير رصيد بتاريخ قديم",
+        "section": "مطابقة التقارير",
+        "category": "Historical",
+        "priority": "P0",
+        "page": 9,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-202",
+        "title": "مطابقة التقييم عبر مخازن",
+        "section": "مطابقة التقارير",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 9,
+        "status": "Failed",
+        "suiteMethods": [
+          "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+        ],
+        "evidence": [
+          "evidence/opening-master-5e01d7f8-21a9-4bfb-9e73-32a31f85ba96/result.json"
+        ]
+      },
+      {
+        "id": "CV2-203",
+        "title": "مطابقة التقارير بعد تعديل تاريخي",
+        "section": "مطابقة التقارير",
+        "category": "Regression / Regression",
+        "priority": "P0",
+        "page": 9,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-204",
+        "title": "مطابقة التقارير بعد حذف حركة",
+        "section": "مطابقة التقارير",
+        "category": "Regression / Regression",
+        "priority": "P0",
+        "page": 9,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-205",
+        "title": "كمية شراء صفر",
+        "section": "الحدود والوحدات",
+        "category": "Boundary",
+        "priority": "P0",
+        "page": 9,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-206",
+        "title": "كمية شراء سالبة دون مستند مرتجع",
+        "section": "الحدود والوحدات",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 9,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-207",
+        "title": "سعر شراء سالب",
+        "section": "الحدود والوحدات",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 9,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-208",
+        "title": "كمية كسرية بأصغر وحدة",
+        "section": "الحدود والوحدات",
+        "category": "Boundary",
+        "priority": "P0",
+        "page": 9,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-209",
+        "title": "كمية وقيمة كبيرة ضمن الحد",
+        "section": "الحدود والوحدات",
+        "category": "Boundary",
+        "priority": "P0",
+        "page": 9,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-210",
+        "title": "كمية تتجاوز الحد المسموح",
+        "section": "الحدود والوحدات",
+        "category": "Boundary",
+        "priority": "P0",
+        "page": 9,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-211",
+        "title": "وحدة صندوق مع كسور تحويل",
+        "section": "الحدود والوحدات",
+        "category": "Boundary",
+        "priority": "P0",
+        "page": 10,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-212",
+        "title": "في فاتورة قائمة UOM تغيير",
+        "section": "الحدود والوحدات",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 10,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-213",
+        "title": "بندان مكرران لنفس الصنف",
+        "section": "الحدود والوحدات",
+        "category": "Boundary",
+        "priority": "P0",
+        "page": 10,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-214",
+        "title": "مخزن غير نشط",
+        "section": "الحدود والوحدات",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 10,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-215",
+        "title": "صنف غير نشط",
+        "section": "الحدود والوحدات",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 10,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-216",
+        "title": "تاريخ في فترة مالية مغلقة",
+        "section": "الحدود والوحدات",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 10,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-217",
+        "title": "مستخدم بلا صلاحية تعديل شراء تاريخي",
+        "section": "الحدود والوحدات",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 10,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-218",
+        "title": "مدخل غير رقمي في الكمية أو السعر",
+        "section": "الحدود والوحدات",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 10,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-219",
+        "title": "نقر حفظ مرتين لشراء",
+        "section": "سلامة المعاملات",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 10,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-220",
+        "title": "فشل الحفظ بعد تعبئة بند صحيح وآخر غير صالح",
+        "section": "سلامة المعاملات",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 10,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-221",
+        "title": "إلغاء تعديل سعر قبل الحفظ",
+        "section": "سلامة المعاملات",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 10,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-222",
+        "title": "انقطاع الاتصال قبل معرفة نتيجة الحفظ",
+        "section": "سلامة المعاملات",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 10,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-223",
+        "title": "شراءان متزامنان لنفس الصنف",
+        "section": "سلامة المعاملات",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 10,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-224",
+        "title": "بيعان متزامنان مع منع السالب",
+        "section": "سلامة المعاملات",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 10,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-225",
+        "title": "محاولة تعديل مستند أثناء حذفه",
+        "section": "سلامة المعاملات",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 10,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-226",
+        "title": "محاولة حذف نفس المستند مرة أخرى",
+        "section": "سلامة المعاملات",
+        "category": "Regression / Regression",
+        "priority": "P0",
+        "page": 10,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-227",
+        "title": "إعادة فتح الكارت بعد حفظ حركة",
+        "section": "سلامة المعاملات",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 10,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-228",
+        "title": "شراء ثم مرتجع مشتريات ثم بيع",
+        "section": "الحركات المركبة",
+        "category": "E2E",
+        "priority": "P0",
+        "page": 7,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-229",
+        "title": "استلام مرتبط ثم بيع ثم تعديل تكلفة الاستلام",
+        "section": "الحركات المركبة",
+        "category": "E2E",
+        "priority": "P0",
+        "page": 7,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-230",
+        "title": "استلام مرتبط ثم تحويل وقبول ثم حذف الاستلام",
+        "section": "الحركات المركبة",
+        "category": "E2E",
+        "priority": "P0",
+        "page": 7,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-231",
+        "title": "جرد عجز ثم شراء بسعر مختلف",
+        "section": "الحركات المركبة",
+        "category": "E2E",
+        "priority": "P0",
+        "page": 7,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-232",
+        "title": "إهلاك تام بعد التصنيع ثم مرتجع بيع",
+        "section": "الحركات المركبة",
+        "category": "E2E",
+        "priority": "P0",
+        "page": 7,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-233",
+        "title": "خرسانة بعد شراء خام ثم حركة لاحقة",
+        "section": "الحركات المركبة",
+        "category": "E2E",
+        "priority": "P0",
+        "page": 7,
+        "status": "Not Executed"
+      },
+      {
+        "id": "CV2-234",
+        "title": "افتتاحي من كارت الصنف ثم شراء",
+        "section": "الرصيد الافتتاحي",
+        "category": "Happy / Smoke",
+        "priority": "P0",
+        "page": 11,
+        "status": "Partial",
+        "suiteMethods": [
+          "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+        ],
+        "evidence": [
+          "evidence/opening-master-0d757e89-56a7-4f62-a5ca-a593fcb6f660/execution-before-cleanup.json",
+          "evidence/opening-master-0d757e89-56a7-4f62-a5ca-a593fcb6f660/result.json",
+          "evidence/opening-master-f65efee1-4d33-4c53-becd-3c483bea8da4/result.json",
+          "evidence/opening-master-3d1cb75e-b1f8-4596-bed7-55ea137ae9d1/result.json"
+        ]
+      },
+      {
+        "id": "CV2-235",
+        "title": "افتتاحي من كارت الصنف ثم بيع",
+        "section": "الرصيد الافتتاحي",
+        "category": "Integration / Smoke",
+        "priority": "P0",
+        "page": 11,
+        "status": "Failed",
+        "suiteMethods": [
+          "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+        ],
+        "evidence": [
+          "evidence/opening-master-51377acb-22b0-48e0-a367-0d7495ccbd71/execution-before-cleanup.json"
+        ]
+      },
+      {
+        "id": "CV2-236",
+        "title": "تعديل كمية افتتاحي الكارت بعد شراء",
+        "section": "الرصيد الافتتاحي",
+        "category": "Historical / Regression",
+        "priority": "P0",
+        "page": 11,
+        "status": "Partial",
+        "suiteMethods": [
+          "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+        ],
+        "evidence": [
+          "evidence/opening-master-0d10b4df-b606-4ada-959c-c691f5811c15/master-guard-operations.json",
+          "evidence/opening-master-e2c511e1-fa8f-4b2d-8370-c1a1240862f9/master-guard-operations.json"
+        ]
+      },
+      {
+        "id": "CV2-237",
+        "title": "تعديل تكلفة افتتاحي الكارت بعد البيع",
+        "section": "الرصيد الافتتاحي",
+        "category": "Historical / Regression",
+        "priority": "P0",
+        "page": 11,
+        "status": "Partial",
+        "suiteMethods": [
+          "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+        ],
+        "evidence": [
+          "evidence/opening-master-0d10b4df-b606-4ada-959c-c691f5811c15/master-guard-operations.json",
+          "evidence/opening-master-e2c511e1-fa8f-4b2d-8370-c1a1240862f9/master-guard-operations.json"
+        ]
+      },
+      {
+        "id": "CV2-238",
+        "title": "حذف افتتاحي الكارت إن كان مسموحلًاا",
+        "section": "الرصيد الافتتاحي",
+        "category": "Negative / Regression",
+        "priority": "P0",
+        "page": 11,
+        "status": "Partial",
+        "suiteMethods": [
+          "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+        ],
+        "evidence": [
+          "evidence/opening-master-0d10b4df-b606-4ada-959c-c691f5811c15/master-guard-operations.json",
+          "evidence/opening-master-e2c511e1-fa8f-4b2d-8370-c1a1240862f9/master-guard-operations.json"
+        ]
+      },
+      {
+        "id": "CV2-239",
+        "title": "افتتاحي من إذن استلام افتتاحي ثم شراء",
+        "section": "الرصيد الافتتاحي",
+        "category": "Happy / Smoke",
+        "priority": "P0",
+        "page": 11,
+        "status": "Failed",
+        "suiteMethods": [
+          "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+        ],
+        "evidence": [
+          "evidence/opening-master-95c2f639-9629-4bc5-b21a-f072a1573f86/execution-before-cleanup.json"
+        ]
+      },
+      {
+        "id": "CV2-240",
+        "title": "افتتاحي من إذن استلام افتتاحي ثم بيع",
+        "section": "الرصيد الافتتاحي",
+        "category": "Integration / Smoke",
+        "priority": "P0",
+        "page": 11,
+        "status": "Failed",
+        "suiteMethods": [
+          "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+        ],
+        "evidence": [
+          "evidence/opening-master-b3d9a2ad-cb2d-47ca-9faa-e5073e682d1e/execution-before-cleanup.json"
+        ]
+      },
+      {
+        "id": "CV2-241",
+        "title": "تعديل كمية إذن الافتتاحي بعد البيع",
+        "section": "الرصيد الافتتاحي",
+        "category": "Historical / Regression",
+        "priority": "P0",
+        "page": 11,
+        "status": "Failed",
+        "suiteMethods": [
+          "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+        ],
+        "evidence": [
+          "evidence/opening-master-0050c3b4-320d-4ebe-af0a-b6d6ee281b23/historical-operations.json",
+          "evidence/opening-master-070910a0-5dc2-416d-ae0e-a14c085e7a72/historical-operations.json"
+        ]
+      },
+      {
+        "id": "CV2-242",
+        "title": "تعديل سعر إذن الافتتاحي بعد البيع",
+        "section": "الرصيد الافتتاحي",
+        "category": "Historical / Regression",
+        "priority": "P0",
+        "page": 11,
+        "status": "Failed",
+        "suiteMethods": [
+          "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+        ],
+        "evidence": [
+          "evidence/opening-master-0050c3b4-320d-4ebe-af0a-b6d6ee281b23/historical-operations.json",
+          "evidence/opening-master-070910a0-5dc2-416d-ae0e-a14c085e7a72/historical-operations.json"
+        ]
+      },
+      {
+        "id": "CV2-243",
+        "title": "حذف إذن الاستلام الافتتاحي بعد البيع",
+        "section": "الرصيد الافتتاحي",
+        "category": "Historical / Regression",
+        "priority": "P0",
+        "page": 11,
+        "status": "Failed",
+        "suiteMethods": [
+          "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+        ],
+        "evidence": [
+          "evidence/opening-master-0050c3b4-320d-4ebe-af0a-b6d6ee281b23/historical-operations.json",
+          "evidence/opening-master-070910a0-5dc2-416d-ae0e-a14c085e7a72/historical-operations.json"
+        ]
+      },
+      {
+        "id": "CV2-244",
+        "title": "الجمع بين افتتاحي الكارت وإذن افتتاحي دون ازدواج",
+        "section": "الرصيد الافتتاحي",
+        "category": "Integration / Regression",
+        "priority": "P0",
+        "page": 11,
+        "status": "Failed",
+        "suiteMethods": [
+          "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+        ],
+        "evidence": [
+          "evidence/opening-master-7f945d37-9352-4266-926f-bc1da9af4766/combined-opening-source.json",
+          "evidence/opening-master-2d2bfa7a-2c90-436f-9dd7-b25cbc8c9d05/combined-opening-source.json"
+        ]
+      },
+      {
+        "id": "CV2-245",
+        "title": "افتتاحي لنفس الصنف في مخازن متعددة",
+        "section": "الرصيد الافتتاحي",
+        "category": "Integration / Regression",
+        "priority": "P0",
+        "page": 11,
+        "status": "Failed",
+        "suiteMethods": [
+          "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+        ],
+        "evidence": [
+          "evidence/opening-master-5e01d7f8-21a9-4bfb-9e73-32a31f85ba96/after-sale.json"
+        ]
+      },
+      {
+        "id": "CV2-246",
+        "title": "افتتاحي بوحدات قياس مختلفة",
+        "section": "الرصيد الافتتاحي",
+        "category": "Boundary / Regression",
+        "priority": "P0",
+        "page": 11,
+        "status": "Failed",
+        "suiteMethods": [
+          "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+        ],
+        "evidence": [
+          "evidence/opening-master-53e085f3-4d03-4120-8429-26cb42a9e7ba/opening-unit-normalization.json"
+        ]
+      },
+      {
+        "id": "CV2-247",
+        "title": "إضافة افتتاحي بتاريخ سابق لحركات قائمة",
+        "section": "الرصيد الافتتاحي",
+        "category": "Historical / Regression",
+        "priority": "P0",
+        "page": 11,
+        "status": "Failed",
+        "suiteMethods": [
+          "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+        ],
+        "evidence": [
+          "evidence/opening-master-025fe724-ffea-4597-a001-6ea0d74aac7a/backdated-opening-insertion.json",
+          "evidence/opening-master-1367d5d0-63d1-41fe-9aa4-8c53c381efc8/backdated-opening-insertion.json"
+        ]
+      },
+      {
+        "id": "CV2-248",
+        "title": "مقارنة المسارين بنفس البيانات والحركات",
+        "section": "الرصيد الافتتاحي",
+        "category": "E2E / Regression",
+        "priority": "P0",
+        "page": 11,
+        "status": "Failed",
+        "suiteMethods": [
+          "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+        ],
+        "evidence": [
+          "evidence/opening-master-0caf74ef-e426-43ce-9af9-00a48fbf4f81/paired-opening-comparison.json",
+          "evidence/opening-master-6c7126e5-805e-4903-ba54-c7014caefcda/paired-opening-comparison.json"
+        ]
+      }
+    ]
+  },
+  "transferAcceptanceRule": {
+    "source": "User confirmation 2026-12-02",
+    "rule": "The complete transfer quantity must be applied. A typed smaller or larger quantity must not result in a partial or excess transfer.",
+    "pendingTiming": "No independent rule confirmed for the source deduction point while pending."
   }
 }

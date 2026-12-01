@@ -44,4 +44,21 @@ if opening:
  section+='</section>'
  text=re.sub(r'<section data-opening.*?</section>','',text,flags=re.S)
  text=text.replace('</main>',section+'</main>')
+if checklist := data.get("baseChecklist"):
+ counts=checklist["counts"]
+ labels={"Partial":"تحقق جزئي","Failed":"فرق مثبت","Passed":"ناجحة","Not Executed":"بلا دليل تنفيذ مطابق","Blocked":"متعذرة"}
+ sections={}
+ for c in checklist["cases"]: sections.setdefault(c["section"],[]).append(c)
+ block=['<section data-base-checklist id="base-checklist"><h2>مطابقة قائمة الحالات الأساسية</h2>',
+        f'<p>تضم القائمة {counts["baseCases"]} حالة في {counts["sections"]} قسمًا. ترتبط {counts["withIdentifiedSuiteMethod"]} حالة باختبار محدد في حزمة الاستوديو. يُحسب كل معرّف مرة واحدة.</p>',
+        '<p>'+' · '.join(f'{label} {counts["byStatus"].get(key,0)}' for key,label in labels.items())+'</p>']
+ for section,cases in sections.items():
+  block.append('<details><summary>'+html.escape(section)+f' ({len(cases)})</summary><ul>')
+  for c in cases:
+   links=' '.join('<a href="'+html.escape(ref,quote=True)+'">دليل '+str(i)+'</a>' for i,ref in enumerate(c.get("evidence",[]),1))
+   block.append('<li><bdi>'+html.escape(c['id'])+'</bdi> '+html.escape(c['title'])+' — '+labels[c['status']]+' '+links+'</li>')
+  block.append('</ul></details>')
+ block.append('</section>')
+ text=re.sub(r'<section data-base-checklist.*?</section>','',text,flags=re.S)
+ text=text.replace('<main>','<main>'+''.join(block),1)
 path.write_text(text,encoding="utf8")

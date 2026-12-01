@@ -18,6 +18,7 @@ public final class CostV2InventoryLifecycle extends StoreScenarioTest {
     private StoreMovementKind selected = StoreMovementKind.ADDITION;
     private Path batch;
     private String costPolicy = "PricesAverage";
+    private BigDecimal receiptUnitCost;
     private Plugin_ERP.BranchProfiles.BranchProfile ownedBranch;
 
     @BeforeTest(alwaysRun = true)
@@ -62,7 +63,8 @@ public final class CostV2InventoryLifecycle extends StoreScenarioTest {
 
     @Override
     protected StoreModulePage movementPage() {
-        return selected == StoreMovementKind.MANUFACTURING ? new ManufacturingPage(driver)
+        return selected == StoreMovementKind.ADDITION ? new AdditionOrderPage(driver)
+                : selected == StoreMovementKind.MANUFACTURING ? new ManufacturingPage(driver)
                 : new StoreModulePage(driver);
     }
 
@@ -107,9 +109,17 @@ public final class CostV2InventoryLifecycle extends StoreScenarioTest {
             result.put("marker", marker);
             snapshot(result, steps, differences, item, 1, "before", movement == StoreMovementKind.MANUFACTURING ? "0" : "1000", "80");
             fill("picker");
+            if(movement==StoreMovementKind.ADDITION) {
+                var receiving=(AdditionOrderPage)page;
+                boolean editable=receiving.lineEditable(item.name(),"سعر التكلفة");
+                result.put("receiptCostEditable",editable);
+                receiptUnitCost=editable?new BigDecimal("120"):null;
+                if(editable) receiving.costPrice(item.name(),"120");
+            }
             result.put("inputLines", page.smLineValues(item.name()));
             var document = save(false);
             result.put("createdDocument", data.read(document));
+            if(movement==StoreMovementKind.ADDITION) verifyReceivedPrice(data.read(document),differences);
             verifyPhase(result, steps, differences, "create", "3");
 
             page.smEdit(kind().route, document.id(), document.name(), item.name());
@@ -119,13 +129,27 @@ public final class CostV2InventoryLifecycle extends StoreScenarioTest {
             Assert.assertEquals(edited.id(), document.id());
             result.put("updatedDocument", data.read(edited));
             verifyPhase(result, steps, differences, "update-quantity", "5");
+            if(movement==StoreMovementKind.ADDITION && Boolean.TRUE.equals(result.get("receiptCostEditable"))) {
+                page.smEdit(kind().route,document.id(),document.name(),item.name());
+                page.smCapture(marker,data.store(1).id(),item.id());
+                var receiving=(AdditionOrderPage)page;
+                if(receiving.lineEditable(item.name(),"سعر التكلفة")) {
+                    receiving.costPrice(item.name(),"160");
+                    receiptUnitCost=new BigDecimal("160");
+                    var priced=save(false);
+                    Assert.assertEquals(priced.id(),document.id());
+                    result.put("repricedDocument",data.read(priced));
+                    verifyReceivedPrice(data.read(priced),differences);
+                    verifyPhase(result,steps,differences,"update-price","5");
+                } else result.put("receiptPriceUpdate","Blocked: saved receipt cost field is read-only");
+            }
 
             find(document);
             page.smDeleteOwn(document.name(), true);
             new WebDriverWait(driver, Duration.ofSeconds(30)).until(d -> data.read(document) == null);
             snapshot(result, steps, differences, item, 1, "delete",
                     movement == StoreMovementKind.MANUFACTURING ? "0" : "1000",
-                    movement == StoreMovementKind.MANUFACTURING || movement == StoreMovementKind.ADDITION ? null : "80");
+                    movement == StoreMovementKind.MANUFACTURING ? null : "80");
             if (movement == StoreMovementKind.MANUFACTURING)
                 snapshot(result, steps, differences, data.item(2), 1, "delete-component", "1000", "80");
             if (movement == StoreMovementKind.TRANSFER)
@@ -145,7 +169,8 @@ public final class CostV2InventoryLifecycle extends StoreScenarioTest {
         } finally {
             result.put("cleanup", "Owned data retained until existing class cleanup completes");
             Files.writeString(output.resolve("result.json"), new JSONObject(result).toString(2));
-            Files.write(output.resolve("screen.png"), ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES));
+            if(!differences.isEmpty() || result.containsKey("errorType"))
+                Files.write(output.resolve("screen.png"), ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES));
         }
     }
 
@@ -159,12 +184,25 @@ public final class CostV2InventoryLifecycle extends StoreScenarioTest {
         };
         snapshot(result, steps, differences, item, 1, phase, balance,
                 kind() == StoreMovementKind.MANUFACTURING ? "160"
-                        : kind() == StoreMovementKind.ADDITION ? null : "80");
+                        : kind() == StoreMovementKind.ADDITION ? receiptCost(q) : "80");
         if (kind() == StoreMovementKind.MANUFACTURING)
             snapshot(result, steps, differences, data.item(2), 1, phase + "-component",
                     new BigDecimal("1000").subtract(q.multiply(new BigDecimal("2"))).toPlainString(), "80");
         if (kind() == StoreMovementKind.TRANSFER)
             snapshot(result, steps, differences, item, 2, phase + "-destination", quantity, "80");
+    }
+
+    private void verifyReceivedPrice(Map<String,Object> document,List<String> differences) {
+        var line=(Map<?,?>)((List<?>)document.get("lines")).getFirst();
+        if(receiptUnitCost!=null && (line.get("costPrice")==null || number(line.get("costPrice")).compareTo(receiptUnitCost)!=0))
+            differences.add("Saved regular receipt unit cost differs from the input");
+    }
+
+    private String receiptCost(BigDecimal received) {
+        if(receiptUnitCost==null) return null;
+        var policy=costPolicy.equals("LastPrice")?CostCalculationV2.CostOracle.Policy.LAST_PRICE:CostCalculationV2.CostOracle.Policy.AVERAGE;
+        return CostCalculationV2.CostOracle.openingReference(policy,new BigDecimal("1000"),new BigDecimal("80"),
+                received,receiptUnitCost,BigDecimal.ZERO).displayedUnitCost().toPlainString();
     }
 
     @SuppressWarnings("unchecked")

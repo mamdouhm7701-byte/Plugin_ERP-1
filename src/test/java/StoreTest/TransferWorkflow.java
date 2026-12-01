@@ -24,6 +24,7 @@ public final class TransferWorkflow implements AutoCloseable {
     private final StoreModulePage page;
     private final WebDriverWait wait;
     private final WorkflowEntity item;
+    private final String prefix;
     private String marker;
     private StoreTestData.Record savedTransfer;
 
@@ -32,8 +33,13 @@ public final class TransferWorkflow implements AutoCloseable {
     }
 
     public TransferWorkflow(WebDriver driver, WorkflowEntity item) {
+        this(driver,item,"QA-ST-");
+    }
+
+    public TransferWorkflow(WebDriver driver, WorkflowEntity item,String prefix) {
+        this.prefix=prefix;
         this.item = item;
-        data = new StoreTestData(driver);
+        data = new StoreTestData(driver,UUID.randomUUID().toString().substring(0,12),prefix);
         data.beginScenario();
         page = new StoreModulePage(driver);
         wait = new WebDriverWait(driver, Duration.ofSeconds(45));
@@ -43,7 +49,7 @@ public final class TransferWorkflow implements AutoCloseable {
     public void transfer(WorkflowEntity from, WorkflowEntity to, String quantity) {
         capture();
         page.smOpen("storage-transfer/new");
-        marker = "QA-ST-E2E-" + UUID.randomUUID().toString().substring(0, 12);
+        marker = prefix+"E2E-" + UUID.randomUUID().toString().substring(0, 12);
         page.smCapture(marker, from.id(), item.id());
         page.smChoose("من مخزن", from.name());
         page.smChoose("الي مخزن", to.name());

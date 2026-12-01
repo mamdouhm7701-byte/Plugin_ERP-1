@@ -75,6 +75,8 @@ public final class BusinessStabilityChild {
             target.settings().forEach(System::setProperty);
             System.setProperty("ExecutionType",choice.execution());
             System.setProperty("chrome.noProxyServer","true");
+            if(values.has("costV2TestNames") && values.has("costV2PurchaseConfigurations"))
+                System.setProperty("costv2.configuration", values.getString("costV2PurchaseConfigurations"));
             if(values.has("costV2OpeningPaths") && values.has("costV2OpeningRecipes"))
                 System.setProperty("costv2.opening.selection",values.getString("costV2OpeningRecipes"));
             System.clearProperty("erp.studio.preview.dir");

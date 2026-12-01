@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
-const runtimeRequire = createRequire(new URL("./evidence/report-runtime/package.json", import.meta.url));
+const runtimeRequire = createRequire(process.execPath);
 const { Workbook, SpreadsheetFile, FileBlob } = await import(pathToFileURL(runtimeRequire.resolve("@oai/artifact-tool")).href);
 const root = new URL("./", import.meta.url);
 const data = JSON.parse(await fs.readFile(new URL("results.json", root), "utf8"));
@@ -17,6 +17,7 @@ const definitions = [
  null]
 ];
 const inspectOnly=process.argv.includes("--inspect-only");
+const diagnosticExport=process.argv.includes("--diagnostics");
 const states={"Not Executed":"لم ينفذ","Blocked":"متعذر","Passed":"نجح","Failed – Product Bug":"فشل بسبب عيب في المنتج","Failed – Automation Issue":"تعثر الأتمتة أو التنظيف"};
 function replaceTable(sheet,headers,rows){
  const previous=sheet.getUsedRange().values;
@@ -71,14 +72,24 @@ for (const [name, headers, row] of definitions) {
   for(const c of data.cases)for(const step of c.steps||[])details.push([c.id,step.step,step.action,step.expected,step.actual||null,step.executionStatus||"لم ينفذ"]);
   replaceTable(steps,["رقم الحالة","رقم الخطوة","الإجراء","المتوقع","الفعلي","حالة التنفيذ"],details);
  }
+ if(name==="COST_V2_COVERAGE_MATRIX" && data.baseChecklist){
+  const title="القائمة الأساسية";
+  const register=wb.worksheets.items.find(s=>s.name===title) || wb.worksheets.add(title);
+  const cols=["المعرّف","القسم","الحالة الأساسية","الأولوية","صفحة المصدر","حالة التنفيذ","الدليل المحلي"];
+  const labels={Partial:"تحقق جزئي",Failed:"فرق مثبت",Passed:"ناجحة","Not Executed":"بلا دليل تنفيذ مطابق",Blocked:"متعذرة"};
+  const baseRows=data.baseChecklist.cases.map(c=>[c.id,c.section,c.title,c.priority,c.page,labels[c.status],(c.evidence||[]).join("\n")]);
+  const area=register.getRangeByIndexes(0,0,baseRows.length+1,cols.length);
+  area.values=[cols,...baseRows];
+  if(!register.tables.items.length){const table=register.tables.add(area,true,"CostV2BaseChecklist");table.style=sheet.tables.items[0].style;}
+  [15,23,58,10,13,24,52].forEach((width,i)=>register.getRangeByIndexes(0,i,baseRows.length+1,1).format.columnWidth=width);
+  register.freezePanes.freezeRows(1);
+ }
  await wb.recalculate();
- const checked=await wb.inspect({kind:"table",sheetId:sheet.name,range:`A1:${String.fromCharCode(64+headers.length)}${rows.length+1}`,include:"values,formulas",tableMaxRows:3,tableMaxCols:6,maxChars:2600});
- await fs.writeFile(new URL(name+".inspect.ndjson",root),checked.ndjson);
- const errors=await wb.inspect({kind:"match",searchTerm:"#REF!|#DIV/0!|#VALUE!|#NAME\\?|#NUM!",options:{useRegex:true,maxResults:20},maxChars:1400});
- await fs.writeFile(new URL("evidence/"+name+"-errors.ndjson",root),errors.ndjson);
  const file=await SpreadsheetFile.exportXlsx(wb);await file.save(destination);
- const first=Math.max(1,rows.length-3);
- const image=await wb.render({sheetName:sheet.name,range:`A${first}:F${rows.length+1}`,format:"png"});
- await fs.writeFile(new URL("evidence/"+name+"-updated.png",root),new Uint8Array(await image.arrayBuffer()));
+ if(diagnosticExport){
+  const first=Math.max(1,rows.length-3);
+  const image=await wb.render({sheetName:sheet.name,range:`A${first}:F${rows.length+1}`,format:"png"});
+  await fs.writeFile(new URL("evidence/"+name+"-updated.png",root),new Uint8Array(await image.arrayBuffer()));
+ }
 }
 console.log(inspectOnly?"Inspected existing workbooks without changing them":"Updated four existing workbooks from results.json");

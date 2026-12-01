@@ -26,7 +26,11 @@ final class DesktopRunProcess {
         var openingScope=CostV2OpeningSelection.requested(choice.level());
         var testNames=CostV2OpeningSelection.requested(choice.level(),"costv2.suite.contexts");
         if(testNames!=null && openingScope!=null) throw new IllegalArgumentException("Choose one Cost V2 context filter");
-        if(testNames!=null) request.put("costV2TestNames",testNames);
+        if(testNames!=null) {
+            request.put("costV2TestNames",testNames);
+            String configurations=System.getProperty("costv2.configuration","");
+            if(!configurations.isBlank()) request.put("costV2PurchaseConfigurations",configurations);
+        }
         if(openingScope!=null) {
             request.put("costV2OpeningPaths",openingScope);
             String recipes=System.getProperty("costv2.opening.selection","");

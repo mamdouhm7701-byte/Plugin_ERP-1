@@ -1,0 +1,175 @@
+{
+  "costPolicy": "LastPrice",
+  "inputLines": {
+    "إجمالي سعر البيع": "300",
+    "الوحدة": "",
+    "الكمية": "3",
+    "الاجمالى": "480",
+    "الكود": "112",
+    "سعر التكلفة": "160",
+    "سعر البيع": "100",
+    "الاسم": "QA-ST-case-2-manufactured-1-4e36b5c7-3b8"
+  },
+  "errorType": "AssertionError",
+  "differences": [
+    "create cost difference -80",
+    "update-quantity cost difference -80"
+  ],
+  "businessStatus": "Failed \u2013 cost or stock difference",
+  "steps": [
+    {
+      "phase": "before",
+      "item": "QA-ST-case-2-manufactured-1-4e36b5c7-3b8",
+      "costDifference": 0,
+      "actualQuantity": 0,
+      "quantityDifference": 0,
+      "expectedQuantity": "0",
+      "expectedCost": "80",
+      "warehouse": "QA-ST-store-1-4e36b5c7-3b8",
+      "actualCost": 80
+    },
+    {
+      "phase": "create",
+      "item": "QA-ST-case-2-manufactured-1-4e36b5c7-3b8",
+      "costDifference": -80,
+      "actualQuantity": 3,
+      "quantityDifference": 0,
+      "expectedQuantity": "3",
+      "expectedCost": "160",
+      "warehouse": "QA-ST-store-1-4e36b5c7-3b8",
+      "actualCost": 80
+    },
+    {
+      "phase": "create-component",
+      "item": "QA-ST-case-2-item-2-4e36b5c7-3b8",
+      "costDifference": 0,
+      "actualQuantity": 994,
+      "quantityDifference": 0,
+      "expectedQuantity": "994",
+      "expectedCost": "80",
+      "warehouse": "QA-ST-store-1-4e36b5c7-3b8",
+      "actualCost": 80
+    },
+    {
+      "phase": "update-quantity",
+      "item": "QA-ST-case-2-manufactured-1-4e36b5c7-3b8",
+      "costDifference": -80,
+      "actualQuantity": 5,
+      "quantityDifference": 0,
+      "expectedQuantity": "5",
+      "expectedCost": "160",
+      "warehouse": "QA-ST-store-1-4e36b5c7-3b8",
+      "actualCost": 80
+    },
+    {
+      "phase": "update-quantity-component",
+      "item": "QA-ST-case-2-item-2-4e36b5c7-3b8",
+      "costDifference": 0,
+      "actualQuantity": 990,
+      "quantityDifference": 0,
+      "expectedQuantity": "990",
+      "expectedCost": "80",
+      "warehouse": "QA-ST-store-1-4e36b5c7-3b8",
+      "actualCost": 80
+    },
+    {
+      "phase": "delete",
+      "item": "QA-ST-case-2-manufactured-1-4e36b5c7-3b8",
+      "actualQuantity": 0,
+      "quantityDifference": 0,
+      "expectedQuantity": "0",
+      "costAssertion": "Blocked \u2013 receipt cost input or zero-history reset not yet qualified",
+      "warehouse": "QA-ST-store-1-4e36b5c7-3b8",
+      "actualCost": 80
+    },
+    {
+      "phase": "delete-component",
+      "item": "QA-ST-case-2-item-2-4e36b5c7-3b8",
+      "costDifference": 0,
+      "actualQuantity": 1000,
+      "quantityDifference": 0,
+      "expectedQuantity": "1000",
+      "expectedCost": "80",
+      "warehouse": "QA-ST-store-1-4e36b5c7-3b8",
+      "actualCost": 80
+    }
+  ],
+  "updatedDocument": {
+    "transactionType": "Manufacturing",
+    "code": "1",
+    "notes": "",
+    "createdUserName": "admin",
+    "isPosted": false,
+    "exchangeDestinationType": 0,
+    "id": "caf20f4428c7b284",
+    "lines": [{
+      "lineSerial": 1,
+      "unitEnglishName": "QA-ST-unit-1-4e36b5c7-3b8",
+      "quantity": 5,
+      "salesPrice": 100,
+      "costPrice": 160,
+      "storeId": "51abbfd4969eb88e",
+      "itemArabicName": "QA-ST-case-2-manufactured-1-4e36b5c7-3b8",
+      "itemId": "1044b433fbc2e18d",
+      "total": 800,
+      "mainUnitBarcode": "ST858be84475ae4af7a6d89358aa5b43d5",
+      "price": 160,
+      "unitConversionRate": 1,
+      "unitId": "701f3a13e2391cdc",
+      "unitArabicName": "QA-ST-unit-1-4e36b5c7-3b8",
+      "itemEnglishName": "QA-ST-case-2-manufactured-1-4e36b5c7-3b8"
+    }],
+    "storeId": "51abbfd4969eb88e",
+    "transactionDate": "2026-12-02T00:00:00",
+    "transactionTime": "00:40:50"
+  },
+  "remaining": [
+    "Historical dates and component cost changes",
+    "Cost History",
+    "Opening versus regular receipt",
+    "Transfer acceptance enabled",
+    "Other cost policies and activities"
+  ],
+  "createdDocument": {
+    "transactionType": "Manufacturing",
+    "code": "1",
+    "notes": "",
+    "createdUserName": "admin",
+    "isPosted": false,
+    "exchangeDestinationType": 0,
+    "id": "caf20f4428c7b284",
+    "lines": [{
+      "lineSerial": 1,
+      "unitEnglishName": "QA-ST-unit-1-4e36b5c7-3b8",
+      "quantity": 3,
+      "salesPrice": 100,
+      "costPrice": 160,
+      "storeId": "51abbfd4969eb88e",
+      "itemArabicName": "QA-ST-case-2-manufactured-1-4e36b5c7-3b8",
+      "itemId": "1044b433fbc2e18d",
+      "total": 480,
+      "mainUnitBarcode": "ST858be84475ae4af7a6d89358aa5b43d5",
+      "price": 160,
+      "unitConversionRate": 1,
+      "unitId": "701f3a13e2391cdc",
+      "unitArabicName": "QA-ST-unit-1-4e36b5c7-3b8",
+      "itemEnglishName": "QA-ST-case-2-manufactured-1-4e36b5c7-3b8"
+    }],
+    "storeId": "51abbfd4969eb88e",
+    "transactionDate": "2026-12-02T00:00:00",
+    "transactionTime": "00:40:50"
+  },
+  "cleanup": "Owned data retained until existing class cleanup completes",
+  "marker": "QA-ST-e1419fab-f9d",
+  "caseId": "COST-V2-MANUFACTURING-LIFECYCLE-001",
+  "ownedItem": "QA-ST-case-2-manufactured-1-4e36b5c7-3b8",
+  "movement": "MANUFACTURING",
+  "policy": {
+    "stocktakingMethod": "Periodic",
+    "branchId": "dbc3f6f02f99e29c",
+    "discountLevel": "Transaction",
+    "activityType": "Public",
+    "origin": "http://test.plugin-erp.com:2346",
+    "taxPolicy": "NetBased"
+  }
+}

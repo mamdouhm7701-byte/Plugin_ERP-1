@@ -1,0 +1,80 @@
+{
+  "saves": [{
+    "endpoint": "AdditionOrders",
+    "id": "3b25306bfe8fa6e3",
+    "values": {
+      "code": "1",
+      "notes": "COST_V2_TEST-opening-voucher-85e9c245-024",
+      "payments": [],
+      "isOpening": true,
+      "updatedUserName": "admin",
+      "taxes": [],
+      "exchangeDestinationType": "Agents",
+      "storeId": "00da9be785943be7",
+      "transactionDate": "2026-12-01T00:00:00",
+      "transactionTime": "14:35:26",
+      "selectedDestinationId": "304c41a155e54d12",
+      "transactionType": "AdditionOrder",
+      "total": 1000,
+      "createdUserName": "admin",
+      "isPosted": false,
+      "id": "3b25306bfe8fa6e3",
+      "lines": [{
+        "discountPercentage": 0,
+        "itemId": "37c08cfc18cfd8db",
+        "attachmentDetails": [],
+        "lineSerial": 1,
+        "total": 1000,
+        "quantity": "100",
+        "price": 0,
+        "unitConversionRate": 1,
+        "costPrice": 10,
+        "unitId": "e7768c164e16f5ae",
+        "net": 1000,
+        "storeId": "00da9be785943be7"
+      }],
+      "net": 0,
+      "netBeforeTaxes": 1000,
+      "expenses": []
+    }
+  }],
+  "errors": "[]",
+  "attempts": [{
+    "endpoint": "AdditionOrders",
+    "values": {
+      "code": "1",
+      "notes": "COST_V2_TEST-opening-voucher-85e9c245-024",
+      "payments": [],
+      "isOpening": true,
+      "updatedUserName": "admin",
+      "taxes": [],
+      "exchangeDestinationType": "Agents",
+      "storeId": "00da9be785943be7",
+      "transactionDate": "2026-12-01T00:00:00",
+      "transactionTime": "14:35:26",
+      "selectedDestinationId": "304c41a155e54d12",
+      "transactionType": "AdditionOrder",
+      "total": 1000,
+      "createdUserName": "admin",
+      "isPosted": false,
+      "id": "3b25306bfe8fa6e3",
+      "lines": [{
+        "discountPercentage": 0,
+        "itemId": "37c08cfc18cfd8db",
+        "attachmentDetails": [],
+        "lineSerial": 1,
+        "total": 1000,
+        "quantity": "100",
+        "price": 0,
+        "unitConversionRate": 1,
+        "costPrice": 10,
+        "unitId": "e7768c164e16f5ae",
+        "net": 1000,
+        "storeId": "00da9be785943be7"
+      }],
+      "net": 0,
+      "netBeforeTaxes": 1000,
+      "expenses": []
+    }
+  }]
+}

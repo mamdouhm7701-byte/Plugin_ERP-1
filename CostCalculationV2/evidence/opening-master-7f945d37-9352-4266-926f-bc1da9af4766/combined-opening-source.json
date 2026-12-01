@@ -1,0 +1,97 @@
+{
+  "unchangedFunctionalState": false,
+  "independentSource": "Item Master 100 @ 10 plus separate opening receipt 50 @ 20",
+  "before": {
+    "itemStores": [{
+      "itemId": "80a7860344ef380b",
+      "storeArabicName": "COST_V2_TEST-store-1-1deb7000-491",
+      "currentBalance": 100,
+      "minimumLimit": 0,
+      "costPrice": 10,
+      "storeEnglishName": "COST_V2_TEST-store-1-1deb7000-491",
+      "reorderLimit": 0,
+      "isActive": true,
+      "storeId": "22d0de5b50c331f4",
+      "itemPlace": "QA",
+      "openingBalance": 100,
+      "storeCode": "101"
+    }],
+    "controlStores": [{
+      "itemId": "288cd183b7e64739",
+      "storeArabicName": "COST_V2_TEST-store-1-1deb7000-491",
+      "currentBalance": 0,
+      "minimumLimit": 0,
+      "costPrice": 7,
+      "storeEnglishName": "COST_V2_TEST-store-1-1deb7000-491",
+      "reorderLimit": 0,
+      "isActive": true,
+      "storeId": "22d0de5b50c331f4",
+      "itemPlace": "QA",
+      "openingBalance": 0,
+      "storeCode": "101"
+    }]
+  },
+  "voucher": {
+    "code": "1",
+    "notes": "COST_V2_TEST-opening-voucher-7e3ec06b-e8b",
+    "isOpening": true,
+    "exchangeDestinationType": "Agents",
+    "storeId": "22d0de5b50c331f4",
+    "transactionDate": "2026-12-01T00:00:00",
+    "transactionTime": "15:06:14",
+    "selectedDestinationId": "3ba35cab00682b02",
+    "transactionType": "AdditionOrder",
+    "createdUserName": "admin",
+    "isPosted": false,
+    "id": "b257164758ef2f65",
+    "lines": [{
+      "lineSerial": 1,
+      "unitEnglishName": "COST_V2_TEST-unit-1-1deb7000-491",
+      "quantity": 50,
+      "salesPrice": 100,
+      "costPrice": 20,
+      "storeId": "22d0de5b50c331f4",
+      "itemArabicName": "COST_V2_TEST-opening-1deb7000-491",
+      "itemId": "80a7860344ef380b",
+      "total": 1000,
+      "mainUnitBarcode": "CV21deb7000491",
+      "price": 10,
+      "unitConversionRate": 1,
+      "unitId": "e5da5442417bf320",
+      "unitArabicName": "COST_V2_TEST-unit-1-1deb7000-491",
+      "itemEnglishName": "COST_V2_TEST-opening-1deb7000-491"
+    }]
+  },
+  "caseId": "COST-V2-OPEN-11",
+  "after": {
+    "itemStores": [{
+      "itemId": "80a7860344ef380b",
+      "storeArabicName": "COST_V2_TEST-store-1-1deb7000-491",
+      "currentBalance": 50,
+      "minimumLimit": 0,
+      "costPrice": 10,
+      "storeEnglishName": "COST_V2_TEST-store-1-1deb7000-491",
+      "reorderLimit": 0,
+      "isActive": true,
+      "storeId": "22d0de5b50c331f4",
+      "itemPlace": "QA",
+      "openingBalance": 50,
+      "storeCode": "101"
+    }],
+    "controlStores": [{
+      "itemId": "288cd183b7e64739",
+      "storeArabicName": "COST_V2_TEST-store-1-1deb7000-491",
+      "currentBalance": 0,
+      "minimumLimit": 0,
+      "costPrice": 7,
+      "storeEnglishName": "COST_V2_TEST-store-1-1deb7000-491",
+      "reorderLimit": 0,
+      "isActive": true,
+      "storeId": "22d0de5b50c331f4",
+      "itemPlace": "QA",
+      "openingBalance": 0,
+      "storeCode": "101"
+    }]
+  },
+  "status": "Saved independent source; numerical reconciliation follows in lifecycle"
+}

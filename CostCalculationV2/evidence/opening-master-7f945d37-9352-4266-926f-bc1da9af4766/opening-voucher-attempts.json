@@ -1,0 +1,78 @@
+{
+  "saves": [{
+    "endpoint": "AdditionOrders",
+    "id": "b257164758ef2f65",
+    "values": {
+      "transactionSource": "Web",
+      "notes": "COST_V2_TEST-opening-voucher-7e3ec06b-e8b",
+      "payments": [],
+      "isOpening": true,
+      "taxes": [],
+      "exchangeDestinationType": "Agents",
+      "storeId": "22d0de5b50c331f4",
+      "transactionDate": "2026-12-01",
+      "transactionTime": "15:06:14",
+      "selectedDestinationId": "3ba35cab00682b02",
+      "transactionType": "additionOrder",
+      "total": 500,
+      "transactionChannel": "Normal",
+      "isPosted": false,
+      "isOffline": false,
+      "lines": [{
+        "discountPercentage": "0.00",
+        "itemId": "80a7860344ef380b",
+        "attachmentDetails": [],
+        "lineSerial": 1,
+        "total": 1000,
+        "quantity": "50",
+        "price": 10,
+        "costPrice": "20",
+        "unitId": "e5da5442417bf320",
+        "net": 500,
+        "storeId": "22d0de5b50c331f4",
+        "discountValue": 0
+      }],
+      "net": 0,
+      "netBeforeTaxes": 500,
+      "expenses": []
+    }
+  }],
+  "errors": "[]",
+  "attempts": [{
+    "endpoint": "AdditionOrders",
+    "values": {
+      "transactionSource": "Web",
+      "notes": "COST_V2_TEST-opening-voucher-7e3ec06b-e8b",
+      "payments": [],
+      "isOpening": true,
+      "taxes": [],
+      "exchangeDestinationType": "Agents",
+      "storeId": "22d0de5b50c331f4",
+      "transactionDate": "2026-12-01",
+      "transactionTime": "15:06:14",
+      "selectedDestinationId": "3ba35cab00682b02",
+      "transactionType": "additionOrder",
+      "total": 500,
+      "transactionChannel": "Normal",
+      "isPosted": false,
+      "isOffline": false,
+      "lines": [{
+        "discountPercentage": "0.00",
+        "itemId": "80a7860344ef380b",
+        "attachmentDetails": [],
+        "lineSerial": 1,
+        "total": 1000,
+        "quantity": "50",
+        "price": 10,
+        "costPrice": "20",
+        "unitId": "e5da5442417bf320",
+        "net": 500,
+        "storeId": "22d0de5b50c331f4",
+        "discountValue": 0
+      }],
+      "net": 0,
+      "netBeforeTaxes": 500,
+      "expenses": []
+    }
+  }]
+}

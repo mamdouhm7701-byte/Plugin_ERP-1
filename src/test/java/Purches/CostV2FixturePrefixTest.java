@@ -29,4 +29,20 @@ public final class CostV2FixturePrefixTest {
         Assert.expectThrows(IllegalArgumentException.class,
                 () -> new PurchaseTestData(null,"c05c05c0-124","UNOWNED-"));
     }
+
+    @Test
+    public void recoveredStoreReuseDoesNotCreateDuplicateAccountsOrWarehouse() throws Exception {
+        var api = new PurchaseFixtureApiStub();
+        var original = new PurchaseTestData(api.driver(), "c05c05c0-126", "COST_V2_TEST-");
+        var store = original.store(1);
+        var resumed = PurchaseTestData.resume(api.driver(), "c05c05c0-126", "COST_V2_TEST-");
+        resumed.reuseRecoveredStore(1, store);
+        int before = api.records.size();
+        Assert.assertEquals(resumed.store(1).id(), store.id());
+        Assert.assertEquals(api.records.size(), before, "Reusing a journaled warehouse must not create new accounts");
+        Assert.expectThrows(IllegalArgumentException.class, () -> resumed.reuseRecoveredStore(1,
+                new PurchaseTestData.Record("Stores", "unowned", "COST_V2_TEST-unowned", java.util.Map.of())));
+        resumed.close();
+        Assert.assertTrue(api.records.isEmpty());
+    }
 }

@@ -1,0 +1,359 @@
+[
+  {
+    "stock": {
+      "itemId": "fdbf18736123a8c2",
+      "storeArabicName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "currentBalance": 140,
+      "minimumLimit": 0,
+      "costPrice": 6.666667,
+      "storeEnglishName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "reorderLimit": 0,
+      "isActive": true,
+      "storeId": "524710fa40a1c311",
+      "itemPlace": "QA",
+      "openingBalance": 120,
+      "storeCode": "99"
+    },
+    "at": "2026-12-01T12:21:04.547589700Z"
+  },
+  {
+    "stock": {
+      "itemId": "fdbf18736123a8c2",
+      "storeArabicName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "currentBalance": 140,
+      "minimumLimit": 0,
+      "costPrice": 6.666667,
+      "storeEnglishName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "reorderLimit": 0,
+      "isActive": true,
+      "storeId": "524710fa40a1c311",
+      "itemPlace": "QA",
+      "openingBalance": 120,
+      "storeCode": "99"
+    },
+    "at": "2026-12-01T12:21:05.452089500Z"
+  },
+  {
+    "stock": {
+      "itemId": "fdbf18736123a8c2",
+      "storeArabicName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "currentBalance": 140,
+      "minimumLimit": 0,
+      "costPrice": 6.666667,
+      "storeEnglishName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "reorderLimit": 0,
+      "isActive": true,
+      "storeId": "524710fa40a1c311",
+      "itemPlace": "QA",
+      "openingBalance": 120,
+      "storeCode": "99"
+    },
+    "at": "2026-12-01T12:21:06.324951700Z"
+  },
+  {
+    "stock": {
+      "itemId": "fdbf18736123a8c2",
+      "storeArabicName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "currentBalance": 140,
+      "minimumLimit": 0,
+      "costPrice": 6.666667,
+      "storeEnglishName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "reorderLimit": 0,
+      "isActive": true,
+      "storeId": "524710fa40a1c311",
+      "itemPlace": "QA",
+      "openingBalance": 120,
+      "storeCode": "99"
+    },
+    "at": "2026-12-01T12:21:07.499223700Z"
+  },
+  {
+    "stock": {
+      "itemId": "fdbf18736123a8c2",
+      "storeArabicName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "currentBalance": 140,
+      "minimumLimit": 0,
+      "costPrice": 6.666667,
+      "storeEnglishName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "reorderLimit": 0,
+      "isActive": true,
+      "storeId": "524710fa40a1c311",
+      "itemPlace": "QA",
+      "openingBalance": 120,
+      "storeCode": "99"
+    },
+    "at": "2026-12-01T12:21:08.686477900Z"
+  },
+  {
+    "stock": {
+      "itemId": "fdbf18736123a8c2",
+      "storeArabicName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "currentBalance": 140,
+      "minimumLimit": 0,
+      "costPrice": 6.666667,
+      "storeEnglishName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "reorderLimit": 0,
+      "isActive": true,
+      "storeId": "524710fa40a1c311",
+      "itemPlace": "QA",
+      "openingBalance": 120,
+      "storeCode": "99"
+    },
+    "at": "2026-12-01T12:21:09.695368400Z"
+  },
+  {
+    "stock": {
+      "itemId": "fdbf18736123a8c2",
+      "storeArabicName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "currentBalance": 140,
+      "minimumLimit": 0,
+      "costPrice": 6.666667,
+      "storeEnglishName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "reorderLimit": 0,
+      "isActive": true,
+      "storeId": "524710fa40a1c311",
+      "itemPlace": "QA",
+      "openingBalance": 120,
+      "storeCode": "99"
+    },
+    "at": "2026-12-01T12:21:10.599512600Z"
+  },
+  {
+    "stock": {
+      "itemId": "fdbf18736123a8c2",
+      "storeArabicName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "currentBalance": 140,
+      "minimumLimit": 0,
+      "costPrice": 6.666667,
+      "storeEnglishName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "reorderLimit": 0,
+      "isActive": true,
+      "storeId": "524710fa40a1c311",
+      "itemPlace": "QA",
+      "openingBalance": 120,
+      "storeCode": "99"
+    },
+    "at": "2026-12-01T12:21:11.589527100Z"
+  },
+  {
+    "stock": {
+      "itemId": "fdbf18736123a8c2",
+      "storeArabicName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "currentBalance": 140,
+      "minimumLimit": 0,
+      "costPrice": 6.666667,
+      "storeEnglishName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "reorderLimit": 0,
+      "isActive": true,
+      "storeId": "524710fa40a1c311",
+      "itemPlace": "QA",
+      "openingBalance": 120,
+      "storeCode": "99"
+    },
+    "at": "2026-12-01T12:21:12.454303500Z"
+  },
+  {
+    "stock": {
+      "itemId": "fdbf18736123a8c2",
+      "storeArabicName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "currentBalance": 140,
+      "minimumLimit": 0,
+      "costPrice": 6.666667,
+      "storeEnglishName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "reorderLimit": 0,
+      "isActive": true,
+      "storeId": "524710fa40a1c311",
+      "itemPlace": "QA",
+      "openingBalance": 120,
+      "storeCode": "99"
+    },
+    "at": "2026-12-01T12:21:13.337907500Z"
+  },
+  {
+    "stock": {
+      "itemId": "fdbf18736123a8c2",
+      "storeArabicName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "currentBalance": 140,
+      "minimumLimit": 0,
+      "costPrice": 6.666667,
+      "storeEnglishName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "reorderLimit": 0,
+      "isActive": true,
+      "storeId": "524710fa40a1c311",
+      "itemPlace": "QA",
+      "openingBalance": 120,
+      "storeCode": "99"
+    },
+    "at": "2026-12-01T12:21:14.231977200Z"
+  },
+  {
+    "stock": {
+      "itemId": "fdbf18736123a8c2",
+      "storeArabicName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "currentBalance": 140,
+      "minimumLimit": 0,
+      "costPrice": 6.666667,
+      "storeEnglishName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "reorderLimit": 0,
+      "isActive": true,
+      "storeId": "524710fa40a1c311",
+      "itemPlace": "QA",
+      "openingBalance": 120,
+      "storeCode": "99"
+    },
+    "at": "2026-12-01T12:21:15.425582Z"
+  },
+  {
+    "stock": {
+      "itemId": "fdbf18736123a8c2",
+      "storeArabicName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "currentBalance": 140,
+      "minimumLimit": 0,
+      "costPrice": 6.666667,
+      "storeEnglishName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "reorderLimit": 0,
+      "isActive": true,
+      "storeId": "524710fa40a1c311",
+      "itemPlace": "QA",
+      "openingBalance": 120,
+      "storeCode": "99"
+    },
+    "at": "2026-12-01T12:21:16.352949Z"
+  },
+  {
+    "stock": {
+      "itemId": "fdbf18736123a8c2",
+      "storeArabicName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "currentBalance": 140,
+      "minimumLimit": 0,
+      "costPrice": 6.666667,
+      "storeEnglishName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "reorderLimit": 0,
+      "isActive": true,
+      "storeId": "524710fa40a1c311",
+      "itemPlace": "QA",
+      "openingBalance": 120,
+      "storeCode": "99"
+    },
+    "at": "2026-12-01T12:21:17.398597400Z"
+  },
+  {
+    "stock": {
+      "itemId": "fdbf18736123a8c2",
+      "storeArabicName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "currentBalance": 140,
+      "minimumLimit": 0,
+      "costPrice": 6.666667,
+      "storeEnglishName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "reorderLimit": 0,
+      "isActive": true,
+      "storeId": "524710fa40a1c311",
+      "itemPlace": "QA",
+      "openingBalance": 120,
+      "storeCode": "99"
+    },
+    "at": "2026-12-01T12:21:18.369870700Z"
+  },
+  {
+    "stock": {
+      "itemId": "fdbf18736123a8c2",
+      "storeArabicName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "currentBalance": 140,
+      "minimumLimit": 0,
+      "costPrice": 6.666667,
+      "storeEnglishName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "reorderLimit": 0,
+      "isActive": true,
+      "storeId": "524710fa40a1c311",
+      "itemPlace": "QA",
+      "openingBalance": 120,
+      "storeCode": "99"
+    },
+    "at": "2026-12-01T12:21:19.258087600Z"
+  },
+  {
+    "stock": {
+      "itemId": "fdbf18736123a8c2",
+      "storeArabicName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "currentBalance": 140,
+      "minimumLimit": 0,
+      "costPrice": 6.666667,
+      "storeEnglishName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "reorderLimit": 0,
+      "isActive": true,
+      "storeId": "524710fa40a1c311",
+      "itemPlace": "QA",
+      "openingBalance": 120,
+      "storeCode": "99"
+    },
+    "at": "2026-12-01T12:21:20.132122900Z"
+  },
+  {
+    "stock": {
+      "itemId": "fdbf18736123a8c2",
+      "storeArabicName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "currentBalance": 140,
+      "minimumLimit": 0,
+      "costPrice": 6.666667,
+      "storeEnglishName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "reorderLimit": 0,
+      "isActive": true,
+      "storeId": "524710fa40a1c311",
+      "itemPlace": "QA",
+      "openingBalance": 120,
+      "storeCode": "99"
+    },
+    "at": "2026-12-01T12:21:21.123216900Z"
+  },
+  {
+    "stock": {
+      "itemId": "fdbf18736123a8c2",
+      "storeArabicName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "currentBalance": 140,
+      "minimumLimit": 0,
+      "costPrice": 6.666667,
+      "storeEnglishName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "reorderLimit": 0,
+      "isActive": true,
+      "storeId": "524710fa40a1c311",
+      "itemPlace": "QA",
+      "openingBalance": 120,
+      "storeCode": "99"
+    },
+    "at": "2026-12-01T12:21:22.235507500Z"
+  },
+  {
+    "stock": {
+      "itemId": "fdbf18736123a8c2",
+      "storeArabicName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "currentBalance": 140,
+      "minimumLimit": 0,
+      "costPrice": 6.666667,
+      "storeEnglishName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "reorderLimit": 0,
+      "isActive": true,
+      "storeId": "524710fa40a1c311",
+      "itemPlace": "QA",
+      "openingBalance": 120,
+      "storeCode": "99"
+    },
+    "at": "2026-12-01T12:21:23.428658300Z"
+  },
+  {
+    "stock": {
+      "itemId": "fdbf18736123a8c2",
+      "storeArabicName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "currentBalance": 140,
+      "minimumLimit": 0,
+      "costPrice": 6.666667,
+      "storeEnglishName": "COST_V2_TEST-store-1-13c7a2d6-085",
+      "reorderLimit": 0,
+      "isActive": true,
+      "storeId": "524710fa40a1c311",
+      "itemPlace": "QA",
+      "openingBalance": 120,
+      "storeCode": "99"
+    },
+    "at": "2026-12-01T12:21:24.341106100Z"
+  }
+]

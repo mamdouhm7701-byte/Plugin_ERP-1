@@ -1,0 +1,254 @@
+[
+  {
+    "term": "editStore(item)",
+    "context": "() => {\\n        this.isTableBusy = false;\\n        callback([]);\\n      });\\n      return null;\\n    },\\n    closeModal() {\\n      this.$refs['search-modal'].hide();\\n    },\\n    editStore(item) {\\n      if (this.id) {\\n        this.get({\\n          url: `Items/item-transaction-line?itemId=${this.id}&storeId=${item.storeId}`\\n        }).then(data => {\\n          this.validateItem = data.isItemHasTransaction;\\n          this.validateStorageItem = data.isItemHasStorageTransaction;\\n          this.validatePurchItem = data.isItemHasPurchaseTransaction;\\n          if (data.isItemHasTransaction) this.doneAlert({\\n            text: this.$t('unableEditingItemAtSelectedStore'),\\n            typ"
+  },
+  {
+    "term": "editStore(item)",
+    "context": "      attrs: {\\n            variant: \\\"flat-secondary\\\",\\n            size: \\\"sm\\\"\\n          },\\n          on: {\\n            click: function ($event) {\\n              return _vm.editStore(item);\\n            }\\n          }\\n        }, [_c(\\\"feather-icon\\\", {\\n          staticClass: \\\"clickable\\\",\\n          attrs: {\\n            id: `invoice-row-${item.id}-preview-icon`,\\n            icon: \\\"EditIcon\\\"\\n          }\\n        })], 1), _c(\\\"b-button\\\", {\\n          directives: [{\\n            name: \\\"b-tooltip\\\",\\n            rawName: \\\"v-b-tooltip.hover.top\\\",\\n            value: _vm.$t(\\\"delete\\\"),\\n            expression: \\\"$t('delete')\\\",\\n            modifiers: {\\n              hove"
+  },
+  {
+    "term": "removeStoreFromTable",
+    "context": "eAlert({\\n            text: this.$t('savedSuccessfully')\\n          });\\n          this.$router.push({\\n            name: 'items'\\n          });\\n        });\\n      }\\n    },\\n    removeStoreFromTable(store) {\\n      if (this.id) {\\n        this.get({\\n          url: `Items/item-transaction-line?itemId=${this.id}&storeId=${store.id}`\\n        }).then(data => {\\n          if (data.isItemHasTransaction) this.doneAlert({\\n            text: this.$t('unableDeletingItemAtSelectedStore'),\\n            type: 'error'\\n          });else {\\n            this.selectedItem.stores = this.selectedItem.stores.filter(item => item !== store);\\n            this.totalOpeningBalance -= parseFloat(store.openingBal"
+  },
+  {
+    "term": "removeStoreFromTable",
+    "context": "      attrs: {\\n            variant: \\\"flat-secondary\\\",\\n            size: \\\"sm\\\"\\n          },\\n          on: {\\n            click: function ($event) {\\n              return _vm.removeStoreFromTable(item);\\n            }\\n          }\\n        }, [_c(\\\"feather-icon\\\", {\\n          staticClass: \\\"clickable\\\",\\n          attrs: {\\n            id: `invoice-row-${item.id}-delete-icon`,\\n            icon: \\\"TrashIcon\\\",\\n            stroke: \\\"red\\\"\\n          }\\n        })], 1)], 1)];\\n      }\\n    }])\\n  })], 1)], 1), _c(\\\"b-row\\\", [_c(\\\"b-col\\\", {\\n    attrs: {\\n      md: \\\"12\\\",\\n      \\\"data-title\\\": _vm.$t(\\\"notes\\\"),\\n      \\\"data-intro\\\": _vm.$t(\\\"Enter Notice (optional)\\\"),\\n      id: \\\""
+  },
+  {
+    "term": "openingBalance",
+    "context": ",\\n        type: 'RawMaterial',\\n        discounts: []\\n      },\\n      // this obj that be added to table\\n      store: {\\n        storeId: null,\\n        itemPlace: '',\\n        openingBalance: 0,\\n        currentBalance: 0,\\n        minimumLimit: 0,\\n        reorderLimit: 0,\\n        costPrice: 0,\\n        isActive: true\\n      },\\n      unitItem: {\\n        unitId: null,\\n        unitArabicName: '',\\n        unitEnglishName: '',\\n        conversionRate: 0,\\n        barcode: '',\\n        salesPrice: 0,\\n        minSalesPrice: 0,\\n        maxSalesPrice: 0\\n      },\\n      offerItem: {\\n        unitId: null,\\n        freeItemId: null,\\n        freeUnitId: null,\\n        offerQuantity:"
+  },
+  {
+    "term": "openingBalance",
+    "context": " label: this.$t('store'),\\n        sortable: false\\n      }, {\\n        key: 'itemPlace',\\n        label: this.$t('itemPlace'),\\n        sortable: false\\n      }, {\\n        key: 'openingBalance',\\n        label: this.$t('openingBalance'),\\n        sortable: true,\\n        type: 'number',\\n        footer: () => this.fraction(this.totalOpeningBalance),\\n        tdClass: this.currentBranch.activityType !== 'CarShowroom' && !this.profile.isInvoicePlan ? '' : 'd-none',\\n        thClass: this.currentBranch.activityType !== 'CarShowroom' && !this.profile.isInvoicePlan ? '' : 'd-none'\\n      }, {\\n        key: 'currentBalance',\\n        label: this.$t('currentBalance'),\\n        sortable: fal"
+  },
+  {
+    "term": "openingBalance",
+    "context": "e: false\\n      }, {\\n        key: 'itemPlace',\\n        label: this.$t('itemPlace'),\\n        sortable: false\\n      }, {\\n        key: 'openingBalance',\\n        label: this.$t('openingBalance'),\\n        sortable: true,\\n        type: 'number',\\n        footer: () => this.fraction(this.totalOpeningBalance),\\n        tdClass: this.currentBranch.activityType !== 'CarShowroom' && !this.profile.isInvoicePlan ? '' : 'd-none',\\n        thClass: this.currentBranch.activityType !== 'CarShowroom' && !this.profile.isInvoicePlan ? '' : 'd-none'\\n      }, {\\n        key: 'currentBalance',\\n        label: this.$t('currentBalance'),\\n        sortable: false,\\n        type: 'number',\\n        foot"
+  },
+  {
+    "term": "openingBalance",
+    "context": "          }\\n        } else {\\n          this.url = 'default_image.jpg';\\n        }\\n        this.selectedItem.stores.forEach(item => {\\n          this.totalOpeningBalance += item.openingBalance;\\n          this.totalCurrentBalance += item.currentBalance;\\n        });\\n        if (this.selectedItem.type === 'PerfectlyMade') {\\n          this.isPerfectly = true;\\n        } else {\\n          this.isPerfectly = false;\\n        }\\n        this.filter.storeId = data.componentsStoreId ? data.componentsStoreId : null;\\n        this.selectedItem.components.forEach(ele => {\\n          const res = this.units.find(v => v.id === ele.unitId);\\n          ele.units = ele.subUnits;\\n          ele.unit"
+  },
+  {
+    "term": "openingBalance",
+    "context": "t({\\n        url: 'Units/lookup'\\n      }).then(data => {\\n        this.freeItemUnits = data;\\n      });\\n    },\\n    addStoreToItem() {\\n      let msg = '';\\n      if (this.store.openingBalance < 0) msg = 'openingBalanceMustBeMoreThanZero';else if (this.store.minimumLimit < 0) msg = 'minimumLimitMustBeMoreThanZero';else if (this.store.costPrice < 0) msg = 'costPriceMustBeMoreThanZero';\\n      if (msg) {\\n        this.doneAlert({\\n          text: this.$t(msg),\\n          type: 'error'\\n        });\\n        return;\\n      }\\n      if (this.store.id) {\\n        if (this.selectedItem.stores.length > 0) {\\n          if (this.selectedItem.stores.find(s => s.storeId === this.store.id) && !th"
+  },
+  {
+    "term": "openingBalance",
+    "context": "okup'\\n      }).then(data => {\\n        this.freeItemUnits = data;\\n      });\\n    },\\n    addStoreToItem() {\\n      let msg = '';\\n      if (this.store.openingBalance < 0) msg = 'openingBalanceMustBeMoreThanZero';else if (this.store.minimumLimit < 0) msg = 'minimumLimitMustBeMoreThanZero';else if (this.store.costPrice < 0) msg = 'costPriceMustBeMoreThanZero';\\n      if (msg) {\\n        this.doneAlert({\\n          text: this.$t(msg),\\n          type: 'error'\\n        });\\n        return;\\n      }\\n      if (this.store.id) {\\n        if (this.selectedItem.stores.length > 0) {\\n          if (this.selectedItem.stores.find(s => s.storeId === this.store.id) && !this.store.storeId) {\\n      "
+  },
+  {
+    "term": "openingBalance",
+    "context": "store.storeId = resStore.id;\\n            this.store.id = resStore.id;\\n            if (this.validateStorageItem === false) {\\n              this.store.currentBalance = this.store.openingBalance;\\n            }\\n            this.$set(this.selectedItem.stores, index, this.store);\\n            this.totalOpeningBalance -= this.oldStoreOpeningBalance;\\n            this.totalCurrentBalance -= this.oldStoreCurrentBalance; // added\\n            this.totalOpeningBalance += parseFloat(this.store.openingBalance);\\n            this.store.currentBalance = this.store.currentBalance; // added\\n            this.totalCurrentBalance += parseFloat(this.store.currentBalance); // added\\n            this.i"
+  },
+  {
+    "term": "openingBalance",
+    "context": "lance -= this.oldStoreOpeningBalance;\\n            this.totalCurrentBalance -= this.oldStoreCurrentBalance; // added\\n            this.totalOpeningBalance += parseFloat(this.store.openingBalance);\\n            this.store.currentBalance = this.store.currentBalance; // added\\n            this.totalCurrentBalance += parseFloat(this.store.currentBalance); // added\\n            this.initStore();\\n            this.validateItem = false;\\n            this.validatePurchItem = false;\\n            this.validateStorageItem = false;\\n            return;\\n          }\\n        }\\n        if (this.store.id !== null && !this.store.storeId) {\\n          const res = this.storesData.find(v => v.id === thi"
+  },
+  {
+    "term": "openingBalance",
+    "context": "his.store.storeEnglishName = res.englishName;\\n          this.store.storeId = res.id;\\n          this.store.id = res.id;\\n        }\\n        this.store.currentBalance = this.store.openingBalance;\\n        // delete this.store.id;\\n        this.selectedItem.stores.push({\\n          ...this.store,\\n          openingBalance: this.store.openingBalance,\\n          currentBalance: this.store.openingBalance\\n        });\\n        this.totalOpeningBalance += parseFloat(this.store.openingBalance);\\n        this.totalCurrentBalance += parseFloat(this.store.currentBalance);\\n        this.initStore();\\n      }\\n      const storeIds = this.selectedItem.stores.map(x => x.storeId).join(\\\",\\\");\\n      "
+  },
+  {
+    "term": "openingBalance",
+    "context": "  }\\n        this.store.currentBalance = this.store.openingBalance;\\n        // delete this.store.id;\\n        this.selectedItem.stores.push({\\n          ...this.store,\\n          openingBalance: this.store.openingBalance,\\n          currentBalance: this.store.openingBalance\\n        });\\n        this.totalOpeningBalance += parseFloat(this.store.openingBalance);\\n        this.totalCurrentBalance += parseFloat(this.store.currentBalance);\\n        this.initStore();\\n      }\\n      const storeIds = this.selectedItem.stores.map(x => x.storeId).join(\\\",\\\");\\n      this.get({\\n        url: `Branches/branchStores?StoreIds=${storeIds}`\\n      }).then(data => {\\n        this.branchesList = data"
+  },
+  {
+    "term": "openingBalance",
+    "context": "rentBalance = this.store.openingBalance;\\n        // delete this.store.id;\\n        this.selectedItem.stores.push({\\n          ...this.store,\\n          openingBalance: this.store.openingBalance,\\n          currentBalance: this.store.openingBalance\\n        });\\n        this.totalOpeningBalance += parseFloat(this.store.openingBalance);\\n        this.totalCurrentBalance += parseFloat(this.store.currentBalance);\\n        this.initStore();\\n      }\\n      const storeIds = this.selectedItem.stores.map(x => x.storeId).join(\\\",\\\");\\n      this.get({\\n        url: `Branches/branchStores?StoreIds=${storeIds}`\\n      }).then(data => {\\n        this.branchesList = data;\\n      });\\n    },\\n    a"
+  },
+  {
+    "term": "openingBalance",
+    "context": "elete this.store.id;\\n        this.selectedItem.stores.push({\\n          ...this.store,\\n          openingBalance: this.store.openingBalance,\\n          currentBalance: this.store.openingBalance\\n        });\\n        this.totalOpeningBalance += parseFloat(this.store.openingBalance);\\n        this.totalCurrentBalance += parseFloat(this.store.currentBalance);\\n        this.initStore();\\n      }\\n      const storeIds = this.selectedItem.stores.map(x => x.storeId).join(\\\",\\\");\\n      this.get({\\n        url: `Branches/branchStores?StoreIds=${storeIds}`\\n      }).then(data => {\\n        this.branchesList = data;\\n      });\\n    },\\n    addAdditionToItem(item) {\\n      let errorMsg = '';\\n  "
+  },
+  {
+    "term": "openingBalance",
+    "context": "\\n          openingBalance: this.store.openingBalance,\\n          currentBalance: this.store.openingBalance\\n        });\\n        this.totalOpeningBalance += parseFloat(this.store.openingBalance);\\n        this.totalCurrentBalance += parseFloat(this.store.currentBalance);\\n        this.initStore();\\n      }\\n      const storeIds = this.selectedItem.stores.map(x => x.storeId).join(\\\",\\\");\\n      this.get({\\n        url: `Branches/branchStores?StoreIds=${storeIds}`\\n      }).then(data => {\\n        this.branchesList = data;\\n      });\\n    },\\n    addAdditionToItem(item) {\\n      let errorMsg = '';\\n      if (item.id.toString() === this.id) errorMsg = 'canNotUseParentItem';else if (this."
+  },
+  {
+    "term": "openingBalance",
+    "context": "or'\\n          });else {\\n            this.selectedItem.stores = this.selectedItem.stores.filter(item => item !== store);\\n            this.totalOpeningBalance -= parseFloat(store.openingBalance);\\n            this.totalCurrentBalance -= parseFloat(store.currentBalance);\\n          }\\n        });\\n      } else {\\n        this.selectedItem.stores = this.selectedItem.stores.filter(item => item !== store);\\n        this.totalOpeningBalance -= parseFloat(store.openingBalance);\\n        this.totalCurrentBalance -= parseFloat(store.currentBalance);\\n      }\\n    },\\n    removeUnitFromTable(unit) {\\n      const unitId = unit.unitId;\\n      const hasOffer = (this.selectedItem.offers || []).som"
+  },
+  {
+    "term": "openingBalance",
+    "context": "  }\\n        });\\n      } else {\\n        this.selectedItem.stores = this.selectedItem.stores.filter(item => item !== store);\\n        this.totalOpeningBalance -= parseFloat(store.openingBalance);\\n        this.totalCurrentBalance -= parseFloat(store.currentBalance);\\n      }\\n    },\\n    removeUnitFromTable(unit) {\\n      const unitId = unit.unitId;\\n      const hasOffer = (this.selectedItem.offers || []).some(offer => offer.unitId === unitId);\\n      const hasDiscount = (this.selectedItem.discounts || []).some(discount => discount.unitId === unitId);\\n      if (hasOffer || hasDiscount) {\\n        this.doneAlert({\\n          text: this.$t('unableDeleteUnitHasOfferOrDiscount'),\\n      "
+  },
+  {
+    "term": "openingBalance",
+    "context": "             ...item\\n            };\\n            this.store.id = item.storeId;\\n            this.store.oldId = item.storeId;\\n            this.oldStoreOpeningBalance = this.store.openingBalance;\\n            this.oldStoreCurrentBalance = this.store.currentBalance;\\n          }\\n        });\\n      } else {\\n        item.id = item.storeId;\\n        this.store = {\\n          ...item\\n        };\\n        this.store.id = item.storeId;\\n        this.store.oldId = item.storeId;\\n        this.oldStoreOpeningBalance = this.store.openingBalance;\\n        this.oldStoreCurrentBalance = this.store.currentBalance;\\n      }\\n    },\\n    initStore() {\\n      this.store = {\\n        storeId: null,\\n  "
+  },
+  {
+    "term": "openingBalance",
+    "context": "   this.store = {\\n          ...item\\n        };\\n        this.store.id = item.storeId;\\n        this.store.oldId = item.storeId;\\n        this.oldStoreOpeningBalance = this.store.openingBalance;\\n        this.oldStoreCurrentBalance = this.store.currentBalance;\\n      }\\n    },\\n    initStore() {\\n      this.store = {\\n        storeId: null,\\n        itemPlace: '',\\n        openingBalance: 0,\\n        currentBalance: 0,\\n        minimumLimit: 0,\\n        reorderLimit: 0,\\n        costPrice: 0,\\n        isActive: true\\n      };\\n    },\\n    revalidatePrices() {\\n      this.$nextTick(() => {\\n        if (this.$refs.salesPriceField?.$refs?.provider) this.$refs.salesPriceField.$refs.provid"
+  },
+  {
+    "term": "openingBalance",
+    "context": "        this.oldStoreCurrentBalance = this.store.currentBalance;\\n      }\\n    },\\n    initStore() {\\n      this.store = {\\n        storeId: null,\\n        itemPlace: '',\\n        openingBalance: 0,\\n        currentBalance: 0,\\n        minimumLimit: 0,\\n        reorderLimit: 0,\\n        costPrice: 0,\\n        isActive: true\\n      };\\n    },\\n    revalidatePrices() {\\n      this.$nextTick(() => {\\n        if (this.$refs.salesPriceField?.$refs?.provider) this.$refs.salesPriceField.$refs.provider.validate();\\n        if (this.$refs.minPriceField?.$refs?.provider) this.$refs.minPriceField.$refs.provider.validate();\\n        if (this.$refs.maxPriceField?.$refs?.provider) this.$refs.maxPric"
+  },
+  {
+    "term": "openingBalance",
+    "context": "ent);\\n      }\\n    }\\n  })], 1), _vm.currentBranch.activityType !== \\\"CarShowroom\\\" && !this.profile.isInvoicePlan ? _c(\\\"b-col\\\", {\\n    attrs: {\\n      \\\"data-title\\\": _vm.$t(\\\"openingBalance\\\"),\\n      \\\"data-intro\\\": _vm.$t(\\\"Enter the balance of the item in the store at the time of recording\\\"),\\n      \\\"data-step\\\": \\\"14\\\",\\n      md: \\\"4\\\"\\n    }\\n  }, [_c(\\\"label\\\", {\\n    staticStyle: {\\n      \\\"font-size\\\": \\\"14px\\\",\\n      \\\"margin-bottom\\\": \\\"12px\\\"\\n    },\\n    attrs: {\\n      for: \\\"openingBalance\\\"\\n    }\\n  }, [_vm._v(\\\" \\\" + _vm._s(_vm.$t(\\\"openingBalance\\\")) + \\\" \\\"), _c(\\\"feather-icon\\\", {\\n    directives: [{\\n      name: \\\"b-tooltip\\\",\\n      rawName: \\\"v-b-tooltip"
+  },
+  {
+    "term": "openingBalance",
+    "context": ": \\\"14\\\",\\n      md: \\\"4\\\"\\n    }\\n  }, [_c(\\\"label\\\", {\\n    staticStyle: {\\n      \\\"font-size\\\": \\\"14px\\\",\\n      \\\"margin-bottom\\\": \\\"12px\\\"\\n    },\\n    attrs: {\\n      for: \\\"openingBalance\\\"\\n    }\\n  }, [_vm._v(\\\" \\\" + _vm._s(_vm.$t(\\\"openingBalance\\\")) + \\\" \\\"), _c(\\\"feather-icon\\\", {\\n    directives: [{\\n      name: \\\"b-tooltip\\\",\\n      rawName: \\\"v-b-tooltip.hover\\\",\\n      value: _vm.$t(\\\"showInfo\\\"),\\n      expression: \\\"$t('showInfo')\\\",\\n      modifiers: {\\n        hover: true\\n      }\\n    }],\\n    staticClass: \\\"mx-25 clickable\\\",\\n    attrs: {\\n      icon: \\\"InfoIcon\\\"\\n    },\\n    on: {\\n      click: () => {\\n        _vm.goToStep(14);\\n      }\\n    }\\n  })], 1), _c(\\"
+  },
+  {
+    "term": "openingBalance",
+    "context": "staticStyle: {\\n      \\\"font-size\\\": \\\"14px\\\",\\n      \\\"margin-bottom\\\": \\\"12px\\\"\\n    },\\n    attrs: {\\n      for: \\\"openingBalance\\\"\\n    }\\n  }, [_vm._v(\\\" \\\" + _vm._s(_vm.$t(\\\"openingBalance\\\")) + \\\" \\\"), _c(\\\"feather-icon\\\", {\\n    directives: [{\\n      name: \\\"b-tooltip\\\",\\n      rawName: \\\"v-b-tooltip.hover\\\",\\n      value: _vm.$t(\\\"showInfo\\\"),\\n      expression: \\\"$t('showInfo')\\\",\\n      modifiers: {\\n        hover: true\\n      }\\n    }],\\n    staticClass: \\\"mx-25 clickable\\\",\\n    attrs: {\\n      icon: \\\"InfoIcon\\\"\\n    },\\n    on: {\\n      click: () => {\\n        _vm.goToStep(14);\\n      }\\n    }\\n  })], 1), _c(\\\"g-field\\\", {\\n    attrs: {\\n      value: _vm.store.openingBal"
+  },
+  {
+    "term": "openingBalance",
+    "context": "{\\n      icon: \\\"InfoIcon\\\"\\n    },\\n    on: {\\n      click: () => {\\n        _vm.goToStep(14);\\n      }\\n    }\\n  })], 1), _c(\\\"g-field\\\", {\\n    attrs: {\\n      value: _vm.store.openingBalance,\\n      disabled: _vm.validateItem,\\n      rules: \\\"required\\\",\\n      type: \\\"number\\\"\\n    },\\n    on: {\\n      \\\"update:value\\\": function ($event) {\\n        return _vm.$set(_vm.store, \\\"openingBalance\\\", $event);\\n      }\\n    }\\n  })], 1) : _vm._e(), _c(\\\"b-col\\\", {\\n    attrs: {\\n      \\\"data-title\\\": _vm.$t(\\\"minimumLimit\\\"),\\n      \\\"data-intro\\\": _vm.$t(\\\"Enter the minimum quantity that must be available in the store\\\"),\\n      \\\"data-step\\\": \\\"15\\\",\\n      md: \\\"4\\\"\\n    }\\n  }, [_c(\\"
+  },
+  {
+    "term": "openingBalance",
+    "context": "sabled: _vm.validateItem,\\n      rules: \\\"required\\\",\\n      type: \\\"number\\\"\\n    },\\n    on: {\\n      \\\"update:value\\\": function ($event) {\\n        return _vm.$set(_vm.store, \\\"openingBalance\\\", $event);\\n      }\\n    }\\n  })], 1) : _vm._e(), _c(\\\"b-col\\\", {\\n    attrs: {\\n      \\\"data-title\\\": _vm.$t(\\\"minimumLimit\\\"),\\n      \\\"data-intro\\\": _vm.$t(\\\"Enter the minimum quantity that must be available in the store\\\"),\\n      \\\"data-step\\\": \\\"15\\\",\\n      md: \\\"4\\\"\\n    }\\n  }, [_c(\\\"label\\\", {\\n    staticStyle: {\\n      \\\"font-size\\\": \\\"14px\\\",\\n      \\\"margin-bottom\\\": \\\"12px\\\"\\n    },\\n    attrs: {\\n      for: \\\"minimumLimit\\\"\\n    }\\n  }, [_vm._v(\\\" \\\" + _vm._s(_vm.$t(\\\"minimumLim"
+  },
+  {
+    "term": "validateStorageItem",
+    "context": "      totalCurrentBalance: 0,\\n      totalOpeningBalance: 0,\\n      cementTypes: [],\\n      isPerfectly: false,\\n      validateItem: false,\\n      validatePurchItem: false,\\n      validateStorageItem: false,\\n      isDataLoaded: false,\\n      isItemHasTransaction: false,\\n      oldData: [],\\n      branchesList: []\\n    };\\n  },\\n  watch: {\\n    'offersAndDiscountsSelected'(newVal) {\\n      if (newVal === 'Offers') {\\n        this.selectedItem.discountPercentage = 0;\\n        this.selectedItem.discountValue = 0;\\n      }\\n      if (newVal === 'Discounts') {\\n        this.selectedItem.offerQuantity = 0;\\n        this.selectedItem.offerFreeQuantity = 0;\\n      }\\n    },\\n    'selectedItem.comp"
+  },
+  {
+    "term": "validateStorageItem",
+    "context": "bicName;\\n            this.store.englishName = resStore.englishName;\\n            this.store.storeId = resStore.id;\\n            this.store.id = resStore.id;\\n            if (this.validateStorageItem === false) {\\n              this.store.currentBalance = this.store.openingBalance;\\n            }\\n            this.$set(this.selectedItem.stores, index, this.store);\\n            this.totalOpeningBalance -= this.oldStoreOpeningBalance;\\n            this.totalCurrentBalance -= this.oldStoreCurrentBalance; // added\\n            this.totalOpeningBalance += parseFloat(this.store.openingBalance);\\n            this.store.currentBalance = this.store.currentBalance; // added\\n            this.totalCur"
+  },
+  {
+    "term": "validateStorageItem",
+    "context": "rseFloat(this.store.currentBalance); // added\\n            this.initStore();\\n            this.validateItem = false;\\n            this.validatePurchItem = false;\\n            this.validateStorageItem = false;\\n            return;\\n          }\\n        }\\n        if (this.store.id !== null && !this.store.storeId) {\\n          const res = this.storesData.find(v => v.id === this.store.id);\\n          this.store.storeArabicName = res.arabicName;\\n          this.store.storeEnglishName = res.englishName;\\n          this.store.storeId = res.id;\\n          this.store.id = res.id;\\n        }\\n        this.store.currentBalance = this.store.openingBalance;\\n        // delete this.store.id;\\n        th"
+  },
+  {
+    "term": "validateStorageItem",
+    "context": "  url: `Items/item-transaction-line?itemId=${this.id}&storeId=${item.storeId}`\\n        }).then(data => {\\n          this.validateItem = data.isItemHasTransaction;\\n          this.validateStorageItem = data.isItemHasStorageTransaction;\\n          this.validatePurchItem = data.isItemHasPurchaseTransaction;\\n          if (data.isItemHasTransaction) this.doneAlert({\\n            text: this.$t('unableEditingItemAtSelectedStore'),\\n            type: 'error'\\n          });else {\\n            item.id = item.storeId;\\n            this.store = {\\n              ...item\\n            };\\n            this.store.id = item.storeId;\\n            this.store.oldId = item.storeId;\\n            this.oldStoreOp"
+  },
+  {
+    "term": "costPrice",
+    "context": "      store: {\\n        storeId: null,\\n        itemPlace: '',\\n        openingBalance: 0,\\n        currentBalance: 0,\\n        minimumLimit: 0,\\n        reorderLimit: 0,\\n        costPrice: 0,\\n        isActive: true\\n      },\\n      unitItem: {\\n        unitId: null,\\n        unitArabicName: '',\\n        unitEnglishName: '',\\n        conversionRate: 0,\\n        barcode: '',\\n        salesPrice: 0,\\n        minSalesPrice: 0,\\n        maxSalesPrice: 0\\n      },\\n      offerItem: {\\n        unitId: null,\\n        freeItemId: null,\\n        freeUnitId: null,\\n        offerQuantity: 0,\\n        offerFreeQuantity: 0,\\n        offerAppliedFromDate: this.today,\\n        offerAppliedToDa"
+  },
+  {
+    "term": "costPrice",
+    "context": "otalCurrentBalance)\\n      }, {\\n        key: 'minimumLimit',\\n        label: this.$t('minimumLimit'),\\n        sortable: false,\\n        type: 'number'\\n      }, {\\n        key: 'costPrice',\\n        label: this.$t('costPrice'),\\n        sortable: false,\\n        tdClass: !this.profile.isInvoicePlan ? '' : 'd-none',\\n        thClass: !this.profile.isInvoicePlan ? '' : 'd-none',\\n        type: 'number'\\n      }, {\\n        key: 'actions'\\n      }];\\n    },\\n    unitTableColumns() {\\n      return [{\\n        key: this.isRight ? 'unitArabicName' : 'unitEnglishName',\\n        label: this.$t('unit'),\\n        sortable: true\\n      }, {\\n        key: 'conversionRate',\\n        label: t"
+  },
+  {
+    "term": "costPrice",
+    "context": "    key: 'minimumLimit',\\n        label: this.$t('minimumLimit'),\\n        sortable: false,\\n        type: 'number'\\n      }, {\\n        key: 'costPrice',\\n        label: this.$t('costPrice'),\\n        sortable: false,\\n        tdClass: !this.profile.isInvoicePlan ? '' : 'd-none',\\n        thClass: !this.profile.isInvoicePlan ? '' : 'd-none',\\n        type: 'number'\\n      }, {\\n        key: 'actions'\\n      }];\\n    },\\n    unitTableColumns() {\\n      return [{\\n        key: this.isRight ? 'unitArabicName' : 'unitEnglishName',\\n        label: this.$t('unit'),\\n        sortable: true\\n      }, {\\n        key: 'conversionRate',\\n        label: this.$t('conversionRate'),\\n        so"
+  },
+  {
+    "term": "costPrice",
+    "context": "bel: this.$t('unit'),\\n        sortable: true\\n      }, {\\n        key: 'quantity',\\n        label: this.$t('requiredQuantity'),\\n        type: 'number'\\n      }, {\\n        key: 'costPrice',\\n        label: this.$t('costPrice'),\\n        type: 'number'\\n      }, {\\n        key: 'totalCostPrice',\\n        label: this.$t('total'),\\n        type: 'number'\\n      }, {\\n        key: 'notes',\\n        label: this.$t('notes')\\n      }, {\\n        key: 'actions'\\n      }];\\n    },\\n    offersColumns() {\\n      return [{\\n        key: 'branchNames',\\n        label: this.$t('branches'),\\n        formatter: (key, value, item) => this.formatOfferBranchNames(item)\\n      }, {\\n        key: th"
+  },
+  {
+    "term": "costPrice",
+    "context": "le: true\\n      }, {\\n        key: 'quantity',\\n        label: this.$t('requiredQuantity'),\\n        type: 'number'\\n      }, {\\n        key: 'costPrice',\\n        label: this.$t('costPrice'),\\n        type: 'number'\\n      }, {\\n        key: 'totalCostPrice',\\n        label: this.$t('total'),\\n        type: 'number'\\n      }, {\\n        key: 'notes',\\n        label: this.$t('notes')\\n      }, {\\n        key: 'actions'\\n      }];\\n    },\\n    offersColumns() {\\n      return [{\\n        key: 'branchNames',\\n        label: this.$t('branches'),\\n        formatter: (key, value, item) => this.formatOfferBranchNames(item)\\n      }, {\\n        key: this.isRight ? 'unitArabicName' : 'unit"
+  },
+  {
+    "term": "costPrice",
+    "context": "n      if (this.store.openingBalance < 0) msg = 'openingBalanceMustBeMoreThanZero';else if (this.store.minimumLimit < 0) msg = 'minimumLimitMustBeMoreThanZero';else if (this.store.costPrice < 0) msg = 'costPriceMustBeMoreThanZero';\\n      if (msg) {\\n        this.doneAlert({\\n          text: this.$t(msg),\\n          type: 'error'\\n        });\\n        return;\\n      }\\n      if (this.store.id) {\\n        if (this.selectedItem.stores.length > 0) {\\n          if (this.selectedItem.stores.find(s => s.storeId === this.store.id) && !this.store.storeId) {\\n            this.doneAlert({\\n              text: this.$t('canNotRepeatTheSameStore'),\\n              type: 'error'\\n            });"
+  },
+  {
+    "term": "costPrice",
+    "context": "openingBalance < 0) msg = 'openingBalanceMustBeMoreThanZero';else if (this.store.minimumLimit < 0) msg = 'minimumLimitMustBeMoreThanZero';else if (this.store.costPrice < 0) msg = 'costPriceMustBeMoreThanZero';\\n      if (msg) {\\n        this.doneAlert({\\n          text: this.$t(msg),\\n          type: 'error'\\n        });\\n        return;\\n      }\\n      if (this.store.id) {\\n        if (this.selectedItem.stores.length > 0) {\\n          if (this.selectedItem.stores.find(s => s.storeId === this.store.id) && !this.store.storeId) {\\n            this.doneAlert({\\n              text: this.$t('canNotRepeatTheSameStore'),\\n              type: 'error'\\n            });\\n            return;\\"
+  },
+  {
+    "term": "costPrice",
+    "context": "l => val.storeId === this.filter.storeId) || {\\n          currentBalance: 0,\\n          costprice: 0\\n        };\\n        item.currentBalance = store.currentBalance;\\n        item.costPrice = store.costPrice || 0;\\n        item.units = item.subUnits.map(unit => {\\n          return {\\n            ...unit,\\n            costPrice: store.costPrice * unit.conversionRate\\n          };\\n        });\\n        const units = item.subUnits;\\n        units.push({\\n          unitId: item.mainUnitId,\\n          unitArabicName: item.mainUnitArabicName,\\n          unitEnglishName: item.mainUnitEnglishName,\\n          salesPrice: item.salesPrice,\\n          minSalesPrice: item.minSalesPrice,\\n     "
+  },
+  {
+    "term": "costPrice",
+    "context": "== this.filter.storeId) || {\\n          currentBalance: 0,\\n          costprice: 0\\n        };\\n        item.currentBalance = store.currentBalance;\\n        item.costPrice = store.costPrice || 0;\\n        item.units = item.subUnits.map(unit => {\\n          return {\\n            ...unit,\\n            costPrice: store.costPrice * unit.conversionRate\\n          };\\n        });\\n        const units = item.subUnits;\\n        units.push({\\n          unitId: item.mainUnitId,\\n          unitArabicName: item.mainUnitArabicName,\\n          unitEnglishName: item.mainUnitEnglishName,\\n          salesPrice: item.salesPrice,\\n          minSalesPrice: item.minSalesPrice,\\n          conversionRat"
+  },
+  {
+    "term": "costPrice",
+    "context": "ce = store.currentBalance;\\n        item.costPrice = store.costPrice || 0;\\n        item.units = item.subUnits.map(unit => {\\n          return {\\n            ...unit,\\n            costPrice: store.costPrice * unit.conversionRate\\n          };\\n        });\\n        const units = item.subUnits;\\n        units.push({\\n          unitId: item.mainUnitId,\\n          unitArabicName: item.mainUnitArabicName,\\n          unitEnglishName: item.mainUnitEnglishName,\\n          salesPrice: item.salesPrice,\\n          minSalesPrice: item.minSalesPrice,\\n          conversionRate: 1,\\n          maxSalesPrice: item.maxSalesPrice,\\n          barcode: item.mainUnitBarcode,\\n          isMain: true\\n  "
+  },
+  {
+    "term": "costPrice",
+    "context": "tBalance;\\n        item.costPrice = store.costPrice || 0;\\n        item.units = item.subUnits.map(unit => {\\n          return {\\n            ...unit,\\n            costPrice: store.costPrice * unit.conversionRate\\n          };\\n        });\\n        const units = item.subUnits;\\n        units.push({\\n          unitId: item.mainUnitId,\\n          unitArabicName: item.mainUnitArabicName,\\n          unitEnglishName: item.mainUnitEnglishName,\\n          salesPrice: item.salesPrice,\\n          minSalesPrice: item.minSalesPrice,\\n          conversionRate: 1,\\n          maxSalesPrice: item.maxSalesPrice,\\n          barcode: item.mainUnitBarcode,\\n          isMain: true\\n        });\\n      "
+  },
+  {
+    "term": "costPrice",
+    "context": "UnitId || item.mainUnitId,\\n          code: item.code,\\n          itemCode: item.code,\\n          storeId: this.storeId,\\n          id: item.id,\\n          quantity: 1,\\n          costPrice: store.costPrice || 0,\\n          convertedBalance: item.currentBalance / (units.find(u => u.unitId === item.mainUnitId).conversionRate || 1),\\n          price: item.matchedUnitId ? units.find(u => u.unitId === item.matchedUnitId).salesPrice : item.salesPrice,\\n          mainPrice: item.matchedUnitId ? units.find(u => u.unitId === item.matchedUnitId).salesPrice : item.salesPrice,\\n          discountPercentage: 0,\\n          discountValue: 0,\\n          total: 0,\\n          net: 0,\\n          st"
+  },
+  {
+    "term": "costPrice",
+    "context": "inUnitId,\\n          code: item.code,\\n          itemCode: item.code,\\n          storeId: this.storeId,\\n          id: item.id,\\n          quantity: 1,\\n          costPrice: store.costPrice || 0,\\n          convertedBalance: item.currentBalance / (units.find(u => u.unitId === item.mainUnitId).conversionRate || 1),\\n          price: item.matchedUnitId ? units.find(u => u.unitId === item.matchedUnitId).salesPrice : item.salesPrice,\\n          mainPrice: item.matchedUnitId ? units.find(u => u.unitId === item.matchedUnitId).salesPrice : item.salesPrice,\\n          discountPercentage: 0,\\n          discountValue: 0,\\n          total: 0,\\n          net: 0,\\n          stores: item.stores"
+  },
+  {
+    "term": "costPrice",
+    "context": "rabicName,\\n          componentEnglishName: item.itemEnglishName,\\n          units: item.units,\\n          storeId: this.filter.storeId,\\n          unitId: item.unitId,\\n          costPrice: item.costPrice,\\n          totalCostPrice: this.fraction(item.quantity * item.costPrice),\\n          requiredQuantity: 1\\n        });\\n      }\\n    },\\n    checkIfExistInUnitItems() {\\n      if (this.selectedItem.subUnits.find(v => v.unitId === this.selectedItem.mainUnitId)) {\\n        this.doneAlert({\\n          text: this.$t('thisUnitIsUsedAsSubUnit'),\\n          type: 'error'\\n        });\\n        this.selectedItem.mainUnitId = null;\\n      }\\n    },\\n    onFiltered(filteredItems) {\\n      "
+  },
+  {
+    "term": "costPrice",
+    "context": "      componentEnglishName: item.itemEnglishName,\\n          units: item.units,\\n          storeId: this.filter.storeId,\\n          unitId: item.unitId,\\n          costPrice: item.costPrice,\\n          totalCostPrice: this.fraction(item.quantity * item.costPrice),\\n          requiredQuantity: 1\\n        });\\n      }\\n    },\\n    checkIfExistInUnitItems() {\\n      if (this.selectedItem.subUnits.find(v => v.unitId === this.selectedItem.mainUnitId)) {\\n        this.doneAlert({\\n          text: this.$t('thisUnitIsUsedAsSubUnit'),\\n          type: 'error'\\n        });\\n        this.selectedItem.mainUnitId = null;\\n      }\\n    },\\n    onFiltered(filteredItems) {\\n      this.totalRows ="
+  },
+  {
+    "term": "costPrice",
+    "context": "units,\\n          storeId: this.filter.storeId,\\n          unitId: item.unitId,\\n          costPrice: item.costPrice,\\n          totalCostPrice: this.fraction(item.quantity * item.costPrice),\\n          requiredQuantity: 1\\n        });\\n      }\\n    },\\n    checkIfExistInUnitItems() {\\n      if (this.selectedItem.subUnits.find(v => v.unitId === this.selectedItem.mainUnitId)) {\\n        this.doneAlert({\\n          text: this.$t('thisUnitIsUsedAsSubUnit'),\\n          type: 'error'\\n        });\\n        this.selectedItem.mainUnitId = null;\\n      }\\n    },\\n    onFiltered(filteredItems) {\\n      this.totalRows = filteredItems.length;\\n      this.currentPage = 1;\\n    },\\n    refreshT"
+  },
+  {
+    "term": "costPrice",
+    "context": "s.currentBranch.defaultStoreId) || {\\n            currentBalance: 0,\\n            costprice: 0\\n          };\\n          item.currentBalance = store.currentBalance;\\n          item.costPrice = store.costPrice || 0;\\n          item.units = item.subUnits.map(unit => {\\n            return {\\n              ...unit,\\n              costPrice: store.costPrice * unit.conversionRate\\n            };\\n          });\\n          item.unitId = item.matchedUnitId || item.mainUnitId;\\n          item.barCode = item.matchedUnitId ? item.units.find(u => u.unitId === item.matchedUnitId).barcode : item.mainUnitBarcode;\\n          item.units.push({\\n            unitId: item.mainUnitId,\\n            unitA"
+  },
+  {
+    "term": "costPrice",
+    "context": "faultStoreId) || {\\n            currentBalance: 0,\\n            costprice: 0\\n          };\\n          item.currentBalance = store.currentBalance;\\n          item.costPrice = store.costPrice || 0;\\n          item.units = item.subUnits.map(unit => {\\n            return {\\n              ...unit,\\n              costPrice: store.costPrice * unit.conversionRate\\n            };\\n          });\\n          item.unitId = item.matchedUnitId || item.mainUnitId;\\n          item.barCode = item.matchedUnitId ? item.units.find(u => u.unitId === item.matchedUnitId).barcode : item.mainUnitBarcode;\\n          item.units.push({\\n            unitId: item.mainUnitId,\\n            unitArabicName: item.ma"
+  },
+  {
+    "term": "costPrice",
+    "context": ".currentBalance;\\n          item.costPrice = store.costPrice || 0;\\n          item.units = item.subUnits.map(unit => {\\n            return {\\n              ...unit,\\n              costPrice: store.costPrice * unit.conversionRate\\n            };\\n          });\\n          item.unitId = item.matchedUnitId || item.mainUnitId;\\n          item.barCode = item.matchedUnitId ? item.units.find(u => u.unitId === item.matchedUnitId).barcode : item.mainUnitBarcode;\\n          item.units.push({\\n            unitId: item.mainUnitId,\\n            unitArabicName: item.mainUnitArabicName,\\n            unitEnglishName: item.mainUnitEnglishName,\\n            salesPrice: item.salesPrice,\\n            "
+  },
+  {
+    "term": "costPrice",
+    "context": "n          item.costPrice = store.costPrice || 0;\\n          item.units = item.subUnits.map(unit => {\\n            return {\\n              ...unit,\\n              costPrice: store.costPrice * unit.conversionRate\\n            };\\n          });\\n          item.unitId = item.matchedUnitId || item.mainUnitId;\\n          item.barCode = item.matchedUnitId ? item.units.find(u => u.unitId === item.matchedUnitId).barcode : item.mainUnitBarcode;\\n          item.units.push({\\n            unitId: item.mainUnitId,\\n            unitArabicName: item.mainUnitArabicName,\\n            unitEnglishName: item.mainUnitEnglishName,\\n            salesPrice: item.salesPrice,\\n            minSalesPrice: it"
+  },
+  {
+    "term": "costPrice",
+    "context": "        minSalesPrice: item.minSalesPrice,\\n            maxSalesPrice: item.maxSalesPrice,\\n            barcode: item.mainUnitBarcode,\\n            conversionRate: 1,\\n            costPrice: store.costPrice,\\n            isMain: true\\n          });\\n          const existItem = this.selectedItem.components.find(val => val.id === item.id && val.unitId === item.mainUnitId);\\n          if (existItem) {\\n            item.quantity = existItem.quantity;\\n            item.unitId = existItem.unitId;\\n          }\\n          // return false;\\n        });\\n        callback(pageData);\\n      }).catch(() => {\\n        this.isTableBusy = false;\\n        callback([]);\\n      });\\n      return nul"
+  },
+  {
+    "term": "costPrice",
+    "context": "rice: item.minSalesPrice,\\n            maxSalesPrice: item.maxSalesPrice,\\n            barcode: item.mainUnitBarcode,\\n            conversionRate: 1,\\n            costPrice: store.costPrice,\\n            isMain: true\\n          });\\n          const existItem = this.selectedItem.components.find(val => val.id === item.id && val.unitId === item.mainUnitId);\\n          if (existItem) {\\n            item.quantity = existItem.quantity;\\n            item.unitId = existItem.unitId;\\n          }\\n          // return false;\\n        });\\n        callback(pageData);\\n      }).catch(() => {\\n        this.isTableBusy = false;\\n        callback([]);\\n      });\\n      return null;\\n    },\\n    c"
+  },
+  {
+    "term": "costPrice",
+    "context": "this.store = {\\n        storeId: null,\\n        itemPlace: '',\\n        openingBalance: 0,\\n        currentBalance: 0,\\n        minimumLimit: 0,\\n        reorderLimit: 0,\\n        costPrice: 0,\\n        isActive: true\\n      };\\n    },\\n    revalidatePrices() {\\n      this.$nextTick(() => {\\n        if (this.$refs.salesPriceField?.$refs?.provider) this.$refs.salesPriceField.$refs.provider.validate();\\n        if (this.$refs.minPriceField?.$refs?.provider) this.$refs.minPriceField.$refs.provider.validate();\\n        if (this.$refs.maxPriceField?.$refs?.provider) this.$refs.maxPriceField.$refs.provider.validate();\\n      });\\n    },\\n    addOfferToItem() {\\n      if (!this.offerItem"
+  },
+  {
+    "term": "costPrice",
+    "context": "tion ($event) {\\n              return _vm.$set(item, \\\"unitId\\\", $event);\\n            },\\n            change: v => {\\n              item.price = v.salesPrice;\\n              item.costPrice = v.costPrice;\\n            }\\n          }\\n        })];\\n      }\\n    }, {\\n      key: \\\"head(actions)\\\",\\n      fn: function () {\\n        return [_c(\\\"span\\\")];\\n      },\\n      proxy: true\\n    }, {\\n      key: \\\"cell(actions)\\\",\\n      fn: function ({\\n        item\\n      }) {\\n        return [_c(\\\"b-button\\\", {\\n          attrs: {\\n            size: \\\"sm\\\",\\n            variant: \\\"outline-primary\\\"\\n          },\\n          on: {\\n            click: val => {\\n              _vm.buttonType ="
+  },
+  {
+    "term": "costPrice",
+    "context": "{\\n              return _vm.$set(item, \\\"unitId\\\", $event);\\n            },\\n            change: v => {\\n              item.price = v.salesPrice;\\n              item.costPrice = v.costPrice;\\n            }\\n          }\\n        })];\\n      }\\n    }, {\\n      key: \\\"head(actions)\\\",\\n      fn: function () {\\n        return [_c(\\\"span\\\")];\\n      },\\n      proxy: true\\n    }, {\\n      key: \\\"cell(actions)\\\",\\n      fn: function ({\\n        item\\n      }) {\\n        return [_c(\\\"b-button\\\", {\\n          attrs: {\\n            size: \\\"sm\\\",\\n            variant: \\\"outline-primary\\\"\\n          },\\n          on: {\\n            click: val => {\\n              _vm.buttonType == \\\"component\\"
+  },
+  {
+    "term": "costPrice",
+    "context": "      return _vm.$set(_vm.store, \\\"minimumLimit\\\", $event);\\n      }\\n    }\\n  })], 1), !this.profile.isInvoicePlan ? _c(\\\"b-col\\\", {\\n    attrs: {\\n      \\\"data-title\\\": _vm.$t(\\\"costPrice\\\"),\\n      \\\"data-intro\\\": _vm.$t(\\\"Enter the purchase price of the item\\\"),\\n      \\\"data-step\\\": \\\"16\\\",\\n      md: \\\"4\\\"\\n    }\\n  }, [_c(\\\"label\\\", {\\n    staticStyle: {\\n      \\\"font-size\\\": \\\"14px\\\",\\n      \\\"margin-bottom\\\": \\\"12px\\\"\\n    },\\n    attrs: {\\n      for: \\\"costPrice\\\"\\n    }\\n  }, [_vm._v(\\\" \\\" + _vm._s(_vm.$t(\\\"costPrice\\\")) + \\\" \\\"), _c(\\\"feather-icon\\\", {\\n    directives: [{\\n      name: \\\"b-tooltip\\\",\\n      rawName: \\\"v-b-tooltip.hover\\\",\\n      value: _vm.$t(\\\"showInfo"
+  },
+  {
+    "term": "costPrice",
+    "context": ": \\\"16\\\",\\n      md: \\\"4\\\"\\n    }\\n  }, [_c(\\\"label\\\", {\\n    staticStyle: {\\n      \\\"font-size\\\": \\\"14px\\\",\\n      \\\"margin-bottom\\\": \\\"12px\\\"\\n    },\\n    attrs: {\\n      for: \\\"costPrice\\\"\\n    }\\n  }, [_vm._v(\\\" \\\" + _vm._s(_vm.$t(\\\"costPrice\\\")) + \\\" \\\"), _c(\\\"feather-icon\\\", {\\n    directives: [{\\n      name: \\\"b-tooltip\\\",\\n      rawName: \\\"v-b-tooltip.hover\\\",\\n      value: _vm.$t(\\\"showInfo\\\"),\\n      expression: \\\"$t('showInfo')\\\",\\n      modifiers: {\\n        hover: true\\n      }\\n    }],\\n    staticClass: \\\"mx-25 clickable\\\",\\n    attrs: {\\n      icon: \\\"InfoIcon\\\"\\n    },\\n    on: {\\n      click: () => {\\n        _vm.goToStep(16);\\n      }\\n    }\\n  })], 1), _c(\\\"g-fi"
+  },
+  {
+    "term": "costPrice",
+    "context": "n    staticStyle: {\\n      \\\"font-size\\\": \\\"14px\\\",\\n      \\\"margin-bottom\\\": \\\"12px\\\"\\n    },\\n    attrs: {\\n      for: \\\"costPrice\\\"\\n    }\\n  }, [_vm._v(\\\" \\\" + _vm._s(_vm.$t(\\\"costPrice\\\")) + \\\" \\\"), _c(\\\"feather-icon\\\", {\\n    directives: [{\\n      name: \\\"b-tooltip\\\",\\n      rawName: \\\"v-b-tooltip.hover\\\",\\n      value: _vm.$t(\\\"showInfo\\\"),\\n      expression: \\\"$t('showInfo')\\\",\\n      modifiers: {\\n        hover: true\\n      }\\n    }],\\n    staticClass: \\\"mx-25 clickable\\\",\\n    attrs: {\\n      icon: \\\"InfoIcon\\\"\\n    },\\n    on: {\\n      click: () => {\\n        _vm.goToStep(16);\\n      }\\n    }\\n  })], 1), _c(\\\"g-field\\\", {\\n    attrs: {\\n      value: _vm.store.costPrice,"
+  },
+  {
+    "term": "costPrice",
+    "context": "{\\n      icon: \\\"InfoIcon\\\"\\n    },\\n    on: {\\n      click: () => {\\n        _vm.goToStep(16);\\n      }\\n    }\\n  })], 1), _c(\\\"g-field\\\", {\\n    attrs: {\\n      value: _vm.store.costPrice,\\n      disabled: this.profile.isAdmin === false && _vm.validatePurchItem,\\n      rules: \\\"required\\\",\\n      type: \\\"number\\\"\\n    },\\n    on: {\\n      \\\"update:value\\\": function ($event) {\\n        return _vm.$set(_vm.store, \\\"costPrice\\\", $event);\\n      }\\n    }\\n  })], 1) : _vm._e()], 1), _c(\\\"b-row\\\", [_c(\\\"b-col\\\", {\\n    staticClass: \\\"d-flex justify-content-end\\\",\\n    attrs: {\\n      cols: \\\"12\\\"\\n    }\\n  }, [_c(\\\"b-button\\\", {\\n    attrs: {\\n      variant: \\\"primary\\\"\\n    },\\n    o"
+  },
+  {
+    "term": "costPrice",
+    "context": "&& _vm.validatePurchItem,\\n      rules: \\\"required\\\",\\n      type: \\\"number\\\"\\n    },\\n    on: {\\n      \\\"update:value\\\": function ($event) {\\n        return _vm.$set(_vm.store, \\\"costPrice\\\", $event);\\n      }\\n    }\\n  })], 1) : _vm._e()], 1), _c(\\\"b-row\\\", [_c(\\\"b-col\\\", {\\n    staticClass: \\\"d-flex justify-content-end\\\",\\n    attrs: {\\n      cols: \\\"12\\\"\\n    }\\n  }, [_c(\\\"b-button\\\", {\\n    attrs: {\\n      variant: \\\"primary\\\"\\n    },\\n    on: {\\n      click: _vm.addStoreToItem\\n    }\\n  }, [_vm._v(\\\" \\\" + _vm._s(_vm.store.storeId ? _vm.$t(\\\"editStore\\\") : _vm.$t(\\\"addStore\\\")) + \\\" \\\")])], 1)], 1), _c(\\\"b-row\\\", [_c(\\\"b-col\\\", {\\n    staticClass: \\\"medium-window\\\",\\n    attr"
+  },
+  {
+    "term": "costPrice",
+    "context": "t);\\n            },\\n            input: v => {\\n              item.requiredQuantity = parseFloat(v);\\n              item.totalCostPrice = _vm.fraction(item.requiredQuantity * item.costPrice);\\n            }\\n          }\\n        })], 1)];\\n      }\\n    }, {\\n      key: \\\"cell(notes)\\\",\\n      fn: function ({\\n        item\\n      }) {\\n        return [_c(\\\"div\\\", {\\n          staticClass: \\\"text-nowrap\\\"\\n        }, [_c(\\\"g-field\\\", {\\n          staticClass: \\\"my-0\\\",\\n          attrs: {\\n            size: \\\"sm\\\",\\n            id: \\\"textarea\\\",\\n            value: item.notes,\\n            label: \\\"Notes\\\"\\n          },\\n          on: {\\n            \\\"update:value\\\": function ($even"
+  },
+  {
+    "term": "costPrice",
+    "context": "    },\\n      proxy: true\\n    }, {\\n      key: \\\"foot(quantity)\\\",\\n      fn: function () {\\n        return [_c(\\\"p\\\")];\\n      },\\n      proxy: true\\n    }, {\\n      key: \\\"foot(costPrice)\\\",\\n      fn: function () {\\n        return [_c(\\\"p\\\")];\\n      },\\n      proxy: true\\n    }, {\\n      key: \\\"foot(totalCostPrice)\\\",\\n      fn: function () {\\n        return [_vm._v(\\\" \\\" + _vm._s(_vm.totalCosts) + \\\" \\\")];\\n      },\\n      proxy: true\\n    }, {\\n      key: \\\"foot(notes)\\\",\\n      fn: function () {\\n        return [_c(\\\"p\\\")];\\n      },\\n      proxy: true\\n    }], null, false, 3457793143)\\n  })], 1)], 1)], 1)], 1) : _vm._e(), _vm.currentBranch.activityType === \\\"Restaurant\\\" "
+  }
+]

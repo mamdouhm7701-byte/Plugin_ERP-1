@@ -1,0 +1,18 @@
+{
+  "costPolicy": "PricesAverage",
+  "path": "Item Master",
+  "followUp": "purchase",
+  "taxScope": "Exempt item; taxable configurations remain unexecuted",
+  "journal": "0753d81c-4ac",
+  "caseId": "COST-V2-OPEN-01",
+  "failureType": "org.openqa.selenium.WebDriverException",
+  "steps": [],
+  "group": "Opening Balance & Cost Initialization",
+  "taxPolicy": "NetBased",
+  "blockedChecks": [
+    "Cost History source/count and orphan checks not qualified",
+    "Intermediate weighted-average precision not confirmed",
+    "Other warehouse/branch controls and cross-report valuation not qualified"
+  ],
+  "status": "Failed \u2013 pending evidence classification"
+}

@@ -1,0 +1,31 @@
+{
+  "code": "1",
+  "notes": "COST_V2_TEST-opening-voucher-d3dd0745-536",
+  "isOpening": true,
+  "exchangeDestinationType": "Agents",
+  "storeId": "446859f8507476cf",
+  "transactionDate": "2026-12-01T00:00:00",
+  "transactionTime": "15:58:33",
+  "selectedDestinationId": "31a61b90a98f0539",
+  "transactionType": "AdditionOrder",
+  "createdUserName": "admin",
+  "isPosted": false,
+  "id": "0339d44d3720e2c2",
+  "lines": [{
+    "lineSerial": 1,
+    "unitEnglishName": "COST_V2_TEST-unit-2-73306ba3-49d",
+    "quantity": 10,
+    "salesPrice": 100,
+    "costPrice": 100,
+    "storeId": "446859f8507476cf",
+    "itemArabicName": "COST_V2_TEST-case-1-uom-v-73306ba3-49d",
+    "itemId": "e4322089db8b2077",
+    "total": 1000,
+    "mainUnitBarcode": "ST8791c76ca87d4f168845f2f26b5d6088",
+    "price": 0,
+    "unitConversionRate": 10,
+    "unitId": "efa67457e0b078aa",
+    "unitArabicName": "COST_V2_TEST-unit-2-73306ba3-49d",
+    "itemEnglishName": "COST_V2_TEST-case-1-uom-v-73306ba3-49d"
+  }]
+}

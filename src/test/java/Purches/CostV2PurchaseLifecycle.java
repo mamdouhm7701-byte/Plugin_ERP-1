@@ -23,6 +23,20 @@ public final class CostV2PurchaseLifecycle {
     private List<Map<String, Object>> transactions;
     private TaxPolicy currentTax;
     private boolean taxable;
+
+    PurchaseTestData.Record openingFollowUp(PurchaseModulePage page, PurchaseTestData data,
+            PurchaseTestData.Record item, String marker, Path output) throws Exception {
+        return openingFollowUp(page,data,item,marker,output,"50","20");
+    }
+    PurchaseTestData.Record openingFollowUp(PurchaseModulePage page,PurchaseTestData data,
+            PurchaseTestData.Record item,String marker,Path output,String quantity,String price) throws Exception {
+        currentOutput = output;
+        transactions = new ArrayList<>();
+        currentTax = TaxPolicy.NET_BASED;
+        taxable = false;
+        return create(page, data, item, data.supplier(), data.agent(), marker, quantity, price,
+                LocalDate.now(ZoneId.of("Africa/Cairo")));
+    }
     @DataProvider
     public Object[][] configurations() {
         var rows = new ArrayList<Object[]>();

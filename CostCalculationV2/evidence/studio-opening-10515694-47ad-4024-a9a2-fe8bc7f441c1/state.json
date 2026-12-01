@@ -1,0 +1,12 @@
+{
+  "localId": "56190812-3cd2-465d-bd37-e9f848d5b5e9",
+  "active": false,
+  "phase": "blocked",
+  "passed": 0,
+  "failed": 1,
+  "skipped": 0,
+  "totalCases": null,
+  "stopRequested": false,
+  "workspaceBusy": false,
+  "problem": ""
+}

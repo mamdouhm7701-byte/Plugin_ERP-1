@@ -1,0 +1,11 @@
+{
+  "loginFieldVisible": true,
+  "elapsedSeconds": 143.9,
+  "lastScriptResponseByHost": {
+    "test.plugin-erp.com": 143.4,
+    "cdnjs.cloudflare.com": 3.9,
+    "cdn.jsdelivr.net": 3.6,
+    "use.fontawesome.com": 14.9
+  },
+  "credentialsEntered": false
+}

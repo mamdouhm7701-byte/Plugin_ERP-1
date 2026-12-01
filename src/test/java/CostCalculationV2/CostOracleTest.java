@@ -82,4 +82,26 @@ public final class CostOracleTest {
     public void purchaseTaxCostMatchesConfirmedExamples(String policy, String price, String cost) {
         equal(purchaseUnitCost(policy, n(price), n("15")), cost);
     }
+
+    @DataProvider
+    public Object[][] openingBaselines() {
+        return new Object[][] {
+            {Policy.AVERAGE, "10", "13.333333", "400", "1600"},
+            {Policy.LAST_PRICE, "10", "20", "600", "2400"},
+            {Policy.AVERAGE, "15", "16.666667", "500", "2000"},
+            {Policy.LAST_PRICE, "15", "20", "600", "2400"}};
+    }
+
+    @Test(dataProvider = "openingBaselines", groups = {"cost-v2", "Opening Balance & Cost Initialization"})
+    public void openingReferenceRetainsPrecisionUntilFinalTotals(Policy policy, String openingCost,
+            String average, String cogs, String value) {
+        var result = openingReference(policy, n("100"), n(openingCost), n("50"), n("20"), n("30"));
+        equal(result.quantity(), "120");
+        equal(result.displayedUnitCost(), average);
+        equal(result.saleCost(), cogs);
+        equal(result.inventoryValue(), value);
+        var beforeSale = openingReference(policy, n("100"), n(openingCost), n("50"), n("20"), n("0"));
+        equal(beforeSale.quantity(), "150");
+        equal(beforeSale.saleCost(), "0");
+    }
 }

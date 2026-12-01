@@ -1,0 +1,34 @@
+{
+  "/AdditionOrders": [
+    "post",
+    "put"
+  ],
+  "/AdditionOrders/{id}": [
+    "get",
+    "delete"
+  ],
+  "/AdditionOrders/opening-addition-order/{storeId}": [
+    "get"
+  ],
+  "/CostCenters": [
+    "post",
+    "get",
+    "put"
+  ],
+  "/CostCenters/{id}": [
+    "get",
+    "delete"
+  ],
+  "/CostCenters/lookup": [
+    "get"
+  ],
+  "/CostCenters/tree": [
+    "get"
+  ],
+  "/CostCenters/getByType": [
+    "get"
+  ],
+  "/Vouchers/hasOpening-voucher": [
+    "get"
+  ]
+}

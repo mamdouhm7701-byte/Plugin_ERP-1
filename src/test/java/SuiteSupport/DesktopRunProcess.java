@@ -23,6 +23,15 @@ final class DesktopRunProcess {
         request.put("stocktaking", choice.business().stocktaking().name());
         request.put("additionalTax", choice.business().additionalTax());
         request.put("level", choice.level());
+        var openingScope=CostV2OpeningSelection.requested(choice.level());
+        var testNames=CostV2OpeningSelection.requested(choice.level(),"costv2.suite.contexts");
+        if(testNames!=null && openingScope!=null) throw new IllegalArgumentException("Choose one Cost V2 context filter");
+        if(testNames!=null) request.put("costV2TestNames",testNames);
+        if(openingScope!=null) {
+            request.put("costV2OpeningPaths",openingScope);
+            String recipes=System.getProperty("costv2.opening.selection","");
+            if(!recipes.isBlank())request.put("costV2OpeningRecipes",recipes);
+        }
         request.put("execution", choice.execution());
         request.put("workers", choice.workers());
         request.put("resourceProtection", choice.resourceProtection());

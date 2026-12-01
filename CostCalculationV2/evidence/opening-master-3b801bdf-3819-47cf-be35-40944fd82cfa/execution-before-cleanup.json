@@ -1,0 +1,23 @@
+{
+  "costPolicy": "PricesAverage",
+  "taxScope": "Exempt item; taxable configurations remain unexecuted",
+  "ownedBranch": "business-934e4a408dcf61f7",
+  "steps": [],
+  "beforeOpening": {
+    "identity": "COST_V2_TEST-opening-07683b32-1e1",
+    "state": "New unique native form; no saved item yet"
+  },
+  "taxPolicy": "NetBased",
+  "path": "Item Master",
+  "followUp": "purchase",
+  "journal": "07683b32-1e1",
+  "caseId": "COST-V2-OPEN-01",
+  "failureType": "org.openqa.selenium.TimeoutException",
+  "group": "Opening Balance & Cost Initialization",
+  "blockedChecks": [
+    "Cost History source/count and orphan checks not qualified",
+    "Intermediate weighted-average precision not confirmed",
+    "Other warehouse/branch controls and cross-report valuation not qualified"
+  ],
+  "status": "Failed \u2013 pending evidence classification"
+}

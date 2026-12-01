@@ -1,0 +1,123 @@
+{
+  "costPolicy": "PricesAverage",
+  "continuedFrom": "CostCalculationV2/evidence/opening-master-0b7cf083-f36e-41bc-82f8-664022036800/execution-before-cleanup.json",
+  "taxScope": "Exempt item; taxable configurations remain unexecuted",
+  "expectedUnitCostBeforeSystemRounding": 13.333333,
+  "purchase": {
+    "agentId": "9934232dc5235338",
+    "code": "1",
+    "notes": "COST_V2_TEST-opening-e3952b7e-4cd-purchase",
+    "totalTaxes": 0,
+    "dealerId": "13c1835a35091459",
+    "isOpening": false,
+    "storeId": "fc4c2ebe9a02dbed",
+    "transactionDate": "2026-12-01T00:00:00",
+    "transactionTime": "10:32:27",
+    "uuid": "a643c3b4-69f0-4c49-b57f-58a8b2eb0ea3",
+    "paymentType": "Credit",
+    "discountPercentage": 0,
+    "transactionType": "Purch",
+    "total": 1000,
+    "createdUserName": "admin",
+    "isPosted": false,
+    "id": "80a6a502473ba1c4",
+    "lines": [{
+      "lineSerial": 1,
+      "unitEnglishName": "COST_V2_TEST-unit-1-e3952b7e-4cd",
+      "quantity": 50,
+      "costPrice": 10,
+      "isTaxable": true,
+      "storeId": "fc4c2ebe9a02dbed",
+      "itemArabicName": "COST_V2_TEST-opening-e3952b7e-4cd",
+      "discountPercentage": 0,
+      "itemId": "f0c19a8c9347077e",
+      "total": 1000,
+      "mainUnitBarcode": "CV2e3952b7e4cd",
+      "price": 20,
+      "unitConversionRate": 1,
+      "unitId": "05e72ff67b2747fc",
+      "unitArabicName": "COST_V2_TEST-unit-1-e3952b7e-4cd",
+      "net": 1000,
+      "discountValue": 0,
+      "itemEnglishName": "COST_V2_TEST-opening-e3952b7e-4cd"
+    }],
+    "net": 1000,
+    "discountValue": 0,
+    "netBeforeTaxes": 1000
+  },
+  "ownedBranch": "business-000273e148a33b60",
+  "expectedInventoryValue": 2000,
+  "steps": [
+    {
+      "phase": "after-opening",
+      "expectedQuantity": "100",
+      "expectedCost": "10",
+      "actualStock": {
+        "itemId": "f0c19a8c9347077e",
+        "storeArabicName": "COST_V2_TEST-store-1-e3952b7e-4cd",
+        "currentBalance": 100,
+        "minimumLimit": 0,
+        "costPrice": 10,
+        "storeEnglishName": "COST_V2_TEST-store-1-e3952b7e-4cd",
+        "reorderLimit": 0,
+        "isActive": true,
+        "storeId": "fc4c2ebe9a02dbed",
+        "itemPlace": "QA",
+        "openingBalance": 100,
+        "storeCode": "93"
+      }
+    },
+    {
+      "phase": "before-purchase",
+      "expectedQuantity": "100",
+      "expectedCost": "10",
+      "actualStock": {
+        "itemId": "f0c19a8c9347077e",
+        "storeArabicName": "COST_V2_TEST-store-1-e3952b7e-4cd",
+        "currentBalance": 100,
+        "minimumLimit": 0,
+        "costPrice": 10,
+        "storeEnglishName": "COST_V2_TEST-store-1-e3952b7e-4cd",
+        "reorderLimit": 0,
+        "isActive": true,
+        "storeId": "fc4c2ebe9a02dbed",
+        "itemPlace": "QA",
+        "openingBalance": 100,
+        "storeCode": "93"
+      }
+    },
+    {
+      "phase": "after-purchase",
+      "expectedQuantity": "150",
+      "actualStock": {
+        "itemId": "f0c19a8c9347077e",
+        "storeArabicName": "COST_V2_TEST-store-1-e3952b7e-4cd",
+        "currentBalance": 150,
+        "minimumLimit": 0,
+        "costPrice": 13.333333,
+        "storeEnglishName": "COST_V2_TEST-store-1-e3952b7e-4cd",
+        "reorderLimit": 0,
+        "isActive": true,
+        "storeId": "fc4c2ebe9a02dbed",
+        "itemPlace": "QA",
+        "openingBalance": 100,
+        "storeCode": "93"
+      }
+    }
+  ],
+  "taxPolicy": "NetBased",
+  "path": "Item Master",
+  "followUp": "purchase",
+  "journal": "e3952b7e-4cd",
+  "historyVerification": "User-approved functional proxy: reconciled stock/cost/historical transaction values; database rows not inspected",
+  "cleanup": "Retained owned journal",
+  "caseId": "COST-V2-OPEN-01",
+  "branchCleanup": "Retained under ownership/recovery guards",
+  "expectedCOGS": 0,
+  "group": "Opening Balance & Cost Initialization",
+  "blockedChecks": [
+    "Intermediate weighted-average precision not confirmed",
+    "Other warehouse/branch controls and cross-report valuation not qualified"
+  ],
+  "status": "Blocked"
+}

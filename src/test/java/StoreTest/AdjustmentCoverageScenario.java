@@ -56,11 +56,10 @@ public abstract class AdjustmentCoverageScenario extends BaseTest {
         var stored = documents.read(draft);
         Assert.assertEquals(stored.get("storeId"), refs.store(1).id());
         page.dismissSuccess();
-        page.open("inventory", "محضر الجرد");
-        page.rowAction(stored.get("code").toString(), "close");
+        var draftPage = new Plugin_ERP.System_Modules.Login.StoreModel.StocktakingDraftPage(driver);
+        draftPage.openCloseDialog(stored.get("code").toString());
         closeAttempted = true;
-        page.click(By.cssSelector(".modal.show button[data-action-type='save']"));
-        page.confirm(true);
+        draftPage.confirmClosing();
         new WebDriverWait(driver, Duration.ofSeconds(40))
                 .until(d -> Boolean.TRUE.equals(documents.read(draft).get("isComplete")));
         refs.awaitOriginalSession();

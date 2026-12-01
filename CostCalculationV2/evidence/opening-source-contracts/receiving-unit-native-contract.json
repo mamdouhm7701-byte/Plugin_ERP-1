@@ -1,0 +1,46 @@
+{
+  "asset": "/js/src_pages_Stores_AdditionOrder_Edit_vue.js",
+  "findings": [
+    {
+      "term": "cell(unitId)",
+      "count": 0,
+      "contexts": []
+    },
+    {
+      "term": "cell(unitArabicName)",
+      "count": 0,
+      "contexts": []
+    },
+    {
+      "term": "changedUnit",
+      "count": 0,
+      "contexts": []
+    },
+    {
+      "term": "unitConversionRate",
+      "count": 2,
+      "contexts": [
+        "urn {\n          lineSerial: item.lineSerial,\n          storeId: item.storeId,\n          itemId: item.itemId,\n          unitId: item.unitId,\n          unitConversionRate: item.unitConversionRate,\n          quantity: item.quantity,\n          price: item.price,\n          total: item.total,\n          serial: item.serial || null,\n          carStatus: item.carStatus || null,\n          carColorId: item.carColorId || null,\n          attachmentDetails: item.attachmentDetails || [],\n          costPrice: item.costPrice,\n          discountPercentage: item.discountPercentage,\n          discountValue: item.discountValue,\n          net: item.net,\n          notes: item.notes\n        };\n      });\n\n      // remove unneeded properities from model payments\n      model.payments = model.payments.map(item => {\n        return {\n  ",
+        "l: item.lineSerial,\n          storeId: item.storeId,\n          itemId: item.itemId,\n          unitId: item.unitId,\n          unitConversionRate: item.unitConversionRate,\n          quantity: item.quantity,\n          price: item.price,\n          total: item.total,\n          serial: item.serial || null,\n          carStatus: item.carStatus || null,\n          carColorId: item.carColorId || null,\n          attachmentDetails: item.attachmentDetails || [],\n          costPrice: item.costPrice,\n          discountPercentage: item.discountPercentage,\n          discountValue: item.discountValue,\n          net: item.net,\n          notes: item.notes\n        };\n      });\n\n      // remove unneeded properities from model payments\n      model.payments = model.payments.map(item => {\n        return {\n          lineSerial: item."
+      ]
+    },
+    {
+      "term": "unitArabicName",
+      "count": 10,
+      "contexts": [
+        "            };\n            });\n            const units = item.subUnits;\n            units.push({\n              unitId: item.mainUnitId,\n              unitArabicName: item.mainUnitArabicName,\n              unitEnglishName: item.mainUnitEnglishName,\n              salesPrice: item.salesPrice,\n              minSalesPrice: item.minSalesPrice,\n              conversionRate: 1,\n              maxSalesPrice: item.maxSalesPrice,\n              barcode: item.mainUnitBarcode,\n              isMain: true\n            });\n            itemArr.push({\n              ...item,\n              itemArabicName: item.arabicName,\n              itemEnglishName: item.englishName,\n              unitId: item.mainUnitId,\n              itemCode: item.code,\n              storeId: this.storeId,\n              itemId: item.id,\n              qu",
+        "ata[0];\n        if (!item || !item.id) return;\n        const units = item.subUnits;\n        units.push({\n          unitId: item.mainUnitId,\n          unitArabicName: item.mainUnitArabicName,\n          unitEnglishName: item.mainUnitEnglishName,\n          salesPrice: item.salesPrice,\n          minSalesPrice: item.minSalesPrice,\n          maxSalesPrice: item.maxSalesPrice,\n          barcode: item.mainUnitBarcode,\n          isMain: true\n        });\n        const store = item.stores.find(val => val.storeId === this.storeId) || {\n          currentBalance: 0,\n          costprice: 0\n        };\n        const baseCostPrice = Number(store.costPrice || 0);\n        if (pageData && pageData.length > 0) {\n          this.addItems([{\n            itemArabicName: item.arabicName,\n            itemEnglishName: item.englishN",
+        "placeholder: \"unit\",\n            value: item.unitId,\n            options: item.units,\n            clearable: false,\n            label: _vm.isRight ? \"unitArabicName\" : \"unitEnglishName\",\n            dir: _vm.isRight ? \"rtl\" : \"ltr\"\n          },\n          on: {\n            \"update:value\": function ($event) {\n              return _vm.$set(item, \"unitId\", $event);\n            },\n            change: v => {\n              item.price = v.salesPrice;\n              item.costPrice = v.costPrice;\n            }\n          }\n        })];\n      }\n    }, {\n      key: \"cell(actions)\",\n      fn: function ({\n        item\n      }) {\n        return [_c(\"div\", {\n          staticClass: \"quantity-input text-nowrap\"\n        }, [_c(\"b-input-group\", {\n          attrs: {\n            size: \"sm\"\n          }\n        }, [_c(\"b-input-g",
+        "em-id\": \"unitId\",\n            placeholder: \"unit\",\n            value: item.unitId,\n            options: item.units,\n            label: _vm.isRight ? \"unitArabicName\" : \"unitEnglishName\",\n            dir: _vm.isRight ? \"rtl\" : \"ltr\"\n          },\n          on: {\n            \"update:value\": function ($event) {\n              return _vm.$set(item, \"unitId\", $event);\n            },\n            change: v => {\n              const selectedUnit = v && v.unitId !== undefined ? v : item.units.find(unit => String(unit.unitId) === String(item.unitId));\n              const conversionRate = Number(selectedUnit && selectedUnit.conversionRate) || 1;\n              item.costPrice = _vm.fraction(item.baseCostPrice * conversionRate);\n              item.price = item.costPrice;\n              _vm.computeTotal({\n                "
+      ]
+    },
+    {
+      "term": "label: this.$t('unit')",
+      "count": 2,
+      "contexts": [
+        "thStyle: {\n          width: ['lg', 'xl'].indexOf(this.currentBreakPoint) > -1 ? '35%' : '60%'\n        }\n      }, {\n        key: 'mainUnitId',\n        label: this.$t('unit'),\n        sortable: true,\n        thStyle: {\n          width: ['lg', 'xl'].indexOf(this.currentBreakPoint) > -1 ? '10%' : '20%'\n        }\n      }, {\n        key: 'count',\n        label: this.$t('Count'),\n        sortable: false,\n        thStyle: {\n          width: ['lg', 'xl'].indexOf(this.currentBreakPoint) > -1 ? '5%' : '50%'\n        },\n        formatter: (value, key, item) => {\n          item.convertedBalance = item.currentBalance / (item.units.find(u => u.unitId === item.unitId).conversionRate || 1);\n          return this.fraction(item.convertedBalance);\n        }\n      }, {\n        key: 'salesPrice',\n        label: this.$t('Price'),\n    ",
+        ": false,\n        thStyle: {\n          width: '300px'\n        },\n        tdClass: ['nameTd', 'td-width']\n      }, {\n        key: 'mainUnitId',\n        label: this.$t('unit'),\n        sortable: false,\n        thStyle: {\n          width: '200px'\n        },\n        tdClass: ['td-width']\n      }, {\n        key: 'quantity',\n        label: this.$t('Count'),\n        sortable: false,\n        thStyle: {\n          width: '200px'\n        }\n      }, {\n        key: 'costPrice',\n        label: this.$t('costPrice'),\n        sortable: false,\n        thStyle: {\n          width: '200px'\n        },\n        tdClass: this.showCostPrice ? '' : 'd-none',\n        thClass: this.showCostPrice ? '' : 'd-none'\n      }, {\n        key: 'total',\n        label: this.$t('total'),\n        sortable: false,\n        thStyle: {\n          width: '200"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,689 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="59" passed="59" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-01T16:11:30 EET" name="Command line suite" finished-at="2026-12-01T16:11:34 EET" duration-ms="3945">
+    <groups>
+      <group name="cost-v2">
+        <method signature="CostOracleTest.openingReferenceRetainsPrecisionUntilFinalTotals(CostCalculationV2.CostOracle$Policy,java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:CostCalculationV2.CostOracleTest@12bd8a64]" name="openingReferenceRetainsPrecisionUntilFinalTotals" class="CostCalculationV2.CostOracleTest"/>
+      </group> <!-- cost-v2 -->
+      <group name="Opening Balance &amp; Cost Initialization">
+        <method signature="CostOracleTest.openingReferenceRetainsPrecisionUntilFinalTotals(CostCalculationV2.CostOracle$Policy,java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:CostCalculationV2.CostOracleTest@12bd8a64]" name="openingReferenceRetainsPrecisionUntilFinalTotals" class="CostCalculationV2.CostOracleTest"/>
+      </group> <!-- Opening Balance & Cost Initialization -->
+    </groups>
+    <test started-at="2026-12-01T16:11:30 EET" name="Command line test" finished-at="2026-12-01T16:11:34 EET" duration-ms="3945">
+      <class name="StoreTest.StoreCleanupTest">
+        <test-method signature="acceptsMissingDeleteOnlyAfterReadConfirmsAbsence()[pri:0, instance:StoreTest.StoreCleanupTest@56303b57]" started-at="2026-12-01T16:11:31 EET" name="acceptsMissingDeleteOnlyAfterReadConfirmsAbsence" finished-at="2026-12-01T16:11:31 EET" duration-ms="20" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- acceptsMissingDeleteOnlyAfterReadConfirmsAbsence -->
+        <test-method signature="acceptsVerifiedMissingMasterDefaultDto()[pri:0, instance:StoreTest.StoreCleanupTest@56303b57]" started-at="2026-12-01T16:11:31 EET" name="acceptsVerifiedMissingMasterDefaultDto" finished-at="2026-12-01T16:11:31 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- acceptsVerifiedMissingMasterDefaultDto -->
+        <test-method signature="acceptsVerifiedMissingMovementDefaultDto()[pri:0, instance:StoreTest.StoreCleanupTest@56303b57]" started-at="2026-12-01T16:11:31 EET" name="acceptsVerifiedMissingMovementDefaultDto" finished-at="2026-12-01T16:11:31 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- acceptsVerifiedMissingMovementDefaultDto -->
+        <test-method signature="cleansManufacturingWithoutNotesUsingOwnedStoreAndItems()[pri:0, instance:StoreTest.StoreCleanupTest@56303b57]" started-at="2026-12-01T16:11:31 EET" name="cleansManufacturingWithoutNotesUsingOwnedStoreAndItems" finished-at="2026-12-01T16:11:31 EET" duration-ms="46" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleansManufacturingWithoutNotesUsingOwnedStoreAndItems -->
+        <test-method signature="deletesOwnedMovementBeforeItsItemsAndStores()[pri:0, instance:StoreTest.StoreCleanupTest@56303b57]" started-at="2026-12-01T16:11:31 EET" name="deletesOwnedMovementBeforeItsItemsAndStores" finished-at="2026-12-01T16:11:31 EET" duration-ms="47" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- deletesOwnedMovementBeforeItsItemsAndStores -->
+        <test-method signature="fixtureCallStillRejectsAnActualBranchChangeBeforeMutation()[pri:0, instance:StoreTest.StoreCleanupTest@56303b57]" started-at="2026-12-01T16:11:31 EET" name="fixtureCallStillRejectsAnActualBranchChangeBeforeMutation" finished-at="2026-12-01T16:11:31 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- fixtureCallStillRejectsAnActualBranchChangeBeforeMutation -->
+        <test-method signature="fixtureCallStillRejectsAnActualOriginChangeBeforeMutation()[pri:0, instance:StoreTest.StoreCleanupTest@56303b57]" started-at="2026-12-01T16:11:31 EET" name="fixtureCallStillRejectsAnActualOriginChangeBeforeMutation" finished-at="2026-12-01T16:11:31 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- fixtureCallStillRejectsAnActualOriginChangeBeforeMutation -->
+        <test-method signature="fixtureCallWaitsForOriginalBranchToHydrateAfterNavigation()[pri:0, instance:StoreTest.StoreCleanupTest@56303b57]" started-at="2026-12-01T16:11:31 EET" name="fixtureCallWaitsForOriginalBranchToHydrateAfterNavigation" finished-at="2026-12-01T16:11:32 EET" duration-ms="1045" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- fixtureCallWaitsForOriginalBranchToHydrateAfterNavigation -->
+        <test-method signature="postedInventoryFixtureCreatesOnlyTheStoreItsAuditNeeds()[pri:0, instance:StoreTest.StoreCleanupTest@56303b57]" started-at="2026-12-01T16:11:32 EET" name="postedInventoryFixtureCreatesOnlyTheStoreItsAuditNeeds" finished-at="2026-12-01T16:11:32 EET" duration-ms="47" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- postedInventoryFixtureCreatesOnlyTheStoreItsAuditNeeds -->
+        <test-method signature="refusesTrackingUnownedRecord()[pri:0, instance:StoreTest.StoreCleanupTest@56303b57]" started-at="2026-12-01T16:11:32 EET" name="refusesTrackingUnownedRecord" finished-at="2026-12-01T16:11:32 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- refusesTrackingUnownedRecord -->
+        <test-method signature="rejectsMissingDeleteWhenOwnedRecordStillExists()[pri:0, instance:StoreTest.StoreCleanupTest@56303b57]" started-at="2026-12-01T16:11:32 EET" name="rejectsMissingDeleteWhenOwnedRecordStillExists" finished-at="2026-12-01T16:11:32 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectsMissingDeleteWhenOwnedRecordStillExists -->
+        <test-method signature="resumesPendingStoreCreationFromDurableJournal()[pri:0, instance:StoreTest.StoreCleanupTest@56303b57]" started-at="2026-12-01T16:11:32 EET" name="resumesPendingStoreCreationFromDurableJournal" finished-at="2026-12-01T16:11:32 EET" duration-ms="18" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- resumesPendingStoreCreationFromDurableJournal -->
+        <test-method signature="retainsStockDependenciesWhenMovementDeletionFails()[pri:0, instance:StoreTest.StoreCleanupTest@56303b57]" started-at="2026-12-01T16:11:32 EET" name="retainsStockDependenciesWhenMovementDeletionFails" finished-at="2026-12-01T16:11:33 EET" duration-ms="54" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- retainsStockDependenciesWhenMovementDeletionFails -->
+      </class> <!-- StoreTest.StoreCleanupTest -->
+      <class name="CostCalculationV2.CostOracleTest">
+        <test-method signature="acceptedTransferConservesValueAtSourceCost()[pri:0, instance:CostCalculationV2.CostOracleTest@12bd8a64]" started-at="2026-12-01T16:11:30 EET" name="acceptedTransferConservesValueAtSourceCost" finished-at="2026-12-01T16:11:30 EET" duration-ms="36" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- acceptedTransferConservesValueAtSourceCost -->
+        <test-method signature="ambiguousHistoryIsRejected()[pri:0, instance:CostCalculationV2.CostOracleTest@12bd8a64]" started-at="2026-12-01T16:11:30 EET" name="ambiguousHistoryIsRejected" finished-at="2026-12-01T16:11:30 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ambiguousHistoryIsRejected -->
+        <test-method signature="bomUsesComponentQuantitiesAndYield()[pri:0, instance:CostCalculationV2.CostOracleTest@12bd8a64]" started-at="2026-12-01T16:11:30 EET" name="bomUsesComponentQuantitiesAndYield" finished-at="2026-12-01T16:11:30 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- bomUsesComponentQuantitiesAndYield -->
+        <test-method signature="historicalEditAndDelete(CostCalculationV2.CostOracle$Policy,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:CostCalculationV2.CostOracleTest@12bd8a64]" started-at="2026-12-01T16:11:30 EET" name="historicalEditAndDelete" data-provider="policies" finished-at="2026-12-01T16:11:30 EET" duration-ms="6" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[AVERAGE]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[15]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[20]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[10]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- historicalEditAndDelete -->
+        <test-method signature="historicalEditAndDelete(CostCalculationV2.CostOracle$Policy,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:CostCalculationV2.CostOracleTest@12bd8a64]" started-at="2026-12-01T16:11:30 EET" name="historicalEditAndDelete" data-provider="policies" finished-at="2026-12-01T16:11:30 EET" duration-ms="2" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[LAST_PRICE]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[20]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[30]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[10]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- historicalEditAndDelete -->
+        <test-method signature="negativeSaleRetainsLastKnownUnitCost()[pri:0, instance:CostCalculationV2.CostOracleTest@12bd8a64]" started-at="2026-12-01T16:11:30 EET" name="negativeSaleRetainsLastKnownUnitCost" finished-at="2026-12-01T16:11:30 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- negativeSaleRetainsLastKnownUnitCost -->
+        <test-method signature="openingReferenceRetainsPrecisionUntilFinalTotals(CostCalculationV2.CostOracle$Policy,java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:CostCalculationV2.CostOracleTest@12bd8a64]" started-at="2026-12-01T16:11:30 EET" name="openingReferenceRetainsPrecisionUntilFinalTotals" data-provider="openingBaselines" finished-at="2026-12-01T16:11:30 EET" duration-ms="4" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[AVERAGE]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[10]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[13.333333]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[400]]>
+              </value>
+            </param>
+            <param index="4">
+              <value>
+                <![CDATA[1600]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- openingReferenceRetainsPrecisionUntilFinalTotals -->
+        <test-method signature="openingReferenceRetainsPrecisionUntilFinalTotals(CostCalculationV2.CostOracle$Policy,java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:CostCalculationV2.CostOracleTest@12bd8a64]" started-at="2026-12-01T16:11:30 EET" name="openingReferenceRetainsPrecisionUntilFinalTotals" data-provider="openingBaselines" finished-at="2026-12-01T16:11:30 EET" duration-ms="2" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[LAST_PRICE]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[10]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[20]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[600]]>
+              </value>
+            </param>
+            <param index="4">
+              <value>
+                <![CDATA[2400]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- openingReferenceRetainsPrecisionUntilFinalTotals -->
+        <test-method signature="openingReferenceRetainsPrecisionUntilFinalTotals(CostCalculationV2.CostOracle$Policy,java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:CostCalculationV2.CostOracleTest@12bd8a64]" started-at="2026-12-01T16:11:30 EET" name="openingReferenceRetainsPrecisionUntilFinalTotals" data-provider="openingBaselines" finished-at="2026-12-01T16:11:30 EET" duration-ms="2" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[AVERAGE]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[15]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[16.666667]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[500]]>
+              </value>
+            </param>
+            <param index="4">
+              <value>
+                <![CDATA[2000]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- openingReferenceRetainsPrecisionUntilFinalTotals -->
+        <test-method signature="openingReferenceRetainsPrecisionUntilFinalTotals(CostCalculationV2.CostOracle$Policy,java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:CostCalculationV2.CostOracleTest@12bd8a64]" started-at="2026-12-01T16:11:30 EET" name="openingReferenceRetainsPrecisionUntilFinalTotals" data-provider="openingBaselines" finished-at="2026-12-01T16:11:30 EET" duration-ms="2" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[LAST_PRICE]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[15]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[20]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[600]]>
+              </value>
+            </param>
+            <param index="4">
+              <value>
+                <![CDATA[2400]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- openingReferenceRetainsPrecisionUntilFinalTotals -->
+        <test-method signature="purchaseTaxCostMatchesConfirmedExamples(java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:CostCalculationV2.CostOracleTest@12bd8a64]" started-at="2026-12-01T16:11:30 EET" name="purchaseTaxCostMatchesConfirmedExamples" data-provider="purchaseTaxes" finished-at="2026-12-01T16:11:30 EET" duration-ms="2" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[NetBased]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[100]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[100]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- purchaseTaxCostMatchesConfirmedExamples -->
+        <test-method signature="purchaseTaxCostMatchesConfirmedExamples(java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:CostCalculationV2.CostOracleTest@12bd8a64]" started-at="2026-12-01T16:11:30 EET" name="purchaseTaxCostMatchesConfirmedExamples" data-provider="purchaseTaxes" finished-at="2026-12-01T16:11:30 EET" duration-ms="2" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[ItemBased]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[100]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[100]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- purchaseTaxCostMatchesConfirmedExamples -->
+        <test-method signature="purchaseTaxCostMatchesConfirmedExamples(java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:CostCalculationV2.CostOracleTest@12bd8a64]" started-at="2026-12-01T16:11:30 EET" name="purchaseTaxCostMatchesConfirmedExamples" data-provider="purchaseTaxes" finished-at="2026-12-01T16:11:30 EET" duration-ms="1" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[PriceIncluded]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[100]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[86.96]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- purchaseTaxCostMatchesConfirmedExamples -->
+        <test-method signature="purchaseTaxCostMatchesConfirmedExamples(java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:CostCalculationV2.CostOracleTest@12bd8a64]" started-at="2026-12-01T16:11:30 EET" name="purchaseTaxCostMatchesConfirmedExamples" data-provider="purchaseTaxes" finished-at="2026-12-01T16:11:30 EET" duration-ms="1" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[PriceIncluded]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[11.50]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[10.00]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- purchaseTaxCostMatchesConfirmedExamples -->
+      </class> <!-- CostCalculationV2.CostOracleTest -->
+      <class name="SuiteSupport.CostV2OpeningSelectionTest">
+        <test-method signature="advancedStudioScopeExcludesCompletedAndUnrelatedContexts()[pri:0, instance:SuiteSupport.CostV2OpeningSelectionTest@8692d67]" started-at="2026-12-01T16:11:33 EET" name="advancedStudioScopeExcludesCompletedAndUnrelatedContexts" finished-at="2026-12-01T16:11:34 EET" duration-ms="152" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- advancedStudioScopeExcludesCompletedAndUnrelatedContexts -->
+        <test-method signature="invalidScopeRejectsWithoutPartiallyChangingPlan()[pri:0, instance:SuiteSupport.CostV2OpeningSelectionTest@8692d67]" started-at="2026-12-01T16:11:34 EET" name="invalidScopeRejectsWithoutPartiallyChangingPlan" finished-at="2026-12-01T16:11:34 EET" duration-ms="458" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- invalidScopeRejectsWithoutPartiallyChangingPlan -->
+        <test-method signature="scopeCannotBeAppliedToAnotherSuite()[pri:0, instance:SuiteSupport.CostV2OpeningSelectionTest@8692d67]" started-at="2026-12-01T16:11:34 EET" name="scopeCannotBeAppliedToAnotherSuite" finished-at="2026-12-01T16:11:34 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- scopeCannotBeAppliedToAnotherSuite -->
+      </class> <!-- SuiteSupport.CostV2OpeningSelectionTest -->
+      <class name="CostCalculationV2.OpeningInitializationOracleTest">
+        <test-method signature="approvedManualInitialization(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)[pri:0, instance:CostCalculationV2.OpeningInitializationOracleTest@78f5c518]" started-at="2026-12-01T16:11:34 EET" name="approvedManualInitialization" data-provider="initializationVectors" finished-at="2026-12-01T16:11:34 EET" duration-ms="5" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[0]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[10]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[2]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[10.00]]>
+              </value>
+            </param>
+            <param index="4">
+              <value>
+                <![CDATA[0.00]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- approvedManualInitialization -->
+        <test-method signature="approvedManualInitialization(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)[pri:0, instance:CostCalculationV2.OpeningInitializationOracleTest@78f5c518]" started-at="2026-12-01T16:11:34 EET" name="approvedManualInitialization" data-provider="initializationVectors" finished-at="2026-12-01T16:11:34 EET" duration-ms="1" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[100]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[10.123456]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[2]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[10.12]]>
+              </value>
+            </param>
+            <param index="4">
+              <value>
+                <![CDATA[1012.00]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- approvedManualInitialization -->
+        <test-method signature="approvedManualInitialization(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)[pri:0, instance:CostCalculationV2.OpeningInitializationOracleTest@78f5c518]" started-at="2026-12-01T16:11:34 EET" name="approvedManualInitialization" data-provider="initializationVectors" finished-at="2026-12-01T16:11:34 EET" duration-ms="2" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[100]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[10.123456]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[4]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[10.1235]]>
+              </value>
+            </param>
+            <param index="4">
+              <value>
+                <![CDATA[1012.3500]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- approvedManualInitialization -->
+        <test-method signature="approvedManualInitialization(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)[pri:0, instance:CostCalculationV2.OpeningInitializationOracleTest@78f5c518]" started-at="2026-12-01T16:11:34 EET" name="approvedManualInitialization" data-provider="initializationVectors" finished-at="2026-12-01T16:11:34 EET" duration-ms="1" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[100]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[10.123456]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[0]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[10]]>
+              </value>
+            </param>
+            <param index="4">
+              <value>
+                <![CDATA[1000]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- approvedManualInitialization -->
+        <test-method signature="approvedManualInitialization(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)[pri:0, instance:CostCalculationV2.OpeningInitializationOracleTest@78f5c518]" started-at="2026-12-01T16:11:34 EET" name="approvedManualInitialization" data-provider="initializationVectors" finished-at="2026-12-01T16:11:34 EET" duration-ms="1" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[100]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[0]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[2]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[0.00]]>
+              </value>
+            </param>
+            <param index="4">
+              <value>
+                <![CDATA[0.00]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- approvedManualInitialization -->
+        <test-method signature="approvedManualInitialization(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)[pri:0, instance:CostCalculationV2.OpeningInitializationOracleTest@78f5c518]" started-at="2026-12-01T16:11:34 EET" name="approvedManualInitialization" data-provider="initializationVectors" finished-at="2026-12-01T16:11:34 EET" duration-ms="2" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[1]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[10.125]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[2]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[10.13]]>
+              </value>
+            </param>
+            <param index="4">
+              <value>
+                <![CDATA[10.13]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- approvedManualInitialization -->
+        <test-method signature="forbiddenQuantityAndInvalidPrecisionAreRejected()[pri:0, instance:CostCalculationV2.OpeningInitializationOracleTest@78f5c518]" started-at="2026-12-01T16:11:34 EET" name="forbiddenQuantityAndInvalidPrecisionAreRejected" finished-at="2026-12-01T16:11:34 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- forbiddenQuantityAndInvalidPrecisionAreRejected -->
+      </class> <!-- CostCalculationV2.OpeningInitializationOracleTest -->
+      <class name="Invoice.CostV2SalesPrefixTest">
+        <test-method signature="resumesAndCleansCustomPrefix()[pri:0, instance:Invoice.CostV2SalesPrefixTest@13518f37]" started-at="2026-12-01T16:11:30 EET" name="resumesAndCleansCustomPrefix" finished-at="2026-12-01T16:11:31 EET" duration-ms="86" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- resumesAndCleansCustomPrefix -->
+      </class> <!-- Invoice.CostV2SalesPrefixTest -->
+      <class name="StoreTest.CostV2OpeningVoucherPrefixTest">
+        <test-method signature="costPrefixSurvivesRecoveryAndCleansOnlyOwnedReferences()[pri:0, instance:StoreTest.CostV2OpeningVoucherPrefixTest@49872d67]" started-at="2026-12-01T16:11:31 EET" name="costPrefixSurvivesRecoveryAndCleansOnlyOwnedReferences" finished-at="2026-12-01T16:11:31 EET" duration-ms="12" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- costPrefixSurvivesRecoveryAndCleansOnlyOwnedReferences -->
+        <test-method signature="unrecognizedPrefixIsRejectedBeforeBrowserAccess()[pri:0, instance:StoreTest.CostV2OpeningVoucherPrefixTest@49872d67]" started-at="2026-12-01T16:11:31 EET" name="unrecognizedPrefixIsRejectedBeforeBrowserAccess" finished-at="2026-12-01T16:11:31 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- unrecognizedPrefixIsRejectedBeforeBrowserAccess -->
+      </class> <!-- StoreTest.CostV2OpeningVoucherPrefixTest -->
+      <class name="Purches.PurchaseRecoveryCleanupTest">
+        <test-method signature="interruptedCleanupJournalsOnlyRemainingOwnedRecords()[pri:0, instance:Purches.PurchaseRecoveryCleanupTest@3a6f2de3]" started-at="2026-12-01T16:11:31 EET" name="interruptedCleanupJournalsOnlyRemainingOwnedRecords" finished-at="2026-12-01T16:11:31 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- interruptedCleanupJournalsOnlyRemainingOwnedRecords -->
+        <test-method signature="pageTransitionRetainsAndRecoversThePreviousFailedSave()[pri:0, instance:Purches.PurchaseRecoveryCleanupTest@3a6f2de3]" started-at="2026-12-01T16:11:31 EET" name="pageTransitionRetainsAndRecoversThePreviousFailedSave" finished-at="2026-12-01T16:11:31 EET" duration-ms="85" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- pageTransitionRetainsAndRecoversThePreviousFailedSave -->
+        <test-method signature="recoversLostAccountFromItsTreeWithoutDeletingExistingAccounts()[pri:0, instance:Purches.PurchaseRecoveryCleanupTest@3a6f2de3]" started-at="2026-12-01T16:11:31 EET" name="recoversLostAccountFromItsTreeWithoutDeletingExistingAccounts" finished-at="2026-12-01T16:11:31 EET" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- recoversLostAccountFromItsTreeWithoutDeletingExistingAccounts -->
+        <test-method signature="recoversLostResponseForEachSalesDocumentKind(java.lang.String,java.lang.String)[pri:0, instance:Purches.PurchaseRecoveryCleanupTest@3a6f2de3]" started-at="2026-12-01T16:11:31 EET" name="recoversLostResponseForEachSalesDocumentKind" data-provider="lostSalesKinds" finished-at="2026-12-01T16:11:31 EET" duration-ms="74" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Purchases]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Purch]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- recoversLostResponseForEachSalesDocumentKind -->
+        <test-method signature="recoversLostResponseForEachSalesDocumentKind(java.lang.String,java.lang.String)[pri:0, instance:Purches.PurchaseRecoveryCleanupTest@3a6f2de3]" started-at="2026-12-01T16:11:31 EET" name="recoversLostResponseForEachSalesDocumentKind" data-provider="lostSalesKinds" finished-at="2026-12-01T16:11:31 EET" duration-ms="71" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[PurchaseOrders]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[PurchOrder]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- recoversLostResponseForEachSalesDocumentKind -->
+        <test-method signature="recoversLostResponseForEachSalesDocumentKind(java.lang.String,java.lang.String)[pri:0, instance:Purches.PurchaseRecoveryCleanupTest@3a6f2de3]" started-at="2026-12-01T16:11:31 EET" name="recoversLostResponseForEachSalesDocumentKind" data-provider="lostSalesKinds" finished-at="2026-12-01T16:11:31 EET" duration-ms="58" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[ReturnPurchases]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[ReturnPurch]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- recoversLostResponseForEachSalesDocumentKind -->
+        <test-method signature="recoversSecondReturnWithoutConfusingKnownFirstReturn()[pri:0, instance:Purches.PurchaseRecoveryCleanupTest@3a6f2de3]" started-at="2026-12-01T16:11:31 EET" name="recoversSecondReturnWithoutConfusingKnownFirstReturn" finished-at="2026-12-01T16:11:31 EET" duration-ms="60" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- recoversSecondReturnWithoutConfusingKnownFirstReturn -->
+        <test-method signature="recoversSparsePurchaseListThroughVerifiedDetails()[pri:0, instance:Purches.PurchaseRecoveryCleanupTest@3a6f2de3]" started-at="2026-12-01T16:11:31 EET" name="recoversSparsePurchaseListThroughVerifiedDetails" finished-at="2026-12-01T16:11:31 EET" duration-ms="72" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- recoversSparsePurchaseListThroughVerifiedDetails -->
+        <test-method signature="recoversStoreCommittedBeforeLostCreateResponse()[pri:0, instance:Purches.PurchaseRecoveryCleanupTest@3a6f2de3]" started-at="2026-12-01T16:11:31 EET" name="recoversStoreCommittedBeforeLostCreateResponse" finished-at="2026-12-01T16:11:31 EET" duration-ms="19" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- recoversStoreCommittedBeforeLostCreateResponse -->
+        <test-method signature="refusesJournalRecoveryInAnotherBranch()[pri:0, instance:Purches.PurchaseRecoveryCleanupTest@3a6f2de3]" started-at="2026-12-01T16:11:31 EET" name="refusesJournalRecoveryInAnotherBranch" finished-at="2026-12-01T16:11:31 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- refusesJournalRecoveryInAnotherBranch -->
+        <test-method signature="refusesJournalRecoveryInAnotherTenant()[pri:0, instance:Purches.PurchaseRecoveryCleanupTest@3a6f2de3]" started-at="2026-12-01T16:11:31 EET" name="refusesJournalRecoveryInAnotherTenant" finished-at="2026-12-01T16:11:31 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- refusesJournalRecoveryInAnotherTenant -->
+      </class> <!-- Purches.PurchaseRecoveryCleanupTest -->
+      <class name="Purches.CostV2FixturePrefixTest">
+        <test-method signature="customPrefixCanResumeOwnedJournal()[pri:0, instance:Purches.CostV2FixturePrefixTest@7cbc3762]" started-at="2026-12-01T16:11:31 EET" name="customPrefixCanResumeOwnedJournal" finished-at="2026-12-01T16:11:31 EET" duration-ms="15" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- customPrefixCanResumeOwnedJournal -->
+        <test-method signature="customPrefixKeepsOwnershipAndCleanup()[pri:0, instance:Purches.CostV2FixturePrefixTest@7cbc3762]" started-at="2026-12-01T16:11:31 EET" name="customPrefixKeepsOwnershipAndCleanup" finished-at="2026-12-01T16:11:31 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- customPrefixKeepsOwnershipAndCleanup -->
+        <test-method signature="recoveredStoreReuseDoesNotCreateDuplicateAccountsOrWarehouse()[pri:0, instance:Purches.CostV2FixturePrefixTest@7cbc3762]" started-at="2026-12-01T16:11:31 EET" name="recoveredStoreReuseDoesNotCreateDuplicateAccountsOrWarehouse" finished-at="2026-12-01T16:11:31 EET" duration-ms="32" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- recoveredStoreReuseDoesNotCreateDuplicateAccountsOrWarehouse -->
+        <test-method signature="rejectsUnrecognizedPrefixBeforeBrowserAccess()[pri:0, instance:Purches.CostV2FixturePrefixTest@7cbc3762]" started-at="2026-12-01T16:11:31 EET" name="rejectsUnrecognizedPrefixBeforeBrowserAccess" finished-at="2026-12-01T16:11:31 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectsUnrecognizedPrefixBeforeBrowserAccess -->
+      </class> <!-- Purches.CostV2FixturePrefixTest -->
+      <class name="SuiteSupport.CostV2SuiteContractTest">
+        <test-method signature="costStudioRequestUsesLocalHashesWithoutGitOrSecrets()[pri:0, instance:SuiteSupport.CostV2SuiteContractTest@4b2a01d4]" started-at="2026-12-01T16:11:33 EET" name="costStudioRequestUsesLocalHashesWithoutGitOrSecrets" finished-at="2026-12-01T16:11:33 EET" duration-ms="38" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- costStudioRequestUsesLocalHashesWithoutGitOrSecrets -->
+        <test-method signature="focusedSelectionKeepsOnlyCostMethodsWithoutParallelRegression()[pri:0, instance:SuiteSupport.CostV2SuiteContractTest@4b2a01d4]" started-at="2026-12-01T16:11:33 EET" name="focusedSelectionKeepsOnlyCostMethodsWithoutParallelRegression" finished-at="2026-12-01T16:11:33 EET" duration-ms="762" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- focusedSelectionKeepsOnlyCostMethodsWithoutParallelRegression -->
+        <test-method signature="invalidCostSettingsAreRejectedBeforeOpeningBrowser()[pri:0, instance:SuiteSupport.CostV2SuiteContractTest@4b2a01d4]" started-at="2026-12-01T16:11:33 EET" name="invalidCostSettingsAreRejectedBeforeOpeningBrowser" finished-at="2026-12-01T16:11:33 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- invalidCostSettingsAreRejectedBeforeOpeningBrowser -->
+        <test-method signature="studioDiscoversExactlyOneFocusedSuite()[pri:0, instance:SuiteSupport.CostV2SuiteContractTest@4b2a01d4]" started-at="2026-12-01T16:11:33 EET" name="studioDiscoversExactlyOneFocusedSuite" finished-at="2026-12-01T16:11:33 EET" duration-ms="89" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- studioDiscoversExactlyOneFocusedSuite -->
+      </class> <!-- SuiteSupport.CostV2SuiteContractTest -->
+    </test> <!-- Command line test -->
+  </suite> <!-- Command line suite -->
+</testng-results>

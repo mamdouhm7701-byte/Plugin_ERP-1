@@ -1,0 +1,15 @@
+[
+  "src_pages_Accounts_costCenter_List_vue",
+  "src_pages_Items_PriceList_Edit_vue",
+  "src_pages_Items_PriceList_List_vue",
+  "src_pages_Items_itemCategory_List_vue",
+  "src_pages_Items_items_Edit_vue",
+  "src_pages_Items_items_List_vue",
+  "src_pages_Items_units_Edit_vue",
+  "src_pages_Items_units_List_vue",
+  "src_pages_Sales_SalesPoints_components_SearchItems_vue",
+  "src_pages_Settings_Report_components_items_vue",
+  "src_pages_Settings_Report_itemsReports_vue",
+  "src_pages_Shared_SearchItems_vue",
+  "src_pages_Stores_AdditionOrder_Edit_vue"
+]

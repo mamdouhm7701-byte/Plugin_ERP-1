@@ -33,7 +33,7 @@ final class StoreFixtureCreation {
     Record create(String key, String endpoint, Map<String, Object> values) {
 
         if (fixtures.containsKey(key)) return fixtures.get(key);
-        String name = key.startsWith("QA-ST-") ? key : "QA-ST-" + key + "-" + suffix;
+        String name = key.startsWith(data.prefix) ? key : data.prefix + key + "-" + suffix;
         values.put("arabicName", name);
         values.put("englishName", name);
         values.put("notes", "Owned Store test fixture");

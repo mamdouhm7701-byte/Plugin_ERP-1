@@ -33,7 +33,18 @@ public final class CostV2Session {
         try {
             driver.manage().window().setSize(new Dimension(1920,1080));
             var wait=new WebDriverWait(driver,Duration.ofSeconds(90));
-            driver.get(ORIGIN+"/#/login");
+            // Cold loading the ERP login bundle can exceed the normal movement-navigation timeout.
+            var timeouts = driver.manage().timeouts();
+            Duration movementTimeout = timeouts.getPageLoadTimeout();
+            try {
+                timeouts.pageLoadTimeout(Duration.ofSeconds(180));
+                driver.get(ORIGIN+"/#/login");
+            } catch (TimeoutException slowLogin) {
+                if (driver.findElements(By.id("login-email")).stream().noneMatch(WebElement::isDisplayed))
+                    throw slowLogin;
+            } finally {
+                timeouts.pageLoadTimeout(movementTimeout);
+            }
             wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("login-email")));
             URI uri=URI.create(driver.getCurrentUrl());
             if (!ORIGIN.equals(uri.getScheme()+"://"+uri.getRawAuthority()))

@@ -1,0 +1,26 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "https://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="https://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8"/>
+<title>TestNG Report</title>
+<style type="text/css">table {margin-bottom:10px;border-collapse:collapse;empty-cells:show}th,td {border:1px solid #009;padding:.25em .5em}th {vertical-align:bottom}td {vertical-align:top}table a {font-weight:bold}.stripe td {background-color: #E6EBF9}.num {text-align:right}.passedodd td {background-color: #3F3}.passedeven td {background-color: #0A0}.skippedodd td {background-color: #DDD}.skippedeven td {background-color: #CCC}.failedodd td,.attn {background-color: #F33}.failedeven td,.stripe .attn {background-color: #D00}.stacktrace {white-space:pre;font-family:monospace}.totop {font-size:85%;text-align:center;border-bottom:2px solid #000}.invisible {display:none}</style>
+</head>
+<body>
+<table>
+<tr><th>Test</th><th># Passed</th><th># Skipped</th><th># Retried</th><th># Failed</th><th>Time (ms)</th><th>Included Groups</th><th>Excluded Groups</th></tr>
+<tr><th colspan="8">Command line suite</th></tr>
+<tr><td><a href="#t0">Command line test</a></td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num attn">1</td><td class="num">377,617</td><td></td><td></td></tr>
+</table>
+<table id='summary'><thead><tr><th>Class</th><th>Method</th><th>Start</th><th>Time (ms)</th></tr></thead><tbody><tr><th colspan="4">Command line suite</th></tr></tbody><tbody id="t0"><tr><th colspan="4">Command line test &#8212; failed</th></tr><tr class="failedeven"><td rowspan="1">Purches.CostV2OpeningBalanceLifecycle</td><td><a href="#m0">itemMasterOpeningThenTransactions</a></td><td rowspan="1">1796116132640</td><td rowspan="1">377340</td></tr></tbody>
+</table>
+<h2>Command line test</h2><h3 id="m0">Purches.CostV2OpeningBalanceLifecycle#itemMasterOpeningThenTransactions</h3><table class="result"><tr class="param"><th>Parameter #1</th><th>Parameter #2</th></tr><tr class="param stripe"><td>PricesAverage</td><td>sale</td></tr><tr><th colspan="2">Exception</th></tr><tr><td colspan="2"><div class="stacktrace">java.lang.AssertionError: Opening path incomplete; inspect CostCalculationV2\evidence\opening-master-b3d9a2ad-cb2d-47ca-9faa-e5073e682d1e
+	at Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions(CostV2OpeningBalanceLifecycle.java:265)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: java.lang.AssertionError: يجب أن يظهر صف بيانات واحد تحت العمود الصنف للقيمة COST_V2_TEST-case-1-opening-voucher-item-3e248ccf-0fb؛ ظهورها في عنوان التقرير أو فلتره لا يكفي expected [1] but found [0]
+	at TestSupport.ReportTableAssertions.row(ReportTableAssertions.java:19)
+	at Purches.CostV2OpeningBalanceLifecycle.valuation(CostV2OpeningBalanceLifecycle.java:326)
+	at Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions(CostV2OpeningBalanceLifecycle.java:228)
+	... 25 more
+... Removed 30 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+</body>
+</html>

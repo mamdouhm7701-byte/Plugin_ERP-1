@@ -1,0 +1,14 @@
+{
+  "costPolicy": "PricesAverage",
+  "taxScope": "Taxable, controlled 15% recipe",
+  "errorType": "IllegalStateException",
+  "caseId": "COST-V2-PUR-LIFECYCLE-001",
+  "differences": [],
+  "direct": true,
+  "errorDetail": "Cost V2 requires its authorized target in the existing runtime configuration",
+  "businessStatus": "Incomplete \u2013 inspect completed checkpoints",
+  "transactions": [],
+  "steps": [],
+  "taxPolicy": "ItemBased",
+  "blockedChecks": []
+}

@@ -1,0 +1,33 @@
+{
+  "asset": "/js/src_pages_Stores_AdditionOrder_Edit_vue.js",
+  "findings": [
+    {
+      "term": "checkIsOpening",
+      "context": "   exchangeMethods: _libs_acl_Lookups__WEBPACK_IMPORTED_MODULE_6__.exchangePurchMethods,\\n      transactionType: 'additionOrder',\\n      customer: {},\\n      items: [],\\n      errors: [],\\n      isValid: true,\\n      sourceId: null,\\n      checkIsOpening: false\\n    };\\n  },\\n  computed: {\\n    totalExpenses() {\\n      return this.selectedItem.expenses?.reduce((sum, item) => {\\n        sum += item.isTaxApplied === false ? parseFloat(item.value) : parseFloat(item.netValue);\\n        return sum;\\n      }, 0);\\n    },\\n    total() {\\n      return this.selectedItem.lines.reduce((sum, item) => {\\n        sum += item.oldNet;\\n        return sum;\\n      }, 0);\\n    },\\n   "
+    },
+    {
+      "term": "checkIsOpening",
+      "context": "rceId) this.prepareItemfromSource();\\n      });\\n    }\\n  },\\n  methods: {\\n    validateOpening(storeId) {\\n      this.get({\\n        url: 'AdditionOrders/opening-addition-order',\\n        id: storeId\\n      }).then(data => {\\n        this.checkIsOpening = data;\\n      });\\n    },\\n    changedTypes(newVal) {\\n      switch (newVal) {\\n        case 'Suppliers':\\n          this.changedData = this.lookups.Suppliers;\\n          break;\\n        case 'Agents':\\n          this.changedData = this.lookups.Agents;\\n          break;\\n        case 'ExchangeDestinations':\\n          this.changedData = this.lookups.ExchangeDestinations;\\n          break;\\n        default:\\n       "
+    },
+    {
+      "term": "checkIsOpening",
+      "context": "eld\\\", {\\n    attrs: {\\n      \\\"label-text\\\": \\\"updatedBy\\\",\\n      value: _vm.selectedItem.updatedUserName,\\n      placeholder: \\\"updatedBy\\\",\\n      name: \\\"updatedBy\\\",\\n      readonly: \\\"\\\"\\n    }\\n  })], 1) : _vm._e(), !_vm.id && !_vm.checkIsOpening && _vm.$can(\\\"createOpeningAdditionOrder\\\") ? _c(\\\"b-col\\\", {\\n    attrs: {\\n      md: \\\"4\\\"\\n    }\\n  }, [_c(\\\"b-form-group\\\", {\\n    attrs: {\\n      label: _vm.$t(\\\"isOpeningOrder\\\")\\n    }\\n  }, [_c(\\\"b-form-checkbox\\\", {\\n    staticClass: \\\"custom-control-primary\\\",\\n    model: {\\n      value: _vm.selectedItem.isOpening,\\n      callback: function ($$v) {\\n        _vm.$set(_vm.selectedItem, \\\"isOpening\\\", $$v);\\n"
+    },
+    {
+      "term": "isOpening",
+      "context": "donly: \\\"\\\"\\n    }\\n  })], 1) : _vm._e(), !_vm.id && !_vm.checkIsOpening && _vm.$can(\\\"createOpeningAdditionOrder\\\") ? _c(\\\"b-col\\\", {\\n    attrs: {\\n      md: \\\"4\\\"\\n    }\\n  }, [_c(\\\"b-form-group\\\", {\\n    attrs: {\\n      label: _vm.$t(\\\"isOpeningOrder\\\")\\n    }\\n  }, [_c(\\\"b-form-checkbox\\\", {\\n    staticClass: \\\"custom-control-primary\\\",\\n    model: {\\n      value: _vm.selectedItem.isOpening,\\n      callback: function ($$v) {\\n        _vm.$set(_vm.selectedItem, \\\"isOpening\\\", $$v);\\n      },\\n      expression: \\\"selectedItem.isOpening\\\"\\n    }\\n  })], 1)], 1) : _vm._e()], 1) : _vm._e(), _c(\\\"b-row\\\", {\\n    staticClass: \\\"mt-2\\\"\\n  }, [_c(\\\"b-col\\\", {\\n    "
+    },
+    {
+      "term": "isOpening",
+      "context": "n      md: \\\"4\\\"\\n    }\\n  }, [_c(\\\"b-form-group\\\", {\\n    attrs: {\\n      label: _vm.$t(\\\"isOpeningOrder\\\")\\n    }\\n  }, [_c(\\\"b-form-checkbox\\\", {\\n    staticClass: \\\"custom-control-primary\\\",\\n    model: {\\n      value: _vm.selectedItem.isOpening,\\n      callback: function ($$v) {\\n        _vm.$set(_vm.selectedItem, \\\"isOpening\\\", $$v);\\n      },\\n      expression: \\\"selectedItem.isOpening\\\"\\n    }\\n  })], 1)], 1) : _vm._e()], 1) : _vm._e(), _c(\\\"b-row\\\", {\\n    staticClass: \\\"mt-2\\\"\\n  }, [_c(\\\"b-col\\\", {\\n    attrs: {\\n      md: \\\"12\\\"\\n    }\\n  }, [_c(\\\"b-form-group\\\", {\\n    attrs: {\\n      label: _vm.$t(\\\"notes\\\")\\n    }\\n  }, [_c(\\\"b-form-textarea\\\", {"
+    },
+    {
+      "term": "isOpening",
+      "context": "vm.$t(\\\"isOpeningOrder\\\")\\n    }\\n  }, [_c(\\\"b-form-checkbox\\\", {\\n    staticClass: \\\"custom-control-primary\\\",\\n    model: {\\n      value: _vm.selectedItem.isOpening,\\n      callback: function ($$v) {\\n        _vm.$set(_vm.selectedItem, \\\"isOpening\\\", $$v);\\n      },\\n      expression: \\\"selectedItem.isOpening\\\"\\n    }\\n  })], 1)], 1) : _vm._e()], 1) : _vm._e(), _c(\\\"b-row\\\", {\\n    staticClass: \\\"mt-2\\\"\\n  }, [_c(\\\"b-col\\\", {\\n    attrs: {\\n      md: \\\"12\\\"\\n    }\\n  }, [_c(\\\"b-form-group\\\", {\\n    attrs: {\\n      label: _vm.$t(\\\"notes\\\")\\n    }\\n  }, [_c(\\\"b-form-textarea\\\", {\\n    attrs: {\\n      id: \\\"textarea\\\",\\n      label: \\\"Notes\\\",\\n      rows: \\\"3\\\""
+    },
+    {
+      "term": "isOpening",
+      "context": " {\\n    staticClass: \\\"custom-control-primary\\\",\\n    model: {\\n      value: _vm.selectedItem.isOpening,\\n      callback: function ($$v) {\\n        _vm.$set(_vm.selectedItem, \\\"isOpening\\\", $$v);\\n      },\\n      expression: \\\"selectedItem.isOpening\\\"\\n    }\\n  })], 1)], 1) : _vm._e()], 1) : _vm._e(), _c(\\\"b-row\\\", {\\n    staticClass: \\\"mt-2\\\"\\n  }, [_c(\\\"b-col\\\", {\\n    attrs: {\\n      md: \\\"12\\\"\\n    }\\n  }, [_c(\\\"b-form-group\\\", {\\n    attrs: {\\n      label: _vm.$t(\\\"notes\\\")\\n    }\\n  }, [_c(\\\"b-form-textarea\\\", {\\n    attrs: {\\n      id: \\\"textarea\\\",\\n      label: \\\"Notes\\\",\\n      rows: \\\"3\\\",\\n      \\\"max-rows\\\": \\\"6\\\"\\n    },\\n    model: {\\n      value"
+    }
+  ]
+}

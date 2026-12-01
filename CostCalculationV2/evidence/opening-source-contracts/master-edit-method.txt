@@ -1,0 +1,61 @@
+    editStore(item) {
+      if (this.id) {
+        this.get({
+          url: `Items/item-transaction-line?itemId=${this.id}&storeId=${item.storeId}`
+        }).then(data => {
+          this.validateItem = data.isItemHasTransaction;
+          this.validateStorageItem = data.isItemHasStorageTransaction;
+          this.validatePurchItem = data.isItemHasPurchaseTransaction;
+          if (data.isItemHasTransaction) this.doneAlert({
+            text: this.$t('unableEditingItemAtSelectedStore'),
+            type: 'error'
+          });else {
+            item.id = item.storeId;
+            this.store = {
+              ...item
+            };
+            this.store.id = item.storeId;
+            this.store.oldId = item.storeId;
+            this.oldStoreOpeningBalance = this.store.openingBalance;
+            this.oldStoreCurrentBalance = this.store.currentBalance;
+          }
+        });
+      } else {
+        item.id = item.storeId;
+        this.store = {
+          ...item
+        };
+        this.store.id = item.storeId;
+        this.store.oldId = item.storeId;
+        this.oldStoreOpeningBalance = this.store.openingBalance;
+        this.oldStoreCurrentBalance = this.store.currentBalance;
+      }
+    },
+    initStore() {
+      this.store = {
+        storeId: null,
+        itemPlace: '',
+        openingBalance: 0,
+        currentBalance: 0,
+        minimumLimit: 0,
+        reorderLimit: 0,
+        costPrice: 0,
+        isActive: true
+      };
+    },
+    revalidatePrices() {
+      this.$nextTick(() => {
+        if (this.$refs.salesPriceField?.$refs?.provider) this.$refs.salesPriceField.$refs.provider.validate();
+        if (this.$refs.minPriceField?.$refs?.provider) this.$refs.minPriceField.$refs.provider.validate();
+        if (this.$refs.maxPriceField?.$refs?.provider) this.$refs.maxPriceField.$refs.provider.validate();
+      });
+    },
+    addOfferToItem() {
+      if (!this.offerItem.unitId) {
+        this.doneAlert({
+          text: this.$t('unitMustBeSelected'),
+          type: 'error'
+        });
+        return true;
+      }
+      if (!this.offerItem.branches || this.off

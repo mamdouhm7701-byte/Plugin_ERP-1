@@ -1,0 +1,17 @@
+[{
+  "stock": {
+    "itemId": "4cf7920d5475f2b9",
+    "storeArabicName": "COST_V2_TEST-store-1-73306ba3-49d",
+    "currentBalance": 100,
+    "minimumLimit": 0,
+    "costPrice": 10,
+    "storeEnglishName": "COST_V2_TEST-store-1-73306ba3-49d",
+    "reorderLimit": 0,
+    "isActive": true,
+    "storeId": "446859f8507476cf",
+    "itemPlace": "QA",
+    "openingBalance": 100,
+    "storeCode": "104"
+  },
+  "at": "2026-12-01T13:59:33.715608100Z"
+}]

@@ -66,12 +66,32 @@ def reconcile(pdf):
     bind(purchase_method,[1,2,5,6,7,8,9,10,69,70,79,80,82,149,160,162,165,167,170,172])
     bind(inventory_method,[12,13,14,15,17,20,21,31,48,106,107])
     bind(count_method,[24,25,26,27,119])
+    bind("StoreTest.CostV2InventoryLifecycle.transferToDifferentCostWarehouse",[32])
+    bind("Purches.CostV2SupplyChainTest.purchaseTransferAndSale",[54])
+    bind("StoreTest.CostV2InventoryLifecycle.manufactureFromDistinctComponentCosts",[18])
+    bind("Purches.CostV2RemainingCasesTest.editSaleQuantityPriceDatesAndDelete",[38,39,40,41,89,90])
+    bind("Purches.CostV2RemainingCasesTest.latestPurchaseQuantityPriceAndLines",[3,4,68,71,72,73])
+    bind("Purches.CostV2RemainingCasesTest.chainedTransfersReturnAndReverse",[35,58])
+    bind("Purches.CostV2RemainingCasesTest.rejectedPurchaseInputsPreserveCostAndStock",[205,206,207,218,220,64,193])
+    bind("Purches.CostV2RemainingCasesTest.returnQuantityCumulativeFullAndDeletion",[45,46,98,99])
+    bind("Purches.CostV2RemainingCasesTest.fractionalAndFreePurchase",[75,208])
     bind(opening_method,[11,37,63,66,152,153,202,*range(234,249)])
     bind("Purches.CostV2PurchaseSmoke.purchaseThenSaleHasExpectedCostAndBalance",[37])
     bind("Purches.CostV2PurchaseSmoke.purchaseSaleAndReturnUseTodayCost",[43,44])
     bind("CostCalculationV2.BranchLockProbe.lockedFieldsSurviveNativeListReturn",[154])
     files = set()
     compared = set()
+    for path in EVIDENCE.glob("remaining-*/result.json"):
+        result=read(path)
+        files.add(path)
+        for step in result.get("steps",[]):
+            ids=step.get("caseIds",[])
+            if not ids:continue
+            compared.add(path)
+            for case_id in ids:
+                record(int(case_id.removeprefix("CV2-")),path,"Blocked" if step.get("status")=="Blocked"
+                       else "Failed" if step.get("numericalStatus")=="Mismatch" else "Partial")
+
     for path in EVIDENCE.glob("purchase-lifecycle-*/result.json"):
         result = read(path)
         if result.get("caseId") != "COST-V2-PUR-LIFECYCLE-001":
@@ -126,13 +146,54 @@ def reconcile(pdf):
             for number in ids:
                 record(number,path,"Failed" if step.get("costDifference") or step.get("quantityDifference") else "Partial")
 
+    for path in EVIDENCE.glob("inventory-lifecycle-*/multi-component-manufacturing/result.json"):
+        result=read(path)
+        files.add(path)
+        if any(s.get("phase")=="create-product" for s in result.get("steps",[])):
+            compared.add(path)
+            record(18,path,"Failed" if result.get("differences") else "Partial")
+
     for path in EVIDENCE.glob("inventory-lifecycle-*/stocktaking-*/stocktaking-result.json"):
         result=read(path)
         files.add(path)
+        if result.get("failureType") and any(s.get("phase")=="after-draft" for s in result.get("steps",[])):
+            record({"SURPLUS":24,"SHORTAGE":25,"MATCH":26,"MIXED":27}[result["count"]],path,"Blocked")
         if any(s.get("phase")=="after-close" for s in result.get("steps",[])):
             compared.add(path)
             for number in [{"SURPLUS":24,"SHORTAGE":25,"MATCH":26,"MIXED":27}[result["count"]],119]:
                 record(number,path,"Failed" if result.get("differences") else "Partial")
+
+    for path in EVIDENCE.glob("inventory-lifecycle-*/transfer-*/transfer-result.json"):
+        result=read(path)
+        files.add(path)
+        steps=result.get("steps",[])
+        after=[s for s in steps if s.get("phase")=="after-decision"]
+        if len(after)==2:
+            compared.add(path)
+            number=32 if result.get("decision")=="Accepted" else 33
+            record(number,path,
+                   "Failed" if result.get("differences") else "Partial")
+            rows[f"CV2-{number:03}"].setdefault("configurations",[]).append(dict(
+                costPolicy=result.get("costPolicy"),
+                numericalStatus="Failed" if result.get("differences") else "Matched scoped checkpoints",
+                cleanup=result.get("cleanup","Pending"),evidence=path.relative_to(ROOT).as_posix()))
+            if result.get("requiresDecision") and result.get("decision")=="Accepted" and "decisionQuantity" in result:
+                from decimal import Decimal
+                record(34,path,"Failed" if Decimal(str(result["decisionQuantity"]))!=Decimal(100) else "Partial")
+        if len([s for s in steps if s.get("phase")=="repeat-acceptance"])==2:
+            record(36,path,"Failed" if result.get("differences") else "Partial")
+
+    for path in EVIDENCE.glob("supply-chain-*/result.json"):
+        result=read(path)
+        files.add(path)
+        if any(s.get("phase")=="chain-after-transfer-destination" for s in result.get("steps",[])):
+            compared.add(path)
+            record(54,path,"Failed" if result.get("differences") else "Partial")
+            rows["CV2-054"].setdefault("configurations",[]).append(dict(
+                costPolicy=result.get("costPolicy"),
+                numericalStatus="Failed" if result.get("differences") else "Partial checkpoints",
+                compoundSale=result.get("compoundSale"),cleanup=result.get("cleanup","Pending"),
+                evidence=path.relative_to(ROOT).as_posix()))
 
     for case in data["cases"]:
         if case.get("group") != "Opening Balance & Cost Initialization":continue
@@ -186,10 +247,11 @@ def reconcile(pdf):
     if "historicalAtFirstCheckpoint" not in totals:
         data["executionTotals"]={"historicalAtFirstCheckpoint":totals}
     data["executionTotals"].update(summary)
-    studio_dir=ROOT.parent/"target/react-studio-runs"
+    studio_dirs=[p for p in (ROOT.parent/"target/react-studio-runs",
+                            ROOT.parent/"target/cost-v2-workspace/runs") if p.is_dir()]
     found=subprocess.run(["rg","-l","--fixed-strings","--glob","request.json",
-                          "suites/features/cost-stock-v2-testng.xml",str(studio_dir)],
-                         capture_output=True,text=True,check=False)
+                          "suites/features/cost-stock-v2-testng.xml",*[str(p) for p in studio_dirs]],
+                         capture_output=True,text=True,check=False) if studio_dirs else subprocess.CompletedProcess([],1,stdout="")
     if found.returncode not in (0,1):raise RuntimeError("Unable to enumerate local Cost V2 runs")
     completed={}
     for request in found.stdout.splitlines():
@@ -203,7 +265,9 @@ def reconcile(pdf):
     for outcome in completed.values():totals.update(outcome)
     data["executionTotals"]["studioRawByRun"]=completed
     data["executionTotals"]["studioRawInvocationTotals"]=dict(totals)
-    data["localContractsTotal"]=dict(latestScopedUnion=60,failed=0,skipped=0,evidence="evidence/stocktaking-opening-local-checks.log")
+    data.setdefault("localContractsTotal",dict(latestScopedUnion=60,failed=0,skipped=0,evidence="evidence/stocktaking-opening-local-checks.log"))
+    if current:=data.get("continuation20261202",{}).get("currentLocalVerification"):
+        data["localContractsTotal"]["currentContinuation"]=current
     (ROOT/"results.json").write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
     print(json.dumps(summary))
 

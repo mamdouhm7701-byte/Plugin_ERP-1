@@ -2758,7 +2758,35 @@
       "reproduction": "أعيدت الحالة بتكلفة بداية صفر؛ المخزون بعد الشراء10، تكلفة البيع الفعلية0 بدل10، والرصيد النهائي6 صحيح. فرق تكلفة الأربع وحدات−40.",
       "refreshDiagnostic": "بعد إعادة تحميل الواجهة قبل البيع بقيت تكلفة سطر البيع0 بدل10. انتظار الرصيد6 انتهى بالمهلة، والرصيد الفعلي يحتاج إعادة قراءة.",
       "openingFollowUpExtension": "في دورة الإذن الافتتاحي ثم شراء50@20، تكلفة المخزن قبل البيع6.666667 بينما السطر المحفوظ لبيع30 تكلفته0. هذا امتداد لنمط اختلاف تكلفة البيع عن تكلفة المخزن الحالية، إضافة إلى خلل تهيئة الإذن BUG005.",
-      "masterOpeningFollowUp": "كلا السياستين: افتتاحي100 × 10 وشراء50 × 20؛ تكلفة المخزن13.333333 للمتوسط أو20 لآخر سعر، لكن بيع30 حُفظ بتكلفة وحدة10 وإجمالي300 بدل400 أو600. محاولات تعديل وحذف الافتتاحي رُفضت ولم تغير هذه القيم."
+      "masterOpeningFollowUp": "كلا السياستين: افتتاحي100 × 10 وشراء50 × 20؛ تكلفة المخزن13.333333 للمتوسط أو20 لآخر سعر، لكن بيع30 حُفظ بتكلفة وحدة10 وإجمالي300 بدل400 أو600. محاولات تعديل وحذف الافتتاحي رُفضت ولم تغير هذه القيم.",
+      "additionalEvidence": [
+        "evidence/supply-chain-d6a5dac5-54aa-41d7-8520-0cd923e7679a/result.json",
+        "evidence/supply-chain-b623f0d2-d5cb-4aaa-8b95-55f2430150e8/result.json"
+      ],
+      "compoundJourneyObservations": {
+        "PricesAverage": {
+          "caseId": "CV2-054",
+          "purchaseQuantity": 10,
+          "purchaseUnitCost": 20,
+          "transferredQuantity": 4,
+          "saleQuantity": 1,
+          "expectedCOGS": 20,
+          "actualCOGS": 0,
+          "inventoryCheckpoints": "All source/destination quantity and unit-cost checkpoints matched; saved COGS remained zero; owned cleanup and branch deletion confirmed",
+          "evidence": "evidence/supply-chain-d6a5dac5-54aa-41d7-8520-0cd923e7679a/result.json"
+        },
+        "LastPrice": {
+          "caseId": "CV2-054",
+          "purchaseQuantity": 10,
+          "purchaseUnitCost": 20,
+          "transferredQuantity": 4,
+          "saleQuantity": 1,
+          "expectedCOGS": 20,
+          "actualCOGS": 0,
+          "inventoryCheckpoints": "All source/destination quantity and unit-cost checkpoints matched; saved COGS remained zero; owned cleanup and branch deletion confirmed",
+          "evidence": "evidence/supply-chain-b623f0d2-d5cb-4aaa-8b95-55f2430150e8/result.json"
+        }
+      }
     },
     {
       "id": "COST-V2-BUG-003",
@@ -2785,7 +2813,77 @@
         "evidence/inventory-lifecycle-7035f411-f868-4af4-b4ba-b753444dc2f4/MANUFACTURING/result.json",
         "evidence/inventory-lifecycle-7035f411-f868-4af4-b4ba-b753444dc2f4/MANUFACTURING/checkpoint.json"
       ],
-      "remainingInvestigation": "آخر سعر، تواريخ المكونات، سجل التكلفة ومطابقة التقارير لم تُؤهل بعد. تنظيف الدفعة يُسجل منفصلًا ولا يغير نتيجة فرق التكلفة."
+      "remainingInvestigation": "آخر سعر، تواريخ المكونات، سجل التكلفة ومطابقة التقارير لم تُؤهل بعد. تنظيف الدفعة يُسجل منفصلًا ولا يغير نتيجة فرق التكلفة.",
+      "additionalEvidence": [
+        "evidence/inventory-lifecycle-ad15cff4-fc73-4b1c-89d5-d09ccafe0133/multi-component-manufacturing/result.json",
+        "evidence/inventory-lifecycle-3bfa0d30-761e-4e26-8b0e-0728fc5d63da/multi-component-manufacturing/result.json"
+      ],
+      "multiComponentObservations": {
+        "PricesAverage": {
+          "caseId": "CV2-018",
+          "formula": "2*10 + 3*30 = 110 per output unit",
+          "created": {
+            "outputQuantity": 4,
+            "expectedUnitCost": 110,
+            "actualUnitCost": 0,
+            "rawBalances": [
+              92,
+              88
+            ]
+          },
+          "updated": {
+            "outputQuantity": 5,
+            "expectedUnitCost": 110,
+            "actualUnitCost": 0,
+            "rawBalances": [
+              90,
+              85
+            ]
+          },
+          "deleted": {
+            "outputQuantity": 0,
+            "rawBalances": [
+              100,
+              100
+            ]
+          },
+          "cleanup": "Owned class cleanup and branch deletion confirmed",
+          "evidence": "evidence/inventory-lifecycle-ad15cff4-fc73-4b1c-89d5-d09ccafe0133/multi-component-manufacturing/result.json",
+          "status": "Business mismatch; quantities and reversal matched"
+        },
+        "LastPrice": {
+          "caseId": "CV2-018",
+          "formula": "2*10 + 3*30 = 110 per output unit",
+          "created": {
+            "outputQuantity": 4,
+            "expectedUnitCost": 110,
+            "actualUnitCost": 0,
+            "rawBalances": [
+              92,
+              88
+            ]
+          },
+          "evidence": "evidence/inventory-lifecycle-3bfa0d30-761e-4e26-8b0e-0728fc5d63da/multi-component-manufacturing/result.json",
+          "status": "Business mismatch; quantities and reversal matched",
+          "updated": {
+            "outputQuantity": 5,
+            "expectedUnitCost": 110,
+            "actualUnitCost": 0,
+            "rawBalances": [
+              90,
+              85
+            ]
+          },
+          "deleted": {
+            "outputQuantity": 0,
+            "rawBalances": [
+              100,
+              100
+            ]
+          },
+          "cleanup": "Owned class cleanup and branch deletion confirmed"
+        }
+      }
     },
     {
       "id": "COST-V2-BUG-004",
@@ -2966,7 +3064,159 @@
       "remainingInvestigation": "مقدار الأثر في السياسات والإعدادات الأخرى يتحدد بأدلة كل توليفة. التنظيف اكتمل في التجربة الموثقة.",
       "evidence": [
         "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/result.json"
+      ],
+      "ordinaryTestReproductions20261202": [
+        {
+          "origin": "http://test.plugin-erp.com:15055",
+          "mode": "preparation",
+          "caseId": "CV2-052",
+          "costPolicy": "PricesAverage",
+          "evidence": "evidence/remaining-middle-purchase-edit-b2915059-4d52-4ae4-aaed-b61146be6bfd/result.json",
+          "savedMiddleQuantity": 10,
+          "savedMiddlePrice": 40,
+          "expectedQuantity": 30,
+          "actualQuantity": 30,
+          "expectedUnitCostAtSix": "26.666667",
+          "actualUnitCost": "20",
+          "expectedInventoryValue": "800",
+          "actualDerivedInventoryValue": "600",
+          "interpretation": "Additional ordinary-Test reproduction of existing defect; no V2 activation or fix-verification claim",
+          "precisionCorrection": "Original run assertion used26.67; corrected six-decimal expectation26.666667 preserves the same mismatch against actual20. No business replay required."
+        },
+        {
+          "origin": "http://test.plugin-erp.com:15055",
+          "mode": "preparation",
+          "caseId": "CV2-196",
+          "costPolicy": "PricesAverage",
+          "evidence": "evidence/remaining-independent-lines-f26d29b3-e20a-4f8f-bf26-d3201e4ebf54/result.json",
+          "lineObservations": [
+            {
+              "itemId": "bd9fb81de4f14814",
+              "quantity": 10,
+              "savedPrice": 20,
+              "expectedUnitCost": 20,
+              "actualUnitCost": 10
+            },
+            {
+              "itemId": "f351b781d362ced9",
+              "quantity": 10,
+              "savedPrice": 30,
+              "expectedUnitCost": 30,
+              "actualUnitCost": 0
+            }
+          ],
+          "expectedInventoryValue": "500",
+          "actualDerivedInventoryValue": "100",
+          "interpretation": "Same observed purchase-mutation symptom as existing BUG-009, now on latest multi-line invoice; root cause is not established. B cost was already0 before A edit, so cross-item contamination is not claimed.",
+          "v2QualificationClaimed": false
+        },
+        {
+          "origin": "http://test.plugin-erp.com:15055",
+          "mode": "preparation",
+          "caseId": "CV2-196",
+          "costPolicy": "LastPrice",
+          "evidence": "evidence/remaining-independent-lines-ef372891-3316-44fb-83d6-af6bb2ab19c1/result.json",
+          "lineObservations": [
+            {
+              "itemId": "8a5f37bd4b8a0289",
+              "quantity": 10,
+              "savedPrice": 20,
+              "expectedUnitCost": 20,
+              "actualUnitCost": 10
+            },
+            {
+              "itemId": "b54a3a2974166872",
+              "quantity": 10,
+              "savedPrice": 30,
+              "expectedUnitCost": 30,
+              "actualUnitCost": 0
+            }
+          ],
+          "expectedInventoryValue": "500",
+          "actualDerivedInventoryValue": "100",
+          "interpretation": "Same observed purchase-mutation symptom as existing BUG-009, now on latest multi-line invoice; root cause is not established. B cost was already0 before A edit, so cross-item contamination is not claimed.",
+          "v2QualificationClaimed": false
+        }
       ]
+    },
+    {
+      "id": "COST-V2-BUG-010",
+      "module": "المخازن",
+      "screen": "التحويل المخزني وكارت الصنف",
+      "title": "التحويل يستبدل متوسط تكلفة المخزن المستقبل بتكلفة المصدر رغم وجود رصيد سابق",
+      "severity": "Critical",
+      "status": "Confirmed against independent average-cost oracle and before/after owned warehouse readbacks",
+      "costPolicy": "متوسط التكلفة",
+      "disbursement": "تحويل مقبول تلقائيًا داخل الفرع نفسه",
+      "preconditions": "مخزنان مملوكان للاختبار في فرع معزول؛ المصدر 100 وحدة بتكلفة 10 والوجهة 50 وحدة بتكلفة 20؛ صنف رقابي مستقل.",
+      "steps": [
+        "راجع رصيد وتكلفة الصنف في المخزنين قبل التحويل.",
+        "احفظ تحويلًا أصليًا لكامل كمية المصدر: 100 وحدة إلى الوجهة.",
+        "أعد قراءة المخزنين وقارن كمية وتكلفة الوجهة بحساب مستقل، مع مراجعة بقاء الصنف الرقابي دون تغيير."
+      ],
+      "expected": "المصدر صفر والوجهة 150 وحدة؛ متوسط تكلفة الوجهة (50×20 + 100×10)÷150 = 13.333333 وفق عرض ست منازل. القيمة قبل التحويل 2000، وتحافظ الوجهة على هذه القيمة مع فرق التقريب فقط.",
+      "actual": "الكمية صحيحة: المصدر صفر والوجهة 150؛ تكلفة الوجهة المحفوظة 10، والقيمة المحسوبة من رصيدها 1500.",
+      "variance": "فرق تقييم محسوب مقداره -500؛ ليس ادعاءً عن قيد محاسبي أو تقرير مالي لم ينفذ.",
+      "impact": "انخفاض القيمة المحسوبة للمخزن المستقبل عند مزج رصيدين مختلفي التكلفة تحت سياسة المتوسط.",
+      "remainingInvestigation": "آخر سعر طابق الأرقام ونُظفت الحالتان. الرحلة المركبة تحت السياستين أكدت العيب المعروف COST-V2-BUG-002. القبول المعلق والأنشطة والفروع الأخرى ما زالت غير مؤهلة.",
+      "evidence": "evidence/inventory-lifecycle-a24fcc0d-651e-49f6-819b-81cdad93a150/transfer-immediate/transfer-result.json"
+    },
+    {
+      "id": "COST-V2-BUG-011",
+      "module": "المشتريات والمخازن",
+      "screen": "الاستلام المرتبط بفاتورة شراء وكارت الصنف",
+      "title": "الاستلام غير الافتتاحي يزيد الرصيد ولا يحدّث تكلفة المخزن بالسعر المحفوظ",
+      "severity": "Critical",
+      "status": "Confirmed by native saved receipt, source request binding and bounded warehouse-cost readbacks",
+      "costPolicy": "آخر سعر؛ توجد ملاحظات إضافية تحت المتوسط",
+      "disbursement": "شراء غير مباشر ثم استلام جزئي",
+      "preconditions": "فرع معزول بسياسة آخر سعر وضريبة على الصافي؛ يبدأ الصنف برصيد وتكلفة صفر. شراء 10 وحدات بسعر الوحدة 20 وضريبة 15%.",
+      "steps": [
+        "احفظ فاتورة الشراء غير المباشرة وتحقق من بقاء الرصيد والتكلفة صفرًا.",
+        "افتح الاستلام من الفاتورة الأصلية واحفظ 4 وحدات، ثم تحقق من إرسال هوية الفاتورة المملوكة ومن سطر الإذن المحفوظ.",
+        "انتظر حتى 15 ثانية لقراءة تكلفة المخزن المتوقعة، ثم احفظ القراءة النهائية.",
+        "تحقق من بقاء كمية فاتورة الشراء 10 وحدات، ثم احذف إذن الاستلام المملوك وراجع عودة الرصيد إلى صفر."
+      ],
+      "expected": "بعد الاستلام: الرصيد 4 وتكلفة الوحدة 20؛ القيمة المحسوبة 80. لا يتكرر أثر فاتورة الشراء غير المباشرة.",
+      "actual": "سطر إذن الاستلام محفوظ بكمية 4 وتكلفة 20، والربط المرسل يطابق الفاتورة. رصيد المخزن 4 صحيح، لكن تكلفة الوحدة صفر بعد نافذة ملاحظة مسجلة قدرها 16153 مللي ثانية.",
+      "variance": "فرق تكلفة الوحدة -20 وفرق قيمة محسوبة -80؛ لا يتضمن ذلك ادعاءً عن قيد أو تقرير مالي غير منفذ.",
+      "impact": "عدم تهيئة تكلفة مخزون مستلم فعليًا من فاتورة شراء غير مباشرة.",
+      "remainingInvestigation": "تأكد تنظيف بيانات هذه التوليفة وفرعها في الاسترجاع المحدد. ملاحظة المتوسط/السعر الشامل أظهرت تكلفة مخزن صفر أيضًا، لكن دلالة سعر الاستلام المحفوظ 23 تحتاج مراجعة قبل تصنيف فرق ضريبي مستقل. السجل الأقدم للاستلام اليدوي تحت آخر سعر أظهر بقاء 80 رغم حفظ 120 ثم 160.",
+      "evidence": "evidence/purchase-lifecycle-cfdee19a-28ea-4852-bbcc-6d914fd885c9/result.json",
+      "additionalEvidence": [
+        "evidence/purchase-lifecycle-cfdee19a-28ea-4852-bbcc-6d914fd885c9/linked-receipt-source-binding.json",
+        "evidence/purchase-lifecycle-80e7789c-2025-4277-aa8a-6135e349391d/result.json",
+        "evidence/inventory-lifecycle-5272f534-a44a-46c7-b64a-bf56df83ad55/ADDITION/result.json"
+      ]
+    },
+    {
+      "id": "COST-V2-BUG-012",
+      "module": "المبيعات والمرتجعات",
+      "screen": "تعديل مرتجع مبيعات مرتبط",
+      "title": "حفظ تعديل كمية مرتجع مرتبط إلى 11 رغم أن كمية البيع المصدر 10",
+      "severity": "Critical",
+      "status": "Confirmed persisted return11 and stock101 versus expected94; owned data and branch cleanup confirmed; ordinary Test preparation only",
+      "costPolicy": "LastPrice",
+      "origin": "http://test.plugin-erp.com:15055",
+      "mode": "preparation",
+      "caseId": "CV2-101",
+      "preconditions": "فرع مملوك للتجربة؛ رصيد بداية 100 بتكلفة 10؛ فاتورة بيع 10؛ مرتجع مرتبط محفوظ بكمية 4.",
+      "steps": [
+        "احفظ بيعًا بكمية 10 ثم مرتجعًا مرتبطًا بكمية 4.",
+        "افتح المرتجع المحفوظ من الواجهة وعدل الكمية إلى 11 ثم احفظ.",
+        "أعد قراءة المستند المملوك وتحقق من هويته وربطه بالمصدر والكمية الفعلية المحفوظة."
+      ],
+      "expected": "رفض تعديل المرتجع إلى كمية تتجاوز أصل البيع 10؛ يبقى المرتجع المحفوظ 4 ولا يتغير أثره المخزني.",
+      "actual": "نفس مستند المرتجع ونفس مصدر البيع محفوظان بعد التعديل بكمية 11 بدل 4؛ الرصيد الفعلي 101 بدل 94 وتكلفة الوحدة 10.",
+      "impact": "تجاوز كمية مرتجع المبيعات لكمية مصدره؛ أثر الرصيد والقيمة النهائي يحتاج قراءة مستقلة في دليل الجولة.",
+      "evidence": "evidence/remaining-return-limit-CV2-101-412e2d09-af40-4c23-9687-50358ab4fd67/result.json",
+      "additionalEvidence": [
+        "evidence/remaining-return-limit-CV2-101-d8246a1e-7315-43af-ba5c-810491e7f513/result.json"
+      ],
+      "remainingInvestigation": "Earlier Average evidence did not record the persisted quantity; do not transfer LastPrice confirmation to that trial. No V2 activation or developer-fix qualification claimed.",
+      "v2QualificationClaimed": false,
+      "variance": "زيادة غير مسموحة 7 وحدات عن رصيد ما قبل تعديل المرتجع؛ قيمة مخزون مشتقة1010 بدل940 عند تكلفة10، دون ادعاء تقرير أو قيد محاسبي.",
+      "cleanupEvidence": "evidence/remaining-return-limit-CV2-101-412e2d09-af40-4c23-9687-50358ab4fd67/branch-cleanup.json"
     }
   ],
   "localContracts": {
@@ -3025,7 +3275,13 @@
     "latestScopedUnion": 60,
     "failed": 0,
     "skipped": 0,
-    "evidence": "evidence/stocktaking-opening-local-checks.log"
+    "evidence": "evidence/stocktaking-opening-local-checks.log",
+    "currentContinuation": {
+      "passed": 39,
+      "failed": 0,
+      "skipped": 0,
+      "log": "target/cost-continuation-final-local-20261202.log"
+    }
   },
   "studioCategories": {
     "suite": "Cost & Stock V2",
@@ -3044,25 +3300,94 @@
     },
     "baseCases": 248,
     "sections": 20,
-    "withIdentifiedSuiteMethod": 57,
+    "withIdentifiedSuiteMethod": 91,
     "byStatus": {
       "Partial": 20,
-      "Not Executed": 204,
-      "Failed": 24
+      "Not Executed": 191,
+      "Failed": 33,
+      "Blocked": 4
     },
-    "distinctSavedResultFiles": 78,
-    "withPostMovementNumericalEvidence": 35
+    "distinctSavedResultFiles": 106,
+    "withPostMovementNumericalEvidence": 49,
+    "studioRawByRun": {
+      "2e993550-542e-4cc0-b153-ef435cf7462c": {
+        "FAIL": 2
+      },
+      "48dff164-d706-4000-b824-b60d3cadbf25": {
+        "FAIL": 2
+      },
+      "e89b58ba-9110-46c3-b111-2e0b03975f29": {
+        "FAIL": 2
+      },
+      "2c3dfcbb-0f24-4caf-9a70-e59e7a2d9592": {
+        "FAIL": 1
+      },
+      "6600cff3-a5f6-45de-89ef-08cd2d8b6186": {
+        "FAIL": 3,
+        "SKIP": 1
+      },
+      "319a49fa-0b31-49fb-88c5-96bb4ed719ff": {
+        "FAIL": 1
+      },
+      "88d134cb-c2ff-4dd6-b403-d2224eb47528": {
+        "FAIL": 3,
+        "PASS": 1
+      },
+      "cc09324d-0351-4b3b-ba9f-4c12d82ce1b7": {
+        "FAIL": 1
+      },
+      "0c1ad7dc-a920-42b0-8ccf-cda95bd91c82": {
+        "FAIL": 4
+      },
+      "27c7e260-4031-4980-8c8d-bb1cb322f1eb": {
+        "FAIL": 1,
+        "PASS": 1
+      },
+      "56190812-3cd2-465d-bd37-e9f848d5b5e9": {
+        "FAIL": 1
+      },
+      "54651225-882c-4fb9-9ce5-82fc0fb501a1": {
+        "FAIL": 29,
+        "SKIP": 10
+      },
+      "584d612b-9a65-4de3-a902-72956b104406": {
+        "FAIL": 5,
+        "PASS": 1,
+        "SKIP": 10
+      },
+      "eaf1c1d1-82c2-4a37-8c60-4dfb0c1037cf": {
+        "FAIL": 5
+      }
+    },
+    "studioRawInvocationTotals": {
+      "FAIL": 60,
+      "SKIP": 21,
+      "PASS": 3
+    }
   },
   "activeOperation": {
-    "type": "Local Studio business scenarios",
-    "runId": "6b586f21-7f34-4b04-992e-04efb02c3939",
-    "stateSource": "target/react-studio-runs/6b586f21-7f34-4b04-992e-04efb02c3939/round-completion.json",
-    "status": "Running",
-    "selection": [
-      "purchase: PricesAverage/NetBased/indirect; LastPrice/PriceIncluded/direct",
-      "inventory: LastPrice",
-      "stocktaking: PricesAverage and LastPrice"
-    ]
+    "status": "UNAFFECTED_AUTOMATION_PREPARATION_AFFECTED_LIVE_STILL_HELD",
+    "liveActive": false,
+    "runId": "273f1db9-85c5-4117-b73d-8a92a731a041",
+    "origin": "http://test.plugin-erp.com:15055",
+    "scope": [
+      "CV2-227 LastPrice only",
+      "CV2-163",
+      "CV2-168",
+      "CV2-173",
+      "CV2-051",
+      "CV2-211",
+      "CV2-077",
+      "CV2-175"
+    ],
+    "mode": "preparation",
+    "verificationTarget": null,
+    "v2QualificationClaimed": false,
+    "integrationAuthorized": false,
+    "noCompletedPolicyReplay": true,
+    "liveRunActive": false,
+    "taskComplete": false,
+    "blockingEvidence": "evidence/ordinary-interrupted-null-evidence-20261202/result.json"
   },
   "retainedRecovery": {
     "729cf193-d44": {
@@ -3303,14 +3628,15 @@
     "counts": {
       "baseCases": 248,
       "sections": 20,
-      "withIdentifiedSuiteMethod": 57,
+      "withIdentifiedSuiteMethod": 159,
       "byStatus": {
         "Partial": 20,
-        "Not Executed": 204,
-        "Failed": 24
+        "Not Executed": 191,
+        "Failed": 33,
+        "Blocked": 4
       },
-      "distinctSavedResultFiles": 78,
-      "withPostMovementNumericalEvidence": 35
+      "distinctSavedResultFiles": 106,
+      "withPostMovementNumericalEvidence": 49
     },
     "rule": "Each approved PDF ID counted once. Partial denotes observed checkpoints with remaining criteria or configurations. Saved result files include setup failures and retries; they are not distinct base cases or passes.",
     "cases": [
@@ -3326,6 +3652,7 @@
           "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
         ],
         "evidence": [
+          "evidence/purchase-lifecycle-1f384450-a0b4-4800-ad9c-f334e746f131/result.json",
           "evidence/purchase-lifecycle-251fc1d0-a666-4055-b2b1-128da4b896cc/result.json",
           "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/result.json",
           "evidence/purchase-lifecycle-fface766-6085-4d66-bd33-b764f29f44a5/result.json"
@@ -3343,6 +3670,7 @@
           "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
         ],
         "evidence": [
+          "evidence/purchase-lifecycle-1f384450-a0b4-4800-ad9c-f334e746f131/result.json",
           "evidence/purchase-lifecycle-251fc1d0-a666-4055-b2b1-128da4b896cc/result.json",
           "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/result.json",
           "evidence/purchase-lifecycle-fface766-6085-4d66-bd33-b764f29f44a5/result.json"
@@ -3355,7 +3683,10 @@
         "category": "Happy",
         "priority": "P0",
         "page": 1,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2RemainingCasesTest.latestPurchaseQuantityPriceAndLines"
+        ]
       },
       {
         "id": "CV2-004",
@@ -3364,7 +3695,10 @@
         "category": "Happy",
         "priority": "P0",
         "page": 1,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2RemainingCasesTest.latestPurchaseQuantityPriceAndLines"
+        ]
       },
       {
         "id": "CV2-005",
@@ -3378,6 +3712,7 @@
           "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
         ],
         "evidence": [
+          "evidence/purchase-lifecycle-1f384450-a0b4-4800-ad9c-f334e746f131/result.json",
           "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/result.json"
         ]
       },
@@ -3393,6 +3728,7 @@
           "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
         ],
         "evidence": [
+          "evidence/purchase-lifecycle-1f384450-a0b4-4800-ad9c-f334e746f131/result.json",
           "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/result.json"
         ]
       },
@@ -3408,6 +3744,7 @@
           "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
         ],
         "evidence": [
+          "evidence/purchase-lifecycle-1f384450-a0b4-4800-ad9c-f334e746f131/result.json",
           "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/result.json"
         ]
       },
@@ -3418,7 +3755,14 @@
         "category": "Integration / Smoke",
         "priority": "P0",
         "page": 1,
-        "status": "Not Executed"
+        "status": "Failed",
+        "suiteMethods": [
+          "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+        ],
+        "evidence": [
+          "evidence/purchase-lifecycle-80e7789c-2025-4277-aa8a-6135e349391d/result.json",
+          "evidence/purchase-lifecycle-cfdee19a-28ea-4852-bbcc-6d914fd885c9/result.json"
+        ]
       },
       {
         "id": "CV2-009",
@@ -3427,7 +3771,14 @@
         "category": "Integration",
         "priority": "P0",
         "page": 1,
-        "status": "Not Executed"
+        "status": "Failed",
+        "suiteMethods": [
+          "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+        ],
+        "evidence": [
+          "evidence/purchase-lifecycle-80e7789c-2025-4277-aa8a-6135e349391d/result.json",
+          "evidence/purchase-lifecycle-cfdee19a-28ea-4852-bbcc-6d914fd885c9/result.json"
+        ]
       },
       {
         "id": "CV2-010",
@@ -3442,8 +3793,11 @@
         ],
         "evidence": [
           "evidence/purchase-lifecycle-139203dc-dbc2-4b38-993a-b3a2139475cc/result.json",
+          "evidence/purchase-lifecycle-1f384450-a0b4-4800-ad9c-f334e746f131/result.json",
           "evidence/purchase-lifecycle-5b3342ea-edc0-4045-b5be-8b2b863c6fbc/result.json",
-          "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/result.json"
+          "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/result.json",
+          "evidence/purchase-lifecycle-b20da67f-7078-4058-9829-b79bbd7f920c/result.json",
+          "evidence/purchase-lifecycle-cf9f4cca-c39a-4fd2-9912-c78f434d180f/result.json"
         ]
       },
       {
@@ -3474,11 +3828,12 @@
         "category": "Happy",
         "priority": "P0",
         "page": 2,
-        "status": "Partial",
+        "status": "Failed",
         "suiteMethods": [
           "StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle"
         ],
         "evidence": [
+          "evidence/inventory-lifecycle-5272f534-a44a-46c7-b64a-bf56df83ad55/ADDITION/result.json",
           "evidence/inventory-lifecycle-7035f411-f868-4af4-b4ba-b753444dc2f4/ADDITION/result.json"
         ]
       },
@@ -3489,7 +3844,13 @@
         "category": "Happy",
         "priority": "P0",
         "page": 2,
-        "status": "Not Executed"
+        "status": "Failed",
+        "suiteMethods": [
+          "StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle"
+        ],
+        "evidence": [
+          "evidence/inventory-lifecycle-5272f534-a44a-46c7-b64a-bf56df83ad55/ADDITION/result.json"
+        ]
       },
       {
         "id": "CV2-014",
@@ -3498,11 +3859,12 @@
         "category": "Happy",
         "priority": "P0",
         "page": 2,
-        "status": "Partial",
+        "status": "Failed",
         "suiteMethods": [
           "StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle"
         ],
         "evidence": [
+          "evidence/inventory-lifecycle-5272f534-a44a-46c7-b64a-bf56df83ad55/ADDITION/result.json",
           "evidence/inventory-lifecycle-7035f411-f868-4af4-b4ba-b753444dc2f4/ADDITION/result.json"
         ]
       },
@@ -3518,6 +3880,7 @@
           "StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle"
         ],
         "evidence": [
+          "evidence/inventory-lifecycle-5272f534-a44a-46c7-b64a-bf56df83ad55/ADDITION/result.json",
           "evidence/inventory-lifecycle-7035f411-f868-4af4-b4ba-b753444dc2f4/ADDITION/result.json"
         ]
       },
@@ -3542,6 +3905,7 @@
           "StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle"
         ],
         "evidence": [
+          "evidence/inventory-lifecycle-5272f534-a44a-46c7-b64a-bf56df83ad55/MANUFACTURING/result.json",
           "evidence/inventory-lifecycle-7035f411-f868-4af4-b4ba-b753444dc2f4/MANUFACTURING/result.json"
         ]
       },
@@ -3552,7 +3916,14 @@
         "category": "Happy",
         "priority": "P0",
         "page": 2,
-        "status": "Not Executed"
+        "status": "Failed",
+        "suiteMethods": [
+          "StoreTest.CostV2InventoryLifecycle.manufactureFromDistinctComponentCosts"
+        ],
+        "evidence": [
+          "evidence/inventory-lifecycle-3bfa0d30-761e-4e26-8b0e-0728fc5d63da/multi-component-manufacturing/result.json",
+          "evidence/inventory-lifecycle-ad15cff4-fc73-4b1c-89d5-d09ccafe0133/multi-component-manufacturing/result.json"
+        ]
       },
       {
         "id": "CV2-019",
@@ -3575,6 +3946,7 @@
           "StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle"
         ],
         "evidence": [
+          "evidence/inventory-lifecycle-5272f534-a44a-46c7-b64a-bf56df83ad55/MANUFACTURING/result.json",
           "evidence/inventory-lifecycle-7035f411-f868-4af4-b4ba-b753444dc2f4/MANUFACTURING/result.json"
         ]
       },
@@ -3590,6 +3962,7 @@
           "StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle"
         ],
         "evidence": [
+          "evidence/inventory-lifecycle-5272f534-a44a-46c7-b64a-bf56df83ad55/MANUFACTURING/result.json",
           "evidence/inventory-lifecycle-7035f411-f868-4af4-b4ba-b753444dc2f4/MANUFACTURING/result.json"
         ]
       },
@@ -3600,7 +3973,15 @@
         "category": "Historical",
         "priority": "P0",
         "page": 2,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2ManufacturingGapsTest#historicalManufacturingSalesReturnsAndExistingProduct"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; live qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-023",
@@ -3609,7 +3990,21 @@
         "category": "Historical",
         "priority": "P0",
         "page": 2,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2ManufacturingGapsTest#rawPurchasePriceEditRecalculatesManufacturedCost"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented independently of damaged evidence; not executed; pending local compile. Native historical edit conditional where applicable.",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true,
+          "localVerification": {
+            "status": "Passed",
+            "contracts": 50,
+            "log": "target/cost-unaffected-current-local-20261202.log",
+            "liveExecuted": false
+          }
+        }
       },
       {
         "id": "CV2-024",
@@ -3618,9 +4013,12 @@
         "category": "Happy / Smoke",
         "priority": "P0",
         "page": 3,
-        "status": "Not Executed",
+        "status": "Blocked",
         "suiteMethods": [
           "StoreTest.CostV2InventoryLifecycle.countAndReconcile"
+        ],
+        "evidence": [
+          "evidence/inventory-lifecycle-bbb0269c-5ced-4115-92aa-646cf1b464fb/stocktaking-SURPLUS/stocktaking-result.json"
         ]
       },
       {
@@ -3630,9 +4028,12 @@
         "category": "Happy",
         "priority": "P0",
         "page": 3,
-        "status": "Not Executed",
+        "status": "Blocked",
         "suiteMethods": [
           "StoreTest.CostV2InventoryLifecycle.countAndReconcile"
+        ],
+        "evidence": [
+          "evidence/inventory-lifecycle-bbb0269c-5ced-4115-92aa-646cf1b464fb/stocktaking-SHORTAGE/stocktaking-result.json"
         ]
       },
       {
@@ -3642,9 +4043,12 @@
         "category": "Happy",
         "priority": "P0",
         "page": 3,
-        "status": "Not Executed",
+        "status": "Blocked",
         "suiteMethods": [
           "StoreTest.CostV2InventoryLifecycle.countAndReconcile"
+        ],
+        "evidence": [
+          "evidence/inventory-lifecycle-bbb0269c-5ced-4115-92aa-646cf1b464fb/stocktaking-MATCH/stocktaking-result.json"
         ]
       },
       {
@@ -3654,9 +4058,12 @@
         "category": "Happy",
         "priority": "P0",
         "page": 3,
-        "status": "Not Executed",
+        "status": "Blocked",
         "suiteMethods": [
           "StoreTest.CostV2InventoryLifecycle.countAndReconcile"
+        ],
+        "evidence": [
+          "evidence/inventory-lifecycle-bbb0269c-5ced-4115-92aa-646cf1b464fb/stocktaking-MIXED/stocktaking-result.json"
         ]
       },
       {
@@ -3666,7 +4073,15 @@
         "category": "Happy",
         "priority": "P0",
         "page": 3,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2CountReplacementTest#draftSurplusShortageReplacementHasOneAdjustment"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; native count qualification pending; immutable closed audit documents and owning branch are retained by existing policy",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-029",
@@ -3698,6 +4113,7 @@
           "StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle"
         ],
         "evidence": [
+          "evidence/inventory-lifecycle-5272f534-a44a-46c7-b64a-bf56df83ad55/TRANSFER/result.json",
           "evidence/inventory-lifecycle-7035f411-f868-4af4-b4ba-b753444dc2f4/TRANSFER/result.json"
         ]
       },
@@ -3708,7 +4124,28 @@
         "category": "Happy",
         "priority": "P0",
         "page": 3,
-        "status": "Not Executed"
+        "status": "Failed",
+        "suiteMethods": [
+          "StoreTest.CostV2InventoryLifecycle.transferToDifferentCostWarehouse"
+        ],
+        "evidence": [
+          "evidence/inventory-lifecycle-8443a4f0-33a6-4e9a-8c7a-8f7cf8b1ca37/transfer-immediate/transfer-result.json",
+          "evidence/inventory-lifecycle-a24fcc0d-651e-49f6-819b-81cdad93a150/transfer-immediate/transfer-result.json"
+        ],
+        "configurations": [
+          {
+            "costPolicy": "LastPrice",
+            "numericalStatus": "Matched scoped checkpoints",
+            "cleanup": "Completed",
+            "evidence": "evidence/inventory-lifecycle-8443a4f0-33a6-4e9a-8c7a-8f7cf8b1ca37/transfer-immediate/transfer-result.json"
+          },
+          {
+            "costPolicy": "PricesAverage",
+            "numericalStatus": "Failed",
+            "cleanup": "Completed",
+            "evidence": "evidence/inventory-lifecycle-a24fcc0d-651e-49f6-819b-81cdad93a150/transfer-immediate/transfer-result.json"
+          }
+        ]
       },
       {
         "id": "CV2-033",
@@ -3717,7 +4154,14 @@
         "category": "Happy",
         "priority": "P0",
         "page": 3,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "existingBlockedAutomation": {
+          "method": "StoreTest.CostV2InventoryLifecycle#decideEntireTransfer",
+          "helper": "StoreTest.CostV2TransferAcceptance#execute",
+          "status": "Existing implementation excluded from selectable suite; requires a genuinely pending transfer fixture. Same-branch automatic acceptance cannot qualify rejection/partial/repeated decisions.",
+          "doNotDuplicate": true,
+          "fixtureQualified": false
+        }
       },
       {
         "id": "CV2-034",
@@ -3726,7 +4170,14 @@
         "category": "Happy",
         "priority": "P0",
         "page": 3,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "existingBlockedAutomation": {
+          "method": "StoreTest.CostV2InventoryLifecycle#decideEntireTransfer",
+          "helper": "StoreTest.CostV2TransferAcceptance#execute",
+          "status": "Existing implementation excluded from selectable suite; requires a genuinely pending transfer fixture. Same-branch automatic acceptance cannot qualify rejection/partial/repeated decisions.",
+          "doNotDuplicate": true,
+          "fixtureQualified": false
+        }
       },
       {
         "id": "CV2-035",
@@ -3735,7 +4186,10 @@
         "category": "Happy",
         "priority": "P0",
         "page": 3,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2RemainingCasesTest.chainedTransfersReturnAndReverse"
+        ]
       },
       {
         "id": "CV2-036",
@@ -3744,7 +4198,14 @@
         "category": "Sad",
         "priority": "P0",
         "page": 4,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "existingBlockedAutomation": {
+          "method": "StoreTest.CostV2InventoryLifecycle#decideEntireTransfer",
+          "helper": "StoreTest.CostV2TransferAcceptance#execute",
+          "status": "Existing implementation excluded from selectable suite; requires a genuinely pending transfer fixture. Same-branch automatic acceptance cannot qualify rejection/partial/repeated decisions.",
+          "doNotDuplicate": true,
+          "fixtureQualified": false
+        }
       },
       {
         "id": "CV2-037",
@@ -3777,7 +4238,10 @@
         "category": "Historical",
         "priority": "P0",
         "page": 4,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2RemainingCasesTest.editSaleQuantityPriceDatesAndDelete"
+        ]
       },
       {
         "id": "CV2-039",
@@ -3786,7 +4250,10 @@
         "category": "Historical",
         "priority": "P0",
         "page": 4,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2RemainingCasesTest.editSaleQuantityPriceDatesAndDelete"
+        ]
       },
       {
         "id": "CV2-040",
@@ -3795,7 +4262,10 @@
         "category": "Happy",
         "priority": "P0",
         "page": 4,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2RemainingCasesTest.editSaleQuantityPriceDatesAndDelete"
+        ]
       },
       {
         "id": "CV2-041",
@@ -3804,7 +4274,10 @@
         "category": "Happy",
         "priority": "P0",
         "page": 4,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2RemainingCasesTest.editSaleQuantityPriceDatesAndDelete"
+        ]
       },
       {
         "id": "CV2-042",
@@ -3853,7 +4326,10 @@
         "category": "Happy",
         "priority": "P0",
         "page": 5,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2RemainingCasesTest.returnQuantityCumulativeFullAndDeletion"
+        ]
       },
       {
         "id": "CV2-046",
@@ -3862,7 +4338,10 @@
         "category": "Happy",
         "priority": "P0",
         "page": 5,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2RemainingCasesTest.returnQuantityCumulativeFullAndDeletion"
+        ]
       },
       {
         "id": "CV2-047",
@@ -3871,7 +4350,16 @@
         "category": "Sad",
         "priority": "P0",
         "page": 5,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2GapCasesTest#rejectReturnAboveOriginalAndRemaining"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; live qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "executionMode": "preparation",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-048",
@@ -3885,6 +4373,7 @@
           "StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle"
         ],
         "evidence": [
+          "evidence/inventory-lifecycle-5272f534-a44a-46c7-b64a-bf56df83ad55/EXCHANGE/result.json",
           "evidence/inventory-lifecycle-7035f411-f868-4af4-b4ba-b753444dc2f4/EXCHANGE/result.json"
         ]
       },
@@ -3913,7 +4402,15 @@
         "category": "E2E",
         "priority": "P0",
         "page": 6,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2GapCasesTest#purchasePriceEditAfterSale"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; native historical edit availability remains conditional; no forced write",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-052",
@@ -3922,7 +4419,16 @@
         "category": "E2E",
         "priority": "P0",
         "page": 6,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2GapCasesTest#middlePurchaseEdit"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; live qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "executionMode": "preparation",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-053",
@@ -3931,7 +4437,16 @@
         "category": "E2E",
         "priority": "P0",
         "page": 6,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2GapCasesTest#middlePurchaseDeletion"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; live qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "executionMode": "preparation",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-054",
@@ -3940,7 +4455,42 @@
         "category": "E2E / Smoke",
         "priority": "P0",
         "page": 6,
-        "status": "Not Executed"
+        "status": "Failed",
+        "suiteMethods": [
+          "Purches.CostV2SupplyChainTest.purchaseTransferAndSale"
+        ],
+        "evidence": [
+          "evidence/supply-chain-b623f0d2-d5cb-4aaa-8b95-55f2430150e8/result.json",
+          "evidence/supply-chain-d6a5dac5-54aa-41d7-8520-0cd923e7679a/result.json"
+        ],
+        "configurations": [
+          {
+            "costPolicy": "LastPrice",
+            "numericalStatus": "Failed",
+            "compoundSale": {
+              "itemId": "4af4f20dd9c2f1a2",
+              "id": "7998a060703e1644",
+              "expectedCOGS": 20,
+              "storeId": "beb18482e2d6b698",
+              "actualCOGS": 0
+            },
+            "cleanup": "Completed",
+            "evidence": "evidence/supply-chain-b623f0d2-d5cb-4aaa-8b95-55f2430150e8/result.json"
+          },
+          {
+            "costPolicy": "PricesAverage",
+            "numericalStatus": "Failed",
+            "compoundSale": {
+              "itemId": "a95312f0ff4b3fe2",
+              "id": "6712e7eb7ec4aac2",
+              "expectedCOGS": 20,
+              "storeId": "137126c1e32cb131",
+              "actualCOGS": 0
+            },
+            "cleanup": "Completed",
+            "evidence": "evidence/supply-chain-d6a5dac5-54aa-41d7-8520-0cd923e7679a/result.json"
+          }
+        ]
       },
       {
         "id": "CV2-055",
@@ -3949,7 +4499,15 @@
         "category": "E2E / Smoke",
         "priority": "P0",
         "page": 6,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2ManufacturingGapsTest#historicalManufacturingSalesReturnsAndExistingProduct"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; live qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-056",
@@ -3958,7 +4516,15 @@
         "category": "E2E",
         "priority": "P0",
         "page": 6,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2ManufacturingGapsTest#historicalManufacturingSalesReturnsAndExistingProduct"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; live qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-057",
@@ -3976,7 +4542,10 @@
         "category": "E2E",
         "priority": "P0",
         "page": 6,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2RemainingCasesTest.chainedTransfersReturnAndReverse"
+        ]
       },
       {
         "id": "CV2-059",
@@ -4003,7 +4572,15 @@
         "category": "Happy",
         "priority": "P0",
         "page": 7,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2GapCasesTest#nonStockDocumentsPreservePurchasedCost"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; live qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-062",
@@ -4033,7 +4610,10 @@
         "category": "Sad",
         "priority": "P1",
         "page": 7,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2RemainingCasesTest.rejectedPurchaseInputsPreserveCostAndStock"
+        ]
       },
       {
         "id": "CV2-065",
@@ -4042,7 +4622,15 @@
         "category": "Happy",
         "priority": "P1",
         "page": 7,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2GapCasesTest#itemDisplayNamePreservesFinancialHistory"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; live qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-066",
@@ -4066,7 +4654,15 @@
         "category": "Edge",
         "priority": "P1",
         "page": 8,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2TaxPurchaseTest#allTaxPoliciesKeepPurchaseCostIndependentOfDiscount"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; explicit user discount rule, all three tax policies; pending local verification and runtime qualification",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-068",
@@ -4075,7 +4671,10 @@
         "category": "Happy",
         "priority": "P0",
         "page": 1,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2RemainingCasesTest.latestPurchaseQuantityPriceAndLines"
+        ]
       },
       {
         "id": "CV2-069",
@@ -4089,6 +4688,7 @@
           "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
         ],
         "evidence": [
+          "evidence/purchase-lifecycle-1f384450-a0b4-4800-ad9c-f334e746f131/result.json",
           "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/result.json"
         ]
       },
@@ -4105,8 +4705,11 @@
         ],
         "evidence": [
           "evidence/purchase-lifecycle-139203dc-dbc2-4b38-993a-b3a2139475cc/result.json",
+          "evidence/purchase-lifecycle-1f384450-a0b4-4800-ad9c-f334e746f131/result.json",
           "evidence/purchase-lifecycle-5b3342ea-edc0-4045-b5be-8b2b863c6fbc/result.json",
-          "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/result.json"
+          "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/result.json",
+          "evidence/purchase-lifecycle-b20da67f-7078-4058-9829-b79bbd7f920c/result.json",
+          "evidence/purchase-lifecycle-cf9f4cca-c39a-4fd2-9912-c78f434d180f/result.json"
         ]
       },
       {
@@ -4116,7 +4719,10 @@
         "category": "Happy",
         "priority": "P0",
         "page": 1,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2RemainingCasesTest.latestPurchaseQuantityPriceAndLines"
+        ]
       },
       {
         "id": "CV2-072",
@@ -4125,7 +4731,10 @@
         "category": "Happy",
         "priority": "P0",
         "page": 1,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2RemainingCasesTest.latestPurchaseQuantityPriceAndLines"
+        ]
       },
       {
         "id": "CV2-073",
@@ -4134,7 +4743,10 @@
         "category": "Happy",
         "priority": "P0",
         "page": 1,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2RemainingCasesTest.latestPurchaseQuantityPriceAndLines"
+        ]
       },
       {
         "id": "CV2-074",
@@ -4152,7 +4764,10 @@
         "category": "Edge",
         "priority": "P0",
         "page": 1,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2RemainingCasesTest.fractionalAndFreePurchase"
+        ]
       },
       {
         "id": "CV2-076",
@@ -4161,7 +4776,15 @@
         "category": "Happy",
         "priority": "P0",
         "page": 1,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2PurchaseDiscountTest#itemDiscountLeavesInventoryUnitCostUnchanged"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; owned Items discount branch; percentage heading must be discovered unambiguously, otherwise blocked; pending local verification",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-077",
@@ -4170,7 +4793,15 @@
         "category": "Happy",
         "priority": "P0",
         "page": 1,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2PurchaseDiscountTest#invoiceDiscountDoesNotReduceEitherItemInventoryCost"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented against explicit user confirmation: purchase discount does not change inventory cost; pending local verification",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-078",
@@ -4179,7 +4810,15 @@
         "category": "Integration",
         "priority": "P0",
         "page": 1,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2GapCasesTest#purchaseWarehouseReplacementMovesStockOnce"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; native saved warehouse editing conditional; pending local verification and focused execution",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-079",
@@ -4193,6 +4832,7 @@
           "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
         ],
         "evidence": [
+          "evidence/purchase-lifecycle-1f384450-a0b4-4800-ad9c-f334e746f131/result.json",
           "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/result.json"
         ]
       },
@@ -4209,7 +4849,11 @@
         ],
         "evidence": [
           "evidence/purchase-lifecycle-139203dc-dbc2-4b38-993a-b3a2139475cc/result.json",
-          "evidence/purchase-lifecycle-5b3342ea-edc0-4045-b5be-8b2b863c6fbc/result.json"
+          "evidence/purchase-lifecycle-5b3342ea-edc0-4045-b5be-8b2b863c6fbc/result.json",
+          "evidence/purchase-lifecycle-80e7789c-2025-4277-aa8a-6135e349391d/result.json",
+          "evidence/purchase-lifecycle-b20da67f-7078-4058-9829-b79bbd7f920c/result.json",
+          "evidence/purchase-lifecycle-cf9f4cca-c39a-4fd2-9912-c78f434d180f/result.json",
+          "evidence/purchase-lifecycle-cfdee19a-28ea-4852-bbcc-6d914fd885c9/result.json"
         ]
       },
       {
@@ -4228,7 +4872,14 @@
         "category": "Integration",
         "priority": "P0",
         "page": 2,
-        "status": "Not Executed"
+        "status": "Failed",
+        "suiteMethods": [
+          "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+        ],
+        "evidence": [
+          "evidence/purchase-lifecycle-80e7789c-2025-4277-aa8a-6135e349391d/result.json",
+          "evidence/purchase-lifecycle-cfdee19a-28ea-4852-bbcc-6d914fd885c9/result.json"
+        ]
       },
       {
         "id": "CV2-083",
@@ -4273,7 +4924,15 @@
         "category": "Happy",
         "priority": "P0",
         "page": 2,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2ReceivingGapsTest#regularReceivingReplacementAndOutwardChain"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; native regular receiving qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-088",
@@ -4282,7 +4941,16 @@
         "category": "Happy",
         "priority": "P0",
         "page": 4,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2GapCasesTest#saleAfterTwoPurchases"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; live qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "executionMode": "preparation",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-089",
@@ -4291,7 +4959,10 @@
         "category": "Happy",
         "priority": "P0",
         "page": 4,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2RemainingCasesTest.editSaleQuantityPriceDatesAndDelete"
+        ]
       },
       {
         "id": "CV2-090",
@@ -4300,7 +4971,10 @@
         "category": "Historical",
         "priority": "P0",
         "page": 4,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2RemainingCasesTest.editSaleQuantityPriceDatesAndDelete"
+        ]
       },
       {
         "id": "CV2-091",
@@ -4318,7 +4992,16 @@
         "category": "Boundary",
         "priority": "P0",
         "page": 4,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2GapCasesTest#sellEntireBalance"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; live qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "executionMode": "preparation",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-093",
@@ -4372,7 +5055,10 @@
         "category": "Happy",
         "priority": "P0",
         "page": 5,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2RemainingCasesTest.returnQuantityCumulativeFullAndDeletion"
+        ]
       },
       {
         "id": "CV2-099",
@@ -4381,7 +5067,10 @@
         "category": "Happy",
         "priority": "P0",
         "page": 5,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2RemainingCasesTest.returnQuantityCumulativeFullAndDeletion"
+        ]
       },
       {
         "id": "CV2-100",
@@ -4390,7 +5079,16 @@
         "category": "Sad",
         "priority": "P0",
         "page": 5,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2GapCasesTest#rejectReturnAboveOriginalAndRemaining"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; live qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "executionMode": "preparation",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-101",
@@ -4399,7 +5097,16 @@
         "category": "Sad",
         "priority": "P0",
         "page": 5,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2GapCasesTest#rejectReturnAboveOriginalAndRemaining"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; live qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "executionMode": "preparation",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-102",
@@ -4449,6 +5156,7 @@
           "StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle"
         ],
         "evidence": [
+          "evidence/inventory-lifecycle-5272f534-a44a-46c7-b64a-bf56df83ad55/MANUFACTURING/result.json",
           "evidence/inventory-lifecycle-7035f411-f868-4af4-b4ba-b753444dc2f4/MANUFACTURING/result.json"
         ]
       },
@@ -4464,6 +5172,7 @@
           "StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle"
         ],
         "evidence": [
+          "evidence/inventory-lifecycle-5272f534-a44a-46c7-b64a-bf56df83ad55/MANUFACTURING/result.json",
           "evidence/inventory-lifecycle-7035f411-f868-4af4-b4ba-b753444dc2f4/MANUFACTURING/result.json"
         ]
       },
@@ -4474,7 +5183,15 @@
         "category": "Happy",
         "priority": "P0",
         "page": 2,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2ManufacturingGapsTest#historicalManufacturingSalesReturnsAndExistingProduct"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; live qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-109",
@@ -4483,7 +5200,21 @@
         "category": "Historical",
         "priority": "P0",
         "page": 2,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2ManufacturingGapsTest#manufacturingDateChangeUsesComponentsAtItsNewDate"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented through existing native unit/date controls; saved edit availability conditional; not executed.",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true,
+          "localVerification": {
+            "status": "Passed",
+            "contracts": 50,
+            "log": "target/cost-unaffected-current-local-20261202.log",
+            "liveExecuted": false
+          }
+        }
       },
       {
         "id": "CV2-110",
@@ -4492,7 +5223,21 @@
         "category": "Integration",
         "priority": "P0",
         "page": 2,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2ManufacturingGapsTest#twoManufacturingLevelsConsumeEachComponentOnce"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; BOM/native historical-edit support remains conditional; independent local preparation, no live execution.",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true,
+          "localVerification": {
+            "status": "Passed",
+            "contracts": 50,
+            "log": "target/cost-unaffected-current-local-20261202.log",
+            "liveExecuted": false
+          }
+        }
       },
       {
         "id": "CV2-111",
@@ -4510,7 +5255,15 @@
         "category": "Boundary",
         "priority": "P0",
         "page": 3,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2ManufacturingGapsTest#zeroOutputPreservesComponentsAndProductCost"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; native rejection qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-113",
@@ -4546,7 +5299,15 @@
         "category": "Happy",
         "priority": "P0",
         "page": 3,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2CountReplacementTest#draftSurplusShortageReplacementHasOneAdjustment"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; native count qualification pending; immutable closed audit documents and owning branch are retained by existing policy",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-117",
@@ -4630,7 +5391,15 @@
         "category": "Historical",
         "priority": "P0",
         "page": 4,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "StoreTest.CostV2InventoryLifecycle#costAndStockLifecycle"
+        ],
+        "automationPreparation20261202": {
+          "status": "Existing accepted-transfer native quantity-edit lifecycle reused; TRANSFER data-provider selection required; not executed in this continuation",
+          "sourceReview": "Added explicit Accepted precondition before native edit; source1000 changes by3 then5, destination by3 then5, and exact owned reversal. Other movement variants must not be replayed for this ID.",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-126",
@@ -4639,7 +5408,15 @@
         "category": "Boundary",
         "priority": "P0",
         "page": 4,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "StoreTest.CostV2InventoryLifecycle#transferToDifferentCostWarehouse"
+        ],
+        "automationPreparation20261202": {
+          "status": "Existing implementation reused; qualification retains historical scope",
+          "sourceReview": "Existing immediate transfer starts with100 units and transfers100; source becomes0, destination increases100 at independently calculated destination cost. Reused implementation; no duplicate method.",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-127",
@@ -4702,7 +5479,16 @@
         "category": "Happy",
         "priority": "P0",
         "page": 5,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2OutwardCasesTest#independentExchangeDamageAndHistoricalCost"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; live qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "executionMode": "preparation",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-134",
@@ -4711,7 +5497,16 @@
         "category": "Happy",
         "priority": "P0",
         "page": 5,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2OutwardCasesTest#independentExchangeDamageAndHistoricalCost"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; live qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "executionMode": "preparation",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-135",
@@ -4720,7 +5515,16 @@
         "category": "Historical",
         "priority": "P0",
         "page": 5,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2OutwardCasesTest#independentExchangeDamageAndHistoricalCost"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; live qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "executionMode": "preparation",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-136",
@@ -4729,7 +5533,16 @@
         "category": "Happy",
         "priority": "P0",
         "page": 5,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2OutwardCasesTest#independentExchangeDamageAndHistoricalCost"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; live qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "executionMode": "preparation",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-137",
@@ -4738,7 +5551,16 @@
         "category": "Happy",
         "priority": "P0",
         "page": 5,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2OutwardCasesTest#independentExchangeDamageAndHistoricalCost"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; live qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "executionMode": "preparation",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-138",
@@ -4774,7 +5596,15 @@
         "category": "Happy",
         "priority": "P0",
         "page": 8,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2PurchaseReturnGapsTest#linkedReturnQuantityReplacementAndOwnedReversal"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; constant-price financial scope; native edit may block; deletion uses owned service",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-142",
@@ -4783,7 +5613,15 @@
         "category": "Happy",
         "priority": "P0",
         "page": 8,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2PurchaseReturnGapsTest#linkedReturnQuantityReplacementAndOwnedReversal"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; constant-price financial scope; native edit may block; deletion uses owned service",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-143",
@@ -4852,8 +5690,11 @@
         ],
         "evidence": [
           "evidence/purchase-lifecycle-139203dc-dbc2-4b38-993a-b3a2139475cc/result.json",
+          "evidence/purchase-lifecycle-1f384450-a0b4-4800-ad9c-f334e746f131/result.json",
           "evidence/purchase-lifecycle-5b3342ea-edc0-4045-b5be-8b2b863c6fbc/result.json",
           "evidence/purchase-lifecycle-9997e1a4-e546-4827-a805-3e7a55ed731b/result.json",
+          "evidence/purchase-lifecycle-b20da67f-7078-4058-9829-b79bbd7f920c/result.json",
+          "evidence/purchase-lifecycle-cf9f4cca-c39a-4fd2-9912-c78f434d180f/result.json",
           "evidence/purchase-lifecycle-fface766-6085-4d66-bd33-b764f29f44a5/result.json"
         ]
       },
@@ -4935,7 +5776,15 @@
         "category": "Regression / Regression",
         "priority": "P0",
         "page": 8,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "CostCalculationV2.BranchLockProbe#lockedFieldsSurviveNativeListReturn"
+        ],
+        "automationPreparation20261202": {
+          "status": "Existing implementation reused; qualification retains historical scope",
+          "sourceReview": "Existing native lock probe leaves and reopens branch settings three times, then refreshes and checks locked labels. Reused implementation; no duplicate method.",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-156",
@@ -4971,7 +5820,15 @@
         "category": "Happy / Smoke",
         "priority": "P0",
         "page": 8,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2TaxPurchaseTest#enteredHundredSeparatesTaxFromInventoryCost"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; live qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-160",
@@ -5013,7 +5870,15 @@
         "category": "Integration",
         "priority": "P0",
         "page": 8,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2TaxPurchaseTest#taxPurchaseSaleAndReturnPreserveNetInventoryCost"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; pending focused execution, existing15% tax configuration required",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-164",
@@ -5022,7 +5887,15 @@
         "category": "Happy / Smoke",
         "priority": "P0",
         "page": 8,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2TaxPurchaseTest#enteredHundredSeparatesTaxFromInventoryCost"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; live qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-165",
@@ -5064,7 +5937,15 @@
         "category": "Integration",
         "priority": "P0",
         "page": 9,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2TaxPurchaseTest#taxPurchaseSaleAndReturnPreserveNetInventoryCost"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; pending focused execution, existing15% tax configuration required",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-169",
@@ -5073,7 +5954,15 @@
         "category": "Happy / Smoke",
         "priority": "P0",
         "page": 9,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2TaxPurchaseTest#enteredHundredSeparatesTaxFromInventoryCost"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; live qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-170",
@@ -5082,9 +5971,12 @@
         "category": "Happy",
         "priority": "P0",
         "page": 9,
-        "status": "Not Executed",
+        "status": "Partial",
         "suiteMethods": [
           "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+        ],
+        "evidence": [
+          "evidence/purchase-lifecycle-1f384450-a0b4-4800-ad9c-f334e746f131/result.json"
         ]
       },
       {
@@ -5103,9 +5995,12 @@
         "category": "Happy",
         "priority": "P0",
         "page": 9,
-        "status": "Not Executed",
+        "status": "Partial",
         "suiteMethods": [
           "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+        ],
+        "evidence": [
+          "evidence/purchase-lifecycle-1f384450-a0b4-4800-ad9c-f334e746f131/result.json"
         ]
       },
       {
@@ -5115,7 +6010,15 @@
         "category": "Integration",
         "priority": "P0",
         "page": 9,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2TaxPurchaseTest#taxPurchaseSaleAndReturnPreserveNetInventoryCost"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; pending focused execution, existing15% tax configuration required",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-174",
@@ -5124,7 +6027,16 @@
         "category": "Boundary",
         "priority": "P0",
         "page": 9,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2TaxPurchaseTest#mixedItemRatesPreserveIndependentCosts"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; ItemBased scope only",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true,
+          "ruleConflict": "NetBased calculator applies company tax to all items; do not infer exemption from item rate0. Mixed-rate150 recipe qualified for ItemBased only."
+        }
       },
       {
         "id": "CV2-175",
@@ -5133,7 +6045,15 @@
         "category": "Integration",
         "priority": "P0",
         "page": 9,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2TaxPurchaseTest#includedPriceDiscountLeavesTaxExclusiveInventoryCostUnchanged"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; user-confirmed purchase discount inventory rule; native tax/discount totals checked separately; pending verification",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-176",
@@ -5142,7 +6062,15 @@
         "category": "Boundary",
         "priority": "P0",
         "page": 9,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2TaxPurchaseTest#includedPriceFractionIsRoundedForDisplay"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; live qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-177",
@@ -5160,7 +6088,21 @@
         "category": "E2E",
         "priority": "P0",
         "page": 6,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2HistoricalCostReadTest#movingSecondPurchaseAfterSaleRecalculatesHistoricalCost"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented independently of damaged evidence; not executed; pending local compile. Native historical edit conditional where applicable.",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true,
+          "localVerification": {
+            "status": "Passed",
+            "contracts": 50,
+            "log": "target/cost-unaffected-current-local-20261202.log",
+            "liveExecuted": false
+          }
+        }
       },
       {
         "id": "CV2-179",
@@ -5169,7 +6111,15 @@
         "category": "E2E",
         "priority": "P0",
         "page": 6,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2HistoricalCostReadTest#middleReceiptDeletionRecalculatesFollowingSale"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; 49 local contracts passed; pending focused execution",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-180",
@@ -5178,7 +6128,15 @@
         "category": "E2E",
         "priority": "P0",
         "page": 6,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2IndirectChainGapsTest#receiptSaleAndFollowingMovementPreserveSourceQuantity"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; indirect owned purchase branch and existing native linked receiving; pending local qualification; no live execution",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-181",
@@ -5187,7 +6145,21 @@
         "category": "E2E",
         "priority": "P0",
         "page": 6,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2ManufacturingGapsTest#laterManufacturingAndReturnUseCurrentProductCost"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented independently of damaged evidence; not executed; pending local compile. Native historical edit conditional where applicable.",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true,
+          "localVerification": {
+            "status": "Passed",
+            "contracts": 50,
+            "log": "target/cost-unaffected-current-local-20261202.log",
+            "liveExecuted": false
+          }
+        }
       },
       {
         "id": "CV2-182",
@@ -5196,7 +6168,21 @@
         "category": "E2E",
         "priority": "P0",
         "page": 6,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2ManufacturingGapsTest#historicalRawPurchaseEditRecalculatesManufacturingSaleAndReturn"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; BOM/native historical-edit support remains conditional; independent local preparation, no live execution.",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true,
+          "localVerification": {
+            "status": "Passed",
+            "contracts": 50,
+            "log": "target/cost-unaffected-current-local-20261202.log",
+            "liveExecuted": false
+          }
+        }
       },
       {
         "id": "CV2-183",
@@ -5223,7 +6209,15 @@
         "category": "E2E",
         "priority": "P0",
         "page": 6,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2ReceivingGapsTest#regularReceivingReplacementAndOutwardChain"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; native regular receiving qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-186",
@@ -5232,7 +6226,21 @@
         "category": "E2E",
         "priority": "P0",
         "page": 7,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2HistoricalCostReadTest#sourcePurchasePriceEditRecalculatesTransferredSale"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented independently of damaged journals; native support remains conditional; no live execution claimed.",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true,
+          "localVerification": {
+            "status": "Passed",
+            "contracts": 50,
+            "log": "target/cost-unaffected-current-local-20261202.log",
+            "liveExecuted": false
+          }
+        }
       },
       {
         "id": "CV2-187",
@@ -5259,7 +6267,15 @@
         "category": "E2E",
         "priority": "P0",
         "page": 7,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2PurchaseUnitsTest#cartonPurchasePieceSaleAndCartonTransferNormalizeOnce"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; native secondary-unit/duplicate row availability needs runtime qualification. Merged duplicate variant checks explicitly entered aggregate5, not automatic accumulation. No live execution.",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-190",
@@ -5268,7 +6284,15 @@
         "category": "E2E",
         "priority": "P0",
         "page": 7,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2OutwardCasesTest#changedPurchaseDateRecalculatesExchangeAndDamage"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; 49 local contracts passed; pending focused execution; native historical date edit conditional",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-191",
@@ -5277,7 +6301,15 @@
         "category": "Regression / Regression",
         "priority": "P0",
         "page": 7,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2HistoricalCostReadTest#eachIncomingSourceMatchesSavedFunctionalHistory"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; 49 local contracts passed; pending focused execution",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-192",
@@ -5295,7 +6327,10 @@
         "category": "Sad",
         "priority": "P0",
         "page": 7,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2RemainingCasesTest.rejectedPurchaseInputsPreserveCostAndStock"
+        ]
       },
       {
         "id": "CV2-194",
@@ -5304,7 +6339,15 @@
         "category": "Historical",
         "priority": "P0",
         "page": 7,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2HistoricalCostReadTest#laterPurchaseDoesNotRewriteEarlierDateCost"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; functional earlier-date sale readback, qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-195",
@@ -5313,7 +6356,16 @@
         "category": "Regression / Regression",
         "priority": "P0",
         "page": 7,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2GapCasesTest#recreatedPurchase"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; live qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "executionMode": "preparation",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-196",
@@ -5322,7 +6374,16 @@
         "category": "Integration",
         "priority": "P0",
         "page": 7,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2GapCasesTest#purchaseLinesRemainIndependent"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; live qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "executionMode": "preparation",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-197",
@@ -5349,7 +6410,15 @@
         "category": "Integration",
         "priority": "P0",
         "page": 9,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2ReportGapsTest#profitAndHistoricalBalanceMatchIndependentAmounts"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; rendered report/filter qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-200",
@@ -5367,7 +6436,15 @@
         "category": "Historical",
         "priority": "P0",
         "page": 9,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2ReportGapsTest#profitAndHistoricalBalanceMatchIndependentAmounts"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; rendered report/filter qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-202",
@@ -5391,7 +6468,15 @@
         "category": "Regression / Regression",
         "priority": "P0",
         "page": 9,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2HistoryReportGapsTest#reportsReconcileAfterHistoricalPurchaseMutation"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; native report and historical mutation qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-204",
@@ -5400,7 +6485,15 @@
         "category": "Regression / Regression",
         "priority": "P0",
         "page": 9,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2HistoryReportGapsTest#reportsReconcileAfterHistoricalPurchaseMutation"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; native report and historical mutation qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-205",
@@ -5409,7 +6502,10 @@
         "category": "Boundary",
         "priority": "P0",
         "page": 9,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2RemainingCasesTest.rejectedPurchaseInputsPreserveCostAndStock"
+        ]
       },
       {
         "id": "CV2-206",
@@ -5418,7 +6514,10 @@
         "category": "Sad",
         "priority": "P0",
         "page": 9,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2RemainingCasesTest.rejectedPurchaseInputsPreserveCostAndStock"
+        ]
       },
       {
         "id": "CV2-207",
@@ -5427,7 +6526,10 @@
         "category": "Sad",
         "priority": "P0",
         "page": 9,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2RemainingCasesTest.rejectedPurchaseInputsPreserveCostAndStock"
+        ]
       },
       {
         "id": "CV2-208",
@@ -5436,7 +6538,10 @@
         "category": "Boundary",
         "priority": "P0",
         "page": 9,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2RemainingCasesTest.fractionalAndFreePurchase"
+        ]
       },
       {
         "id": "CV2-209",
@@ -5445,7 +6550,15 @@
         "category": "Boundary",
         "priority": "P0",
         "page": 9,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2QuantityLimitsTest#declaredNativeMaximumAndNextIncrement"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; explicit native bounds must be discovered at runtime, otherwise blocked",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-210",
@@ -5454,7 +6567,15 @@
         "category": "Boundary",
         "priority": "P0",
         "page": 9,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2QuantityLimitsTest#declaredNativeMaximumAndNextIncrement"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; explicit native bounds must be discovered at runtime, otherwise blocked",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-211",
@@ -5463,7 +6584,15 @@
         "category": "Boundary",
         "priority": "P0",
         "page": 10,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2PurchaseUnitsTest#fractionalCartonPurchaseNormalizesQuantityAndCostOnce"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; native purchase unit selector must be observed; pending local verification and focused execution",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-212",
@@ -5472,7 +6601,21 @@
         "category": "Integration",
         "priority": "P0",
         "page": 10,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2PurchaseUnitsTest#savedCartonsReplacedByExplicitEquivalentPieces"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented through existing native unit/date controls; saved edit availability conditional; not executed.",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true,
+          "localVerification": {
+            "status": "Passed",
+            "contracts": 50,
+            "log": "target/cost-unaffected-current-local-20261202.log",
+            "liveExecuted": false
+          }
+        }
       },
       {
         "id": "CV2-213",
@@ -5481,7 +6624,15 @@
         "category": "Boundary",
         "priority": "P0",
         "page": 10,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2DuplicatePurchaseLinesTest#duplicateItemSelectionHasOneAggregateQuantityAndValue"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; native secondary-unit/duplicate row availability needs runtime qualification. Merged duplicate variant checks explicitly entered aggregate5, not automatic accumulation. No live execution.",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-214",
@@ -5526,7 +6677,10 @@
         "category": "Sad",
         "priority": "P0",
         "page": 10,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2RemainingCasesTest.rejectedPurchaseInputsPreserveCostAndStock"
+        ]
       },
       {
         "id": "CV2-219",
@@ -5535,7 +6689,16 @@
         "category": "Sad",
         "priority": "P0",
         "page": 10,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2GapCasesTest#doubleSaveCreatesOnePurchase"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; live qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "executionMode": "preparation",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-220",
@@ -5544,7 +6707,10 @@
         "category": "Sad",
         "priority": "P0",
         "page": 10,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2RemainingCasesTest.rejectedPurchaseInputsPreserveCostAndStock"
+        ]
       },
       {
         "id": "CV2-221",
@@ -5553,7 +6719,16 @@
         "category": "Sad",
         "priority": "P0",
         "page": 10,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2GapCasesTest#discardedPurchaseEdit"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; live qualification pending",
+          "origin": "http://test.plugin-erp.com:15055",
+          "executionMode": "preparation",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-222",
@@ -5598,7 +6773,15 @@
         "category": "Regression / Regression",
         "priority": "P0",
         "page": 10,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2GapCasesTest#repeatedOwnedDeleteDoesNotReverseStockTwice"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; native first delete, exact service second attempt; stale UI deletion not claimed; pending local verification",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-227",
@@ -5607,7 +6790,15 @@
         "category": "Integration",
         "priority": "P0",
         "page": 10,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2NativeReopenTest#currentCostSurvivesNativeReopenAndRefresh"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; labelled native warehouse cost cell must be observed, otherwise blocked; balance stays API-qualified separately",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-228",
@@ -5616,7 +6807,21 @@
         "category": "E2E",
         "priority": "P0",
         "page": 7,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2PurchaseReturnGapsTest#purchaseReturnThenSaleHasOneStockEffectEach"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented independently of damaged journals; native support remains conditional; no live execution claimed.",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true,
+          "localVerification": {
+            "status": "Passed",
+            "contracts": 50,
+            "log": "target/cost-unaffected-current-local-20261202.log",
+            "liveExecuted": false
+          }
+        }
       },
       {
         "id": "CV2-229",
@@ -5625,7 +6830,15 @@
         "category": "E2E",
         "priority": "P0",
         "page": 7,
-        "status": "Not Executed"
+        "status": "Not Executed",
+        "suiteMethods": [
+          "Purches.CostV2IndirectChainGapsTest#receiptSaleAndFollowingMovementPreserveSourceQuantity"
+        ],
+        "automationPreparation20261202": {
+          "status": "Implemented; indirect owned purchase branch and existing native linked receiving; pending local qualification; no live execution",
+          "origin": "http://test.plugin-erp.com:15055",
+          "historicalStatusUnchanged": true
+        }
       },
       {
         "id": "CV2-230",
@@ -5906,5 +7119,1143 @@
     "source": "User confirmation 2026-12-02",
     "rule": "The complete transfer quantity must be applied. A typed smaller or larger quantity must not result in a partial or excess transfer.",
     "pendingTiming": "No independent rule confirmed for the source deduction point while pending."
+  },
+  "interruptedOperations": [
+    {
+      "type": "Local Studio business scenarios",
+      "runId": "6b586f21-7f34-4b04-992e-04efb02c3939",
+      "stateSource": "target/react-studio-runs/6b586f21-7f34-4b04-992e-04efb02c3939/round-completion.json",
+      "status": "Interrupted / no final completion evidence",
+      "selection": [
+        "purchase: PricesAverage/NetBased/indirect; LastPrice/PriceIncluded/direct",
+        "inventory: LastPrice",
+        "stocktaking: PricesAverage and LastPrice"
+      ],
+      "finding": "No Java worker running at continuation; no round-completion.json or final testng-results.xml. Existing per-case evidence and journals retained; no cleanup inferred."
+    }
+  ],
+  "continuation20261202": {
+    "scope": "Isolated Cost V2 only; finish unexecuted checklist coverage before general project integration",
+    "reviewedPreviousRun": "6b586f21-7f34-4b04-992e-04efb02c3939",
+    "previousRunState": "No final completion evidence; partial checkpoints preserved, no successful cleanup inferred",
+    "localVerification": {
+      "passed": 37,
+      "failed": 0,
+      "skipped": 0,
+      "log": "target/cost-continuation-local-20261202.log"
+    },
+    "currentFinding": "The prepared acceptance fixture uses same-branch warehouses; prior qualified evidence documents automatic acceptance. Pending accept/reject requires a suitable fixture. First attempt failed before numerical after-decision checks; no new product defect claimed. Cooperative stop requested for remaining contexts with cleanup enabled.",
+    "unexecutedPreparedCase": "CV2-054 / Purches.CostV2SupplyChainTest.purchaseTransferAndSale; not yet compiled or executed",
+    "integration": "Deferred; neither full coverage nor readiness claimed",
+    "pendingAcceptance": "CV2-033/034/036 require a verified pending-transfer fixture; removed from the executable suite until qualified",
+    "currentLocalVerification": {
+      "passed": 39,
+      "failed": 0,
+      "skipped": 0,
+      "log": "target/cost-continuation-final-local-20261202.log"
+    },
+    "linkedScope": "A guarded linked-only purchase mode omits earlier CRUD/date checkpoints; native sent source is checked and any returned non-null source field must match. An absent/null readback projection is recorded as unqualified rather than proof of broken linkage.",
+    "status": "PARTIAL_COVERAGE_NO_GO",
+    "businessInvocations": {
+      "total": 8,
+      "numericalMatched": 1,
+      "numericalDifferences": 7,
+      "baseCaseIdsMayShareOneLifecycle": true,
+      "excludedPrerequisiteFailures": 2,
+      "excludedPreFixtureSetupFailure": 1,
+      "cleanup": "Seven cleaned directly and one recovered; separate prerequisite-attempt store journal retained",
+      "cleanupConfirmedAfterRecovery": 8
+    },
+    "newDefects": [
+      "COST-V2-BUG-010",
+      "COST-V2-BUG-011"
+    ],
+    "extendedKnownDefects": [
+      "COST-V2-BUG-002"
+    ],
+    "historyReplay": "Scoped cost History retry is blocked until exact cost filters can be restored; original saved requests remain unchanged. Explicit scoped selection is used for continuation.",
+    "retainedRecoveryRecords": [
+      "target/store-fixtures/441c7c63-8cc.json"
+    ],
+    "generalHistoryVerification": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "log": "target/cost-continuation-general-history-20261202.log"
+    },
+    "multiComponentPreparation": "New CV2-018 only; prior single-component manufacturing not replayed. Same isolated suite now24 contexts/10 method families.39 local contracts passed."
+  },
+  "continuationRuns": [
+    {
+      "runId": "48dff164-d706-4000-b824-b60d3cadbf25",
+      "status": "Stopped cooperatively after fixture prerequisite failures",
+      "rawPassed": 0,
+      "rawFailed": 2,
+      "cleaned": false,
+      "source": "target/cost-v2-workspace/runs/48dff164-d706-4000-b824-b60d3cadbf25/round-completion.json",
+      "classification": "Same-branch automatic acceptance cannot exercise pending decisions; not a product-cost failure",
+      "retainedFixtureJournal": "target/store-fixtures/441c7c63-8cc.json",
+      "evidence": "evidence/inventory-lifecycle-3ddcaaca-0ccd-487d-8880-3d2db32d8582",
+      "remainingSelections": "Last Price decision context did not start"
+    },
+    {
+      "runId": "88d134cb-c2ff-4dd6-b403-d2224eb47528",
+      "status": "Completed",
+      "rawPassed": 1,
+      "rawFailed": 3,
+      "rawSkipped": 0,
+      "cleaned": true,
+      "source": "target/cost-v2-workspace/runs/88d134cb-c2ff-4dd6-b403-d2224eb47528/round-completion.json",
+      "caseIds": [
+        "CV2-032",
+        "CV2-054"
+      ],
+      "configurations": "PricesAverage and LastPrice; four actual invocations, two base IDs"
+    },
+    {
+      "runId": "2c3dfcbb-0f24-4caf-9a70-e59e7a2d9592",
+      "status": "Completed with cost mismatch and later native purchase-delete timeout",
+      "rawPassed": 0,
+      "rawFailed": 1,
+      "cleaned": true,
+      "scope": "PricesAverage / PriceIncluded / indirect / linked-only",
+      "evidence": "evidence/purchase-lifecycle-80e7789c-2025-4277-aa8a-6135e349391d/result.json",
+      "costObservation": "Quantity4 matched; observed unit cost0 versus expected20; initial observation did not include a cost-specific wait; not claimed as a stabilized re-read."
+    },
+    {
+      "runId": "cc09324d-0351-4b3b-ba9f-4c12d82ce1b7",
+      "status": "Setup failed before fixtures or business transactions; owned branch cleanup confirmed",
+      "rawPassed": 0,
+      "rawFailed": 1,
+      "cleaned": true,
+      "scope": "LastPrice / NetBased / indirect / linked-only",
+      "evidence": "evidence/purchase-lifecycle-f164d013-5464-41cc-9ffb-e065c4c59356/result.json",
+      "retryReason": "Exact missing context only; branch selection timed out before any purchase/receiving creation"
+    },
+    {
+      "runId": "319a49fa-0b31-49fb-88c5-96bb4ed719ff",
+      "status": "Business cost mismatch; original cleanup incomplete, later exact recovery confirmed",
+      "rawPassed": 0,
+      "rawFailed": 1,
+      "cleaned": false,
+      "cleanupRecovered": true,
+      "scope": "LastPrice / NetBased / indirect / linked-only",
+      "evidence": "evidence/purchase-lifecycle-cfdee19a-28ea-4852-bbcc-6d914fd885c9/result.json",
+      "costObservation": "Receipt line4@20; warehouse4@0 after16153ms observation; expected unit20",
+      "recoveryEvidence": "evidence/current-owned-recovery-3517bc10-47ac-491a-b23e-3fa35960474f/result.json"
+    },
+    {
+      "runId": "e89b58ba-9110-46c3-b111-2e0b03975f29",
+      "status": "Completed with independent product-cost mismatches",
+      "rawPassed": 0,
+      "rawFailed": 2,
+      "cleaned": true,
+      "caseId": "CV2-018",
+      "scope": "Two raw materials with distinct costs; PricesAverage and LastPrice; create/update-output-quantity/delete",
+      "source": "target/cost-v2-workspace/runs/e89b58ba-9110-46c3-b111-2e0b03975f29/round-completion.json"
+    },
+    {
+      "runId": "2e993550-542e-4cc0-b153-ef435cf7462c",
+      "status": "Native invoice edit prerequisite unsuitable; no mutation checkpoints; cleanup incomplete",
+      "rawPassed": 0,
+      "rawFailed": 2,
+      "cleaned": false,
+      "evidence": [
+        "evidence/remaining-sales-edits-03a1612c-c1c3-4b73-b3e2-60da4202dc89/result.json",
+        "evidence/remaining-sales-edits-23eb3cea-f846-4606-a05d-3c4214ac925a/result.json"
+      ],
+      "classification": "Invoice saved form is read-only per existing QA source; add explicit native-save/readonly qualification before editing. No cost defect inferred."
+    },
+    {
+      "runId": "6600cff3-a5f6-45de-89ef-08cd2d8b6186",
+      "status": "Stopped cooperatively after repeated authenticated readiness timeouts; no financial checkpoints",
+      "rawPassed": 0,
+      "rawFailed": 3,
+      "cleaned": true,
+      "source": "target/cost-v2-workspace/runs/6600cff3-a5f6-45de-89ef-08cd2d8b6186/round-completion.json",
+      "interpretation": "Three setup invocations only, not completed business case IDs. Remaining contexts stopped before execution."
+    }
+  ],
+  "continuationRecovery20261202": {
+    "scope": "Only two exact journals created during this continuation; no older recovery touched",
+    "initialAttempt": "evidence/current-owned-recovery-7a742b36-a54b-4569-b530-37f86709f4f5/result.json",
+    "readOnlyDiagnosis": "evidence/current-owned-recovery-diagnosis-ec83422f-58d1-4c11-93fe-d64f24a567fd/result.json",
+    "correction": "Original journals are unprofiled. Explicit origin/branch/config identity was verified, then resume ran in the original unprofiled context without relabelling or weakening FixtureJournals guards. Original copies preserved.",
+    "actualRecovery": "evidence/current-owned-recovery-3517bc10-47ac-491a-b23e-3fa35960474f/result.json",
+    "recovered": "purchase/28e12e1e-d56 and business-6722d88f9cdff343 confirmed clean",
+    "remaining": "store/441c7c63-8cc: one owned store and two dependent accounts; profile business-e99b22258629652d retained. Native module cleanup still refused; no force deletion."
+  },
+  "integrationDecision20261202": {
+    "source": "Latest user instruction",
+    "status": "Explicit user integration instruction required; readiness alone never triggers merge/integration",
+    "scope": "Continue unexecuted cost cases in isolated workspace and domain; stop only when task complete"
+  },
+  "nativeSalesEditQuestion20261202": {
+    "state": "Asked asynchronously; pending reply",
+    "question": "Confirm intended saved-invoice edit behavior: reject edits as intended, or require editing support",
+    "currentImplementationEvidence": "SalesFormActions.savedDocumentEditPolicy asserts quantity/price readonly and no Save for INVOICE; prior failed attempts do not establish a new cost defect."
+  },
+  "environmentBlocker20261202": {
+    "status": "CONFIRMED_BROWSER_CORS_BLOCKS_LIVE_EXECUTION",
+    "frontend": "http://test.plugin-erp.com:2346",
+    "api": "http://api.test.plugin-erp.com:2345",
+    "browserEvidence": "evidence/connectivity-diagnosis-bad7ac86-ad67-4791-887e-0637904e3ce5/result.json",
+    "nativeLoginEvidence": "evidence/login-diagnosis-ffea0627-86d8-4464-b186-a1680857f4f9/result.json",
+    "observation": "Native login POST /Users/auth has network status0; browser read-only unauthenticated GET confirms CORS policy blocked: No Access-Control-Allow-Origin header. OPTIONS preflight returned200 without allow-origin/headers/methods. Frontend responds200.",
+    "credentialsStored": false,
+    "bypassApplied": false,
+    "applicationChanged": false,
+    "userNotified": true,
+    "unblockRequirement": "Environment owner restores allowed frontend-to-API access; do not disable browser security or switch to another test domain.",
+    "currentScope": "Historical: pertains to port2346 only; user selected ordinary Test port15055 for preparation. Original CORS evidence is unchanged."
+  },
+  "ordinaryTestPreparation20261202": {
+    "status": "MANUAL_PREPARATION_READY_WITH_EXPLICIT_CONDITIONS",
+    "source": "Latest user instruction: ordinary Test for current preparation; decide future run target after developer change",
+    "target": "http://test.plugin-erp.com:15055",
+    "mode": "preparation",
+    "v2QualificationClaimed": false,
+    "verificationTarget": null,
+    "integrationAuthorized": false,
+    "manualCases": 248,
+    "manualRevision": "MANUAL-r1-20261202",
+    "manualSource": "manual-cases.json",
+    "manualSha256": "8d8ccaac5925d6c3202b2e777f58e788647a247ba6f3b6a38906bb11eeb24eb1",
+    "readableCopy": "MANUAL_TEST_CASES.html",
+    "conditionalManualCases": 81,
+    "currentTargetCasesExecuted": 0,
+    "historicalResultsPreserved": true,
+    "authenticatedReadiness": true,
+    "readinessEvidence": "evidence/ordinary-preparation-login-9b60270c-a30a-4960-b6ec-d3fc22422b1e/result.json",
+    "businessTransactionsCreated": false,
+    "localContracts": {
+      "passed": 42,
+      "failed": 0,
+      "skipped": 0,
+      "log": "target/cost-ordinary-preparation-local-20261202.log"
+    },
+    "visualReview": "Desktop/mobile screenshots inspected; exact-ID search and overflow checks passed; LTR numeric expressions isolated inside RTL text.",
+    "generalContractsPassed": 7,
+    "generalContractsLog": "target/cost-ordinary-general-check-20261202.log"
+  },
+  "ordinaryAutomationGaps20261202": {
+    "status": "PREPARED_LOCAL_VERIFIED_LIVE_BLOCKED_BY_UNREADABLE_RECOVERY",
+    "origin": "http://test.plugin-erp.com:15055",
+    "newManualIds": [
+      "CV2-022",
+      "CV2-023",
+      "CV2-028",
+      "CV2-047",
+      "CV2-051",
+      "CV2-052",
+      "CV2-053",
+      "CV2-055",
+      "CV2-056",
+      "CV2-061",
+      "CV2-065",
+      "CV2-067",
+      "CV2-076",
+      "CV2-077",
+      "CV2-078",
+      "CV2-087",
+      "CV2-088",
+      "CV2-092",
+      "CV2-100",
+      "CV2-101",
+      "CV2-108",
+      "CV2-109",
+      "CV2-110",
+      "CV2-112",
+      "CV2-116",
+      "CV2-133",
+      "CV2-134",
+      "CV2-135",
+      "CV2-136",
+      "CV2-137",
+      "CV2-141",
+      "CV2-142",
+      "CV2-159",
+      "CV2-163",
+      "CV2-164",
+      "CV2-168",
+      "CV2-169",
+      "CV2-173",
+      "CV2-174",
+      "CV2-175",
+      "CV2-176",
+      "CV2-178",
+      "CV2-179",
+      "CV2-180",
+      "CV2-181",
+      "CV2-182",
+      "CV2-185",
+      "CV2-186",
+      "CV2-189",
+      "CV2-190",
+      "CV2-191",
+      "CV2-194",
+      "CV2-195",
+      "CV2-196",
+      "CV2-199",
+      "CV2-201",
+      "CV2-203",
+      "CV2-204",
+      "CV2-209",
+      "CV2-210",
+      "CV2-211",
+      "CV2-212",
+      "CV2-213",
+      "CV2-219",
+      "CV2-221",
+      "CV2-226",
+      "CV2-227",
+      "CV2-228",
+      "CV2-229"
+    ],
+    "newManualCount": 69,
+    "newMethods": 49,
+    "canonicalContexts": 79,
+    "canonicalMethodFamilies": 65,
+    "localContractsPassed": 50,
+    "liveRun": "cb090d57-e0e9-4185-aaec-7db93b0b78f7",
+    "integration": false,
+    "v2QualificationClaimed": false,
+    "historicalResultsPreserved": true,
+    "manualCorrection": "CV2-052: 100+400+300=800; average=800/30, not700/30. Arithmetic correction only.",
+    "reusedManualIds": [
+      "CV2-125",
+      "CV2-126",
+      "CV2-155"
+    ],
+    "newlyLinkedManualCount": 72,
+    "localContractsLog": "target/cost-unaffected-current-local-20261202.log",
+    "mappedBaseIds": 159,
+    "liveSummary": {
+      "passed": 2,
+      "failed": 1,
+      "skipped": 1,
+      "businessNumericalInvocationsMatched": 3,
+      "note": "CV2-088 both policies passed with cleanup. CV2-092 Average numerical checks matched but branch cleanup retained for historical other-origin journal with reused branchId. LastPrice did not start."
+    },
+    "recovery": {
+      "status": "CONFIRMED",
+      "evidence": "evidence/ordinary-branch-cleanup-bcbb4ccb-f41f-494c-ac00-3111aba79c5a/result.json",
+      "foreignIdentityAbsenceCount": 3,
+      "historicalJournalUnchanged": true,
+      "businessCasesReplayed": false
+    },
+    "taskComplete": false,
+    "resumedLiveRun": "37e8f65a-7a96-4851-952c-c16765f68c9a",
+    "extendedDefects": [
+      "COST-V2-BUG-009"
+    ],
+    "executions": [
+      {
+        "scenario": "independent-lines",
+        "caseIds": [
+          "CV2-196"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 3,
+        "numericalMismatches": 3,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-independent-lines-ef372891-3316-44fb-83d6-af6bb2ab19c1/result.json"
+      },
+      {
+        "scenario": "independent-lines",
+        "caseIds": [
+          "CV2-196"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 3,
+        "numericalMismatches": 3,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-independent-lines-f26d29b3-e20a-4f8f-bf26-d3201e4ebf54/result.json"
+      },
+      {
+        "scenario": "middle-purchase-delete",
+        "caseIds": [
+          "CV2-053"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 1,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-middle-purchase-delete-0587adf7-fef0-47fc-9722-6578ab31ab97/result.json"
+      },
+      {
+        "scenario": "middle-purchase-delete",
+        "caseIds": [],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-middle-purchase-delete-06213f0a-a457-4b77-a6f0-61bc5452c097/result.json"
+      },
+      {
+        "scenario": "middle-purchase-delete",
+        "caseIds": [],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-middle-purchase-delete-11d39ff9-2950-4d5a-b34c-753f76567191/result.json"
+      },
+      {
+        "scenario": "middle-purchase-delete",
+        "caseIds": [
+          "CV2-053"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 1,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-middle-purchase-delete-9658161e-0a26-4f92-aee1-86320b860ef8/result.json"
+      },
+      {
+        "scenario": "middle-purchase-edit",
+        "caseIds": [
+          "CV2-052"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 1,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-middle-purchase-edit-b08ae336-e391-4691-acd8-e333093cd98e/result.json"
+      },
+      {
+        "scenario": "middle-purchase-edit",
+        "caseIds": [
+          "CV2-052"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 1,
+        "numericalMismatches": 1,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-middle-purchase-edit-b2915059-4d52-4ae4-aaed-b61146be6bfd/result.json",
+        "interpretationEvidence": "evidence/remaining-middle-purchase-edit-b2915059-4d52-4ae4-aaed-b61146be6bfd/interpretation.json"
+      },
+      {
+        "scenario": "native-item-reopen",
+        "caseIds": [
+          "CV2-227"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": null,
+        "cleanup": null,
+        "branchCleanup": null,
+        "numericalPhases": 4,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-native-item-reopen-604f5343-8f9c-43d5-9037-4b4b3a8baadc/result.json",
+        "subsequentCleanupEvidence": "evidence/ordinary-owned-fixture-recovery-ef0a4038-198f-45f2-9687-276f636f9001/result.json"
+      },
+      {
+        "scenario": "native-item-reopen",
+        "caseIds": [],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-native-item-reopen-a1fdc6bc-31bc-4e24-9fca-3cae1b0a8613/result.json"
+      },
+      {
+        "scenario": "native-item-reopen",
+        "caseIds": [],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-native-item-reopen-ddf9f95a-e5e4-4d97-9a13-ca42c4fcbb22/result.json"
+      },
+      {
+        "scenario": "purchase-price-after-sale",
+        "caseIds": [],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-purchase-price-after-sale-22f9dc48-aead-43ea-afa6-f23f1a89752b/result.json"
+      },
+      {
+        "scenario": "purchase-price-after-sale",
+        "caseIds": [],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-purchase-price-after-sale-369fba18-7d0f-420c-8910-e5e7af5ed35f/result.json"
+      },
+      {
+        "scenario": "recreate-purchase",
+        "caseIds": [],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-recreate-purchase-7ee36db5-db4f-4de2-ae87-fac260b29c9e/result.json"
+      },
+      {
+        "scenario": "recreate-purchase",
+        "caseIds": [
+          "CV2-195"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 2,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-recreate-purchase-94517295-247e-417a-b78c-cfd2f877e3ed/result.json"
+      },
+      {
+        "scenario": "recreate-purchase",
+        "caseIds": [],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-recreate-purchase-ae2c7ac6-2b0c-4993-80a5-f2bda6da5820/result.json"
+      },
+      {
+        "scenario": "recreate-purchase",
+        "caseIds": [
+          "CV2-195"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 2,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-recreate-purchase-e5f2176d-1fc6-4189-bf45-ceb8d0dede22/result.json"
+      },
+      {
+        "scenario": "return-limit-CV2-047",
+        "caseIds": [
+          "CV2-047"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Retained",
+        "numericalPhases": 2,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-return-limit-CV2-047-26e00738-188e-4aa0-bb29-41f67998e008/result.json",
+        "subsequentCleanupEvidence": "evidence/ordinary-branch-cleanup-7d2fcc21-f200-4f0b-96fe-53b983622482/result.json"
+      },
+      {
+        "scenario": "return-limit-CV2-047",
+        "caseIds": [
+          "CV2-047"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 2,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-return-limit-CV2-047-a723f47d-7168-4785-8216-4cebe291da07/result.json"
+      },
+      {
+        "scenario": "return-limit-CV2-100",
+        "caseIds": [
+          "CV2-100"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 2,
+        "numericalMismatches": 1,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-return-limit-CV2-100-279f6e7e-7f0a-433b-8fb3-e177b6cab99a/result.json",
+        "interpretationEvidence": "evidence/remaining-return-limit-CV2-100-279f6e7e-7f0a-433b-8fb3-e177b6cab99a/interpretation.json"
+      },
+      {
+        "scenario": "return-limit-CV2-100",
+        "caseIds": [
+          "CV2-100"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 2,
+        "numericalMismatches": 1,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-return-limit-CV2-100-51e854d8-5c01-4e36-8587-42c0a59252fc/result.json",
+        "interpretationEvidence": "evidence/remaining-return-limit-CV2-100-51e854d8-5c01-4e36-8587-42c0a59252fc/interpretation.json"
+      },
+      {
+        "scenario": "return-limit-CV2-100",
+        "caseIds": [
+          "CV2-100"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-return-limit-CV2-100-58949d15-d519-47c6-8e60-989f8e45027d/result.json"
+      },
+      {
+        "scenario": "return-limit-CV2-100",
+        "caseIds": [],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-return-limit-CV2-100-797ee976-1902-4adc-95a8-1b8ba26d995a/result.json"
+      },
+      {
+        "scenario": "return-limit-CV2-100",
+        "caseIds": [],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-return-limit-CV2-100-8cb1cd57-2204-49f9-813a-f4f086ae3716/result.json"
+      },
+      {
+        "scenario": "return-limit-CV2-101",
+        "caseIds": [
+          "CV2-101"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 2,
+        "numericalMismatches": 2,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-return-limit-CV2-101-412e2d09-af40-4c23-9687-50358ab4fd67/result.json"
+      },
+      {
+        "scenario": "return-limit-CV2-101",
+        "caseIds": [],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-return-limit-CV2-101-a54a46ba-c567-48f0-8650-562604190b4d/result.json"
+      },
+      {
+        "scenario": "return-limit-CV2-101",
+        "caseIds": [],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-return-limit-CV2-101-b00f766a-3d7c-4d84-8d43-adeedd31066c/result.json"
+      },
+      {
+        "scenario": "return-limit-CV2-101",
+        "caseIds": [
+          "CV2-101"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Retained",
+        "numericalPhases": 1,
+        "numericalMismatches": 1,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-return-limit-CV2-101-d8246a1e-7315-43af-ba5c-810491e7f513/result.json",
+        "interpretationEvidence": "evidence/remaining-return-limit-CV2-101-d8246a1e-7315-43af-ba5c-810491e7f513/interpretation.json",
+        "subsequentCleanupEvidence": "evidence/ordinary-return-branch-cleanup-14404327-86dc-4bc1-b3d6-f0218eed1548/result.json"
+      },
+      {
+        "scenario": "return-limit-CV2-101",
+        "caseIds": [],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-return-limit-CV2-101-fce76774-ff76-4fbb-b5d5-225995fa55c1/result.json"
+      },
+      {
+        "scenario": "sale-entire-balance",
+        "caseIds": [
+          "CV2-092"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Retained",
+        "numericalPhases": 2,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-sale-entire-balance-73d861a5-341f-42fd-82b5-5d88cc48545c/result.json",
+        "subsequentCleanupEvidence": "evidence/ordinary-branch-cleanup-bcbb4ccb-f41f-494c-ac00-3111aba79c5a/result.json"
+      },
+      {
+        "scenario": "sale-entire-balance",
+        "caseIds": [],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-sale-entire-balance-9ed83c99-2767-4cb3-a8d7-806d64c164cf/result.json"
+      },
+      {
+        "scenario": "sale-entire-balance",
+        "caseIds": [
+          "CV2-092"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Dependencies retained",
+        "branchCleanup": "Retained",
+        "numericalPhases": 2,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-sale-entire-balance-b52a9079-7f13-4e41-98c0-76de925a23cc/result.json",
+        "subsequentCleanupEvidence": "evidence/ordinary-owned-fixture-recovery-1cdfcf07-7a69-44d7-9513-3e1d26263f2d/result.json"
+      },
+      {
+        "scenario": "sale-two-purchases",
+        "caseIds": [
+          "CV2-088"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 2,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-sale-two-purchases-15ac06e1-82fe-4db0-9a94-54efec2305c9/result.json"
+      },
+      {
+        "scenario": "sale-two-purchases",
+        "caseIds": [
+          "CV2-088"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 2,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-sale-two-purchases-4dcd52d7-7bab-4050-a950-98087833ca78/result.json"
+      },
+      {
+        "scenario": "tax-fractional-display",
+        "caseIds": [
+          "CV2-176"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 3,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-tax-fractional-display-222122cc-2933-40eb-8739-3d0cde033911/result.json"
+      },
+      {
+        "scenario": "tax-fractional-display",
+        "caseIds": [],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-tax-fractional-display-2eca0be1-33e2-465c-9dcb-bfcc478eb074/result.json"
+      },
+      {
+        "scenario": "tax-fractional-display",
+        "caseIds": [
+          "CV2-176"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 3,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-tax-fractional-display-4f6aee8c-5686-488f-be21-a95a9df40761/result.json"
+      },
+      {
+        "scenario": "tax-fractional-display",
+        "caseIds": [],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-tax-fractional-display-66be9015-1e4f-4778-864f-231ffda8e9de/result.json"
+      },
+      {
+        "scenario": "tax-sale-return-ItemBased",
+        "caseIds": [],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-tax-sale-return-ItemBased-742bf55f-a86b-40a9-8b9d-4dea2b48fbd0/result.json"
+      },
+      {
+        "scenario": "tax-sale-return-ItemBased",
+        "caseIds": [],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-tax-sale-return-ItemBased-ee0d94c6-3f1c-486d-bcf4-00e79f168ecb/result.json"
+      },
+      {
+        "scenario": "tax-sale-return-NetBased",
+        "caseIds": [],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-tax-sale-return-NetBased-8648d788-3639-4f24-9b39-ccaf28618d51/result.json"
+      },
+      {
+        "scenario": "tax-sale-return-NetBased",
+        "caseIds": [],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-tax-sale-return-NetBased-f4240dec-ba7b-46ad-b2b2-f92b38557f3a/result.json"
+      },
+      {
+        "scenario": "tax-sale-return-PriceIncluded",
+        "caseIds": [],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-tax-sale-return-PriceIncluded-6ee8d953-16a8-4613-b990-e2523e05ae8e/result.json"
+      },
+      {
+        "scenario": "tax-sale-return-PriceIncluded",
+        "caseIds": [],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-tax-sale-return-PriceIncluded-bb056a78-fc34-497a-8c2d-2685c0ca83c0/result.json"
+      }
+    ],
+    "generalContractsPassed": 16,
+    "generalContractsLog": "target/cost-gap-return-tax-general-20261202.log",
+    "ownedFixtureRecovery": {
+      "status": "CONFIRMED",
+      "evidence": "evidence/ordinary-owned-fixture-recovery-1cdfcf07-7a69-44d7-9513-3e1d26263f2d/result.json",
+      "beforeEntries": 3,
+      "afterEntries": 0,
+      "businessCasesReplayed": false
+    },
+    "resumedLiveSummary": {
+      "run": "37e8f65a-7a96-4851-952c-c16765f68c9a",
+      "passed": 1,
+      "failed": 2,
+      "skipped": 6,
+      "note": "CV2-052 Average product difference; LastPrice matched. CV2-092 LastPrice numerical checks matched, cleanup retained then confirmed by exact recovery. No numerical case replay."
+    },
+    "activeLiveRun": null,
+    "latestRoundCompletion": {
+      "stopped": false,
+      "cleaned": false,
+      "exitCode": 2,
+      "stopOnly": false
+    },
+    "latestCompletedLiveRun": "db3d2200-3c36-4912-a6be-d4069fe23a24",
+    "numericalObservationSummary": {
+      "invocationsWithNumericalReadings": 21,
+      "invocationsWithDifferences": 7,
+      "manualIdsWithNumericalReadings": [
+        "CV2-047",
+        "CV2-052",
+        "CV2-053",
+        "CV2-088",
+        "CV2-092",
+        "CV2-100",
+        "CV2-101",
+        "CV2-176",
+        "CV2-195",
+        "CV2-196",
+        "CV2-227"
+      ],
+      "meaning": "Numerical checkpoints only; not full manual-case pass counts or V2 qualification"
+    },
+    "lastSixInvocationRound": {
+      "run": "2f35fadd-6191-4401-ba85-2ee0e4dc313b",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "cleaned": true,
+      "manualIds": [
+        "CV2-053",
+        "CV2-195",
+        "CV2-176"
+      ],
+      "mode": "preparation",
+      "v2QualificationClaimed": false
+    },
+    "existingAutomationCorrections": {
+      "CV2-218": "Use observed native raw input for nonnumeric quantity rather than positive-number POM verification. Preserve explicit rejection and unchanged stock; never save a normalized valid numeric value as an invalid-input test.",
+      "CV2-061": "Use the existing SalesWorkflow for quotation/order lifecycle rather than a duplicate cost-specific document helper."
+    },
+    "latestReturnsLinesRound": {
+      "run": "b8ec7a50-4635-4b48-a08f-de3545af18e6",
+      "passed": 1,
+      "failed": 3,
+      "skipped": 4,
+      "cleaned": false,
+      "note": "CV2-196 numerical difference both policies. CV2-047 rejected excess both policies; LastPrice branch retained pending exact foreign-audit identity readback. CV2-100/101 did not start."
+    },
+    "auditOriginRecovery": {
+      "status": "CONFIRMED",
+      "evidence": "evidence/ordinary-branch-cleanup-7d2fcc21-f200-4f0b-96fe-53b983622482/result.json",
+      "historicalJournalsUnchanged": true,
+      "foreignIdentityAbsenceCount": 3,
+      "businessCasesReplayed": false
+    },
+    "stoppedPreparationErrorRound": {
+      "run": "19b655d4-3280-46c9-96ba-eb53af69ae6e",
+      "passed": 0,
+      "failed": 1,
+      "skipped": 3,
+      "cleaned": true,
+      "stopped": true,
+      "reason": "SalesWorkflow.returnPart on a separate workflow lacked captured tax profile; error before return save/financial checkpoints. Cooperative stop with cleanup prevented repeated setup failures. Fixed by reading native profile on linked return."
+    },
+    "latestPreparationLimitations": {
+      "CV2-100": "Captured excess return rejection and unchanged94@10; documentIdentityMismatch is unresolved until the actual recovery assertion and candidate identities are recorded. It is not yet evidence of a committed excess return. Original run preserved; do not file a product defect or replay a completed numeric policy merely to erase this outcome."
+    },
+    "latestMissingRound": {
+      "run": "db3d2200-3c36-4912-a6be-d4069fe23a24",
+      "passed": 0,
+      "failed": 3,
+      "skipped": 11,
+      "cleaned": false,
+      "CV2-100": "Both policies explicit rejection,94@10 unchanged; unresolved identity-verification assertion; not a confirmed excess commit",
+      "CV2-101": "Average accepted update request11 against original sale10 and saved document changed. Actual persisted quantity/current stock not recorded before original equality assertion. Candidate behavior requires remaining LastPrice policy readback; no Average numerical replay.",
+      "branchRecovery": "Exact owned branch e6d270eb7dfb8666; original delete readback uncertain; ordinary recovery in progress"
+    },
+    "existingBlockedManualIds": [
+      "CV2-033",
+      "CV2-034",
+      "CV2-036"
+    ],
+    "ordinaryTargetBlocker": {
+      "origin": "http://test.plugin-erp.com:15055",
+      "browserFailure": "net::ERR_CONNECTION_TIMED_OUT before login",
+      "tcpReachable": false,
+      "evidence": "evidence/ordinary-test-connectivity-20261202-1520.json",
+      "recoveryEvidence": "evidence/ordinary-return-branch-cleanup-4c314788-490e-46ad-bb8b-8c6a872dd17e/result.json",
+      "ownedBranchId": "e6d270eb7dfb8666",
+      "noFinancialReplay": true,
+      "branchDeletion": "Original delete sent; readback uncertain. Keep registry/journal until authenticated confirmation.",
+      "resolvedBy": "evidence/ordinary-return-branch-cleanup-14404327-86dc-4bc1-b3d6-f0218eed1548/result.json",
+      "currentStatus": "TCP restored; native login succeeded; exact branch absent confirmed by26/26 pagination"
+    },
+    "latestPreparedManualIds": [
+      "CV2-211"
+    ],
+    "returnBranchRecovery": {
+      "status": "CONFIRMED_ALREADY_ABSENT",
+      "evidence": "evidence/ordinary-return-branch-cleanup-14404327-86dc-4bc1-b3d6-f0218eed1548/result.json",
+      "completePagination": true,
+      "seen": 26,
+      "total": 26,
+      "businessCasesReplayed": false
+    },
+    "newConfirmedDefects": [
+      "COST-V2-BUG-012"
+    ],
+    "pendingBusinessClarification": {
+      "topic": "Purchase invoice discount allocation and inventory cost effect",
+      "example": "A10×10+B5×20, invoice discount20; proportional allocation implies costs9 and18",
+      "status": "Answered by user: purchase discount does not change inventory cost",
+      "affectedManualIds": [
+        "CV2-067",
+        "CV2-076",
+        "CV2-077",
+        "CV2-175"
+      ]
+    },
+    "confirmedPurchaseDiscountRule": {
+      "date": "2026-12-02",
+      "userResponse": "الخصم لا يغيّر تكلفة المخزون",
+      "meaning": "Purchase invoice/item discounts change invoice amounts, not inventory unit cost; preserve tax-exclusive purchase cost basis",
+      "affectedManualIds": [
+        "CV2-067",
+        "CV2-076",
+        "CV2-077",
+        "CV2-175"
+      ],
+      "example": {
+        "aCost": 10,
+        "bCost": 20,
+        "invoiceBeforeTaxAfterDiscount": 180,
+        "inventoryValue": 200
+      }
+    },
+    "interruptedRestoredRound": {
+      "run": "c44f364c-a175-472f-a647-3cf9e793c6fd",
+      "reason": "Codex Desktop update/restart interrupted the worker; no round-completion.json and owned worker processes absent",
+      "financialResultsPreserved": true,
+      "lastCompletedCase": "CV2-101 LastPrice confirmed mismatch with cleanup",
+      "lastNumericalCheckpoint": "CV2-227 PricesAverage: native cost20 before/after refresh and stock10@20 matched",
+      "unfinishedCleanup": {
+        "journal": "dfdaf5df-ff6",
+        "remainingEntriesAtInspection": 6,
+        "ownedBranchId": "8fa8ffba13011e95",
+        "exactRecoveryActive": false,
+        "subsequentRecoveryEvidence": "evidence/ordinary-owned-fixture-recovery-ef0a4038-198f-45f2-9687-276f636f9001/result.json"
+      },
+      "remainingCases": "No new execution claim for remaining selections; resume only pending policies after exact recovery"
+    },
+    "interruptedReopenRecovery": {
+      "evidence": "evidence/ordinary-owned-fixture-recovery-ef0a4038-198f-45f2-9687-276f636f9001/result.json",
+      "beforeEntries": 6,
+      "afterEntries": 0,
+      "businessCasesReplayed": false
+    },
+    "damagedEvidenceIncident": "evidence/ordinary-interrupted-null-evidence-20261202/result.json",
+    "unreadableExecutionEvidence": [
+      {
+        "evidence": "evidence/remaining-native-item-reopen-5ac6ea98-5b7d-4d05-bd10-da8ffee4c12f/result.json",
+        "bytes": 2118,
+        "sha256": "4007be13aa4de249d78d043aee39d7755cadc31ed2a0824fe740db6f74e0f1e1",
+        "status": "UNREADABLE_DO_NOT_REPLAY_OR_INFER_OUTCOME"
+      }
+    ],
+    "unaffectedContinuation20261202": {
+      "newIds": [
+        "CV2-023",
+        "CV2-109",
+        "CV2-110",
+        "CV2-178",
+        "CV2-181",
+        "CV2-182",
+        "CV2-186",
+        "CV2-212",
+        "CV2-228"
+      ],
+      "execution": "Local non-mutating verification only; no ERP session or damaged recovery access",
+      "integrationAuthorized": false,
+      "affectedRunStillHeld": true,
+      "status": "IMPLEMENTED_LOCAL_VERIFIED_NOT_EXECUTED",
+      "scope": "User continuation: prepare independent cases; affected live execution held until recovery resolved; no merge",
+      "newMethods": 9,
+      "previousMappedIds": 150,
+      "currentMappedIds": 159,
+      "liveExecution": false,
+      "damagedFilesTouched": false,
+      "localContractsPassed": 50,
+      "localContractsLog": "target/cost-unaffected-current-local-20261202.log",
+      "remainingUnmappedIds": 89
+    },
+    "remaining89Preparation20261202": {
+      "startingMappedIds": 159,
+      "newIds": [
+        "CV2-180",
+        "CV2-229",
+        "CV2-189",
+        "CV2-213"
+      ],
+      "liveExecution": false,
+      "affectedRecoveryHeld": true,
+      "integrationAuthorized": false,
+      "reviewedAllRemaining": false
+    }
   }
 }

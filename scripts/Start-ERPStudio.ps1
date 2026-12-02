@@ -1,5 +1,5 @@
 # Builds and opens the React Studio in its own window. A live run starts only from its Run button.
-param([switch]$NoOpen)
+param([switch]$NoOpen, [switch]$CostV2)
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
 
@@ -77,14 +77,17 @@ try {
     }
     & $studioCommand @studioPrefix --prefix studio run build
     if ($LASTEXITCODE -ne 0) { throw 'React Studio build failed.' }
-    & mvn --batch-mode --no-transfer-progress '-Derp.build.directory=target/react-studio-build' '-DskipTests' test-compile dependency:build-classpath '-Dmdep.outputFile=target/react-studio-build/classpath.txt'
+    $studioBuildRelative = if ($CostV2) { 'target/cost-v2-workspace' } else { 'target/react-studio-build' }
+    $studioMavenProfile = if ($CostV2) { @('-Pcost-v2-workspace') } else { @() }
+    & mvn --batch-mode --no-transfer-progress @studioMavenProfile "-Derp.build.directory=$studioBuildRelative" '-DskipTests' test-compile dependency:build-classpath "-Dmdep.outputFile=$studioBuildRelative/classpath.txt"
     if ($LASTEXITCODE -ne 0) { throw 'Java runner preparation failed.' }
-    $studioBuild = Join-Path (Get-Location) 'target/react-studio-build'
+    $studioBuild = Join-Path (Get-Location) $studioBuildRelative
     $studioDependencies = (Get-Content -LiteralPath (Join-Path $studioBuild 'classpath.txt') -Raw).Trim()
     $studioClasspath = @((Join-Path $studioBuild 'test-classes'), (Join-Path $studioBuild 'classes'), $studioDependencies) -join [IO.Path]::PathSeparator
     Write-Host 'Keep this window open while ERP Studio is running.'
     $studioArgs = if ($NoOpen) { @('--no-open') } else { @() }
-    & java '-Dfile.encoding=UTF-8' -cp $studioClasspath SuiteSupport.ReactStudioServer @studioArgs
+    $studioWorkspaceArgs = if ($CostV2) { @('-Dcostv2.localOnly=true', '-Dreport.mail.enabled=false') } else { @() }
+    & java '-Dfile.encoding=UTF-8' @studioWorkspaceArgs -cp $studioClasspath SuiteSupport.ReactStudioServer @studioArgs
     exit $LASTEXITCODE
 } catch {
     Write-Host $_.Exception.Message -ForegroundColor Red

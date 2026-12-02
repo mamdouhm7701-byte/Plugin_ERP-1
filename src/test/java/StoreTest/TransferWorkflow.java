@@ -25,6 +25,7 @@ public final class TransferWorkflow implements AutoCloseable {
     private final WebDriverWait wait;
     private final WorkflowEntity item;
     private final String prefix;
+    private final WebDriver driver;
     private String marker;
     private StoreTestData.Record savedTransfer;
 
@@ -37,6 +38,7 @@ public final class TransferWorkflow implements AutoCloseable {
     }
 
     public TransferWorkflow(WebDriver driver, WorkflowEntity item,String prefix) {
+        this.driver=driver;
         this.prefix=prefix;
         this.item = item;
         data = new StoreTestData(driver,UUID.randomUUID().toString().substring(0,12),prefix);
@@ -47,6 +49,10 @@ public final class TransferWorkflow implements AutoCloseable {
 
     @SuppressWarnings("unchecked")
     public void transfer(WorkflowEntity from, WorkflowEntity to, String quantity) {
+        transfer(from,to,quantity,null);
+    }
+    @SuppressWarnings("unchecked")
+    public void transfer(WorkflowEntity from, WorkflowEntity to, String quantity,String unitName) {
         capture();
         page.smOpen("storage-transfer/new");
         marker = prefix+"E2E-" + UUID.randomUUID().toString().substring(0, 12);
@@ -55,6 +61,7 @@ public final class TransferWorkflow implements AutoCloseable {
         page.smChoose("الي مخزن", to.name());
         page.smNotes(marker);
         page.smAddPicker(item.name());
+        if(unitName!=null)new Plugin_ERP.System_Modules.Login.StoreModel.AdditionOrderPage(driver).unit(item.name(),unitName);
         page.smQuantity(item.name(), quantity);
         page.smSave(false);
         try {
@@ -106,6 +113,10 @@ public final class TransferWorkflow implements AutoCloseable {
             data.track(
                     ENDPOINT, saved.get("id"), marker, (Map<String, Object>) saved.get("values"));
         }
+    }
+    public Map<String,Object> readOwnedTransfer(){
+        var record=savedTransfer();var stored=data.read(record);
+        Assert.assertTrue(stored!=null&&data.owns(record,stored),"Refusing unrelated transfer readback");return stored;
     }
 
     @Override

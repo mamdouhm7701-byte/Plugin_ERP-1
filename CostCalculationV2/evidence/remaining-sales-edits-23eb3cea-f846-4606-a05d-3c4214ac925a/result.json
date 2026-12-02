@@ -1,0 +1,10 @@
+{
+  "costPolicy": "LastPrice",
+  "scenario": "sales-edits",
+  "cleanup": "Completed",
+  "errorType": "TimeoutException",
+  "differences": [],
+  "branchCleanup": "Completed or no owned branch created",
+  "steps": [],
+  "status": "Incomplete or failed; inspect per-phase evidence"
+}

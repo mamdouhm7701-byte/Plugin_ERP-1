@@ -567,3 +567,122 @@ User states master opening represents the tenant-level beginning of item operati
 
 ### 2026-12-01 — Opening boundary rules confirmed
 User confirms negative opening quantities are forbidden; zero quantity with entered cost10 must retain unitcost10; manually entered opening cost rounds to the configured branch decimal places. Discover and record the actual branch setting, apply HALF_UP ordinary rounding, do not assume a fixed precision or change existing calculated-average precision expectations.
+
+
+## 2026-12-02 — Cost qualification before integration
+
+User direction: prepare cost cases in their own place and domain until ready, following HR. Retain the already pinned Cost V2 target. Move cost-specific Java/suite/catalogue into `CostCalculationV2`, retain Java packages for verified shared fixture access, and provide an opt-in build and standalone Studio launcher. Remove premature general catalogue integration and guard both directions of suite selection. Preserve shared ownership/recovery infrastructure and historical evidence. Default Maven remains independent of cost sources; no new dependency/framework, application change, live operation, CI, commit or push. Coverage and defects remain unresolved according to historical reports; future integration requires readiness.
+
+
+## 2026-12-02 — Continue isolated cost qualification without replay
+
+User authorized continuation on the separate target. Compare saved evidence/checkpoint hashes first; preserve interrupted run results and distinguish prerequisite/setup failures from numerical defects. Add exact linked-only mode rather than replaying purchase CRUD; validate native request binding even when detail projection omits source ID. Add different-cost warehouse and purchase-transfer-sale coverage, then multi-component manufacturing. Pending decisions need an appropriate fixture; same-branch automatic acceptance does not qualify accept/reject. Keep all guards, financial assertions and recovery records. Block generic scoped-cost History retry until it preserves every selection filter. No general integration, Git/GitHub/CI, production changes or external report delivery.
+
+
+## 2026-12-02 — Explicit integration hold and live connectivity boundary
+
+User says integration occurs only when they explicitly instruct it; readiness does not authorize integration. Continue only missing exact case/configuration scopes. The completed-lifecycle execution index excludes terminal numerical evidence even if it shows a product defect, while retaining independent cleanup status. Treat unavailable native invoice edits as blocked pending intended-rule clarification. Confirmed frontend/API CORS failure is an environment blocker; never bypass browser security or change the target to make live qualification proceed. Preserve all journals and distinguish pre-fixture login timeouts from product tests.
+
+
+## 2026-12-02 — Ordinary Test manual preparation completed
+
+Latest user direction supersedes the historical port2346 execution blocker for current preparation. Target is http://test.plugin-erp.com:15055 in preparation mode; the verification target remains undecided until the developer change is deployed. General integration still requires explicit user instruction.
+
+Prepared all248 original checklist IDs in manual-cases.json and the searchable RTL MANUAL_TEST_CASES.html.81 cases retain explicit conditional rules/support questions; these are not silently adopted requirements. Current manual execution fields remain unexecuted. Historical results, defects and recovery journals are preserved. This completes manual preparation, not all automation implementation or V2 qualification.
+
+42 isolated local contracts passed. A native read-only login readiness probe passed on ordinary Test; no business transactions were created during this preparation stage. Evidence: ordinary-preparation-login-9b60270c-a30a-4960-b6ec-d3fc22422b1e/result.json. Source checkpoint and manual SHA are recorded in source-layout-20261202.json and SYNC_STATE.json; the repository baseline was not advanced.
+
+
+## 2026-12-02 — Ordinary Test missing-case automation continuation
+
+User authorized continuing missing cost automation on ordinary Test, preserving isolation and deferring integration until explicitly instructed. Added15 method families covering26 previously unmapped IDs, plus source-based reuse for CV2-126/155 without duplicate methods. Canonical suite45 contexts/31 families. This is partial automation preparation, not complete248-case implementation. Existing manual/historical execution statuses remain unchanged; new records separate preparation from qualification.
+
+New native recipes cover middle-purchase edit/deletion, independent purchase lines, unsaved edits, recreated purchase identity, duplicate Save, two-purchase sale, entire-balance sale, linked return limits, non-stock quotations/orders, metadata edits, independent exchange/damage and historical cost, entered-price100 tax examples/rounding, and historical/compound/prior-balance manufacturing. Existing module Page Objects, owned fixtures, reverse-dependency cleanup and recovery journals are reused. Each ID/policy has a terminal evidence checkpoint; blocked native actions do not count as successful business mutations.
+
+48 offline contracts passed (target/cost-gap-final-local-20261202.log). Live round cb090d57-e0e9-4185-aaec-7db93b0b78f7: CV2-088 passed under both policies with confirmed cleanup. CV2-092 Average stock0/COGS200 matched; branch cleanup was blocked by historical2346 journal1deb7000-491 with the same branch ID as the new15055 branch. LastPrice was skipped before opening. Historical journal remains untouched. A conservative Cost-only foreign-origin journal filter is under verification, retaining unknown/nested/profile/HR records as blockers; exact branch recovery must first prove the historical record identities absent on ordinary Test. Task remains active; no V2 qualification or integration claim.
+
+CV2-052 arithmetic corrected from700/30 to800/30 (100+400+300). Manual revisionr2 records the correction; no approval is inferred. Global repository baseline remainsa033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a; last observed HEAD6b70fe100c416bf90499616958cef8e3afb51045.
+
+
+## Ordinary Test automation checkpoint — 2026-12-02,14:02 Cairo
+
+The current canonical isolated suite has50 contexts/36 method families. Added20 families for34 previously unmapped IDs; reused existing methods for CV2-126/155.127 of248 IDs now have a method mapping, which is not a claim of full coverage or execution.48 isolated contracts and8 general launcher/cleanup contracts passed. New report checks use existing rendered-cell/table/filter components. No ERP/HR suite integration, Git operation or global analysis-baseline advance.
+
+Round cb090d57: CV2-088 passed under Average and LastPrice; CV2-092 Average numerical checks matched. Its branch cleanup was blocked by a historical2346 journal with reused branch ID. Exact readback proved all three old identities absent on15055; new branch deletion confirmed while historical journal remained byte-for-byte unchanged. Evidence ordinary-branch-cleanup-bcbb4ccb-f41f-494c-ac00-3111aba79c5a. The narrow Cost-origin journal filter retains unknown, mixed, nested/profile and noncanonical records as blockers; no journal is deleted by that filter.
+
+Round37e8f65a: CV2-052 Average retained20 after saving middle purchase10×40; expected800/30=26.666667. Linked to existing COST-V2-BUG-009, no duplicate bug. LastPrice30 matched. Original assertion26.67 was corrected to six-decimal precision; both expectations differ from actual20, so no case replay was needed. CV2-092 LastPrice stock0/COGS200 matched; its owned store delete returned500, retaining store/accounts/branch. Exact standard recovery39d90aa4-45c subsequently completed from3 records to0 and confirmed branch deletion; evidence ordinary-owned-fixture-recovery-1cdfcf07-7a69-44d7-9513-3e1d26263f2d. Original failed-run evidence remains unchanged.
+
+Round2f35fadd-6191-4401-ba85-2ee0e4dc313b is active only for unexecuted middle deletion, recreated purchase and included-price fractional cost; no completed policy replay. Task remains incomplete and active. Manual revisionr3 separates manual execution fields, current automation evidence and historical evidence.82 cases are conditional after explicitly flagging CV2-174 ItemBased versus NetBased tax-scope conflict. Historical manualr1/r2 source copies were recovered and byte-matched to their recorded SHA256 before archiving in revisions/.
+
+
+## Ordinary Test automation checkpoint — 2026-12-02,15:05 Cairo
+
+The isolated suite now contains57 contexts/43 method families. Added27 method families for46 previously unmapped checklist IDs; reused existing implementations for CV2-125/126/155.140 of248 IDs have method mappings;108 still have no mapping. These numbers describe source traceability, not full manual-case implementation or live passes. Manual revisionr4 preserves248 unique IDs and93 explicit rule/support questions; all manual actual-result fields remain null. The searchable RTL review copy was rendered and checked at desktop/mobile widths.
+
+Latest local checks:49 isolated contracts passed (target/cost-gap-current-57-local-20261202.log),9 focused general launcher/cleanup contracts passed (target/cost-gap-general-final-20261202.log). Cost-specific sources stay outside default Maven/Studio selection. The shared SalesWorkflow adds quotation/order reuse and dated creation while preserving default invoice behavior. Raw invalid numeric entry uses the observed native input; no valid normalized quantity is saved as an invalid test.
+
+Completed round2f35fadd-6191-4401-ba85-2ee0e4dc313b:6 passed,0 failed/skipped, cleanup confirmed; CV2-053/195/176 both policies. Roundb8ec7a50-4635-4b48-a08f-de3545af18e6:1 passed,3 failed,4 skipped. CV2-196 shows saved purchase prices20/30 but item costs10/0 on both policies; linked to existing COST-V2-BUG-009 without claiming a proven root cause or cross-item contamination. CV2-047 excess return was explicitly rejected under both policies; LastPrice numerical checks matched but branch cleanup was initially retained.
+
+Exact recovery ordinary-branch-cleanup-7d2fcc21-f200-4f0b-96fe-53b983622482 confirmed deletion of only the new ordinary-Test owned branch after three historical2346 Stocktaking identities read back as empty identity/store/lines on15055. All three historical audit journals remained byte-for-byte unchanged. Narrow origin handling accepts only canonical direct Cost rows, or specifically named Cost Stocktaking audit records in inventory-audit-documents; current-origin, mixed, unknown-field, nested/profile and unrelated journals still block. No audit records/journals were removed.
+
+Round19b655d4-3280-46c9-96ba-eb53af69ae6e is selected only for previously unexecuted CV2-100/101 policies; completed CV2-047 policies are excluded by saved terminal evidence. Current activity/outcomes remain in results.json and the exact run folder. Newly prepared CV2-051 and CV2-163/168/173 remain unexecuted at this checkpoint. Unknown native editing stays conditional; no forced saved-document writes.
+
+Global analysis baseline remainsa033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a. Last observed HEAD6b70fe100c416bf90499616958cef8e3afb51045 was not reverified through Git in this scope. Focused source hashes are in source-layout-20261202.json; this is not a repository-wide baseline advance. User-authorized ordinary-Test preparation continues. Integration remains prohibited pending explicit user instruction; no V2 activation or fix qualification is claimed.
+
+
+## Ordinary Test continuation — 2026-12-02,15:15 Cairo
+
+Source catalogue now60 contexts/46 method families;30 added families cover49 previously unmapped IDs, plus3 reused IDs.143/248 checklist IDs have method mappings,105 remain unmapped. Latest new prepared cases include CV2-051/163/168/173/179/190/191.49 isolated contracts passed after historical sequence/date additions;16 focused general launcher/cleanup/tax contracts passed. These checks are local and do not establish application behavior.
+
+A stopped preparation-error round19b655d4 cleaned successfully: separate SalesWorkflow linked return had no captured sales tax profile. Fixed by capturing the native profile before calculating linked-return net. Original NPE evidence remains; no return numerical checkpoint was reached in that trial. Current run db3d2200 targets only pending cases. CV2-100 both policies explicitly rejected excess remaining quantity and retained94@10; original checker also reported a document identity mismatch without preserving its recovery assertion. This is unresolved automation evidence, not a confirmed committed excess return/product defect. Interpretation sidecars preserve the distinction and original results; no numerical replay is scheduled to erase it. The checker now records attempted writes and recovery details, and distinguishes tracked commits from unresolved verification.
+
+Source hashes/checks are focused checkpoints only; global baseline and integration prohibition remain unchanged. Live worker uses the immutable compiled code fingerprint captured at launch; subsequent source preparation is compiled into a separate review directory until that worker finishes.
+
+
+## 2026-12-02 — latest preparation and ordinary-Test connectivity blocker
+
+Current isolated catalogue:61 contexts/47 method families.31 new method families cover50 previously unmapped IDs;3 IDs reuse existing selected methods.144/248 IDs have selected method mappings;104 remain outside selected automation, including3 existing transfer-decision implementations blocked by a qualified pending-transfer fixture. These3 are documented for reuse, not rewritten or counted as newly implemented. The remaining backlog is recorded in remaining-execution-queue.json. Local checks:49 isolated contracts and16 focused general launcher/cleanup/tax contracts passed. RTL review copy passed248-case, exact-ID search and desktop/mobile overflow checks; manual actuals remain null.
+
+Current ordinary-Test target15055 is unreachable: native login failed with net::ERR_CONNECTION_TIMED_OUT, followed by a failed10-second TCP availability check. See evidence/ordinary-test-connectivity-20261202-1520.json. Exact owned return-branch recovery failed before login; no new business cases ran during those recovery attempts. Branch e6d270eb7dfb8666 remains unconfirmed after the original DELETE/readback uncertainty; preserve registry/evidence. No switch to another target or general-suite integration is authorized or performed. A targeted environment-location/maintenance clarification was requested while local preparation continued.
+
+Latest financial round db3d2200:0 passed,3 failed,11 skipped, branch cleanup unconfirmed. CV2-100 both policies explicitly rejected excess remaining quantity and retained94@10; the legacy checker also flagged an unresolved identity assertion, so this is not established evidence of a committed excess return. CV2-101 Average accepted the update request11 against sale10 and subsequent readback changed; the persisted quantity and stock were not recorded before an equality assertion stopped that trial. Interpretation sidecars retain this evidence limit. The remaining LastPrice policy will record before/after saved documents and stock; completed Average financial phases are excluded from automatic replay. Do not promote these observations to a fully qualified defect without the missing readback.
+
+CV2-051/163/168/173/179/190/191/226 and native CV2-227 preparations are compiled; blocked/skipped policies are not passed or executed. Repeated deletion uses a native first deletion and an exact owned service second attempt; stale UI deletion is not claimed. A successful idempotent service response with unchanged stock remains partial if required rejection feedback is absent. Global baseline remainsa033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a; last observed HEAD6b70fe100c416bf90499616958cef8e3afb51045 was not reverified through Git. Focused hashes in source-layout-20261202.json do not advance that baseline. Task remains incomplete; integration awaits explicit user instruction.
+
+
+## Ordinary Test continuation — restored target, 2026-12-02
+
+Ordinary-Test connection recovered. Exact branch e6d270eb7dfb8666 is confirmed already absent by complete26/26 branch pagination, with no pending recovery journals. Evidence: ordinary-return-branch-cleanup-14404327-86dc-4bc1-b3d6-f0218eed1548. No completed financial case was replayed for recovery.
+
+Added native fractional secondary-unit purchase CV2-211 (1.25 cartons×10=12.5 base units, unit cost10, net125), and conditional native purchase-warehouse replacement CV2-078 (source0/destination10@20 after replacement). Saved unit identity/conversion, quantity/price/net and stock are checked independently. Native selectors derive from existing purchase row/header/choice and receiving-unit contracts; no runtime availability is claimed before observation. Current source catalogue63 contexts/49 method families;146/248 mapped IDs,102 still unmapped.49 isolated contracts passed after these additions (target/cost-gap-warehouse-local-20261202.log). Sources remain isolated; no integration.
+
+Run c44f364c-a175-472f-a647-3cf9e793c6fd selects pending LastPrice CV2-101 plus CV2-211/163/168/173/227/051. CV2-100 completed numerical policies and CV2-101 Average accepted-update phase are excluded. LastPrice CV2-101 now has actual before/after persisted documents: same return identity/source, quantity4 changed to11 against original sale10. Registered COST-V2-BUG-012; final stock/cleanup remain subject to current run evidence. The earlier Average observation stays limited to its recorded evidence. No V2 activation/fix-verification claim.
+
+
+## User-confirmed purchase discount rule — 2026-12-02
+
+Explicit response: "الخصم لا يغيّر تكلفة المخزون". Purchase discount does not reduce inventory unit cost. CV2-067/076/077/175 manual expectations were revised accordingly in MANUAL-r5-20261202; exact priorr4 archived with SHA2569236254410073423421859b6c5d0a98b14d71b05221de56cc0ecc08f913ba580. For A10×10+B5×20 and discount20, invoice before tax180 and inventory value200, with costs10/20. For included115 and15% VAT, inventory unit cost remains100 after10% discount; invoice net1035/tax135/before-tax900 checked separately. Old open proportional inventory allocation is superseded, historical actuals unchanged.
+
+Prepared CV2-077 and175 through existing purchase/tax native workflows, owned capture and permission checks; user discount permissions are not overridden. Current isolated catalogue65 contexts/51 families,148/248 mapped IDs. Local included-discount build passed49 contracts; current main build log target/cost-gap-current-65-local-20261202.log. No live discount execution is claimed yet.
+
+Desktop update interrupted runc44f364c during CV2-227 Average cleanup. Its native cost20 before/after refresh and stock10@20 checkpoints matched. Remaining exact journaldfdaf5df-ff6 contained6 masters; standard context-pinned recovery reduced6 to0 and confirmed branch deletion, evidence ordinary-owned-fixture-recovery-ef0a4038-198f-45f2-9687-276f636f9001. No business replay, journal removal or global cleanup. Original interrupted run has no fabricated completion. Pending policies can resume after current local build. COST-V2-BUG-012 LastPrice return11/source10/stock101 is confirmed with original data/branch cleanup.
+
+
+## Cost continuation checkpoint and damaged recovery evidence — 2026-12-02
+
+User-confirmed discount rule is reflected in manualr5 and prepared CV2-067/076/077/175. Current catalogue67 contexts/53 families;37 added families cover56 formerly unmapped IDs, plus3 selected-method reuses.150/248 IDs are mapped,98 remain unmapped.50 isolated contracts passed (target/cost-gap-discount-rule-final-local-20261202.log); prior16 focused general contracts remain scoped to their recorded revision. No discount live pass is claimed.
+
+Run273f1db9 has no completion and its worker is absent. Its last native-item result and two native-row JSON files consist entirely of null bytes. Recovery journals target/purchase-fixtures/8fe69e41-2cc.json and target/purchase-attempts/8fe69e41-2cc.json are also all-null; their branch association cannot be inferred from timestamps. Independent branch create/readback identifies owned profilebusiness-4578a3699b6c1f49, branch5987bca58150b1e7, but that does not reconstruct unknown journal writes. Affected live replay/cleanup is blocked pending backup or independent ownership evidence. No damaged journal was removed/overwritten and no broad cleanup was attempted. Cause is not established.
+
+Read-only scoped inventory found additional null-byte content in original remaining-execution-queue.json, source-layout-20261202.json and README.md. All originals' hashes and preserved byte copies are in evidence/ordinary-interrupted-null-evidence-20261202/. README was rebuilt after preservation. The original damaged queue/layout remain unchanged; a clearly labeled derived remaining-execution-queue-rebuilt-20261202.json was generated from surviving canonical cases/results, with unrecoverable prior queue-only metadata explicitly unknown. New focused source hashes use source-checkpoint-continuation-20261202.json; no historical baseline/hash reconstruction or global baseline advance is claimed. CostV2ExecutionIndex now gives a clear fail-closed message for unreadable evidence; its regression test proves original bytes unchanged and independent scenario selection remains distinct.
+
+Asked whether pre-interruption backups of journal8fe69e41-2cc exist. This is missing recovery evidence, not an approval request. Manual catalogue retains248 unique IDs, null actuals and89 explicit dependencies after discount clarification. Integration remains prohibited. Task incomplete; no live worker remains active.
+
+
+## Independent cost automation continuation — 2026-12-02
+
+Latest user scope: continue preparing/automating cases independent of damaged journals, do not duplicate completed cases, hold affected live execution until recovery is resolved, and do not integrate. Added9 actual scenario methods for CV2-023/109/110/178/181/182/186/212/228, all previously unmapped. Catalogue now76 contexts/62 method families,159/248 mapped IDs;89 remain unmapped. These counts are traceability, not full manual-case completion or application passes.
+
+Reuse: CostV2OwnedCase, native purchase history edits, CostV2WarehouseFlow, TransferWorkflow, SalesWorkflow, linked purchase-return capture and secondary-unit selectors. Added a date-only edit to the isolated warehouse adapter and extracted existing unit choice/save logic for explicit equivalent-unit replacement. No shared application/page infrastructure, general ERP/HR suite, framework or dependency was added. Multi-level manufacturing uses explicit intermediate/final documents; dated chains separate stages where possible to avoid inferring same-date ordering. Saved edits/nested BOM/native linked-return support remain conditional and cannot pass by an unavailable action. New financial oracles cover 22.5 average after moving a purchase after sale, 26.25 average product cost after later manufacturing, exact cross-warehouse quantities6/3, two-level value120, and explicit100-pieces/10-cartons equivalence.
+
+Validation:50 isolated local contracts passed after final source edits (target/cost-unaffected-current-local-20261202.log). No ERP browser/session, business writes, affected replay, recovery, Git/CI or merge occurred in this continuation. Generated manual mappings retain manual revisionr5 and null actual-result fields; expected business text was not revised. New focused hashes/changed paths are in source-checkpoint-continuation-20261202.json with an archived prior snapshot; global baseline remainsa033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a. Last observed HEAD6b70fe100c416bf90499616958cef8e3afb51045 remains unverified through Git. Damaged original journals/evidence/layout/queue remain preserved. Rebuilt queue marks89 remaining IDs and the affected live blocker; no overall task-complete claim.

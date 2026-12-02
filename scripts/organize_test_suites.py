@@ -74,6 +74,9 @@ all_hr = {}
 omitted = []
 for item in source:
     name = item["class"]
+    if (ROOT / "CostCalculationV2/java" / (name.replace(".", "/") + ".java")).is_file():
+        omitted.append(dict(item, reason="Isolated Cost V2 workspace; integration pending qualification."))
+        continue
     methods = sorted(set(item["methods"]))
     if name in excluded or name in matrix:
         omitted.append(dict(item, reason=excluded.get(name, "مراجعة السياسات الثلاث لها دورة تجهيز مستقلة في invoice-tax-review-testng.xml؛ مدرجة كمدخل متقدم.")))

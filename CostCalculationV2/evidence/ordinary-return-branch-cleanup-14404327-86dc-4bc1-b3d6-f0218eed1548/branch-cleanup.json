@@ -1,0 +1,12 @@
+{
+  "branchId": "e6d270eb7dfb8666",
+  "confirmation": "ALREADY_ABSENT",
+  "absence": {
+    "ownerFound": false,
+    "total": 26,
+    "complete": true,
+    "idFound": false,
+    "seen": 26
+  },
+  "status": "DELETED"
+}

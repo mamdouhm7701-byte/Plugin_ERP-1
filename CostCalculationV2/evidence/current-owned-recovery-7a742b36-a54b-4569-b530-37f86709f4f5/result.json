@@ -1,0 +1,20 @@
+{"records": [
+  {
+    "beforeEntries": 3,
+    "journal": "441c7c63-8cc",
+    "afterEntries": 3,
+    "kind": "store",
+    "profile": "business-e99b22258629652d",
+    "failureType": "IllegalStateException",
+    "status": "Retained; no force cleanup"
+  },
+  {
+    "beforeEntries": 3,
+    "journal": "28e12e1e-d56",
+    "afterEntries": 3,
+    "kind": "purchase",
+    "profile": "business-6722d88f9cdff343",
+    "failureType": "IllegalStateException",
+    "status": "Retained; no force cleanup"
+  }
+]}

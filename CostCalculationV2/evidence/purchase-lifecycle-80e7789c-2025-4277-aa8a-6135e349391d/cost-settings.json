@@ -1,0 +1,5 @@
+{
+  "immediatelyUpdateItemBalanceOnPurch": false,
+  "immediatelyUpdateItemBalanceOnSales": false,
+  "costPricePolicy": "PricesAverage"
+}

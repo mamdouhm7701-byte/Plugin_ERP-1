@@ -1,0 +1,142 @@
+{
+  "costPolicy": "LastPrice",
+  "inputLines": {
+    "إجمالي سعر البيع": "300",
+    "الوحدة": "",
+    "الكمية": "3",
+    "اصل الكمية": "",
+    "الاجمالى": "240",
+    "الكود": "113",
+    "سعر التكلفة": "80",
+    "سعر البيع": "100",
+    "الاسم": "QA-ST-case-3-item-1-4e36b5c7-3b8"
+  },
+  "differences": [],
+  "businessStatus": "Passed \u2013 limited assertions",
+  "steps": [
+    {
+      "phase": "before",
+      "item": "QA-ST-case-3-item-1-4e36b5c7-3b8",
+      "costDifference": 0,
+      "actualQuantity": 1000,
+      "quantityDifference": 0,
+      "expectedQuantity": "1000",
+      "expectedCost": "80",
+      "warehouse": "QA-ST-store-1-4e36b5c7-3b8",
+      "actualCost": 80
+    },
+    {
+      "phase": "create",
+      "item": "QA-ST-case-3-item-1-4e36b5c7-3b8",
+      "costDifference": 0,
+      "actualQuantity": 997,
+      "quantityDifference": 0,
+      "expectedQuantity": "997",
+      "expectedCost": "80",
+      "warehouse": "QA-ST-store-1-4e36b5c7-3b8",
+      "actualCost": 80
+    },
+    {
+      "phase": "update-quantity",
+      "item": "QA-ST-case-3-item-1-4e36b5c7-3b8",
+      "costDifference": 0,
+      "actualQuantity": 995,
+      "quantityDifference": 0,
+      "expectedQuantity": "995",
+      "expectedCost": "80",
+      "warehouse": "QA-ST-store-1-4e36b5c7-3b8",
+      "actualCost": 80
+    },
+    {
+      "phase": "delete",
+      "item": "QA-ST-case-3-item-1-4e36b5c7-3b8",
+      "costDifference": 0,
+      "actualQuantity": 1000,
+      "quantityDifference": 0,
+      "expectedQuantity": "1000",
+      "expectedCost": "80",
+      "warehouse": "QA-ST-store-1-4e36b5c7-3b8",
+      "actualCost": 80
+    }
+  ],
+  "updatedDocument": {
+    "transactionSource": "Web",
+    "code": "1",
+    "notes": "QA-ST-bfe7d118-4e2",
+    "exchangeDestinationType": "Customers",
+    "transactionTime": "00:41:41",
+    "selectedDestinationId": "b0486379cae1957e",
+    "createdUserName": "admin",
+    "id": "79b57818f8eaa60f",
+    "lines": [{
+      "lineSerial": 1,
+      "unitEnglishName": "QA-ST-unit-1-4e36b5c7-3b8",
+      "quantity": 5,
+      "salesPrice": 100,
+      "costPrice": 80,
+      "storeId": "51abbfd4969eb88e",
+      "itemArabicName": "QA-ST-case-3-item-1-4e36b5c7-3b8",
+      "itemId": "9575985fc2177808",
+      "total": 400,
+      "mainUnitBarcode": "STa9989400468a4185a30d85e71cf456d7",
+      "price": 100,
+      "unitConversionRate": 1,
+      "unitId": "701f3a13e2391cdc",
+      "unitArabicName": "QA-ST-unit-1-4e36b5c7-3b8",
+      "itemEnglishName": "QA-ST-case-3-item-1-4e36b5c7-3b8"
+    }],
+    "storeId": "51abbfd4969eb88e",
+    "transactionDate": "2026-12-02T00:00:00",
+    "transactionType": "ExchangeOrder"
+  },
+  "remaining": [
+    "Historical dates and component cost changes",
+    "Cost History",
+    "Opening versus regular receipt",
+    "Transfer acceptance enabled",
+    "Other cost policies and activities"
+  ],
+  "createdDocument": {
+    "transactionSource": "Web",
+    "code": "1",
+    "notes": "QA-ST-bfe7d118-4e2",
+    "exchangeDestinationType": "Customers",
+    "transactionTime": "00:41:41",
+    "selectedDestinationId": "b0486379cae1957e",
+    "createdUserName": "admin",
+    "id": "79b57818f8eaa60f",
+    "lines": [{
+      "lineSerial": 1,
+      "unitEnglishName": "QA-ST-unit-1-4e36b5c7-3b8",
+      "quantity": 3,
+      "salesPrice": 100,
+      "costPrice": 80,
+      "storeId": "51abbfd4969eb88e",
+      "itemArabicName": "QA-ST-case-3-item-1-4e36b5c7-3b8",
+      "itemId": "9575985fc2177808",
+      "total": 240,
+      "mainUnitBarcode": "STa9989400468a4185a30d85e71cf456d7",
+      "price": 100,
+      "unitConversionRate": 1,
+      "unitId": "701f3a13e2391cdc",
+      "unitArabicName": "QA-ST-unit-1-4e36b5c7-3b8",
+      "itemEnglishName": "QA-ST-case-3-item-1-4e36b5c7-3b8"
+    }],
+    "storeId": "51abbfd4969eb88e",
+    "transactionDate": "2026-12-02T00:00:00",
+    "transactionType": "ExchangeOrder"
+  },
+  "cleanup": "Owned data retained until existing class cleanup completes",
+  "marker": "QA-ST-bfe7d118-4e2",
+  "caseId": "COST-V2-EXCHANGE-LIFECYCLE-001",
+  "ownedItem": "QA-ST-case-3-item-1-4e36b5c7-3b8",
+  "movement": "EXCHANGE",
+  "policy": {
+    "stocktakingMethod": "Periodic",
+    "branchId": "dbc3f6f02f99e29c",
+    "discountLevel": "Transaction",
+    "activityType": "Public",
+    "origin": "http://test.plugin-erp.com:2346",
+    "taxPolicy": "NetBased"
+  }
+}

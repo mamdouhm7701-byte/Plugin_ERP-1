@@ -23,7 +23,7 @@ public final class ReactStudioServer {
             Base64.getUrlEncoder()
                     .withoutPadding()
                     .encodeToString(new SecureRandom().generateSeed(32));
-    private final Path runs = project.resolve("target/react-studio-runs");
+    private final Path runs = StudioRunHistory.runs(project);
     private final StudioAllureReport allure = new StudioAllureReport(runs);
     private final StudioRunHistory history = new StudioRunHistory(project, allure);
     private final StudioLocalRunner local = new StudioLocalRunner(project, runs, history, allure);

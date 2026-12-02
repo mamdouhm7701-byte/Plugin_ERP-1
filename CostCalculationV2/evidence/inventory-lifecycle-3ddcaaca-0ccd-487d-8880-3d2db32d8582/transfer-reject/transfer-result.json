@@ -1,0 +1,29 @@
+{
+  "costPolicy": "PricesAverage",
+  "decision": "Rejected",
+  "cleanup": "Completed",
+  "errorType": "AssertionError",
+  "differences": [],
+  "caseIds": ["CV2-033"],
+  "steps": [
+    {
+      "phase": "before",
+      "derivedInventoryValue": 1000,
+      "actualUnitCost": 10,
+      "expectedUnitCost": "10",
+      "actualQuantity": 100,
+      "expectedQuantity": "100",
+      "warehouse": "source"
+    },
+    {
+      "phase": "before",
+      "derivedInventoryValue": 1000,
+      "actualUnitCost": 20,
+      "expectedUnitCost": "20",
+      "actualQuantity": 50,
+      "expectedQuantity": "50",
+      "warehouse": "destination"
+    }
+  ],
+  "status": "Incomplete or failed; inspect numerical evidence and error type"
+}

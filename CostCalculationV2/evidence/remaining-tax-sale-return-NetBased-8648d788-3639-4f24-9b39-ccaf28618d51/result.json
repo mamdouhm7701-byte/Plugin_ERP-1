@@ -1,0 +1,21 @@
+{
+  "costPolicy": "LastPrice",
+  "codeFingerprintEvidence": "target/cost-v2-workspace/runs/db3d2200-3c36-4912-a6be-d4069fe23a24/code-fingerprint.json",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-02: prepare cost cases on the ordinary test domain; choose the verification target after the developer change is deployed.",
+    "v2Qualified": false,
+    "verificationTarget": null,
+    "origin": "http://test.plugin-erp.com:15055",
+    "integrationAuthorized": false
+  },
+  "scenario": "tax-sale-return-NetBased",
+  "cleanup": "Completed",
+  "errorType": "SkipException",
+  "differences": [],
+  "branchCleanup": "Completed or no owned branch created",
+  "runEvidence": "target/cost-v2-workspace/runs/db3d2200-3c36-4912-a6be-d4069fe23a24",
+  "steps": [],
+  "taxPolicy": "NetBased",
+  "status": "Incomplete or failed; inspect per-phase evidence"
+}

@@ -1,0 +1,20 @@
+{"records": [
+  {
+    "mode": "Read-only context and resume checks; no delete or cleanup call",
+    "phase": "resumeJournal",
+    "reason": "Recovery journal belongs to another or unspecified branch profile; preserve it for recovery",
+    "journal": "441c7c63-8cc",
+    "profile": "business-e99b22258629652d",
+    "failureType": "IllegalStateException",
+    "status": "Refused"
+  },
+  {
+    "mode": "Read-only context and resume checks; no delete or cleanup call",
+    "phase": "resumeJournal",
+    "reason": "Recovery journal belongs to another or unspecified branch profile; preserve it for recovery",
+    "journal": "28e12e1e-d56",
+    "profile": "business-6722d88f9cdff343",
+    "failureType": "IllegalStateException",
+    "status": "Refused"
+  }
+]}

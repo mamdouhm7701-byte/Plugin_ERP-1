@@ -1,0 +1,21 @@
+{"records": [
+  {
+    "beforeEntries": 3,
+    "journalProfileContext": "Original unprofiled schema; actual origin/branch/config verified without relabelling",
+    "journal": "441c7c63-8cc",
+    "afterEntries": 3,
+    "kind": "store",
+    "profile": "business-e99b22258629652d",
+    "failureType": "AssertionError",
+    "status": "Retained; no force cleanup"
+  },
+  {
+    "beforeEntries": 3,
+    "journalProfileContext": "Original unprofiled schema; actual origin/branch/config verified without relabelling",
+    "journal": "28e12e1e-d56",
+    "afterEntries": 0,
+    "kind": "purchase",
+    "profile": "business-6722d88f9cdff343",
+    "status": "Owned fixtures and branch cleanup confirmed"
+  }
+]}

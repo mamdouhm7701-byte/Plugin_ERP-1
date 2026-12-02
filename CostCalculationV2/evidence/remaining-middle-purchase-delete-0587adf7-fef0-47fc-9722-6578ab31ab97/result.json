@@ -1,0 +1,36 @@
+{
+  "costPolicy": "PricesAverage",
+  "journal": "9b2df211-fda",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-02: prepare cost cases on the ordinary test domain; choose the verification target after the developer change is deployed.",
+    "v2Qualified": false,
+    "verificationTarget": null,
+    "origin": "http://test.plugin-erp.com:15055",
+    "integrationAuthorized": false
+  },
+  "scenario": "middle-purchase-delete",
+  "cleanup": "Completed",
+  "differences": [],
+  "branchCleanup": "Completed or no owned branch created",
+  "orderedPurchaseIds": [
+    "b257164758ef2f65",
+    "8f2cc88785bdfca3",
+    "556e6b11f3e24828"
+  ],
+  "caseIds": ["CV2-053"],
+  "steps": [{
+    "phase": "middle-deleted",
+    "derivedInventoryValue": 400,
+    "itemId": "9bf7d93444a052a0",
+    "actualUnitCost": 20,
+    "numericalStatus": "Matched",
+    "expectedUnitCost": "20",
+    "actualQuantity": 20,
+    "expectedQuantity": "20",
+    "caseIds": ["CV2-053"],
+    "warehouse": 1
+  }],
+  "taxPolicy": "NetBased",
+  "status": "Scoped numerical checks matched"
+}

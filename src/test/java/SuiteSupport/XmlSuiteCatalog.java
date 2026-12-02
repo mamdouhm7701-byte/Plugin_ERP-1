@@ -51,6 +51,11 @@ final class XmlSuiteCatalog {
     }
 
     private static List<Entry> load(Path project, boolean includeInternal) {
+        if (Boolean.getBoolean("costv2.localOnly")) {
+            return SuiteOrganization.entries(project).values().stream()
+                    .map(e -> new Entry(e.getString("path"), SuiteOrganization.description(e),
+                            e.getString("label"), e.getString("module"))).toList();
+        }
         Path resources = project.toAbsolutePath().normalize().resolve("src/test/resources");
         var organized = SuiteOrganization.entries(project.toAbsolutePath().normalize());
         try (var paths = Files.walk(resources)) {
@@ -123,6 +128,12 @@ final class XmlSuiteCatalog {
 
     static List<XmlSuite> plan(Path project, String selected, int workers, Path output)
             throws Exception {
+        if (Boolean.getBoolean("costv2.localOnly")
+                && !selected.equals("suites/features/cost-stock-v2-testng.xml"))
+            throw new IllegalArgumentException("The isolated Cost V2 workspace cannot plan ERP/HR suites");
+        if (selected.equals("suites/features/cost-stock-v2-testng.xml")
+                && !Boolean.getBoolean("costv2.localOnly"))
+            throw new IllegalArgumentException("Cost V2 is available only in its isolated workspace");
         String canonical = SuiteOrganization.canonicalPath(project, selected);
         if (!canonical.equals(selected)) return plan(project, canonical, workers, output);
         if (workers < 1 || workers > 6) throw new IllegalArgumentException("Choose 1–6 browsers");
@@ -153,6 +164,8 @@ final class XmlSuiteCatalog {
                         .normalize()
                         .resolve("src/test/resources")
                         .resolve(entry.path());
+        if (selected.equals("suites/features/cost-stock-v2-testng.xml"))
+            file = project.toAbsolutePath().normalize().resolve("CostCalculationV2/cost-stock-v2-testng.xml");
         var suites = new Parser(file.toString()).parseToList();
         // Preserve parameters, method filters, suite listeners and ordering. XML runs are
         // sequential initially.

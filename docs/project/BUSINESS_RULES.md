@@ -40,3 +40,8 @@ Revision 1, 2026-11-01. SRC describes the automation client, TEST describes exis
 ## BR-DASH-001 — Home sales timing (owner-confirmed 2026-11-30)
 
 The native Home sales card must include an ordinary credit invoice immediately after save, including an unposted invoice. The user explicitly confirmed this during coverage continuation. This does not change posted-only GL report rules. The user also noted an intermittent application issue where refresh restores data. Preserve initial and after-refresh observations, wait for the actual response, and keep the independent monetary expectation unchanged. A refresh workaround is not evidence that the initial loading behavior is correct.
+
+
+## Cost purchase discount clarification — user-confirmed2026-12-02
+
+Purchase discounts do not change inventory cost. For A10×10 and B5×20 with invoice discount20, invoice amount before tax becomes180 while inventory costs remain A10/B20 and derived incoming inventory value200. VAT-exclusive purchase cost remains the cost basis; invoice/VAT totals remain separate. Explicit user reply: "الخصم لا يغيّر تكلفة المخزون". This supersedes the earlier open proportional-allocation assumption in CV2-067/076/077/175; no historical actual result is rewritten. Manual revisionr5 retains archivedr4 and does not imply application execution or V2 qualification.

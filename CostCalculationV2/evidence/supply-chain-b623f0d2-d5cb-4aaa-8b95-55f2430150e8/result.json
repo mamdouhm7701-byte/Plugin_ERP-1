@@ -1,0 +1,79 @@
+{
+  "costPolicy": "LastPrice",
+  "journal": "bb3511f0-aa3",
+  "cleanup": "Completed",
+  "errorType": "AssertionError",
+  "caseId": "CV2-054",
+  "differences": ["Destination sale COGS: expected 20, actual 0"],
+  "branchCleanup": "Completed or no owned branch created",
+  "compoundSale": {
+    "itemId": "4af4f20dd9c2f1a2",
+    "id": "7998a060703e1644",
+    "expectedCOGS": 20,
+    "storeId": "beb18482e2d6b698",
+    "actualCOGS": 0
+  },
+  "steps": [
+    {
+      "phase": "chain-after-purchase-source",
+      "actualUnitCost": 20,
+      "expectedUnitCost": "20",
+      "actualQuantity": 10,
+      "expectedQuantity": "10",
+      "expectedValue": 200,
+      "actualValue": 200,
+      "warehouse": 1
+    },
+    {
+      "phase": "chain-before-transfer-destination",
+      "actualUnitCost": 0,
+      "expectedUnitCost": "0",
+      "actualQuantity": 0,
+      "expectedQuantity": "0",
+      "expectedValue": 0,
+      "actualValue": 0,
+      "warehouse": 2
+    },
+    {
+      "phase": "chain-after-transfer-source",
+      "actualUnitCost": 20,
+      "expectedUnitCost": "20",
+      "actualQuantity": 6,
+      "expectedQuantity": "6",
+      "expectedValue": 120,
+      "actualValue": 120,
+      "warehouse": 1
+    },
+    {
+      "phase": "chain-after-transfer-destination",
+      "actualUnitCost": 20,
+      "expectedUnitCost": "20",
+      "actualQuantity": 4,
+      "expectedQuantity": "4",
+      "expectedValue": 80,
+      "actualValue": 80,
+      "warehouse": 2
+    },
+    {
+      "phase": "chain-after-sale-source",
+      "actualUnitCost": 20,
+      "expectedUnitCost": "20",
+      "actualQuantity": 6,
+      "expectedQuantity": "6",
+      "expectedValue": 120,
+      "actualValue": 120,
+      "warehouse": 1
+    },
+    {
+      "phase": "chain-after-sale-destination",
+      "actualUnitCost": 20,
+      "expectedUnitCost": "20",
+      "actualQuantity": 3,
+      "expectedQuantity": "3",
+      "expectedValue": 60,
+      "actualValue": 60,
+      "warehouse": 2
+    }
+  ],
+  "status": "Incomplete or failed; inspect completed checkpoints"
+}

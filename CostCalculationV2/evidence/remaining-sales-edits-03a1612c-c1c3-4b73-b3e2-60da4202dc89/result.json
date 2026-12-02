@@ -1,0 +1,19 @@
+{
+  "costPolicy": "PricesAverage",
+  "journal": "670a98e9-b35",
+  "scenario": "sales-edits",
+  "cleanup": "Dependencies retained",
+  "errorType": "TimeoutException",
+  "differences": [],
+  "branchCleanup": "Retained",
+  "caseIds": [
+    "CV2-038",
+    "CV2-039",
+    "CV2-040",
+    "CV2-041",
+    "CV2-089",
+    "CV2-090"
+  ],
+  "steps": [],
+  "status": "Incomplete or failed; inspect per-phase evidence"
+}

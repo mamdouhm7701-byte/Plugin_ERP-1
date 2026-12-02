@@ -1,0 +1,7 @@
+{
+  "branchId": "e6d270eb7dfb8666",
+  "origin": "http://test.plugin-erp.com:15055",
+  "branchCleanup": "Retained; inspect evidence",
+  "failureType": "WebDriverException",
+  "businessCasesReplayed": false
+}

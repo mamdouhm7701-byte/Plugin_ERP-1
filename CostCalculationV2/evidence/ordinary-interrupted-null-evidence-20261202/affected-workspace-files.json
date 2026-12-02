@@ -1,0 +1,36 @@
+{
+  "files": [
+    {
+      "path": "CostCalculationV2/README.md",
+      "bytes": 5104,
+      "sha256": "5efb1edc34fb8a11cec195b0397ece05977b15a2f9064a6c586f69db5d152d59"
+    },
+    {
+      "path": "CostCalculationV2/remaining-execution-queue.json",
+      "bytes": 93983,
+      "sha256": "bb2a4a6b7daf9c99c89397dc04736e78a0bbc26bdc69a39414288a2c1e0d55f8"
+    },
+    {
+      "path": "CostCalculationV2/source-layout-20261202.json",
+      "bytes": 32126,
+      "sha256": "6c74695e4a0cd7ba4adf41b182efdae0ba1ee6c546a2494a3795d6973e026fed"
+    },
+    {
+      "path": "CostCalculationV2/evidence/remaining-native-item-reopen-5ac6ea98-5b7d-4d05-bd10-da8ffee4c12f/after-refresh-and-list-reopen-native-store-row.json",
+      "bytes": 425,
+      "sha256": "0b1d5d8b8690880509421a5e8de258305ff7ff5ae8ed2fe9a7d8b8ed2c1b84d9"
+    },
+    {
+      "path": "CostCalculationV2/evidence/remaining-native-item-reopen-5ac6ea98-5b7d-4d05-bd10-da8ffee4c12f/first-open-native-store-row.json",
+      "bytes": 425,
+      "sha256": "0b1d5d8b8690880509421a5e8de258305ff7ff5ae8ed2fe9a7d8b8ed2c1b84d9"
+    },
+    {
+      "path": "CostCalculationV2/evidence/remaining-native-item-reopen-5ac6ea98-5b7d-4d05-bd10-da8ffee4c12f/result.json",
+      "bytes": 2118,
+      "sha256": "4007be13aa4de249d78d043aee39d7755cadc31ed2a0824fe740db6f74e0f1e1"
+    }
+  ],
+  "scope": "CostCalculationV2 and docs/project text sources/evidence only; target journals separately preserved",
+  "action": "read-only inventory; original files unchanged"
+}

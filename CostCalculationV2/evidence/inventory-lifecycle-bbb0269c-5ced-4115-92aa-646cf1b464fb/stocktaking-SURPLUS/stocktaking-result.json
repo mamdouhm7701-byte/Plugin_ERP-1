@@ -1,0 +1,181 @@
+{
+  "costPolicy": "PricesAverage",
+  "closingDraftId": "b4483950524965f3",
+  "cleanup": "Closed or uncertain inventory audit retained with owned references",
+  "marker": "QA-BD-cost-v2-SURPLUS-48cab1a3-532-e70f39bc-148",
+  "created": {
+    "code": "1",
+    "notes": "QA-BD-cost-v2-SURPLUS-48cab1a3-532-e70f39bc-148",
+    "isOpening": false,
+    "storeId": "6b9fab92841e3063",
+    "transactionDate": "2026-12-02T00:00:00",
+    "transactionTime": "00:47:03",
+    "transactionType": "Stocktaking",
+    "createdUserName": "admin",
+    "isPosted": false,
+    "id": "b4483950524965f3",
+    "lines": [
+      {
+        "lineSerial": 1,
+        "unitEnglishName": "COST_V2_TEST-unit-1-1f0dfb7b-281",
+        "quantity": 1000,
+        "costPrice": 80,
+        "storeId": "6b9fab92841e3063",
+        "itemArabicName": "COST_V2_TEST-case-1-inventory-item-1-1f0dfb7b-281",
+        "itemId": "53f5d41731083a37",
+        "total": 80000,
+        "mainUnitBarcode": "STe581070dc4c04b538b2ea84a31b586cf",
+        "actualQuantity": 1000,
+        "price": 80,
+        "unitConversionRate": 1,
+        "unitId": "f8e22ac7698650d4",
+        "unitArabicName": "COST_V2_TEST-unit-1-1f0dfb7b-281",
+        "itemEnglishName": "COST_V2_TEST-case-1-inventory-item-1-1f0dfb7b-281"
+      },
+      {
+        "lineSerial": 2,
+        "unitEnglishName": "COST_V2_TEST-unit-1-1f0dfb7b-281",
+        "quantity": 1000,
+        "costPrice": 80,
+        "storeId": "6b9fab92841e3063",
+        "itemArabicName": "COST_V2_TEST-case-1-inventory-item-2-1f0dfb7b-281",
+        "itemId": "a2f25087bad63092",
+        "total": 80000,
+        "mainUnitBarcode": "ST19d5ca92b00b483a995d22f8efcb59ba",
+        "actualQuantity": 1000,
+        "price": 80,
+        "unitConversionRate": 1,
+        "unitId": "f8e22ac7698650d4",
+        "unitArabicName": "COST_V2_TEST-unit-1-1f0dfb7b-281",
+        "itemEnglishName": "COST_V2_TEST-case-1-inventory-item-2-1f0dfb7b-281"
+      }
+    ],
+    "isComplete": false
+  },
+  "differences": [],
+  "count": "SURPLUS",
+  "failureType": "org.openqa.selenium.TimeoutException",
+  "caseIds": [
+    "COST-V2-INV-CREATE",
+    "COST-V2-INV-UPDATE-QTY"
+  ],
+  "steps": [
+    {
+      "derivedInventoryValue": 80000,
+      "phase": "before-create",
+      "actualUnitCost": 80,
+      "item": "COST_V2_TEST-case-1-inventory-item-1-1f0dfb7b-281",
+      "expectedUnitCost": 80,
+      "actualQuantity": 1000,
+      "expectedQuantity": 1000,
+      "expectedInventoryValue": 80000,
+      "store": "COST_V2_TEST-store-1-1f0dfb7b-281"
+    },
+    {
+      "derivedInventoryValue": 80000,
+      "phase": "before-create",
+      "actualUnitCost": 80,
+      "item": "COST_V2_TEST-case-1-inventory-item-2-1f0dfb7b-281",
+      "expectedUnitCost": 80,
+      "actualQuantity": 1000,
+      "expectedQuantity": 1000,
+      "expectedInventoryValue": 80000,
+      "store": "COST_V2_TEST-store-1-1f0dfb7b-281"
+    },
+    {
+      "derivedInventoryValue": 80000,
+      "phase": "after-draft",
+      "actualUnitCost": 80,
+      "item": "COST_V2_TEST-case-1-inventory-item-1-1f0dfb7b-281",
+      "expectedUnitCost": 80,
+      "actualQuantity": 1000,
+      "expectedQuantity": 1000,
+      "expectedInventoryValue": 80000,
+      "store": "COST_V2_TEST-store-1-1f0dfb7b-281"
+    },
+    {
+      "derivedInventoryValue": 80000,
+      "phase": "after-draft",
+      "actualUnitCost": 80,
+      "item": "COST_V2_TEST-case-1-inventory-item-2-1f0dfb7b-281",
+      "expectedUnitCost": 80,
+      "actualQuantity": 1000,
+      "expectedQuantity": 1000,
+      "expectedInventoryValue": 80000,
+      "store": "COST_V2_TEST-store-1-1f0dfb7b-281"
+    },
+    {
+      "derivedInventoryValue": 80000,
+      "phase": "after-draft-edit",
+      "actualUnitCost": 80,
+      "item": "COST_V2_TEST-case-1-inventory-item-1-1f0dfb7b-281",
+      "expectedUnitCost": 80,
+      "actualQuantity": 1000,
+      "expectedQuantity": 1000,
+      "expectedInventoryValue": 80000,
+      "store": "COST_V2_TEST-store-1-1f0dfb7b-281"
+    },
+    {
+      "derivedInventoryValue": 80000,
+      "phase": "after-draft-edit",
+      "actualUnitCost": 80,
+      "item": "COST_V2_TEST-case-1-inventory-item-2-1f0dfb7b-281",
+      "expectedUnitCost": 80,
+      "actualQuantity": 1000,
+      "expectedQuantity": 1000,
+      "expectedInventoryValue": 80000,
+      "store": "COST_V2_TEST-store-1-1f0dfb7b-281"
+    }
+  ],
+  "updated": {
+    "code": "1",
+    "notes": "QA-BD-cost-v2-SURPLUS-48cab1a3-532-e70f39bc-148",
+    "updatedBy": 4640,
+    "isOpening": false,
+    "updatedUserName": "admin",
+    "storeId": "6b9fab92841e3063",
+    "transactionDate": "2026-12-02T00:00:00",
+    "transactionTime": "00:47:03",
+    "transactionType": "Stocktaking",
+    "createdUserName": "admin",
+    "isPosted": false,
+    "id": "b4483950524965f3",
+    "lines": [
+      {
+        "lineSerial": 1,
+        "unitEnglishName": "COST_V2_TEST-unit-1-1f0dfb7b-281",
+        "quantity": 1000,
+        "costPrice": 80,
+        "storeId": "6b9fab92841e3063",
+        "itemArabicName": "COST_V2_TEST-case-1-inventory-item-1-1f0dfb7b-281",
+        "itemId": "53f5d41731083a37",
+        "total": 80400,
+        "mainUnitBarcode": "STe581070dc4c04b538b2ea84a31b586cf",
+        "actualQuantity": 1005,
+        "price": 80,
+        "unitConversionRate": 1,
+        "unitId": "f8e22ac7698650d4",
+        "unitArabicName": "COST_V2_TEST-unit-1-1f0dfb7b-281",
+        "itemEnglishName": "COST_V2_TEST-case-1-inventory-item-1-1f0dfb7b-281"
+      },
+      {
+        "lineSerial": 2,
+        "unitEnglishName": "COST_V2_TEST-unit-1-1f0dfb7b-281",
+        "quantity": 1000,
+        "costPrice": 80,
+        "storeId": "6b9fab92841e3063",
+        "itemArabicName": "COST_V2_TEST-case-1-inventory-item-2-1f0dfb7b-281",
+        "itemId": "a2f25087bad63092",
+        "total": 80000,
+        "mainUnitBarcode": "ST19d5ca92b00b483a995d22f8efcb59ba",
+        "actualQuantity": 1000,
+        "price": 80,
+        "unitConversionRate": 1,
+        "unitId": "f8e22ac7698650d4",
+        "unitArabicName": "COST_V2_TEST-unit-1-1f0dfb7b-281",
+        "itemEnglishName": "COST_V2_TEST-case-1-inventory-item-2-1f0dfb7b-281"
+      }
+    ],
+    "isComplete": false
+  }
+}

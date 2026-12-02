@@ -1,0 +1,51 @@
+{
+  "branchId": "5987bca58150b1e7",
+  "journal": "8fe69e41-2cc",
+  "readOnly": true,
+  "readback": {
+    "complete": true,
+    "accounts": [
+      {
+        "branchId": "5987bca58150b1e7",
+        "englishName": "COST_V2_TEST-account-sub-store-1-8fe69e41-2cc",
+        "code": "9252122701",
+        "notes": "Owned Sales test fixture",
+        "level": 0,
+        "nature": "Debit",
+        "isDistributable": false,
+        "prevDebit": 0,
+        "type": "Sub",
+        "isCashAccount": false,
+        "parentId": "188a16e59794be71",
+        "previousBalances": [],
+        "arabicName": "COST_V2_TEST-account-sub-store-1-8fe69e41-2cc",
+        "balance": 0,
+        "currentCredit": 0,
+        "prevCredit": 0,
+        "currentDebit": 0,
+        "finalAccountType": "Budget",
+        "id": "cf5c3f1601e37257"
+      },
+      {
+        "branchId": "5987bca58150b1e7",
+        "englishName": "COST_V2_TEST-account-main-pool-store-1-0-8fe69e41-2cc",
+        "code": "92521227",
+        "notes": "Owned Sales test fixture",
+        "level": 0,
+        "nature": "Debit",
+        "isDistributable": false,
+        "prevDebit": 0,
+        "type": "Main",
+        "isCashAccount": false,
+        "previousBalances": [],
+        "arabicName": "COST_V2_TEST-account-main-pool-store-1-0-8fe69e41-2cc",
+        "balance": 0,
+        "currentCredit": 0,
+        "prevCredit": 0,
+        "currentDebit": 0,
+        "finalAccountType": "Budget",
+        "id": "188a16e59794be71"
+      }
+    ]
+  }
+}

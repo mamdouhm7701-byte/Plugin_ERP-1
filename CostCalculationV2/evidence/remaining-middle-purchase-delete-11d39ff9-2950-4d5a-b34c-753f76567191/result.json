@@ -1,0 +1,19 @@
+{
+  "costPolicy": "PricesAverage",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-02: prepare cost cases on the ordinary test domain; choose the verification target after the developer change is deployed.",
+    "v2Qualified": false,
+    "verificationTarget": null,
+    "origin": "http://test.plugin-erp.com:15055",
+    "integrationAuthorized": false
+  },
+  "scenario": "middle-purchase-delete",
+  "cleanup": "Completed",
+  "errorType": "SkipException",
+  "differences": [],
+  "branchCleanup": "Completed or no owned branch created",
+  "steps": [],
+  "taxPolicy": "NetBased",
+  "status": "Incomplete or failed; inspect per-phase evidence"
+}

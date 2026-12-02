@@ -7470,26 +7470,6 @@
         "CoverageTest.UsersListValuesTest#missingSearchRemovesThePreviouslyDisplayedOwnedUser",
         "CoverageTest.ZatcaConfigurationCoverageTest#rendersConfigurationStateWithoutExternalRegistration"
       ]
-    },
-    {
-      "path": "suites/features/cost-stock-v2-testng.xml",
-      "label": "Cost & Stock V2",
-      "module": "التكلفة والمخزون",
-      "kind": "حزمة مركزة",
-      "activities": [],
-      "count": 6,
-      "methods": [
-        "Purches.CostV2PurchaseSmoke#purchaseThenSaleHasExpectedCostAndBalance",
-        "Purches.CostV2PurchaseSmoke#purchaseSaleAndReturnUseTodayCost",
-        "Purches.CostV2PurchaseLifecycle#createEditItemsDatesAndDelete",
-        "StoreTest.CostV2InventoryLifecycle#costAndStockLifecycle",
-        "CostCalculationV2.BranchLockProbe#lockedFieldsSurviveNativeListReturn",
-        "Purches.CostV2OpeningBalanceLifecycle#itemMasterOpeningThenTransactions"
-      ],
-      "examples": [
-        "الحزمة تستخدم توليفاتها المسجلة للنشاط العام، وتشمل سياسات التكلفة والضريبة والصرف.",
-        "الأعداد عائلات مؤتمتة وليست إثباتًا لاكتمال التغطية. التنفيذ متسلسل."
-      ]
     }
   ],
   "rules": {

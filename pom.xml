@@ -12,6 +12,7 @@
 
     <properties>
         <erp.build.directory>${project.basedir}/target</erp.build.directory>
+        <erp.test.sourceDirectory>${project.basedir}/src/test/java</erp.test.sourceDirectory>
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <allure.results.directory>${project.basedir}/allure-results</allure.results.directory>
@@ -154,6 +155,7 @@
 
     <build>
         <directory>${erp.build.directory}</directory>
+        <testSourceDirectory>${erp.test.sourceDirectory}</testSourceDirectory>
         <plugins>
             <plugin>
                 <groupId>com.diffplug.spotless</groupId>
@@ -258,6 +260,40 @@
     </build>
 
     <profiles>
+        <profile>
+            <id>cost-v2-workspace</id>
+            <properties>
+                <erp.build.directory>${project.basedir}/target/cost-v2-workspace</erp.build.directory>
+                <erp.test.sourceDirectory>${project.basedir}</erp.test.sourceDirectory>
+            </properties>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-compiler-plugin</artifactId>
+                        <configuration>
+                            <testIncludes>
+                                <testInclude>src/test/java/**/*.java</testInclude>
+                                <testInclude>CostCalculationV2/java/**/*.java</testInclude>
+                            </testIncludes>
+                        </configuration>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <configuration>
+                            <suiteXmlFiles>
+                                <suiteXmlFile>${project.basedir}/CostCalculationV2/local-contracts-testng.xml</suiteXmlFile>
+                            </suiteXmlFiles>
+                            <systemPropertyVariables>
+                                <costv2.localOnly>true</costv2.localOnly>
+                                <report.mail.enabled>false</report.mail.enabled>
+                            </systemPropertyVariables>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
         <profile>
             <id>ci</id>
             <properties>

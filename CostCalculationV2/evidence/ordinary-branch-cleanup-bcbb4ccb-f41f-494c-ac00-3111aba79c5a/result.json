@@ -1,0 +1,25 @@
+{
+  "branchId": "28d60640f9e50c5f",
+  "foreignIdentityAbsence": [
+    {
+      "absent": true,
+      "endpoint": "Accounts",
+      "id": "a7e20798fcff05b3"
+    },
+    {
+      "absent": true,
+      "endpoint": "Accounts",
+      "id": "8c9e0e60bf1a691d"
+    },
+    {
+      "absent": true,
+      "endpoint": "Stores",
+      "id": "22d0de5b50c331f4"
+    }
+  ],
+  "origin": "http://test.plugin-erp.com:15055",
+  "branchCleanup": "Confirmed",
+  "businessCasesReplayed": false,
+  "historicalJournalUnchanged": true,
+  "historicalJournal": "target\\purchase-fixtures\\1deb7000-491.json"
+}

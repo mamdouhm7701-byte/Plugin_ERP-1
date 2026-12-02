@@ -57,9 +57,20 @@ public final class SalesWorkflow implements AutoCloseable {
     }
 
     public Document sell(String quantity) {
+        return sell(quantity,null);
+    }
+
+    public Document sell(String quantity,java.time.LocalDate date) {
+        return create(SalesDocumentKind.INVOICE,quantity,date);
+    }
+
+    public Document quote(String quantity){return create(SalesDocumentKind.QUOTATION,quantity,null);}
+    public Document order(String quantity){return create(SalesDocumentKind.ORDER,quantity,null);}
+
+    private Document create(SalesDocumentKind requested,String quantity,java.time.LocalDate date){
         capture();
-        kind = SalesDocumentKind.INVOICE;
-        page.slOpen("invoice/new");
+        kind = requested;
+        page.slOpen(kind.route+"/new");
         page.slFormReady();
         beginCapture();
         page.slChoose("المخزن", store.name());
@@ -73,9 +84,14 @@ public final class SalesWorkflow implements AutoCloseable {
         page.slAddPicker(item.name());
         page.slQuantity(item.name(), quantity);
         page.slSetLine(item.name(), "السعر", "100");
+        if(date!=null&&!new Plugin_ERP.Util.AppDatePicker(driver).selectField("date",date.toString()))
+            throw new org.testng.SkipException("Native sales creation date is unavailable; no forced date mutation");
         page.slWaitNet(
                 net(new BigDecimal(quantity).multiply(new BigDecimal("100")).toPlainString()));
-        return save(quantity, null);
+        var document=save(quantity, null);
+        if(date!=null)Assert.assertTrue(readOwned(document).get("transactionDate").toString().startsWith(date.toString()),
+                "Saved sale must retain its requested historical creation date");
+        return document;
     }
 
     public Document returnPart(Document source, String quantity) {
@@ -83,6 +99,7 @@ public final class SalesWorkflow implements AutoCloseable {
         kind = SalesDocumentKind.RETURN;
         page.slLinkedReturn(source.id(), item.name());
         beginCapture();
+        salesTax = TestSupport.SalesTaxProfile.capture(driver);
         page.slNotes(marker);
         Assert.assertEquals(page.slDocument().get("sourceTransactionId"), source.id());
         page.slQuantity(item.name(), quantity);

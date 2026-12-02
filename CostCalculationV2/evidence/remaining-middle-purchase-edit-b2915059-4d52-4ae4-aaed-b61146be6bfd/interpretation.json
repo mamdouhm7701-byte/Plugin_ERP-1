@@ -1,0 +1,17 @@
+{
+  "origin": "http://test.plugin-erp.com:15055",
+  "mode": "preparation",
+  "caseId": "CV2-052",
+  "costPolicy": "PricesAverage",
+  "evidence": "evidence/remaining-middle-purchase-edit-b2915059-4d52-4ae4-aaed-b61146be6bfd/result.json",
+  "savedMiddleQuantity": 10,
+  "savedMiddlePrice": 40,
+  "expectedQuantity": 30,
+  "actualQuantity": 30,
+  "expectedUnitCostAtSix": "26.666667",
+  "actualUnitCost": "20",
+  "expectedInventoryValue": "800",
+  "actualDerivedInventoryValue": "600",
+  "interpretation": "Additional ordinary-Test reproduction of existing defect; no V2 activation or fix-verification claim",
+  "precisionCorrection": "Original run assertion used26.67; corrected six-decimal expectation26.666667 preserves the same mismatch against actual20. No business replay required."
+}

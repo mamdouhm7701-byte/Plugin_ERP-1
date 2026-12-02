@@ -1,5 +1,11 @@
 # Cost & Stock V2 — Focused Execution Plan (revision 2)
 
+Latest user scope — 2026-12-02: prepare cases on ordinary Test port15055. Keep the cost workspace isolated. `target.json` pins preparation mode without a V2 qualification claim. The verification target will be chosen after the developer change is deployed; no integration until explicit user instruction. The manual preparation revision contains248 IDs (81 conditional) in `manual-cases.json` and `MANUAL_TEST_CASES.html`. Historical execution plans and outcomes below retain their original target/revision.
+
+Current layout correction, 2026-12-02: prepare and qualify in the isolated workspace described in `README.md`. General Studio integration is deferred until readiness. Use `Start-CostV2-Studio.cmd`; canonical suite and Java sources are local to this directory. Historical execution entries below remain dated evidence.
+
+Current continuation, 2026-12-02: preserve the interrupted old run's partial evidence without replaying its completed checkpoints. Qualify CV2-032 (destination with existing different cost) and CV2-054 (purchase-transfer-sale) under both policies in the same isolated suite. The suite now has 22 contexts, six distinct test classes and nine method families. Pending accept/reject cases CV2-033/034/036 require a suitable pending-transfer fixture; same-branch automatic acceptance cannot qualify them, so that prepared method is not selected. The failed prerequisite batch and retained owned cleanup remain separate from product-cost defects. General ERP/HR integration remains deferred.
+
 Corrected mission dated 2026-11-30 supersedes the historical sixteen-stage plan and 22-subdivision requirement. Preserve existing source, reports, original attempts and recovery journals. No Git/GitHub, CI, application changes, unrelated regression or shared setting changes.
 
 ## 1. Review and Discover — in progress
@@ -33,3 +39,14 @@ For stocktaking, use the verified native close dialog from the existing adjustme
 
 ## 2026-12-02 - 248-case baseline and business execution
 Use CV2-001 through CV2-248 from the supplied PDF. Opening cases CV2-234 through CV2-248 consume 15 of those 248 slots. Prioritize missing purchase/receiving combinations, manufacturing, count closure, transfers with acceptance, compound journeys and historical CRUD. Count each base ID once regardless of configurations/retries. Keep automatic-posting changes confined to owned branches. Update existing reports at batch completion. The canonical Studio suite now includes four count patterns per cost policy. Reserve screenshots for exceptions and use one incremental result per live lifecycle.
+
+
+## 2026-12-02 — Ordinary Test missing-case automation continuation
+
+User authorized continuing missing cost automation on ordinary Test, preserving isolation and deferring integration until explicitly instructed. Added15 method families covering26 previously unmapped IDs, plus source-based reuse for CV2-126/155 without duplicate methods. Canonical suite45 contexts/31 families. This is partial automation preparation, not complete248-case implementation. Existing manual/historical execution statuses remain unchanged; new records separate preparation from qualification.
+
+New native recipes cover middle-purchase edit/deletion, independent purchase lines, unsaved edits, recreated purchase identity, duplicate Save, two-purchase sale, entire-balance sale, linked return limits, non-stock quotations/orders, metadata edits, independent exchange/damage and historical cost, entered-price100 tax examples/rounding, and historical/compound/prior-balance manufacturing. Existing module Page Objects, owned fixtures, reverse-dependency cleanup and recovery journals are reused. Each ID/policy has a terminal evidence checkpoint; blocked native actions do not count as successful business mutations.
+
+48 offline contracts passed (target/cost-gap-final-local-20261202.log). Live round cb090d57-e0e9-4185-aaec-7db93b0b78f7: CV2-088 passed under both policies with confirmed cleanup. CV2-092 Average stock0/COGS200 matched; branch cleanup was blocked by historical2346 journal1deb7000-491 with the same branch ID as the new15055 branch. LastPrice was skipped before opening. Historical journal remains untouched. A conservative Cost-only foreign-origin journal filter is under verification, retaining unknown/nested/profile/HR records as blockers; exact branch recovery must first prove the historical record identities absent on ordinary Test. Task remains active; no V2 qualification or integration claim.
+
+CV2-052 arithmetic corrected from700/30 to800/30 (100+400+300). Manual revisionr2 records the correction; no approval is inferred. Global repository baseline remainsa033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a; last observed HEAD6b70fe100c416bf90499616958cef8e3afb51045.

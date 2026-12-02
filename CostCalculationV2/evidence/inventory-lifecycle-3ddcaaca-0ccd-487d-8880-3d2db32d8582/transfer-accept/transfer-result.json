@@ -1,0 +1,33 @@
+{
+  "costPolicy": "PricesAverage",
+  "decision": "Accepted",
+  "cleanup": "Dependent journals retained",
+  "errorType": "AssertionError",
+  "differences": [],
+  "caseIds": [
+    "CV2-032",
+    "CV2-034",
+    "CV2-036"
+  ],
+  "steps": [
+    {
+      "phase": "before",
+      "derivedInventoryValue": 1000,
+      "actualUnitCost": 10,
+      "expectedUnitCost": "10",
+      "actualQuantity": 100,
+      "expectedQuantity": "100",
+      "warehouse": "source"
+    },
+    {
+      "phase": "before",
+      "derivedInventoryValue": 1000,
+      "actualUnitCost": 20,
+      "expectedUnitCost": "20",
+      "actualQuantity": 50,
+      "expectedQuantity": "50",
+      "warehouse": "destination"
+    }
+  ],
+  "status": "Incomplete or failed; inspect numerical evidence and error type"
+}

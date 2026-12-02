@@ -1,0 +1,47 @@
+{
+  "costPolicy": "LastPrice",
+  "codeFingerprintEvidence": "target/cost-v2-workspace/runs/b8ec7a50-4635-4b48-a08f-de3545af18e6/code-fingerprint.json",
+  "differences": [],
+  "ownedBranchProfile": "business-b69e55393d34ad46",
+  "steps": [
+    {
+      "feedback": "خطأ | ItemTransaction.InsufficientSourceTransactionItemBalance",
+      "phase": "excess-original",
+      "numericalStatus": "Matched",
+      "rejected": true,
+      "attemptedQuantity": "11",
+      "caseIds": ["CV2-047"],
+      "capturedSaves": [],
+      "saveErrors": "[{\"title\":\"Bad Request\",\"errors\":[{\"code\":\"ItemTransaction.InsufficientSourceTransactionItemBalance\",\"message\":\"ItemTransaction.InsufficientSourceTransactionItemBalance\"}]}]"
+    },
+    {
+      "phase": "limit-stock",
+      "derivedInventoryValue": 900,
+      "itemId": "b644f003be690f83",
+      "actualUnitCost": 10,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "10",
+      "actualQuantity": 90,
+      "expectedQuantity": "90",
+      "caseIds": ["CV2-047"],
+      "warehouse": 1
+    }
+  ],
+  "taxPolicy": "NetBased",
+  "journal": "262e1304-5b3",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-02: prepare cost cases on the ordinary test domain; choose the verification target after the developer change is deployed.",
+    "v2Qualified": false,
+    "verificationTarget": null,
+    "origin": "http://test.plugin-erp.com:15055",
+    "integrationAuthorized": false
+  },
+  "scenario": "return-limit-CV2-047",
+  "cleanup": "Completed",
+  "ownedBranchId": "eb6f7f53aad56b6d",
+  "branchCleanup": "Retained",
+  "caseIds": ["CV2-047"],
+  "runEvidence": "target/cost-v2-workspace/runs/b8ec7a50-4635-4b48-a08f-de3545af18e6",
+  "status": "Scoped numerical checks matched"
+}

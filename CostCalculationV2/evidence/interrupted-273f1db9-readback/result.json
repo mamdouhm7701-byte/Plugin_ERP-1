@@ -1,0 +1,160 @@
+{
+  "branchId": "5987bca58150b1e7",
+  "journal": "8fe69e41-2cc",
+  "readOnly": true,
+  "readback": {
+    "error": "Error: Request failed with status code 405",
+    "branchStores": [{
+      "branchId": "5987bca58150b1e7",
+      "storeEnglishName": "COST_V2_TEST-store-1-8fe69e41-2cc",
+      "storeId": "6b9fab92841e3063",
+      "storeArabicName": "COST_V2_TEST-store-1-8fe69e41-2cc"
+    }],
+    "collections": [
+      {
+        "endpoint": "Purchases",
+        "total": 0,
+        "complete": true,
+        "owned": [],
+        "seen": 0
+      },
+      {
+        "endpoint": "Items",
+        "total": 1,
+        "complete": true,
+        "owned": [{
+          "isManufacturingItem": false,
+          "englishName": "COST_V2_TEST-case-1-remaining-native-reopen-8fe69e41-2cc",
+          "purchOrder": true,
+          "components": [],
+          "serials": [],
+          "code": "107",
+          "lastSalesPrice": 0,
+          "notes": "Owned Sales test fixture",
+          "isScalesItem": false,
+          "additionOrder": true,
+          "salesPrice": 100,
+          "mainUnitArabicName": "COST_V2_TEST-unit-1-8fe69e41-2cc",
+          "categoryEnglishName": "COST_V2_TEST-category-8fe69e41-2cc",
+          "returnSales": true,
+          "type": "RawMaterial",
+          "sales": true,
+          "discountPercentage": 0,
+          "arabicName": "COST_V2_TEST-case-1-remaining-native-reopen-8fe69e41-2cc",
+          "purch": true,
+          "discounts": [],
+          "mainUnitBarcode": "ST7e87ec571a6f49a7afdfce0a837feef2",
+          "maxSalesPrice": 200,
+          "minSalesPrice": 50,
+          "id": "ae44f34160e2cde4",
+          "isStoreItem": true,
+          "exchangeOrder": true,
+          "mainUnitId": "30ce87d399cc8c24",
+          "offers": [],
+          "offerFreeQuantity": 0,
+          "additions": [],
+          "storageTransfer": true,
+          "stores": [{
+            "itemId": "ae44f34160e2cde4",
+            "storeArabicName": "COST_V2_TEST-store-1-8fe69e41-2cc",
+            "currentBalance": 0,
+            "minimumLimit": 0,
+            "costPrice": 20,
+            "storeEnglishName": "COST_V2_TEST-store-1-8fe69e41-2cc",
+            "reorderLimit": 0,
+            "isActive": true,
+            "storeId": "6b9fab92841e3063",
+            "itemPlace": "QA",
+            "openingBalance": 0,
+            "storeCode": "89"
+          }],
+          "isTaxable": true,
+          "offerQuantity": 0,
+          "damageAdjustment": true,
+          "mainUnitEnglishName": "COST_V2_TEST-unit-1-8fe69e41-2cc",
+          "isUsed": false,
+          "salesOrder": true,
+          "subUnits": [],
+          "returnPurch": true,
+          "isAdditionalTaxable": false,
+          "itemTax": 0,
+          "categoryArabicName": "COST_V2_TEST-category-8fe69e41-2cc",
+          "discountValue": 0,
+          "quotation": true,
+          "categoryId": "81d92fc66ba01319"
+        }],
+        "seen": 1
+      },
+      {
+        "endpoint": "Stores",
+        "total": 55,
+        "complete": true,
+        "owned": [{
+          "accountId": "cf5c3f1601e37257",
+          "arabicName": "COST_V2_TEST-store-1-8fe69e41-2cc",
+          "englishName": "COST_V2_TEST-store-1-8fe69e41-2cc",
+          "code": "89",
+          "id": "6b9fab92841e3063",
+          "notes": "Owned Sales test fixture"
+        }],
+        "seen": 55
+      },
+      {
+        "endpoint": "Units",
+        "total": 40,
+        "complete": true,
+        "owned": [{
+          "arabicName": "COST_V2_TEST-unit-1-8fe69e41-2cc",
+          "englishName": "COST_V2_TEST-unit-1-8fe69e41-2cc",
+          "code": "50",
+          "id": "30ce87d399cc8c24",
+          "notes": "Owned Sales test fixture"
+        }],
+        "seen": 40
+      },
+      {
+        "endpoint": "ItemCategories",
+        "total": 41,
+        "complete": true,
+        "owned": [
+          {
+            "arabicName": "COST_V2_TEST-category-8fe69e41-2cc",
+            "englishName": "COST_V2_TEST-category-8fe69e41-2cc",
+            "isForResturants": false,
+            "code": "55",
+            "notes": "Owned Sales test fixture",
+            "isMain": false,
+            "isForPOS": false,
+            "parentCategoryId": "1d66b827ae91b101",
+            "id": "81d92fc66ba01319"
+          },
+          {
+            "arabicName": "COST_V2_TEST-category-main-8fe69e41-2cc",
+            "englishName": "COST_V2_TEST-category-main-8fe69e41-2cc",
+            "isForResturants": false,
+            "code": "54",
+            "notes": "Owned Sales test fixture",
+            "isMain": true,
+            "isForPOS": false,
+            "id": "1d66b827ae91b101"
+          }
+        ],
+        "seen": 41
+      },
+      {
+        "endpoint": "Suppliers",
+        "total": 0,
+        "complete": true,
+        "owned": [],
+        "seen": 0
+      },
+      {
+        "endpoint": "Agents",
+        "total": 69,
+        "complete": true,
+        "owned": [],
+        "seen": 69
+      }
+    ]
+  }
+}

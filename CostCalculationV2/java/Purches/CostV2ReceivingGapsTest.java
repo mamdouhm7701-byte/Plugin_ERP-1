@@ -1,0 +1,53 @@
+package Purches;
+
+import StoreTest.CostV2OpeningVoucherWorkflow;
+import StoreTest.CostV2WarehouseFlow;
+import TestSupport.WorkflowEntity;
+import java.nio.file.Path;
+import java.time.*;
+import java.util.*;
+import org.testng.Assert;
+import org.testng.annotations.*;
+
+/** Missing regular receiving replacement and purchase/exchange/damage/receipt chain. */
+public final class CostV2ReceivingGapsTest {
+    @DataProvider public Object[][] missing()throws Exception{
+        var rows=new ArrayList<Object[]>();
+        for(String id:List.of("CV2-087","CV2-185"))
+            for(var policy:CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"regular-receiving-"+id,"regular-receiving-final"))
+                rows.add(new Object[]{policy[0],id});
+        return rows.toArray(Object[][]::new);
+    }
+    @Test(dataProvider="missing",groups={"cost-v2","regular-receiving-gaps"})
+    public void regularReceivingReplacementAndOutwardChain(String policy,String id)throws Exception{
+        CostV2OwnedCase.run(policy,"regular-receiving-"+id,c->{
+            c.result.put("caseIds",List.of(id));var item=c.item("regular-receiving",0,0);
+            var today=LocalDate.now(ZoneId.of("Africa/Cairo"));
+            var receipt=new CostV2OpeningVoucherWorkflow(c.driver,ref(item),ref(c.data.store(1)),ref(c.data.agent()),c.output);
+            c.dependencies.add(receipt);
+            if(id.equals("CV2-087")){
+                var b=c.item("replacement-receiving",0,0);var original=receipt.createRegular("4","20",today);
+                c.snapshot(item,1,"regular-original-item","4","20",id);
+                var updated=receipt.replaceRegularItem(original,ref(b),"4","30");c.result.put("replacedReceipt",receipt.read(updated));
+                c.snapshot(item,1,"regular-original-reversed","0",null,id);
+                c.snapshot(b,1,"regular-receiving-final","4","30",id);
+            }else{
+                new CostV2PurchaseGaps(c).create(item,"100","10",today.minusDays(2));
+                c.snapshot(item,1,"chain-purchase","100","10",id);
+                var exchange=new CostV2WarehouseFlow(c.driver,ref(item),ref(c.data.store(1)),ref(c.data.customer()),CostV2WarehouseFlow.Mode.EXCHANGE);
+                c.dependencies.add(exchange);var exchanged=exchange.create("20",today.minusDays(1));
+                c.snapshot(item,1,"chain-exchange","80","10",id);CostV2GapCasesTest.saleCost(c,exchanged,"20","10",id);
+                var damage=new CostV2WarehouseFlow(c.driver,ref(item),ref(c.data.store(1)),null,CostV2WarehouseFlow.Mode.DAMAGE);
+                c.dependencies.add(damage);var damaged=damage.create("5",today.minusDays(1));
+                c.snapshot(item,1,"chain-damage","75","10",id);CostV2GapCasesTest.saleCost(c,damaged,"5","10",id);
+                // Receipt has to close before its outward parents during dependency-order cleanup.
+                c.dependencies.remove(receipt);c.dependencies.add(receipt);
+                var received=receipt.createRegular("25","20",today);c.result.put("chainReceipt",receipt.read(received));
+                var line=(Map<?,?>)((List<?>)receipt.read(received).get("lines")).getFirst();
+                Assert.assertEquals(CostV2OwnedCase.number(line.get("costPrice")).compareTo(new java.math.BigDecimal("20")),0);
+                c.snapshot(item,1,"regular-receiving-final","100",policy.equals("LastPrice")?"20":"12.5",id);
+            }
+        });
+    }
+    private static WorkflowEntity ref(PurchaseTestData.Record r){return new WorkflowEntity(r.id(),r.name());}
+}

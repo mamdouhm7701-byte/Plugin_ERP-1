@@ -105,6 +105,8 @@ function App() {
         const environment = data.environment === "Test" ? "Test" : "Cloud";
         setForm((old) => ({
           ...old,
+          suite: data.suites.some((suite) => suite.path === old.suite)
+            ? old.suite : data.suites[0]?.path || "",
           repository: data.repository || "",
           environment,
           tenant: data[environment].includes(data.tenant)

@@ -1,0 +1,45 @@
+{
+  "observedAtUtc": "2026-12-02T17:24:22.982904+00:00",
+  "files": [
+    {
+      "path": "CostCalculationV2/evidence/remaining-native-item-reopen-5ac6ea98-5b7d-4d05-bd10-da8ffee4c12f/result.json",
+      "bytes": 2118,
+      "sha256": "4007be13aa4de249d78d043aee39d7755cadc31ed2a0824fe740db6f74e0f1e1",
+      "allNullBytes": true
+    },
+    {
+      "path": "CostCalculationV2/evidence/remaining-native-item-reopen-5ac6ea98-5b7d-4d05-bd10-da8ffee4c12f/first-open-native-store-row.json",
+      "bytes": 425,
+      "sha256": "0b1d5d8b8690880509421a5e8de258305ff7ff5ae8ed2fe9a7d8b8ed2c1b84d9",
+      "allNullBytes": true
+    },
+    {
+      "path": "CostCalculationV2/evidence/remaining-native-item-reopen-5ac6ea98-5b7d-4d05-bd10-da8ffee4c12f/after-refresh-and-list-reopen-native-store-row.json",
+      "bytes": 425,
+      "sha256": "0b1d5d8b8690880509421a5e8de258305ff7ff5ae8ed2fe9a7d8b8ed2c1b84d9",
+      "allNullBytes": true
+    },
+    {
+      "path": "target/purchase-fixtures/8fe69e41-2cc.json",
+      "bytes": 7697,
+      "sha256": "a5b11803681faa9e711d4bccc801f5b3965481757a5cb87a691b1bb26ef71c2f",
+      "allNullBytes": true
+    },
+    {
+      "path": "target/purchase-attempts/8fe69e41-2cc.json",
+      "bytes": 2,
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "allNullBytes": true
+    }
+  ],
+  "sourceFilesUnmodified": true,
+  "knownBranchFromIndependentCreateReadback": "5987bca58150b1e7",
+  "knownOwnedProfile": "business-4578a3699b6c1f49",
+  "journalBranchAssociation": "Unverified: damaged journals cannot provide branch/provenance; do not infer from file times",
+  "liveRun": "273f1db9-85c5-4117-b73d-8a92a731a041",
+  "workerActive": false,
+  "completionAvailable": false,
+  "recoveryStatus": "Blocked for affected unknown writes pending independent ownership evidence or backup; no broad cleanup",
+  "cause": "Not established; observed after interruption/restart",
+  "noBusinessReplay": true
+}

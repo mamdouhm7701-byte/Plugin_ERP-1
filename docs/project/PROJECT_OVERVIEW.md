@@ -88,3 +88,35 @@ A subsequent authorized live round verified the new default on Cloud / Demo: ten
 ## نتيجة بدء التأهيل الحي — 2026-11-19
 
 بعد الموافقة على 37 تشغيلًا، بدأ `NON-HR-PERF-Q1` بالجولة `01-PURCHASE-A` على Cloud / Demo بسقف 3 متصفحات. طلب المستخدم تعطيل حماية الموارد لهذه الخطة فقط. انتهت الجولة بخمس حالات ناجحة وثماني حالات فاشلة في تجهيز فلاتر المشتريات لأن قراءة `paid` أعطت null. تأكد حذف المخزنين المشتركين والفرع، دون جورنالات معلقة. توقفت الخطة عند خط الأساس حسب شرط نجاح المرحلة؛ لم يبدأ B أو أي من التشغيلات الـ36 التالية، ولا توجد مقارنة أداء صالحة. [النتيجة والأدلة](../testing/NON_HR_PERF_Q1_20261119.md). لم تتغير assertions أو مصادر المشروع أو افتراضيات الموارد العامة، ولا تقدم للخط العام.
+
+
+## Isolated cost preparation — 2026-12-02
+
+Cost V2 qualification is isolated before general project integration, following the user-requested HR principle. All 28 cost-specific Java files and the canonical suite/catalogue live under `CostCalculationV2`; existing package names preserve shared fixture reuse. The opt-in `cost-v2-workspace` profile and `CostCalculationV2/Start-CostV2-Studio.cmd` provide separate compilation, Studio selection and history. General Studio/builds exclude this workspace. Existing reports, failed attempts and recovery journals remain unchanged. See [workspace boundaries](../../CostCalculationV2/README.md). This layout correction is local-only and does not complete cost coverage.
+
+
+## 2026-12-02 — Ordinary Test manual preparation completed
+
+Latest user direction supersedes the historical port2346 execution blocker for current preparation. Target is http://test.plugin-erp.com:15055 in preparation mode; the verification target remains undecided until the developer change is deployed. General integration still requires explicit user instruction.
+
+Prepared all248 original checklist IDs in manual-cases.json and the searchable RTL MANUAL_TEST_CASES.html.81 cases retain explicit conditional rules/support questions; these are not silently adopted requirements. Current manual execution fields remain unexecuted. Historical results, defects and recovery journals are preserved. This completes manual preparation, not all automation implementation or V2 qualification.
+
+42 isolated local contracts passed. A native read-only login readiness probe passed on ordinary Test; no business transactions were created during this preparation stage. Evidence: ordinary-preparation-login-9b60270c-a30a-4960-b6ec-d3fc22422b1e/result.json. Source checkpoint and manual SHA are recorded in source-layout-20261202.json and SYNC_STATE.json; the repository baseline was not advanced.
+
+
+Cost automation continuation (2026-12-02): ordinary Test remains preparation-only and isolated.50 cost contexts/36 families now map127/248 IDs; completeness and V2 qualification remain unproven.48 isolated and8 general local contracts passed. New ordinary-Test reproduction extends BUG-009. Both task-owned cleanup holds were resolved through exact scoped recovery; original journals/evidence preserved. Remaining native verification is active. See CostCalculationV2/COST_V2_HANDOFF.md and results.json for the changing current scope. No baseline advance or integration.
+
+
+Cost continuation checkpoint2026-12-02,15:05 Cairo: isolated57 contexts/43 method families;140/248 mapped IDs, not full coverage.49 isolated and9 general contracts passed. Ordinary-Test evidence/retained failures remain separate from V2 qualification; integration still requires explicit user instruction. Current status: CostCalculationV2/results.json and COST_V2_HANDOFF.md. Repository-wide baseline unchanged.
+
+
+Latest Cost checkpoint2026-12-02: isolated61 contexts/47 families,144/248 mapped IDs;49 isolated and16 general contracts passed. Ordinary target15055 now times out before login and fails TCP availability; exact owned branch e6d270eb7dfb8666 cleanup remains unconfirmed. Manual/automation/qualification remain distinct; integrationfalse, task incomplete. See CostCalculationV2/COST_V2_HANDOFF.md and remaining-execution-queue.json for preserved failures, limitations and104 unmapped IDs.
+
+
+Restored Cost target checkpoint2026-12-02: prior retained branch e6d270eb7dfb8666 confirmed already absent through complete26/26 pagination. Source catalogue63 contexts/49 families,146 mapped IDs;49 isolated contracts passed. Current narrow run c44f364c records CV2-101 LastPrice persisted return11 against source sale10, stock101 versus expected94 (COST-V2-BUG-012); cleanup tracked separately. Ordinary-Test preparation only; integrationfalse.
+
+
+Latest focused Cost checkpoint2026-12-02:67 isolated contexts/53 families,150/248 mapped IDs;50 local contracts passed. User-confirmed purchase discounts do not change inventory cost; manualr5 and CV2-067/076/077/175 updated. Live continuation is blocked by null-byte result/recovery files after interruption; original damaged files preserved, no inferred cleanup/replay. Read CostCalculationV2/COST_V2_HANDOFF.md, remaining-execution-queue-rebuilt-20261202.json and source-checkpoint-continuation-20261202.json. Integrationfalse; task incomplete; global baseline unchanged.
+
+
+Independent Cost continuation2026-12-02:9 formerly unmapped cases prepared,76 isolated contexts/62 families,159/248 method-mapped IDs,50 local contracts passed. No live execution/recovery or integration. Damaged records unchanged; affected run remains held. Current details and89 unmapped IDs: CostCalculationV2/COST_V2_HANDOFF.md and remaining-execution-queue-rebuilt-20261202.json. Baseline unchanged.

@@ -1,0 +1,8 @@
+{
+  "mode": "preparation",
+  "origin": "http://test.plugin-erp.com:15055",
+  "authorization": "User instruction on 2026-12-02: prepare cost cases on the ordinary test domain; choose the verification target after the developer change is deployed.",
+  "v2Qualified": false,
+  "verificationTarget": null,
+  "integrationAuthorized": false
+}

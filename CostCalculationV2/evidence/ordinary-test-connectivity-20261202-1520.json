@@ -1,0 +1,7 @@
+{
+  "origin": "http://test.plugin-erp.com:15055",
+  "checkedAtUtc": "2026-12-02T13:19:48.083032+00:00",
+  "scope": "TCP availability only; no login or business writes",
+  "tcpReachable": false,
+  "errorType": "TimeoutError"
+}

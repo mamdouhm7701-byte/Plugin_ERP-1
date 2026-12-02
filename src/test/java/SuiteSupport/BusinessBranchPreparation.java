@@ -222,17 +222,22 @@ public final class BusinessBranchPreparation {
             Map<String,Object> settings) throws Exception {
         Set<String> required=Set.of("costPricePolicy","immediatelyUpdateItemBalanceOnSales",
                 "immediatelyUpdateItemBalanceOnPurch");
-        if (!settings.keySet().equals(required)
+        var allowed=new java.util.HashSet<>(required);
+        allowed.add("enableStorageTransferAcceptance");
+        if (!settings.keySet().containsAll(required) || !allowed.containsAll(settings.keySet())
+                || settings.containsKey("enableStorageTransferAcceptance")
+                    && !(settings.get("enableStorageTransferAcceptance") instanceof Boolean)
                 || !Set.of("PricesAverage","LastPrice").contains(settings.get("costPricePolicy"))
                 || !(settings.get("immediatelyUpdateItemBalanceOnSales") instanceof Boolean)
                 || !(settings.get("immediatelyUpdateItemBalanceOnPurch") instanceof Boolean))
             throw new IllegalArgumentException("Invalid Cost V2 owned branch settings");
         var original=BranchProfileReader.capture(driver,Duration.ofSeconds(60));
-        verifyCreationOrigin(original.origin(),"http://test.plugin-erp.com:2346");
+        verifyCreationOrigin(original.origin(),CostV2Target.origin());
         Path normalized=output.toAbsolutePath().normalize();
         if (!normalized.startsWith(project.toAbsolutePath().normalize().resolve("CostCalculationV2")))
             throw new IllegalArgumentException("Cost V2 evidence must stay in its workspace");
         Files.createDirectories(normalized);
+        Files.writeString(normalized.resolve("execution-target.json"),CostV2Target.configuration().toString(2),StandardOpenOption.CREATE_NEW);
         Files.createDirectories(project.resolve("config/branch-profiles"));
         Files.writeString(normalized.resolve("cost-settings.json"),
                 new org.json.JSONObject(settings).toString(2),StandardOpenOption.CREATE_NEW);
@@ -244,7 +249,7 @@ public final class BusinessBranchPreparation {
                                      Path output) throws Exception {
         if (!profile.name().matches("business-[a-f0-9]{16}"))
             throw new IllegalArgumentException("Invalid Cost V2 branch profile");
-        verifyCreationOrigin(profile.expected().origin(),"http://test.plugin-erp.com:2346");
+        CostV2Target.requireKnownOrigin(profile.expected().origin());
         Path registry=registryPath(project,profile.name().substring(9));
         var state=new org.json.JSONObject(Files.readString(registry));
         if (!("COST_V2_TEST-"+profile.name().substring(9)).equals(state.optString("owner")))

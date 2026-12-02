@@ -1,0 +1,92 @@
+{
+  "costPolicy": "PricesAverage",
+  "journal": "31a1f150-01b",
+  "taxInvoice": {
+    "agentId": "933e41ab9c93c7b2",
+    "code": "1",
+    "notes": "COST_V2_TEST-tax100-a95f439e-c8c",
+    "totalTaxes": 13.04,
+    "dealerId": "fad9797bdc25fb41",
+    "isOpening": false,
+    "storeId": "524710fa40a1c311",
+    "transactionDate": "2026-12-02T00:00:00",
+    "transactionTime": "14:16:36",
+    "uuid": "ae8f97f0-588d-45c6-854b-dba543c2a7e5",
+    "paymentType": "Credit",
+    "discountPercentage": 0,
+    "transactionType": "Purch",
+    "total": 86.96,
+    "createdUserName": "admin",
+    "isPosted": false,
+    "id": "3ea39f6f1352a7b3",
+    "lines": [{
+      "lineSerial": 1,
+      "unitEnglishName": "COST_V2_TEST-unit-1-31a1f150-01b",
+      "quantity": 1,
+      "costPrice": 0,
+      "isTaxable": true,
+      "storeId": "524710fa40a1c311",
+      "itemArabicName": "COST_V2_TEST-case-1-tax-entered100-31a1f150-01b",
+      "discountPercentage": 0,
+      "itemId": "41bef9846034da19",
+      "total": 100,
+      "mainUnitBarcode": "STd46b5bfc69d945ceb420a175f670f72c",
+      "price": 100,
+      "unitConversionRate": 1,
+      "unitId": "738ccc4a6d41d236",
+      "unitArabicName": "COST_V2_TEST-unit-1-31a1f150-01b",
+      "net": 100,
+      "discountValue": 0,
+      "itemEnglishName": "COST_V2_TEST-case-1-tax-entered100-31a1f150-01b"
+    }],
+    "net": 100,
+    "discountValue": 0,
+    "netBeforeTaxes": 86.96
+  },
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-02: prepare cost cases on the ordinary test domain; choose the verification target after the developer change is deployed.",
+    "v2Qualified": false,
+    "verificationTarget": null,
+    "origin": "http://test.plugin-erp.com:15055",
+    "integrationAuthorized": false
+  },
+  "scenario": "tax-fractional-display",
+  "cleanup": "Completed",
+  "differences": [],
+  "branchCleanup": "Completed or no owned branch created",
+  "caseIds": ["CV2-176"],
+  "steps": [
+    {
+      "phase": "tax-invoice-totals",
+      "expectedNet": 100,
+      "numericalStatus": "Matched",
+      "expectedTax": 13.04,
+      "actualTax": 13.04,
+      "caseIds": ["CV2-176"],
+      "actualNet": 100
+    },
+    {
+      "phase": "tax-purchase-quantity",
+      "derivedInventoryValue": 86.956522,
+      "itemId": "41bef9846034da19",
+      "actualUnitCost": 86.956522,
+      "numericalStatus": "Matched",
+      "actualQuantity": 1,
+      "expectedQuantity": "1",
+      "caseIds": ["CV2-176"],
+      "warehouse": 1
+    },
+    {
+      "phase": "tax-purchase-stock",
+      "numericalStatus": "Matched",
+      "actualUnitCostRoundedToTwo": 86.96,
+      "actualInternalUnitCost": 86.956522,
+      "caseIds": ["CV2-176"],
+      "expectedUnitCostAtTwo": 86.96,
+      "assertionBasis": "Saved cost rounded to2; internal precision retained; native cost display not qualified"
+    }
+  ],
+  "taxPolicy": "PriceIncluded",
+  "status": "Scoped numerical checks matched"
+}

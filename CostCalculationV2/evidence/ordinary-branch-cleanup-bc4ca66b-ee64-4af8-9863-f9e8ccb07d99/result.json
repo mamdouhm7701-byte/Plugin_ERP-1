@@ -1,0 +1,44 @@
+{
+  "branchId": "eb6f7f53aad56b6d",
+  "historicalJournals": [
+    "target\\inventory-audit-documents\\3cafba4f-52f.json",
+    "target\\inventory-audit-documents\\e70f39bc-148.json",
+    "target\\inventory-audit-documents\\eb58a624-024.json"
+  ],
+  "foreignIdentityAbsence": [{
+    "dataKeys": [],
+    "responseShape": "object",
+    "endpoint": "Stocktakings",
+    "keys": [
+      "id",
+      "code",
+      "transactionDate",
+      "transactionTime",
+      "transactionType",
+      "storeId",
+      "lines",
+      "notes",
+      "selectedDestinationId",
+      "referenceNumber",
+      "isPosted",
+      "isOpening",
+      "isComplete",
+      "createdUserName",
+      "updatedBy",
+      "updatedUserName",
+      "closeDate"
+    ],
+    "idPresent": false,
+    "absent": false,
+    "notesEmpty": true,
+    "id": "d30971aaff701e1c",
+    "emptyDocumentIdentity": true,
+    "dataShape": "undefined",
+    "emptyStoreIdentity": true
+  }],
+  "origin": "http://test.plugin-erp.com:15055",
+  "branchCleanup": "Retained; inspect evidence",
+  "failureType": "IllegalStateException",
+  "businessCasesReplayed": false,
+  "historicalJournalUnchanged": true
+}

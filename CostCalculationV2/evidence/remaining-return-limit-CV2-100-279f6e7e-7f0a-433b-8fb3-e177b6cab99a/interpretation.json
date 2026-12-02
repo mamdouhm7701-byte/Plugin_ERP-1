@@ -1,0 +1,7 @@
+{
+  "originalResultPreserved": true,
+  "classification": "UNRESOLVED_IDENTITY_VERIFICATION",
+  "confirmed": "Native explicit insufficient remaining-source balance rejection; no captured successful save; quantity94 and cost10 unchanged",
+  "unconfirmed": "Original checker swallowed the recovery assertion message. documentIdentityMismatch alone cannot establish a committed excess return. No product defect inferred.",
+  "businessReplayRequired": false
+}

@@ -1,0 +1,36 @@
+{
+  "costPolicy": "LastPrice",
+  "journal": "4608bcfd-56f",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-02: prepare cost cases on the ordinary test domain; choose the verification target after the developer change is deployed.",
+    "v2Qualified": false,
+    "verificationTarget": null,
+    "origin": "http://test.plugin-erp.com:15055",
+    "integrationAuthorized": false
+  },
+  "scenario": "middle-purchase-delete",
+  "cleanup": "Completed",
+  "differences": [],
+  "branchCleanup": "Completed or no owned branch created",
+  "orderedPurchaseIds": [
+    "09792ee39d3a9d25",
+    "1cf4d2039bb6d482",
+    "6c943d76cf491cfd"
+  ],
+  "caseIds": ["CV2-053"],
+  "steps": [{
+    "phase": "middle-deleted",
+    "derivedInventoryValue": 600,
+    "itemId": "6cc60473b4fcec57",
+    "actualUnitCost": 30,
+    "numericalStatus": "Matched",
+    "expectedUnitCost": "30",
+    "actualQuantity": 20,
+    "expectedQuantity": "20",
+    "caseIds": ["CV2-053"],
+    "warehouse": 1
+  }],
+  "taxPolicy": "NetBased",
+  "status": "Scoped numerical checks matched"
+}

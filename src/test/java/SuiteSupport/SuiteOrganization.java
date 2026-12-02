@@ -42,6 +42,18 @@ final class SuiteOrganization {
 
     static Map<String, JSONObject> entries(Path project) {
         var result = new LinkedHashMap<String, JSONObject>();
+        if (Boolean.getBoolean("costv2.localOnly")) {
+            try {
+                var isolated = new JSONObject(Files.readString(project.resolve("CostCalculationV2/catalog.json")));
+                for (Object row : isolated.getJSONArray("entries")) {
+                    var entry = (JSONObject) row;
+                    result.put(entry.getString("path"), entry);
+                }
+                return result;
+            } catch (java.io.IOException failure) {
+                throw new IllegalStateException("Could not read isolated Cost V2 catalogue", failure);
+            }
+        }
         for (Object row : array(catalog(project), "entries")) {
             var entry = (JSONObject) row;
             result.put(entry.getString("path"), entry);

@@ -12,6 +12,11 @@ final class DesktopRunProcess {
     private DesktopRunProcess() {}
 
     static JSONObject request(BusinessRunDialog.Selection choice) {
+        if (choice.level().equals(RunCodeFingerprint.COST_V2_LEVEL)
+                && !Boolean.getBoolean("costv2.localOnly"))
+            throw new IllegalArgumentException("Open Cost V2 from its isolated workspace launcher");
+        if(choice.level().equals(RunCodeFingerprint.COST_V2_LEVEL)&&!CostV2Target.origin().equals(choice.target().description().get("url")))
+            throw new IllegalArgumentException("Choose the explicitly configured isolated cost target");
         var request = new JSONObject(choice.target().description());
         request.put("sharingSettingsVersion", Plugin_ERP.Util.FixtureSharingSettings.VERSION);
         request.put("codeFingerprint", choice.level().equals(RunCodeFingerprint.COST_V2_LEVEL)
@@ -30,6 +35,8 @@ final class DesktopRunProcess {
             request.put("costV2TestNames",testNames);
             String configurations=System.getProperty("costv2.configuration","");
             if(!configurations.isBlank()) request.put("costV2PurchaseConfigurations",configurations);
+            String purchaseScope=System.getProperty("costv2.purchase.scope", "");
+            if(!purchaseScope.isBlank()) request.put("costV2PurchaseScope",purchaseScope);
         }
         if(openingScope!=null) {
             request.put("costV2OpeningPaths",openingScope);

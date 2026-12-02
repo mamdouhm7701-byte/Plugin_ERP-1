@@ -1,0 +1,49 @@
+{
+  "costPolicy": "LastPrice",
+  "codeFingerprintEvidence": "target/cost-v2-workspace/runs/db3d2200-3c36-4912-a6be-d4069fe23a24/code-fingerprint.json",
+  "errorType": "AssertionError",
+  "differences": ["excess-return excess return was saved"],
+  "ownedBranchProfile": "business-b0ce6cbebbbbfa92",
+  "steps": [
+    {
+      "feedback": "خطأ | ItemTransaction.InsufficientSourceTransactionItemBalance",
+      "phase": "excess-return",
+      "numericalStatus": "Mismatch",
+      "rejected": false,
+      "documentIdentityMismatch": true,
+      "attemptedQuantity": "7",
+      "caseIds": ["CV2-100"],
+      "capturedSaves": [],
+      "saveErrors": "[{\"title\":\"Bad Request\",\"errors\":[{\"code\":\"ItemTransaction.InsufficientSourceTransactionItemBalance\",\"message\":\"ItemTransaction.InsufficientSourceTransactionItemBalance\"}]}]"
+    },
+    {
+      "phase": "limit-stock",
+      "derivedInventoryValue": 940,
+      "itemId": "c0195ae77f72b49b",
+      "actualUnitCost": 10,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "10",
+      "actualQuantity": 94,
+      "expectedQuantity": "94",
+      "caseIds": ["CV2-100"],
+      "warehouse": 1
+    }
+  ],
+  "taxPolicy": "NetBased",
+  "journal": "550f0d65-991",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-02: prepare cost cases on the ordinary test domain; choose the verification target after the developer change is deployed.",
+    "v2Qualified": false,
+    "verificationTarget": null,
+    "origin": "http://test.plugin-erp.com:15055",
+    "integrationAuthorized": false
+  },
+  "scenario": "return-limit-CV2-100",
+  "cleanup": "Completed",
+  "ownedBranchId": "af502f907d7d4d93",
+  "branchCleanup": "Completed or no owned branch created",
+  "caseIds": ["CV2-100"],
+  "runEvidence": "target/cost-v2-workspace/runs/db3d2200-3c36-4912-a6be-d4069fe23a24",
+  "status": "Incomplete or failed; inspect per-phase evidence"
+}

@@ -1,0 +1,9 @@
+{
+  "branchId": "eb6f7f53aad56b6d",
+  "journals": [
+    "target/inventory-audit-documents/3cafba4f-52f.json",
+    "target/inventory-audit-documents/e70f39bc-148.json",
+    "target/inventory-audit-documents/eb58a624-024.json"
+  ],
+  "status": "RECOVERY_REQUIRED"
+}

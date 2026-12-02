@@ -1,0 +1,177 @@
+{
+  "costPolicy": "PricesAverage",
+  "cleanup": "Owned class cleanup pending; see parent cleanup.json",
+  "errorType": "AssertionError",
+  "differences": [
+    "create-product cost",
+    "update-quantity-product cost"
+  ],
+  "caseIds": ["CV2-018"],
+  "steps": [
+    {
+      "phase": "before-raw-a",
+      "derivedInventoryValue": 1000,
+      "item": "QA-ST-case-1-cost-multi-raw-a-4818a03c-9ec",
+      "actualUnitCost": 10,
+      "expectedUnitCost": 10,
+      "actualQuantity": 100,
+      "expectedQuantity": 100
+    },
+    {
+      "phase": "before-raw-b",
+      "derivedInventoryValue": 3000,
+      "item": "QA-ST-case-1-cost-multi-raw-b-4818a03c-9ec",
+      "actualUnitCost": 30,
+      "expectedUnitCost": 30,
+      "actualQuantity": 100,
+      "expectedQuantity": 100
+    },
+    {
+      "phase": "before-product",
+      "expectedQuantity": 0,
+      "derivedInventoryValue": 0,
+      "item": "QA-ST-case-1-cost-multi-product-4818a03c-9ec",
+      "actualUnitCost": 0,
+      "actualQuantity": 0
+    },
+    {
+      "phase": "create-raw-a",
+      "derivedInventoryValue": 920,
+      "item": "QA-ST-case-1-cost-multi-raw-a-4818a03c-9ec",
+      "actualUnitCost": 10,
+      "expectedUnitCost": 10,
+      "actualQuantity": 92,
+      "expectedQuantity": 92
+    },
+    {
+      "phase": "create-raw-b",
+      "derivedInventoryValue": 2640,
+      "item": "QA-ST-case-1-cost-multi-raw-b-4818a03c-9ec",
+      "actualUnitCost": 30,
+      "expectedUnitCost": 30,
+      "actualQuantity": 88,
+      "expectedQuantity": 88
+    },
+    {
+      "phase": "create-product",
+      "derivedInventoryValue": 0,
+      "item": "QA-ST-case-1-cost-multi-product-4818a03c-9ec",
+      "actualUnitCost": 0,
+      "expectedUnitCost": 110,
+      "actualQuantity": 4,
+      "expectedQuantity": 4
+    },
+    {
+      "phase": "update-quantity-raw-a",
+      "derivedInventoryValue": 900,
+      "item": "QA-ST-case-1-cost-multi-raw-a-4818a03c-9ec",
+      "actualUnitCost": 10,
+      "expectedUnitCost": 10,
+      "actualQuantity": 90,
+      "expectedQuantity": 90
+    },
+    {
+      "phase": "update-quantity-raw-b",
+      "derivedInventoryValue": 2550,
+      "item": "QA-ST-case-1-cost-multi-raw-b-4818a03c-9ec",
+      "actualUnitCost": 30,
+      "expectedUnitCost": 30,
+      "actualQuantity": 85,
+      "expectedQuantity": 85
+    },
+    {
+      "phase": "update-quantity-product",
+      "derivedInventoryValue": 0,
+      "item": "QA-ST-case-1-cost-multi-product-4818a03c-9ec",
+      "actualUnitCost": 0,
+      "expectedUnitCost": 110,
+      "actualQuantity": 5,
+      "expectedQuantity": 5
+    },
+    {
+      "phase": "delete-raw-a",
+      "derivedInventoryValue": 1000,
+      "item": "QA-ST-case-1-cost-multi-raw-a-4818a03c-9ec",
+      "actualUnitCost": 10,
+      "expectedUnitCost": 10,
+      "actualQuantity": 100,
+      "expectedQuantity": 100
+    },
+    {
+      "phase": "delete-raw-b",
+      "derivedInventoryValue": 3000,
+      "item": "QA-ST-case-1-cost-multi-raw-b-4818a03c-9ec",
+      "actualUnitCost": 30,
+      "expectedUnitCost": 30,
+      "actualQuantity": 100,
+      "expectedQuantity": 100
+    },
+    {
+      "phase": "delete-product",
+      "expectedQuantity": 0,
+      "derivedInventoryValue": 0,
+      "item": "QA-ST-case-1-cost-multi-product-4818a03c-9ec",
+      "actualUnitCost": 0,
+      "actualQuantity": 0
+    }
+  ],
+  "updatedDocument": {
+    "transactionType": "Manufacturing",
+    "code": "1",
+    "notes": "",
+    "createdUserName": "admin",
+    "isPosted": false,
+    "exchangeDestinationType": 0,
+    "id": "be43be4aa772fe0a",
+    "lines": [{
+      "lineSerial": 1,
+      "unitEnglishName": "QA-ST-unit-1-4818a03c-9ec",
+      "quantity": 5,
+      "salesPrice": 100,
+      "costPrice": 110,
+      "storeId": "ca98b2dc5b14cd48",
+      "itemArabicName": "QA-ST-case-1-cost-multi-product-4818a03c-9ec",
+      "itemId": "4023b5c5946a142a",
+      "total": 550,
+      "mainUnitBarcode": "ST5658ef124af84af7b398b3b118545b6d",
+      "price": 110,
+      "unitConversionRate": 1,
+      "unitId": "05dc750ad7ded850",
+      "unitArabicName": "QA-ST-unit-1-4818a03c-9ec",
+      "itemEnglishName": "QA-ST-case-1-cost-multi-product-4818a03c-9ec"
+    }],
+    "storeId": "ca98b2dc5b14cd48",
+    "transactionDate": "2026-12-02T00:00:00",
+    "transactionTime": "10:24:37"
+  },
+  "createdDocument": {
+    "transactionType": "Manufacturing",
+    "code": "1",
+    "notes": "",
+    "createdUserName": "admin",
+    "isPosted": false,
+    "exchangeDestinationType": 0,
+    "id": "be43be4aa772fe0a",
+    "lines": [{
+      "lineSerial": 1,
+      "unitEnglishName": "QA-ST-unit-1-4818a03c-9ec",
+      "quantity": 4,
+      "salesPrice": 100,
+      "costPrice": 110,
+      "storeId": "ca98b2dc5b14cd48",
+      "itemArabicName": "QA-ST-case-1-cost-multi-product-4818a03c-9ec",
+      "itemId": "4023b5c5946a142a",
+      "total": 440,
+      "mainUnitBarcode": "ST5658ef124af84af7b398b3b118545b6d",
+      "price": 110,
+      "unitConversionRate": 1,
+      "unitId": "05dc750ad7ded850",
+      "unitArabicName": "QA-ST-unit-1-4818a03c-9ec",
+      "itemEnglishName": "QA-ST-case-1-cost-multi-product-4818a03c-9ec"
+    }],
+    "storeId": "ca98b2dc5b14cd48",
+    "transactionDate": "2026-12-02T00:00:00",
+    "transactionTime": "10:24:37"
+  },
+  "status": "Incomplete or failed; inspect numerical checkpoints"
+}

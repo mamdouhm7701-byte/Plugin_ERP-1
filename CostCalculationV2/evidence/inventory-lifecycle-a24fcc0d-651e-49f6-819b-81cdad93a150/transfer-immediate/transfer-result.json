@@ -1,0 +1,50 @@
+{
+  "costPolicy": "PricesAverage",
+  "code": "1",
+  "decision": "Accepted",
+  "cleanup": "Completed",
+  "requiresDecision": false,
+  "errorType": "AssertionError",
+  "differences": ["after-decision COST_V2_TEST-store-2-64d145d9-f17 cost"],
+  "initialStatus": "Accepted",
+  "caseIds": ["CV2-032"],
+  "transferId": "b4449f564dd2eb7b",
+  "steps": [
+    {
+      "phase": "before",
+      "derivedInventoryValue": 1000,
+      "actualUnitCost": 10,
+      "expectedUnitCost": "10",
+      "actualQuantity": 100,
+      "expectedQuantity": "100",
+      "warehouse": "source"
+    },
+    {
+      "phase": "before",
+      "derivedInventoryValue": 1000,
+      "actualUnitCost": 20,
+      "expectedUnitCost": "20",
+      "actualQuantity": 50,
+      "expectedQuantity": "50",
+      "warehouse": "destination"
+    },
+    {
+      "phase": "after-decision",
+      "expectedQuantity": "0",
+      "derivedInventoryValue": 0,
+      "actualUnitCost": 10,
+      "warehouse": "source",
+      "actualQuantity": 0
+    },
+    {
+      "phase": "after-decision",
+      "derivedInventoryValue": 1500,
+      "actualUnitCost": 10,
+      "expectedUnitCost": "13.333333",
+      "actualQuantity": 150,
+      "expectedQuantity": "150",
+      "warehouse": "destination"
+    }
+  ],
+  "status": "Incomplete or failed; inspect numerical evidence and error type"
+}

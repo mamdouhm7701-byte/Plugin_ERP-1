@@ -1,0 +1,8 @@
+{
+  "beforeEntries": 3,
+  "journal": "39d90aa4-45c",
+  "afterEntries": 0,
+  "cleanup": "Confirmed fixtures and branch",
+  "origin": "http://test.plugin-erp.com:15055",
+  "businessCasesReplayed": false
+}

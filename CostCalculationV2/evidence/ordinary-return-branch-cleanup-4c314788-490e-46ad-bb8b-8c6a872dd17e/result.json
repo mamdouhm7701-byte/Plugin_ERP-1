@@ -1,0 +1,19 @@
+{
+  "phase": "login",
+  "branchId": "e6d270eb7dfb8666",
+  "failureFirstLine": "unknown error: net::ERR_CONNECTION_TIMED_OUT",
+  "failureFrames": [
+    "java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)",
+    "java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)",
+    "java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)",
+    "org.openqa.selenium.remote.ErrorCodec.decode(ErrorCodec.java:167)",
+    "org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:138)",
+    "org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:50)",
+    "org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:215)",
+    "org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)"
+  ],
+  "origin": "http://test.plugin-erp.com:15055",
+  "branchCleanup": "Retained; inspect evidence",
+  "failureType": "WebDriverException",
+  "businessCasesReplayed": false
+}

@@ -1,0 +1,18 @@
+{
+  "costPolicy": "LastPrice",
+  "originalBranchId": "6fd031bb4b604e4b",
+  "taxScope": "Taxable, controlled 15% recipe",
+  "errorType": "TimeoutException",
+  "differences": [],
+  "direct": false,
+  "ownedBranch": "business-60daa824131a92af",
+  "businessStatus": "Incomplete \u2013 inspect completed checkpoints",
+  "transactions": [],
+  "steps": [],
+  "taxPolicy": "NetBased",
+  "executionScope": "Linked receipt only",
+  "caseId": "COST-V2-PUR-LIFECYCLE-001",
+  "branchCleanup": "Completed",
+  "errorDetail": "Expected condition failed: waiting for Plugin_ERP.BranchProfiles.BranchSessionSelector$$Lambda/0x0000028981408000@3a4aadf8 (tried for 30 second(s) with 500 milliseconds interval)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: jdk.proxy3.$Proxy47\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 158.0.8127.89, chrome: {chromedriverVersion: 158.0.8127.91 (c5a71dfdfc36..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:61665}, goog:processID: 22300, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:61665/devtoo..., se:cdpVersion: 158.0.8127.89, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: 9ad1d9275f3b0af29724098ee124fe8a",
+  "blockedChecks": []
+}

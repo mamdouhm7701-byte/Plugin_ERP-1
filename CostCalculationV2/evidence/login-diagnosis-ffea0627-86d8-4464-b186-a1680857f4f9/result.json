@@ -1,0 +1,15 @@
+{
+  "mode": "Native login and read-only authenticated readiness diagnostics; no business fixture or transaction",
+  "usernameHasValue": true,
+  "route": "#/login",
+  "passwordHasValue": true,
+  "visibleText": "Welcome to plugin! 👋\nPlease sign-in to your account and start the adventure\nاسم المستخدم\nPassword\nنسيت كلمة المرور !\nتذكرني\nتسجيل الدخول",
+  "failureType": "TimeoutException",
+  "readyState": "complete",
+  "requests": [{
+    "path": "/Users/auth",
+    "method": "POST",
+    "status": 0
+  }],
+  "authenticatedReady": false
+}

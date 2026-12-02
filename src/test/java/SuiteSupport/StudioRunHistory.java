@@ -16,10 +16,16 @@ final class StudioRunHistory {
     private final StudioAllureReport allure;
     private String lastRemoteSnapshot = "";
 
+    static Path runs(Path project) {
+        return project.resolve(Boolean.getBoolean("costv2.localOnly")
+                ? "target/cost-v2-workspace/runs" : "target/react-studio-runs");
+    }
+
     StudioRunHistory(Path project, StudioAllureReport allure) {
         this.project = project;
-        this.runs = project.resolve("target/react-studio-runs");
-        this.github = project.resolve("target/studio-github-history");
+        this.runs = runs(project);
+        this.github = project.resolve(Boolean.getBoolean("costv2.localOnly")
+                ? "target/cost-v2-workspace/github-history" : "target/studio-github-history");
         this.allure = allure;
     }
 
@@ -49,7 +55,7 @@ final class StudioRunHistory {
                 if (workspaceBusy && !validCompletion(marker)) continue;
                 boolean confirmed = validCompletion(marker) && marker.getBoolean("cleaned");
                 int code = marker.optInt("exitCode", 2);
-                boolean canRetry = confirmed && code < 2;
+                boolean canRetry = confirmed && code < 2 && !scopedCostRequest(request);
                 boolean stoppedOnly =
                         validCompletion(marker) && StudioStopControl.stoppedWithoutCleanup(marker);
                 int issueCount = StudioFailedReplay.count(project, dir);
@@ -74,7 +80,7 @@ final class StudioRunHistory {
                                                                         : "blocked")
                                 .put("canRetry", canRetry)
                                 .put("issueCount", issueCount)
-                                .put("canRetryIssues", issueCount > 0)
+                                .put("canRetryIssues", issueCount > 0 && !scopedCostRequest(request))
                                 .put("problem", StudioFailedReplay.preparationProblem(dir))
                                 .put("mailStatus", StudioReportMail.status(dir))
                                 .put("sendMail", request.optBoolean("sendMail"))
@@ -287,6 +293,12 @@ final class StudioRunHistory {
         return retry(id, false);
     }
 
+    static boolean scopedCostRequest(JSONObject request) {
+        return RunCodeFingerprint.COST_V2_LEVEL.equals(request.optString("level"))
+                && List.of("costV2TestNames", "costV2OpeningPaths", "costV2PurchaseConfigurations",
+                        "costV2PurchaseScope", "costV2OpeningRecipes").stream().anyMatch(request::has);
+    }
+
     JSONObject retry(String id, boolean issues) throws IOException {
         Path folder = localFolder(id);
         if (folder == null) throw new IllegalArgumentException("التشغيل المحفوظ غير موجود");
@@ -296,6 +308,8 @@ final class StudioRunHistory {
                 completion.optBoolean("cleaned") && completion.optInt("exitCode", 2) < 2;
         if (!issues && (!validCompletion(completion) || !cleanExit))
             throw new IllegalStateException("راجع التنضيف الأول؛ اكتماله غير مؤكد للتشغيل ده");
+        if (scopedCostRequest(request))
+            throw new IllegalStateException("إعادة اختيار التكلفة المحدد من السجل لسه غير مؤهلة؛ راجع الحالات والتوليفات في طلب التشغيل المحفوظ قبل الإعادة");
         return new JSONObject()
                 .put("mode", "local")
                 .put("sendMail", request.optBoolean("sendMail"))

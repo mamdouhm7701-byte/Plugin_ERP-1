@@ -1,0 +1,42 @@
+{
+  "costPolicy": "LastPrice",
+  "journal": "39d90aa4-45c",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-02: prepare cost cases on the ordinary test domain; choose the verification target after the developer change is deployed.",
+    "v2Qualified": false,
+    "verificationTarget": null,
+    "origin": "http://test.plugin-erp.com:15055",
+    "integrationAuthorized": false
+  },
+  "scenario": "sale-entire-balance",
+  "cleanup": "Dependencies retained",
+  "differences": [],
+  "branchCleanup": "Retained",
+  "caseIds": ["CV2-092"],
+  "steps": [
+    {
+      "phase": "entire-balance-sold",
+      "derivedInventoryValue": 0,
+      "itemId": "31c2f7f2596ae4f2",
+      "actualUnitCost": 20,
+      "numericalStatus": "Matched",
+      "actualQuantity": 0,
+      "expectedQuantity": "0",
+      "caseIds": ["CV2-092"],
+      "warehouse": 1
+    },
+    {
+      "phase": "saved-sale-cost",
+      "actualUnitCost": 20,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": 20,
+      "actualCOGS": 200,
+      "caseIds": ["CV2-092"],
+      "documentId": "04350f073bc5ff07",
+      "expectedCOGS": 200
+    }
+  ],
+  "taxPolicy": "NetBased",
+  "status": "Scoped numerical checks matched"
+}

@@ -1,0 +1,8 @@
+{
+  "originalResultPreserved": true,
+  "classification": "ACCEPTED_EXCESS_UPDATE_REQUIRES_PERSISTED_QUANTITY_READBACK",
+  "confirmed": "Successful captured update request quantity11 against initial sale10; subsequent owned saved document differs from original partial return4",
+  "unconfirmed": "The original equality assertion stopped before persisted quantity and current stock were written to result.json. Do not infer actual persisted11 solely from the sent payload.",
+  "businessReplayRequired": false,
+  "pendingIndependentPolicy": "LastPrice"
+}

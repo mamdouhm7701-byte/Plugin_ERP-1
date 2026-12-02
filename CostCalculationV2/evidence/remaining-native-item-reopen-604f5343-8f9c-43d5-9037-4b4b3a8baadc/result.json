@@ -1,0 +1,63 @@
+{
+  "costPolicy": "PricesAverage",
+  "codeFingerprintEvidence": "target/cost-v2-workspace/runs/c44f364c-a175-472f-a647-3cf9e793c6fd/code-fingerprint.json",
+  "balanceAssertionBasis": "Owned API current balance before/after native cost views; a native current-balance column is not claimed",
+  "differences": [],
+  "ownedBranchProfile": "business-6840ba1fdfbb1bae",
+  "steps": [
+    {
+      "phase": "before-native-reopen",
+      "derivedInventoryValue": 200,
+      "itemId": "94c1ade6ff29b70a",
+      "actualUnitCost": 20,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "20",
+      "actualQuantity": 10,
+      "expectedQuantity": "10",
+      "caseIds": ["CV2-227"],
+      "warehouse": 1
+    },
+    {
+      "displayedCost": "20.00",
+      "phase": "first-open",
+      "numericalStatus": "Matched",
+      "caseIds": ["CV2-227"],
+      "expectedUnitCost": "20",
+      "nativeHeading": "سعر التكلفة"
+    },
+    {
+      "displayedCost": "20.00",
+      "phase": "after-refresh-and-list-reopen",
+      "numericalStatus": "Matched",
+      "caseIds": ["CV2-227"],
+      "expectedUnitCost": "20",
+      "nativeHeading": "سعر التكلفة"
+    },
+    {
+      "phase": "native-item-reopen-final",
+      "derivedInventoryValue": 200,
+      "itemId": "94c1ade6ff29b70a",
+      "actualUnitCost": 20,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "20",
+      "actualQuantity": 10,
+      "expectedQuantity": "10",
+      "caseIds": ["CV2-227"],
+      "warehouse": 1
+    }
+  ],
+  "taxPolicy": "NetBased",
+  "journal": "dfdaf5df-ff6",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-02: prepare cost cases on the ordinary test domain; choose the verification target after the developer change is deployed.",
+    "v2Qualified": false,
+    "verificationTarget": null,
+    "origin": "http://test.plugin-erp.com:15055",
+    "integrationAuthorized": false
+  },
+  "scenario": "native-item-reopen",
+  "ownedBranchId": "8fa8ffba13011e95",
+  "caseIds": ["CV2-227"],
+  "runEvidence": "target/cost-v2-workspace/runs/c44f364c-a175-472f-a647-3cf9e793c6fd"
+}

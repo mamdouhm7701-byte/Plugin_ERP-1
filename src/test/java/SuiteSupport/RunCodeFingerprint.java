@@ -53,6 +53,16 @@ public final class RunCodeFingerprint {
             for (String name : List.of("CostCalculationV2/CostOracle", "CostCalculationV2/CostV2Session",
                     "Purches/CostV2PurchaseSmoke", "Purches/CostV2PurchaseLifecycle",
                     "Purches/CostV2OpeningBalanceLifecycle",
+                    "Purches/CostV2SupplyChainTest", "Purches/CostV2PurchaseTransferSale",
+                    "StoreTest/CostV2TransferAcceptance", "StoreTest/TransferWorkflow",
+                    "StoreTest/CostV2MultiComponentManufacturing",
+                    "Purches/CostV2OwnedCase", "Purches/CostV2RemainingCasesTest", "Invoice/CostV2SalesEdits",
+                    "Purches/CostV2LatestPurchase", "Purches/CostV2ChainedTransfers",
+                    "Purches/CostV2PurchaseBoundaries", "Purches/CostV2PurchaseNumericControl",
+                    "Purches/CostV2ExecutionIndex", "Purches/CostV2GapCasesTest",
+                    "Purches/CostV2PurchaseDiscountTest", "Purches/CostV2PurchaseUnitsTest", "Purches/CostV2IndirectChainGapsTest", "Purches/CostV2DuplicatePurchaseLinesTest", "Purches/CostV2NativeReopenTest", "Purches/CostV2NativeItemCost", "Purches/CostV2CountReplacementTest", "Purches/CostV2HistoryReportGapsTest", "Purches/CostV2HistoricalCostReadTest", "Purches/CostV2QuantityLimitsTest", "Purches/CostV2ReportGapsTest", "Purches/CostV2ReceivingGapsTest", "Purches/CostV2TaxPurchaseTest", "Purches/CostV2PurchaseReturnGapsTest", "Purches/CostV2PurchaseGaps", "Purches/CostV2ItemMetadata", "Invoice/CostV2ReturnLimits",
+                    "Purches/CostV2OutwardCasesTest", "StoreTest/CostV2WarehouseFlow", "Purches/CostV2ManufacturingGapsTest",
+                    "SuiteSupport/CostV2Target",
                     "Purches/PurchaseBranchStores", "StoreTest/CostV2OpeningVoucherWorkflow", "StoreTest/StoreFixtureCreation",
                     "Purches/CostV2OpeningVoucherHistory",
                     "Purches/CostV2OpeningMasterGuard",
@@ -72,7 +82,10 @@ public final class RunCodeFingerprint {
                     "Invoice/SalesWorkflow", "StoreTest/StoreTestData",
                     "SuiteSupport/BusinessBranchPreparation", "SuiteSupport/BusinessBranchCleanup")) {
                 String resource = name.startsWith("main:") ? name.substring(5) : name;
-                byte[] source = Files.readAllBytes(project.resolve((name.startsWith("main:") ? "src/main/java/" : "src/test/java/") + resource + ".java"));
+                Path sourcePath = project.resolve((name.startsWith("main:") ? "src/main/java/" : "src/test/java/") + resource + ".java");
+                Path isolated = project.resolve("CostCalculationV2/java/" + resource + ".java");
+                if (!name.startsWith("main:") && Files.isRegularFile(isolated)) sourcePath = isolated;
+                byte[] source = Files.readAllBytes(sourcePath);
                 sources.put(name, HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(source)));
                 try (var bytes = RunCodeFingerprint.class.getClassLoader().getResourceAsStream(resource + ".class")) {
                     if (bytes == null) throw new IllegalStateException("Missing Cost V2 compiled class");
@@ -80,6 +93,7 @@ public final class RunCodeFingerprint {
                 }
             }
             return new JSONObject().put("available", true).put("mode", "LOCAL_COST_V2_NO_GIT")
+                    .put("targetConfiguration",CostV2Target.configuration())
                     .put("sourceSha256", sources).put("loadedClassSha256", loaded);
         } catch (Exception failure) {
             return new JSONObject().put("available", false).put("mode", "LOCAL_COST_V2_NO_GIT")

@@ -34,6 +34,8 @@ public final class BusinessStabilityChild {
         var values = new JSONObject(Files.readString(request));
         boolean costV2 = RunCodeFingerprint.COST_V2_LEVEL.equals(values.optString("level"));
         if (costV2) {
+            if(!CostV2Target.origin().equals(values.optString("url")))
+                throw new IllegalArgumentException("Cost request differs from the explicit workspace target");
             System.setProperty("costv2.localOnly", "true");
             var actual = RunCodeFingerprint.captureLocalCost(Path.of("").toAbsolutePath());
             var differences = RunCodeFingerprint.differences(values.getJSONObject("codeFingerprint"), actual);
@@ -77,6 +79,11 @@ public final class BusinessStabilityChild {
             System.setProperty("chrome.noProxyServer","true");
             if(values.has("costV2TestNames") && values.has("costV2PurchaseConfigurations"))
                 System.setProperty("costv2.configuration", values.getString("costV2PurchaseConfigurations"));
+            if(values.has("costV2PurchaseScope")) {
+                String scope=values.getString("costV2PurchaseScope");
+                if(!Set.of("full","linked-only").contains(scope)) throw new IllegalArgumentException("Unknown purchase scope");
+                System.setProperty("costv2.purchase.scope",scope);
+            }
             if(values.has("costV2OpeningPaths") && values.has("costV2OpeningRecipes"))
                 System.setProperty("costv2.opening.selection",values.getString("costV2OpeningRecipes"));
             System.clearProperty("erp.studio.preview.dir");

@@ -1,0 +1,18 @@
+{
+  "costPolicy": "LastPrice",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-02: prepare cost cases on the ordinary test domain; choose the verification target after the developer change is deployed.",
+    "v2Qualified": false,
+    "verificationTarget": null,
+    "origin": "http://test.plugin-erp.com:15055",
+    "integrationAuthorized": false
+  },
+  "scenario": "sale-entire-balance",
+  "cleanup": "Completed",
+  "errorType": "SkipException",
+  "differences": [],
+  "branchCleanup": "Completed or no owned branch created",
+  "steps": [],
+  "status": "Incomplete or failed; inspect per-phase evidence"
+}

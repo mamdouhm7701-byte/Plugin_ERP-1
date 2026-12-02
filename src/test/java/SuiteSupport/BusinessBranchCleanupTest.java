@@ -9,6 +9,52 @@ import java.nio.file.*;
 
 public final class BusinessBranchCleanupTest {
     @Test
+    public void foreignCostAuditIsScopedByOriginFolderEndpointAndOwner()throws Exception {
+        Path project=Files.createTempDirectory("cost-audit-origin-");
+        Path file=project.resolve("target/inventory-audit-documents/audit.json");Files.createDirectories(file.getParent());
+        var row=new org.json.JSONObject().put("branchId","reused-id").put("origin",CostV2Target.HISTORICAL_ORIGIN)
+                .put("name","QA-BD-cost-v2-MATCH-3441ddfc-4b1-3cafba4f-52f").put("endpoint","Stocktakings")
+                .put("id","audit-owned").put("values",new org.json.JSONObject());
+        String original=new org.json.JSONArray().put(row).toString();Files.writeString(file,original);
+        Assert.assertTrue(BusinessBranchCleanup.pendingRecoveryFiles(project,"reused-id",CostV2Target.ORDINARY_TEST_ORIGIN).isEmpty());
+        Assert.assertEquals(Files.readString(file),original,"Preserved audit must never be changed");
+        Assert.assertEquals(BusinessBranchCleanup.pendingRecoveryFiles(project,"reused-id",CostV2Target.HISTORICAL_ORIGIN).size(),1);
+        for(var mutation:java.util.Map.of("endpoint","Stores","name","QA-BD-unrelated-audit","origin",CostV2Target.ORDINARY_TEST_ORIGIN).entrySet()){
+            var changed=new org.json.JSONObject(row.toString()).put(mutation.getKey(),mutation.getValue());
+            Files.writeString(file,new org.json.JSONArray().put(changed).toString());
+            Assert.assertEquals(BusinessBranchCleanup.pendingRecoveryFiles(project,"reused-id",CostV2Target.ORDINARY_TEST_ORIGIN).size(),1);
+        }
+        Files.writeString(file,original);Path other=project.resolve("target/purchase-fixtures/audit.json");Files.createDirectories(other.getParent());
+        Files.move(file,other);
+        Assert.assertEquals(BusinessBranchCleanup.pendingRecoveryFiles(project,"reused-id",CostV2Target.ORDINARY_TEST_ORIGIN).size(),1);
+    }
+    @Test
+    public void costOriginsWithReusedBranchIdRemainDistinctButUnknownJournalsBlock()throws Exception {
+        Path project=Files.createTempDirectory("cost-origin-recovery-");
+        Path file=project.resolve("target/purchase-fixtures/historical.json");Files.createDirectories(file.getParent());
+        var row=new org.json.JSONObject().put("branchId","reused-id").put("origin",CostV2Target.HISTORICAL_ORIGIN)
+                .put("name","COST_V2_TEST-store-owned").put("endpoint","Stores").put("id","owned-store")
+                .put("values",new org.json.JSONObject());
+        var rows=new org.json.JSONArray().put(row);Files.writeString(file,rows.toString());
+        Assert.assertTrue(BusinessBranchCleanup.pendingRecovery(project,"reused-id"));
+        Assert.assertTrue(BusinessBranchCleanup.pendingRecoveryFiles(project,"reused-id",CostV2Target.ORDINARY_TEST_ORIGIN).isEmpty());
+        Assert.assertEquals(BusinessBranchCleanup.pendingRecoveryFiles(project,"reused-id",CostV2Target.HISTORICAL_ORIGIN).size(),1);
+        Assert.assertEquals(Files.readString(file),rows.toString(),"Historical journal must remain unchanged");
+        var current=new org.json.JSONObject(row.toString()).put("origin",CostV2Target.ORDINARY_TEST_ORIGIN);
+        Files.writeString(file,new org.json.JSONArray().put(row).put(current).toString());
+        Assert.assertEquals(BusinessBranchCleanup.pendingRecoveryFiles(project,"reused-id",CostV2Target.ORDINARY_TEST_ORIGIN).size(),1,
+                "A mixed journal containing current-origin recovery must still block");
+        for(String field:java.util.List.of("origin","branchId","name")){
+            var unknown=new org.json.JSONObject(row.toString());unknown.remove(field);
+            if(field.equals("branchId"))unknown.put("ownerErpBranchId","reused-id");
+            Files.writeString(file,new org.json.JSONArray().put(unknown).toString());
+            Assert.assertEquals(BusinessBranchCleanup.pendingRecoveryFiles(project,"reused-id",CostV2Target.ORDINARY_TEST_ORIGIN).size(),1,field);
+        }
+        row.put("_branchProfile",new org.json.JSONObject().put("expected",new org.json.JSONObject().put("branchId","reused-id")));
+        Files.writeString(file,new org.json.JSONArray().put(row).toString());
+        Assert.assertEquals(BusinessBranchCleanup.pendingRecoveryFiles(project,"reused-id",CostV2Target.ORDINARY_TEST_ORIGIN).size(),1);
+    }
+    @Test
     public void absentBranchRequiresCompleteIdentityAndPaginationEvidence() {
         var valid =
                 new org.json.JSONObject(

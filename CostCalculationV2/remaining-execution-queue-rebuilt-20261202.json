@@ -1,0 +1,1731 @@
+{
+  "schemaVersion": 1,
+  "reconstructedFrom": "results.json plus manual-cases.json; damaged original queue preserved unchanged",
+  "unrecoveredMetadata": "Any prior queue-only metadata cannot be verified from the damaged original; no execution or cleanup state invented",
+  "integrationAuthorized": false,
+  "ordinaryAutomation": {
+    "status": "PREPARED_LOCAL_VERIFIED_LIVE_BLOCKED_BY_UNREADABLE_RECOVERY",
+    "origin": "http://test.plugin-erp.com:15055",
+    "newManualIds": [
+      "CV2-022",
+      "CV2-023",
+      "CV2-028",
+      "CV2-047",
+      "CV2-051",
+      "CV2-052",
+      "CV2-053",
+      "CV2-055",
+      "CV2-056",
+      "CV2-061",
+      "CV2-065",
+      "CV2-067",
+      "CV2-076",
+      "CV2-077",
+      "CV2-078",
+      "CV2-087",
+      "CV2-088",
+      "CV2-092",
+      "CV2-100",
+      "CV2-101",
+      "CV2-108",
+      "CV2-109",
+      "CV2-110",
+      "CV2-112",
+      "CV2-116",
+      "CV2-133",
+      "CV2-134",
+      "CV2-135",
+      "CV2-136",
+      "CV2-137",
+      "CV2-141",
+      "CV2-142",
+      "CV2-159",
+      "CV2-163",
+      "CV2-164",
+      "CV2-168",
+      "CV2-169",
+      "CV2-173",
+      "CV2-174",
+      "CV2-175",
+      "CV2-176",
+      "CV2-178",
+      "CV2-179",
+      "CV2-181",
+      "CV2-182",
+      "CV2-185",
+      "CV2-186",
+      "CV2-190",
+      "CV2-191",
+      "CV2-194",
+      "CV2-195",
+      "CV2-196",
+      "CV2-199",
+      "CV2-201",
+      "CV2-203",
+      "CV2-204",
+      "CV2-209",
+      "CV2-210",
+      "CV2-211",
+      "CV2-212",
+      "CV2-219",
+      "CV2-221",
+      "CV2-226",
+      "CV2-227",
+      "CV2-228"
+    ],
+    "newManualCount": 65,
+    "newMethods": 46,
+    "canonicalContexts": 76,
+    "canonicalMethodFamilies": 62,
+    "localContractsPassed": 50,
+    "liveRun": "cb090d57-e0e9-4185-aaec-7db93b0b78f7",
+    "integration": false,
+    "v2QualificationClaimed": false,
+    "historicalResultsPreserved": true,
+    "manualCorrection": "CV2-052: 100+400+300=800; average=800/30, not700/30. Arithmetic correction only.",
+    "reusedManualIds": [
+      "CV2-125",
+      "CV2-126",
+      "CV2-155"
+    ],
+    "newlyLinkedManualCount": 68,
+    "localContractsLog": "target/cost-unaffected-current-local-20261202.log",
+    "mappedBaseIds": 159,
+    "liveSummary": {
+      "passed": 2,
+      "failed": 1,
+      "skipped": 1,
+      "businessNumericalInvocationsMatched": 3,
+      "note": "CV2-088 both policies passed with cleanup. CV2-092 Average numerical checks matched but branch cleanup retained for historical other-origin journal with reused branchId. LastPrice did not start."
+    },
+    "recovery": {
+      "status": "CONFIRMED",
+      "evidence": "evidence/ordinary-branch-cleanup-bcbb4ccb-f41f-494c-ac00-3111aba79c5a/result.json",
+      "foreignIdentityAbsenceCount": 3,
+      "historicalJournalUnchanged": true,
+      "businessCasesReplayed": false
+    },
+    "taskComplete": false,
+    "resumedLiveRun": "37e8f65a-7a96-4851-952c-c16765f68c9a",
+    "extendedDefects": [
+      "COST-V2-BUG-009"
+    ],
+    "executions": [
+      {
+        "scenario": "independent-lines",
+        "caseIds": [
+          "CV2-196"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 3,
+        "numericalMismatches": 3,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-independent-lines-ef372891-3316-44fb-83d6-af6bb2ab19c1/result.json"
+      },
+      {
+        "scenario": "independent-lines",
+        "caseIds": [
+          "CV2-196"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 3,
+        "numericalMismatches": 3,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-independent-lines-f26d29b3-e20a-4f8f-bf26-d3201e4ebf54/result.json"
+      },
+      {
+        "scenario": "middle-purchase-delete",
+        "caseIds": [
+          "CV2-053"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 1,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-middle-purchase-delete-0587adf7-fef0-47fc-9722-6578ab31ab97/result.json"
+      },
+      {
+        "scenario": "middle-purchase-delete",
+        "caseIds": [],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-middle-purchase-delete-06213f0a-a457-4b77-a6f0-61bc5452c097/result.json"
+      },
+      {
+        "scenario": "middle-purchase-delete",
+        "caseIds": [],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-middle-purchase-delete-11d39ff9-2950-4d5a-b34c-753f76567191/result.json"
+      },
+      {
+        "scenario": "middle-purchase-delete",
+        "caseIds": [
+          "CV2-053"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 1,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-middle-purchase-delete-9658161e-0a26-4f92-aee1-86320b860ef8/result.json"
+      },
+      {
+        "scenario": "middle-purchase-edit",
+        "caseIds": [
+          "CV2-052"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 1,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-middle-purchase-edit-b08ae336-e391-4691-acd8-e333093cd98e/result.json"
+      },
+      {
+        "scenario": "middle-purchase-edit",
+        "caseIds": [
+          "CV2-052"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 1,
+        "numericalMismatches": 1,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-middle-purchase-edit-b2915059-4d52-4ae4-aaed-b61146be6bfd/result.json",
+        "interpretationEvidence": "evidence/remaining-middle-purchase-edit-b2915059-4d52-4ae4-aaed-b61146be6bfd/interpretation.json"
+      },
+      {
+        "scenario": "native-item-reopen",
+        "caseIds": [
+          "CV2-227"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": null,
+        "cleanup": null,
+        "branchCleanup": null,
+        "numericalPhases": 4,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-native-item-reopen-604f5343-8f9c-43d5-9037-4b4b3a8baadc/result.json",
+        "subsequentCleanupEvidence": "evidence/ordinary-owned-fixture-recovery-ef0a4038-198f-45f2-9687-276f636f9001/result.json"
+      },
+      {
+        "scenario": "native-item-reopen",
+        "caseIds": [],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-native-item-reopen-a1fdc6bc-31bc-4e24-9fca-3cae1b0a8613/result.json"
+      },
+      {
+        "scenario": "native-item-reopen",
+        "caseIds": [],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-native-item-reopen-ddf9f95a-e5e4-4d97-9a13-ca42c4fcbb22/result.json"
+      },
+      {
+        "scenario": "purchase-price-after-sale",
+        "caseIds": [],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-purchase-price-after-sale-22f9dc48-aead-43ea-afa6-f23f1a89752b/result.json"
+      },
+      {
+        "scenario": "purchase-price-after-sale",
+        "caseIds": [],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-purchase-price-after-sale-369fba18-7d0f-420c-8910-e5e7af5ed35f/result.json"
+      },
+      {
+        "scenario": "recreate-purchase",
+        "caseIds": [],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-recreate-purchase-7ee36db5-db4f-4de2-ae87-fac260b29c9e/result.json"
+      },
+      {
+        "scenario": "recreate-purchase",
+        "caseIds": [
+          "CV2-195"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 2,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-recreate-purchase-94517295-247e-417a-b78c-cfd2f877e3ed/result.json"
+      },
+      {
+        "scenario": "recreate-purchase",
+        "caseIds": [],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-recreate-purchase-ae2c7ac6-2b0c-4993-80a5-f2bda6da5820/result.json"
+      },
+      {
+        "scenario": "recreate-purchase",
+        "caseIds": [
+          "CV2-195"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 2,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-recreate-purchase-e5f2176d-1fc6-4189-bf45-ceb8d0dede22/result.json"
+      },
+      {
+        "scenario": "return-limit-CV2-047",
+        "caseIds": [
+          "CV2-047"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Retained",
+        "numericalPhases": 2,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-return-limit-CV2-047-26e00738-188e-4aa0-bb29-41f67998e008/result.json",
+        "subsequentCleanupEvidence": "evidence/ordinary-branch-cleanup-7d2fcc21-f200-4f0b-96fe-53b983622482/result.json"
+      },
+      {
+        "scenario": "return-limit-CV2-047",
+        "caseIds": [
+          "CV2-047"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 2,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-return-limit-CV2-047-a723f47d-7168-4785-8216-4cebe291da07/result.json"
+      },
+      {
+        "scenario": "return-limit-CV2-100",
+        "caseIds": [
+          "CV2-100"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 2,
+        "numericalMismatches": 1,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-return-limit-CV2-100-279f6e7e-7f0a-433b-8fb3-e177b6cab99a/result.json",
+        "interpretationEvidence": "evidence/remaining-return-limit-CV2-100-279f6e7e-7f0a-433b-8fb3-e177b6cab99a/interpretation.json"
+      },
+      {
+        "scenario": "return-limit-CV2-100",
+        "caseIds": [
+          "CV2-100"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 2,
+        "numericalMismatches": 1,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-return-limit-CV2-100-51e854d8-5c01-4e36-8587-42c0a59252fc/result.json",
+        "interpretationEvidence": "evidence/remaining-return-limit-CV2-100-51e854d8-5c01-4e36-8587-42c0a59252fc/interpretation.json"
+      },
+      {
+        "scenario": "return-limit-CV2-100",
+        "caseIds": [
+          "CV2-100"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-return-limit-CV2-100-58949d15-d519-47c6-8e60-989f8e45027d/result.json"
+      },
+      {
+        "scenario": "return-limit-CV2-100",
+        "caseIds": [],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-return-limit-CV2-100-797ee976-1902-4adc-95a8-1b8ba26d995a/result.json"
+      },
+      {
+        "scenario": "return-limit-CV2-100",
+        "caseIds": [],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-return-limit-CV2-100-8cb1cd57-2204-49f9-813a-f4f086ae3716/result.json"
+      },
+      {
+        "scenario": "return-limit-CV2-101",
+        "caseIds": [
+          "CV2-101"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 2,
+        "numericalMismatches": 2,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-return-limit-CV2-101-412e2d09-af40-4c23-9687-50358ab4fd67/result.json"
+      },
+      {
+        "scenario": "return-limit-CV2-101",
+        "caseIds": [],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-return-limit-CV2-101-a54a46ba-c567-48f0-8650-562604190b4d/result.json"
+      },
+      {
+        "scenario": "return-limit-CV2-101",
+        "caseIds": [],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-return-limit-CV2-101-b00f766a-3d7c-4d84-8d43-adeedd31066c/result.json"
+      },
+      {
+        "scenario": "return-limit-CV2-101",
+        "caseIds": [
+          "CV2-101"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Retained",
+        "numericalPhases": 1,
+        "numericalMismatches": 1,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-return-limit-CV2-101-d8246a1e-7315-43af-ba5c-810491e7f513/result.json",
+        "interpretationEvidence": "evidence/remaining-return-limit-CV2-101-d8246a1e-7315-43af-ba5c-810491e7f513/interpretation.json",
+        "subsequentCleanupEvidence": "evidence/ordinary-return-branch-cleanup-14404327-86dc-4bc1-b3d6-f0218eed1548/result.json"
+      },
+      {
+        "scenario": "return-limit-CV2-101",
+        "caseIds": [],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-return-limit-CV2-101-fce76774-ff76-4fbb-b5d5-225995fa55c1/result.json"
+      },
+      {
+        "scenario": "sale-entire-balance",
+        "caseIds": [
+          "CV2-092"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Retained",
+        "numericalPhases": 2,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-sale-entire-balance-73d861a5-341f-42fd-82b5-5d88cc48545c/result.json",
+        "subsequentCleanupEvidence": "evidence/ordinary-branch-cleanup-bcbb4ccb-f41f-494c-ac00-3111aba79c5a/result.json"
+      },
+      {
+        "scenario": "sale-entire-balance",
+        "caseIds": [],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-sale-entire-balance-9ed83c99-2767-4cb3-a8d7-806d64c164cf/result.json"
+      },
+      {
+        "scenario": "sale-entire-balance",
+        "caseIds": [
+          "CV2-092"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Dependencies retained",
+        "branchCleanup": "Retained",
+        "numericalPhases": 2,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-sale-entire-balance-b52a9079-7f13-4e41-98c0-76de925a23cc/result.json",
+        "subsequentCleanupEvidence": "evidence/ordinary-owned-fixture-recovery-1cdfcf07-7a69-44d7-9513-3e1d26263f2d/result.json"
+      },
+      {
+        "scenario": "sale-two-purchases",
+        "caseIds": [
+          "CV2-088"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 2,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-sale-two-purchases-15ac06e1-82fe-4db0-9a94-54efec2305c9/result.json"
+      },
+      {
+        "scenario": "sale-two-purchases",
+        "caseIds": [
+          "CV2-088"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 2,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-sale-two-purchases-4dcd52d7-7bab-4050-a950-98087833ca78/result.json"
+      },
+      {
+        "scenario": "tax-fractional-display",
+        "caseIds": [
+          "CV2-176"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 3,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-tax-fractional-display-222122cc-2933-40eb-8739-3d0cde033911/result.json"
+      },
+      {
+        "scenario": "tax-fractional-display",
+        "caseIds": [],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-tax-fractional-display-2eca0be1-33e2-465c-9dcb-bfcc478eb074/result.json"
+      },
+      {
+        "scenario": "tax-fractional-display",
+        "caseIds": [
+          "CV2-176"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 3,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-tax-fractional-display-4f6aee8c-5686-488f-be21-a95a9df40761/result.json"
+      },
+      {
+        "scenario": "tax-fractional-display",
+        "caseIds": [],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-tax-fractional-display-66be9015-1e4f-4778-864f-231ffda8e9de/result.json"
+      },
+      {
+        "scenario": "tax-sale-return-ItemBased",
+        "caseIds": [],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-tax-sale-return-ItemBased-742bf55f-a86b-40a9-8b9d-4dea2b48fbd0/result.json"
+      },
+      {
+        "scenario": "tax-sale-return-ItemBased",
+        "caseIds": [],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-tax-sale-return-ItemBased-ee0d94c6-3f1c-486d-bcf4-00e79f168ecb/result.json"
+      },
+      {
+        "scenario": "tax-sale-return-NetBased",
+        "caseIds": [],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-tax-sale-return-NetBased-8648d788-3639-4f24-9b39-ccaf28618d51/result.json"
+      },
+      {
+        "scenario": "tax-sale-return-NetBased",
+        "caseIds": [],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-tax-sale-return-NetBased-f4240dec-ba7b-46ad-b2b2-f92b38557f3a/result.json"
+      },
+      {
+        "scenario": "tax-sale-return-PriceIncluded",
+        "caseIds": [],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-tax-sale-return-PriceIncluded-6ee8d953-16a8-4613-b990-e2523e05ae8e/result.json"
+      },
+      {
+        "scenario": "tax-sale-return-PriceIncluded",
+        "caseIds": [],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-tax-sale-return-PriceIncluded-bb056a78-fc34-497a-8c2d-2685c0ca83c0/result.json"
+      }
+    ],
+    "generalContractsPassed": 16,
+    "generalContractsLog": "target/cost-gap-return-tax-general-20261202.log",
+    "ownedFixtureRecovery": {
+      "status": "CONFIRMED",
+      "evidence": "evidence/ordinary-owned-fixture-recovery-1cdfcf07-7a69-44d7-9513-3e1d26263f2d/result.json",
+      "beforeEntries": 3,
+      "afterEntries": 0,
+      "businessCasesReplayed": false
+    },
+    "resumedLiveSummary": {
+      "run": "37e8f65a-7a96-4851-952c-c16765f68c9a",
+      "passed": 1,
+      "failed": 2,
+      "skipped": 6,
+      "note": "CV2-052 Average product difference; LastPrice matched. CV2-092 LastPrice numerical checks matched, cleanup retained then confirmed by exact recovery. No numerical case replay."
+    },
+    "activeLiveRun": null,
+    "latestRoundCompletion": {
+      "stopped": false,
+      "cleaned": false,
+      "exitCode": 2,
+      "stopOnly": false
+    },
+    "latestCompletedLiveRun": "db3d2200-3c36-4912-a6be-d4069fe23a24",
+    "numericalObservationSummary": {
+      "invocationsWithNumericalReadings": 21,
+      "invocationsWithDifferences": 7,
+      "manualIdsWithNumericalReadings": [
+        "CV2-047",
+        "CV2-052",
+        "CV2-053",
+        "CV2-088",
+        "CV2-092",
+        "CV2-100",
+        "CV2-101",
+        "CV2-176",
+        "CV2-195",
+        "CV2-196",
+        "CV2-227"
+      ],
+      "meaning": "Numerical checkpoints only; not full manual-case pass counts or V2 qualification"
+    },
+    "lastSixInvocationRound": {
+      "run": "2f35fadd-6191-4401-ba85-2ee0e4dc313b",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "cleaned": true,
+      "manualIds": [
+        "CV2-053",
+        "CV2-195",
+        "CV2-176"
+      ],
+      "mode": "preparation",
+      "v2QualificationClaimed": false
+    },
+    "existingAutomationCorrections": {
+      "CV2-218": "Use observed native raw input for nonnumeric quantity rather than positive-number POM verification. Preserve explicit rejection and unchanged stock; never save a normalized valid numeric value as an invalid-input test.",
+      "CV2-061": "Use the existing SalesWorkflow for quotation/order lifecycle rather than a duplicate cost-specific document helper."
+    },
+    "latestReturnsLinesRound": {
+      "run": "b8ec7a50-4635-4b48-a08f-de3545af18e6",
+      "passed": 1,
+      "failed": 3,
+      "skipped": 4,
+      "cleaned": false,
+      "note": "CV2-196 numerical difference both policies. CV2-047 rejected excess both policies; LastPrice branch retained pending exact foreign-audit identity readback. CV2-100/101 did not start."
+    },
+    "auditOriginRecovery": {
+      "status": "CONFIRMED",
+      "evidence": "evidence/ordinary-branch-cleanup-7d2fcc21-f200-4f0b-96fe-53b983622482/result.json",
+      "historicalJournalsUnchanged": true,
+      "foreignIdentityAbsenceCount": 3,
+      "businessCasesReplayed": false
+    },
+    "stoppedPreparationErrorRound": {
+      "run": "19b655d4-3280-46c9-96ba-eb53af69ae6e",
+      "passed": 0,
+      "failed": 1,
+      "skipped": 3,
+      "cleaned": true,
+      "stopped": true,
+      "reason": "SalesWorkflow.returnPart on a separate workflow lacked captured tax profile; error before return save/financial checkpoints. Cooperative stop with cleanup prevented repeated setup failures. Fixed by reading native profile on linked return."
+    },
+    "latestPreparationLimitations": {
+      "CV2-100": "Captured excess return rejection and unchanged94@10; documentIdentityMismatch is unresolved until the actual recovery assertion and candidate identities are recorded. It is not yet evidence of a committed excess return. Original run preserved; do not file a product defect or replay a completed numeric policy merely to erase this outcome."
+    },
+    "latestMissingRound": {
+      "run": "db3d2200-3c36-4912-a6be-d4069fe23a24",
+      "passed": 0,
+      "failed": 3,
+      "skipped": 11,
+      "cleaned": false,
+      "CV2-100": "Both policies explicit rejection,94@10 unchanged; unresolved identity-verification assertion; not a confirmed excess commit",
+      "CV2-101": "Average accepted update request11 against original sale10 and saved document changed. Actual persisted quantity/current stock not recorded before original equality assertion. Candidate behavior requires remaining LastPrice policy readback; no Average numerical replay.",
+      "branchRecovery": "Exact owned branch e6d270eb7dfb8666; original delete readback uncertain; ordinary recovery in progress"
+    },
+    "existingBlockedManualIds": [
+      "CV2-033",
+      "CV2-034",
+      "CV2-036"
+    ],
+    "ordinaryTargetBlocker": {
+      "origin": "http://test.plugin-erp.com:15055",
+      "browserFailure": "net::ERR_CONNECTION_TIMED_OUT before login",
+      "tcpReachable": false,
+      "evidence": "evidence/ordinary-test-connectivity-20261202-1520.json",
+      "recoveryEvidence": "evidence/ordinary-return-branch-cleanup-4c314788-490e-46ad-bb8b-8c6a872dd17e/result.json",
+      "ownedBranchId": "e6d270eb7dfb8666",
+      "noFinancialReplay": true,
+      "branchDeletion": "Original delete sent; readback uncertain. Keep registry/journal until authenticated confirmation.",
+      "resolvedBy": "evidence/ordinary-return-branch-cleanup-14404327-86dc-4bc1-b3d6-f0218eed1548/result.json",
+      "currentStatus": "TCP restored; native login succeeded; exact branch absent confirmed by26/26 pagination"
+    },
+    "latestPreparedManualIds": [
+      "CV2-211"
+    ],
+    "returnBranchRecovery": {
+      "status": "CONFIRMED_ALREADY_ABSENT",
+      "evidence": "evidence/ordinary-return-branch-cleanup-14404327-86dc-4bc1-b3d6-f0218eed1548/result.json",
+      "completePagination": true,
+      "seen": 26,
+      "total": 26,
+      "businessCasesReplayed": false
+    },
+    "newConfirmedDefects": [
+      "COST-V2-BUG-012"
+    ],
+    "pendingBusinessClarification": {
+      "topic": "Purchase invoice discount allocation and inventory cost effect",
+      "example": "A10×10+B5×20, invoice discount20; proportional allocation implies costs9 and18",
+      "status": "Answered by user: purchase discount does not change inventory cost",
+      "affectedManualIds": [
+        "CV2-067",
+        "CV2-076",
+        "CV2-077",
+        "CV2-175"
+      ]
+    },
+    "confirmedPurchaseDiscountRule": {
+      "date": "2026-12-02",
+      "userResponse": "الخصم لا يغيّر تكلفة المخزون",
+      "meaning": "Purchase invoice/item discounts change invoice amounts, not inventory unit cost; preserve tax-exclusive purchase cost basis",
+      "affectedManualIds": [
+        "CV2-067",
+        "CV2-076",
+        "CV2-077",
+        "CV2-175"
+      ],
+      "example": {
+        "aCost": 10,
+        "bCost": 20,
+        "invoiceBeforeTaxAfterDiscount": 180,
+        "inventoryValue": 200
+      }
+    },
+    "interruptedRestoredRound": {
+      "run": "c44f364c-a175-472f-a647-3cf9e793c6fd",
+      "reason": "Codex Desktop update/restart interrupted the worker; no round-completion.json and owned worker processes absent",
+      "financialResultsPreserved": true,
+      "lastCompletedCase": "CV2-101 LastPrice confirmed mismatch with cleanup",
+      "lastNumericalCheckpoint": "CV2-227 PricesAverage: native cost20 before/after refresh and stock10@20 matched",
+      "unfinishedCleanup": {
+        "journal": "dfdaf5df-ff6",
+        "remainingEntriesAtInspection": 6,
+        "ownedBranchId": "8fa8ffba13011e95",
+        "exactRecoveryActive": false,
+        "subsequentRecoveryEvidence": "evidence/ordinary-owned-fixture-recovery-ef0a4038-198f-45f2-9687-276f636f9001/result.json"
+      },
+      "remainingCases": "No new execution claim for remaining selections; resume only pending policies after exact recovery"
+    },
+    "interruptedReopenRecovery": {
+      "evidence": "evidence/ordinary-owned-fixture-recovery-ef0a4038-198f-45f2-9687-276f636f9001/result.json",
+      "beforeEntries": 6,
+      "afterEntries": 0,
+      "businessCasesReplayed": false
+    },
+    "damagedEvidenceIncident": "evidence/ordinary-interrupted-null-evidence-20261202/result.json",
+    "unreadableExecutionEvidence": [
+      {
+        "evidence": "evidence/remaining-native-item-reopen-5ac6ea98-5b7d-4d05-bd10-da8ffee4c12f/result.json",
+        "bytes": 2118,
+        "sha256": "4007be13aa4de249d78d043aee39d7755cadc31ed2a0824fe740db6f74e0f1e1",
+        "status": "UNREADABLE_DO_NOT_REPLAY_OR_INFER_OUTCOME"
+      }
+    ],
+    "unaffectedContinuation20261202": {
+      "newIds": [
+        "CV2-023",
+        "CV2-109",
+        "CV2-110",
+        "CV2-178",
+        "CV2-181",
+        "CV2-182",
+        "CV2-186",
+        "CV2-212",
+        "CV2-228"
+      ],
+      "execution": "Local non-mutating verification only; no ERP session or damaged recovery access",
+      "integrationAuthorized": false,
+      "affectedRunStillHeld": true,
+      "status": "IMPLEMENTED_LOCAL_VERIFIED_NOT_EXECUTED",
+      "scope": "User continuation: prepare independent cases; affected live execution held until recovery resolved; no merge",
+      "newMethods": 9,
+      "previousMappedIds": 150,
+      "currentMappedIds": 159,
+      "liveExecution": false,
+      "damagedFilesTouched": false,
+      "localContractsPassed": 50,
+      "localContractsLog": "target/cost-unaffected-current-local-20261202.log",
+      "remainingUnmappedIds": 89
+    }
+  },
+  "activeRun": {
+    "status": "UNAFFECTED_AUTOMATION_PREPARATION_AFFECTED_LIVE_STILL_HELD",
+    "liveActive": false,
+    "runId": "273f1db9-85c5-4117-b73d-8a92a731a041",
+    "origin": "http://test.plugin-erp.com:15055",
+    "scope": [
+      "CV2-227 LastPrice only",
+      "CV2-163",
+      "CV2-168",
+      "CV2-173",
+      "CV2-051",
+      "CV2-211",
+      "CV2-077",
+      "CV2-175"
+    ],
+    "mode": "preparation",
+    "verificationTarget": null,
+    "v2QualificationClaimed": false,
+    "integrationAuthorized": false,
+    "noCompletedPolicyReplay": true,
+    "liveRunActive": false,
+    "taskComplete": false,
+    "blockingEvidence": "evidence/ordinary-interrupted-null-evidence-20261202/result.json"
+  },
+  "ordinaryAutomationBacklog": {
+    "unmappedIds": 89,
+    "items": [
+      {
+        "id": "CV2-016",
+        "title": "حذف الرصيد الافتتاحي بعد استلام",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-019",
+        "title": "تعديل كمية خام مستهلكة",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-029",
+        "title": "حذف جرد فائض",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-030",
+        "title": "حذف جرد عجز",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-033",
+        "title": "رفض تحويل معلق",
+        "questions": [],
+        "existingBlockedAutomation": {
+          "method": "StoreTest.CostV2InventoryLifecycle#decideEntireTransfer",
+          "helper": "StoreTest.CostV2TransferAcceptance#execute",
+          "status": "Existing implementation excluded from selectable suite; requires a genuinely pending transfer fixture. Same-branch automatic acceptance cannot qualify rejection/partial/repeated decisions.",
+          "doNotDuplicate": true,
+          "fixtureQualified": false
+        },
+        "status": "EXISTING_AUTOMATION_BLOCKED_BY_FIXTURE"
+      },
+      {
+        "id": "CV2-034",
+        "title": "تعديل كمية قبل القبول",
+        "questions": [],
+        "existingBlockedAutomation": {
+          "method": "StoreTest.CostV2InventoryLifecycle#decideEntireTransfer",
+          "helper": "StoreTest.CostV2TransferAcceptance#execute",
+          "status": "Existing implementation excluded from selectable suite; requires a genuinely pending transfer fixture. Same-branch automatic acceptance cannot qualify rejection/partial/repeated decisions.",
+          "doNotDuplicate": true,
+          "fixtureQualified": false
+        },
+        "status": "EXISTING_AUTOMATION_BLOCKED_BY_FIXTURE"
+      },
+      {
+        "id": "CV2-036",
+        "title": "قبول التحويل مرتين",
+        "questions": [],
+        "existingBlockedAutomation": {
+          "method": "StoreTest.CostV2InventoryLifecycle#decideEntireTransfer",
+          "helper": "StoreTest.CostV2TransferAcceptance#execute",
+          "status": "Existing implementation excluded from selectable suite; requires a genuinely pending transfer fixture. Same-branch automatic acceptance cannot qualify rejection/partial/repeated decisions.",
+          "doNotDuplicate": true,
+          "fixtureQualified": false
+        },
+        "status": "EXISTING_AUTOMATION_BLOCKED_BY_FIXTURE"
+      },
+      {
+        "id": "CV2-042",
+        "title": "بيع بالسالب",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-049",
+        "title": "حذف إذن الخرسانة",
+        "questions": [],
+        "existingBlockedAutomation": null,
+        "status": "AUTOMATION_PREPARATION_PENDING"
+      },
+      {
+        "id": "CV2-050",
+        "title": "تغيير كمية مكونات إذن الخرسانة",
+        "questions": [],
+        "existingBlockedAutomation": null,
+        "status": "AUTOMATION_PREPARATION_PENDING"
+      },
+      {
+        "id": "CV2-057",
+        "title": "شراء ثم صرف ثم استلام ثم جرد",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-059",
+        "title": "بيع بالسالب ثم شراء",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-060",
+        "title": "حذف تصنيع بعد بيع التام",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-062",
+        "title": "حركات بنفس التاريخ",
+        "questions": [
+          "ترتيب الحركات المتعادلة في التاريخ/التزامن غير محسوم؛ لا تفترض ترتيب رقم المستند أو انتهاء الطلب."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-074",
+        "title": "شراء مقفل بتبعية لاحقة",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-081",
+        "title": "شراء بتكاليف إضافية إن مدعومة",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-083",
+        "title": "استلام فوق المتبقي",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-084",
+        "title": "نقل الاستلام قبل الشراء",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-085",
+        "title": "حذف فاتورة مرتبطة باستلام",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-086",
+        "title": "استلام بعد رصيد سالب",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-091",
+        "title": "حذف بيع بين شراءين",
+        "questions": [
+          "المصدر الحالي يجعل فاتورة البيع العادية المحفوظة غير قابلة للحذف من الواجهة؛ يلزم تحديد هل المطلوب اختبار المنع أم عكس مالي مملوك أم دعم جديد."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-093",
+        "title": "بيع بلا أي تاريخ تكلفة",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-094",
+        "title": "بيع أعلى من الرصيد مع منع السالب",
+        "questions": [],
+        "existingBlockedAutomation": null,
+        "status": "AUTOMATION_PREPARATION_PENDING"
+      },
+      {
+        "id": "CV2-095",
+        "title": "استبدال صنف في البيع",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية.",
+          "واجهة فاتورة البيع المحفوظة كانت للقراءة فقط في المصدر السابق؛ مطلوب حسم هل هذا منع مقصود أم تعديل مطلوب دعمه."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-096",
+        "title": "بيع غير مباشر ثم صرف مرتبط",
+        "questions": [],
+        "existingBlockedAutomation": null,
+        "status": "AUTOMATION_PREPARATION_PENDING"
+      },
+      {
+        "id": "CV2-097",
+        "title": "بيع مستقبلي إن متاح",
+        "questions": [
+          "قبول تاريخ بيع مستقبلي وتوقيت أثره المخزني غير محسومين؛ يلزم مثال معتمد قبل تحديد الكمية المتوقعة في اليوم الحالي."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-102",
+        "title": "مرتجع بتاريخ قديم بعد تغير التكلفة",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-103",
+        "title": "مرتجع حر دون تاريخ تكلفة",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-104",
+        "title": "مرتجع مع رصيد سالب",
+        "questions": [
+          "قاعدة تقويم المرتجع مع رصيد سالب غير محسومة؛ لا تنقل قاعدة المرتجع العادي إلى تغطية السالب دون تأكيد."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-105",
+        "title": "حذف مرتجع له بيع لاحق",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-111",
+        "title": "خام غير كاف ومنع السالب",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-113",
+        "title": "تصنيع مع خام سالب",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-114",
+        "title": "هالك تصنيع إن مدعوم",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-115",
+        "title": "حذف تصنيع بعد بيع ناتج",
+        "questions": [
+          "حذف التصنيع بعد بيع الناتج قد يكون ممنوعًا أو مدعومًا بإعادة الحساب؛ يلزم تحديد النتيجة المقصودة قبل اعتماد المقارنة."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-117",
+        "title": "جرد من صفر بلا تاريخ",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-118",
+        "title": "جرد رصيد سالب إلى موجب",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-120",
+        "title": "اعتماد جرد مرتين",
+        "questions": [],
+        "existingBlockedAutomation": null,
+        "status": "AUTOMATION_PREPARATION_PENDING"
+      },
+      {
+        "id": "CV2-121",
+        "title": "تغيير تاريخ جرد وسط سلسلة",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-122",
+        "title": "إلغاء جرد معتمد وإعادة فتحه",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-123",
+        "title": "تحويل معلق دون قبول",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-124",
+        "title": "حذف تحويل معلق",
+        "questions": [],
+        "existingBlockedAutomation": null,
+        "status": "AUTOMATION_PREPARATION_PENDING"
+      },
+      {
+        "id": "CV2-127",
+        "title": "تحويل فوق الرصيد",
+        "questions": [],
+        "existingBlockedAutomation": null,
+        "status": "AUTOMATION_PREPARATION_PENDING"
+      },
+      {
+        "id": "CV2-128",
+        "title": "تحويل لنفس المخزن",
+        "questions": [],
+        "existingBlockedAutomation": null,
+        "status": "AUTOMATION_PREPARATION_PENDING"
+      },
+      {
+        "id": "CV2-129",
+        "title": "تحويل بين فرعين",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-130",
+        "title": "قبول جزئي إن مدعوم",
+        "questions": [
+          "القبول الجزئي للتحويل يحتاج إثبات إتاحة المسار وقاعدة المتبقي؛ لا يعادل قبول التحويل كاملًا."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-131",
+        "title": "تحويل بأثر رجعي بين شراءين",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-132",
+        "title": "تحويل بين فروع بسياسات مختلفة",
+        "questions": [],
+        "existingBlockedAutomation": null,
+        "status": "AUTOMATION_PREPARATION_PENDING"
+      },
+      {
+        "id": "CV2-138",
+        "title": "صرف فوق الرصيد مع منع السالب",
+        "questions": [],
+        "existingBlockedAutomation": null,
+        "status": "AUTOMATION_PREPARATION_PENDING"
+      },
+      {
+        "id": "CV2-139",
+        "title": "إهلاك فوق الرصيد مع منع السالب",
+        "questions": [],
+        "existingBlockedAutomation": null,
+        "status": "AUTOMATION_PREPARATION_PENDING"
+      },
+      {
+        "id": "CV2-140",
+        "title": "مرتجع شراء بعد تغير التكلفة",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-143",
+        "title": "مرتجع شراء فوق المتبقي",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-144",
+        "title": "مرتجع شراء غير مباشر",
+        "questions": [
+          "مرتجع الشراء غير المباشر قبل الاستلام يحتاج تحديد المستند المخزني المؤثر؛ لا يفترض خصم رصيد بلا مصدر مستلم."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-145",
+        "title": "إذن خرسانة بخامين",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-146",
+        "title": "تاريخ الخرسانة بعد تغير سعر الخام",
+        "questions": [],
+        "existingBlockedAutomation": null,
+        "status": "AUTOMATION_PREPARATION_PENDING"
+      },
+      {
+        "id": "CV2-147",
+        "title": "خرسانة لها مستندات تابعة",
+        "questions": [],
+        "existingBlockedAutomation": null,
+        "status": "AUTOMATION_PREPARATION_PENDING"
+      },
+      {
+        "id": "CV2-148",
+        "title": "حفظ خرسانة مع خام غير كاف",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-150",
+        "title": "تعديل معامل الوحدة بعد شراء سابق",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-151",
+        "title": "تعديل وصفة التصنيع بعد تصنيع سابق",
+        "questions": [
+          "تأثير تعديل الوصفة على مستندات التصنيع المحفوظة يحتاج قرارًا؛ افصل أثر التعريف الجديد عن التاريخ القائم."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-156",
+        "title": "تغيير سياسة التكلفة بوجود تاريخ إن مسموح",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-157",
+        "title": "تغيير وضع الصرف بعد شراء سابق",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-158",
+        "title": "عزل التكلفة بين الفروع",
+        "questions": [],
+        "existingBlockedAutomation": null,
+        "status": "AUTOMATION_PREPARATION_PENDING"
+      },
+      {
+        "id": "CV2-161",
+        "title": "تعديل الضريبة من 15% إلى 0% — NetBased",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-166",
+        "title": "تعديل الضريبة من 15% إلى 0% — ItemBased",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-171",
+        "title": "تعديل الضريبة من 15% إلى 0% — PriceIncluded",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-177",
+        "title": "تغيير سياسة ضريبية تاريخية",
+        "questions": [
+          "السماح بتغيير سياسة ضريبية بعد حركات وآلية حماية التاريخ يحتاجان تحديدًا؛ المنع وإعادة الحساب نتيجتان مختلفتان."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-180",
+        "title": "شراء غير مباشر ثم استلام ثم بيع وصرف",
+        "questions": [],
+        "existingBlockedAutomation": null,
+        "status": "AUTOMATION_PREPARATION_PENDING"
+      },
+      {
+        "id": "CV2-183",
+        "title": "بيع بالسالب ثم شراء يغطي السالب جزئيًا ثم بالكامل",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-184",
+        "title": "شراء ثم بيع ثم جرد فائض ثم حذف الجرد",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-187",
+        "title": "دورة خام وتصنيع وتحويل وبيع ومرتجع وجرد وتعديل تاريخي",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-188",
+        "title": "شراء ثم بيع ثم مرتجع ثم حذف البيع المرتبط",
+        "questions": [
+          "حذف فاتورة البيع المصدر غير متاح في عقد المبيعات الحالي؛ يلزم تحديد المنع المتوقع أو المسار المالي المقصود دون تجاوز قفل الواجهة."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-189",
+        "title": "شراء صندوق ثم بيع قطعة ثم تحويل صندوق",
+        "questions": [],
+        "existingBlockedAutomation": null,
+        "status": "AUTOMATION_PREPARATION_PENDING"
+      },
+      {
+        "id": "CV2-192",
+        "title": "تعديل حركة في يوم واحد",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية.",
+          "ترتيب الحركات المتعادلة في التاريخ/التزامن غير محسوم؛ لا تفترض ترتيب رقم المستند أو انتهاء الطلب."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-197",
+        "title": "فصل مخزنين وفروع في التاريخ",
+        "questions": [],
+        "existingBlockedAutomation": null,
+        "status": "AUTOMATION_PREPARATION_PENDING"
+      },
+      {
+        "id": "CV2-198",
+        "title": "مطابقة كارت الصنف مع حركة المخزون",
+        "questions": [],
+        "existingBlockedAutomation": null,
+        "status": "AUTOMATION_PREPARATION_PENDING"
+      },
+      {
+        "id": "CV2-200",
+        "title": "مطابقة تقرير التصنيع",
+        "questions": [],
+        "existingBlockedAutomation": null,
+        "status": "AUTOMATION_PREPARATION_PENDING"
+      },
+      {
+        "id": "CV2-213",
+        "title": "بندان مكرران لنفس الصنف",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-214",
+        "title": "مخزن غير نشط",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-215",
+        "title": "صنف غير نشط",
+        "questions": [
+          "قاعدة الصنف غير النشط يجب توثيقها: منعه من الاختيار أم رفض الحفظ أم السماح باستثناء؛ لا تفترض صلاحية أو استثناءً."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-216",
+        "title": "تاريخ في فترة مالية مغلقة",
+        "questions": [],
+        "existingBlockedAutomation": null,
+        "status": "AUTOMATION_PREPARATION_PENDING"
+      },
+      {
+        "id": "CV2-217",
+        "title": "مستخدم بلا صلاحية تعديل شراء تاريخي",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-222",
+        "title": "انقطاع الاتصال قبل معرفة نتيجة الحفظ",
+        "questions": [],
+        "existingBlockedAutomation": null,
+        "status": "AUTOMATION_PREPARATION_PENDING"
+      },
+      {
+        "id": "CV2-223",
+        "title": "شراءان متزامنان لنفس الصنف",
+        "questions": [
+          "ترتيب الحركات المتعادلة في التاريخ/التزامن غير محسوم؛ لا تفترض ترتيب رقم المستند أو انتهاء الطلب."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-224",
+        "title": "بيعان متزامنان مع منع السالب",
+        "questions": [],
+        "existingBlockedAutomation": null,
+        "status": "AUTOMATION_PREPARATION_PENDING"
+      },
+      {
+        "id": "CV2-225",
+        "title": "محاولة تعديل مستند أثناء حذفه",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-229",
+        "title": "استلام مرتبط ثم بيع ثم تعديل تكلفة الاستلام",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-230",
+        "title": "استلام مرتبط ثم تحويل وقبول ثم حذف الاستلام",
+        "questions": [],
+        "existingBlockedAutomation": null,
+        "status": "AUTOMATION_PREPARATION_PENDING"
+      },
+      {
+        "id": "CV2-231",
+        "title": "جرد عجز ثم شراء بسعر مختلف",
+        "questions": [],
+        "existingBlockedAutomation": null,
+        "status": "AUTOMATION_PREPARATION_PENDING"
+      },
+      {
+        "id": "CV2-232",
+        "title": "إهلاك تام بعد التصنيع ثم مرتجع بيع",
+        "questions": [
+          "المرتجع بعد انعدام رصيد المنتج يحتاج أساس تكلفة مؤكدًا؛ لا تفترض تصفير التكلفة أو الاحتفاظ بآخر تكلفة دون قاعدة."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      },
+      {
+        "id": "CV2-233",
+        "title": "خرسانة بعد شراء خام ثم حركة لاحقة",
+        "questions": [
+          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        ],
+        "existingBlockedAutomation": null,
+        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+      }
+    ]
+  },
+  "unaffectedContinuation": {
+    "newIds": [
+      "CV2-023",
+      "CV2-109",
+      "CV2-110",
+      "CV2-178",
+      "CV2-181",
+      "CV2-182",
+      "CV2-186",
+      "CV2-212",
+      "CV2-228"
+    ],
+    "execution": "Local non-mutating verification only; no ERP session or damaged recovery access",
+    "integrationAuthorized": false,
+    "affectedRunStillHeld": true,
+    "status": "IMPLEMENTED_LOCAL_VERIFIED_NOT_EXECUTED",
+    "scope": "User continuation: prepare independent cases; affected live execution held until recovery resolved; no merge",
+    "newMethods": 9,
+    "previousMappedIds": 150,
+    "currentMappedIds": 159,
+    "liveExecution": false,
+    "damagedFilesTouched": false,
+    "localContractsPassed": 50,
+    "localContractsLog": "target/cost-unaffected-current-local-20261202.log",
+    "remainingUnmappedIds": 89
+  }
+}

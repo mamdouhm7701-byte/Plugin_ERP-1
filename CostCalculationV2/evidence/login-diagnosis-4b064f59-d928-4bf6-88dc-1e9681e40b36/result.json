@@ -1,0 +1,8 @@
+{
+  "mode": "Native login and read-only authenticated readiness diagnostics; no business fixture or transaction",
+  "route": "#/login",
+  "visibleText": "Welcome to plugin! 👋\nPlease sign-in to your account and start the adventure\nاسم المستخدم\nPassword\nنسيت كلمة المرور !\nتذكرني\nتسجيل الدخول",
+  "failureType": "TimeoutException",
+  "readyState": "complete",
+  "authenticatedReady": false
+}

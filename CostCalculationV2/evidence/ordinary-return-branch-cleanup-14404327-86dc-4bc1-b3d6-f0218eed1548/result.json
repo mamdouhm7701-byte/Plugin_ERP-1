@@ -1,0 +1,20 @@
+{
+  "phase": "exact-owned-branch-cleanup",
+  "branchId": "e6d270eb7dfb8666",
+  "pendingRecovery": [],
+  "origin": "http://test.plugin-erp.com:15055",
+  "branchCleanup": "Confirmed",
+  "businessCasesReplayed": false,
+  "proof": {
+    "branchId": "e6d270eb7dfb8666",
+    "absence": {
+      "total": 26,
+      "idFound": false,
+      "ownerFound": false,
+      "complete": true,
+      "seen": 26
+    },
+    "confirmation": "ALREADY_ABSENT",
+    "status": "DELETED"
+  }
+}

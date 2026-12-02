@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Cost &amp; Stock V2" parallel="none" data-provider-thread-count="1">
+  <test name="COST-V2-E2E-SMOKE-001">
+    <classes><class name="Purches.CostV2PurchaseSmoke"><methods>
+      <include name="purchaseThenSaleHasExpectedCostAndBalance"/>
+      <include name="purchaseSaleAndReturnUseTodayCost"/>
+    </methods></class></classes>
+  </test>
+  <test name="Cost and stock purchase lifecycle">
+    <classes><class name="Purches.CostV2PurchaseLifecycle"><methods>
+      <include name="createEditItemsDatesAndDelete"/>
+    </methods></class></classes>
+  </test>
+  <test name="Cost and stock inventory lifecycle">
+    <parameter name="costPolicy" value="PricesAverage"/>
+    <classes><class name="StoreTest.CostV2InventoryLifecycle"><methods>
+      <include name="costAndStockLifecycle"/>
+    </methods></class></classes>
+  </test>
+  <test name="Cost and stock inventory lifecycle - Last Price">
+    <parameter name="costPolicy" value="LastPrice"/>
+    <classes><class name="StoreTest.CostV2InventoryLifecycle"><methods>
+      <include name="costAndStockLifecycle"/>
+    </methods></class></classes>
+  </test>
+  <test name="Stocktaking reconciliation - Average Cost">
+    <parameter name="costPolicy" value="PricesAverage"/>
+    <classes><class name="StoreTest.CostV2InventoryLifecycle"><methods>
+      <include name="countAndReconcile"/>
+    </methods></class></classes>
+  </test>
+  <test name="Stocktaking reconciliation - Last Price">
+    <parameter name="costPolicy" value="LastPrice"/>
+    <classes><class name="StoreTest.CostV2InventoryLifecycle"><methods>
+      <include name="countAndReconcile"/>
+    </methods></class></classes>
+  </test>
+  <test name="Transfer to different cost warehouse - Average Cost">
+    <parameter name="costPolicy" value="PricesAverage"/>
+    <parameter name="transferAcceptance" value="false"/>
+    <classes><class name="StoreTest.CostV2InventoryLifecycle"><methods>
+      <include name="transferToDifferentCostWarehouse"/>
+    </methods></class></classes>
+  </test>
+  <test name="Transfer to different cost warehouse - Last Price">
+    <parameter name="costPolicy" value="LastPrice"/>
+    <parameter name="transferAcceptance" value="false"/>
+    <classes><class name="StoreTest.CostV2InventoryLifecycle"><methods>
+      <include name="transferToDifferentCostWarehouse"/>
+    </methods></class></classes>
+  </test>
+  <test name="Purchase transfer and sale compound journey">
+    <classes><class name="Purches.CostV2SupplyChainTest"><methods>
+      <include name="purchaseTransferAndSale"/>
+    </methods></class></classes>
+  </test>
+  <test name="Native branch locked-field regression">
+    <classes><class name="CostCalculationV2.BranchLockProbe"><methods>
+      <include name="lockedFieldsSurviveNativeListReturn"/>
+    </methods></class></classes>
+  </test>
+  <test name="Opening Balance &amp; Cost Initialization">
+    <parameter name="openingPath" value="master"/>
+    <classes><class name="Purches.CostV2OpeningBalanceLifecycle"><methods>
+      <include name="itemMasterOpeningThenTransactions"/>
+    </methods></class></classes>
+  </test>
+  <test name="Opening Balance &amp; Cost Initialization - Receiving Voucher">
+    <parameter name="openingPath" value="voucher"/>
+    <classes><class name="Purches.CostV2OpeningBalanceLifecycle"><methods>
+      <include name="itemMasterOpeningThenTransactions"/>
+    </methods></class></classes>
+  </test>
+  <test name="Opening Balance &amp; Cost Initialization - Historical Voucher">
+    <parameter name="openingPath" value="voucher"/>
+    <parameter name="openingHistory" value="true"/>
+    <classes><class name="Purches.CostV2OpeningBalanceLifecycle"><methods>
+      <include name="itemMasterOpeningThenTransactions"/>
+    </methods></class></classes>
+  </test>
+  <test name="Opening Balance &amp; Cost Initialization - Master Restrictions">
+    <parameter name="openingPath" value="master"/>
+    <parameter name="openingMasterGuards" value="true"/>
+    <classes><class name="Purches.CostV2OpeningBalanceLifecycle"><methods>
+      <include name="itemMasterOpeningThenTransactions"/>
+    </methods></class></classes>
+  </test>
+  <test name="Opening Balance &amp; Cost Initialization - Combined Sources">
+    <parameter name="openingPath" value="combined"/>
+    <classes><class name="Purches.CostV2OpeningBalanceLifecycle"><methods>
+      <include name="itemMasterOpeningThenTransactions"/>
+    </methods></class></classes>
+  </test>
+  <test name="Opening Balance &amp; Cost Initialization - Paired Sources">
+    <parameter name="openingPath" value="paired"/>
+    <classes><class name="Purches.CostV2OpeningBalanceLifecycle"><methods>
+      <include name="itemMasterOpeningThenTransactions"/>
+    </methods></class></classes>
+  </test>
+  <test name="Opening Balance &amp; Cost Initialization - Backdated Receiving">
+    <parameter name="openingPath" value="backdated-voucher"/>
+    <classes><class name="Purches.CostV2OpeningBalanceLifecycle"><methods>
+      <include name="itemMasterOpeningThenTransactions"/>
+    </methods></class></classes>
+  </test>
+  <test name="Opening Balance &amp; Cost Initialization - Master Multiple Warehouses">
+    <parameter name="openingPath" value="master-warehouses"/>
+    <classes><class name="Purches.CostV2OpeningBalanceLifecycle"><methods>
+      <include name="itemMasterOpeningThenTransactions"/>
+    </methods></class></classes>
+  </test>
+  <test name="Opening Balance &amp; Cost Initialization - Receiving Multiple Warehouses">
+    <parameter name="openingPath" value="voucher-warehouses"/>
+    <classes><class name="Purches.CostV2OpeningBalanceLifecycle"><methods>
+      <include name="itemMasterOpeningThenTransactions"/>
+    </methods></class></classes>
+  </test>
+  <test name="Opening Balance &amp; Cost Initialization - Units of Measure">
+    <parameter name="openingPath" value="uom"/>
+    <classes><class name="Purches.CostV2OpeningBalanceLifecycle"><methods>
+      <include name="itemMasterOpeningThenTransactions"/>
+    </methods></class></classes>
+  </test>
+  <test name="Opening Balance &amp; Cost Initialization - Master Boundaries">
+    <parameter name="openingPath" value="master-boundaries"/>
+    <classes><class name="Purches.CostV2OpeningBalanceLifecycle"><methods>
+      <include name="itemMasterOpeningThenTransactions"/>
+    </methods></class></classes>
+  </test>
+  <test name="Opening Balance &amp; Cost Initialization - Receiving Boundaries">
+    <parameter name="openingPath" value="voucher-boundaries"/>
+    <classes><class name="Purches.CostV2OpeningBalanceLifecycle"><methods>
+      <include name="itemMasterOpeningThenTransactions"/>
+    </methods></class></classes>
+  </test>
+  <test name="Multi-component manufacturing - Average Cost">
+    <parameter name="costPolicy" value="PricesAverage"/>
+    <classes><class name="StoreTest.CostV2InventoryLifecycle"><methods>
+      <include name="manufactureFromDistinctComponentCosts"/>
+    </methods></class></classes>
+  </test>
+  <test name="Multi-component manufacturing - Last Price">
+    <parameter name="costPolicy" value="LastPrice"/>
+    <classes><class name="StoreTest.CostV2InventoryLifecycle"><methods>
+      <include name="manufactureFromDistinctComponentCosts"/>
+    </methods></class></classes>
+  </test>
+  <test name="Sales quantity price date and deletion cost lifecycle">
+    <classes><class name="Purches.CostV2RemainingCasesTest"><methods>
+      <include name="editSaleQuantityPriceDatesAndDelete"/>
+    </methods></class></classes>
+  </test>
+  <test name="Latest purchase quantity price and line mutations">
+    <classes><class name="Purches.CostV2RemainingCasesTest"><methods>
+      <include name="latestPurchaseQuantityPriceAndLines"/>
+    </methods></class></classes>
+  </test>
+  <test name="Chained transfers return and accepted document reversal">
+    <classes><class name="Purches.CostV2RemainingCasesTest"><methods>
+      <include name="chainedTransfersReturnAndReverse"/>
+    </methods></class></classes>
+  </test>
+  <test name="Rejected purchase inputs preserve stock and cost">
+    <classes><class name="Purches.CostV2RemainingCasesTest"><methods>
+      <include name="rejectedPurchaseInputsPreserveCostAndStock"/>
+    </methods></class></classes>
+  </test>
+  <test name="Sales return edit cumulative full and deletion lifecycle">
+    <classes><class name="Purches.CostV2RemainingCasesTest"><methods>
+      <include name="returnQuantityCumulativeFullAndDeletion"/>
+    </methods></class></classes>
+  </test>
+  <test name="Fractional quantity and free purchase cost">
+    <classes><class name="Purches.CostV2RemainingCasesTest"><methods>
+      <include name="fractionalAndFreePurchase"/>
+    </methods></class></classes>
+  </test>
+  <test name="Middle purchase edit and deletion gaps">
+    <classes><class name="Purches.CostV2GapCasesTest"><methods>
+      <include name="middlePurchaseEdit"/>
+    </methods></class></classes>
+  </test>
+  <test name="Independent item histories in purchase lines">
+    <classes><class name="Purches.CostV2GapCasesTest"><methods>
+      <include name="purchaseLinesRemainIndependent"/>
+    </methods></class></classes>
+  </test>
+  <test name="Discarded price edit and recreated purchase identity">
+    <classes><class name="Purches.CostV2GapCasesTest"><methods>
+      <include name="discardedPurchaseEdit"/>
+    </methods></class></classes>
+  </test>
+  <test name="Sale after two differently priced purchases">
+    <classes><class name="Purches.CostV2GapCasesTest"><methods>
+      <include name="saleAfterTwoPurchases"/>
+    </methods></class></classes>
+  </test>
+  <test name="Sale consumes the entire owned balance">
+    <classes><class name="Purches.CostV2GapCasesTest"><methods>
+      <include name="sellEntireBalance"/>
+    </methods></class></classes>
+  </test>
+  <test name="Linked return original and remaining limits">
+    <classes><class name="Purches.CostV2GapCasesTest"><methods>
+      <include name="rejectReturnAboveOriginalAndRemaining"/>
+    </methods></class></classes>
+  </test>
+  <test name="Middle purchase deletion without replaying edit"><classes><class name="Purches.CostV2GapCasesTest"><methods><include name="middlePurchaseDeletion"/></methods></class></classes></test>
+  <test name="Deleted purchase recreated with a new identity"><classes><class name="Purches.CostV2GapCasesTest"><methods><include name="recreatedPurchase"/></methods></class></classes></test>
+  <test name="Double save creates one owned purchase"><classes><class name="Purches.CostV2GapCasesTest"><methods><include name="doubleSaveCreatesOnePurchase"/></methods></class></classes></test>
+  <test name="Independent exchange damage and historical cost gaps"><classes><class name="Purches.CostV2OutwardCasesTest"><methods><include name="independentExchangeDamageAndHistoricalCost"/></methods></class></classes></test>
+  <test name="Item display name preserves financial history"><classes><class name="Purches.CostV2GapCasesTest"><methods><include name="itemDisplayNamePreservesFinancialHistory"/></methods></class></classes></test>
+  <test name="Non stock documents preserve purchased cost"><classes><class name="Purches.CostV2GapCasesTest"><methods><include name="nonStockDocumentsPreservePurchasedCost"/></methods></class></classes></test>
+  <test name="Entered price100 tax cost examples"><classes><class name="Purches.CostV2TaxPurchaseTest"><methods><include name="enteredHundredSeparatesTaxFromInventoryCost"/></methods></class></classes></test>
+  <test name="Included price fractional cost display"><classes><class name="Purches.CostV2TaxPurchaseTest"><methods><include name="includedPriceFractionIsRoundedForDisplay"/></methods></class></classes></test>
+  <test name="Historical manufacturing sales returns and existing product gaps"><classes><class name="Purches.CostV2ManufacturingGapsTest"><methods><include name="historicalManufacturingSalesReturnsAndExistingProduct"/></methods></class></classes></test>
+  <test name="Linked purchase return quantity and owned reversal gaps"><classes><class name="Purches.CostV2PurchaseReturnGapsTest"><methods><include name="linkedReturnQuantityReplacementAndOwnedReversal"/></methods></class></classes></test>
+  <test name="Mixed item tax rates preserve independent cost"><classes><class name="Purches.CostV2TaxPurchaseTest"><methods><include name="mixedItemRatesPreserveIndependentCosts"/></methods></class></classes></test>
+  <test name="Regular receiving replacement and outward chain gaps"><classes><class name="Purches.CostV2ReceivingGapsTest"><methods><include name="regularReceivingReplacementAndOutwardChain"/></methods></class></classes></test>
+  <test name="Zero output manufacturing preserves stock and cost"><classes><class name="Purches.CostV2ManufacturingGapsTest"><methods><include name="zeroOutputPreservesComponentsAndProductCost"/></methods></class></classes></test>
+  <test name="Profit and historical balance independent reconciliation"><classes><class name="Purches.CostV2ReportGapsTest"><methods><include name="profitAndHistoricalBalanceMatchIndependentAmounts"/></methods></class></classes></test>
+  <test name="Declared native quantity maximum and next increment"><classes><class name="Purches.CostV2QuantityLimitsTest"><methods><include name="declaredNativeMaximumAndNextIncrement"/></methods></class></classes></test>
+  <test name="Later purchase preserves earlier date cost"><classes><class name="Purches.CostV2HistoricalCostReadTest"><methods><include name="laterPurchaseDoesNotRewriteEarlierDateCost"/></methods></class></classes></test>
+  <test name="Reports after historical edit and middle deletion"><classes><class name="Purches.CostV2HistoryReportGapsTest"><methods><include name="reportsReconcileAfterHistoricalPurchaseMutation"/></methods></class></classes></test>
+  <test name="Stocktaking draft surplus shortage replacement"><classes><class name="Purches.CostV2CountReplacementTest"><methods><include name="draftSurplusShortageReplacementHasOneAdjustment"/></methods></class></classes></test>
+  <test name="Native item current cost reopen and refresh"><classes><class name="Purches.CostV2NativeReopenTest"><methods><include name="currentCostSurvivesNativeReopenAndRefresh"/></methods></class></classes></test>
+  <test name="Tax purchase sale and linked return cost"><classes><class name="Purches.CostV2TaxPurchaseTest"><methods><include name="taxPurchaseSaleAndReturnPreserveNetInventoryCost"/></methods></class></classes></test>
+  <test name="Historical purchase price edit after sale"><classes><class name="Purches.CostV2GapCasesTest"><methods><include name="purchasePriceEditAfterSale"/></methods></class></classes></test>
+  <test name="Incoming source functional history identities"><classes><class name="Purches.CostV2HistoricalCostReadTest"><methods><include name="eachIncomingSourceMatchesSavedFunctionalHistory"/></methods></class></classes></test>
+  <test name="Middle incoming deletion recalculates following sale"><classes><class name="Purches.CostV2HistoricalCostReadTest"><methods><include name="middleReceiptDeletionRecalculatesFollowingSale"/></methods></class></classes></test>
+  <test name="Purchase date changes exchange and damage history"><classes><class name="Purches.CostV2OutwardCasesTest"><methods><include name="changedPurchaseDateRecalculatesExchangeAndDamage"/></methods></class></classes></test>
+  <test name="Repeated exact owned purchase deletion"><classes><class name="Purches.CostV2GapCasesTest"><methods><include name="repeatedOwnedDeleteDoesNotReverseStockTwice"/></methods></class></classes></test>
+  <test name="Fractional secondary unit purchase"><classes><class name="Purches.CostV2PurchaseUnitsTest"><methods><include name="fractionalCartonPurchaseNormalizesQuantityAndCostOnce"/></methods></class></classes></test>
+  <test name="Purchase warehouse replacement"><classes><class name="Purches.CostV2GapCasesTest"><methods><include name="purchaseWarehouseReplacementMovesStockOnce"/></methods></class></classes></test>
+  <test name="Purchase invoice discount preserves inventory costs"><classes><class name="Purches.CostV2PurchaseDiscountTest"><methods><include name="invoiceDiscountDoesNotReduceEitherItemInventoryCost"/></methods></class></classes></test>
+  <test name="Included purchase discount preserves inventory cost"><classes><class name="Purches.CostV2TaxPurchaseTest"><methods><include name="includedPriceDiscountLeavesTaxExclusiveInventoryCostUnchanged"/></methods></class></classes></test>
+  <test name="Purchase item discount preserves inventory cost"><classes><class name="Purches.CostV2PurchaseDiscountTest"><methods><include name="itemDiscountLeavesInventoryUnitCostUnchanged"/></methods></class></classes></test>
+  <test name="Tax policies keep purchase inventory cost independent of discount"><classes><class name="Purches.CostV2TaxPurchaseTest"><methods><include name="allTaxPoliciesKeepPurchaseCostIndependentOfDiscount"/></methods></class></classes></test>
+  <test name="Moved purchase date after sale"><classes><class name="Purches.CostV2HistoricalCostReadTest"><methods><include name="movingSecondPurchaseAfterSaleRecalculatesHistoricalCost"/></methods></class></classes></test>
+  <test name="Raw purchase edit after manufacturing"><classes><class name="Purches.CostV2ManufacturingGapsTest"><methods><include name="rawPurchasePriceEditRecalculatesManufacturedCost"/></methods></class></classes></test>
+  <test name="Two manufacturing costs sale and return"><classes><class name="Purches.CostV2ManufacturingGapsTest"><methods><include name="laterManufacturingAndReturnUseCurrentProductCost"/></methods></class></classes></test>
+  <test name="Source purchase edit after transfer and sale"><classes><class name="Purches.CostV2HistoricalCostReadTest"><methods><include name="sourcePurchasePriceEditRecalculatesTransferredSale"/></methods></class></classes></test>
+  <test name="Purchase return followed by sale"><classes><class name="Purches.CostV2PurchaseReturnGapsTest"><methods><include name="purchaseReturnThenSaleHasOneStockEffectEach"/></methods></class></classes></test>
+  <test name="Saved purchase equivalent unit replacement"><classes><class name="Purches.CostV2PurchaseUnitsTest"><methods><include name="savedCartonsReplacedByExplicitEquivalentPieces"/></methods></class></classes></test>
+  <test name="Manufacturing date change uses historical component cost"><classes><class name="Purches.CostV2ManufacturingGapsTest"><methods><include name="manufacturingDateChangeUsesComponentsAtItsNewDate"/></methods></class></classes></test>
+  <test name="Two manufacturing levels consume components once"><classes><class name="Purches.CostV2ManufacturingGapsTest"><methods><include name="twoManufacturingLevelsConsumeEachComponentOnce"/></methods></class></classes></test>
+  <test name="Historical raw edit recalculates manufacturing sale and return"><classes><class name="Purches.CostV2ManufacturingGapsTest"><methods><include name="historicalRawPurchaseEditRecalculatesManufacturingSaleAndReturn"/></methods></class></classes></test>
+  <test name="Indirect receipt sale and later movement gaps"><classes><class name="Purches.CostV2IndirectChainGapsTest"><methods><include name="receiptSaleAndFollowingMovementPreserveSourceQuantity"/></methods></class></classes></test>
+  <test name="Carton purchase piece sale carton transfer"><classes><class name="Purches.CostV2PurchaseUnitsTest"><methods><include name="cartonPurchasePieceSaleAndCartonTransferNormalizeOnce"/></methods></class></classes></test>
+  <test name="Duplicate item purchase aggregate effect"><classes><class name="Purches.CostV2DuplicatePurchaseLinesTest"><methods><include name="duplicateItemSelectionHasOneAggregateQuantityAndValue"/></methods></class></classes></test>
+</suite>
+ 

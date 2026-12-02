@@ -1,0 +1,60 @@
+[
+  {
+    "name": "COST_V2_TEST-account-main-pool-store-2-0-441c7c63-8cc",
+    "branchId": "a151651ee751eba0",
+    "endpoint": "Accounts",
+    "id": "0c2b9cbac7122e04",
+    "origin": "http://test.plugin-erp.com:2346",
+    "values": {
+      "englishName": "COST_V2_TEST-account-main-pool-store-2-0-441c7c63-8cc",
+      "code": "63821113",
+      "notes": "Owned Store test fixture",
+      "nature": "Debit",
+      "level": 1,
+      "isDistributable": false,
+      "type": "Main",
+      "prevDebit": 0,
+      "previousBalances": [],
+      "arabicName": "COST_V2_TEST-account-main-pool-store-2-0-441c7c63-8cc",
+      "isSharedBetweenBranches": false,
+      "prevCredit": 0,
+      "finalAccountType": "Budget"
+    }
+  },
+  {
+    "name": "COST_V2_TEST-account-sub-store-2-441c7c63-8cc",
+    "branchId": "a151651ee751eba0",
+    "endpoint": "Accounts",
+    "id": "d309100229d74d5b",
+    "origin": "http://test.plugin-erp.com:2346",
+    "values": {
+      "englishName": "COST_V2_TEST-account-sub-store-2-441c7c63-8cc",
+      "code": "6382111301",
+      "notes": "Owned Store test fixture",
+      "nature": "Debit",
+      "level": 2,
+      "isDistributable": false,
+      "type": "Sub",
+      "prevDebit": 0,
+      "parentId": "0c2b9cbac7122e04",
+      "previousBalances": [],
+      "arabicName": "COST_V2_TEST-account-sub-store-2-441c7c63-8cc",
+      "isSharedBetweenBranches": false,
+      "prevCredit": 0,
+      "finalAccountType": "Budget"
+    }
+  },
+  {
+    "name": "COST_V2_TEST-store-2-441c7c63-8cc",
+    "branchId": "a151651ee751eba0",
+    "endpoint": "Stores",
+    "id": "9e484a014284f2d1",
+    "origin": "http://test.plugin-erp.com:2346",
+    "values": {
+      "accountId": "d309100229d74d5b",
+      "arabicName": "COST_V2_TEST-store-2-441c7c63-8cc",
+      "englishName": "COST_V2_TEST-store-2-441c7c63-8cc",
+      "notes": "Owned Store test fixture"
+    }
+  }
+]

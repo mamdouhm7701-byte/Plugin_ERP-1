@@ -1,0 +1,63 @@
+package Purches;
+
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+public final class CostV2FixturePrefixTest {
+    @org.testng.annotations.Test
+    public void linkedScopeCannotReplayTheFullLifecycleOrUseDirectPurchasing() {
+        String before=System.getProperty("costv2.purchase.scope");
+        try {
+            System.clearProperty("costv2.purchase.scope");
+            org.testng.Assert.assertFalse(CostV2PurchaseLifecycle.linkedReceiptOnly(true));
+            System.setProperty("costv2.purchase.scope","linked-only");
+            org.testng.Assert.assertTrue(CostV2PurchaseLifecycle.linkedReceiptOnly(false));
+            org.testng.Assert.expectThrows(IllegalArgumentException.class,()->CostV2PurchaseLifecycle.linkedReceiptOnly(true));
+            System.setProperty("costv2.purchase.scope","unknown");
+            org.testng.Assert.expectThrows(IllegalArgumentException.class,()->CostV2PurchaseLifecycle.linkedReceiptOnly(false));
+        } finally {
+            if(before==null)System.clearProperty("costv2.purchase.scope");else System.setProperty("costv2.purchase.scope",before);
+        }
+    }
+    @Test
+    public void customPrefixKeepsOwnershipAndCleanup() {
+        var api = new PurchaseFixtureApiStub();
+        var data = new PurchaseTestData(api.driver(),"c05c05c0-123","COST_V2_TEST-");
+        var unit = data.unit(1);
+        Assert.assertTrue(unit.name().startsWith("COST_V2_TEST-"));
+        Assert.assertTrue(data.owns(unit,data.read(unit)));
+        data.close();
+        Assert.assertTrue(api.records.isEmpty());
+    }
+    @Test
+    public void customPrefixCanResumeOwnedJournal() throws Exception {
+        var api = new PurchaseFixtureApiStub();
+        var original = new PurchaseTestData(api.driver(),"c05c05c0-125","COST_V2_TEST-");
+        var unit = original.unit(1);
+        var resumed = PurchaseTestData.resume(api.driver(),"c05c05c0-125","COST_V2_TEST-");
+        Assert.assertTrue(resumed.owns(unit,resumed.read(unit)));
+        resumed.close();
+        Assert.assertTrue(api.records.isEmpty());
+    }
+    @Test
+    public void rejectsUnrecognizedPrefixBeforeBrowserAccess() {
+        Assert.expectThrows(IllegalArgumentException.class,
+                () -> new PurchaseTestData(null,"c05c05c0-124","UNOWNED-"));
+    }
+
+    @Test
+    public void recoveredStoreReuseDoesNotCreateDuplicateAccountsOrWarehouse() throws Exception {
+        var api = new PurchaseFixtureApiStub();
+        var original = new PurchaseTestData(api.driver(), "c05c05c0-126", "COST_V2_TEST-");
+        var store = original.store(1);
+        var resumed = PurchaseTestData.resume(api.driver(), "c05c05c0-126", "COST_V2_TEST-");
+        resumed.reuseRecoveredStore(1, store);
+        int before = api.records.size();
+        Assert.assertEquals(resumed.store(1).id(), store.id());
+        Assert.assertEquals(api.records.size(), before, "Reusing a journaled warehouse must not create new accounts");
+        Assert.expectThrows(IllegalArgumentException.class, () -> resumed.reuseRecoveredStore(1,
+                new PurchaseTestData.Record("Stores", "unowned", "COST_V2_TEST-unowned", java.util.Map.of())));
+        resumed.close();
+        Assert.assertTrue(api.records.isEmpty());
+    }
+}

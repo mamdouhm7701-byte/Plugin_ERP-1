@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Cost V2 local contracts" parallel="none">
+  <test name="Offline isolation and calculation contracts">
+    <classes>
+      <class name="CostCalculationV2.CostOracleTest"/>
+      <class name="CostCalculationV2.OpeningInitializationOracleTest"/>
+      <class name="Purches.CostV2FixturePrefixTest"/>
+      <class name="Invoice.CostV2SalesPrefixTest"/>
+      <class name="StoreTest.CostV2OpeningVoucherPrefixTest"/>
+      <class name="SuiteSupport.CostV2SuiteContractTest"/>
+      <class name="SuiteSupport.CostV2OpeningSelectionTest"/>
+      <class name="Purches.CostV2ExecutionIndexTest"/>
+      <class name="SuiteSupport.CostV2TargetTest"/>
+      <class name="SuiteSupport.BusinessBranchCleanupTest"/>
+    </classes>
+  </test>
+</suite>

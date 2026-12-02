@@ -1,0 +1,11 @@
+{
+  "mode": "Read-only unauthenticated browser GET; no credentials or transaction",
+  "console": [
+    "http://test.plugin-erp.com:2346/#/login - Access to fetch at 'http://api.test.plugin-erp.com:2345/Users/auth' from origin 'http://test.plugin-erp.com:2346' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "http://api.test.plugin-erp.com:2345/Users/auth - Failed to load resource: net::ERR_FAILED"
+  ],
+  "browserProbe": {
+    "error": "TypeError: Failed to fetch",
+    "failed": true
+  }
+}

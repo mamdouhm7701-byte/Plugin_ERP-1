@@ -1,0 +1,42 @@
+{
+  "costPolicy": "LastPrice",
+  "journal": "85401419-cd0",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-02: prepare cost cases on the ordinary test domain; choose the verification target after the developer change is deployed.",
+    "v2Qualified": false,
+    "verificationTarget": null,
+    "origin": "http://test.plugin-erp.com:15055",
+    "integrationAuthorized": false
+  },
+  "scenario": "sale-two-purchases",
+  "cleanup": "Completed",
+  "differences": [],
+  "branchCleanup": "Completed or no owned branch created",
+  "caseIds": ["CV2-088"],
+  "steps": [
+    {
+      "phase": "after-sale",
+      "derivedInventoryValue": 480,
+      "itemId": "82a8b2b3d4b7c097",
+      "actualUnitCost": 30,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "30",
+      "actualQuantity": 16,
+      "expectedQuantity": "16",
+      "caseIds": ["CV2-088"],
+      "warehouse": 1
+    },
+    {
+      "phase": "saved-sale-cost",
+      "actualUnitCost": 30,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": 30,
+      "actualCOGS": 120,
+      "caseIds": ["CV2-088"],
+      "documentId": "76ece9b6b507f4e8",
+      "expectedCOGS": 120
+    }
+  ],
+  "status": "Scoped numerical checks matched"
+}

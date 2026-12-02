@@ -1,0 +1,44 @@
+{
+  "costPolicy": "LastPrice",
+  "journal": "a1b1945e-dcf",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-02: prepare cost cases on the ordinary test domain; choose the verification target after the developer change is deployed.",
+    "v2Qualified": false,
+    "verificationTarget": null,
+    "origin": "http://test.plugin-erp.com:15055",
+    "integrationAuthorized": false
+  },
+  "scenario": "recreate-purchase",
+  "cleanup": "Completed",
+  "differences": [],
+  "branchCleanup": "Completed or no owned branch created",
+  "caseIds": ["CV2-195"],
+  "steps": [
+    {
+      "phase": "old-purchase-deleted",
+      "derivedInventoryValue": 0,
+      "itemId": "47de344df0ac39fb",
+      "actualUnitCost": 20,
+      "numericalStatus": "Matched",
+      "actualQuantity": 0,
+      "expectedQuantity": "0",
+      "caseIds": ["CV2-195"],
+      "warehouse": 1
+    },
+    {
+      "phase": "replacement-once",
+      "derivedInventoryValue": 200,
+      "itemId": "47de344df0ac39fb",
+      "actualUnitCost": 20,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "20",
+      "actualQuantity": 10,
+      "expectedQuantity": "10",
+      "caseIds": ["CV2-195"],
+      "warehouse": 1
+    }
+  ],
+  "taxPolicy": "NetBased",
+  "status": "Scoped numerical checks matched"
+}

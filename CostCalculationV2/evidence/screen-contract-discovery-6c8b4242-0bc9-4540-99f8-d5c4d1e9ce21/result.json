@@ -1,0 +1,291 @@
+{
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-02: prepare cost cases on the ordinary test domain; choose the verification target after the developer change is deployed.",
+    "v2Qualified": false,
+    "verificationTarget": null,
+    "origin": "http://test.plugin-erp.com:15055",
+    "integrationAuthorized": false
+  },
+  "screens": [{
+    "reports": [],
+    "component": "",
+    "components": [{
+      "functions": [],
+      "name": "SomeComponent",
+      "render": ""
+    }],
+    "route": "/Items/new",
+    "visibleReportLabels": [],
+    "renderExcerpts": [
+      {
+        "term": "Additional",
+        "source": " {\n      name: \"is-rtl\",\n      inline: \"\"\n    },\n    model: {\n      value: _vm.selectedItem.isTaxable,\n      callback: function ($$v) {\n        _vm.$set(_vm.selectedItem, \"isTaxable\", $$v);\n      },\n      expression: \"selectedItem.isTaxable\"\n    }\n  })], 1)], 1) : _vm._e(), _vm.currentBranch.activityType === \"Restaurant\" && _vm.currentBranch.enableAdditionalTax ? _c(\"b-col\", {\n    attrs: {\n      md: \"2\"\n    }\n  }, [_c(\"b-form-group\", {\n    staticClass: \"d-inline\",\n    attrs: {\n      label: _vm.$t(\"isAdditionTaxable\")\n    }\n  }, [_c(\"b-form-checkbox\", {\n    staticClass: \"mr-0 mt-50\",\n    attrs: {\n      name: \"is-rtl\",\n      inline: \"\"\n    },\n    model: {\n      value: _vm.selectedItem.isAdditionalTaxable,\n      callback: function ($$v) {\n        _vm.$set(_vm.selectedItem, \"isAdditionalTaxable\", $$v);\n      },\n      expression: \"selectedItem.isAdditionalTaxable\"\n    }\n  })], 1)], 1) : _vm._e(), _c(\"b-col\", {\n    attrs: {\n      md: \"2\"\n    }\n  }, [_c(\"b-form-group\", {\n    staticClass: \"d-i"
+      },
+      {
+        "term": "Additional",
+        "source": "enableAdditionalTax ? _c(\"b-col\", {\n    attrs: {\n      md: \"2\"\n    }\n  }, [_c(\"b-form-group\", {\n    staticClass: \"d-inline\",\n    attrs: {\n      label: _vm.$t(\"isAdditionTaxable\")\n    }\n  }, [_c(\"b-form-checkbox\", {\n    staticClass: \"mr-0 mt-50\",\n    attrs: {\n      name: \"is-rtl\",\n      inline: \"\"\n    },\n    model: {\n      value: _vm.selectedItem.isAdditionalTaxable,\n      callback: function ($$v) {\n        _vm.$set(_vm.selectedItem, \"isAdditionalTaxable\", $$v);\n      },\n      expression: \"selectedItem.isAdditionalTaxable\"\n    }\n  })], 1)], 1) : _vm._e(), _c(\"b-col\", {\n    attrs: {\n      md: \"2\"\n    }\n  }, [_c(\"b-form-group\", {\n    staticClass: \"d-inline\",\n    attrs: {\n      label: _vm.$t(\"isBalanceItem\")\n    }\n  }, [_c(\"b-form-checkbox\", {\n    staticClass: \"mr-0 mt-50\",\n    attrs: {\n      name: \"is-rtl\",\n      inline: \"\"\n    },\n    on: {\n      change: v => {\n        if (v === true && _vm.selectedItem.mainUnitBarcode.length > 5) {\n          _vm.validateBalancedItem();\n          _vm.sele"
+      },
+      {
+        "term": "Additional",
+        "source": "p\", {\n    staticClass: \"d-inline\",\n    attrs: {\n      label: _vm.$t(\"isAdditionTaxable\")\n    }\n  }, [_c(\"b-form-checkbox\", {\n    staticClass: \"mr-0 mt-50\",\n    attrs: {\n      name: \"is-rtl\",\n      inline: \"\"\n    },\n    model: {\n      value: _vm.selectedItem.isAdditionalTaxable,\n      callback: function ($$v) {\n        _vm.$set(_vm.selectedItem, \"isAdditionalTaxable\", $$v);\n      },\n      expression: \"selectedItem.isAdditionalTaxable\"\n    }\n  })], 1)], 1) : _vm._e(), _c(\"b-col\", {\n    attrs: {\n      md: \"2\"\n    }\n  }, [_c(\"b-form-group\", {\n    staticClass: \"d-inline\",\n    attrs: {\n      label: _vm.$t(\"isBalanceItem\")\n    }\n  }, [_c(\"b-form-checkbox\", {\n    staticClass: \"mr-0 mt-50\",\n    attrs: {\n      name: \"is-rtl\",\n      inline: \"\"\n    },\n    on: {\n      change: v => {\n        if (v === true && _vm.selectedItem.mainUnitBarcode.length > 5) {\n          _vm.validateBalancedItem();\n          _vm.selectedItem.mainUnitBarcode = \"\";\n        } else {\n          _vm.codeLengthNotValid = false;\n"
+      },
+      {
+        "term": "costPrice",
+        "source": "            label: _vm.isRight ? \"unitArabicName\" : \"unitEnglishName\",\n            dir: _vm.isRight ? \"rtl\" : \"ltr\"\n          },\n          on: {\n            \"update:value\": function ($event) {\n              return _vm.$set(item, \"unitId\", $event);\n            },\n            change: v => {\n              item.price = v.salesPrice;\n              item.costPrice = v.costPrice;\n            }\n          }\n        })];\n      }\n    }, {\n      key: \"head(actions)\",\n      fn: function () {\n        return [_c(\"span\")];\n      },\n      proxy: true\n    }, {\n      key: \"cell(actions)\",\n      fn: function ({\n        item\n      }) {\n        return [_c(\"b-button\", {\n          attrs: {\n            size: \"sm\",\n            variant: \"outline-primary\"\n          },\n          on: {\n            click: val => {\n              _vm.buttonType == \"component\" ? _vm.addComponentToItem(item) : _vm.addAdditionToItem(item);\n            }\n          }\n        }, [_c(\"feather-icon\", {\n          attrs: {\n            icon: \"Plu"
+      },
+      {
+        "term": "costPrice",
+        "source": "bel: _vm.isRight ? \"unitArabicName\" : \"unitEnglishName\",\n            dir: _vm.isRight ? \"rtl\" : \"ltr\"\n          },\n          on: {\n            \"update:value\": function ($event) {\n              return _vm.$set(item, \"unitId\", $event);\n            },\n            change: v => {\n              item.price = v.salesPrice;\n              item.costPrice = v.costPrice;\n            }\n          }\n        })];\n      }\n    }, {\n      key: \"head(actions)\",\n      fn: function () {\n        return [_c(\"span\")];\n      },\n      proxy: true\n    }, {\n      key: \"cell(actions)\",\n      fn: function ({\n        item\n      }) {\n        return [_c(\"b-button\", {\n          attrs: {\n            size: \"sm\",\n            variant: \"outline-primary\"\n          },\n          on: {\n            click: val => {\n              _vm.buttonType == \"component\" ? _vm.addComponentToItem(item) : _vm.addAdditionToItem(item);\n            }\n          }\n        }, [_c(\"feather-icon\", {\n          attrs: {\n            icon: \"PlusIcon\"\n       "
+      },
+      {
+        "term": "costPrice",
+        "source": "})], 1), _c(\"g-field\", {\n    attrs: {\n      value: _vm.store.minimumLimit,\n      rules: \"required\",\n      type: \"number\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.store, \"minimumLimit\", $event);\n      }\n    }\n  })], 1), !this.profile.isInvoicePlan ? _c(\"b-col\", {\n    attrs: {\n      \"data-title\": _vm.$t(\"costPrice\"),\n      \"data-intro\": _vm.$t(\"Enter the purchase price of the item\"),\n      \"data-step\": \"16\",\n      md: \"4\"\n    }\n  }, [_c(\"label\", {\n    staticStyle: {\n      \"font-size\": \"14px\",\n      \"margin-bottom\": \"12px\"\n    },\n    attrs: {\n      for: \"costPrice\"\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"costPrice\")) + \" \"), _c(\"feather-icon\", {\n    directives: [{\n      name: \"b-tooltip\",\n      rawName: \"v-b-tooltip.hover\",\n      value: _vm.$t(\"showInfo\"),\n      expression: \"$t('showInfo')\",\n      modifiers: {\n        hover: true\n      }\n    }],\n    staticClass: \"mx-25 clickable\",\n    attrs: {\n      icon: \"InfoIcon\"\n    },\n    on: {\n      clic"
+      },
+      {
+        "term": "manufacturing",
+        "source": "  callback: function ($$v) {\n        _vm.$set(_vm.filter, \"storeId\", $$v);\n      },\n      expression: \"filter.storeId\"\n    }\n  })], 1), this.selectedItem.components.length > 0 && _vm.currentBranch.activityType === \"Restaurant\" ? _c(\"b-col\", {\n    attrs: {\n      \"data-title\": _vm.$t(\"isManufacturingItem\"),\n      \"data-intro\": _vm.$t(\"Is item is not manufacturing item\"),\n      \"data-step\": \"10\",\n      md: \"2\",\n      cols: \"3\"\n    }\n  }, [_c(\"label\", {\n    staticStyle: {\n      \"font-size\": \"14px\",\n      \"margin-bottom\": \"7px\"\n    },\n    attrs: {\n      for: \"isManufacturingItem\"\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"isManufacturingItem\")) + \" \"), _c(\"feather-icon\", {\n    directives: [{\n      name: \"b-tooltip\",\n      rawName: \"v-b-tooltip.hover\",\n      value: _vm.$t(\"showInfo\"),\n      expression: \"$t('showInfo')\",\n      modifiers: {\n        hover: true\n      }\n    }],\n    staticClass: \"mx-25 clickable\",\n    attrs: {\n      icon: \"InfoIcon\"\n    },\n    on: {\n      click: () => {\n        _vm."
+      },
+      {
+        "term": "Manufacturing",
+        "source": "     }\n    },\n    model: {\n      value: _vm.filter.storeId,\n      callback: function ($$v) {\n        _vm.$set(_vm.filter, \"storeId\", $$v);\n      },\n      expression: \"filter.storeId\"\n    }\n  })], 1), this.selectedItem.components.length > 0 && _vm.currentBranch.activityType === \"Restaurant\" ? _c(\"b-col\", {\n    attrs: {\n      \"data-title\": _vm.$t(\"isManufacturingItem\"),\n      \"data-intro\": _vm.$t(\"Is item is not manufacturing item\"),\n      \"data-step\": \"10\",\n      md: \"2\",\n      cols: \"3\"\n    }\n  }, [_c(\"label\", {\n    staticStyle: {\n      \"font-size\": \"14px\",\n      \"margin-bottom\": \"7px\"\n    },\n    attrs: {\n      for: \"isManufacturingItem\"\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"isManufacturingItem\")) + \" \"), _c(\"feather-icon\", {\n    directives: [{\n      name: \"b-tooltip\",\n      rawName: \"v-b-tooltip.hover\",\n      value: _vm.$t(\"showInfo\"),\n      expression: \"$t('showInfo')\",\n      modifiers: {\n        hover: true\n      }\n    }],\n    staticClass: \"mx-25 clickable\",\n    attrs: {\n      ico"
+      },
+      {
+        "term": "Manufacturing",
+        "source": " \"Restaurant\" ? _c(\"b-col\", {\n    attrs: {\n      \"data-title\": _vm.$t(\"isManufacturingItem\"),\n      \"data-intro\": _vm.$t(\"Is item is not manufacturing item\"),\n      \"data-step\": \"10\",\n      md: \"2\",\n      cols: \"3\"\n    }\n  }, [_c(\"label\", {\n    staticStyle: {\n      \"font-size\": \"14px\",\n      \"margin-bottom\": \"7px\"\n    },\n    attrs: {\n      for: \"isManufacturingItem\"\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"isManufacturingItem\")) + \" \"), _c(\"feather-icon\", {\n    directives: [{\n      name: \"b-tooltip\",\n      rawName: \"v-b-tooltip.hover\",\n      value: _vm.$t(\"showInfo\"),\n      expression: \"$t('showInfo')\",\n      modifiers: {\n        hover: true\n      }\n    }],\n    staticClass: \"mx-25 clickable\",\n    attrs: {\n      icon: \"InfoIcon\"\n    },\n    on: {\n      click: () => {\n        _vm.goToStep(10);\n      }\n    }\n  })], 1), _c(\"b-form-group\", [_c(\"b-form-checkbox\", {\n    staticClass: \"custom-control-primary\",\n    attrs: {\n      disabled: _vm.isItemHasTransaction\n    },\n    model: {\n      value: "
+      },
+      {
+        "term": "Manufacturing",
+        "source": ": _vm.$t(\"isManufacturingItem\"),\n      \"data-intro\": _vm.$t(\"Is item is not manufacturing item\"),\n      \"data-step\": \"10\",\n      md: \"2\",\n      cols: \"3\"\n    }\n  }, [_c(\"label\", {\n    staticStyle: {\n      \"font-size\": \"14px\",\n      \"margin-bottom\": \"7px\"\n    },\n    attrs: {\n      for: \"isManufacturingItem\"\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"isManufacturingItem\")) + \" \"), _c(\"feather-icon\", {\n    directives: [{\n      name: \"b-tooltip\",\n      rawName: \"v-b-tooltip.hover\",\n      value: _vm.$t(\"showInfo\"),\n      expression: \"$t('showInfo')\",\n      modifiers: {\n        hover: true\n      }\n    }],\n    staticClass: \"mx-25 clickable\",\n    attrs: {\n      icon: \"InfoIcon\"\n    },\n    on: {\n      click: () => {\n        _vm.goToStep(10);\n      }\n    }\n  })], 1), _c(\"b-form-group\", [_c(\"b-form-checkbox\", {\n    staticClass: \"custom-control-primary\",\n    attrs: {\n      disabled: _vm.isItemHasTransaction\n    },\n    model: {\n      value: _vm.selectedItem.isManufacturingItem,\n      callback: functio"
+      },
+      {
+        "term": "subUnits",
+        "source": ": () => {\n        _vm.addUnitToItem();\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.isUnitUpdated === true ? _vm.$t(\"edit\") : _vm.$t(\"addUnit\")) + \" \")])], 1)], 1), _c(\"b-row\", [_c(\"b-col\", {\n    staticClass: \"medium-window\",\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"g-table\", {\n    ref: \"items-table\",\n    attrs: {\n      items: _vm.selectedItem.subUnits,\n      columns: _vm.unitTableColumns,\n      noAction: true,\n      perPage: \"25\",\n      createButton: {\n        visiable: false,\n        text: _vm.$t(\"addUnit\")\n      },\n      searchInput: {\n        visiable: true\n      },\n      \"hide-options\": true\n    },\n    on: {\n      \"on-create\": () => {\n        _vm.addUnitToItem();\n      }\n    },\n    scopedSlots: _vm._u([{\n      key: \"actions\",\n      fn: function ({\n        item\n      }) {\n        return [_c(\"div\", {\n          staticClass: \"text-nowrap\"\n        }, [_c(\"b-button\", {\n          directives: [{\n            name: \"b-tooltip\",\n            rawName: \"v-b-tooltip.hover.top\",\n            v"
+      },
+      {
+        "term": "conversionRate",
+        "source": "      field: \"select\",\n      options: _vm.units,\n      label: _vm.isRight ? \"arabicName\" : \"englishName\",\n      disabled: _vm.isUnitUpdated === true\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.unitItem, \"unitId\", $event);\n      }\n    }\n  })], 1)], 1), _c(\"b-col\", {\n    attrs: {\n      \"data-title\": _vm.$t(\"conversionRate\"),\n      \"data-intro\": _vm.$t(\"Enter the smallest number of units in the larger unit\"),\n      \"data-step\": \"20\",\n      md: \"4\"\n    }\n  }, [_c(\"label\", {\n    staticStyle: {\n      \"font-size\": \"14px\",\n      \"margin-bottom\": \"12px\"\n    },\n    attrs: {\n      for: \"conversionRate\"\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"conversionRate\")) + \" \"), _c(\"feather-icon\", {\n    directives: [{\n      name: \"b-tooltip\",\n      rawName: \"v-b-tooltip.hover\",\n      value: _vm.$t(\"showInfo\"),\n      expression: \"$t('showInfo')\",\n      modifiers: {\n        hover: true\n      }\n    }],\n    staticClass: \"mx-25 clickable\",\n    attrs: {\n      icon: \"InfoI"
+      },
+      {
+        "term": "conversionRate",
+        "source": " }\n  })], 1)], 1), _c(\"b-col\", {\n    attrs: {\n      \"data-title\": _vm.$t(\"conversionRate\"),\n      \"data-intro\": _vm.$t(\"Enter the smallest number of units in the larger unit\"),\n      \"data-step\": \"20\",\n      md: \"4\"\n    }\n  }, [_c(\"label\", {\n    staticStyle: {\n      \"font-size\": \"14px\",\n      \"margin-bottom\": \"12px\"\n    },\n    attrs: {\n      for: \"conversionRate\"\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"conversionRate\")) + \" \"), _c(\"feather-icon\", {\n    directives: [{\n      name: \"b-tooltip\",\n      rawName: \"v-b-tooltip.hover\",\n      value: _vm.$t(\"showInfo\"),\n      expression: \"$t('showInfo')\",\n      modifiers: {\n        hover: true\n      }\n    }],\n    staticClass: \"mx-25 clickable\",\n    attrs: {\n      icon: \"InfoIcon\"\n    },\n    on: {\n      click: () => {\n        _vm.goToStep(20);\n      }\n    }\n  })], 1), _c(\"g-field\", {\n    attrs: {\n      value: _vm.unitItem.conversionRate,\n      type: \"number\",\n      disabled: _vm.isUnitUpdated === true\n    },\n    on: {\n      \"update:value\": functio"
+      },
+      {
+        "term": "conversionRate",
+        "source": "a-title\": _vm.$t(\"conversionRate\"),\n      \"data-intro\": _vm.$t(\"Enter the smallest number of units in the larger unit\"),\n      \"data-step\": \"20\",\n      md: \"4\"\n    }\n  }, [_c(\"label\", {\n    staticStyle: {\n      \"font-size\": \"14px\",\n      \"margin-bottom\": \"12px\"\n    },\n    attrs: {\n      for: \"conversionRate\"\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"conversionRate\")) + \" \"), _c(\"feather-icon\", {\n    directives: [{\n      name: \"b-tooltip\",\n      rawName: \"v-b-tooltip.hover\",\n      value: _vm.$t(\"showInfo\"),\n      expression: \"$t('showInfo')\",\n      modifiers: {\n        hover: true\n      }\n    }],\n    staticClass: \"mx-25 clickable\",\n    attrs: {\n      icon: \"InfoIcon\"\n    },\n    on: {\n      click: () => {\n        _vm.goToStep(20);\n      }\n    }\n  })], 1), _c(\"g-field\", {\n    attrs: {\n      value: _vm.unitItem.conversionRate,\n      type: \"number\",\n      disabled: _vm.isUnitUpdated === true\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.unitItem, \"conv"
+      },
+      {
+        "term": "requiredQuantity",
+        "source": "\"\n        }, [_vm._v(_vm._s(_vm.isRight ? item.unitArabicName : item.unitEnglishName))])];\n      }\n    }, {\n      key: \"cell(quantity)\",\n      fn: function ({\n        item\n      }) {\n        return [_c(\"div\", {\n          staticClass: \"text-nowrap\"\n        }, [_c(\"g-field\", {\n          staticClass: \"my-0\",\n          attrs: {\n            value: item.requiredQuantity,\n            type: \"number\",\n            size: \"sm\",\n            rules: \"required|min_value:0.00001\"\n          },\n          on: {\n            \"update:value\": function ($event) {\n              return _vm.$set(item, \"requiredQuantity\", $event);\n            },\n            input: v => {\n              item.requiredQuantity = parseFloat(v);\n              item.totalCostPrice = _vm.fraction(item.requiredQuantity * item.costPrice);\n            }\n          }\n        })], 1)];\n      }\n    }, {\n      key: \"cell(notes)\",\n      fn: function ({\n        item\n      }) {\n        return [_c(\"div\", {\n          staticClass: \"text-nowrap\"\n        "
+      },
+      {
+        "term": "requiredQuantity",
+        "source": ": \"text-nowrap\"\n        }, [_c(\"g-field\", {\n          staticClass: \"my-0\",\n          attrs: {\n            value: item.requiredQuantity,\n            type: \"number\",\n            size: \"sm\",\n            rules: \"required|min_value:0.00001\"\n          },\n          on: {\n            \"update:value\": function ($event) {\n              return _vm.$set(item, \"requiredQuantity\", $event);\n            },\n            input: v => {\n              item.requiredQuantity = parseFloat(v);\n              item.totalCostPrice = _vm.fraction(item.requiredQuantity * item.costPrice);\n            }\n          }\n        })], 1)];\n      }\n    }, {\n      key: \"cell(notes)\",\n      fn: function ({\n        item\n      }) {\n        return [_c(\"div\", {\n          staticClass: \"text-nowrap\"\n        }, [_c(\"g-field\", {\n          staticClass: \"my-0\",\n          attrs: {\n            size: \"sm\",\n            id: \"textarea\",\n            value: item.notes,\n            label: \"Notes\"\n          },\n          on: {\n            \"update:val"
+      },
+      {
+        "term": "requiredQuantity",
+        "source": "rs: {\n            value: item.requiredQuantity,\n            type: \"number\",\n            size: \"sm\",\n            rules: \"required|min_value:0.00001\"\n          },\n          on: {\n            \"update:value\": function ($event) {\n              return _vm.$set(item, \"requiredQuantity\", $event);\n            },\n            input: v => {\n              item.requiredQuantity = parseFloat(v);\n              item.totalCostPrice = _vm.fraction(item.requiredQuantity * item.costPrice);\n            }\n          }\n        })], 1)];\n      }\n    }, {\n      key: \"cell(notes)\",\n      fn: function ({\n        item\n      }) {\n        return [_c(\"div\", {\n          staticClass: \"text-nowrap\"\n        }, [_c(\"g-field\", {\n          staticClass: \"my-0\",\n          attrs: {\n            size: \"sm\",\n            id: \"textarea\",\n            value: item.notes,\n            label: \"Notes\"\n          },\n          on: {\n            \"update:value\": function ($event) {\n              return _vm.$set(item, \"notes\", $event);\n         "
+      },
+      {
+        "term": "components",
+        "source": "`,\n            icon: \"TrashIcon\",\n            stroke: \"red\"\n          }\n        })], 1) : _vm._e()], 1)];\n      }\n    }], null, false, 695623079)\n  })], 1)], 1)], 1)], 1) : _vm._e(), !_vm.isHesbaClient && (_vm.currentBranch.activityType === \"Restaurant\" || _vm.selectedItem.type === \"PerfectlyMade\") ? _c(\"b-tab\", {\n    attrs: {\n      title: _vm.$t(\"components\")\n    }\n  }, [_c(\"b-card\", {\n    attrs: {\n      \"border-variant\": \"primary\"\n    }\n  }, [_c(\"b-row\", {\n    staticClass: \"justify-content-between\"\n  }, [_c(\"b-col\", {\n    attrs: {\n      cols: \"3\",\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      dir: _vm.isRight ? \"rtl\" : \"ltr\",\n      field: \"select\",\n      name: \"stores\",\n      disabled: _vm.selectedItem.components.length > 0 || _vm.id && _vm.selectedItem.componentsStoreId && _vm.selectedItem.components.length > 0,\n      \"label-text\": \"store\",\n      options: _vm.selectedItem.stores,\n      label: _vm.isRight ? \"storeArabicName\" : \"storeEnglishName\"\n    },\n    on: {\n      "
+      },
+      {
+        "term": "components",
+        "source": "b-card\", {\n    attrs: {\n      \"border-variant\": \"primary\"\n    }\n  }, [_c(\"b-row\", {\n    staticClass: \"justify-content-between\"\n  }, [_c(\"b-col\", {\n    attrs: {\n      cols: \"3\",\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      dir: _vm.isRight ? \"rtl\" : \"ltr\",\n      field: \"select\",\n      name: \"stores\",\n      disabled: _vm.selectedItem.components.length > 0 || _vm.id && _vm.selectedItem.componentsStoreId && _vm.selectedItem.components.length > 0,\n      \"label-text\": \"store\",\n      options: _vm.selectedItem.stores,\n      label: _vm.isRight ? \"storeArabicName\" : \"storeEnglishName\"\n    },\n    on: {\n      change: v => {\n        _vm.selectedItem.componentsStoreId = v.id;\n      }\n    },\n    model: {\n      value: _vm.filter.storeId,\n      callback: function ($$v) {\n        _vm.$set(_vm.filter, \"storeId\", $$v);\n      },\n      expression: \"filter.storeId\"\n    }\n  })], 1), this.selectedItem.components.length > 0 && _vm.currentBranch.activityType === \"Restaurant\" ? _c(\"b-col\", {\n    a"
+      },
+      {
+        "term": "components",
+        "source": "mary\"\n    }\n  }, [_c(\"b-row\", {\n    staticClass: \"justify-content-between\"\n  }, [_c(\"b-col\", {\n    attrs: {\n      cols: \"3\",\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      dir: _vm.isRight ? \"rtl\" : \"ltr\",\n      field: \"select\",\n      name: \"stores\",\n      disabled: _vm.selectedItem.components.length > 0 || _vm.id && _vm.selectedItem.componentsStoreId && _vm.selectedItem.components.length > 0,\n      \"label-text\": \"store\",\n      options: _vm.selectedItem.stores,\n      label: _vm.isRight ? \"storeArabicName\" : \"storeEnglishName\"\n    },\n    on: {\n      change: v => {\n        _vm.selectedItem.componentsStoreId = v.id;\n      }\n    },\n    model: {\n      value: _vm.filter.storeId,\n      callback: function ($$v) {\n        _vm.$set(_vm.filter, \"storeId\", $$v);\n      },\n      expression: \"filter.storeId\"\n    }\n  })], 1), this.selectedItem.components.length > 0 && _vm.currentBranch.activityType === \"Restaurant\" ? _c(\"b-col\", {\n    attrs: {\n      \"data-title\": _vm.$t(\"isManufacturingI"
+      },
+      {
+        "term": "removeUnitFromTable",
+        "source": "         expression: \"$t('delete')\",\n            modifiers: {\n              hover: true,\n              top: true\n            }\n          }],\n          staticClass: \"btn-icon\",\n          attrs: {\n            variant: \"flat-secondary\",\n            size: \"sm\"\n          },\n          on: {\n            click: function ($event) {\n              return _vm.removeUnitFromTable(item);\n            }\n          }\n        }, [_c(\"feather-icon\", {\n          staticClass: \"clickable\",\n          attrs: {\n            id: `invoice-row-${item.id}-delete-icon`,\n            icon: \"TrashIcon\",\n            stroke: \"red\"\n          }\n        })], 1) : _vm._e()], 1)];\n      }\n    }], null, false, 695623079)\n  })], 1)], 1)], 1)], 1) : _vm._e(), !_vm.isHesbaClient && (_vm.currentBranch.activityType === \"Restaurant\" || _vm.selectedItem.type === \"PerfectlyMade\") ? _c(\"b-tab\", {\n    attrs: {\n      title: _vm.$t(\"components\")\n    }\n  }, [_c(\"b-card\", {\n    attrs: {\n      \"border-variant\": \"primary\"\n    }\n  }, [_c(\"b-row"
+      },
+      {
+        "term": "editUnit",
+        "source": "           expression: \"$t('edit')\",\n            modifiers: {\n              hover: true,\n              top: true\n            }\n          }],\n          staticClass: \"btn-icon\",\n          attrs: {\n            variant: \"flat-secondary\",\n            size: \"sm\"\n          },\n          on: {\n            click: function ($event) {\n              return _vm.editUnit(item);\n            }\n          }\n        }, [_c(\"feather-icon\", {\n          staticClass: \"clickable\",\n          attrs: {\n            id: `invoice-row-${item.id}-preview-icon`,\n            icon: \"EditIcon\"\n          }\n        })], 1), item.isUsed !== true ? _c(\"b-button\", {\n          directives: [{\n            name: \"b-tooltip\",\n            rawName: \"v-b-tooltip.hover.top\",\n            value: _vm.$t(\"delete\"),\n            expression: \"$t('delete')\",\n            modifiers: {\n              hover: true,\n              top: true\n            }\n          }],\n          staticClass: \"btn-icon\",\n          attrs: {\n            variant: \"flat-sec"
+      }
+    ],
+    "pageFunctions": [
+      {
+        "key": "storeTableColumns",
+        "group": "computed",
+        "source": "storeTableColumns() {\n      return [{\n        key: this.isRight ? 'storeArabicName' : 'storeEnglishName',\n        label: this.$t('store'),\n        sortable: false\n      }, {\n        key: 'itemPlace',\n        label: this.$t('itemPlace'),\n        sortable: false\n      }, {\n        key: 'openingBalance',\n        label: this.$t('openingBalance'),\n        sortable: true,\n        type: 'number',\n        footer: () => this.fraction(this.totalOpeningBalance),\n        tdClass: this.currentBranch.activityType !== 'CarShowroom' && !this.profile.isInvoicePlan ? '' : 'd-none',\n        thClass: this.currentBranch.activityType !== 'CarShowroom' && !this.profile.isInvoicePlan ? '' : 'd-none'\n      }, {\n        key: 'currentBalance',\n        label: this.$t('currentBalance'),\n        sortable: false,\n        type: 'number',\n        footer: () => this.fraction(this.totalCurrentBalance)\n      }, {\n        key: 'minimumLimit',\n        label: this.$t('minimumLimit'),\n        sortable: false,\n        type: 'number'\n      }, {\n        key: 'costPrice',\n        label: this.$t('costPrice'),\n        sortable: false,\n        tdClass: !this.profile.isInvoicePlan ? '' : 'd-none',\n        thClass: !this.profile.isInvoicePlan ? '' : 'd-none',\n        type: 'number'\n      }, {\n        key: 'actions'\n      }];\n    }"
+      },
+      {
+        "key": "unitTableColumns",
+        "group": "computed",
+        "source": "unitTableColumns() {\n      return [{\n        key: this.isRight ? 'unitArabicName' : 'unitEnglishName',\n        label: this.$t('unit'),\n        sortable: true\n      }, {\n        key: 'conversionRate',\n        label: this.$t('conversionRate'),\n        sortable: true,\n        type: 'number'\n      }, {\n        key: 'barcode',\n        label: this.$t('barcode'),\n        sortable: true\n      }, {\n        key: 'minSalesPrice',\n        label: this.$t('minSalesPrice'),\n        sortable: true,\n        type: 'number'\n      }, {\n        key: 'salesPrice',\n        label: this.$t('salesPrice'),\n        sortable: true,\n        type: 'number'\n      }, {\n        key: 'maxSalesPrice',\n        label: this.$t('maxSalesPrice'),\n        sortable: true,\n        type: 'number'\n      }, {\n        key: 'actions'\n      }];\n    }"
+      },
+      {
+        "key": "componentsTableColumns",
+        "group": "computed",
+        "source": "componentsTableColumns() {\n      return [{\n        key: this.isRight ? 'componentArabicName' : 'componentEnglishName',\n        label: this.$t('components')\n      }, {\n        key: 'mainUnitId',\n        label: this.$t('unit'),\n        sortable: true\n      }, {\n        key: 'quantity',\n        label: this.$t('requiredQuantity'),\n        type: 'number'\n      }, {\n        key: 'costPrice',\n        label: this.$t('costPrice'),\n        type: 'number'\n      }, {\n        key: 'totalCostPrice',\n        label: this.$t('total'),\n        type: 'number'\n      }, {\n        key: 'notes',\n        label: this.$t('notes')\n      }, {\n        key: 'actions'\n      }];\n    }"
+      },
+      {
+        "key": "allItemUnits",
+        "group": "computed",
+        "source": "allItemUnits() {\n      const subUnits = (this.selectedItem.subUnits || []).map(u => {\n        const full = this.units.find(x => x.id === u.unitId);\n        return {\n          ...u,\n          unitArabicName: full?.arabicName || '',\n          unitEnglishName: full?.englishName || ''\n        };\n      });\n      const mainUnit = this.units.find(x => x.id === this.selectedItem.mainUnitId);\n      if (mainUnit) {\n        subUnits.push({\n          unitId: mainUnit.id,\n          unitArabicName: mainUnit.arabicName,\n          unitEnglishName: mainUnit.englishName,\n          conversionRate: 1,\n          isMain: true\n        });\n      }\n      return subUnits;\n    }"
+      },
+      {
+        "key": "isAllowedPeriod",
+        "group": "methods",
+        "source": "isAllowedPeriod(transactionDate) {\n      // if !enableClosedPeriod\n      if (!this.currentBranch.enableClosedPeriod) {\n        return true;\n      }\n      // if user can skipClosedPeriod\n      if (this.$can('skipClosedPeriod')) {\n        return true;\n      }\n      // enableClosedPeriod && user cann't skipClosedPeriod\n      const fromDate = new Date(this.currentBranch.closedPeriodFromDate);\n      const toDate = new Date(this.currentBranch.closedPeriodToDate);\n      const tranDate = new Date(transactionDate);\n      fromDate.setHours(0, 0, 0, 0);\n      toDate.setHours(23, 59, 59, 999);\n      tranDate.setHours(0, 0, 0, 0);\n      const isInClosedPeriod = tranDate >= fromDate && tranDate <= toDate;\n      return !isInClosedPeriod;\n    }"
+      },
+      {
+        "key": "validateDiscount",
+        "group": "methods",
+        "source": "validateDiscount(v, item) {\n      if (v < 0) {\n        item.discountValue = 0;\n      }\n    }"
+      },
+      {
+        "key": "confirmAction",
+        "group": "methods",
+        "source": "confirmAction(data, confirmCallback, cancelCallback) {\n      const {\n        title,\n        text,\n        html,\n        type,\n        confirmText,\n        cancelText\n      } = data;\n      this.$swal({\n        title: title || this.$t('Are you sure?'),\n        html: html || text,\n        icon: type || 'warning',\n        showCancelButton: true,\n        confirmButtonText: confirmText || this.$t('Yes!'),\n        cancelButtonText: cancelText || this.$t('Cancel'),\n        customClass: {\n          confirmButton: 'btn btn-primary',\n          cancelButton: 'btn btn-outline-danger ml-1'\n        },\n        buttonsStyling: false\n      }).then(result => {\n        if (result.isConfirmed) {\n          if (confirmCallback) confirmCallback();\n        } else if (result.isDismissed) {\n          if (cancelCallback) cancelCallback();\n        }\n      });\n    }"
+      },
+      {
+        "key": "confirmActionAdd",
+        "group": "methods",
+        "source": "confirmActionAdd(data, callbackFn) {\n      const {\n        title,\n        text,\n        type,\n        confirmText,\n        cancelText\n      } = data;\n      this.$swal({\n        title: title || this.$t('codeIsNotExsist'),\n        text: text,\n        icon: type || 'warning',\n        showCancelButton: true,\n        confirmButtonText: confirmText || this.$t('Yes!'),\n        cancelButtonText: cancelText || this.$t('Cancel'),\n        customClass: {\n          confirmButton: 'btn btn-primary',\n          cancelButton: 'btn btn-outline-danger ml-1'\n        },\n        buttonsStyling: false\n      }).then(result => {\n        if (result.value) {\n          if (callbackFn) callbackFn();\n        }\n      });\n    }"
+      },
+      {
+        "key": "confirmActivate",
+        "group": "methods",
+        "source": "confirmActivate(data, callbackFn) {\n      const {\n        title,\n        text,\n        type,\n        confirmText,\n        cancelText\n      } = data;\n      this.$swal({\n        title: title || this.$t('Are you sure?'),\n        text: text,\n        icon: type || 'warning',\n        showCancelButton: true,\n        confirmButtonText: confirmText || this.$t('Yes!'),\n        cancelButtonText: cancelText || this.$t('Cancel'),\n        customClass: {\n          confirmButton: 'btn btn-primary',\n          cancelButton: 'btn btn-outline-danger ml-1'\n        },\n        buttonsStyling: false\n      }).then(result => {\n        if (result.value) {\n          if (callbackFn) callbackFn();\n        }\n      });\n    }"
+      },
+      {
+        "key": "confirmActionTechSupport",
+        "group": "methods",
+        "source": "confirmActionTechSupport(data, callbackFn) {\n      const {\n        title,\n        text,\n        type,\n        confirmText,\n        cancelText\n      } = data;\n      this.$swal({\n        title: title,\n        text: text,\n        icon: type || 'warning',\n        showCancelButton: true,\n        confirmButtonText: confirmText || this.$t('Yes!'),\n        cancelButtonText: cancelText || this.$t('Cancel'),\n        customClass: {\n          confirmButton: 'btn btn-primary',\n          cancelButton: 'btn btn-outline-danger ml-1'\n        },\n        buttonsStyling: false\n      }).then(result => {\n        if (result.value) {\n          if (callbackFn) callbackFn();\n        }\n      });\n    }"
+      },
+      {
+        "key": "addComponentMFun",
+        "group": "methods",
+        "source": "addComponentMFun() {\n      if (this.filter.storeId) {\n        this.buttonType = 'component';\n        this.$refs['search-modal'].show();\n      } else {\n        this.doneAlert({\n          text: this.$t('selectStore'),\n          type: 'warning'\n        });\n        return;\n      }\n    }"
+      },
+      {
+        "key": "allowedUnits",
+        "group": "methods",
+        "source": "allowedUnits(item, option) {\n      return !this.selectedItem.components.filter(i => i !== item).some(i => i.unitId === option.unitId && i.itemId === option.itemId);\n    }"
+      },
+      {
+        "key": "getData",
+        "group": "methods",
+        "source": "getData() {\n      this.get({\n        url: 'Items',\n        id: this.id\n      }).then(data => {\n        this.selectedItem = data;\n        this.selectedItem.offers?.forEach(offer => {\n          offer.branchNames = this.formatOfferBranchNames(offer);\n        });\n        this.selectedItem.discounts?.forEach(discount => {\n          discount.branchNames = this.formatOfferBranchNames(discount);\n        });\n        data.stores.forEach(item => {\n          item.id = item.storeId;\n          const res = this.storesData.find(v => v.id === item.storeId);\n          item.storeArabicName = res.arabicName;\n          item.storeEnglishName = res.englishName;\n        });\n        if (this.selectedItem.offers?.length > 0) {\n          this.offersAndDiscountsSelected = 'Offers';\n        }\n        if (this.selectedItem.discounts?.length > 0) {\n          this.offersAndDiscountsSelected = 'Discounts';\n        }\n        if (this.selectedItem.imageUrl) {\n          if (this.selectedItem.imageUrl.startsWith('https')) {\n            this.url = `${this.selectedItem.imageUrl}`;\n          } else {\n            this.url = `${this.baseUrl}${this.selectedItem.imageUrl}`;\n          }\n        } else {\n          this.url = 'default_image.jpg';\n        }\n        this.selectedItem.stores.forEach(item => {\n          this.totalOpeningBalance += item.openingBalance;\n          this.totalCurrentBalance += item.currentBalance;\n        });\n        if (this.selectedItem.type === 'PerfectlyMade') {\n          this.isPerfectly = true;\n        } else {\n          this.isPerfectly = false;\n        }\n        this.filter.storeId = data.componentsStoreId ? data.componentsStoreId : null;\n        this.selectedItem.components.forEach(ele => {\n          const res = this.units.find(v => v.id === ele.unitId);\n          ele.units = ele.subUnits;\n          ele.unitArabicName = res.arabicName;\n          ele.unitEnglishName = res.englishName;\n        });\n        const subUnitUsed = this.selectedItem.subUnits.filter(x => x.isUsed == true);\n        if (subUnitUsed.length > 0) {\n          this.disableSubUnit = true;\n        }\n      }).then(() => {\n        const storeIds = this.selectedItem.stores.map(x => x.storeId).join(\",\");\n        this.get({\n          url: `Branches/branchStores?StoreIds=${storeIds}`\n        }).then(data => {\n          this.branchesList = data;\n        });\n      });\n    }"
+      },
+      {
+        "key": "loadUnits",
+        "group": "methods",
+        "source": "loadUnits() {\n      this.get({\n        url: 'Units/lookup'\n      }).then(data => {\n        this.freeItemUnits = data;\n      });\n    }"
+      },
+      {
+        "key": "addStoreToItem",
+        "group": "methods",
+        "source": "addStoreToItem() {\n      let msg = '';\n      if (this.store.openingBalance < 0) msg = 'openingBalanceMustBeMoreThanZero';else if (this.store.minimumLimit < 0) msg = 'minimumLimitMustBeMoreThanZero';else if (this.store.costPrice < 0) msg = 'costPriceMustBeMoreThanZero';\n      if (msg) {\n        this.doneAlert({\n          text: this.$t(msg),\n          type: 'error'\n        });\n        return;\n      }\n      if (this.store.id) {\n        if (this.selectedItem.stores.length > 0) {\n          if (this.selectedItem.stores.find(s => s.storeId === this.store.id) && !this.store.storeId) {\n            this.doneAlert({\n              text: this.$t('canNotRepeatTheSameStore'),\n              type: 'error'\n            });\n            return;\n          }\n          if (this.selectedItem.stores.find(s => s.storeId === this.store.oldId) && this.store.storeId) {\n            const index = this.selectedItem.stores.findIndex(s => s.storeId === this.store.oldId);\n            // delete this.store.id;\n            const resStore = this.storesData.find(v => v.id === this.store.id);\n            this.store.storeArabicName = resStore.arabicName;\n            this.store.storeEnglishName = resStore.englishName;\n            this.store.arabicName = resStore.arabicName;\n            this.store.englishName = resStore.englishName;\n            this.store.storeId = resStore.id;\n            this.store.id = resStore.id;\n            if (this.validateStorageItem === false) {\n              this.store.currentBalance = this.store.openingBalance;\n            }\n            this.$set(this.selectedItem.stores, index, this.store);\n            this.totalOpeningBalance -= this.oldStoreOpeningBalance;\n            this.totalCurrentBalance -= this.oldStoreCurrentBalance; // added\n            this.totalOpeningBalance += parseFloat(this.store.openingBalance);\n            this.store.currentBalance = this.store.currentBalance; // added\n            this.totalCurrentBalance += parseFloat(this.store.currentBalance); // added\n            this.initStore();\n            this.validateItem = false;\n            this.validatePurchItem = false;\n            this.validateStorageItem = false;\n            return;\n          }\n        }\n        if (this.store.id !== null && !this.store.storeId) {\n          const res = this.storesData.find(v => v.id === this.store.id);\n          this.store.storeArabicName = res.arabicName;\n          this.store.storeEnglishName = res.englishName;\n          this.store.storeId = res.id;\n          this.store.id = res.id;\n        }\n        this.store.currentBalance = this.store.openingBalance;\n        // delete this.store.id;\n        this.selectedItem.stores.push({\n          ...this.store,\n          openingBalance: this.store.openingBalance,\n          currentBalance: this.store.openingBalance\n        });\n        this.totalOpeningBalance += parseFloat(this.store.openingBalance);\n        this.totalCurrentBalance += parseFloat(this.store.currentBalance);\n        this.initStore();\n      }\n      const storeIds = this.selectedItem.stores.map(x => x.storeId).join(\",\");\n      this.get({\n        url: `Branches/branchStores?StoreIds=${storeIds}`\n      }).then(data => {\n        this.branchesList = data;\n      });\n    }"
+      },
+      {
+        "key": "addUnitToItem",
+        "group": "methods",
+        "source": "addUnitToItem() {\n      if (!this.unitItem.unitId) return true;\n      if (!this.validatePrices(this.unitItem)) return false;\n      let errorMsg = '';\n      if (this.selectedItem.subUnits.find(v => v.unitId === this.unitItem.unitId)) errorMsg = this.$t('canNotRepeatTheSameUnit');\n      if (this.selectedItem.subUnits.find(v => v.barcode === this.unitItem.barcode.replace(/\\s/g, ''))) errorMsg = this.$t('canNotRepeatTheSameBarcode');else if (this.unitItem.unitId === this.selectedItem.mainUnitId) errorMsg = this.$t('thisUnitIsUsedAsMainUnit');else if (this.unitItem.conversionRate <= 1) errorMsg = this.$t('conversationRateMustBeMoreThanOne');else if (!this.unitItem.barcode) errorMsg = this.$t('barCodeIsRequired');\n      const index = this.selectedItem.subUnits.findIndex(s => s.unitId === this.unitItem.unitId);\n      if (errorMsg && this.isUnitUpdated === false) {\n        this.doneAlert({\n          text: errorMsg,\n          type: 'error'\n        });\n      } else {\n        if (index >= 0 && this.isUnitUpdated === true) {\n          this.$set(this.selectedItem.subUnits, index, this.unitItem);\n          this.unitItem = {};\n          this.isUnitUpdated = false;\n        } else {\n          const res = this.units.find(v => v.id === this.unitItem.unitId);\n          this.unitItem.unitArabicName = res.arabicName;\n          this.unitItem.unitEnglishName = res.englishName;\n          // this.unitItem.itemId = this.id ? this.id : null;\n          this.unitItem.salesPrice = this.unitItem.salesPrice === 0 ? this.unitItem.conversionRate * this.selectedItem.salesPrice : this.unitItem.salesPrice;\n          this.selectedItem.subUnits.push({\n            ...this.unitItem\n          });\n          this.unitItem = {};\n          this.isUnitUpdated = false;\n        }\n      }\n      return false;\n    }"
+      },
+      {
+        "key": "addComponentToItem",
+        "group": "methods",
+        "source": "addComponentToItem(item) {\n      let errorMsg = '';\n      if (item.id.toString() === this.id) errorMsg = 'canNotUseParentItem';else if (this.selectedItem.components.find(v => v.componentId === item.id)) errorMsg = 'canNotRepeatTheSameItem';\n      if (errorMsg) {\n        this.doneAlert({\n          text: this.$t(errorMsg),\n          type: 'error'\n        });\n      } else {\n        var itemArr = [];\n        item.quantity = 1;\n        const store = item.stores.find(val => val.storeId === this.filter.storeId) || {\n          currentBalance: 0,\n          costprice: 0\n        };\n        item.currentBalance = store.currentBalance;\n        item.costPrice = store.costPrice || 0;\n        item.units = item.subUnits.map(unit => {\n          return {\n            ...unit,\n            costPrice: store.costPrice * unit.conversionRate\n          };\n        });\n        const units = item.subUnits;\n        units.push({\n          unitId: item.mainUnitId,\n          unitArabicName: item.mainUnitArabicName,\n          unitEnglishName: item.mainUnitEnglishName,\n          salesPrice: item.salesPrice,\n          minSalesPrice: item.minSalesPrice,\n          conversionRate: 1,\n          maxSalesPrice: item.maxSalesPrice,\n          barcode: item.mainUnitBarcode,\n          isMain: true\n        });\n        item.units = units;\n        itemArr.push({\n          itemArabicName: item.arabicName,\n          itemEnglishName: item.englishName,\n          unitArabicName: item.mainUnitArabicName,\n          unitEnglishName: item.mainUnitEnglishName,\n          unitId: item.matchedUnitId || item.mainUnitId,\n          code: item.code,\n          itemCode: item.code,\n          storeId: this.storeId,\n          id: item.id,\n          quantity: 1,\n          costPrice: store.costPrice || 0,\n          convertedBalance: item.currentBalance / (units.find(u => u.unitId === item.mainUnitId).conversionRate || 1),\n          price: item.matchedUnitId ? units.find(u => u.unitId === item.matchedUnitId).salesPrice : item.salesPrice,\n          mainPrice: item.matchedUnitId ? units.find(u => u.unitId === item.matchedUnitId).salesPrice : item.salesPrice,\n          discountPercentage: 0,\n          discountValue: 0,\n          total: 0,\n          net: 0,\n          stores: item.stores,\n          isTaxable: item.isTaxable,\n          barCode: item.matchedUnitId ? units.find(u => u.unitId === item.matchedUnitId).barcode : item.mainUnitBarcode,\n          matchedUnitId: item.matchedUnitId,\n          units\n        });\n        item = itemArr[0];\n        this.selectedItem.components.push({\n          ...this.componentItem,\n          ...item,\n          componentId: item.id,\n          componentArabicName: item.itemArabicName,\n          componentEnglishName: item.itemEnglishName,\n          units: item.units,\n          storeId: this.filter.storeId,\n          unitId: item.unitId,\n          costPrice: item.costPrice,\n          totalCostPrice: this.fraction(item.quantity * item.costPrice),\n          requiredQuantity: 1\n        });\n      }\n    }"
+      },
+      {
+        "key": "checkIfExistInUnitItems",
+        "group": "methods",
+        "source": "checkIfExistInUnitItems() {\n      if (this.selectedItem.subUnits.find(v => v.unitId === this.selectedItem.mainUnitId)) {\n        this.doneAlert({\n          text: this.$t('thisUnitIsUsedAsSubUnit'),\n          type: 'error'\n        });\n        this.selectedItem.mainUnitId = null;\n      }\n    }"
+      },
+      {
+        "key": "validateBalancedItem",
+        "group": "methods",
+        "source": "validateBalancedItem() {\n      this.doneAlert({\n        text: this.$t('maxLenghtIsFive'),\n        type: 'error'\n      });\n      this.codeLengthNotValid = true;\n    }"
+      },
+      {
+        "key": "checkMainUnit",
+        "group": "methods",
+        "source": "checkMainUnit() {\n      if (this.selectedItem.mainUnitId === null) {\n        this.doneAlert({\n          text: this.$t('mainUnitIsRequired'),\n          type: 'error'\n        });\n        return false;\n      }\n      return true;\n    }"
+      },
+      {
+        "key": "validatePrices",
+        "group": "methods",
+        "source": "validatePrices(item) {\n      const rows = item ? [item] : [this.selectedItem, ...(this.selectedItem.subUnits || [])];\n      for (let i = 0; i < rows.length; i += 1) {\n        const row = rows[i];\n        const sales = Number(row.salesPrice);\n        const min = Number(row.minSalesPrice);\n        const max = Number(row.maxSalesPrice);\n        let key = '';\n        if (!(sales >= 0)) key = 'salesPriceMustBeZeroOrMore';else if (!(min >= 0)) key = 'minSalesPriceMustBeZeroOrMore';else if (!(max >= 0)) key = 'maxSalesPriceMustBeZeroOrMore';else if (min > sales) key = 'minSalesPriceMustNotExceedSalesPrice';else if (max > 0 && sales > max) key = 'salesPriceMustNotExceedMaxSalesPrice';\n        if (key) {\n          this.doneAlert({\n            text: this.$t(key),\n            type: 'error'\n          });\n          return false;\n        }\n      }\n      return true;\n    }"
+      },
+      {
+        "key": "editUnit",
+        "group": "methods",
+        "source": "editUnit(item) {\n      this.isUnitUpdated = true;\n      this.unitItem = {\n        ...item\n      };\n      this.unitItem.barcode = item.barcode;\n      this.unitItem.conversionRate = item.conversionRate;\n      this.unitItem.maxSalesPrice = item.maxSalesPrice;\n      this.unitItem.minSalesPrice = item.minSalesPrice;\n      this.unitItem.salesPrice = item.salesPrice;\n      this.unitItem.unitId = item.unitId;\n    }"
+      },
+      {
+        "key": "save",
+        "group": "methods",
+        "source": "save() {\n      this.checkIfExistInUnitItems();\n      if (!this.checkCategories()) return;\n      if (!this.checkMainUnit()) return;\n      if (!this.checkBarCode()) return;\n      if (!this.checkStores()) return;\n      if (!this.validatePrices()) return;\n      if (this.selectedItem.isScalesItem === true) {\n        this.selectedItem.mainUnitBarcode = this.selectedItem.mainUnitBarcode.toString();\n      }\n      if (this.selectedItem.id) {\n        this.update({\n          url: 'Items',\n          data: this.selectedItem\n        }).then(() => {\n          this.doneAlert({\n            text: this.$t('updatedSuccessfully')\n          });\n          this.$router.push({\n            name: 'items'\n          });\n        });\n      } else {\n        this.create({\n          url: 'Items',\n          data: this.selectedItem\n        }).then(() => {\n          this.doneAlert({\n            text: this.$t('savedSuccessfully')\n          });\n          this.$router.push({\n            name: 'items'\n          });\n        });\n      }\n    }"
+      },
+      {
+        "key": "removeUnitFromTable",
+        "group": "methods",
+        "source": "removeUnitFromTable(unit) {\n      const unitId = unit.unitId;\n      const hasOffer = (this.selectedItem.offers || []).some(offer => offer.unitId === unitId);\n      const hasDiscount = (this.selectedItem.discounts || []).some(discount => discount.unitId === unitId);\n      if (hasOffer || hasDiscount) {\n        this.doneAlert({\n          text: this.$t('unableDeleteUnitHasOfferOrDiscount'),\n          type: 'error'\n        });\n        return;\n      }\n      this.selectedItem.subUnits = this.selectedItem.subUnits.filter(item => item !== unit);\n    }"
+      },
+      {
+        "key": "removeComponentFromTable",
+        "group": "methods",
+        "source": "removeComponentFromTable(component) {\n      this.selectedItem.components = this.selectedItem.components.filter(item => item !== component);\n    }"
+      },
+      {
+        "key": "itemsSearchProvider",
+        "group": "methods",
+        "source": "itemsSearchProvider(ctx, callback) {\n      const {\n        currentPage,\n        perPage,\n        sortBy,\n        sortDesc\n      } = ctx;\n      this.filter.OrderClause = this.orderQuery(sortBy, sortDesc);\n      let params = `?pageNumber=${currentPage}&pageSize=${perPage}&`;\n      if (this.currentBranch.activityType === 'Concrete') {\n        this.filter.type = 'RawMaterial';\n      }\n      params += this.getFilterObj(this.filter);\n      this.isTableBusy = true;\n      this.get({\n        url: `items${params}`\n      }).then(({\n        pageData,\n        totalRecords\n      }) => {\n        this.isTableBusy = false;\n        this.totalRows = totalRecords === 0 ? 1 : totalRecords;\n        pageData.forEach(item => {\n          // adapt item object to set prices with each unit based on conversion rate and selected store\n          item.quantity = 0;\n          const store = item.stores.find(val => val.storeId === this.currentBranch.defaultStoreId) || {\n            currentBalance: 0,\n            costprice: 0\n          };\n          item.currentBalance = store.currentBalance;\n          item.costPrice = store.costPrice || 0;\n          item.units = item.subUnits.map(unit => {\n            return {\n              ...unit,\n              costPrice: store.costPrice * unit.conversionRate\n            };\n          });\n          item.unitId = item.matchedUnitId || item.mainUnitId;\n          item.barCode = item.matchedUnitId ? item.units.find(u => u.unitId === item.matchedUnitId).barcode : item.mainUnitBarcode;\n          item.units.push({\n            unitId: item.mainUnitId,\n            unitArabicName: item.mainUnitArabicName,\n            unitEnglishName: item.mainUnitEnglishName,\n            salesPrice: item.salesPrice,\n            minSalesPrice: item.minSalesPrice,\n            maxSalesPrice: item.maxSalesPrice,\n            barcode: item.mainUnitBarcode,\n            conversionRate: 1,\n            costPrice: store.costPrice,\n            isMain: true\n          });\n          const existItem = this.selectedItem.components.find(val => val.id === item.id && val.unitId === item.mainUnitId);\n          if (existItem) {\n            item.quantity = existItem.quantity;\n            item.unitId = existItem.unitId;\n          }\n          // return false;\n        });\n        callback(pageData);\n      }).catch(() => {\n        this.isTableBusy = false;\n        callback([]);\n      });\n      return null;\n    }"
+      },
+      {
+        "key": "initStore",
+        "group": "methods",
+        "source": "initStore() {\n      this.store = {\n        storeId: null,\n        itemPlace: '',\n        openingBalance: 0,\n        currentBalance: 0,\n        minimumLimit: 0,\n        reorderLimit: 0,\n        costPrice: 0,\n        isActive: true\n      };\n    }"
+      },
+      {
+        "key": "revalidatePrices",
+        "group": "methods",
+        "source": "revalidatePrices() {\n      this.$nextTick(() => {\n        if (this.$refs.salesPriceField?.$refs?.provider) this.$refs.salesPriceField.$refs.provider.validate();\n        if (this.$refs.minPriceField?.$refs?.provider) this.$refs.minPriceField.$refs.provider.validate();\n        if (this.$refs.maxPriceField?.$refs?.provider) this.$refs.maxPriceField.$refs.provider.validate();\n      });\n    }"
+      }
+    ],
+    "documentFieldNames": [
+      "id",
+      "code",
+      "arabicName",
+      "englishName",
+      "notes",
+      "isScalesItem",
+      "categoryId",
+      "mainUnitId",
+      "mainUnitBarcode",
+      "salesPrice",
+      "minSalesPrice",
+      "maxSalesPrice",
+      "isTaxable",
+      "isStoreItem",
+      "subUnits",
+      "stores",
+      "components",
+      "additions",
+      "offers",
+      "sales",
+      "purch",
+      "returnSales",
+      "returnPurch",
+      "quotation",
+      "salesOrder",
+      "purchOrder",
+      "storageTransfer",
+      "additionOrder",
+      "exchangeOrder",
+      "damageAdjustment",
+      "itemTax",
+      "isUsed",
+      "type",
+      "discounts"
+    ]
+  }],
+  "scope": "Read-only form templates, field names and report catalogue definitions on ordinary Test",
+  "status": "Read-only screen discovery completed"
+}

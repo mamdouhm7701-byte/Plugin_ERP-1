@@ -120,3 +120,11 @@ Latest focused Cost checkpoint2026-12-02:67 isolated contexts/53 families,150/24
 
 
 Independent Cost continuation2026-12-02:9 formerly unmapped cases prepared,76 isolated contexts/62 families,159/248 method-mapped IDs,50 local contracts passed. No live execution/recovery or integration. Damaged records unchanged; affected run remains held. Current details and89 unmapped IDs: CostCalculationV2/COST_V2_HANDOFF.md and remaining-execution-queue-rebuilt-20261202.json. Baseline unchanged.
+
+
+Remaining89 independent Cost review completed2026-12-02:11 new case mappings via9 scenarios;78 explicit preparation dependencies, no placeholder tests. Current85 isolated contexts/71 families,170/248 mapped IDs;54 isolated and30 focused shared offline contracts passed (overlapping counts). No live run/recovery/integration; damaged originals untouched. Full automation remains incomplete. Per-case dependencies:CostCalculationV2/MANUAL_TEST_CASES.html and rebuilt queue. Global baseline unchanged.
+
+
+## Cost user-rule continuation r6 — 2026-12-02
+
+Current isolated cost preparation is tracked in CostCalculationV2/CONTINUATION_R6.md and source-checkpoint-r6-20261202.json. User-confirmed rules revise negative stock, manufacturing rejection, pending transfers, source dependency guards and expense allocation. Concrete is temporarily excluded and cross-branch transfers unsupported; branch isolation remains in scope. Canonical catalogue has119 contexts/105 families,224 mapped IDs,15 applicable unmapped IDs and explicit partial financial studies. These are source mappings, not full-case passes. Fresh runtimes preserve independent journals and existing no-repeat evidence; CV2-042 both policies passed and cleaned, CV2-104 LastPrice has matched sale/return costs but an unresolved source-map assertion, also cleaned. Later current outcomes remain in results.json and exact runtime evidence. No integration or global baseline advance.

@@ -7,7 +7,8 @@ import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 
-/** One item in one warehouse, in base units. Input dates and sequence come from the fixture.
+/** One item in one warehouse, in base units. Order is the verified document-creation sequence;
+ * document dates are retained as evidence and do not reorder the user-confirmed r6 history.
  * Exact divisions only until the tenant's intermediate rounding rules have been confirmed. */
 public final class CostOracle {
     public enum Policy { AVERAGE, LAST_PRICE }
@@ -71,23 +72,23 @@ public final class CostOracle {
      * RETURN is only used for a return at the end of today's actual chronology. */
     public static List<Step> replay(Policy policy, List<Movement> movements) {
         if (policy == null) throw new IllegalArgumentException("Missing cost policy");
-        var sorted = movements.stream().sorted(Comparator.comparing(Movement::date)
-                .thenComparingInt(Movement::order)).toList();
+        var sorted = movements.stream().sorted(Comparator.comparingInt(Movement::order)).toList();
         var identities = new HashSet<String>();
         var steps = new ArrayList<Step>();
         State state = new State(BigDecimal.ZERO, BigDecimal.ZERO);
         Movement previous = null;
         for (Movement move : sorted) {
             if (!identities.add(move.id())) throw new IllegalArgumentException("Duplicate movement");
-            if (previous != null && move.date().equals(previous.date()) && move.order() == previous.order())
-                throw new IllegalArgumentException("Ambiguous same-day order");
+            if (previous != null && move.order() == previous.order())
+                throw new IllegalArgumentException("Ambiguous document-creation order");
             if (steps.isEmpty() && move.kind() != Kind.RECEIPT)
                 throw new IllegalArgumentException("Missing historical cost");
             boolean inward = move.kind() != Kind.ISSUE;
             BigDecimal cost = move.kind() == Kind.RECEIPT ? move.price() : state.unitCost();
             BigDecimal quantity = state.quantity().add(inward ? move.quantity() : move.quantity().negate());
             BigDecimal nextCost = state.unitCost();
-            if (inward) {
+            boolean returnStillNegative=move.kind()==Kind.RETURN&&state.quantity().signum()<0&&quantity.signum()<0;
+            if (inward&&!returnStillNegative) {
                 if (state.quantity().signum() < 0)
                     throw new IllegalArgumentException("Inward movement from negative balance requires clarification");
                 nextCost = policy == Policy.LAST_PRICE ? cost
@@ -99,6 +100,16 @@ public final class CostOracle {
             previous = move;
         }
         return List.copyOf(steps);
+    }
+
+    /** User-confirmed value allocation; repeating divisions require an explicit rounding contract. */
+    public static List<BigDecimal> allocateAdditionalCosts(List<BigDecimal> lineValues,BigDecimal expense) {
+        if(lineValues==null||lineValues.isEmpty()||expense==null||expense.signum()<0
+                ||lineValues.stream().anyMatch(v->v==null||v.signum()<0))
+            throw new IllegalArgumentException("Nonnegative line values and expense required");
+        var total=lineValues.stream().reduce(BigDecimal.ZERO,BigDecimal::add);
+        if(total.signum()==0)throw new IllegalArgumentException("All-zero value allocation requires a business rule");
+        return lineValues.stream().map(v->expense.multiply(v).divide(total)).toList();
     }
 
     public static BigDecimal manufacturingUnitCost(List<Component> components, BigDecimal output) {

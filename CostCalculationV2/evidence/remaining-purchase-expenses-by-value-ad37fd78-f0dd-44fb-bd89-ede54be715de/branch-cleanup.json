@@ -1,0 +1,8 @@
+{
+  "branchId": "8e6c7bc787ca0b5b",
+  "journals": [
+    "target/basic-data-fixtures/3e1d32ac-f9d.json",
+    "target/purchase-fixtures/b6ccdded-492.json"
+  ],
+  "status": "RECOVERY_REQUIRED"
+}

@@ -11,6 +11,14 @@ import org.testng.annotations.Test;
 public final class CostV2SuiteContractTest {
     private static final String SUITE = "suites/features/cost-stock-v2-testng.xml";
 
+    @Test public void costPreflightPreservesMalformedJournalBeforeBranchCreation()throws Exception{
+        Path root=Files.createTempDirectory("cost-preflight-");
+        Path journal=Files.createDirectories(root.resolve("target/purchase-fixtures")).resolve("interrupted.json");
+        byte[] bytes=new byte[2118];Files.write(journal,bytes);
+        Assert.expectThrows(org.json.JSONException.class,()->BusinessBranchPreparation.verifyCostV2CleanupReadable(root));
+        Assert.assertEquals(Files.readAllBytes(journal),bytes);
+    }
+
     @Test
     public void historyCannotExpandAnExactCostScopeIntoTheFullSuite() throws Exception {
         Path project=Files.createTempDirectory("cost-scoped-history-");
@@ -73,7 +81,7 @@ public final class CostV2SuiteContractTest {
                     Files.createTempDirectory("cost-v2-selection-"));
             var classes = suites.stream().flatMap(s -> s.getTests().stream())
                     .flatMap(t -> t.getXmlClasses().stream()).toList();
-            Assert.assertEquals(classes.size(), 79);
+            Assert.assertEquals(classes.size(), 119);
             Assert.assertEquals(classes.stream().filter(c -> c.getIncludedMethods().stream()
                     .anyMatch(m -> m.getName().equals("manufactureFromDistinctComponentCosts"))).count(),2L);
             Assert.assertFalse(classes.stream().anyMatch(c -> c.getIncludedMethods().stream()
@@ -86,7 +94,7 @@ public final class CostV2SuiteContractTest {
             Assert.assertEquals(classes.stream().map(c -> c.getName()).collect(java.util.stream.Collectors.toSet()),
                     java.util.Set.of("Purches.CostV2PurchaseSmoke", "Purches.CostV2PurchaseLifecycle",
                             "StoreTest.CostV2InventoryLifecycle", "CostCalculationV2.BranchLockProbe",
-                            "Purches.CostV2OpeningBalanceLifecycle", "Purches.CostV2SupplyChainTest", "Purches.CostV2RemainingCasesTest", "Purches.CostV2GapCasesTest", "Purches.CostV2OutwardCasesTest", "Purches.CostV2TaxPurchaseTest", "Purches.CostV2ManufacturingGapsTest", "Purches.CostV2PurchaseReturnGapsTest", "Purches.CostV2ReceivingGapsTest", "Purches.CostV2ReportGapsTest", "Purches.CostV2QuantityLimitsTest", "Purches.CostV2HistoricalCostReadTest", "Purches.CostV2HistoryReportGapsTest", "Purches.CostV2CountReplacementTest", "Purches.CostV2NativeReopenTest", "Purches.CostV2DuplicatePurchaseLinesTest", "Purches.CostV2IndirectChainGapsTest", "Purches.CostV2PurchaseUnitsTest", "Purches.CostV2PurchaseDiscountTest"));
+                            "Purches.CostV2OpeningBalanceLifecycle", "Purches.CostV2SupplyChainTest", "Purches.CostV2RemainingCasesTest", "Purches.CostV2GapCasesTest", "Purches.CostV2OutwardCasesTest", "Purches.CostV2TaxPurchaseTest", "Purches.CostV2ManufacturingGapsTest", "Purches.CostV2PurchaseReturnGapsTest", "Purches.CostV2ReceivingGapsTest", "Purches.CostV2ReportGapsTest", "Purches.CostV2QuantityLimitsTest", "Purches.CostV2HistoricalCostReadTest", "Purches.CostV2HistoryReportGapsTest", "Purches.CostV2CountReplacementTest", "Purches.CostV2NativeReopenTest", "Purches.CostV2DuplicatePurchaseLinesTest", "Purches.CostV2IndirectChainGapsTest", "Purches.CostV2PurchaseUnitsTest", "Purches.CostV2PurchaseDiscountTest", "Purches.CostV2ConfirmedRulesTest", "Purches.CostV2ConfirmedDeletionTest", "Purches.CostV2NegativeCasesTest", "Purches.CostV2LinkedSourceGuardTest", "Purches.CostV2PendingTransferTest", "Purches.CostV2NegativeCoverStudyTest", "Purches.CostV2PurchaseExpensesTest", "Purches.CostV2DateBehaviorStudyTest", "Purches.CostV2StocktakingChainTest", "Purches.CostV2MasterHistoryStudyTest", "Purches.CostV2BranchPolicyStudyTest", "Purches.CostV2ManufacturingIntegrationTest", "Purches.CostV2BranchIsolationTest", "Purches.CostV2ReceiptTransferChainTest", "Purches.CostV2IndirectSalesTest", "Purches.CostV2TaxPolicyStudyTest", "Purches.CostV2ClosedPeriodTest"));
             for (var type : classes) Assert.assertEquals(type.getIncludedMethods().size(),
                     type.getName().equals("Purches.CostV2PurchaseSmoke") ? 2 : 1);
             Assert.assertEquals(suites.size(), 1);
@@ -116,6 +124,18 @@ public final class CostV2SuiteContractTest {
                 Map.of("costPricePolicy", "LastPrice", "immediatelyUpdateItemBalanceOnSales", true,
                         "immediatelyUpdateItemBalanceOnPurch", true, "enableStorageTransferAcceptance", "true"),
                 Map.of(),
+                Map.of("costPricePolicy","LastPrice","immediatelyUpdateItemBalanceOnSales",true,"immediatelyUpdateItemBalanceOnPurch",true,
+                        "enableClosedPeriod",true),
+                Map.of("costPricePolicy","LastPrice","immediatelyUpdateItemBalanceOnSales",true,"immediatelyUpdateItemBalanceOnPurch",true,
+                        "enableClosedPeriod",false,"closedPeriodFromDate","2026-12-02","closedPeriodToDate","2026-12-02"),
+                Map.of("costPricePolicy","LastPrice","immediatelyUpdateItemBalanceOnSales",true,"immediatelyUpdateItemBalanceOnPurch",true,
+                        "enableClosedPeriod",true,"closedPeriodFromDate","2026-12-03","closedPeriodToDate","2026-12-02"),
+                Map.of("costPricePolicy","LastPrice","immediatelyUpdateItemBalanceOnSales",true,
+                        "immediatelyUpdateItemBalanceOnPurch",true,"enablePurchaseCosts","true"),
+                Map.of("costPricePolicy","LastPrice","immediatelyUpdateItemBalanceOnSales",true,
+                        "immediatelyUpdateItemBalanceOnPurch",true,"negativeItemBalancePolicy",0),
+                Map.of("costPricePolicy","LastPrice","immediatelyUpdateItemBalanceOnSales",true,
+                        "immediatelyUpdateItemBalanceOnPurch",true,"negativeItemBalancePolicy","Allow"),
                 Map.of("costPricePolicy", "Legacy", "immediatelyUpdateItemBalanceOnSales", true,
                         "immediatelyUpdateItemBalanceOnPurch", true),
                 Map.of("costPricePolicy", "LastPrice", "immediatelyUpdateItemBalanceOnSales", "true",

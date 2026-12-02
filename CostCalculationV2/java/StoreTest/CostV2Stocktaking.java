@@ -43,6 +43,27 @@ public final class CostV2Stocktaking {
     private List<StoreTestData.Record> items;
     private boolean closeAttempted;
     private boolean repeatClosing;
+    private boolean deleteClosed;
+    private TestSupport.WorkflowEntity borrowedStore,borrowedItem;
+    private Map<String,Object> borrowedValues;
+    private List<BigDecimal> startingQuantities,initialQuantities,finalQuantities;
+    private BigDecimal expectedCost=UNIT_COST;
+    private String borrowedCaseId;
+    private boolean adjustmentReversed;
+    public void executeBorrowedDeletion(String policy,TestSupport.WorkflowEntity store,TestSupport.WorkflowEntity item,
+            Map<String,Object> values,BigDecimal start,BigDecimal counted,BigDecimal knownCost,String caseId)throws Exception{
+        deleteClosed=true;executeBorrowed(policy,store,item,values,start,counted,knownCost,caseId);
+    }
+
+    /** Caller retains borrowed master/source journals after closing; this owner retains audit documents. */
+    public void executeBorrowed(String policy,TestSupport.WorkflowEntity store,TestSupport.WorkflowEntity item,
+            Map<String,Object> values,BigDecimal start,BigDecimal counted,BigDecimal knownCost,String caseId)throws Exception{
+        if(store==null||item==null||values==null||start==null||counted==null||counted.signum()<0)
+            throw new IllegalArgumentException("Explicit owned stocktaking references and nonnegative counted quantity required");
+        borrowedStore=store;borrowedItem=item;borrowedValues=values;borrowedCaseId=caseId;
+        startingQuantities=List.of(start);initialQuantities=List.of(counted);finalQuantities=List.of(counted);expectedCost=knownCost;
+        execute(Count.MATCH,policy);
+    }
 
     public CostV2Stocktaking(WebDriver driver, Path output) {
         this.driver = driver;
@@ -55,25 +76,34 @@ public final class CostV2Stocktaking {
     public void executeRepeatedClosing(String policy)throws Exception{
         repeatClosing=true;execute(Count.SHORTAGE,policy);
     }
+    public void executeClosedDeletion(String policy,boolean surplus)throws Exception{
+        deleteClosed=true;execute(surplus?Count.SURPLUS:Count.SHORTAGE,policy);
+    }
 
     void execute(Count count, String policy) throws Exception {
         Files.createDirectories(output);
-        evidence.put("caseIds",repeatClosing?List.of("CV2-120"):count==Count.SURPLUS_TO_SHORTAGE?List.of("CV2-028"):
+        evidence.put("caseIds",deleteClosed?List.of(count==Count.SURPLUS?"CV2-029":"CV2-030"):repeatClosing?List.of("CV2-120"):count==Count.SURPLUS_TO_SHORTAGE?List.of("CV2-028"):
                 count==Count.SHORTAGE_TO_SURPLUS?List.of("CV2-116"):List.of("COST-V2-INV-CREATE","COST-V2-INV-UPDATE-QTY"));
         evidence.put("count", count.name());
         evidence.put("costPolicy", policy);
         evidence.put("steps", steps);
         evidence.put("differences", differences);
+        if(borrowedCaseId!=null)evidence.put("caseIds",List.of(borrowedCaseId));
         try {
             refs = new StoreTestData(driver, UUID.randomUUID().toString().substring(0,12), "COST_V2_TEST-");
             documents = new BasicDataFixtures(driver);
             refs.beginScenario();
             documents.beginScenario();
-            store = refs.store(1);
-            items = List.of(refs.inventoryItem(1), refs.inventoryItem(2));
+            if(borrowedStore==null){store=refs.store(1);items=List.of(refs.inventoryItem(1),refs.inventoryItem(2));
+                startingQuantities=List.of(START,START);initialQuantities=count.initial;finalQuantities=count.counted;
+            }else{
+                store=new StoreTestData.Record("Stores",borrowedStore.id(),borrowedStore.name(),Map.of());
+                items=List.of(new StoreTestData.Record("Items",borrowedItem.id(),borrowedItem.name(),borrowedValues));
+                evidence.put("borrowedReferences","Caller owns original purchase/item/store journals; closed audit must retain those references, never delete them as fixture cleanup");
+            }
             String marker = documents.reserveName("Stocktakings", "cost-v2-" + count.name());
             evidence.put("marker", marker);
-            var start = List.of(START, START);
+            var start = startingQuantities;
             checkStock("before-create", start);
             page.open("inventory/new", "انشاء محضر جديد");
             documents.installCapture();
@@ -82,11 +112,11 @@ public final class CostV2Stocktaking {
             for (int i=0;i<items.size();i++) {
                 var item=items.get(i);
                 page.addItem(item.name());
-                page.tableLine(item.name(), "الرصيد الفعلي", count.initial.get(i).toPlainString());
+                page.tableLine(item.name(), "الرصيد الفعلي", initialQuantities.get(i).toPlainString());
             }
             save();
             var draft = documents.awaitSaved("Stocktakings", marker);
-            var saved = readDraft(draft, count.initial);
+            var saved = readDraft(draft, initialQuantities);
             page.dismissSuccess();
             evidence.put("created", saved);
             checkStock("after-draft", start);
@@ -96,13 +126,13 @@ public final class CostV2Stocktaking {
                 page.editDraft(draft.id());
                 Assert.assertEquals(page.notesValue(), marker);
                 for (int i=0; i<items.size(); i++)
-                    page.tableLine(items.get(i).name(), "الرصيد الفعلي", count.counted.get(i).toPlainString());
+                    page.tableLine(items.get(i).name(), "الرصيد الفعلي", finalQuantities.get(i).toPlainString());
                 save();
                 new WebDriverWait(driver, Duration.ofSeconds(30)).until(d -> {
-                    try {readDraft(draft, count.counted); return true;}
+                    try {readDraft(draft, finalQuantities); return true;}
                     catch (AssertionError pending) {return false;}
                 });
-                evidence.put("updated", readDraft(draft, count.counted));
+                evidence.put("updated", readDraft(draft, finalQuantities));
                 page.dismissSuccess();
                 checkStock("after-draft-edit", start);
             }
@@ -118,17 +148,19 @@ public final class CostV2Stocktaking {
             try {
                 new WebDriverWait(driver, Duration.ofSeconds(30)).until(d -> {
                     for (int i=0; i<items.size(); i++)
-                        if (number(refs.balance(items.get(i),1)).compareTo(count.counted.get(i)) != 0) return false;
+                        if (number(stock(items.get(i)).get("currentBalance")).compareTo(finalQuantities.get(i)) != 0) return false;
                     return true;
                 });
             } catch (TimeoutException delayed) { /* Persist the final business readings below. */ }
-            checkStock("after-close", count.counted);
+            checkStock("after-close", finalQuantities);
             checkAdjustments("OverflowAdjustments", true, count);
             checkAdjustments("ShortageAdjustments", false, count);
             page.openDrafts();
             evidence.put("closedListRow", page.displayedDraft(saved.get("code").toString()));
-            checkStock("reopen-list", count.counted);
+            checkStock("reopen-list", finalQuantities);
             if(repeatClosing)checkRepeatedClosing(draft,saved.get("code").toString(),count);
+            if(deleteClosed)checkClosedDeletion(draft,saved.get("code").toString(),count);
+            evidence.put("checksCompleted",true);
             Assert.assertTrue(differences.isEmpty(), String.join("; ", differences));
         } catch (Exception | AssertionError failure) {
             evidence.put("failureType",failure.getClass().getName());
@@ -180,6 +212,26 @@ public final class CostV2Stocktaking {
         checkStock("repeat-close-checked",count.counted);checkAdjustments("OverflowAdjustments",true,count);checkAdjustments("ShortageAdjustments",false,count);
         evidence.put("repeatClosingOracle","Original closed count remains complete; exactly one shortage adjustment3, no surplus, quantities997/1000 at original cost80");persist();
     }
+    private void checkClosedDeletion(BasicDataFixtures.Record draft,String code,Count count)throws Exception{
+        var actions=driver.findElements(By.xpath("//tr[td[normalize-space(.)='"+code+"']]//button[@data-action-type='delete']"))
+                .stream().filter(WebElement::isDisplayed).filter(WebElement::isEnabled).toList();
+        evidence.put("closedDeleteActionCount",actions.size());persist();
+        if(actions.size()!=1)throw new org.testng.SkipException("Native closed-count Delete unavailable or ambiguous; deletion support remains conditional");
+        Assert.assertEquals(documents.read(draft).get("isComplete"),true);page.rowAction(code,"delete");page.confirm(true);
+        try{new WebDriverWait(driver,Duration.ofSeconds(30)).until(d->documents.read(draft)==null
+                ||d.findElements(By.cssSelector(".swal2-popup .swal2-error,.swal2-popup .swal2-icon-error")).stream().anyMatch(WebElement::isDisplayed));}
+        catch(TimeoutException uncertain){throw new org.testng.SkipException("Closed-count native deletion result not qualified; retained audit and fixture journals");}
+        var after=documents.read(draft);evidence.put("closedDocumentAbsentAfterDelete",after==null);
+        if(after!=null){
+            evidence.put("closedDeleteFeedback",driver.findElements(By.cssSelector(".swal2-popup")).stream().filter(WebElement::isDisplayed).map(WebElement::getText).toList());
+            checkStock("closed-delete-rejected-unchanged",finalQuantities);persist();
+            throw new org.testng.SkipException("Native closed-count delete rejected; intended supported-delete expectation requires decision; no force deletion");
+        }
+        checkStock("closed-delete-checked",startingQuantities);adjustmentReversed=true;
+        checkAdjustments("OverflowAdjustments",true,Count.MATCH);checkAdjustments("ShortageAdjustments",false,Count.MATCH);
+        evidence.put("closedDeleteOracle",borrowedStore==null?"Native deleted owned count; both balances1000,original cost80; no surviving surplus/shortage adjustment in its fresh owned warehouse"
+                :"Native deleted caller-owned count; original quantities"+startingQuantities+" restored; expected cost"+expectedCost+"; no surviving count adjustment");persist();
+    }
 
     private Map<String,Object> readDraft(BasicDataFixtures.Record draft,List<BigDecimal> counts) {
         var saved=documents.read(draft);
@@ -206,28 +258,31 @@ public final class CostV2Stocktaking {
             var stock=matches.getFirst();
             var actualQuantity=number(stock.get("currentBalance"));
             var actualCost=number(stock.get("costPrice"));
-            steps.add(Map.of("phase",phase,"item",item.name(),"store",store.name(),
-                    "expectedQuantity",quantities.get(i),"actualQuantity",actualQuantity,
-                    "expectedUnitCost",UNIT_COST,"actualUnitCost",actualCost,
-                    "expectedInventoryValue",quantities.get(i).multiply(UNIT_COST),
-                    "derivedInventoryValue",actualQuantity.multiply(actualCost)));
-            if(actualQuantity.compareTo(quantities.get(i))!=0 || actualCost.compareTo(UNIT_COST)!=0)
+            var row=new LinkedHashMap<String,Object>();row.put("phase",phase);row.put("item",item.name());row.put("store",store.name());
+            row.put("expectedQuantity",quantities.get(i));row.put("actualQuantity",actualQuantity);
+            row.put("expectedUnitCost",expectedCost);row.put("actualUnitCost",actualCost);
+            row.put("expectedInventoryValue",expectedCost==null?null:quantities.get(i).multiply(expectedCost));
+            row.put("derivedInventoryValue",actualQuantity.multiply(actualCost));steps.add(row);
+            if(actualQuantity.compareTo(quantities.get(i))!=0 || expectedCost!=null&&actualCost.compareTo(expectedCost)!=0)
                 differences.add(phase+" stock or cost mismatch for "+item.name());
         }
         persist();
+    }
+    private Map<?,?> stock(StoreTestData.Record item){
+        return ((List<?>)refs.read(item).get("stores")).stream().map(v->(Map<?,?>)v)
+                .filter(v->store.id().equals(v.get("storeId"))).findFirst().orElseThrow();
     }
 
     private void checkAdjustments(String endpoint,boolean surplus,Count count) throws Exception {
         var expected=new LinkedHashMap<Object,BigDecimal>();
         for(int i=0;i<items.size();i++) {
-            var delta=count.counted.get(i).subtract(START);
+            var delta=adjustmentReversed?BigDecimal.ZERO:(borrowedStore==null?count.counted:finalQuantities).get(i).subtract(startingQuantities.get(i));
             if(delta.signum()==(surplus?1:-1)) expected.put(items.get(i).id(),delta.abs());
         }
-        var query=(Map<?,?>)documents.query(endpoint+"?storeId="+store.id()+"&pageNumber=1&pageSize=500");
+        var summaries=CostV2AuditPages.complete(endpoint+"?storeId="+store.id(),documents::query);
         var actual=new LinkedHashMap<Object,BigDecimal>();
         var sources=new ArrayList<Map<String,Object>>();
-        for(var value:(List<?>)query.get("pageData")) {
-            var summary=(Map<?,?>)value;
+        for(var summary:summaries) {
             if(summary.get("storeArabicName")!=null && !store.name().equals(summary.get("storeArabicName"))) continue;
             var detail=documents.read(new BasicDataFixtures.Record(endpoint,summary.get("id"),store.name(),Map.of()));
             if(!store.id().equals(detail.get("storeId"))) continue;

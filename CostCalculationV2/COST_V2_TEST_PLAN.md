@@ -1,5 +1,7 @@
 # Cost & Stock V2 — Focused Execution Plan (revision 2)
 
+Current r6 authority (2026-12-02): `confirmed-rules-20261202.json` and `manual-rule-overrides-r6.json` supersede contradictory dated expectations below. Ordinary Test is preparation only, no V2 qualification/integration. Financial history follows document creation time, including different document dates; date edits alone do not reorder it. Concrete/cross-branch-transfer exclusions and source-linked deletion rules follow the explicit user clarification. Current source/execution counts and unresolved partial studies are in `results.json` and `CONTINUATION_R6.md`; old counts and open tie-order notes below are historical.
+
 Latest user scope — 2026-12-02: prepare cases on ordinary Test port15055. Keep the cost workspace isolated. `target.json` pins preparation mode without a V2 qualification claim. The verification target will be chosen after the developer change is deployed; no integration until explicit user instruction. The manual preparation revision contains248 IDs (81 conditional) in `manual-cases.json` and `MANUAL_TEST_CASES.html`. Historical execution plans and outcomes below retain their original target/revision.
 
 Current layout correction, 2026-12-02: prepare and qualify in the isolated workspace described in `README.md`. General Studio integration is deferred until readiness. Use `Start-CostV2-Studio.cmd`; canonical suite and Java sources are local to this directory. Historical execution entries below remain dated evidence.

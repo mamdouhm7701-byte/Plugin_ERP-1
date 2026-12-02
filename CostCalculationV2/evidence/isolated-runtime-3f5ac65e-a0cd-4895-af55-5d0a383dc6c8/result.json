@@ -1,0 +1,22 @@
+{
+  "request": {
+    "method": "ownedClosedDayRejectsPurchaseOrRequiresVerifiedCurrentPermissionException",
+    "variant": "",
+    "testClass": "Purches.CostV2ClosedPeriodTest",
+    "policy": "LastPrice"
+  },
+  "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\3f5ac65e-a0cd-4895-af55-5d0a383dc6c8",
+  "origin": "http://test.plugin-erp.com:15055",
+  "completed": true,
+  "failed": 0,
+  "integrationAuthorized": false,
+  "hasFailure": false,
+  "skipped": 0,
+  "mode": "preparation",
+  "testngStatus": 0,
+  "hasSkip": false,
+  "historicalRecoveryAccess": false,
+  "passed": 1,
+  "cleanupIncomplete": false,
+  "status": "SCOPED_CHECKS_PASSED"
+}

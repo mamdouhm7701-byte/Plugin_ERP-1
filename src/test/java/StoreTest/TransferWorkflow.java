@@ -28,6 +28,9 @@ public final class TransferWorkflow implements AutoCloseable {
     private final WebDriver driver;
     private String marker;
     private StoreTestData.Record savedTransfer;
+    private Object costNativeFailure;
+
+    public Object costNativeFailureDiagnostics() { return costNativeFailure; }
 
     StoreTestData.Record savedTransfer() {
         return java.util.Objects.requireNonNull(savedTransfer, "No owned transfer was saved");
@@ -53,6 +56,11 @@ public final class TransferWorkflow implements AutoCloseable {
     }
     @SuppressWarnings("unchecked")
     public void transfer(WorkflowEntity from, WorkflowEntity to, String quantity,String unitName) {
+        transfer(from,to,quantity,unitName,null);
+    }
+    @SuppressWarnings("unchecked")
+    public void transfer(WorkflowEntity from,WorkflowEntity to,String quantity,String unitName,java.time.LocalDate date){
+        costNativeFailure=null;
         capture();
         page.smOpen("storage-transfer/new");
         marker = prefix+"E2E-" + UUID.randomUUID().toString().substring(0, 12);
@@ -63,6 +71,9 @@ public final class TransferWorkflow implements AutoCloseable {
         page.smAddPicker(item.name());
         if(unitName!=null)new Plugin_ERP.System_Modules.Login.StoreModel.AdditionOrderPage(driver).unit(item.name(),unitName);
         page.smQuantity(item.name(), quantity);
+        if(date!=null&&!new Plugin_ERP.Util.AppDatePicker(driver).selectField("date",date.toString()))
+            throw new org.testng.SkipException("Native transfer date unavailable; no forced saved date");
+        chooseCurrentCostApprover();
         page.smSave(false);
         try {
             wait.until(
@@ -76,6 +87,26 @@ public final class TransferWorkflow implements AutoCloseable {
                     "application/json",
                     page.smDiagnostics(),
                     ".json");
+            if(prefix.equals("COST_V2_TEST-"))try{
+                Object nativeState=Plugin_ERP.Util.VueComponentAccess.execute(driver,"""
+                    const visible=e=>!!e.getClientRects().length;
+                    const validation=[...document.querySelectorAll('.invalid-feedback,.text-danger,.swal2-title,.swal2-html-container,.tooltip-inner')]
+                      .filter(visible).map(e=>e.innerText.trim()).filter(Boolean);
+                    const invalid=[...document.querySelectorAll('form input,form select,form textarea')].filter(visible)
+                      .filter(e=>e.validity?.valid===false||e.getAttribute('aria-invalid')==='true')
+                      .map(e=>({name:e.name||e.id||'',message:e.validationMessage||'',ariaInvalid:e.getAttribute('aria-invalid')}));
+                    const q=[erpVue.root()],seen=new Set();let owned=null;
+                    while(q.length){const vm=q.shift();if(!vm||seen.has(vm))continue;seen.add(vm);q.push(...erpVue.children(vm));
+                      const s=vm.$data?.selectedItem;
+                      if(typeof s?.notes==='string'&&s.notes.startsWith(arguments[0])){
+                        owned={transactionDate:s.transactionDate,transactionTime:s.transactionTime,storeId:s.storeId,destinationStoreId:s.destinationStoreId,
+                          lines:(s.lines||[]).map(l=>({itemId:l.itemId,unitId:l.unitId,quantity:l.quantity,unitConversionRate:l.unitConversionRate,price:l.price,total:l.total}))};break;}}
+                    return {validation,invalid,ownedDraft:owned};
+                    """,marker);
+                costNativeFailure=nativeState;
+                Allure.addAttachment("Cost transfer native validation and owned draft","application/json",
+                        new org.json.JSONObject((Map<?,?>)nativeState).toString(),".json");
+            }catch(RuntimeException diagnostics){failure.addSuppressed(diagnostics);}
             throw new AssertionError(
                     "Owned transfer was not saved: " + page.smSaveErrors(), failure);
         }
@@ -87,6 +118,7 @@ public final class TransferWorkflow implements AutoCloseable {
         savedTransfer = new StoreTestData.Record(ENDPOINT, saved.get("id"), marker, values);
         Assert.assertEquals(stored.get("storeId"), from.id(), "مطابقة المخزن");
         Assert.assertEquals(stored.get("destinationStoreId"), to.id());
+        if(date!=null)Assert.assertTrue(stored.get("transactionDate").toString().startsWith(date.toString()));
         Assert.assertEquals(stored.get("notes"), marker, "مطابقة الملاحظات");
         var lines = (List<Map<String, Object>>) stored.get("lines");
         Assert.assertEquals(lines.size(), 1);
@@ -114,6 +146,34 @@ public final class TransferWorkflow implements AutoCloseable {
                     ENDPOINT, saved.get("id"), marker, (Map<String, Object>) saved.get("values"));
         }
     }
+    private void chooseCurrentCostApprover(){
+        if(!prefix.equals("COST_V2_TEST-"))return;
+        boolean required=Boolean.TRUE.equals(Plugin_ERP.Util.VueComponentAccess.execute(driver,
+                "return erpVue.root().$store.getters['app/currentBranch'].enableStorageTransferAcceptance===true;"));
+        if(!required)return;
+        String name;
+        try{
+            name=(String)wait.until(d->Plugin_ERP.Util.VueComponentAccess.execute(d,"""
+                const root=erpVue.root(),branch=root.$store.getters['app/currentBranch'];
+                if(!String(branch.arabicName||'').startsWith('COST_V2_TEST-'))throw new Error('Refuse approval selection outside an owned cost branch');
+                const id=root.$store.state.auth.profile?.userId;
+                const vm=root.$router.currentRoute.matched.at(-1)?.instances?.default;
+                if(id==null||!Array.isArray(vm?.users))return null;
+                const rows=vm.users.filter(u=>String(u.id)===String(id));
+                if(rows.length!==1||typeof rows[0].userName!=='string'||!rows[0].userName.trim())return null;
+                return vm.users.filter(u=>u.userName===rows[0].userName).length===1?rows[0].userName:null;
+                """));
+        }catch(org.openqa.selenium.TimeoutException unavailable){
+            throw new org.testng.SkipException("Authenticated test principal is unavailable or ambiguous in native approval choices; no other recipient selected");
+        }
+        String label=Plugin_ERP.Util.VueComponentAccess.execute(driver,"return erpVue.root().$t('userStorageTransferAcceptance');").toString();
+        page.smChoose(label,name);
+        Assert.assertTrue(Boolean.TRUE.equals(Plugin_ERP.Util.VueComponentAccess.execute(driver,"""
+            const root=erpVue.root(),vm=root.$router.currentRoute.matched.at(-1).instances.default;
+            return String(vm.selectedItem.approverUserId)===String(root.$store.state.auth.profile.userId);
+            """)),"Approval recipient must be the authenticated test principal; no recipient details persisted in knowledge");
+    }
+
     public Map<String,Object> readOwnedTransfer(){
         var record=savedTransfer();var stored=data.read(record);
         Assert.assertTrue(stored!=null&&data.owns(record,stored),"Refusing unrelated transfer readback");return stored;

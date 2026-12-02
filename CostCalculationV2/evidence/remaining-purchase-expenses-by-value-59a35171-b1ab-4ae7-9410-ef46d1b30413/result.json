@@ -1,0 +1,36 @@
+{
+  "costPolicy": "LastPrice",
+  "discountLevel": "TRANSACTION",
+  "transferAcceptanceRequired": false,
+  "codeFingerprintEvidence": "target/run/code-fingerprint.json",
+  "errorType": "TimeoutException",
+  "differences": [],
+  "ownedBranchProfile": "business-3ee3e09d905f08a4",
+  "steps": [],
+  "taxPolicy": "NetBased",
+  "journal": "41d0db43-689",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-02: prepare cost cases on the ordinary test domain; choose the verification target after the developer change is deployed.",
+    "v2Qualified": false,
+    "verificationTarget": null,
+    "origin": "http://test.plugin-erp.com:15055",
+    "integrationAuthorized": false
+  },
+  "nativeExpenseButtonLookup": {
+    "visibleUniqueActionCount": 1,
+    "publishedContractEvidence": "screen-contract-discovery-485320ba-0e00-430c-a7e6-42a9597ce6e0",
+    "branchFlag": true
+  },
+  "scenario": "purchase-expenses-by-value",
+  "cleanup": "Completed",
+  "ownedBranchId": "9286319c40ffbf5c",
+  "sourceWorkspace": "C:\\Users\\pcx\\Desktop\\Plugin_ERP",
+  "directPurchases": true,
+  "branchCleanup": "Completed or no owned branch created",
+  "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\a3cc0013-f143-4ea8-8599-4b3dae1bae2f",
+  "caseIds": ["CV2-081"],
+  "runEvidence": "target/run",
+  "purchaseCostsEnabled": true,
+  "status": "Incomplete or failed; inspect per-phase evidence"
+}

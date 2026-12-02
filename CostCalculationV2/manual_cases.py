@@ -232,6 +232,7 @@ RECIPES = """
 
 def build():
     source = json.loads((ROOT / "results.json").read_text(encoding="utf8"))
+    overrides = json.loads((ROOT / "manual-rule-overrides-r6.json").read_text(encoding="utf8"))
     recipes = {}
     for line in RECIPES.strip().splitlines():
         number, action, expected = line.split("|", 2)
@@ -316,6 +317,19 @@ def build():
             questions.append("واجهة فاتورة البيع المحفوظة كانت للقراءة فقط في المصدر السابق؛ مطلوب حسم هل هذا منع مقصود أم تعديل مطلوب دعمه.")
         if n in {62,192,223}:
             questions.append("ترتيب الحركات المتعادلة في التاريخ/التزامن غير محسوم؛ لا تفترض ترتيب رقم المستند أو انتهاء الطلب.")
+        override = overrides["cases"].get(base["id"])
+        if override:
+            data = override.get("action", data)
+            basis = override["expected"]
+            specific_steps = [{"action": data, "expected": basis}]
+            questions = list(override["questions"])
+        scope_status = "IN_SCOPE"
+        if base["id"] in overrides["temporarilyExcluded"]:
+            scope_status = "TEMPORARILY_EXCLUDED_BY_USER"
+            questions = []
+        elif base["id"] in overrides["unsupported"]:
+            scope_status = "NOT_SUPPORTED_CROSS_BRANCH_TRANSFER"
+            questions = []
         steps = [
             {"action": "افتح الشاشة المعنية في فرع التجربة وتحقق من المخزن والصنف والوحدة والفترة والصلاحية.",
              "expected": "السياق يطابق بيانات الحالة؛ لا توجد مشاركة غير مقصودة مع فرع أو صنف آخر."},
@@ -339,12 +353,17 @@ def build():
             tax_titles=["شراء بسعر 100 وضريبة 15%","شراء ضريبي بعد رصيد سابق","تعديل الضريبة من 15% إلى 0%","حذف شراء ضريبي","بيع ومرتجع بعد شراء ضريبي"]
             if start<=n<=start+4:title=tax_titles[n-start]+" — "+policy
         case = dict(id=base["id"], title=title, sourceTitle=base["title"], section=base["section"], priority=base["priority"],
-                    requirement="COST-V2-BR-"+req.get(base["section"], "12"), revision="MANUAL-r5-20261202",
-                    designStatus="جاهزة مشروطة بحسم قاعدة أو دعم" if questions else "مجهزة للتنفيذ اليدوي",
+                    requirement="COST-V2-BR-"+req.get(base["section"], "12"), revision=overrides["revision"],
+                    scopeStatus=scope_status, ruleSource=overrides["rulesSource"] if override else None,
+                    designStatus=("مستبعدة مؤقتًا بطلب المستخدم" if scope_status == "TEMPORARILY_EXCLUDED_BY_USER" else
+                                  "غير منطبقة: التحويل بين الفروع غير مدعوم" if scope_status == "NOT_SUPPORTED_CROSS_BRANCH_TRANSFER" else
+                                  "جاهزة مشروطة بحسم قاعدة أو دعم" if questions else "مجهزة للتنفيذ اليدوي"),
                     objective="التحقق من "+title+" مع مطابقة الرصيد والتكلفة والأثر على المصادر التابعة.",
                     preconditions=common, testData=data, expectedResult=basis, steps=steps,
                     openQuestions=questions, automationMethods=base.get("suiteMethods", []),
+                    automationReadiness=base.get("automationReadiness"), remainingFinancialOracle=base.get("remainingFinancialOracle"),
                     existingBlockedAutomation=base.get("existingBlockedAutomation"),
+                    automationPreparationDependency=base.get("preparationDependency20261202") if scope_status == "IN_SCOPE" else None,
                     automationStatus="توجد أتمتة مرتبطة؛ اكتمال تغطية كل خطوة يحتاج مراجعة" if base.get("suiteMethods") else "لم تربط بأتمتة بعد",
                     executionStatusOnPreparationTarget="لم يسجل تنفيذ يدوي كامل؛ أدلة الأتمتة مستقلة", historicalStatus=base["status"],
                     currentAutomationEvidence=[r for r in source.get("ordinaryAutomationGaps20261202",{}).get("executions",[]) if base["id"] in r.get("caseIds",[])],
@@ -359,7 +378,8 @@ def build():
         for step in case["steps"]:
             step["action"]=spaced(step["action"]);step["expected"]=spaced(step["expected"])
     assert {c["id"] for c in cases} == {f"CV2-{i:03}" for i in range(1,249)}
-    catalogue = dict(revision="MANUAL-r5-20261202", language="ar", direction="rtl", purpose="تجهيز حالات الاختبار",
+    catalogue = dict(revision=overrides["revision"], language="ar", direction="rtl", purpose="تجهيز حالات الاختبار",
+                     confirmedRulesSource=overrides["rulesSource"],
                      preparationOrigin="http://test.plugin-erp.com:15055", verificationTarget=None,
                      v2QualificationClaimed=False, integrationAuthorized=False,
                      sourceChecklist=source["baseChecklist"]["source"],
@@ -403,17 +423,20 @@ def render(catalogue,digest):
                              for r in c['currentAutomationEvidence'] if r.get('interpretationEvidence'))
             body.append(f'''<details class="case" data-id="{c['id']}"><summary><bdi>{c['id']}</bdi> — {e(c['title'])}<span class="tag">{e(c['designStatus'])}</span></summary>
 <p><b>المتطلب:</b> <bdi>{e(c['requirement'])}</bdi> · <b>الأولوية:</b> <bdi>{c['priority']}</bdi></p>
+<p><b>نطاق الحالة:</b> {e(c['designStatus'])} · <bdi>{e(c['scopeStatus'])}</bdi></p>
 <h3>الهدف</h3><p>{t(c['objective'])}</p><h3>البيانات</h3><p>{t(c['testData'])}</p>
 <h3>الشروط السابقة</h3><ul>{''.join('<li>'+e(x)+'</li>' for x in c['preconditions'])}</ul>
 <h3>خطوات التنفيذ والنتائج المتوقعة</h3><ol>{steps}</ol><h3>النتيجة النهائية المتوقعة</h3><p>{t(c['expectedResult'])}</p>
 {('<h3>نقاط تحتاج حسمًا</h3><ul class="questions">'+questions+'</ul>') if questions else ''}
 <h3>التغطية والأدلة</h3><p>{e(c['executionStatusOnPreparationTarget'])}. الحالة التاريخية: <bdi>{e(c['historicalStatus'])}</bdi>؛ لا تعني تنفيذ هذه النسخة.</p>
 <p>{e(c['automationStatus'])}</p><p dir="ltr" class="methods">{e(methods)}</p><p>{evidence}</p>
+{('<p class="questions"><b>تغطية مالية جزئية:</b> تسجل الأتمتة السلوك الفعلي وتتحقق من المقارنات المستقلة المتاحة؛ يتطلب الحكم النهائي توثيق القاعدة المقصودة. لا تستخدم القيمة المرصودة لتوليد القيمة المتوقعة، ولا تعد الحالة نجاحًا ماليًا كاملًا.</p>') if c.get('remainingFinancialOracle') else ''}
+{('<h3>اعتماد الأتمتة المتبقي</h3><p>'+e(c['automationPreparationDependency']['reason'])+'</p><p><b>المطلوب للاستكمال:</b> '+e(c['automationPreparationDependency']['requiredToProceed'])+'</p><p>لم يضف اختبار شكلي، ولم تنفذ الحالة أو تتغير نتيجتها المتوقعة.</p>') if c.get('automationPreparationDependency') else ''}
 {('<h3>أدلة الأتمتة على دومين التجهيز</h3><p>تخص الخطوات المحددة في ملف الدليل؛ لا تثبت اكتمال الحالة اليدوية أو تنظيف الفرع. راجع نتيجة التنظيف المستقلة.</p><ul>'+current+'</ul>') if current else ''}</details>''')
         body.append('</section>')
     page='''<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>حالات اختبار التكلفة — نسخة التجهيز</title>
 <style>body{margin:0;background:#f4f6fa;color:#182b43;font:16px/1.9 Tahoma,"Segoe UI",sans-serif}header{padding:25px 5%;background:#132b49;color:white}h1{margin:0;font-size:27px}header p{margin:7px 0}.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px;max-width:1400px;margin:24px auto;padding:0 20px}nav{position:sticky;top:15px;align-self:start;background:white;border-radius:12px;padding:16px;max-height:88vh;overflow:auto}nav a{display:block;color:#234c76;text-decoration:none;padding:4px 0}nav small{color:#687b92}main{min-width:0}section{scroll-margin-top:20px}.case{background:white;border:1px solid #dce3ec;border-radius:10px;margin:12px 0;padding:14px 20px}.case summary{cursor:pointer;font-weight:bold}.case p{margin:8px 0}.case h3{font-size:16px;color:#244b72;margin:16px 0 6px}.expected{border-right:3px solid #147d70;padding:7px 13px;background:#eef8f5}li{margin-bottom:10px}.tag{font-weight:normal;font-size:12px;color:#6d4c0c;display:block}.questions{background:#fff5d9;padding:12px 30px}.methods{overflow-wrap:anywhere;font-size:13px}.banner{background:#fff5d9;border:1px solid #ead6a0;border-radius:10px;padding:15px}input{box-sizing:border-box;width:100%;font:inherit;padding:10px;margin:10px 0;border:1px solid #bdcadd;border-radius:7px}.controls{position:sticky;top:0;background:#f4f6fa;padding:8px 0;z-index:2}button{font:inherit;padding:6px 14px;border:1px solid #bdcadd;border-radius:7px;background:white;cursor:pointer}footer{overflow-wrap:anywhere;font-size:12px;color:#64758b;padding:20px}.hidden{display:none}@media(max-width:800px){.layout{display:block}nav{position:static;max-height:220px;margin-bottom:20px}h1{font-size:22px}.case{padding:12px}}@media print{nav,.controls{display:none}.layout{display:block}details{break-inside:avoid}body{background:white}}</style>
-<header><h1>حالات اختبار التكلفة — نسخة التجهيز</h1><p>٢٤٨ حالة · ٢٠ قسمًا · العربية · المراجعة MANUAL-r5-20261202</p><p>التست العادي للتجهيز؛ هدف التحقق بعد تعديل الديف لم يُحدد بعد. الدمج بأمر صريح فقط.</p></header>
+<header><h1>حالات اختبار التكلفة — نسخة التجهيز</h1><p>٢٤٨ حالة · ٢٠ قسمًا · العربية · المراجعة MANUAL-r6-20261202</p><p>التست العادي للتجهيز؛ الخرسانة مستبعدة مؤقتًا، والتحويل بين الفروع غير مدعوم. الدمج بأمر صريح فقط.</p></header>
 <div class="layout"><nav><b>الأقسام</b>'''+nav+'''</nav><main><div class="banner">هذه نسخة تصميم حالات؛ لا تعني تنفيذ الحالات أو نجاحها أو تفعيل V2 على دومين التجهيز. الأدلة السابقة منفصلة. الحالات المشروطة موضحة داخل كل حالة.</div>
 <div class="controls"><input id="search" placeholder="ابحث بالمعرّف أو اسم الحالة أو المتطلب" aria-label="البحث في الحالات"><button onclick="toggle(true)">فتح الكل</button> <button onclick="toggle(false)">غلق الكل</button> <span id="count">٢٤٨ حالة</span></div>'''+''.join(body)+f'''<footer>بصمة المصدر: <bdi>{digest}</bdi><br>المصدر القابل للتتبع: manual-cases.json — لا تغير هذه النسخة متطلبات معتمدة أو تمنح موافقة.</footer></main></div>
 <script>const cases=[...document.querySelectorAll('.case')];document.querySelector('#search').addEventListener('input',e=>{{const q=e.target.value.trim().toLowerCase();let n=0;cases.forEach(c=>{{const show=c.textContent.toLowerCase().includes(q);c.classList.toggle('hidden',!show);if(show)n++;}});document.querySelector('#count').textContent=n+' حالة';}});function toggle(value){{cases.filter(c=>!c.classList.contains('hidden')).forEach(c=>c.open=value);}}</script></html>'''

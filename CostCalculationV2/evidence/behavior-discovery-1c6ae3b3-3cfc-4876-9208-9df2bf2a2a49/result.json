@@ -1,0 +1,1231 @@
+{
+  "routes": [
+    {
+      "name": "expense-type",
+      "children": [],
+      "path": "/expense-type"
+    },
+    {
+      "name": "income-type",
+      "children": [],
+      "path": "/income-type"
+    },
+    {
+      "name": "banks",
+      "children": [],
+      "path": "/banks"
+    },
+    {
+      "name": "safes",
+      "children": [],
+      "path": "/safes"
+    },
+    {
+      "name": "areas",
+      "children": [],
+      "path": "/areas"
+    },
+    {
+      "name": "agent-itineraries-status",
+      "children": [],
+      "path": "/agent-itineraries-status"
+    },
+    {
+      "name": "car-colors",
+      "children": [],
+      "path": "/car-colors"
+    },
+    {
+      "name": "tables",
+      "children": [],
+      "path": "/tables"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "cars",
+          "children": [],
+          "path": ""
+        },
+        {
+          "name": "new-car",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "edit-car",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/cars"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "drivers",
+          "children": [],
+          "path": ""
+        },
+        {
+          "name": "new-driver",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "edit-driver",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/drivers"
+    },
+    {
+      "name": "cars-types",
+      "children": [],
+      "path": "/cars-types"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "discount-types",
+          "children": [],
+          "path": ""
+        },
+        {
+          "name": "new-discount-types",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "edit-discount-types",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/discount-types"
+    },
+    {
+      "name": "payment-methods",
+      "children": [],
+      "path": "/payment-methods"
+    },
+    {
+      "name": "projects",
+      "children": [],
+      "path": "/projects"
+    },
+    {
+      "name": "account-groups",
+      "children": [],
+      "path": "/accountGroups"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "safe-transaction",
+          "children": [],
+          "path": ""
+        },
+        {
+          "name": "safe-transaction-close",
+          "children": [],
+          "path": "close/:id"
+        }
+      ],
+      "path": "/safe-transaction"
+    },
+    {
+      "name": "exchange-destinations",
+      "children": [],
+      "path": "/exchange-destinations"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "customer-discount",
+          "children": [],
+          "path": ""
+        },
+        {
+          "name": "customer-discount-new",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "customer-discount-edit",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/customer-discount"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "supplier-discount",
+          "children": [],
+          "path": ""
+        },
+        {
+          "name": "supplier-discount-new",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "supplier-discount-edit",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/supplier-discount"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "collection-transactions",
+          "children": [],
+          "path": ""
+        },
+        {
+          "name": "collection-transactions-new",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "collection-transactions-edit",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/collection-transactions"
+    },
+    {
+      "name": "payment-transactions",
+      "children": [
+        {
+          "name": "payment-transactions",
+          "children": [],
+          "path": ""
+        },
+        {
+          "name": "payment-transactions-new",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "payment-transactions-edit",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/payment-transactions"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "income-transactions",
+          "children": [],
+          "path": ""
+        },
+        {
+          "name": "income-transactions-new",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "income-transactions-edit",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/income-transactions"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "expense-transactions",
+          "children": [],
+          "path": ""
+        },
+        {
+          "name": "expense-transactions-new",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "expense-transactions-edit",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/expense-transactions"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "transfers-and-settlements",
+          "children": [],
+          "path": ""
+        },
+        {
+          "name": "transfers-and-settlements-new",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "transfers-and-settlements-edit",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/transfers-and-settlements"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "shortage-adjustment",
+          "children": [],
+          "path": ""
+        },
+        {
+          "name": "shortage-adjustment-new",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "shortage-adjustment-edit",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/shortage-adjustment"
+    },
+    {
+      "name": "",
+      "children": [{
+        "name": "orders",
+        "children": [],
+        "path": ""
+      }],
+      "path": "/orders"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "storage-transfer",
+          "children": [],
+          "path": ""
+        },
+        {
+          "name": "storage-transfer-new",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "storage-transfer-edit",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/storage-transfer"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "storage-transfer-acceptance",
+          "children": [],
+          "path": ""
+        },
+        {
+          "name": "storage-transfer-acceptance-edit",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/storage-transfer-acceptance"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "damage-adjustment",
+          "children": [],
+          "path": ""
+        },
+        {
+          "name": "damage-adjustment-new",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "damage-adjustment-edit",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/damage-adjustment"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "overflow-adjustment",
+          "children": [],
+          "path": ""
+        },
+        {
+          "name": "overflow-adjustment-new",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "overflow-adjustment-edit",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/overflow-adjustment"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "underReview-new",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "underReview-edit",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/underReview"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "concrete-under-review-new",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "concrete-under-review-edit",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/concrete-under-review"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "sales-order-new",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "sales-order-edit",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/sales-order"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "reservations-new",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "reservations-edit",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/reservations"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "contracts-new",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "contracts-edit",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/contracts"
+    },
+    {
+      "name": "restaurant-menu",
+      "children": [],
+      "path": "/restaurant-menu"
+    },
+    {
+      "name": "point-of-sale",
+      "children": [],
+      "path": "/point-of-sale"
+    },
+    {
+      "name": "point-of-sale-v2",
+      "children": [],
+      "path": "/point-of-sale-v2"
+    },
+    {
+      "name": "invoice-dashboard",
+      "children": [],
+      "path": "/sales-dashboard"
+    },
+    {
+      "name": "invoice-list",
+      "children": [],
+      "path": "/invoice-list"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "pos-invoice",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "pos-invoice-edit",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/invoice"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "concrete-sales-invoice",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "concrete-sales-invoice-edit",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/concrete-sales-invoice"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "pos-quotation",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "pos-quotation-edit",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/quotation"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "exchange-order-new",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "exchange-order-edit",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/exchange-order"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "concrete-exchange-order-new",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "concrete-exchange-order-edit",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/concrete-exchange-order"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "return-sales-new",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "return-sales-edit",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/return-sales"
+    },
+    {
+      "name": "purchInvoice-list",
+      "children": [],
+      "path": "/purch-invoice-list"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "purchInvoice",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "purchInvoice-edit",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/purch-invoice"
+    },
+    {
+      "name": "purchase-dashboard",
+      "children": [],
+      "path": "/purchase-dashboard"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "purchOrder",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "purchOrder-edit",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/purchOrder"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "return-purch-new",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "return-purch-edit",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/return-purch"
+    },
+    {
+      "name": "home",
+      "children": [],
+      "path": "/"
+    },
+    {
+      "name": "restaurantDashboard",
+      "children": [],
+      "path": "/restaurant-dashboard"
+    },
+    {
+      "name": "branchesDashboard",
+      "children": [],
+      "path": "/branches-dashboard"
+    },
+    {
+      "name": "usersAndAgentsDashboard",
+      "children": [],
+      "path": "/usersAndAgents-dashboard"
+    },
+    {
+      "name": "concreteDashboard",
+      "children": [],
+      "path": "/concrete-dashboard"
+    },
+    {
+      "name": "agentItinerary",
+      "children": [],
+      "path": "/agentItinerary"
+    },
+    {
+      "name": "cementTypes",
+      "children": [],
+      "path": "/cementTypes"
+    },
+    {
+      "name": "castingTypes",
+      "children": [],
+      "path": "/castingTypes"
+    },
+    {
+      "name": "maxTemperature",
+      "children": [],
+      "path": "/maxTemperature"
+    },
+    {
+      "name": "subscriptionData",
+      "children": [],
+      "path": "/subscription-data"
+    },
+    {
+      "name": "posConfigurations",
+      "children": [],
+      "path": "/posConfigurations"
+    },
+    {
+      "name": "snaPos-payment-methods",
+      "children": [],
+      "path": "/snaPos-payment-methods"
+    },
+    {
+      "name": "actions",
+      "children": [],
+      "path": "/actions"
+    },
+    {
+      "name": "second-page",
+      "children": [],
+      "path": "/second-page"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "agents",
+          "children": [],
+          "path": ""
+        },
+        {
+          "name": "new-agent",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "edit-agents",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/agents"
+    },
+    {
+      "name": "warehouses",
+      "children": [],
+      "path": "/warehouses"
+    },
+    {
+      "name": "items-category",
+      "children": [],
+      "path": "/items-category"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "units",
+          "children": [],
+          "path": ""
+        },
+        {
+          "name": "new-units",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "edit-units",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/units"
+    },
+    {
+      "name": "taxs",
+      "children": [],
+      "path": "/taxs"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "users",
+          "children": [],
+          "path": ""
+        },
+        {
+          "name": "new-users",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "edit-users",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/users"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "customers",
+          "children": [],
+          "path": ""
+        },
+        {
+          "name": "add-customer",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "edit-customer",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/customers"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "dealersClassification",
+          "children": [],
+          "path": ""
+        },
+        {
+          "name": "add-dealers-classification",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "edit-dealer-classification",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/dealersClassification"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "mediatorSystem",
+          "children": [],
+          "path": ""
+        },
+        {
+          "name": "add-mediator-system",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "edit-mediator-system",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/mediatorSystem"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "mainDealer",
+          "children": [],
+          "path": ""
+        },
+        {
+          "name": "add-main-dealer",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "edit-main-dealer",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/mainDealer"
+    },
+    {
+      "name": "company",
+      "children": [],
+      "path": "/company"
+    },
+    {
+      "name": "loyalty-points",
+      "children": [],
+      "path": "/loyalty-points"
+    },
+    {
+      "name": "support-tickets",
+      "children": [],
+      "path": "/support-tickets"
+    },
+    {
+      "name": "restaurant-orders",
+      "children": [],
+      "path": "/restaurant-orders"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "branches",
+          "children": [],
+          "path": ""
+        },
+        {
+          "name": "branch-new",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "branch-edit",
+          "children": [],
+          "path": "edit/:id"
+        },
+        {
+          "name": "startUp-branch-edit",
+          "children": [],
+          "path": "startUp/:id"
+        }
+      ],
+      "path": "/branches"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "suppliers",
+          "children": [],
+          "path": ""
+        },
+        {
+          "name": "add-supplier",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "edit-supplier",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/suppliers"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "priceLists",
+          "children": [],
+          "path": ""
+        },
+        {
+          "name": "add-priceList",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "edit-priceList",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/price-list"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "items",
+          "children": [],
+          "path": ""
+        },
+        {
+          "name": "add-item",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "edit-item",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/Items"
+    },
+    {
+      "name": "chartOfAccount",
+      "children": [],
+      "path": "/chart-of-account"
+    },
+    {
+      "name": "costCenter",
+      "children": [],
+      "path": "/cost-center"
+    },
+    {
+      "name": "post-vouchers",
+      "children": [],
+      "path": "/post-vouchers"
+    },
+    {
+      "name": "bulk-invoices",
+      "children": [],
+      "path": "/bulk-invoices"
+    },
+    {
+      "name": "sendInvoiceToZatca",
+      "children": [],
+      "path": "/sendInvoiceToZatca"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "vouchers",
+          "children": [],
+          "path": ""
+        },
+        {
+          "name": "vouchers-new",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "closedVoucher-new",
+          "children": [],
+          "path": "closedVoucher"
+        },
+        {
+          "name": "vouchers-edit",
+          "children": [],
+          "path": "edit/:id"
+        },
+        {
+          "name": "closedVoucher-edit",
+          "children": [],
+          "path": "closedVoucherEdit/:id"
+        }
+      ],
+      "path": "/vouchers"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "addition-order-new",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "addition-order-edit",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/addition-order"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "manufacturing-order-new",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "manufacturing-order-edit",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/manufacturing-order"
+    },
+    {
+      "name": "manufacturingExchangeOrder",
+      "children": [],
+      "path": "/view/:id"
+    },
+    {
+      "name": "",
+      "children": [
+        {
+          "name": "inventory",
+          "children": [],
+          "path": ""
+        },
+        {
+          "name": "inventory-new",
+          "children": [],
+          "path": "new"
+        },
+        {
+          "name": "inventory-edit",
+          "children": [],
+          "path": "edit/:id"
+        }
+      ],
+      "path": "/inventory"
+    },
+    {
+      "name": "change-password",
+      "children": [],
+      "path": "/change-password"
+    },
+    {
+      "name": "accounts-reports",
+      "children": [],
+      "path": "/accounts-reports"
+    },
+    {
+      "name": "sales-reports",
+      "children": [],
+      "path": "/sales-reports"
+    },
+    {
+      "name": "purchase-reports",
+      "children": [],
+      "path": "/purchase-reports"
+    },
+    {
+      "name": "customers-and-suppliers",
+      "children": [],
+      "path": "/customers-and-suppliers"
+    },
+    {
+      "name": "concrete-reports",
+      "children": [],
+      "path": "/concrete-reports"
+    },
+    {
+      "name": "items-reports",
+      "children": [],
+      "path": "/items-reports"
+    },
+    {
+      "name": "analytical-reports",
+      "children": [],
+      "path": "/analytical-reports"
+    },
+    {
+      "name": "analytical-items-reports",
+      "children": [],
+      "path": "/analytical-items-reports"
+    },
+    {
+      "name": "analytical-customers-and-suppliers",
+      "children": [],
+      "path": "/analytical-customers-and-suppliers"
+    },
+    {
+      "name": "analytical-concrete-reports",
+      "children": [],
+      "path": "/analytical-concrete-reports"
+    },
+    {
+      "name": "analytical-accounts-reports",
+      "children": [],
+      "path": "/analytical-accounts-reports"
+    },
+    {
+      "name": "logs",
+      "children": [],
+      "path": "/logs"
+    },
+    {
+      "name": "login",
+      "children": [],
+      "path": "/login"
+    },
+    {
+      "name": "shareInvoice",
+      "children": [],
+      "path": "/shareInvoice/:id?"
+    },
+    {
+      "name": "SmartMenu",
+      "children": [],
+      "path": "/SmartMenu/:id?"
+    },
+    {
+      "name": "forget-password",
+      "children": [],
+      "path": "/ForgetPassword"
+    },
+    {
+      "name": "error-404",
+      "children": [],
+      "path": "/error-404"
+    },
+    {
+      "name": "",
+      "children": [],
+      "path": "*"
+    }
+  ],
+  "branchPolicyFields": {
+    "immediatelyUpdateItemBalanceOnPurch": true,
+    "immediatelyUpdateItemBalanceOnSales": true,
+    "enableStorageTransferAcceptance": false,
+    "negativeItemBalancePolicy": "None",
+    "costPricePolicy": "PricesAverage"
+  },
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-02: prepare cost cases on the ordinary test domain; choose the verification target after the developer change is deployed.",
+    "v2Qualified": false,
+    "verificationTarget": null,
+    "origin": "http://test.plugin-erp.com:15055",
+    "integrationAuthorized": false
+  },
+  "scope": "Ordinary Test: route definitions and current branch form control metadata only; no business writes",
+  "policyMetadata": [],
+  "status": "Read-only discovery completed"
+}

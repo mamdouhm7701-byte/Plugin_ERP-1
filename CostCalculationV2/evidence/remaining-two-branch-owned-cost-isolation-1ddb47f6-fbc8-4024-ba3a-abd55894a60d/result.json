@@ -1,0 +1,45 @@
+{
+  "costPolicy": "LastPrice",
+  "discountLevel": "TRANSACTION",
+  "transferAcceptanceRequired": false,
+  "secondOwnedBranchCostPolicy": "PricesAverage",
+  "codeFingerprintEvidence": "target/run/code-fingerprint.json",
+  "errorType": "TimeoutException",
+  "differences": [],
+  "secondBranchCleanup": "Completed; B movements, A shared item/masters, B masters, then exact B branch",
+  "secondOwnedBranchId": "421bb532af7d0606",
+  "journal": "ff5ba40e-66e",
+  "scenario": "two-branch-owned-cost-isolation",
+  "ownedBranchId": "7a46281d26e858e4",
+  "sourceWorkspace": "C:\\Users\\pcx\\Desktop\\Plugin_ERP",
+  "directPurchases": true,
+  "branchCleanup": "Completed or no owned branch created",
+  "directSales": true,
+  "purchaseCostsEnabled": false,
+  "ownedBranchProfile": "business-74b5aeaf84596a29",
+  "steps": [],
+  "taxPolicy": "NetBased",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-02: prepare cost cases on the ordinary test domain; choose the verification target after the developer change is deployed.",
+    "v2Qualified": false,
+    "verificationTarget": null,
+    "origin": "http://test.plugin-erp.com:15055",
+    "integrationAuthorized": false
+  },
+  "cleanup": "Completed",
+  "sharedOwnedItemId": "400bcbdd51dc5c67",
+  "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\31cacc68-93fb-4ce7-8a2c-c88df89c1a77",
+  "caseIds": [
+    "CV2-158",
+    "CV2-197"
+  ],
+  "runEvidence": "target/run",
+  "fourOwnedStoreIds": [
+    "a9c7fee9476240a1",
+    "3025295ae6075382",
+    "72e12e13f3573088",
+    "915567d136cdaa26"
+  ],
+  "status": "Incomplete or failed; inspect per-phase evidence"
+}

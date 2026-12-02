@@ -1,0 +1,244 @@
+{
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-02: prepare cost cases on the ordinary test domain; choose the verification target after the developer change is deployed.",
+    "v2Qualified": false,
+    "verificationTarget": null,
+    "origin": "http://test.plugin-erp.com:15055",
+    "integrationAuthorized": false
+  },
+  "screens": [
+    {
+      "reports": [],
+      "component": "",
+      "components": [],
+      "route": "/inventory/new",
+      "visibleReportLabels": [],
+      "renderExcerpts": [
+        {
+          "term": "transactionDate",
+          "source": "\",\n      name: \"code\",\n      disabled: true\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"code\", $event);\n      }\n    }\n  })], 1), _vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-picker\", {\n    attrs: {\n      value: _vm.selectedItem.transactionDate,\n      \"label-text\": \"date\",\n      name: \"date\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"transactionDate\", $event);\n      }\n    }\n  })], 1) : _vm._e(), _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.getDate(_vm.selectedItem.closeDate),\n      \"label-text\": \"closingDate\",\n      name: \"closingDate\",\n      readonly: \"\"\n    }\n  })], 1), !_vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.getDate(_vm.selectedItem.transactionD"
+        },
+        {
+          "term": "transactionDate",
+          "source": "  }\n    }\n  })], 1), _vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-picker\", {\n    attrs: {\n      value: _vm.selectedItem.transactionDate,\n      \"label-text\": \"date\",\n      name: \"date\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"transactionDate\", $event);\n      }\n    }\n  })], 1) : _vm._e(), _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.getDate(_vm.selectedItem.closeDate),\n      \"label-text\": \"closingDate\",\n      name: \"closingDate\",\n      readonly: \"\"\n    }\n  })], 1), !_vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.getDate(_vm.selectedItem.transactionDate),\n      \"label-text\": \"date\",\n      disabled: \"\",\n      name: \"date\"\n    }\n  })], 1) : _vm._e(), _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field\""
+        },
+        {
+          "term": "transactionDate",
+          "source": "field\", {\n    attrs: {\n      value: _vm.getDate(_vm.selectedItem.closeDate),\n      \"label-text\": \"closingDate\",\n      name: \"closingDate\",\n      readonly: \"\"\n    }\n  })], 1), !_vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.getDate(_vm.selectedItem.transactionDate),\n      \"label-text\": \"date\",\n      disabled: \"\",\n      name: \"date\"\n    }\n  })], 1) : _vm._e(), _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.selectedItem.transactionTime,\n      \"label-text\": \"transactionTime\",\n      name: \"transactionTime\",\n      readonly: \"\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"transactionTime\", $event);\n      }\n    }\n  })], 1), _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      options: _vm.stores,\n      \"label-text\": \"store\",\n      field: \"select\",\n    "
+        },
+        {
+          "term": "components",
+          "source": "nsive: \"\",\n      \"current-page\": _vm.currentPage,\n      \"sort-by\": _vm.sortBy,\n      \"sort-desc\": _vm.isSortDirDesc,\n      \"sort-direction\": _vm.sortDirection,\n      filter: _vm.searchQuery,\n      \"filter-included-fields\": _vm.filterOn,\n      \"empty-text\": _vm.$t(\"noMatchingRecordsFound\"),\n      \"tbody-tr-class\": item => {\n        if (item && item.components.length > 0 && _vm.currentBranch.activityType === \"Restaurant\") return \"table-danger\";\n        if (item && _vm.selectedItem.lines.some(l => l.id === item.id)) return \"table-primary\";\n      }\n    },\n    on: {\n      \"update:sortBy\": function ($event) {\n        _vm.sortBy = $event;\n      },\n      \"update:sort-by\": function ($event) {\n        _vm.sortBy = $event;\n      },\n      \"update:sortDesc\": function ($event) {\n        _vm.isSortDirDesc = $event;\n      },\n      \"update:sort-desc\": function ($event) {\n        _vm.isSortDirDesc = $event;\n      }\n    },\n    scopedSlots: _vm._u([{\n      key: \"head(actions)\",\n      fn: function () {\n   "
+        },
+        {
+          "term": "components",
+          "source": "lots: _vm._u([{\n      key: \"head(actions)\",\n      fn: function () {\n        return [_c(\"span\")];\n      },\n      proxy: true\n    }, {\n      key: \"cell(actions)\",\n      fn: function ({\n        item\n      }) {\n        return [_c(\"b-button\", {\n          attrs: {\n            size: \"sm\",\n            variant: \"outline-primary\",\n            disabled: item.components.length > 0 && _vm.currentBranch.activityType === \"Restaurant\"\n          },\n          on: {\n            click: val => {\n              _vm.addItemToItemsTable(item);\n            }\n          }\n        }, [_c(\"feather-icon\", {\n          attrs: {\n            icon: \"PlusIcon\"\n          }\n        })], 1)];\n      }\n    }], null, false, 1614441802)\n  })], 1), _c(\"b-col\", {\n    staticClass: \"d-flex justify-content-end pb-25 pt-75\",\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"b-card-body\", {\n    staticClass: \"d-flex row justify-content-between flex-wrap pt-0 pb-25\"\n  }, [_c(\"b-form-group\", {\n    staticClass: \"text-nowrap mb-md-0 mr-1\",\n    "
+        },
+        {
+          "term": "cancel",
+          "source": "function render() {\n  var _vm = this,\n    _c = _vm._self._c;\n  return _c(\"b-card\", [_c(\"b-modal\", {\n    ref: \"search-modal\",\n    attrs: {\n      \"no-close-on-backdrop\": \"\",\n      \"cancel-variant\": \"outline-secondary\",\n      centered: \"\",\n      size: \"lg\",\n      \"hide-footer\": \"\",\n      title: _vm.selectedItem.id ? _vm.$t(\"edit\") : _vm.$t(\"new\")\n    }\n  }, [_vm.selectedItem.storeId ? _c(\"b-row\", [_c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      id: \"filterCode\",\n      value: _vm.filter.barcode,\n      \"label-text\": \"barcode\",\n      name: \"barcode\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.filter, \"barcode\", $event);\n      },\n      keydown: function ($event) {\n        if (!$event.type.indexOf(\"key\") && _vm._k($event.keyCode, \"enter\", 13, $"
+        },
+        {
+          "term": "cancel",
+          "source": "ype\": \"save\",\n      variant: \"gradient-primary\"\n    },\n    on: {\n      click: function ($event) {\n        return _vm.printItemsForStocktaking();\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"printItemsForStocktaking\")) + \" \")]) : _vm._e()], 1)], 1)], 1), _c(\"b-modal\", {\n    ref: \"edit-modal\",\n    attrs: {\n      \"no-close-on-backdrop\": \"\",\n      \"cancel-variant\": \"outline-secondary\",\n      centered: \"\",\n      size: \"lg\",\n      \"hide-footer\": \"\",\n      title: _vm.$t(\"importNewItems\")\n    }\n  }, [_c(\"g-form\", {\n    on: {\n      submit: _vm.uploadItems\n    }\n  }, [_c(\"b-row\", [_c(\"b-col\", {\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"div\", [_c(\"input\", {\n    staticClass: \"excel-upload-input\",\n    attrs: {\n      type: \"file\",\n      accept: \".xlsx, .xls\"\n    },\n    on: {\n      change: function ($event) {\n        return _vm.handleFileUpload($event);\n      }\n    }\n  }), _vm.file ? _c(\"b-alert\", {\n    staticClass: \"mt-2 text-center\",\n    attrs: {\n      show: \"\",\n      fade: \"\",\n      variant"
+        },
+        {
+          "term": "cancel",
+          "source": "._v(\" \" + _vm._s(_vm.$t(\"save\")) + \" \")]), _c(\"b-button\", {\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"secondary\"\n    },\n    on: {\n      click: _vm.closeExcelModal\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"Close\")) + \" \")])], 1)], 1)], 1)], 1), _c(\"b-modal\", {\n    ref: \"closing-modal\",\n    attrs: {\n      \"no-close-on-backdrop\": \"\",\n      \"cancel-variant\": \"outline-secondary\",\n      centered: \"\",\n      size: \"lg\",\n      \"hide-footer\": \"\",\n      title: _vm.$t(\"closeInventory\")\n    }\n  }, [_c(\"g-form\", {\n    on: {\n      submit: _vm.closeHandel\n    }\n  }, [_c(\"b-row\", [_c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-picker\", {\n    attrs: {\n      value: _vm.closingObj.closingDate,\n      \"label-text\": \"closingDate\",\n      name: \"closingDate\",\n      rules: !_vm.closingObj.closingDate ? \"required\" : \"\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.closingObj, \"closingDate\", $event);\n      }\n    }\n  })], 1)], 1), _c(\"b-row\", [_c(\"b-co"
+        },
+        {
+          "term": "closeInventory",
+          "source": " _c(\"b-button\", {\n    directives: [{\n      name: \"permission\",\n      rawName: \"v-permission\",\n      value: _vm.$route.meta.permission,\n      expression: \"$route.meta.permission\"\n    }],\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"gradient-danger\",\n      \"data-action-type\": \"save\",\n      disabled: !_vm.id\n    },\n    on: {\n      click: _vm.closeInventory\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"closeInventory\")) + \" \")]) : _vm._e(), !_vm.selectedItem.isComplete && _vm.id ? _c(\"b-button\", {\n    directives: [{\n      name: \"permission\",\n      rawName: \"v-permission\",\n      value: \"closeStocktaking\",\n      expression: \"'closeStocktaking'\"\n    }],\n    staticClass: \"mx-1\",\n    attrs: {\n      \"data-action-type\": \"save\",\n      variant: \"gradient-primary\"\n    },\n    on: {\n      click: function ($event) {\n        return _vm.printItemsForStocktaking();\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"printItemsForStocktaking\")) + \" \")]) : _vm._e()], 1)], 1)], 1), _c(\"b-modal\", {\n    ref: \"e"
+        },
+        {
+          "term": "closeInventory",
+          "source": "ssion\",\n      rawName: \"v-permission\",\n      value: _vm.$route.meta.permission,\n      expression: \"$route.meta.permission\"\n    }],\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"gradient-danger\",\n      \"data-action-type\": \"save\",\n      disabled: !_vm.id\n    },\n    on: {\n      click: _vm.closeInventory\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"closeInventory\")) + \" \")]) : _vm._e(), !_vm.selectedItem.isComplete && _vm.id ? _c(\"b-button\", {\n    directives: [{\n      name: \"permission\",\n      rawName: \"v-permission\",\n      value: \"closeStocktaking\",\n      expression: \"'closeStocktaking'\"\n    }],\n    staticClass: \"mx-1\",\n    attrs: {\n      \"data-action-type\": \"save\",\n      variant: \"gradient-primary\"\n    },\n    on: {\n      click: function ($event) {\n        return _vm.printItemsForStocktaking();\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"printItemsForStocktaking\")) + \" \")]) : _vm._e()], 1)], 1)], 1), _c(\"b-modal\", {\n    ref: \"edit-modal\",\n    attrs: {\n      \"no-close-on-backdrop\": "
+        },
+        {
+          "term": "closeInventory",
+          "source": "y\"\n    },\n    on: {\n      click: _vm.closeExcelModal\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"Close\")) + \" \")])], 1)], 1)], 1)], 1), _c(\"b-modal\", {\n    ref: \"closing-modal\",\n    attrs: {\n      \"no-close-on-backdrop\": \"\",\n      \"cancel-variant\": \"outline-secondary\",\n      centered: \"\",\n      size: \"lg\",\n      \"hide-footer\": \"\",\n      title: _vm.$t(\"closeInventory\")\n    }\n  }, [_c(\"g-form\", {\n    on: {\n      submit: _vm.closeHandel\n    }\n  }, [_c(\"b-row\", [_c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-picker\", {\n    attrs: {\n      value: _vm.closingObj.closingDate,\n      \"label-text\": \"closingDate\",\n      name: \"closingDate\",\n      rules: !_vm.closingObj.closingDate ? \"required\" : \"\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.closingObj, \"closingDate\", $event);\n      }\n    }\n  })], 1)], 1), _c(\"b-row\", [_c(\"b-col\", {\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"hr\")]), _c(\"b-col\", {\n    staticClass: \"d-flex justify-content-end\",\n "
+        }
+      ],
+      "pageFunctions": [
+        {
+          "key": "isAllowedPeriod",
+          "group": "methods",
+          "source": "isAllowedPeriod(transactionDate) {\n      // if !enableClosedPeriod\n      if (!this.currentBranch.enableClosedPeriod) {\n        return true;\n      }\n      // if user can skipClosedPeriod\n      if (this.$can('skipClosedPeriod')) {\n        return true;\n      }\n      // enableClosedPeriod && user cann't skipClosedPeriod\n      const fromDate = new Date(this.currentBranch.closedPeriodFromDate);\n      const toDate = new Date(this.currentBranch.closedPeriodToDate);\n      const tranDate = new Date(transactionDate);\n      fromDate.setHours(0, 0, 0, 0);\n      toDate.setHours(23, 59, 59, 999);\n      tranDate.setHours(0, 0, 0, 0);\n      const isInClosedPeriod = tranDate >= fromDate && tranDate <= toDate;\n      return !isInClosedPeriod;\n    }"
+        },
+        {
+          "key": "validateDiscount",
+          "group": "methods",
+          "source": "validateDiscount(v, item) {\n      if (v < 0) {\n        item.discountValue = 0;\n      }\n    }"
+        },
+        {
+          "key": "confirmAction",
+          "group": "methods",
+          "source": "confirmAction(data, confirmCallback, cancelCallback) {\n      const {\n        title,\n        text,\n        html,\n        type,\n        confirmText,\n        cancelText\n      } = data;\n      this.$swal({\n        title: title || this.$t('Are you sure?'),\n        html: html || text,\n        icon: type || 'warning',\n        showCancelButton: true,\n        confirmButtonText: confirmText || this.$t('Yes!'),\n        cancelButtonText: cancelText || this.$t('Cancel'),\n        customClass: {\n          confirmButton: 'btn btn-primary',\n          cancelButton: 'btn btn-outline-danger ml-1'\n        },\n        buttonsStyling: false\n      }).then(result => {\n        if (result.isConfirmed) {\n          if (confirmCallback) confirmCallback();\n        } else if (result.isDismissed) {\n          if (cancelCallback) cancelCallback();\n        }\n      });\n    }"
+        },
+        {
+          "key": "confirmActionAdd",
+          "group": "methods",
+          "source": "confirmActionAdd(data, callbackFn) {\n      const {\n        title,\n        text,\n        type,\n        confirmText,\n        cancelText\n      } = data;\n      this.$swal({\n        title: title || this.$t('codeIsNotExsist'),\n        text: text,\n        icon: type || 'warning',\n        showCancelButton: true,\n        confirmButtonText: confirmText || this.$t('Yes!'),\n        cancelButtonText: cancelText || this.$t('Cancel'),\n        customClass: {\n          confirmButton: 'btn btn-primary',\n          cancelButton: 'btn btn-outline-danger ml-1'\n        },\n        buttonsStyling: false\n      }).then(result => {\n        if (result.value) {\n          if (callbackFn) callbackFn();\n        }\n      });\n    }"
+        },
+        {
+          "key": "confirmActivate",
+          "group": "methods",
+          "source": "confirmActivate(data, callbackFn) {\n      const {\n        title,\n        text,\n        type,\n        confirmText,\n        cancelText\n      } = data;\n      this.$swal({\n        title: title || this.$t('Are you sure?'),\n        text: text,\n        icon: type || 'warning',\n        showCancelButton: true,\n        confirmButtonText: confirmText || this.$t('Yes!'),\n        cancelButtonText: cancelText || this.$t('Cancel'),\n        customClass: {\n          confirmButton: 'btn btn-primary',\n          cancelButton: 'btn btn-outline-danger ml-1'\n        },\n        buttonsStyling: false\n      }).then(result => {\n        if (result.value) {\n          if (callbackFn) callbackFn();\n        }\n      });\n    }"
+        },
+        {
+          "key": "confirmActionTechSupport",
+          "group": "methods",
+          "source": "confirmActionTechSupport(data, callbackFn) {\n      const {\n        title,\n        text,\n        type,\n        confirmText,\n        cancelText\n      } = data;\n      this.$swal({\n        title: title,\n        text: text,\n        icon: type || 'warning',\n        showCancelButton: true,\n        confirmButtonText: confirmText || this.$t('Yes!'),\n        cancelButtonText: cancelText || this.$t('Cancel'),\n        customClass: {\n          confirmButton: 'btn btn-primary',\n          cancelButton: 'btn btn-outline-danger ml-1'\n        },\n        buttonsStyling: false\n      }).then(result => {\n        if (result.value) {\n          if (callbackFn) callbackFn();\n        }\n      });\n    }"
+        },
+        {
+          "key": "uploadItems",
+          "group": "methods",
+          "source": "uploadItems() {\n      const formData = new FormData();\n      formData.append('file', this.file);\n      formData.append('storeId', this.selectedItem.storeId);\n      this.create({\n        url: 'Stocktakings/data-migration',\n        data: formData\n      }).then(data => {\n        data.forEach(item => {\n          const store = item.stores.find(val => val.storeId === this.selectedItem.storeId) || {\n            currentBalance: 0,\n            costprice: 0\n          };\n          item.quantity = store.currentBalance;\n          item.actualQuantity = store.actualBalance;\n          item.unitId = item.mainUnitId;\n          item.subUnits.push({\n            unitId: item.mainUnitId,\n            unitArabicName: item.mainUnitArabicName,\n            unitEnglishName: item.mainUnitEnglishName\n          });\n          this.addItemToItemsTable(item);\n        });\n        this.closeExcelModal();\n        this.doneAlert({\n          text: this.$t('savedSuccessfully')\n        });\n      }).catch(error => {\n        this.closeExcelModal();\n        this.doneAlert({\n          type: 'error',\n          text: error.data.errors[0].message\n        });\n      });\n    }"
+        },
+        {
+          "key": "closeExcelModal",
+          "group": "methods",
+          "source": "closeExcelModal() {\n      this.$refs['edit-modal'].hide();\n      this.file = '';\n    }"
+        },
+        {
+          "key": "addAllItems",
+          "group": "methods",
+          "source": "addAllItems() {\n      if (!this.selectedItem.storeId) {\n        this.doneAlert({\n          text: this.$t('selectStore'),\n          type: 'warning'\n        });\n        return;\n      }\n      this.itemsData.forEach(item => {\n        const store = item.stores.find(val => val.storeId === this.selectedItem.storeId) || {\n          currentBalance: 0,\n          costprice: 0\n        };\n        item.quantity = store.currentBalance;\n        item.unitId = item.mainUnitId;\n        item.price = store.costPrice;\n        item.costPrice = store.costPrice;\n        item.total = item.price * item.quantity;\n        item.net = item.total;\n        item.subUnits.push({\n          unitId: item.mainUnitId,\n          unitArabicName: item.mainUnitArabicName,\n          unitEnglishName: item.mainUnitEnglishName\n        });\n        this.addItemToItemsTable(item);\n      });\n    }"
+        },
+        {
+          "key": "addAllCatItems",
+          "group": "methods",
+          "source": "addAllCatItems() {\n      if (!this.selectedItem.storeId) {\n        this.categoryId = null;\n        this.doneAlert({\n          text: this.$t('selectStore'),\n          type: 'warning'\n        });\n        return;\n      }\n      this.selectedItem.lines = [];\n      this.get({\n        url: `items?storeId=${this.selectedItem.storeId}&categoryId=${this.categoryId}&PageSize=500`\n      }).then(({\n        pageData,\n        totalRecords\n      }) => {\n        this.isTableBusy = false;\n        this.totalRows = totalRecords === 0 ? 1 : totalRecords;\n        pageData.filter(item => {\n          item.quantity = 0;\n          return false;\n        });\n        pageData.forEach(item => {\n          const store = item.stores.find(val => val.storeId === this.selectedItem.storeId) || {\n            currentBalance: 0,\n            costprice: 0\n          };\n          item.quantity = store.currentBalance;\n          item.unitId = item.mainUnitId;\n          item.price = store.costPrice;\n          item.costPrice = store.costPrice;\n          item.total = item.price * item.quantity;\n          item.net = item.total;\n          item.subUnits.push({\n            unitId: item.mainUnitId,\n            unitArabicName: item.mainUnitArabicName,\n            unitEnglishName: item.mainUnitEnglishName\n          });\n          this.addItemToItemsTable(item);\n        });\n      }).catch(() => {\n        this.isTableBusy = false;\n      });\n      return null;\n    }"
+        },
+        {
+          "key": "addItemToItemsTable",
+          "group": "methods",
+          "source": "addItemToItemsTable(item) {\n      if (this.selectedItem.lines.length === 500) {\n        this.doneAlert({\n          text: this.$t('inventoryNotAllowedMoreThan500'),\n          type: 'error'\n        });\n        return;\n      }\n      if (this.selectedItem.lines.find(o1 => o1.itemId === item.id && o1.unitId === item.unitId)) {\n        this.doneAlert({\n          text: this.$t('canNotRepeatTheItem'),\n          type: 'error'\n        });\n      } else {\n        const units = [...item.subUnits];\n        units.push({\n          unitId: item.mainUnitId,\n          unitArabicName: item.mainUnitArabicName || '',\n          unitEnglishName: item.mainUnitEnglishName || '',\n          barcode: item.mainUnitBarcode,\n          isMain: true\n        });\n        const store = item.stores.find(val => val.storeId === this.selectedItem.storeId) || {\n          currentBalance: 0,\n          costprice: 0\n        };\n        item.price = store.costPrice;\n        item.costPrice = store.costPrice;\n        this.selectedItem.lines.push({\n          ...item,\n          lineSerial: this.selectedItem.lines.length + 1,\n          storeId: this.selectedItem.storeId,\n          itemId: item.id,\n          itemCode: item.code,\n          quantity: item.quantity,\n          actualQuantity: item.actualQuantity || 0,\n          price: store.costPrice,\n          costPrice: store.costPrice,\n          itemArabicName: item.arabicName,\n          itemEnglishName: item.englishName,\n          barcode: item.mainUnitBarcode,\n          unitId: item.unitId,\n          unitArabicName: item.subUnits.length ? item.subUnits.filter(v => v.unitId === item.unitId)[0].unitArabicName : '',\n          // item.defaultSelected.unitArabicName, // item.mainUnitArabicName,\n          unitEnglishName: item.subUnits.length ? item.subUnits?.filter(v => v.unitId === item.unitId)[0].unitEnglishName : '',\n          // item.defaultSelected.unitEnglishName, // item.mainUnitEnglishName,\n          isOld: false,\n          units\n        });\n      }\n    }"
+        },
+        {
+          "key": "getItemWithBarcode",
+          "group": "methods",
+          "source": "getItemWithBarcode() {\n      if (!this.selectedItem.storeId || !this.barcode) return false;\n      if (this.selectedItem.lines.length === 500) {\n        this.doneAlert({\n          text: this.$t('inventoryNotAllowedMoreThan500'),\n          type: 'error'\n        });\n        return;\n      }\n      if (this.selectedItem.lines.find(o1 => o1.mainUnitBarcode === this.barcode)) {\n        this.doneAlert({\n          text: this.$t('canNotRepeatTheItem'),\n          type: 'error'\n        });\n        return;\n      }\n      this.get({\n        url: `items?barcode=${this.barcode}&WholeWord=true&storeId=${this.selectedItem.storeId}&pageSize=1`\n      }).then(({\n        pageData\n      }) => {\n        const item = pageData[0];\n        if (!item || !item.id) return;\n        if (pageData && pageData.length > 0) {\n          const store = item.stores.find(val => val.storeId === this.selectedItem.storeId) || {\n            currentBalance: 0,\n            costprice: 0\n          };\n          item.quantity = store.currentBalance;\n          item.unitId = item.mainUnitId;\n          item.subUnits.push({\n            unitId: item.mainUnitId,\n            unitArabicName: item.mainUnitArabicName,\n            unitEnglishName: item.mainUnitEnglishName\n          });\n          this.addItemToItemsTable(item);\n        }\n        this.barcode = '';\n      });\n      return false;\n    }"
+        },
+        {
+          "key": "save",
+          "group": "methods",
+          "source": "save() {\n      this.confirmAction({\n        title: this.$t('Alert'),\n        text: this.$t('inventoryMsg')\n      }, () => {\n        this.selectedItem.lines.forEach((element, index) => {\n          element.net = element.costPrice * Number(element.actualQuantity) || 0;\n          element.total = element.costPrice * Number(element.actualQuantity);\n          element.lineSerial = index + 1;\n        });\n        this.selectedItem.netBeforeTaxes = this.selectedItem.lines.reduce((sum, item) => {\n          sum += item.costPrice * Number(item.actualQuantity);\n          return sum;\n        }, 0);\n        this.selectedItem.net = this.selectedItem.netBeforeTaxes || 0;\n        this.selectedItem.total = this.selectedItem.netBeforeTaxes || 0;\n        if (this.selectedItem.id) {\n          this.update({\n            url: 'Stocktakings',\n            data: this.selectedItem\n          }).then(() => {\n            this.doneAlert({\n              text: this.$t('updatedSuccessfully')\n            });\n            this.$router.push({\n              name: 'inventory'\n            });\n          });\n        } else {\n          this.create({\n            url: 'Stocktakings',\n            data: this.selectedItem\n          }).then(data => {\n            this.doneAlert({\n              text: this.$t('savedSuccessfully')\n            });\n            this.$router.push({\n              name: 'inventory'\n            });\n          });\n        }\n      });\n    }"
+        },
+        {
+          "key": "itemsSearchProvider",
+          "group": "methods",
+          "source": "itemsSearchProvider(ctx, callback) {\n      const {\n        currentPage,\n        perPage,\n        sortBy,\n        sortDesc\n      } = ctx;\n      this.filter.OrderClause = this.orderQuery(sortBy, sortDesc);\n      let params = `?pageNumber=${currentPage}&pageSize=${perPage}&`;\n      this.filter.categoryId = this.categoryId;\n      this.filter.storeId = this.selectedItem.storeId;\n      params += this.getFilterObj(this.filter);\n      this.isTableBusy = true;\n      this.get({\n        url: `items${params}`\n      }).then(({\n        pageData,\n        totalRecords\n      }) => {\n        this.isTableBusy = false;\n        this.totalRows = totalRecords === 0 ? 1 : totalRecords;\n        pageData.filter(item => {\n          item.quantity = 0;\n          return false;\n        });\n        pageData.forEach(item => {\n          const store = item.stores.find(val => val.storeId === this.selectedItem.storeId) || {\n            currentBalance: 0,\n            costprice: 0\n          };\n          item.quantity = store.currentBalance;\n          item.unitId = item.mainUnitId;\n          item.subUnits.push({\n            unitId: item.mainUnitId,\n            unitArabicName: item.mainUnitArabicName,\n            unitEnglishName: item.mainUnitEnglishName\n          });\n        });\n        callback(pageData);\n        this.itemsData = pageData;\n      }).catch(() => {\n        this.isTableBusy = false;\n        callback([]);\n      });\n      return null;\n    }"
+        },
+        {
+          "key": "closeInventory",
+          "group": "methods",
+          "source": "closeInventory() {\n      this.$refs['closing-modal'].show();\n    }"
+        },
+        {
+          "key": "closeHandel",
+          "group": "methods",
+          "source": "closeHandel() {\n      this.confirmAction({\n        text: this.$t('areYouSureYouWantToCloseInventory')\n      }, () => {\n        this.closingObj.closingDate = new Date(this.closingObj.closingDate);\n        this.closingObj.id = this.id;\n        this.create({\n          url: 'Stocktakings/close',\n          data: this.closingObj\n        }).then(() => {\n          this.doneAlert({\n            text: this.$t('closedSuccessfully')\n          });\n          this.$refs['closing-modal'].hide();\n          this.$router.push({\n            name: 'inventory'\n          });\n        });\n      });\n    }"
+        },
+        {
+          "key": "closeModal",
+          "group": "methods",
+          "source": "closeModal() {\n      this.$refs['search-modal'].hide();\n      this.filter = {\n        barcode: '',\n        arabicNamePart: '',\n        englishNamePart: '',\n        OrderClause: ''\n      };\n    }"
+        },
+        {
+          "key": "printItemsForStocktaking",
+          "group": "methods",
+          "source": "printItemsForStocktaking() {\n      this.selectedItem.lines.forEach(element => {\n        element.net = element.costPrice * Number(element.actualQuantity);\n        element.total = element.costPrice * Number(element.actualQuantity);\n      });\n      this.selectedItem.netBeforeTaxes = this.selectedItem.lines.reduce((sum, item) => {\n        sum += item.costPrice * Number(item.actualQuantity);\n        return sum;\n      }, 0);\n      this.selectedItem.net = this.selectedItem.netBeforeTaxes;\n      this.selectedItem.total = this.selectedItem.netBeforeTaxes;\n      if (this.selectedItem.id) {\n        this.update({\n          url: 'Stocktakings',\n          data: this.selectedItem\n        }).then(() => {\n          this.doneAlert({\n            text: this.$t('updatedSuccessfully')\n          });\n          this.$router.push({\n            name: 'inventory'\n          });\n        });\n        this.selectedPrintedItem.id = this.selectedItem.id;\n        this.printReport('PrintItemsForStocktaking-ar', this.selectedPrintedItem);\n      } else {\n        this.create({\n          url: 'itemTransactions/stocktaking',\n          data: this.selectedItem\n        }).then(allData => {\n          this.selectedPrintedItem.id = allData.id;\n          this.printReport('PrintItemsForStocktaking-ar', this.selectedPrintedItem);\n          this.doneAlert({\n            text: this.$t('savedSuccessfully')\n          });\n          this.$router.push({\n            name: 'inventory'\n          });\n        });\n      }\n    }"
+        }
+      ],
+      "documentFieldNames": [
+        "isOffline",
+        "transactionSource",
+        "transactionType",
+        "payemntType",
+        "transactionDate",
+        "lines",
+        "taxes",
+        "payments",
+        "transactionTime"
+      ]
+    },
+    {
+      "reports": [],
+      "component": "",
+      "components": [],
+      "route": "/inventory",
+      "visibleReportLabels": [],
+      "renderExcerpts": [
+        {
+          "term": "cancel",
+          "source": "ument\n    }\n  }, [_c(\"img\", {\n    staticStyle: {\n      height: \"39px\",\n      width: \"auto\"\n    },\n    attrs: {\n      src: __webpack_require__(/*! @/assets/images/icons/pdf.jpg */ \"./src/assets/images/icons/pdf.jpg\"),\n      alt: \"\"\n    }\n  })])], 1)])]), _c(\"b-modal\", {\n    ref: \"closing-modal\",\n    attrs: {\n      \"no-close-on-backdrop\": \"\",\n      \"cancel-variant\": \"outline-secondary\",\n      centered: \"\",\n      size: \"lg\",\n      \"hide-footer\": \"\",\n      title: _vm.$t(\"closeInventory\")\n    }\n  }, [_c(\"g-form\", {\n    on: {\n      submit: function ($event) {\n        return _vm.closeHandel(_vm.currentItem);\n      }\n    }\n  }, [_c(\"b-row\", [_c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-picker\", {\n    attrs: {\n      value: _vm.closingObj.closingDate,\n      \"label-text\": \"closingDate\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.closingObj, \"closingDate\", $event);\n      }\n    }\n  })], 1)], 1), _c(\"b-row\", [_c(\"b-col\", {\n    attrs: {\n      c"
+        },
+        {
+          "term": "closeInventory",
+          "source": "__webpack_require__(/*! @/assets/images/icons/pdf.jpg */ \"./src/assets/images/icons/pdf.jpg\"),\n      alt: \"\"\n    }\n  })])], 1)])]), _c(\"b-modal\", {\n    ref: \"closing-modal\",\n    attrs: {\n      \"no-close-on-backdrop\": \"\",\n      \"cancel-variant\": \"outline-secondary\",\n      centered: \"\",\n      size: \"lg\",\n      \"hide-footer\": \"\",\n      title: _vm.$t(\"closeInventory\")\n    }\n  }, [_c(\"g-form\", {\n    on: {\n      submit: function ($event) {\n        return _vm.closeHandel(_vm.currentItem);\n      }\n    }\n  }, [_c(\"b-row\", [_c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-picker\", {\n    attrs: {\n      value: _vm.closingObj.closingDate,\n      \"label-text\": \"closingDate\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.closingObj, \"closingDate\", $event);\n      }\n    }\n  })], 1)], 1), _c(\"b-row\", [_c(\"b-col\", {\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"hr\")]), _c(\"b-col\", {\n    staticClass: \"d-flex justify-content-end\",\n    attrs: {\n      cols: \"1"
+        },
+        {
+          "term": "closeInventory",
+          "source": "seStocktaking' \"\n          }],\n          staticClass: \"btn-icon\",\n          staticStyle: {\n            margin: \"0%\",\n            padding: \"1%\"\n          },\n          attrs: {\n            \"data-action-type\": \"close\",\n            variant: \"flat-primary\",\n            size: \"lg\"\n          },\n          on: {\n            click: () => {\n              _vm.closeInventory(item);\n            }\n          }\n        }, [_c(\"feather-icon\", {\n          attrs: {\n            id: `invoice-row-${item.id}-preview-icon`,\n            icon: \"XIcon\"\n          }\n        })], 1) : _vm._e(), _c(\"b-button\", {\n          directives: [{\n            name: \"b-tooltip\",\n            rawName: \"v-b-tooltip.hover.top\",\n            value: _vm.$t(\"edit\"),\n            expression: \"$t('edit')\",\n            modifiers: {\n              hover: true,\n              top: true\n            }\n          }, {\n            name: \"permission\",\n            rawName: \"v-permission\",\n            value: \"editStocktaking\",\n            expression: \""
+        }
+      ],
+      "pageFunctions": [
+        {
+          "key": "tableColumns",
+          "group": "computed",
+          "source": "tableColumns() {\n      return [{\n        key: 'code',\n        field: 'code',\n        label: this.$t('code'),\n        sortable: true\n      }, {\n        key: 'transactionDate',\n        field: 'transactionDate',\n        label: this.$t('transactionDate'),\n        sortable: true\n      }, {\n        key: this.isRight ? 'storeArabicName' : 'storeEnglishName',\n        field: this.isRight ? 'storeArabicName' : 'storeEnglishName',\n        label: this.$t('store'),\n        sortable: true\n      }, {\n        key: 'status',\n        field: 'status',\n        label: this.$t('status'),\n        sortable: false,\n        formatter: (key, value, tanx) => {\n          if (tanx.isComplete) return `<span class=\"badge bg-success bg-darken-1\">${this.$t('closed')}<\/span>`;\n          return `<span class=\"badge border-0 bg-primary bg-darken-1\">${this.$t('new')}<\/span>`;\n        }\n      }, {\n        key: 'actions'\n      }];\n    }"
+        },
+        {
+          "key": "isAllowedPeriod",
+          "group": "methods",
+          "source": "isAllowedPeriod(transactionDate) {\n      // if !enableClosedPeriod\n      if (!this.currentBranch.enableClosedPeriod) {\n        return true;\n      }\n      // if user can skipClosedPeriod\n      if (this.$can('skipClosedPeriod')) {\n        return true;\n      }\n      // enableClosedPeriod && user cann't skipClosedPeriod\n      const fromDate = new Date(this.currentBranch.closedPeriodFromDate);\n      const toDate = new Date(this.currentBranch.closedPeriodToDate);\n      const tranDate = new Date(transactionDate);\n      fromDate.setHours(0, 0, 0, 0);\n      toDate.setHours(23, 59, 59, 999);\n      tranDate.setHours(0, 0, 0, 0);\n      const isInClosedPeriod = tranDate >= fromDate && tranDate <= toDate;\n      return !isInClosedPeriod;\n    }"
+        },
+        {
+          "key": "validateDiscount",
+          "group": "methods",
+          "source": "validateDiscount(v, item) {\n      if (v < 0) {\n        item.discountValue = 0;\n      }\n    }"
+        },
+        {
+          "key": "confirmAction",
+          "group": "methods",
+          "source": "confirmAction(data, confirmCallback, cancelCallback) {\n      const {\n        title,\n        text,\n        html,\n        type,\n        confirmText,\n        cancelText\n      } = data;\n      this.$swal({\n        title: title || this.$t('Are you sure?'),\n        html: html || text,\n        icon: type || 'warning',\n        showCancelButton: true,\n        confirmButtonText: confirmText || this.$t('Yes!'),\n        cancelButtonText: cancelText || this.$t('Cancel'),\n        customClass: {\n          confirmButton: 'btn btn-primary',\n          cancelButton: 'btn btn-outline-danger ml-1'\n        },\n        buttonsStyling: false\n      }).then(result => {\n        if (result.isConfirmed) {\n          if (confirmCallback) confirmCallback();\n        } else if (result.isDismissed) {\n          if (cancelCallback) cancelCallback();\n        }\n      });\n    }"
+        },
+        {
+          "key": "confirmActionAdd",
+          "group": "methods",
+          "source": "confirmActionAdd(data, callbackFn) {\n      const {\n        title,\n        text,\n        type,\n        confirmText,\n        cancelText\n      } = data;\n      this.$swal({\n        title: title || this.$t('codeIsNotExsist'),\n        text: text,\n        icon: type || 'warning',\n        showCancelButton: true,\n        confirmButtonText: confirmText || this.$t('Yes!'),\n        cancelButtonText: cancelText || this.$t('Cancel'),\n        customClass: {\n          confirmButton: 'btn btn-primary',\n          cancelButton: 'btn btn-outline-danger ml-1'\n        },\n        buttonsStyling: false\n      }).then(result => {\n        if (result.value) {\n          if (callbackFn) callbackFn();\n        }\n      });\n    }"
+        },
+        {
+          "key": "confirmActivate",
+          "group": "methods",
+          "source": "confirmActivate(data, callbackFn) {\n      const {\n        title,\n        text,\n        type,\n        confirmText,\n        cancelText\n      } = data;\n      this.$swal({\n        title: title || this.$t('Are you sure?'),\n        text: text,\n        icon: type || 'warning',\n        showCancelButton: true,\n        confirmButtonText: confirmText || this.$t('Yes!'),\n        cancelButtonText: cancelText || this.$t('Cancel'),\n        customClass: {\n          confirmButton: 'btn btn-primary',\n          cancelButton: 'btn btn-outline-danger ml-1'\n        },\n        buttonsStyling: false\n      }).then(result => {\n        if (result.value) {\n          if (callbackFn) callbackFn();\n        }\n      });\n    }"
+        },
+        {
+          "key": "confirmActionTechSupport",
+          "group": "methods",
+          "source": "confirmActionTechSupport(data, callbackFn) {\n      const {\n        title,\n        text,\n        type,\n        confirmText,\n        cancelText\n      } = data;\n      this.$swal({\n        title: title,\n        text: text,\n        icon: type || 'warning',\n        showCancelButton: true,\n        confirmButtonText: confirmText || this.$t('Yes!'),\n        cancelButtonText: cancelText || this.$t('Cancel'),\n        customClass: {\n          confirmButton: 'btn btn-primary',\n          cancelButton: 'btn btn-outline-danger ml-1'\n        },\n        buttonsStyling: false\n      }).then(result => {\n        if (result.value) {\n          if (callbackFn) callbackFn();\n        }\n      });\n    }"
+        },
+        {
+          "key": "closeInventory",
+          "group": "methods",
+          "source": "closeInventory(item) {\n      this.currentItem = item;\n      this.$refs['closing-modal'].show();\n    }"
+        },
+        {
+          "key": "closeHandel",
+          "group": "methods",
+          "source": "closeHandel(item) {\n      this.confirmAction({\n        text: this.$t('areYouSureYouWantToCloseInventory')\n      }, () => {\n        this.closingObj.closingDate = new Date(this.closingObj.closingDate);\n        this.closingObj.id = item.id;\n        this.create({\n          url: 'Stocktakings/close',\n          data: this.closingObj\n        }).then(() => {\n          this.doneAlert({\n            text: this.$t('closedSuccessfully')\n          });\n          this.$refs['closing-modal'].hide();\n          this.currentItem = {};\n          location.reload();\n        });\n      });\n    }"
+        },
+        {
+          "key": "invoiceProvider",
+          "group": "methods",
+          "source": "invoiceProvider(ctx, callback) {\n      const {\n        currentPage,\n        perPage,\n        sortBy,\n        sortDesc\n      } = ctx;\n      this.filter.OrderClause = this.orderQuery(sortBy, sortDesc);\n      let params = `?pageNumber=${currentPage}&pageSize=${perPage}`;\n      this.isTableBusy = true;\n      this.get({\n        url: `Stocktakings${params}`\n      }).then(({\n        pageData,\n        totalRecords\n      }) => {\n        this.isTableBusy = false;\n        this.totalRows = totalRecords === 0 ? 1 : totalRecords;\n        pageData.forEach(item => {\n          item.transactionDate = this.getDate(item.transactionDate);\n          item.lines = [];\n        });\n        callback(pageData);\n        this.itemsArray = pageData;\n      }).catch(() => {\n        this.isTableBusy = false;\n        callback([]);\n      });\n      return null;\n    }"
+        }
+      ],
+      "documentFieldNames": []
+    }
+  ],
+  "scope": "Read-only form templates, field names and report catalogue definitions on ordinary Test",
+  "status": "Read-only screen discovery completed"
+}

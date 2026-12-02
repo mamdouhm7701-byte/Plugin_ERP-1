@@ -1,0 +1,32 @@
+{
+  "costPolicy": "LastPrice",
+  "discountLevel": "TRANSACTION",
+  "transferAcceptanceRequired": true,
+  "codeFingerprintEvidence": "target/run/code-fingerprint.json",
+  "errorType": "AssertionError",
+  "differences": [],
+  "ownedBranchProfile": "business-3b01eb66b384fb5f",
+  "steps": [],
+  "taxPolicy": "NetBased",
+  "journal": "d8448e2f-c24",
+  "fixtureReadiness": "Conditional: native owned branch acceptance setting must produce genuinely Pending; automatic acceptance is blocked, never passed",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-02: prepare cost cases on the ordinary test domain; choose the verification target after the developer change is deployed.",
+    "v2Qualified": false,
+    "verificationTarget": null,
+    "origin": "http://test.plugin-erp.com:15055",
+    "integrationAuthorized": false
+  },
+  "scenario": "confirmed-pending-observe",
+  "cleanup": "Completed",
+  "ownedBranchId": "851338a617e9e9dd",
+  "sourceWorkspace": "C:\\Users\\pcx\\Desktop\\Plugin_ERP",
+  "directPurchases": true,
+  "branchCleanup": "Completed or no owned branch created",
+  "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\444a4c0e-dd50-4787-aad5-056189ad0853",
+  "caseIds": ["CV2-123"],
+  "runEvidence": "target/run",
+  "purchaseCostsEnabled": false,
+  "status": "Incomplete or failed; inspect per-phase evidence"
+}

@@ -1,0 +1,38 @@
+{
+  "costPolicy": "LastPrice",
+  "decision": "Rejected",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-02: prepare cost cases on the ordinary test domain; choose the verification target after the developer change is deployed.",
+    "v2Qualified": false,
+    "verificationTarget": null,
+    "origin": "http://test.plugin-erp.com:15055",
+    "integrationAuthorized": false
+  },
+  "cleanup": "Completed",
+  "requiresDecision": true,
+  "errorType": "AssertionError",
+  "differences": [],
+  "caseIds": ["CV2-123"],
+  "steps": [
+    {
+      "phase": "before",
+      "derivedInventoryValue": 1000,
+      "actualUnitCost": 10,
+      "expectedUnitCost": "10",
+      "actualQuantity": 100,
+      "expectedQuantity": "100",
+      "warehouse": "source"
+    },
+    {
+      "phase": "before",
+      "derivedInventoryValue": 1000,
+      "actualUnitCost": 20,
+      "expectedUnitCost": "20",
+      "actualQuantity": 50,
+      "expectedQuantity": "50",
+      "warehouse": "destination"
+    }
+  ],
+  "status": "Incomplete or failed; inspect numerical evidence and error type"
+}

@@ -1,0 +1,22 @@
+{
+  "request": {
+    "method": "indirectSaleChangesStockOnlyWhenItsExactLinkedIssueIsSaved",
+    "variant": "",
+    "testClass": "Purches.CostV2IndirectSalesTest",
+    "policy": "PricesAverage"
+  },
+  "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\0f78acdb-c439-40c2-84d3-99a1bda427cf",
+  "origin": "http://test.plugin-erp.com:15055",
+  "completed": true,
+  "failed": 0,
+  "integrationAuthorized": false,
+  "hasFailure": false,
+  "skipped": 1,
+  "mode": "preparation",
+  "testngStatus": 2,
+  "hasSkip": true,
+  "historicalRecoveryAccess": false,
+  "passed": 0,
+  "cleanupIncomplete": false,
+  "status": "BLOCKED"
+}

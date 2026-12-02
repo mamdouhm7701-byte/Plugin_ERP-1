@@ -1,0 +1,22 @@
+{
+  "request": {
+    "method": "changedMajorUnitFactorPreservesEarlierBaseUnitsAndUsesNewFactorOnce",
+    "variant": "",
+    "testClass": "Purches.CostV2PurchaseUnitsTest",
+    "policy": "LastPrice"
+  },
+  "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\911f6099-2561-46f4-a155-7354a670ec66",
+  "origin": "http://test.plugin-erp.com:15055",
+  "completed": true,
+  "failed": 0,
+  "integrationAuthorized": false,
+  "hasFailure": false,
+  "skipped": 1,
+  "mode": "preparation",
+  "testngStatus": 2,
+  "hasSkip": true,
+  "historicalRecoveryAccess": false,
+  "passed": 0,
+  "cleanupIncomplete": false,
+  "status": "BLOCKED"
+}

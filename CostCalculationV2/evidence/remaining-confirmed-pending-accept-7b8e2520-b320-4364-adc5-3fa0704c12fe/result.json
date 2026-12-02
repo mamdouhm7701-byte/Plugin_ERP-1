@@ -1,0 +1,46 @@
+{
+  "costPolicy": "LastPrice",
+  "discountLevel": "TRANSACTION",
+  "transferAcceptanceRequired": true,
+  "codeFingerprintEvidence": "target/run/code-fingerprint.json",
+  "differences": [],
+  "ownedBranchProfile": "business-7f9882306d0006c2",
+  "steps": [{
+    "phase": "confirmed-pending-final",
+    "caseIds": [
+      "CV2-034",
+      "CV2-036",
+      "CV2-130"
+    ],
+    "numericalStatus": "Matched",
+    "childEvidence": "transfer-result.json",
+    "qualifiedPhase": "repeat-acceptance"
+  }],
+  "taxPolicy": "NetBased",
+  "journal": "6a5e340f-84d",
+  "fixtureReadiness": "Conditional: native owned branch acceptance setting must produce genuinely Pending; automatic acceptance is blocked, never passed",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-02: prepare cost cases on the ordinary test domain; choose the verification target after the developer change is deployed.",
+    "v2Qualified": false,
+    "verificationTarget": null,
+    "origin": "http://test.plugin-erp.com:15055",
+    "integrationAuthorized": false
+  },
+  "scenario": "confirmed-pending-accept",
+  "cleanup": "Completed",
+  "ownedBranchId": "9be2188ebe9d6253",
+  "sourceWorkspace": "C:\\Users\\pcx\\Desktop\\Plugin_ERP",
+  "directPurchases": true,
+  "branchCleanup": "Completed or no owned branch created",
+  "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\b90d4878-15e1-4d22-ae3e-c830e623c72f",
+  "caseIds": [
+    "CV2-034",
+    "CV2-036",
+    "CV2-130"
+  ],
+  "runEvidence": "target/run",
+  "directSales": true,
+  "purchaseCostsEnabled": false,
+  "status": "Scoped numerical checks matched"
+}

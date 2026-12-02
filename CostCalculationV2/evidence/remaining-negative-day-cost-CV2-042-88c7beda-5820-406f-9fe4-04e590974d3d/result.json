@@ -1,0 +1,89 @@
+{
+  "costPolicy": "PricesAverage",
+  "discountLevel": "TRANSACTION",
+  "transferAcceptanceRequired": false,
+  "codeFingerprintEvidence": "target/run/code-fingerprint.json",
+  "differences": [],
+  "ownedBranchProfile": "business-e2c4b84b678116b2",
+  "steps": [
+    {
+      "phase": "known-day-cost-before-negative",
+      "derivedInventoryValue": 20,
+      "itemId": "bd040ed7eea1ad7b",
+      "actualUnitCost": 10,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "10",
+      "actualQuantity": 2,
+      "expectedQuantity": "2",
+      "caseIds": ["CV2-042"],
+      "warehouse": 1
+    },
+    {
+      "phase": "saved-sale-cost",
+      "actualUnitCost": 10,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": 10,
+      "actualCOGS": 50,
+      "caseIds": ["CV2-042"],
+      "documentId": "e03cda9a946643dd",
+      "expectedCOGS": 50
+    },
+    {
+      "phase": "after-negative-sale",
+      "derivedInventoryValue": -30,
+      "itemId": "bd040ed7eea1ad7b",
+      "actualUnitCost": 10,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "10",
+      "actualQuantity": -3,
+      "expectedQuantity": "-3",
+      "caseIds": ["CV2-042"],
+      "warehouse": 1
+    },
+    {
+      "phase": "negative-control-unchanged",
+      "derivedInventoryValue": 119,
+      "itemId": "639ad4ae4fc53306",
+      "actualUnitCost": 7,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "7",
+      "actualQuantity": 17,
+      "expectedQuantity": "17",
+      "caseIds": ["CV2-042"],
+      "warehouse": 1
+    },
+    {
+      "phase": "negative-day-final",
+      "derivedInventoryValue": -30,
+      "itemId": "bd040ed7eea1ad7b",
+      "actualUnitCost": 10,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "10",
+      "actualQuantity": -3,
+      "expectedQuantity": "-3",
+      "caseIds": ["CV2-042"],
+      "warehouse": 1
+    }
+  ],
+  "taxPolicy": "NetBased",
+  "journal": "1c07c2ba-c0b",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-02: prepare cost cases on the ordinary test domain; choose the verification target after the developer change is deployed.",
+    "v2Qualified": false,
+    "verificationTarget": null,
+    "origin": "http://test.plugin-erp.com:15055",
+    "integrationAuthorized": false
+  },
+  "scenario": "negative-day-cost-CV2-042",
+  "cleanup": "Completed",
+  "ownedBranchId": "5e2c09c89aefb430",
+  "sourceWorkspace": "C:\\Users\\pcx\\Desktop\\Plugin_ERP",
+  "directPurchases": true,
+  "branchCleanup": "Completed or no owned branch created",
+  "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\387eb54e-d302-478d-b12b-5b6ef73499eb",
+  "caseIds": ["CV2-042"],
+  "runEvidence": "target/run",
+  "negativeItemBalancePolicy": "None",
+  "status": "Scoped numerical checks matched"
+}

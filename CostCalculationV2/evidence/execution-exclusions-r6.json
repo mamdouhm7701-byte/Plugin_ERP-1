@@ -1,0 +1,25 @@
+{
+  "purpose": "Prevent replay of observed financial phases while retaining incomplete/failed original outcomes",
+  "exclusions": [
+    {
+      "scenario": "negative-day-cost-CV2-104",
+      "policy": "LastPrice",
+      "origin": "http://test.plugin-erp.com:15055",
+      "mode": "preparation",
+      "evidence": "remaining-negative-day-cost-CV2-104-684242e9-8704-4d27-8a53-77a22eb9be83/result.json",
+      "reason": "Sale5 COGS50 and return2 COGS20 matched. Whole-source-map equality failed without before/after evidence; final stock checkpoint was not reached. Cleanup confirmed. Preserve as partial/unresolved, do not replay completed financial phases merely to replace this failure.",
+      "fullCasePassed": false,
+      "resumeRequires": "A specific remaining-checkpoint plan; no full scenario automatic rerun"
+    },
+    {
+      "scenario": "confirmed-pending-accept",
+      "policy": "PricesAverage",
+      "origin": "http://test.plugin-erp.com:15055",
+      "mode": "preparation",
+      "evidence": "remaining-confirmed-pending-accept-1dd89137-3f40-42a3-ae05-26d358a01a41/result.json",
+      "reason": "Genuine Pending, whole acceptance and repeat acceptance numerical phases completed. Source0/destination150 correct, but destination cost10 versus independent13.333333;value1500 versus2000. Child assertion failed before the older parent emitted its terminal. Both owner journals empty and branch deleted. Preserve original failure; no automatic rerun of completed financial checks.",
+      "fullCasePassed": false,
+      "resumeRequires": "Specific developer-fix verification target and scope; no preparation replay merely to replace failure"
+    }
+  ]
+}

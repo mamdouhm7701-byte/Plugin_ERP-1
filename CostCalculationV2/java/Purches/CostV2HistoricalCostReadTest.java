@@ -10,6 +10,53 @@ import org.testng.Assert;
 
 /** Functional historical-cost evidence: an already saved earlier sale is re-read after a later receipt. */
 public final class CostV2HistoricalCostReadTest {
+    @DataProvider public Object[][] creationDates()throws Exception{
+        return CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"creation-order-sale-dates","creation-order-sale-terminal");
+    }
+    @Test(dataProvider="creationDates",groups={"cost-v2","creation-order-sale-dates"})
+    public void backdatedSaleAndNativeDateEditsRetainCreationOrderCost(String policy)throws Exception{
+        CostV2OwnedCase.run(policy,"creation-order-sale-dates",c->{
+            c.result.put("caseIds",List.of("CV2-038","CV2-039","CV2-090"));var item=c.item("creation-order-sale",0,0);
+            var day=LocalDate.now(ZoneId.of("Africa/Cairo")).minusDays(4);var purchases=new CostV2PurchaseGaps(c);
+            purchases.create(item,"100","10",day);purchases.create(item,"100","20",day.plusDays(2));
+            String cost=policy.equals("LastPrice")?"20":"15";var sales=CostV2GapCasesTest.flow(c,item);
+            var sale=sales.sell("4",day.plusDays(1));CostV2GapCasesTest.saleCost(c,sales.readOwned(sale),"4",cost,"CV2-038");
+            c.snapshot(item,1,"new-backdated-sale-created-after-purchases","196",cost,"CV2-038");
+            var edits=new Invoice.CostV2SalesEdits(c.driver,sales,item.name());
+            for(var change:List.of(Map.entry("CV2-039",day.plusDays(3)),Map.entry("CV2-090",day.plusDays(1)))){
+                var after=edits.edit(sale,"date",change.getValue().toString());c.result.put(change.getKey()+"DateEdit",after);
+                if(Boolean.TRUE.equals(after.get("costEditBlocked"))){
+                    c.steps.add(new LinkedHashMap<>(Map.of("phase","creation-order-sale-terminal","caseIds",List.of("CV2-039","CV2-090"),
+                            "numericalStatus","Observed","status","Blocked","reason","Initial CV2-038 cost qualified; saved-sale native date editing unavailable. Do not replay initial financial checks to hide the edit gap.")));c.persist();return;
+                }
+                CostV2GapCasesTest.saleCost(c,after,"4",cost,change.getKey());c.snapshot(item,1,"date-edit-"+change.getKey(),"196",cost,change.getKey());
+            }
+            c.snapshot(item,1,"creation-order-sale-terminal","196",cost,"CV2-038","CV2-039","CV2-090");
+        });
+    }
+    @DataProvider public Object[][] historicalTransfer()throws Exception{
+        return CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"transfer-between-purchases","historical-transfer-final");
+    }
+    @Test(dataProvider="historicalTransfer",groups={"cost-v2","historical-transfer-date"})
+    public void transferBetweenPurchasesUsesEarlierSourceCost(String policy)throws Exception{
+        CostV2OwnedCase.run(policy,"transfer-between-purchases",c->{
+            String id="CV2-131";c.result.put("caseIds",List.of(id));var destination=c.data.store(2);
+            var values=c.data.itemValues();values.put("isTaxable",false);values.put("itemTax",0);
+            values.put("stores",List.of(CostV2OwnedCase.stock(c.data.store(1),0,0),CostV2OwnedCase.stock(destination,0,0)));
+            var item=c.data.fixture("historical-transfer","Items",values);var day=LocalDate.now(ZoneId.of("Africa/Cairo")).minusDays(2);
+            var purchases=new CostV2PurchaseGaps(c);purchases.create(item,"10","10",day);purchases.create(item,"10","30",day.plusDays(2));
+            var transfer=new StoreTest.TransferWorkflow(c.driver,new TestSupport.WorkflowEntity(item.id(),item.name()),"COST_V2_TEST-");
+            c.dependencies.add(transfer);transfer.transfer(new TestSupport.WorkflowEntity(c.data.store(1).id(),c.data.store(1).name()),
+                    new TestSupport.WorkflowEntity(destination.id(),destination.name()),"10",null,day.plusDays(1));
+            var saved=transfer.readOwnedTransfer();c.result.put("backdatedTransfer",saved);
+            var lines=(List<?>)saved.get("lines");Assert.assertEquals(lines.size(),1);var line=(Map<?,?>)lines.getFirst();
+            Assert.assertEquals(line.get("itemId"),item.id());Assert.assertEquals(line.get("unitId"),c.data.unit(1).id());
+            String cost=policy.equals("LastPrice")?"30":"20";
+            CostV2GapCasesTest.saleCost(c,saved,"10",cost,id);
+            c.snapshot(item,1,"historical-transfer-source","10",cost,id);c.snapshot(item,2,"historical-transfer-final","10",cost,id);
+            c.result.put("historyOracle","User r6 creation order:purchase10@10,then purchase10@30,then transfer10; its earlier document date does not move it before the second purchase. Average20,Last30 in both warehouses.");
+        });
+    }
     @DataProvider public Object[][] transferHistory()throws Exception{
         return CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"source-price-transfer-sale","source-price-transfer-final");
     }
@@ -47,9 +94,15 @@ public final class CostV2HistoricalCostReadTest {
     @Test(dataProvider="movedPurchase",groups={"cost-v2","purchase-date-dependent-sale"})
     public void movingSecondPurchaseAfterSaleRecalculatesHistoricalCost(String policy)throws Exception{
         CostV2OwnedCase.run(policy,"purchase-moved-after-sale",c->{
-            String id="CV2-178";c.result.put("caseIds",List.of(id));var item=c.item("purchase-moved-after-sale",0,0);
+            String id="CV2-178";c.result.put("caseIds",List.of("CV2-007",id));var item=c.item("purchase-moved-after-sale",0,0);
             var day=LocalDate.now(ZoneId.of("Africa/Cairo")).minusDays(4);var purchases=new CostV2PurchaseGaps(c);
             var first=purchases.create(item,"10","10",day);var second=purchases.create(item,"10","30",day.plusDays(2));
+            c.snapshot(item,1,"before-first-purchase-date-change","20",policy.equals("LastPrice")?"30":"20","CV2-007");
+            if(!purchases.editDate(first,item,day.plusDays(3))){
+                c.steps.add(new LinkedHashMap<>(Map.of("phase","first-source-date-edit-unavailable","caseIds",List.of("CV2-007",id),"status","Blocked",
+                        "reason","Native first purchase date edit unavailable; contrasting-price date expectation is not covered by the older single-source lifecycle")));c.persist();return;
+            }
+            c.snapshot(item,1,"first-date-crosses-second-without-changing-creation-order","20",policy.equals("LastPrice")?"30":"20","CV2-007");
             var sales=CostV2GapCasesTest.flow(c,item);var sale=sales.sell("4",day.plusDays(3));
             c.result.put("saleBeforePurchaseDateChange",sales.readOwned(sale));
             c.snapshot(item,1,"before-purchase-date-change","16",policy.equals("LastPrice")?"30":"20",id);
@@ -59,9 +112,9 @@ public final class CostV2HistoricalCostReadTest {
             }
             Assert.assertNotNull(c.data.read(first));var after=sales.readOwned(sale);c.result.put("saleAfterPurchaseDateChange",after);
             Assert.assertTrue(after.get("transactionDate").toString().startsWith(day.plusDays(3).toString()));
-            CostV2GapCasesTest.saleCost(c,after,"4","10",id);
-            c.result.put("currentCostOracle","Receipt10@10, sale4@10, later receipt10@30: remaining16;Average360/16=22.5,LastPrice30");
-            c.snapshot(item,1,"moved-purchase-final","16",policy.equals("LastPrice")?"30":"22.5",id);
+            CostV2GapCasesTest.saleCost(c,after,"4",policy.equals("LastPrice")?"30":"20",id);
+            c.result.put("currentCostOracle","User r6 creation order remains purchase10@10,purchase10@30,sale4. Editing only the document date does not move creation order;stock16,Average20,Last30,COGS80/120.");
+            c.snapshot(item,1,"moved-purchase-final","16",policy.equals("LastPrice")?"30":"20",id);
         });
     }
     @DataProvider public Object[][] sequences(java.lang.reflect.Method method)throws Exception{

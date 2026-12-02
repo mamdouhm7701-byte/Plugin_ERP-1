@@ -1,0 +1,22 @@
+{
+  "request": {
+    "method": "genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance",
+    "variant": "observe",
+    "testClass": "Purches.CostV2PendingTransferTest",
+    "policy": "LastPrice"
+  },
+  "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\0eb551cd-3251-4f9e-b91b-1af39bbf8019",
+  "origin": "http://test.plugin-erp.com:15055",
+  "completed": true,
+  "failed": 1,
+  "integrationAuthorized": false,
+  "hasFailure": true,
+  "skipped": 0,
+  "mode": "preparation",
+  "testngStatus": 1,
+  "hasSkip": false,
+  "historicalRecoveryAccess": false,
+  "passed": 0,
+  "cleanupIncomplete": false,
+  "status": "FAILED"
+}

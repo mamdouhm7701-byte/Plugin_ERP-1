@@ -1,0 +1,16 @@
+{
+  "caseId": "CV2-081",
+  "policy": "LastPrice",
+  "origin": "http://test.plugin-erp.com:15055",
+  "mode": "preparation",
+  "financialChecks": "Matched:10A@11 and5B@22,value220;control17@7 unchanged",
+  "executionEvidence": "evidence/remaining-purchase-expenses-by-value-ad37fd78-f0dd-44fb-bd89-ede54be715de/result.json",
+  "runtimeEvidence": "evidence/isolated-runtime-3fe0e8cc-5d72-4204-8c5f-dcdfa64fc439/result.json",
+  "fullCasePassed": false,
+  "cleanupIncomplete": true,
+  "retainedBranchId": "8e6c7bc787ca0b5b",
+  "reason": "Native normal purchase deletion returned400 record in use; no source-linked financial voucher/payment cleanup contract established",
+  "hold": "All further purchase-expense fixture policies held until dependency cleanup is qualified; completed LastPrice financial phases must not be replayed",
+  "preserve": "Both original basic-data/purchase journals, branch owner registry and financial failure evidence; no broad external cleanup or deletion of source-linked audit history",
+  "rootCauseConfirmed": false
+}

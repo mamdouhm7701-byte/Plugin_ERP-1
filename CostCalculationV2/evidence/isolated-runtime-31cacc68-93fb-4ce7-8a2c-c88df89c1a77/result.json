@@ -1,0 +1,22 @@
+{
+  "request": {
+    "method": "sameOwnedItemKeepsBranchAndWarehouseCostsSeparateAfterSourceEdit",
+    "variant": "",
+    "testClass": "Purches.CostV2BranchIsolationTest",
+    "policy": "LastPrice"
+  },
+  "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\31cacc68-93fb-4ce7-8a2c-c88df89c1a77",
+  "origin": "http://test.plugin-erp.com:15055",
+  "completed": true,
+  "failed": 1,
+  "integrationAuthorized": false,
+  "hasFailure": true,
+  "skipped": 0,
+  "mode": "preparation",
+  "testngStatus": 1,
+  "hasSkip": false,
+  "historicalRecoveryAccess": false,
+  "passed": 0,
+  "cleanupIncomplete": false,
+  "status": "FAILED"
+}

@@ -4,41 +4,94 @@
   "unrecoveredMetadata": "Any prior queue-only metadata cannot be verified from the damaged original; no execution or cleanup state invented",
   "integrationAuthorized": false,
   "ordinaryAutomation": {
-    "status": "PREPARED_LOCAL_VERIFIED_LIVE_BLOCKED_BY_UNREADABLE_RECOVERY",
+    "status": "CONFIRMED_R6_PREPARATION_CONTINUES_NO_INTEGRATION",
     "origin": "http://test.plugin-erp.com:15055",
     "newManualIds": [
+      "CV2-007",
+      "CV2-016",
       "CV2-022",
       "CV2-023",
       "CV2-028",
+      "CV2-029",
+      "CV2-030",
+      "CV2-033",
+      "CV2-034",
+      "CV2-036",
+      "CV2-038",
+      "CV2-039",
+      "CV2-042",
       "CV2-047",
       "CV2-051",
       "CV2-052",
       "CV2-053",
       "CV2-055",
       "CV2-056",
+      "CV2-057",
+      "CV2-059",
+      "CV2-060",
       "CV2-061",
+      "CV2-062",
       "CV2-065",
       "CV2-067",
+      "CV2-074",
       "CV2-076",
       "CV2-077",
       "CV2-078",
+      "CV2-081",
+      "CV2-083",
+      "CV2-084",
+      "CV2-085",
+      "CV2-086",
       "CV2-087",
       "CV2-088",
+      "CV2-090",
+      "CV2-091",
       "CV2-092",
+      "CV2-093",
+      "CV2-094",
+      "CV2-095",
+      "CV2-096",
+      "CV2-097",
       "CV2-100",
       "CV2-101",
+      "CV2-102",
+      "CV2-103",
+      "CV2-104",
+      "CV2-105",
       "CV2-108",
       "CV2-109",
       "CV2-110",
+      "CV2-111",
       "CV2-112",
+      "CV2-113",
+      "CV2-115",
       "CV2-116",
+      "CV2-117",
+      "CV2-118",
+      "CV2-120",
+      "CV2-123",
+      "CV2-124",
+      "CV2-127",
+      "CV2-128",
+      "CV2-130",
+      "CV2-131",
       "CV2-133",
       "CV2-134",
       "CV2-135",
       "CV2-136",
       "CV2-137",
+      "CV2-138",
+      "CV2-139",
+      "CV2-140",
       "CV2-141",
       "CV2-142",
+      "CV2-143",
+      "CV2-144",
+      "CV2-150",
+      "CV2-151",
+      "CV2-156",
+      "CV2-157",
+      "CV2-158",
       "CV2-159",
       "CV2-163",
       "CV2-164",
@@ -48,17 +101,27 @@
       "CV2-174",
       "CV2-175",
       "CV2-176",
+      "CV2-177",
       "CV2-178",
       "CV2-179",
+      "CV2-180",
       "CV2-181",
       "CV2-182",
+      "CV2-183",
+      "CV2-184",
       "CV2-185",
       "CV2-186",
+      "CV2-187",
+      "CV2-188",
+      "CV2-189",
       "CV2-190",
       "CV2-191",
+      "CV2-192",
       "CV2-194",
       "CV2-195",
       "CV2-196",
+      "CV2-197",
+      "CV2-198",
       "CV2-199",
       "CV2-201",
       "CV2-203",
@@ -67,17 +130,23 @@
       "CV2-210",
       "CV2-211",
       "CV2-212",
+      "CV2-213",
+      "CV2-216",
       "CV2-219",
       "CV2-221",
       "CV2-226",
       "CV2-227",
-      "CV2-228"
+      "CV2-228",
+      "CV2-229",
+      "CV2-230",
+      "CV2-231",
+      "CV2-232"
     ],
-    "newManualCount": 65,
-    "newMethods": 46,
-    "canonicalContexts": 76,
-    "canonicalMethodFamilies": 62,
-    "localContractsPassed": 50,
+    "newManualCount": 134,
+    "newMethods": 89,
+    "canonicalContexts": 119,
+    "canonicalMethodFamilies": 105,
+    "localContractsPassed": 54,
     "liveRun": "cb090d57-e0e9-4185-aaec-7db93b0b78f7",
     "integration": false,
     "v2QualificationClaimed": false,
@@ -88,9 +157,9 @@
       "CV2-126",
       "CV2-155"
     ],
-    "newlyLinkedManualCount": 68,
-    "localContractsLog": "target/cost-unaffected-current-local-20261202.log",
-    "mappedBaseIds": 159,
+    "newlyLinkedManualCount": 79,
+    "localContractsLog": "target/cost-remaining89-current-local-20261202.log",
+    "mappedBaseIds": 224,
     "liveSummary": {
       "passed": 2,
       "failed": 1,
@@ -691,6 +760,326 @@
         "numericalMismatches": 0,
         "nativeBlocked": 0,
         "evidence": "evidence/remaining-tax-sale-return-PriceIncluded-bb056a78-fc34-497a-8c2d-2685c0ca83c0/result.json"
+      },
+      {
+        "scenario": "confirmed-pending-accept",
+        "caseIds": [
+          "CV2-034",
+          "CV2-036",
+          "CV2-130"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-pending-accept-1dd89137-3f40-42a3-ae05-26d358a01a41/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\a6a4f1cf-a08f-4c3e-b286-ab485d078685"
+      },
+      {
+        "scenario": "confirmed-pending-accept",
+        "caseIds": [
+          "CV2-034",
+          "CV2-036",
+          "CV2-130"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 1,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-pending-accept-7b8e2520-b320-4364-adc5-3fa0704c12fe/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\b90d4878-15e1-4d22-ae3e-c830e623c72f"
+      },
+      {
+        "scenario": "confirmed-pending-delete",
+        "caseIds": [
+          "CV2-124"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 1,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-pending-delete-466d4947-6462-4789-829a-d74a89d151a8/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\bb0155c0-4a4b-456d-aac9-2cf33aba1eef"
+      },
+      {
+        "scenario": "confirmed-pending-observe",
+        "caseIds": [
+          "CV2-123"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-pending-observe-16f8859c-3c80-4ae0-9e68-301acafbf015/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\0eb551cd-3251-4f9e-b91b-1af39bbf8019"
+      },
+      {
+        "scenario": "confirmed-pending-observe",
+        "caseIds": [
+          "CV2-123"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-pending-observe-1e21b493-c37a-4189-9572-ca6468826ea3/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\444a4c0e-dd50-4787-aad5-056189ad0853"
+      },
+      {
+        "scenario": "confirmed-pending-observe",
+        "caseIds": [
+          "CV2-123"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 1,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-pending-observe-250f80a5-2bd2-44ef-929e-4a99424237e0/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\d6f09af1-b921-42e9-9a18-1bf9533847ad"
+      },
+      {
+        "scenario": "confirmed-pending-reject",
+        "caseIds": [
+          "CV2-033"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 1,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-pending-reject-b53497da-604c-4ccd-abaf-85bba90eeed8/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\a63f4bed-cc12-4dbe-84e9-8fcb7a35233b"
+      },
+      {
+        "scenario": "confirmed-receiving-limit",
+        "caseIds": [
+          "CV2-083"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 3,
+        "numericalMismatches": 2,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-receiving-limit-69e83ff6-e179-4671-836a-4d6fc3940165/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\6d9b566b-08cd-43e6-9e49-0a1fe7c21767"
+      },
+      {
+        "scenario": "indirect-sale-linked-issue",
+        "caseIds": [
+          "CV2-096"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 1,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-indirect-sale-linked-issue-ad46175f-680f-4847-b855-9bbeed2fa340/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\37c65afc-bae0-4055-a226-0d5ab7631d10"
+      },
+      {
+        "scenario": "indirect-sale-linked-issue",
+        "caseIds": [
+          "CV2-096"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Partial: completed numerical checks matched; native actions blocked",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 4,
+        "numericalMismatches": 0,
+        "nativeBlocked": 1,
+        "evidence": "evidence/remaining-indirect-sale-linked-issue-f1e5fa42-5697-4cff-997e-dae26b2266ef/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\0f78acdb-c439-40c2-84d3-99a1bda427cf"
+      },
+      {
+        "scenario": "manufacturing-negative-raw",
+        "caseIds": [
+          "CV2-113"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 4,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-manufacturing-negative-raw-daad26f5-09f2-4e67-b74a-5a9ccedc8c34/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\85f5d70c-876a-4851-a638-d5dff51ea09d"
+      },
+      {
+        "scenario": "negative-day-cost-CV2-042",
+        "caseIds": [
+          "CV2-042"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 5,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-negative-day-cost-CV2-042-0e5fc3f3-6321-4141-b450-3b426803e7d5/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\fcc3f12b-c642-4863-9a08-99387c3d03a8"
+      },
+      {
+        "scenario": "negative-day-cost-CV2-042",
+        "caseIds": [
+          "CV2-042"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 5,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-negative-day-cost-CV2-042-88c7beda-5820-406f-9fe4-04e590974d3d/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\387eb54e-d302-478d-b12b-5b6ef73499eb"
+      },
+      {
+        "scenario": "negative-day-cost-CV2-104",
+        "caseIds": [
+          "CV2-104"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 6,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-negative-day-cost-CV2-104-67d94cd0-7b24-4650-854c-cad4c88741ad/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\ad9866c0-d1c5-454e-ae55-21a6c12b65b8"
+      },
+      {
+        "scenario": "negative-day-cost-CV2-104",
+        "caseIds": [
+          "CV2-104"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 4,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-negative-day-cost-CV2-104-684242e9-8704-4d27-8a53-77a22eb9be83/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\8425b0f7-ca10-4ffe-87ee-a604155c5a60"
+      },
+      {
+        "scenario": "owned-closed-period-purchase",
+        "caseIds": [
+          "CV2-216"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 2,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-owned-closed-period-purchase-00a6225c-beb8-4595-b4b5-b4aad0438c03/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\3f5ac65e-a0cd-4895-af55-5d0a383dc6c8"
+      },
+      {
+        "scenario": "purchase-expenses-by-value",
+        "caseIds": [
+          "CV2-081"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-purchase-expenses-by-value-59a35171-b1ab-4ae7-9410-ef46d1b30413/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\a3cc0013-f143-4ea8-8599-4b3dae1bae2f"
+      },
+      {
+        "scenario": "purchase-expenses-by-value",
+        "caseIds": [
+          "CV2-081"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-purchase-expenses-by-value-8a5b0afe-4f54-4171-91cd-0e147be0352a/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\2dff0a22-ecae-434a-b53f-f2881458002d"
+      },
+      {
+        "scenario": "purchase-expenses-by-value",
+        "caseIds": [
+          "CV2-081"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Dependencies retained",
+        "branchCleanup": "Retained",
+        "numericalPhases": 3,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-purchase-expenses-by-value-ad37fd78-f0dd-44fb-bd89-ede54be715de/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\3fe0e8cc-5d72-4204-8c5f-dcdfa64fc439"
+      },
+      {
+        "scenario": "two-branch-owned-cost-isolation",
+        "caseIds": [
+          "CV2-158",
+          "CV2-197"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-two-branch-owned-cost-isolation-1ddb47f6-fbc8-4024-ba3a-abd55894a60d/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\31cacc68-93fb-4ce7-8a2c-c88df89c1a77"
+      },
+      {
+        "scenario": "unit-factor-history",
+        "caseIds": [
+          "CV2-150"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 1,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-unit-factor-history-f38368a6-3a7e-4718-bfd7-ed934f5e67a2/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\911f6099-2561-46f4-a155-7354a670ec66"
       }
     ],
     "generalContractsPassed": 16,
@@ -904,10 +1293,86 @@
       "localContractsPassed": 50,
       "localContractsLog": "target/cost-unaffected-current-local-20261202.log",
       "remainingUnmappedIds": 89
+    },
+    "remaining89Preparation20261202": {
+      "startingMappedIds": 159,
+      "newIds": [
+        "CV2-180",
+        "CV2-229",
+        "CV2-189",
+        "CV2-213",
+        "CV2-120",
+        "CV2-131",
+        "CV2-128",
+        "CV2-016",
+        "CV2-029",
+        "CV2-030",
+        "CV2-095"
+      ],
+      "liveExecution": false,
+      "affectedRecoveryHeld": true,
+      "integrationAuthorized": false,
+      "reviewedAllRemaining": true,
+      "reviewedStartingCases": 89,
+      "implementedIds": [
+        "CV2-016",
+        "CV2-029",
+        "CV2-030",
+        "CV2-095",
+        "CV2-120",
+        "CV2-128",
+        "CV2-131",
+        "CV2-180",
+        "CV2-189",
+        "CV2-213",
+        "CV2-229"
+      ],
+      "implementedCount": 11,
+      "remainingDependencyCases": 78,
+      "dependencyCategoryCounts": {
+        "EXISTING_PENDING_TRANSFER_IMPLEMENTATION": 3,
+        "PENDING_TRANSFER_FIXTURE": 4,
+        "NEGATIVE_STOCK_COST_RULE": 10,
+        "NEGATIVE_POLICY_CONTROL": 5,
+        "CONCRETE_COMPONENT_CONTRACT": 7,
+        "MANUFACTURING_CONSUMED_LINE_CONTROL": 1,
+        "DEPENDENT_DELETE_OR_LOCK_RULE": 7,
+        "SAME_DATE_ORDER_AND_CONCURRENCY": 3,
+        "LANDED_COST_NATIVE_ALLOCATION": 1,
+        "REMAINING_SOURCE_REJECTION_RULE": 2,
+        "LINKED_RECEIPT_DATE_RULE": 1,
+        "INDIRECT_SALES_LINKED_ISSUE": 1,
+        "FUTURE_SALE_EFFECT_RULE": 1,
+        "BACKDATED_RETURN_DAY_RULE": 1,
+        "MANUFACTURING_WASTE_ALLOCATION": 1,
+        "STOCKTAKING_VALUATION_CHAIN": 5,
+        "CLOSED_COUNT_REOPEN_DATE_CONTRACT": 2,
+        "CROSS_BRANCH_OWNED_ITEM_FIXTURE": 4,
+        "PURCHASE_RETURN_CHANGED_COST_RULE": 1,
+        "INDIRECT_PURCHASE_RETURN_RULE": 1,
+        "MASTER_REDEFINITION_HISTORY_RULE": 2,
+        "BRANCH_SETTING_CHANGE_HISTORY_RULE": 3,
+        "OWNED_TAX_RATE_EDIT_CONTRACT": 3,
+        "NATIVE_REPORT_CARD_CONTRACT": 2,
+        "INACTIVE_RECORD_SELECTION_RULE": 2,
+        "CLOSED_FISCAL_PERIOD_FIXTURE": 1,
+        "RESTRICTED_TEST_PRINCIPAL": 1,
+        "FAULT_OR_CONCURRENT_WRITE_SCOPE": 3
+      },
+      "preparationReviewComplete": true,
+      "overallAutomationComplete": false,
+      "status": "ALL_89_REVIEWED_PREPARABLE_CASES_IMPLEMENTED_DEPENDENCIES_EXPLICIT",
+      "newMethods": 9,
+      "currentMappedIds": 170,
+      "localContractsPassed": 54,
+      "localContractsLog": "target/cost-remaining89-current-local-20261202.log",
+      "sharedLocalContractsPassed": 30,
+      "sharedLocalContractsLog": "target/cost-remaining89-shared-contracts-20261202.log",
+      "preparableWorkCompleteForCurrentVerifiedContracts": true
     }
   },
   "activeRun": {
-    "status": "UNAFFECTED_AUTOMATION_PREPARATION_AFFECTED_LIVE_STILL_HELD",
+    "status": "REMAINING89_PREPARATION_REVIEW_COMPLETE_AFFECTED_LIVE_HELD",
     "liveActive": false,
     "runId": "273f1db9-85c5-4117-b73d-8a92a731a041",
     "origin": "http://test.plugin-erp.com:15055",
@@ -928,779 +1393,691 @@
     "noCompletedPolicyReplay": true,
     "liveRunActive": false,
     "taskComplete": false,
-    "blockingEvidence": "evidence/ordinary-interrupted-null-evidence-20261202/result.json"
+    "blockingEvidence": "evidence/ordinary-interrupted-null-evidence-20261202/result.json",
+    "scopeNoteR6": "Historical interrupted run only. This field does not report current isolated preparation workers; per-runtime outcome is authoritative after completion."
   },
   "ordinaryAutomationBacklog": {
-    "unmappedIds": 89,
+    "unmappedIds": [
+      "CV2-019",
+      "CV2-049",
+      "CV2-050",
+      "CV2-114",
+      "CV2-121",
+      "CV2-122",
+      "CV2-129",
+      "CV2-132",
+      "CV2-145",
+      "CV2-146",
+      "CV2-147",
+      "CV2-148",
+      "CV2-161",
+      "CV2-166",
+      "CV2-171",
+      "CV2-200",
+      "CV2-214",
+      "CV2-215",
+      "CV2-217",
+      "CV2-222",
+      "CV2-223",
+      "CV2-224",
+      "CV2-225",
+      "CV2-233"
+    ],
     "items": [
-      {
-        "id": "CV2-016",
-        "title": "حذف الرصيد الافتتاحي بعد استلام",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
       {
         "id": "CV2-019",
         "title": "تعديل كمية خام مستهلكة",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-029",
-        "title": "حذف جرد فائض",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-030",
-        "title": "حذف جرد عجز",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-033",
-        "title": "رفض تحويل معلق",
-        "questions": [],
-        "existingBlockedAutomation": {
-          "method": "StoreTest.CostV2InventoryLifecycle#decideEntireTransfer",
-          "helper": "StoreTest.CostV2TransferAcceptance#execute",
-          "status": "Existing implementation excluded from selectable suite; requires a genuinely pending transfer fixture. Same-branch automatic acceptance cannot qualify rejection/partial/repeated decisions.",
-          "doNotDuplicate": true,
-          "fixtureQualified": false
+        "section": "التصنيع",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 2,
+        "status": "Not Executed",
+        "preparationDependency20261202": {
+          "category": "MANUFACTURING_CONSUMED_LINE_CONTROL",
+          "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+          "reason": "مكون الصنف في كارت التعريف يختلف عن سطر الخام المستهلك في مستند تصنيع محفوظ؛ مكون الشاشة الحالي لا يثبت أن إدخال3 يعني معاملًا أو إجمالي استهلاك.",
+          "requiredToProceed": "قراءة/محرر سطر الخام داخل مستند التصنيع ووحدته ومعنى الكمية قبل ربطه بتوقع استهلاك12 وتكلفة30.",
+          "sourceEvidence": [
+            "src/main/java/Plugin_ERP/System_Modules/Login/Products/ProductComponents.java",
+            "src/main/java/Plugin_ERP/System_Modules/Login/StoreModel/ManufacturingPage.java"
+          ],
+          "notImplemented": true,
+          "notExecuted": true,
+          "noPlaceholderTestAdded": true,
+          "affectedRecoveryStillHeld": true,
+          "businessExpectedResultUnchanged": true
         },
-        "status": "EXISTING_AUTOMATION_BLOCKED_BY_FIXTURE"
-      },
-      {
-        "id": "CV2-034",
-        "title": "تعديل كمية قبل القبول",
-        "questions": [],
-        "existingBlockedAutomation": {
-          "method": "StoreTest.CostV2InventoryLifecycle#decideEntireTransfer",
-          "helper": "StoreTest.CostV2TransferAcceptance#execute",
-          "status": "Existing implementation excluded from selectable suite; requires a genuinely pending transfer fixture. Same-branch automatic acceptance cannot qualify rejection/partial/repeated decisions.",
-          "doNotDuplicate": true,
-          "fixtureQualified": false
-        },
-        "status": "EXISTING_AUTOMATION_BLOCKED_BY_FIXTURE"
-      },
-      {
-        "id": "CV2-036",
-        "title": "قبول التحويل مرتين",
-        "questions": [],
-        "existingBlockedAutomation": {
-          "method": "StoreTest.CostV2InventoryLifecycle#decideEntireTransfer",
-          "helper": "StoreTest.CostV2TransferAcceptance#execute",
-          "status": "Existing implementation excluded from selectable suite; requires a genuinely pending transfer fixture. Same-branch automatic acceptance cannot qualify rejection/partial/repeated decisions.",
-          "doNotDuplicate": true,
-          "fixtureQualified": false
-        },
-        "status": "EXISTING_AUTOMATION_BLOCKED_BY_FIXTURE"
-      },
-      {
-        "id": "CV2-042",
-        "title": "بيع بالسالب",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+        "scopeStatus": "IN_SCOPE"
       },
       {
         "id": "CV2-049",
         "title": "حذف إذن الخرسانة",
-        "questions": [],
-        "existingBlockedAutomation": null,
-        "status": "AUTOMATION_PREPARATION_PENDING"
+        "section": "الخرسانة",
+        "category": "Happy / Regression",
+        "priority": "P0",
+        "page": 6,
+        "status": "Not Executed",
+        "preparationDependency20261202": {
+          "category": "CONCRETE_COMPONENT_CONTRACT",
+          "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+          "reason": "المسار الموجود يثبت حجز/تسليم صنف خرسانة، ولا يثبت تحرير واستهلاك خامات الوصفة ووحداتها بهذه الأمثلة. لا يعادل ذلك مسار التصنيع العادي.",
+          "requiredToProceed": "عقد إذن خرسانة بوصفة خامات مملوكة، وأعمدة الكمية والتكلفة وروابط المستندات التابعة، ضمن نشاط الخرسانة.",
+          "sourceEvidence": [
+            "src/test/java/Invoice/ConcreteStockJourneyTest.java",
+            "src/main/java/Plugin_ERP/System_Modules/Login/StoreModel/ManufacturingPage.java"
+          ],
+          "notImplemented": true,
+          "notExecuted": true,
+          "noPlaceholderTestAdded": true,
+          "affectedRecoveryStillHeld": true,
+          "businessExpectedResultUnchanged": true
+        },
+        "scopeStatus": "TEMPORARILY_EXCLUDED_BY_USER"
       },
       {
         "id": "CV2-050",
         "title": "تغيير كمية مكونات إذن الخرسانة",
-        "questions": [],
-        "existingBlockedAutomation": null,
-        "status": "AUTOMATION_PREPARATION_PENDING"
-      },
-      {
-        "id": "CV2-057",
-        "title": "شراء ثم صرف ثم استلام ثم جرد",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-059",
-        "title": "بيع بالسالب ثم شراء",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-060",
-        "title": "حذف تصنيع بعد بيع التام",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-062",
-        "title": "حركات بنفس التاريخ",
-        "questions": [
-          "ترتيب الحركات المتعادلة في التاريخ/التزامن غير محسوم؛ لا تفترض ترتيب رقم المستند أو انتهاء الطلب."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-074",
-        "title": "شراء مقفل بتبعية لاحقة",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-081",
-        "title": "شراء بتكاليف إضافية إن مدعومة",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-083",
-        "title": "استلام فوق المتبقي",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-084",
-        "title": "نقل الاستلام قبل الشراء",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-085",
-        "title": "حذف فاتورة مرتبطة باستلام",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-086",
-        "title": "استلام بعد رصيد سالب",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-091",
-        "title": "حذف بيع بين شراءين",
-        "questions": [
-          "المصدر الحالي يجعل فاتورة البيع العادية المحفوظة غير قابلة للحذف من الواجهة؛ يلزم تحديد هل المطلوب اختبار المنع أم عكس مالي مملوك أم دعم جديد."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-093",
-        "title": "بيع بلا أي تاريخ تكلفة",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-094",
-        "title": "بيع أعلى من الرصيد مع منع السالب",
-        "questions": [],
-        "existingBlockedAutomation": null,
-        "status": "AUTOMATION_PREPARATION_PENDING"
-      },
-      {
-        "id": "CV2-095",
-        "title": "استبدال صنف في البيع",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية.",
-          "واجهة فاتورة البيع المحفوظة كانت للقراءة فقط في المصدر السابق؛ مطلوب حسم هل هذا منع مقصود أم تعديل مطلوب دعمه."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-096",
-        "title": "بيع غير مباشر ثم صرف مرتبط",
-        "questions": [],
-        "existingBlockedAutomation": null,
-        "status": "AUTOMATION_PREPARATION_PENDING"
-      },
-      {
-        "id": "CV2-097",
-        "title": "بيع مستقبلي إن متاح",
-        "questions": [
-          "قبول تاريخ بيع مستقبلي وتوقيت أثره المخزني غير محسومين؛ يلزم مثال معتمد قبل تحديد الكمية المتوقعة في اليوم الحالي."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-102",
-        "title": "مرتجع بتاريخ قديم بعد تغير التكلفة",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-103",
-        "title": "مرتجع حر دون تاريخ تكلفة",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-104",
-        "title": "مرتجع مع رصيد سالب",
-        "questions": [
-          "قاعدة تقويم المرتجع مع رصيد سالب غير محسومة؛ لا تنقل قاعدة المرتجع العادي إلى تغطية السالب دون تأكيد."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-105",
-        "title": "حذف مرتجع له بيع لاحق",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-111",
-        "title": "خام غير كاف ومنع السالب",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-113",
-        "title": "تصنيع مع خام سالب",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+        "section": "الخرسانة",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 6,
+        "status": "Not Executed",
+        "preparationDependency20261202": {
+          "category": "CONCRETE_COMPONENT_CONTRACT",
+          "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+          "reason": "المسار الموجود يثبت حجز/تسليم صنف خرسانة، ولا يثبت تحرير واستهلاك خامات الوصفة ووحداتها بهذه الأمثلة. لا يعادل ذلك مسار التصنيع العادي.",
+          "requiredToProceed": "عقد إذن خرسانة بوصفة خامات مملوكة، وأعمدة الكمية والتكلفة وروابط المستندات التابعة، ضمن نشاط الخرسانة.",
+          "sourceEvidence": [
+            "src/test/java/Invoice/ConcreteStockJourneyTest.java",
+            "src/main/java/Plugin_ERP/System_Modules/Login/StoreModel/ManufacturingPage.java"
+          ],
+          "notImplemented": true,
+          "notExecuted": true,
+          "noPlaceholderTestAdded": true,
+          "affectedRecoveryStillHeld": true,
+          "businessExpectedResultUnchanged": true
+        },
+        "scopeStatus": "TEMPORARILY_EXCLUDED_BY_USER"
       },
       {
         "id": "CV2-114",
         "title": "هالك تصنيع إن مدعوم",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-115",
-        "title": "حذف تصنيع بعد بيع ناتج",
-        "questions": [
-          "حذف التصنيع بعد بيع الناتج قد يكون ممنوعًا أو مدعومًا بإعادة الحساب؛ يلزم تحديد النتيجة المقصودة قبل اعتماد المقارنة."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-117",
-        "title": "جرد من صفر بلا تاريخ",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-118",
-        "title": "جرد رصيد سالب إلى موجب",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-120",
-        "title": "اعتماد جرد مرتين",
-        "questions": [],
-        "existingBlockedAutomation": null,
-        "status": "AUTOMATION_PREPARATION_PENDING"
+        "section": "التصنيع",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 3,
+        "status": "Not Executed",
+        "preparationDependency20261202": {
+          "category": "MANUFACTURING_WASTE_ALLOCATION",
+          "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+          "reason": "لا يوجد عقد متحقق لحقل الهالك أو تحميل قيمته على المنتج أو حساب مستقل.",
+          "requiredToProceed": "طريقة قياس الهالك وتحميل قيمته ومحرر المستند، قبل اعتماد تكلفة وحدة الناتج.",
+          "sourceEvidence": [
+            "src/main/java/Plugin_ERP/System_Modules/Login/StoreModel/ManufacturingPage.java",
+            "CostCalculationV2/manual-cases.json"
+          ],
+          "notImplemented": true,
+          "notExecuted": true,
+          "noPlaceholderTestAdded": true,
+          "affectedRecoveryStillHeld": true,
+          "businessExpectedResultUnchanged": true
+        },
+        "scopeStatus": "IN_SCOPE"
       },
       {
         "id": "CV2-121",
         "title": "تغيير تاريخ جرد وسط سلسلة",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+        "section": "الجرد",
+        "category": "Historical",
+        "priority": "P0",
+        "page": 3,
+        "status": "Not Executed",
+        "preparationDependency20261202": {
+          "category": "CLOSED_COUNT_REOPEN_DATE_CONTRACT",
+          "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+          "reason": "صفحة الجرد تثبت الإقفال؛ لا يوجد إجراء موثق لإلغاء اعتماد وإعادة فتح محضر مكتمل أو تعديل تاريخه مع تسوياته.",
+          "requiredToProceed": "دعم الإلغاء/التاريخ وقاعدة عكس التسويات وإجراء واجهة موثق، مع حفظ سجل المراجعة.",
+          "sourceEvidence": [
+            "src/main/java/Plugin_ERP/System_Modules/Login/StoreModel/StocktakingDraftPage.java",
+            "CostCalculationV2/java/StoreTest/CostV2Stocktaking.java"
+          ],
+          "notImplemented": true,
+          "notExecuted": true,
+          "noPlaceholderTestAdded": true,
+          "affectedRecoveryStillHeld": true,
+          "businessExpectedResultUnchanged": true,
+          "currentNativeContractEvidenceR6": "screen-contract-discovery-f4eb19ea-2ba9-4dd1-9eea-651d8a31dfa2",
+          "currentRemainingDependencyR6": "Close is qualified; no supported closed-count date editor or adjustment re-dating operation has been established. Preserve audit history.",
+          "confirmedRuleSource": "confirmed-rules-20261202.json",
+          "businessClarificationStatus": "User answered relevant rules; remaining native/valuation contract requires review, not a repeated user questionnaire"
+        },
+        "scopeStatus": "IN_SCOPE",
+        "currentRuleRevision": "MANUAL-r6-20261202",
+        "priorPreparationDependencyBeforeR6": {
+          "category": "CLOSED_COUNT_REOPEN_DATE_CONTRACT",
+          "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+          "reason": "صفحة الجرد تثبت الإقفال؛ لا يوجد إجراء موثق لإلغاء اعتماد وإعادة فتح محضر مكتمل أو تعديل تاريخه مع تسوياته.",
+          "requiredToProceed": "دعم الإلغاء/التاريخ وقاعدة عكس التسويات وإجراء واجهة موثق، مع حفظ سجل المراجعة.",
+          "sourceEvidence": [
+            "src/main/java/Plugin_ERP/System_Modules/Login/StoreModel/StocktakingDraftPage.java",
+            "CostCalculationV2/java/StoreTest/CostV2Stocktaking.java"
+          ],
+          "notImplemented": true,
+          "notExecuted": true,
+          "noPlaceholderTestAdded": true,
+          "affectedRecoveryStillHeld": true,
+          "businessExpectedResultUnchanged": true,
+          "currentNativeContractEvidenceR6": "screen-contract-discovery-f4eb19ea-2ba9-4dd1-9eea-651d8a31dfa2",
+          "currentRemainingDependencyR6": "Close is qualified; no supported closed-count date editor or adjustment re-dating operation has been established. Preserve audit history."
+        }
       },
       {
         "id": "CV2-122",
         "title": "إلغاء جرد معتمد وإعادة فتحه",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-123",
-        "title": "تحويل معلق دون قبول",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-124",
-        "title": "حذف تحويل معلق",
-        "questions": [],
-        "existingBlockedAutomation": null,
-        "status": "AUTOMATION_PREPARATION_PENDING"
-      },
-      {
-        "id": "CV2-127",
-        "title": "تحويل فوق الرصيد",
-        "questions": [],
-        "existingBlockedAutomation": null,
-        "status": "AUTOMATION_PREPARATION_PENDING"
-      },
-      {
-        "id": "CV2-128",
-        "title": "تحويل لنفس المخزن",
-        "questions": [],
-        "existingBlockedAutomation": null,
-        "status": "AUTOMATION_PREPARATION_PENDING"
+        "section": "الجرد",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 3,
+        "status": "Not Executed",
+        "preparationDependency20261202": {
+          "category": "CLOSED_COUNT_REOPEN_DATE_CONTRACT",
+          "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+          "reason": "صفحة الجرد تثبت الإقفال؛ لا يوجد إجراء موثق لإلغاء اعتماد وإعادة فتح محضر مكتمل أو تعديل تاريخه مع تسوياته.",
+          "requiredToProceed": "دعم الإلغاء/التاريخ وقاعدة عكس التسويات وإجراء واجهة موثق، مع حفظ سجل المراجعة.",
+          "sourceEvidence": [
+            "src/main/java/Plugin_ERP/System_Modules/Login/StoreModel/StocktakingDraftPage.java",
+            "CostCalculationV2/java/StoreTest/CostV2Stocktaking.java"
+          ],
+          "notImplemented": true,
+          "notExecuted": true,
+          "noPlaceholderTestAdded": true,
+          "affectedRecoveryStillHeld": true,
+          "businessExpectedResultUnchanged": true,
+          "currentNativeContractEvidenceR6": "screen-contract-discovery-f4eb19ea-2ba9-4dd1-9eea-651d8a31dfa2",
+          "currentRemainingDependencyR6": "User cancellation equals deletion; this does not prove reopening support. Published inventory list methods expose Close, not a qualified Reopen operation."
+        },
+        "scopeStatus": "IN_SCOPE"
       },
       {
         "id": "CV2-129",
         "title": "تحويل بين فرعين",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-130",
-        "title": "قبول جزئي إن مدعوم",
-        "questions": [
-          "القبول الجزئي للتحويل يحتاج إثبات إتاحة المسار وقاعدة المتبقي؛ لا يعادل قبول التحويل كاملًا."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-131",
-        "title": "تحويل بأثر رجعي بين شراءين",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+        "section": "التحويل",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 4,
+        "status": "Not Executed",
+        "preparationDependency20261202": {
+          "category": "CROSS_BRANCH_OWNED_ITEM_FIXTURE",
+          "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+          "reason": "تجهيز الحالة الحالي يثبت فرعًا واحدًا؛ تكرار اسم الصنف في فرعين لا يثبت نفس هويته أو عضويات المخازن والتكلفة العابرة للفروع.",
+          "requiredToProceed": "تجهيز فرعين وعضوية نفس الصنف بمخازنهما وعزل إعداد كل فرع والتنظيف عبر التبعيات، دون استعارة بيانات مرجعية.",
+          "sourceEvidence": [
+            "CostCalculationV2/java/Purches/CostV2OwnedCase.java",
+            "src/test/java/StoreTest/TransferAcceptanceCoverageTest.java"
+          ],
+          "notImplemented": true,
+          "notExecuted": true,
+          "noPlaceholderTestAdded": true,
+          "affectedRecoveryStillHeld": true,
+          "businessExpectedResultUnchanged": true
+        },
+        "scopeStatus": "NOT_SUPPORTED_CROSS_BRANCH_TRANSFER"
       },
       {
         "id": "CV2-132",
         "title": "تحويل بين فروع بسياسات مختلفة",
-        "questions": [],
-        "existingBlockedAutomation": null,
-        "status": "AUTOMATION_PREPARATION_PENDING"
-      },
-      {
-        "id": "CV2-138",
-        "title": "صرف فوق الرصيد مع منع السالب",
-        "questions": [],
-        "existingBlockedAutomation": null,
-        "status": "AUTOMATION_PREPARATION_PENDING"
-      },
-      {
-        "id": "CV2-139",
-        "title": "إهلاك فوق الرصيد مع منع السالب",
-        "questions": [],
-        "existingBlockedAutomation": null,
-        "status": "AUTOMATION_PREPARATION_PENDING"
-      },
-      {
-        "id": "CV2-140",
-        "title": "مرتجع شراء بعد تغير التكلفة",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-143",
-        "title": "مرتجع شراء فوق المتبقي",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-144",
-        "title": "مرتجع شراء غير مباشر",
-        "questions": [
-          "مرتجع الشراء غير المباشر قبل الاستلام يحتاج تحديد المستند المخزني المؤثر؛ لا يفترض خصم رصيد بلا مصدر مستلم."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+        "section": "التحويل",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 4,
+        "status": "Not Executed",
+        "preparationDependency20261202": {
+          "category": "CROSS_BRANCH_OWNED_ITEM_FIXTURE",
+          "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+          "reason": "تجهيز الحالة الحالي يثبت فرعًا واحدًا؛ تكرار اسم الصنف في فرعين لا يثبت نفس هويته أو عضويات المخازن والتكلفة العابرة للفروع.",
+          "requiredToProceed": "تجهيز فرعين وعضوية نفس الصنف بمخازنهما وعزل إعداد كل فرع والتنظيف عبر التبعيات، دون استعارة بيانات مرجعية.",
+          "sourceEvidence": [
+            "CostCalculationV2/java/Purches/CostV2OwnedCase.java",
+            "src/test/java/StoreTest/TransferAcceptanceCoverageTest.java"
+          ],
+          "notImplemented": true,
+          "notExecuted": true,
+          "noPlaceholderTestAdded": true,
+          "affectedRecoveryStillHeld": true,
+          "businessExpectedResultUnchanged": true
+        },
+        "scopeStatus": "NOT_SUPPORTED_CROSS_BRANCH_TRANSFER"
       },
       {
         "id": "CV2-145",
         "title": "إذن خرسانة بخامين",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+        "section": "الخرسانة",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 6,
+        "status": "Not Executed",
+        "preparationDependency20261202": {
+          "category": "CONCRETE_COMPONENT_CONTRACT",
+          "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+          "reason": "المسار الموجود يثبت حجز/تسليم صنف خرسانة، ولا يثبت تحرير واستهلاك خامات الوصفة ووحداتها بهذه الأمثلة. لا يعادل ذلك مسار التصنيع العادي.",
+          "requiredToProceed": "عقد إذن خرسانة بوصفة خامات مملوكة، وأعمدة الكمية والتكلفة وروابط المستندات التابعة، ضمن نشاط الخرسانة.",
+          "sourceEvidence": [
+            "src/test/java/Invoice/ConcreteStockJourneyTest.java",
+            "src/main/java/Plugin_ERP/System_Modules/Login/StoreModel/ManufacturingPage.java"
+          ],
+          "notImplemented": true,
+          "notExecuted": true,
+          "noPlaceholderTestAdded": true,
+          "affectedRecoveryStillHeld": true,
+          "businessExpectedResultUnchanged": true
+        },
+        "scopeStatus": "TEMPORARILY_EXCLUDED_BY_USER"
       },
       {
         "id": "CV2-146",
         "title": "تاريخ الخرسانة بعد تغير سعر الخام",
-        "questions": [],
-        "existingBlockedAutomation": null,
-        "status": "AUTOMATION_PREPARATION_PENDING"
+        "section": "الخرسانة",
+        "category": "Historical",
+        "priority": "P0",
+        "page": 6,
+        "status": "Not Executed",
+        "preparationDependency20261202": {
+          "category": "CONCRETE_COMPONENT_CONTRACT",
+          "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+          "reason": "المسار الموجود يثبت حجز/تسليم صنف خرسانة، ولا يثبت تحرير واستهلاك خامات الوصفة ووحداتها بهذه الأمثلة. لا يعادل ذلك مسار التصنيع العادي.",
+          "requiredToProceed": "عقد إذن خرسانة بوصفة خامات مملوكة، وأعمدة الكمية والتكلفة وروابط المستندات التابعة، ضمن نشاط الخرسانة.",
+          "sourceEvidence": [
+            "src/test/java/Invoice/ConcreteStockJourneyTest.java",
+            "src/main/java/Plugin_ERP/System_Modules/Login/StoreModel/ManufacturingPage.java"
+          ],
+          "notImplemented": true,
+          "notExecuted": true,
+          "noPlaceholderTestAdded": true,
+          "affectedRecoveryStillHeld": true,
+          "businessExpectedResultUnchanged": true
+        },
+        "scopeStatus": "TEMPORARILY_EXCLUDED_BY_USER"
       },
       {
         "id": "CV2-147",
         "title": "خرسانة لها مستندات تابعة",
-        "questions": [],
-        "existingBlockedAutomation": null,
-        "status": "AUTOMATION_PREPARATION_PENDING"
+        "section": "الخرسانة",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 6,
+        "status": "Not Executed",
+        "preparationDependency20261202": {
+          "category": "CONCRETE_COMPONENT_CONTRACT",
+          "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+          "reason": "المسار الموجود يثبت حجز/تسليم صنف خرسانة، ولا يثبت تحرير واستهلاك خامات الوصفة ووحداتها بهذه الأمثلة. لا يعادل ذلك مسار التصنيع العادي.",
+          "requiredToProceed": "عقد إذن خرسانة بوصفة خامات مملوكة، وأعمدة الكمية والتكلفة وروابط المستندات التابعة، ضمن نشاط الخرسانة.",
+          "sourceEvidence": [
+            "src/test/java/Invoice/ConcreteStockJourneyTest.java",
+            "src/main/java/Plugin_ERP/System_Modules/Login/StoreModel/ManufacturingPage.java"
+          ],
+          "notImplemented": true,
+          "notExecuted": true,
+          "noPlaceholderTestAdded": true,
+          "affectedRecoveryStillHeld": true,
+          "businessExpectedResultUnchanged": true
+        },
+        "scopeStatus": "TEMPORARILY_EXCLUDED_BY_USER"
       },
       {
         "id": "CV2-148",
         "title": "حفظ خرسانة مع خام غير كاف",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-150",
-        "title": "تعديل معامل الوحدة بعد شراء سابق",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-151",
-        "title": "تعديل وصفة التصنيع بعد تصنيع سابق",
-        "questions": [
-          "تأثير تعديل الوصفة على مستندات التصنيع المحفوظة يحتاج قرارًا؛ افصل أثر التعريف الجديد عن التاريخ القائم."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-156",
-        "title": "تغيير سياسة التكلفة بوجود تاريخ إن مسموح",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-157",
-        "title": "تغيير وضع الصرف بعد شراء سابق",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-158",
-        "title": "عزل التكلفة بين الفروع",
-        "questions": [],
-        "existingBlockedAutomation": null,
-        "status": "AUTOMATION_PREPARATION_PENDING"
+        "section": "الخرسانة",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 6,
+        "status": "Not Executed",
+        "preparationDependency20261202": {
+          "category": "CONCRETE_COMPONENT_CONTRACT",
+          "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+          "reason": "المسار الموجود يثبت حجز/تسليم صنف خرسانة، ولا يثبت تحرير واستهلاك خامات الوصفة ووحداتها بهذه الأمثلة. لا يعادل ذلك مسار التصنيع العادي.",
+          "requiredToProceed": "عقد إذن خرسانة بوصفة خامات مملوكة، وأعمدة الكمية والتكلفة وروابط المستندات التابعة، ضمن نشاط الخرسانة.",
+          "sourceEvidence": [
+            "src/test/java/Invoice/ConcreteStockJourneyTest.java",
+            "src/main/java/Plugin_ERP/System_Modules/Login/StoreModel/ManufacturingPage.java"
+          ],
+          "notImplemented": true,
+          "notExecuted": true,
+          "noPlaceholderTestAdded": true,
+          "affectedRecoveryStillHeld": true,
+          "businessExpectedResultUnchanged": true
+        },
+        "scopeStatus": "TEMPORARILY_EXCLUDED_BY_USER"
       },
       {
         "id": "CV2-161",
-        "title": "تعديل الضريبة من 15% إلى 0% — NetBased",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+        "title": "% 0لى إ % 15 تعديل الضريبة من — NetBased",
+        "section": "الضرائب",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 8,
+        "status": "Not Executed",
+        "preparationDependency20261202": {
+          "category": "OWNED_TAX_RATE_EDIT_CONTRACT",
+          "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+          "reason": "التجهيز يقرأ ضريبة الشركة15% ولا يغيرها؛ لا يوجد مسار مؤهل لتعديل معدل فاتورة تاريخية إلى0 دون تغيير ضريبة مرجعية مشتركة أو تعريف صنف بدل المستند.",
+          "requiredToProceed": "عقد معدل ضريبة سطر/فاتورة تاريخية مملوكة أو بيئة ضرائب مخصصة، مع نتيجة إعادة الحساب لكل سياسة.",
+          "sourceEvidence": [
+            "CostCalculationV2/java/Purches/CostV2TaxPurchaseTest.java",
+            "src/test/java/TestSupport/SalesTaxProfile.java"
+          ],
+          "notImplemented": true,
+          "notExecuted": true,
+          "noPlaceholderTestAdded": true,
+          "affectedRecoveryStillHeld": true,
+          "businessExpectedResultUnchanged": true
+        },
+        "scopeStatus": "IN_SCOPE"
       },
       {
         "id": "CV2-166",
-        "title": "تعديل الضريبة من 15% إلى 0% — ItemBased",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+        "title": "% 0لى إ % 15 تعديل الضريبة من — ItemBased",
+        "section": "الضرائب",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 8,
+        "status": "Not Executed",
+        "preparationDependency20261202": {
+          "category": "OWNED_TAX_RATE_EDIT_CONTRACT",
+          "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+          "reason": "التجهيز يقرأ ضريبة الشركة15% ولا يغيرها؛ لا يوجد مسار مؤهل لتعديل معدل فاتورة تاريخية إلى0 دون تغيير ضريبة مرجعية مشتركة أو تعريف صنف بدل المستند.",
+          "requiredToProceed": "عقد معدل ضريبة سطر/فاتورة تاريخية مملوكة أو بيئة ضرائب مخصصة، مع نتيجة إعادة الحساب لكل سياسة.",
+          "sourceEvidence": [
+            "CostCalculationV2/java/Purches/CostV2TaxPurchaseTest.java",
+            "src/test/java/TestSupport/SalesTaxProfile.java"
+          ],
+          "notImplemented": true,
+          "notExecuted": true,
+          "noPlaceholderTestAdded": true,
+          "affectedRecoveryStillHeld": true,
+          "businessExpectedResultUnchanged": true
+        },
+        "scopeStatus": "IN_SCOPE"
       },
       {
         "id": "CV2-171",
-        "title": "تعديل الضريبة من 15% إلى 0% — PriceIncluded",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-177",
-        "title": "تغيير سياسة ضريبية تاريخية",
-        "questions": [
-          "السماح بتغيير سياسة ضريبية بعد حركات وآلية حماية التاريخ يحتاجان تحديدًا؛ المنع وإعادة الحساب نتيجتان مختلفتان."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-180",
-        "title": "شراء غير مباشر ثم استلام ثم بيع وصرف",
-        "questions": [],
-        "existingBlockedAutomation": null,
-        "status": "AUTOMATION_PREPARATION_PENDING"
-      },
-      {
-        "id": "CV2-183",
-        "title": "بيع بالسالب ثم شراء يغطي السالب جزئيًا ثم بالكامل",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-184",
-        "title": "شراء ثم بيع ثم جرد فائض ثم حذف الجرد",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-187",
-        "title": "دورة خام وتصنيع وتحويل وبيع ومرتجع وجرد وتعديل تاريخي",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-188",
-        "title": "شراء ثم بيع ثم مرتجع ثم حذف البيع المرتبط",
-        "questions": [
-          "حذف فاتورة البيع المصدر غير متاح في عقد المبيعات الحالي؛ يلزم تحديد المنع المتوقع أو المسار المالي المقصود دون تجاوز قفل الواجهة."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-189",
-        "title": "شراء صندوق ثم بيع قطعة ثم تحويل صندوق",
-        "questions": [],
-        "existingBlockedAutomation": null,
-        "status": "AUTOMATION_PREPARATION_PENDING"
-      },
-      {
-        "id": "CV2-192",
-        "title": "تعديل حركة في يوم واحد",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية.",
-          "ترتيب الحركات المتعادلة في التاريخ/التزامن غير محسوم؛ لا تفترض ترتيب رقم المستند أو انتهاء الطلب."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-197",
-        "title": "فصل مخزنين وفروع في التاريخ",
-        "questions": [],
-        "existingBlockedAutomation": null,
-        "status": "AUTOMATION_PREPARATION_PENDING"
-      },
-      {
-        "id": "CV2-198",
-        "title": "مطابقة كارت الصنف مع حركة المخزون",
-        "questions": [],
-        "existingBlockedAutomation": null,
-        "status": "AUTOMATION_PREPARATION_PENDING"
+        "title": "% 0لى إ % 15 تعديل الضريبة من — PriceIncluded",
+        "section": "الضرائب",
+        "category": "Happy",
+        "priority": "P0",
+        "page": 9,
+        "status": "Not Executed",
+        "preparationDependency20261202": {
+          "category": "OWNED_TAX_RATE_EDIT_CONTRACT",
+          "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+          "reason": "التجهيز يقرأ ضريبة الشركة15% ولا يغيرها؛ لا يوجد مسار مؤهل لتعديل معدل فاتورة تاريخية إلى0 دون تغيير ضريبة مرجعية مشتركة أو تعريف صنف بدل المستند.",
+          "requiredToProceed": "عقد معدل ضريبة سطر/فاتورة تاريخية مملوكة أو بيئة ضرائب مخصصة، مع نتيجة إعادة الحساب لكل سياسة.",
+          "sourceEvidence": [
+            "CostCalculationV2/java/Purches/CostV2TaxPurchaseTest.java",
+            "src/test/java/TestSupport/SalesTaxProfile.java"
+          ],
+          "notImplemented": true,
+          "notExecuted": true,
+          "noPlaceholderTestAdded": true,
+          "affectedRecoveryStillHeld": true,
+          "businessExpectedResultUnchanged": true
+        },
+        "scopeStatus": "IN_SCOPE"
       },
       {
         "id": "CV2-200",
         "title": "مطابقة تقرير التصنيع",
-        "questions": [],
-        "existingBlockedAutomation": null,
-        "status": "AUTOMATION_PREPARATION_PENDING"
-      },
-      {
-        "id": "CV2-213",
-        "title": "بندان مكرران لنفس الصنف",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+        "section": "مطابقة التقارير",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 9,
+        "status": "Not Executed",
+        "preparationDependency20261202": {
+          "category": "NATIVE_REPORT_CARD_CONTRACT",
+          "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+          "reason": "تتوفر تقارير حركة/ربح/تقييم مؤهلة، لكن لا يوجد عقد صفوف وأعمدة موثق لربط كارت الصنف التفصيلي أو تقرير التصنيع بكميات المكونات المطلوبة.",
+          "requiredToProceed": "تحديد التقرير ومفاتيح فلاتره وأعمدته وهويات سطور المصدر؛ وجود عنوان أو صف وحده لا يثبت المطابقة.",
+          "sourceEvidence": [
+            "CostCalculationV2/java/Purches/CostV2HistoryReportGapsTest.java",
+            "src/main/java/Plugin_ERP/System_Modules/Login/Coverage/ReportCataloguePage.java"
+          ],
+          "notImplemented": true,
+          "notExecuted": true,
+          "noPlaceholderTestAdded": true,
+          "affectedRecoveryStillHeld": true,
+          "businessExpectedResultUnchanged": true
+        },
+        "scopeStatus": "IN_SCOPE"
       },
       {
         "id": "CV2-214",
         "title": "مخزن غير نشط",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+        "section": "الحدود والوحدات",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 10,
+        "status": "Not Executed",
+        "preparationDependency20261202": {
+          "category": "INACTIVE_RECORD_SELECTION_RULE",
+          "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+          "reason": "قاعدة منع اختيار سجل غير نشط أو منع الحفظ أو الاستثناء حسب الصلاحية غير مؤكدة؛ لا يخترع الاختبار قاعدة إخفاء عامة.",
+          "requiredToProceed": "قرار عدم النشاط والصلاحية والاستثناء، مع محرر حالة موثق للسجل المملوك فقط.",
+          "sourceEvidence": [
+            "CostCalculationV2/java/Purches/CostV2ItemMetadata.java",
+            "CostCalculationV2/manual-cases.json"
+          ],
+          "notImplemented": true,
+          "notExecuted": true,
+          "noPlaceholderTestAdded": true,
+          "affectedRecoveryStillHeld": true,
+          "businessExpectedResultUnchanged": true,
+          "currentNativeContractEvidenceR6": "screen-contract-discovery-291ab83f-d47d-4e6f-abb1-16840e54bf75",
+          "currentRemainingDependencyR6": "Native initStore.isActive is an item/store association, not a verified global item or warehouse activation contract. No invented global API flag or silent scope substitution."
+        },
+        "scopeStatus": "IN_SCOPE"
       },
       {
         "id": "CV2-215",
         "title": "صنف غير نشط",
-        "questions": [
-          "قاعدة الصنف غير النشط يجب توثيقها: منعه من الاختيار أم رفض الحفظ أم السماح باستثناء؛ لا تفترض صلاحية أو استثناءً."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-216",
-        "title": "تاريخ في فترة مالية مغلقة",
-        "questions": [],
-        "existingBlockedAutomation": null,
-        "status": "AUTOMATION_PREPARATION_PENDING"
+        "section": "الحدود والوحدات",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 10,
+        "status": "Not Executed",
+        "preparationDependency20261202": {
+          "category": "INACTIVE_RECORD_SELECTION_RULE",
+          "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+          "reason": "قاعدة منع اختيار سجل غير نشط أو منع الحفظ أو الاستثناء حسب الصلاحية غير مؤكدة؛ لا يخترع الاختبار قاعدة إخفاء عامة.",
+          "requiredToProceed": "قرار عدم النشاط والصلاحية والاستثناء، مع محرر حالة موثق للسجل المملوك فقط.",
+          "sourceEvidence": [
+            "CostCalculationV2/java/Purches/CostV2ItemMetadata.java",
+            "CostCalculationV2/manual-cases.json"
+          ],
+          "notImplemented": true,
+          "notExecuted": true,
+          "noPlaceholderTestAdded": true,
+          "affectedRecoveryStillHeld": true,
+          "businessExpectedResultUnchanged": true,
+          "currentNativeContractEvidenceR6": "screen-contract-discovery-291ab83f-d47d-4e6f-abb1-16840e54bf75",
+          "currentRemainingDependencyR6": "Native initStore.isActive is an item/store association, not a verified global item or warehouse activation contract. No invented global API flag or silent scope substitution."
+        },
+        "scopeStatus": "IN_SCOPE"
       },
       {
         "id": "CV2-217",
         "title": "مستخدم بلا صلاحية تعديل شراء تاريخي",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+        "section": "الحدود والوحدات",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 10,
+        "status": "Not Executed",
+        "preparationDependency20261202": {
+          "category": "RESTRICTED_TEST_PRINCIPAL",
+          "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+          "reason": "لا يتوفر حساب مخصص موثق بدون صلاحية تعديل الشراء التاريخي ضمن نطاق الحالة.",
+          "requiredToProceed": "حساب اختبار محدود وصلاحياته الموثقة ونطاق استخدامه؛ لا تستخدم بيانات شخص آخر أو تغير صلاحيات مستخدم قائم.",
+          "sourceEvidence": [
+            "CostCalculationV2/java/CostCalculationV2/CostV2Session.java",
+            "CostCalculationV2/manual-cases.json"
+          ],
+          "notImplemented": true,
+          "notExecuted": true,
+          "noPlaceholderTestAdded": true,
+          "affectedRecoveryStillHeld": true,
+          "businessExpectedResultUnchanged": true
+        },
+        "scopeStatus": "IN_SCOPE"
       },
       {
         "id": "CV2-222",
         "title": "انقطاع الاتصال قبل معرفة نتيجة الحفظ",
-        "questions": [],
-        "existingBlockedAutomation": null,
-        "status": "AUTOMATION_PREPARATION_PENDING"
+        "section": "سلامة المعاملات",
+        "category": "Sad",
+        "priority": "P0",
+        "page": 10,
+        "status": "Not Executed",
+        "preparationDependency20261202": {
+          "category": "FAULT_OR_CONCURRENT_WRITE_SCOPE",
+          "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+          "reason": "حقن انقطاع أو كتابة متزامنة ليس تشغيلًا عاديًا؛ يحتاج جلسات مملوكة ومنسقة وعقد تعارض/التزام واسترجاع مؤهلًا. سجل تالف حالي لا يؤهل إعادة التجربة.",
+          "requiredToProceed": "عقد حقن عطل محدود أو تزامن داخل مشغل واحد آمن، وموافقة نطاق التنفيذ المخصص ونتائج التعارض ومنع السالب حيث ينطبق.",
+          "sourceEvidence": [
+            "src/test/java/TestSupport/FixtureJournals.java",
+            "CostCalculationV2/java/Purches/CostV2ExecutionIndex.java",
+            "CostCalculationV2/manual-cases.json"
+          ],
+          "notImplemented": true,
+          "notExecuted": true,
+          "noPlaceholderTestAdded": true,
+          "affectedRecoveryStillHeld": true,
+          "businessExpectedResultUnchanged": true
+        },
+        "scopeStatus": "IN_SCOPE"
       },
       {
         "id": "CV2-223",
         "title": "شراءان متزامنان لنفس الصنف",
-        "questions": [
-          "ترتيب الحركات المتعادلة في التاريخ/التزامن غير محسوم؛ لا تفترض ترتيب رقم المستند أو انتهاء الطلب."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+        "section": "سلامة المعاملات",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 10,
+        "status": "Not Executed",
+        "preparationDependency20261202": {
+          "category": "SAME_DATE_ORDER_AND_CONCURRENCY",
+          "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+          "reason": "ترتيب التكلفة بوقت إنشاء المستند مؤكد من المستخدم؛ المتبقي تجهيز جلستي اختبار مملوكتين ومنسقتين مع قراءة ترتيب الإنشاء المحفوظ، دون كتابات مستقلة متنافسة.",
+          "requiredToProceed": "عقد تنسيق تزامن محدود داخل مشغل واحد ونطاق تنفيذ مؤهل؛ لا يلزم إعادة سؤال المستخدم عن قاعدة ترتيب المستندات.",
+          "sourceEvidence": [
+            "CostCalculationV2/java/CostCalculationV2/CostOracle.java",
+            "CostCalculationV2/manual-cases.json"
+          ],
+          "notImplemented": true,
+          "notExecuted": true,
+          "noPlaceholderTestAdded": true,
+          "affectedRecoveryStillHeld": true,
+          "businessExpectedResultUnchanged": true,
+          "currentNativeContractEvidenceR6": "confirmed-rules-20261202.json",
+          "currentRemainingDependencyR6": "Creation-time ordering is user-confirmed. Remaining blocker is coordinated owned concurrent sessions and proof of persisted creation order, not another ordering question."
+        },
+        "scopeStatus": "IN_SCOPE",
+        "priorPreparationDependencyBeforeR6": {
+          "category": "SAME_DATE_ORDER_AND_CONCURRENCY",
+          "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+          "reason": "ترتيب الحركات المتساوية في التاريخ غير محدد؛ لا يعتمد ترتيب رقم المستند أو انتهاء الطلب قاعدةً للتكلفة. حالة223 تحتاج كذلك تزامنًا مملوكًا ومراقبًا.",
+          "requiredToProceed": "قاعدة ترتيب يوم واحد مع أمثلة رقمية؛ وللتزامن آلية تنسيق وقراءة ترتيب الحفظ دون عمليات كتابة متنافسة مستقلة.",
+          "sourceEvidence": [
+            "CostCalculationV2/java/CostCalculationV2/CostOracle.java",
+            "CostCalculationV2/manual-cases.json"
+          ],
+          "notImplemented": true,
+          "notExecuted": true,
+          "noPlaceholderTestAdded": true,
+          "affectedRecoveryStillHeld": true,
+          "businessExpectedResultUnchanged": true,
+          "currentNativeContractEvidenceR6": "confirmed-rules-20261202.json",
+          "currentRemainingDependencyR6": "Creation-time ordering is user-confirmed. Remaining blocker is coordinated owned concurrent sessions and proof of persisted creation order, not another ordering question."
+        }
       },
       {
         "id": "CV2-224",
         "title": "بيعان متزامنان مع منع السالب",
-        "questions": [],
-        "existingBlockedAutomation": null,
-        "status": "AUTOMATION_PREPARATION_PENDING"
+        "section": "سلامة المعاملات",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 10,
+        "status": "Not Executed",
+        "preparationDependency20261202": {
+          "category": "FAULT_OR_CONCURRENT_WRITE_SCOPE",
+          "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+          "reason": "حقن انقطاع أو كتابة متزامنة ليس تشغيلًا عاديًا؛ يحتاج جلسات مملوكة ومنسقة وعقد تعارض/التزام واسترجاع مؤهلًا. سجل تالف حالي لا يؤهل إعادة التجربة.",
+          "requiredToProceed": "عقد حقن عطل محدود أو تزامن داخل مشغل واحد آمن، وموافقة نطاق التنفيذ المخصص ونتائج التعارض ومنع السالب حيث ينطبق.",
+          "sourceEvidence": [
+            "src/test/java/TestSupport/FixtureJournals.java",
+            "CostCalculationV2/java/Purches/CostV2ExecutionIndex.java",
+            "CostCalculationV2/manual-cases.json"
+          ],
+          "notImplemented": true,
+          "notExecuted": true,
+          "noPlaceholderTestAdded": true,
+          "affectedRecoveryStillHeld": true,
+          "businessExpectedResultUnchanged": true
+        },
+        "scopeStatus": "IN_SCOPE"
       },
       {
         "id": "CV2-225",
         "title": "محاولة تعديل مستند أثناء حذفه",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-229",
-        "title": "استلام مرتبط ثم بيع ثم تعديل تكلفة الاستلام",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
-      },
-      {
-        "id": "CV2-230",
-        "title": "استلام مرتبط ثم تحويل وقبول ثم حذف الاستلام",
-        "questions": [],
-        "existingBlockedAutomation": null,
-        "status": "AUTOMATION_PREPARATION_PENDING"
-      },
-      {
-        "id": "CV2-231",
-        "title": "جرد عجز ثم شراء بسعر مختلف",
-        "questions": [],
-        "existingBlockedAutomation": null,
-        "status": "AUTOMATION_PREPARATION_PENDING"
-      },
-      {
-        "id": "CV2-232",
-        "title": "إهلاك تام بعد التصنيع ثم مرتجع بيع",
-        "questions": [
-          "المرتجع بعد انعدام رصيد المنتج يحتاج أساس تكلفة مؤكدًا؛ لا تفترض تصفير التكلفة أو الاحتفاظ بآخر تكلفة دون قاعدة."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+        "section": "سلامة المعاملات",
+        "category": "Integration",
+        "priority": "P0",
+        "page": 10,
+        "status": "Not Executed",
+        "preparationDependency20261202": {
+          "category": "FAULT_OR_CONCURRENT_WRITE_SCOPE",
+          "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+          "reason": "حقن انقطاع أو كتابة متزامنة ليس تشغيلًا عاديًا؛ يحتاج جلسات مملوكة ومنسقة وعقد تعارض/التزام واسترجاع مؤهلًا. سجل تالف حالي لا يؤهل إعادة التجربة.",
+          "requiredToProceed": "عقد حقن عطل محدود أو تزامن داخل مشغل واحد آمن، وموافقة نطاق التنفيذ المخصص ونتائج التعارض ومنع السالب حيث ينطبق.",
+          "sourceEvidence": [
+            "src/test/java/TestSupport/FixtureJournals.java",
+            "CostCalculationV2/java/Purches/CostV2ExecutionIndex.java",
+            "CostCalculationV2/manual-cases.json"
+          ],
+          "notImplemented": true,
+          "notExecuted": true,
+          "noPlaceholderTestAdded": true,
+          "affectedRecoveryStillHeld": true,
+          "businessExpectedResultUnchanged": true
+        },
+        "scopeStatus": "IN_SCOPE"
       },
       {
         "id": "CV2-233",
         "title": "خرسانة بعد شراء خام ثم حركة لاحقة",
-        "questions": [
-          "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
-        ],
-        "existingBlockedAutomation": null,
-        "status": "BUSINESS_OR_SUPPORT_QUESTION"
+        "section": "الحركات المركبة",
+        "category": "E2E",
+        "priority": "P0",
+        "page": 7,
+        "status": "Not Executed",
+        "preparationDependency20261202": {
+          "category": "CONCRETE_COMPONENT_CONTRACT",
+          "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+          "reason": "المسار الموجود يثبت حجز/تسليم صنف خرسانة، ولا يثبت تحرير واستهلاك خامات الوصفة ووحداتها بهذه الأمثلة. لا يعادل ذلك مسار التصنيع العادي.",
+          "requiredToProceed": "عقد إذن خرسانة بوصفة خامات مملوكة، وأعمدة الكمية والتكلفة وروابط المستندات التابعة، ضمن نشاط الخرسانة.",
+          "sourceEvidence": [
+            "src/test/java/Invoice/ConcreteStockJourneyTest.java",
+            "src/main/java/Plugin_ERP/System_Modules/Login/StoreModel/ManufacturingPage.java"
+          ],
+          "notImplemented": true,
+          "notExecuted": true,
+          "noPlaceholderTestAdded": true,
+          "affectedRecoveryStillHeld": true,
+          "businessExpectedResultUnchanged": true
+        },
+        "scopeStatus": "TEMPORARILY_EXCLUDED_BY_USER"
       }
-    ]
+    ],
+    "allReviewed": true,
+    "noPlaceholderTests": true,
+    "meaning": "Current r6 source backlog, including explicitly excluded/non-applicable IDs; historical remaining89 review retained separately"
   },
   "unaffectedContinuation": {
     "newIds": [
@@ -1727,5 +2104,1441 @@
     "localContractsPassed": 50,
     "localContractsLog": "target/cost-unaffected-current-local-20261202.log",
     "remainingUnmappedIds": 89
-  }
+  },
+  "remaining89Preparation": {
+    "startingMappedIds": 159,
+    "newIds": [
+      "CV2-180",
+      "CV2-229",
+      "CV2-189",
+      "CV2-213",
+      "CV2-120",
+      "CV2-131",
+      "CV2-128",
+      "CV2-016",
+      "CV2-029",
+      "CV2-030",
+      "CV2-095"
+    ],
+    "liveExecution": false,
+    "affectedRecoveryHeld": true,
+    "integrationAuthorized": false,
+    "reviewedAllRemaining": true,
+    "reviewedStartingCases": 89,
+    "implementedIds": [
+      "CV2-016",
+      "CV2-029",
+      "CV2-030",
+      "CV2-095",
+      "CV2-120",
+      "CV2-128",
+      "CV2-131",
+      "CV2-180",
+      "CV2-189",
+      "CV2-213",
+      "CV2-229"
+    ],
+    "implementedCount": 11,
+    "remainingDependencyCases": 78,
+    "dependencyCategoryCounts": {
+      "EXISTING_PENDING_TRANSFER_IMPLEMENTATION": 3,
+      "PENDING_TRANSFER_FIXTURE": 4,
+      "NEGATIVE_STOCK_COST_RULE": 10,
+      "NEGATIVE_POLICY_CONTROL": 5,
+      "CONCRETE_COMPONENT_CONTRACT": 7,
+      "MANUFACTURING_CONSUMED_LINE_CONTROL": 1,
+      "DEPENDENT_DELETE_OR_LOCK_RULE": 7,
+      "SAME_DATE_ORDER_AND_CONCURRENCY": 3,
+      "LANDED_COST_NATIVE_ALLOCATION": 1,
+      "REMAINING_SOURCE_REJECTION_RULE": 2,
+      "LINKED_RECEIPT_DATE_RULE": 1,
+      "INDIRECT_SALES_LINKED_ISSUE": 1,
+      "FUTURE_SALE_EFFECT_RULE": 1,
+      "BACKDATED_RETURN_DAY_RULE": 1,
+      "MANUFACTURING_WASTE_ALLOCATION": 1,
+      "STOCKTAKING_VALUATION_CHAIN": 5,
+      "CLOSED_COUNT_REOPEN_DATE_CONTRACT": 2,
+      "CROSS_BRANCH_OWNED_ITEM_FIXTURE": 4,
+      "PURCHASE_RETURN_CHANGED_COST_RULE": 1,
+      "INDIRECT_PURCHASE_RETURN_RULE": 1,
+      "MASTER_REDEFINITION_HISTORY_RULE": 2,
+      "BRANCH_SETTING_CHANGE_HISTORY_RULE": 3,
+      "OWNED_TAX_RATE_EDIT_CONTRACT": 3,
+      "NATIVE_REPORT_CARD_CONTRACT": 2,
+      "INACTIVE_RECORD_SELECTION_RULE": 2,
+      "CLOSED_FISCAL_PERIOD_FIXTURE": 1,
+      "RESTRICTED_TEST_PRINCIPAL": 1,
+      "FAULT_OR_CONCURRENT_WRITE_SCOPE": 3
+    },
+    "preparationReviewComplete": true,
+    "overallAutomationComplete": false,
+    "status": "ALL_89_REVIEWED_PREPARABLE_CASES_IMPLEMENTED_DEPENDENCIES_EXPLICIT",
+    "newMethods": 9,
+    "currentMappedIds": 170,
+    "localContractsPassed": 54,
+    "localContractsLog": "target/cost-remaining89-current-local-20261202.log",
+    "sharedLocalContractsPassed": 30,
+    "sharedLocalContractsLog": "target/cost-remaining89-shared-contracts-20261202.log",
+    "preparableWorkCompleteForCurrentVerifiedContracts": true
+  },
+  "confirmedRulesContinuationR6": {
+    "revision": "MANUAL-r6-20261202",
+    "rulesSource": "confirmed-rules-20261202.json",
+    "newlyPreparedIds": [
+      "CV2-007",
+      "CV2-033",
+      "CV2-034",
+      "CV2-036",
+      "CV2-038",
+      "CV2-039",
+      "CV2-042",
+      "CV2-057",
+      "CV2-059",
+      "CV2-060",
+      "CV2-062",
+      "CV2-074",
+      "CV2-081",
+      "CV2-083",
+      "CV2-084",
+      "CV2-085",
+      "CV2-086",
+      "CV2-090",
+      "CV2-091",
+      "CV2-093",
+      "CV2-094",
+      "CV2-096",
+      "CV2-097",
+      "CV2-102",
+      "CV2-103",
+      "CV2-104",
+      "CV2-105",
+      "CV2-111",
+      "CV2-113",
+      "CV2-115",
+      "CV2-117",
+      "CV2-118",
+      "CV2-123",
+      "CV2-124",
+      "CV2-127",
+      "CV2-130",
+      "CV2-138",
+      "CV2-139",
+      "CV2-140",
+      "CV2-143",
+      "CV2-144",
+      "CV2-150",
+      "CV2-151",
+      "CV2-156",
+      "CV2-157",
+      "CV2-158",
+      "CV2-177",
+      "CV2-183",
+      "CV2-184",
+      "CV2-187",
+      "CV2-188",
+      "CV2-192",
+      "CV2-197",
+      "CV2-198",
+      "CV2-216",
+      "CV2-230",
+      "CV2-231",
+      "CV2-232"
+    ],
+    "newlyPreparedCount": 58,
+    "contexts": 119,
+    "methodFamilies": 105,
+    "mappedManualIds": 224,
+    "applicableManualIds": 239,
+    "temporarilyExcluded": [
+      "CV2-049",
+      "CV2-050",
+      "CV2-145",
+      "CV2-146",
+      "CV2-147",
+      "CV2-148",
+      "CV2-233"
+    ],
+    "unsupported": [
+      "CV2-129",
+      "CV2-132"
+    ],
+    "remainingApplicableUnmappedIds": [
+      "CV2-019",
+      "CV2-114",
+      "CV2-121",
+      "CV2-122",
+      "CV2-161",
+      "CV2-166",
+      "CV2-171",
+      "CV2-200",
+      "CV2-214",
+      "CV2-215",
+      "CV2-217",
+      "CV2-222",
+      "CV2-223",
+      "CV2-224",
+      "CV2-225"
+    ],
+    "remainingApplicableUnmappedCount": 15,
+    "liveFinancialExecution": true,
+    "partialFinancialOracleIds": [
+      "CV2-057",
+      "CV2-059",
+      "CV2-060",
+      "CV2-084",
+      "CV2-086",
+      "CV2-097",
+      "CV2-102",
+      "CV2-115",
+      "CV2-117",
+      "CV2-118",
+      "CV2-140",
+      "CV2-144",
+      "CV2-151",
+      "CV2-156",
+      "CV2-157",
+      "CV2-177",
+      "CV2-183",
+      "CV2-188",
+      "CV2-230"
+    ],
+    "sourceMappingsAreNotFullManualCaseCoverage": true,
+    "runtimeResults": [
+      {
+        "evidence": "evidence/isolated-runtime-0eb551cd-3251-4f9e-b91b-1af39bbf8019/result.json",
+        "request": {
+          "method": "genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance",
+          "variant": "observe",
+          "testClass": "Purches.CostV2PendingTransferTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\0eb551cd-3251-4f9e-b91b-1af39bbf8019",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": false,
+        "status": "FAILED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-0f78acdb-c439-40c2-84d3-99a1bda427cf/result.json",
+        "request": {
+          "method": "indirectSaleChangesStockOnlyWhenItsExactLinkedIssueIsSaved",
+          "variant": "",
+          "testClass": "Purches.CostV2IndirectSalesTest",
+          "policy": "PricesAverage"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\0f78acdb-c439-40c2-84d3-99a1bda427cf",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 1,
+        "mode": "preparation",
+        "testngStatus": 2,
+        "hasSkip": true,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": false,
+        "status": "BLOCKED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-2dff0a22-ecae-434a-b53f-f2881458002d/result.json",
+        "request": {
+          "method": "additionalPurchaseExpenseIsAllocatedByLineValue",
+          "variant": "",
+          "testClass": "Purches.CostV2PurchaseExpensesTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\2dff0a22-ecae-434a-b53f-f2881458002d",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 1,
+        "mode": "preparation",
+        "testngStatus": 2,
+        "hasSkip": true,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": false,
+        "status": "BLOCKED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-31cacc68-93fb-4ce7-8a2c-c88df89c1a77/result.json",
+        "request": {
+          "method": "sameOwnedItemKeepsBranchAndWarehouseCostsSeparateAfterSourceEdit",
+          "variant": "",
+          "testClass": "Purches.CostV2BranchIsolationTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\31cacc68-93fb-4ce7-8a2c-c88df89c1a77",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": false,
+        "status": "FAILED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-37c65afc-bae0-4055-a226-0d5ab7631d10/result.json",
+        "request": {
+          "method": "indirectSaleChangesStockOnlyWhenItsExactLinkedIssueIsSaved",
+          "variant": "",
+          "testClass": "Purches.CostV2IndirectSalesTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\37c65afc-bae0-4055-a226-0d5ab7631d10",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": false,
+        "status": "FAILED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-387eb54e-d302-478d-b12b-5b6ef73499eb/result.json",
+        "request": {
+          "method": "negativeSaleAndReturnUseTheKnownDayCost",
+          "variant": "CV2-042",
+          "testClass": "Purches.CostV2NegativeCasesTest",
+          "policy": "PricesAverage"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\387eb54e-d302-478d-b12b-5b6ef73499eb",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-3f5ac65e-a0cd-4895-af55-5d0a383dc6c8/result.json",
+        "request": {
+          "method": "ownedClosedDayRejectsPurchaseOrRequiresVerifiedCurrentPermissionException",
+          "variant": "",
+          "testClass": "Purches.CostV2ClosedPeriodTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\3f5ac65e-a0cd-4895-af55-5d0a383dc6c8",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-3fe0e8cc-5d72-4204-8c5f-dcdfa64fc439/result.json",
+        "request": {
+          "method": "additionalPurchaseExpenseIsAllocatedByLineValue",
+          "variant": "",
+          "testClass": "Purches.CostV2PurchaseExpensesTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\3fe0e8cc-5d72-4204-8c5f-dcdfa64fc439",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": true,
+        "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-444a4c0e-dd50-4787-aad5-056189ad0853/result.json",
+        "request": {
+          "method": "genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance",
+          "variant": "observe",
+          "testClass": "Purches.CostV2PendingTransferTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\444a4c0e-dd50-4787-aad5-056189ad0853",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": false,
+        "status": "FAILED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-6d9b566b-08cd-43e6-9e49-0a1fe7c21767/result.json",
+        "request": {
+          "method": "receivingCannotExceedRemainingPurchaseQuantity",
+          "variant": "",
+          "testClass": "Purches.CostV2ConfirmedRulesTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\6d9b566b-08cd-43e6-9e49-0a1fe7c21767",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": false,
+        "status": "FAILED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-8425b0f7-ca10-4ffe-87ee-a604155c5a60/result.json",
+        "request": {
+          "method": "negativeSaleAndReturnUseTheKnownDayCost",
+          "variant": "CV2-104",
+          "testClass": "Purches.CostV2NegativeCasesTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\8425b0f7-ca10-4ffe-87ee-a604155c5a60",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": false,
+        "status": "FAILED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-85f5d70c-876a-4851-a638-d5dff51ea09d/result.json",
+        "request": {
+          "method": "manufacturingRejectsAlreadyNegativeRawEvenWhenSalesAllowNegative",
+          "variant": "",
+          "testClass": "Purches.CostV2NegativeCasesTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\85f5d70c-876a-4851-a638-d5dff51ea09d",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-911f6099-2561-46f4-a155-7354a670ec66/result.json",
+        "request": {
+          "method": "changedMajorUnitFactorPreservesEarlierBaseUnitsAndUsesNewFactorOnce",
+          "variant": "",
+          "testClass": "Purches.CostV2PurchaseUnitsTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\911f6099-2561-46f4-a155-7354a670ec66",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 1,
+        "mode": "preparation",
+        "testngStatus": 2,
+        "hasSkip": true,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": false,
+        "status": "BLOCKED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-a3cc0013-f143-4ea8-8599-4b3dae1bae2f/result.json",
+        "request": {
+          "method": "additionalPurchaseExpenseIsAllocatedByLineValue",
+          "variant": "",
+          "testClass": "Purches.CostV2PurchaseExpensesTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\a3cc0013-f143-4ea8-8599-4b3dae1bae2f",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": false,
+        "status": "FAILED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-a63f4bed-cc12-4dbe-84e9-8fcb7a35233b/result.json",
+        "request": {
+          "method": "genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance",
+          "variant": "reject",
+          "testClass": "Purches.CostV2PendingTransferTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\a63f4bed-cc12-4dbe-84e9-8fcb7a35233b",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-a6a4f1cf-a08f-4c3e-b286-ab485d078685/result.json",
+        "request": {
+          "method": "genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance",
+          "variant": "accept",
+          "testClass": "Purches.CostV2PendingTransferTest",
+          "policy": "PricesAverage"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\a6a4f1cf-a08f-4c3e-b286-ab485d078685",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": false,
+        "status": "FAILED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-ad9866c0-d1c5-454e-ae55-21a6c12b65b8/result.json",
+        "request": {
+          "method": "negativeSaleAndReturnUseTheKnownDayCost",
+          "variant": "CV2-104",
+          "testClass": "Purches.CostV2NegativeCasesTest",
+          "policy": "PricesAverage"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\ad9866c0-d1c5-454e-ae55-21a6c12b65b8",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-b90d4878-15e1-4d22-ae3e-c830e623c72f/result.json",
+        "request": {
+          "method": "genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance",
+          "variant": "accept",
+          "testClass": "Purches.CostV2PendingTransferTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\b90d4878-15e1-4d22-ae3e-c830e623c72f",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-bb0155c0-4a4b-456d-aac9-2cf33aba1eef/result.json",
+        "request": {
+          "method": "genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance",
+          "variant": "delete",
+          "testClass": "Purches.CostV2PendingTransferTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\bb0155c0-4a4b-456d-aac9-2cf33aba1eef",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-d6f09af1-b921-42e9-9a18-1bf9533847ad/result.json",
+        "request": {
+          "method": "genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance",
+          "variant": "observe",
+          "testClass": "Purches.CostV2PendingTransferTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\d6f09af1-b921-42e9-9a18-1bf9533847ad",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-fcc3f12b-c642-4863-9a08-99387c3d03a8/result.json",
+        "request": {
+          "method": "negativeSaleAndReturnUseTheKnownDayCost",
+          "variant": "CV2-042",
+          "testClass": "Purches.CostV2NegativeCasesTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\fcc3f12b-c642-4863-9a08-99387c3d03a8",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      }
+    ],
+    "affectedRecovery": "Ignored/outside current work; original evidence and replay hold preserved",
+    "integrationAuthorized": false,
+    "overallTaskComplete": false,
+    "executions": [
+      {
+        "scenario": "confirmed-pending-accept",
+        "caseIds": [
+          "CV2-034",
+          "CV2-036",
+          "CV2-130"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-pending-accept-1dd89137-3f40-42a3-ae05-26d358a01a41/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\a6a4f1cf-a08f-4c3e-b286-ab485d078685"
+      },
+      {
+        "scenario": "confirmed-pending-accept",
+        "caseIds": [
+          "CV2-034",
+          "CV2-036",
+          "CV2-130"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 1,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-pending-accept-7b8e2520-b320-4364-adc5-3fa0704c12fe/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\b90d4878-15e1-4d22-ae3e-c830e623c72f"
+      },
+      {
+        "scenario": "confirmed-pending-delete",
+        "caseIds": [
+          "CV2-124"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 1,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-pending-delete-466d4947-6462-4789-829a-d74a89d151a8/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\bb0155c0-4a4b-456d-aac9-2cf33aba1eef"
+      },
+      {
+        "scenario": "confirmed-pending-observe",
+        "caseIds": [
+          "CV2-123"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-pending-observe-16f8859c-3c80-4ae0-9e68-301acafbf015/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\0eb551cd-3251-4f9e-b91b-1af39bbf8019"
+      },
+      {
+        "scenario": "confirmed-pending-observe",
+        "caseIds": [
+          "CV2-123"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-pending-observe-1e21b493-c37a-4189-9572-ca6468826ea3/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\444a4c0e-dd50-4787-aad5-056189ad0853"
+      },
+      {
+        "scenario": "confirmed-pending-observe",
+        "caseIds": [
+          "CV2-123"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 1,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-pending-observe-250f80a5-2bd2-44ef-929e-4a99424237e0/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\d6f09af1-b921-42e9-9a18-1bf9533847ad"
+      },
+      {
+        "scenario": "confirmed-pending-reject",
+        "caseIds": [
+          "CV2-033"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 1,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-pending-reject-b53497da-604c-4ccd-abaf-85bba90eeed8/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\a63f4bed-cc12-4dbe-84e9-8fcb7a35233b"
+      },
+      {
+        "scenario": "confirmed-receiving-limit",
+        "caseIds": [
+          "CV2-083"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 3,
+        "numericalMismatches": 2,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-receiving-limit-69e83ff6-e179-4671-836a-4d6fc3940165/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\6d9b566b-08cd-43e6-9e49-0a1fe7c21767"
+      },
+      {
+        "scenario": "indirect-sale-linked-issue",
+        "caseIds": [
+          "CV2-096"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 1,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-indirect-sale-linked-issue-ad46175f-680f-4847-b855-9bbeed2fa340/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\37c65afc-bae0-4055-a226-0d5ab7631d10"
+      },
+      {
+        "scenario": "indirect-sale-linked-issue",
+        "caseIds": [
+          "CV2-096"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Partial: completed numerical checks matched; native actions blocked",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 4,
+        "numericalMismatches": 0,
+        "nativeBlocked": 1,
+        "evidence": "evidence/remaining-indirect-sale-linked-issue-f1e5fa42-5697-4cff-997e-dae26b2266ef/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\0f78acdb-c439-40c2-84d3-99a1bda427cf"
+      },
+      {
+        "scenario": "manufacturing-negative-raw",
+        "caseIds": [
+          "CV2-113"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 4,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-manufacturing-negative-raw-daad26f5-09f2-4e67-b74a-5a9ccedc8c34/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\85f5d70c-876a-4851-a638-d5dff51ea09d"
+      },
+      {
+        "scenario": "negative-day-cost-CV2-042",
+        "caseIds": [
+          "CV2-042"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 5,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-negative-day-cost-CV2-042-0e5fc3f3-6321-4141-b450-3b426803e7d5/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\fcc3f12b-c642-4863-9a08-99387c3d03a8"
+      },
+      {
+        "scenario": "negative-day-cost-CV2-042",
+        "caseIds": [
+          "CV2-042"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 5,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-negative-day-cost-CV2-042-88c7beda-5820-406f-9fe4-04e590974d3d/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\387eb54e-d302-478d-b12b-5b6ef73499eb"
+      },
+      {
+        "scenario": "negative-day-cost-CV2-104",
+        "caseIds": [
+          "CV2-104"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 6,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-negative-day-cost-CV2-104-67d94cd0-7b24-4650-854c-cad4c88741ad/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\ad9866c0-d1c5-454e-ae55-21a6c12b65b8"
+      },
+      {
+        "scenario": "negative-day-cost-CV2-104",
+        "caseIds": [
+          "CV2-104"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 4,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-negative-day-cost-CV2-104-684242e9-8704-4d27-8a53-77a22eb9be83/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\8425b0f7-ca10-4ffe-87ee-a604155c5a60"
+      },
+      {
+        "scenario": "owned-closed-period-purchase",
+        "caseIds": [
+          "CV2-216"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 2,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-owned-closed-period-purchase-00a6225c-beb8-4595-b4b5-b4aad0438c03/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\3f5ac65e-a0cd-4895-af55-5d0a383dc6c8"
+      },
+      {
+        "scenario": "purchase-expenses-by-value",
+        "caseIds": [
+          "CV2-081"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-purchase-expenses-by-value-59a35171-b1ab-4ae7-9410-ef46d1b30413/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\a3cc0013-f143-4ea8-8599-4b3dae1bae2f"
+      },
+      {
+        "scenario": "purchase-expenses-by-value",
+        "caseIds": [
+          "CV2-081"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-purchase-expenses-by-value-8a5b0afe-4f54-4171-91cd-0e147be0352a/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\2dff0a22-ecae-434a-b53f-f2881458002d"
+      },
+      {
+        "scenario": "purchase-expenses-by-value",
+        "caseIds": [
+          "CV2-081"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Dependencies retained",
+        "branchCleanup": "Retained",
+        "numericalPhases": 3,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-purchase-expenses-by-value-ad37fd78-f0dd-44fb-bd89-ede54be715de/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\3fe0e8cc-5d72-4204-8c5f-dcdfa64fc439"
+      },
+      {
+        "scenario": "two-branch-owned-cost-isolation",
+        "caseIds": [
+          "CV2-158",
+          "CV2-197"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-two-branch-owned-cost-isolation-1ddb47f6-fbc8-4024-ba3a-abd55894a60d/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\31cacc68-93fb-4ce7-8a2c-c88df89c1a77"
+      },
+      {
+        "scenario": "unit-factor-history",
+        "caseIds": [
+          "CV2-150"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 1,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-unit-factor-history-f38368a6-3a7e-4718-bfd7-ed934f5e67a2/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\911f6099-2561-46f4-a155-7354a670ec66"
+      }
+    ]
+  },
+  "currentApplicablePreparationBacklog": [
+    {
+      "id": "CV2-019",
+      "title": "تعديل كمية خام مستهلكة",
+      "section": "التصنيع",
+      "category": "Happy",
+      "priority": "P0",
+      "page": 2,
+      "status": "Not Executed",
+      "preparationDependency20261202": {
+        "category": "MANUFACTURING_CONSUMED_LINE_CONTROL",
+        "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+        "reason": "مكون الصنف في كارت التعريف يختلف عن سطر الخام المستهلك في مستند تصنيع محفوظ؛ مكون الشاشة الحالي لا يثبت أن إدخال3 يعني معاملًا أو إجمالي استهلاك.",
+        "requiredToProceed": "قراءة/محرر سطر الخام داخل مستند التصنيع ووحدته ومعنى الكمية قبل ربطه بتوقع استهلاك12 وتكلفة30.",
+        "sourceEvidence": [
+          "src/main/java/Plugin_ERP/System_Modules/Login/Products/ProductComponents.java",
+          "src/main/java/Plugin_ERP/System_Modules/Login/StoreModel/ManufacturingPage.java"
+        ],
+        "notImplemented": true,
+        "notExecuted": true,
+        "noPlaceholderTestAdded": true,
+        "affectedRecoveryStillHeld": true,
+        "businessExpectedResultUnchanged": true
+      },
+      "scopeStatus": "IN_SCOPE"
+    },
+    {
+      "id": "CV2-114",
+      "title": "هالك تصنيع إن مدعوم",
+      "section": "التصنيع",
+      "category": "Integration",
+      "priority": "P0",
+      "page": 3,
+      "status": "Not Executed",
+      "preparationDependency20261202": {
+        "category": "MANUFACTURING_WASTE_ALLOCATION",
+        "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+        "reason": "لا يوجد عقد متحقق لحقل الهالك أو تحميل قيمته على المنتج أو حساب مستقل.",
+        "requiredToProceed": "طريقة قياس الهالك وتحميل قيمته ومحرر المستند، قبل اعتماد تكلفة وحدة الناتج.",
+        "sourceEvidence": [
+          "src/main/java/Plugin_ERP/System_Modules/Login/StoreModel/ManufacturingPage.java",
+          "CostCalculationV2/manual-cases.json"
+        ],
+        "notImplemented": true,
+        "notExecuted": true,
+        "noPlaceholderTestAdded": true,
+        "affectedRecoveryStillHeld": true,
+        "businessExpectedResultUnchanged": true
+      },
+      "scopeStatus": "IN_SCOPE"
+    },
+    {
+      "id": "CV2-121",
+      "title": "تغيير تاريخ جرد وسط سلسلة",
+      "section": "الجرد",
+      "category": "Historical",
+      "priority": "P0",
+      "page": 3,
+      "status": "Not Executed",
+      "preparationDependency20261202": {
+        "category": "CLOSED_COUNT_REOPEN_DATE_CONTRACT",
+        "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+        "reason": "صفحة الجرد تثبت الإقفال؛ لا يوجد إجراء موثق لإلغاء اعتماد وإعادة فتح محضر مكتمل أو تعديل تاريخه مع تسوياته.",
+        "requiredToProceed": "دعم الإلغاء/التاريخ وقاعدة عكس التسويات وإجراء واجهة موثق، مع حفظ سجل المراجعة.",
+        "sourceEvidence": [
+          "src/main/java/Plugin_ERP/System_Modules/Login/StoreModel/StocktakingDraftPage.java",
+          "CostCalculationV2/java/StoreTest/CostV2Stocktaking.java"
+        ],
+        "notImplemented": true,
+        "notExecuted": true,
+        "noPlaceholderTestAdded": true,
+        "affectedRecoveryStillHeld": true,
+        "businessExpectedResultUnchanged": true,
+        "currentNativeContractEvidenceR6": "screen-contract-discovery-f4eb19ea-2ba9-4dd1-9eea-651d8a31dfa2",
+        "currentRemainingDependencyR6": "Close is qualified; no supported closed-count date editor or adjustment re-dating operation has been established. Preserve audit history.",
+        "confirmedRuleSource": "confirmed-rules-20261202.json",
+        "businessClarificationStatus": "User answered relevant rules; remaining native/valuation contract requires review, not a repeated user questionnaire"
+      },
+      "scopeStatus": "IN_SCOPE",
+      "currentRuleRevision": "MANUAL-r6-20261202",
+      "priorPreparationDependencyBeforeR6": {
+        "category": "CLOSED_COUNT_REOPEN_DATE_CONTRACT",
+        "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+        "reason": "صفحة الجرد تثبت الإقفال؛ لا يوجد إجراء موثق لإلغاء اعتماد وإعادة فتح محضر مكتمل أو تعديل تاريخه مع تسوياته.",
+        "requiredToProceed": "دعم الإلغاء/التاريخ وقاعدة عكس التسويات وإجراء واجهة موثق، مع حفظ سجل المراجعة.",
+        "sourceEvidence": [
+          "src/main/java/Plugin_ERP/System_Modules/Login/StoreModel/StocktakingDraftPage.java",
+          "CostCalculationV2/java/StoreTest/CostV2Stocktaking.java"
+        ],
+        "notImplemented": true,
+        "notExecuted": true,
+        "noPlaceholderTestAdded": true,
+        "affectedRecoveryStillHeld": true,
+        "businessExpectedResultUnchanged": true,
+        "currentNativeContractEvidenceR6": "screen-contract-discovery-f4eb19ea-2ba9-4dd1-9eea-651d8a31dfa2",
+        "currentRemainingDependencyR6": "Close is qualified; no supported closed-count date editor or adjustment re-dating operation has been established. Preserve audit history."
+      }
+    },
+    {
+      "id": "CV2-122",
+      "title": "إلغاء جرد معتمد وإعادة فتحه",
+      "section": "الجرد",
+      "category": "Integration",
+      "priority": "P0",
+      "page": 3,
+      "status": "Not Executed",
+      "preparationDependency20261202": {
+        "category": "CLOSED_COUNT_REOPEN_DATE_CONTRACT",
+        "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+        "reason": "صفحة الجرد تثبت الإقفال؛ لا يوجد إجراء موثق لإلغاء اعتماد وإعادة فتح محضر مكتمل أو تعديل تاريخه مع تسوياته.",
+        "requiredToProceed": "دعم الإلغاء/التاريخ وقاعدة عكس التسويات وإجراء واجهة موثق، مع حفظ سجل المراجعة.",
+        "sourceEvidence": [
+          "src/main/java/Plugin_ERP/System_Modules/Login/StoreModel/StocktakingDraftPage.java",
+          "CostCalculationV2/java/StoreTest/CostV2Stocktaking.java"
+        ],
+        "notImplemented": true,
+        "notExecuted": true,
+        "noPlaceholderTestAdded": true,
+        "affectedRecoveryStillHeld": true,
+        "businessExpectedResultUnchanged": true,
+        "currentNativeContractEvidenceR6": "screen-contract-discovery-f4eb19ea-2ba9-4dd1-9eea-651d8a31dfa2",
+        "currentRemainingDependencyR6": "User cancellation equals deletion; this does not prove reopening support. Published inventory list methods expose Close, not a qualified Reopen operation."
+      },
+      "scopeStatus": "IN_SCOPE"
+    },
+    {
+      "id": "CV2-161",
+      "title": "% 0لى إ % 15 تعديل الضريبة من — NetBased",
+      "section": "الضرائب",
+      "category": "Happy",
+      "priority": "P0",
+      "page": 8,
+      "status": "Not Executed",
+      "preparationDependency20261202": {
+        "category": "OWNED_TAX_RATE_EDIT_CONTRACT",
+        "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+        "reason": "التجهيز يقرأ ضريبة الشركة15% ولا يغيرها؛ لا يوجد مسار مؤهل لتعديل معدل فاتورة تاريخية إلى0 دون تغيير ضريبة مرجعية مشتركة أو تعريف صنف بدل المستند.",
+        "requiredToProceed": "عقد معدل ضريبة سطر/فاتورة تاريخية مملوكة أو بيئة ضرائب مخصصة، مع نتيجة إعادة الحساب لكل سياسة.",
+        "sourceEvidence": [
+          "CostCalculationV2/java/Purches/CostV2TaxPurchaseTest.java",
+          "src/test/java/TestSupport/SalesTaxProfile.java"
+        ],
+        "notImplemented": true,
+        "notExecuted": true,
+        "noPlaceholderTestAdded": true,
+        "affectedRecoveryStillHeld": true,
+        "businessExpectedResultUnchanged": true
+      },
+      "scopeStatus": "IN_SCOPE"
+    },
+    {
+      "id": "CV2-166",
+      "title": "% 0لى إ % 15 تعديل الضريبة من — ItemBased",
+      "section": "الضرائب",
+      "category": "Happy",
+      "priority": "P0",
+      "page": 8,
+      "status": "Not Executed",
+      "preparationDependency20261202": {
+        "category": "OWNED_TAX_RATE_EDIT_CONTRACT",
+        "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+        "reason": "التجهيز يقرأ ضريبة الشركة15% ولا يغيرها؛ لا يوجد مسار مؤهل لتعديل معدل فاتورة تاريخية إلى0 دون تغيير ضريبة مرجعية مشتركة أو تعريف صنف بدل المستند.",
+        "requiredToProceed": "عقد معدل ضريبة سطر/فاتورة تاريخية مملوكة أو بيئة ضرائب مخصصة، مع نتيجة إعادة الحساب لكل سياسة.",
+        "sourceEvidence": [
+          "CostCalculationV2/java/Purches/CostV2TaxPurchaseTest.java",
+          "src/test/java/TestSupport/SalesTaxProfile.java"
+        ],
+        "notImplemented": true,
+        "notExecuted": true,
+        "noPlaceholderTestAdded": true,
+        "affectedRecoveryStillHeld": true,
+        "businessExpectedResultUnchanged": true
+      },
+      "scopeStatus": "IN_SCOPE"
+    },
+    {
+      "id": "CV2-171",
+      "title": "% 0لى إ % 15 تعديل الضريبة من — PriceIncluded",
+      "section": "الضرائب",
+      "category": "Happy",
+      "priority": "P0",
+      "page": 9,
+      "status": "Not Executed",
+      "preparationDependency20261202": {
+        "category": "OWNED_TAX_RATE_EDIT_CONTRACT",
+        "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+        "reason": "التجهيز يقرأ ضريبة الشركة15% ولا يغيرها؛ لا يوجد مسار مؤهل لتعديل معدل فاتورة تاريخية إلى0 دون تغيير ضريبة مرجعية مشتركة أو تعريف صنف بدل المستند.",
+        "requiredToProceed": "عقد معدل ضريبة سطر/فاتورة تاريخية مملوكة أو بيئة ضرائب مخصصة، مع نتيجة إعادة الحساب لكل سياسة.",
+        "sourceEvidence": [
+          "CostCalculationV2/java/Purches/CostV2TaxPurchaseTest.java",
+          "src/test/java/TestSupport/SalesTaxProfile.java"
+        ],
+        "notImplemented": true,
+        "notExecuted": true,
+        "noPlaceholderTestAdded": true,
+        "affectedRecoveryStillHeld": true,
+        "businessExpectedResultUnchanged": true
+      },
+      "scopeStatus": "IN_SCOPE"
+    },
+    {
+      "id": "CV2-200",
+      "title": "مطابقة تقرير التصنيع",
+      "section": "مطابقة التقارير",
+      "category": "Integration",
+      "priority": "P0",
+      "page": 9,
+      "status": "Not Executed",
+      "preparationDependency20261202": {
+        "category": "NATIVE_REPORT_CARD_CONTRACT",
+        "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+        "reason": "تتوفر تقارير حركة/ربح/تقييم مؤهلة، لكن لا يوجد عقد صفوف وأعمدة موثق لربط كارت الصنف التفصيلي أو تقرير التصنيع بكميات المكونات المطلوبة.",
+        "requiredToProceed": "تحديد التقرير ومفاتيح فلاتره وأعمدته وهويات سطور المصدر؛ وجود عنوان أو صف وحده لا يثبت المطابقة.",
+        "sourceEvidence": [
+          "CostCalculationV2/java/Purches/CostV2HistoryReportGapsTest.java",
+          "src/main/java/Plugin_ERP/System_Modules/Login/Coverage/ReportCataloguePage.java"
+        ],
+        "notImplemented": true,
+        "notExecuted": true,
+        "noPlaceholderTestAdded": true,
+        "affectedRecoveryStillHeld": true,
+        "businessExpectedResultUnchanged": true
+      },
+      "scopeStatus": "IN_SCOPE"
+    },
+    {
+      "id": "CV2-214",
+      "title": "مخزن غير نشط",
+      "section": "الحدود والوحدات",
+      "category": "Sad",
+      "priority": "P0",
+      "page": 10,
+      "status": "Not Executed",
+      "preparationDependency20261202": {
+        "category": "INACTIVE_RECORD_SELECTION_RULE",
+        "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+        "reason": "قاعدة منع اختيار سجل غير نشط أو منع الحفظ أو الاستثناء حسب الصلاحية غير مؤكدة؛ لا يخترع الاختبار قاعدة إخفاء عامة.",
+        "requiredToProceed": "قرار عدم النشاط والصلاحية والاستثناء، مع محرر حالة موثق للسجل المملوك فقط.",
+        "sourceEvidence": [
+          "CostCalculationV2/java/Purches/CostV2ItemMetadata.java",
+          "CostCalculationV2/manual-cases.json"
+        ],
+        "notImplemented": true,
+        "notExecuted": true,
+        "noPlaceholderTestAdded": true,
+        "affectedRecoveryStillHeld": true,
+        "businessExpectedResultUnchanged": true,
+        "currentNativeContractEvidenceR6": "screen-contract-discovery-291ab83f-d47d-4e6f-abb1-16840e54bf75",
+        "currentRemainingDependencyR6": "Native initStore.isActive is an item/store association, not a verified global item or warehouse activation contract. No invented global API flag or silent scope substitution."
+      },
+      "scopeStatus": "IN_SCOPE"
+    },
+    {
+      "id": "CV2-215",
+      "title": "صنف غير نشط",
+      "section": "الحدود والوحدات",
+      "category": "Sad",
+      "priority": "P0",
+      "page": 10,
+      "status": "Not Executed",
+      "preparationDependency20261202": {
+        "category": "INACTIVE_RECORD_SELECTION_RULE",
+        "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+        "reason": "قاعدة منع اختيار سجل غير نشط أو منع الحفظ أو الاستثناء حسب الصلاحية غير مؤكدة؛ لا يخترع الاختبار قاعدة إخفاء عامة.",
+        "requiredToProceed": "قرار عدم النشاط والصلاحية والاستثناء، مع محرر حالة موثق للسجل المملوك فقط.",
+        "sourceEvidence": [
+          "CostCalculationV2/java/Purches/CostV2ItemMetadata.java",
+          "CostCalculationV2/manual-cases.json"
+        ],
+        "notImplemented": true,
+        "notExecuted": true,
+        "noPlaceholderTestAdded": true,
+        "affectedRecoveryStillHeld": true,
+        "businessExpectedResultUnchanged": true,
+        "currentNativeContractEvidenceR6": "screen-contract-discovery-291ab83f-d47d-4e6f-abb1-16840e54bf75",
+        "currentRemainingDependencyR6": "Native initStore.isActive is an item/store association, not a verified global item or warehouse activation contract. No invented global API flag or silent scope substitution."
+      },
+      "scopeStatus": "IN_SCOPE"
+    },
+    {
+      "id": "CV2-217",
+      "title": "مستخدم بلا صلاحية تعديل شراء تاريخي",
+      "section": "الحدود والوحدات",
+      "category": "Sad",
+      "priority": "P0",
+      "page": 10,
+      "status": "Not Executed",
+      "preparationDependency20261202": {
+        "category": "RESTRICTED_TEST_PRINCIPAL",
+        "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+        "reason": "لا يتوفر حساب مخصص موثق بدون صلاحية تعديل الشراء التاريخي ضمن نطاق الحالة.",
+        "requiredToProceed": "حساب اختبار محدود وصلاحياته الموثقة ونطاق استخدامه؛ لا تستخدم بيانات شخص آخر أو تغير صلاحيات مستخدم قائم.",
+        "sourceEvidence": [
+          "CostCalculationV2/java/CostCalculationV2/CostV2Session.java",
+          "CostCalculationV2/manual-cases.json"
+        ],
+        "notImplemented": true,
+        "notExecuted": true,
+        "noPlaceholderTestAdded": true,
+        "affectedRecoveryStillHeld": true,
+        "businessExpectedResultUnchanged": true
+      },
+      "scopeStatus": "IN_SCOPE"
+    },
+    {
+      "id": "CV2-222",
+      "title": "انقطاع الاتصال قبل معرفة نتيجة الحفظ",
+      "section": "سلامة المعاملات",
+      "category": "Sad",
+      "priority": "P0",
+      "page": 10,
+      "status": "Not Executed",
+      "preparationDependency20261202": {
+        "category": "FAULT_OR_CONCURRENT_WRITE_SCOPE",
+        "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+        "reason": "حقن انقطاع أو كتابة متزامنة ليس تشغيلًا عاديًا؛ يحتاج جلسات مملوكة ومنسقة وعقد تعارض/التزام واسترجاع مؤهلًا. سجل تالف حالي لا يؤهل إعادة التجربة.",
+        "requiredToProceed": "عقد حقن عطل محدود أو تزامن داخل مشغل واحد آمن، وموافقة نطاق التنفيذ المخصص ونتائج التعارض ومنع السالب حيث ينطبق.",
+        "sourceEvidence": [
+          "src/test/java/TestSupport/FixtureJournals.java",
+          "CostCalculationV2/java/Purches/CostV2ExecutionIndex.java",
+          "CostCalculationV2/manual-cases.json"
+        ],
+        "notImplemented": true,
+        "notExecuted": true,
+        "noPlaceholderTestAdded": true,
+        "affectedRecoveryStillHeld": true,
+        "businessExpectedResultUnchanged": true
+      },
+      "scopeStatus": "IN_SCOPE"
+    },
+    {
+      "id": "CV2-223",
+      "title": "شراءان متزامنان لنفس الصنف",
+      "section": "سلامة المعاملات",
+      "category": "Integration",
+      "priority": "P0",
+      "page": 10,
+      "status": "Not Executed",
+      "preparationDependency20261202": {
+        "category": "SAME_DATE_ORDER_AND_CONCURRENCY",
+        "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+        "reason": "ترتيب التكلفة بوقت إنشاء المستند مؤكد من المستخدم؛ المتبقي تجهيز جلستي اختبار مملوكتين ومنسقتين مع قراءة ترتيب الإنشاء المحفوظ، دون كتابات مستقلة متنافسة.",
+        "requiredToProceed": "عقد تنسيق تزامن محدود داخل مشغل واحد ونطاق تنفيذ مؤهل؛ لا يلزم إعادة سؤال المستخدم عن قاعدة ترتيب المستندات.",
+        "sourceEvidence": [
+          "CostCalculationV2/java/CostCalculationV2/CostOracle.java",
+          "CostCalculationV2/manual-cases.json"
+        ],
+        "notImplemented": true,
+        "notExecuted": true,
+        "noPlaceholderTestAdded": true,
+        "affectedRecoveryStillHeld": true,
+        "businessExpectedResultUnchanged": true,
+        "currentNativeContractEvidenceR6": "confirmed-rules-20261202.json",
+        "currentRemainingDependencyR6": "Creation-time ordering is user-confirmed. Remaining blocker is coordinated owned concurrent sessions and proof of persisted creation order, not another ordering question."
+      },
+      "scopeStatus": "IN_SCOPE",
+      "priorPreparationDependencyBeforeR6": {
+        "category": "SAME_DATE_ORDER_AND_CONCURRENCY",
+        "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+        "reason": "ترتيب الحركات المتساوية في التاريخ غير محدد؛ لا يعتمد ترتيب رقم المستند أو انتهاء الطلب قاعدةً للتكلفة. حالة223 تحتاج كذلك تزامنًا مملوكًا ومراقبًا.",
+        "requiredToProceed": "قاعدة ترتيب يوم واحد مع أمثلة رقمية؛ وللتزامن آلية تنسيق وقراءة ترتيب الحفظ دون عمليات كتابة متنافسة مستقلة.",
+        "sourceEvidence": [
+          "CostCalculationV2/java/CostCalculationV2/CostOracle.java",
+          "CostCalculationV2/manual-cases.json"
+        ],
+        "notImplemented": true,
+        "notExecuted": true,
+        "noPlaceholderTestAdded": true,
+        "affectedRecoveryStillHeld": true,
+        "businessExpectedResultUnchanged": true,
+        "currentNativeContractEvidenceR6": "confirmed-rules-20261202.json",
+        "currentRemainingDependencyR6": "Creation-time ordering is user-confirmed. Remaining blocker is coordinated owned concurrent sessions and proof of persisted creation order, not another ordering question."
+      }
+    },
+    {
+      "id": "CV2-224",
+      "title": "بيعان متزامنان مع منع السالب",
+      "section": "سلامة المعاملات",
+      "category": "Integration",
+      "priority": "P0",
+      "page": 10,
+      "status": "Not Executed",
+      "preparationDependency20261202": {
+        "category": "FAULT_OR_CONCURRENT_WRITE_SCOPE",
+        "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+        "reason": "حقن انقطاع أو كتابة متزامنة ليس تشغيلًا عاديًا؛ يحتاج جلسات مملوكة ومنسقة وعقد تعارض/التزام واسترجاع مؤهلًا. سجل تالف حالي لا يؤهل إعادة التجربة.",
+        "requiredToProceed": "عقد حقن عطل محدود أو تزامن داخل مشغل واحد آمن، وموافقة نطاق التنفيذ المخصص ونتائج التعارض ومنع السالب حيث ينطبق.",
+        "sourceEvidence": [
+          "src/test/java/TestSupport/FixtureJournals.java",
+          "CostCalculationV2/java/Purches/CostV2ExecutionIndex.java",
+          "CostCalculationV2/manual-cases.json"
+        ],
+        "notImplemented": true,
+        "notExecuted": true,
+        "noPlaceholderTestAdded": true,
+        "affectedRecoveryStillHeld": true,
+        "businessExpectedResultUnchanged": true
+      },
+      "scopeStatus": "IN_SCOPE"
+    },
+    {
+      "id": "CV2-225",
+      "title": "محاولة تعديل مستند أثناء حذفه",
+      "section": "سلامة المعاملات",
+      "category": "Integration",
+      "priority": "P0",
+      "page": 10,
+      "status": "Not Executed",
+      "preparationDependency20261202": {
+        "category": "FAULT_OR_CONCURRENT_WRITE_SCOPE",
+        "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
+        "reason": "حقن انقطاع أو كتابة متزامنة ليس تشغيلًا عاديًا؛ يحتاج جلسات مملوكة ومنسقة وعقد تعارض/التزام واسترجاع مؤهلًا. سجل تالف حالي لا يؤهل إعادة التجربة.",
+        "requiredToProceed": "عقد حقن عطل محدود أو تزامن داخل مشغل واحد آمن، وموافقة نطاق التنفيذ المخصص ونتائج التعارض ومنع السالب حيث ينطبق.",
+        "sourceEvidence": [
+          "src/test/java/TestSupport/FixtureJournals.java",
+          "CostCalculationV2/java/Purches/CostV2ExecutionIndex.java",
+          "CostCalculationV2/manual-cases.json"
+        ],
+        "notImplemented": true,
+        "notExecuted": true,
+        "noPlaceholderTestAdded": true,
+        "affectedRecoveryStillHeld": true,
+        "businessExpectedResultUnchanged": true
+      },
+      "scopeStatus": "IN_SCOPE"
+    }
+  ]
 }

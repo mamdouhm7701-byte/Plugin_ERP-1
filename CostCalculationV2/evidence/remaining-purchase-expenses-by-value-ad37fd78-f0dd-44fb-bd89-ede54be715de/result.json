@@ -1,0 +1,171 @@
+{
+  "costPolicy": "LastPrice",
+  "discountLevel": "TRANSACTION",
+  "transferAcceptanceRequired": false,
+  "codeFingerprintEvidence": "target/run/code-fingerprint.json",
+  "differences": [],
+  "purchaseWithAdditionalExpense": {
+    "agentId": "5d57f218e04f399f",
+    "code": "1",
+    "notes": "COST_V2_TEST-freight-1fc69e29-5ea",
+    "totalTaxes": 0,
+    "dealerId": "901e198c677913da",
+    "isOpening": false,
+    "storeId": "b5fd05034400ad9a",
+    "transactionDate": "2026-12-02T00:00:00",
+    "transactionTime": "22:58:07",
+    "uuid": "90d11635-e936-4d3d-94d7-470f4df0f991",
+    "paymentType": "Credit",
+    "discountPercentage": 0,
+    "transactionType": "Purch",
+    "total": 200,
+    "createdUserName": "admin",
+    "isPosted": false,
+    "id": "a7eeea13ae9b3ae6",
+    "lines": [
+      {
+        "lineSerial": 1,
+        "unitEnglishName": "COST_V2_TEST-unit-1-b6ccdded-492",
+        "quantity": 10,
+        "costPrice": 11,
+        "isTaxable": true,
+        "storeId": "b5fd05034400ad9a",
+        "itemArabicName": "COST_V2_TEST-case-1-remaining-freight-a-b6ccdded-492",
+        "discountPercentage": 0,
+        "itemId": "0efb2ba366c3d973",
+        "total": 100,
+        "mainUnitBarcode": "ST3222517c9ef547f781a5e9f5866b8aa1",
+        "price": 10,
+        "unitConversionRate": 1,
+        "unitId": "6f3ba4d1f911521e",
+        "unitArabicName": "COST_V2_TEST-unit-1-b6ccdded-492",
+        "net": 100,
+        "discountValue": 0,
+        "itemEnglishName": "COST_V2_TEST-case-1-remaining-freight-a-b6ccdded-492"
+      },
+      {
+        "lineSerial": 2,
+        "unitEnglishName": "COST_V2_TEST-unit-1-b6ccdded-492",
+        "quantity": 5,
+        "costPrice": 22,
+        "isTaxable": true,
+        "storeId": "b5fd05034400ad9a",
+        "itemArabicName": "COST_V2_TEST-case-1-remaining-freight-b-b6ccdded-492",
+        "discountPercentage": 0,
+        "itemId": "948a3cea219fed1e",
+        "total": 100,
+        "mainUnitBarcode": "ST64e809182cb741f69b63fc88f6d934f2",
+        "price": 20,
+        "unitConversionRate": 1,
+        "unitId": "6f3ba4d1f911521e",
+        "unitArabicName": "COST_V2_TEST-unit-1-b6ccdded-492",
+        "net": 100,
+        "discountValue": 0,
+        "itemEnglishName": "COST_V2_TEST-case-1-remaining-freight-b-b6ccdded-492"
+      }
+    ],
+    "net": 200,
+    "discountValue": 0,
+    "netBeforeTaxes": 200,
+    "expenses": [{
+      "isTaxApplied": false,
+      "isChequePaid": false,
+      "netValue": 0,
+      "safeId": "cd749532ca6833c0",
+      "expenseEnglishName": "QA-BD-cost-v2-freight-3e1d32ac-f9d",
+      "taxValue": 0,
+      "expenseId": "ff275276b97ca318",
+      "paymentMethod": "Safe",
+      "value": 20,
+      "expenseArabicName": "QA-BD-cost-v2-freight-3e1d32ac-f9d"
+    }]
+  },
+  "nativeExpenseLastChoice": "Safe Name",
+  "expenseSaveErrors": "[]",
+  "journal": "b6ccdded-492",
+  "nativeExpenseButtonLookup": {
+    "visibleUniqueActionCount": 1,
+    "publishedContractEvidence": "screen-contract-discovery-485320ba-0e00-430c-a7e6-42a9597ce6e0",
+    "branchFlag": true
+  },
+  "scenario": "purchase-expenses-by-value",
+  "ownedBranchId": "8e6c7bc787ca0b5b",
+  "sourceWorkspace": "C:\\Users\\pcx\\Desktop\\Plugin_ERP",
+  "directPurchases": true,
+  "branchCleanup": "Retained",
+  "nativeExpenseChoiceDiagnostic": {
+    "field": "Safe Name",
+    "expectedInputValuePresent": false,
+    "visibleInputCount": 1
+  },
+  "directSales": true,
+  "purchaseCostsEnabled": true,
+  "ownedBranchProfile": "business-e1734b81684279ff",
+  "steps": [
+    {
+      "phase": "expense-item-a",
+      "derivedInventoryValue": 110,
+      "itemId": "0efb2ba366c3d973",
+      "actualUnitCost": 11,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "11",
+      "actualQuantity": 10,
+      "expectedQuantity": "10",
+      "caseIds": ["CV2-081"],
+      "warehouse": 1
+    },
+    {
+      "phase": "expense-control-unchanged",
+      "derivedInventoryValue": 119,
+      "itemId": "53f5d41731083a37",
+      "actualUnitCost": 7,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "7",
+      "actualQuantity": 17,
+      "expectedQuantity": "17",
+      "caseIds": ["CV2-081"],
+      "warehouse": 1
+    },
+    {
+      "phase": "purchase-expenses-final",
+      "derivedInventoryValue": 110,
+      "itemId": "948a3cea219fed1e",
+      "actualUnitCost": 22,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "22",
+      "actualQuantity": 5,
+      "expectedQuantity": "5",
+      "caseIds": ["CV2-081"],
+      "warehouse": 1
+    }
+  ],
+  "taxPolicy": "NetBased",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-02: prepare cost cases on the ordinary test domain; choose the verification target after the developer change is deployed.",
+    "v2Qualified": false,
+    "verificationTarget": null,
+    "origin": "http://test.plugin-erp.com:15055",
+    "integrationAuthorized": false
+  },
+  "nativeExpenseCurrentLookup": "Safes",
+  "cleanup": "Dependencies retained",
+  "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\3fe0e8cc-5d72-4204-8c5f-dcdfa64fc439",
+  "caseIds": ["CV2-081"],
+  "independentValueAllocation": {
+    "shares": [
+      10,
+      10
+    ],
+    "expectedInventoryValue": 220,
+    "expense": 20,
+    "lineAValue": 100,
+    "expectedUnitCosts": [
+      11,
+      22
+    ],
+    "lineBValue": 100
+  },
+  "runEvidence": "target/run",
+  "status": "Scoped numerical checks matched"
+}

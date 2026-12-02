@@ -9,6 +9,20 @@ import org.testng.annotations.*;
 
 /** Missing independent exchange/damage cases; each ID/policy has its own completion checkpoint. */
 public final class CostV2OutwardCasesTest {
+    @DataProvider public Object[][] sameWarehouse()throws Exception{
+        return CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"same-warehouse-transfer","same-warehouse-final");
+    }
+    @Test(dataProvider="sameWarehouse",groups={"cost-v2","same-warehouse-transfer"})
+    public void sameWarehouseTransferIsRejectedWithoutStockEffect(String policy)throws Exception{
+        CostV2OwnedCase.run(policy,"same-warehouse-transfer",c->{
+            String id="CV2-128";c.result.put("caseIds",List.of(id));var item=c.item("same-store-transfer",100,10);
+            var flow=new CostV2WarehouseFlow(c.driver,ref(item),ref(c.data.store(1)),null,CostV2WarehouseFlow.Mode.TRANSFER);
+            c.dependencies.add(flow);var rejection=flow.rejectSameWarehouse();c.result.put("sameWarehouseNativeRejection",rejection);
+            c.steps.add(new LinkedHashMap<>(Map.of("phase","same-warehouse-native-rejection","caseIds",List.of(id),"numericalStatus","Matched",
+                    "assertionBasis","Existing StoreInputValidation.sameStore native rejection; no saved movement or service bypass")));
+            c.snapshot(item,1,"same-warehouse-final","100","10",id);
+        });
+    }
     @DataProvider public Object[][] dateEdit()throws Exception{
         return CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"purchase-date-outward-history","outward-history-final");
     }
@@ -23,12 +37,13 @@ public final class CostV2OutwardCasesTest {
             c.dependencies.add(exchange);c.dependencies.add(damage);
             var exchanged=exchange.create("4",day.plusDays(2));var damaged=damage.create("3",day.plusDays(2));
             c.result.put("exchangeBeforeDateChange",exchanged);c.result.put("damageBeforeDateChange",damaged);
-            CostV2GapCasesTest.saleCost(c,exchanged,"4","10",id);CostV2GapCasesTest.saleCost(c,damaged,"3","10",id);
+            String expected=policy.equals("LastPrice")?"20":"15";
+            CostV2GapCasesTest.saleCost(c,exchanged,"4",expected,id);CostV2GapCasesTest.saleCost(c,damaged,"3",expected,id);
             if(!purchases.editDate(later,item,day)){
                 c.steps.add(new LinkedHashMap<>(Map.of("phase","purchase-date-edit-unavailable","caseIds",List.of(id),
                         "status","Blocked","reason","Native historical date editing unavailable; no forced saved-document mutation")));c.persist();return;
             }
-            String expected=policy.equals("LastPrice")?"10":"15";
+            c.result.put("orderingRule","User r6:creation order purchase100@10,purchase100@20,exchange4,damage3 remains unchanged after date-only edit;Average15,Last20");
             c.result.put("exchangeAfterDateChange",exchange.read());c.result.put("damageAfterDateChange",damage.read());
             CostV2GapCasesTest.saleCost(c,exchange.read(),"4",expected,id);CostV2GapCasesTest.saleCost(c,damage.read(),"3",expected,id);
             c.snapshot(item,1,"outward-history-final","193",expected,id);
@@ -50,13 +65,13 @@ public final class CostV2OutwardCasesTest {
             var today=LocalDate.now(ZoneId.of("Africa/Cairo"));String cost="10";
             if(purchases){
                 var p=new CostV2PurchaseGaps(c);p.create(item,"10","10",today.minusDays(3));p.create(item,"10","30",today.minusDays(1));
-                cost=id.equals("CV2-135")?"10":policy.equals("LastPrice")?"30":"20";
+                cost=policy.equals("LastPrice")?"30":"20";
             }
             var flow=new CostV2WarehouseFlow(c.driver,ref(item),ref(c.data.store(1)),ref(c.data.customer()),
                     damage?CostV2WarehouseFlow.Mode.DAMAGE:CostV2WarehouseFlow.Mode.EXCHANGE);
             c.dependencies.add(flow);var document=flow.create("4",id.equals("CV2-135")?today.minusDays(2):today);
             if(edit)document=flow.edit("6");
-            String stockCost=id.equals("CV2-135")?(policy.equals("LastPrice")?"30":"22.5"):cost;
+            String stockCost=cost;
             c.snapshot(item,1,"outward-stock",purchases?"16":edit?"94":"96",stockCost,id);
             CostV2GapCasesTest.saleCost(c,document,edit?"6":"4",cost,id);
         });

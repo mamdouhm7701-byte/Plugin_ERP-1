@@ -1,5 +1,7 @@
 # متطلبات اختبار احتساب التكلفة V2
 
+Current r6 authority (2026-12-02): `confirmed-rules-20261202.json` and `manual-rule-overrides-r6.json` supersede contradictory dated expectations below. Ordinary Test is preparation only, no V2 qualification/integration. Financial history follows document creation time, including different document dates; date edits alone do not reorder it. Concrete/cross-branch-transfer exclusions and source-linked deletion rules follow the explicit user clarification. Current source/execution counts and unresolved partial studies are in `results.json` and `CONTINUATION_R6.md`; old counts and open tie-order notes below are historical.
+
 المصدر هو التكليف المرفق بأقسامه الأربعين. المتطلبات التالية مؤكدة بالتكليف، وسلوك التطبيق يحتاج دليل تنفيذ.
 
 ## COST-V2-BR-01 — نطاق الإصدار

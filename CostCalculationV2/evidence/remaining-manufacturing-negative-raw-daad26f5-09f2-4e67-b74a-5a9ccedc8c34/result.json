@@ -1,0 +1,86 @@
+{
+  "costPolicy": "LastPrice",
+  "discountLevel": "TRANSACTION",
+  "transferAcceptanceRequired": false,
+  "codeFingerprintEvidence": "target/run/code-fingerprint.json",
+  "differences": [],
+  "ownedBranchProfile": "business-1eacdbef97b4b40a",
+  "steps": [
+    {
+      "phase": "saved-sale-cost",
+      "actualUnitCost": 10,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": 10,
+      "actualCOGS": 20,
+      "caseIds": ["CV2-113"],
+      "documentId": "b303b7ea3212982c",
+      "expectedCOGS": 20
+    },
+    {
+      "phase": "negative-raw-prerequisite",
+      "derivedInventoryValue": -10,
+      "itemId": "82bab4208791bde0",
+      "actualUnitCost": 10,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "10",
+      "actualQuantity": -1,
+      "expectedQuantity": "-1",
+      "caseIds": ["CV2-113"],
+      "warehouse": 1
+    },
+    {
+      "phase": "negative-raw-output-unchanged",
+      "derivedInventoryValue": 0,
+      "itemId": "95564daa0eb0cd93",
+      "actualUnitCost": 0,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "0",
+      "actualQuantity": 0,
+      "expectedQuantity": "0",
+      "caseIds": ["CV2-113"],
+      "warehouse": 1
+    },
+    {
+      "phase": "negative-raw-final",
+      "derivedInventoryValue": -10,
+      "itemId": "82bab4208791bde0",
+      "actualUnitCost": 10,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "10",
+      "actualQuantity": -1,
+      "expectedQuantity": "-1",
+      "caseIds": ["CV2-113"],
+      "warehouse": 1
+    }
+  ],
+  "taxPolicy": "NetBased",
+  "journal": "7a5ea7da-fa8",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-02: prepare cost cases on the ordinary test domain; choose the verification target after the developer change is deployed.",
+    "v2Qualified": false,
+    "verificationTarget": null,
+    "origin": "http://test.plugin-erp.com:15055",
+    "integrationAuthorized": false
+  },
+  "scenario": "manufacturing-negative-raw",
+  "cleanup": "Completed",
+  "ownedBranchId": "40d99df33c1144e9",
+  "sourceWorkspace": "C:\\Users\\pcx\\Desktop\\Plugin_ERP",
+  "directPurchases": true,
+  "branchCleanup": "Completed or no owned branch created",
+  "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\85f5d70c-876a-4851-a638-d5dff51ea09d",
+  "caseIds": ["CV2-113"],
+  "runEvidence": "target/run",
+  "negativeRawManufacturingAttempt": {
+    "attemptedQuantity": "2",
+    "explicitRejectionObserved": true,
+    "rejected": true,
+    "saveDisabled": false,
+    "capturedSaves": [],
+    "saveErrors": "[{\"status\":400,\"detail\":{\"title\":\"Bad Request\",\"errors\":[{\"code\":\"Inventory.ItemTransaction.InsufficientItemComponentsBalance\",\"message\":\"رصيد مكونات الصنف [COST_V2_TEST-case-1-remaining-negative-raw-7a5ea7da-fa8] غير كافى، الأرصيده المتاح [-1.000000]\"}]}}]"
+  },
+  "purchaseCostsEnabled": false,
+  "negativeItemBalancePolicy": "None",
+  "status": "Scoped numerical checks matched"
+}

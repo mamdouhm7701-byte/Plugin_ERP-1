@@ -1,0 +1,42 @@
+{
+  "costPolicy": "LastPrice",
+  "discountLevel": "TRANSACTION",
+  "transferAcceptanceRequired": false,
+  "codeFingerprintEvidence": "target/run/code-fingerprint.json",
+  "errorType": "SkipException",
+  "differences": [],
+  "ownedBranchProfile": "business-4a0ddb429f50fd9b",
+  "steps": [{
+    "phase": "before-factor-change",
+    "derivedInventoryValue": 100,
+    "itemId": "17c54a4bc28886a8",
+    "actualUnitCost": 10,
+    "numericalStatus": "Matched",
+    "expectedUnitCost": "10",
+    "actualQuantity": 10,
+    "expectedQuantity": "10",
+    "caseIds": ["CV2-150"],
+    "warehouse": 1
+  }],
+  "taxPolicy": "NetBased",
+  "journal": "6b143299-9dc",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-02: prepare cost cases on the ordinary test domain; choose the verification target after the developer change is deployed.",
+    "v2Qualified": false,
+    "verificationTarget": null,
+    "origin": "http://test.plugin-erp.com:15055",
+    "integrationAuthorized": false
+  },
+  "scenario": "unit-factor-history",
+  "cleanup": "Completed",
+  "ownedBranchId": "fd52ba41c2720dc7",
+  "sourceWorkspace": "C:\\Users\\pcx\\Desktop\\Plugin_ERP",
+  "directPurchases": true,
+  "branchCleanup": "Completed or no owned branch created",
+  "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\911f6099-2561-46f4-a155-7354a670ec66",
+  "caseIds": ["CV2-150"],
+  "runEvidence": "target/run",
+  "purchaseCostsEnabled": false,
+  "status": "Incomplete or failed; inspect per-phase evidence"
+}

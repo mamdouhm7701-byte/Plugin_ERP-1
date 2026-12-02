@@ -9,6 +9,51 @@ import org.testng.annotations.*;
 
 /** Missing historical/compound manufacturing recipes, using a single warehouse capture adapter. */
 public final class CostV2ManufacturingGapsTest {
+    @DataProvider public Object[][] dependentDeletion()throws Exception{
+        return CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"manufacturing-delete-after-sale","manufacturing-delete-observed");
+    }
+    @Test(dataProvider="dependentDeletion",groups={"cost-v2","manufacturing-deletion-after-sale"})
+    public void deleteManufacturingAfterSaleReversesRawAndOutputOnce(String policy)throws Exception{
+        CostV2OwnedCase.runNegativePolicy(policy,"manufacturing-delete-after-sale","None",c->{
+            var ids=List.of("CV2-060","CV2-115");c.result.put("caseIds",ids);var raw=c.item("deleted-manufacturing-raw",100,10);
+            var product=product(c,raw,"deleted-manufacturing-product");
+            var manufacturing=new CostV2WarehouseFlow(c.driver,ref(product),ref(c.data.store(1)),null,CostV2WarehouseFlow.Mode.MANUFACTURING);
+            c.dependencies.add(manufacturing);var made=manufacturing.create("4",LocalDate.now(ZoneId.of("Africa/Cairo")));
+            c.result.put("manufacturingBeforeDeletion",made);c.snapshot(raw,1,"raw-before-dependent-deletion","92","10","CV2-060","CV2-115");
+            var sales=CostV2GapCasesTest.flow(c,product);var sale=sales.sell("2");var before=sales.readOwned(sale);
+            c.result.put("saleBeforeManufacturingDeletion",before);CostV2GapCasesTest.saleCost(c,before,"2","20","CV2-060");
+            c.result.put("nativeManufacturingDeletion",manufacturing.deleteNative());
+            c.snapshot(raw,1,"raw-restored-after-dependent-deletion","100","10","CV2-060","CV2-115");
+            c.snapshot(product,1,"output-reversed-after-dependent-deletion","-2",null,"CV2-060","CV2-115");
+            c.result.put("saleAfterManufacturingDeletion",sales.readOwned(sale));c.result.put("productAfterSourceDeletion",c.readStock(product,1));
+            c.steps.add(new LinkedHashMap<>(Map.of("phase","manufacturing-delete-observed","caseIds",ids,"numericalStatus","Observed","status","Blocked",
+                    "reason","User-confirmed deletion and raw/output quantity reversals are checked. Valuation of remaining negative product and sale after removing its sole cost source needs an independent rule; observation is not a financial pass.")));c.persist();
+        });
+    }
+    @DataProvider public Object[][] exhaustedProduct()throws Exception{
+        return CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"exhausted-manufactured-return","exhausted-product-final");
+    }
+    @Test(dataProvider="exhaustedProduct",groups={"cost-v2","manufactured-product-zero-balance-return"})
+    public void saleReturnAfterCompleteManufacturedProductDamageUsesKnownDayCost(String policy)throws Exception{
+        CostV2OwnedCase.run(policy,"exhausted-manufactured-return",c->{
+            String id="CV2-232";c.result.put("caseIds",List.of(id));var raw=c.item("exhausted-product-raw",100,10);
+            var product=product(c,raw,"exhausted-product");var today=LocalDate.now(ZoneId.of("Africa/Cairo"));
+            var manufacturing=new CostV2WarehouseFlow(c.driver,ref(product),ref(c.data.store(1)),null,CostV2WarehouseFlow.Mode.MANUFACTURING);
+            c.dependencies.add(manufacturing);var made=manufacturing.create("10",today);
+            CostV2GapCasesTest.saleCost(c,made,"10","20",id);c.snapshot(raw,1,"raw-after-ten-products","80","10",id);
+            c.snapshot(product,1,"ten-manufactured-products","10","20",id);
+            var sales=CostV2GapCasesTest.flow(c,product);var sale=sales.sell("4");
+            CostV2GapCasesTest.saleCost(c,sales.readOwned(sale),"4","20",id);c.snapshot(product,1,"before-complete-damage","6","20",id);
+            var damage=new CostV2WarehouseFlow(c.driver,ref(product),ref(c.data.store(1)),null,CostV2WarehouseFlow.Mode.DAMAGE);
+            c.dependencies.add(damage);var damaged=damage.create("6",today);
+            CostV2GapCasesTest.saleCost(c,damaged,"6","20",id);c.snapshot(product,1,"zero-after-complete-damage","0","20",id);
+            var returns=CostV2GapCasesTest.flow(c,product);var returned=returns.returnPart(sale,"2");
+            CostV2GapCasesTest.saleCost(c,returns.readOwned(returned),"2","20",id);
+            c.result.put("dayCostBasis","Only product source is manufacturing10 consuming raw20@10, total200, day unit20. No other product receipt/cost change; full damage removes quantity, not the known day's cost source.");
+            c.snapshot(raw,1,"return-does-not-restore-raw","80","10",id);
+            c.snapshot(product,1,"exhausted-product-final","2","20",id);
+        });
+    }
     @DataProvider public Object[][] multilevel()throws Exception{
         return CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"two-level-manufacturing","two-level-manufacturing-final");
     }
@@ -70,11 +115,12 @@ public final class CostV2ManufacturingGapsTest {
             c.dependencies.add(flow);var before=flow.create("4",day.plusDays(3));c.result.put("manufacturingBeforeDateEdit",before);
             c.snapshot(product,1,"before-manufacturing-date-edit","4",policy.equals("LastPrice")?"40":"30",id);
             var after=flow.editDate(day.plusDays(1));c.result.put("manufacturingAfterDateEdit",after);
-            CostV2GapCasesTest.saleCost(c,after,"4","20",id);
-            String rawCost=policy.equals("LastPrice")?"20":new java.math.BigDecimal("2920").divide(new java.math.BigDecimal("192"),6,java.math.RoundingMode.HALF_UP).toPlainString();
+            String productCost=policy.equals("LastPrice")?"40":"30";
+            CostV2GapCasesTest.saleCost(c,after,"4",productCost,id);
+            String rawCost=policy.equals("LastPrice")?"20":"15";
             c.snapshot(raw,1,"raw-after-manufacturing-date-edit","192",rawCost,id);
-            c.result.put("dateOracle","Purchase100@10,manufacturing4 consuming8 at earlier date,then purchase100@20:raw192,value2920;product4@20");
-            c.snapshot(product,1,"manufacturing-date-final","4","20",id);
+            c.result.put("dateOracle","User r6 creation order:purchase100@10,purchase100@20,manufacture4 consuming8. Date-only edit preserves creation order:raw192 at Average15/Last20;product4 at Average30/Last40.");
+            c.snapshot(product,1,"manufacturing-date-final","4",productCost,id);
         });
     }
     @DataProvider public Object[][] history(java.lang.reflect.Method method)throws Exception{
@@ -186,8 +232,8 @@ public final class CostV2ManufacturingGapsTest {
             var flow=new CostV2WarehouseFlow(c.driver,ref(product),ref(c.data.store(1)),null,CostV2WarehouseFlow.Mode.MANUFACTURING);
             c.dependencies.add(flow);String produced=prior?"10":"4";
             var manufacturing=flow.create(produced,historical?today.minusDays(2):today);c.result.put("manufacturing",manufacturing);
-            c.snapshot(raw,1,"raw-after-manufacturing",historical?"192":prior?"80":"92",historical?null:prior?"15":"10",id);
-            String productCost=prior?(policy.equals("LastPrice")?"30":"25"):"20";
+            c.snapshot(raw,1,"raw-after-manufacturing",historical?"192":prior?"80":"92",historical?(policy.equals("LastPrice")?"20":"15"):prior?"15":"10",id);
+            String productCost=historical?(policy.equals("LastPrice")?"40":"30"):prior?(policy.equals("LastPrice")?"30":"25"):"20";
             c.snapshot(product,1,"product-after-manufacturing",prior?"20":"4",productCost,id);
             if(id.equals("CV2-055")){
                 var sales=CostV2GapCasesTest.flow(c,product);var sale=sales.sell("1");
@@ -198,7 +244,7 @@ public final class CostV2ManufacturingGapsTest {
                 var returns=CostV2GapCasesTest.flow(c,product);var returned=returns.returnPart(sale,"1");
                 c.snapshot(raw,1,"raw-after-return","92","10",id);c.snapshot(product,1,"product-after-return","3","20",id);
                 CostV2GapCasesTest.saleCost(c,returns.readOwned(returned),"1","20",id);
-            }else CostV2GapCasesTest.saleCost(c,manufacturing,produced,prior?"30":"20",id);
+            }else CostV2GapCasesTest.saleCost(c,manufacturing,produced,historical?productCost:prior?"30":"20",id);
         });
     }
     private static WorkflowEntity ref(PurchaseTestData.Record r){return new WorkflowEntity(r.id(),r.name());}

@@ -33,7 +33,24 @@ final class CostV2ExecutionIndex {
     static Object[][] pending(Path evidence,String scenario,String terminalPhase)throws Exception {
         var rows=new ArrayList<Object[]>();
         for(String policy:List.of("PricesAverage","LastPrice"))
-            if(!completed(evidence,scenario,policy,terminalPhase))rows.add(new Object[]{policy});
+            if(!completed(evidence,scenario,policy,terminalPhase)&&!excludedPartial(evidence,scenario,policy))rows.add(new Object[]{policy});
         return rows.toArray(Object[][]::new);
+    }
+    private static boolean excludedPartial(Path evidence,String scenario,String policy)throws Exception{
+        Path file=evidence.resolve("execution-exclusions-r6.json");if(!Files.isRegularFile(file))return false;
+        var entries=new JSONObject(Files.readString(file)).getJSONArray("exclusions");
+        var target=SuiteSupport.CostV2Target.configuration();
+        for(Object row:entries){var entry=(JSONObject)row;
+            if(scenario.equals(entry.getString("scenario"))&&policy.equals(entry.getString("policy"))
+                    &&target.getString("origin").equals(entry.getString("origin"))&&target.getString("mode").equals(entry.getString("mode"))){
+                Path proof=evidence.resolve(entry.getString("evidence")).normalize();
+                if(!proof.startsWith(evidence.normalize())||!Files.isRegularFile(proof))
+                    throw new IllegalStateException("Partial-execution exclusion requires its preserved evidence");
+                var saved=new JSONObject(Files.readString(proof));
+                if(!scenario.equals(saved.optString("scenario"))||!policy.equals(saved.optString("costPolicy")))
+                    throw new IllegalStateException("Partial-execution exclusion evidence identity differs");
+                return true;
+            }
+        }return false;
     }
 }

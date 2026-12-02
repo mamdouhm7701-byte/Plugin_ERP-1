@@ -11,6 +11,27 @@ import org.testng.annotations.*;
 
 /** Only missing checklist journeys; deliberately not a replay of completed smoke/compound cases. */
 public final class CostV2GapCasesTest {
+    @DataProvider public Object[][] replacement()throws Exception{
+        return CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"sales-item-replacement","sales-item-replacement-final");
+    }
+    @Test(dataProvider="replacement",groups={"cost-v2","sales-item-replacement"})
+    public void savedSaleItemReplacementReversesOriginalAndUsesReplacementCost(String policy)throws Exception{
+        CostV2OwnedCase.run(policy,"sales-item-replacement",c->{
+            String id="CV2-095";c.result.put("caseIds",List.of(id));var a=c.item("sale-replace-a",100,10);var b=c.item("sale-replace-b",100,30);
+            var sales=flow(c,a);var sale=sales.sell("4");var original=sales.readOwned(sale);c.result.put("saleBeforeItemReplacement",original);
+            c.snapshot(a,1,"sale-original-item-before-replacement","96","10",id);c.snapshot(b,1,"sale-replacement-item-before","100","30",id);
+            var changed=new Invoice.CostV2SalesEdits(c.driver,sales,a.name()).replaceItem(sale,b.name(),"4");c.result.put("saleItemReplacement",changed);
+            if(Boolean.TRUE.equals(changed.get("costEditBlocked"))){
+                c.steps.add(new LinkedHashMap<>(Map.of("phase","saved-sale-item-edit-unavailable","caseIds",List.of(id),"status","Blocked",
+                        "reason","Saved sales invoice exposes no enabled Save; replacement support remains unresolved; no service bypass")));
+                org.testng.Assert.assertEquals(sales.readOwned(sale),original);c.snapshot(a,1,"readonly-sale-original-stable","96","10",id);
+                c.snapshot(b,1,"readonly-sale-replacement-stable","100","30",id);return;
+            }
+            var line=(Map<?,?>)((List<?>)changed.get("lines")).getFirst();org.testng.Assert.assertEquals(line.get("itemId"),b.id());
+            saleCost(c,changed,"4","30",id);c.snapshot(a,1,"sale-original-item-reversed","100","10",id);
+            c.snapshot(b,1,"sales-item-replacement-final","96","30",id);
+        });
+    }
     @DataProvider public Object[][] policies(java.lang.reflect.Method method)throws Exception{
         String[] scope=switch(method.getName()){
             case "middlePurchaseEdit"->new String[]{"middle-purchase-edit","middle-price-edited"};
@@ -83,7 +104,7 @@ public final class CostV2GapCasesTest {
     @Test(dataProvider="policies",groups={"cost-v2","purchase-dependent-sale-cost"})
     public void purchasePriceEditAfterSale(String policy)throws Exception{
         CostV2OwnedCase.run(policy,"purchase-price-after-sale",c->{
-            String id="CV2-051";c.result.put("caseIds",List.of(id));var item=c.item("purchase-after-sale",0,0);
+            String id="CV2-051";c.result.put("caseIds",List.of(id,"CV2-074"));var item=c.item("purchase-after-sale",0,0);
             var purchases=new CostV2PurchaseGaps(c);
             var purchase=purchases.create(item,"100","10",LocalDate.now(ZoneId.of("Africa/Cairo")));
             var sales=flow(c,item);var sale=sales.sell("20");
@@ -91,7 +112,7 @@ public final class CostV2GapCasesTest {
             saleCost(c,sales.readOwned(sale),"20","10",id);
             if(!purchases.editPrice(purchase,item,"15")){
                 c.steps.add(new LinkedHashMap<>(Map.of("phase","dependent-purchase-edit-unavailable","caseIds",List.of(id),
-                        "status","Blocked","reason","Native edit unavailable; historical-dependent edit policy needs confirmation; no forced write")));
+                        "status","Blocked","reason","User r6 permits source edits despite later sale; native edit is unavailable. No forced write or passing lock assertion.")));
                 c.persist();return;
             }
             var stored=c.data.read(purchase);var line=(Map<?,?>)((List<?>)stored.get("lines")).getFirst();

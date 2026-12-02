@@ -49,4 +49,18 @@ public final class CostV2SalesEdits {
         }
         page.slDismiss();return stored;
     }
+    public Map<String,Object> replaceItem(SalesWorkflow.Document document,String replacement,String quantity){
+        flow.capture();page.slEdit("invoice",document.id(),document.note(),item);
+        Assert.assertEquals(page.slDocument().get("id"),document.id());
+        if(!page.slHasDocumentSaveAction()||page.slSaveDisabled()){
+            var blocked=new LinkedHashMap<String,Object>(flow.readOwned(document));blocked.put("costEditBlocked",true);return blocked;
+        }
+        page.slCapture(document.note(),document.values().get("storeId"),
+                ((Map<?,?>)((List<?>)document.values().get("lines")).getFirst()).get("itemId"),document.endpoint());
+        page.slRemoveLine(item);page.slAddPicker(replacement);page.slQuantity(replacement,quantity);page.slSetLine(replacement,"السعر","100");
+        try{page.slSave(false);new WebDriverWait(driver,Duration.ofSeconds(40)).until(d->{flow.capture();return !page.slSaves().isEmpty();});page.slSettled();}
+        finally{flow.capture();}
+        var stored=flow.readOwned(document);Assert.assertEquals(stored.get("id"),document.id());
+        Assert.assertEquals(((List<?>)stored.get("lines")).size(),1);page.slDismiss();return stored;
+    }
 }

@@ -1,0 +1,66 @@
+{
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-02: prepare cost cases on the ordinary test domain; choose the verification target after the developer change is deployed.",
+    "v2Qualified": false,
+    "verificationTarget": null,
+    "origin": "http://test.plugin-erp.com:15055",
+    "integrationAuthorized": false
+  },
+  "screens": [{
+    "reports": [],
+    "component": "",
+    "components": [],
+    "route": "/warehouses",
+    "visibleReportLabels": [],
+    "renderExcerpts": [{
+      "term": "cancel",
+      "source": "  }\n        }, [_c(\"feather-icon\", {\n          staticClass: \"danger\",\n          attrs: {\n            id: `invoice-row-${item.id}-delete-icon`,\n            icon: \"TrashIcon\",\n            stroke: \"red\"\n          }\n        })], 1)], 1)];\n      }\n    }])\n  }), _c(\"b-modal\", {\n    ref: \"edit-modal\",\n    attrs: {\n      \"no-close-on-backdrop\": \"\",\n      \"cancel-variant\": \"outline-secondary\",\n      centered: \"\",\n      size: \"lg\",\n      \"hide-footer\": \"\",\n      title: _vm.selectedItem.id > 0 ? _vm.$t(\"editStore\") : _vm.$t(\"newStore\")\n    },\n    on: {\n      hidden: () => {\n        _vm.selectedItem = {};\n      }\n    }\n  }, [_c(\"g-form\", {\n    on: {\n      submit: _vm.save\n    }\n  }, [_c(\"b-row\", [_c(\"b-col\", {\n    attrs: {\n      \"data-title\": _vm.$t(\"code\"),\n      \"data-intro\": _vm.$t(\"is entered through the program or manual\"),\n      \"data-step\": \"1\",\n      md: \"6\"\n    }\n  }, [_c(\"label\", {\n    staticStyle: {\n      \"font-size\": \"14px\",\n      \"margin-bottom\": \"7px\"\n    },\n    attrs: {\n      for: \""
+    }],
+    "pageFunctions": [
+      {
+        "key": "isAllowedPeriod",
+        "group": "methods",
+        "source": "isAllowedPeriod(transactionDate) {\n      // if !enableClosedPeriod\n      if (!this.currentBranch.enableClosedPeriod) {\n        return true;\n      }\n      // if user can skipClosedPeriod\n      if (this.$can('skipClosedPeriod')) {\n        return true;\n      }\n      // enableClosedPeriod && user cann't skipClosedPeriod\n      const fromDate = new Date(this.currentBranch.closedPeriodFromDate);\n      const toDate = new Date(this.currentBranch.closedPeriodToDate);\n      const tranDate = new Date(transactionDate);\n      fromDate.setHours(0, 0, 0, 0);\n      toDate.setHours(23, 59, 59, 999);\n      tranDate.setHours(0, 0, 0, 0);\n      const isInClosedPeriod = tranDate >= fromDate && tranDate <= toDate;\n      return !isInClosedPeriod;\n    }"
+      },
+      {
+        "key": "validateDiscount",
+        "group": "methods",
+        "source": "validateDiscount(v, item) {\n      if (v < 0) {\n        item.discountValue = 0;\n      }\n    }"
+      },
+      {
+        "key": "confirmAction",
+        "group": "methods",
+        "source": "confirmAction(data, confirmCallback, cancelCallback) {\n      const {\n        title,\n        text,\n        html,\n        type,\n        confirmText,\n        cancelText\n      } = data;\n      this.$swal({\n        title: title || this.$t('Are you sure?'),\n        html: html || text,\n        icon: type || 'warning',\n        showCancelButton: true,\n        confirmButtonText: confirmText || this.$t('Yes!'),\n        cancelButtonText: cancelText || this.$t('Cancel'),\n        customClass: {\n          confirmButton: 'btn btn-primary',\n          cancelButton: 'btn btn-outline-danger ml-1'\n        },\n        buttonsStyling: false\n      }).then(result => {\n        if (result.isConfirmed) {\n          if (confirmCallback) confirmCallback();\n        } else if (result.isDismissed) {\n          if (cancelCallback) cancelCallback();\n        }\n      });\n    }"
+      },
+      {
+        "key": "confirmActionAdd",
+        "group": "methods",
+        "source": "confirmActionAdd(data, callbackFn) {\n      const {\n        title,\n        text,\n        type,\n        confirmText,\n        cancelText\n      } = data;\n      this.$swal({\n        title: title || this.$t('codeIsNotExsist'),\n        text: text,\n        icon: type || 'warning',\n        showCancelButton: true,\n        confirmButtonText: confirmText || this.$t('Yes!'),\n        cancelButtonText: cancelText || this.$t('Cancel'),\n        customClass: {\n          confirmButton: 'btn btn-primary',\n          cancelButton: 'btn btn-outline-danger ml-1'\n        },\n        buttonsStyling: false\n      }).then(result => {\n        if (result.value) {\n          if (callbackFn) callbackFn();\n        }\n      });\n    }"
+      },
+      {
+        "key": "confirmActivate",
+        "group": "methods",
+        "source": "confirmActivate(data, callbackFn) {\n      const {\n        title,\n        text,\n        type,\n        confirmText,\n        cancelText\n      } = data;\n      this.$swal({\n        title: title || this.$t('Are you sure?'),\n        text: text,\n        icon: type || 'warning',\n        showCancelButton: true,\n        confirmButtonText: confirmText || this.$t('Yes!'),\n        cancelButtonText: cancelText || this.$t('Cancel'),\n        customClass: {\n          confirmButton: 'btn btn-primary',\n          cancelButton: 'btn btn-outline-danger ml-1'\n        },\n        buttonsStyling: false\n      }).then(result => {\n        if (result.value) {\n          if (callbackFn) callbackFn();\n        }\n      });\n    }"
+      },
+      {
+        "key": "confirmActionTechSupport",
+        "group": "methods",
+        "source": "confirmActionTechSupport(data, callbackFn) {\n      const {\n        title,\n        text,\n        type,\n        confirmText,\n        cancelText\n      } = data;\n      this.$swal({\n        title: title,\n        text: text,\n        icon: type || 'warning',\n        showCancelButton: true,\n        confirmButtonText: confirmText || this.$t('Yes!'),\n        cancelButtonText: cancelText || this.$t('Cancel'),\n        customClass: {\n          confirmButton: 'btn btn-primary',\n          cancelButton: 'btn btn-outline-danger ml-1'\n        },\n        buttonsStyling: false\n      }).then(result => {\n        if (result.value) {\n          if (callbackFn) callbackFn();\n        }\n      });\n    }"
+      },
+      {
+        "key": "save",
+        "group": "methods",
+        "source": "save() {\n      if (this.selectedItem.id !== undefined && this.selectedItem.id !== null && this.selectedItem.id.length > 0) {\n        this.update({\n          url: 'Stores',\n          data: this.selectedItem\n        }).then(() => {\n          this.closeModal();\n          this.doneAlert({\n            text: this.$t('updatedSuccessfully')\n          });\n          this.refreshItems();\n        });\n      } else {\n        this.create({\n          url: 'Stores',\n          data: this.selectedItem\n        }).then(() => {\n          this.closeModal();\n          this.doneAlert({\n            text: this.$t('savedSuccessfully')\n          });\n          this.refreshItems();\n        });\n      }\n    }"
+      },
+      {
+        "key": "closeModal",
+        "group": "methods",
+        "source": "closeModal() {\n      this.$refs['edit-modal'].hide();\n    }"
+      }
+    ],
+    "documentFieldNames": ["englishName"]
+  }],
+  "scope": "Read-only form templates, field names and report catalogue definitions on ordinary Test",
+  "status": "Read-only screen discovery completed"
+}

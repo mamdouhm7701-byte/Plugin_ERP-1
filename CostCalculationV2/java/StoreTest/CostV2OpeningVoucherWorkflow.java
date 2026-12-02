@@ -94,6 +94,42 @@ public final class CostV2OpeningVoucherWorkflow implements AutoCloseable {
         return document;
     }
 
+    /** Native excess attempt; even unexpected successful writes remain in this owner's journal. */
+    @SuppressWarnings("unchecked")
+    public Map<String,Object> rejectPurchaseQuantity(Object sourceId,String quantity) throws Exception {
+        new WebDriverWait(driver,Duration.ofSeconds(45)).until(d ->
+                d.getCurrentUrl().contains("sourceTransactionId="+sourceId)
+                && !d.findElements(By.xpath("//form//tbody/tr//td[contains(normalize-space(),'"+item.name()+"')]")).isEmpty());
+        String marker="COST_V2_TEST-receipt-limit-"+UUID.randomUUID().toString().substring(0,12);
+        page.smCapture(marker,store.id(),item.id());page.smNotes(marker);
+        var result=new LinkedHashMap<String,Object>();result.put("attemptedQuantity",quantity);
+        try {
+            page.smQuantity(item.name(),quantity);
+            boolean disabled=page.smSaveDisabled();result.put("saveDisabled",disabled);
+            if(!disabled)page.smSave(false);
+            page.smSettled();
+            if(page.smSaves().isEmpty()) {
+                new WebDriverWait(driver,Duration.ofSeconds(25)).until(d -> !page.smSaves().isEmpty()
+                        ||page.smSaveDisabled()||!page.smSaveErrors().equals("[]")
+                        ||d.findElements(By.cssSelector("form [aria-invalid='true'],form input:invalid,.invalid-feedback,.text-danger,.swal2-icon-error"))
+                            .stream().anyMatch(WebElement::isDisplayed));
+                result.put("explicitRejectionObserved",page.smSaves().isEmpty());
+            }
+        } finally {
+            data.rememberAttempts(page.smAttempts(),page.smSaves(),marker);
+            for(var saved:page.smSaves()) {
+                Assert.assertEquals(saved.get("endpoint"),"AdditionOrders");
+                var values=(Map<String,Object>)saved.get("values");
+                data.track("AdditionOrders",saved.get("id"),marker,values);
+                if(documents.stream().noneMatch(d->d.id().equals(saved.get("id"))))
+                    documents.add(new StoreTestData.Record("AdditionOrders",saved.get("id"),marker,values));
+            }
+            result.put("capturedSaves",page.smSaves());result.put("saveErrors",page.smSaveErrors());
+            Files.writeString(evidence.resolve("excess-receipt-attempt.json"),new JSONObject(result).toString(2));
+        }
+        result.put("rejected",page.smSaves().isEmpty()&&Boolean.TRUE.equals(result.get("explicitRejectionObserved")));return result;
+    }
+
     @SuppressWarnings("unchecked")
     private Document saveReceiving(String marker,boolean duplicate,boolean opening) throws Exception {
         return saveReceiving(marker,duplicate,opening,item.id());
@@ -225,6 +261,26 @@ public final class CostV2OpeningVoucherWorkflow implements AutoCloseable {
         var after = data.read(record);
         if (after == null) status = "Applied";
         return change(file, status, before, after);
+    }
+    public Change editDate(Document document,LocalDate date)throws Exception{
+        var record=owned(document);var before=data.read(record);Assert.assertTrue(data.owns(record,before));
+        String file="receipt-date-"+UUID.randomUUID();String status="Blocked – native date editing unavailable";
+        try{
+            page.smEdit("addition-order",document.id(),document.marker(),item.name());
+            page.smCapture(document.marker(),store.id(),item.id());
+            if(!page.smSaveDisabled()&&new AppDatePicker(driver).selectField("date",date.toString())){
+                page.smSave(false);
+                new WebDriverWait(driver,Duration.ofSeconds(30)).until(d->!page.smSaves().isEmpty()||!page.smSaveErrors().equals("[]")
+                        ||d.findElements(By.cssSelector(".swal2-icon-error,.invalid-feedback,form [aria-invalid='true']")).stream().anyMatch(WebElement::isDisplayed));
+                page.smSettled();status=page.smSaves().isEmpty()?"Rejected – native validation":"Applied";
+            }
+        }finally{
+            data.rememberAttempts(page.smAttempts(),page.smSaves(),document.marker());
+            Files.writeString(evidence.resolve(file+"-attempts.json"),new JSONObject(Map.of("attempts",page.smAttempts(),"saves",page.smSaves(),"errors",page.smSaveErrors())).toString(2));
+        }
+        var after=data.read(record);
+        if(after!=null&&String.valueOf(after.get("transactionDate")).startsWith(date.toString()))status="Applied – owned date readback confirmed";
+        return change(file,status,before,after);
     }
 
     private Change change(String file, String status, Map<String, Object> before, Map<String, Object> after) throws Exception {

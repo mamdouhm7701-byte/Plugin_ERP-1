@@ -1,0 +1,23 @@
+{
+  "scope": "Current captured before/after evidence only; do not infer missing LastPrice before/after values",
+  "observations": [
+    {
+      "policy": "PricesAverage",
+      "evidence": "CostCalculationV2/evidence/remaining-negative-day-cost-CV2-104-67d94cd0-7b24-4650-854c-cad4c88741ad/result.json",
+      "sourceFinancialDifferences": [],
+      "changedLineMetadata": {
+        "convertedBalance": {
+          "before": -3,
+          "after": -1
+        },
+        "consumedQuantity": {
+          "before": null,
+          "after": 2
+        }
+      },
+      "cleanup": "Completed",
+      "status": "Scoped numerical checks matched",
+      "branchCleanup": "Completed or no owned branch created"
+    }
+  ]
+}

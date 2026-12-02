@@ -1,0 +1,9 @@
+{
+  "immediatelyUpdateItemBalanceOnSales": true,
+  "costPricePolicy": "LastPrice",
+  "immediatelyUpdateItemBalanceOnPurch": true,
+  "closedPeriodToDate": "2026-12-02",
+  "closedPeriodFromDate": "2026-12-02",
+  "enableStorageTransferAcceptance": false,
+  "enableClosedPeriod": true
+}

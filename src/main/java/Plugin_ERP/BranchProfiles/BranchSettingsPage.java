@@ -24,7 +24,9 @@ public final class BranchSettingsPage implements BranchConfigurationWorkflow.Set
                     "taxPolicy",
                     "سياسة الضريبة",
                     "stocktakingMethod",
-                    "نظام الجرد");
+                    "نظام الجرد",
+                    "costPricePolicy",
+                    "سياسة التكلفة");
 
     public BranchSettingsPage(WebDriver driver, BranchSnapshot identity) {
         this.driver = driver;

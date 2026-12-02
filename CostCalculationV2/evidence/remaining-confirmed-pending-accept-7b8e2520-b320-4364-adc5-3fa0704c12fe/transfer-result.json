@@ -1,0 +1,101 @@
+{
+  "costPolicy": "LastPrice",
+  "code": "1",
+  "decision": "Accepted",
+  "requiresDecision": true,
+  "editable": true,
+  "differences": [],
+  "initialStatus": "Pending",
+  "pendingRule": "User r6: no inventory effect before acceptance; rejection/cancellation does not reverse an earlier stock deduction",
+  "attemptedQuantity": "101",
+  "transferId": "0dc8002ec93adb9c",
+  "decisionQuantity": 100,
+  "steps": [
+    {
+      "phase": "before",
+      "derivedInventoryValue": 1000,
+      "actualUnitCost": 10,
+      "expectedUnitCost": "10",
+      "actualQuantity": 100,
+      "expectedQuantity": "100",
+      "warehouse": "source"
+    },
+    {
+      "phase": "before",
+      "derivedInventoryValue": 1000,
+      "actualUnitCost": 20,
+      "expectedUnitCost": "20",
+      "actualQuantity": 50,
+      "expectedQuantity": "50",
+      "warehouse": "destination"
+    },
+    {
+      "phase": "pending",
+      "derivedInventoryValue": 1000,
+      "actualUnitCost": 10,
+      "expectedUnitCost": "10",
+      "actualQuantity": 100,
+      "expectedQuantity": "100",
+      "warehouse": "source"
+    },
+    {
+      "phase": "pending",
+      "derivedInventoryValue": 1000,
+      "actualUnitCost": 20,
+      "expectedUnitCost": "20",
+      "actualQuantity": 50,
+      "expectedQuantity": "50",
+      "warehouse": "destination"
+    },
+    {
+      "phase": "after-decision",
+      "expectedQuantity": "0",
+      "derivedInventoryValue": 0,
+      "actualUnitCost": 10,
+      "warehouse": "source",
+      "actualQuantity": 0
+    },
+    {
+      "phase": "after-decision",
+      "derivedInventoryValue": 1500,
+      "actualUnitCost": 10,
+      "expectedUnitCost": "10.000000",
+      "actualQuantity": 150,
+      "expectedQuantity": "150",
+      "warehouse": "destination"
+    },
+    {
+      "phase": "repeat-acceptance",
+      "expectedQuantity": "0",
+      "derivedInventoryValue": 0,
+      "actualUnitCost": 10,
+      "warehouse": "source",
+      "actualQuantity": 0
+    },
+    {
+      "phase": "repeat-acceptance",
+      "derivedInventoryValue": 1500,
+      "actualUnitCost": 10,
+      "expectedUnitCost": "10.000000",
+      "actualQuantity": 150,
+      "expectedQuantity": "150",
+      "warehouse": "destination"
+    }
+  ],
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-02: prepare cost cases on the ordinary test domain; choose the verification target after the developer change is deployed.",
+    "v2Qualified": false,
+    "verificationTarget": null,
+    "origin": "http://test.plugin-erp.com:15055",
+    "integrationAuthorized": false
+  },
+  "cleanup": "Completed",
+  "repeatAcceptanceAvailable": true,
+  "caseIds": [
+    "CV2-032",
+    "CV2-034",
+    "CV2-036"
+  ],
+  "status": "Scoped decision checks matched, including user-confirmed unchanged stock/cost while pending"
+}

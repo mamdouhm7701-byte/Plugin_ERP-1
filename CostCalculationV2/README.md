@@ -4,7 +4,14 @@ Cost automation remains isolated from general ERP/HR Maven, Studio and CI select
 
 Use Start-CostV2-Studio.cmd for isolated Studio. `mvn -Pcost-v2-workspace test` selects offline local-contracts-testng.xml only. Canonical live suite: cost-stock-v2-testng.xml; compatibility adapter ID: suites/features/cost-stock-v2-testng.xml. Java package names preserve existing fixture access; sources live under java/.
 
-Current source catalogue:76 contexts/62 method families,159 of248 checklist IDs mapped; mappings are not completed execution. Manual revisionr5 incorporates user-confirmed purchase discounts do not change inventory cost. Open MANUAL_TEST_CASES.html for searchable RTL review; canonical manual-cases.json retains null manual actuals. All historical evidence and revisions remain separate.
+Prior r5 source checkpoint:85 contexts/71 method families,170 of248 checklist IDs mapped; mappings are not completed execution. The historical manual revisionr5 incorporates user-confirmed purchase discounts do not change inventory cost. Open MANUAL_TEST_CASES.html for searchable RTL review; canonical manual-cases.json retains null manual actuals. All historical evidence and revisions remain separate.
+
+
+## Current r6 continuation
+
+Latest user rules and source state supersede dated counts below: see CONTINUATION_R6.md, confirmed-rules-20261202.json, results.json/confirmedRulesContinuationR6 and source-checkpoint-r6-20261202.json. Current catalogue:119 contexts/105 families,224 mapped IDs of248;239 IDs are applicable after7 temporary concrete exclusions and2 unsupported cross-branch transfers.15 applicable IDs remain unmapped. Several new mappings are explicitly partial behavioral studies, not completed financial coverage. Manual r6 retains all248 source IDs and null manual actuals; exact r5 is archived.
+
+Use Start-CostV2-Preparation.ps1 for one explicit ordinary-Test preparation selection in a fresh runtime. Its independent durable journals/branch registry and shared no-repeat evidence avoid loading damaged historical journals. Preserve every runtime for recovery; no affected historical recovery/replay, CI, Git or integration is included. Current live outcomes are per-runtime evidence, separate from source counts and V2 qualification.
 
 ## Current interruption and preservation
 
@@ -16,3 +23,6 @@ Terminal numerical evidence excludes completed exact scenario/policy selections 
 
 
 Independent continuation:9 new scenarios prepared and50 local contracts passed; no live execution. Covered IDs:CV2-023/109/110/178/181/182/186/212/228. Damaged execution/recovery files are unchanged and affected replay remains held.89 checklist IDs remain unmapped; no overall-completion claim.
+
+
+Remaining89 preparation review completed:11 formerly unmapped cases now have9 scenario methods;78 have explicit source-specific preparation dependencies in the rebuilt queue and manual HTML.54 isolated local contracts and30 focused shared offline contracts passed; no live execution/recovery/integration. Inventory adjustment checks require complete stable pagination; closed-audit owners remain intentionally retained. This completes preparation possible under currently verified contracts, not full248-case automation or qualification.

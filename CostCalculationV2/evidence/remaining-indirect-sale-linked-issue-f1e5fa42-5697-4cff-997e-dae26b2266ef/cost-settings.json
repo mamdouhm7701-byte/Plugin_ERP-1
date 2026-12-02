@@ -1,0 +1,6 @@
+{
+  "immediatelyUpdateItemBalanceOnPurch": true,
+  "immediatelyUpdateItemBalanceOnSales": false,
+  "enableStorageTransferAcceptance": false,
+  "costPricePolicy": "PricesAverage"
+}

@@ -13,6 +13,9 @@
       <class name="Purches.CostV2ExecutionIndexTest"/>
       <class name="SuiteSupport.CostV2TargetTest"/>
       <class name="SuiteSupport.BusinessBranchCleanupTest"/>
+      <class name="StoreTest.CostV2AuditPagesTest"/>
+      <class name="SuiteSupport.CostV2PreparationRuntimeTest"/>
+      <class name="Purches.CostV2SourceDocumentTest"/>
     </classes>
   </test>
 </suite>

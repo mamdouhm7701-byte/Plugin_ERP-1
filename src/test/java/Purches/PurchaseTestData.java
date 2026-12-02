@@ -331,6 +331,14 @@ final class PurchaseTestData implements AutoCloseable {
         deleteRecord(record);
     }
 
+    /** Clear this owner's movements before a shared owned item/master is removed by its creator.
+     * Keep the original journal entries until normal close verifies their absence and clears them. */
+    void deleteOwnedMovements() {
+        recoverUncertainDocuments();
+        for (var record : new ArrayList<>(created.reversed()))
+            if (MOVEMENTS.contains(record.endpoint())) deleteRecord(record);
+    }
+
     List<Map<String, Object>> ownedSupplierPayments(Object supplierId) {
         return new PurchaseSupplierPayments(this, created, (url, query) -> call("get", url, query))
                 .find(supplierId);

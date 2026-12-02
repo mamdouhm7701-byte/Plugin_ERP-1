@@ -1,0 +1,22 @@
+{
+  "request": {
+    "method": "additionalPurchaseExpenseIsAllocatedByLineValue",
+    "variant": "",
+    "testClass": "Purches.CostV2PurchaseExpensesTest",
+    "policy": "LastPrice"
+  },
+  "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\a3cc0013-f143-4ea8-8599-4b3dae1bae2f",
+  "origin": "http://test.plugin-erp.com:15055",
+  "completed": true,
+  "failed": 1,
+  "integrationAuthorized": false,
+  "hasFailure": true,
+  "skipped": 0,
+  "mode": "preparation",
+  "testngStatus": 1,
+  "hasSkip": false,
+  "historicalRecoveryAccess": false,
+  "passed": 0,
+  "cleanupIncomplete": false,
+  "status": "FAILED"
+}

@@ -1,0 +1,76 @@
+{
+  "costPolicy": "LastPrice",
+  "discountLevel": "TRANSACTION",
+  "transferAcceptanceRequired": false,
+  "codeFingerprintEvidence": "target/run/code-fingerprint.json",
+  "errorType": "AssertionError",
+  "differences": [],
+  "ownedBranchProfile": "business-a762dc94bcfd8a5f",
+  "steps": [
+    {
+      "phase": "known-day-cost-before-negative",
+      "derivedInventoryValue": 20,
+      "itemId": "74c34f93e383752a",
+      "actualUnitCost": 10,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "10",
+      "actualQuantity": 2,
+      "expectedQuantity": "2",
+      "caseIds": ["CV2-104"],
+      "warehouse": 1
+    },
+    {
+      "phase": "saved-sale-cost",
+      "actualUnitCost": 10,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": 10,
+      "actualCOGS": 50,
+      "caseIds": ["CV2-104"],
+      "documentId": "320c748a5e26fd88",
+      "expectedCOGS": 50
+    },
+    {
+      "phase": "after-negative-sale",
+      "derivedInventoryValue": -30,
+      "itemId": "74c34f93e383752a",
+      "actualUnitCost": 10,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "10",
+      "actualQuantity": -3,
+      "expectedQuantity": "-3",
+      "caseIds": ["CV2-104"],
+      "warehouse": 1
+    },
+    {
+      "phase": "saved-sale-cost",
+      "actualUnitCost": 10,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": 10,
+      "actualCOGS": 20,
+      "caseIds": ["CV2-104"],
+      "documentId": "caf20f4428c7b284",
+      "expectedCOGS": 20
+    }
+  ],
+  "taxPolicy": "NetBased",
+  "journal": "db8f1e9e-15b",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-02: prepare cost cases on the ordinary test domain; choose the verification target after the developer change is deployed.",
+    "v2Qualified": false,
+    "verificationTarget": null,
+    "origin": "http://test.plugin-erp.com:15055",
+    "integrationAuthorized": false
+  },
+  "scenario": "negative-day-cost-CV2-104",
+  "cleanup": "Completed",
+  "ownedBranchId": "d1ca8e838bb92d28",
+  "sourceWorkspace": "C:\\Users\\pcx\\Desktop\\Plugin_ERP",
+  "directPurchases": true,
+  "branchCleanup": "Completed or no owned branch created",
+  "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\8425b0f7-ca10-4ffe-87ee-a604155c5a60",
+  "caseIds": ["CV2-104"],
+  "runEvidence": "target/run",
+  "negativeItemBalancePolicy": "None",
+  "status": "Incomplete or failed; inspect per-phase evidence"
+}

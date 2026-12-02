@@ -25,9 +25,14 @@ final class CostV2OpeningBackdated {
         result.put("beforeItem", data.read(item)); result.put("beforeSale", sales.readOwned(sale));
         LocalDate date=LocalDate.now(ZoneId.of("Africa/Cairo")).minusDays(1);
         result.put("requestedOpeningDate",date.toString());
-        var expected=CostOracle.openingReference(policy.equals("LastPrice") ? CostOracle.Policy.LAST_PRICE
-                : CostOracle.Policy.AVERAGE,new BigDecimal("100"),BigDecimal.TEN,
-                new BigDecimal("50"),new BigDecimal("20"),new BigDecimal("30"));
+        // Creation order is purchase50@20, sale30@20, then opening100@10.
+        // Its older document date does not put it before the already-created sale.
+        var remaining=CostOracle.openingReference(policy.equals("LastPrice") ? CostOracle.Policy.LAST_PRICE
+                : CostOracle.Policy.AVERAGE,new BigDecimal("20"),new BigDecimal("20"),
+                new BigDecimal("100"),BigDecimal.TEN,BigDecimal.ZERO);
+        var expected=new CostOracle.OpeningReference(remaining.quantity(),remaining.displayedUnitCost(),
+                new BigDecimal("600"),remaining.inventoryValue());
+        result.put("orderingRule","User r6: document creation time; existing sale COGS600 remains, new opening is appended");
         result.put("expected",Map.of("quantity",expected.quantity(),"unitCost",expected.displayedUnitCost(),
                 "COGS",expected.saleCost(),"inventoryValue",expected.inventoryValue()));
         try {
@@ -45,7 +50,7 @@ final class CostV2OpeningBackdated {
                     return actual.setScale(2,java.math.RoundingMode.HALF_UP).compareTo(expected.saleCost())==0;
                 });
             } catch(TimeoutException mismatch) {
-                differences.add("Backdated opening historical sale COGS differs from independent chronology oracle");
+                differences.add("Backdated opening changed earlier-created sale COGS600 contrary to creation-order oracle");
             }
             result.put("historicalSaleObservations",observations);
             result.put("status","Applied – dated opening inserted after existing purchase and sale; compare numerical evidence");

@@ -1,0 +1,14 @@
+{
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-02: prepare cost cases on the ordinary test domain; choose the verification target after the developer change is deployed.",
+    "v2Qualified": false,
+    "verificationTarget": null,
+    "origin": "http://test.plugin-erp.com:15055",
+    "integrationAuthorized": false
+  },
+  "screens": [],
+  "errorType": "NullPointerException",
+  "scope": "Read-only form templates, field names and report catalogue definitions on ordinary Test",
+  "status": "Incomplete"
+}

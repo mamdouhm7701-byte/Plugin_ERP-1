@@ -9,13 +9,51 @@ import org.testng.annotations.Test;
 import static CostCalculationV2.CostOracle.*;
 
 public final class CostOracleTest {
+    @Test public void negativeSaleAndPartialReturnRetainKnownDayCost(){
+        for(var policy:Policy.values()) {
+            var steps=replay(policy,List.of(move("in",1,Kind.RECEIPT,"2","10"),
+                    move("sale",2,Kind.ISSUE,"5",null),move("return",3,Kind.RETURN,"2",null)));
+            equal(steps.get(1).transactionCost(),"10");equal(steps.get(1).after().quantity(),"-3");
+            equal(steps.get(2).transactionCost(),"10");equal(steps.get(2).after().quantity(),"-1");
+            equal(steps.get(2).after().unitCost(),"10");
+            Assert.expectThrows(IllegalArgumentException.class,()->replay(policy,List.of(move("in",1,Kind.RECEIPT,"2","10"),
+                    move("sale",2,Kind.ISSUE,"5",null),move("cover",3,Kind.RECEIPT,"10","20"))));
+        }
+    }
+    @Test public void additionalCostsUseLineValueRatherThanQuantity(){
+        var equalValues=allocateAdditionalCosts(List.of(n("100"),n("100")),n("20"));
+        equal(equalValues.get(0),"10");equal(equalValues.get(1),"10");
+        equal(n("100").add(equalValues.get(0)).divide(n("10")),"11");
+        equal(n("100").add(equalValues.get(1)).divide(n("5")),"22");
+        var different=allocateAdditionalCosts(List.of(n("100"),n("200"),n("0")),n("30"));
+        equal(different.get(0),"10");equal(different.get(1),"20");equal(different.get(2),"0");
+        Assert.expectThrows(IllegalArgumentException.class,()->allocateAdditionalCosts(List.of(n("0")),n("20")));
+    }
     private static BigDecimal n(String value) { return new BigDecimal(value); }
     private static Movement move(String id, int day, Kind kind, String quantity, String price) {
-        return new Movement(id, LocalDate.of(2026, 11, day), 1, kind, n(quantity),
+        return new Movement(id, LocalDate.of(2026, 11, day), day, kind, n(quantity),
                 price == null ? null : n(price));
     }
     private static void equal(BigDecimal actual, String expected) {
         Assert.assertEquals(actual.compareTo(n(expected)), 0, "Actual value " + actual + ", expected " + expected);
+    }
+    @Test public void backdatedDocumentAndDateEditsCannotReorderCreationHistory(){
+        for(var policy:Policy.values()){
+            var first=new Movement("first",LocalDate.of(2026,11,5),1,Kind.RECEIPT,n("10"),n("10"));
+            var second=new Movement("second",LocalDate.of(2026,11,7),2,Kind.RECEIPT,n("10"),n("30"));
+            var sale=new Movement("sale",LocalDate.of(2026,11,6),3,Kind.ISSUE,n("4"),null);
+            var steps=replay(policy,List.of(sale,second,first));
+            equal(steps.getLast().transactionCost(),policy==Policy.AVERAGE?"20":"30");
+            equal(steps.getLast().after().quantity(),"16");
+            var changedDate=new Movement("second",LocalDate.of(2026,11,9),2,Kind.RECEIPT,n("10"),n("30"));
+            Assert.assertEquals(replay(policy,List.of(first,changedDate,sale)).getLast().after(),steps.getLast().after());
+            var backdatedIncoming=new Movement("late-created",LocalDate.of(2026,11,1),4,Kind.RECEIPT,n("4"),n("10"));
+            var appended=replay(policy,List.of(backdatedIncoming,sale,second,first));
+            equal(appended.get(2).transactionCost(),policy==Policy.AVERAGE?"20":"30");
+            equal(appended.getLast().after().unitCost(),policy==Policy.AVERAGE?"18":"10");
+            Assert.expectThrows(IllegalArgumentException.class,()->replay(policy,List.of(first,
+                    new Movement("ambiguous",LocalDate.of(2026,11,8),1,Kind.ISSUE,n("1"),null))));
+        }
     }
     @DataProvider
     public Object[][] policies() {

@@ -14,7 +14,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
 /** Full-document acceptance against two warehouses with distinct opening costs. */
-final class CostV2TransferAcceptance {
+public final class CostV2TransferAcceptance {
     private final WebDriver driver;
     private final Path output;
     private final Map<String,Object> evidence=new LinkedHashMap<>();
@@ -25,23 +25,31 @@ final class CostV2TransferAcceptance {
     private StoreTestData.Record item,control,source,destination;
     private Object controlBefore;
 
-    CostV2TransferAcceptance(WebDriver driver,Path output) {
+    public CostV2TransferAcceptance(WebDriver driver,Path output) {
         this.driver=driver;this.output=output;
         wait=new WebDriverWait(driver,Duration.ofSeconds(35));
     }
 
-    void execute(String policy,boolean accept) throws Exception {
+    public void execute(String policy,boolean accept) throws Exception {
         execute(policy,accept,true);
     }
 
     void executeImmediate(String policy) throws Exception { execute(policy,true,false); }
 
     private void execute(String policy,boolean accept,boolean requiresDecision) throws Exception {
+        execute(policy,accept,requiresDecision,null);
+    }
+    public void executePending(String policy,boolean delete) throws Exception {
+        execute(policy,false,true,delete?"delete":"observe");
+    }
+    private void execute(String policy,boolean accept,boolean requiresDecision,String pendingMode) throws Exception {
         Files.createDirectories(output);
         evidence.put("requiresDecision",requiresDecision);
         evidence.put("decision",accept?"Accepted":"Rejected");
         evidence.put("caseIds", !requiresDecision ? List.of("CV2-032")
                 : accept ? List.of("CV2-032", "CV2-034", "CV2-036") : List.of("CV2-033"));
+        if(pendingMode!=null)evidence.put("caseIds",List.of(pendingMode.equals("delete")?"CV2-124":"CV2-123"));
+        evidence.put("executionTarget",SuiteSupport.CostV2Target.configuration());
         evidence.put("costPolicy",policy);
         evidence.put("steps",steps);
         evidence.put("differences",differences);
@@ -76,9 +84,23 @@ final class CostV2TransferAcceptance {
                 evidence.put("status","Same-branch transfer quantities and independent destination cost matched");
                 return;
             }
-            Assert.assertEquals(saved.get("storageTransferStatus"),"Pending",
-                    "Fixture requires pending transfer; same-branch automatic acceptance cannot qualify decisions");
-            snapshot("pending",null,null,null,null);
+            if(!"Pending".equals(saved.get("storageTransferStatus"))) {
+                evidence.put("fixtureStatus","UNQUALIFIED: native creation did not produce Pending; no decision/pending success inferred");persist();
+                throw new org.testng.SkipException("Fixture requires genuinely Pending transfer; automatic acceptance cannot qualify this case");
+            }
+            evidence.put("pendingRule","User r6: no inventory effect before acceptance; rejection/cancellation does not reverse an earlier stock deduction");
+            snapshot("pending","100","10","50","20");
+            if(pendingMode!=null) {
+                if(pendingMode.equals("delete")) {
+                    var transferPage=new Plugin_ERP.System_Modules.Login.StoreModel.StoreModulePage(driver);
+                    transferPage.smFind("storage-transfer",transfer.name(),transfer.id(),saved.get("code"));
+                    transferPage.smDeleteOwn(transfer.name(),true);
+                    wait.until(d->data.read(transfer)==null);
+                    snapshot("pending-deleted","100","10","50","20");
+                }
+                Assert.assertTrue(differences.isEmpty(),String.join("; ",differences));
+                evidence.put("status","Scoped pending stock/cost checks matched without accepting quantity");return;
+            }
             Object pendingStock=data.read(item).get("stores");
             var page=new TransferAcceptancePage(driver);
             page.openOwnedPreview(transfer.id(),code);
@@ -126,11 +148,13 @@ final class CostV2TransferAcceptance {
                 snapshot("repeat-acceptance","0",null,"150",destinationCost);
             }
             Assert.assertTrue(differences.isEmpty(),String.join("; ",differences));
-            evidence.put("status","Scoped decision checks matched; pending timing has no independent expectation");
+            evidence.put("status","Scoped decision checks matched, including user-confirmed unchanged stock/cost while pending");
         } catch (Exception | AssertionError failure) {
             originalFailure=failure;
             evidence.put("status", "Incomplete or failed; inspect numerical evidence and error type");
             evidence.put("errorType", failure.getClass().getSimpleName());
+            if(flow!=null&&flow.costNativeFailureDiagnostics()!=null)
+                evidence.put("nativeTransferSaveDiagnostic",flow.costNativeFailureDiagnostics());
             persist();
             throw failure;
         } finally {

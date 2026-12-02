@@ -12,7 +12,7 @@ import org.testng.Assert;
 
 /** Cost-only adapter over verified warehouse pages and the existing owned movement journal. */
 public final class CostV2WarehouseFlow implements AutoCloseable {
-    public enum Mode { EXCHANGE, DAMAGE, MANUFACTURING }
+    public enum Mode { EXCHANGE, DAMAGE, MANUFACTURING, TRANSFER }
     private final WebDriver driver;
     private final StoreTestData data;
     private final StoreModulePage page;
@@ -20,6 +20,8 @@ public final class CostV2WarehouseFlow implements AutoCloseable {
     private final StoreMovementKind kind;
     private String marker;
     private StoreTestData.Record document;
+    private Map<String,Object> linkedSaleSourceEvidence;
+    public Map<String,Object> linkedSaleSourceEvidence(){return Objects.requireNonNull(linkedSaleSourceEvidence);}
     public CostV2WarehouseFlow(WebDriver driver,WorkflowEntity item,WorkflowEntity store,WorkflowEntity customer,Mode mode){
         this.driver=driver;this.item=item;this.store=store;this.customer=customer;
         kind=StoreMovementKind.valueOf(mode.name());
@@ -28,6 +30,37 @@ public final class CostV2WarehouseFlow implements AutoCloseable {
     }
     public Map<String,Object> create(String quantity,LocalDate date){
         prepare(quantity,date);save(quantity);return read();
+    }
+    /** Published exchange-order source contract: explicit Sales source query and remaining lines. */
+    public Map<String,Object> createLinkedSaleIssue(Object sourceId,String quantity){
+        if(kind!=StoreMovementKind.EXCHANGE||sourceId==null)throw new IllegalArgumentException("Owned sale source and exchange mode required");
+        marker="COST_V2_TEST-linked-sale-issue-"+UUID.randomUUID().toString().substring(0,12);
+        page.smOpen("exchange-order/new?sourceTransactionId="+java.net.URLEncoder.encode(sourceId.toString(),java.nio.charset.StandardCharsets.UTF_8)+"&sourceTransactionType=Sales");
+        new WebDriverWait(driver,Duration.ofSeconds(40)).until(d->Boolean.TRUE.equals(Plugin_ERP.Util.VueComponentAccess.execute(d,"""
+            const vm=erpVue.root().$router.currentRoute.matched.at(-1)?.instances?.default,s=vm?.selectedItem;
+            return String(s?.sourceTransactionId)===String(arguments[0])&&s?.storeId===arguments[1]
+              &&s.lines?.some(l=>l.itemId===arguments[2]);
+            """,sourceId,store.id(),item.id())));
+        page.smCapture(marker,store.id(),item.id());page.smNotes(marker);page.smQuantity(item.name(),quantity);
+        save(quantity);var saved=read();var sent=(Map<?,?>)page.smSaves().getLast().get("values");
+        Assert.assertEquals(sent.get("sourceTransactionId"),sourceId,"Native issue must send the exact owned sale source");
+        linkedSaleSourceEvidence=new LinkedHashMap<>();linkedSaleSourceEvidence.put("expectedSourceId",sourceId);
+        linkedSaleSourceEvidence.put("sentSourceId",sent.get("sourceTransactionId"));
+        linkedSaleSourceEvidence.put("readbackHasSourceField",saved.containsKey("sourceTransactionId"));
+        linkedSaleSourceEvidence.put("readbackSourceId",saved.get("sourceTransactionId"));
+        linkedSaleSourceEvidence.put("readbackQualified",sourceId.equals(saved.get("sourceTransactionId")));
+        return saved;
+    }
+    public Map<String,Object> rejectSameWarehouse(){
+        if(kind!=StoreMovementKind.TRANSFER)throw new IllegalStateException("Same-store check requires transfer mode");
+        marker="COST_V2_TEST-same-store-"+UUID.randomUUID().toString().substring(0,12);
+        page.smOpen("storage-transfer/new");page.smCapture(marker,store.id(),item.id());
+        page.smChoose("من مخزن",store.name());
+        try{page.smChoose("الي مخزن",store.name());
+            String feedback=page.smValidation();Assert.assertTrue(feedback.contains("مخزن"),"Same-store selection did not show its native rejection");
+            Assert.assertTrue(page.smSaves().isEmpty(),"Same-store selection must not save a movement");
+            return Map.of("feedback",feedback,"rejected",true,"capturedSaves",page.smSaves(),"saveErrors",page.smSaveErrors());
+        }finally{capture();}
     }
     private void prepare(String quantity,LocalDate date){
         marker="COST_V2_TEST-outward-"+UUID.randomUUID().toString().substring(0,12);
@@ -41,13 +74,32 @@ public final class CostV2WarehouseFlow implements AutoCloseable {
         Assert.assertTrue(new AppDatePicker(driver).selectField("date",date.toString()),"Native movement date unavailable");
     }
     public Map<String,Object> rejectQuantity(String quantity,LocalDate date){
-        prepare(quantity,date);var evidence=new LinkedHashMap<String,Object>();evidence.put("attemptedQuantity",quantity);
+        prepare(quantity,date);return attemptRejection(quantity);
+    }
+    public Map<String,Object> rejectTransferQuantity(WorkflowEntity destination,String quantity){
+        if(kind!=StoreMovementKind.TRANSFER)throw new IllegalStateException("Transfer mode required");
+        marker="COST_V2_TEST-transfer-limit-"+UUID.randomUUID().toString().substring(0,12);
+        page.smOpen("storage-transfer/new");page.smCapture(marker,store.id(),item.id());
+        page.smChoose("من مخزن",store.name());page.smChoose("الي مخزن",destination.name());
+        page.smNotes(marker);page.smAddPicker(item.name());page.smQuantity(item.name(),quantity);
+        return attemptRejection(quantity);
+    }
+    private Map<String,Object> attemptRejection(String quantity){
+        var evidence=new LinkedHashMap<String,Object>();evidence.put("attemptedQuantity",quantity);
         try{
             evidence.put("saveDisabled",page.smSaveDisabled());
             if(!page.smSaveDisabled())page.smSave(false);page.smSettled();capture();
-            if(page.smSaves().isEmpty())evidence.put("visibleRejection",page.smAwaitInvalidQuantity(item.name()));
+            if(page.smSaves().isEmpty()) {
+                boolean feedback=new WebDriverWait(driver,Duration.ofSeconds(25)).until(d -> {
+                    capture();
+                    return !page.smSaves().isEmpty()||page.smSaveDisabled()||!page.smSaveErrors().equals("[]")
+                            ||d.findElements(org.openqa.selenium.By.cssSelector("form [aria-invalid='true'],form input:invalid,.invalid-feedback,.text-danger,.swal2-icon-error"))
+                                .stream().anyMatch(org.openqa.selenium.WebElement::isDisplayed);
+                });
+                evidence.put("explicitRejectionObserved",feedback&&page.smSaves().isEmpty());
+            }
         }finally{capture();evidence.put("capturedSaves",page.smSaves());evidence.put("saveErrors",page.smSaveErrors());}
-        evidence.put("rejected",page.smSaves().isEmpty());return evidence;
+        evidence.put("rejected",page.smSaves().isEmpty()&&Boolean.TRUE.equals(evidence.get("explicitRejectionObserved")));return evidence;
     }
     public Map<String,Object> edit(String quantity){
         Assert.assertNotNull(document);page.smEdit(kind.route,document.id(),marker,item.name());
@@ -90,5 +142,10 @@ public final class CostV2WarehouseFlow implements AutoCloseable {
     }
     public Map<String,Object> read(){Assert.assertNotNull(document);var stored=data.read(document);
         Assert.assertTrue(stored!=null&&data.owns(document,stored),"Refusing unrelated movement readback");return stored;}
+    public Map<String,Object> deleteNative(){
+        var before=read();page.smFind(kind.list,marker,document.id(),before.get("code"));page.smDeleteOwn(marker,true);
+        new WebDriverWait(driver,Duration.ofSeconds(30)).until(d->data.read(document)==null);
+        return Map.of("deletedId",document.id(),"endpoint",kind.endpoint,"mode","Native owned-row Delete with absence readback");
+    }
     @Override public void close(){capture();data.close();}
 }

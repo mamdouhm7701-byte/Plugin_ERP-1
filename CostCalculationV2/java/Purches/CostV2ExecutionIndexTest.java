@@ -7,6 +7,18 @@ import org.testng.annotations.Test;
 
 /** Offline regression: failed but fully observed cycles must not be repeated as missing tests. */
 public final class CostV2ExecutionIndexTest {
+    @Test public void preservedPartialFinancialObservationCanBlockReplayWithoutBecomingCompleted()throws Exception{
+        Path evidence=Files.createTempDirectory("cost-partial-restriction-");
+        Path source=Files.createDirectories(evidence.resolve("remaining-scope-partial")).resolve("result.json");
+        var observed=new JSONObject().put("scenario","scope").put("costPolicy","LastPrice").put("steps",new JSONArray());
+        Files.writeString(source,observed.toString());var target=SuiteSupport.CostV2Target.configuration();
+        var entry=new JSONObject().put("scenario","scope").put("policy","LastPrice").put("origin",target.getString("origin"))
+                .put("mode",target.getString("mode")).put("evidence","remaining-scope-partial/result.json");
+        Files.writeString(evidence.resolve("execution-exclusions-r6.json"),new JSONObject().put("exclusions",new JSONArray().put(entry)).toString());
+        Assert.assertFalse(CostV2ExecutionIndex.completed(evidence,"scope","LastPrice","final"));
+        var pending=CostV2ExecutionIndex.pending(evidence,"scope","final");Assert.assertEquals(pending.length,1);Assert.assertEquals(pending[0][0],"PricesAverage");
+        Assert.assertTrue(new JSONObject(Files.readString(source)).similar(observed));
+    }
     @Test public void unreadableEvidenceBlocksReplayWithoutChangingOriginalBytes()throws Exception{
         Path evidence=Files.createTempDirectory("cost-unreadable-evidence-");
         Path file=Files.createDirectories(evidence.resolve("remaining-scope-interrupted")).resolve("result.json");

@@ -8,6 +8,19 @@ import org.testng.annotations.*;
 
 /** Native draft replacements reuse the count/adjustment oracle and preserve closed audit journals. */
 public final class CostV2CountReplacementTest {
+    @DataProvider public Object[][] closedDeletion()throws Exception{
+        var rows=new ArrayList<Object[]>();
+        for(String id:List.of("CV2-029","CV2-030"))for(var policy:CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"closed-count-delete-"+id,"closed-count-delete-final"))
+            rows.add(new Object[]{policy[0],id});return rows.toArray(Object[][]::new);
+    }
+    @Test(dataProvider="closedDeletion",groups={"cost-v2","closed-stocktaking-deletion","retained-inventory-audit"})
+    public void nativeClosedCountDeletionReversesOneAdjustmentWhenSupported(String policy,String id)throws Exception{
+        CostV2OwnedCase.run(policy,"closed-count-delete-"+id,c->{
+            c.result.put("caseIds",List.of(id));c.result.put("auditRetention","Only test-owned closed count native Delete is attempted; historical audit/refs/journals stay preserved; unavailable/rejected Delete is conditional, not passed");
+            try{new CostV2Stocktaking(c.driver,c.output).executeClosedDeletion(policy,id.equals("CV2-029"));}
+            finally{captureChild(c,id,"closed-delete-checked","closed-count-delete-final");}
+        });
+    }
     @DataProvider public Object[][] repeatedClose()throws Exception{
         return CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"count-repeat-closing","count-repeat-close-final");
     }
@@ -40,7 +53,7 @@ public final class CostV2CountReplacementTest {
                 Path child=c.output.resolve("stocktaking-result.json");
                 if(Files.isRegularFile(child)){
                     var result=new JSONObject(Files.readString(child));c.result.put("stocktakingResult",result.toMap());
-                    var steps=result.optJSONArray("steps");boolean complete=steps!=null&&steps.toList().stream()
+                    var steps=result.optJSONArray("steps");boolean complete=result.optBoolean("checksCompleted")&&steps!=null&&steps.toList().stream()
                             .anyMatch(v->v instanceof Map<?,?> row&&requiredPhase.equals(row.get("phase")));
                     if(complete){
                         boolean matched=result.optJSONArray("differences")!=null&&result.getJSONArray("differences").isEmpty();

@@ -1,0 +1,22 @@
+{
+  "request": {
+    "method": "negativeSaleAndReturnUseTheKnownDayCost",
+    "variant": "CV2-104",
+    "testClass": "Purches.CostV2NegativeCasesTest",
+    "policy": "LastPrice"
+  },
+  "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\8425b0f7-ca10-4ffe-87ee-a604155c5a60",
+  "origin": "http://test.plugin-erp.com:15055",
+  "completed": true,
+  "failed": 1,
+  "integrationAuthorized": false,
+  "hasFailure": true,
+  "skipped": 0,
+  "mode": "preparation",
+  "testngStatus": 1,
+  "hasSkip": false,
+  "historicalRecoveryAccess": false,
+  "passed": 0,
+  "cleanupIncomplete": false,
+  "status": "FAILED"
+}

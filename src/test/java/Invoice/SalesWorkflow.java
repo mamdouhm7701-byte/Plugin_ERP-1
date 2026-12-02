@@ -68,6 +68,14 @@ public final class SalesWorkflow implements AutoCloseable {
     public Document order(String quantity){return create(SalesDocumentKind.ORDER,quantity,null);}
 
     private Document create(SalesDocumentKind requested,String quantity,java.time.LocalDate date){
+        prepare(requested,quantity,date);
+        var document=save(quantity, null);
+        if(date!=null)Assert.assertTrue(readOwned(document).get("transactionDate").toString().startsWith(date.toString()),
+                "Saved sale must retain its requested historical creation date");
+        return document;
+    }
+
+    private void prepare(SalesDocumentKind requested,String quantity,java.time.LocalDate date){
         capture();
         kind = requested;
         page.slOpen(kind.route+"/new");
@@ -88,10 +96,23 @@ public final class SalesWorkflow implements AutoCloseable {
             throw new org.testng.SkipException("Native sales creation date is unavailable; no forced date mutation");
         page.slWaitNet(
                 net(new BigDecimal(quantity).multiply(new BigDecimal("100")).toPlainString()));
-        var document=save(quantity, null);
-        if(date!=null)Assert.assertTrue(readOwned(document).get("transactionDate").toString().startsWith(date.toString()),
-                "Saved sale must retain its requested historical creation date");
-        return document;
+    }
+
+    /** Explicit negative-stock rejection using the same native draft and durable capture owner. */
+    public Map<String,Object> rejectSale(String quantity){
+        prepare(SalesDocumentKind.INVOICE,quantity,null);var before=data.documentIdentities();
+        var evidence=new java.util.LinkedHashMap<String,Object>();evidence.put("attemptedQuantity",quantity);
+        try {
+            boolean disabled=page.slSaveDisabled();evidence.put("saveDisabled",disabled);
+            if(!disabled)page.slSave(false);
+            wait.until(d->{capture();return !page.slSaves().isEmpty()||page.slSaveDisabled()||!page.slSaveErrors().equals("[]")
+                    ||d.findElements(org.openqa.selenium.By.cssSelector("form [aria-invalid='true'],form input:invalid,.invalid-feedback,.text-danger,.swal2-icon-error"))
+                        .stream().anyMatch(org.openqa.selenium.WebElement::isDisplayed);});
+            page.slSettled();
+        } finally {capture();evidence.put("capturedSaves",page.slSaves());evidence.put("saveErrors",page.slSaveErrors());}
+        boolean rejected=page.slSaves().isEmpty();evidence.put("rejected",rejected);
+        if(rejected)data.verifyNoNewDocuments(before);
+        return evidence;
     }
 
     public Document returnPart(Document source, String quantity) {

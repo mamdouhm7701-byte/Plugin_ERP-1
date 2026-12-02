@@ -1,0 +1,37 @@
+{
+  "caseIds": [
+    "CV2-034",
+    "CV2-036",
+    "CV2-130"
+  ],
+  "policy": "PricesAverage",
+  "origin": "http://test.plugin-erp.com:15055",
+  "mode": "preparation",
+  "classification": "DESTINATION_WEIGHTED_AVERAGE_NOT_PRESERVED_AFTER_PENDING_ACCEPTANCE",
+  "childEvidence": "evidence/remaining-confirmed-pending-accept-1dd89137-3f40-42a3-ae05-26d358a01a41/transfer-result.json",
+  "runtimeEvidence": "evidence/isolated-runtime-a6a4f1cf-a08f-4c3e-b286-ab485d078685/result.json",
+  "initialSource": {
+    "quantity": 100,
+    "cost": 10
+  },
+  "initialDestination": {
+    "quantity": 50,
+    "cost": 20
+  },
+  "acceptedQuantity": 100,
+  "expectedSourceQuantity": 0,
+  "actualSourceQuantity": 0,
+  "expectedDestinationQuantity": 150,
+  "actualDestinationQuantity": 150,
+  "expectedDestinationCost": "2000/150 = 13.333333 (display six decimals)",
+  "actualDestinationCost": 10,
+  "expectedDestinationValue": 2000,
+  "actualDestinationValue": 1500,
+  "difference": -500,
+  "pendingUnchanged": true,
+  "repeatAcceptanceNoExtraQuantity": true,
+  "fullCasePassed": false,
+  "cleanup": "Both owned journals empty and owner branch deleted; cleanupIncomplete=false",
+  "noRepeat": "Original parent and child results preserved; execution-exclusions-r6.json prevents preparation replay",
+  "rootCauseConfirmed": false
+}

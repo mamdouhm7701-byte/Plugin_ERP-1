@@ -1,0 +1,26 @@
+{
+  "revision": "COST-RULES-r6-20261202",
+  "authority": "Explicit user clarification in the current conversation",
+  "origin": "http://test.plugin-erp.com:15055",
+  "integrationAuthorized": false,
+  "damagedRecords": "Excluded from current work; preserve original bytes and affected replay hold. No recovery or deletion requested.",
+  "rules": {
+    "purchaseDiscount": "Does not change inventory cost; previously confirmed and unchanged.",
+    "negativeSales": "Sales use the day's cost while balance is negative until it becomes positive. The exact positive-transition valuation still needs observation.",
+    "manufacturingNegativeRaw": "Manufacturing must not create or consume a negative raw-material balance.",
+    "negativePolicyControl": "Changing the negative-stock setting is authorized for owned test setup; no shared/reference branch changes.",
+    "freeReturnWithoutHistory": "Uses the day's cost; no invented zero-cost fallback when the day's cost is unavailable.",
+    "pendingTransfer": "No stock/cost effect before acceptance. Cancellation is equivalent to deletion.",
+    "crossBranchTransfer": "Not supported; exclude CV2-129 and CV2-132 from the current applicable scope. This does not exclude cross-branch isolation checks.",
+    "concrete": "Temporarily excluded by the user: CV2-049/050/145/146/147/148/233.",
+    "manufacturingCost": "Derived from total consumed raw-material cost. Waste allocation beyond that statement must not be invented.",
+    "unitFactor": "Changing conversion factor is allowed. A major unit with factor10 represents10 base units at purchase. Historical conversion-factor preservation needs source/readback verification.",
+    "dependentEditsAndDeletion": "Dependencies do not generally prevent edits/deletion. The stated exception is a purchase invoice linked to a receiving order in indirect mode. Separate earlier item-master-opening restrictions remain recorded for impact review rather than silently overridden.",
+    "ordering": "User states document creation time. Verify impact on existing backdated/document-date scenarios; do not silently limit this statement to same-date ties.",
+    "additionalCosts": "Allocate proportionally by line value, not quantity.",
+    "receivingLimit": "Cannot receive more than purchased/remaining source quantity.",
+    "linkedReturnLimit": "Cannot cumulatively return more than the source invoice quantity. Applies to the newly clarified purchase-return cases as well as existing sales-return expectations."
+  },
+  "remainingBehavior": "User authorizes reviewing application behavior for unanswered questions. Observed behavior is evidence, not automatic approval of financial expectations or proof of correctness.",
+  "executionLimits": "Continue isolated ordinary-Test preparation and scoped owned-fixture verification. No damaged-journal recovery/replay, shared fiscal/tax/account changes, fault injection, concurrent writes, CI or integration."
+}

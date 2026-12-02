@@ -1,0 +1,384 @@
+{
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-02: prepare cost cases on the ordinary test domain; choose the verification target after the developer change is deployed.",
+    "v2Qualified": false,
+    "verificationTarget": null,
+    "origin": "http://test.plugin-erp.com:15055",
+    "integrationAuthorized": false
+  },
+  "screens": [
+    {
+      "reports": [],
+      "component": "",
+      "components": [{
+        "functions": [{
+          "key": "computeTotal",
+          "group": "methods",
+          "source": "computeTotal({\n      item\n    }) {\n      item.total = item.costPrice * item.quantity;\n      item.net = item.total;\n      this.getSummary();\n    }"
+        }],
+        "name": "items",
+        "render": ""
+      }],
+      "route": "/storage-transfer/new",
+      "visibleReportLabels": [],
+      "renderExcerpts": [
+        {
+          "term": "transactionDate",
+          "source": "ext\": \"code\",\n      readonly: \"\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"code\", $event);\n      }\n    }\n  })], 1) : _vm._e(), _vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-picker\", {\n    attrs: {\n      value: _vm.selectedItem.transactionDate,\n      \"label-text\": \"date\",\n      name: \"date\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"transactionDate\", $event);\n      }\n    }\n  })], 1) : _vm._e(), !_vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.getDate(_vm.selectedItem.transactionDate),\n      \"label-text\": \"date\",\n      disabled: \"\",\n      name: \"date\"\n    }\n  })], 1) : _vm._e(), _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.selectedItem.transactionTime,\n    "
+        },
+        {
+          "term": "transactionDate",
+          "source": " })], 1) : _vm._e(), _vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-picker\", {\n    attrs: {\n      value: _vm.selectedItem.transactionDate,\n      \"label-text\": \"date\",\n      name: \"date\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"transactionDate\", $event);\n      }\n    }\n  })], 1) : _vm._e(), !_vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.getDate(_vm.selectedItem.transactionDate),\n      \"label-text\": \"date\",\n      disabled: \"\",\n      name: \"date\"\n    }\n  })], 1) : _vm._e(), _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.selectedItem.transactionTime,\n      \"label-text\": \"transactionTime\",\n      name: \"transactionTime\",\n      readonly: \"\"\n    }\n  })], 1), _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field"
+        },
+        {
+          "term": "transactionDate",
+          "source": "e: \"date\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"transactionDate\", $event);\n      }\n    }\n  })], 1) : _vm._e(), !_vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.getDate(_vm.selectedItem.transactionDate),\n      \"label-text\": \"date\",\n      disabled: \"\",\n      name: \"date\"\n    }\n  })], 1) : _vm._e(), _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.selectedItem.transactionTime,\n      \"label-text\": \"transactionTime\",\n      name: \"transactionTime\",\n      readonly: \"\"\n    }\n  })], 1), _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.selectedItem.code,\n      \"label-text\": \"code\",\n      readonly: \"\",\n      name: \"code\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"code\", $event);"
+        }
+      ],
+      "documentFieldNames": [
+        "code",
+        "branchId",
+        "transactionDate",
+        "transactionTime",
+        "notes",
+        "transactionType",
+        "storeId",
+        "destinationStoreId",
+        "total",
+        "discountPercentage",
+        "net",
+        "lines",
+        "attachments"
+      ]
+    },
+    {
+      "reports": [],
+      "component": "",
+      "components": [
+        {
+          "functions": [
+            {
+              "key": "expensesTableColumns",
+              "group": "computed",
+              "source": "expensesTableColumns() {\n      return [{\n        key: 'expenseArabicName',\n        field: 'expenseArabicName',\n        label: this.$t('expenseType'),\n        sortable: true\n      }, {\n        key: 'value',\n        field: 'value',\n        label: this.$t('value'),\n        sortable: true,\n        type: 'number'\n      }, {\n        key: 'notes',\n        field: 'notes',\n        label: this.$t('notes'),\n        sortable: true\n      }, {\n        key: 'actions'\n      }];\n    }"
+            },
+            {
+              "key": "totalExpenses",
+              "group": "computed",
+              "source": "totalExpenses() {\n      return this.items.reduce((sum, item) => {\n        sum += parseFloat(item.value);\n        return sum;\n      }, 0);\n    }"
+            },
+            {
+              "key": "removeExpenses",
+              "group": "methods",
+              "source": "removeExpenses(item) {\n      const filteredItems = this.items.reduce((items, val) => {\n        if (val !== item) {\n          const index = items.length > 0 ? items[items.length - 1].lineSerial : 0;\n          val.lineSerial = index + 1;\n          items.push(val);\n        }\n        return items;\n      }, []);\n      this.$emit('update:items', filteredItems);\n    }"
+            },
+            {
+              "key": "addExpenses",
+              "group": "methods",
+              "source": "addExpenses(item) {\n      item = this.selectedItem;\n      this.items.push({\n        expenseArabicName: this.expensesTypes.find(x => x.id === this.selectedItem.expenseId).arabicName,\n        expenseEnglishName: this.expensesTypes.find(x => x.id === this.selectedItem.expenseId).englishName,\n        sourceTransactionId: this.id,\n        lineSerial: this.items.length + 1,\n        ...item\n      });\n      // this.selectedItem.expenses = this.items\n      this.$emit('update:items', this.items);\n      this.selectedItem = {\n        transactionDate: this.today,\n        value: 0,\n        paymentWays: null,\n        bankId: null,\n        safeId: null,\n        transactionTime: this.time,\n        isTaxApplied: false\n      };\n    }"
+            },
+            {
+              "key": "beforeSaveValidationExpense",
+              "group": "methods",
+              "source": "beforeSaveValidationExpense() {\n      if (!this.selectedItem.expenseId) {\n        // alert here\n        this.doneAlert({\n          text: this.$t('youShouldSelectExpense'),\n          type: 'error'\n        });\n        return false;\n      }\n      return true;\n    }"
+            }
+          ],
+          "name": "expenses",
+          "render": "function render() {\n  var _vm = this,\n    _c = _vm._self._c;\n  return _c(\"b-card\", [_c(\"g-form\", {\n    on: {\n      submit: _vm.addExpenses\n    }\n  }, [_c(\"b-row\", [_c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-picker\", {\n    attrs: {\n      name: \"transactionDate\",\n      value: _vm.selectedItem.transactionDate,\n      \"label-text\": \"date\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"transactionDate\", $event);\n      },\n      change: v => {\n        _vm.selectedItem.transactionDate = v;\n      }\n    }\n  })], 1), _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"b-form-group\", [_c(\"g-field\", {\n    attrs: {\n      value: _vm.selectedItem.expenseId,\n      dir: _vm.isRight ? \"rtl\" : \"ltr\",\n      \"label-text\": \"expenseType\",\n      field: \"select\",\n      name: \"expense\",\n      options: _vm.expensesTypes,\n      rules: \"required\",\n      label: _vm.isRight ? \"arabicName\" : \"englishName\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"expenseId\", $event);\n      }\n    }\n  })], 1)], 1), _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      rules: \"required|min_value:1\",\n      value: _vm.selectedItem.value,\n      type: \"number\",\n      \"label-text\": \"value\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"value\", $event);\n      },\n      change: v => {\n        _vm.selectedItem.value = v;\n      }\n    }\n  })], 1), _vm.selectedItem.isTaxApplied ? _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      \"label-text\": \"netValue\",\n      value: _vm.selectedItem.netValue,\n      type: \"number\",\n      readonly: \"\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"netValue\", $event);\n      }\n    }\n  })], 1) : _vm._e(), _vm.selectedItem.isTaxApplied ? _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      \"label-text\": \"tax\",\n      value: _vm.selectedItem.taxValue,\n      type: \"number\",\n      readonly: \"\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"taxValue\", $event);\n      }\n    }\n  })], 1) : _vm._e()], 1), _c(\"b-row\", [_c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"b-form-group\", [_c(\"g-field\", {\n    attrs: {\n      value: _vm.selectedItem.paymentMethod,\n      dir: _vm.isRight ? \"rtl\" : \"ltr\",\n      \"label-text\": \"Payment Method\",\n      field: \"select\",\n      name: \"paymentMethod\",\n      options: _vm.paymentWays,\n      rules: \"required\",\n      label: _vm.isRight ? \"arabicName\" : \"englishName\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"paymentMethod\", $event);\n      }\n    }\n  })], 1)], 1), _vm.selectedItem.paymentMethod == \"Safe\" ? _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"b-form-group\", [_c(\"g-field\", {\n    attrs: {\n      value: _vm.selectedItem.safeId,\n      dir: _vm.isRight ? \"rtl\" : \"ltr\",\n      \"label-text\": \"Safe Name\",\n      field: \"select\",\n      name: \"Safe\",\n      options: _vm.Safes,\n      rules: \"required\",\n      label: _vm.isRight ? \"arabicName\" : \"englishName\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"safeId\", $event);\n      }\n    }\n  })], 1)], 1) : _vm._e(), _vm.selectedItem.paymentMethod === \"Other\" ? _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"b-form-group\", [_c(\"g-field\", {\n    attrs: {\n      value: _vm.selectedItem.paymentMethodId,\n      dir: _vm.isRight ? \"rtl\" : \"ltr\",\n      \"label-text\": \"Payment Method\",\n      field: \"select\",\n      name: \"paymentMethodId\",\n      options: _vm.paymentMethods,\n      rules: \"required\",\n      label: _vm.isRight ? \"arabicName\" : \"englishName\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"paymentMethodId\", $event);\n      },\n      change: v => {\n        _vm.selectedItem.bankId = v.bankId;\n        _vm.bankName = v.bankId;\n      }\n    }\n  })], 1)], 1) : _vm._e(), _vm.selectedItem.paymentMethod === \"Other\" ? _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.selectedItem.bankId,\n      dir: _vm.isRight ? \"rtl\" : \"ltr\",\n      label: _vm.isRight ? \"arabicName\" : \"englishName\",\n      options: _vm.Banks,\n      \"label-text\": \"bankName\",\n      field: \"select\",\n      disabled: \"\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"bankId\", $event);\n      }\n    }\n  })], 1) : _vm._e(), _c(\"b-col\", {\n    attrs: {\n      md: \"2\"\n    }\n  }, [_c(\"label\", {\n    staticStyle: {\n      \"font-size\": \"14px\",\n      \"margin-bottom\": \"7px\"\n    },\n    attrs: {\n      for: \"isTaxApplied\"\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"isTaxable\")) + \" \")]), _c(\"b-form-group\", [_c(\"b-form-checkbox\", {\n    staticClass: \"mr-0 mt-50\",\n    attrs: {\n      name: \"isTaxApplied\",\n      inline: \"\"\n    },\n    on: {\n      input: function ($event) {\n        return _vm.calcTax(_vm.selectedItem.value);\n      }\n    },\n    model: {\n      value: _vm.selectedItem.isTaxApplied,\n      callback: function ($$v) {\n        _vm.$set(_vm.selectedItem, \"isTaxApplied\", $$v);\n      },\n      expression: \"selectedItem.isTaxApplied\"\n    }\n  })], 1)], 1)], 1), _c(\"b-row\", {\n    staticClass: \"pt-1\"\n  }, [_c(\"b-col\", {\n    attrs: {\n      md: \"12\"\n    }\n  }, [_c(\"b-form-group\", {\n    attrs: {\n      label: _vm.$t(\"notes\")\n    }\n  }, [_c(\"b-form-textarea\", {\n    attrs: {\n      id: \"textarea\",\n      \"label-text\": \"Notes\",\n      rows: \"3\",\n      \"max-rows\": \"6\"\n    },\n    model: {\n      value: _vm.selectedItem.notes,\n      callback: function ($$v) {\n        _vm.$set(_vm.selectedItem, \"notes\", $$v);\n      },\n      expression: \"selectedItem.notes\"\n    }\n  })], 1)], 1)], 1), _c(\"b-row\", [_c(\"b-col\", {\n    staticClass: \"d-flex justify-content-end py-1 pb-2\",\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"b-button\", {\n    staticClass: \"mx-1\",\n    attrs: {\n      type: \"submit\",\n      variant: \"primary\",\n      \"data-action-type\": \"add\"\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"add\")) + \" \")])], 1), _c(\"b-col\", {\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"hr\")])], 1), _c(\"b-row\", {\n    staticClass: \"p-0\"\n  }, [_c(\"b-col\", [_c(\"b-table\", {\n    staticClass: \"position-relative\",\n    attrs: {\n      items: _vm.items,\n      fields: _vm.expensesTableColumns,\n      \"primary-key\": \"id\",\n      \"show-empty\": \"\",\n      striped: \"\",\n      hover: \"\",\n      \"foot-clone\": \"\",\n      \"sticky-column\": \"\",\n      fixed: \"\",\n      \"empty-text\": _vm.$t(\"noMatchingRecordsFound\")\n    },\n    scopedSlots: _vm._u([{\n      key: \"cell(arabicName)\",\n      fn: function (data) {\n        return [_c(\"span\", [_vm._v(\" \" + _vm._s(data.item.arabicName) + \" \")])];\n      }\n    }, {\n      key: \"head(actions)\",\n      fn: function () {\n        return [_c(\"span\")];\n      },\n      proxy: true\n    }, {\n      key: \"cell(actions)\",\n      fn: function (data) {\n        return [_c(\"div\", {\n          staticClass: \"text-nowrap\"\n        }, [_c(\"feather-icon\", {\n          staticClass: \"mx-1 clickable danger\",\n          attrs: {\n            id: `invoice-row-${data.item}-delete-icon`,\n            icon: \"TrashIcon\",\n            stroke: \"red\"\n          },\n          on: {\n            click: v => {\n              _vm.removeExpenses(data.item);\n            }\n          }\n        }), _c(\"b-tooltip\", {\n          attrs: {\n            title: _vm.$t(\"delete\"),\n            placement: \"bottom\",\n            target: `invoice-row-${data.item.id}-delete-icon`\n          }\n        })], 1)];\n      }\n    }, {\n      key: \"foot()\",\n      fn: function () {\n        return [_c(\"span\")];\n      },\n      proxy: true\n    }, {\n      key: \"foot(value)\",\n      fn: function () {\n        return [_c(\"span\", [_vm._v(\" \" + _vm._s(_vm.fraction(_vm.totalExpenses)) + \" \")])];\n      },\n      proxy: true\n    }])\n  })], 1)], 1)], 1)], 1);\n}"
+        },
+        {
+          "functions": [
+            {
+              "key": "isEnablePurchaseCosts",
+              "group": "computed",
+              "source": "isEnablePurchaseCosts() {\n      return this.currentBranch.enablePurchaseCosts === true;\n    }"
+            },
+            {
+              "key": "computeTotal",
+              "group": "methods",
+              "source": "computeTotal({\n      item,\n      discountValue,\n      discountPercentage\n    }) {\n      item.total = this.fraction(item.price * item.quantity);\n      item.net = item.total;\n      if (discountPercentage >= 0) {\n        item.discountValue = (item.total * (discountPercentage / 100)).toFixed(2);\n        item.net -= item.total * discountPercentage / 100;\n      } else if (discountValue >= 0) {\n        item.discountPercentage = (discountValue / item.total * 100).toFixed(2);\n        item.net -= discountValue || 0;\n      } else {\n        item.net -= item.discountValue || 0;\n        if (item.total === 0) {\n          item.discountPercentage = 0 .toFixed(2);\n        } else {\n          item.discountPercentage = (item.discountValue / item.total * 100).toFixed(2);\n        }\n      }\n      this.getSummary();\n    }"
+            }
+          ],
+          "name": "items",
+          "render": ""
+        }
+      ],
+      "route": "/purch-invoice/new",
+      "visibleReportLabels": [],
+      "renderExcerpts": [
+        {
+          "term": "sourceTransactionId",
+          "source": " name: \"permission\",\n      rawName: \"v-permission\",\n      value: _vm.$route.meta.permission,\n      expression: \"$route.meta.permission\"\n    }],\n    staticClass: \"mx-1 btn-block\",\n    attrs: {\n      variant: \"primary\",\n      \"data-action-type\": \"saveAndPrint\",\n      disabled: _vm.selectedItem.lines.length <= 0 || _vm.isConsumed || !_vm.selectedItem.sourceTransactionId && _vm.selectedItem.isPosted || _vm.selectedItem.isComplete || this.currentBranch.activityType === \"CarShowroom\" && this.isSerialRepeated\n    },\n    on: {\n      click: function ($event) {\n        return _vm.checkDistribute(\"saveAndPrint\");\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"saveAndPrint\")) + \" \")]), _c(\"b-button\", {\n    directives: [{\n      name: \"permission\",\n      rawName: \"v-permission\",\n      value: _vm.$route.meta.permission,\n      expression: \"$route.meta.permission\"\n    }],\n    staticClass: \"mx-1 btn-block\",\n    attrs: {\n      \"data-action-type\": \"save\",\n      disabled: _vm.selectedItem.lines.length <= "
+        },
+        {
+          "term": "sourceTransactionId",
+          "source": "utton\", {\n    directives: [{\n      name: \"permission\",\n      rawName: \"v-permission\",\n      value: _vm.$route.meta.permission,\n      expression: \"$route.meta.permission\"\n    }],\n    staticClass: \"mx-1 btn-block\",\n    attrs: {\n      \"data-action-type\": \"save\",\n      disabled: _vm.selectedItem.lines.length <= 0 || _vm.isConsumed || !_vm.selectedItem.sourceTransactionId && _vm.selectedItem.isPosted || _vm.selectedItem.isComplete || this.currentBranch.activityType === \"CarShowroom\" && this.isSerialRepeated,\n      variant: \"primary\"\n    },\n    on: {\n      click: _vm.checkDistribute\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"save\")) + \" \")]), _c(\"b-button\", {\n    staticClass: \"mx-1 btn-block\",\n    attrs: {\n      variant: \"outline-microsoft\",\n      \"data-action-type\": \"pending\",\n      disabled: _vm.selectedItem.lines.length <= 0 || _vm.isConsumed || !_vm.selectedItem.sourceTransactionId && _vm.selectedItem.isPosted || _vm.selectedItem.isComplete\n    },\n    on: {\n      click: _vm.togglePendingIte"
+        },
+        {
+          "term": "sourceTransactionId",
+          "source": "nt: \"primary\"\n    },\n    on: {\n      click: _vm.checkDistribute\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"save\")) + \" \")]), _c(\"b-button\", {\n    staticClass: \"mx-1 btn-block\",\n    attrs: {\n      variant: \"outline-microsoft\",\n      \"data-action-type\": \"pending\",\n      disabled: _vm.selectedItem.lines.length <= 0 || _vm.isConsumed || !_vm.selectedItem.sourceTransactionId && _vm.selectedItem.isPosted || _vm.selectedItem.isComplete\n    },\n    on: {\n      click: _vm.togglePendingItem\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"saveAsDraft\")) + \" \")]), _c(\"b-button\", {\n    staticClass: \"mx-1 btn-block\",\n    attrs: {\n      variant: \"outline-microsoft\",\n      \"data-action-type\": \"retrive\",\n      disabled: _vm.selectedItem.isPosted || _vm.pendingItems.length === 0\n    },\n    on: {\n      click: v => {\n        this.$refs[\"invoices-modal\"].show();\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"retrive\")) + \" \")]), !_vm.selectedItem.sourceTransactionId ? _c(\"b-button\", {\n    staticClass: \"mx-1 btn-block"
+        },
+        {
+          "term": "expenses",
+          "source": "ls: \"12\"\n    }\n  }, [_c(\"b-button\", {\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"secondary\"\n    },\n    on: {\n      click: _vm.closeCostCentersModal\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"Close\")) + \" \")])], 1)], 1), _c(\"b-row\", [_c(\"b-col\", {\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"hr\")])], 1)], 1), _c(\"b-modal\", {\n    ref: \"cost-expenses-modal\",\n    attrs: {\n      \"no-close-on-backdrop\": \"\",\n      \"cancel-variant\": \"outline-secondary\",\n      centered: \"\",\n      size: \"xl\",\n      \"hide-footer\": \"\",\n      title: _vm.$t(\"enablePurchaseCosts\")\n    }\n  }, [_c(\"b-row\", [_c(\"b-col\", {\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"expenses\", {\n    attrs: {\n      items: _vm.selectedItem.expenses\n    },\n    on: {\n      \"update:items\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"expenses\", $event);\n      }\n    }\n  })], 1)], 1), _c(\"b-row\", [_c(\"b-col\", {\n    staticClass: \"d-flex justify-content-end py-1 pb-2\",\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"b-b"
+        },
+        {
+          "term": "expenses",
+          "source": "\"hr\")])], 1)], 1), _c(\"b-modal\", {\n    ref: \"cost-expenses-modal\",\n    attrs: {\n      \"no-close-on-backdrop\": \"\",\n      \"cancel-variant\": \"outline-secondary\",\n      centered: \"\",\n      size: \"xl\",\n      \"hide-footer\": \"\",\n      title: _vm.$t(\"enablePurchaseCosts\")\n    }\n  }, [_c(\"b-row\", [_c(\"b-col\", {\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"expenses\", {\n    attrs: {\n      items: _vm.selectedItem.expenses\n    },\n    on: {\n      \"update:items\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"expenses\", $event);\n      }\n    }\n  })], 1)], 1), _c(\"b-row\", [_c(\"b-col\", {\n    staticClass: \"d-flex justify-content-end py-1 pb-2\",\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"b-button\", {\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"secondary\"\n    },\n    on: {\n      click: _vm.closeExpensesModal\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"Close\")) + \" \")])], 1)], 1)], 1)], 1);\n}"
+        },
+        {
+          "term": "expenses",
+          "source": "es-modal\",\n    attrs: {\n      \"no-close-on-backdrop\": \"\",\n      \"cancel-variant\": \"outline-secondary\",\n      centered: \"\",\n      size: \"xl\",\n      \"hide-footer\": \"\",\n      title: _vm.$t(\"enablePurchaseCosts\")\n    }\n  }, [_c(\"b-row\", [_c(\"b-col\", {\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"expenses\", {\n    attrs: {\n      items: _vm.selectedItem.expenses\n    },\n    on: {\n      \"update:items\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"expenses\", $event);\n      }\n    }\n  })], 1)], 1), _c(\"b-row\", [_c(\"b-col\", {\n    staticClass: \"d-flex justify-content-end py-1 pb-2\",\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"b-button\", {\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"secondary\"\n    },\n    on: {\n      click: _vm.closeExpensesModal\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"Close\")) + \" \")])], 1)], 1)], 1)], 1);\n}"
+        },
+        {
+          "term": "Expenses",
+          "source": "ip\",\n      rawName: \"v-b-tooltip.hover\",\n      value: _vm.$t(\"enablePurchaseCosts\"),\n      expression: \"$t('enablePurchaseCosts')\",\n      modifiers: {\n        hover: true\n      }\n    }],\n    staticStyle: {\n      \"margin-left\": \"6px\"\n    },\n    attrs: {\n      variant: \"primary\",\n      size: \"sm\"\n    },\n    on: {\n      click: () => {\n        _vm.openExpensesModal();\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"enablePurchaseCosts\")) + \" \")]) : _vm._e(), _vm.accountObject.isDistributable ? _c(\"b-button\", {\n    directives: [{\n      name: \"b-tooltip\",\n      rawName: \"v-b-tooltip.hover\",\n      value: _vm.$t(\"enableAccountCostCenters\"),\n      expression: \"$t('enableAccountCostCenters')\",\n      modifiers: {\n        hover: true\n      }\n    }],\n    staticStyle: {\n      \"margin-left\": \"6px\"\n    },\n    attrs: {\n      variant: \"primary\",\n      size: \"sm\"\n    },\n    on: {\n      click: () => {\n        _vm.openCostCentersModel();\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"enableAccountCostCent"
+        },
+        {
+          "term": "Expenses",
+          "source": "referenceNumber);\n        }).apply(null, arguments);\n      }\n    }\n  })], 1)], 1), _c(\"b-row\", {\n    staticClass: \"mt-2\"\n  }, [_vm.currentBranch.activityType !== \"CarShowroom\" ? _c(\"b-col\", {\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"items\", {\n    attrs: {\n      storeId: _vm.selectedItem.storeId,\n      items: _vm.selectedItem.lines,\n      totalExpenses: _vm.totalExpenses,\n      invoiceTotal: this.total,\n      \"has-source\": _vm.hasSource,\n      \"transaction-type\": _vm.transactionType\n    },\n    on: {\n      \"update:items\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"lines\", $event);\n      },\n      \"validate-balance\": () => _vm.validate(_vm.invoiceValidationTypes.balance),\n      \"validate-salesPrice\": () => _vm.validate(_vm.invoiceValidationTypes.salesPrice)\n    }\n  })], 1) : _vm._e(), _vm.currentBranch.activityType === \"CarShowroom\" ? _c(\"b-col\", {\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"itemsForCars\", {\n    attrs: {\n      storeId: _vm.selectedItem.storeId,\n "
+        },
+        {
+          "term": "Expenses",
+          "source": "       }).apply(null, arguments);\n      }\n    }\n  })], 1)], 1), _c(\"b-row\", {\n    staticClass: \"mt-2\"\n  }, [_vm.currentBranch.activityType !== \"CarShowroom\" ? _c(\"b-col\", {\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"items\", {\n    attrs: {\n      storeId: _vm.selectedItem.storeId,\n      items: _vm.selectedItem.lines,\n      totalExpenses: _vm.totalExpenses,\n      invoiceTotal: this.total,\n      \"has-source\": _vm.hasSource,\n      \"transaction-type\": _vm.transactionType\n    },\n    on: {\n      \"update:items\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"lines\", $event);\n      },\n      \"validate-balance\": () => _vm.validate(_vm.invoiceValidationTypes.balance),\n      \"validate-salesPrice\": () => _vm.validate(_vm.invoiceValidationTypes.salesPrice)\n    }\n  })], 1) : _vm._e(), _vm.currentBranch.activityType === \"CarShowroom\" ? _c(\"b-col\", {\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"itemsForCars\", {\n    attrs: {\n      storeId: _vm.selectedItem.storeId,\n      items: _vm.sel"
+        },
+        {
+          "term": "transactionDate",
+          "source": "t\": \"code\",\n      disabled: true\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"code\", $event);\n      }\n    }\n  })], 1) : _vm._e(), _vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-picker\", {\n    attrs: {\n      value: _vm.selectedItem.transactionDate,\n      \"label-text\": \"date\",\n      name: \"date\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"transactionDate\", $event);\n      }\n    }\n  })], 1) : _vm._e(), !_vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.getDate(_vm.selectedItem.transactionDate),\n      \"label-text\": \"date\",\n      disabled: true,\n      name: \"date\"\n    }\n  })], 1) : _vm._e(), _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.selectedItem.transactionTime,\n  "
+        },
+        {
+          "term": "transactionDate",
+          "source": " })], 1) : _vm._e(), _vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-picker\", {\n    attrs: {\n      value: _vm.selectedItem.transactionDate,\n      \"label-text\": \"date\",\n      name: \"date\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"transactionDate\", $event);\n      }\n    }\n  })], 1) : _vm._e(), !_vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.getDate(_vm.selectedItem.transactionDate),\n      \"label-text\": \"date\",\n      disabled: true,\n      name: \"date\"\n    }\n  })], 1) : _vm._e(), _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.selectedItem.transactionTime,\n      \"label-text\": \"transactionTime\",\n      name: \"transactionTime\",\n      readonly: \"\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$"
+        },
+        {
+          "term": "transactionDate",
+          "source": "e: \"date\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"transactionDate\", $event);\n      }\n    }\n  })], 1) : _vm._e(), !_vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.getDate(_vm.selectedItem.transactionDate),\n      \"label-text\": \"date\",\n      disabled: true,\n      name: \"date\"\n    }\n  })], 1) : _vm._e(), _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.selectedItem.transactionTime,\n      \"label-text\": \"transactionTime\",\n      name: \"transactionTime\",\n      readonly: \"\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"transactionTime\", $event);\n      }\n    }\n  })], 1), _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      \"label-text\": \"paymentType\",\n      field: \"select\",\n      rules: \"required\""
+        }
+      ],
+      "documentFieldNames": [
+        "costCenters",
+        "expenses",
+        "code",
+        "isOffline",
+        "transactionSource",
+        "transactionDate",
+        "notes",
+        "isPosted",
+        "postedVoucherId",
+        "transactionType",
+        "transactionChannel",
+        "sourceTransactionId",
+        "paymentType",
+        "priceListId",
+        "dealerId",
+        "onTheFlyDealerName",
+        "agentId",
+        "storeId",
+        "driverId",
+        "carId",
+        "projectId",
+        "total",
+        "discountPercentage",
+        "discountValue",
+        "netBeforeTaxes",
+        "totalTaxes",
+        "net",
+        "isComplete",
+        "lines",
+        "taxes",
+        "payments"
+      ]
+    },
+    {
+      "reports": [],
+      "component": "",
+      "components": [{
+        "functions": [{
+          "key": "computeTotal",
+          "group": "methods",
+          "source": "computeTotal({\n      item,\n      discountValue,\n      discountPercentage\n    }) {\n      item.total = this.fraction(item.costPrice * item.quantity);\n      item.net = item.total;\n      if (discountPercentage >= 0) {\n        item.discountValue = (item.total * (discountPercentage / 100)).toFixed(2);\n        item.net -= item.total * discountPercentage / 100;\n      } else if (discountValue >= 0) {\n        item.discountPercentage = (discountValue / item.total * 100).toFixed(2);\n        item.net -= discountValue || 0;\n      } else {\n        item.net -= item.discountValue || 0;\n        item.discountPercentage = (item.discountValue / item.total * 100).toFixed(2);\n      }\n      this.getSummary();\n    }"
+        }],
+        "name": "items",
+        "render": ""
+      }],
+      "route": "/manufacturing-order/new",
+      "visibleReportLabels": [],
+      "renderExcerpts": [
+        {
+          "term": "sourceTransactionId",
+          "source": " \"ltr\",\n      label: _vm.isRight ? \"arabicName\" : \"englishName\",\n      disabled: _vm.hasSource || _vm.isClosed || _vm.selectedItem.lines && _vm.selectedItem.lines.length > 0\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"storeId\", $event);\n      }\n    }\n  })], 1)], 1)])], 1), !_vm.selectedItem.sourceTransactionId ? _c(\"b-row\", [_vm.id ? _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      \"label-text\": \"createdBy\",\n      value: _vm.selectedItem.createdUserName,\n      placeholder: \"createdBy\",\n      name: \"createdBy\",\n      readonly: \"\"\n    }\n  })], 1) : _vm._e(), _vm.id && _vm.selectedItem.updatedUserName ? _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      \"label-text\": \"updatedBy\",\n      value: _vm.selectedItem.updatedUserName,\n      placeholder: \"updatedBy\",\n      name: \"updatedBy\",\n      readonly: \"\"\n    }\n  })], 1) : _vm._e()], 1) : _vm._e(), _c(\"b-row\", {"
+        },
+        {
+          "term": "sourceTransactionId",
+          "source": "button\", {\n    directives: [{\n      name: \"permission\",\n      rawName: \"v-permission\",\n      value: \"addManufacturingOrders\",\n      expression: \"'addManufacturingOrders'\"\n    }],\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"primary\",\n      \"data-action-type\": \"saveAndPrint\",\n      disabled: _vm.selectedItem.isComplete || !_vm.selectedItem.sourceTransactionId && _vm.selectedItem.isPosted || !_vm.selectedItem.lines.length || _vm.valid === false\n    },\n    on: {\n      click: function ($event) {\n        return _vm.save(\"saveAndPrint\");\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"saveAndPrint\")) + \" \")]), _c(\"b-button\", {\n    directives: [{\n      name: \"permission\",\n      rawName: \"v-permission\",\n      value: \"addManufacturingOrders\",\n      expression: \"'addManufacturingOrders'\"\n    }],\n    staticClass: \"mx-1\",\n    attrs: {\n      type: \"submit\",\n      variant: \"primary\",\n      \"data-action-type\": \"save\",\n      disabled: _vm.selectedItem.isComplete || !_vm.selectedItem.sourceTra"
+        },
+        {
+          "term": "sourceTransactionId",
+          "source": " directives: [{\n      name: \"permission\",\n      rawName: \"v-permission\",\n      value: \"addManufacturingOrders\",\n      expression: \"'addManufacturingOrders'\"\n    }],\n    staticClass: \"mx-1\",\n    attrs: {\n      type: \"submit\",\n      variant: \"primary\",\n      \"data-action-type\": \"save\",\n      disabled: _vm.selectedItem.isComplete || !_vm.selectedItem.sourceTransactionId && _vm.selectedItem.isPosted || !_vm.selectedItem.lines.length || _vm.valid === false\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"save\")) + \" \")]), _c(\"b-button\", {\n    directives: [{\n      name: \"permission\",\n      rawName: \"v-permission\",\n      value: \"addManufacturingOrders\",\n      expression: \"'addManufacturingOrders'\"\n    }],\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"secondary\"\n    },\n    on: {\n      click: function ($event) {\n        return _vm.initObj();\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"new\")) + \" \")])], 1)], 1)], 1)], 1);\n}"
+        },
+        {
+          "term": "expenses",
+          "source": "     value: _vm.selectedItem.updatedUserName,\n      placeholder: \"updatedBy\",\n      name: \"updatedBy\",\n      readonly: \"\"\n    }\n  })], 1) : _vm._e()], 1) : _vm._e(), _c(\"b-row\", {\n    staticClass: \"mt-2\"\n  }, [_c(\"b-col\", {\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"items\", {\n    attrs: {\n      \"store-id\": _vm.selectedItem.storeId,\n      \"total-expenses\": _vm.totalExpenses,\n      \"invoice-total\": _vm.total,\n      items: _vm.selectedItem.lines,\n      \"has-source\": _vm.hasSource || _vm.isClosed,\n      \"transaction-type\": \"sales\"\n    },\n    on: {\n      \"update:items\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"lines\", $event);\n      },\n      \"validate-balance\": () => _vm.validate(_vm.invoiceValidationTypes.balance)\n    }\n  })], 1), _c(\"b-col\", {\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"hr\")])], 1), _c(\"b-row\", {\n    directives: [{\n      name: \"show\",\n      rawName: \"v-show\",\n      value: _vm.$route.name === \"manufacturingExchangeOrder\",\n      expression: \"$rout"
+        },
+        {
+          "term": "Expenses",
+          "source": "ctedItem.updatedUserName,\n      placeholder: \"updatedBy\",\n      name: \"updatedBy\",\n      readonly: \"\"\n    }\n  })], 1) : _vm._e()], 1) : _vm._e(), _c(\"b-row\", {\n    staticClass: \"mt-2\"\n  }, [_c(\"b-col\", {\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"items\", {\n    attrs: {\n      \"store-id\": _vm.selectedItem.storeId,\n      \"total-expenses\": _vm.totalExpenses,\n      \"invoice-total\": _vm.total,\n      items: _vm.selectedItem.lines,\n      \"has-source\": _vm.hasSource || _vm.isClosed,\n      \"transaction-type\": \"sales\"\n    },\n    on: {\n      \"update:items\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"lines\", $event);\n      },\n      \"validate-balance\": () => _vm.validate(_vm.invoiceValidationTypes.balance)\n    }\n  })], 1), _c(\"b-col\", {\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"hr\")])], 1), _c(\"b-row\", {\n    directives: [{\n      name: \"show\",\n      rawName: \"v-show\",\n      value: _vm.$route.name === \"manufacturingExchangeOrder\",\n      expression: \"$route.name === 'manufact"
+        },
+        {
+          "term": "transactionDate",
+          "source": "save\n    }\n  }, [_c(\"b-row\", {\n    staticClass: \"my-2\"\n  }, [_c(\"b-col\", {\n    staticClass: \"border-end\",\n    attrs: {\n      md: \"12\"\n    }\n  }, [_c(\"div\", {\n    staticClass: \"row\"\n  }, [_vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-picker\", {\n    attrs: {\n      value: _vm.selectedItem.transactionDate,\n      \"label-text\": \"date\",\n      name: \"date\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"transactionDate\", $event);\n      }\n    }\n  })], 1) : _vm._e(), !_vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.getDate(_vm.selectedItem.transactionDate),\n      \"label-text\": \"date\",\n      disabled: \"\",\n      name: \"date\"\n    }\n  })], 1) : _vm._e(), _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.selectedItem.transactionTime,\n    "
+        },
+        {
+          "term": "transactionDate",
+          "source": "icClass: \"row\"\n  }, [_vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-picker\", {\n    attrs: {\n      value: _vm.selectedItem.transactionDate,\n      \"label-text\": \"date\",\n      name: \"date\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"transactionDate\", $event);\n      }\n    }\n  })], 1) : _vm._e(), !_vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.getDate(_vm.selectedItem.transactionDate),\n      \"label-text\": \"date\",\n      disabled: \"\",\n      name: \"date\"\n    }\n  })], 1) : _vm._e(), _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.selectedItem.transactionTime,\n      \"label-text\": \"transactionTime\",\n      name: \"transactionTime\",\n      readonly: \"\"\n    }\n  })], 1), _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field"
+        },
+        {
+          "term": "transactionDate",
+          "source": "e: \"date\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"transactionDate\", $event);\n      }\n    }\n  })], 1) : _vm._e(), !_vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.getDate(_vm.selectedItem.transactionDate),\n      \"label-text\": \"date\",\n      disabled: \"\",\n      name: \"date\"\n    }\n  })], 1) : _vm._e(), _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.selectedItem.transactionTime,\n      \"label-text\": \"transactionTime\",\n      name: \"transactionTime\",\n      readonly: \"\"\n    }\n  })], 1), _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      options: _vm.stores,\n      \"label-text\": \"store\",\n      field: \"select\",\n      rules: \"required\",\n      name: \"StoreId\",\n      value: _vm.selectedItem.storeId,\n      dir: _vm.isRight ? \"rtl\" : \"ltr\",\n      label: _"
+        },
+        {
+          "term": "manufacturing",
+          "source": "      return _vm.$set(_vm.selectedItem, \"lines\", $event);\n      },\n      \"validate-balance\": () => _vm.validate(_vm.invoiceValidationTypes.balance)\n    }\n  })], 1), _c(\"b-col\", {\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"hr\")])], 1), _c(\"b-row\", {\n    directives: [{\n      name: \"show\",\n      rawName: \"v-show\",\n      value: _vm.$route.name === \"manufacturingExchangeOrder\",\n      expression: \"$route.name === 'manufacturingExchangeOrder'\"\n    }]\n  }, [_c(\"b-col\", {\n    staticClass: \"d-flex justify-content-end sticky-bottom\",\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_vm.id || _vm.currentBranch.isMaster ? _c(\"b-button\", {\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"primary\",\n      disabled: _vm.selectedItem.lines.length <= 0\n    },\n    on: {\n      click: function ($event) {\n        return _vm.printManufacturingExchangeOrder(_vm.id);\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"print\")) + \" \")]) : _vm._e()], 1)], 1), _c(\"b-row\", {\n    directives: [{\n      name: \"show\",\n    "
+        },
+        {
+          "term": "manufacturing",
+          "source": ",\n      \"validate-balance\": () => _vm.validate(_vm.invoiceValidationTypes.balance)\n    }\n  })], 1), _c(\"b-col\", {\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"hr\")])], 1), _c(\"b-row\", {\n    directives: [{\n      name: \"show\",\n      rawName: \"v-show\",\n      value: _vm.$route.name === \"manufacturingExchangeOrder\",\n      expression: \"$route.name === 'manufacturingExchangeOrder'\"\n    }]\n  }, [_c(\"b-col\", {\n    staticClass: \"d-flex justify-content-end sticky-bottom\",\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_vm.id || _vm.currentBranch.isMaster ? _c(\"b-button\", {\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"primary\",\n      disabled: _vm.selectedItem.lines.length <= 0\n    },\n    on: {\n      click: function ($event) {\n        return _vm.printManufacturingExchangeOrder(_vm.id);\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"print\")) + \" \")]) : _vm._e()], 1)], 1), _c(\"b-row\", {\n    directives: [{\n      name: \"show\",\n      rawName: \"v-show\",\n      value: _vm.$route.name !== \"manufactur"
+        },
+        {
+          "term": "manufacturing",
+          "source": "led: _vm.selectedItem.lines.length <= 0\n    },\n    on: {\n      click: function ($event) {\n        return _vm.printManufacturingExchangeOrder(_vm.id);\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"print\")) + \" \")]) : _vm._e()], 1)], 1), _c(\"b-row\", {\n    directives: [{\n      name: \"show\",\n      rawName: \"v-show\",\n      value: _vm.$route.name !== \"manufacturingExchangeOrder\",\n      expression: \"$route.name !== 'manufacturingExchangeOrder'\"\n    }]\n  }, [_c(\"b-col\", {\n    staticClass: \"d-flex justify-content-end sticky-bottom\",\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_vm.id || _vm.currentBranch.isMaster ? _c(\"b-button\", {\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"primary\",\n      disabled: _vm.selectedItem.lines.length <= 0\n    },\n    on: {\n      click: function ($event) {\n        return _vm.print(_vm.id);\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"print\")) + \" \")]) : _vm._e(), _c(\"b-button\", {\n    directives: [{\n      name: \"permission\",\n      rawName: \"v-permission\",\n"
+        },
+        {
+          "term": "Manufacturing",
+          "source": "{\n    staticClass: \"d-flex justify-content-end sticky-bottom\",\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_vm.id || _vm.currentBranch.isMaster ? _c(\"b-button\", {\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"primary\",\n      disabled: _vm.selectedItem.lines.length <= 0\n    },\n    on: {\n      click: function ($event) {\n        return _vm.printManufacturingExchangeOrder(_vm.id);\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"print\")) + \" \")]) : _vm._e()], 1)], 1), _c(\"b-row\", {\n    directives: [{\n      name: \"show\",\n      rawName: \"v-show\",\n      value: _vm.$route.name !== \"manufacturingExchangeOrder\",\n      expression: \"$route.name !== 'manufacturingExchangeOrder'\"\n    }]\n  }, [_c(\"b-col\", {\n    staticClass: \"d-flex justify-content-end sticky-bottom\",\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_vm.id || _vm.currentBranch.isMaster ? _c(\"b-button\", {\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"primary\",\n      disabled: _vm.selectedItem.lines.length <= 0\n    },\n    on: {\n  "
+        },
+        {
+          "term": "Manufacturing",
+          "source": "\n      variant: \"primary\",\n      disabled: _vm.selectedItem.lines.length <= 0\n    },\n    on: {\n      click: function ($event) {\n        return _vm.print(_vm.id);\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"print\")) + \" \")]) : _vm._e(), _c(\"b-button\", {\n    directives: [{\n      name: \"permission\",\n      rawName: \"v-permission\",\n      value: \"addManufacturingOrders\",\n      expression: \"'addManufacturingOrders'\"\n    }],\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"primary\",\n      \"data-action-type\": \"saveAndPrint\",\n      disabled: _vm.selectedItem.isComplete || !_vm.selectedItem.sourceTransactionId && _vm.selectedItem.isPosted || !_vm.selectedItem.lines.length || _vm.valid === false\n    },\n    on: {\n      click: function ($event) {\n        return _vm.save(\"saveAndPrint\");\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"saveAndPrint\")) + \" \")]), _c(\"b-button\", {\n    directives: [{\n      name: \"permission\",\n      rawName: \"v-permission\",\n      value: \"addManufacturingOrders\",\n "
+        },
+        {
+          "term": "Manufacturing",
+          "source": "m.selectedItem.lines.length <= 0\n    },\n    on: {\n      click: function ($event) {\n        return _vm.print(_vm.id);\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"print\")) + \" \")]) : _vm._e(), _c(\"b-button\", {\n    directives: [{\n      name: \"permission\",\n      rawName: \"v-permission\",\n      value: \"addManufacturingOrders\",\n      expression: \"'addManufacturingOrders'\"\n    }],\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"primary\",\n      \"data-action-type\": \"saveAndPrint\",\n      disabled: _vm.selectedItem.isComplete || !_vm.selectedItem.sourceTransactionId && _vm.selectedItem.isPosted || !_vm.selectedItem.lines.length || _vm.valid === false\n    },\n    on: {\n      click: function ($event) {\n        return _vm.save(\"saveAndPrint\");\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"saveAndPrint\")) + \" \")]), _c(\"b-button\", {\n    directives: [{\n      name: \"permission\",\n      rawName: \"v-permission\",\n      value: \"addManufacturingOrders\",\n      expression: \"'addManufacturingOrders'\"\n "
+        }
+      ],
+      "documentFieldNames": [
+        "code",
+        "isOffline",
+        "transactionSource",
+        "transactionDate",
+        "notes",
+        "isPosted",
+        "postedVoucherId",
+        "transactionType",
+        "transactionChannel",
+        "sourceTransactionId",
+        "dealerId",
+        "onTheFlyDealerName",
+        "agentId",
+        "storeId",
+        "driverId",
+        "carId",
+        "projectId",
+        "total",
+        "discountPercentage",
+        "discountValue",
+        "netBeforeTaxes",
+        "totalTaxes",
+        "net",
+        "isComplete",
+        "lines"
+      ]
+    },
+    {
+      "reports": [
+        {
+          "definitions": [
+            {"title": "itemPriceOverallReport"},
+            {"title": "itemsMinimumReport"},
+            {"title": "itemsWithLimitExceededReport"},
+            {"title": "itemTransactionsTotalsReport"},
+            {"title": "itemTransactionsDetailsReport"},
+            {"title": "storeTransfersReport"},
+            {"title": "itemBarCodeReport"},
+            {"title": "storeBalanceReport"},
+            {"title": "storeEvalutionReport"},
+            {"title": "additionOrderReport"},
+            {"title": "StoreItemsTotalBalanceReport"},
+            {"title": "exchangeDestinationsReport"},
+            {"title": "qrCodeInvoiceReport"},
+            {"title": "inventoryReport"},
+            {"title": "damageAdjustmentReport"},
+            {"title": "itemStagnationReport"},
+            {"title": "itemReport"},
+            {"title": "carsBalancesReport"}
+          ],
+          "key": "itemsReports"
+        },
+        {
+          "definitions": [
+            {"title": "itemPriceOverallReport"},
+            {"title": "itemsMinimumReport"},
+            {"title": "itemsWithLimitExceededReport"},
+            {"title": "itemTransactionsTotalsReport"},
+            {"title": "itemTransactionsDetailsReport"},
+            {"title": "itemBarCodeReport"},
+            {"title": "storeBalanceReport"},
+            {"title": "storeEvalutionReport"},
+            {"title": "StoreItemsTotalBalanceReport"},
+            {"title": "qrCodeInvoiceReport"}
+          ],
+          "key": "itemsPlanReports"
+        },
+        {
+          "definitions": [
+            {"title": "itemPriceOverallReport"},
+            {"title": "itemsMinimumReport"},
+            {"title": "itemsWithLimitExceededReport"},
+            {"title": "itemTransactionsTotalsReport"},
+            {"title": "itemTransactionsDetailsReport"},
+            {"title": "storeTransfersReport"},
+            {"title": "itemBarCodeReport"},
+            {"title": "storeBalanceReport"},
+            {"title": "storeEvalutionReport"},
+            {"title": "additionOrderReport"},
+            {"title": "StoreItemsTotalBalanceReport"},
+            {"title": "exchangeDestinationsReport"},
+            {"title": "qrCodeInvoiceReport"},
+            {"title": "inventoryReport"},
+            {"title": "damageAdjustmentReport"},
+            {"title": "itemStagnationReport"},
+            {"title": "itemReport"}
+          ],
+          "key": "reports"
+        }
+      ],
+      "component": "",
+      "components": [],
+      "route": "/items-reports",
+      "visibleReportLabels": [
+        "تقرير اجمالي سعر الصنف",
+        "تقرير الحد الأدني للأصناف",
+        "تقرير الأصناف التي تعدت الحد الأدني",
+        "تقرير اجمالي الحركات علي الأصناف",
+        "تقرير حركة الأصناف تفصيلي",
+        "تقرير التحويلات المخزنية",
+        "تقرير باركود الأصناف",
+        "تقرير رصيد المخزن",
+        "تقرير تقييم المخزن",
+        "تقرير اذن الاستلام",
+        "تقرير اجمالي ارصدة الأصناف بالمخزن",
+        "تقرير جهات الصرف",
+        "تقرير QR كود الطاولات",
+        "تقرير الجرد",
+        "تقرير تسوية التوالف",
+        "تقرير ركود الاصناف",
+        "تقرير الاصناف"
+      ],
+      "renderExcerpts": [],
+      "documentFieldNames": []
+    }
+  ],
+  "scope": "Read-only form templates, field names and report catalogue definitions on ordinary Test",
+  "status": "Read-only screen discovery completed"
+}

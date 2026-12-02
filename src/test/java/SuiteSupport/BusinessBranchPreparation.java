@@ -217,6 +217,11 @@ public final class BusinessBranchPreparation {
                 .substring(0, 16);
     }
 
+    /** Non-mutating preflight: prove existing cleanup journals can be read before creating a branch. */
+    public static void verifyCostV2CleanupReadable(Path project) throws Exception {
+        BusinessBranchCleanup.pendingRecoveryFiles(project,"COST_V2_PREFLIGHT_NO_BRANCH");
+    }
+
     public static BranchProfile prepareCostV2(
             WebDriver driver, BusinessRunRequest request, Path project, Path output,
             Map<String,Object> settings) throws Exception {
@@ -224,13 +229,34 @@ public final class BusinessBranchPreparation {
                 "immediatelyUpdateItemBalanceOnPurch");
         var allowed=new java.util.HashSet<>(required);
         allowed.add("enableStorageTransferAcceptance");
+        allowed.add("negativeItemBalancePolicy");
+        allowed.add("enablePurchaseCosts");
+        allowed.addAll(Set.of("enableClosedPeriod","closedPeriodFromDate","closedPeriodToDate"));
         if (!settings.keySet().containsAll(required) || !allowed.containsAll(settings.keySet())
+                || settings.containsKey("enablePurchaseCosts")&&!(settings.get("enablePurchaseCosts") instanceof Boolean)
+                || settings.containsKey("negativeItemBalancePolicy")
+                    && !Set.of("None","Warning","Error").contains(settings.get("negativeItemBalancePolicy"))
                 || settings.containsKey("enableStorageTransferAcceptance")
                     && !(settings.get("enableStorageTransferAcceptance") instanceof Boolean)
                 || !Set.of("PricesAverage","LastPrice").contains(settings.get("costPricePolicy"))
                 || !(settings.get("immediatelyUpdateItemBalanceOnSales") instanceof Boolean)
                 || !(settings.get("immediatelyUpdateItemBalanceOnPurch") instanceof Boolean))
             throw new IllegalArgumentException("Invalid Cost V2 owned branch settings");
+        if(settings.containsKey("enableClosedPeriod")||settings.containsKey("closedPeriodFromDate")||settings.containsKey("closedPeriodToDate")){
+            boolean disabledWithoutDates=Boolean.FALSE.equals(settings.get("enableClosedPeriod"))
+                    &&!settings.containsKey("closedPeriodFromDate")&&!settings.containsKey("closedPeriodToDate");
+            if(!disabledWithoutDates){
+              if(!Boolean.TRUE.equals(settings.get("enableClosedPeriod")))throw new IllegalArgumentException("Explicit owned closed-period range required");
+              try{
+                var from=java.time.LocalDate.parse((String)settings.get("closedPeriodFromDate"));
+                var to=java.time.LocalDate.parse((String)settings.get("closedPeriodToDate"));
+                if(to.isBefore(from))throw new IllegalArgumentException("Owned closed-period dates reversed");
+              }catch(java.time.format.DateTimeParseException|ClassCastException|NullPointerException invalid){
+                throw new IllegalArgumentException("Owned closed-period ISO dates required",invalid);
+              }
+            }
+        }
+        verifyCostV2CleanupReadable(project);
         var original=BranchProfileReader.capture(driver,Duration.ofSeconds(60));
         verifyCreationOrigin(original.origin(),CostV2Target.origin());
         Path normalized=output.toAbsolutePath().normalize();
@@ -258,9 +284,17 @@ public final class BusinessBranchPreparation {
     }
 
     private static void verifyCostSettings(Map<String,Object> stored, Map<String,Object> expected) {
-        for (var field:expected.entrySet())
+        for (var field:expected.entrySet()) {
+            if(Set.of("closedPeriodFromDate","closedPeriodToDate").contains(field.getKey())){
+                Object value=stored.get(field.getKey());
+                // Native isAllowedPeriod explicitly truncates both bounds to complete days.
+                if(!(value instanceof String date)||date.length()<10||!date.substring(0,10).equals(field.getValue()))
+                    throw new IllegalStateException("Owned closed-period date readback differs: "+field.getKey());
+                continue;
+            }
             if (!Objects.equals(stored.get(field.getKey()),field.getValue()))
                 throw new IllegalStateException("Owned cost policy mismatch: "+field.getKey());
+        }
     }
 
     private static BranchProfile create(

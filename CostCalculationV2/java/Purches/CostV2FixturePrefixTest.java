@@ -4,6 +4,17 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public final class CostV2FixturePrefixTest {
+    @Test public void movementCleanupRetainsOwnedMastersAndResumableJournal()throws Exception{
+        var api=new PurchaseFixtureApiStub();var driver=api.driver();
+        var data=new PurchaseTestData(driver,"c05c05c0-127","COST_V2_TEST-");
+        var invoice=data.seedPurchase(1,"Purchases","2026-12-02","1","0");var unit=data.unit(1);
+        data.deleteOwnedMovements();
+        Assert.assertNull(data.read(invoice),"Cross-owner master cleanup must not begin while this owner's movement survives");
+        Assert.assertNotNull(data.read(unit),"Movement phase must retain owned masters for dependency ordering");
+        Assert.assertFalse(api.records.isEmpty());
+        var resumed=PurchaseTestData.resume(driver,"c05c05c0-127","COST_V2_TEST-");resumed.close();
+        Assert.assertTrue(api.records.isEmpty(),"Normal resumed cleanup must verify deleted movements and remove retained masters");
+    }
     @org.testng.annotations.Test
     public void linkedScopeCannotReplayTheFullLifecycleOrUseDirectPurchasing() {
         String before=System.getProperty("costv2.purchase.scope");

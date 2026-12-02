@@ -7,6 +7,70 @@ import org.testng.annotations.*;
 
 /** Fractional secondary-unit purchase reuses native purchase rows and owned journals. */
 public final class CostV2PurchaseUnitsTest {
+    @DataProvider public Object[][] factorChange()throws Exception{
+        return CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"unit-factor-history","unit-factor-final");
+    }
+    @Test(dataProvider="factorChange",groups={"cost-v2","unit-factor-history"})
+    @SuppressWarnings("unchecked")
+    public void changedMajorUnitFactorPreservesEarlierBaseUnitsAndUsesNewFactorOnce(String policy)throws Exception{
+        CostV2OwnedCase.run(policy,"unit-factor-history",c->{
+            String id="CV2-150";c.result.put("caseIds",List.of(id));var carton=c.data.unit(2);
+            var item=unitItem(c,carton,List.of(CostV2OwnedCase.stock(c.data.store(1),0,0)),"unit-factor-history");
+            String marker="COST_V2_TEST-factor-first-"+UUID.randomUUID().toString().substring(0,12);
+            var purchasePage=new CostV2PurchaseGaps(c).draft(item,marker,"1","100");chooseUnit(c,item,carton);
+            purchasePage.puQuantity(item.name(),"1");purchasePage.puSetLine(item.name(),"سعر الشراء","100");
+            var first=save(c,purchasePage,marker);var original=c.data.read(first);purchasePage.puDismiss();
+            Assert.assertEquals(CostV2OwnedCase.number(((Map<?,?>)((List<?>)original.get("lines")).getFirst()).get("unitConversionRate")).intValueExact(),10);
+            c.snapshot(item,1,"before-factor-change","10","10",id);
+            var productPage=new Plugin_ERP.System_Modules.Login.Products.AddProductsPage(c.driver);
+            productPage.prOpen(Plugin_ERP.Enums.Pages.ADDITEM);productPage.prSearch(item.name());productPage.prWaitRow(item.name());productPage.prEdit(item.name());
+            productPage.prTab("وحدات الصنف");
+            String row="//form//tr[.//td[contains(normalize-space(),'"+carton.name()+"')]]";
+            c.result.put("nativeSubUnitsAfterExistingPurchase",c.data.read(item).get("subUnits"));c.persist();
+            var edits=c.driver.findElements(org.openqa.selenium.By.xpath(row+"//*[local-name()='svg' and contains(@id,'-preview-icon')]"))
+                    .stream().filter(org.openqa.selenium.WebElement::isDisplayed).toList();
+            boolean nativeEdit=false;
+            if(edits.size()==1){
+                new org.openqa.selenium.interactions.Actions(c.driver).scrollToElement(edits.getFirst()).click().perform();
+                var factors=c.driver.findElements(org.openqa.selenium.By.cssSelector("form [data-title='معامل التحويل'] input[type='number']"))
+                        .stream().filter(org.openqa.selenium.WebElement::isDisplayed).toList();
+                if(factors.size()==1&&factors.getFirst().isEnabled()&&!Boolean.parseBoolean(factors.getFirst().getDomProperty("readOnly"))){
+                    productPage.AddTransUnit("12");
+                    String editLabel=Plugin_ERP.Util.VueComponentAccess.execute(c.driver,"return erpVue.root().$t('edit');").toString();
+                    productPage.prButton(editLabel);nativeEdit=true;c.result.put("unitFactorEditMode","Native existing-unit Edit and factor field");
+                }
+            }
+            var remove=c.driver.findElements(org.openqa.selenium.By.xpath(row+"//*[local-name()='svg' and contains(@class,'feather-trash')]"))
+                    .stream().filter(org.openqa.selenium.WebElement::isDisplayed).toList();
+            if(!nativeEdit){
+                if(!edits.isEmpty())throw new org.testng.SkipException("Existing-unit Edit locks its factor; published native contract hides Delete for isUsed units. No forced assignment or deletion/re-add while edit mode is active.");
+                if(remove.size()!=1)throw new org.testng.SkipException("Native unit-factor Edit/remove-readd path unavailable; preserved subunit metadata, no forced assignment");
+                var originalUnit=(Map<?,?>)((List<?>)c.data.read(item).get("subUnits")).getFirst();
+                new org.openqa.selenium.interactions.Actions(c.driver).scrollToElement(remove.getFirst()).click().perform();
+                productPage.prSubunit(carton.name(),originalUnit.get("barcode").toString(),"12");c.result.put("unitFactorEditMode","Native remove/re-add in the item draft, without editing the old purchase");
+            }
+            productPage.prCapture(item.name());
+            try{productPage.prSave();new org.openqa.selenium.support.ui.WebDriverWait(c.driver,java.time.Duration.ofSeconds(35)).until(d->!productPage.prSaves().isEmpty());productPage.prSettled();}
+            finally{
+                for(var saved:productPage.prSaves())c.data.track("Items",saved.get("id"),item.name(),(Map<String,Object>)saved.get("values"));
+                if(productPage.prSaves().isEmpty())c.data.recoverAttemptedItems(productPage.prAttempts());
+                c.result.put("unitFactorMasterAttempts",productPage.prAttempts());c.persist();
+            }
+            Assert.assertEquals(productPage.prSaves().size(),1,productPage.prSaveErrors());Assert.assertEquals(productPage.prSaves().getFirst().get("id"),item.id());
+            var afterMaster=c.data.read(item);var unit=(Map<?,?>)((List<?>)afterMaster.get("subUnits")).getFirst();
+            Assert.assertEquals(unit.get("unitId"),carton.id());Assert.assertEquals(CostV2OwnedCase.number(unit.get("conversionRate")).intValueExact(),12);
+            var firstAfter=c.data.read(first);c.result.put("purchaseBeforeFactorChange",original);c.result.put("oldPurchaseAfterFactorChange",firstAfter);
+            Assert.assertTrue(CostV2SourceDocument.differences(original,firstAfter).isEmpty(),"Existing purchase financial/base-unit conversion changed with master factor");
+            c.snapshot(item,1,"old-base-quantity-preserved","10","10",id);
+            marker="COST_V2_TEST-factor-second-"+UUID.randomUUID().toString().substring(0,12);
+            purchasePage=new CostV2PurchaseGaps(c).draft(item,marker,"1","120");chooseUnit(c,item,carton);
+            purchasePage.puQuantity(item.name(),"1");purchasePage.puSetLine(item.name(),"سعر الشراء","120");
+            var second=save(c,purchasePage,marker);var latest=c.data.read(second);c.result.put("newPurchaseWithFactor12",latest);
+            Assert.assertEquals(CostV2OwnedCase.number(((Map<?,?>)((List<?>)latest.get("lines")).getFirst()).get("unitConversionRate")).intValueExact(),12);
+            c.result.put("unitFactorRuleBasis","User: earlier major unit factor10 means10 purchased base units; new factor12 applies once to new major-unit purchase.10+12=22 base units,value100+120=220,unit10 under both policies");
+            c.snapshot(item,1,"unit-factor-final","22","10",id);
+        });
+    }
     @DataProvider public Object[][] cartonChain()throws Exception{
         return CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"carton-piece-transfer","carton-piece-transfer-final");
     }

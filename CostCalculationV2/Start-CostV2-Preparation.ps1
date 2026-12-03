@@ -7,7 +7,8 @@ param(
 )
 $ErrorActionPreference='Stop'
 $taskSourceRoot=Split-Path -Parent $PSScriptRoot
-$taskRuntimeRoot=Join-Path $taskSourceRoot ('target/cost-v2-isolated-runtime/'+[guid]::NewGuid().ToString())
+$taskRuntimeRelative='target/cost-v2-isolated-runtime/'+[guid]::NewGuid().ToString()
+$taskRuntimeRoot=Join-Path $taskSourceRoot $taskRuntimeRelative
 $taskJdkCandidates=@($env:JAVA_HOME)
 $taskJdkCandidates+=@(Get-ChildItem -LiteralPath (Join-Path $env:USERPROFILE '.jdks') -Directory -ErrorAction SilentlyContinue | Sort-Object Name -Descending | ForEach-Object FullName)
 $taskJdkHome=$taskJdkCandidates | Where-Object { $_ -and (Test-Path -LiteralPath (Join-Path $_ 'release')) -and (Test-Path -LiteralPath (Join-Path $_ 'bin/jar.exe')) -and (Select-String -LiteralPath (Join-Path $_ 'release') -Pattern '^JAVA_VERSION="21[."]' -Quiet) } | Select-Object -First 1
@@ -29,12 +30,17 @@ $taskDescriptor=@{purpose='COST_V2_ISOLATED_PREPARATION';sourceRoot=$taskSourceR
 $taskRequest=@{testClass=$TestClass;method=$Method;policy=$Policy;variant=$Variant} | ConvertTo-Json
 [IO.File]::WriteAllText((Join-Path $taskRuntimeRoot 'runtime.json'),$taskDescriptor,$taskEncoding)
 [IO.File]::WriteAllText((Join-Path $taskRuntimeRoot 'request.json'),$taskRequest,$taskEncoding)
-foreach ($taskSnapshot in @(@('test-classes','tests.jar'),@('classes','main.jar'))) {
-    & (Join-Path $taskJdkBin 'jar.exe') --create --file (Join-Path $taskRuntimeRoot ('lib/'+$taskSnapshot[1])) -C (Join-Path $taskSourceRoot ('target/cost-v2-workspace/'+$taskSnapshot[0])) .
-    if ($LASTEXITCODE -ne 0) { throw 'Compiled class snapshot failed; runtime retained' }
-}
+# Keep native Java arguments relative: the inherited working directory supports Unicode,
+# while this Windows Java toolchain converts non-ASCII command-line paths to question marks.
+Push-Location -LiteralPath $taskSourceRoot
+try {
+    foreach ($taskSnapshot in @(@('test-classes','tests.jar'),@('classes','main.jar'))) {
+        & (Join-Path $taskJdkBin 'jar.exe') --create --file ($taskRuntimeRelative+'/lib/'+$taskSnapshot[1]) -C ('target/cost-v2-workspace/'+$taskSnapshot[0]) .
+        if ($LASTEXITCODE -ne 0) { throw 'Compiled class snapshot failed; runtime retained' }
+    }
+} finally { Pop-Location }
 $taskDependencies=(Get-Content -LiteralPath (Join-Path $taskSourceRoot 'target/cost-v2-workspace/classpath.txt') -Raw).Trim()
-$taskClasspath=(Join-Path $taskRuntimeRoot 'lib/tests.jar')+';'+(Join-Path $taskRuntimeRoot 'lib/main.jar')+';'+$taskDependencies
+$taskClasspath='lib/tests.jar;lib/main.jar;'+$taskDependencies
 $taskMode=if ($PrepareOnly) {'--check'} else {'--run'}
 Push-Location -LiteralPath $taskRuntimeRoot
 try {

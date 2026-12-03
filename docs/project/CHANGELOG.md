@@ -1,8 +1,24 @@
 # Project knowledge changelog
 
+## 2026-12-03 — Verified workspace relocation and GitHub backup
+
+Explicit user authorization backed up the Desktop checkout at ef891df6 before transport repair. Reconciled latest cost work with destination Studio/Allure/failure-diagnostic changes while preserving both histories. Restored and individually checked125,419 missing local files (849,393,800 bytes), preserved12,978 destination extras, and verified64 source links;60 were recreated, including5 obsolete runtime aliases retargeted to the already installed dependency cache. The cost launcher now passes relative jar/classpath arguments so native Java tools work under the Arabic project path. 70 cost,3 desktop and5 report/failure local contracts passed; latest sources compile and frozen preparation succeeds without ERP access. All7 original damaged files and the retained manufacturing journal preserve their hashes. No application recovery, historical result rewrite, source deletion, integration, email or CI. Current workspace: G:\مشاريعى\Plugin_ERP; historical analysis baseline is unchanged.
+
+## 2026-12-03 — Offline cleanup failure diagnosis
+
+Reviewed the two recent Smoke rounds without application access. The latest round's retained worker-store journal proves `Stores` deletion returned HTTP 500 with an entity-save failure; dependent account records correctly remained pending. The database-level cause is unavailable in this QA evidence, so this is not classified as a verified QA deletion-order bug or a successful cleanup. User explicitly selected local diagnosis/fixes only and declined live recovery. Added categorized child-failure evidence (endpoint/status only, no raw exception content) and a specific Studio message for future store-service failures. Eight focused TestNG contracts passed. Existing completion markers, journals, application records and historical outcomes remain unchanged. Historical analysis baseline unchanged; no live replay, cleanup, email or CI.
+
+## 2026-12-03 — Allure CLI launch from copied Windows path
+
+At unchanged HEAD `72f1fdeae9f31c62c2ab1d1ad58aa7778ba4360c`, reproduced local report-generation failure in the existing Studio Allure integration test. Windows `allure.bat` expanded the copied project's non-ASCII path into a native Java classpath that could not load the CLI. Windows report generation and detached opening now invoke the installed `io.qameta.allure.CommandLine` directly with project-relative paths. Non-Windows launch behavior remains unchanged. Three focused Allure integration tests passed; the saved `bcbd2be1-560b-42d1-acf6-475ec9b9263e` results generated a nonempty single-file HTML report. No live test replay, external cleanup, report email, commit, push or CI. Existing results, cleanup journals and the failed generation evidence were retained. Running Studio processes require a restart to load this code; active rounds were not interrupted.
+
 ## 2026-12-03 — Isolated cost deployment continuation
 
 Added durable manufacturing borrowed-reference ownership with five offline boundary contracts; unchanged ownership guard and separate deletion lists. Recorded explicit2346 target authorization, archived15055 target and preserved its zero-cost failure. First2346 manufacturing matched cost20/total80 but retained exact store/account fixtures after native server500 deletion. Prepared correct consumed-row native preview binding from current orders source.70 local contracts passed;225 mapped IDs/120 contexts/106 families/14 applicable unmapped remain source counts. No integration, Git/CI, application edits, broad recovery or baseline advance; original seven damaged files remain preserved.
+
+## 2026-12-03 — Copied-workspace Studio launch paths
+
+At unchanged HEAD `72f1fdeae9f31c62c2ab1d1ad58aa7778ba4360c`, fixed local Studio startup and child-run launch on a non-ASCII Windows workspace path. The failed Smoke round stopped while parsing its damaged request path, before application access. Preserve that original round and its unconfirmed outcome. The launcher now uses relative project classpath entries; `DesktopRunProcess` normalizes child path arguments and JVM path properties against the inherited project directory. Five focused TestNG contracts passed, including launching a real child JVM with request/output paths and preview/replay properties. No ERP access, external data writes, cleanup, email, commit, push or CI execution. Historical analysis baseline unchanged; unrelated existing changes retained.
 
 ## 2026-11-30 — ERP coverage handover continuation
 

@@ -6144,5 +6144,78 @@
       }
     ],
     "note": "Current focused continuation only; earlier chronological entries remain dated evidence, not current status"
+  },
+  "local_studio_path_fix_20261203": {
+    "head": "72f1fdeae9f31c62c2ab1d1ad58aa7778ba4360c",
+    "baseline_advanced": false,
+    "scope": "Copied G drive workspace only; local Studio startup and child launch path transport",
+    "failure": "Native Java argument conversion damaged non-ASCII absolute request/output paths before BusinessStabilityChild could read its request",
+    "fix": "Relative project classpath in PowerShell launcher; normalize child launch path and JVM path property arguments relative to inherited project working directory",
+    "verification": "Five focused TestNG tests passed, including a real child JVM file-read/property-path contract; no external application access",
+    "failed_run_retained": "bed13927-09f9-46e9-8f5b-f0a9c6d9b70f",
+    "live_smoke_reexecuted": false
+  },
+  "local_allure_path_fix_20261203": {
+    "head": "72f1fdeae9f31c62c2ab1d1ad58aa7778ba4360c",
+    "baseline_advanced": false,
+    "scope": "Copied workspace Allure generation and opening only",
+    "reproduction": "Existing StudioAllureReportTest failed when Windows batch launcher expanded non-ASCII absolute CLI classpath",
+    "fix": "Launch installed Allure Java main class directly with project-relative lib/result/output arguments on Windows; retain non-Windows launcher behavior",
+    "verification": "Three Allure integration tests passed including previews, completed report caching and result immutability. Existing run bcbd2be1-560b-42d1-acf6-475ec9b9263e report generated successfully.",
+    "live_tests_reexecuted": false,
+    "results_and_recovery_journals_preserved": true,
+    "studio_restart_required": true
+  },
+  "cleanup_diagnosis_20261203": {
+    "baseline_advanced": false,
+    "scope": "Offline evidence review and local diagnostics only; user declined live recovery",
+    "last_run": "f93c3f03-8afc-4349-9c05-69439592d0fc",
+    "confirmed_failure": "Owned worker store delete returned HTTP 500 with entity-save error; dependent accounts retained",
+    "uncertainty": "The backend database cause is not available in QA logs; no live probe or replay performed",
+    "local_change": "Save categorized endpoint and HTTP status without raw sensitive exception text; show specific store-service failure instead of generic blocked message for future rounds",
+    "verification": "8 focused TestNG contracts passed; historical completion state and recovery journals unchanged",
+    "recovery_performed": false,
+    "studio_restart_required": true
+  },
+  "workspace_migration_verified_20261203": {
+    "source": "C:\\Users\\pcx\\Desktop\\Plugin_ERP",
+    "currentWorkspace": "G:\\مشاريعى\\Plugin_ERP",
+    "sourceBackupCommit": "ef891df642b62baf48a2139d2ee160183385948c",
+    "currentBranch": "codex/verified-migration-20261203",
+    "baselineAdvanced": false,
+    "sourceFileInventory": 943953,
+    "initialDestinationFileInventory": 831512,
+    "missingFilesRestoredAndVerified": 125419,
+    "missingBytes": 849393800,
+    "remainingMissing": 0,
+    "originalDestinationExtrasPreserved": 12978,
+    "sourceLinksVerified": 64,
+    "linksRecreated": 60,
+    "removedVersionSpecificRuntimeAliasesReplaced": 5,
+    "unexpectedStrongDifferences": 0,
+    "verificationMethod": "SHA256 for source/config/recovery and owned runtime evidence; size/timestamp inventory for generated caches/reports; every originally missing file individually rechecked",
+    "originalDamagedFilesPreserved": 7,
+    "retainedManufacturingJournalHashVerified": true,
+    "localVerification": {
+      "costContractsPassed": 70,
+      "desktopLaunchContractsPassed": 3,
+      "allureAndFailureContractsPassed": 5,
+      "compilePassed": true,
+      "isolatedPrepareOnlyPassed": true,
+      "logs": [
+        "target/migration-final-cost-local-20261203.log",
+        "target/migration-desktop-tests-20261203.log",
+        "target/migration-final-shared-tests-20261203.log",
+        "target/migration-final-compile-20261203.log",
+        "target/migration-final-runtime-check-20261203.log"
+      ]
+    },
+    "originalSourceRetained": true,
+    "externalRecoveryPerformed": false,
+    "liveErpTestsStarted": false,
+    "credentialsRemainLocal": true,
+    "integrationAuthorized": false,
+    "historicalRuntimeNote": "Historical runtime descriptors and journals retain original paths/context as evidence. Fresh isolated runtime preparation is verified from the new root; no historical recovery context was rewritten.",
+    "concurrentChanges": "Preserved and included existing destination Studio path, Allure CLI and sanitized cleanup-failure diagnostics; no other task source was overwritten"
   }
 }

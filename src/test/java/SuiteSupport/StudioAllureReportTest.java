@@ -74,6 +74,20 @@ public final class StudioAllureReportTest {
         Assert.expectThrows(IllegalStateException.class, () -> reports.prepare("../outside", true));
     }
 
+    @Test
+    public void generatesReportInsideTheCopiedProjectWithoutChangingResults() throws Exception {
+        Path runs = Files.createDirectories(Path.of("target", "allure-path-contract-" + UUID.randomUUID()))
+                .toAbsolutePath().normalize();
+        String id = UUID.randomUUID().toString();
+        Path results = Files.createDirectories(runs.resolve(id).resolve("allure-results"));
+        result(results, "local-path", "passed");
+        String original = Files.readString(results.resolve("local-path-result.json"));
+        Path report = new StudioAllureReport(runs).prepare(id);
+        Assert.assertTrue(Files.size(report) > 0);
+        Assert.assertTrue(Files.readString(report).toLowerCase().contains("<html"));
+        Assert.assertEquals(Files.readString(results.resolve("local-path-result.json")), original);
+    }
+
     private static void result(Path folder, String id, String status) throws Exception {
         Files.writeString(
                 folder.resolve(id + "-result.json"),

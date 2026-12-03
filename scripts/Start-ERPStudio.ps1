@@ -83,9 +83,10 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Java runner preparation failed.' }
     $studioBuild = Join-Path (Get-Location) $studioBuildRelative
     $studioDependencies = (Get-Content -LiteralPath (Join-Path $studioBuild 'classpath.txt') -Raw).Trim()
-    $studioClasspath = @((Join-Path $studioBuild 'test-classes'), (Join-Path $studioBuild 'classes'), $studioDependencies) -join [IO.Path]::PathSeparator
+    # Use relative classpath entries so native Java arguments survive non-ASCII project paths.
+    $studioClasspath = @((Join-Path $studioBuildRelative 'test-classes'), (Join-Path $studioBuildRelative 'classes'), $studioDependencies) -join [IO.Path]::PathSeparator
     Write-Host 'Keep this window open while ERP Studio is running.'
-    $studioArgs = if ($NoOpen) { @('--no-open') } else { @() }
+    $studioArgs = @(if ($NoOpen) { '--no-open' })
     $studioWorkspaceArgs = if ($CostV2) { @('-Dcostv2.localOnly=true', '-Dreport.mail.enabled=false') } else { @() }
     & java '-Dfile.encoding=UTF-8' @studioWorkspaceArgs -cp $studioClasspath SuiteSupport.ReactStudioServer @studioArgs
     exit $LASTEXITCODE

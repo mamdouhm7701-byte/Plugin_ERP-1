@@ -195,6 +195,7 @@ public final class BusinessStabilityChild {
                             ? 2
                             : testng.getStatus() == 0 ? 0 : 1;
         } catch (Exception | AssertionError failure) {
+            StudioRunFailure.save(output, failure);
             System.err.println(
                     "Stability round stopped: "
                             + failure.getClass().getSimpleName()

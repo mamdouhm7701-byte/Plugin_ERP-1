@@ -6,7 +6,7 @@
       "module": "التكلفة والمخزون",
       "kind": "حزمة مركزة",
       "activities": [],
-      "count": 105,
+      "count": 106,
       "methods": [
         "CostCalculationV2.BranchLockProbe#lockedFieldsSurviveNativeListReturn",
         "Purches.CostV2BranchIsolationTest#sameOwnedItemKeepsBranchAndWarehouseCostsSeparateAfterSourceEdit",
@@ -60,6 +60,7 @@
         "Purches.CostV2ManufacturingGapsTest#twoManufacturingLevelsConsumeEachComponentOnce",
         "Purches.CostV2ManufacturingGapsTest#zeroOutputPreservesComponentsAndProductCost",
         "Purches.CostV2ManufacturingIntegrationTest#rawHistoricalPriceChangeReconcilesManufacturingTransferReturnAndExactCount",
+        "Purches.CostV2ManufacturingViewTest#nativeConsumedMaterialViewReconcilesOwnedManufacturingWithoutClaimingUnqualifiedPrint",
         "Purches.CostV2MasterHistoryStudyTest#changedBomDefinitionUsesNewConsumptionWithoutInventingHistoricalRecalculation",
         "Purches.CostV2NativeReopenTest#currentCostSurvivesNativeReopenAndRefresh",
         "Purches.CostV2NegativeCasesTest#exchangeAndDamageCannotExceedStockWhenNegativeIsPrevented",

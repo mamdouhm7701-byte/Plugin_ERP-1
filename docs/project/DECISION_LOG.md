@@ -1,5 +1,9 @@
 # Decisions, risks and open questions
 
+## 2026-12-03 — Cost deployment target and strict manufacturing ownership
+
+Explicit user instruction moved isolated cost execution to test.plugin-erp.com:2346 after expected deployment. Original15055 evidence/target revision remains separate; engine/version qualification and integration remain false. Manufacturing's blank notes require durable proof of borrowed purchase-owned masters, checked against original profile/context/journal and live identity; parents never enter child cleanup and FixtureOwnership is unchanged.70 local contracts passed. On2346, output4@20/value80 and raw92@10 matched, while native consumed-view identity was unqualified. Exact owned store deletion returned HTTP500; three fixtures/branch retained, full case not passed. Native orders source confirms consumed view uses a separate ManufacturingExchangeOrder row ID. Corrected source/store-linked navigation is prepared and compiled, not live replayed over completed financial phases. Further mutating selections requiring store cleanup await server diagnosis/qualified cleanup; no forced deletion. See CostCalculationV2/CONTINUATION_R6.md and evidence/manufacturing-2346-matched-cost-retained-store-r6.json.
+
 ## 2026-11-30 — Bulk, dashboard and replay contracts
 
 - Retained source binding (`salesTotal`) and POS screenshot evidence show that bulk total sales includes VAT: independently calculated pre-tax 300 / VAT 45 appears as sales 345 and payment 345. Compare this field to the independent invoice net; continue checking VAT, zero discount, payments and unchanged source documents exactly. This establishes only the prepared no-discount recipes, not every discount/tax policy.

@@ -1,5 +1,9 @@
 # Project knowledge changelog
 
+## 2026-12-03 — Isolated cost deployment continuation
+
+Added durable manufacturing borrowed-reference ownership with five offline boundary contracts; unchanged ownership guard and separate deletion lists. Recorded explicit2346 target authorization, archived15055 target and preserved its zero-cost failure. First2346 manufacturing matched cost20/total80 but retained exact store/account fixtures after native server500 deletion. Prepared correct consumed-row native preview binding from current orders source.70 local contracts passed;225 mapped IDs/120 contexts/106 families/14 applicable unmapped remain source counts. No integration, Git/CI, application edits, broad recovery or baseline advance; original seven damaged files remain preserved.
+
 ## 2026-11-30 — ERP coverage handover continuation
 
 Resumed at unchanged HEAD `4b2848231d1565c38acb55af9689f9e0e3268c4d`; historical baseline `a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a` retained. No HR work, commit, push, CI or application-source change. Legacy subscription readback passed five invocations and unconfigured SnaPos readback passed three, each with confirmed cleanup. Bulk POS/restaurant exact and inclusive ranges passed independent net/VAT/payment checks; initial empty-result NPEs are automation defects, not application failures. Native empty-warning acknowledgement and zero/null-payment handling now support focused failed-case replays. Quantity entry reuses the existing bounded native text helper instead of an unguarded click.

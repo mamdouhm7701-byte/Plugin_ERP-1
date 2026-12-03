@@ -14,7 +14,7 @@ $taskJdkHome=$taskJdkCandidates | Where-Object { $_ -and (Test-Path -LiteralPath
 if (!$taskJdkHome) { throw 'Configured Java 21 toolchain is unavailable' }
 $taskJdkBin=Join-Path $taskJdkHome 'bin'
 $taskTarget=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'target.json') -Raw | ConvertFrom-Json
-if ($taskTarget.mode -ne 'preparation' -or $taskTarget.origin -ne 'http://test.plugin-erp.com:15055' -or $taskTarget.integrationAuthorized) { throw 'Explicit ordinary-Test preparation target required' }
+if ($taskTarget.mode -ne 'preparation' -or $taskTarget.origin -notin @('http://test.plugin-erp.com:15055','http://test.plugin-erp.com:2346') -or !$taskTarget.authorization -or $taskTarget.integrationAuthorized) { throw 'Explicit authorized isolated cost target required' }
 $taskCatalog=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'catalog.json') -Raw | ConvertFrom-Json
 if (!($taskCatalog.entries[0].methods -contains ($TestClass+'#'+$Method))) { throw 'Selection is not in the isolated cost catalogue' }
 foreach ($taskChild in @('lib','config/branch-profiles','src/main','CostCalculationV2','target')) {

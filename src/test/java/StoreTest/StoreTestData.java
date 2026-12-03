@@ -30,7 +30,7 @@ final class StoreTestData implements AutoCloseable {
     private static final String BRANCH_STORE_LINK = "StoreBranchStoreMembership";
     private final List<Map<String, Object>> uncertainDocuments = new ArrayList<>();
     private final TestSupport.OwnedFixtureState<Record> state;
-
+    final CostOwnedReferences costReferences;
     StoreTestData(WebDriver driver) {
         this(driver, UUID.randomUUID().toString().substring(0, 12), "QA-ST-");
     }
@@ -54,6 +54,7 @@ final class StoreTestData implements AutoCloseable {
                 Plugin_ERP.Util.VueComponentAccess.execute(
                         driver, "return erpVue.root().$store.getters['app/currentBranch'].id");
         api = new StoreFixtureApi(driver, origin, sessionBranchId);
+        costReferences = new CostOwnedReferences(java.nio.file.Path.of("target"), suffix, origin, sessionBranchId);
         state =
                 new TestSupport.OwnedFixtureState<>(
                         new TestSupport.FixtureRecoveryJournal.Location(
@@ -70,13 +71,11 @@ final class StoreTestData implements AutoCloseable {
                         MASTERS,
                         TestSupport.FixtureAttemptCapture.Policy.WAREHOUSE_MOVEMENTS);
     }
-
     /** Resume only an explicitly chosen journal, in its original tenant and branch. */
     @SuppressWarnings("unchecked")
     static StoreTestData resume(WebDriver driver, String suffix) throws java.io.IOException {
         return resume(driver, suffix, "QA-ST-");
     }
-
     static StoreTestData resume(WebDriver driver, String suffix, String prefix) throws java.io.IOException {
         if (!suffix.matches("[a-f0-9]{8}-[a-f0-9]{3}"))
             throw new IllegalArgumentException("Invalid warehouse journal ID");
@@ -84,7 +83,6 @@ final class StoreTestData implements AutoCloseable {
         data.state.resume();
         return data;
     }
-
     private int scenarioSequence;
     private String scenarioScope = "";
 
@@ -298,9 +296,11 @@ final class StoreTestData implements AutoCloseable {
     }
 
     boolean owns(Record record, Map<String, Object> stored) {
-        return TestSupport.FixtureOwnership.owns(prefix, MOVEMENTS, record, stored, created);
+        var references = new ArrayList<Record>(created);
+        if (prefix.equals("COST_V2_TEST-") && record.endpoint().equals("ManufacturingOrders"))
+            references.addAll(costReferences.verified(this::read));
+        return TestSupport.FixtureOwnership.owns(prefix, MOVEMENTS, record, stored, references);
     }
-
     @SuppressWarnings("unchecked")
     void rememberAttempts(
             List<Map<String, Object>> attempts, List<Map<String, Object>> saves, String marker) {

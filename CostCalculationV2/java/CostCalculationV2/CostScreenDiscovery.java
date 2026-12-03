@@ -19,7 +19,7 @@ public final class CostScreenDiscovery {
         try {
             driver=CostV2Session.open();
             var routes=args.length==0?List.of("storage-transfer/new","purch-invoice/new","manufacturing-order/new","items-reports","return-sales/new","return-purch/new"):List.of(args);
-            if(!Set.of("storage-transfer/new","purch-invoice/new","manufacturing-order/new","items-reports","return-sales/new","return-purch/new","Items/new","inventory/new","inventory","invoice/new","exchange-order/new","warehouses","view/0").containsAll(routes))
+            if(!Set.of("storage-transfer/new","purch-invoice/new","manufacturing-order/new","items-reports","return-sales/new","return-purch/new","Items/new","inventory/new","inventory","invoice/new","exchange-order/new","warehouses","view/0","orders").containsAll(routes))
                 throw new IllegalArgumentException("Only explicitly reviewed read-only discovery routes allowed");
             for(String route:routes) {
                 driver.get(CostV2Session.ORIGIN+"/#/"+route);
@@ -57,7 +57,7 @@ public final class CostScreenDiscovery {
                     }
                     const pageFunctions=[];
                     for(const group of ['computed','methods'])for(const [key,value] of Object.entries(vm.$options[group]||{}))
-                      if(typeof value==='function'&&(/save|validat|confirm|unit|component|source|exchange|reopen|cancel|close|inventory/i.test(key)||/isActive|costPrice|sourceTransactionId|transactionDate|negativeItemBalancePolicy|immediatelyUpdateItemBalance|conversionRate|requiredQuantity|subUnits/.test(String(value))))
+                      if(typeof value==='function'&&(/save|validat|confirm|unit|component|source|exchange|manufactur|view|edit|print|getData|reopen|cancel|close|inventory/i.test(key)||/isActive|costPrice|sourceTransactionId|transactionDate|negativeItemBalancePolicy|immediatelyUpdateItemBalance|conversionRate|requiredQuantity|subUnits/.test(String(value))))
                         pageFunctions.push({group,key,source:String(value).slice(0,9000)});
                     if(r.path==='/view/0')for(const hook of ['created','mounted']){
                       const hooks=Array.isArray(vm.$options[hook])?vm.$options[hook]:[vm.$options[hook]];
@@ -65,6 +65,7 @@ public final class CostScreenDiscovery {
                     }
                     return {route:r.path,component:vm.$options.name||'',unboundTemplateProbe:r.path==='/view/0',recordEvidenceQualified:false,
                       unboundPageRender:r.path==='/view/0'?source.slice(0,26000):null,
+                      listTemplateRender:r.path==='/orders'?source.slice(0,40000):null,
                       documentFieldNames:primitiveKeys,renderExcerpts:excerpts,reports,components,pageFunctions,
                       visibleReportLabels:[...document.querySelectorAll('li.nav-item-report')].filter(e=>e.getClientRects().length).map(e=>e.innerText.trim())};
                     """));

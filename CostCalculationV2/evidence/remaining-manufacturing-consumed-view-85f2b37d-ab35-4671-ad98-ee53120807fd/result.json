@@ -1,0 +1,106 @@
+{
+  "costPolicy": "PricesAverage",
+  "discountLevel": "TRANSACTION",
+  "transferAcceptanceRequired": false,
+  "codeFingerprintEvidence": "target/run/code-fingerprint.json",
+  "errorType": "AssertionError",
+  "differences": [
+    "CV2-200 saved sale cost/quantity",
+    "consumed-view-product-before stock/cost"
+  ],
+  "outputManufacturingOrder": {
+    "transactionType": "Manufacturing",
+    "code": "1",
+    "notes": "",
+    "createdUserName": "admin",
+    "isPosted": false,
+    "exchangeDestinationType": 0,
+    "id": "e3bb1c5a09e40204",
+    "lines": [{
+      "lineSerial": 1,
+      "unitEnglishName": "COST_V2_TEST-unit-1-a29edbef-516",
+      "quantity": 4,
+      "salesPrice": 100,
+      "costPrice": 0,
+      "storeId": "efc7718810c158bc",
+      "itemArabicName": "COST_V2_TEST-case-1-consumed-view-product-a29edbef-516",
+      "itemId": "654c0af1e0d18823",
+      "total": 0,
+      "mainUnitBarcode": "STd0e868307a16493bb1071de272ca3ff1",
+      "price": 0,
+      "unitConversionRate": 1,
+      "unitId": "7c7ca7ca3b3cc324",
+      "unitArabicName": "COST_V2_TEST-unit-1-a29edbef-516",
+      "itemEnglishName": "COST_V2_TEST-case-1-consumed-view-product-a29edbef-516"
+    }],
+    "storeId": "efc7718810c158bc",
+    "transactionDate": "2026-12-03T00:00:00",
+    "transactionTime": "00:00:00"
+  },
+  "ownedBranchProfile": "business-c025ac34d791c56a",
+  "steps": [
+    {
+      "phase": "saved-sale-cost",
+      "actualUnitCost": 0,
+      "numericalStatus": "Mismatch",
+      "expectedUnitCost": 20,
+      "actualCOGS": 0,
+      "caseIds": ["CV2-200"],
+      "documentId": "e3bb1c5a09e40204",
+      "expectedCOGS": 80
+    },
+    {
+      "phase": "consumed-view-raw-before",
+      "derivedInventoryValue": 920,
+      "itemId": "4ec1a0dc37149641",
+      "actualUnitCost": 10,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "10",
+      "actualQuantity": 92,
+      "expectedQuantity": "92",
+      "caseIds": ["CV2-200"],
+      "warehouse": 1
+    },
+    {
+      "phase": "consumed-view-product-before",
+      "derivedInventoryValue": 0,
+      "itemId": "654c0af1e0d18823",
+      "actualUnitCost": 0,
+      "numericalStatus": "Mismatch",
+      "expectedUnitCost": "20",
+      "actualQuantity": 4,
+      "expectedQuantity": "4",
+      "caseIds": ["CV2-200"],
+      "warehouse": 1
+    },
+    {
+      "phase": "manufacturing-consumed-view-observed",
+      "reason": "Native consumed-material view did not resolve one owned raw-material document from the output identity. No guessed endpoint substitution or report pass.",
+      "caseIds": ["CV2-200"],
+      "numericalStatus": "Observed",
+      "status": "Blocked"
+    }
+  ],
+  "taxPolicy": "NetBased",
+  "journal": "a29edbef-516",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-02: prepare cost cases on the ordinary test domain; choose the verification target after the developer change is deployed.",
+    "v2Qualified": false,
+    "verificationTarget": null,
+    "origin": "http://test.plugin-erp.com:15055",
+    "integrationAuthorized": false
+  },
+  "scenario": "manufacturing-consumed-view",
+  "cleanup": "Completed",
+  "ownedBranchId": "33caa99fdaa45e02",
+  "sourceWorkspace": "C:\\Users\\pcx\\Desktop\\Plugin_ERP",
+  "directPurchases": true,
+  "branchCleanup": "Completed or no owned branch created",
+  "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\b5e1f578-f88b-4cef-816c-06aa4890616c",
+  "caseIds": ["CV2-200"],
+  "runEvidence": "target/run",
+  "directSales": true,
+  "purchaseCostsEnabled": false,
+  "status": "Incomplete or failed; inspect per-phase evidence"
+}

@@ -1452,7 +1452,9 @@
         "notExecuted": true,
         "noPlaceholderTestAdded": true,
         "affectedRecoveryStillHeld": true,
-        "businessExpectedResultUnchanged": true
+        "businessExpectedResultUnchanged": true,
+        "currentNativeContractEvidenceR6": "screen-contract-discovery-48a11bfd-ee9a-48d6-b7e0-ed0861b9357c",
+        "currentRemainingDependencyR6": "Published ManufacturingExchangeOrders consumed-material view is distinct from output/BOM. Current render exposes Print but no native Save action or waste field. Template-only view/0 does not qualify editing a real owned consumed line or waste allocation."
       },
       "automationStatus": "لم تربط بأتمتة بعد",
       "executionStatusOnPreparationTarget": "لم يسجل تنفيذ يدوي كامل؛ أدلة الأتمتة مستقلة",
@@ -8904,7 +8906,9 @@
         "notExecuted": true,
         "noPlaceholderTestAdded": true,
         "affectedRecoveryStillHeld": true,
-        "businessExpectedResultUnchanged": true
+        "businessExpectedResultUnchanged": true,
+        "currentNativeContractEvidenceR6": "screen-contract-discovery-48a11bfd-ee9a-48d6-b7e0-ed0861b9357c",
+        "currentRemainingDependencyR6": "Published ManufacturingExchangeOrders consumed-material view is distinct from output/BOM. Current render exposes Print but no native Save action or waste field. Template-only view/0 does not qualify editing a real owned consumed line or waste allocation."
       },
       "automationStatus": "لم تربط بأتمتة بعد",
       "executionStatusOnPreparationTarget": "لم يسجل تنفيذ يدوي كامل؛ أدلة الأتمتة مستقلة",
@@ -9715,7 +9719,23 @@
       "automationStatus": "توجد أتمتة مرتبطة؛ اكتمال تغطية كل خطوة يحتاج مراجعة",
       "executionStatusOnPreparationTarget": "لم يسجل تنفيذ يدوي كامل؛ أدلة الأتمتة مستقلة",
       "historicalStatus": "Not Executed",
-      "currentAutomationEvidence": [],
+      "currentAutomationEvidence": [
+        {
+          "scenario": "confirmed-pending-delete",
+          "caseIds": [
+            "CV2-124"
+          ],
+          "costPolicy": "LastPrice",
+          "status": "Scoped numerical checks matched",
+          "cleanup": "Completed",
+          "branchCleanup": "Completed or no owned branch created",
+          "numericalPhases": 1,
+          "numericalMismatches": 0,
+          "nativeBlocked": 0,
+          "evidence": "evidence/remaining-confirmed-pending-delete-466d4947-6462-4789-829a-d74a89d151a8/result.json",
+          "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\bb0155c0-4a4b-456d-aac9-2cf33aba1eef"
+        }
+      ],
       "historicalEvidence": [],
       "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات."
     },
@@ -12483,7 +12503,9 @@
         "notExecuted": true,
         "noPlaceholderTestAdded": true,
         "affectedRecoveryStillHeld": true,
-        "businessExpectedResultUnchanged": true
+        "businessExpectedResultUnchanged": true,
+        "currentNativeContractEvidenceR6": "screen-contract-discovery-6288809f-2b1f-4c86-b972-207d36584da7",
+        "currentRemainingDependencyR6": "Published purchase item columns contain quantity/price/discount/cost, not an editable tax-rate field. An owned historical invoice rate editor or dedicated tax context remains required; never change shared company15% rates or relabel item-master exemption as invoice-rate editing."
       },
       "automationStatus": "لم تربط بأتمتة بعد",
       "executionStatusOnPreparationTarget": "لم يسجل تنفيذ يدوي كامل؛ أدلة الأتمتة مستقلة",
@@ -12857,7 +12879,9 @@
         "notExecuted": true,
         "noPlaceholderTestAdded": true,
         "affectedRecoveryStillHeld": true,
-        "businessExpectedResultUnchanged": true
+        "businessExpectedResultUnchanged": true,
+        "currentNativeContractEvidenceR6": "screen-contract-discovery-6288809f-2b1f-4c86-b972-207d36584da7",
+        "currentRemainingDependencyR6": "Published purchase item columns contain quantity/price/discount/cost, not an editable tax-rate field. An owned historical invoice rate editor or dedicated tax context remains required; never change shared company15% rates or relabel item-master exemption as invoice-rate editing."
       },
       "automationStatus": "لم تربط بأتمتة بعد",
       "executionStatusOnPreparationTarget": "لم يسجل تنفيذ يدوي كامل؛ أدلة الأتمتة مستقلة",
@@ -13233,7 +13257,9 @@
         "notExecuted": true,
         "noPlaceholderTestAdded": true,
         "affectedRecoveryStillHeld": true,
-        "businessExpectedResultUnchanged": true
+        "businessExpectedResultUnchanged": true,
+        "currentNativeContractEvidenceR6": "screen-contract-discovery-6288809f-2b1f-4c86-b972-207d36584da7",
+        "currentRemainingDependencyR6": "Published purchase item columns contain quantity/price/discount/cost, not an editable tax-rate field. An owned historical invoice rate editor or dedicated tax context remains required; never change shared company15% rates or relabel item-master exemption as invoice-rate editing."
       },
       "automationStatus": "لم تربط بأتمتة بعد",
       "executionStatusOnPreparationTarget": "لم يسجل تنفيذ يدوي كامل؛ أدلة الأتمتة مستقلة",
@@ -15389,8 +15415,8 @@
       "requirement": "COST-V2-BR-11",
       "revision": "MANUAL-r6-20261202",
       "scopeStatus": "IN_SCOPE",
-      "ruleSource": null,
-      "designStatus": "مجهزة للتنفيذ اليدوي",
+      "ruleSource": "confirmed-rules-20261202.json",
+      "designStatus": "جاهزة مشروطة بحسم قاعدة أو دعم",
       "objective": "التحقق من مطابقة تقرير التصنيع مع مطابقة الرصيد والتكلفة والأثر على المصادر التابعة.",
       "preconditions": [
         "استخدم دومين التست العادي للتجهيز فقط؛ لا تنسب أي نتيجة إلى تعديل V2 قبل نشره واختيار هدف التحقق.",
@@ -15398,8 +15424,8 @@
         "سجل سياسة التكلفة والضريبة ووضع الصرف والوحدة والفترة المالية قبل التنفيذ؛ الترحيل التلقائي معطل في الفرع المملوك إلا إذا كانت الحالة تختبره صراحةً.",
         "نفذ المقارنة تحت متوسط التكلفة وآخر سعر حيث ينطبقان، دون ضرب أبعاد لا تؤثر في الحالة أو إعادة توليفة مكتملة بلا سبب."
       ],
-      "testData": "صَنّع 4 بتكلفة وحدة 110 من خامين؛ افتح تقرير التصنيع لنفس الفرع والمخزن.",
-      "expectedResult": "التقرير يعرض إنتاج 4 واستهلاك 8 و 12 وقيمة 440 ؛ لا يكتفي الاختبار بوجود صف أو عنوان التقرير.",
+      "testData": "عرّف منتجًا يستهلك وحدتين خام لكل ناتج، والخام 100 بتكلفة 10 ؛ صَنّع 4 ، ثم افتح عرض خامات التصنيع الأصلي المرتبط بأمر التجربة وطابق هوية الخام ووحدته وكميته وتكلفته وإجماليه المعروض. افحص التقرير المطبوع فقط بعد تأهيل ربطه وأعمدته.",
+      "expectedResult": "الخام المتبقي 92 بتكلفة 10 والمنتج 4 بتكلفة 20 ؛ خامات الأمر 8 بالوحدة الأصلية، تكلفة الوحدة 10 وإجمالي 80. العرض للقراءة لا يغير الأرصدة أو الصنف الرقابي. إذا لم تثبت علاقة معرف أمر التصنيع بعرض الخامات أو غابت أعمدة التكلفة تسجل فجوة تأهيل؛ معرفة اسم قالب الطباعة وحدها لا تثبت مطابقة التقرير المطبوع، وتظل تغطيته جزئية حتى قراءة محتواه.",
       "steps": [
         {
           "action": "افتح الشاشة المعنية في فرع التجربة وتحقق من المخزن والصنف والوحدة والفترة والصلاحية.",
@@ -15416,8 +15442,8 @@
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
-          "action": "صَنّع 4 بتكلفة وحدة 110 من خامين؛ افتح تقرير التصنيع لنفس الفرع والمخزن.",
-          "expected": "التقرير يعرض إنتاج 4 واستهلاك 8 و 12 وقيمة 440 ؛ لا يكتفي الاختبار بوجود صف أو عنوان التقرير.",
+          "action": "عرّف منتجًا يستهلك وحدتين خام لكل ناتج، والخام 100 بتكلفة 10 ؛ صَنّع 4 ، ثم افتح عرض خامات التصنيع الأصلي المرتبط بأمر التجربة وطابق هوية الخام ووحدته وكميته وتكلفته وإجماليه المعروض. افحص التقرير المطبوع فقط بعد تأهيل ربطه وأعمدته.",
+          "expected": "الخام المتبقي 92 بتكلفة 10 والمنتج 4 بتكلفة 20 ؛ خامات الأمر 8 بالوحدة الأصلية، تكلفة الوحدة 10 وإجمالي 80. العرض للقراءة لا يغير الأرصدة أو الصنف الرقابي. إذا لم تثبت علاقة معرف أمر التصنيع بعرض الخامات أو غابت أعمدة التكلفة تسجل فجوة تأهيل؛ معرفة اسم قالب الطباعة وحدها لا تثبت مطابقة التقرير المطبوع، وتظل تغطيته جزئية حتى قراءة محتواه.",
           "number": 3,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
@@ -15437,27 +15463,17 @@
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         }
       ],
-      "openQuestions": [],
-      "automationMethods": [],
-      "automationReadiness": null,
-      "remainingFinancialOracle": null,
+      "openQuestions": [
+        "معرف قالب الطباعة ManufacturingExchangeOrder-ar ظاهر في البرنامج، لكن ربط التقرير المطبوع وأعمدته وهويات صفوفه يحتاج تأهيلًا؛ عرض الخامات ليس بديلًا صامتًا للتقرير."
+      ],
+      "automationMethods": [
+        "Purches.CostV2ManufacturingViewTest.nativeConsumedMaterialViewReconcilesOwnedManufacturingWithoutClaimingUnqualifiedPrint"
+      ],
+      "automationReadiness": "PARTIAL_BEHAVIOR_STUDY_VALUATION_ORACLE_UNCONFIRMED",
+      "remainingFinancialOracle": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
       "existingBlockedAutomation": null,
-      "automationPreparationDependency": {
-        "category": "NATIVE_REPORT_CARD_CONTRACT",
-        "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
-        "reason": "تتوفر تقارير حركة/ربح/تقييم مؤهلة، لكن لا يوجد عقد صفوف وأعمدة موثق لربط كارت الصنف التفصيلي أو تقرير التصنيع بكميات المكونات المطلوبة.",
-        "requiredToProceed": "تحديد التقرير ومفاتيح فلاتره وأعمدته وهويات سطور المصدر؛ وجود عنوان أو صف وحده لا يثبت المطابقة.",
-        "sourceEvidence": [
-          "CostCalculationV2/java/Purches/CostV2HistoryReportGapsTest.java",
-          "src/main/java/Plugin_ERP/System_Modules/Login/Coverage/ReportCataloguePage.java"
-        ],
-        "notImplemented": true,
-        "notExecuted": true,
-        "noPlaceholderTestAdded": true,
-        "affectedRecoveryStillHeld": true,
-        "businessExpectedResultUnchanged": true
-      },
-      "automationStatus": "لم تربط بأتمتة بعد",
+      "automationPreparationDependency": null,
+      "automationStatus": "توجد أتمتة مرتبطة؛ اكتمال تغطية كل خطوة يحتاج مراجعة",
       "executionStatusOnPreparationTarget": "لم يسجل تنفيذ يدوي كامل؛ أدلة الأتمتة مستقلة",
       "historicalStatus": "Not Executed",
       "currentAutomationEvidence": [],
@@ -16652,7 +16668,23 @@
       "automationStatus": "توجد أتمتة مرتبطة؛ اكتمال تغطية كل خطوة يحتاج مراجعة",
       "executionStatusOnPreparationTarget": "لم يسجل تنفيذ يدوي كامل؛ أدلة الأتمتة مستقلة",
       "historicalStatus": "Not Executed",
-      "currentAutomationEvidence": [],
+      "currentAutomationEvidence": [
+        {
+          "scenario": "owned-closed-period-purchase",
+          "caseIds": [
+            "CV2-216"
+          ],
+          "costPolicy": "LastPrice",
+          "status": "Scoped numerical checks matched",
+          "cleanup": "Completed",
+          "branchCleanup": "Completed or no owned branch created",
+          "numericalPhases": 2,
+          "numericalMismatches": 0,
+          "nativeBlocked": 0,
+          "evidence": "evidence/remaining-owned-closed-period-purchase-00a6225c-beb8-4595-b4b5-b4aad0438c03/result.json",
+          "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\3f5ac65e-a0cd-4895-af55-5d0a383dc6c8"
+        }
+      ],
       "historicalEvidence": [],
       "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات."
     },

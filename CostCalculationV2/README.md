@@ -1,6 +1,6 @@
 # Isolated Cost V2 workspace
 
-Cost automation remains isolated from general ERP/HR Maven, Studio and CI selection. Integration is prohibited until the user explicitly instructs it. Ordinary Test target: http://test.plugin-erp.com:15055 in preparation mode; no V2 activation/fix qualification is claimed.
+Cost automation remains isolated from general ERP/HR Maven, Studio and CI selection. Integration is prohibited until the user explicitly instructs it. Current authorized target: http://test.plugin-erp.com:2346 after the user's2026-12-03 deployment report; engine/version qualification remains unconfirmed. Prior15055 preparation evidence is retained separately.
 
 Use Start-CostV2-Studio.cmd for isolated Studio. `mvn -Pcost-v2-workspace test` selects offline local-contracts-testng.xml only. Canonical live suite: cost-stock-v2-testng.xml; compatibility adapter ID: suites/features/cost-stock-v2-testng.xml. Java package names preserve existing fixture access; sources live under java/.
 
@@ -9,7 +9,9 @@ Prior r5 source checkpoint:85 contexts/71 method families,170 of248 checklist ID
 
 ## Current r6 continuation
 
-Latest user rules and source state supersede dated counts below: see CONTINUATION_R6.md, confirmed-rules-20261202.json, results.json/confirmedRulesContinuationR6 and source-checkpoint-r6-20261202.json. Current catalogue:119 contexts/105 families,224 mapped IDs of248;239 IDs are applicable after7 temporary concrete exclusions and2 unsupported cross-branch transfers.15 applicable IDs remain unmapped. Several new mappings are explicitly partial behavioral studies, not completed financial coverage. Manual r6 retains all248 source IDs and null manual actuals; exact r5 is archived.
+Current execution target changed by explicit user instruction on2026-12-03 to http://test.plugin-erp.com:2346 after reported cost deployment. target.json carries a new deployment context so old-port results remain historical and are not deployment verification. Engine/version qualification is still unconfirmed; no integration is authorized. The former15055 target configuration is archived at revisions/target-before-2346-deployment-20261203.json.
+
+Latest user rules and source state supersede dated counts below: see CONTINUATION_R6.md, confirmed-rules-20261202.json, results.json/confirmedRulesContinuationR6 and source-checkpoint-r6-20261202.json. Current catalogue:120 contexts/106 families,225 mapped IDs of248;239 IDs are applicable after7 temporary concrete exclusions and2 unsupported cross-branch transfers.14 applicable IDs remain unmapped. Several new mappings are explicitly partial behavioral studies, not completed financial coverage. Manual r6 retains all248 source IDs and null manual actuals; exact r5 is archived.
 
 Use Start-CostV2-Preparation.ps1 for one explicit ordinary-Test preparation selection in a fresh runtime. Its independent durable journals/branch registry and shared no-repeat evidence avoid loading damaged historical journals. Preserve every runtime for recovery; no affected historical recovery/replay, CI, Git or integration is included. Current live outcomes are per-runtime evidence, separate from source counts and V2 qualification.
 

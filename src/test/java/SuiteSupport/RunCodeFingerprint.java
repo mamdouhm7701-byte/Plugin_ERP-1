@@ -57,7 +57,7 @@ public final class RunCodeFingerprint {
                     "StoreTest/CostV2TransferAcceptance", "StoreTest/TransferWorkflow",
                     "StoreTest/CostV2AuditPages", "StoreTest/CostV2MultiComponentManufacturing",
                     "Purches/CostV2OwnedCase", "Purches/CostV2SourceDocument", "Purches/CostV2ConfirmedRulesTest", "Purches/CostV2ConfirmedDeletionTest", "Purches/CostV2PurchaseExpensesTest", "Purches/CostV2StocktakingChainTest", "Purches/CostV2MasterHistoryStudyTest", "Purches/CostV2BranchPolicyStudyTest", "Purches/CostV2ManufacturingIntegrationTest",
-                    "Purches/CostV2NegativeCasesTest", "Purches/CostV2NegativeCoverStudyTest", "Purches/CostV2DateBehaviorStudyTest", "Purches/CostV2LinkedSourceGuardTest", "Purches/CostV2PendingTransferTest", "Purches/CostV2BranchIsolationTest", "Purches/CostV2ReceiptTransferChainTest", "Purches/CostV2IndirectSalesTest", "Purches/CostV2TaxPolicyStudyTest", "Purches/CostV2ClosedPeriodTest", "Purches/CostV2RemainingCasesTest", "Invoice/CostV2SalesEdits",
+                    "Purches/CostV2NegativeCasesTest", "Purches/CostV2NegativeCoverStudyTest", "Purches/CostV2DateBehaviorStudyTest", "Purches/CostV2LinkedSourceGuardTest", "Purches/CostV2PendingTransferTest", "Purches/CostV2BranchIsolationTest", "Purches/CostV2ReceiptTransferChainTest", "Purches/CostV2IndirectSalesTest", "Purches/CostV2TaxPolicyStudyTest", "Purches/CostV2ClosedPeriodTest", "Purches/CostV2ManufacturingViewTest", "Purches/CostV2RemainingCasesTest", "Invoice/CostV2SalesEdits",
                     "Purches/CostV2LatestPurchase", "Purches/CostV2ChainedTransfers",
                     "Purches/CostV2PurchaseBoundaries", "Purches/CostV2PurchaseNumericControl",
                     "Purches/CostV2ExecutionIndex", "Purches/CostV2GapCasesTest",
@@ -80,7 +80,7 @@ public final class RunCodeFingerprint {
                     "StoreTest/CostV2InventoryLifecycle", "StoreTest/CostV2Stocktaking",
                     "main:Plugin_ERP/System_Modules/Login/StoreModel/StocktakingDraftPage",
                     "Purches/PurchaseTestData",
-                    "Invoice/SalesWorkflow", "StoreTest/StoreTestData",
+                    "Invoice/SalesWorkflow", "StoreTest/StoreTestData", "StoreTest/CostOwnedReferences",
                     "SuiteSupport/BusinessBranchPreparation", "SuiteSupport/BusinessBranchCleanup")) {
                 String resource = name.startsWith("main:") ? name.substring(5) : name;
                 Path sourcePath = project.resolve((name.startsWith("main:") ? "src/main/java/" : "src/test/java/") + resource + ".java");

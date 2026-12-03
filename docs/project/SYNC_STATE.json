@@ -5530,8 +5530,18 @@
     "focusedCheckpoint": "CostCalculationV2/source-checkpoint-r6-20261202.json",
     "baselineAdvanced": false,
     "manualRevision": "MANUAL-r6-20261202",
-    "mappedManualIds": 224,
-    "remainingApplicableUnmappedCount": 15,
+    "executionTarget": {
+      "mode": "preparation",
+      "origin": "http://test.plugin-erp.com:2346",
+      "authorization": "User instruction on 2026-12-03: continue isolated cost execution at http://test.plugin-erp.com:2346/#/login after reported cost deployment; preserve isolation, no integration.",
+      "v2Qualified": false,
+      "verificationTarget": "http://test.plugin-erp.com:2346",
+      "deploymentContext": "user-reported-cost-deployment-20261203-port2346",
+      "deploymentQualification": "User reports expected deployment; runtime behavior and engine/version confirmation remain separate evidence",
+      "integrationAuthorized": false
+    },
+    "mappedManualIds": 225,
+    "remainingApplicableUnmappedCount": 14,
     "partialFinancialOracleIds": [
       "CV2-057",
       "CV2-059",
@@ -5551,11 +5561,35 @@
       "CV2-177",
       "CV2-183",
       "CV2-188",
+      "CV2-200",
       "CV2-230"
     ],
     "integrationAuthorized": false,
     "liveFinancialExecution": true,
     "runtimeResults": [
+      {
+        "evidence": "evidence/isolated-runtime-052f88e6-2454-4e69-a3eb-43242d128a4a/result.json",
+        "request": {
+          "method": "nativeConsumedMaterialViewReconcilesOwnedManufacturingWithoutClaimingUnqualifiedPrint",
+          "variant": "",
+          "testClass": "Purches.CostV2ManufacturingViewTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\052f88e6-2454-4e69-a3eb-43242d128a4a",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": true,
+        "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
+      },
       {
         "evidence": "evidence/isolated-runtime-0eb551cd-3251-4f9e-b91b-1af39bbf8019/result.json",
         "request": {
@@ -5948,6 +5982,29 @@
         "status": "SCOPED_CHECKS_PASSED"
       },
       {
+        "evidence": "evidence/isolated-runtime-b5e1f578-f88b-4cef-816c-06aa4890616c/result.json",
+        "request": {
+          "method": "nativeConsumedMaterialViewReconcilesOwnedManufacturingWithoutClaimingUnqualifiedPrint",
+          "variant": "",
+          "testClass": "Purches.CostV2ManufacturingViewTest",
+          "policy": "PricesAverage"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\b5e1f578-f88b-4cef-816c-06aa4890616c",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": false,
+        "status": "FAILED"
+      },
+      {
         "evidence": "evidence/isolated-runtime-b90d4878-15e1-4d22-ae3e-c830e623c72f/result.json",
         "request": {
           "method": "genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance",
@@ -6015,6 +6072,52 @@
         "passed": 1,
         "cleanupIncomplete": false,
         "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-ebc151bb-c504-4107-9000-019837bcab5c/result.json",
+        "request": {
+          "method": "nativeConsumedMaterialViewReconcilesOwnedManufacturingWithoutClaimingUnqualifiedPrint",
+          "variant": "",
+          "testClass": "Purches.CostV2ManufacturingViewTest",
+          "policy": "PricesAverage"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\ebc151bb-c504-4107-9000-019837bcab5c",
+        "origin": "http://test.plugin-erp.com:2346",
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": true,
+        "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-ed807303-0e96-4571-b2a7-0931518aa166/result.json",
+        "request": {
+          "method": "nativeConsumedMaterialViewReconcilesOwnedManufacturingWithoutClaimingUnqualifiedPrint",
+          "variant": "",
+          "testClass": "Purches.CostV2ManufacturingViewTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\ed807303-0e96-4571-b2a7-0931518aa166",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": true,
+        "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
       },
       {
         "evidence": "evidence/isolated-runtime-fcc3f12b-c642-4863-9a08-99387c3d03a8/result.json",

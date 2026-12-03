@@ -2,6 +2,16 @@
   "purpose": "Prevent replay of observed financial phases while retaining incomplete/failed original outcomes",
   "exclusions": [
     {
+      "scenario": "manufacturing-consumed-view",
+      "policy": "LastPrice",
+      "origin": "http://test.plugin-erp.com:15055",
+      "mode": "preparation",
+      "evidence": "remaining-manufacturing-consumed-view-31b4a586-345c-4489-8b82-09201e893190/result.json",
+      "reason": "ManufacturingOrders/3dafd340dac7d274 was saved with empty notes before the child lacked proof of purchase-owned masters. Original journals and branch are retained. Ownership adapter correction must not create the same manufacturing again to replace the failure; no financial pass is claimed.",
+      "fullCasePassed": false,
+      "resumeRequires": "Exact existing-record qualification/recovery plan; no automatic full-scenario replay"
+    },
+    {
       "scenario": "negative-day-cost-CV2-104",
       "policy": "LastPrice",
       "origin": "http://test.plugin-erp.com:15055",

@@ -1,8 +1,14 @@
 # Cost V2 handoff — 2026-11-30
 
+## Current target — 2026-12-03
+
+Latest outcome:2346 manufacturing Average cost20/total80 matched; native consumed view remained blocked and store deletion returned500. Exact store/accounts/branch retained; full case not passed. Correct source-linked consumed-row navigation is now prepared from published native orders/editItem/preview contracts, compiled but not live replayed. Further mutating selections needing store cleanup await diagnosis of the server inner exception. Evidence: manufacturing-2346-matched-cost-retained-store-r6.json. No old financial phase is replayed merely to replace a failure.
+
+User explicitly moved execution to http://test.plugin-erp.com:2346/#/login after expected cost deployment. Current target.json carries that authorization and a distinct deployment context; expected deployment is not confirmed engine/version qualification. Cost remains isolated with no integration.70 local contracts passed. Manufacturing ownership now proves borrowed item/store from original parent journals and live identity, without adding borrowed masters to cleanup or changing FixtureOwnership. Prior15055 manufacturing output cost0 versus20 is a preserved financial failure with completed cleanup; see CONTINUATION_R6.md for exact runtimes and current2346 qualification outcome.
+
 ## Current continuation — r6, 2026-12-02
 
-User resumed independent ordinary-Test preparation. The historical stop/layout/count statements below are retained as dated context, not a current stop instruction. Current source:119 isolated contexts/105 method families,224 mapped manual IDs,15 applicable unmapped and9 user exclusions. Several mappings remain explicit partial studies. Current outcomes, financial failures, retained expense dependency and cleanup evidence are in CONTINUATION_R6.md, results.json/confirmedRulesContinuationR6 and source-checkpoint-r6-20261202.json. No integration, Git/CI, developer deployment qualification or damaged-journal recovery. Current manual actual fields remain null; runtime results are separate.
+User resumed independent ordinary-Test preparation. The historical stop/layout/count statements below are retained as dated context, not a current stop instruction. Current source:120 isolated contexts/106 method families,225 mapped manual IDs,14 applicable unmapped and9 user exclusions. Several mappings remain explicit partial studies. Current outcomes, financial failures, retained expense dependency and cleanup evidence are in CONTINUATION_R6.md, results.json/confirmedRulesContinuationR6 and source-checkpoint-r6-20261202.json. No integration, Git/CI, developer deployment qualification or damaged-journal recovery. Current manual actual fields remain null; runtime results are separate.
 
 ## Current layout — 2026-12-02
 

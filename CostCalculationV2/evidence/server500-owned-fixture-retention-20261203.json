@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-03",
+  "origin": "http://test.plugin-erp.com:15055",
+  "scope": "Ordinary-Test isolated owned preparation",
+  "caseId": "CV2-200",
+  "runtime": "052f88e6-2454-4e69-a3eb-43242d128a4a",
+  "evidence": "evidence/remaining-manufacturing-consumed-view-2ad217fe-fd42-4e59-8b3c-642684cb30c5/result.json",
+  "failure": "HTTP500 updating own branch-store membership before any item/manufacturing financial check;normal cleanup also HTTP500 on owned store/unit/categories",
+  "rootCauseConfirmed": false,
+  "financialPhasesExecuted": 0,
+  "cleanup": "Dependencies retained",
+  "branchCleanup": "Retained",
+  "retainedBranchId": "18f139b464a062d1",
+  "originalJournal": "target/cost-v2-isolated-runtime/052f88e6-2454-4e69-a3eb-43242d128a4a/target/purchase-fixtures/c4e4bb2f-266.json",
+  "journalSha256": "68b8e4bfb3636a8a56a5825fa9a733f78f75de2a9643b9f3fcf7a08f2139ff01",
+  "userContinuation": "User on2026-12-03 reports server restored and requests continue;new independent preparation allowed,no old interrupted/damaged recovery inferred",
+  "recoveryReplayed": false,
+  "integrationAuthorized": false
+}

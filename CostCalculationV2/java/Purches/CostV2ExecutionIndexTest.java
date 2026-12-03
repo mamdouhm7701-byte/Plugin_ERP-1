@@ -43,7 +43,8 @@ public final class CostV2ExecutionIndexTest {
         Assert.assertEquals(pending.length,1);Assert.assertEquals(pending[0][0],"LastPrice");
         Assert.assertFalse(CostV2ExecutionIndex.completed(evidence,"different","PricesAverage","final"));
         Assert.assertEquals(new JSONObject(Files.readString(folder.resolve("result.json"))).getString("cleanup"),"Dependencies retained");
-        result.getJSONObject("executionTarget").put("origin",SuiteSupport.CostV2Target.HISTORICAL_ORIGIN);
+        result.getJSONObject("executionTarget").put("origin",SuiteSupport.CostV2Target.origin().equals(SuiteSupport.CostV2Target.HISTORICAL_ORIGIN)
+                ?SuiteSupport.CostV2Target.ORDINARY_TEST_ORIGIN:SuiteSupport.CostV2Target.HISTORICAL_ORIGIN);
         Files.writeString(folder.resolve("result.json"),result.toString());
         Assert.assertEquals(CostV2ExecutionIndex.pending(evidence,"scope","final").length,2,
                 "Old-domain terminal phases must not count as execution on ordinary Test");

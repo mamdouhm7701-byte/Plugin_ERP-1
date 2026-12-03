@@ -123,6 +123,7 @@
       "CV2-197",
       "CV2-198",
       "CV2-199",
+      "CV2-200",
       "CV2-201",
       "CV2-203",
       "CV2-204",
@@ -142,10 +143,10 @@
       "CV2-231",
       "CV2-232"
     ],
-    "newManualCount": 134,
-    "newMethods": 89,
-    "canonicalContexts": 119,
-    "canonicalMethodFamilies": 105,
+    "newManualCount": 135,
+    "newMethods": 90,
+    "canonicalContexts": 120,
+    "canonicalMethodFamilies": 106,
     "localContractsPassed": 54,
     "liveRun": "cb090d57-e0e9-4185-aaec-7db93b0b78f7",
     "integration": false,
@@ -159,7 +160,7 @@
     ],
     "newlyLinkedManualCount": 79,
     "localContractsLog": "target/cost-remaining89-current-local-20261202.log",
-    "mappedBaseIds": 224,
+    "mappedBaseIds": 225,
     "liveSummary": {
       "passed": 2,
       "failed": 1,
@@ -916,6 +917,66 @@
         "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\0f78acdb-c439-40c2-84d3-99a1bda427cf"
       },
       {
+        "scenario": "manufacturing-consumed-view",
+        "caseIds": [
+          "CV2-200"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Dependencies retained",
+        "branchCleanup": "Retained",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-manufacturing-consumed-view-2ad217fe-fd42-4e59-8b3c-642684cb30c5/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\052f88e6-2454-4e69-a3eb-43242d128a4a"
+      },
+      {
+        "scenario": "manufacturing-consumed-view",
+        "caseIds": [
+          "CV2-200"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Dependencies retained",
+        "branchCleanup": "Retained",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-manufacturing-consumed-view-31b4a586-345c-4489-8b82-09201e893190/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\ed807303-0e96-4571-b2a7-0931518aa166"
+      },
+      {
+        "scenario": "manufacturing-consumed-view",
+        "caseIds": [
+          "CV2-200"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 3,
+        "numericalMismatches": 2,
+        "nativeBlocked": 1,
+        "evidence": "evidence/remaining-manufacturing-consumed-view-85f2b37d-ab35-4671-ad98-ee53120807fd/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\b5e1f578-f88b-4cef-816c-06aa4890616c"
+      },
+      {
+        "scenario": "manufacturing-consumed-view",
+        "caseIds": [
+          "CV2-200"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Partial: completed numerical checks matched; native actions blocked",
+        "cleanup": "Dependencies retained",
+        "branchCleanup": "Retained",
+        "numericalPhases": 3,
+        "numericalMismatches": 0,
+        "nativeBlocked": 1,
+        "evidence": "evidence/remaining-manufacturing-consumed-view-bc9b371a-c2a8-4f1f-9073-b0991cd92052/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\ebc151bb-c504-4107-9000-019837bcab5c"
+      },
+      {
         "scenario": "manufacturing-negative-raw",
         "caseIds": [
           "CV2-113"
@@ -1413,7 +1474,6 @@
       "CV2-161",
       "CV2-166",
       "CV2-171",
-      "CV2-200",
       "CV2-214",
       "CV2-215",
       "CV2-217",
@@ -1445,7 +1505,9 @@
           "notExecuted": true,
           "noPlaceholderTestAdded": true,
           "affectedRecoveryStillHeld": true,
-          "businessExpectedResultUnchanged": true
+          "businessExpectedResultUnchanged": true,
+          "currentNativeContractEvidenceR6": "screen-contract-discovery-48a11bfd-ee9a-48d6-b7e0-ed0861b9357c",
+          "currentRemainingDependencyR6": "Published ManufacturingExchangeOrders consumed-material view is distinct from output/BOM. Current render exposes Print but no native Save action or waste field. Template-only view/0 does not qualify editing a real owned consumed line or waste allocation."
         },
         "scopeStatus": "IN_SCOPE"
       },
@@ -1520,7 +1582,9 @@
           "notExecuted": true,
           "noPlaceholderTestAdded": true,
           "affectedRecoveryStillHeld": true,
-          "businessExpectedResultUnchanged": true
+          "businessExpectedResultUnchanged": true,
+          "currentNativeContractEvidenceR6": "screen-contract-discovery-48a11bfd-ee9a-48d6-b7e0-ed0861b9357c",
+          "currentRemainingDependencyR6": "Published ManufacturingExchangeOrders consumed-material view is distinct from output/BOM. Current render exposes Print but no native Save action or waste field. Template-only view/0 does not qualify editing a real owned consumed line or waste allocation."
         },
         "scopeStatus": "IN_SCOPE"
       },
@@ -1769,7 +1833,9 @@
           "notExecuted": true,
           "noPlaceholderTestAdded": true,
           "affectedRecoveryStillHeld": true,
-          "businessExpectedResultUnchanged": true
+          "businessExpectedResultUnchanged": true,
+          "currentNativeContractEvidenceR6": "screen-contract-discovery-6288809f-2b1f-4c86-b972-207d36584da7",
+          "currentRemainingDependencyR6": "Published purchase item columns contain quantity/price/discount/cost, not an editable tax-rate field. An owned historical invoice rate editor or dedicated tax context remains required; never change shared company15% rates or relabel item-master exemption as invoice-rate editing."
         },
         "scopeStatus": "IN_SCOPE"
       },
@@ -1794,7 +1860,9 @@
           "notExecuted": true,
           "noPlaceholderTestAdded": true,
           "affectedRecoveryStillHeld": true,
-          "businessExpectedResultUnchanged": true
+          "businessExpectedResultUnchanged": true,
+          "currentNativeContractEvidenceR6": "screen-contract-discovery-6288809f-2b1f-4c86-b972-207d36584da7",
+          "currentRemainingDependencyR6": "Published purchase item columns contain quantity/price/discount/cost, not an editable tax-rate field. An owned historical invoice rate editor or dedicated tax context remains required; never change shared company15% rates or relabel item-master exemption as invoice-rate editing."
         },
         "scopeStatus": "IN_SCOPE"
       },
@@ -1819,32 +1887,9 @@
           "notExecuted": true,
           "noPlaceholderTestAdded": true,
           "affectedRecoveryStillHeld": true,
-          "businessExpectedResultUnchanged": true
-        },
-        "scopeStatus": "IN_SCOPE"
-      },
-      {
-        "id": "CV2-200",
-        "title": "مطابقة تقرير التصنيع",
-        "section": "مطابقة التقارير",
-        "category": "Integration",
-        "priority": "P0",
-        "page": 9,
-        "status": "Not Executed",
-        "preparationDependency20261202": {
-          "category": "NATIVE_REPORT_CARD_CONTRACT",
-          "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
-          "reason": "تتوفر تقارير حركة/ربح/تقييم مؤهلة، لكن لا يوجد عقد صفوف وأعمدة موثق لربط كارت الصنف التفصيلي أو تقرير التصنيع بكميات المكونات المطلوبة.",
-          "requiredToProceed": "تحديد التقرير ومفاتيح فلاتره وأعمدته وهويات سطور المصدر؛ وجود عنوان أو صف وحده لا يثبت المطابقة.",
-          "sourceEvidence": [
-            "CostCalculationV2/java/Purches/CostV2HistoryReportGapsTest.java",
-            "src/main/java/Plugin_ERP/System_Modules/Login/Coverage/ReportCataloguePage.java"
-          ],
-          "notImplemented": true,
-          "notExecuted": true,
-          "noPlaceholderTestAdded": true,
-          "affectedRecoveryStillHeld": true,
-          "businessExpectedResultUnchanged": true
+          "businessExpectedResultUnchanged": true,
+          "currentNativeContractEvidenceR6": "screen-contract-discovery-6288809f-2b1f-4c86-b972-207d36584da7",
+          "currentRemainingDependencyR6": "Published purchase item columns contain quantity/price/discount/cost, not an editable tax-rate field. An owned historical invoice rate editor or dedicated tax context remains required; never change shared company15% rates or relabel item-master exemption as invoice-rate editing."
         },
         "scopeStatus": "IN_SCOPE"
       },
@@ -2184,6 +2229,16 @@
   "confirmedRulesContinuationR6": {
     "revision": "MANUAL-r6-20261202",
     "rulesSource": "confirmed-rules-20261202.json",
+    "executionTarget": {
+      "mode": "preparation",
+      "origin": "http://test.plugin-erp.com:2346",
+      "authorization": "User instruction on 2026-12-03: continue isolated cost execution at http://test.plugin-erp.com:2346/#/login after reported cost deployment; preserve isolation, no integration.",
+      "v2Qualified": false,
+      "verificationTarget": "http://test.plugin-erp.com:2346",
+      "deploymentContext": "user-reported-cost-deployment-20261203-port2346",
+      "deploymentQualification": "User reports expected deployment; runtime behavior and engine/version confirmation remain separate evidence",
+      "integrationAuthorized": false
+    },
     "newlyPreparedIds": [
       "CV2-007",
       "CV2-033",
@@ -2239,15 +2294,16 @@
       "CV2-192",
       "CV2-197",
       "CV2-198",
+      "CV2-200",
       "CV2-216",
       "CV2-230",
       "CV2-231",
       "CV2-232"
     ],
-    "newlyPreparedCount": 58,
-    "contexts": 119,
-    "methodFamilies": 105,
-    "mappedManualIds": 224,
+    "newlyPreparedCount": 59,
+    "contexts": 120,
+    "methodFamilies": 106,
+    "mappedManualIds": 225,
     "applicableManualIds": 239,
     "temporarilyExcluded": [
       "CV2-049",
@@ -2270,7 +2326,6 @@
       "CV2-161",
       "CV2-166",
       "CV2-171",
-      "CV2-200",
       "CV2-214",
       "CV2-215",
       "CV2-217",
@@ -2279,7 +2334,7 @@
       "CV2-224",
       "CV2-225"
     ],
-    "remainingApplicableUnmappedCount": 15,
+    "remainingApplicableUnmappedCount": 14,
     "liveFinancialExecution": true,
     "partialFinancialOracleIds": [
       "CV2-057",
@@ -2300,10 +2355,34 @@
       "CV2-177",
       "CV2-183",
       "CV2-188",
+      "CV2-200",
       "CV2-230"
     ],
     "sourceMappingsAreNotFullManualCaseCoverage": true,
     "runtimeResults": [
+      {
+        "evidence": "evidence/isolated-runtime-052f88e6-2454-4e69-a3eb-43242d128a4a/result.json",
+        "request": {
+          "method": "nativeConsumedMaterialViewReconcilesOwnedManufacturingWithoutClaimingUnqualifiedPrint",
+          "variant": "",
+          "testClass": "Purches.CostV2ManufacturingViewTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\052f88e6-2454-4e69-a3eb-43242d128a4a",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": true,
+        "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
+      },
       {
         "evidence": "evidence/isolated-runtime-0eb551cd-3251-4f9e-b91b-1af39bbf8019/result.json",
         "request": {
@@ -2696,6 +2775,29 @@
         "status": "SCOPED_CHECKS_PASSED"
       },
       {
+        "evidence": "evidence/isolated-runtime-b5e1f578-f88b-4cef-816c-06aa4890616c/result.json",
+        "request": {
+          "method": "nativeConsumedMaterialViewReconcilesOwnedManufacturingWithoutClaimingUnqualifiedPrint",
+          "variant": "",
+          "testClass": "Purches.CostV2ManufacturingViewTest",
+          "policy": "PricesAverage"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\b5e1f578-f88b-4cef-816c-06aa4890616c",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": false,
+        "status": "FAILED"
+      },
+      {
         "evidence": "evidence/isolated-runtime-b90d4878-15e1-4d22-ae3e-c830e623c72f/result.json",
         "request": {
           "method": "genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance",
@@ -2763,6 +2865,52 @@
         "passed": 1,
         "cleanupIncomplete": false,
         "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-ebc151bb-c504-4107-9000-019837bcab5c/result.json",
+        "request": {
+          "method": "nativeConsumedMaterialViewReconcilesOwnedManufacturingWithoutClaimingUnqualifiedPrint",
+          "variant": "",
+          "testClass": "Purches.CostV2ManufacturingViewTest",
+          "policy": "PricesAverage"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\ebc151bb-c504-4107-9000-019837bcab5c",
+        "origin": "http://test.plugin-erp.com:2346",
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": true,
+        "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-ed807303-0e96-4571-b2a7-0931518aa166/result.json",
+        "request": {
+          "method": "nativeConsumedMaterialViewReconcilesOwnedManufacturingWithoutClaimingUnqualifiedPrint",
+          "variant": "",
+          "testClass": "Purches.CostV2ManufacturingViewTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\ed807303-0e96-4571-b2a7-0931518aa166",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": true,
+        "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
       },
       {
         "evidence": "evidence/isolated-runtime-fcc3f12b-c642-4863-9a08-99387c3d03a8/result.json",
@@ -2945,6 +3093,66 @@
         "nativeBlocked": 1,
         "evidence": "evidence/remaining-indirect-sale-linked-issue-f1e5fa42-5697-4cff-997e-dae26b2266ef/result.json",
         "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\0f78acdb-c439-40c2-84d3-99a1bda427cf"
+      },
+      {
+        "scenario": "manufacturing-consumed-view",
+        "caseIds": [
+          "CV2-200"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Dependencies retained",
+        "branchCleanup": "Retained",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-manufacturing-consumed-view-2ad217fe-fd42-4e59-8b3c-642684cb30c5/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\052f88e6-2454-4e69-a3eb-43242d128a4a"
+      },
+      {
+        "scenario": "manufacturing-consumed-view",
+        "caseIds": [
+          "CV2-200"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Dependencies retained",
+        "branchCleanup": "Retained",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-manufacturing-consumed-view-31b4a586-345c-4489-8b82-09201e893190/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\ed807303-0e96-4571-b2a7-0931518aa166"
+      },
+      {
+        "scenario": "manufacturing-consumed-view",
+        "caseIds": [
+          "CV2-200"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 3,
+        "numericalMismatches": 2,
+        "nativeBlocked": 1,
+        "evidence": "evidence/remaining-manufacturing-consumed-view-85f2b37d-ab35-4671-ad98-ee53120807fd/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\b5e1f578-f88b-4cef-816c-06aa4890616c"
+      },
+      {
+        "scenario": "manufacturing-consumed-view",
+        "caseIds": [
+          "CV2-200"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Partial: completed numerical checks matched; native actions blocked",
+        "cleanup": "Dependencies retained",
+        "branchCleanup": "Retained",
+        "numericalPhases": 3,
+        "numericalMismatches": 0,
+        "nativeBlocked": 1,
+        "evidence": "evidence/remaining-manufacturing-consumed-view-bc9b371a-c2a8-4f1f-9073-b0991cd92052/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\ebc151bb-c504-4107-9000-019837bcab5c"
       },
       {
         "scenario": "manufacturing-negative-raw",
@@ -3136,7 +3344,9 @@
         "notExecuted": true,
         "noPlaceholderTestAdded": true,
         "affectedRecoveryStillHeld": true,
-        "businessExpectedResultUnchanged": true
+        "businessExpectedResultUnchanged": true,
+        "currentNativeContractEvidenceR6": "screen-contract-discovery-48a11bfd-ee9a-48d6-b7e0-ed0861b9357c",
+        "currentRemainingDependencyR6": "Published ManufacturingExchangeOrders consumed-material view is distinct from output/BOM. Current render exposes Print but no native Save action or waste field. Template-only view/0 does not qualify editing a real owned consumed line or waste allocation."
       },
       "scopeStatus": "IN_SCOPE"
     },
@@ -3161,7 +3371,9 @@
         "notExecuted": true,
         "noPlaceholderTestAdded": true,
         "affectedRecoveryStillHeld": true,
-        "businessExpectedResultUnchanged": true
+        "businessExpectedResultUnchanged": true,
+        "currentNativeContractEvidenceR6": "screen-contract-discovery-48a11bfd-ee9a-48d6-b7e0-ed0861b9357c",
+        "currentRemainingDependencyR6": "Published ManufacturingExchangeOrders consumed-material view is distinct from output/BOM. Current render exposes Print but no native Save action or waste field. Template-only view/0 does not qualify editing a real owned consumed line or waste allocation."
       },
       "scopeStatus": "IN_SCOPE"
     },
@@ -3260,7 +3472,9 @@
         "notExecuted": true,
         "noPlaceholderTestAdded": true,
         "affectedRecoveryStillHeld": true,
-        "businessExpectedResultUnchanged": true
+        "businessExpectedResultUnchanged": true,
+        "currentNativeContractEvidenceR6": "screen-contract-discovery-6288809f-2b1f-4c86-b972-207d36584da7",
+        "currentRemainingDependencyR6": "Published purchase item columns contain quantity/price/discount/cost, not an editable tax-rate field. An owned historical invoice rate editor or dedicated tax context remains required; never change shared company15% rates or relabel item-master exemption as invoice-rate editing."
       },
       "scopeStatus": "IN_SCOPE"
     },
@@ -3285,7 +3499,9 @@
         "notExecuted": true,
         "noPlaceholderTestAdded": true,
         "affectedRecoveryStillHeld": true,
-        "businessExpectedResultUnchanged": true
+        "businessExpectedResultUnchanged": true,
+        "currentNativeContractEvidenceR6": "screen-contract-discovery-6288809f-2b1f-4c86-b972-207d36584da7",
+        "currentRemainingDependencyR6": "Published purchase item columns contain quantity/price/discount/cost, not an editable tax-rate field. An owned historical invoice rate editor or dedicated tax context remains required; never change shared company15% rates or relabel item-master exemption as invoice-rate editing."
       },
       "scopeStatus": "IN_SCOPE"
     },
@@ -3310,32 +3526,9 @@
         "notExecuted": true,
         "noPlaceholderTestAdded": true,
         "affectedRecoveryStillHeld": true,
-        "businessExpectedResultUnchanged": true
-      },
-      "scopeStatus": "IN_SCOPE"
-    },
-    {
-      "id": "CV2-200",
-      "title": "مطابقة تقرير التصنيع",
-      "section": "مطابقة التقارير",
-      "category": "Integration",
-      "priority": "P0",
-      "page": 9,
-      "status": "Not Executed",
-      "preparationDependency20261202": {
-        "category": "NATIVE_REPORT_CARD_CONTRACT",
-        "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
-        "reason": "تتوفر تقارير حركة/ربح/تقييم مؤهلة، لكن لا يوجد عقد صفوف وأعمدة موثق لربط كارت الصنف التفصيلي أو تقرير التصنيع بكميات المكونات المطلوبة.",
-        "requiredToProceed": "تحديد التقرير ومفاتيح فلاتره وأعمدته وهويات سطور المصدر؛ وجود عنوان أو صف وحده لا يثبت المطابقة.",
-        "sourceEvidence": [
-          "CostCalculationV2/java/Purches/CostV2HistoryReportGapsTest.java",
-          "src/main/java/Plugin_ERP/System_Modules/Login/Coverage/ReportCataloguePage.java"
-        ],
-        "notImplemented": true,
-        "notExecuted": true,
-        "noPlaceholderTestAdded": true,
-        "affectedRecoveryStillHeld": true,
-        "businessExpectedResultUnchanged": true
+        "businessExpectedResultUnchanged": true,
+        "currentNativeContractEvidenceR6": "screen-contract-discovery-6288809f-2b1f-4c86-b972-207d36584da7",
+        "currentRemainingDependencyR6": "Published purchase item columns contain quantity/price/discount/cost, not an editable tax-rate field. An owned historical invoice rate editor or dedicated tax context remains required; never change shared company15% rates or relabel item-master exemption as invoice-rate editing."
       },
       "scopeStatus": "IN_SCOPE"
     },

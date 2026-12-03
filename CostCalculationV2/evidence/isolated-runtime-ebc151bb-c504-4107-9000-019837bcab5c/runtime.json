@@ -1,0 +1,7 @@
+{
+  "credentialPersistence": false,
+  "sourceRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP",
+  "purpose": "COST_V2_ISOLATED_PREPARATION",
+  "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\ebc151bb-c504-4107-9000-019837bcab5c",
+  "legacyJournalsLinked": false
+}

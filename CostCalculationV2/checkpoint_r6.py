@@ -25,11 +25,13 @@ def main():
     paths.update(p.relative_to(PROJECT).as_posix() for p in (ROOT / "java").rglob("*.java"))
     paths.update("CostCalculationV2/" + name for name in [
         "confirmed-rules-20261202.json", "manual-rule-overrides-r6.json", "manual_cases.py", "sync_rule_revision.py",
-        "checkpoint_r6.py", "CONTINUATION_R6.md", "Start-CostV2-Preparation.ps1", "local-contracts-testng.xml",
+        "checkpoint_r6.py", "CONTINUATION_R6.md", "Start-CostV2-Preparation.ps1", "local-contracts-testng.xml", "target.json",
         "evidence/execution-exclusions-r6.json"])
     paths.update(["src/test/java/SuiteSupport/BusinessBranchPreparation.java",
                   "src/test/java/SuiteSupport/RunCodeFingerprint.java", "src/test/java/Invoice/SalesWorkflow.java",
                   "src/test/java/StoreTest/TransferWorkflow.java",
+                  "src/test/java/StoreTest/StoreTestData.java",
+                  "src/test/java/StoreTest/CostOwnedReferences.java",
                   "src/test/java/Purches/PurchaseTestData.java",
                   "src/main/java/Plugin_ERP/BranchProfiles/BranchSettingsPage.java",
                   "docs/project/BUSINESS_RULES.md"])
@@ -51,7 +53,7 @@ def main():
     assert len(manual["cases"]) == len({c["id"] for c in manual["cases"]}) == 248
     assert all(step["actual"] is None for case in manual["cases"] for step in case["steps"])
     assert state["mappedManualIds"] + state["remainingApplicableUnmappedCount"] + 9 == 248
-    current = dict(createdAtUtc=datetime.now(timezone.utc).isoformat(), scope="User-confirmed r6 cost preparation and isolated ordinary-Test verification",
+    current = dict(createdAtUtc=datetime.now(timezone.utc).isoformat(), scope="User-confirmed r6 isolated cost execution at the explicitly configured deployment target",
                    baselineAdvanced=False, lastObservedHead=previous["lastObservedHead"], headReverified=False, gitOperationsUsed=False,
                    sourceSha256=hashes, changedSincePreviousFocusedSnapshot=differences,
                    previousFocusedSnapshot=previous_file.relative_to(PROJECT).as_posix(),
@@ -59,7 +61,7 @@ def main():
                    currentState=state, manualRevision=manual["revision"],
                    manualSha256=hashlib.sha256((ROOT / "manual-cases.json").read_bytes()).hexdigest(),
                    preservedIncidentFiles=sorted(set(preserved)), integrationAuthorized=False,
-                   localContractsPassed=65, localContractsLog="target/cost-r6-owned-period-default-local-20261202.log",
+                   localContractsPassed=70, localContractsLog="target/cost-r6-2346-consumption-link-local-20261203.log",
                    sharedContractsPassed=30, sharedContractsLog="target/cost-r6-shared-offline-current-20261202.log",
                    branchConfigurationContractsPassed=8, branchConfigurationContractsLog="target/cost-r6-branch-config-offline-20261202.log")
     write(ROOT / "source-checkpoint-r6-20261202.json", current)
@@ -67,7 +69,7 @@ def main():
     sync = read(sync_path)
     sync["costRulesR6FocusedContinuation20261202"] = dict(
         focusedCheckpoint="CostCalculationV2/source-checkpoint-r6-20261202.json", baselineAdvanced=False,
-        manualRevision=manual["revision"], mappedManualIds=state["mappedManualIds"],
+        manualRevision=manual["revision"], executionTarget=state.get("executionTarget"), mappedManualIds=state["mappedManualIds"],
         remainingApplicableUnmappedCount=state["remainingApplicableUnmappedCount"],
         partialFinancialOracleIds=state["partialFinancialOracleIds"], integrationAuthorized=False,
         liveFinancialExecution=state["liveFinancialExecution"], runtimeResults=state["runtimeResults"],

@@ -9,7 +9,8 @@ public final class CostV2TargetTest {
             .put("origin",CostV2Target.ORDINARY_TEST_ORIGIN).put("authorization","User preparation instruction")
             .put("v2Qualified",false).put("integrationAuthorized",false);}
     @Test public void ordinaryPreparationDoesNotBorrowHistoricalVersionEvidence()throws Exception {
-        Assert.assertEquals(CostV2Target.origin(),CostV2Target.ORDINARY_TEST_ORIGIN);
+        Assert.assertEquals(CostV2Target.validate(preparation()).getString("origin"),CostV2Target.ORDINARY_TEST_ORIGIN);
+        Assert.assertEquals(CostV2Target.validate(preparation().put("origin",CostV2Target.HISTORICAL_ORIGIN)).getString("origin"),CostV2Target.HISTORICAL_ORIGIN);
         Assert.assertTrue(CostV2Target.preparation());
         Assert.assertFalse(CostV2Target.configuration().getBoolean("v2Qualified"));
         CostCalculationV2.CostV2Session.requireVersion();

@@ -26,6 +26,7 @@ public final class CostV2WarehouseFlow implements AutoCloseable {
         this.driver=driver;this.item=item;this.store=store;this.customer=customer;
         kind=StoreMovementKind.valueOf(mode.name());
         data=new StoreTestData(driver,UUID.randomUUID().toString().substring(0,12),"COST_V2_TEST-");data.beginScenario();
+        if(kind==StoreMovementKind.MANUFACTURING)data.costReferences.bind(item,store,data::read);
         page=kind==StoreMovementKind.MANUFACTURING?new Plugin_ERP.System_Modules.Login.StoreModel.ManufacturingPage(driver):new StoreModulePage(driver);
     }
     public Map<String,Object> create(String quantity,LocalDate date){
@@ -142,6 +143,31 @@ public final class CostV2WarehouseFlow implements AutoCloseable {
     }
     public Map<String,Object> read(){Assert.assertNotNull(document);var stored=data.read(document);
         Assert.assertTrue(stored!=null&&data.owns(document,stored),"Refusing unrelated movement readback");return stored;}
+    /** Published orders/editItem opens a consumed row's own ID, never the output ID.
+     * Exact persisted source/store linkage must exist; matching codes are insufficient. */
+    @SuppressWarnings("unchecked") public Object openLinkedConsumedMaterialView(){
+        if(kind!=StoreMovementKind.MANUFACTURING)throw new IllegalStateException("Manufacturing only");
+        read();page.smOpen("orders");
+        Object linked=new WebDriverWait(driver,Duration.ofSeconds(15)).until(d->
+            Plugin_ERP.Util.VueComponentAccess.execute(d,"""
+                const vm=erpVue.root().$router.currentRoute.matched.at(-1)?.instances?.default;
+                if(!Array.isArray(vm?.itemsArray))return null;
+                const rows=vm.itemsArray.filter(r=>r.transactionType==='ManufacturingExchangeOrder'
+                    &&r.sourceTransactionId===arguments[0]&&r.storeId===arguments[1]);
+                if(rows.length!==1||!rows[0].id||rows[0].id===arguments[0])return null;
+                return rows[0].id;
+                """,document.id(),store.id()));
+        var preview=org.openqa.selenium.By.id("invoice-row-"+linked+"-prev-icon");
+        new WebDriverWait(driver,Duration.ofSeconds(20)).until(d->{
+            var controls=d.findElements(preview).stream().filter(org.openqa.selenium.WebElement::isDisplayed).toList();
+            if(controls.size()!=1)return false;controls.getFirst().click();return true;});
+        new WebDriverWait(driver,Duration.ofSeconds(25)).until(d->Boolean.TRUE.equals(
+            Plugin_ERP.Util.VueComponentAccess.execute(d,"""
+                const r=erpVue.root().$router.currentRoute;
+                return r.name==='manufacturingExchangeOrder'&&r.params.id===arguments[0];
+                """,linked)));
+        return linked;
+    }
     public Map<String,Object> deleteNative(){
         var before=read();page.smFind(kind.list,marker,document.id(),before.get("code"));page.smDeleteOwn(marker,true);
         new WebDriverWait(driver,Duration.ofSeconds(30)).until(d->data.read(document)==null);

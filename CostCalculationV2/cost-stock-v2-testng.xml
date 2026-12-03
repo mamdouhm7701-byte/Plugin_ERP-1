@@ -289,5 +289,6 @@
   <test name="Indirect sale stock effect only through exact linked native issue"><classes><class name="Purches.CostV2IndirectSalesTest"><methods><include name="indirectSaleChangesStockOnlyWhenItsExactLinkedIssueIsSaved"/></methods></class></classes></test>
   <test name="Owned historical tax policy native transition study"><classes><class name="Purches.CostV2TaxPolicyStudyTest"><methods><include name="observeNativeTaxPolicyChangeAfterTaxablePurchaseThroughVerifiedTransition"/></methods></class></classes></test>
   <test name="Owned closed period with explicit observed permission exception"><classes><class name="Purches.CostV2ClosedPeriodTest"><methods><include name="ownedClosedDayRejectsPurchaseOrRequiresVerifiedCurrentPermissionException"/></methods></class></classes></test>
+  <test name="Owned manufacturing consumed materials native view and print qualification boundary"><classes><class name="Purches.CostV2ManufacturingViewTest"><methods><include name="nativeConsumedMaterialViewReconcilesOwnedManufacturingWithoutClaimingUnqualifiedPrint"/></methods></class></classes></test>
 </suite>
  

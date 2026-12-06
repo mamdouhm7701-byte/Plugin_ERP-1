@@ -16,6 +16,7 @@ public final class CostV2BranchPolicyStudyTest extends PurchaseScenarioTest {
     }
     @Test(dataProvider="purchaseSetting",groups={"cost-v2","owned-branch-purchase-setting-study"})
     public void observeNativeDirectPurchaseSettingAfterOwnedHistoryWithoutForcingLockedControl(String policy)throws Exception{
+        if(System.getProperty("business.directPurchases")!=null)throw new org.testng.SkipException("Not applicable: this historical mode-change study conflicts with the immutable Studio-selected purchase mode; no branch change attempted");
         CostV2OwnedCase.run(this,policy,"branch-direct-purchase-history",c->{
             String id="CV2-157";c.result.put("caseIds",List.of(id));var item=c.item("direct-setting-history",0,0);
             var purchases=new CostV2PurchaseGaps(c);var day=LocalDate.now(ZoneId.of("Africa/Cairo"));
@@ -58,6 +59,7 @@ public final class CostV2BranchPolicyStudyTest extends PurchaseScenarioTest {
     }
     @Test(dataProvider="missing",groups={"cost-v2","owned-branch-cost-policy-study"})
     public void observeNativeCostPolicyChangeAfterOwnedPurchasesWithoutInventingRepricing(String policy)throws Exception{
+        if(System.getProperty("business.costPolicy")!=null)throw new org.testng.SkipException("Not applicable: the selected cost policy is fixed for this run; historical policy-change study did not change the branch");
         CostV2OwnedCase.run(this,policy,"branch-cost-policy-history",c->{
             String id="CV2-156";c.result.put("caseIds",List.of(id));var item=c.item("policy-history",0,0);
             var purchases=new CostV2PurchaseGaps(c);var day=LocalDate.now(ZoneId.of("Africa/Cairo"));

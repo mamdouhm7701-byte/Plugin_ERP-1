@@ -10,7 +10,7 @@ public final class StudioRunHistoryTest {
     @Test
     public void interruptedRunsCanMailSavedResultsWhileReplayStillRequiresConfirmedCleanup()
             throws Exception {
-        Path project = Files.createTempDirectory("studio-interrupted-mail-").toAbsolutePath();
+        Path project = Files.createTempDirectory("studio-interrupted-mail-").toRealPath();
         String id = java.util.UUID.randomUUID().toString();
         Path run = Files.createDirectories(project.resolve("target/react-studio-runs").resolve(id));
         Files.writeString(
@@ -30,7 +30,7 @@ public final class StudioRunHistoryTest {
 
     @Test
     public void reloadsHistoricalOutcomesAndRejectsRetryAfterUnconfirmedCleanup() throws Exception {
-        Path project = Files.createTempDirectory("studio-history-").toAbsolutePath();
+        Path project = Files.createTempDirectory("studio-history-").toRealPath();
         Path runs = project.resolve("target/react-studio-runs");
         Path run = Files.createDirectories(runs.resolve(RUN));
         var request =
@@ -44,7 +44,10 @@ public final class StudioRunHistoryTest {
                         .put("stocktaking", "PERIODIC")
                         .put("workers", 3)
                         .put("execution", "LocalHeadless")
+                        .put("costPolicy", "LastPrice")
                         .put("additionalTax", false)
+                        .put("directSales", false)
+                        .put("directPurchases", true)
                         .put("resourceProtection", false)
                         .put("url", "https://example.invalid");
         Files.writeString(run.resolve("request.json"), request.toString());
@@ -63,6 +66,9 @@ public final class StudioRunHistoryTest {
         var saved = history.retry(RUN);
         Assert.assertEquals(saved.getString("suite"), "suites/levels/smoke-testng.xml");
         Assert.assertEquals(saved.getInt("workers"), 3);
+        Assert.assertFalse(saved.getBoolean("directSales"));
+        Assert.assertEquals(saved.getString("costPolicy"), "LastPrice");
+        Assert.assertTrue(saved.getBoolean("directPurchases"));
         Assert.assertTrue(saved.getBoolean("headless"));
         Assert.assertFalse(saved.getBoolean("resourceProtection"));
         Assert.assertTrue(saved.getString("loginUrl").isEmpty());
@@ -95,7 +101,7 @@ public final class StudioRunHistoryTest {
 
     @Test
     public void preservesActiveGitHubRunsUntilTheirCompletionIsConfirmed() throws Exception {
-        Path project = Files.createTempDirectory("studio-history-active-").toAbsolutePath();
+        Path project = Files.createTempDirectory("studio-history-active-").toRealPath();
         Path runs = project.resolve("target/react-studio-runs");
         var allure = new StudioAllureReport(runs);
         var running =
@@ -117,7 +123,7 @@ public final class StudioRunHistoryTest {
 
     @Test
     public void reloadsOnlyConfirmedGitHubIdentityWithoutFramesOrSecrets() throws Exception {
-        Path project = Files.createTempDirectory("studio-github-history-").toAbsolutePath();
+        Path project = Files.createTempDirectory("studio-github-history-").toRealPath();
         Path runs = project.resolve("target/react-studio-runs");
         var allure = new StudioAllureReport(runs);
         var history = new StudioRunHistory(project, allure);

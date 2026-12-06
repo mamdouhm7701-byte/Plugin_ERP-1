@@ -99,7 +99,10 @@ public class XmlReviewSuiteListener extends NativeInteractiveSuiteListener
                                 combination.discount(),
                                 tax,
                                 original.stocktaking(),
-                                original.additionalTax());
+                                original.additionalTax(),
+                                original.directSales(),
+                                original.directPurchases(),
+                                original.costPolicy());
                 var details = choice.target().description();
                 var target =
                         new BusinessRunTarget(

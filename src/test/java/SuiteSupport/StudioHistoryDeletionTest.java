@@ -10,7 +10,7 @@ public final class StudioHistoryDeletionTest {
     @Test
     public void individualDeletionSurvivesRestartAndPreservesReportAndRecoveryEvidence()
             throws Exception {
-        Path project = Files.createTempDirectory("studio-history-delete-").toAbsolutePath();
+        Path project = Files.createTempDirectory("studio-history-delete-").toRealPath();
         String id = UUID.randomUUID().toString();
         Path folder = local(project, id);
         Path report = folder.resolve("report.html");
@@ -31,7 +31,7 @@ public final class StudioHistoryDeletionTest {
 
     @Test
     public void deleteAllCoversOlderPagesButPreservesActiveRunsAndFutureRuns() throws Exception {
-        Path project = Files.createTempDirectory("studio-history-clear-").toAbsolutePath();
+        Path project = Files.createTempDirectory("studio-history-clear-").toRealPath();
         for (int i = 0; i < 85; i++) local(project, UUID.randomUUID().toString());
         String active = UUID.randomUUID().toString();
         Path activeFolder = local(project, active);
@@ -58,7 +58,7 @@ public final class StudioHistoryDeletionTest {
 
     @Test
     public void rejectsActiveRunsStaleIdsAndAmbiguousRequests() throws Exception {
-        Path project = Files.createTempDirectory("studio-history-guards-").toAbsolutePath();
+        Path project = Files.createTempDirectory("studio-history-guards-").toRealPath();
         String active = UUID.randomUUID().toString();
         local(project, active);
         var history = history(project);

@@ -1,5 +1,17 @@
 # Decisions, risks and open questions
 
+## 2026-12-06 — Instrument measurement boundaries before attributing latency
+
+Preserved cleanup journals and guards: retained timings show only0.144s journal writes and negligible locks in the slower round. Dispatch across unrelated endpoints dominates cleanup. Raw process wall includes substantial unmeasured work beyond the lifecycle boundary; do not label the entire delta application runtime or optimization regression. The temporary post-engine full journal scan is a plausible unmeasured contributor, not a verified cause. Add explicit monotonic harness boundaries before subsequent live attribution; do not skip/cache recovery evidence on inference.
+
+## 2026-12-06 — Reduce exact unused-store fixtures without treating count as latency
+
+Restrict primary-store preparation to verified rounding, draft-total and barcode cases. Keep all indirect stock-control assertions, stock filters and default two-store recipes intact. Indexed primary items retain case ownership. Successful comparison proves50% fewer stores (6 to3), but optimized runtime and deletion total were worse; retain the result and diagnose latency before any speed claim. Do not expand concurrency or relax checks. Both task branches deleted, journals empty. Historical baseline unchanged.
+
+## 2026-12-06 — Remove unused policy control store; distinguish count from runtime benefit
+
+Use existing primary-store fixtures only for SelectedBranchSalesPolicyTest's auxiliary preparation and initial snapshot. Preserve default two-store sales coverage, actual policy assertions, purchase fixtures, thread allocation and all cleanup guards. The successful equal-scope Cloud/Demo pair proves one fewer store lifecycle (8 to 7), not a causal 10.49% runtime improvement: branch setup/removal improved more than overall wall time and worker-store finalization was slightly slower. Retain both rounds and negative timing evidence. Do not expand eligibility/concurrency or rerun broad suites to manufacture a positive speed claim. Baseline remains unchanged.
+
 ## 2026-12-04 — Optional cost guard must not break ordinary Studio
 
 Keep the cleanup guard in its cost source root and resolve it only during cost launch. Reflection does not bypass missing guards or their failures. Preserve all concurrent user edits and runtime journals.
@@ -860,6 +872,27 @@ The user requested fixing PR78 checks and making their preservation a project ru
 
 The user explicitly requested the complete first purchases/units file on GitHub, the existing Cost Studio target/tenant, an English personal display name and Allure. Prepare only that exact Cost path; preserve serial module execution, financial assertions, all three lifecycle tax policies, partial exclusions, malformed-evidence refusal and ownership/cleanup. Use `Mamdouh QA Studio` as presentation identity without changing login, GitHub or OS identity. Scope completion checks to the explicit fresh GitHub run, retaining all historical evidence. Do not dispatch against generic Cloud/Demo secrets. Existing repository instructions still require explicit commit/push authorization; execution approval alone does not publish pending source or unrelated local sales/performance changes.
 
+## 2026-12-06 — Interpret Cost GitHub failures and skips from evidence
+
+Do not classify all90 skipped invocations as application failures: their common cause is the original branch-profile taxPolicy guard after failed per-case restoration. Preserve the guard. Distinguish a native control observed disabled from a verified permanent restriction, and distinguish the actual row-delete click timeout from the stale list-filter wait text. Keep the inclusive receipt23-versus20 financial discrepancy visible even though a later UI action supplied the primary exception. Final run-owned branch deletion and per-scenario restoration are separate outcomes. Follow-up recommendations do not authorize implementation or another live execution.
+
+
 ## 2026-12-06 — Keep the selected Studio tax policy during Cost runs
 
 The user approved separating tax-policy runs instead of changing all3 policies within one purchase lifecycle. Use the selected original branch profile:4 lifecycle rows for the chosen tax, with average/last-price and direct/indirect modes retained. Generic Cost scenarios inherit the selected business fields. Keep the original profile guard; do not bypass native disabled controls or alter cost expectations. A focused replay verified the purchase Delete selector matches exactly1 visible native button, but that button is disabled while the row retains its linked-document badge after confirmed receipt deletion. Preserve this as an application-side UI prohibition pending business/root-cause review. The original inclusive receipt23-versus20 difference remains visible.
+
+## Independent sales/purchase stock effects — 2026-12-06
+
+Owner selected two independent run choices. The new owned branch is created and verified with both flags; local/GitHub requests, saved history and replay preserve them. Cost lifecycle selects one purchase mode, never changes it mid-run, and marks incompatible fixed-mode recipes Not Applicable without weakening financial assertions. Existing active runs and historical evidence remain unchanged. See Cost handoff for limits and final offline verification.
+
+## Selected branch cost policy — 2026-12-06
+
+Owner requested Average/Last purchase price alongside the independent direct sales/purchase choices. Apply and verify all choices at branch creation, persist them for replay and report them in Arabic. Cost providers honor the chosen policy; conflicting recipes remain Not Applicable and no financial assertion is relaxed. Local-only changes: no staging, commit, push or new live execution. See Cost handoff for validation and preserved failed GitHub run47686220418.
+
+## PR81 conflict resolution — 2026-12-06
+
+Merge origin/main0388b583 into the existing cost/settings branch atcd6e4c2d. Preserve the newer selected-tax, independent direct/indirect sales and purchases, chosen cost policy, original guards and Arabic explanations. Combine historical authorization/publication records with newer run outcomes without changing evidence or claiming recovery. The user explicitly requested resolution and merge; publication is within that current request. Offline gates must pass before publication; no live ERP/HR run is requested. Historical analysis baseline is unchanged.
+
+## PR81 hosted Windows fixture roots — 2026-12-06
+
+Linux CI passed; hosted Windows exposed18 failures across6 Studio contracts because their already-created temporary roots were lexical absolute aliases rather than canonical filesystem paths. Resolve those test fixture roots with toRealPath, matching the strict production report/history path contract. Production symlink/traversal guards and all assertions remain unchanged. Revalidate all contracts and both hosted platforms before PR merge.

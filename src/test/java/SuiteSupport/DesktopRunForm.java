@@ -28,6 +28,11 @@ final class DesktopRunForm extends DesktopColumnPanel {
     private final JComboBox<String> tax =
             new JComboBox<>(new String[] {"على الصافي", "على الأصناف", "السعر شامل الضريبة"});
     private final JComboBox<String> stock = new JComboBox<>(new String[] {"دوري", "مستمر"});
+    private final JComboBox<String>
+            directSales = new JComboBox<>(new String[] {"مباشر", "غير مباشر"}),
+            directPurchases = new JComboBox<>(new String[] {"مباشر", "غير مباشر"});
+    private final JComboBox<String> costPolicy =
+            new JComboBox<>(new String[] {"متوسط التكلفة", "آخر سعر شراء"});
     private final JCheckBox additional = new JCheckBox("تفعيل الضريبة الإضافية للمطاعم"),
             headless = new JCheckBox("بدون إظهار المتصفحات", true),
             protection = new JCheckBox("ضبط العدد حسب موارد جهازي", true);
@@ -55,10 +60,13 @@ final class DesktopRunForm extends DesktopColumnPanel {
         add(connection);
         add(Box.createVerticalStrut(14));
         var business = DesktopTheme.card("قواعد البيزنس", "03");
-        var policies = DesktopTheme.transparent(new GridLayout(1, 3, 14, 0));
+        var policies = DesktopTheme.transparent(new GridLayout(0, 3, 14, 12));
         policies.add(DesktopTheme.field("سياسة الضريبة", tax));
         policies.add(DesktopTheme.field("مكان الخصم", discount));
         policies.add(DesktopTheme.field("نظام الجرد", stock));
+        policies.add(DesktopTheme.field("طريقة التكلفة", costPolicy));
+        policies.add(DesktopTheme.field("المبيعات — ثابت طوال الرن", directSales));
+        policies.add(DesktopTheme.field("المشتريات — ثابت طوال الرن", directPurchases));
         business.add(policies, BorderLayout.CENTER);
         DesktopTheme.input(additional);
         business.add(additional, BorderLayout.SOUTH);
@@ -111,8 +119,10 @@ final class DesktopRunForm extends DesktopColumnPanel {
                     revalidate();
                     changed.run();
                 });
-        for (var combo : new JComboBox[] {environment, discount, tax, stock})
-            combo.addActionListener(event -> changed.run());
+        for (var combo :
+                new JComboBox[] {
+                    environment, discount, tax, stock, directSales, directPurchases, costPolicy
+                }) combo.addActionListener(event -> changed.run());
         for (var box : List.of(additional, headless, protection))
             box.addActionListener(event -> changed.run());
         workers.addChangeListener(event -> changed.run());
@@ -200,7 +210,10 @@ final class DesktopRunForm extends DesktopColumnPanel {
                         DiscountLevel.values()[discount.getSelectedIndex()],
                         TaxPolicy.values()[tax.getSelectedIndex()],
                         StocktakingMethod.values()[stock.getSelectedIndex()],
-                        additional.isSelected()),
+                        additional.isSelected(),
+                        directSales.getSelectedIndex() == 0,
+                        directPurchases.getSelectedIndex() == 0,
+                        costPolicy.getSelectedIndex() == 0 ? "PricesAverage" : "LastPrice"),
                 (String) environment.getSelectedItem(),
                 Objects.toString(tenant.getEditor().getItem(), ""),
                 (Integer) workers.getValue(),
@@ -247,7 +260,13 @@ final class DesktopRunForm extends DesktopColumnPanel {
     String policySummary() {
         return (invoiceMatrix ? "خصم الحركة والأصناف" : "خصم " + discount.getSelectedItem())
                 + " · جرد "
-                + stock.getSelectedItem();
+                + stock.getSelectedItem()
+                + " · المبيعات "
+                + directSales.getSelectedItem()
+                + " · المشتريات "
+                + directPurchases.getSelectedItem()
+                + " · "
+                + costPolicy.getSelectedItem();
     }
 
     void clearPassword() {

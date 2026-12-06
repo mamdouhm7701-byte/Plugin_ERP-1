@@ -82,6 +82,10 @@ public abstract class SalesScenarioTest extends BaseTest {
         return ownItem(1);
     }
 
+    protected List<Integer> initialBalanceStores() {
+        return List.of(1, 2);
+    }
+
     protected void prepare(String paymentType) {
         prepare(paymentType, false, false);
     }
@@ -136,7 +140,7 @@ public abstract class SalesScenarioTest extends BaseTest {
             awaitOwnedStock(
                     beforeFunding.subtract(new BigDecimal("3")), "Funding invoice stock effect");
         }
-        for (int i = 1; i <= 2; i++) initialBalances.put(i, number(data.balance(item, i)));
+        for (int i : initialBalanceStores()) initialBalances.put(i, number(data.balance(item, i)));
         page.slCapture(marker, data.store(1).id(), item.id(), kind().endpoint);
         page.slChoose("المخزن", data.store(1).name());
         if (kind() != SalesDocumentKind.QUOTATION)
@@ -182,8 +186,7 @@ public abstract class SalesScenarioTest extends BaseTest {
                     values.get("notes") instanceof String text && text.startsWith(marker)
                             ? text
                             : marker;
-            // A failed transition can leave the previous document's capture active.
-            // Cleanup must keep its real type, not relabel it as the next journey step.
+            // A failed transition can retain the previous capture; keep its real document type.
             data.track(endpoint, saved.get("id"), note, values);
             records.add(new SalesTestData.Record(endpoint, saved.get("id"), note, values));
         }

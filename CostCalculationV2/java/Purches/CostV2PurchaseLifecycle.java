@@ -53,17 +53,16 @@ public final class CostV2PurchaseLifecycle extends PurchaseScenarioTest {
     }
     @DataProvider
     public Object[][] configurations() {
-        return configurations(CostScenarioSettings.selected().taxPolicy(),System.getProperty("costv2.configuration", "all"));
+        return configurations(CostScenarioSettings.selected().taxPolicy(),StockEffectSelection.purchases(),System.getProperty("costv2.configuration", "all"));
     }
-    static Object[][] configurations(TaxPolicy tax,String configuration) {
+    static Object[][] configurations(TaxPolicy tax,boolean direct,String configuration) {
         var rows = new ArrayList<Object[]>();
         var selected = Set.copyOf(Arrays.asList(configuration.split(",")));
-        for (String cost : List.of("PricesAverage", "LastPrice"))
-                for (boolean direct : List.of(true, false))
+        for (String cost : Plugin_ERP.BranchProfiles.CostPolicySelection.policies())
                     if (selected.contains("all") || selected.contains(cost + ":" + tax + ":" + direct))
                         rows.add(new Object[] {cost, tax, direct});
         if (rows.isEmpty() || (!selected.equals(Set.of("all")) && rows.size() != selected.size()))
-            throw new IllegalArgumentException("Cost V2 configuration must match the tax policy selected in Studio");
+            throw new IllegalArgumentException("Cost V2 configuration must match the tax policy, purchase mode and cost policy selected in Studio");
         return rows.toArray(Object[][]::new);
     }
     static boolean awaitDateField(WebDriver driver,Duration timeout){
@@ -117,8 +116,8 @@ public final class CostV2PurchaseLifecycle extends PurchaseScenarioTest {
             {
                 settingsSteps = CostScenarioSettings.open(this,
                         new BusinessRunRequest(original.activityType(), original.discountLevel(), tax,
-                                original.stocktakingMethod(), Boolean.parseBoolean(System.getProperty("business.additionalTax","false"))),
-                        Map.of("costPricePolicy", cost, "immediatelyUpdateItemBalanceOnSales", direct,
+                                original.stocktakingMethod(), Boolean.parseBoolean(System.getProperty("business.additionalTax","false")),StockEffectSelection.sales(),StockEffectSelection.purchases(),CostPolicySelection.selected()),
+                        Map.of("costPricePolicy", cost, "immediatelyUpdateItemBalanceOnSales", StockEffectSelection.sales(),
                                 "immediatelyUpdateItemBalanceOnPurch", direct),output);
                 owned=BranchProfileScope.currentOrSelected().orElseThrow();
                 result.put("ownedBranch", owned.name());

@@ -92,6 +92,9 @@ record DesktopGitHubRequest(
                         .put("discount", business.discount().name())
                         .put("stocktaking", business.stocktaking().name())
                         .put("additional_tax", business.additionalTax())
+                        .put("direct_sales", business.directSales())
+                        .put("direct_purchases", business.directPurchases())
+                        .put("cost_policy", business.costPolicy())
                         .put("browsers", Integer.toString(draft.workers()))
                         .put("runner", runner);
         if (sendMail) inputs.put("send_mail", true);

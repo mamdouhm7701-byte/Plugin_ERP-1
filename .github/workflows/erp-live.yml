@@ -42,6 +42,19 @@ on:
         type: choice
         options: [PERIODIC, CONTINUOUS]
         default: PERIODIC
+      cost_policy:
+        description: "طريقة التكلفة"
+        type: choice
+        options: [PricesAverage, LastPrice]
+        default: PricesAverage
+      direct_sales:
+        description: "المبيعات مباشر (إلغاء الاختيار = غير مباشر)"
+        type: boolean
+        default: true
+      direct_purchases:
+        description: "المشتريات مباشر (إلغاء الاختيار = غير مباشر)"
+        type: boolean
+        default: true
       additional_tax:
         description: 'ضريبة المطاعم الإضافية'
         type: boolean

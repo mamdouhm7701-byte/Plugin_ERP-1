@@ -9,7 +9,7 @@ import org.testng.annotations.Test;
 public final class StudioAllureReportTest {
     @Test
     public void aPartiallyWrittenFirstResultDoesNotGenerateAnEmptyPreview() throws Exception {
-        Path runs = Files.createTempDirectory("studio-allure-writing-").toAbsolutePath();
+        Path runs = Files.createTempDirectory("studio-allure-writing-").toRealPath();
         String id = UUID.randomUUID().toString();
         Path results = Files.createDirectories(runs.resolve(id).resolve("allure-results"));
         Files.writeString(results.resolve("first-result.json"), "{\"uuid\":");
@@ -23,7 +23,7 @@ public final class StudioAllureReportTest {
 
     @Test
     public void previewsAreFreshAndDoNotBecomeTheFinalCachedReport() throws Exception {
-        Path runs = Files.createTempDirectory("studio-allure-preview-").toAbsolutePath();
+        Path runs = Files.createTempDirectory("studio-allure-preview-").toRealPath();
         String id = UUID.randomUUID().toString();
         Path results = Files.createDirectories(runs.resolve(id).resolve("allure-results"));
         result(results, "first", "passed");

@@ -54,7 +54,7 @@ public final class StudioReportMailTest {
     }
 
     private static Path fixture() throws Exception {
-        Path run = Files.createTempDirectory("studio-mail-contract-").toAbsolutePath();
+        Path run = Files.createTempDirectory("studio-mail-contract-").toRealPath();
         Files.writeString(
                 run.resolve("request.json"),
                 "{\"tenant\":\"SavedTenant\",\"level\":\"XML:original.xml\"}");

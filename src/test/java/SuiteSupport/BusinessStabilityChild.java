@@ -76,7 +76,10 @@ public final class BusinessStabilityChild {
                         DiscountLevel.valueOf(values.getString("discount")),
                         TaxPolicy.valueOf(values.getString("tax")),
                         StocktakingMethod.valueOf(values.getString("stocktaking")),
-                        values.getBoolean("additionalTax"));
+                        values.getBoolean("additionalTax"),
+                        values.optBoolean("directSales", true),
+                        values.optBoolean("directPurchases", true),
+                        values.optString("costPolicy", "PricesAverage"));
         var choice =
                 new BusinessRunDialog.Selection(
                         business,

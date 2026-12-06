@@ -204,16 +204,16 @@ final class SalesTestData implements AutoCloseable {
         return branchStores().containsStore(branch, storeId);
     }
 
-    private void changeBranchStore(Record link, boolean add) {
-        branchStores().changeBranchStore(link, add);
-    }
-
     Map<String, Object> itemValues() {
         return definitions.itemValues();
     }
 
     Record itemInPrimaryStore() {
-        return definitions.stockedItem(1, false);
+        return itemInPrimaryStore(1);
+    }
+
+    Record itemInPrimaryStore(int index) {
+        return definitions.stockedItem(index, false);
     }
 
     Record item(int index) {

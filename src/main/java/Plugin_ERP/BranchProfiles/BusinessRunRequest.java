@@ -10,8 +10,40 @@ public record BusinessRunRequest(
         DiscountLevel discount,
         TaxPolicy tax,
         StocktakingMethod stocktaking,
-        boolean additionalTax) {
+        boolean additionalTax,
+        boolean directSales,
+        boolean directPurchases,
+        String costPolicy) {
+    public BusinessRunRequest(
+            ActivityType activity,
+            DiscountLevel discount,
+            TaxPolicy tax,
+            StocktakingMethod stocktaking,
+            boolean additionalTax) {
+        this(activity, discount, tax, stocktaking, additionalTax, true, true);
+    }
+
+    public BusinessRunRequest(
+            ActivityType activity,
+            DiscountLevel discount,
+            TaxPolicy tax,
+            StocktakingMethod stocktaking,
+            boolean additionalTax,
+            boolean directSales,
+            boolean directPurchases) {
+        this(
+                activity,
+                discount,
+                tax,
+                stocktaking,
+                additionalTax,
+                directSales,
+                directPurchases,
+                "PricesAverage");
+    }
+
     public BusinessRunRequest {
+        CostPolicySelection.requireValid(costPolicy);
         Objects.requireNonNull(activity);
         Objects.requireNonNull(discount);
         Objects.requireNonNull(tax);
@@ -33,7 +65,13 @@ public record BusinessRunRequest(
                 "enableAdditionalTax",
                 additionalTax,
                 "additionalTaxPercentage",
-                additionalTax ? 100 : 0);
+                additionalTax ? 100 : 0,
+                "immediatelyUpdateItemBalanceOnSales",
+                directSales,
+                "immediatelyUpdateItemBalanceOnPurch",
+                directPurchases,
+                "costPricePolicy",
+                costPolicy);
     }
 
     public boolean matches(BranchSnapshot snapshot) {
@@ -50,6 +88,13 @@ public record BusinessRunRequest(
         if (!matches(BranchSnapshot.from(values)))
             throw new IllegalStateException(
                     "Persisted branch policies do not match the requested business");
+        if (!Boolean.valueOf(directSales).equals(stored.get("immediatelyUpdateItemBalanceOnSales"))
+                || !Boolean.valueOf(directPurchases)
+                        .equals(stored.get("immediatelyUpdateItemBalanceOnPurch")))
+            throw new IllegalStateException(
+                    "Persisted direct sales/purchases do not match the request");
+        if (!costPolicy.equals(stored.get("costPricePolicy")))
+            throw new IllegalStateException("Persisted cost policy does not match the request");
         boolean enabled = Boolean.TRUE.equals(stored.get("enableAdditionalTax"));
         if (enabled != additionalTax
                 || (enabled

@@ -68,11 +68,9 @@ public final class CostV2PurchaseSmoke extends PurchaseScenarioTest {
         Throwable problem = null;
         try {
             if (!recovery) {
-                var request = new Plugin_ERP.BranchProfiles.BusinessRunRequest(
-                        Plugin_ERP.BranchProfiles.BranchPolicies.ActivityType.PUBLIC,
-                        Plugin_ERP.BranchProfiles.BranchPolicies.DiscountLevel.TRANSACTION,
-                        Plugin_ERP.BranchProfiles.BranchPolicies.TaxPolicy.NET_BASED,
-                        Plugin_ERP.BranchProfiles.BranchPolicies.StocktakingMethod.PERIODIC, false);
+                var selected=CostScenarioSettings.selected();
+                var request = new Plugin_ERP.BranchProfiles.BusinessRunRequest(selected.activityType(),selected.discountLevel(),selected.taxPolicy(),selected.stocktakingMethod(),Boolean.getBoolean("business.additionalTax"),
+                        Plugin_ERP.BranchProfiles.StockEffectSelection.sales(),Plugin_ERP.BranchProfiles.StockEffectSelection.purchases(),Plugin_ERP.BranchProfiles.CostPolicySelection.selected());
                 var settings=Map.<String,Object>of("costPricePolicy", "PricesAverage",
                         "immediatelyUpdateItemBalanceOnSales", true, "immediatelyUpdateItemBalanceOnPurch", true);
                 settingsSteps=CostScenarioSettings.open(this,request,settings,ROOT);

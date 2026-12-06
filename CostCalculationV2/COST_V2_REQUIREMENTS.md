@@ -1,3 +1,24 @@
+# Selected branch cost policy — 2026-12-06
+
+The owner added an independent Average cost /Last purchase price choice to the ordinary and Cost run settings. It is applied and verified when the new owned branch is created, remains fixed throughout that run, and is preserved in local/GitHub request serialization, saved history and replay. Studio/legacy launchers and Arabic confirmation/report explanations show the selected policy. Existing callers and old request files default to PricesAverage; historical results are not rewritten.
+
+A Studio run now selects only its chosen cost policy, tax and purchase mode for the purchase lifecycle: one matching invocation, rather than two cost policies. Shared pending and opening providers also honor that policy. Explicit incompatible recipes are Not Applicable before branch-setting mutation; their financial assertions are not weakened. Historical cost-policy-change studies cannot switch an active selected-policy run. Legacy standalone providers with no business.costPolicy retain their former two-policy behavior.
+
+This is local preparation only. The owner prohibited commit/push and new GitHub execution. GitHub run47686220418 used the older published commit28b07990 and ended0 business passes /1 business failure /91 skips, exit2, cleaned=false. Its retained recovery evidence must not be deleted or force-cleaned. The standalone original Allure report is outputs/Mamdouh-QA-Allure-47686220418.html; configuration failures in Allure are separate from business-method counts. Monitoring was deleted after delivery. These local changes cannot alter that run or its report.
+
+Windows offline checks passed:1670 CI contracts,105 Cost contracts,34 Python gate tests and31 Node contracts. Studio TypeScript/Vite build passed; credential and maintainability violations0. No live qualification or Linux result is claimed for this change.
+
+# Independent branch stock-effect selections — 2026-12-06
+
+The owner confirmed two independent run choices: direct/indirect sales and direct/indirect purchases. Both are selected before branch creation, saved in the original run request, sent through local/GitHub launchers and replay, and verified against the persisted new branch. Existing callers without these fields default to direct/direct; old stored results are not rewritten.
+
+- Studio (ordinary and Cost) exposes both choices beside tax/discount/stocktaking and repeats them in the confirmation summary. Legacy launch dialogs expose the same choices. Allure environment identifies both saved choices.
+- Direct means the invoice immediately affects inventory; indirect sales/purchases require the appropriate separate stock movement. These modes are independent and remain fixed for the run.
+- Cost purchase lifecycle now has two invocations (Average and LastPrice) for the selected purchase mode and selected tax. The sales mode remains independent. This supersedes the former four-invocation mixed-mode lifecycle.
+- An existing recipe that explicitly requires a different mode is Not Applicable and reported as Skip with the required setting, before changing branch settings or writing its financial data. Run it separately with its required mode. Such a Skip is not an application failure or coverage pass. Direct-only financial assertions were not converted into indirect expectations without a verified recipe.
+- Branch-mode drift is a configuration failure, not permission to change a used branch. No forced checkbox assignment, shared-branch reuse or cleanup bypass was introduced. The running GitHub47686220418 stays on commit28b07990; these changes cannot affect it retroactively.
+- No new live qualification is claimed. Windows offline verification passed:1667 CI contracts,104 Cost contracts,34 Python gate tests and31 Node transport tests; Studio TypeScript/Vite build passed; credential/maintainability violations0. Changes remain local by explicit owner request: no commit, push or new GitHub run. Linux and complete indirect-suite behavior remain unverified.
+
 # متطلبات اختبار احتساب التكلفة V2
 
 Current r6 authority (2026-12-02): `confirmed-rules-20261202.json` and `manual-rule-overrides-r6.json` supersede contradictory dated expectations below. Ordinary Test is preparation only, no V2 qualification/integration. Financial history follows document creation time, including different document dates; date edits alone do not reorder it. Concrete/cross-branch-transfer exclusions and source-linked deletion rules follow the explicit user clarification. Current source/execution counts and unresolved partial studies are in `results.json` and `CONTINUATION_R6.md`; old counts and open tie-order notes below are historical.

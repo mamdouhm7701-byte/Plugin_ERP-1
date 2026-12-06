@@ -152,6 +152,13 @@ final class StudioFailedReplay {
         if (!input.optString("paginationScope", "case")
                 .equals(saved.optString("paginationScope", "case")))
             throw new IllegalArgumentException("إعادة المشاكل بتستخدم نطاق Pagination الأصلي");
+        if (!input.optString("costPolicy", "PricesAverage")
+                .equals(saved.optString("costPolicy", "PricesAverage")))
+            throw new IllegalArgumentException("إعادة المشاكل تستخدم طريقة التكلفة الأصلية");
+        for (String key : List.of("directSales", "directPurchases"))
+            if (input.optBoolean(key, true) != saved.optBoolean(key, true))
+                throw new IllegalArgumentException(
+                        "إعادة المشاكل تستخدم اختيار المباشر وغير المباشر الأصلي");
         for (String key :
                 List.of(
                         "suite",

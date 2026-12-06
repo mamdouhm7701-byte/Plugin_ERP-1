@@ -6977,25 +6977,24 @@
     "liveRunRequestedByHandover": false
   },
   "costRunReview20261206": {
-  "date": "2026-12-06",
-  "run": "650f6070-0843-4fcc-ac2e-86f8d9b90aa3",
-  "head": "dcb9929b2eaf20c79761813bb3e667659def0afe",
-  "baselineAdvanced": false,
-  "businessInvocations": {
-    "passed": 36,
-    "failed": 21,
-    "skipped": 24
+    "date": "2026-12-06",
+    "run": "650f6070-0843-4fcc-ac2e-86f8d9b90aa3",
+    "head": "dcb9929b2eaf20c79761813bb3e667659def0afe",
+    "baselineAdvanced": false,
+    "businessInvocations": {
+      "passed": 36,
+      "failed": 21,
+      "skipped": 24
+    },
+    "completion": {
+      "stopped": true,
+      "cleaned": false,
+      "exitCode": 2
+    },
+    "scope": "Existing evidence review only; no new tests, external cleanup, merge or replay of successful selections",
+    "studio": "Standard Cost launcher rebuilt current sources with skipTests; local state verified workspaceBusy=false, cleanupOpen=false, activeRun=null",
+    "remaining": "Triage 21 failures and 24 skips by exact policy/variant; preserve incomplete cleanup. Numerical discrepancy, blocked native editing and timeout are not automatic application defect confirmations."
   },
-  "completion": {
-    "stopped": true,
-    "cleaned": false,
-    "exitCode": 2
-  },
-  "scope": "Existing evidence review only; no new tests, external cleanup, merge or replay of successful selections",
-  "studio": "Standard Cost launcher rebuilt current sources with skipTests; local state verified workspaceBusy=false, cleanupOpen=false, activeRun=null",
-  "remaining": "Triage 21 failures and 24 skips by exact policy/variant; preserve incomplete cleanup. Numerical discrepancy, blocked native editing and timeout are not automatic application defect confirmations."
-}
-,
   "merge_check_repair_20261206": {
     "date": "2026-12-06",
     "branch": "codex/verified-migration-20261203",
@@ -7034,6 +7033,129 @@
       "target/merge-repair-package-final.log"
     ]
   },
+  "performance_handover_20261206": {
+    "handover": "docs/project/PERFORMANCE_HANDOVER_20261206.md",
+    "workspace": "G:/مشاريعى/Plugin_ERP",
+    "status": "store sharing locally verified; live savings unproven; all three discussed Smoke branches deleted",
+    "offline_tests": 21,
+    "baseline_advanced": false,
+    "next": "equal-scope store-count and runtime comparison; completed focused continuation recorded below"
+  },
+  "performance_primary_store_20261206": {
+    "previous_handover_head": "6e5735d676a317127298d01fbf01df4d876b503a",
+    "head": "917a433d2aef848d1f9266b1c3b344bc58dd26a1",
+    "branch": "codex/verified-migration-20261203",
+    "baseline_advanced": false,
+    "scope": "SelectedBranchSalesPolicyTest auxiliary fixture and initial balance; ordinary sales/purchasing unchanged",
+    "evidence": "target/non-hr-store-pair-20261206/comparison.json",
+    "offline_contracts": 1660,
+    "focused_contracts": 22,
+    "node_contracts": 31,
+    "local_gate": "All tests passed; handover LF corrected, subsequent skipTests CI-profile verify passed packaging/formatting",
+    "live_scope": "Cloud/Demo Public net-based transaction-discount periodic-stocktaking; identical 8-invocation selection, maximum 3 browsers",
+    "rounds_passed": [
+      8,
+      8
+    ],
+    "stores_created_and_removed": [
+      8,
+      7
+    ],
+    "policy_stores": [
+      2,
+      1
+    ],
+    "wall_seconds": [
+      617.3105229,
+      552.5625411
+    ],
+    "observed_wall_reduction_seconds": 64.7479818,
+    "observed_wall_reduction_percent": 10.4887215,
+    "branch_setup_removal_reduction_seconds": 75.2500563,
+    "causal_runtime_saving_established": false,
+    "worker_store_finalization_seconds": [
+      155.2892679,
+      158.4776701
+    ],
+    "cleanup_confirmed": true,
+    "branches_deleted": [
+      "641fac2290226faa",
+      "c2f9b2da149c5bfe"
+    ],
+    "eligibility_only_benefit_measured": false,
+    "remaining": "Repeated balanced measurement needed for causal runtime attribution; historical full Smoke failure remains",
+    "live_hr_full_smoke_regression_remote_ci_publication": false,
+    "unrelated_changes_preserved": true
+  },
+  "performance_sales_unused_stores_20261206": {
+    "head": "917a433d2aef848d1f9266b1c3b344bc58dd26a1",
+    "branch": "codex/verified-migration-20261203",
+    "baseline_advanced": false,
+    "classes": [
+      "Invoice.SalesFinalRoundingTest",
+      "Invoice.SalesNetBasedDraftTest",
+      "Invoice.ItemBarcodeReportContentTest"
+    ],
+    "scope": "Exact primary-only fixtures; all business assertions, default control-store recipe, purchasing and scheduling unchanged",
+    "evidence": "target/non-hr-sales-store-audit-20261206/comparison.json",
+    "focused_contracts": 35,
+    "offline_contracts": 1661,
+    "node_contracts": 31,
+    "local_gate": "All tests passed; test-line formatting corrected, subsequent skipTests CI-profile verify passed complete packaging/formatting",
+    "live_scope": "Cloud/Demo Public net-based transaction-discount periodic inventory; same8 parameterized invocations and native serial class schedule; maximum3 browsers",
+    "rounds_passed": [
+      8,
+      8
+    ],
+    "stores_created_and_removed": [
+      6,
+      3
+    ],
+    "wall_seconds": [
+      501.9066912,
+      733.1121237
+    ],
+    "wall_excluding_measured_branch_intervals_seconds": [
+      403.9193813,
+      654.5319398
+    ],
+    "observed_wall_increase_seconds": 231.2054325,
+    "causal_runtime_saving_established": false,
+    "store_deletion_aggregate_seconds": [
+      65.132,
+      65.844
+    ],
+    "cleanup_confirmed": true,
+    "branches_deleted": [
+      "faa6557238fc4c38",
+      "ce457c80ca0b682f"
+    ],
+    "remaining": "Static diagnosis completed below; service latency root cause remains unverified",
+    "publication_remote_ci_live_hr_regression": false,
+    "unrelated_changes_preserved": true
+  },
+  "performance_sales_latency_diagnosis_20261206": {
+    "head": "917a433d2aef848d1f9266b1c3b344bc58dd26a1",
+    "baseline_advanced": false,
+    "scope": "Retained evidence and current measurement/cleanup source review only",
+    "evidence": "target/non-hr-sales-store-audit-20261206/latency-diagnosis.json",
+    "raw_process_increase_seconds": 231.2054325,
+    "recorded_lifecycle_increase_seconds": 116.6605124,
+    "outside_recorded_lifecycle_increase_seconds": 114.5449201,
+    "serial_record_cleanup_increase_seconds": 35.611,
+    "store_record_cleanup_seconds": [
+      68.664,
+      68.622
+    ],
+    "journal_write_seconds": [
+      0.1091978,
+      0.1438701
+    ],
+    "finding": "Browser-side dispatch dominates cleanup; unrelated unchanged-count endpoints also slowed. Exact backend/network/browser cause unverified.",
+    "unmeasured_gap": "Post-engine full journal scan is a candidate only; no timing boundary proves its contribution",
+    "next": "Fresh temporary harness monotonic boundaries around engine return, pending journal scan, completion writes and exit before further live attribution",
+    "source_changed_tests_live_execution_publication": false
+  },
   "cost_github_purchases_20261206": {
     "head": "917a433d2aef848d1f9266b1c3b344bc58dd26a1",
     "branch": "codex/verified-migration-20261203",
@@ -7043,29 +7165,30 @@
     "display_name": "Mamdouh QA Studio",
     "xml_contexts": 37,
     "method_families": 38,
-    "status": "Selected-policy correction implemented; final offline gate pending; native Delete disabled reproduced",
+    "status": "GitHub run completed with failures; retained-evidence diagnosis completed",
     "scope": "Exact-file GitHub support, cost profile compilation, explicit named Cost secrets without generic fallback, configured-target validation, run-scoped completion suppression, Studio/Allure display name",
     "preserved": "Unrelated local changes, historical outcomes, malformed-evidence refusal, partial exclusions, original module lifecycles and ownership/cleanup",
     "verification": {
       "cost_contracts": 100,
-      "ordinary_ci_contracts": 1660,
+      "ordinary_ci_contracts": 1662,
       "python_contracts": 34,
       "node_contracts": 31,
       "ui_build": "TypeScript/Vite passed",
       "packaging_and_spotless": "Passed in isolated verification checkout with identical source changes",
       "source_checkout": "C:/Users/pcx/.codex/worktrees/cost-github-check/Plugin_ERP",
       "logs": [
-        "target/cost-publication-exact-ci-20261206.log",
-        "target/cost-publication-exact-cost-20261206.log"
+        "target/cost-github-cost-final-20261206.log",
+        "target/cost-github-ci-isolated-20261206.log"
       ],
       "first_root_ci": "Interrupted during historical-journal read-only scan; original log and thread evidence retained",
-      "github_linux_live_qualification": false,
-      "source_scope": "Only task changes; unrelated copied sales/performance changes excluded before final gate"
+      "github_linux_live_qualification": false
     },
     "publication_secret_update_dispatch_live_execution": true,
+    "published_commit": "eabf39af2b8a93be2fdbf149040ccf2b9b36d38f",
     "publication_branch": "codex/cost-github-purchases",
+    "run_id": 47653564050,
+    "run_url": "https://github.com/mamdouhm7701-byte/Plugin_ERP-1/actions/runs/47653564050",
     "secrets_configured": true,
-    "publication_progress": "Cost secrets configured; commit/push/dispatch pending",
     "actual_result": {
       "passed": 5,
       "failed": 5,
@@ -7107,9 +7230,6 @@
       },
       "final_cleanup_note": "Final owned branch deletion succeeded after skips; it does not mean per-scenario settings restoration succeeded"
     },
-    "published_commit": "eabf39af2b8a93be2fdbf149040ccf2b9b36d38f",
-    "run_id": 47653564050,
-    "run_url": "https://github.com/mamdouhm7701-byte/Plugin_ERP-1/actions/runs/47653564050",
     "selected_policy_fix": {
       "base_commit": "eabf39af2b8a93be2fdbf149040ccf2b9b36d38f",
       "owner_decision": "User explicitly chose the Studio-selected tax policy per run; other policies are separate runs",
@@ -7142,7 +7262,180 @@
         }
       ],
       "remaining": "Native linked-source Delete prohibition requires application/business review; original inclusive receipt23-versus20 discrepancy is preserved and not replayed",
-      "publication": "Windows offline verification passed:1664 CI contracts,103 Cost contracts,34 Python checks and31 Node checks; publication prepared. Linux not verified."
+      "publication": "Pushed to codex/cost-github-purchases; standard local Cost Studio rebuilt and reachable; no new full run triggered",
+      "published_commit": "28b07990cd32fd8a3061b97dc72ab418e023cd03",
+      "offline_verification_checkpoint": "Windows offline verification passed:1664 CI contracts,103 Cost contracts,34 Python checks and31 Node checks; publication prepared. Linux not verified."
+    },
+    "price_included_run": {
+      "run_id": 47686220418,
+      "url": "https://github.com/mamdouhm7701-byte/Plugin_ERP-1/actions/runs/47686220418",
+      "branch": "codex/cost-github-purchases",
+      "commit": "28b07990cd32fd8a3061b97dc72ab418e023cd03",
+      "tax": "PRICE_INCLUDED",
+      "discount": "TRANSACTION",
+      "tenant": "Cost",
+      "environment": "Cloud",
+      "status": "completed",
+      "automation_id": "b6e0d505-9f63-4b35-b8bf-c7b6db26fece",
+      "conclusion": "failure",
+      "actual_result": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 91,
+        "cleaned": false,
+        "exit_code": 2
+      },
+      "report": "outputs/Mamdouh-QA-Allure-47686220418.html",
+      "monitoring": "Deleted after report delivery; no rerun or recovery attempted"
+    },
+    "published_tree_verification": {
+      "cost_contracts": 100,
+      "ordinary_ci_contracts": 1660,
+      "python_contracts": 34,
+      "node_contracts": 31,
+      "ui_build": "TypeScript/Vite passed",
+      "packaging_and_spotless": "Passed in isolated verification checkout with identical source changes",
+      "source_checkout": "C:/Users/pcx/.codex/worktrees/cost-github-check/Plugin_ERP",
+      "logs": [
+        "target/cost-publication-exact-ci-20261206.log",
+        "target/cost-publication-exact-cost-20261206.log"
+      ],
+      "first_root_ci": "Interrupted during historical-journal read-only scan; original log and thread evidence retained",
+      "github_linux_live_qualification": false,
+      "source_scope": "Only task changes; unrelated copied sales/performance changes excluded before final gate"
+    },
+    "historical_publication_checkpoint": "Cost secrets configured; commit/push/dispatch pending"
+  },
+  "branch_stock_effect_selection_20261206": {
+    "base_commit": "28b07990cd32fd8a3061b97dc72ab418e023cd03",
+    "owner_decision": "Two independent selections for direct/indirect sales and purchases, immutable after branch creation",
+    "scope": [
+      "ordinary and Cost Studio",
+      "legacy local launchers",
+      "GitHub workflow and parser",
+      "history and replay",
+      "persisted creation verification and runtime guard",
+      "Cost lifecycle and scenario applicability",
+      "Arabic UI/report explanations"
+    ],
+    "baseline_advanced": false,
+    "live_execution": "No new authorized execution for this change; existing GitHub run remains on old commit",
+    "verification": {
+      "windows_ci_contracts": 1667,
+      "cost_offline_contracts": 104,
+      "python_gate_tests": 34,
+      "node_transport_tests": 31,
+      "credential_violations": 0,
+      "maintainability_violations": 0,
+      "studio_typescript_vite_build": "passed",
+      "linux": "not verified",
+      "logs_root": "C:/Users/pcx/.codex/worktrees/cost-github-check/Plugin_ERP/target",
+      "logs": [
+        "branch-stock-mode-ci-ready.log",
+        "branch-stock-mode-cost-ready.log",
+        "branch-stock-mode-ui.log",
+        "branch-stock-mode-node-final.log",
+        "branch-stock-mode-secrets.log"
+      ]
+    },
+    "unresolved": [
+      "Linux not verified",
+      "Existing direct-only recipes are not qualified as indirect; incompatible recipes remain explicitly Not Applicable"
+    ],
+    "diagnostic_error": "A live Cost branch-isolation class was accidentally included in the first offline test selector; stopped at browser initialization before its scenario. No new owned branch registry appeared; evidence/log retained. Subsequent selectors contain offline contract classes only.",
+    "publication": "User explicitly prohibited upload: local changes only, no staging, commit, push or new GitHub run",
+    "root_head": "917a433d2aef848d1f9266b1c3b344bc58dd26a1",
+    "local_activation": "Applied task patches preserving unrelated changes. Standard Cost Studio and ordinary Studio rebuilt and authenticated /api/state verified idle. No new live suite or GitHub dispatch for this change; ordinary server started with NoOpen."
+  },
+  "branch_cost_policy_selection_20261206": {
+    "base_commit": "28b07990cd32fd8a3061b97dc72ab418e023cd03",
+    "owner_decision": "Add independent Average/Last purchase price selection to ordinary and Cost launch settings; keep changes local",
+    "fields": [
+      "PricesAverage",
+      "LastPrice"
+    ],
+    "default": "PricesAverage",
+    "branch_lifecycle": "Apply and verify at branch creation, then guard unchanged selection",
+    "scope": [
+      "ordinary and Cost Studio",
+      "legacy launchers",
+      "local and GitHub request serialization",
+      "saved history and guarded replay",
+      "Arabic confirmation, report metadata and failure explanations",
+      "Cost purchase/pending/opening providers and incompatible-recipe guards"
+    ],
+    "analysis_baseline_advanced": false,
+    "verification": {
+      "windows_ci_contracts": 1670,
+      "cost_offline_contracts": 105,
+      "python_gate_tests": 34,
+      "node_transport_tests": 31,
+      "studio_typescript_vite_build": "passed",
+      "credential_violations": 0,
+      "maintainability_violations": 0,
+      "linux": "not verified",
+      "formatting": "Documentation line endings fixed; final Maven CI-profile packaging and Spotless check passed with unchanged passing test source",
+      "logs": [
+        "target/cost-policy-ci-ready.log",
+        "target/cost-policy-contracts-ready.log",
+        "target/cost-policy-ui.log",
+        "target/cost-policy-secrets.log",
+        "target/cost-policy-node.log",
+        "target/cost-policy-package-final.log"
+      ]
+    },
+    "publication": "Local only; no staging, commit, push, new live run or recovery",
+    "live_limit": "Not qualified live; existing GitHub failed run remains historical evidence",
+    "unresolved": [
+      "Linux not verified",
+      "Existing recipes requiring a different policy are Not Applicable; no coverage promotion"
+    ],
+    "root_head": "917a433d2aef848d1f9266b1c3b344bc58dd26a1",
+    "local_activation": "Incremental local patches applied preserving unrelated changes. Standard ordinary and Cost Studio rebuilt and authenticated /api/state verified idle. Both started with NoOpen; reopen Studio to use the fresh session. No live ERP suite, recovery, staging, commit, push or GitHub dispatch."
+  },
+  "pr81_conflict_resolution_20261206": {
+    "head_before": "cd6e4c2dfbae1b6a15afffd22328367354495251",
+    "main_before": "0388b583727d5547c1c8c067928ba57524e90989",
+    "conflict_files": [
+      "CostCalculationV2/COST_V2_HANDOFF.md",
+      "CostCalculationV2/README.md",
+      "CostCalculationV2/java/Purches/CostRunExplanation.java",
+      "CostCalculationV2/java/Purches/CostRunExplanationTest.java",
+      "CostCalculationV2/java/Purches/CostV2OwnedCase.java",
+      "CostCalculationV2/java/Purches/CostV2PurchaseLifecycle.java",
+      "docs/project/CHANGELOG.md",
+      "docs/project/DECISION_LOG.md",
+      "docs/project/SYNC_STATE.json",
+      "src/main/java/Plugin_ERP/Util/Allur/AllureEnvironment.java"
+    ],
+    "resolution": "Preserve newer selected tax, independent sales/purchase modes and cost-policy settings, runtime guards, Arabic explanations and all offline contracts; retain published-tree verification and owner-authorization history from main alongside later run outcomes",
+    "baseline_advanced": false,
+    "authorization": "User explicitly requested conflict resolution and merge of the existing PR81; authorizes necessary resolution commit/push and PR merge after checks. No live ERP execution or recovery.",
+    "verification": {
+      "windows_ci": "Passed full Maven CI verify with report mail disabled; packaging and Spotless passed",
+      "cost_contracts": 105,
+      "python_gate_tests": 34,
+      "node_contracts": 31,
+      "studio_build": "TypeScript/Vite passed",
+      "credential_violations": 0,
+      "maintainability_violations": 0,
+      "linux": "Pending GitHub checks",
+      "logs": [
+        "target/pr81-ci.log",
+        "target/pr81-cost-contracts.log",
+        "target/pr81-secrets.log",
+        "target/pr81-node.log",
+        "target/pr81-studio.log"
+      ]
+    },
+    "publication": "Resolution prepared for existing PR81; remote Windows/Linux checks required before merge",
+    "windows_ci_followup": {
+      "run": 47696776113,
+      "linux": "Passed",
+      "windows": "18 failures in6 Studio test classes using temporary fixture paths; lexical absolute paths differed from canonical filesystem paths on hosted Windows",
+      "fix": "Canonicalize already-created test temporary roots with toRealPath. Production traversal, symlink and archive guards unchanged. No skipped tests, coverage reduction or financial changes.",
+      "verification": "Local passed; hosted Windows/Linux rerun pending",
+      "local_verification": "Complete Windows Maven CI verify passed:1672 tests,0 failures/errors/skips, packaging/Spotless passed;34 Python and31 Node gates passed; credential/maintainability violations0"
     }
   }
 }

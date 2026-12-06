@@ -70,4 +70,66 @@ public final class BusinessRunRequestTest {
         Assert.expectThrows(
                 IllegalStateException.class, () -> request.verify(stored, "https://demo.example"));
     }
+
+    @Test
+    public void salesAndPurchasesAreIndependentAndVerifiedAtCreation() {
+        for (boolean sales : new boolean[] {true, false})
+            for (boolean purchases : new boolean[] {true, false}) {
+                var request =
+                        new BusinessRunRequest(
+                                ActivityType.PUBLIC,
+                                DiscountLevel.TRANSACTION,
+                                TaxPolicy.PRICE_INCLUDED,
+                                StocktakingMethod.PERIODIC,
+                                false,
+                                sales,
+                                purchases);
+                var stored = new HashMap<String, Object>(request.fields());
+                stored.put("id", "owned-mode");
+                request.verify(stored, "https://demo.example");
+                Assert.assertEquals(stored.get("immediatelyUpdateItemBalanceOnSales"), sales);
+                Assert.assertEquals(stored.get("immediatelyUpdateItemBalanceOnPurch"), purchases);
+                stored.put("immediatelyUpdateItemBalanceOnPurch", !purchases);
+                Assert.expectThrows(
+                        IllegalStateException.class,
+                        () -> request.verify(stored, "https://demo.example"));
+                StockEffectSelection.verify(
+                        Map.of("sales", sales, "purchases", purchases), sales, purchases);
+                Assert.expectThrows(
+                        IllegalStateException.class,
+                        () ->
+                                StockEffectSelection.verify(
+                                        Map.of("sales", !sales, "purchases", purchases),
+                                        sales,
+                                        purchases));
+            }
+    }
+
+    @Test
+    public void selectedCostPolicyIsPersistedAndMismatchIsRejected() {
+        for (String policy : java.util.List.of("PricesAverage", "LastPrice")) {
+            var request =
+                    new BusinessRunRequest(
+                            ActivityType.PUBLIC,
+                            DiscountLevel.ITEMS,
+                            TaxPolicy.PRICE_INCLUDED,
+                            StocktakingMethod.CONTINUOUS,
+                            false,
+                            false,
+                            true,
+                            policy);
+            var stored = new HashMap<String, Object>(request.fields());
+            stored.put("id", "owned-cost");
+            request.verify(stored, "https://demo.example");
+            stored.put(
+                    "costPricePolicy", policy.equals("LastPrice") ? "PricesAverage" : "LastPrice");
+            Assert.expectThrows(
+                    IllegalStateException.class,
+                    () -> request.verify(stored, "https://demo.example"));
+        }
+        Assert.expectThrows(
+                IllegalArgumentException.class, () -> CostPolicySelection.requireValid("Average"));
+        Assert.expectThrows(
+                IllegalArgumentException.class, () -> CostPolicySelection.requireValid(null));
+    }
 }

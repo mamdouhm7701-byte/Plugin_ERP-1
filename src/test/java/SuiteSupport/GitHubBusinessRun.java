@@ -48,7 +48,10 @@ public final class GitHubBusinessRun {
                         DiscountLevel.valueOf(options.getString("discount")),
                         TaxPolicy.valueOf(options.getString("tax")),
                         StocktakingMethod.valueOf(options.getString("stocktaking")),
-                        options.getBoolean("additional_tax"));
+                        options.getBoolean("additional_tax"),
+                        options.optBoolean("direct_sales", true),
+                        options.optBoolean("direct_purchases", true),
+                        options.optString("cost_policy", "PricesAverage"));
         var target =
                 new BusinessRunTarget(
                         options.getString("environment"),

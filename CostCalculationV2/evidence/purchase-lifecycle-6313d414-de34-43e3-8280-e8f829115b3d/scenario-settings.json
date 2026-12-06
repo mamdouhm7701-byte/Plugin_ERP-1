@@ -1,0 +1,12 @@
+{
+  "requested": {
+    "immediatelyUpdateItemBalanceOnPurch": true,
+    "immediatelyUpdateItemBalanceOnSales": true,
+    "costPricePolicy": "LastPrice"
+  },
+  "before": {
+    "immediatelyUpdateItemBalanceOnPurch": true,
+    "immediatelyUpdateItemBalanceOnSales": true,
+    "costPricePolicy": "PricesAverage"
+  }
+}

@@ -143,6 +143,7 @@ public class BaseTest implements Plugin_ERP.Util.RunEnvironmentGate.ProtectedSce
                 "Branch profile preflight", "application/json", evidence.toString(2), ".json");
         branchProfile.verify(actual);
         Plugin_ERP.BranchProfiles.AdditionalTaxExpectation.capture().verify(driver);
+        Plugin_ERP.BranchProfiles.StockEffectSelection.verify(driver);
     }
 
     protected WebDriver createDriver() {

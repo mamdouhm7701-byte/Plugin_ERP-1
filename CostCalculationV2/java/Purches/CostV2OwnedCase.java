@@ -104,6 +104,7 @@ final class CostV2OwnedCase implements AutoCloseable {
     }
     private static void run(PurchaseScenarioTest owner,String policy,String name,TaxPolicy tax,DiscountLevel discount,boolean directPurchases,String negativePolicy,boolean transferAcceptance,boolean purchaseCosts,boolean directSales,String closedDay,Scenario scenario)throws Exception{
         var c=new CostV2OwnedCase(owner,policy,name);c.taxPolicy=tax;c.discountLevel=discount;
+        CostScenarioSettings.requireSelectedStockEffects(Map.of("immediatelyUpdateItemBalanceOnSales",directSales,"immediatelyUpdateItemBalanceOnPurch",directPurchases,"costPricePolicy",policy));
         c.closedPeriodDay=closedDay;
         c.directSales=directSales;c.result.put("directSales",directSales);
         c.purchaseCosts=purchaseCosts;c.result.put("purchaseCostsEnabled",purchaseCosts);
@@ -149,7 +150,7 @@ final class CostV2OwnedCase implements AutoCloseable {
 
     static BusinessRunRequest businessRequest(TaxPolicy tax,DiscountLevel discount){
         var selected=CostScenarioSettings.selected();
-        return new BusinessRunRequest(selected.activityType(),discount,tax,selected.stocktakingMethod(),Boolean.parseBoolean(System.getProperty("business.additionalTax","false")));
+        return new BusinessRunRequest(selected.activityType(),discount,tax,selected.stocktakingMethod(),Boolean.parseBoolean(System.getProperty("business.additionalTax","false")),StockEffectSelection.sales(),StockEffectSelection.purchases(),CostPolicySelection.selected());
     }
 
     PurchaseTestData.Record item(String name,int quantity,int cost) {

@@ -149,4 +149,44 @@ public final class GitHubBusinessRunTest {
         env.put("ERP_RUN_OPTIONS", options.toString());
         Assert.expectThrows(IllegalArgumentException.class, () -> GitHubBusinessRun.selection(env));
     }
+
+    @Test
+    public void githubParsesBothIndependentStockEffectsWithoutReplacingFalse() {
+        for (boolean sales : new boolean[] {true, false})
+            for (boolean purchases : new boolean[] {true, false}) {
+                var env = settings();
+                var options = new JSONObject(env.get("ERP_RUN_OPTIONS"));
+                options.put("direct_sales", sales).put("direct_purchases", purchases);
+                env.put("ERP_RUN_OPTIONS", options.toString());
+                var choice = GitHubBusinessRun.selection(env);
+                try {
+                    Assert.assertEquals(choice.business().directSales(), sales);
+                    Assert.assertEquals(choice.business().directPurchases(), purchases);
+                } finally {
+                    choice.target().clearSecrets();
+                }
+            }
+    }
+
+    @Test
+    public void githubAcceptsEachSelectedCostPolicyAndRejectsUnknownPolicy() {
+        for (String policy : java.util.List.of("PricesAverage", "LastPrice")) {
+            var env = settings();
+            var options = new JSONObject(env.get("ERP_RUN_OPTIONS")).put("cost_policy", policy);
+            env.put("ERP_RUN_OPTIONS", options.toString());
+            var choice = GitHubBusinessRun.selection(env);
+            try {
+                Assert.assertEquals(choice.business().costPolicy(), policy);
+            } finally {
+                choice.target().clearSecrets();
+            }
+        }
+        var env = settings();
+        env.put(
+                "ERP_RUN_OPTIONS",
+                new JSONObject(env.get("ERP_RUN_OPTIONS"))
+                        .put("cost_policy", "unknown")
+                        .toString());
+        Assert.expectThrows(IllegalArgumentException.class, () -> GitHubBusinessRun.selection(env));
+    }
 }

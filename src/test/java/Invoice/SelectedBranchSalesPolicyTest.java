@@ -13,6 +13,16 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public final class SelectedBranchSalesPolicyTest extends SalesScenarioTest {
+    @Override
+    protected SalesTestData.Record preparedScenarioItem() {
+        return data.itemInPrimaryStore();
+    }
+
+    @Override
+    protected List<Integer> initialBalanceStores() {
+        return List.of(1);
+    }
+
     @Test
     public void taxableItemsAndSupportedExemptionsSaveUsingSelectedTaxPolicy() {
         check(false);

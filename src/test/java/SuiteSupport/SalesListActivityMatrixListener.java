@@ -32,7 +32,10 @@ public class SalesListActivityMatrixListener extends BusinessMatrixSuiteListener
                             first.discount(),
                             first.tax(),
                             first.stocktaking(),
-                            activity == ActivityType.RESTAURANT && first.additionalTax());
+                            activity == ActivityType.RESTAURANT && first.additionalTax(),
+                            first.directSales(),
+                            first.directPurchases(),
+                            first.costPolicy());
             var suites =
                     BusinessRunSuites.plan(
                             Path.of("").toAbsolutePath(),

@@ -1,0 +1,31 @@
+{
+  "costPolicy": "PricesAverage",
+  "fixtureLifecycle": "PurchaseScenarioTest",
+  "discountLevel": "TRANSACTION",
+  "transferAcceptanceRequired": false,
+  "codeFingerprintEvidence": "target/cost-v2-workspace/runs/f55eba78-f954-4e15-86d3-4a6fdb548dbd/code-fingerprint.json",
+  "errorType": "TimeoutException",
+  "differences": [],
+  "ownedBranchProfile": "business-efb42ffcdc07b9f8",
+  "steps": [],
+  "taxPolicy": "NetBased",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-03: continue isolated cost execution at http://test.plugin-erp.com:2346/#/login after reported cost deployment; preserve isolation, no integration.",
+    "v2Qualified": false,
+    "verificationTarget": "http://test.plugin-erp.com:2346",
+    "origin": "http://test.plugin-erp.com:2346",
+    "deploymentQualification": "User reports expected deployment; runtime behavior and engine/version confirmation remain separate evidence",
+    "deploymentContext": "user-reported-cost-deployment-20261203-port2346",
+    "integrationAuthorized": false
+  },
+  "scenario": "discard-purchase-edit",
+  "cleanup": "Original purchase class cleanup owns journaled records",
+  "ownedBranchId": "ab7114b56583b1ae",
+  "directPurchases": true,
+  "caseIds": ["CV2-221"],
+  "runEvidence": "target/cost-v2-workspace/runs/f55eba78-f954-4e15-86d3-4a6fdb548dbd",
+  "directSales": true,
+  "purchaseCostsEnabled": false,
+  "status": "Incomplete or failed; inspect per-phase evidence"
+}

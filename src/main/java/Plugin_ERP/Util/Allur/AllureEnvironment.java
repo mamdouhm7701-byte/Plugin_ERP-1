@@ -54,6 +54,17 @@ public class AllureEnvironment {
             putSafe(props, "User", System.getProperty("user.name"));
             putSafe(props, "Project", System.getProperty("project.name", "Mamdouh QA Studio"));
 
+            putSafe(props, "Sales stock effect", stockEffectLabel("business.directSales"));
+            putSafe(props, "Purchases stock effect", stockEffectLabel("business.directPurchases"));
+
+            if (System.getProperty("business.costPolicy") != null)
+                putSafe(
+                        props,
+                        "Cost price policy",
+                        Plugin_ERP.BranchProfiles.CostPolicySelection.selected().equals("LastPrice")
+                                ? "آخر سعر شراء"
+                                : "متوسط التكلفة");
+
             // Browser (prefer real from capabilities; fallback to properties)
             String bName =
                     (browserName != null && !browserName.isBlank())
@@ -119,6 +130,11 @@ public class AllureEnvironment {
         } catch (Exception e) {
             LogUtils.error("Failed to update Allure browser environment: " + e.getMessage());
         }
+    }
+
+    private static String stockEffectLabel(String key) {
+        String value = System.getProperty(key);
+        return value == null ? null : Boolean.parseBoolean(value) ? "مباشر" : "غير مباشر";
     }
 
     private static void putSafe(Properties props, String key, String value) {

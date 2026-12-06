@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="09 — الإعدادات والصلاحيات وسلامة الحفظ" parallel="none" data-provider-thread-count="1">
+  <test name="Declared native quantity maximum and next increment">
+    <classes>
+      <class name="Purches.CostV2QuantityLimitsTest">
+        <methods>
+          <include name="declaredNativeMaximumAndNextIncrement" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Native item current cost reopen and refresh">
+    <classes>
+      <class name="Purches.CostV2NativeReopenTest">
+        <methods>
+          <include name="currentCostSurvivesNativeReopenAndRefresh" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Duplicate item purchase aggregate effect">
+    <classes>
+      <class name="Purches.CostV2DuplicatePurchaseLinesTest">
+        <methods>
+          <include name="duplicateItemSelectionHasOneAggregateQuantityAndValue" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Owned branch cost policy historical behavior">
+    <classes>
+      <class name="Purches.CostV2BranchPolicyStudyTest">
+        <methods>
+          <include name="observeNativeCostPolicyChangeAfterOwnedPurchasesWithoutInventingRepricing" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Owned branch direct purchase setting historical behavior">
+    <classes>
+      <class name="Purches.CostV2BranchPolicyStudyTest">
+        <methods>
+          <include name="observeNativeDirectPurchaseSettingAfterOwnedHistoryWithoutForcingLockedControl" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Same owned item cost isolation across two owned branches and four warehouses">
+    <classes>
+      <class name="Purches.CostV2BranchIsolationTest">
+        <methods>
+          <include name="sameOwnedItemKeepsBranchAndWarehouseCostsSeparateAfterSourceEdit" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Owned closed period with explicit observed permission exception">
+    <classes>
+      <class name="Purches.CostV2ClosedPeriodTest">
+        <methods>
+          <include name="ownedClosedDayRejectsPurchaseOrRequiresVerifiedCurrentPermissionException" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Owned restricted principal denies historical purchase editing">
+    <classes>
+      <class name="Purches.CostV2RestrictedPurchaseTest">
+        <methods>
+          <include name="ownedRestrictedPrincipalCannotEditHistoricalPurchaseOrChangeItsStock" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Interrupted owned purchase response boundaries without resubmission">
+    <classes>
+      <class name="Purches.CostV2InterruptedPurchaseTest">
+        <methods>
+          <include name="interruptedNativeCreateReconcilesByOwnedMarkerWithoutResubmission" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+</suite>

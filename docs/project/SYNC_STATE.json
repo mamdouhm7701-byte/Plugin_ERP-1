@@ -5540,8 +5540,8 @@
       "deploymentQualification": "User reports expected deployment; runtime behavior and engine/version confirmation remain separate evidence",
       "integrationAuthorized": false
     },
-    "mappedManualIds": 225,
-    "remainingApplicableUnmappedCount": 14,
+    "mappedManualIds": 227,
+    "remainingApplicableUnmappedCount": 12,
     "partialFinancialOracleIds": [
       "CV2-057",
       "CV2-059",
@@ -5549,7 +5549,6 @@
       "CV2-084",
       "CV2-086",
       "CV2-097",
-      "CV2-102",
       "CV2-115",
       "CV2-117",
       "CV2-118",
@@ -5589,6 +5588,35 @@
         "passed": 0,
         "cleanupIncomplete": true,
         "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-09c634d0-c810-4b74-9640-5ea9f8e83105/result.json",
+        "request": {
+          "method": "cartonPurchasePieceSaleAndCartonTransferNormalizeOnce",
+          "variant": "",
+          "testClass": "Purches.CostV2PurchaseUnitsTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\09c634d0-c810-4b74-9640-5ea9f8e83105",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
       },
       {
         "evidence": "evidence/isolated-runtime-0eb551cd-3251-4f9e-b91b-1af39bbf8019/result.json",
@@ -5637,6 +5665,87 @@
         "status": "BLOCKED"
       },
       {
+        "evidence": "evidence/isolated-runtime-1034429c-e939-45fb-9d68-a1f5a84939a5/result.json",
+        "request": {
+          "method": "genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance",
+          "variant": "accept",
+          "testClass": "Purches.CostV2PendingTransferTest",
+          "policy": "PricesAverage"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\1034429c-e939-45fb-9d68-a1f5a84939a5",
+        "origin": "http://test.plugin-erp.com:2346",
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": true,
+        "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-12a1e502-a1fb-4f60-966a-73580bc31b64/result.json",
+        "request": {
+          "method": "purchaseReturnThenSaleHasOneStockEffectEach",
+          "variant": "",
+          "testClass": "Purches.CostV2PurchaseReturnGapsTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\12a1e502-a1fb-4f60-966a-73580bc31b64",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-2962b073-2f78-43ec-bba2-c2f0a8df219e/result.json",
+        "request": {
+          "method": "enteredHundredSeparatesTaxFromInventoryCost",
+          "variant": "PRICE_INCLUDED",
+          "testClass": "Purches.CostV2TaxPurchaseTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\2962b073-2f78-43ec-bba2-c2f0a8df219e",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
         "evidence": "evidence/isolated-runtime-2dff0a22-ecae-434a-b53f-f2881458002d/result.json",
         "request": {
           "method": "additionalPurchaseExpenseIsAllocatedByLineValue",
@@ -5683,6 +5792,64 @@
         "status": "FAILED"
       },
       {
+        "evidence": "evidence/isolated-runtime-34f7d285-f60d-41d2-8659-54ce0adaed98/result.json",
+        "request": {
+          "method": "insufficientRawRejectsEntireManufacturing",
+          "variant": "",
+          "testClass": "Purches.CostV2ConfirmedRulesTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\34f7d285-f60d-41d2-8659-54ce0adaed98",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": true,
+        "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-3594fe37-4cf2-43b7-a096-9da461a9aa81/result.json",
+        "request": {
+          "method": "genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance",
+          "variant": "accept",
+          "testClass": "Purches.CostV2PendingTransferTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\3594fe37-4cf2-43b7-a096-9da461a9aa81",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
         "evidence": "evidence/isolated-runtime-37c65afc-bae0-4055-a226-0d5ab7631d10/result.json",
         "request": {
           "method": "indirectSaleChangesStockOnlyWhenItsExactLinkedIssueIsSaved",
@@ -5715,6 +5882,35 @@
         },
         "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\387eb54e-d302-478d-b12b-5b6ef73499eb",
         "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-3b29a9b1-c5b2-4788-b79b-ce59168ee4bb/result.json",
+        "request": {
+          "method": "fractionalCartonPurchaseNormalizesQuantityAndCostOnce",
+          "variant": "",
+          "testClass": "Purches.CostV2PurchaseUnitsTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\3b29a9b1-c5b2-4788-b79b-ce59168ee4bb",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
         "completed": true,
         "failed": 0,
         "integrationAuthorized": false,
@@ -5775,6 +5971,35 @@
         "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
       },
       {
+        "evidence": "evidence/isolated-runtime-431b8b77-b40e-4233-af4f-ae99a05247d0/result.json",
+        "request": {
+          "method": "sameWarehouseTransferIsRejectedWithoutStockEffect",
+          "variant": "",
+          "testClass": "Purches.CostV2OutwardCasesTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\431b8b77-b40e-4233-af4f-ae99a05247d0",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": true,
+        "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
+      },
+      {
         "evidence": "evidence/isolated-runtime-444a4c0e-dd50-4787-aad5-056189ad0853/result.json",
         "request": {
           "method": "genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance",
@@ -5784,6 +6009,203 @@
         },
         "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\444a4c0e-dd50-4787-aad5-056189ad0853",
         "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": false,
+        "status": "FAILED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-49c0cf97-21a9-42dc-a6d3-2013067bf72c/result.json",
+        "request": {
+          "method": "nativeConsumedMaterialViewReconcilesOwnedManufacturingWithoutClaimingUnqualifiedPrint",
+          "variant": "",
+          "testClass": "Purches.CostV2ManufacturingViewTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\49c0cf97-21a9-42dc-a6d3-2013067bf72c",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 1,
+        "mode": "preparation",
+        "testngStatus": 2,
+        "hasSkip": true,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": false,
+        "status": "BLOCKED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-5b59cb64-8b02-4ddc-98e4-6797e52fe359/result.json",
+        "request": {
+          "method": "receivingCannotExceedRemainingPurchaseQuantity",
+          "variant": "",
+          "testClass": "Purches.CostV2ConfirmedRulesTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\5b59cb64-8b02-4ddc-98e4-6797e52fe359",
+        "origin": "http://test.plugin-erp.com:2346",
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-5f8a2053-505f-437d-8788-2f5c7ef25bb8/result.json",
+        "request": {
+          "method": "sameDatePurchaseOrderUsesCreationSequence",
+          "variant": "CV2-062",
+          "testClass": "Purches.CostV2ConfirmedRulesTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\5f8a2053-505f-437d-8788-2f5c7ef25bb8",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-648fdcda-4d4e-4f50-8892-74891f1ab06e/result.json",
+        "request": {
+          "method": "sameDatePurchaseOrderUsesCreationSequence",
+          "variant": "CV2-062",
+          "testClass": "Purches.CostV2ConfirmedRulesTest",
+          "policy": "PricesAverage"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\648fdcda-4d4e-4f50-8892-74891f1ab06e",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-67539be4-1d46-4443-b87a-fd39e4c6c058/result.json",
+        "request": {
+          "method": "cumulativePurchaseReturnsCannotExceedSourceQuantity",
+          "variant": "",
+          "testClass": "Purches.CostV2PurchaseReturnGapsTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\67539be4-1d46-4443-b87a-fd39e4c6c058",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-677af231-18e9-4432-9550-54c95f6f6a9b/result.json",
+        "request": {
+          "method": "invoiceDiscountDoesNotReduceEitherItemInventoryCost",
+          "variant": "",
+          "testClass": "Purches.CostV2PurchaseDiscountTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\677af231-18e9-4432-9550-54c95f6f6a9b",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 1,
+        "mode": "preparation",
+        "testngStatus": 2,
+        "hasSkip": true,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": false,
+        "status": "BLOCKED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-6c618542-51bf-4449-a92f-e536f5a9445f/result.json",
+        "request": {
+          "method": "backdatedSaleAndNativeDateEditsRetainCreationOrderCost",
+          "variant": "",
+          "testClass": "Purches.CostV2HistoricalCostReadTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\6c618542-51bf-4449-a92f-e536f5a9445f",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
         "completed": true,
         "failed": 1,
         "integrationAuthorized": false,
@@ -5819,6 +6241,64 @@
         "passed": 0,
         "cleanupIncomplete": false,
         "status": "FAILED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-6f8db8fa-6c8d-4f1b-9c23-e14e54b6a78e/result.json",
+        "request": {
+          "method": "mixedItemRatesPreserveIndependentCosts",
+          "variant": "",
+          "testClass": "Purches.CostV2TaxPurchaseTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\6f8db8fa-6c8d-4f1b-9c23-e14e54b6a78e",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": true,
+        "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-809b4e41-d7c4-4000-b098-075c2d319cb4/result.json",
+        "request": {
+          "method": "saleCannotExceedAvailableStockWhenNegativeIsPrevented",
+          "variant": "",
+          "testClass": "Purches.CostV2NegativeCasesTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\809b4e41-d7c4-4000-b098-075c2d319cb4",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": true,
+        "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
       },
       {
         "evidence": "evidence/isolated-runtime-8425b0f7-ca10-4ffe-87ee-a604155c5a60/result.json",
@@ -5982,6 +6462,64 @@
         "status": "SCOPED_CHECKS_PASSED"
       },
       {
+        "evidence": "evidence/isolated-runtime-b348b922-067d-427b-adb9-39c0d00699e4/result.json",
+        "request": {
+          "method": "enteredHundredSeparatesTaxFromInventoryCost",
+          "variant": "NET_BASED",
+          "testClass": "Purches.CostV2TaxPurchaseTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\b348b922-067d-427b-adb9-39c0d00699e4",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-b56627da-fbba-469b-b766-ea922159c2e0/result.json",
+        "request": {
+          "method": "sameDatePurchaseOrderUsesCreationSequence",
+          "variant": "CV2-192",
+          "testClass": "Purches.CostV2ConfirmedRulesTest",
+          "policy": "PricesAverage"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\b56627da-fbba-469b-b766-ea922159c2e0",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
         "evidence": "evidence/isolated-runtime-b5e1f578-f88b-4cef-816c-06aa4890616c/result.json",
         "request": {
           "method": "nativeConsumedMaterialViewReconcilesOwnedManufacturingWithoutClaimingUnqualifiedPrint",
@@ -6051,6 +6589,35 @@
         "status": "SCOPED_CHECKS_PASSED"
       },
       {
+        "evidence": "evidence/isolated-runtime-beb2a84b-372b-4cf0-b402-cd2e9383cabc/result.json",
+        "request": {
+          "method": "noIncomingHistoryUsesIndependentlyConfiguredDayCost",
+          "variant": "CV2-103",
+          "testClass": "Purches.CostV2NegativeCasesTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\beb2a84b-372b-4cf0-b402-cd2e9383cabc",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": true,
+        "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
+      },
+      {
         "evidence": "evidence/isolated-runtime-d6f09af1-b921-42e9-9a18-1bf9533847ad/result.json",
         "request": {
           "method": "genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance",
@@ -6060,6 +6627,35 @@
         },
         "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\d6f09af1-b921-42e9-9a18-1bf9533847ad",
         "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-e7a0ab51-0a50-4fdb-b8e5-f708819e5ecd/result.json",
+        "request": {
+          "method": "negativeSaleAndReturnUseTheKnownDayCost",
+          "variant": "CV2-042",
+          "testClass": "Purches.CostV2NegativeCasesTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\e7a0ab51-0a50-4fdb-b8e5-f708819e5ecd",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
         "completed": true,
         "failed": 0,
         "integrationAuthorized": false,
@@ -6120,6 +6716,35 @@
         "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
       },
       {
+        "evidence": "evidence/isolated-runtime-fac0501e-f254-463f-aac0-e7100e55e2f3/result.json",
+        "request": {
+          "method": "includedPriceFractionIsRoundedForDisplay",
+          "variant": "",
+          "testClass": "Purches.CostV2TaxPurchaseTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\fac0501e-f254-463f-aac0-e7100e55e2f3",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
         "evidence": "evidence/isolated-runtime-fcc3f12b-c642-4863-9a08-99387c3d03a8/result.json",
         "request": {
           "method": "negativeSaleAndReturnUseTheKnownDayCost",
@@ -6129,6 +6754,35 @@
         },
         "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\fcc3f12b-c642-4863-9a08-99387c3d03a8",
         "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-fda1484f-9744-4f1c-8b96-0b26951b4eb2/result.json",
+        "request": {
+          "method": "enteredHundredSeparatesTaxFromInventoryCost",
+          "variant": "ITEM_BASED",
+          "testClass": "Purches.CostV2TaxPurchaseTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\fda1484f-9744-4f1c-8b96-0b26951b4eb2",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
         "completed": true,
         "failed": 0,
         "integrationAuthorized": false,
@@ -6217,5 +6871,128 @@
     "integrationAuthorized": false,
     "historicalRuntimeNote": "Historical runtime descriptors and journals retain original paths/context as evidence. Fresh isolated runtime preparation is verified from the new root; no historical recovery context was rewritten.",
     "concurrentChanges": "Preserved and included existing destination Studio path, Allure CLI and sanitized cleanup-failure diagnostics; no other task source was overwritten"
-  }
+  },
+  "costStudioSplitRepair20261204": {
+    "cause": "Legacy project-root malformed fixture journal parsed before cost preparation",
+    "originalRun": "de8f72d0-7725-4660-a804-305b84ed7ae2",
+    "selectableFiles": 9,
+    "canonicalContexts": 122,
+    "costLocalContractsPassed": 87,
+    "sharedLocalContractsPassed": 33,
+    "childPreflight": "target/cost-v2-workspace/preflight-c55a8392-4da0-4ec2-b797-75a4c16a899b/cost-studio-preflight.json",
+    "erpAccessedForVerification": false,
+    "integrationAuthorized": false,
+    "oldJournalsPreserved": true
+  },
+  "ordinaryStudioStartupRepair20261204": {
+    "head": "dcb9929b2eaf20c79761813bb3e667659def0afe",
+    "baselineAdvanced": false,
+    "cause": "Ordinary build directly referenced CostV2CleanupHold from the optional cost source root",
+    "fix": "Resolve the cost cleanup guard only within the cost launch path; missing guard and invocation failures still abort cost launch",
+    "verification": "Ordinary Studio test-compile and dependency classpath build passed; no live tests started",
+    "evidence": "target/plugin-studio-start-20261204.log"
+  },
+  "costOriginalFramework20261205": {
+    "mode": "direct-original-PurchaseScenarioTest-StoreScenarioTest-no-cost-data-session-manager",
+    "nativeClasses": 43,
+    "methodFamilies": 108,
+    "localContractsPassed": 95,
+    "sharedContractsPassed": 48,
+    "nativeSample": "13cb846e-e077-4bb9-9f5f-74073da06be2",
+    "liveStatus": "4 passed; cleaned=true; original module lifecycle callbacks observed",
+    "fullSuiteRun": false,
+    "mergeOrPushAuthorized": false,
+    "historicalEvidencePreserved": true,
+    "nativeSampleCleaned": true,
+    "failedSampleReclassified": false,
+    "localContractsLog": "target/cost-direct-original-delivery-local-20261205.log",
+    "sharedContractsLog": "target/cost-direct-original-shared-20261205.log",
+    "originalRunBranchShared": true,
+    "isolatedRuntimeRemoved": true,
+    "snapshotAndReportCopyRemoved": true,
+    "finalReadOnlyScanOptimizationVerifiedOffline": true,
+    "nativeSamplePrecedesFinalReadOnlyScanOptimization": true,
+    "comparison": "target/cost-unified-four-case-comparison-20261205.json",
+    "oldFailurePreserved": true,
+    "damagedJournalArchive": "target/recovery-preserved-corrupt-20261205/manifest.json",
+    "parityEvidence": "target/cost-direct-original-parity-20261205.json",
+    "finalHistoricalGuardChecksPassed": 11,
+    "additionalRuntimeGuardsRemoved": true,
+    "costFixtureManagerRemoved": true,
+    "costSessionOwnerRemoved": true,
+    "localContractsNote": "94/95 initial delivery run; fingerprint contract observed changing source during documentation updates, exact recheck passed1/1. Earlier full96/96 before removal of redundant guard contract. Failures preserved.",
+    "fingerprintRecheckLog": "target/cost-direct-original-fingerprint-recheck-20261205.log"
+  },
+  "costPlainArabicReports20261205": {
+    "methods": 108,
+    "visibleLatinLetters": 0,
+    "reportChecksPassed": 32,
+    "checks": "target/cost-clear-arabic-final-20261205",
+    "numberedSteps": true,
+    "separateExpectedBlocks": true,
+    "historicalReportsPreserved": true,
+    "liveErpRunStarted": false
+  },
+  "costTaxDiscountScope20261205": {
+    "taxPolicies": 3,
+    "defaultPurchaseLifecycleInvocations": 12,
+    "discountFollowsSelectedRun": true,
+    "scopedPlannedDescriptions": true,
+    "executedCoverageNotInferred": true,
+    "localContractsPassed": 98,
+    "localLog": "target/cost-settings-fix-local-20261205.log",
+    "liveVerificationAfterCorrection": false,
+    "previousFailureAndCleanupRetained": true,
+    "mergeAuthorized": false
+  },
+  "sharedReportClarity20261205": {
+    "status": "implemented-offline-verified",
+    "reportContracts": "67/67",
+    "costContracts": "98/98",
+    "observer": "same-origin failed XHR/fetch only; credentials excluded; original promises retained",
+    "historicalResults": "unchanged",
+    "liveERPExecuted": false,
+    "mergePerformed": false
+  },
+  "failureSourceClassification20261205": {
+    "status": "implemented-local-verified",
+    "localContracts": "78/78",
+    "categories": "browser, network, server, access, protection/setup, test, confirmed application, discrepancy/review, screen/review, unknown/review",
+    "changesOriginalOutcome": false,
+    "studio": "Busy existing instance preserved; reopen after current run for new reporting classes",
+    "liveERPExecuted": false,
+    "mergePerformed": false
+  },
+  "handover20261205": {
+    "entry": "CostCalculationV2/COST_V2_HANDOFF.md",
+    "sharedPointer": "docs/project/COVERAGE_EXPANSION_HANDOVER.md",
+    "branch": "codex/verified-migration-20261203",
+    "head": "dcb9929b2eaf20c79761813bb3e667659def0afe",
+    "studioObservation": {
+      "workspaceBusy": true,
+      "cleanupOpen": false,
+      "activeRun": null
+    },
+    "firstAction": "Read latest Studio state/results; preserve current work; standard restart only when idle",
+    "liveRunRequestedByHandover": false
+  },
+  "costRunReview20261206": {
+  "date": "2026-12-06",
+  "run": "650f6070-0843-4fcc-ac2e-86f8d9b90aa3",
+  "head": "dcb9929b2eaf20c79761813bb3e667659def0afe",
+  "baselineAdvanced": false,
+  "businessInvocations": {
+    "passed": 36,
+    "failed": 21,
+    "skipped": 24
+  },
+  "completion": {
+    "stopped": true,
+    "cleaned": false,
+    "exitCode": 2
+  },
+  "scope": "Existing evidence review only; no new tests, external cleanup, merge or replay of successful selections",
+  "studio": "Standard Cost launcher rebuilt current sources with skipTests; local state verified workspaceBusy=false, cleanupOpen=false, activeRun=null",
+  "remaining": "Triage 21 failures and 24 skips by exact policy/variant; preserve incomplete cleanup. Numerical discrepancy, blocked native editing and timeout are not automatic application defect confirmations."
+}
 }

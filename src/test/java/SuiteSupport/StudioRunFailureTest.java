@@ -27,4 +27,13 @@ public final class StudioRunFailureTest {
         Assert.assertEquals(StudioRunFailure.message(output),
                 "التشغيل توقف قبل تأكيد اكتمال التنضيف");
     }
+    @Test public void launchFailuresExposeTheNestedReasonWithoutPrivateRawResponse()throws Exception{
+        var failure=new IllegalStateException("private-password",new RuntimeException("net::ERR_INTERNET_DISCONNECTED"));
+        var details=StudioRunFailure.details(failure);
+        Assert.assertTrue(details.getString("directReason").contains("انقطع"));
+        Assert.assertFalse(details.toString().contains("private-password"));
+        Path output=Files.createTempDirectory("studio-network-reason-");StudioRunFailure.save(output,failure);
+        Assert.assertTrue(StudioRunFailure.message(output).contains("انقطع"));
+    }
+
 }

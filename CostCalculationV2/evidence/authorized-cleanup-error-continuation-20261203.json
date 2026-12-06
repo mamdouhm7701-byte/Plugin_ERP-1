@@ -1,0 +1,110 @@
+{
+  "scope": "Explicitly authorized serial continuation past retained cleanup errors",
+  "origin": "http://test.plugin-erp.com:2346",
+  "continuationPolicy": "continuation-policy.json",
+  "scenarioCount": 6,
+  "scopedFullPasses": 2,
+  "retainedCleanupOutcomes": 4,
+  "sourceMappedIds": 225,
+  "applicableUnmappedIds": 14,
+  "allManualCasesCompleted": false,
+  "integrationAuthorized": false,
+  "entries": [
+    {
+      "caseIds": [
+        "CV2-083"
+      ],
+      "policy": "LastPrice",
+      "scenario": "confirmed-receiving-limit",
+      "financialDifferences": [],
+      "financialStatus": "Scoped numerical checkpoints matched",
+      "runtimeStatus": "SCOPED_CHECKS_PASSED",
+      "cleanupIncomplete": false,
+      "evidence": "CostCalculationV2/evidence/remaining-confirmed-receiving-limit-23670e57-0b8e-4f95-8f5b-dff640884142/result.json",
+      "runtimeEvidence": "CostCalculationV2/evidence/isolated-runtime-5b59cb64-8b02-4ddc-98e4-6797e52fe359/result.json",
+      "retainedJournals": []
+    },
+    {
+      "caseIds": [
+        "CV2-111"
+      ],
+      "policy": "LastPrice",
+      "scenario": "confirmed-manufacturing-insufficient",
+      "financialDifferences": [],
+      "financialStatus": "Scoped numerical checkpoints matched",
+      "runtimeStatus": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED",
+      "cleanupIncomplete": true,
+      "evidence": "CostCalculationV2/evidence/remaining-confirmed-manufacturing-insufficient-35916b53-d8e3-4602-add2-a6e1b3619004/result.json",
+      "runtimeEvidence": "CostCalculationV2/evidence/isolated-runtime-34f7d285-f60d-41d2-8659-54ce0adaed98/result.json",
+      "retainedJournals": []
+    },
+    {
+      "caseIds": [
+        "CV2-094"
+      ],
+      "policy": "LastPrice",
+      "scenario": "prevent-negative-sale",
+      "financialDifferences": [],
+      "financialStatus": "Scoped numerical checkpoints matched",
+      "runtimeStatus": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED",
+      "cleanupIncomplete": true,
+      "evidence": "CostCalculationV2/evidence/remaining-prevent-negative-sale-c236ff3c-3201-4c68-ac93-59672fa97af6/result.json",
+      "runtimeEvidence": "CostCalculationV2/evidence/isolated-runtime-809b4e41-d7c4-4000-b098-075c2d319cb4/result.json",
+      "retainedJournals": [
+        {
+          "path": "target/cost-v2-isolated-runtime/809b4e41-d7c4-4000-b098-075c2d319cb4/target/purchase-fixtures/7cc4db80-bed.json",
+          "sha256": "c30df5d1d4b06ee72982782dcb29397543283f72188666d7b9be7e0810b8d30d",
+          "rows": 3
+        }
+      ]
+    },
+    {
+      "caseIds": [
+        "CV2-128"
+      ],
+      "policy": "LastPrice",
+      "scenario": "same-warehouse-transfer",
+      "financialDifferences": [],
+      "financialStatus": "Scoped numerical checkpoints matched",
+      "runtimeStatus": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED",
+      "cleanupIncomplete": true,
+      "evidence": "CostCalculationV2/evidence/remaining-same-warehouse-transfer-404fcabf-2ad6-45c1-9367-d1a9bbe9063a/result.json",
+      "runtimeEvidence": "CostCalculationV2/evidence/isolated-runtime-431b8b77-b40e-4233-af4f-ae99a05247d0/result.json",
+      "retainedJournals": []
+    },
+    {
+      "caseIds": [
+        "CV2-042"
+      ],
+      "policy": "LastPrice",
+      "scenario": "negative-day-cost-CV2-042",
+      "financialDifferences": [],
+      "financialStatus": "Scoped numerical checkpoints matched",
+      "runtimeStatus": "SCOPED_CHECKS_PASSED",
+      "cleanupIncomplete": false,
+      "evidence": "CostCalculationV2/evidence/remaining-negative-day-cost-CV2-042-0ec64dae-4474-4b23-a640-f9600958c73f/result.json",
+      "runtimeEvidence": "CostCalculationV2/evidence/isolated-runtime-e7a0ab51-0a50-4fdb-b8e5-f708819e5ecd/result.json",
+      "retainedJournals": []
+    },
+    {
+      "caseIds": [
+        "CV2-103"
+      ],
+      "policy": "LastPrice",
+      "scenario": "no-history-day-cost-CV2-103",
+      "financialDifferences": [],
+      "financialStatus": "Scoped numerical checkpoints matched",
+      "runtimeStatus": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED",
+      "cleanupIncomplete": true,
+      "evidence": "CostCalculationV2/evidence/remaining-no-history-day-cost-CV2-103-6def122c-b1f4-4c5f-95bf-0d7a91be5054/result.json",
+      "runtimeEvidence": "CostCalculationV2/evidence/isolated-runtime-beb2a84b-372b-4cf0-b402-cd2e9383cabc/result.json",
+      "retainedJournals": [
+        {
+          "path": "target/cost-v2-isolated-runtime/beb2a84b-372b-4cf0-b402-cd2e9383cabc/target/purchase-fixtures/1071887b-aaa.json",
+          "sha256": "f0af2b5c6efd802e930d1543b7fb2280ab24b4ad4f821f1c3210c1653f0d2d53",
+          "rows": 3
+        }
+      ]
+    }
+  ]
+}

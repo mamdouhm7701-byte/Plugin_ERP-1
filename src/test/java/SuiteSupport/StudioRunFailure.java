@@ -28,6 +28,12 @@ final class StudioRunFailure {
                 break;
             }
         }
+        var reasons=new StringBuilder();
+        seen.clear();
+        for(Throwable cause=failure;cause!=null&&seen.add(cause);cause=cause.getCause())reasons.append(cause.getClass().getSimpleName()).append(": ").append(cause.getMessage()).append('\n');
+        result.put("directReason",Plugin_ERP.Util.Allur.DirectFailureReason.explain(reasons.toString(),""));
+        var source=Plugin_ERP.Util.Allur.OutcomeClassification.source(reasons.toString(),"","");
+        result.put("failureSource",source.label()).put("reviewRequired",source.review());
         // Persist only categorized facts, never raw exceptions, credentials or response bodies.
         return result;
     }
@@ -43,12 +49,13 @@ final class StudioRunFailure {
     static String message(Path output) {
         try {
             var detail = new JSONObject(Files.readString(output.resolve(FILE)));
+            if(detail.has("directReason")&&!"fixture-cleanup".equals(detail.optString("stage")))return detail.getString("directReason")+(detail.has("failureSource") ? " — تصنيف العطل: "+detail.getString("failureSource")+". المراجعة المطلوبة: "+detail.optString("reviewRequired") : "");
             if ("fixture-cleanup".equals(detail.optString("stage"))
                     && "Stores".equals(detail.optString("endpoint"))
                     && detail.optInt("httpStatus") >= 500)
                 return "تعذر تأكيد التنضيف: خدمة حذف المخازن رجعت خطأ خادم HTTP "
                         + detail.getInt("httpStatus")
-                        + ". سجلات البيانات محفوظة للاسترجاع";
+                        + ". سجلات البيانات محفوظة للاسترجاع — تصنيف العطل: " + detail.optString("failureSource","خطأ من الخادم") + ". المراجعة المطلوبة: " + detail.optString("reviewRequired","راجع خدمة الحذف وسجل الخادم.");
         } catch (IOException | org.json.JSONException unavailable) {
             // Older rounds retain their original unconfirmed-cleanup message.
         }

@@ -12,7 +12,8 @@ import org.testng.Assert;
 import org.testng.annotations.*;
 
 /** Later transactions do not impose a business deletion lock; missing native actions stay blocked. */
-public final class CostV2ConfirmedDeletionTest {
+public final class CostV2ConfirmedDeletionTest extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     @DataProvider public Object[][] missing()throws Exception{
         var rows=new ArrayList<Object[]>();
         for(String id:List.of("CV2-091","CV2-105","CV2-188"))
@@ -22,7 +23,7 @@ public final class CostV2ConfirmedDeletionTest {
     }
     @Test(dataProvider="missing",groups={"cost-v2","confirmed-dependent-deletion"})
     public void followingTransactionsDoNotPreventNativeSaleOrReturnDeletion(String policy,String id)throws Exception{
-        CostV2OwnedCase.run(policy,"confirmed-deletion-"+id,c->{
+        CostV2OwnedCase.run(this,policy,"confirmed-deletion-"+id,c->{
             c.result.put("caseIds",List.of(id));boolean saleCase=id.equals("CV2-091"),linkedSale=id.equals("CV2-188");
             var item=c.item("dependent-deletion",saleCase||linkedSale?0:100,saleCase||linkedSale?0:10);
             var purchases=new CostV2PurchaseGaps(c);var day=LocalDate.now(ZoneId.of("Africa/Cairo"));

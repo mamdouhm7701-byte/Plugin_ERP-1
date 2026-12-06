@@ -8,13 +8,14 @@ import org.testng.Assert;
 import org.testng.annotations.*;
 
 /** Source-bound native issue, not a standalone outward movement relabelled as indirect sales. */
-public final class CostV2IndirectSalesTest {
+public final class CostV2IndirectSalesTest extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     @DataProvider public Object[][] missing()throws Exception{
         return CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"indirect-sale-linked-issue","indirect-sale-linked-issue-final");
     }
     @Test(dataProvider="missing",groups={"cost-v2","indirect-sale-linked-issue"})
     public void indirectSaleChangesStockOnlyWhenItsExactLinkedIssueIsSaved(String policy)throws Exception{
-        CostV2OwnedCase.runIndirectSales(policy,"indirect-sale-linked-issue",c->{
+        CostV2OwnedCase.runIndirectSales(this,policy,"indirect-sale-linked-issue",c->{
             String id="CV2-096";c.result.put("caseIds",List.of(id));var item=c.item("indirect-sale-source",100,10);var control=c.item("indirect-sale-control",17,7);
             var sales=CostV2GapCasesTest.flow(c,item);var sale=sales.sell("4");var before=sales.readOwned(sale);
             c.result.put("indirectSaleBeforeIssue",before);c.snapshot(item,1,"indirect-sale-has-no-stock-effect","100","10",id);

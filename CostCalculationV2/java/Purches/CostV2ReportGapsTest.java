@@ -11,13 +11,14 @@ import org.testng.annotations.*;
 import org.testng.Assert;
 
 /** Missing profit and historical-balance reconciliation, with actual rendered cells and filters. */
-public final class CostV2ReportGapsTest {
+public final class CostV2ReportGapsTest extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     @DataProvider public Object[][] itemCard()throws Exception{
         return CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"item-card-movement-reconciliation","item-card-reconciliation-final");
     }
     @Test(dataProvider="itemCard",groups={"cost-v2","item-card-movement-reconciliation"})
     public void nativeItemCostAndDetailedMovementsMatchOwnedPurchaseAndSale(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"item-card-movement-reconciliation",c->{
+        CostV2OwnedCase.run(this,policy,"item-card-movement-reconciliation",c->{
             String id="CV2-198";c.result.put("caseIds",List.of(id));var item=c.item("item-card-movement",0,0);
             var day=LocalDate.now(ZoneId.of("Africa/Cairo"));var purchase=new CostV2PurchaseGaps(c).create(item,"10","10",day);
             var sales=CostV2GapCasesTest.flow(c,item);var sale=sales.sell("4");var bought=c.data.read(purchase);var sold=sales.readOwned(sale);
@@ -62,7 +63,7 @@ public final class CostV2ReportGapsTest {
     }
     @Test(dataProvider="missing",groups={"cost-v2","cost-report-reconciliation"})
     public void profitAndHistoricalBalanceMatchIndependentAmounts(String policy,String id)throws Exception{
-        CostV2OwnedCase.run(policy,"report-"+id,c->{
+        CostV2OwnedCase.run(this,policy,"report-"+id,c->{
             c.result.put("caseIds",List.of(id));boolean historical=id.equals("CV2-201");
             var item=c.item("report-"+id,historical?0:100,historical?0:10);var today=LocalDate.now(ZoneId.of("Africa/Cairo"));
             if(historical)new CostV2PurchaseGaps(c).create(item,"100","10",today.minusDays(2));

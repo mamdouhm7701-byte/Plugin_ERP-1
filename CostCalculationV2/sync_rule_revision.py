@@ -42,6 +42,8 @@ BINDINGS = {
     "CostV2HistoricalCostReadTest.movingSecondPurchaseAfterSaleRecalculatesHistoricalCost": [7],
     "CostV2ClosedPeriodTest.ownedClosedDayRejectsPurchaseOrRequiresVerifiedCurrentPermissionException": [216],
     "CostV2ManufacturingViewTest.nativeConsumedMaterialViewReconcilesOwnedManufacturingWithoutClaimingUnqualifiedPrint": [200],
+    "CostV2RestrictedPurchaseTest.ownedRestrictedPrincipalCannotEditHistoricalPurchaseOrChangeItsStock": [217],
+    "CostV2InterruptedPurchaseTest.interruptedNativeCreateReconcilesByOwnedMarkerWithoutResubmission": [222],
 }
 
 
@@ -71,12 +73,20 @@ def main():
             if old:
                 case.setdefault("priorPreparationDependencyBeforeR6", old)
             case["automationReadiness"] = "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED"
-            if "StudyTest" in method or "deleteManufacturingAfterSale" in method or number in {57,117,118,140,144,188,200,230}:
+            if ("StudyTest" in method and number != 102) or "deleteManufacturingAfterSale" in method or number in {57,117,118,140,144,188,200,230}:
                 case["automationReadiness"] = "PARTIAL_BEHAVIOR_STUDY_VALUATION_ORACLE_UNCONFIRMED"
                 case["remainingFinancialOracle"] = "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness"
             if old_block := case.pop("existingBlockedAutomation", None):
                 case.setdefault("priorExistingBlockedAutomationBeforeR6", old_block)
+    reviewed=by_id["CV2-102"]
+    if old_oracle := reviewed.pop("remainingFinancialOracle", None):
+        reviewed.setdefault("priorPartialOracleBeforeCreationOrderReview20261203", old_oracle)
+    reviewed["automationReadiness"]="PREPARED_COMPLETE_FINANCIAL_ASSERTIONS_PENDING_NATIVE_RUN"
+    deferrals=read("automation-deferrals.json")
     for case in cases:
+        if case["id"] in deferrals["caseIds"]:
+            case["automationDeferredByUser"]={"source":"automation-deferrals.json","meaning":deferrals["meaning"]}
+            case["automationReadiness"]="AUTOMATION_DEFERRED_BY_USER"
         case["scopeStatus"] = (
             "TEMPORARILY_EXCLUDED_BY_USER" if case["id"] in override["temporarilyExcluded"] else
             "NOT_SUPPORTED_CROSS_BRANCH_TRANSFER" if case["id"] in override["unsupported"] else "IN_SCOPE")
@@ -108,6 +118,9 @@ def main():
             if case["id"] in {"CV2-214","CV2-215"}:
                 dependency["currentNativeContractEvidenceR6"]="screen-contract-discovery-291ab83f-d47d-4e6f-abb1-16840e54bf75"
                 dependency["currentRemainingDependencyR6"]="Native initStore.isActive is an item/store association, not a verified global item or warehouse activation contract. No invented global API flag or silent scope substitution."
+            if case["id"] in {"CV2-019","CV2-114","CV2-121","CV2-122","CV2-161","CV2-166","CV2-171","CV2-214","CV2-215"}:
+                dependency["currentDeploymentReadOnlyEvidence20261203"]="screen-contract-discovery-3fa8b899-42a3-445c-9960-6833eff2b5bc"
+                dependency["currentDeploymentReadOnlyMeaning"]="Fresh2346 template review, no record qualification or write: consumed view has no qualified Save/waste editor; inventory exposes Close, not qualified Reopen; warehouse/item lack a global activation contract; purchase exposes no qualified historical invoice tax-rate editor. Inherited methods/field absence do not prove backend impossibility. Original intended outcomes remain unchanged."
             if case["id"]=="CV2-223":
                 case.setdefault("priorPreparationDependencyBeforeR6",dict(dependency))
                 dependency["reason"]="ترتيب التكلفة بوقت إنشاء المستند مؤكد من المستخدم؛ المتبقي تجهيز جلستي اختبار مملوكتين ومنسقتين مع قراءة ترتيب الإنشاء المحفوظ، دون كتابات مستقلة متنافسة."
@@ -178,6 +191,8 @@ def main():
     catalog = read("catalog.json")
     catalog["entries"][0].update(count=len(methods), methods=methods)
     write("catalog.json", catalog)
+    from split_suites import build as split_cost_suites
+    split_cost_suites()
     queue = read("remaining-execution-queue-rebuilt-20261202.json")
     queue["ordinaryAutomation"] = gap
     queue["confirmedRulesContinuationR6"] = checkpoint

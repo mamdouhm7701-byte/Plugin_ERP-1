@@ -1,0 +1,10 @@
+{
+  "mode": "preparation",
+  "authorization": "User instruction on 2026-12-03: continue isolated cost execution at http://test.plugin-erp.com:2346/#/login after reported cost deployment; preserve isolation, no integration.",
+  "v2Qualified": false,
+  "verificationTarget": "http://test.plugin-erp.com:2346",
+  "origin": "http://test.plugin-erp.com:2346",
+  "deploymentQualification": "User reports expected deployment; runtime behavior and engine/version confirmation remain separate evidence",
+  "deploymentContext": "user-reported-cost-deployment-20261203-port2346",
+  "integrationAuthorized": false
+}

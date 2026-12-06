@@ -49,7 +49,7 @@ public final class CostV2TransferAcceptance {
         evidence.put("caseIds", !requiresDecision ? List.of("CV2-032")
                 : accept ? List.of("CV2-032", "CV2-034", "CV2-036") : List.of("CV2-033"));
         if(pendingMode!=null)evidence.put("caseIds",List.of(pendingMode.equals("delete")?"CV2-124":"CV2-123"));
-        evidence.put("executionTarget",SuiteSupport.CostV2Target.configuration());
+        evidence.put("executionTarget",SuiteSupport.CostV2Target.executionConfiguration());
         evidence.put("costPolicy",policy);
         evidence.put("steps",steps);
         evidence.put("differences",differences);
@@ -65,7 +65,7 @@ public final class CostV2TransferAcceptance {
             values.put("stores",List.of(stock(source,100,10),stock(destination,50,20)));
             item=data.fixture("acceptance-item","Items",values);
             snapshot("before","100","10","50","20");
-            flow=new TransferWorkflow(driver,new WorkflowEntity(item.id(),item.name()),"COST_V2_TEST-");
+            flow=new TransferWorkflow(driver,new WorkflowEntity(item.id(),item.name()));
             flow.transfer(new WorkflowEntity(source.id(),source.name()),new WorkflowEntity(destination.id(),destination.name()),"100");
             var transfer=flow.savedTransfer();
             var saved=data.read(transfer);
@@ -113,6 +113,7 @@ public final class CostV2TransferAcceptance {
             Assert.assertTrue(page.decide(transfer.name(),accept),"Native decision is unavailable");
             String expectedStatus=accept?"Accepted":"Rejected";
             try {
+                page.awaitDecisionCompletion();
                 wait.until(d -> expectedStatus.equals(data.read(transfer).get("storageTransferStatus")));
             } catch(org.openqa.selenium.TimeoutException unconfirmed) {
                 boolean explicitError=driver.findElements(org.openqa.selenium.By.cssSelector(".swal2-icon-error,.swal2-error,.text-danger"))
@@ -123,6 +124,7 @@ public final class CostV2TransferAcceptance {
                 evidence.put("partialDecision","Explicitly rejected; pending document and both warehouses unchanged");
                 page.openOwnedPreview(transfer.id(),code);
                 Assert.assertTrue(page.decide(transfer.name(),true));
+                page.awaitDecisionCompletion();
                 wait.until(d -> expectedStatus.equals(data.read(transfer).get("storageTransferStatus")));
             }
             var after=data.read(transfer);
@@ -140,9 +142,7 @@ public final class CostV2TransferAcceptance {
                 boolean available=page.decide(transfer.name(),true);
                 evidence.put("repeatAcceptanceAvailable",available);
                 if(available) {
-                    // Wait for the native decision request to finish before the final readback.
-                    wait.until(d -> Boolean.TRUE.equals(Plugin_ERP.Util.VueComponentAccess.execute(d,
-                            "return !!document.querySelector('.swal2-popup') || !location.hash.includes('/edit/');")));
+                    page.awaitDecisionCompletion();
                 }
                 Assert.assertEquals(data.read(transfer).get("storageTransferStatus"),"Accepted");
                 snapshot("repeat-acceptance","0",null,"150",destinationCost);

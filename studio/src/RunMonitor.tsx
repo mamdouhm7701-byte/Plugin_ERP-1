@@ -120,7 +120,7 @@ export function RunMonitor({
               </div>
             ))}
           </section>
-          {run.totalCases !== undefined && <p className="hint">المتبقي هو الحالات اللي لسه مفيش نتيجة ليها. الحالة ممكن تسجّل أكتر من نتيجة لو لها أكتر من صف بيانات.</p>}
+          {run.totalCases !== undefined && <p className="hint">الإجمالي والمتبقي لحالات الملف وتوليفاته التي لم تسجل نتيجة بعد؛ النجاح والفشل لنتائج التنفيذ. الحالة قد تسجل أكثر من نتيجة لو لها عدة صفوف بيانات.</p>}
         </>
       )}
       {run.mailStatus && <p className="inline-note" role="status">{mailMessages[run.mailStatus]}</p>}

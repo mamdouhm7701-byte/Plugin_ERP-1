@@ -17,7 +17,7 @@ public final class VueComponentAccess {
         """;
 
     static String prepare(String script) {
-        return script.contains("erpVue.") ? COMPONENT_API + script : script;
+        return script.contains("erpVue.") ? BrowserRequestFailures.INSTALL + COMPONENT_API + script : script;
     }
 
     public static Object execute(WebDriver driver, String script, Object... arguments) {

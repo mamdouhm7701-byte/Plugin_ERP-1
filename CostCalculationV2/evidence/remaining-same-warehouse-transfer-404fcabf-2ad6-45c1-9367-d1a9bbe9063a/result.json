@@ -1,0 +1,58 @@
+{
+  "costPolicy": "LastPrice",
+  "discountLevel": "TRANSACTION",
+  "transferAcceptanceRequired": false,
+  "codeFingerprintEvidence": "target/run/code-fingerprint.json",
+  "sameWarehouseNativeRejection": {
+    "feedback": "الي مخزن مطلوب | خطأ | لايمكنك النقل لنفس المخزن",
+    "rejected": true,
+    "saveErrors": "[]",
+    "capturedSaves": []
+  },
+  "differences": [],
+  "ownedBranchProfile": "business-a7174f3a03469165",
+  "steps": [
+    {
+      "phase": "same-warehouse-native-rejection",
+      "numericalStatus": "Matched",
+      "caseIds": ["CV2-128"],
+      "assertionBasis": "Existing StoreInputValidation.sameStore native rejection; no saved movement or service bypass"
+    },
+    {
+      "phase": "same-warehouse-final",
+      "derivedInventoryValue": 1000,
+      "itemId": "1474d82e277114e1",
+      "actualUnitCost": 10,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "10",
+      "actualQuantity": 100,
+      "expectedQuantity": "100",
+      "caseIds": ["CV2-128"],
+      "warehouse": 1
+    }
+  ],
+  "taxPolicy": "NetBased",
+  "journal": "b0cf9f41-262",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-03: continue isolated cost execution at http://test.plugin-erp.com:2346/#/login after reported cost deployment; preserve isolation, no integration.",
+    "v2Qualified": false,
+    "verificationTarget": "http://test.plugin-erp.com:2346",
+    "origin": "http://test.plugin-erp.com:2346",
+    "deploymentQualification": "User reports expected deployment; runtime behavior and engine/version confirmation remain separate evidence",
+    "deploymentContext": "user-reported-cost-deployment-20261203-port2346",
+    "integrationAuthorized": false
+  },
+  "scenario": "same-warehouse-transfer",
+  "cleanup": "Completed",
+  "ownedBranchId": "6d5816e09571bb87",
+  "sourceWorkspace": "G:\\مشاريعى\\Plugin_ERP",
+  "directPurchases": true,
+  "branchCleanup": "Retained",
+  "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\431b8b77-b40e-4233-af4f-ae99a05247d0",
+  "caseIds": ["CV2-128"],
+  "runEvidence": "target/run",
+  "directSales": true,
+  "purchaseCostsEnabled": false,
+  "status": "Scoped numerical checks matched"
+}

@@ -124,8 +124,7 @@ public final class BusinessBranchPreparation {
                             confirmedCreation,
                             audit,
                             identityScope,
-                            "QA-BUS-",
-                            Map.of());
+                            "QA-BUS-");
             // Newly created branches enter the header menu only after session hydration.
             driver.get(original.origin() + "/#/");
             driver.navigate().refresh();
@@ -217,86 +216,6 @@ public final class BusinessBranchPreparation {
                 .substring(0, 16);
     }
 
-    /** Non-mutating preflight: prove existing cleanup journals can be read before creating a branch. */
-    public static void verifyCostV2CleanupReadable(Path project) throws Exception {
-        BusinessBranchCleanup.pendingRecoveryFiles(project,"COST_V2_PREFLIGHT_NO_BRANCH");
-    }
-
-    public static BranchProfile prepareCostV2(
-            WebDriver driver, BusinessRunRequest request, Path project, Path output,
-            Map<String,Object> settings) throws Exception {
-        Set<String> required=Set.of("costPricePolicy","immediatelyUpdateItemBalanceOnSales",
-                "immediatelyUpdateItemBalanceOnPurch");
-        var allowed=new java.util.HashSet<>(required);
-        allowed.add("enableStorageTransferAcceptance");
-        allowed.add("negativeItemBalancePolicy");
-        allowed.add("enablePurchaseCosts");
-        allowed.addAll(Set.of("enableClosedPeriod","closedPeriodFromDate","closedPeriodToDate"));
-        if (!settings.keySet().containsAll(required) || !allowed.containsAll(settings.keySet())
-                || settings.containsKey("enablePurchaseCosts")&&!(settings.get("enablePurchaseCosts") instanceof Boolean)
-                || settings.containsKey("negativeItemBalancePolicy")
-                    && !Set.of("None","Warning","Error").contains(settings.get("negativeItemBalancePolicy"))
-                || settings.containsKey("enableStorageTransferAcceptance")
-                    && !(settings.get("enableStorageTransferAcceptance") instanceof Boolean)
-                || !Set.of("PricesAverage","LastPrice").contains(settings.get("costPricePolicy"))
-                || !(settings.get("immediatelyUpdateItemBalanceOnSales") instanceof Boolean)
-                || !(settings.get("immediatelyUpdateItemBalanceOnPurch") instanceof Boolean))
-            throw new IllegalArgumentException("Invalid Cost V2 owned branch settings");
-        if(settings.containsKey("enableClosedPeriod")||settings.containsKey("closedPeriodFromDate")||settings.containsKey("closedPeriodToDate")){
-            boolean disabledWithoutDates=Boolean.FALSE.equals(settings.get("enableClosedPeriod"))
-                    &&!settings.containsKey("closedPeriodFromDate")&&!settings.containsKey("closedPeriodToDate");
-            if(!disabledWithoutDates){
-              if(!Boolean.TRUE.equals(settings.get("enableClosedPeriod")))throw new IllegalArgumentException("Explicit owned closed-period range required");
-              try{
-                var from=java.time.LocalDate.parse((String)settings.get("closedPeriodFromDate"));
-                var to=java.time.LocalDate.parse((String)settings.get("closedPeriodToDate"));
-                if(to.isBefore(from))throw new IllegalArgumentException("Owned closed-period dates reversed");
-              }catch(java.time.format.DateTimeParseException|ClassCastException|NullPointerException invalid){
-                throw new IllegalArgumentException("Owned closed-period ISO dates required",invalid);
-              }
-            }
-        }
-        verifyCostV2CleanupReadable(project);
-        var original=BranchProfileReader.capture(driver,Duration.ofSeconds(60));
-        verifyCreationOrigin(original.origin(),CostV2Target.origin());
-        Path normalized=output.toAbsolutePath().normalize();
-        if (!normalized.startsWith(project.toAbsolutePath().normalize().resolve("CostCalculationV2")))
-            throw new IllegalArgumentException("Cost V2 evidence must stay in its workspace");
-        Files.createDirectories(normalized);
-        Files.writeString(normalized.resolve("execution-target.json"),CostV2Target.configuration().toString(2),StandardOpenOption.CREATE_NEW);
-        Files.createDirectories(project.resolve("config/branch-profiles"));
-        Files.writeString(normalized.resolve("cost-settings.json"),
-                new org.json.JSONObject(settings).toString(2),StandardOpenOption.CREATE_NEW);
-        return create(driver,request,project,project.resolve("config/branch-profiles"),normalized,
-                original.origin(),profile->{},false,normalized,"COST_V2_TEST-",Map.copyOf(settings));
-    }
-
-    public static void cleanupCostV2(WebDriver driver, Path project, BranchProfile profile,
-                                     Path output) throws Exception {
-        if (!profile.name().matches("business-[a-f0-9]{16}"))
-            throw new IllegalArgumentException("Invalid Cost V2 branch profile");
-        CostV2Target.requireKnownOrigin(profile.expected().origin());
-        Path registry=registryPath(project,profile.name().substring(9));
-        var state=new org.json.JSONObject(Files.readString(registry));
-        if (!("COST_V2_TEST-"+profile.name().substring(9)).equals(state.optString("owner")))
-            throw new IllegalStateException("Cost V2 branch owner mismatch");
-        BusinessBranchCleanup.remove(project,profile,output,driver);
-    }
-
-    private static void verifyCostSettings(Map<String,Object> stored, Map<String,Object> expected) {
-        for (var field:expected.entrySet()) {
-            if(Set.of("closedPeriodFromDate","closedPeriodToDate").contains(field.getKey())){
-                Object value=stored.get(field.getKey());
-                // Native isAllowedPeriod explicitly truncates both bounds to complete days.
-                if(!(value instanceof String date)||date.length()<10||!date.substring(0,10).equals(field.getValue()))
-                    throw new IllegalStateException("Owned closed-period date readback differs: "+field.getKey());
-                continue;
-            }
-            if (!Objects.equals(stored.get(field.getKey()),field.getValue()))
-                throw new IllegalStateException("Owned cost policy mismatch: "+field.getKey());
-        }
-    }
-
     private static BranchProfile create(
             WebDriver driver,
             BusinessRunRequest request,
@@ -307,14 +226,9 @@ public final class BusinessBranchPreparation {
             java.util.function.Consumer<BranchProfile> confirmedCreation,
             boolean audit,
             Path identityScope,
-            String ownerPrefix,
-            Map<String,Object> costSettings)
+            String ownerPrefix)
             throws Exception {
         String key = creationKey(request, origin, identityScope);
-        if (!costSettings.isEmpty())
-            key=HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256")
-                    .digest((key+"\n"+new TreeMap<>(costSettings))
-                    .getBytes(java.nio.charset.StandardCharsets.UTF_8))).substring(0,16);
         String name = ownerPrefix + key;
         String profileName = "business-" + key;
         Path registry = registryPath(project, key);
@@ -334,7 +248,6 @@ public final class BusinessBranchPreparation {
                                 + " before retrying; duplicate creation refused");
             var stored = read(driver, pending.getString("branchId"));
             request.verify(stored, origin);
-            verifyCostSettings(stored,costSettings);
             if (!pending.getString("owner").equals(stored.get("arabicName")))
                 throw new IllegalStateException("Branch ownership changed");
             return publish(profiles, pending.getString("profile"), snapshot(stored, origin));
@@ -368,7 +281,6 @@ public final class BusinessBranchPreparation {
                                                   ['discountLevel','taxPolicy','stocktakingMethod','accounts','stores','scalesNature'].every(k=>k in value)&&value.accounts&&'salesAccountId' in value.accounts?JSON.parse(JSON.stringify(value)):null;
                                                 """));
         var payload = ownedBranchPayload(defaults, name, request);
-        payload.putAll(costSettings);
         var ownership =
                 new org.json.JSONObject(
                         Map.of(
@@ -434,7 +346,6 @@ public final class BusinessBranchPreparation {
                 new BranchProfile(profileName, BranchSnapshot.from(expectedFields)));
         var stored = read(driver, id);
         request.verify(stored, origin);
-        verifyCostSettings(stored,costSettings);
         if (!name.equals(stored.get("arabicName")))
             throw new IllegalStateException("New branch ownership mismatch");
         Files.writeString(

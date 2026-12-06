@@ -1,0 +1,79 @@
+{
+  "costPolicy": "LastPrice",
+  "discountLevel": "TRANSACTION",
+  "transferAcceptanceRequired": false,
+  "codeFingerprintEvidence": "target/run/code-fingerprint.json",
+  "differences": [],
+  "ownedBranchProfile": "business-5bd250c5c0e9e3fb",
+  "steps": [
+    {
+      "phase": "manufacturing-control-unchanged",
+      "derivedInventoryValue": 119,
+      "itemId": "5ff7c221681caab3",
+      "actualUnitCost": 7,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "7",
+      "actualQuantity": 17,
+      "expectedQuantity": "17",
+      "caseIds": ["CV2-111"],
+      "warehouse": 1
+    },
+    {
+      "phase": "confirmed-manufacturing-product",
+      "derivedInventoryValue": 0,
+      "itemId": "e2e439153b84f529",
+      "actualUnitCost": 0,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "0",
+      "actualQuantity": 0,
+      "expectedQuantity": "0",
+      "caseIds": ["CV2-111"],
+      "warehouse": 1
+    },
+    {
+      "phase": "confirmed-manufacturing-final",
+      "derivedInventoryValue": 30,
+      "itemId": "707eaa9c5d09a707",
+      "actualUnitCost": 10,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "10",
+      "actualQuantity": 3,
+      "expectedQuantity": "3",
+      "caseIds": ["CV2-111"],
+      "warehouse": 1
+    }
+  ],
+  "taxPolicy": "NetBased",
+  "journal": "b8474fcc-c81",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-03: continue isolated cost execution at http://test.plugin-erp.com:2346/#/login after reported cost deployment; preserve isolation, no integration.",
+    "v2Qualified": false,
+    "verificationTarget": "http://test.plugin-erp.com:2346",
+    "origin": "http://test.plugin-erp.com:2346",
+    "deploymentQualification": "User reports expected deployment; runtime behavior and engine/version confirmation remain separate evidence",
+    "deploymentContext": "user-reported-cost-deployment-20261203-port2346",
+    "integrationAuthorized": false
+  },
+  "scenario": "confirmed-manufacturing-insufficient",
+  "cleanup": "Completed",
+  "ownedBranchId": "2a7b5f5f0288b056",
+  "sourceWorkspace": "G:\\مشاريعى\\Plugin_ERP",
+  "directPurchases": true,
+  "branchCleanup": "Retained",
+  "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\34f7d285-f60d-41d2-8659-54ce0adaed98",
+  "caseIds": ["CV2-111"],
+  "insufficientManufacturing": {
+    "attemptedQuantity": "2",
+    "explicitRejectionObserved": true,
+    "rejected": true,
+    "saveDisabled": false,
+    "capturedSaves": [],
+    "saveErrors": "[{\"status\":400,\"detail\":{\"title\":\"Bad Request\",\"errors\":[{\"code\":\"Inventory.ItemTransaction.InsufficientItemComponentsBalance\",\"message\":\"رصيد مكونات الصنف [COST_V2_TEST-case-1-remaining-insufficient-raw-b8474fcc-c81] غير كافى، الأرصيده المتاح [3.000000]\"}]}}]"
+  },
+  "runEvidence": "target/run",
+  "directSales": true,
+  "purchaseCostsEnabled": false,
+  "negativeItemBalancePolicy": "Error",
+  "status": "Scoped numerical checks matched"
+}

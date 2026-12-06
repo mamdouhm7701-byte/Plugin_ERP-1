@@ -8,13 +8,14 @@ import java.util.*;
 import org.testng.annotations.*;
 
 /** Missing historical/compound manufacturing recipes, using a single warehouse capture adapter. */
-public final class CostV2ManufacturingGapsTest {
+public final class CostV2ManufacturingGapsTest extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     @DataProvider public Object[][] dependentDeletion()throws Exception{
         return CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"manufacturing-delete-after-sale","manufacturing-delete-observed");
     }
     @Test(dataProvider="dependentDeletion",groups={"cost-v2","manufacturing-deletion-after-sale"})
     public void deleteManufacturingAfterSaleReversesRawAndOutputOnce(String policy)throws Exception{
-        CostV2OwnedCase.runNegativePolicy(policy,"manufacturing-delete-after-sale","None",c->{
+        CostV2OwnedCase.runNegativePolicy(this,policy,"manufacturing-delete-after-sale","None",c->{
             var ids=List.of("CV2-060","CV2-115");c.result.put("caseIds",ids);var raw=c.item("deleted-manufacturing-raw",100,10);
             var product=product(c,raw,"deleted-manufacturing-product");
             var manufacturing=new CostV2WarehouseFlow(c.driver,ref(product),ref(c.data.store(1)),null,CostV2WarehouseFlow.Mode.MANUFACTURING);
@@ -35,7 +36,7 @@ public final class CostV2ManufacturingGapsTest {
     }
     @Test(dataProvider="exhaustedProduct",groups={"cost-v2","manufactured-product-zero-balance-return"})
     public void saleReturnAfterCompleteManufacturedProductDamageUsesKnownDayCost(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"exhausted-manufactured-return",c->{
+        CostV2OwnedCase.run(this,policy,"exhausted-manufactured-return",c->{
             String id="CV2-232";c.result.put("caseIds",List.of(id));var raw=c.item("exhausted-product-raw",100,10);
             var product=product(c,raw,"exhausted-product");var today=LocalDate.now(ZoneId.of("Africa/Cairo"));
             var manufacturing=new CostV2WarehouseFlow(c.driver,ref(product),ref(c.data.store(1)),null,CostV2WarehouseFlow.Mode.MANUFACTURING);
@@ -59,7 +60,7 @@ public final class CostV2ManufacturingGapsTest {
     }
     @Test(dataProvider="multilevel",groups={"cost-v2","two-level-manufacturing"})
     public void twoManufacturingLevelsConsumeEachComponentOnce(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"two-level-manufacturing",c->{
+        CostV2OwnedCase.run(this,policy,"two-level-manufacturing",c->{
             String id="CV2-110";c.result.put("caseIds",List.of(id));c.result.put("supportQualification","Two-level BOM fixture/native creation must succeed; no successful support claim from preparation alone");
             var raw=c.item("two-level-raw",100,10);var intermediate=product(c,raw,"two-level-intermediate");
             var finished=product(c,intermediate,"two-level-finished",3);var day=LocalDate.now(ZoneId.of("Africa/Cairo")).minusDays(1);
@@ -80,7 +81,7 @@ public final class CostV2ManufacturingGapsTest {
     }
     @Test(dataProvider="rawPriceChain",groups={"cost-v2","raw-price-manufacture-sale-return"})
     public void historicalRawPurchaseEditRecalculatesManufacturingSaleAndReturn(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"raw-price-manufacture-sale-return",c->{
+        CostV2OwnedCase.run(this,policy,"raw-price-manufacture-sale-return",c->{
             String id="CV2-182";c.result.put("caseIds",List.of(id));var raw=c.item("raw-price-chain",0,0);
             var day=LocalDate.now(ZoneId.of("Africa/Cairo")).minusDays(3);var purchases=new CostV2PurchaseGaps(c);
             var purchase=purchases.create(raw,"100","10",day);var product=product(c,raw,"raw-price-chain-product");
@@ -106,7 +107,7 @@ public final class CostV2ManufacturingGapsTest {
     }
     @Test(dataProvider="manufacturingDate",groups={"cost-v2","manufacturing-date-history"})
     public void manufacturingDateChangeUsesComponentsAtItsNewDate(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"manufacturing-date-history",c->{
+        CostV2OwnedCase.run(this,policy,"manufacturing-date-history",c->{
             String id="CV2-109";c.result.put("caseIds",List.of(id));var raw=c.item("manufacturing-date-raw",0,0);
             var day=LocalDate.now(ZoneId.of("Africa/Cairo")).minusDays(3);var purchases=new CostV2PurchaseGaps(c);
             purchases.create(raw,"100","10",day);purchases.create(raw,"100","20",day.plusDays(2));
@@ -131,7 +132,7 @@ public final class CostV2ManufacturingGapsTest {
     }
     @Test(dataProvider="history",groups={"cost-v2","manufacturing-raw-history"})
     public void rawPurchasePriceEditRecalculatesManufacturedCost(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"raw-price-after-manufacturing",c->{
+        CostV2OwnedCase.run(this,policy,"raw-price-after-manufacturing",c->{
             String id="CV2-023";c.result.put("caseIds",List.of(id));var raw=c.item("historical-raw-price",0,0);
             var day=LocalDate.now(ZoneId.of("Africa/Cairo")).minusDays(1);var purchases=new CostV2PurchaseGaps(c);
             var purchase=purchases.create(raw,"100","10",day);var product=product(c,raw,"raw-price-product");
@@ -152,7 +153,7 @@ public final class CostV2ManufacturingGapsTest {
     }
     @Test(dataProvider="history",groups={"cost-v2","manufacturing-two-cost-sale-return"})
     public void laterManufacturingAndReturnUseCurrentProductCost(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"two-manufacturing-sale-return",c->{
+        CostV2OwnedCase.run(this,policy,"two-manufacturing-sale-return",c->{
             String id="CV2-181";c.result.put("caseIds",List.of(id));var raw=c.item("two-manufacturing-raw",0,0);
             var product=product(c,raw,"two-manufacturing-product");var day=LocalDate.now(ZoneId.of("Africa/Cairo")).minusDays(5);
             var purchases=new CostV2PurchaseGaps(c);purchases.create(raw,"20","10",day);
@@ -191,7 +192,7 @@ public final class CostV2ManufacturingGapsTest {
     }
     @Test(dataProvider="zeroOutput",groups={"cost-v2","manufacturing-zero-output"})
     public void zeroOutputPreservesComponentsAndProductCost(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"manufacturing-zero-output",c->{
+        CostV2OwnedCase.run(this,policy,"manufacturing-zero-output",c->{
             c.result.put("caseIds",List.of("CV2-112"));var raw=c.item("zero-output-raw",100,10);
             var values=c.data.itemValues();values.put("isTaxable",false);values.put("itemTax",0);
             values.put("stores",List.of(CostV2OwnedCase.stock(c.data.store(1),0,0)));
@@ -216,7 +217,7 @@ public final class CostV2ManufacturingGapsTest {
     }
     @Test(dataProvider="missing",groups={"cost-v2","manufacturing-cost-gaps"})
     public void historicalManufacturingSalesReturnsAndExistingProduct(String policy,String id)throws Exception{
-        CostV2OwnedCase.run(policy,"manufacturing-"+id,c->{
+        CostV2OwnedCase.run(this,policy,"manufacturing-"+id,c->{
             c.result.put("caseIds",List.of(id));var today=LocalDate.now(ZoneId.of("Africa/Cairo"));
             boolean historical=id.equals("CV2-022"),prior=id.equals("CV2-108"),purchase=id.equals("CV2-055")||historical;
             var raw=c.item("raw-"+id,purchase?0:100,prior?15:purchase?0:10);

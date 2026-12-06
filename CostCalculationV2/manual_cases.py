@@ -4,6 +4,7 @@ import hashlib
 import html
 import json
 import re
+from design_details import DETAILS
 
 ROOT = Path(__file__).resolve().parent
 
@@ -323,6 +324,13 @@ def build():
             basis = override["expected"]
             specific_steps = [{"action": data, "expected": basis}]
             questions = list(override["questions"])
+        preparation = DETAILS.get(n)
+        if preparation:
+            data = preparation["testData"]
+            specific_steps = [dict(step) for step in preparation["steps"]]
+            questions = ["يلزم تأهيل قبل التشغيل: " + gate for gate in preparation["gates"]]
+            if n == 122:
+                basis = "الإلغاء كالحذف وفق قاعدة المستخدم: يعكس أثر التسوية مرة واحدة. إعادة الفتح إجراء مستقل لا يفترض دعمه أو بقاء مستند محذوف كمسودة."
         scope_status = "IN_SCOPE"
         if base["id"] in overrides["temporarilyExcluded"]:
             scope_status = "TEMPORARILY_EXCLUDED_BY_USER"
@@ -369,6 +377,17 @@ def build():
                     currentAutomationEvidence=[r for r in source.get("ordinaryAutomationGaps20261202",{}).get("executions",[]) if base["id"] in r.get("caseIds",[])],
                     historicalEvidence=base.get("evidence", []),
                     evidenceMeaning="الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات.")
+        if base.get("automationDeferredByUser"):
+            case["automationDeferredByUser"]=base["automationDeferredByUser"]
+            case["automationStatus"]="أتمتة مؤجلة بطلب المستخدم؛ ليست مكتملة أو ناجحة"
+        if preparation:
+            case["detailedPreparationStatus"] = ("AUTOMATION_DEFERRED_BY_USER" if base.get("automationDeferredByUser") else
+                "DETAILED_DESIGN_AND_ADAPTER_PREPARED_PENDING_RUN" if case["automationMethods"] else
+                "DETAILED_DESIGN_COMPLETE_NATIVE_ADAPTER_UNQUALIFIED")
+            case["nativeQualificationGates"] = list(preparation["gates"])
+            case["preparationDetailsSource"] = "design_details.py"
+        if n == 217:
+            case["preconditions"] = list(case["preconditions"]) + ["المستخدم المحدود سجل جديد يملكه مدير تجهيز البيانات الأساسية ببادئة QA-BD وسجل مستقل داخل نفس فرع التكلفة؛ لا يعدل مستخدم قائم ولا تحفظ كلمة المرور في السجل."]
         cases.append(case)
     def spaced(text):
         return re.sub(r"(?<=[\u0600-\u06ff])(?=[0-9])|(?<=[0-9])(?=[\u0600-\u06ff])"," ",text)
@@ -394,6 +413,8 @@ def build():
     (ROOT/"manual-cases.json").write_text(encoded,encoding="utf8")
     digest=hashlib.sha256((ROOT/"manual-cases.json").read_bytes()).hexdigest()
     render(catalogue,digest)
+    from generate_descriptions import build as generate_cost_descriptions
+    generate_cost_descriptions()
     print(json.dumps(dict(cases=len(cases),conditional=sum(bool(c["openQuestions"]) for c in cases),manualSha256=digest)))
 
 

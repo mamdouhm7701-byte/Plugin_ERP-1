@@ -1,0 +1,363 @@
+{
+  "executionTarget": {
+    "mode": "preparation",
+    "origin": "http://test.plugin-erp.com:2346",
+    "authorization": "User instruction on 2026-12-03: continue isolated cost execution at http://test.plugin-erp.com:2346/#/login after reported cost deployment; preserve isolation, no integration.",
+    "v2Qualified": false,
+    "verificationTarget": "http://test.plugin-erp.com:2346",
+    "deploymentContext": "user-reported-cost-deployment-20261203-port2346",
+    "deploymentQualification": "User reports expected deployment; runtime behavior and engine/version confirmation remain separate evidence",
+    "integrationAuthorized": false
+  },
+  "sourceMappedIds": 227,
+  "sourceApplicableIds": 239,
+  "applicableUnmappedIds": [
+    "CV2-019",
+    "CV2-114",
+    "CV2-121",
+    "CV2-122",
+    "CV2-161",
+    "CV2-166",
+    "CV2-171",
+    "CV2-214",
+    "CV2-215",
+    "CV2-223",
+    "CV2-224",
+    "CV2-225"
+  ],
+  "sourceMappingIsNotExecutionCoverage": true,
+  "currentDeploymentScenarioPolicyContexts": 24,
+  "outcomeCounts": {
+    "SCOPED_PASS_CLEANUP_CONFIRMED": 14,
+    "NUMERICAL_MATCH_CLEANUP_RETAINED": 5,
+    "PRESERVED_NUMERICAL_MISMATCH": 1,
+    "BLOCKED_OR_INCOMPLETE": 2,
+    "PARTIAL_NATIVE_PATH_BLOCKED": 2
+  },
+  "overallTaskComplete": false,
+  "integrationAuthorized": false,
+  "entries": [
+    {
+      "evidence": "evidence/remaining-carton-piece-transfer-0965babd-2dec-47d8-9752-e089948d8796/result.json",
+      "runtimeEvidence": "evidence/isolated-runtime-09c634d0-c810-4b74-9640-5ea9f8e83105/result.json",
+      "scenario": "carton-piece-transfer",
+      "policy": "LastPrice",
+      "caseIds": [
+        "CV2-189"
+      ],
+      "classification": "SCOPED_PASS_CLEANUP_CONFIRMED",
+      "numericalDifferences": [],
+      "cleanupIncomplete": false,
+      "fullManualCasePassClaim": false
+    },
+    {
+      "evidence": "evidence/remaining-confirmed-manufacturing-insufficient-35916b53-d8e3-4602-add2-a6e1b3619004/result.json",
+      "runtimeEvidence": "evidence/isolated-runtime-34f7d285-f60d-41d2-8659-54ce0adaed98/result.json",
+      "scenario": "confirmed-manufacturing-insufficient",
+      "policy": "LastPrice",
+      "caseIds": [
+        "CV2-111"
+      ],
+      "classification": "NUMERICAL_MATCH_CLEANUP_RETAINED",
+      "numericalDifferences": [],
+      "cleanupIncomplete": true,
+      "fullManualCasePassClaim": false
+    },
+    {
+      "evidence": "evidence/remaining-confirmed-order-CV2-062-60ed684b-7698-448b-8f9c-0d40828261ee/result.json",
+      "runtimeEvidence": "evidence/isolated-runtime-5f8a2053-505f-437d-8788-2f5c7ef25bb8/result.json",
+      "scenario": "confirmed-order-CV2-062",
+      "policy": "LastPrice",
+      "caseIds": [
+        "CV2-062"
+      ],
+      "classification": "SCOPED_PASS_CLEANUP_CONFIRMED",
+      "numericalDifferences": [],
+      "cleanupIncomplete": false,
+      "fullManualCasePassClaim": false
+    },
+    {
+      "evidence": "evidence/remaining-confirmed-order-CV2-062-891249f4-3f8e-4c0a-9e2e-89bd7f274ffb/result.json",
+      "runtimeEvidence": "evidence/isolated-runtime-648fdcda-4d4e-4f50-8892-74891f1ab06e/result.json",
+      "scenario": "confirmed-order-CV2-062",
+      "policy": "PricesAverage",
+      "caseIds": [
+        "CV2-062"
+      ],
+      "classification": "SCOPED_PASS_CLEANUP_CONFIRMED",
+      "numericalDifferences": [],
+      "cleanupIncomplete": false,
+      "fullManualCasePassClaim": false
+    },
+    {
+      "evidence": "evidence/remaining-confirmed-order-CV2-192-dc2005d0-0192-42ff-b21d-51facc2dafdc/result.json",
+      "runtimeEvidence": "evidence/isolated-runtime-b56627da-fbba-469b-b766-ea922159c2e0/result.json",
+      "scenario": "confirmed-order-CV2-192",
+      "policy": "PricesAverage",
+      "caseIds": [
+        "CV2-192"
+      ],
+      "classification": "SCOPED_PASS_CLEANUP_CONFIRMED",
+      "numericalDifferences": [],
+      "cleanupIncomplete": false,
+      "fullManualCasePassClaim": false
+    },
+    {
+      "evidence": "evidence/remaining-confirmed-pending-accept-4023b546-bfd7-462d-a7f4-31ef98b24496/result.json",
+      "runtimeEvidence": "evidence/isolated-runtime-3594fe37-4cf2-43b7-a096-9da461a9aa81/result.json",
+      "scenario": "confirmed-pending-accept",
+      "policy": "LastPrice",
+      "caseIds": [
+        "CV2-034",
+        "CV2-036",
+        "CV2-130"
+      ],
+      "classification": "SCOPED_PASS_CLEANUP_CONFIRMED",
+      "numericalDifferences": [],
+      "cleanupIncomplete": false,
+      "fullManualCasePassClaim": false
+    },
+    {
+      "evidence": "evidence/remaining-confirmed-pending-accept-d47bf4f3-b36d-4d03-b961-0dad08ec4b23/result.json",
+      "runtimeEvidence": "evidence/isolated-runtime-1034429c-e939-45fb-9d68-a1f5a84939a5/result.json",
+      "scenario": "confirmed-pending-accept",
+      "policy": "PricesAverage",
+      "caseIds": [
+        "CV2-034",
+        "CV2-036",
+        "CV2-130"
+      ],
+      "classification": "PRESERVED_NUMERICAL_MISMATCH",
+      "numericalDifferences": [
+        "after-decision COST_V2_TEST-store-1-9fa814e5-451 quantity",
+        "after-decision COST_V2_TEST-store-2-9fa814e5-451 quantity",
+        "after-decision COST_V2_TEST-store-2-9fa814e5-451 cost"
+      ],
+      "cleanupIncomplete": true,
+      "fullManualCasePassClaim": false
+    },
+    {
+      "evidence": "evidence/remaining-confirmed-purchase-return-limit-c9be4df3-a885-4402-a043-30e048856cfc/result.json",
+      "runtimeEvidence": "evidence/isolated-runtime-67539be4-1d46-4443-b87a-fd39e4c6c058/result.json",
+      "scenario": "confirmed-purchase-return-limit",
+      "policy": "LastPrice",
+      "caseIds": [
+        "CV2-143"
+      ],
+      "classification": "SCOPED_PASS_CLEANUP_CONFIRMED",
+      "numericalDifferences": [],
+      "cleanupIncomplete": false,
+      "fullManualCasePassClaim": false
+    },
+    {
+      "evidence": "evidence/remaining-confirmed-receiving-limit-23670e57-0b8e-4f95-8f5b-dff640884142/result.json",
+      "runtimeEvidence": "evidence/isolated-runtime-5b59cb64-8b02-4ddc-98e4-6797e52fe359/result.json",
+      "scenario": "confirmed-receiving-limit",
+      "policy": "LastPrice",
+      "caseIds": [
+        "CV2-083"
+      ],
+      "classification": "SCOPED_PASS_CLEANUP_CONFIRMED",
+      "numericalDifferences": [],
+      "cleanupIncomplete": false,
+      "fullManualCasePassClaim": false
+    },
+    {
+      "evidence": "evidence/remaining-creation-order-sale-dates-896cbb0b-0f63-4108-80ff-1368d44e643a/result.json",
+      "runtimeEvidence": "evidence/isolated-runtime-6c618542-51bf-4449-a92f-e536f5a9445f/result.json",
+      "scenario": "creation-order-sale-dates",
+      "policy": "LastPrice",
+      "caseIds": [
+        "CV2-038",
+        "CV2-039",
+        "CV2-090"
+      ],
+      "classification": "BLOCKED_OR_INCOMPLETE",
+      "numericalDifferences": [],
+      "cleanupIncomplete": false,
+      "fullManualCasePassClaim": false
+    },
+    {
+      "evidence": "evidence/remaining-fractional-secondary-purchase-270b6418-d5d7-4068-8ba9-65dec3f71cf4/result.json",
+      "runtimeEvidence": "evidence/isolated-runtime-3b29a9b1-c5b2-4788-b79b-ce59168ee4bb/result.json",
+      "scenario": "fractional-secondary-purchase",
+      "policy": "LastPrice",
+      "caseIds": [
+        "CV2-211"
+      ],
+      "classification": "SCOPED_PASS_CLEANUP_CONFIRMED",
+      "numericalDifferences": [],
+      "cleanupIncomplete": false,
+      "fullManualCasePassClaim": false
+    },
+    {
+      "evidence": "evidence/remaining-invoice-discount-inventory-b8cf3e04-57e1-4519-be59-e79ad88136e3/result.json",
+      "runtimeEvidence": "evidence/isolated-runtime-677af231-18e9-4432-9550-54c95f6f6a9b/result.json",
+      "scenario": "invoice-discount-inventory",
+      "policy": "LastPrice",
+      "caseIds": [
+        "CV2-077"
+      ],
+      "classification": "BLOCKED_OR_INCOMPLETE",
+      "numericalDifferences": [],
+      "cleanupIncomplete": false,
+      "fullManualCasePassClaim": false
+    },
+    {
+      "evidence": "evidence/remaining-manufacturing-consumed-view-55aeaa18-9fd4-48d1-92c2-5ef0349aaaf4/result.json",
+      "runtimeEvidence": "evidence/isolated-runtime-49c0cf97-21a9-42dc-a6d3-2013067bf72c/result.json",
+      "scenario": "manufacturing-consumed-view",
+      "policy": "LastPrice",
+      "caseIds": [
+        "CV2-200"
+      ],
+      "classification": "PARTIAL_NATIVE_PATH_BLOCKED",
+      "numericalDifferences": [],
+      "cleanupIncomplete": false,
+      "fullManualCasePassClaim": false
+    },
+    {
+      "evidence": "evidence/remaining-manufacturing-consumed-view-bc9b371a-c2a8-4f1f-9073-b0991cd92052/result.json",
+      "runtimeEvidence": "evidence/isolated-runtime-ebc151bb-c504-4107-9000-019837bcab5c/result.json",
+      "scenario": "manufacturing-consumed-view",
+      "policy": "PricesAverage",
+      "caseIds": [
+        "CV2-200"
+      ],
+      "classification": "PARTIAL_NATIVE_PATH_BLOCKED",
+      "numericalDifferences": [],
+      "cleanupIncomplete": true,
+      "fullManualCasePassClaim": false
+    },
+    {
+      "evidence": "evidence/remaining-negative-day-cost-CV2-042-0ec64dae-4474-4b23-a640-f9600958c73f/result.json",
+      "runtimeEvidence": "evidence/isolated-runtime-e7a0ab51-0a50-4fdb-b8e5-f708819e5ecd/result.json",
+      "scenario": "negative-day-cost-CV2-042",
+      "policy": "LastPrice",
+      "caseIds": [
+        "CV2-042"
+      ],
+      "classification": "SCOPED_PASS_CLEANUP_CONFIRMED",
+      "numericalDifferences": [],
+      "cleanupIncomplete": false,
+      "fullManualCasePassClaim": false
+    },
+    {
+      "evidence": "evidence/remaining-no-history-day-cost-CV2-103-6def122c-b1f4-4c5f-95bf-0d7a91be5054/result.json",
+      "runtimeEvidence": "evidence/isolated-runtime-beb2a84b-372b-4cf0-b402-cd2e9383cabc/result.json",
+      "scenario": "no-history-day-cost-CV2-103",
+      "policy": "LastPrice",
+      "caseIds": [
+        "CV2-103"
+      ],
+      "classification": "NUMERICAL_MATCH_CLEANUP_RETAINED",
+      "numericalDifferences": [],
+      "cleanupIncomplete": true,
+      "fullManualCasePassClaim": false
+    },
+    {
+      "evidence": "evidence/remaining-prevent-negative-sale-c236ff3c-3201-4c68-ac93-59672fa97af6/result.json",
+      "runtimeEvidence": "evidence/isolated-runtime-809b4e41-d7c4-4000-b098-075c2d319cb4/result.json",
+      "scenario": "prevent-negative-sale",
+      "policy": "LastPrice",
+      "caseIds": [
+        "CV2-094"
+      ],
+      "classification": "NUMERICAL_MATCH_CLEANUP_RETAINED",
+      "numericalDifferences": [],
+      "cleanupIncomplete": true,
+      "fullManualCasePassClaim": false
+    },
+    {
+      "evidence": "evidence/remaining-purchase-return-sale-chain-0cbc3843-7289-4c16-a813-39841a648e5d/result.json",
+      "runtimeEvidence": "evidence/isolated-runtime-12a1e502-a1fb-4f60-966a-73580bc31b64/result.json",
+      "scenario": "purchase-return-sale-chain",
+      "policy": "LastPrice",
+      "caseIds": [
+        "CV2-228"
+      ],
+      "classification": "SCOPED_PASS_CLEANUP_CONFIRMED",
+      "numericalDifferences": [],
+      "cleanupIncomplete": false,
+      "fullManualCasePassClaim": false
+    },
+    {
+      "evidence": "evidence/remaining-same-warehouse-transfer-404fcabf-2ad6-45c1-9367-d1a9bbe9063a/result.json",
+      "runtimeEvidence": "evidence/isolated-runtime-431b8b77-b40e-4233-af4f-ae99a05247d0/result.json",
+      "scenario": "same-warehouse-transfer",
+      "policy": "LastPrice",
+      "caseIds": [
+        "CV2-128"
+      ],
+      "classification": "NUMERICAL_MATCH_CLEANUP_RETAINED",
+      "numericalDifferences": [],
+      "cleanupIncomplete": true,
+      "fullManualCasePassClaim": false
+    },
+    {
+      "evidence": "evidence/remaining-tax-entered100-ItemBased-12bb1420-e6e7-458c-98fa-b6aa243300ec/result.json",
+      "runtimeEvidence": "evidence/isolated-runtime-fda1484f-9744-4f1c-8b96-0b26951b4eb2/result.json",
+      "scenario": "tax-entered100-ItemBased",
+      "policy": "LastPrice",
+      "caseIds": [
+        "CV2-164"
+      ],
+      "classification": "SCOPED_PASS_CLEANUP_CONFIRMED",
+      "numericalDifferences": [],
+      "cleanupIncomplete": false,
+      "fullManualCasePassClaim": false
+    },
+    {
+      "evidence": "evidence/remaining-tax-entered100-NetBased-8e2f40a3-d572-424b-9d82-c7fcc17775f9/result.json",
+      "runtimeEvidence": "evidence/isolated-runtime-b348b922-067d-427b-adb9-39c0d00699e4/result.json",
+      "scenario": "tax-entered100-NetBased",
+      "policy": "LastPrice",
+      "caseIds": [
+        "CV2-159"
+      ],
+      "classification": "SCOPED_PASS_CLEANUP_CONFIRMED",
+      "numericalDifferences": [],
+      "cleanupIncomplete": false,
+      "fullManualCasePassClaim": false
+    },
+    {
+      "evidence": "evidence/remaining-tax-entered100-PriceIncluded-4159857b-ece9-4998-88a5-52fc8a651555/result.json",
+      "runtimeEvidence": "evidence/isolated-runtime-2962b073-2f78-43ec-bba2-c2f0a8df219e/result.json",
+      "scenario": "tax-entered100-PriceIncluded",
+      "policy": "LastPrice",
+      "caseIds": [
+        "CV2-169"
+      ],
+      "classification": "SCOPED_PASS_CLEANUP_CONFIRMED",
+      "numericalDifferences": [],
+      "cleanupIncomplete": false,
+      "fullManualCasePassClaim": false
+    },
+    {
+      "evidence": "evidence/remaining-tax-fractional-display-2e5b24b9-bfeb-4743-b9e1-7255b76981ef/result.json",
+      "runtimeEvidence": "evidence/isolated-runtime-fac0501e-f254-463f-aac0-e7100e55e2f3/result.json",
+      "scenario": "tax-fractional-display",
+      "policy": "LastPrice",
+      "caseIds": [
+        "CV2-176"
+      ],
+      "classification": "SCOPED_PASS_CLEANUP_CONFIRMED",
+      "numericalDifferences": [],
+      "cleanupIncomplete": false,
+      "fullManualCasePassClaim": false
+    },
+    {
+      "evidence": "evidence/remaining-tax-mixed-item-based-0b5ad075-edf6-4fed-8d81-10fd5ce4badb/result.json",
+      "runtimeEvidence": "evidence/isolated-runtime-6f8db8fa-6c8d-4f1b-9c23-e14e54b6a78e/result.json",
+      "scenario": "tax-mixed-item-based",
+      "policy": "LastPrice",
+      "caseIds": [
+        "CV2-174"
+      ],
+      "classification": "NUMERICAL_MATCH_CLEANUP_RETAINED",
+      "numericalDifferences": [],
+      "cleanupIncomplete": true,
+      "fullManualCasePassClaim": false
+    }
+  ]
+}

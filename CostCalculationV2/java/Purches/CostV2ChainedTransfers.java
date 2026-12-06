@@ -23,7 +23,7 @@ final class CostV2ChainedTransfers {
         c.result.put("deletionMode","Existing owned service deletion; UI accepted-transfer delete remains unqualified");
     }
     private static TransferWorkflow transfer(CostV2OwnedCase c,PurchaseTestData.Record item,int from,int to,String quantity){
-        var flow=new TransferWorkflow(c.driver,ref(item),"COST_V2_TEST-");c.dependencies.add(flow);
+        var flow=new TransferWorkflow(c.driver,ref(item));c.dependencies.add(flow);
         flow.transfer(ref(c.data.store(from)),ref(c.data.store(to)),quantity);return flow;
     }
     private static void check(CostV2OwnedCase c,PurchaseTestData.Record item,String phase,int a,int b,int third)throws Exception {

@@ -18,7 +18,7 @@ final class CostV2LatestPurchase {
         c.result.put("caseIds",List.of("CV2-003","CV2-004","CV2-068","CV2-071","CV2-072","CV2-073"));
         a=c.item("latest-main",100,10);b=c.item("latest-added",0,0);
         var control=c.item("control",17,7);Object before=c.data.read(control).get("stores");
-        String marker="COST_V2_TEST-latest-"+UUID.randomUUID().toString().substring(0,12);
+        String marker="QA-PU-latest-"+UUID.randomUUID().toString().substring(0,12);
         invoice=new CostV2PurchaseLifecycle().openingFollowUp(page,c.data,a,marker,c.output,"10","30");
         c.result.put("originalInvoice",c.data.read(invoice));
         open();page.puQuantity(a.name(),"20");save();

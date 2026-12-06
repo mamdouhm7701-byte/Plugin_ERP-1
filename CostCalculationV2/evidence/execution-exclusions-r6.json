@@ -2,6 +2,16 @@
   "purpose": "Prevent replay of observed financial phases while retaining incomplete/failed original outcomes",
   "exclusions": [
     {
+      "scenario": "invoice-discount-inventory",
+      "policy": "LastPrice",
+      "origin": "http://test.plugin-erp.com:2346",
+      "mode": "preparation",
+      "evidence": "remaining-invoice-discount-inventory-b8cf3e04-57e1-4519-be59-e79ad88136e3/result.json",
+      "reason": "Current principal explicitly rejected required invoice discount and exposed no allowance. No purchase saved, no financial qualification; cleanup completed. Do not repeat with unchanged permission context.",
+      "fullCasePassed": false,
+      "resumeRequires": "Explicitly qualified discount-capable principal/context; preserve original blocked outcome"
+    },
+    {
       "scenario": "manufacturing-consumed-view",
       "policy": "LastPrice",
       "origin": "http://test.plugin-erp.com:15055",

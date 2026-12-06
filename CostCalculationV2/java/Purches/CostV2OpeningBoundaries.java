@@ -60,7 +60,7 @@ final class CostV2OpeningBoundaries implements AutoCloseable {
                         row.put("openingVoucher",document.values());
                     } else {
                         String suffix=UUID.randomUUID().toString().substring(0,12);
-                        item=CostV2NativeMasterOpening.create(driver,data,"COST_V2_TEST-boundary-"+suffix,suffix,store,row,
+                        item=CostV2NativeMasterOpening.create(driver,data,"QA-PU-boundary-"+suffix,suffix,store,row,
                                 new CostV2NativeMasterOpening.Opening(variant.quantity(),variant.cost(),data.unit(1)),page -> {
                                     if(!variant.id().equals("NEGATIVE-QTY"))return;
                                     var errors=driver.findElements(By.xpath("//form//*[@data-title='الرصيد الإفتتاحي']//*[contains(@class,'text-danger')]"))

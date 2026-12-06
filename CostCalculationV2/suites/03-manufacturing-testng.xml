@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="03 — التصنيع والخامات" parallel="none" data-provider-thread-count="1">
+  <test name="Historical manufacturing sales returns and existing product gaps">
+    <classes>
+      <class name="Purches.CostV2ManufacturingGapsTest">
+        <methods>
+          <include name="historicalManufacturingSalesReturnsAndExistingProduct" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Zero output manufacturing preserves stock and cost">
+    <classes>
+      <class name="Purches.CostV2ManufacturingGapsTest">
+        <methods>
+          <include name="zeroOutputPreservesComponentsAndProductCost" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Raw purchase edit after manufacturing">
+    <classes>
+      <class name="Purches.CostV2ManufacturingGapsTest">
+        <methods>
+          <include name="rawPurchasePriceEditRecalculatesManufacturedCost" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Two manufacturing costs sale and return">
+    <classes>
+      <class name="Purches.CostV2ManufacturingGapsTest">
+        <methods>
+          <include name="laterManufacturingAndReturnUseCurrentProductCost" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Manufacturing date change uses historical component cost">
+    <classes>
+      <class name="Purches.CostV2ManufacturingGapsTest">
+        <methods>
+          <include name="manufacturingDateChangeUsesComponentsAtItsNewDate" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Two manufacturing levels consume components once">
+    <classes>
+      <class name="Purches.CostV2ManufacturingGapsTest">
+        <methods>
+          <include name="twoManufacturingLevelsConsumeEachComponentOnce" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Historical raw edit recalculates manufacturing sale and return">
+    <classes>
+      <class name="Purches.CostV2ManufacturingGapsTest">
+        <methods>
+          <include name="historicalRawPurchaseEditRecalculatesManufacturingSaleAndReturn" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Manufactured product return after complete damage">
+    <classes>
+      <class name="Purches.CostV2ManufacturingGapsTest">
+        <methods>
+          <include name="saleReturnAfterCompleteManufacturedProductDamageUsesKnownDayCost" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Manufacturing deletion after dependent sale quantity reversal">
+    <classes>
+      <class name="Purches.CostV2ManufacturingGapsTest">
+        <methods>
+          <include name="deleteManufacturingAfterSaleReversesRawAndOutputOnce" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Raw manufacturing transfer return exact count historical integration">
+    <classes>
+      <class name="Purches.CostV2ManufacturingIntegrationTest">
+        <methods>
+          <include name="rawHistoricalPriceChangeReconcilesManufacturingTransferReturnAndExactCount" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Owned manufacturing consumed materials native view and print qualification boundary">
+    <classes>
+      <class name="Purches.CostV2ManufacturingViewTest">
+        <methods>
+          <include name="nativeConsumedMaterialViewReconcilesOwnedManufacturingWithoutClaimingUnqualifiedPrint" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+</suite>

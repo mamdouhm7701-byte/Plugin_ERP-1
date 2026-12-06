@@ -1,7 +1,6 @@
 package Purches;
 
 import CostCalculationV2.CostOracle;
-import CostCalculationV2.CostV2Session;
 import Plugin_ERP.BranchProfiles.*;
 import Plugin_ERP.BranchProfiles.BranchPolicies.*;
 import Plugin_ERP.Drivers.WebDriverFactory;
@@ -19,7 +18,8 @@ import org.testng.annotations.*;
 
 /** Native opening paths, reusing purchase/store fixtures and existing pages/workflows.
  * Direct database history inspection is replaced by the user's approved numerical proxy. */
-public final class CostV2OpeningBalanceLifecycle {
+public final class CostV2OpeningBalanceLifecycle extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     private PurchaseTestData.Record control;
     private PurchaseTestData.Record warehouseControl;
     private List<String> checkpointDifferences;
@@ -57,7 +57,7 @@ public final class CostV2OpeningBalanceLifecycle {
     @Test(dataProvider = "openingRecipes", groups = {"cost-v2", "Opening Balance & Cost Initialization"})
     @SuppressWarnings("unchecked")
     public void itemMasterOpeningThenTransactions(String policy, String next) throws Exception {
-        CostV2Session.requireVersion();
+
         control = null; warehouseControl = null;
         Path output = Path.of("CostCalculationV2/evidence/opening-master-" + UUID.randomUUID());
         Files.createDirectories(output);
@@ -77,7 +77,7 @@ public final class CostV2OpeningBalanceLifecycle {
                 throw new IllegalArgumentException("Refuse completed or mismatched opening continuation");
         }
         String suffix = resumed == null ? UUID.randomUUID().toString().substring(0, 12) : resumed.getString("journal");
-        String marker = "COST_V2_TEST-opening-" + suffix;
+        String marker = "QA-PU-opening-" + suffix;
         var result = new LinkedHashMap<String, Object>();
         result.put("caseId", openingPath.equals("master")
                 ? next.equals("sale") ? "COST-V2-OPEN-02" : "COST-V2-OPEN-01"
@@ -118,25 +118,19 @@ public final class CostV2OpeningBalanceLifecycle {
         StoreTest.CostV2OpeningVoucherWorkflow.Document openingDocument = null;
         Invoice.SalesWorkflow.Document soldDocument = null;
         BranchProfile branch = null;
+        CostScenarioSettings settingsSteps=null;
         Throwable failure = null;
         boolean salesClean = true;
         try {
-            driver = CostV2Session.open();
-            branch = resumed != null ? BranchProfiles.selected(resumed.getString("ownedBranch"),
-                    Path.of("config/branch-profiles"), null).orElseThrow()
-                    : SuiteSupport.BusinessBranchPreparation.prepareCostV2(driver,
-                    new BusinessRunRequest(ActivityType.PUBLIC, DiscountLevel.TRANSACTION,
-                            TaxPolicy.NET_BASED, StocktakingMethod.PERIODIC, false),
-                    Path.of("").toAbsolutePath(), output.toAbsolutePath(), Map.of("costPricePolicy", policy,
-                            "immediatelyUpdateItemBalanceOnSales", true,
-                            "immediatelyUpdateItemBalanceOnPurch", true));
+            driver = Plugin_ERP.Drivers.WebDriverFactory.getDriver();
+            if(resumed!=null)throw new IllegalArgumentException("Use original fixture recovery for historical journals");
+            settingsSteps=CostScenarioSettings.open(this,
+                    new BusinessRunRequest(ActivityType.PUBLIC,DiscountLevel.TRANSACTION,TaxPolicy.NET_BASED,StocktakingMethod.PERIODIC,false),
+                    Map.of("costPricePolicy",policy,"immediatelyUpdateItemBalanceOnSales",true,"immediatelyUpdateItemBalanceOnPurch",true),output);
+            branch=BranchProfileScope.currentOrSelected().orElseThrow();
             result.put("ownedBranch", branch.name());
-            driver.navigate().refresh();
-            BranchProfileReader.capture(driver, Duration.ofSeconds(45));
-            BranchSessionSelector.select(driver, branch);
-            CostV2Session.requireAutomaticPostingDisabled(driver);
-            data = resumed == null ? new PurchaseTestData(driver, suffix, "COST_V2_TEST-")
-                    : PurchaseTestData.resume(driver, suffix, "COST_V2_TEST-");
+
+            data=this.data;
             PurchaseTestData.Record item;
             PurchaseTestData.Record store;
             PurchaseTestData.Record secondStore=null;
@@ -148,13 +142,12 @@ public final class CostV2OpeningBalanceLifecycle {
                 var recovered = records.stream().filter(r -> r.get("endpoint").equals("Items") && marker.equals(r.get("name"))).findFirst().orElseThrow();
                 item = new PurchaseTestData.Record("Items", recovered.get("id"), marker, (Map<String, Object>) recovered.get("values"));
                 var warehouse = records.stream().filter(r -> r.get("endpoint").equals("Stores")
-                        && ("COST_V2_TEST-store-1-" + suffix).equals(r.get("name"))).findFirst().orElseThrow();
+                        && ("QA-PU-store-1-" + suffix).equals(r.get("name"))).findFirst().orElseThrow();
                 store = new PurchaseTestData.Record("Stores", warehouse.get("id"), warehouse.get("name").toString(), (Map<String, Object>) warehouse.get("values"));
                 data.reuseRecoveredStore(1, store);
                 data.store(1); // restore only the owned branch/store membership through its existing journal guard
                 Assert.assertTrue(data.owns(item, data.read(item)));
             } else {
-            data.beginScenario();
             store = data.store(1);
             if(warehouses)secondStore=data.store(2);
             var controlRecipe = new PurchaseFixtureDefinitions(data).itemValues();
@@ -249,7 +242,7 @@ public final class CostV2OpeningBalanceLifecycle {
                 var agent = data.agent(false);
                 sales = new Invoice.SalesWorkflow(driver, new WorkflowEntity(item.id(), item.name()),
                         new WorkflowEntity(store.id(), store.name()), new WorkflowEntity(customer.id(), customer.name()),
-                        new WorkflowEntity(agent.id(), agent.name()), "COST_V2_TEST-");
+                        new WorkflowEntity(agent.id(), agent.name()));
                 var sold = sales.sell("30");
                 soldDocument = sold;
                 var stored = sales.readOwned(sold);
@@ -328,12 +321,11 @@ public final class CostV2OpeningBalanceLifecycle {
             catch(Throwable cleanup) { salesClean=false;result.put("warehouseCleanup","Retained owned dependencies"); }
             if (voucher != null && salesClean) try { voucher.close(); result.put("voucherCleanup", "Completed"); }
             catch (Throwable cleanup) { salesClean = false; result.put("voucherCleanup", "Retained owned dependencies"); }
-            if (data != null && salesClean) try { data.close(); result.put("cleanup", "Completed"); }
+            if (data != null && salesClean) try { data.journal(); result.put("cleanup", "Original class cleanup"); }
             catch (Throwable cleanup) { result.put("cleanup", "Retained owned journal"); result.put("cleanupErrorType", cleanup.getClass().getName()); }
             if (!salesClean) result.put("cleanup", "Held until dependent sales/opening voucher cleanup");
             if (branch != null && driver != null) try {
-                SuiteSupport.BusinessBranchPreparation.cleanupCostV2(driver, Path.of("").toAbsolutePath(),
-                        branch, output.toAbsolutePath());
+                if(settingsSteps!=null)settingsSteps.close();
                 result.put("branchCleanup", "Completed");
             } catch (Throwable cleanup) { result.put("branchCleanup", "Retained under ownership/recovery guards"); }
             boolean noBusinessSession = driver == null && branch == null && data == null
@@ -344,7 +336,7 @@ public final class CostV2OpeningBalanceLifecycle {
             } else if (!"Completed".equals(result.get("cleanup")) || !"Completed".equals(result.get("branchCleanup")))
                 System.setProperty("costv2.cleanup.incomplete", "true");
             Files.writeString(output.resolve("result.json"), new JSONObject(result).toString(2));
-            if (driver != null) WebDriverFactory.quitDriver(driver);
+            if (driver != null) {}
         }
         if (failure != null) throw new AssertionError("Opening path incomplete; inspect " + output, failure);
         throw new org.testng.SkipException("BLOCKED: numerical checkpoints executed; other warehouse/branch/configuration verification incomplete");

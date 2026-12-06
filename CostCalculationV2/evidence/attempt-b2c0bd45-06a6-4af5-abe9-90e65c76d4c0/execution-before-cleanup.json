@@ -1,0 +1,21 @@
+{
+  "returnQuantity": "2",
+  "journal": "6b249a20-039",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-03: continue isolated cost execution at http://test.plugin-erp.com:2346/#/login after reported cost deployment; preserve isolation, no integration.",
+    "v2Qualified": false,
+    "verificationTarget": "http://test.plugin-erp.com:2346",
+    "origin": "http://test.plugin-erp.com:2346",
+    "deploymentQualification": "User reports expected deployment; runtime behavior and engine/version confirmation remain separate evidence",
+    "deploymentContext": "user-reported-cost-deployment-20261203-port2346",
+    "integrationAuthorized": false
+  },
+  "prefix": "COST_V2_TEST-",
+  "errorType": "TimeoutException",
+  "caseId": "COST-V2-RET-LINKED-001",
+  "ownedBranch": "business-1ce674cbc270d8f4",
+  "errorDetail": "Expected condition failed: waiting for Plugin_ERP.BranchProfiles.BranchSessionSelector$$Lambda/0x0000022c4941f7f0@62f8b2f4 (tried for 30 second(s) with 500 milliseconds interval)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: jdk.proxy4.$Proxy50\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 158.0.8127.89, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:51824}, goog:processID: 13380, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:51824/devtoo..., se:cdpVersion: 158.0.8127.89, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: 32b5514935784f6445f594b8bea374f1",
+  "versionEvidence": "Ordinary Test preparation only; V2 qualification not claimed",
+  "status": "Failed \u2013 Automation Issue"
+}

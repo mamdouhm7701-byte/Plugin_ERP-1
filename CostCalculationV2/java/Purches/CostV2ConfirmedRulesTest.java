@@ -10,13 +10,14 @@ import org.testng.Assert;
 import org.testng.annotations.*;
 
 /** User-confirmed r6 rules, reusing native workflow owners and per-case replay exclusions. */
-public final class CostV2ConfirmedRulesTest {
+public final class CostV2ConfirmedRulesTest extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     @DataProvider public Object[][] receivingLimit()throws Exception{
         return CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"confirmed-receiving-limit","confirmed-receiving-final");
     }
     @Test(dataProvider="receivingLimit",groups={"cost-v2","confirmed-source-limits"})
     public void receivingCannotExceedRemainingPurchaseQuantity(String policy)throws Exception{
-        CostV2OwnedCase.runIndirectPurchases(policy,"confirmed-receiving-limit",c->{
+        CostV2OwnedCase.runIndirectPurchases(this,policy,"confirmed-receiving-limit",c->{
             String id="CV2-083";c.result.put("caseIds",List.of(id));var item=c.item("receiving-limit",0,0);
             var source=new CostV2PurchaseGaps(c).create(item,"10","20",today());
             var original=c.data.read(source);var control=c.item("receiving-limit-control",17,7);
@@ -46,7 +47,7 @@ public final class CostV2ConfirmedRulesTest {
     }
     @Test(dataProvider="rawLimit",groups={"cost-v2","confirmed-manufacturing-limits"})
     public void insufficientRawRejectsEntireManufacturing(String policy)throws Exception{
-        CostV2OwnedCase.runNegativePolicy(policy,"confirmed-manufacturing-insufficient","Error",c->{
+        CostV2OwnedCase.runNegativePolicy(this,policy,"confirmed-manufacturing-insufficient","Error",c->{
             String id="CV2-111";c.result.put("caseIds",List.of(id));var raw=c.item("insufficient-raw",3,10);
             var values=c.data.itemValues();values.put("isTaxable",false);values.put("itemTax",0);
             values.put("stores",List.of(CostV2OwnedCase.stock(c.data.store(1),0,0)));
@@ -73,7 +74,7 @@ public final class CostV2ConfirmedRulesTest {
     }
     @Test(dataProvider="ordering",groups={"cost-v2","confirmed-creation-order"})
     public void sameDatePurchaseOrderUsesCreationSequence(String policy,String id)throws Exception{
-        CostV2OwnedCase.run(policy,"confirmed-order-"+id,c->{
+        CostV2OwnedCase.run(this,policy,"confirmed-order-"+id,c->{
             c.result.put("caseIds",List.of(id));var item=c.item("creation-order",0,0);var purchases=new CostV2PurchaseGaps(c);
             var first=purchases.create(item,"10","10",today());var second=purchases.create(item,"10","30",today());
             c.result.put("creationSequence",List.of(first.id(),second.id()));c.result.put("orderingBasis","User: document creation time; sequential native saves on the same document date");

@@ -80,7 +80,7 @@ final class CostV2OpeningPaired implements AutoCloseable {
                 Assert.assertEquals(stores(other), unchanged, "Purchase changed the other paired item");
                 checkpoint.read(item, "paired-"+path+"-before-sale", "150", expected.displayedUnitCost().toPlainString());
                 var workflow=new SalesWorkflow(driver, entity(item), entity(store), entity(data.customer()),
-                        entity(data.agent(false)), "COST_V2_TEST-");
+                        entity(data.agent(false)));
                 sales.add(workflow);
                 var sold=workflow.sell("30"); var stored=workflow.readOwned(sold);
                 movement.put("sale", stored);

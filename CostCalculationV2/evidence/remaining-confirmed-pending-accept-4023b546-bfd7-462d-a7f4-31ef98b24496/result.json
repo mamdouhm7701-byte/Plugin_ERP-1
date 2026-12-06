@@ -1,0 +1,48 @@
+{
+  "costPolicy": "LastPrice",
+  "discountLevel": "TRANSACTION",
+  "transferAcceptanceRequired": true,
+  "codeFingerprintEvidence": "target/run/code-fingerprint.json",
+  "differences": [],
+  "ownedBranchProfile": "business-27d5feb7648ff2de",
+  "steps": [{
+    "phase": "confirmed-pending-final",
+    "childEvidence": "transfer-result.json",
+    "caseIds": [
+      "CV2-034",
+      "CV2-036",
+      "CV2-130"
+    ],
+    "numericalStatus": "Matched",
+    "qualifiedPhase": "repeat-acceptance"
+  }],
+  "taxPolicy": "NetBased",
+  "journal": "20ec66fa-920",
+  "fixtureReadiness": "Conditional: native owned branch acceptance setting must produce genuinely Pending; automatic acceptance is blocked, never passed",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-03: continue isolated cost execution at http://test.plugin-erp.com:2346/#/login after reported cost deployment; preserve isolation, no integration.",
+    "v2Qualified": false,
+    "verificationTarget": "http://test.plugin-erp.com:2346",
+    "origin": "http://test.plugin-erp.com:2346",
+    "deploymentQualification": "User reports expected deployment; runtime behavior and engine/version confirmation remain separate evidence",
+    "deploymentContext": "user-reported-cost-deployment-20261203-port2346",
+    "integrationAuthorized": false
+  },
+  "scenario": "confirmed-pending-accept",
+  "cleanup": "Completed",
+  "ownedBranchId": "8c0d27db1a17c33c",
+  "sourceWorkspace": "G:\\مشاريعى\\Plugin_ERP",
+  "directPurchases": true,
+  "branchCleanup": "Completed or no owned branch created",
+  "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\3594fe37-4cf2-43b7-a096-9da461a9aa81",
+  "caseIds": [
+    "CV2-034",
+    "CV2-036",
+    "CV2-130"
+  ],
+  "runEvidence": "target/run",
+  "directSales": true,
+  "purchaseCostsEnabled": false,
+  "status": "Scoped numerical checks matched"
+}

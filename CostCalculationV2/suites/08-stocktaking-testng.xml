@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="08 — الجرد والتسويات" parallel="none" data-provider-thread-count="1">
+  <test name="Cost and stock inventory lifecycle">
+    <parameter name="costPolicy" value="PricesAverage" />
+    <classes>
+      <class name="StoreTest.CostV2InventoryLifecycle">
+        <methods>
+          <include name="costAndStockLifecycle" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Cost and stock inventory lifecycle - Last Price">
+    <parameter name="costPolicy" value="LastPrice" />
+    <classes>
+      <class name="StoreTest.CostV2InventoryLifecycle">
+        <methods>
+          <include name="costAndStockLifecycle" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Stocktaking reconciliation - Average Cost">
+    <parameter name="costPolicy" value="PricesAverage" />
+    <classes>
+      <class name="StoreTest.CostV2InventoryLifecycle">
+        <methods>
+          <include name="countAndReconcile" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Stocktaking reconciliation - Last Price">
+    <parameter name="costPolicy" value="LastPrice" />
+    <classes>
+      <class name="StoreTest.CostV2InventoryLifecycle">
+        <methods>
+          <include name="countAndReconcile" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Multi-component manufacturing - Average Cost">
+    <parameter name="costPolicy" value="PricesAverage" />
+    <classes>
+      <class name="StoreTest.CostV2InventoryLifecycle">
+        <methods>
+          <include name="manufactureFromDistinctComponentCosts" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Multi-component manufacturing - Last Price">
+    <parameter name="costPolicy" value="LastPrice" />
+    <classes>
+      <class name="StoreTest.CostV2InventoryLifecycle">
+        <methods>
+          <include name="manufactureFromDistinctComponentCosts" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Stocktaking draft surplus shortage replacement">
+    <classes>
+      <class name="Purches.CostV2CountReplacementTest">
+        <methods>
+          <include name="draftSurplusShortageReplacementHasOneAdjustment" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Purchase invoice discount preserves inventory costs">
+    <classes>
+      <class name="Purches.CostV2PurchaseDiscountTest">
+        <methods>
+          <include name="invoiceDiscountDoesNotReduceEitherItemInventoryCost" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Purchase item discount preserves inventory cost">
+    <classes>
+      <class name="Purches.CostV2PurchaseDiscountTest">
+        <methods>
+          <include name="itemDiscountLeavesInventoryUnitCostUnchanged" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Repeated closing preserves one stocktaking adjustment">
+    <classes>
+      <class name="Purches.CostV2CountReplacementTest">
+        <methods>
+          <include name="closedStocktakingCannotApplyItsAdjustmentTwice" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Conditional native closed surplus and shortage count deletion">
+    <classes>
+      <class name="Purches.CostV2CountReplacementTest">
+        <methods>
+          <include name="nativeClosedCountDeletionReversesOneAdjustmentWhenSupported" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Owned historical source and stocktaking chains preserving audit">
+    <classes>
+      <class name="Purches.CostV2StocktakingChainTest">
+        <methods>
+          <include name="historicalSourceAndOwnedStocktakingHaveOneAdjustmentEach" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+</suite>

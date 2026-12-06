@@ -11,11 +11,12 @@ import java.time.Duration;
 import java.util.*;
 import org.testng.Assert;
 
-public final class CostV2PurchaseSmoke {
+public final class CostV2PurchaseSmoke extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     @org.testng.annotations.Test(groups={"cost-v2","cost-smoke","average-cost",
             "direct-disbursement","purchase-module","sales-module","end-to-end","stock-reconciliation"})
     public void purchaseThenSaleHasExpectedCostAndBalance() throws Exception {
-        main(new String[0]);
+        run(new String[0], "", "0");
     }
 
     @org.testng.annotations.DataProvider
@@ -28,18 +29,13 @@ public final class CostV2PurchaseSmoke {
         run(new String[0], mode, quantity);
     }
 
-    private static BigDecimal number(Object value) { return new BigDecimal(value.toString()); }
+    protected static BigDecimal number(Object value) { return new BigDecimal(value.toString()); }
     private static void same(Object actual, String expected) {
         Assert.assertEquals(number(actual).compareTo(number(expected)), 0,
                 "Actual " + actual + ", expected " + expected);
     }
     @SuppressWarnings("unchecked")
-    public static void main(String[] args) throws Exception {
-        run(args, "", "0");
-    }
-
-    @SuppressWarnings("unchecked")
-    private static void run(String[] args, String returnMode, String returnQuantity) throws Exception {
+    private void run(String[] args, String returnMode, String returnQuantity) throws Exception {
         final Path ROOT = Path.of(System.getProperty("costv2.evidence",
                 "CostCalculationV2/evidence/attempt-" + UUID.randomUUID()));
         if (Files.isRegularFile(ROOT.resolve("result.json")))
@@ -47,16 +43,18 @@ public final class CostV2PurchaseSmoke {
         Files.createDirectories(ROOT);
         boolean recovery = args.length == 2 && args[0].equals("recover");
         if (args.length != 0 && !recovery) throw new IllegalArgumentException("Use recover followed by an explicit journal ID");
-        if (!recovery) CostCalculationV2.CostV2Session.requireVersion();
         String suffix = recovery ? args[1] : UUID.randomUUID().toString().substring(0,12);
         var result = new LinkedHashMap<String,Object>();
+        var phaseMilliseconds=new LinkedHashMap<String,Long>();
+        result.put("phaseMilliseconds",phaseMilliseconds);
+        long phaseStarted=System.nanoTime();
         result.put("caseId",recovery ? "COST-V2-RECOVERY" : returnMode.isEmpty()
                 ? "COST-V2-E2E-SMOKE-001" : returnMode.equals("linked")
                         ? "COST-V2-RET-LINKED-001" : "COST-V2-RET-FREE-001");
         if (!returnMode.isEmpty()) result.put("returnQuantity", returnQuantity);
         result.put("journal",suffix);
-        result.put("prefix","COST_V2_TEST-");
-        result.put("executionTarget",SuiteSupport.CostV2Target.configuration());
+        result.put("prefix","QA-PU-");
+        result.put("executionTarget",SuiteSupport.CostV2Target.executionConfiguration());
         result.put("versionEvidence",SuiteSupport.CostV2Target.preparation()
                 ? "Ordinary Test preparation only; V2 qualification not claimed"
                 : "Developer activation attestation relayed by user; evidence/version-confirmation.json");
@@ -65,24 +63,24 @@ public final class CostV2PurchaseSmoke {
         PurchaseModulePage page = null;
         Invoice.SalesWorkflow sales = null;
         Plugin_ERP.BranchProfiles.BranchProfile ownedBranch = null;
-        String marker = "COST_V2_TEST-purchase-" + suffix;
+        CostScenarioSettings settingsSteps=null;
+        String marker = "QA-PU-purchase-" + suffix;
         Throwable problem = null;
         try {
-            driver = CostCalculationV2.CostV2Session.open();
             if (!recovery) {
                 var request = new Plugin_ERP.BranchProfiles.BusinessRunRequest(
                         Plugin_ERP.BranchProfiles.BranchPolicies.ActivityType.PUBLIC,
                         Plugin_ERP.BranchProfiles.BranchPolicies.DiscountLevel.TRANSACTION,
                         Plugin_ERP.BranchProfiles.BranchPolicies.TaxPolicy.NET_BASED,
                         Plugin_ERP.BranchProfiles.BranchPolicies.StocktakingMethod.PERIODIC, false);
-                ownedBranch = SuiteSupport.BusinessBranchPreparation.prepareCostV2(driver, request,
-                        Path.of("").toAbsolutePath(), ROOT.toAbsolutePath(), Map.of("costPricePolicy", "PricesAverage",
-                                "immediatelyUpdateItemBalanceOnSales", true, "immediatelyUpdateItemBalanceOnPurch", true));
-                result.put("ownedBranch", ownedBranch.name());
-                driver.navigate().refresh();
-                Plugin_ERP.BranchProfiles.BranchProfileReader.capture(driver, Duration.ofSeconds(45));
-                Plugin_ERP.BranchProfiles.BranchSessionSelector.select(driver, ownedBranch);
-                CostCalculationV2.CostV2Session.requireAutomaticPostingDisabled(driver);
+                var settings=Map.<String,Object>of("costPricePolicy", "PricesAverage",
+                        "immediatelyUpdateItemBalanceOnSales", true, "immediatelyUpdateItemBalanceOnPurch", true);
+                settingsSteps=CostScenarioSettings.open(this,request,settings,ROOT);
+                driver=Plugin_ERP.Drivers.WebDriverFactory.getDriver();
+                ownedBranch=Plugin_ERP.BranchProfiles.BranchProfileScope.currentOrSelected().orElseThrow();
+                result.put("ownedBranch",ownedBranch.name());
+            } else {
+                driver = Plugin_ERP.Drivers.WebDriverFactory.getDriver();
             }
             var wait = new WebDriverWait(driver,Duration.ofSeconds(90));
             var policy = wait.until(d -> {
@@ -96,8 +94,10 @@ public final class CostV2PurchaseSmoke {
                 Assert.assertEquals(policy.get("direct"),Boolean.TRUE);
             }
             result.put("policy",policy);
+            phaseMilliseconds.put("browser-login-branch",(System.nanoTime()-phaseStarted)/1_000_000);
+            phaseStarted=System.nanoTime();
             if (recovery) {
-                data = PurchaseTestData.resume(driver,suffix,"COST_V2_TEST-");
+                data = PurchaseTestData.resume(driver,suffix,"QA-PU-");
                 result.put("status","Recovery Only");
                 var ownedAccounts = new ArrayList<Map<String,Object>>();
                 var journal = new org.json.JSONArray(Files.readString(
@@ -115,8 +115,8 @@ public final class CostV2PurchaseSmoke {
                 result.put("ownedAccountReadback",ownedAccounts);
                 return;
             }
-            data = new PurchaseTestData(driver,suffix,"COST_V2_TEST-");
-            data.beginScenario();
+            data = this.data;
+            result.put("fixtureLifecycle","PurchaseScenarioTest");
             var itemValues = new PurchaseFixtureDefinitions(data).itemValues();
             if (Boolean.getBoolean("costv2.zero.initial.cost")) {
                 var initialStores=(List<Map<String,Object>>)itemValues.get("stores");
@@ -126,9 +126,14 @@ public final class CostV2PurchaseSmoke {
             var supplier = data.supplier();
             var agent = data.agent();
             var store = data.store(1);
-            var before = data.read(item);
-            result.put("before",before);
-            same(data.balance(item,1),"0");
+            PurchaseTestData fixture=data;
+            java.util.function.Supplier<Map<String,Object>> readItem=()->{
+                var value=fixture.read(item);result.put("lastOwnedItemReadback",value);return value;
+            };
+            var before=CostStockCheckpoint.await(driver,readItem,store.id(),"0",null);
+            result.put("before",before.item());
+            phaseMilliseconds.put("owned-master-setup",(System.nanoTime()-phaseStarted)/1_000_000);
+            phaseStarted=System.nanoTime();
             page = new PurchaseModulePage(driver);
             page.puOpen("purch-invoice/new");
             page.puFormReady();
@@ -153,12 +158,9 @@ public final class CostV2PurchaseSmoke {
             data.track("Purchases",saved.get("id"),marker,values);
             var invoice = data.read(new PurchaseTestData.Record("Purchases",saved.get("id"),marker,values));
             result.put("purchase",invoice);
-            PurchaseTestData fixture = data;
-            wait.until(d -> number(fixture.balance(item,1)).compareTo(number("10"))==0);
-            var after = data.read(item);
-            result.put("after",after);
-            var stores = (List<Map<String,Object>>)after.get("stores");
-            var stock = stores.stream().filter(row -> store.id().equals(row.get("storeId"))).findFirst().orElseThrow();
+            var after=CostStockCheckpoint.await(driver,readItem,store.id(),"10","10");
+            result.put("after",after.item());
+            var stock=after.stock();
             result.put("expectedCost","10");
             result.put("expectedBalance","10");
             result.put("actualCost",stock.get("costPrice"));
@@ -166,6 +168,8 @@ public final class CostV2PurchaseSmoke {
             Files.write(ROOT.resolve("after-purchase.png"),((TakesScreenshot)driver).getScreenshotAs(OutputType.BYTES));
             same(stock.get("costPrice"),"10");
             same(stock.get("currentBalance"),"10");
+            phaseMilliseconds.put("purchase-ui-and-readback",(System.nanoTime()-phaseStarted)/1_000_000);
+            phaseStarted=System.nanoTime();
             if (Boolean.getBoolean("costv2.refresh.before.sale")) {
                 driver.navigate().refresh();
                 wait.until(d -> Boolean.TRUE.equals(VueComponentAccess.execute(d,
@@ -178,7 +182,7 @@ public final class CostV2PurchaseSmoke {
                     new TestSupport.WorkflowEntity(item.id(),item.name()),
                     new TestSupport.WorkflowEntity(store.id(),store.name()),
                     new TestSupport.WorkflowEntity(customer.id(),customer.name()),
-                    new TestSupport.WorkflowEntity(salesAgent.id(),salesAgent.name()),"COST_V2_TEST-");
+                    new TestSupport.WorkflowEntity(salesAgent.id(),salesAgent.name()));
             var sold = sales.sell("4");
             var persistedSale = data.read(new PurchaseTestData.Record(
                     sold.endpoint(),sold.id(),sold.note(),sold.values()));
@@ -186,14 +190,15 @@ public final class CostV2PurchaseSmoke {
             var saleLines = (List<Map<String,Object>>)persistedSale.get("lines");
             result.put("actualSaleUnitCost",saleLines.getFirst().get("costPrice"));
             result.put("expectedSaleUnitCost","10");
-            wait.until(d -> number(fixture.balance(item,1)).compareTo(number("6"))==0);
-            same(data.balance(item,1),"6");
-            result.put("actualFinalBalance",data.balance(item,1));
-            result.put("afterSale",data.read(item));
+            var afterSale=CostStockCheckpoint.await(driver,readItem,store.id(),"6","10");
+            result.put("actualFinalBalance",afterSale.stock().get("currentBalance"));
+            result.put("afterSale",afterSale.item());
             result.put("expectedFinalBalance","6");
             result.put("expectedCOGS","40");
             result.put("actualSaleUnitCost",saleLines.getFirst().get("costPrice"));
             Files.write(ROOT.resolve("after-sale.png"),((TakesScreenshot)driver).getScreenshotAs(OutputType.BYTES));
+            phaseMilliseconds.put("sale-fixtures-ui-and-readback",(System.nanoTime()-phaseStarted)/1_000_000);
+            phaseStarted=System.nanoTime();
             if (!returnMode.isEmpty()) {
                 var returned = returnMode.equals("linked") ? sales.returnPart(sold, returnQuantity)
                         : sales.freeReturn(returnQuantity);
@@ -205,18 +210,17 @@ public final class CostV2PurchaseSmoke {
                 String returnedBalance = number("6").add(number(returnQuantity)).toPlainString();
                 result.put("expectedAfterSaleBalance", "6");
                 result.put("expectedFinalBalance", returnedBalance);
-                wait.until(d -> number(fixture.balance(item,1)).compareTo(number(returnedBalance)) == 0);
-                var afterReturn = data.read(item);
-                result.put("afterReturn", afterReturn);
-                result.put("actualFinalBalance", data.balance(item,1));
-                var returnedStock = ((List<Map<String,Object>>)afterReturn.get("stores")).stream()
-                        .filter(row -> store.id().equals(row.get("storeId"))).findFirst().orElseThrow();
+                var afterReturn=CostStockCheckpoint.await(driver,readItem,store.id(),returnedBalance,"10");
+                result.put("afterReturn",afterReturn.item());
+                result.put("actualFinalBalance",afterReturn.stock().get("currentBalance"));
+                var returnedStock=afterReturn.stock();
                 result.put("actualReturnInventoryCost", returnedStock.get("costPrice"));
                 Files.write(ROOT.resolve("after-return.png"),((TakesScreenshot)driver).getScreenshotAs(OutputType.BYTES));
                 same(returnLines.getFirst().get("costPrice"), "10");
                 same(returnedStock.get("costPrice"), "10");
             }
             same(saleLines.getFirst().get("costPrice"),"10");
+            if(!returnMode.isEmpty())phaseMilliseconds.put("return-ui-and-readback",(System.nanoTime()-phaseStarted)/1_000_000);
             result.put("status","Passed");
         } catch (Throwable error) {
             problem = error;
@@ -232,52 +236,15 @@ public final class CostV2PurchaseSmoke {
                 Files.write(ROOT.resolve("failure.png"),camera.getScreenshotAs(OutputType.BYTES));
         } finally {
             Files.writeString(ROOT.resolve("execution-before-cleanup.json"),new org.json.JSONObject(result).toString(2));
-            boolean saleCleaned = true;
-            if (sales != null) {
-                try { sales.close(); result.put("salesCleanup","Completed"); }
-                catch (Throwable cleanup) {
-                    System.setProperty("costv2.cleanup.incomplete", "true");
-                    saleCleaned = false;
-                    result.put("salesCleanup","Retained sales journal");
-                    result.put("cleanup","Purchase journal retained while dependent sales cleanup is incomplete");
-                    result.put("businessVerification",result.get("status"));
-                    result.put("status","Failed – Automation Issue");
-                    result.put("salesCleanupError",cleanup.getMessage());
-                    if (problem == null) problem = cleanup;
-                }
-            }
-            if (data != null && saleCleaned) {
-                try {
-                    if (page != null) data.rememberAttempts(page.puAttempts(),page.puSaves(),marker);
-                    data.close();
-                    result.put("cleanup","Completed");
-                } catch (Throwable cleanup) {
-                    System.setProperty("costv2.cleanup.incomplete", "true");
-                    result.put("cleanup","Retained journal; recovery required");
-                    result.put("businessVerification",result.get("status"));
-                    result.put("status","Failed – Automation Issue");
-                    result.put("cleanupErrorType",cleanup.getClass().getSimpleName());
-                    result.put("cleanupError",cleanup.getMessage());
-                    if (problem == null) problem=cleanup;
-                }
-            }
-            if (driver != null && ownedBranch != null) {
-                try {
-                    SuiteSupport.BusinessBranchPreparation.cleanupCostV2(driver,
-                            Path.of("").toAbsolutePath(), ownedBranch, ROOT.toAbsolutePath());
-                    result.put("branchCleanup", "Completed");
-                } catch (Throwable cleanup) {
-                    System.setProperty("costv2.cleanup.incomplete", "true");
-                    result.put("branchCleanup", "Retained with recovery evidence");
-                    if (problem == null) problem = cleanup;
-                }
-            }
-            if (driver != null) {
-                try { WebDriverFactory.quitDriver(driver); }
-                catch (RuntimeException quitFailure) {
-                    result.put("browserCloseErrorType",quitFailure.getClass().getSimpleName());
-                    if (problem == null) problem = quitFailure;
-                }
+            try {
+                if(page!=null&&data!=null)data.rememberAttempts(page.puAttempts(),page.puSaves(),marker);
+                if(sales!=null)sales.close();
+                if(data!=null)data.journal();
+                if(settingsSteps!=null)settingsSteps.close();
+                result.put("cleanup","Original purchase class lifecycle owns remaining records");
+            }catch(Throwable cleanup){
+                result.put("cleanup","Original recovery journals preserved");
+                if(problem==null)problem=cleanup;else problem.addSuppressed(cleanup);
             }
             Files.writeString(ROOT.resolve("result.json"),new org.json.JSONObject(result).toString(2));
             if (recovery && problem != null)

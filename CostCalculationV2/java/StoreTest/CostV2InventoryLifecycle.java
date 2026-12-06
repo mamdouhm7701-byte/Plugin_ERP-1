@@ -1,6 +1,5 @@
 package StoreTest;
 
-import CostCalculationV2.CostV2Session;
 import Plugin_ERP.BranchProfiles.BranchProfileReader;
 import Plugin_ERP.System_Modules.Login.StoreModel.*;
 import java.math.BigDecimal;
@@ -33,35 +32,25 @@ public final class CostV2InventoryLifecycle extends StoreScenarioTest {
         transferAcceptance = Boolean.parseBoolean(acceptance);
     }
 
-    @Override
-    @BeforeClass(alwaysRun = true)
-    public void setup() throws Exception {
-        if (driver != null) return;
-        CostV2Session.requireVersion();
-        batch = Path.of("CostCalculationV2/evidence/inventory-lifecycle-" + UUID.randomUUID());
+    @BeforeClass(alwaysRun=true)
+    public void prepareCostEvidence()throws Exception{
+        batch=Path.of("CostCalculationV2/evidence/inventory-lifecycle-"+UUID.randomUUID());
         Files.createDirectories(batch);
-        driver = CostV2Session.open();
-        var request = new Plugin_ERP.BranchProfiles.BusinessRunRequest(
-                Plugin_ERP.BranchProfiles.BranchPolicies.ActivityType.PUBLIC,
-                Plugin_ERP.BranchProfiles.BranchPolicies.DiscountLevel.TRANSACTION,
-                Plugin_ERP.BranchProfiles.BranchPolicies.TaxPolicy.NET_BASED,
-                Plugin_ERP.BranchProfiles.BranchPolicies.StocktakingMethod.PERIODIC, false);
-        var settings = new LinkedHashMap<String, Object>(Map.of("costPricePolicy", costPolicy,
-                "immediatelyUpdateItemBalanceOnSales", true, "immediatelyUpdateItemBalanceOnPurch", true));
-        settings.put("enableStorageTransferAcceptance", transferAcceptance);
-        ownedBranch = SuiteSupport.BusinessBranchPreparation.prepareCostV2(driver, request,
-                Path.of("").toAbsolutePath(), batch.toAbsolutePath(), settings);
-        driver.navigate().refresh();
-        BranchProfileReader.capture(driver, Duration.ofSeconds(45));
-        Plugin_ERP.BranchProfiles.BranchSessionSelector.select(driver, ownedBranch);
-        CostV2Session.requireAutomaticPostingDisabled(driver);
     }
-
-    @Override
-    @BeforeClass(alwaysRun = true)
-    public void awaitStoreSession() {
-        try { setup(); } catch (Exception failure) { throw new IllegalStateException(failure); }
-        super.awaitStoreSession();
+    @BeforeMethod(alwaysRun=true)
+    public void selectScenarioCostInputs()throws Exception {
+        originalCostSettings=Purches.CostScenarioSettings.apply(driver,data::call,
+                Map.of("costPricePolicy",costPolicy,"immediatelyUpdateItemBalanceOnSales",true,
+                       "immediatelyUpdateItemBalanceOnPurch",true,"enableStorageTransferAcceptance",transferAcceptance),
+                batch.resolve("scenario-settings-"+UUID.randomUUID()+".json"));
+    }
+    private Map<String,Object> originalCostSettings;
+    @AfterMethod(alwaysRun=true)
+    public void restoreScenarioCostInputs()throws Exception{
+        if(originalCostSettings!=null){
+            Purches.CostScenarioSettings.apply(driver,data::call,originalCostSettings,batch.resolve("settings-restored-"+UUID.randomUUID()+".json"));
+            originalCostSettings=null;
+        }
     }
 
     @Override
@@ -265,23 +254,4 @@ public final class CostV2InventoryLifecycle extends StoreScenarioTest {
         Files.writeString(batch.resolve(selected.name()).resolve("checkpoint.json"), new JSONObject(result).toString(2));
     }
 
-    @Override
-    @AfterClass(alwaysRun = true)
-    public void retryStoreCleanup() {
-        String status = "Completed";
-        try { super.retryStoreCleanup(); }
-        catch (RuntimeException | AssertionError failure) { System.setProperty("costv2.cleanup.incomplete", "true"); status = "Retained owned journals"; throw failure; }
-        finally {
-            if (driver != null && ownedBranch != null) try {
-                SuiteSupport.BusinessBranchPreparation.cleanupCostV2(driver,
-                        Path.of("").toAbsolutePath(), ownedBranch, batch.toAbsolutePath());
-            } catch (Exception failure) {
-                System.setProperty("costv2.cleanup.incomplete", "true");
-                status = "Retained owned branch or journals";
-            }
-            if (batch != null) try {
-                Files.writeString(batch.resolve("cleanup.json"), new JSONObject().put("status", status).toString(2));
-            } catch (java.io.IOException failure) { throw new IllegalStateException(failure); }
-        }
-    }
 }

@@ -29,6 +29,18 @@ public final class CostV2Target {
         return target;
     }
     public static String origin(){return configuration().getString("origin");}
+    /** Report/replay identity follows the same environment selection used by the original BaseTest. */
+    public static JSONObject executionConfiguration(){
+        var target=configuration();
+        String actual=java.net.URI.create(Plugin_ERP.Util.PropertyReader.getApplicationUrl())
+                .resolve("/").toString().replaceAll("/+$","");
+        if(!actual.equals(target.getString("origin"))){
+            target.put("origin",actual).put("mode","preparation").put("v2Qualified",false)
+                    .put("authorization","Original ERP runtime environment/tenant selection");
+            target.remove("verificationTarget");
+        }
+        return target;
+    }
     public static boolean preparation(){return configuration().getString("mode").equals("preparation");}
     public static void requireKnownOrigin(String origin) {
         if(!Set.of(HISTORICAL_ORIGIN,ORDINARY_TEST_ORIGIN).contains(origin))

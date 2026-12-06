@@ -6,17 +6,18 @@ import org.testng.Assert;
 import org.testng.annotations.*;
 
 /** Fractional secondary-unit purchase reuses native purchase rows and owned journals. */
-public final class CostV2PurchaseUnitsTest {
+public final class CostV2PurchaseUnitsTest extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     @DataProvider public Object[][] factorChange()throws Exception{
         return CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"unit-factor-history","unit-factor-final");
     }
     @Test(dataProvider="factorChange",groups={"cost-v2","unit-factor-history"})
     @SuppressWarnings("unchecked")
     public void changedMajorUnitFactorPreservesEarlierBaseUnitsAndUsesNewFactorOnce(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"unit-factor-history",c->{
+        CostV2OwnedCase.run(this,policy,"unit-factor-history",c->{
             String id="CV2-150";c.result.put("caseIds",List.of(id));var carton=c.data.unit(2);
             var item=unitItem(c,carton,List.of(CostV2OwnedCase.stock(c.data.store(1),0,0)),"unit-factor-history");
-            String marker="COST_V2_TEST-factor-first-"+UUID.randomUUID().toString().substring(0,12);
+            String marker="QA-PU-factor-first-"+UUID.randomUUID().toString().substring(0,12);
             var purchasePage=new CostV2PurchaseGaps(c).draft(item,marker,"1","100");chooseUnit(c,item,carton);
             purchasePage.puQuantity(item.name(),"1");purchasePage.puSetLine(item.name(),"سعر الشراء","100");
             var first=save(c,purchasePage,marker);var original=c.data.read(first);purchasePage.puDismiss();
@@ -62,7 +63,7 @@ public final class CostV2PurchaseUnitsTest {
             var firstAfter=c.data.read(first);c.result.put("purchaseBeforeFactorChange",original);c.result.put("oldPurchaseAfterFactorChange",firstAfter);
             Assert.assertTrue(CostV2SourceDocument.differences(original,firstAfter).isEmpty(),"Existing purchase financial/base-unit conversion changed with master factor");
             c.snapshot(item,1,"old-base-quantity-preserved","10","10",id);
-            marker="COST_V2_TEST-factor-second-"+UUID.randomUUID().toString().substring(0,12);
+            marker="QA-PU-factor-second-"+UUID.randomUUID().toString().substring(0,12);
             purchasePage=new CostV2PurchaseGaps(c).draft(item,marker,"1","120");chooseUnit(c,item,carton);
             purchasePage.puQuantity(item.name(),"1");purchasePage.puSetLine(item.name(),"سعر الشراء","120");
             var second=save(c,purchasePage,marker);var latest=c.data.read(second);c.result.put("newPurchaseWithFactor12",latest);
@@ -76,10 +77,10 @@ public final class CostV2PurchaseUnitsTest {
     }
     @Test(dataProvider="cartonChain",groups={"cost-v2","carton-piece-transfer"})
     public void cartonPurchasePieceSaleAndCartonTransferNormalizeOnce(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"carton-piece-transfer",c->{
+        CostV2OwnedCase.run(this,policy,"carton-piece-transfer",c->{
             String id="CV2-189";c.result.put("caseIds",List.of(id));var carton=c.data.unit(2);var destination=c.data.store(2);
             var item=unitItem(c,carton,List.of(CostV2OwnedCase.stock(c.data.store(1),0,0),CostV2OwnedCase.stock(destination,0,0)),"carton-piece-transfer");
-            String marker="COST_V2_TEST-carton-chain-"+UUID.randomUUID().toString().substring(0,12);
+            String marker="QA-PU-carton-chain-"+UUID.randomUUID().toString().substring(0,12);
             var page=new CostV2PurchaseGaps(c).draft(item,marker,"1","100");chooseUnit(c,item,carton);
             page.puQuantity(item.name(),"10");page.puSetLine(item.name(),"سعر الشراء","100");
             var invoice=save(c,page,marker);var purchase=c.data.read(invoice);c.result.put("cartonPurchase",purchase);
@@ -89,7 +90,7 @@ public final class CostV2PurchaseUnitsTest {
             page.puDismiss();c.snapshot(item,1,"carton-chain-purchase","100","10",id);
             var sales=CostV2GapCasesTest.flow(c,item);var sale=sales.sell("30");c.result.put("pieceSale",sales.readOwned(sale));
             CostV2GapCasesTest.saleCost(c,sales.readOwned(sale),"30","10",id);c.snapshot(item,1,"piece-sale-before-transfer","70","10",id);
-            var transfer=new StoreTest.TransferWorkflow(c.driver,new TestSupport.WorkflowEntity(item.id(),item.name()),"COST_V2_TEST-");
+            var transfer=new StoreTest.TransferWorkflow(c.driver,new TestSupport.WorkflowEntity(item.id(),item.name()));
             c.dependencies.add(transfer);transfer.transfer(new TestSupport.WorkflowEntity(c.data.store(1).id(),c.data.store(1).name()),
                     new TestSupport.WorkflowEntity(destination.id(),destination.name()),"2",carton.name());
             var transferred=transfer.readOwnedTransfer();c.result.put("cartonTransfer",transferred);
@@ -115,10 +116,10 @@ public final class CostV2PurchaseUnitsTest {
         execute(policy,false);
     }
     private void execute(String policy,boolean replacement)throws Exception{
-        CostV2OwnedCase.run(policy,replacement?"purchase-unit-replacement":"fractional-secondary-purchase",c->{
+        CostV2OwnedCase.run(this,policy,replacement?"purchase-unit-replacement":"fractional-secondary-purchase",c->{
             String id=replacement?"CV2-212":"CV2-211";c.result.put("caseIds",List.of(id));var carton=c.data.unit(2);
             var item=unitItem(c,carton,List.of(CostV2OwnedCase.stock(c.data.store(1),0,0)),"fractional-carton");
-            String marker="COST_V2_TEST-fractional-carton-"+UUID.randomUUID().toString().substring(0,12);
+            String marker="QA-PU-fractional-carton-"+UUID.randomUUID().toString().substring(0,12);
             var page=new CostV2PurchaseGaps(c).draft(item,marker,"1","100");
             chooseUnit(c,item,carton);
             page.puQuantity(item.name(),replacement?"10":"1.25");page.puSetLine(item.name(),"سعر الشراء","100");

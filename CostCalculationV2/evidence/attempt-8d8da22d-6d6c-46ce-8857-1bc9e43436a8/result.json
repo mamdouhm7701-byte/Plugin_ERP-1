@@ -1,0 +1,19 @@
+{
+  "journal": "47dda251-a86",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-03: continue isolated cost execution at http://test.plugin-erp.com:2346/#/login after reported cost deployment; preserve isolation, no integration.",
+    "v2Qualified": false,
+    "verificationTarget": "http://test.plugin-erp.com:2346",
+    "origin": "http://test.plugin-erp.com:2346",
+    "deploymentQualification": "User reports expected deployment; runtime behavior and engine/version confirmation remain separate evidence",
+    "deploymentContext": "user-reported-cost-deployment-20261203-port2346",
+    "integrationAuthorized": false
+  },
+  "prefix": "COST_V2_TEST-",
+  "errorType": "JSONException",
+  "caseId": "COST-V2-E2E-SMOKE-001",
+  "errorDetail": "A JSONArray text must start with '[' at 0 [character 1 line 1]",
+  "versionEvidence": "Ordinary Test preparation only; V2 qualification not claimed",
+  "status": "Failed \u2013 Automation Issue"
+}

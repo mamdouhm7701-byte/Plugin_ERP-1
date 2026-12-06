@@ -13,14 +13,15 @@ import org.testng.annotations.*;
 
 /** Native consumed-material view is distinct from the output order and printed manufacturing report.
  * A missing/ambiguous relation or print contract stays partial, never a report pass. */
-public final class CostV2ManufacturingViewTest {
+public final class CostV2ManufacturingViewTest extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     @DataProvider public Object[][] missing()throws Exception{
         return CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"manufacturing-consumed-view","manufacturing-consumed-view-observed");
     }
     @Test(dataProvider="missing",groups={"cost-v2","manufacturing-consumed-view"})
     @SuppressWarnings("unchecked")
     public void nativeConsumedMaterialViewReconcilesOwnedManufacturingWithoutClaimingUnqualifiedPrint(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"manufacturing-consumed-view",c->{
+        CostV2OwnedCase.run(this,policy,"manufacturing-consumed-view",c->{
             String id="CV2-200";c.result.put("caseIds",List.of(id));var raw=c.item("consumed-view-raw",100,10);var control=c.item("consumed-view-control",17,7);
             var values=c.data.itemValues();values.put("isTaxable",false);values.put("itemTax",0);values.put("isManufacturingItem",true);
             values.put("componentsStoreId",c.data.store(1).id());values.put("stores",List.of(CostV2OwnedCase.stock(c.data.store(1),0,0)));

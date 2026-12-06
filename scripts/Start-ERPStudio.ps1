@@ -78,7 +78,8 @@ try {
     & $studioCommand @studioPrefix --prefix studio run build
     if ($LASTEXITCODE -ne 0) { throw 'React Studio build failed.' }
     $studioBuildRelative = if ($CostV2) { 'target/cost-v2-workspace' } else { 'target/react-studio-build' }
-    $studioMavenProfile = if ($CostV2) { @('-Pcost-v2-workspace') } else { @() }
+    # Preserve arrays even when there is exactly one argument (Windows PowerShell 5.1).
+    $studioMavenProfile = @(if ($CostV2) { '-Pcost-v2-workspace' })
     & mvn --batch-mode --no-transfer-progress @studioMavenProfile "-Derp.build.directory=$studioBuildRelative" '-DskipTests' test-compile dependency:build-classpath "-Dmdep.outputFile=$studioBuildRelative/classpath.txt"
     if ($LASTEXITCODE -ne 0) { throw 'Java runner preparation failed.' }
     $studioBuild = Join-Path (Get-Location) $studioBuildRelative
@@ -87,7 +88,7 @@ try {
     $studioClasspath = @((Join-Path $studioBuildRelative 'test-classes'), (Join-Path $studioBuildRelative 'classes'), $studioDependencies) -join [IO.Path]::PathSeparator
     Write-Host 'Keep this window open while ERP Studio is running.'
     $studioArgs = @(if ($NoOpen) { '--no-open' })
-    $studioWorkspaceArgs = if ($CostV2) { @('-Dcostv2.localOnly=true', '-Dreport.mail.enabled=false') } else { @() }
+    $studioWorkspaceArgs = @(if ($CostV2) { '-Dcostv2.localOnly=true'; '-Dreport.mail.enabled=false' })
     & java '-Dfile.encoding=UTF-8' @studioWorkspaceArgs -cp $studioClasspath SuiteSupport.ReactStudioServer @studioArgs
     exit $LASTEXITCODE
 } catch {

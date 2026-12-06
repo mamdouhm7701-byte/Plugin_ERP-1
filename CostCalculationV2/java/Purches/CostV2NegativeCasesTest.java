@@ -9,7 +9,8 @@ import org.testng.Assert;
 import org.testng.annotations.*;
 
 /** Explicit owned-branch None/Error controls qualified by native branchPrem metadata on ordinary Test. */
-public final class CostV2NegativeCasesTest {
+public final class CostV2NegativeCasesTest extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     @DataProvider public Object[][] noHistory()throws Exception{
         var rows=new ArrayList<Object[]>();
         for(String id:List.of("CV2-093","CV2-103"))
@@ -19,7 +20,7 @@ public final class CostV2NegativeCasesTest {
     }
     @Test(dataProvider="noHistory",groups={"cost-v2","no-history-day-cost"})
     public void noIncomingHistoryUsesIndependentlyConfiguredDayCost(String policy,String id)throws Exception{
-        CostV2OwnedCase.runNegativePolicy(policy,"no-history-day-cost-"+id,"None",c->{
+        CostV2OwnedCase.runNegativePolicy(this,policy,"no-history-day-cost-"+id,"None",c->{
             c.result.put("caseIds",List.of(id));var item=c.item("no-history-day-cost",0,17);
             var before=c.readStock(item,1);
             if(CostV2OwnedCase.number(before.get("currentBalance")).signum()!=0
@@ -40,7 +41,7 @@ public final class CostV2NegativeCasesTest {
     }
     @Test(dataProvider="preventedSale",groups={"cost-v2","configured-prevent-negative"})
     public void saleCannotExceedAvailableStockWhenNegativeIsPrevented(String policy)throws Exception{
-        CostV2OwnedCase.runNegativePolicy(policy,"prevent-negative-sale","Error",c->{
+        CostV2OwnedCase.runNegativePolicy(this,policy,"prevent-negative-sale","Error",c->{
             String id="CV2-094";c.result.put("caseIds",List.of(id));var item=c.item("prevent-negative-sale",2,10);
             var before=c.data.read(item).get("stores");var sales=CostV2GapCasesTest.flow(c,item);
             var attempt=sales.rejectSale("3");c.result.put("aboveAvailableSale",attempt);
@@ -54,7 +55,7 @@ public final class CostV2NegativeCasesTest {
     }
     @Test(dataProvider="preventedTransfer",groups={"cost-v2","configured-prevent-negative"})
     public void transferCannotExceedSourceStockWhenNegativeIsPrevented(String policy)throws Exception{
-        CostV2OwnedCase.runNegativePolicy(policy,"prevent-negative-transfer","Error",c->{
+        CostV2OwnedCase.runNegativePolicy(this,policy,"prevent-negative-transfer","Error",c->{
             String id="CV2-127";c.result.put("caseIds",List.of(id));var destination=c.data.store(2);
             var values=c.data.itemValues();values.put("isTaxable",false);values.put("itemTax",0);
             values.put("stores",List.of(CostV2OwnedCase.stock(c.data.store(1),100,10),CostV2OwnedCase.stock(destination,0,0)));
@@ -76,7 +77,7 @@ public final class CostV2NegativeCasesTest {
     }
     @Test(dataProvider="negativeSales",groups={"cost-v2","confirmed-negative-day-cost"})
     public void negativeSaleAndReturnUseTheKnownDayCost(String policy,String id)throws Exception{
-        CostV2OwnedCase.runNegativePolicy(policy,"negative-day-cost-"+id,"None",c->{
+        CostV2OwnedCase.runNegativePolicy(this,policy,"negative-day-cost-"+id,"None",c->{
             c.result.put("caseIds",List.of(id));var item=c.item("negative-day",2,10);var control=c.item("negative-control",17,7);
             c.snapshot(item,1,"known-day-cost-before-negative","2","10",id);
             var sales=CostV2GapCasesTest.flow(c,item);var sale=sales.sell("5");var original=sales.readOwned(sale);
@@ -98,7 +99,7 @@ public final class CostV2NegativeCasesTest {
     }
     @Test(dataProvider="negativeRaw",groups={"cost-v2","confirmed-negative-raw-rejection"})
     public void manufacturingRejectsAlreadyNegativeRawEvenWhenSalesAllowNegative(String policy)throws Exception{
-        CostV2OwnedCase.runNegativePolicy(policy,"manufacturing-negative-raw","None",c->{
+        CostV2OwnedCase.runNegativePolicy(this,policy,"manufacturing-negative-raw","None",c->{
             String id="CV2-113";c.result.put("caseIds",List.of(id));var raw=c.item("negative-raw",1,10);
             var sales=CostV2GapCasesTest.flow(c,raw);var sale=sales.sell("2");
             CostV2GapCasesTest.saleCost(c,sales.readOwned(sale),"2","10",id);c.snapshot(raw,1,"negative-raw-prerequisite","-1","10",id);
@@ -127,7 +128,7 @@ public final class CostV2NegativeCasesTest {
     }
     @Test(dataProvider="preventedOutwards",groups={"cost-v2","configured-prevent-negative"})
     public void exchangeAndDamageCannotExceedStockWhenNegativeIsPrevented(String policy,String id)throws Exception{
-        CostV2OwnedCase.runNegativePolicy(policy,"prevent-negative-outward-"+id,"Error",c->{
+        CostV2OwnedCase.runNegativePolicy(this,policy,"prevent-negative-outward-"+id,"Error",c->{
             c.result.put("caseIds",List.of(id));var item=c.item("prevent-negative-outward",2,10);var control=c.item("prevent-negative-control",17,7);
             var before=c.data.read(item).get("stores");
             var flow=new CostV2WarehouseFlow(c.driver,ref(item),ref(c.data.store(1)),ref(c.data.customer()),

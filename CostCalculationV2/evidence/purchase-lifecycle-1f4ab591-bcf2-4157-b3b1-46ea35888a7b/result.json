@@ -1,0 +1,16 @@
+{
+  "costPolicy": "PricesAverage",
+  "originalBranchId": "6fd031bb4b604e4b",
+  "taxScope": "Taxable, controlled 15% recipe",
+  "errorType": "JSONException",
+  "differences": [],
+  "direct": false,
+  "businessStatus": "Incomplete \u2013 inspect completed checkpoints",
+  "transactions": [],
+  "steps": [],
+  "taxPolicy": "ItemBased",
+  "executionScope": "Full purchase lifecycle",
+  "caseId": "COST-V2-PUR-LIFECYCLE-001",
+  "errorDetail": "A JSONArray text must start with '[' at 0 [character 1 line 1]",
+  "blockedChecks": []
+}

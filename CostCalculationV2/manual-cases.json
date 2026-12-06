@@ -1393,7 +1393,7 @@
         "سجل سياسة التكلفة والضريبة ووضع الصرف والوحدة والفترة المالية قبل التنفيذ؛ الترحيل التلقائي معطل في الفرع المملوك إلا إذا كانت الحالة تختبره صراحةً.",
         "نفذ المقارنة تحت متوسط التكلفة وآخر سعر حيث ينطبقان، دون ضرب أبعاد لا تؤثر في الحالة أو إعادة توليفة مكتملة بلا سبب."
       ],
-      "testData": "عرّف منتجًا يستهلك 2 من خام بتكلفة 10 ؛ بعد تصنيع 4 عدل استهلاك الخام إلى 3 إن كان مدعومًا.",
+      "testData": "خام 100 وحدة بتكلفة 10 ؛ منتج بلا رصيد؛ وصفة 2 خام لكل منتج؛ تصنيع 4.",
       "expectedResult": "إن كان التعديل مسموحًا، الخام المستهلك 12 وتكلفة وحدة المنتج 30 ؛ إن كان غير متاح تسجل الحالة متعذرة ولا يعد منع التعديل نجاحًا للمتطلب قبل تأكيده.",
       "steps": [
         {
@@ -1411,32 +1411,46 @@
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
-          "action": "عرّف منتجًا يستهلك 2 من خام بتكلفة 10 ؛ بعد تصنيع 4 عدل استهلاك الخام إلى 3 إن كان مدعومًا.",
-          "expected": "إن كان التعديل مسموحًا، الخام المستهلك 12 وتكلفة وحدة المنتج 30 ؛ إن كان غير متاح تسجل الحالة متعذرة ولا يعد منع التعديل نجاحًا للمتطلب قبل تأكيده.",
+          "action": "احفظ تصنيع 4 ثم اقرأ مستندي الناتج والاستهلاك بهويتيهما وربط المصدر والمخزن.",
+          "expected": "الخامة 92@10 ؛ الناتج 4@20 ؛ قيمة الاستهلاك 80. لا تستخدم معرف الناتج لفتح مستند الخامة.",
           "number": 3,
+          "actual": null,
+          "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
+        },
+        {
+          "action": "من محرر الاستهلاك الموثق غيّر الاستهلاك إلى 3 لكل منتج، أو إجمالي 12 إذا كان الحقل إجماليًا؛ تحقق من معنى الحقل قبل الإدخال.",
+          "expected": "نفس مستند الاستهلاك؛ لا تعديل لوصفة كارت الصنف بدل المستند؛ غياب المحرر يسجل تعذرًا.",
+          "number": 4,
+          "actual": null,
+          "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
+        },
+        {
+          "action": "اقرأ المستندين والرصيد بعد التعديل، ثم أعد القراءة دون حفظ جديد.",
+          "expected": "الخامة 88@10 ؛ استهلاك 12 وقيمته 120 ؛ الناتج 4@30 وقيمته 120 ؛ القراءة الثانية لا تخصم 12 مرة أخرى.",
+          "number": 5,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
           "action": "أعد قراءة المستند المحفوظ وكارت الصنف والتقرير المرتبط إن كانت الحالة تتطلبه، مع توحيد الفرع والمخزن والتاريخ والوحدة.",
           "expected": "تطابق الأرقام التفصيلية النتيجة المستقلة في الحالة؛ تسجل الفروق كما هي، ولا يعد مجرد فتح التقرير أو وجود صف نجاحًا.",
-          "number": 4,
+          "number": 6,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
           "action": "تحقق من ثبات الصنف والسياق الرقابيين، ثم نفذ تنظيف المستندات المملوكة بالترتيب العكسي للتبعيات وسجل ما تعذر.",
           "expected": "لا تتأثر بيانات غير مستهدفة؛ دليل الفشل وسجل الاسترجاع يبقيان محفوظين إذا لم يتأكد التنظيف، دون حذف بالقوة.",
-          "number": 5,
+          "number": 7,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         }
       ],
       "openQuestions": [
-        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        "يلزم تأهيل قبل التشغيل: محرر مستند الاستهلاك المحفوظ ومعنى وحدة حقل الكمية وربط المصدر"
       ],
       "automationMethods": [],
-      "automationReadiness": null,
+      "automationReadiness": "AUTOMATION_DEFERRED_BY_USER",
       "remainingFinancialOracle": null,
       "existingBlockedAutomation": null,
       "automationPreparationDependency": {
@@ -1454,14 +1468,25 @@
         "affectedRecoveryStillHeld": true,
         "businessExpectedResultUnchanged": true,
         "currentNativeContractEvidenceR6": "screen-contract-discovery-48a11bfd-ee9a-48d6-b7e0-ed0861b9357c",
-        "currentRemainingDependencyR6": "Published ManufacturingExchangeOrders consumed-material view is distinct from output/BOM. Current render exposes Print but no native Save action or waste field. Template-only view/0 does not qualify editing a real owned consumed line or waste allocation."
+        "currentRemainingDependencyR6": "Published ManufacturingExchangeOrders consumed-material view is distinct from output/BOM. Current render exposes Print but no native Save action or waste field. Template-only view/0 does not qualify editing a real owned consumed line or waste allocation.",
+        "currentDeploymentReadOnlyEvidence20261203": "screen-contract-discovery-3fa8b899-42a3-445c-9960-6833eff2b5bc",
+        "currentDeploymentReadOnlyMeaning": "Fresh2346 template review, no record qualification or write: consumed view has no qualified Save/waste editor; inventory exposes Close, not qualified Reopen; warehouse/item lack a global activation contract; purchase exposes no qualified historical invoice tax-rate editor. Inherited methods/field absence do not prove backend impossibility. Original intended outcomes remain unchanged."
       },
-      "automationStatus": "لم تربط بأتمتة بعد",
+      "automationStatus": "أتمتة مؤجلة بطلب المستخدم؛ ليست مكتملة أو ناجحة",
       "executionStatusOnPreparationTarget": "لم يسجل تنفيذ يدوي كامل؛ أدلة الأتمتة مستقلة",
       "historicalStatus": "Not Executed",
       "currentAutomationEvidence": [],
       "historicalEvidence": [],
-      "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات."
+      "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات.",
+      "automationDeferredByUser": {
+        "source": "automation-deferrals.json",
+        "meaning": "Defer implementing these native adapters; preserve manual requirements and do not count them as passed or automated"
+      },
+      "detailedPreparationStatus": "AUTOMATION_DEFERRED_BY_USER",
+      "nativeQualificationGates": [
+        "محرر مستند الاستهلاك المحفوظ ومعنى وحدة حقل الكمية وربط المصدر"
+      ],
+      "preparationDetailsSource": "design_details.py"
     },
     {
       "id": "CV2-020",
@@ -2615,8 +2640,42 @@
           "numericalPhases": 1,
           "numericalMismatches": 0,
           "nativeBlocked": 0,
+          "evidence": "evidence/remaining-confirmed-pending-accept-4023b546-bfd7-462d-a7f4-31ef98b24496/result.json",
+          "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\3594fe37-4cf2-43b7-a096-9da461a9aa81"
+        },
+        {
+          "scenario": "confirmed-pending-accept",
+          "caseIds": [
+            "CV2-034",
+            "CV2-036",
+            "CV2-130"
+          ],
+          "costPolicy": "LastPrice",
+          "status": "Scoped numerical checks matched",
+          "cleanup": "Completed",
+          "branchCleanup": "Completed or no owned branch created",
+          "numericalPhases": 1,
+          "numericalMismatches": 0,
+          "nativeBlocked": 0,
           "evidence": "evidence/remaining-confirmed-pending-accept-7b8e2520-b320-4364-adc5-3fa0704c12fe/result.json",
           "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\b90d4878-15e1-4d22-ae3e-c830e623c72f"
+        },
+        {
+          "scenario": "confirmed-pending-accept",
+          "caseIds": [
+            "CV2-034",
+            "CV2-036",
+            "CV2-130"
+          ],
+          "costPolicy": "PricesAverage",
+          "status": "Incomplete or failed; inspect per-phase evidence",
+          "cleanup": "Completed",
+          "branchCleanup": "Retained",
+          "numericalPhases": 1,
+          "numericalMismatches": 1,
+          "nativeBlocked": 0,
+          "evidence": "evidence/remaining-confirmed-pending-accept-d47bf4f3-b36d-4d03-b961-0dad08ec4b23/result.json",
+          "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\1034429c-e939-45fb-9d68-a1f5a84939a5"
         }
       ],
       "historicalEvidence": [],
@@ -2796,8 +2855,42 @@
           "numericalPhases": 1,
           "numericalMismatches": 0,
           "nativeBlocked": 0,
+          "evidence": "evidence/remaining-confirmed-pending-accept-4023b546-bfd7-462d-a7f4-31ef98b24496/result.json",
+          "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\3594fe37-4cf2-43b7-a096-9da461a9aa81"
+        },
+        {
+          "scenario": "confirmed-pending-accept",
+          "caseIds": [
+            "CV2-034",
+            "CV2-036",
+            "CV2-130"
+          ],
+          "costPolicy": "LastPrice",
+          "status": "Scoped numerical checks matched",
+          "cleanup": "Completed",
+          "branchCleanup": "Completed or no owned branch created",
+          "numericalPhases": 1,
+          "numericalMismatches": 0,
+          "nativeBlocked": 0,
           "evidence": "evidence/remaining-confirmed-pending-accept-7b8e2520-b320-4364-adc5-3fa0704c12fe/result.json",
           "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\b90d4878-15e1-4d22-ae3e-c830e623c72f"
+        },
+        {
+          "scenario": "confirmed-pending-accept",
+          "caseIds": [
+            "CV2-034",
+            "CV2-036",
+            "CV2-130"
+          ],
+          "costPolicy": "PricesAverage",
+          "status": "Incomplete or failed; inspect per-phase evidence",
+          "cleanup": "Completed",
+          "branchCleanup": "Retained",
+          "numericalPhases": 1,
+          "numericalMismatches": 1,
+          "nativeBlocked": 0,
+          "evidence": "evidence/remaining-confirmed-pending-accept-d47bf4f3-b36d-4d03-b961-0dad08ec4b23/result.json",
+          "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\1034429c-e939-45fb-9d68-a1f5a84939a5"
         }
       ],
       "historicalEvidence": [],
@@ -2955,7 +3048,25 @@
       "automationStatus": "توجد أتمتة مرتبطة؛ اكتمال تغطية كل خطوة يحتاج مراجعة",
       "executionStatusOnPreparationTarget": "لم يسجل تنفيذ يدوي كامل؛ أدلة الأتمتة مستقلة",
       "historicalStatus": "Not Executed",
-      "currentAutomationEvidence": [],
+      "currentAutomationEvidence": [
+        {
+          "scenario": "creation-order-sale-dates",
+          "caseIds": [
+            "CV2-038",
+            "CV2-039",
+            "CV2-090"
+          ],
+          "costPolicy": "LastPrice",
+          "status": "Incomplete or failed; inspect per-phase evidence",
+          "cleanup": "Completed",
+          "branchCleanup": "Completed or no owned branch created",
+          "numericalPhases": 0,
+          "numericalMismatches": 0,
+          "nativeBlocked": 0,
+          "evidence": "evidence/remaining-creation-order-sale-dates-896cbb0b-0f63-4108-80ff-1368d44e643a/result.json",
+          "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\6c618542-51bf-4449-a92f-e536f5a9445f"
+        }
+      ],
       "historicalEvidence": [],
       "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات."
     },
@@ -3028,7 +3139,25 @@
       "automationStatus": "توجد أتمتة مرتبطة؛ اكتمال تغطية كل خطوة يحتاج مراجعة",
       "executionStatusOnPreparationTarget": "لم يسجل تنفيذ يدوي كامل؛ أدلة الأتمتة مستقلة",
       "historicalStatus": "Not Executed",
-      "currentAutomationEvidence": [],
+      "currentAutomationEvidence": [
+        {
+          "scenario": "creation-order-sale-dates",
+          "caseIds": [
+            "CV2-038",
+            "CV2-039",
+            "CV2-090"
+          ],
+          "costPolicy": "LastPrice",
+          "status": "Incomplete or failed; inspect per-phase evidence",
+          "cleanup": "Completed",
+          "branchCleanup": "Completed or no owned branch created",
+          "numericalPhases": 0,
+          "numericalMismatches": 0,
+          "nativeBlocked": 0,
+          "evidence": "evidence/remaining-creation-order-sale-dates-896cbb0b-0f63-4108-80ff-1368d44e643a/result.json",
+          "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\6c618542-51bf-4449-a92f-e536f5a9445f"
+        }
+      ],
       "historicalEvidence": [],
       "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات."
     },
@@ -3261,6 +3390,21 @@
           "nativeBlocked": 0,
           "evidence": "evidence/remaining-negative-day-cost-CV2-042-0e5fc3f3-6321-4141-b450-3b426803e7d5/result.json",
           "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\fcc3f12b-c642-4863-9a08-99387c3d03a8"
+        },
+        {
+          "scenario": "negative-day-cost-CV2-042",
+          "caseIds": [
+            "CV2-042"
+          ],
+          "costPolicy": "LastPrice",
+          "status": "Scoped numerical checks matched",
+          "cleanup": "Completed",
+          "branchCleanup": "Completed or no owned branch created",
+          "numericalPhases": 5,
+          "numericalMismatches": 0,
+          "nativeBlocked": 0,
+          "evidence": "evidence/remaining-negative-day-cost-CV2-042-0ec64dae-4474-4b23-a640-f9600958c73f/result.json",
+          "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\e7a0ab51-0a50-4fdb-b8e5-f708819e5ecd"
         },
         {
           "scenario": "negative-day-cost-CV2-042",
@@ -4821,7 +4965,38 @@
       "automationStatus": "توجد أتمتة مرتبطة؛ اكتمال تغطية كل خطوة يحتاج مراجعة",
       "executionStatusOnPreparationTarget": "لم يسجل تنفيذ يدوي كامل؛ أدلة الأتمتة مستقلة",
       "historicalStatus": "Not Executed",
-      "currentAutomationEvidence": [],
+      "currentAutomationEvidence": [
+        {
+          "scenario": "confirmed-order-CV2-062",
+          "caseIds": [
+            "CV2-062"
+          ],
+          "costPolicy": "LastPrice",
+          "status": "Scoped numerical checks matched",
+          "cleanup": "Completed",
+          "branchCleanup": "Completed or no owned branch created",
+          "numericalPhases": 3,
+          "numericalMismatches": 0,
+          "nativeBlocked": 0,
+          "evidence": "evidence/remaining-confirmed-order-CV2-062-60ed684b-7698-448b-8f9c-0d40828261ee/result.json",
+          "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\5f8a2053-505f-437d-8788-2f5c7ef25bb8"
+        },
+        {
+          "scenario": "confirmed-order-CV2-062",
+          "caseIds": [
+            "CV2-062"
+          ],
+          "costPolicy": "PricesAverage",
+          "status": "Scoped numerical checks matched",
+          "cleanup": "Completed",
+          "branchCleanup": "Completed or no owned branch created",
+          "numericalPhases": 3,
+          "numericalMismatches": 0,
+          "nativeBlocked": 0,
+          "evidence": "evidence/remaining-confirmed-order-CV2-062-891249f4-3f8e-4c0a-9e2e-89bd7f274ffb/result.json",
+          "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\648fdcda-4d4e-4f50-8892-74891f1ab06e"
+        }
+      ],
       "historicalEvidence": [],
       "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات."
     },
@@ -6421,6 +6596,21 @@
             "CV2-083"
           ],
           "costPolicy": "LastPrice",
+          "status": "Scoped numerical checks matched",
+          "cleanup": "Completed",
+          "branchCleanup": "Completed or no owned branch created",
+          "numericalPhases": 3,
+          "numericalMismatches": 0,
+          "nativeBlocked": 0,
+          "evidence": "evidence/remaining-confirmed-receiving-limit-23670e57-0b8e-4f95-8f5b-dff640884142/result.json",
+          "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\5b59cb64-8b02-4ddc-98e4-6797e52fe359"
+        },
+        {
+          "scenario": "confirmed-receiving-limit",
+          "caseIds": [
+            "CV2-083"
+          ],
+          "costPolicy": "LastPrice",
           "status": "Incomplete or failed; inspect per-phase evidence",
           "cleanup": "Completed",
           "branchCleanup": "Completed or no owned branch created",
@@ -6968,7 +7158,25 @@
       "automationStatus": "توجد أتمتة مرتبطة؛ اكتمال تغطية كل خطوة يحتاج مراجعة",
       "executionStatusOnPreparationTarget": "لم يسجل تنفيذ يدوي كامل؛ أدلة الأتمتة مستقلة",
       "historicalStatus": "Not Executed",
-      "currentAutomationEvidence": [],
+      "currentAutomationEvidence": [
+        {
+          "scenario": "creation-order-sale-dates",
+          "caseIds": [
+            "CV2-038",
+            "CV2-039",
+            "CV2-090"
+          ],
+          "costPolicy": "LastPrice",
+          "status": "Incomplete or failed; inspect per-phase evidence",
+          "cleanup": "Completed",
+          "branchCleanup": "Completed or no owned branch created",
+          "numericalPhases": 0,
+          "numericalMismatches": 0,
+          "nativeBlocked": 0,
+          "evidence": "evidence/remaining-creation-order-sale-dates-896cbb0b-0f63-4108-80ff-1368d44e643a/result.json",
+          "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\6c618542-51bf-4449-a92f-e536f5a9445f"
+        }
+      ],
       "historicalEvidence": [],
       "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات."
     },
@@ -7287,7 +7495,23 @@
       "automationStatus": "توجد أتمتة مرتبطة؛ اكتمال تغطية كل خطوة يحتاج مراجعة",
       "executionStatusOnPreparationTarget": "لم يسجل تنفيذ يدوي كامل؛ أدلة الأتمتة مستقلة",
       "historicalStatus": "Not Executed",
-      "currentAutomationEvidence": [],
+      "currentAutomationEvidence": [
+        {
+          "scenario": "prevent-negative-sale",
+          "caseIds": [
+            "CV2-094"
+          ],
+          "costPolicy": "LastPrice",
+          "status": "Scoped numerical checks matched",
+          "cleanup": "Dependencies retained",
+          "branchCleanup": "Retained",
+          "numericalPhases": 1,
+          "numericalMismatches": 0,
+          "nativeBlocked": 0,
+          "evidence": "evidence/remaining-prevent-negative-sale-c236ff3c-3201-4c68-ac93-59672fa97af6/result.json",
+          "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\809b4e41-d7c4-4000-b098-075c2d319cb4"
+        }
+      ],
       "historicalEvidence": [],
       "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات."
     },
@@ -7971,8 +8195,8 @@
       "automationMethods": [
         "Purches.CostV2DateBehaviorStudyTest.observeBackdatedReturnValuationWithoutChoosingDocumentDayOrExecutionDay"
       ],
-      "automationReadiness": "PARTIAL_BEHAVIOR_STUDY_VALUATION_ORACLE_UNCONFIRMED",
-      "remainingFinancialOracle": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "automationReadiness": "PREPARED_COMPLETE_FINANCIAL_ASSERTIONS_PENDING_NATIVE_RUN",
+      "remainingFinancialOracle": null,
       "existingBlockedAutomation": null,
       "automationPreparationDependency": null,
       "automationStatus": "توجد أتمتة مرتبطة؛ اكتمال تغطية كل خطوة يحتاج مراجعة",
@@ -8050,7 +8274,23 @@
       "automationStatus": "توجد أتمتة مرتبطة؛ اكتمال تغطية كل خطوة يحتاج مراجعة",
       "executionStatusOnPreparationTarget": "لم يسجل تنفيذ يدوي كامل؛ أدلة الأتمتة مستقلة",
       "historicalStatus": "Not Executed",
-      "currentAutomationEvidence": [],
+      "currentAutomationEvidence": [
+        {
+          "scenario": "no-history-day-cost-CV2-103",
+          "caseIds": [
+            "CV2-103"
+          ],
+          "costPolicy": "LastPrice",
+          "status": "Scoped numerical checks matched",
+          "cleanup": "Dependencies retained",
+          "branchCleanup": "Retained",
+          "numericalPhases": 2,
+          "numericalMismatches": 0,
+          "nativeBlocked": 0,
+          "evidence": "evidence/remaining-no-history-day-cost-CV2-103-6def122c-b1f4-4c5f-95bf-0d7a91be5054/result.json",
+          "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\beb2a84b-372b-4cf0-b402-cd2e9383cabc"
+        }
+      ],
       "historicalEvidence": [],
       "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات."
     },
@@ -8665,7 +8905,23 @@
       "automationStatus": "توجد أتمتة مرتبطة؛ اكتمال تغطية كل خطوة يحتاج مراجعة",
       "executionStatusOnPreparationTarget": "لم يسجل تنفيذ يدوي كامل؛ أدلة الأتمتة مستقلة",
       "historicalStatus": "Not Executed",
-      "currentAutomationEvidence": [],
+      "currentAutomationEvidence": [
+        {
+          "scenario": "confirmed-manufacturing-insufficient",
+          "caseIds": [
+            "CV2-111"
+          ],
+          "costPolicy": "LastPrice",
+          "status": "Scoped numerical checks matched",
+          "cleanup": "Completed",
+          "branchCleanup": "Retained",
+          "numericalPhases": 3,
+          "numericalMismatches": 0,
+          "nativeBlocked": 0,
+          "evidence": "evidence/remaining-confirmed-manufacturing-insufficient-35916b53-d8e3-4602-add2-a6e1b3619004/result.json",
+          "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\34f7d285-f60d-41d2-8659-54ce0adaed98"
+        }
+      ],
       "historicalEvidence": [],
       "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات."
     },
@@ -8847,7 +9103,7 @@
         "سجل سياسة التكلفة والضريبة ووضع الصرف والوحدة والفترة المالية قبل التنفيذ؛ الترحيل التلقائي معطل في الفرع المملوك إلا إذا كانت الحالة تختبره صراحةً.",
         "نفذ المقارنة تحت متوسط التكلفة وآخر سعر حيث ينطبقان، دون ضرب أبعاد لا تؤثر في الحالة أو إعادة توليفة مكتملة بلا سبب."
       ],
-      "testData": "إذا ظهر هالك تصنيع، أدخل استهلاك خام 10 وناتج 4 وهالك معلوم 2.",
+      "testData": "خام 100@10 ؛ استهلاك 10 خام بقيمة 100 ؛ ناتج 4 ؛ هالك خام 2 من إجمالي الاستهلاك 10 ، وليس إضافة 2 عليه.",
       "expectedResult": "طريقة تحميل الهالك على الناتج أو حساب مستقل تتأكد أولًا؛ مجموع القيمة المحملة والمتبقية يجب أن يطابق الخام المستهلك دون فقد غير مفسر.",
       "steps": [
         {
@@ -8865,32 +9121,46 @@
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
-          "action": "إذا ظهر هالك تصنيع، أدخل استهلاك خام 10 وناتج 4 وهالك معلوم 2.",
-          "expected": "طريقة تحميل الهالك على الناتج أو حساب مستقل تتأكد أولًا؛ مجموع القيمة المحملة والمتبقية يجب أن يطابق الخام المستهلك دون فقد غير مفسر.",
+          "action": "وثق وحدة الهالك وهل هو ضمن الاستهلاك وطريقة تحميله من إعداد مملوك أو قاعدة معتمدة قبل إنشاء المستند.",
+          "expected": "لا يختار الاختبار سياسة التحميل بناءً على النتيجة الفعلية؛ عدم وجود العقد يمنع اعتماد تكلفة نهائية.",
           "number": 3,
+          "actual": null,
+          "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
+        },
+        {
+          "action": "احفظ التصنيع بهالك 2 ضمن استهلاك 10 ثم اقرأ الناتج والاستهلاك وقيد الهالك إن وجد.",
+          "expected": "رصيد الخام 90@10 ؛ قيمة الخام الخارج 100 ؛ إجمالي تكلفة الناتج وتكلفة الهالك المستقلة يساوي 100.",
+          "number": 4,
+          "actual": null,
+          "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
+        },
+        {
+          "action": "قارن وفق السياسة المثبتة ثم أعد القراءة.",
+          "expected": "عند تحميل كل الخام على الناتج:4@25 وهالك مستقل 0. عند تحميل خام 8 فقط على الناتج:4@20 وهالك مستقل 20. لا تقبل فرعين كليهما دون سياسة مثبتة.",
+          "number": 5,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
           "action": "أعد قراءة المستند المحفوظ وكارت الصنف والتقرير المرتبط إن كانت الحالة تتطلبه، مع توحيد الفرع والمخزن والتاريخ والوحدة.",
           "expected": "تطابق الأرقام التفصيلية النتيجة المستقلة في الحالة؛ تسجل الفروق كما هي، ولا يعد مجرد فتح التقرير أو وجود صف نجاحًا.",
-          "number": 4,
+          "number": 6,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
           "action": "تحقق من ثبات الصنف والسياق الرقابيين، ثم نفذ تنظيف المستندات المملوكة بالترتيب العكسي للتبعيات وسجل ما تعذر.",
           "expected": "لا تتأثر بيانات غير مستهدفة؛ دليل الفشل وسجل الاسترجاع يبقيان محفوظين إذا لم يتأكد التنظيف، دون حذف بالقوة.",
-          "number": 5,
+          "number": 7,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         }
       ],
       "openQuestions": [
-        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        "يلزم تأهيل قبل التشغيل: دعم الهالك ووحدته وهل يدخل ضمن الاستهلاك وسياسة تحميل قيمته"
       ],
       "automationMethods": [],
-      "automationReadiness": null,
+      "automationReadiness": "AUTOMATION_DEFERRED_BY_USER",
       "remainingFinancialOracle": null,
       "existingBlockedAutomation": null,
       "automationPreparationDependency": {
@@ -8908,14 +9178,25 @@
         "affectedRecoveryStillHeld": true,
         "businessExpectedResultUnchanged": true,
         "currentNativeContractEvidenceR6": "screen-contract-discovery-48a11bfd-ee9a-48d6-b7e0-ed0861b9357c",
-        "currentRemainingDependencyR6": "Published ManufacturingExchangeOrders consumed-material view is distinct from output/BOM. Current render exposes Print but no native Save action or waste field. Template-only view/0 does not qualify editing a real owned consumed line or waste allocation."
+        "currentRemainingDependencyR6": "Published ManufacturingExchangeOrders consumed-material view is distinct from output/BOM. Current render exposes Print but no native Save action or waste field. Template-only view/0 does not qualify editing a real owned consumed line or waste allocation.",
+        "currentDeploymentReadOnlyEvidence20261203": "screen-contract-discovery-3fa8b899-42a3-445c-9960-6833eff2b5bc",
+        "currentDeploymentReadOnlyMeaning": "Fresh2346 template review, no record qualification or write: consumed view has no qualified Save/waste editor; inventory exposes Close, not qualified Reopen; warehouse/item lack a global activation contract; purchase exposes no qualified historical invoice tax-rate editor. Inherited methods/field absence do not prove backend impossibility. Original intended outcomes remain unchanged."
       },
-      "automationStatus": "لم تربط بأتمتة بعد",
+      "automationStatus": "أتمتة مؤجلة بطلب المستخدم؛ ليست مكتملة أو ناجحة",
       "executionStatusOnPreparationTarget": "لم يسجل تنفيذ يدوي كامل؛ أدلة الأتمتة مستقلة",
       "historicalStatus": "Not Executed",
       "currentAutomationEvidence": [],
       "historicalEvidence": [],
-      "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات."
+      "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات.",
+      "automationDeferredByUser": {
+        "source": "automation-deferrals.json",
+        "meaning": "Defer implementing these native adapters; preserve manual requirements and do not count them as passed or automated"
+      },
+      "detailedPreparationStatus": "AUTOMATION_DEFERRED_BY_USER",
+      "nativeQualificationGates": [
+        "دعم الهالك ووحدته وهل يدخل ضمن الاستهلاك وسياسة تحميل قيمته"
+      ],
+      "preparationDetailsSource": "design_details.py"
     },
     {
       "id": "CV2-115",
@@ -9373,7 +9654,7 @@
         "سجل سياسة التكلفة والضريبة ووضع الصرف والوحدة والفترة المالية قبل التنفيذ؛ الترحيل التلقائي معطل في الفرع المملوك إلا إذا كانت الحالة تختبره صراحةً.",
         "نفذ المقارنة تحت متوسط التكلفة وآخر سعر حيث ينطبقان، دون ضرب أبعاد لا تؤثر في الحالة أو إعادة توليفة مكتملة بلا سبب."
       ],
-      "testData": "في فرع وتجهيز جرد مملوكين، ضع جردًا بين شراءين ثم حاول تعديل تاريخ المستند الأصلي بعد اعتماد الجرد إذا كان المسار متاحًا؛ احفظ سجل الجرد والتسويات والمصادر للمراجعة.",
+      "testData": "شراء 10@10 ثم جرد فعلي 8 ثم شراء 10@30 ؛ الإنشاء بهذا الترتيب ولو اختلفت تواريخ المستندات.",
       "expectedResult": "ترتيب حساب التكلفة بوقت إنشاء المستندات مؤكد؛ تعديل تاريخ المستند وحده لا يعيد ترتيبها. لا تفترض أن تغيير تاريخ إقفال الجرد يساوي تعديل تاريخ المستند أو إعادة فتحه. تراجع هوية الجرد وكمية وتسوية واحدة فقط؛ عند تعذر مسار التعديل تسجل الحالة متعذرة مع ثبات البيانات، ولا يمنحها غياب المسار نجاحًا.",
       "steps": [
         {
@@ -9391,32 +9672,46 @@
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
-          "action": "في فرع وتجهيز جرد مملوكين، ضع جردًا بين شراءين ثم حاول تعديل تاريخ المستند الأصلي بعد اعتماد الجرد إذا كان المسار متاحًا؛ احفظ سجل الجرد والتسويات والمصادر للمراجعة.",
-          "expected": "ترتيب حساب التكلفة بوقت إنشاء المستندات مؤكد؛ تعديل تاريخ المستند وحده لا يعيد ترتيبها. لا تفترض أن تغيير تاريخ إقفال الجرد يساوي تعديل تاريخ المستند أو إعادة فتحه. تراجع هوية الجرد وكمية وتسوية واحدة فقط؛ عند تعذر مسار التعديل تسجل الحالة متعذرة مع ثبات البيانات، ولا يمنحها غياب المسار نجاحًا.",
+          "action": "أقفل الجرد وعد تسوياته ثم احفظ الشراء الثاني.",
+          "expected": "تسوية صرف واحدة بكمية 2 وتكلفة 10 ؛ الرصيد 18 ؛ المتوسط 380÷18=21.111111 تقريبًا وآخر سعر 30.",
           "number": 3,
+          "actual": null,
+          "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
+        },
+        {
+          "action": "عدّل تاريخ نفس محضر الجرد المعتمد إلى قبل الشراء الأول ثم بعد الشراء الثاني، كل اتجاه في سياق مستقل عند التشغيل.",
+          "expected": "حفظ التاريخ المطلوب مع ثبات هوية الجرد وترتيب الإنشاء؛ لا تعوض غياب محرر الجرد بتعديل فاتورة شراء.",
+          "number": 4,
+          "actual": null,
+          "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
+        },
+        {
+          "action": "أعد قراءة الجرد والتسوية والرصيد والمصدرين بعد كل تعديل.",
+          "expected": "لا تسوية جديدة؛ نفس كمية التسوية 2 ؛ الرصيد 18 وتكلفة السياسة السابقة ثابتان لأن تغيير التاريخ لا يغير ترتيب الإنشاء.",
+          "number": 5,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
           "action": "أعد قراءة المستند المحفوظ وكارت الصنف والتقرير المرتبط إن كانت الحالة تتطلبه، مع توحيد الفرع والمخزن والتاريخ والوحدة.",
           "expected": "تطابق الأرقام التفصيلية النتيجة المستقلة في الحالة؛ تسجل الفروق كما هي، ولا يعد مجرد فتح التقرير أو وجود صف نجاحًا.",
-          "number": 4,
+          "number": 6,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
           "action": "تحقق من ثبات الصنف والسياق الرقابيين، ثم نفذ تنظيف المستندات المملوكة بالترتيب العكسي للتبعيات وسجل ما تعذر.",
           "expected": "لا تتأثر بيانات غير مستهدفة؛ دليل الفشل وسجل الاسترجاع يبقيان محفوظين إذا لم يتأكد التنظيف، دون حذف بالقوة.",
-          "number": 5,
+          "number": 7,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         }
       ],
       "openQuestions": [
-        "مسار تعديل جرد معتمد وأثر تغيير تاريخ إقفاله على التسويات غير مؤهلين؛ لا يخترع الاختبار إلغاء اعتماد أو إعادة فتح."
+        "يلزم تأهيل قبل التشغيل: محرر تاريخ الجرد المعتمد مع بقاء هوية تسوياته"
       ],
       "automationMethods": [],
-      "automationReadiness": null,
+      "automationReadiness": "AUTOMATION_DEFERRED_BY_USER",
       "remainingFinancialOracle": null,
       "existingBlockedAutomation": null,
       "automationPreparationDependency": {
@@ -9436,14 +9731,25 @@
         "currentNativeContractEvidenceR6": "screen-contract-discovery-f4eb19ea-2ba9-4dd1-9eea-651d8a31dfa2",
         "currentRemainingDependencyR6": "Close is qualified; no supported closed-count date editor or adjustment re-dating operation has been established. Preserve audit history.",
         "confirmedRuleSource": "confirmed-rules-20261202.json",
-        "businessClarificationStatus": "User answered relevant rules; remaining native/valuation contract requires review, not a repeated user questionnaire"
+        "businessClarificationStatus": "User answered relevant rules; remaining native/valuation contract requires review, not a repeated user questionnaire",
+        "currentDeploymentReadOnlyEvidence20261203": "screen-contract-discovery-3fa8b899-42a3-445c-9960-6833eff2b5bc",
+        "currentDeploymentReadOnlyMeaning": "Fresh2346 template review, no record qualification or write: consumed view has no qualified Save/waste editor; inventory exposes Close, not qualified Reopen; warehouse/item lack a global activation contract; purchase exposes no qualified historical invoice tax-rate editor. Inherited methods/field absence do not prove backend impossibility. Original intended outcomes remain unchanged."
       },
-      "automationStatus": "لم تربط بأتمتة بعد",
+      "automationStatus": "أتمتة مؤجلة بطلب المستخدم؛ ليست مكتملة أو ناجحة",
       "executionStatusOnPreparationTarget": "لم يسجل تنفيذ يدوي كامل؛ أدلة الأتمتة مستقلة",
       "historicalStatus": "Not Executed",
       "currentAutomationEvidence": [],
       "historicalEvidence": [],
-      "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات."
+      "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات.",
+      "automationDeferredByUser": {
+        "source": "automation-deferrals.json",
+        "meaning": "Defer implementing these native adapters; preserve manual requirements and do not count them as passed or automated"
+      },
+      "detailedPreparationStatus": "AUTOMATION_DEFERRED_BY_USER",
+      "nativeQualificationGates": [
+        "محرر تاريخ الجرد المعتمد مع بقاء هوية تسوياته"
+      ],
+      "preparationDetailsSource": "design_details.py"
     },
     {
       "id": "CV2-122",
@@ -9463,8 +9769,8 @@
         "سجل سياسة التكلفة والضريبة ووضع الصرف والوحدة والفترة المالية قبل التنفيذ؛ الترحيل التلقائي معطل في الفرع المملوك إلا إذا كانت الحالة تختبره صراحةً.",
         "نفذ المقارنة تحت متوسط التكلفة وآخر سعر حيث ينطبقان، دون ضرب أبعاد لا تؤثر في الحالة أو إعادة توليفة مكتملة بلا سبب."
       ],
-      "testData": "بعد اعتماد جرد، حاول إلغاءه وإعادة فتحه من الطريق المتاح.",
-      "expectedResult": "إذا كان مدعومًا تعكس التسويات مرة واحدة وتعود الحالة لمسودة دون تكرار؛ خلاف ذلك توثق عدم الإتاحة ولا تعتبرها إلغاءً ناجحًا.",
+      "testData": "شراء 10@10 ثم جرد فعلي 8 ؛ بدون مستندات تابعة أخرى.",
+      "expectedResult": "الإلغاء كالحذف وفق قاعدة المستخدم: يعكس أثر التسوية مرة واحدة. إعادة الفتح إجراء مستقل لا يفترض دعمه أو بقاء مستند محذوف كمسودة.",
       "steps": [
         {
           "action": "افتح الشاشة المعنية في فرع التجربة وتحقق من المخزن والصنف والوحدة والفترة والصلاحية.",
@@ -9481,32 +9787,46 @@
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
-          "action": "بعد اعتماد جرد، حاول إلغاءه وإعادة فتحه من الطريق المتاح.",
-          "expected": "إذا كان مدعومًا تعكس التسويات مرة واحدة وتعود الحالة لمسودة دون تكرار؛ خلاف ذلك توثق عدم الإتاحة ولا تعتبرها إلغاءً ناجحًا.",
+          "action": "أقفل الجرد وسجل هوية تسوية الصرف 2.",
+          "expected": "رصيد 8@10 ؛ تسوية واحدة؛ الجرد معتمد.",
           "number": 3,
+          "actual": null,
+          "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
+        },
+        {
+          "action": "نفذ الإلغاء أو الحذف من الإجراء الأصلي إن كان مدعومًا ثم تحقق من المستند والتسوية.",
+          "expected": "قاعدة المستخدم: الإلغاء كالحذف؛ أثر تسوية 2 ينعكس مرة واحدة ويرجع الرصيد 10@10. لا يشترط بقاء مستند محذوف في حالة مسودة.",
+          "number": 4,
+          "actual": null,
+          "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
+        },
+        {
+          "action": "اختبر إعادة الفتح فقط إذا كان إجراء مستقلًا موثقًا؛ إن عاد لمسودة أعد إقفاله بنفس العد 8.",
+          "expected": "إعادة الفتح ليست مرادفًا للحذف. عند دعمها تعكس التسوية مرة واحدة ثم يعيد الإقفال الرصيد 8@10 بتسوية فعالة واحدة. غياب الإجراء تعذر لهذا الجزء.",
+          "number": 5,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
           "action": "أعد قراءة المستند المحفوظ وكارت الصنف والتقرير المرتبط إن كانت الحالة تتطلبه، مع توحيد الفرع والمخزن والتاريخ والوحدة.",
           "expected": "تطابق الأرقام التفصيلية النتيجة المستقلة في الحالة؛ تسجل الفروق كما هي، ولا يعد مجرد فتح التقرير أو وجود صف نجاحًا.",
-          "number": 4,
+          "number": 6,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
           "action": "تحقق من ثبات الصنف والسياق الرقابيين، ثم نفذ تنظيف المستندات المملوكة بالترتيب العكسي للتبعيات وسجل ما تعذر.",
           "expected": "لا تتأثر بيانات غير مستهدفة؛ دليل الفشل وسجل الاسترجاع يبقيان محفوظين إذا لم يتأكد التنظيف، دون حذف بالقوة.",
-          "number": 5,
+          "number": 7,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         }
       ],
       "openQuestions": [
-        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        "يلزم تأهيل قبل التشغيل: إجراء إلغاء/حذف الجرد المعتمد؛ عقد مستقل لإعادة الفتح إن كان مدعومًا"
       ],
       "automationMethods": [],
-      "automationReadiness": null,
+      "automationReadiness": "AUTOMATION_DEFERRED_BY_USER",
       "remainingFinancialOracle": null,
       "existingBlockedAutomation": null,
       "automationPreparationDependency": {
@@ -9524,14 +9844,25 @@
         "affectedRecoveryStillHeld": true,
         "businessExpectedResultUnchanged": true,
         "currentNativeContractEvidenceR6": "screen-contract-discovery-f4eb19ea-2ba9-4dd1-9eea-651d8a31dfa2",
-        "currentRemainingDependencyR6": "User cancellation equals deletion; this does not prove reopening support. Published inventory list methods expose Close, not a qualified Reopen operation."
+        "currentRemainingDependencyR6": "User cancellation equals deletion; this does not prove reopening support. Published inventory list methods expose Close, not a qualified Reopen operation.",
+        "currentDeploymentReadOnlyEvidence20261203": "screen-contract-discovery-3fa8b899-42a3-445c-9960-6833eff2b5bc",
+        "currentDeploymentReadOnlyMeaning": "Fresh2346 template review, no record qualification or write: consumed view has no qualified Save/waste editor; inventory exposes Close, not qualified Reopen; warehouse/item lack a global activation contract; purchase exposes no qualified historical invoice tax-rate editor. Inherited methods/field absence do not prove backend impossibility. Original intended outcomes remain unchanged."
       },
-      "automationStatus": "لم تربط بأتمتة بعد",
+      "automationStatus": "أتمتة مؤجلة بطلب المستخدم؛ ليست مكتملة أو ناجحة",
       "executionStatusOnPreparationTarget": "لم يسجل تنفيذ يدوي كامل؛ أدلة الأتمتة مستقلة",
       "historicalStatus": "Not Executed",
       "currentAutomationEvidence": [],
       "historicalEvidence": [],
-      "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات."
+      "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات.",
+      "automationDeferredByUser": {
+        "source": "automation-deferrals.json",
+        "meaning": "Defer implementing these native adapters; preserve manual requirements and do not count them as passed or automated"
+      },
+      "detailedPreparationStatus": "AUTOMATION_DEFERRED_BY_USER",
+      "nativeQualificationGates": [
+        "إجراء إلغاء/حذف الجرد المعتمد؛ عقد مستقل لإعادة الفتح إن كان مدعومًا"
+      ],
+      "preparationDetailsSource": "design_details.py"
     },
     {
       "id": "CV2-123",
@@ -10199,8 +10530,42 @@
           "numericalPhases": 1,
           "numericalMismatches": 0,
           "nativeBlocked": 0,
+          "evidence": "evidence/remaining-confirmed-pending-accept-4023b546-bfd7-462d-a7f4-31ef98b24496/result.json",
+          "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\3594fe37-4cf2-43b7-a096-9da461a9aa81"
+        },
+        {
+          "scenario": "confirmed-pending-accept",
+          "caseIds": [
+            "CV2-034",
+            "CV2-036",
+            "CV2-130"
+          ],
+          "costPolicy": "LastPrice",
+          "status": "Scoped numerical checks matched",
+          "cleanup": "Completed",
+          "branchCleanup": "Completed or no owned branch created",
+          "numericalPhases": 1,
+          "numericalMismatches": 0,
+          "nativeBlocked": 0,
           "evidence": "evidence/remaining-confirmed-pending-accept-7b8e2520-b320-4364-adc5-3fa0704c12fe/result.json",
           "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\b90d4878-15e1-4d22-ae3e-c830e623c72f"
+        },
+        {
+          "scenario": "confirmed-pending-accept",
+          "caseIds": [
+            "CV2-034",
+            "CV2-036",
+            "CV2-130"
+          ],
+          "costPolicy": "PricesAverage",
+          "status": "Incomplete or failed; inspect per-phase evidence",
+          "cleanup": "Completed",
+          "branchCleanup": "Retained",
+          "numericalPhases": 1,
+          "numericalMismatches": 1,
+          "nativeBlocked": 0,
+          "evidence": "evidence/remaining-confirmed-pending-accept-d47bf4f3-b36d-4d03-b961-0dad08ec4b23/result.json",
+          "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\1034429c-e939-45fb-9d68-a1f5a84939a5"
         }
       ],
       "historicalEvidence": [],
@@ -11138,7 +11503,23 @@
       "automationStatus": "توجد أتمتة مرتبطة؛ اكتمال تغطية كل خطوة يحتاج مراجعة",
       "executionStatusOnPreparationTarget": "لم يسجل تنفيذ يدوي كامل؛ أدلة الأتمتة مستقلة",
       "historicalStatus": "Not Executed",
-      "currentAutomationEvidence": [],
+      "currentAutomationEvidence": [
+        {
+          "scenario": "confirmed-purchase-return-limit",
+          "caseIds": [
+            "CV2-143"
+          ],
+          "costPolicy": "LastPrice",
+          "status": "Scoped numerical checks matched",
+          "cleanup": "Completed",
+          "branchCleanup": "Completed or no owned branch created",
+          "numericalPhases": 2,
+          "numericalMismatches": 0,
+          "nativeBlocked": 0,
+          "evidence": "evidence/remaining-confirmed-purchase-return-limit-c9be4df3-a885-4402-a043-30e048856cfc/result.json",
+          "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\67539be4-1d46-4443-b87a-fd39e4c6c058"
+        }
+      ],
       "historicalEvidence": [],
       "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات."
     },
@@ -12444,7 +12825,7 @@
         "سجل سياسة التكلفة والضريبة ووضع الصرف والوحدة والفترة المالية قبل التنفيذ؛ الترحيل التلقائي معطل في الفرع المملوك إلا إذا كانت الحالة تختبره صراحةً.",
         "نفذ المقارنة تحت متوسط التكلفة وآخر سعر حيث ينطبقان، دون ضرب أبعاد لا تؤثر في الحالة أو إعادة توليفة مكتملة بلا سبب."
       ],
-      "testData": "في سياسة NetBased احفظ شراء 10 بسعر 100 وضريبة 15% ثم عدل معدل الضريبة إلى 0% إن كان مسموحًا.",
+      "testData": "سياسةNetBased؛ شراء 10 بسعر 100 ؛ ضريبة 15%؛ لا خصم أو مصاريف أو تاريخ سابق للصنف.",
       "expectedResult": "للسعر الشامل يتغير الصافي من 100÷1.15 إلى 100 ؛ للصافي والبنود يبقى أساس السعر 100. يعاد الحساب عند الدعم دون تغيير الكمية.",
       "steps": [
         {
@@ -12462,32 +12843,46 @@
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
-          "action": "في سياسة NetBased احفظ شراء 10 بسعر 100 وضريبة 15% ثم عدل معدل الضريبة إلى 0% إن كان مسموحًا.",
-          "expected": "للسعر الشامل يتغير الصافي من 100÷1.15 إلى 100 ؛ للصافي والبنود يبقى أساس السعر 100. يعاد الحساب عند الدعم دون تغيير الكمية.",
+          "action": "احفظ الشراء واقرأ معدل الضريبة وهويات السطور والكمية وتكلفة المخزون.",
+          "expected": "قبل التعديل:كمية 10 ؛ صافي 1150 وضريبة 150 وتكلفة 100 للوحدة.",
           "number": 3,
+          "actual": null,
+          "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
+        },
+        {
+          "action": "من محرر معدل الفاتورة/سطرها المملوك غيّر 15% إلى 0% مع إبقاء السعر والكمية، ثم احفظ نفس الهوية.",
+          "expected": "لا تغير ضريبة الشركة المشتركة ولا إعفاء الصنف بدل معدل المستند؛ عدم وجود المحرر تعذر.",
+          "number": 4,
+          "actual": null,
+          "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
+        },
+        {
+          "action": "أعد قراءة الفاتورة وكارت الصنف والرقابي ثم أعد القراءة دون حفظ.",
+          "expected": "بعد التعديل:ضريبة 0 وصافي 1000 ورصيد 10@100 وقيمة 1000 ؛ نفس هويات الفاتورة والسطور والكمية؛ لا حركة إضافية. التقريب للعرض منفصل عن التكلفة الداخلية.",
+          "number": 5,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
           "action": "أعد قراءة المستند المحفوظ وكارت الصنف والتقرير المرتبط إن كانت الحالة تتطلبه، مع توحيد الفرع والمخزن والتاريخ والوحدة.",
           "expected": "تطابق الأرقام التفصيلية النتيجة المستقلة في الحالة؛ تسجل الفروق كما هي، ولا يعد مجرد فتح التقرير أو وجود صف نجاحًا.",
-          "number": 4,
+          "number": 6,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
           "action": "تحقق من ثبات الصنف والسياق الرقابيين، ثم نفذ تنظيف المستندات المملوكة بالترتيب العكسي للتبعيات وسجل ما تعذر.",
           "expected": "لا تتأثر بيانات غير مستهدفة؛ دليل الفشل وسجل الاسترجاع يبقيان محفوظين إذا لم يتأكد التنظيف، دون حذف بالقوة.",
-          "number": 5,
+          "number": 7,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         }
       ],
       "openQuestions": [
-        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        "يلزم تأهيل قبل التشغيل: محرر معدل ضريبة الفاتورة التاريخية المملوكة؛ لا تغيير مرجع ضريبي مشترك"
       ],
       "automationMethods": [],
-      "automationReadiness": null,
+      "automationReadiness": "AUTOMATION_DEFERRED_BY_USER",
       "remainingFinancialOracle": null,
       "existingBlockedAutomation": null,
       "automationPreparationDependency": {
@@ -12505,14 +12900,25 @@
         "affectedRecoveryStillHeld": true,
         "businessExpectedResultUnchanged": true,
         "currentNativeContractEvidenceR6": "screen-contract-discovery-6288809f-2b1f-4c86-b972-207d36584da7",
-        "currentRemainingDependencyR6": "Published purchase item columns contain quantity/price/discount/cost, not an editable tax-rate field. An owned historical invoice rate editor or dedicated tax context remains required; never change shared company15% rates or relabel item-master exemption as invoice-rate editing."
+        "currentRemainingDependencyR6": "Published purchase item columns contain quantity/price/discount/cost, not an editable tax-rate field. An owned historical invoice rate editor or dedicated tax context remains required; never change shared company15% rates or relabel item-master exemption as invoice-rate editing.",
+        "currentDeploymentReadOnlyEvidence20261203": "screen-contract-discovery-3fa8b899-42a3-445c-9960-6833eff2b5bc",
+        "currentDeploymentReadOnlyMeaning": "Fresh2346 template review, no record qualification or write: consumed view has no qualified Save/waste editor; inventory exposes Close, not qualified Reopen; warehouse/item lack a global activation contract; purchase exposes no qualified historical invoice tax-rate editor. Inherited methods/field absence do not prove backend impossibility. Original intended outcomes remain unchanged."
       },
-      "automationStatus": "لم تربط بأتمتة بعد",
+      "automationStatus": "أتمتة مؤجلة بطلب المستخدم؛ ليست مكتملة أو ناجحة",
       "executionStatusOnPreparationTarget": "لم يسجل تنفيذ يدوي كامل؛ أدلة الأتمتة مستقلة",
       "historicalStatus": "Not Executed",
       "currentAutomationEvidence": [],
       "historicalEvidence": [],
-      "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات."
+      "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات.",
+      "automationDeferredByUser": {
+        "source": "automation-deferrals.json",
+        "meaning": "Defer implementing these native adapters; preserve manual requirements and do not count them as passed or automated"
+      },
+      "detailedPreparationStatus": "AUTOMATION_DEFERRED_BY_USER",
+      "nativeQualificationGates": [
+        "محرر معدل ضريبة الفاتورة التاريخية المملوكة؛ لا تغيير مرجع ضريبي مشترك"
+      ],
+      "preparationDetailsSource": "design_details.py"
     },
     {
       "id": "CV2-162",
@@ -12820,7 +13226,7 @@
         "سجل سياسة التكلفة والضريبة ووضع الصرف والوحدة والفترة المالية قبل التنفيذ؛ الترحيل التلقائي معطل في الفرع المملوك إلا إذا كانت الحالة تختبره صراحةً.",
         "نفذ المقارنة تحت متوسط التكلفة وآخر سعر حيث ينطبقان، دون ضرب أبعاد لا تؤثر في الحالة أو إعادة توليفة مكتملة بلا سبب."
       ],
-      "testData": "في سياسة ItemBased احفظ شراء 10 بسعر 100 وضريبة 15% ثم عدل معدل الضريبة إلى 0% إن كان مسموحًا.",
+      "testData": "سياسةItemBased؛ شراء 10 بسعر 100 ؛ ضريبة 15%؛ لا خصم أو مصاريف أو تاريخ سابق للصنف.",
       "expectedResult": "للسعر الشامل يتغير الصافي من 100÷1.15 إلى 100 ؛ للصافي والبنود يبقى أساس السعر 100. يعاد الحساب عند الدعم دون تغيير الكمية.",
       "steps": [
         {
@@ -12838,32 +13244,46 @@
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
-          "action": "في سياسة ItemBased احفظ شراء 10 بسعر 100 وضريبة 15% ثم عدل معدل الضريبة إلى 0% إن كان مسموحًا.",
-          "expected": "للسعر الشامل يتغير الصافي من 100÷1.15 إلى 100 ؛ للصافي والبنود يبقى أساس السعر 100. يعاد الحساب عند الدعم دون تغيير الكمية.",
+          "action": "احفظ الشراء واقرأ معدل الضريبة وهويات السطور والكمية وتكلفة المخزون.",
+          "expected": "قبل التعديل:كمية 10 ؛ صافي 1150 وضريبة 150 وتكلفة 100 للوحدة.",
           "number": 3,
+          "actual": null,
+          "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
+        },
+        {
+          "action": "من محرر معدل الفاتورة/سطرها المملوك غيّر 15% إلى 0% مع إبقاء السعر والكمية، ثم احفظ نفس الهوية.",
+          "expected": "لا تغير ضريبة الشركة المشتركة ولا إعفاء الصنف بدل معدل المستند؛ عدم وجود المحرر تعذر.",
+          "number": 4,
+          "actual": null,
+          "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
+        },
+        {
+          "action": "أعد قراءة الفاتورة وكارت الصنف والرقابي ثم أعد القراءة دون حفظ.",
+          "expected": "بعد التعديل:ضريبة 0 وصافي 1000 ورصيد 10@100 وقيمة 1000 ؛ نفس هويات الفاتورة والسطور والكمية؛ لا حركة إضافية. التقريب للعرض منفصل عن التكلفة الداخلية.",
+          "number": 5,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
           "action": "أعد قراءة المستند المحفوظ وكارت الصنف والتقرير المرتبط إن كانت الحالة تتطلبه، مع توحيد الفرع والمخزن والتاريخ والوحدة.",
           "expected": "تطابق الأرقام التفصيلية النتيجة المستقلة في الحالة؛ تسجل الفروق كما هي، ولا يعد مجرد فتح التقرير أو وجود صف نجاحًا.",
-          "number": 4,
+          "number": 6,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
           "action": "تحقق من ثبات الصنف والسياق الرقابيين، ثم نفذ تنظيف المستندات المملوكة بالترتيب العكسي للتبعيات وسجل ما تعذر.",
           "expected": "لا تتأثر بيانات غير مستهدفة؛ دليل الفشل وسجل الاسترجاع يبقيان محفوظين إذا لم يتأكد التنظيف، دون حذف بالقوة.",
-          "number": 5,
+          "number": 7,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         }
       ],
       "openQuestions": [
-        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        "يلزم تأهيل قبل التشغيل: محرر معدل ضريبة الفاتورة التاريخية المملوكة؛ لا تغيير مرجع ضريبي مشترك"
       ],
       "automationMethods": [],
-      "automationReadiness": null,
+      "automationReadiness": "AUTOMATION_DEFERRED_BY_USER",
       "remainingFinancialOracle": null,
       "existingBlockedAutomation": null,
       "automationPreparationDependency": {
@@ -12881,14 +13301,25 @@
         "affectedRecoveryStillHeld": true,
         "businessExpectedResultUnchanged": true,
         "currentNativeContractEvidenceR6": "screen-contract-discovery-6288809f-2b1f-4c86-b972-207d36584da7",
-        "currentRemainingDependencyR6": "Published purchase item columns contain quantity/price/discount/cost, not an editable tax-rate field. An owned historical invoice rate editor or dedicated tax context remains required; never change shared company15% rates or relabel item-master exemption as invoice-rate editing."
+        "currentRemainingDependencyR6": "Published purchase item columns contain quantity/price/discount/cost, not an editable tax-rate field. An owned historical invoice rate editor or dedicated tax context remains required; never change shared company15% rates or relabel item-master exemption as invoice-rate editing.",
+        "currentDeploymentReadOnlyEvidence20261203": "screen-contract-discovery-3fa8b899-42a3-445c-9960-6833eff2b5bc",
+        "currentDeploymentReadOnlyMeaning": "Fresh2346 template review, no record qualification or write: consumed view has no qualified Save/waste editor; inventory exposes Close, not qualified Reopen; warehouse/item lack a global activation contract; purchase exposes no qualified historical invoice tax-rate editor. Inherited methods/field absence do not prove backend impossibility. Original intended outcomes remain unchanged."
       },
-      "automationStatus": "لم تربط بأتمتة بعد",
+      "automationStatus": "أتمتة مؤجلة بطلب المستخدم؛ ليست مكتملة أو ناجحة",
       "executionStatusOnPreparationTarget": "لم يسجل تنفيذ يدوي كامل؛ أدلة الأتمتة مستقلة",
       "historicalStatus": "Not Executed",
       "currentAutomationEvidence": [],
       "historicalEvidence": [],
-      "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات."
+      "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات.",
+      "automationDeferredByUser": {
+        "source": "automation-deferrals.json",
+        "meaning": "Defer implementing these native adapters; preserve manual requirements and do not count them as passed or automated"
+      },
+      "detailedPreparationStatus": "AUTOMATION_DEFERRED_BY_USER",
+      "nativeQualificationGates": [
+        "محرر معدل ضريبة الفاتورة التاريخية المملوكة؛ لا تغيير مرجع ضريبي مشترك"
+      ],
+      "preparationDetailsSource": "design_details.py"
     },
     {
       "id": "CV2-167",
@@ -13198,7 +13629,7 @@
         "سجل سياسة التكلفة والضريبة ووضع الصرف والوحدة والفترة المالية قبل التنفيذ؛ الترحيل التلقائي معطل في الفرع المملوك إلا إذا كانت الحالة تختبره صراحةً.",
         "نفذ المقارنة تحت متوسط التكلفة وآخر سعر حيث ينطبقان، دون ضرب أبعاد لا تؤثر في الحالة أو إعادة توليفة مكتملة بلا سبب."
       ],
-      "testData": "في سياسة PriceIncluded احفظ شراء 10 بسعر 100 وضريبة 15% ثم عدل معدل الضريبة إلى 0% إن كان مسموحًا.",
+      "testData": "سياسةPriceIncluded؛ شراء 10 بسعر 100 ؛ ضريبة 15%؛ لا خصم أو مصاريف أو تاريخ سابق للصنف.",
       "expectedResult": "للسعر الشامل يتغير الصافي من 100÷1.15 إلى 100 ؛ للصافي والبنود يبقى أساس السعر 100. يعاد الحساب عند الدعم دون تغيير الكمية.",
       "steps": [
         {
@@ -13216,32 +13647,46 @@
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
-          "action": "في سياسة PriceIncluded احفظ شراء 10 بسعر 100 وضريبة 15% ثم عدل معدل الضريبة إلى 0% إن كان مسموحًا.",
-          "expected": "للسعر الشامل يتغير الصافي من 100÷1.15 إلى 100 ؛ للصافي والبنود يبقى أساس السعر 100. يعاد الحساب عند الدعم دون تغيير الكمية.",
+          "action": "احفظ الشراء واقرأ معدل الضريبة وهويات السطور والكمية وتكلفة المخزون.",
+          "expected": "قبل التعديل:كمية 10 ؛ صافي 1000 وضريبة 130.43 وتكلفة داخلية 100÷1.15 للوحدة.",
           "number": 3,
+          "actual": null,
+          "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
+        },
+        {
+          "action": "من محرر معدل الفاتورة/سطرها المملوك غيّر 15% إلى 0% مع إبقاء السعر والكمية، ثم احفظ نفس الهوية.",
+          "expected": "لا تغير ضريبة الشركة المشتركة ولا إعفاء الصنف بدل معدل المستند؛ عدم وجود المحرر تعذر.",
+          "number": 4,
+          "actual": null,
+          "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
+        },
+        {
+          "action": "أعد قراءة الفاتورة وكارت الصنف والرقابي ثم أعد القراءة دون حفظ.",
+          "expected": "بعد التعديل:ضريبة 0 وصافي 1000 ورصيد 10@100 وقيمة 1000 ؛ نفس هويات الفاتورة والسطور والكمية؛ لا حركة إضافية. التقريب للعرض منفصل عن التكلفة الداخلية.",
+          "number": 5,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
           "action": "أعد قراءة المستند المحفوظ وكارت الصنف والتقرير المرتبط إن كانت الحالة تتطلبه، مع توحيد الفرع والمخزن والتاريخ والوحدة.",
           "expected": "تطابق الأرقام التفصيلية النتيجة المستقلة في الحالة؛ تسجل الفروق كما هي، ولا يعد مجرد فتح التقرير أو وجود صف نجاحًا.",
-          "number": 4,
+          "number": 6,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
           "action": "تحقق من ثبات الصنف والسياق الرقابيين، ثم نفذ تنظيف المستندات المملوكة بالترتيب العكسي للتبعيات وسجل ما تعذر.",
           "expected": "لا تتأثر بيانات غير مستهدفة؛ دليل الفشل وسجل الاسترجاع يبقيان محفوظين إذا لم يتأكد التنظيف، دون حذف بالقوة.",
-          "number": 5,
+          "number": 7,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         }
       ],
       "openQuestions": [
-        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        "يلزم تأهيل قبل التشغيل: محرر معدل ضريبة الفاتورة التاريخية المملوكة؛ لا تغيير مرجع ضريبي مشترك"
       ],
       "automationMethods": [],
-      "automationReadiness": null,
+      "automationReadiness": "AUTOMATION_DEFERRED_BY_USER",
       "remainingFinancialOracle": null,
       "existingBlockedAutomation": null,
       "automationPreparationDependency": {
@@ -13259,14 +13704,25 @@
         "affectedRecoveryStillHeld": true,
         "businessExpectedResultUnchanged": true,
         "currentNativeContractEvidenceR6": "screen-contract-discovery-6288809f-2b1f-4c86-b972-207d36584da7",
-        "currentRemainingDependencyR6": "Published purchase item columns contain quantity/price/discount/cost, not an editable tax-rate field. An owned historical invoice rate editor or dedicated tax context remains required; never change shared company15% rates or relabel item-master exemption as invoice-rate editing."
+        "currentRemainingDependencyR6": "Published purchase item columns contain quantity/price/discount/cost, not an editable tax-rate field. An owned historical invoice rate editor or dedicated tax context remains required; never change shared company15% rates or relabel item-master exemption as invoice-rate editing.",
+        "currentDeploymentReadOnlyEvidence20261203": "screen-contract-discovery-3fa8b899-42a3-445c-9960-6833eff2b5bc",
+        "currentDeploymentReadOnlyMeaning": "Fresh2346 template review, no record qualification or write: consumed view has no qualified Save/waste editor; inventory exposes Close, not qualified Reopen; warehouse/item lack a global activation contract; purchase exposes no qualified historical invoice tax-rate editor. Inherited methods/field absence do not prove backend impossibility. Original intended outcomes remain unchanged."
       },
-      "automationStatus": "لم تربط بأتمتة بعد",
+      "automationStatus": "أتمتة مؤجلة بطلب المستخدم؛ ليست مكتملة أو ناجحة",
       "executionStatusOnPreparationTarget": "لم يسجل تنفيذ يدوي كامل؛ أدلة الأتمتة مستقلة",
       "historicalStatus": "Not Executed",
       "currentAutomationEvidence": [],
       "historicalEvidence": [],
-      "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات."
+      "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات.",
+      "automationDeferredByUser": {
+        "source": "automation-deferrals.json",
+        "meaning": "Defer implementing these native adapters; preserve manual requirements and do not count them as passed or automated"
+      },
+      "detailedPreparationStatus": "AUTOMATION_DEFERRED_BY_USER",
+      "nativeQualificationGates": [
+        "محرر معدل ضريبة الفاتورة التاريخية المملوكة؛ لا تغيير مرجع ضريبي مشترك"
+      ],
+      "preparationDetailsSource": "design_details.py"
     },
     {
       "id": "CV2-172",
@@ -14821,7 +15277,23 @@
       "automationStatus": "توجد أتمتة مرتبطة؛ اكتمال تغطية كل خطوة يحتاج مراجعة",
       "executionStatusOnPreparationTarget": "لم يسجل تنفيذ يدوي كامل؛ أدلة الأتمتة مستقلة",
       "historicalStatus": "Not Executed",
-      "currentAutomationEvidence": [],
+      "currentAutomationEvidence": [
+        {
+          "scenario": "confirmed-order-CV2-192",
+          "caseIds": [
+            "CV2-192"
+          ],
+          "costPolicy": "PricesAverage",
+          "status": "Scoped numerical checks matched",
+          "cleanup": "Completed",
+          "branchCleanup": "Completed or no owned branch created",
+          "numericalPhases": 3,
+          "numericalMismatches": 0,
+          "nativeBlocked": 0,
+          "evidence": "evidence/remaining-confirmed-order-CV2-192-dc2005d0-0192-42ff-b21d-51facc2dafdc/result.json",
+          "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\b56627da-fbba-469b-b766-ea922159c2e0"
+        }
+      ],
       "historicalEvidence": [],
       "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات."
     },
@@ -15476,7 +15948,83 @@
       "automationStatus": "توجد أتمتة مرتبطة؛ اكتمال تغطية كل خطوة يحتاج مراجعة",
       "executionStatusOnPreparationTarget": "لم يسجل تنفيذ يدوي كامل؛ أدلة الأتمتة مستقلة",
       "historicalStatus": "Not Executed",
-      "currentAutomationEvidence": [],
+      "currentAutomationEvidence": [
+        {
+          "scenario": "manufacturing-consumed-view",
+          "caseIds": [
+            "CV2-200"
+          ],
+          "costPolicy": "LastPrice",
+          "status": "Incomplete or failed; inspect per-phase evidence",
+          "cleanup": "Dependencies retained",
+          "branchCleanup": "Retained",
+          "numericalPhases": 0,
+          "numericalMismatches": 0,
+          "nativeBlocked": 0,
+          "evidence": "evidence/remaining-manufacturing-consumed-view-2ad217fe-fd42-4e59-8b3c-642684cb30c5/result.json",
+          "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\052f88e6-2454-4e69-a3eb-43242d128a4a"
+        },
+        {
+          "scenario": "manufacturing-consumed-view",
+          "caseIds": [
+            "CV2-200"
+          ],
+          "costPolicy": "LastPrice",
+          "status": "Incomplete or failed; inspect per-phase evidence",
+          "cleanup": "Dependencies retained",
+          "branchCleanup": "Retained",
+          "numericalPhases": 0,
+          "numericalMismatches": 0,
+          "nativeBlocked": 0,
+          "evidence": "evidence/remaining-manufacturing-consumed-view-31b4a586-345c-4489-8b82-09201e893190/result.json",
+          "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\ed807303-0e96-4571-b2a7-0931518aa166"
+        },
+        {
+          "scenario": "manufacturing-consumed-view",
+          "caseIds": [
+            "CV2-200"
+          ],
+          "costPolicy": "LastPrice",
+          "status": "Partial: completed numerical checks matched; native actions blocked",
+          "cleanup": "Completed",
+          "branchCleanup": "Completed or no owned branch created",
+          "numericalPhases": 3,
+          "numericalMismatches": 0,
+          "nativeBlocked": 1,
+          "evidence": "evidence/remaining-manufacturing-consumed-view-55aeaa18-9fd4-48d1-92c2-5ef0349aaaf4/result.json",
+          "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\49c0cf97-21a9-42dc-a6d3-2013067bf72c"
+        },
+        {
+          "scenario": "manufacturing-consumed-view",
+          "caseIds": [
+            "CV2-200"
+          ],
+          "costPolicy": "PricesAverage",
+          "status": "Incomplete or failed; inspect per-phase evidence",
+          "cleanup": "Completed",
+          "branchCleanup": "Completed or no owned branch created",
+          "numericalPhases": 3,
+          "numericalMismatches": 2,
+          "nativeBlocked": 1,
+          "evidence": "evidence/remaining-manufacturing-consumed-view-85f2b37d-ab35-4671-ad98-ee53120807fd/result.json",
+          "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\b5e1f578-f88b-4cef-816c-06aa4890616c"
+        },
+        {
+          "scenario": "manufacturing-consumed-view",
+          "caseIds": [
+            "CV2-200"
+          ],
+          "costPolicy": "PricesAverage",
+          "status": "Partial: completed numerical checks matched; native actions blocked",
+          "cleanup": "Dependencies retained",
+          "branchCleanup": "Retained",
+          "numericalPhases": 3,
+          "numericalMismatches": 0,
+          "nativeBlocked": 1,
+          "evidence": "evidence/remaining-manufacturing-consumed-view-bc9b371a-c2a8-4f1f-9073-b0991cd92052/result.json",
+          "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\ebc151bb-c504-4107-9000-019837bcab5c"
+        }
+      ],
       "historicalEvidence": [],
       "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات."
     },
@@ -16440,7 +16988,7 @@
         "سجل سياسة التكلفة والضريبة ووضع الصرف والوحدة والفترة المالية قبل التنفيذ؛ الترحيل التلقائي معطل في الفرع المملوك إلا إذا كانت الحالة تختبره صراحةً.",
         "نفذ المقارنة تحت متوسط التكلفة وآخر سعر حيث ينطبقان، دون ضرب أبعاد لا تؤثر في الحالة أو إعادة توليفة مكتملة بلا سبب."
       ],
-      "testData": "جهز مخزنًا غير نشط مملوكًا؛ حاول اختياره في مستند جديد.",
+      "testData": "مخزن مملوك به 10@10 وصنف رقابي 17@7 ؛ فاتورة تاريخية مملوكة قبل تعطيل المخزن.",
       "expectedResult": "إذا كانت قاعدة عدم استخدام غير النشط مؤكدة يختفي أو يرفض الحفظ؛ لا يؤثر ذلك على مستنداته التاريخية. القاعدة تحتاج تحققًا.",
       "steps": [
         {
@@ -16458,32 +17006,46 @@
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
-          "action": "جهز مخزنًا غير نشط مملوكًا؛ حاول اختياره في مستند جديد.",
-          "expected": "إذا كانت قاعدة عدم استخدام غير النشط مؤكدة يختفي أو يرفض الحفظ؛ لا يؤثر ذلك على مستنداته التاريخية. القاعدة تحتاج تحققًا.",
+          "action": "أثبت هوية المخزن ثم عطله من محرر الحالة العامة المؤهل واقرأ الحالة المحفوظة.",
+          "expected": "التعطيل للمخزن نفسه؛ isActive في علاقة الصنف بالمخزن لا يكفي.",
           "number": 3,
+          "actual": null,
+          "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
+        },
+        {
+          "action": "افتح مستندًا جديدًا بحساب صلاحياته مثبتة وابحث عن المخزن؛ حاول الحفظ فقط إن سمحت الواجهة باختياره.",
+          "expected": "حسب قاعدة عدم النشاط المثبتة مسبقًا: منع الاختيار أو رفض الحفظ. لا يعتمد الاختبار أيهما كقاعدة من عنده.",
+          "number": 4,
+          "actual": null,
+          "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
+        },
+        {
+          "action": "اقرأ قائمة هويات المستندات والأرصدة والمستند التاريخي.",
+          "expected": "صفر مستندات جديدة إذا كان المنع مطلوبًا؛ 10@10 والرقابي 17@7 والمصدر التاريخي بلا تغيير؛ أعد تفعيل المملوك فقط للتنظيف.",
+          "number": 5,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
           "action": "أعد قراءة المستند المحفوظ وكارت الصنف والتقرير المرتبط إن كانت الحالة تتطلبه، مع توحيد الفرع والمخزن والتاريخ والوحدة.",
           "expected": "تطابق الأرقام التفصيلية النتيجة المستقلة في الحالة؛ تسجل الفروق كما هي، ولا يعد مجرد فتح التقرير أو وجود صف نجاحًا.",
-          "number": 4,
+          "number": 6,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
           "action": "تحقق من ثبات الصنف والسياق الرقابيين، ثم نفذ تنظيف المستندات المملوكة بالترتيب العكسي للتبعيات وسجل ما تعذر.",
           "expected": "لا تتأثر بيانات غير مستهدفة؛ دليل الفشل وسجل الاسترجاع يبقيان محفوظين إذا لم يتأكد التنظيف، دون حذف بالقوة.",
-          "number": 5,
+          "number": 7,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         }
       ],
       "openQuestions": [
-        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        "يلزم تأهيل قبل التشغيل: محرر الحالة العامة للمخزن؛ قاعدة المنع والاستثناء لحساب الاختبار"
       ],
       "automationMethods": [],
-      "automationReadiness": null,
+      "automationReadiness": "AUTOMATION_DEFERRED_BY_USER",
       "remainingFinancialOracle": null,
       "existingBlockedAutomation": null,
       "automationPreparationDependency": {
@@ -16501,14 +17063,25 @@
         "affectedRecoveryStillHeld": true,
         "businessExpectedResultUnchanged": true,
         "currentNativeContractEvidenceR6": "screen-contract-discovery-291ab83f-d47d-4e6f-abb1-16840e54bf75",
-        "currentRemainingDependencyR6": "Native initStore.isActive is an item/store association, not a verified global item or warehouse activation contract. No invented global API flag or silent scope substitution."
+        "currentRemainingDependencyR6": "Native initStore.isActive is an item/store association, not a verified global item or warehouse activation contract. No invented global API flag or silent scope substitution.",
+        "currentDeploymentReadOnlyEvidence20261203": "screen-contract-discovery-3fa8b899-42a3-445c-9960-6833eff2b5bc",
+        "currentDeploymentReadOnlyMeaning": "Fresh2346 template review, no record qualification or write: consumed view has no qualified Save/waste editor; inventory exposes Close, not qualified Reopen; warehouse/item lack a global activation contract; purchase exposes no qualified historical invoice tax-rate editor. Inherited methods/field absence do not prove backend impossibility. Original intended outcomes remain unchanged."
       },
-      "automationStatus": "لم تربط بأتمتة بعد",
+      "automationStatus": "أتمتة مؤجلة بطلب المستخدم؛ ليست مكتملة أو ناجحة",
       "executionStatusOnPreparationTarget": "لم يسجل تنفيذ يدوي كامل؛ أدلة الأتمتة مستقلة",
       "historicalStatus": "Not Executed",
       "currentAutomationEvidence": [],
       "historicalEvidence": [],
-      "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات."
+      "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات.",
+      "automationDeferredByUser": {
+        "source": "automation-deferrals.json",
+        "meaning": "Defer implementing these native adapters; preserve manual requirements and do not count them as passed or automated"
+      },
+      "detailedPreparationStatus": "AUTOMATION_DEFERRED_BY_USER",
+      "nativeQualificationGates": [
+        "محرر الحالة العامة للمخزن؛ قاعدة المنع والاستثناء لحساب الاختبار"
+      ],
+      "preparationDetailsSource": "design_details.py"
     },
     {
       "id": "CV2-215",
@@ -16528,7 +17101,7 @@
         "سجل سياسة التكلفة والضريبة ووضع الصرف والوحدة والفترة المالية قبل التنفيذ؛ الترحيل التلقائي معطل في الفرع المملوك إلا إذا كانت الحالة تختبره صراحةً.",
         "نفذ المقارنة تحت متوسط التكلفة وآخر سعر حيث ينطبقان، دون ضرب أبعاد لا تؤثر في الحالة أو إعادة توليفة مكتملة بلا سبب."
       ],
-      "testData": "جهز صنفًا غير نشط مملوكًا؛ حاول إضافته إلى فاتورة جديدة.",
+      "testData": "صنف مملوك 10@10 ورقابي 17@7 ؛ مصدر شراء تاريخي مملوك.",
       "expectedResult": "وفق قاعدة غير النشط الموثقة يمنع الاختيار أو الحفظ دون تغيير الرصيد؛ لا يخترع الاختبار صلاحية أو استثناءً.",
       "steps": [
         {
@@ -16546,32 +17119,46 @@
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
-          "action": "جهز صنفًا غير نشط مملوكًا؛ حاول إضافته إلى فاتورة جديدة.",
-          "expected": "وفق قاعدة غير النشط الموثقة يمنع الاختيار أو الحفظ دون تغيير الرصيد؛ لا يخترع الاختبار صلاحية أو استثناءً.",
+          "action": "عطل الصنف من محرر حالته العامة واقرأ نفس هوية الصنف.",
+          "expected": "لا تعطل علاقته بمخزن بدل الحالة العامة ولا تعدل صنفًا مشتركًا.",
           "number": 3,
+          "actual": null,
+          "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
+        },
+        {
+          "action": "افتح شراء وبيع جديدين في سياقين مستقلين وابحث عن الصنف بالحساب المحدد.",
+          "expected": "قارن الاختيار والحفظ بقاعدة الصلاحية المثبتة قبل الاختبار؛ غياب قاعدة المنع يسجل تعذرًا ولا يعتبر السماح نجاحًا.",
+          "number": 4,
+          "actual": null,
+          "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
+        },
+        {
+          "action": "اقرأ هويات المستندات والأرصدة والتاريخ وأعد تفعيل الصنف المملوك للتنظيف.",
+          "expected": "عند وجوب المنع: صفر مستندات محفوظة؛ 10@10 والرقابي 17@7 والتاريخ بلا تغيير.",
+          "number": 5,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
           "action": "أعد قراءة المستند المحفوظ وكارت الصنف والتقرير المرتبط إن كانت الحالة تتطلبه، مع توحيد الفرع والمخزن والتاريخ والوحدة.",
           "expected": "تطابق الأرقام التفصيلية النتيجة المستقلة في الحالة؛ تسجل الفروق كما هي، ولا يعد مجرد فتح التقرير أو وجود صف نجاحًا.",
-          "number": 4,
+          "number": 6,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
           "action": "تحقق من ثبات الصنف والسياق الرقابيين، ثم نفذ تنظيف المستندات المملوكة بالترتيب العكسي للتبعيات وسجل ما تعذر.",
           "expected": "لا تتأثر بيانات غير مستهدفة؛ دليل الفشل وسجل الاسترجاع يبقيان محفوظين إذا لم يتأكد التنظيف، دون حذف بالقوة.",
-          "number": 5,
+          "number": 7,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         }
       ],
       "openQuestions": [
-        "قاعدة الصنف غير النشط يجب توثيقها: منعه من الاختيار أم رفض الحفظ أم السماح باستثناء؛ لا تفترض صلاحية أو استثناءً."
+        "يلزم تأهيل قبل التشغيل: محرر الحالة العامة للصنف وقاعدة عدم النشاط والصلاحيات"
       ],
       "automationMethods": [],
-      "automationReadiness": null,
+      "automationReadiness": "AUTOMATION_DEFERRED_BY_USER",
       "remainingFinancialOracle": null,
       "existingBlockedAutomation": null,
       "automationPreparationDependency": {
@@ -16589,14 +17176,25 @@
         "affectedRecoveryStillHeld": true,
         "businessExpectedResultUnchanged": true,
         "currentNativeContractEvidenceR6": "screen-contract-discovery-291ab83f-d47d-4e6f-abb1-16840e54bf75",
-        "currentRemainingDependencyR6": "Native initStore.isActive is an item/store association, not a verified global item or warehouse activation contract. No invented global API flag or silent scope substitution."
+        "currentRemainingDependencyR6": "Native initStore.isActive is an item/store association, not a verified global item or warehouse activation contract. No invented global API flag or silent scope substitution.",
+        "currentDeploymentReadOnlyEvidence20261203": "screen-contract-discovery-3fa8b899-42a3-445c-9960-6833eff2b5bc",
+        "currentDeploymentReadOnlyMeaning": "Fresh2346 template review, no record qualification or write: consumed view has no qualified Save/waste editor; inventory exposes Close, not qualified Reopen; warehouse/item lack a global activation contract; purchase exposes no qualified historical invoice tax-rate editor. Inherited methods/field absence do not prove backend impossibility. Original intended outcomes remain unchanged."
       },
-      "automationStatus": "لم تربط بأتمتة بعد",
+      "automationStatus": "أتمتة مؤجلة بطلب المستخدم؛ ليست مكتملة أو ناجحة",
       "executionStatusOnPreparationTarget": "لم يسجل تنفيذ يدوي كامل؛ أدلة الأتمتة مستقلة",
       "historicalStatus": "Not Executed",
       "currentAutomationEvidence": [],
       "historicalEvidence": [],
-      "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات."
+      "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات.",
+      "automationDeferredByUser": {
+        "source": "automation-deferrals.json",
+        "meaning": "Defer implementing these native adapters; preserve manual requirements and do not count them as passed or automated"
+      },
+      "detailedPreparationStatus": "AUTOMATION_DEFERRED_BY_USER",
+      "nativeQualificationGates": [
+        "محرر الحالة العامة للصنف وقاعدة عدم النشاط والصلاحيات"
+      ],
+      "preparationDetailsSource": "design_details.py"
     },
     {
       "id": "CV2-216",
@@ -16704,9 +17302,10 @@
         "استخدم دومين التست العادي للتجهيز فقط؛ لا تنسب أي نتيجة إلى تعديل V2 قبل نشره واختيار هدف التحقق.",
         "استخدم فرعًا ومخزنًا وأصنافًا مملوكة ببادئة COST_V2_TEST، ولا تغير بيانات أو إعدادات مرجعية غير مملوكة.",
         "سجل سياسة التكلفة والضريبة ووضع الصرف والوحدة والفترة المالية قبل التنفيذ؛ الترحيل التلقائي معطل في الفرع المملوك إلا إذا كانت الحالة تختبره صراحةً.",
-        "نفذ المقارنة تحت متوسط التكلفة وآخر سعر حيث ينطبقان، دون ضرب أبعاد لا تؤثر في الحالة أو إعادة توليفة مكتملة بلا سبب."
+        "نفذ المقارنة تحت متوسط التكلفة وآخر سعر حيث ينطبقان، دون ضرب أبعاد لا تؤثر في الحالة أو إعادة توليفة مكتملة بلا سبب.",
+        "المستخدم المحدود سجل جديد يملكه مدير تجهيز البيانات الأساسية ببادئة QA-BD وسجل مستقل داخل نفس فرع التكلفة؛ لا يعدل مستخدم قائم ولا تحفظ كلمة المرور في السجل."
       ],
-      "testData": "بحساب اختبار لا يملك صلاحية تعديل شراء تاريخي، حاول التعديل من الشاشة والخدمة المصرح بفحصها.",
+      "testData": "شراء مملوك 10@10 ؛ مطلوب محاولة تغيير سعره إلى 20 بحساب اختبار مخصص لا يملك تعديل الشراء التاريخي.",
       "expectedResult": "يرفض التعديل دون أثر جزئي؛ يحتاج حسابًا مخصصًا ونطاق فحص صلاحيات معتمدًا، ولا تستخدم بيانات شخص آخر.",
       "steps": [
         {
@@ -16724,55 +17323,62 @@
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
-          "action": "بحساب اختبار لا يملك صلاحية تعديل شراء تاريخي، حاول التعديل من الشاشة والخدمة المصرح بفحصها.",
-          "expected": "يرفض التعديل دون أثر جزئي؛ يحتاج حسابًا مخصصًا ونطاق فحص صلاحيات معتمدًا، ولا تستخدم بيانات شخص آخر.",
+          "action": "أنشئ المصدر بجلسة التجهيز ثم أغلقها وافتح جلسة منفصلة للحساب المحدود وسجل هوية الحساب والفرع والصلاحية دون أسرار.",
+          "expected": "هوية مختلفة وصلاحية التعديل غير متاحة؛ لا تستخدم الحساب الإداري بدل المحدود ولا تغير مستخدمًا قائمًا.",
           "number": 3,
+          "actual": null,
+          "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
+        },
+        {
+          "action": "حاول الوصول للمحرر والحفظ من واجهته. لا تفحص الخدمة إلا بعقد طلب موثق ونطاق فحص مصرح مستقلًا.",
+          "expected": "منع التعديل وفق الصلاحية؛ مجرد اختفاء زر لا يثبت حماية الخدمة، ويظل هذا الجزء غير مؤهل إن لم يفحص.",
+          "number": 4,
+          "actual": null,
+          "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
+        },
+        {
+          "action": "بجلسة قراءة موثوقة أعد قراءة المصدر والمخزون وهويات المستندات.",
+          "expected": "نفس شراء 10@10 ؛ لا تعديل سعر جزئي ولا مستند إضافي؛ الرقابي ثابت؛ رفض الطلب وحده لا يكفي دون قراءة لاحقة.",
+          "number": 5,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
           "action": "أعد قراءة المستند المحفوظ وكارت الصنف والتقرير المرتبط إن كانت الحالة تتطلبه، مع توحيد الفرع والمخزن والتاريخ والوحدة.",
           "expected": "تطابق الأرقام التفصيلية النتيجة المستقلة في الحالة؛ تسجل الفروق كما هي، ولا يعد مجرد فتح التقرير أو وجود صف نجاحًا.",
-          "number": 4,
+          "number": 6,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
           "action": "تحقق من ثبات الصنف والسياق الرقابيين، ثم نفذ تنظيف المستندات المملوكة بالترتيب العكسي للتبعيات وسجل ما تعذر.",
           "expected": "لا تتأثر بيانات غير مستهدفة؛ دليل الفشل وسجل الاسترجاع يبقيان محفوظين إذا لم يتأكد التنظيف، دون حذف بالقوة.",
-          "number": 5,
+          "number": 7,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         }
       ],
       "openQuestions": [
-        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        "يلزم تأهيل قبل التشغيل: حساب اختبار محدود مخصص وبيان صلاحياته؛ عقد فحص الخدمة عند إدراجه"
       ],
-      "automationMethods": [],
-      "automationReadiness": null,
+      "automationMethods": [
+        "Purches.CostV2RestrictedPurchaseTest.ownedRestrictedPrincipalCannotEditHistoricalPurchaseOrChangeItsStock"
+      ],
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
       "remainingFinancialOracle": null,
       "existingBlockedAutomation": null,
-      "automationPreparationDependency": {
-        "category": "RESTRICTED_TEST_PRINCIPAL",
-        "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
-        "reason": "لا يتوفر حساب مخصص موثق بدون صلاحية تعديل الشراء التاريخي ضمن نطاق الحالة.",
-        "requiredToProceed": "حساب اختبار محدود وصلاحياته الموثقة ونطاق استخدامه؛ لا تستخدم بيانات شخص آخر أو تغير صلاحيات مستخدم قائم.",
-        "sourceEvidence": [
-          "CostCalculationV2/java/CostCalculationV2/CostV2Session.java",
-          "CostCalculationV2/manual-cases.json"
-        ],
-        "notImplemented": true,
-        "notExecuted": true,
-        "noPlaceholderTestAdded": true,
-        "affectedRecoveryStillHeld": true,
-        "businessExpectedResultUnchanged": true
-      },
-      "automationStatus": "لم تربط بأتمتة بعد",
+      "automationPreparationDependency": null,
+      "automationStatus": "توجد أتمتة مرتبطة؛ اكتمال تغطية كل خطوة يحتاج مراجعة",
       "executionStatusOnPreparationTarget": "لم يسجل تنفيذ يدوي كامل؛ أدلة الأتمتة مستقلة",
       "historicalStatus": "Not Executed",
       "currentAutomationEvidence": [],
       "historicalEvidence": [],
-      "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات."
+      "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات.",
+      "detailedPreparationStatus": "DETAILED_DESIGN_AND_ADAPTER_PREPARED_PENDING_RUN",
+      "nativeQualificationGates": [
+        "حساب اختبار محدود مخصص وبيان صلاحياته؛ عقد فحص الخدمة عند إدراجه"
+      ],
+      "preparationDetailsSource": "design_details.py"
     },
     {
       "id": "CV2-218",
@@ -17072,7 +17678,7 @@
       "revision": "MANUAL-r6-20261202",
       "scopeStatus": "IN_SCOPE",
       "ruleSource": null,
-      "designStatus": "مجهزة للتنفيذ اليدوي",
+      "designStatus": "جاهزة مشروطة بحسم قاعدة أو دعم",
       "objective": "التحقق من انقطاع الاتصال قبل معرفة نتيجة الحفظ مع مطابقة الرصيد والتكلفة والأثر على المصادر التابعة.",
       "preconditions": [
         "استخدم دومين التست العادي للتجهيز فقط؛ لا تنسب أي نتيجة إلى تعديل V2 قبل نشره واختيار هدف التحقق.",
@@ -17080,7 +17686,7 @@
         "سجل سياسة التكلفة والضريبة ووضع الصرف والوحدة والفترة المالية قبل التنفيذ؛ الترحيل التلقائي معطل في الفرع المملوك إلا إذا كانت الحالة تختبره صراحةً.",
         "نفذ المقارنة تحت متوسط التكلفة وآخر سعر حيث ينطبقان، دون ضرب أبعاد لا تؤثر في الحالة أو إعادة توليفة مكتملة بلا سبب."
       ],
-      "testData": "في جلسة اختبار مخصصة افصل الاتصال بعد طلب حفظ معلوم وقبل تأكيد نتيجته، ثم تحقق من الهوية.",
+      "testData": "شراء واحد بعلامة فريدة 10@10 على صنف رصيده صفر؛ فصل الاستجابة عن معرفة نتيجة الالتزام.",
       "expectedResult": "لا يعاد إرسال الحفظ تلقائيًا؛ إما يوجد مستند واحد مطابق أو لا يوجد مع دليل، وتبقى النتيجة غير المؤكدة محفوظة للاسترجاع. يتطلب حقن عطل محدودًا ومعتمدًا.",
       "steps": [
         {
@@ -17098,54 +17704,69 @@
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
-          "action": "في جلسة اختبار مخصصة افصل الاتصال بعد طلب حفظ معلوم وقبل تأكيد نتيجته، ثم تحقق من الهوية.",
-          "expected": "لا يعاد إرسال الحفظ تلقائيًا؛ إما يوجد مستند واحد مطابق أو لا يوجد مع دليل، وتبقى النتيجة غير المؤكدة محفوظة للاسترجاع. يتطلب حقن عطل محدودًا ومعتمدًا.",
+          "action": "احفظ نية الإنشاء وهوية الفرع والعلامة قبل إرسال طلب واحد؛ امنع أي إعادة حفظ أو إعادة محاولة تلقائية.",
+          "expected": "سجل دائم سابق للإرسال؛ لا تدخل بيانات اعتماد في الدليل.",
           "number": 3,
+          "actual": null,
+          "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
+        },
+        {
+          "action": "استخدم آلية عطل محدودة لهذا الطلب فقط لقطع الاستجابة عند النقطة الموثقة، مع تسجيل هل وصل الطلب للخادم أم لا.",
+          "expected": "انقطاع قبل الإرسال واختفاء استجابة بعد الالتزام سيناريوهان مختلفان؛ لا تدعي اختبار الثاني بعطل قبل الإرسال.",
+          "number": 4,
+          "actual": null,
+          "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
+        },
+        {
+          "action": "استعد الاتصال واقرأ جميع النتائج بالعلامة في الفرع نفسه دون إعادة إرسال.",
+          "expected": "نتيجة مؤكدة:صفر مستندات ورصيد 0 ، أو مستند واحد 10@10 ورصيد 10. أكثر من مستند، رصيد بلا مستند أو مستند بلا أثر مالي فشل. عدم حسم القراءة يبقى معلقًا.",
+          "number": 5,
+          "actual": null,
+          "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
+        },
+        {
+          "action": "أعد قراءة نفس الهوية للتأكد من الاستقرار ثم نظف فقط ما ثبتت ملكيته.",
+          "expected": "لا إنشاء ثانٍ بسبب مهلة؛ لا حذف سجل محتمل بمعرف مخمن.",
+          "number": 6,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
           "action": "أعد قراءة المستند المحفوظ وكارت الصنف والتقرير المرتبط إن كانت الحالة تتطلبه، مع توحيد الفرع والمخزن والتاريخ والوحدة.",
           "expected": "تطابق الأرقام التفصيلية النتيجة المستقلة في الحالة؛ تسجل الفروق كما هي، ولا يعد مجرد فتح التقرير أو وجود صف نجاحًا.",
-          "number": 4,
+          "number": 7,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
           "action": "تحقق من ثبات الصنف والسياق الرقابيين، ثم نفذ تنظيف المستندات المملوكة بالترتيب العكسي للتبعيات وسجل ما تعذر.",
           "expected": "لا تتأثر بيانات غير مستهدفة؛ دليل الفشل وسجل الاسترجاع يبقيان محفوظين إذا لم يتأكد التنظيف، دون حذف بالقوة.",
-          "number": 5,
+          "number": 8,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         }
       ],
-      "openQuestions": [],
-      "automationMethods": [],
-      "automationReadiness": null,
+      "openQuestions": [
+        "يلزم تأهيل قبل التشغيل: آلية قطع استجابة محددة؛ بحث كامل بالعلامة؛ تحقق الالتزام وعدم الالتزام"
+      ],
+      "automationMethods": [
+        "Purches.CostV2InterruptedPurchaseTest.interruptedNativeCreateReconcilesByOwnedMarkerWithoutResubmission"
+      ],
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
       "remainingFinancialOracle": null,
       "existingBlockedAutomation": null,
-      "automationPreparationDependency": {
-        "category": "FAULT_OR_CONCURRENT_WRITE_SCOPE",
-        "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
-        "reason": "حقن انقطاع أو كتابة متزامنة ليس تشغيلًا عاديًا؛ يحتاج جلسات مملوكة ومنسقة وعقد تعارض/التزام واسترجاع مؤهلًا. سجل تالف حالي لا يؤهل إعادة التجربة.",
-        "requiredToProceed": "عقد حقن عطل محدود أو تزامن داخل مشغل واحد آمن، وموافقة نطاق التنفيذ المخصص ونتائج التعارض ومنع السالب حيث ينطبق.",
-        "sourceEvidence": [
-          "src/test/java/TestSupport/FixtureJournals.java",
-          "CostCalculationV2/java/Purches/CostV2ExecutionIndex.java",
-          "CostCalculationV2/manual-cases.json"
-        ],
-        "notImplemented": true,
-        "notExecuted": true,
-        "noPlaceholderTestAdded": true,
-        "affectedRecoveryStillHeld": true,
-        "businessExpectedResultUnchanged": true
-      },
-      "automationStatus": "لم تربط بأتمتة بعد",
+      "automationPreparationDependency": null,
+      "automationStatus": "توجد أتمتة مرتبطة؛ اكتمال تغطية كل خطوة يحتاج مراجعة",
       "executionStatusOnPreparationTarget": "لم يسجل تنفيذ يدوي كامل؛ أدلة الأتمتة مستقلة",
       "historicalStatus": "Not Executed",
       "currentAutomationEvidence": [],
       "historicalEvidence": [],
-      "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات."
+      "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات.",
+      "detailedPreparationStatus": "DETAILED_DESIGN_AND_ADAPTER_PREPARED_PENDING_RUN",
+      "nativeQualificationGates": [
+        "آلية قطع استجابة محددة؛ بحث كامل بالعلامة؛ تحقق الالتزام وعدم الالتزام"
+      ],
+      "preparationDetailsSource": "design_details.py"
     },
     {
       "id": "CV2-223",
@@ -17165,7 +17786,7 @@
         "سجل سياسة التكلفة والضريبة ووضع الصرف والوحدة والفترة المالية قبل التنفيذ؛ الترحيل التلقائي معطل في الفرع المملوك إلا إذا كانت الحالة تختبره صراحةً.",
         "نفذ المقارنة تحت متوسط التكلفة وآخر سعر حيث ينطبقان، دون ضرب أبعاد لا تؤثر في الحالة أو إعادة توليفة مكتملة بلا سبب."
       ],
-      "testData": "في فرع مخصص مستقل نفذ شراءين متزامنين 10 بسعر 10 و 10 بسعر 30 للصنف نفسه.",
+      "testData": "رصيدصفر؛ شراءأ 10@10 وشراءب 10@30 من جلستين مملوكتين داخل منسق واحد.",
       "expectedResult": "الرصيد 20 ؛ المتوسط 20 ، وآخر سعر حسب ترتيب الحفظ المؤكد؛ لا تضيع تحديثات. يتطلب تجهيز تزامن آمن ولا يشغل عمليتين مستقلتين على نفس checkout.",
       "steps": [
         {
@@ -17183,29 +17804,43 @@
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
-          "action": "في فرع مخصص مستقل نفذ شراءين متزامنين 10 بسعر 10 و 10 بسعر 30 للصنف نفسه.",
-          "expected": "الرصيد 20 ؛ المتوسط 20 ، وآخر سعر حسب ترتيب الحفظ المؤكد؛ لا تضيع تحديثات. يتطلب تجهيز تزامن آمن ولا يشغل عمليتين مستقلتين على نفس checkout.",
+          "action": "جهز المسودتين في نفس الفرع والمخزن وحررهما عند حاجز واحد؛ سجل كل علامة وهوية طلب.",
+          "expected": "لا عاملين مستقلين ولا ربط ترتيب التكلفة بوقت رجوع الاستجابة.",
           "number": 3,
+          "actual": null,
+          "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
+        },
+        {
+          "action": "انتظر نتيجة الطلبين واقرأ هويتي المستندين ووقت/ترتيب الإنشاء المحفوظ بدقة كافية.",
+          "expected": "مستندان فقط؛ مجموع الكمية 20 ؛ ترتيب إنشاء ثابت قابل للإثبات. تساوي الوقت دون ترتيب مؤهل يمنع اعتماد آخر سعر.",
+          "number": 4,
+          "actual": null,
+          "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
+        },
+        {
+          "action": "قارن الرصيد والتكلفة ثم أعد القراءة.",
+          "expected": "المتوسط 20 وقيمة 400 ؛ آخر سعر 30 إذا ب أحدث إنشاءً، أو 10 إذا أ أحدث. لا تختار الفرع من التكلفة الفعلية. لا فقد تحديث ولا مستند مكرر.",
+          "number": 5,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
           "action": "أعد قراءة المستند المحفوظ وكارت الصنف والتقرير المرتبط إن كانت الحالة تتطلبه، مع توحيد الفرع والمخزن والتاريخ والوحدة.",
           "expected": "تطابق الأرقام التفصيلية النتيجة المستقلة في الحالة؛ تسجل الفروق كما هي، ولا يعد مجرد فتح التقرير أو وجود صف نجاحًا.",
-          "number": 4,
+          "number": 6,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
           "action": "تحقق من ثبات الصنف والسياق الرقابيين، ثم نفذ تنظيف المستندات المملوكة بالترتيب العكسي للتبعيات وسجل ما تعذر.",
           "expected": "لا تتأثر بيانات غير مستهدفة؛ دليل الفشل وسجل الاسترجاع يبقيان محفوظين إذا لم يتأكد التنظيف، دون حذف بالقوة.",
-          "number": 5,
+          "number": 7,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         }
       ],
       "openQuestions": [
-        "ترتيب الحركات المتعادلة في التاريخ/التزامن غير محسوم؛ لا تفترض ترتيب رقم المستند أو انتهاء الطلب."
+        "يلزم تأهيل قبل التشغيل: جلستان مملوكتان ومنسق واحد؛ ترتيب إنشاء محفوظ لا لبس فيه"
       ],
       "automationMethods": [],
       "automationReadiness": null,
@@ -17233,7 +17868,12 @@
       "historicalStatus": "Not Executed",
       "currentAutomationEvidence": [],
       "historicalEvidence": [],
-      "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات."
+      "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات.",
+      "detailedPreparationStatus": "DETAILED_DESIGN_COMPLETE_NATIVE_ADAPTER_UNQUALIFIED",
+      "nativeQualificationGates": [
+        "جلستان مملوكتان ومنسق واحد؛ ترتيب إنشاء محفوظ لا لبس فيه"
+      ],
+      "preparationDetailsSource": "design_details.py"
     },
     {
       "id": "CV2-224",
@@ -17245,7 +17885,7 @@
       "revision": "MANUAL-r6-20261202",
       "scopeStatus": "IN_SCOPE",
       "ruleSource": null,
-      "designStatus": "مجهزة للتنفيذ اليدوي",
+      "designStatus": "جاهزة مشروطة بحسم قاعدة أو دعم",
       "objective": "التحقق من بيعان متزامنان مع منع السالب مع مطابقة الرصيد والتكلفة والأثر على المصادر التابعة.",
       "preconditions": [
         "استخدم دومين التست العادي للتجهيز فقط؛ لا تنسب أي نتيجة إلى تعديل V2 قبل نشره واختيار هدف التحقق.",
@@ -17253,7 +17893,7 @@
         "سجل سياسة التكلفة والضريبة ووضع الصرف والوحدة والفترة المالية قبل التنفيذ؛ الترحيل التلقائي معطل في الفرع المملوك إلا إذا كانت الحالة تختبره صراحةً.",
         "نفذ المقارنة تحت متوسط التكلفة وآخر سعر حيث ينطبقان، دون ضرب أبعاد لا تؤثر في الحالة أو إعادة توليفة مكتملة بلا سبب."
       ],
-      "testData": "في منع السالب ورصيد 5 حاول بيعين متزامنين 4 و 4.",
+      "testData": "منع السالب مفعّل في فرع مملوك؛ رصيد 5@10 ؛ مسودتا بيع كل منهما 4.",
       "expectedResult": "لا ينجح الاثنان معًا برصيد-3 ؛ ينجح واحد ويرفض الآخر أو التسلسل المعتمد دون تجاوز؛ يتطلب نطاق تزامن معزولًا.",
       "steps": [
         {
@@ -17271,28 +17911,44 @@
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
-          "action": "في منع السالب ورصيد 5 حاول بيعين متزامنين 4 و 4.",
-          "expected": "لا ينجح الاثنان معًا برصيد-3 ؛ ينجح واحد ويرفض الآخر أو التسلسل المعتمد دون تجاوز؛ يتطلب نطاق تزامن معزولًا.",
+          "action": "جهز المسودتين واجمع هويات البداية ثم حرر طلبي الحفظ من منسق واحد.",
+          "expected": "كل طلب صالح منفردًا؛ لا شراء أو تعديل موازٍ؛ الحاجز يسبق الإرسال.",
           "number": 3,
+          "actual": null,
+          "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
+        },
+        {
+          "action": "اقرأ نتيجتي الحفظ والمستندات الفعلية بعد استقرار الطلبين.",
+          "expected": "بيع واحد محفوظ 4 بتكلفة 40 ، والآخر مرفوض بسبب عدم كفاية الرصيد؛ رسائل النجاح وحدها لا تثبت وجود بيعين.",
+          "number": 4,
+          "actual": null,
+          "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
+        },
+        {
+          "action": "اقرأ الرصيد وكلا العلامتين والمصدر والرقابي مرتين.",
+          "expected": "رصيد 1@10 وقيمة 10 ؛ مستند بيع واحد؛ لا رصيد-3 ولا أثر للطلب المرفوض ولا خصم مكرر.",
+          "number": 5,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
           "action": "أعد قراءة المستند المحفوظ وكارت الصنف والتقرير المرتبط إن كانت الحالة تتطلبه، مع توحيد الفرع والمخزن والتاريخ والوحدة.",
           "expected": "تطابق الأرقام التفصيلية النتيجة المستقلة في الحالة؛ تسجل الفروق كما هي، ولا يعد مجرد فتح التقرير أو وجود صف نجاحًا.",
-          "number": 4,
+          "number": 6,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
           "action": "تحقق من ثبات الصنف والسياق الرقابيين، ثم نفذ تنظيف المستندات المملوكة بالترتيب العكسي للتبعيات وسجل ما تعذر.",
           "expected": "لا تتأثر بيانات غير مستهدفة؛ دليل الفشل وسجل الاسترجاع يبقيان محفوظين إذا لم يتأكد التنظيف، دون حذف بالقوة.",
-          "number": 5,
+          "number": 7,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         }
       ],
-      "openQuestions": [],
+      "openQuestions": [
+        "يلزم تأهيل قبل التشغيل: منسق جلستين؛ إثبات منع السالب؛ قراءة نتيجتي الالتزام الفعليتين"
+      ],
       "automationMethods": [],
       "automationReadiness": null,
       "remainingFinancialOracle": null,
@@ -17318,7 +17974,12 @@
       "historicalStatus": "Not Executed",
       "currentAutomationEvidence": [],
       "historicalEvidence": [],
-      "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات."
+      "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات.",
+      "detailedPreparationStatus": "DETAILED_DESIGN_COMPLETE_NATIVE_ADAPTER_UNQUALIFIED",
+      "nativeQualificationGates": [
+        "منسق جلستين؛ إثبات منع السالب؛ قراءة نتيجتي الالتزام الفعليتين"
+      ],
+      "preparationDetailsSource": "design_details.py"
     },
     {
       "id": "CV2-225",
@@ -17338,7 +17999,7 @@
         "سجل سياسة التكلفة والضريبة ووضع الصرف والوحدة والفترة المالية قبل التنفيذ؛ الترحيل التلقائي معطل في الفرع المملوك إلا إذا كانت الحالة تختبره صراحةً.",
         "نفذ المقارنة تحت متوسط التكلفة وآخر سعر حيث ينطبقان، دون ضرب أبعاد لا تؤثر في الحالة أو إعادة توليفة مكتملة بلا سبب."
       ],
-      "testData": "في جلسات معزولة حاول تعديل مستند أثناء حذفه.",
+      "testData": "المصدر الوحيد شراء 10@10 بلا توابع؛ جلسة تعدل السعر إلى 20 وجلسة تحذف نفس المصدر.",
       "expectedResult": "تنتهي العملية بحالة واحدة متسقة، لا نصف تعديل لمستند محذوف ولا أثر مزدوج؛ سياسة التعارض تحتاج توثيقًا.",
       "steps": [
         {
@@ -17356,29 +18017,50 @@
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
-          "action": "في جلسات معزولة حاول تعديل مستند أثناء حذفه.",
-          "expected": "تنتهي العملية بحالة واحدة متسقة، لا نصف تعديل لمستند محذوف ولا أثر مزدوج؛ سياسة التعارض تحتاج توثيقًا.",
+          "action": "سجل المصدر والرصيد وإصداره إن كان مدعومًا ثم جهز تعديل السعر والحذف لنفس الهوية.",
+          "expected": "لا حذف مستند آخر ولا إنشاء بديل؛ علامتان للطلبين ومصدر واحد.",
           "number": 3,
+          "actual": null,
+          "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
+        },
+        {
+          "action": "حرر الطلبين عند حاجز واحد واقرأ نتيجتيهما ثم الحالة النهائية للمصدر.",
+          "expected": "وثق التسلسل الفعلي أو تعارض الإصدار؛ لا تفترض فائزًا من ترتيب استجابات الشبكة.",
+          "number": 4,
+          "actual": null,
+          "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
+        },
+        {
+          "action": "قارن المصدر بالأثر المالي بعد الاستقرار وأعد القراءة.",
+          "expected": "حذف ناجح نهائيًا:المصدر غائب والكمية 0 ولا أثر شراء يتيم. تعديل ناجح مع رفض الحذف:المصدر 10@20 والرصيد 10@20. رفض العمليتين:المصدر 10@10 والرصيد 10@10. كل فرع مربوط بنتائج الطلبات، وليس اختيارًا حرًا من الرصيد.",
+          "number": 5,
+          "actual": null,
+          "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
+        },
+        {
+          "action": "افحص عدم ظهور المصدر مجددًا أو بقاء أثر جزئي بعد مهلة القراءة المؤهلة.",
+          "expected": "لا إعادة إحياء مستند محذوف بسبب تعديل متأخر ولا رصيد دون مصدر؛ لو ترتيب الالتزام غير قابل للإثبات فالحالة غير محسومة.",
+          "number": 6,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
           "action": "أعد قراءة المستند المحفوظ وكارت الصنف والتقرير المرتبط إن كانت الحالة تتطلبه، مع توحيد الفرع والمخزن والتاريخ والوحدة.",
           "expected": "تطابق الأرقام التفصيلية النتيجة المستقلة في الحالة؛ تسجل الفروق كما هي، ولا يعد مجرد فتح التقرير أو وجود صف نجاحًا.",
-          "number": 4,
+          "number": 7,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         },
         {
           "action": "تحقق من ثبات الصنف والسياق الرقابيين، ثم نفذ تنظيف المستندات المملوكة بالترتيب العكسي للتبعيات وسجل ما تعذر.",
           "expected": "لا تتأثر بيانات غير مستهدفة؛ دليل الفشل وسجل الاسترجاع يبقيان محفوظين إذا لم يتأكد التنظيف، دون حذف بالقوة.",
-          "number": 5,
+          "number": 8,
           "actual": null,
           "executionStatus": "لم ينفذ في نسخة التجهيز الحالية"
         }
       ],
       "openQuestions": [
-        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+        "يلزم تأهيل قبل التشغيل: تنسيق تعديل وحذف لنفس الهوية وعقد نتائج التعارض/الالتزام"
       ],
       "automationMethods": [],
       "automationReadiness": null,
@@ -17405,7 +18087,12 @@
       "historicalStatus": "Not Executed",
       "currentAutomationEvidence": [],
       "historicalEvidence": [],
-      "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات."
+      "evidenceMeaning": "الأدلة التاريخية مستقلة عن هذه النسخة وعن دومين التجهيز؛ لا تنقل نجاحًا أو تفعيل V2 بين البيئات.",
+      "detailedPreparationStatus": "DETAILED_DESIGN_COMPLETE_NATIVE_ADAPTER_UNQUALIFIED",
+      "nativeQualificationGates": [
+        "تنسيق تعديل وحذف لنفس الهوية وعقد نتائج التعارض/الالتزام"
+      ],
+      "preparationDetailsSource": "design_details.py"
     },
     {
       "id": "CV2-226",

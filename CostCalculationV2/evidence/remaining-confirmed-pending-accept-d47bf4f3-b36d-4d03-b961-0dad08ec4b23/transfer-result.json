@@ -1,0 +1,108 @@
+{
+  "costPolicy": "PricesAverage",
+  "code": "1",
+  "decision": "Accepted",
+  "requiresDecision": true,
+  "editable": true,
+  "errorType": "AssertionError",
+  "differences": [
+    "after-decision COST_V2_TEST-store-1-9fa814e5-451 quantity",
+    "after-decision COST_V2_TEST-store-2-9fa814e5-451 quantity",
+    "after-decision COST_V2_TEST-store-2-9fa814e5-451 cost"
+  ],
+  "initialStatus": "Pending",
+  "pendingRule": "User r6: no inventory effect before acceptance; rejection/cancellation does not reverse an earlier stock deduction",
+  "attemptedQuantity": "99",
+  "transferId": "795ae85fad10c9a2",
+  "decisionQuantity": 100,
+  "steps": [
+    {
+      "phase": "before",
+      "derivedInventoryValue": 1000,
+      "actualUnitCost": 10,
+      "expectedUnitCost": "10",
+      "actualQuantity": 100,
+      "expectedQuantity": "100",
+      "warehouse": "source"
+    },
+    {
+      "phase": "before",
+      "derivedInventoryValue": 1000,
+      "actualUnitCost": 20,
+      "expectedUnitCost": "20",
+      "actualQuantity": 50,
+      "expectedQuantity": "50",
+      "warehouse": "destination"
+    },
+    {
+      "phase": "pending",
+      "derivedInventoryValue": 1000,
+      "actualUnitCost": 10,
+      "expectedUnitCost": "10",
+      "actualQuantity": 100,
+      "expectedQuantity": "100",
+      "warehouse": "source"
+    },
+    {
+      "phase": "pending",
+      "derivedInventoryValue": 1000,
+      "actualUnitCost": 20,
+      "expectedUnitCost": "20",
+      "actualQuantity": 50,
+      "expectedQuantity": "50",
+      "warehouse": "destination"
+    },
+    {
+      "phase": "after-decision",
+      "expectedQuantity": "0",
+      "derivedInventoryValue": 1000,
+      "actualUnitCost": 10,
+      "warehouse": "source",
+      "actualQuantity": 100
+    },
+    {
+      "phase": "after-decision",
+      "derivedInventoryValue": 1000,
+      "actualUnitCost": 20,
+      "expectedUnitCost": "13.333333",
+      "actualQuantity": 50,
+      "expectedQuantity": "150",
+      "warehouse": "destination"
+    },
+    {
+      "phase": "repeat-acceptance",
+      "expectedQuantity": "0",
+      "derivedInventoryValue": 0,
+      "actualUnitCost": 10,
+      "warehouse": "source",
+      "actualQuantity": 0
+    },
+    {
+      "phase": "repeat-acceptance",
+      "derivedInventoryValue": 1999.99995,
+      "actualUnitCost": 13.333333,
+      "expectedUnitCost": "13.333333",
+      "actualQuantity": 150,
+      "expectedQuantity": "150",
+      "warehouse": "destination"
+    }
+  ],
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-03: continue isolated cost execution at http://test.plugin-erp.com:2346/#/login after reported cost deployment; preserve isolation, no integration.",
+    "v2Qualified": false,
+    "verificationTarget": "http://test.plugin-erp.com:2346",
+    "origin": "http://test.plugin-erp.com:2346",
+    "deploymentQualification": "User reports expected deployment; runtime behavior and engine/version confirmation remain separate evidence",
+    "deploymentContext": "user-reported-cost-deployment-20261203-port2346",
+    "integrationAuthorized": false
+  },
+  "cleanup": "Dependent journals retained",
+  "repeatAcceptanceAvailable": true,
+  "caseIds": [
+    "CV2-032",
+    "CV2-034",
+    "CV2-036"
+  ],
+  "status": "Incomplete or failed; inspect numerical evidence and error type"
+}

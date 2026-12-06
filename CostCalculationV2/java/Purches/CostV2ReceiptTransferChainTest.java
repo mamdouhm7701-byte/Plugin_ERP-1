@@ -12,13 +12,14 @@ import org.testng.annotations.*;
 
 /** Linked receipt -> genuine Pending -> acceptance -> native receipt deletion.
  * Removing the sole cost source has an explicit unresolved valuation boundary. */
-public final class CostV2ReceiptTransferChainTest {
+public final class CostV2ReceiptTransferChainTest extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     @DataProvider public Object[][] missing()throws Exception{
         return CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"receipt-transfer-source-deletion","receipt-transfer-source-deletion-observed");
     }
     @Test(dataProvider="missing",groups={"cost-v2","receipt-transfer-source-deletion"})
     public void acceptedTransferAndNativeReceiptDeletionPreserveQuantitiesWithoutInventingOrphanCost(String policy)throws Exception{
-        CostV2OwnedCase.runIndirectPendingTransfers(policy,"receipt-transfer-source-deletion",c->{
+        CostV2OwnedCase.runIndirectPendingTransfers(this,policy,"receipt-transfer-source-deletion",c->{
             String id="CV2-230";c.result.put("caseIds",List.of(id));var destination=c.data.store(2);
             var values=c.data.itemValues();values.put("isTaxable",false);values.put("itemTax",0);
             values.put("stores",List.of(CostV2OwnedCase.stock(c.data.store(1),0,0),CostV2OwnedCase.stock(destination,0,0)));
@@ -30,7 +31,7 @@ public final class CostV2ReceiptTransferChainTest {
             var receipts=new CostV2OpeningVoucherWorkflow(c.driver,ref(item),ref(c.data.store(1)),ref(c.data.agent()),c.output);
             c.dependencies.add(receipts);var receipt=receipts.receivePurchase(purchase.id(),"10");
             c.result.put("linkedReceiptBeforeTransfer",receipts.read(receipt));c.snapshot(item,1,"receipt-before-transfer","10","20",id);
-            var transfer=new TransferWorkflow(c.driver,ref(item),"COST_V2_TEST-");c.dependencies.add(transfer);
+            var transfer=new TransferWorkflow(c.driver,ref(item));c.dependencies.add(transfer);
             transfer.transfer(ref(c.data.store(1)),ref(destination),"4");var pending=transfer.readOwnedTransfer();
             if(!"Pending".equals(pending.get("storageTransferStatus"))){observed(c,id,"Creation did not produce genuine Pending; automatic acceptance cannot qualify this chain");return;}
             c.snapshot(item,1,"receipt-transfer-pending-source","10","20",id);c.snapshot(item,2,"receipt-transfer-pending-destination","0","0",id);

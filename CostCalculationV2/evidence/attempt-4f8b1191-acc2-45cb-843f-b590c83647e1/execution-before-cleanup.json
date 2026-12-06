@@ -1,0 +1,20 @@
+{
+  "journal": "a903edda-15e",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-03: continue isolated cost execution at http://test.plugin-erp.com:2346/#/login after reported cost deployment; preserve isolation, no integration.",
+    "v2Qualified": false,
+    "verificationTarget": "http://test.plugin-erp.com:2346",
+    "origin": "http://test.plugin-erp.com:2346",
+    "deploymentQualification": "User reports expected deployment; runtime behavior and engine/version confirmation remain separate evidence",
+    "deploymentContext": "user-reported-cost-deployment-20261203-port2346",
+    "integrationAuthorized": false
+  },
+  "phaseMilliseconds": {},
+  "prefix": "COST_V2_TEST-",
+  "errorType": "TimeoutException",
+  "caseId": "COST-V2-E2E-SMOKE-001",
+  "errorDetail": "java.util.concurrent.TimeoutException\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: org.openqa.selenium.chrome.ChromeDriver\nCommand: [f52196f7af96a2e62846df3717d3490c, get {url=http://test.plugin-erp.com:2346/#/login}]\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 158.0.8127.89, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:63220}, goog:processID: 9764, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:63220/devtoo..., se:cdpVersion: 158.0.8127.89, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: f52196f7af96a2e62846df3717d3490c",
+  "versionEvidence": "Ordinary Test preparation only; V2 qualification not claimed",
+  "status": "Failed \u2013 Automation Issue"
+}

@@ -9,7 +9,8 @@ import org.testng.Assert;
 import org.testng.annotations.*;
 
 /** Discover declared native quantity bounds; never invent a server limit or smallest increment. */
-public final class CostV2QuantityLimitsTest {
+public final class CostV2QuantityLimitsTest extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     @DataProvider public Object[][] missing()throws Exception{
         var rows=new ArrayList<Object[]>();
         for(String id:List.of("CV2-209","CV2-210"))
@@ -19,9 +20,9 @@ public final class CostV2QuantityLimitsTest {
     }
     @Test(dataProvider="missing",groups={"cost-v2","declared-purchase-quantity-limits"})
     public void declaredNativeMaximumAndNextIncrement(String policy,String id)throws Exception{
-        CostV2OwnedCase.run(policy,"quantity-limit-"+id,c->{
+        CostV2OwnedCase.run(this,policy,"quantity-limit-"+id,c->{
             c.result.put("caseIds",List.of(id));var item=c.item("quantity-bound",0,0);
-            String marker="COST_V2_TEST-limit-"+UUID.randomUUID().toString().substring(0,12);
+            String marker="QA-PU-limit-"+UUID.randomUUID().toString().substring(0,12);
             var helper=new CostV2PurchaseGaps(c);var page=helper.draft(item,marker,"1","1");
             var input=CostV2PurchaseNumericControl.input(c.driver,item.name(),"الكمية");
             String maximum=Objects.toString(input.getDomAttribute("max"),""),step=Objects.toString(input.getDomAttribute("step"),"");

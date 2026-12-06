@@ -10,13 +10,14 @@ import org.testng.Assert;
 import org.testng.annotations.*;
 
 /** Only missing checklist journeys; deliberately not a replay of completed smoke/compound cases. */
-public final class CostV2GapCasesTest {
+public final class CostV2GapCasesTest extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     @DataProvider public Object[][] replacement()throws Exception{
         return CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"sales-item-replacement","sales-item-replacement-final");
     }
     @Test(dataProvider="replacement",groups={"cost-v2","sales-item-replacement"})
     public void savedSaleItemReplacementReversesOriginalAndUsesReplacementCost(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"sales-item-replacement",c->{
+        CostV2OwnedCase.run(this,policy,"sales-item-replacement",c->{
             String id="CV2-095";c.result.put("caseIds",List.of(id));var a=c.item("sale-replace-a",100,10);var b=c.item("sale-replace-b",100,30);
             var sales=flow(c,a);var sale=sales.sell("4");var original=sales.readOwned(sale);c.result.put("saleBeforeItemReplacement",original);
             c.snapshot(a,1,"sale-original-item-before-replacement","96","10",id);c.snapshot(b,1,"sale-replacement-item-before","100","30",id);
@@ -52,11 +53,11 @@ public final class CostV2GapCasesTest {
     }
     @Test(dataProvider="policies",groups={"cost-v2","purchase-history-gaps"})
     public void middlePurchaseEdit(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"middle-purchase-edit",c->new CostV2PurchaseGaps(c).middlePurchase(true));
+        CostV2OwnedCase.run(this,policy,"middle-purchase-edit",c->new CostV2PurchaseGaps(c).middlePurchase(true));
     }
     @Test(dataProvider="policies",groups={"cost-v2","purchase-warehouse-replacement"})
     public void purchaseWarehouseReplacementMovesStockOnce(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"purchase-warehouse-replacement",c->{
+        CostV2OwnedCase.run(this,policy,"purchase-warehouse-replacement",c->{
             String id="CV2-078";c.result.put("caseIds",List.of(id));var destination=c.data.store(2);
             var values=c.data.itemValues();values.put("isTaxable",false);values.put("itemTax",0);
             values.put("stores",List.of(CostV2OwnedCase.stock(c.data.store(1),0,0),CostV2OwnedCase.stock(destination,0,0)));
@@ -77,7 +78,7 @@ public final class CostV2GapCasesTest {
     }
     @Test(dataProvider="policies",groups={"cost-v2","repeated-owned-delete"})
     public void repeatedOwnedDeleteDoesNotReverseStockTwice(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"repeated-owned-delete",c->{
+        CostV2OwnedCase.run(this,policy,"repeated-owned-delete",c->{
             String id="CV2-226";c.result.put("caseIds",List.of(id));var item=c.item("repeated-delete",100,10);
             var purchases=new CostV2PurchaseGaps(c);var invoice=purchases.create(item,"10","10",LocalDate.now(ZoneId.of("Africa/Cairo")));
             var owned=c.data.read(invoice);Assert.assertEquals(owned.get("notes"),invoice.name());
@@ -103,7 +104,7 @@ public final class CostV2GapCasesTest {
     }
     @Test(dataProvider="policies",groups={"cost-v2","purchase-dependent-sale-cost"})
     public void purchasePriceEditAfterSale(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"purchase-price-after-sale",c->{
+        CostV2OwnedCase.run(this,policy,"purchase-price-after-sale",c->{
             String id="CV2-051";c.result.put("caseIds",List.of(id,"CV2-074"));var item=c.item("purchase-after-sale",0,0);
             var purchases=new CostV2PurchaseGaps(c);
             var purchase=purchases.create(item,"100","10",LocalDate.now(ZoneId.of("Africa/Cairo")));
@@ -125,11 +126,11 @@ public final class CostV2GapCasesTest {
     }
     @Test(dataProvider="policies",groups={"cost-v2","item-metadata-cost"})
     public void itemDisplayNamePreservesFinancialHistory(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"item-metadata",CostV2ItemMetadata::execute);
+        CostV2OwnedCase.run(this,policy,"item-metadata",CostV2ItemMetadata::execute);
     }
     @Test(dataProvider="policies",groups={"cost-v2","nonstock-document-cost"})
     public void nonStockDocumentsPreservePurchasedCost(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"nonstock-documents",c->{
+        CostV2OwnedCase.run(this,policy,"nonstock-documents",c->{
             c.result.put("caseIds",List.of("CV2-061"));var item=c.item("nonstock",0,0);
             new CostV2PurchaseGaps(c).create(item,"10","10",LocalDate.now(ZoneId.of("Africa/Cairo")));
             var nonStock=flow(c,item);c.result.put("quotation",nonStock.readOwned(nonStock.quote("4")));
@@ -141,27 +142,27 @@ public final class CostV2GapCasesTest {
     }
     @Test(dataProvider="policies",groups={"cost-v2","purchase-history-gaps"})
     public void middlePurchaseDeletion(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"middle-purchase-delete",c->new CostV2PurchaseGaps(c).middlePurchase(false));
+        CostV2OwnedCase.run(this,policy,"middle-purchase-delete",c->new CostV2PurchaseGaps(c).middlePurchase(false));
     }
     @Test(dataProvider="policies",groups={"cost-v2","purchase-line-gaps"})
     public void purchaseLinesRemainIndependent(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"independent-lines",c->new CostV2PurchaseGaps(c).independentLines());
+        CostV2OwnedCase.run(this,policy,"independent-lines",c->new CostV2PurchaseGaps(c).independentLines());
     }
     @Test(dataProvider="policies",groups={"cost-v2","purchase-unsaved-gaps"})
     public void discardedPurchaseEdit(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"discard-purchase-edit",c->new CostV2PurchaseGaps(c).discardAndRecreate(true));
+        CostV2OwnedCase.run(this,policy,"discard-purchase-edit",c->new CostV2PurchaseGaps(c).discardAndRecreate(true));
     }
     @Test(dataProvider="policies",groups={"cost-v2","purchase-unsaved-gaps"})
     public void recreatedPurchase(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"recreate-purchase",c->new CostV2PurchaseGaps(c).discardAndRecreate(false));
+        CostV2OwnedCase.run(this,policy,"recreate-purchase",c->new CostV2PurchaseGaps(c).discardAndRecreate(false));
     }
     @Test(dataProvider="policies",groups={"cost-v2","purchase-duplicate-save"})
     public void doubleSaveCreatesOnePurchase(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"double-save",c->new CostV2PurchaseGaps(c).doubleSave());
+        CostV2OwnedCase.run(this,policy,"double-save",c->new CostV2PurchaseGaps(c).doubleSave());
     }
     @Test(dataProvider="policies",groups={"cost-v2","sales-cost-gaps"})
     public void saleAfterTwoPurchases(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"sale-two-purchases",c->{
+        CostV2OwnedCase.run(this,policy,"sale-two-purchases",c->{
             c.result.put("caseIds",List.of("CV2-088"));var item=c.item("two-purchases",0,0);
             var p=new CostV2PurchaseGaps(c);var day=LocalDate.now(ZoneId.of("Africa/Cairo")).minusDays(2);
             p.create(item,"10","10",day);p.create(item,"10","30",day.plusDays(1));
@@ -172,7 +173,7 @@ public final class CostV2GapCasesTest {
     }
     @Test(dataProvider="policies",groups={"cost-v2","sales-cost-gaps"})
     public void sellEntireBalance(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"sale-entire-balance",c->{
+        CostV2OwnedCase.run(this,policy,"sale-entire-balance",c->{
             c.result.put("caseIds",List.of("CV2-092"));var item=c.item("entire-balance",10,20);
             var flow=flow(c,item);var sale=flow.sell("10");
             c.snapshot(item,1,"entire-balance-sold","0",null,"CV2-092");
@@ -188,7 +189,7 @@ public final class CostV2GapCasesTest {
     }
     @Test(dataProvider="returnLimits",groups={"cost-v2","sales-return-limits"})
     public void rejectReturnAboveOriginalAndRemaining(String policy,String id)throws Exception{
-        CostV2OwnedCase.run(policy,"return-limit-"+id,c->{
+        CostV2OwnedCase.run(this,policy,"return-limit-"+id,c->{
             c.result.put("caseIds",List.of(id));
             var item=c.item("return-limit",100,10);var source=flow(c,item);var sale=source.sell("10");
             var checker=new CostV2ReturnLimits(c.driver,ref(item),ref(c.data.store(1)));c.dependencies.add(checker);
@@ -216,7 +217,7 @@ public final class CostV2GapCasesTest {
         return !"Blocked".equals(row.get("status"));
     }
     static SalesWorkflow flow(CostV2OwnedCase c,PurchaseTestData.Record item){
-        var flow=new SalesWorkflow(c.driver,ref(item),ref(c.data.store(1)),ref(c.data.customer()),ref(c.data.agent(false)),"COST_V2_TEST-");
+        var flow=new SalesWorkflow(c.driver,ref(item),ref(c.data.store(1)),ref(c.data.customer()),ref(c.data.agent(false)));
         c.dependencies.add(flow);return flow;
     }
     static void saleCost(CostV2OwnedCase c,Map<String,Object> saved,String quantity,String cost,String id)throws Exception{

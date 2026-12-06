@@ -12,13 +12,14 @@ import org.testng.annotations.*;
 
 /** One exact owned item identity, four owned warehouses, two sequential owned branch contexts.
  * No transfer between branches and no parallel writers. Uncertain second-branch creation is retained. */
-public final class CostV2BranchIsolationTest {
+public final class CostV2BranchIsolationTest extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     @DataProvider public Object[][] missing()throws Exception{
         return CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"two-branch-owned-cost-isolation","two-branch-isolation-final");
     }
     @Test(dataProvider="missing",groups={"cost-v2","owned-branch-cost-isolation"})
     public void sameOwnedItemKeepsBranchAndWarehouseCostsSeparateAfterSourceEdit(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"two-branch-owned-cost-isolation",c->{
+        CostV2OwnedCase.run(this,policy,"two-branch-owned-cost-isolation",c->{
             c.result.put("caseIds",List.of("CV2-158","CV2-197"));
             var a1=c.data.store(1);var a2=c.data.store(2);var context=new SecondBranch(c);c.dependencies.add(context);
             context.prepare();var b1=context.data.store(1);var b2=context.data.store(2);
@@ -32,7 +33,7 @@ public final class CostV2BranchIsolationTest {
             check(c,c.data,item,a1,"branch-a-first-purchase","10","10");
             context.selectB();
             var second=new CostV2PurchaseLifecycle().openingFollowUp(new PurchaseModulePage(c.driver),context.data,item,
-                    "COST_V2_TEST-branch-b-purchase-"+UUID.randomUUID().toString().substring(0,12),c.output,"20","20",today());
+                    "QA-PU-branch-b-purchase-"+UUID.randomUUID().toString().substring(0,12),c.output,"20","20",today());
             var secondBefore=context.data.read(second);c.result.put("secondBranchPurchase",secondBefore);
             check(c,context.data,item,b1,"branch-b-first-purchase","20","20");
             context.selectA();check(c,c.data,item,a1,"branch-a-after-b-purchase","10","10");
@@ -63,22 +64,25 @@ public final class CostV2BranchIsolationTest {
     }
     private static final class SecondBranch implements AutoCloseable{
         final CostV2OwnedCase c;final BranchProfile first;final Path project=Path.of("").toAbsolutePath();final Path output;
-        BranchProfile second;PurchaseTestData data;String secondPolicy;
+        BranchProfile second;PurchaseTestData data;String secondPolicy;BranchProfileScope selectedScope;
         SecondBranch(CostV2OwnedCase c){this.c=c;first=c.ownedProfile();output=c.output.resolve("second-owned-branch");}
         void prepare()throws Exception{
             secondPolicy=c.policy.equals("LastPrice")?"PricesAverage":"LastPrice";
-            second=SuiteSupport.BusinessBranchPreparation.prepareCostV2(c.driver,
-                    new BusinessRunRequest(ActivityType.PUBLIC,DiscountLevel.TRANSACTION,TaxPolicy.NET_BASED,StocktakingMethod.PERIODIC,false),
-                    project,output,Map.of("costPricePolicy",secondPolicy,"immediatelyUpdateItemBalanceOnSales",true,"immediatelyUpdateItemBalanceOnPurch",true));
+            second=SuiteSupport.CostBranchIsolationSteps.create(
+                    new BusinessRunRequest(ActivityType.PUBLIC,DiscountLevel.TRANSACTION,TaxPolicy.NET_BASED,StocktakingMethod.PERIODIC,false),project,output);
             Assert.assertNotEquals(second.expected().branchId(),first.expected().branchId());
             c.result.put("secondOwnedBranchId",second.expected().branchId());c.result.put("secondOwnedBranchCostPolicy",secondPolicy);c.persist();
             c.driver.get(first.expected().origin()+"/#/");c.driver.navigate().refresh();selectB();
-            data=new PurchaseTestData(c.driver,UUID.randomUUID().toString().substring(0,12),"COST_V2_TEST-");data.beginScenario();
+            data=new PurchaseTestData(c.driver);data.beginScenario();
+            CostScenarioSettings.apply(c.driver,data::call,Map.of("costPricePolicy",secondPolicy,
+                    "immediatelyUpdateItemBalanceOnSales",true,"immediatelyUpdateItemBalanceOnPurch",true),output.resolve("scenario-settings.json"));
         }
         void selectA(){select(first,c.policy);}
         void selectB(){select(Objects.requireNonNull(second),secondPolicy);}
         private void select(BranchProfile profile,String cost){
+            if(selectedScope!=null){selectedScope.close();selectedScope=null;}
             BranchSessionSelector.select(c.driver,profile);
+            if(profile==second)selectedScope=BranchProfileScope.bind(profile);
             Assert.assertEquals(VueComponentAccess.execute(c.driver,"return erpVue.root().$store.getters['app/currentBranch'].costPricePolicy;"),cost);
         }
         public void close()throws Exception{
@@ -91,7 +95,7 @@ public final class CostV2BranchIsolationTest {
                 selectB();if(data!=null)data.deleteOwnedMovements();
                 // All B movements must be known removed before creator A may remove the shared item.
                 selectA();c.data.close();selectB();if(data!=null)data.close();
-                SuiteSupport.BusinessBranchPreparation.cleanupCostV2(c.driver,project,second,output);
+                SuiteSupport.CostBranchIsolationSteps.clean(c.driver,project,second,output);
                 c.result.put("secondBranchCleanup","Completed; B movements, A shared item/masters, B masters, then exact B branch");
                 }
             }catch(Exception|AssertionError failure){problem=failure;c.result.put("secondBranchCleanup","Retained; inspect both original owned journals");}

@@ -4,18 +4,24 @@
   <test name="Offline isolation and calculation contracts">
     <classes>
       <class name="CostCalculationV2.CostOracleTest"/>
+      <class name="CostCalculationV2.CostIntegrityOracleTest"/>
       <class name="CostCalculationV2.OpeningInitializationOracleTest"/>
       <class name="Purches.CostV2FixturePrefixTest"/>
+      <class name="Purches.CostStockCheckpointTest"/>
+      <class name="Purches.CostV2ClassFixturesTest"/>
+      <class name="Purches.CostScenarioSettingsTest"/>
+      <class name="Purches.CostRunExplanationTest"/>
       <class name="Invoice.CostV2SalesPrefixTest"/>
       <class name="StoreTest.CostV2OpeningVoucherPrefixTest"/>
       <class name="SuiteSupport.CostV2SuiteContractTest"/>
+      <class name="SuiteSupport.CostStudioRuntimeTest"/>
+      <class name="SuiteSupport.CostProgressAndArabicTest"/>
       <class name="SuiteSupport.CostV2OpeningSelectionTest"/>
       <class name="Purches.CostV2ExecutionIndexTest"/>
       <class name="SuiteSupport.CostV2TargetTest"/>
       <class name="SuiteSupport.BusinessBranchCleanupTest"/>
       <class name="StoreTest.CostV2AuditPagesTest"/>
       <class name="StoreTest.CostOwnedReferencesTest"/>
-      <class name="SuiteSupport.CostV2PreparationRuntimeTest"/>
       <class name="Purches.CostV2SourceDocumentTest"/>
     </classes>
   </test>

@@ -65,7 +65,7 @@ final class CostOwnedReferences {
                     &&List.of("origin","branchId","endpoint","id","name").stream()
                         .allMatch(key->Objects.equals(row.get(key),master.get(key)))).toList();
             if(!Set.of("Items","Stores").contains(endpoint)||!endpoints.add(endpoint)
-                    ||!name.startsWith("COST_V2_TEST-")||!origin.equals(row.get("origin"))
+                    ||!(name.startsWith("COST_V2_TEST-")||name.startsWith("QA-PU-"))||!origin.equals(row.get("origin"))
                     ||!Objects.equals(branch,row.get("branchId"))||row.get("id")==null
                     ||owners.size()!=1)
                 throw new AssertionError("Borrowed reference differs from original owner/context");

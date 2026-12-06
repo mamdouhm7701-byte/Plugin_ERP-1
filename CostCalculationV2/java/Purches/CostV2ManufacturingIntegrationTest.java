@@ -11,13 +11,14 @@ import org.json.JSONObject;
 import org.testng.annotations.*;
 
 /** Whole owned source/manufacturing/transfer/sale/return/count/price-edit chain, retaining closed audit. */
-public final class CostV2ManufacturingIntegrationTest {
+public final class CostV2ManufacturingIntegrationTest extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     @DataProvider public Object[][] missing()throws Exception{
         return CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"manufacturing-full-history-chain","manufacturing-full-chain-final");
     }
     @Test(dataProvider="missing",groups={"cost-v2","manufacturing-full-history-chain","retained-inventory-audit"})
     public void rawHistoricalPriceChangeReconcilesManufacturingTransferReturnAndExactCount(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"manufacturing-full-history-chain",c->{
+        CostV2OwnedCase.run(this,policy,"manufacturing-full-history-chain",c->{
             String id="CV2-187";c.result.put("caseIds",List.of(id));var raw=c.item("full-chain-raw",0,0);var destination=c.data.store(2);
             var purchases=new CostV2PurchaseGaps(c);var day=LocalDate.now(ZoneId.of("Africa/Cairo"));
             var source=purchases.create(raw,"100","10",day);c.snapshot(raw,1,"raw-purchase-before-full-chain","100","10",id);
@@ -29,13 +30,13 @@ public final class CostV2ManufacturingIntegrationTest {
             var manufacturing=new CostV2WarehouseFlow(c.driver,ref(product),ref(c.data.store(1)),null,CostV2WarehouseFlow.Mode.MANUFACTURING);
             c.dependencies.add(manufacturing);var made=manufacturing.create("10",day);CostV2GapCasesTest.saleCost(c,made,"10","20",id);
             c.snapshot(raw,1,"raw-consumed-once","80","10",id);c.snapshot(product,1,"product-before-transfer","10","20",id);
-            var transfer=new TransferWorkflow(c.driver,ref(product),"COST_V2_TEST-");c.dependencies.add(transfer);
+            var transfer=new TransferWorkflow(c.driver,ref(product));c.dependencies.add(transfer);
             transfer.transfer(ref(c.data.store(1)),ref(destination),"4");c.result.put("ownedProductTransfer",transfer.readOwnedTransfer());
             c.snapshot(product,1,"source-after-transfer","6","20",id);c.snapshot(product,2,"destination-after-transfer","4","20",id);
-            var sales=new SalesWorkflow(c.driver,ref(product),ref(destination),ref(c.data.customer()),ref(c.data.agent(false)),"COST_V2_TEST-");
+            var sales=new SalesWorkflow(c.driver,ref(product),ref(destination),ref(c.data.customer()),ref(c.data.agent(false)));
             c.dependencies.add(sales);var sale=sales.sell("2");CostV2GapCasesTest.saleCost(c,sales.readOwned(sale),"2","20",id);
             c.snapshot(product,2,"destination-after-sale","2","20",id);
-            var returns=new SalesWorkflow(c.driver,ref(product),ref(destination),ref(c.data.customer()),ref(c.data.agent(false)),"COST_V2_TEST-");
+            var returns=new SalesWorkflow(c.driver,ref(product),ref(destination),ref(c.data.customer()),ref(c.data.agent(false)));
             c.dependencies.add(returns);var returned=returns.returnPart(sale,"1");CostV2GapCasesTest.saleCost(c,returns.readOwned(returned),"1","20",id);
             c.snapshot(product,2,"destination-after-return","3","20",id);
             // Exact count adds no surplus/shortage valuation assumption to this historical integration case.

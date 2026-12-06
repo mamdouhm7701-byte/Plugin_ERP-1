@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="06 — الضرائب والخصومات والمصاريف" parallel="none" data-provider-thread-count="1">
+  <test name="Entered price100 tax cost examples">
+    <classes>
+      <class name="Purches.CostV2TaxPurchaseTest">
+        <methods>
+          <include name="enteredHundredSeparatesTaxFromInventoryCost" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Included price fractional cost display">
+    <classes>
+      <class name="Purches.CostV2TaxPurchaseTest">
+        <methods>
+          <include name="includedPriceFractionIsRoundedForDisplay" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Mixed item tax rates preserve independent cost">
+    <classes>
+      <class name="Purches.CostV2TaxPurchaseTest">
+        <methods>
+          <include name="mixedItemRatesPreserveIndependentCosts" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Tax purchase sale and linked return cost">
+    <classes>
+      <class name="Purches.CostV2TaxPurchaseTest">
+        <methods>
+          <include name="taxPurchaseSaleAndReturnPreserveNetInventoryCost" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Included purchase discount preserves inventory cost">
+    <classes>
+      <class name="Purches.CostV2TaxPurchaseTest">
+        <methods>
+          <include name="includedPriceDiscountLeavesTaxExclusiveInventoryCostUnchanged" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Tax policies keep purchase inventory cost independent of discount">
+    <classes>
+      <class name="Purches.CostV2TaxPurchaseTest">
+        <methods>
+          <include name="allTaxPoliciesKeepPurchaseCostIndependentOfDiscount" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Native purchase expenses allocated by line value">
+    <classes>
+      <class name="Purches.CostV2PurchaseExpensesTest">
+        <methods>
+          <include name="additionalPurchaseExpenseIsAllocatedByLineValue" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Owned historical tax policy native transition study">
+    <classes>
+      <class name="Purches.CostV2TaxPolicyStudyTest">
+        <methods>
+          <include name="observeNativeTaxPolicyChangeAfterTaxablePurchaseThroughVerifiedTransition" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+</suite>

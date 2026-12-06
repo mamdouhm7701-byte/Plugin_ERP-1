@@ -1,0 +1,451 @@
+{
+  "costPolicy": "LastPrice",
+  "fixtureLifecycle": "PurchaseScenarioTest",
+  "discountLevel": "TRANSACTION",
+  "transferAcceptanceRequired": false,
+  "codeFingerprintEvidence": "target/cost-v2-workspace/runs/650f6070-0843-4fcc-ac2e-86f8d9b90aa3/code-fingerprint.json",
+  "errorType": "AssertionError",
+  "differences": [
+    "zero-quantity invalid document saved",
+    "zero-quantity document identities changed",
+    "mixed-valid-invalid invalid document saved",
+    "mixed-valid-invalid document identities changed",
+    "mixed-valid-invalid-valid-line-atomic stock/cost"
+  ],
+  "ownedBranchProfile": "business-36fd4734b0873f28",
+  "steps": [
+    {
+      "phase": "zero-quantity",
+      "visibleLine": {
+        "الاجمالى": "0",
+        "الباركود": "STe4be06f173b24dee913d08652574eeeb",
+        "الوحدة": "",
+        "الكمية": "0",
+        "سعر الشراء": "20",
+        "الاسم": "QA-PU-case-2-remaining-zero-quantity-e36b8621-131"
+      },
+      "rejected": false,
+      "documentIdentityMismatch": true,
+      "attemptedQuantity": "0",
+      "attemptedPrice": "20",
+      "capturedSaves": [{
+        "endpoint": "Purchases",
+        "id": "169632934870e9c3",
+        "values": {
+          "transactionSource": "web",
+          "agentId": "b77b78a2d237b1b0",
+          "notes": "QA-PU-invalid-ff61cb51-b30",
+          "payments": [],
+          "taxes": [],
+          "transactionTime": "17:35:59",
+          "paymentType": "Credit",
+          "discountPercentage": 0,
+          "total": 0,
+          "isPosted": false,
+          "lines": [{
+            "discountPercentage": "0.00",
+            "itemId": "9c1b40c613324bf7",
+            "attachmentDetails": [],
+            "lineSerial": 1,
+            "total": 0,
+            "quantity": "0",
+            "price": "20",
+            "costPrice": 10,
+            "unitId": "0213ca4b776d8d3d",
+            "net": 0,
+            "storeId": "5278c30ea2de546b",
+            "discountValue": 0
+          }],
+          "net": 0,
+          "costCenters": [],
+          "branchId": "283b399c1a245f71",
+          "totalTaxes": 0,
+          "dealerId": "337ca208bc571644",
+          "storeId": "5278c30ea2de546b",
+          "transactionDate": "2026-12-05",
+          "transactionType": "purch",
+          "transactionChannel": "normal",
+          "onTheFlyDealerName": "",
+          "paid": 0,
+          "isOffline": false,
+          "discountValue": 0,
+          "netBeforeTaxes": 0,
+          "expenses": [],
+          "isComplete": false
+        }
+      }],
+      "saveErrors": "[]",
+      "numericalStatus": "Mismatch",
+      "nativeQuantity": {
+        "requested": "0",
+        "visible": "0",
+        "min": "",
+        "max": "",
+        "validationMessage": "",
+        "step": "",
+        "type": "number"
+      },
+      "nativePrice": {
+        "requested": "20",
+        "visible": "20",
+        "min": "",
+        "max": "",
+        "validationMessage": "",
+        "step": "",
+        "type": "number"
+      },
+      "caseIds": [
+        "CV2-205",
+        "CV2-064",
+        "CV2-193"
+      ],
+      "nativeSaveDisabled": false
+    },
+    {
+      "phase": "zero-quantity-unchanged-stock",
+      "derivedInventoryValue": 100,
+      "itemId": "9c1b40c613324bf7",
+      "actualUnitCost": 10,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "10",
+      "actualQuantity": 10,
+      "expectedQuantity": "10",
+      "caseIds": [
+        "CV2-205",
+        "CV2-064",
+        "CV2-193"
+      ],
+      "warehouse": 1
+    },
+    {
+      "phase": "negative-quantity",
+      "visibleLine": {
+        "الاجمالى": "-20",
+        "الباركود": "STff14ead0dc7642af9245e997ea638504",
+        "الوحدة": "",
+        "الكمية": "-1",
+        "سعر الشراء": "20",
+        "الاسم": "QA-PU-case-2-remaining-negative-quantity-e36b8621-131"
+      },
+      "numericalStatus": "Matched",
+      "rejected": true,
+      "nativeQuantity": {
+        "requested": "-1",
+        "visible": "-1",
+        "min": "",
+        "max": "",
+        "validationMessage": "",
+        "step": "",
+        "type": "number"
+      },
+      "nativePrice": {
+        "requested": "20",
+        "visible": "20",
+        "min": "",
+        "max": "",
+        "validationMessage": "",
+        "step": "",
+        "type": "number"
+      },
+      "caseIds": [
+        "CV2-206",
+        "CV2-064",
+        "CV2-193"
+      ],
+      "attemptedQuantity": "-1",
+      "nativeSaveDisabled": false,
+      "attemptedPrice": "20",
+      "capturedSaves": [],
+      "saveErrors": "[]"
+    },
+    {
+      "phase": "negative-quantity-unchanged-stock",
+      "derivedInventoryValue": 100,
+      "itemId": "055f7346fb26e90d",
+      "actualUnitCost": 10,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "10",
+      "actualQuantity": 10,
+      "expectedQuantity": "10",
+      "caseIds": [
+        "CV2-206",
+        "CV2-064",
+        "CV2-193"
+      ],
+      "warehouse": 1
+    },
+    {
+      "phase": "negative-price",
+      "visibleLine": {
+        "الاجمالى": "-1",
+        "الباركود": "STd736c9af41ae471c82f9d739ef3c86d4",
+        "الوحدة": "",
+        "الكمية": "1",
+        "سعر الشراء": "-1",
+        "الاسم": "QA-PU-case-2-remaining-negative-price-e36b8621-131"
+      },
+      "numericalStatus": "Matched",
+      "rejected": true,
+      "nativeQuantity": {
+        "requested": "1",
+        "visible": "1",
+        "min": "",
+        "max": "",
+        "validationMessage": "",
+        "step": "",
+        "type": "number"
+      },
+      "nativePrice": {
+        "requested": "-1",
+        "visible": "-1",
+        "min": "",
+        "max": "",
+        "validationMessage": "",
+        "step": "",
+        "type": "number"
+      },
+      "caseIds": [
+        "CV2-207",
+        "CV2-064",
+        "CV2-193"
+      ],
+      "attemptedQuantity": "1",
+      "nativeSaveDisabled": false,
+      "attemptedPrice": "-1",
+      "capturedSaves": [],
+      "saveErrors": "[]"
+    },
+    {
+      "phase": "negative-price-unchanged-stock",
+      "derivedInventoryValue": 100,
+      "itemId": "3cdaca7635c54d29",
+      "actualUnitCost": 10,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "10",
+      "actualQuantity": 10,
+      "expectedQuantity": "10",
+      "caseIds": [
+        "CV2-207",
+        "CV2-064",
+        "CV2-193"
+      ],
+      "warehouse": 1
+    },
+    {
+      "phase": "nonnumeric-quantity",
+      "visibleLine": {
+        "الاجمالى": "0",
+        "الباركود": "ST94c6d951b2d0447dad1471bc4b19a8aa",
+        "الوحدة": "",
+        "الكمية": "0",
+        "سعر الشراء": "20",
+        "الاسم": "QA-PU-case-2-remaining-nonnumeric-quantity-e36b8621-131"
+      },
+      "numericalStatus": "Matched",
+      "rejected": true,
+      "nativeQuantity": {
+        "requested": "abc",
+        "visible": "0",
+        "min": "",
+        "max": "",
+        "validationMessage": "",
+        "step": "",
+        "type": "number"
+      },
+      "nativePrice": {
+        "requested": "20",
+        "visible": "20",
+        "min": "",
+        "max": "",
+        "validationMessage": "",
+        "step": "",
+        "type": "number"
+      },
+      "caseIds": [
+        "CV2-218",
+        "CV2-064",
+        "CV2-193"
+      ],
+      "attemptedQuantity": "abc",
+      "nativeSaveDisabled": false,
+      "attemptedPrice": "20",
+      "capturedSaves": [],
+      "saveErrors": "[{\"type\":\"https://tools.ietf.org/html/rfc9110#section-15.5.1\",\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"command\":[\"The command field is required.\"],\"$.lines[0].quantity\":[\"The JSON value could not be converted to System.Decimal. Path: $.lines[0].quantity | LineNumber: 0 | BytePositionInLine: 735.\"]},\"traceId\":\"00-06a2303a36bd0eb23f25bac4d6c59699-a3f883b8e80db1d4-01\"}]"
+    },
+    {
+      "phase": "nonnumeric-quantity-unchanged-stock",
+      "derivedInventoryValue": 100,
+      "itemId": "1d11a0bd5e790646",
+      "actualUnitCost": 10,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "10",
+      "actualQuantity": 10,
+      "expectedQuantity": "10",
+      "caseIds": [
+        "CV2-218",
+        "CV2-064",
+        "CV2-193"
+      ],
+      "warehouse": 1
+    },
+    {
+      "phase": "mixed-valid-invalid",
+      "visibleLine": {
+        "الاجمالى": "0",
+        "الباركود": "STd5863e197386486598fe48eaeba65fbf",
+        "الوحدة": "",
+        "الكمية": "0",
+        "سعر الشراء": "20",
+        "الاسم": "QA-PU-case-2-remaining-mixed-valid-invalid-e36b8621-131"
+      },
+      "rejected": false,
+      "documentIdentityMismatch": true,
+      "attemptedQuantity": "0",
+      "attemptedPrice": "20",
+      "capturedSaves": [{
+        "endpoint": "Purchases",
+        "id": "a10bdaa9d41406b7",
+        "values": {
+          "transactionSource": "web",
+          "agentId": "b77b78a2d237b1b0",
+          "notes": "QA-PU-invalid-0f27ed56-c50",
+          "payments": [],
+          "taxes": [],
+          "transactionTime": "17:36:46",
+          "paymentType": "Credit",
+          "discountPercentage": 0,
+          "total": 40,
+          "isPosted": false,
+          "lines": [
+            {
+              "discountPercentage": "0.00",
+              "itemId": "7ea1f44fb589eac4",
+              "attachmentDetails": [],
+              "lineSerial": 1,
+              "total": 0,
+              "quantity": "0",
+              "price": "20",
+              "costPrice": 10,
+              "unitId": "0213ca4b776d8d3d",
+              "net": 0,
+              "storeId": "5278c30ea2de546b",
+              "discountValue": 0
+            },
+            {
+              "discountPercentage": "0.00",
+              "itemId": "ae07f114bdae7fa0",
+              "attachmentDetails": [],
+              "lineSerial": 2,
+              "total": 40,
+              "quantity": "2",
+              "price": "20",
+              "costPrice": 10,
+              "unitId": "0213ca4b776d8d3d",
+              "net": 40,
+              "storeId": "5278c30ea2de546b",
+              "discountValue": 0
+            }
+          ],
+          "net": 40,
+          "costCenters": [],
+          "branchId": "283b399c1a245f71",
+          "totalTaxes": 0,
+          "dealerId": "337ca208bc571644",
+          "storeId": "5278c30ea2de546b",
+          "transactionDate": "2026-12-05",
+          "transactionType": "purch",
+          "transactionChannel": "normal",
+          "onTheFlyDealerName": "",
+          "paid": 0,
+          "isOffline": false,
+          "discountValue": 0,
+          "netBeforeTaxes": 40,
+          "expenses": [],
+          "isComplete": false
+        }
+      }],
+      "saveErrors": "[]",
+      "numericalStatus": "Mismatch",
+      "nativeQuantity": {
+        "requested": "0",
+        "visible": "0",
+        "min": "",
+        "max": "",
+        "validationMessage": "",
+        "step": "",
+        "type": "number"
+      },
+      "nativePrice": {
+        "requested": "20",
+        "visible": "20",
+        "min": "",
+        "max": "",
+        "validationMessage": "",
+        "step": "",
+        "type": "number"
+      },
+      "caseIds": [
+        "CV2-220",
+        "CV2-064",
+        "CV2-193"
+      ],
+      "nativeSaveDisabled": false
+    },
+    {
+      "phase": "mixed-valid-invalid-unchanged-stock",
+      "derivedInventoryValue": 100,
+      "itemId": "7ea1f44fb589eac4",
+      "actualUnitCost": 10,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "10",
+      "actualQuantity": 10,
+      "expectedQuantity": "10",
+      "caseIds": [
+        "CV2-220",
+        "CV2-064",
+        "CV2-193"
+      ],
+      "warehouse": 1
+    },
+    {
+      "phase": "mixed-valid-invalid-valid-line-atomic",
+      "derivedInventoryValue": 240,
+      "itemId": "ae07f114bdae7fa0",
+      "actualUnitCost": 20,
+      "numericalStatus": "Mismatch",
+      "expectedUnitCost": "10",
+      "actualQuantity": 12,
+      "expectedQuantity": "10",
+      "caseIds": ["CV2-220"],
+      "warehouse": 1
+    }
+  ],
+  "taxPolicy": "NetBased",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-03: continue isolated cost execution at http://test.plugin-erp.com:2346/#/login after reported cost deployment; preserve isolation, no integration.",
+    "v2Qualified": false,
+    "verificationTarget": "http://test.plugin-erp.com:2346",
+    "origin": "http://test.plugin-erp.com:2346",
+    "deploymentQualification": "User reports expected deployment; runtime behavior and engine/version confirmation remain separate evidence",
+    "deploymentContext": "user-reported-cost-deployment-20261203-port2346",
+    "integrationAuthorized": false
+  },
+  "scenario": "purchase-inputs",
+  "cleanup": "Original purchase class cleanup owns journaled records",
+  "ownedBranchId": "283b399c1a245f71",
+  "directPurchases": true,
+  "caseIds": [
+    "CV2-205",
+    "CV2-206",
+    "CV2-207",
+    "CV2-218",
+    "CV2-220",
+    "CV2-064",
+    "CV2-193"
+  ],
+  "runEvidence": "target/cost-v2-workspace/runs/650f6070-0843-4fcc-ac2e-86f8d9b90aa3",
+  "directSales": true,
+  "purchaseCostsEnabled": false,
+  "status": "Incomplete or failed; inspect per-phase evidence"
+}

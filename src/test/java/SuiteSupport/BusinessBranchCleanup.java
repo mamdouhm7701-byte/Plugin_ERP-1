@@ -37,10 +37,6 @@ final class BusinessBranchCleanup {
     }
 
     static List<String> pendingRecoveryFiles(Path project, String branchId) throws Exception {
-        return pendingRecoveryFiles(project,branchId,null);
-    }
-
-    static List<String> pendingRecoveryFiles(Path project,String branchId,String origin) throws Exception {
         var pending = new ArrayList<String>();
         Path target = project.resolve("target");
         if (!Files.isDirectory(target)) return pending;
@@ -70,7 +66,7 @@ final class BusinessBranchCleanup {
                     for (var file : files.filter(p -> p.toString().endsWith(".json")).toList()) {
                         String text = Files.readString(file);
                         var rows = new JSONArray(text);
-                        if (!rows.isEmpty() && text.contains(branchId) && !knownForeignCostJournal(rows,branchId,origin,directory.getFileName().toString()))
+                        if (!rows.isEmpty() && text.contains(branchId))
                             pending.add(project.relativize(file).toString().replace('\\', '/'));
                     }
                 }
@@ -79,29 +75,8 @@ final class BusinessBranchCleanup {
         return pending.stream().sorted().toList();
     }
 
-    // Only direct, unprofiled Cost rows with a verified different authorized cost origin
-    // are disjoint. Unknown/legacy/nested profile and HR owner references remain blocking.
-    private static boolean knownForeignCostJournal(JSONArray rows,String branchId,String origin,String folder) {
-        if(origin==null||!Set.of(CostV2Target.ORDINARY_TEST_ORIGIN,CostV2Target.HISTORICAL_ORIGIN).contains(origin))return false;
-        for(Object value:rows){
-            if(!(value instanceof JSONObject row)||!branchId.equals(row.optString("branchId"))
-                    ||!row.keySet().equals(Set.of("branchId","origin","name","endpoint","id","values"))
-                    ||!knownCostOwnership(row,folder)||row.has("_branchProfile")
-                    ||!Set.of(CostV2Target.ORDINARY_TEST_ORIGIN,CostV2Target.HISTORICAL_ORIGIN).contains(row.optString("origin"))
-                    ||origin.equals(row.optString("origin")))return false;
-        }
-        return true;
-    }
-
-    private static boolean knownCostOwnership(JSONObject row,String folder) {
-        return row.optString("name").startsWith("COST_V2_TEST-")
-                || (folder.equals("inventory-audit-documents")
-                    && row.optString("endpoint").equals("Stocktakings")
-                    && row.optString("name").matches("QA-BD-cost-v2-(MATCH|SURPLUS|SHORTAGE)-[a-f0-9-]+"));
-    }
-
     static void recordPending(Path project, BranchProfile profile, Path output) throws Exception {
-        var pending = pendingRecoveryFiles(project, profile.expected().branchId(),profile.expected().origin());
+        var pending = pendingRecoveryFiles(project, profile.expected().branchId());
         if (pending.isEmpty()) return;
         Files.createDirectories(output);
         Files.writeString(
@@ -131,7 +106,7 @@ final class BusinessBranchCleanup {
                 || !profile.expected().origin().equals(state.optString("origin")))
             throw new IllegalStateException("Branch cleanup registry identity mismatch");
         if ("DELETED".equals(state.optString("status"))) return;
-        var pending = pendingRecoveryFiles(project, id,profile.expected().origin());
+        var pending = pendingRecoveryFiles(project, id);
         if (!pending.isEmpty()) {
             Files.createDirectories(output);
             Files.writeString(

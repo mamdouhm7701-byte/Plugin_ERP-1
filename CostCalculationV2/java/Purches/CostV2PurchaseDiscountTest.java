@@ -7,16 +7,17 @@ import org.testng.Assert;
 import org.testng.annotations.*;
 
 /** User-confirmed rule: a purchase discount changes invoice amounts, never inventory unit cost. */
-public final class CostV2PurchaseDiscountTest {
+public final class CostV2PurchaseDiscountTest extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     @DataProvider public Object[][] itemDiscount()throws Exception{
         return CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"item-discount-inventory","item-discount-final");
     }
     @Test(dataProvider="itemDiscount",groups={"cost-v2","purchase-item-discount-inventory"})
     public void itemDiscountLeavesInventoryUnitCostUnchanged(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"item-discount-inventory",Plugin_ERP.BranchProfiles.BranchPolicies.TaxPolicy.NET_BASED,
+        CostV2OwnedCase.run(this,policy,"item-discount-inventory",Plugin_ERP.BranchProfiles.BranchPolicies.TaxPolicy.NET_BASED,
                 Plugin_ERP.BranchProfiles.BranchPolicies.DiscountLevel.ITEMS,c->{
             String id="CV2-076";c.result.put("caseIds",List.of(id));var item=c.item("item-discount",0,0);
-            String marker="COST_V2_TEST-item-discount-"+UUID.randomUUID().toString().substring(0,12);
+            String marker="QA-PU-item-discount-"+UUID.randomUUID().toString().substring(0,12);
             var page=new CostV2PurchaseGaps(c).draft(item,marker,"10","100");
             var headers=c.driver.findElements(org.openqa.selenium.By.cssSelector("form table thead th")).stream()
                     .filter(org.openqa.selenium.WebElement::isDisplayed).map(e->e.getDomProperty("textContent").trim()).toList();
@@ -45,11 +46,11 @@ public final class CostV2PurchaseDiscountTest {
     @Test(dataProvider="missing",groups={"cost-v2","purchase-discount-inventory"})
     @SuppressWarnings("unchecked")
     public void invoiceDiscountDoesNotReduceEitherItemInventoryCost(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"invoice-discount-inventory",c->{
+        CostV2OwnedCase.run(this,policy,"invoice-discount-inventory",c->{
             String id="CV2-077";c.result.put("caseIds",List.of(id));
             c.result.put("confirmedRule","User2026-12-02: purchase discount does not change inventory cost. No proportional inventory discount allocation.");
             var a=c.item("discount-a",0,0);var b=c.item("discount-b",0,0);
-            String marker="COST_V2_TEST-discount-"+UUID.randomUUID().toString().substring(0,12);
+            String marker="QA-PU-discount-"+UUID.randomUUID().toString().substring(0,12);
             var page=new CostV2PurchaseGaps(c).draft(a,marker,"10","10");
             page.puAddPicker(b.name());page.puQuantity(b.name(),"5");page.puSetLine(b.name(),"سعر الشراء","20");
             var limit=page.puUserDiscountLimit();c.result.put("observedUserDiscountLimit",limit);

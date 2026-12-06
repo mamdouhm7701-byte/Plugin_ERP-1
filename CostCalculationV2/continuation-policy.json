@@ -1,0 +1,6 @@
+{
+  "origin": "http://test.plugin-erp.com:2346",
+  "continuePastRetainedCleanup": true,
+  "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+  "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+}

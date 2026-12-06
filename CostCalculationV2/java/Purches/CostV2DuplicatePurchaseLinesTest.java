@@ -8,16 +8,17 @@ import org.testng.Assert;
 import org.testng.annotations.*;
 
 /** Duplicate item selection, explicit final quantities and one aggregate stock effect. */
-public final class CostV2DuplicatePurchaseLinesTest {
+public final class CostV2DuplicatePurchaseLinesTest extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     @DataProvider public Object[][] missing()throws Exception{
         return CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"duplicate-purchase-item","duplicate-item-final");
     }
     @Test(dataProvider="missing",groups={"cost-v2","duplicate-purchase-item"})
     @SuppressWarnings("unchecked")
     public void duplicateItemSelectionHasOneAggregateQuantityAndValue(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"duplicate-purchase-item",c->{
+        CostV2OwnedCase.run(this,policy,"duplicate-purchase-item",c->{
             String id="CV2-213";c.result.put("caseIds",List.of(id));var item=c.item("duplicate-item",0,0);
-            String marker="COST_V2_TEST-duplicate-item-"+UUID.randomUUID().toString().substring(0,12);
+            String marker="QA-PU-duplicate-item-"+UUID.randomUUID().toString().substring(0,12);
             var page=new CostV2PurchaseGaps(c).draft(item,marker,"2","10");page.puAddPicker(item.name());
             var rows=c.driver.findElements(By.xpath("//form//tbody/tr[.//td[contains(normalize-space(),'"+item.name()+"')]]"))
                     .stream().filter(WebElement::isDisplayed).toList();

@@ -20,8 +20,8 @@ final class CostV2ExecutionIndex {
                 }
                 if(!policy.equals(result.optString("costPolicy"))||!scenario.equals(result.optString("scenario")))continue;
                 var target=result.optJSONObject("executionTarget");
-                if(target!=null&&!target.similar(SuiteSupport.CostV2Target.configuration()))continue;
-                if(target==null&&!SuiteSupport.CostV2Target.HISTORICAL_ORIGIN.equals(SuiteSupport.CostV2Target.origin()))continue;
+                if(target!=null&&!target.similar(SuiteSupport.CostV2Target.executionConfiguration()))continue;
+                if(target==null&&!SuiteSupport.CostV2Target.HISTORICAL_ORIGIN.equals(SuiteSupport.CostV2Target.executionConfiguration().getString("origin")))continue;
                 for(Object value:result.optJSONArray("steps")==null?new org.json.JSONArray():result.getJSONArray("steps")) {
                     var step=(JSONObject)value;
                     if(terminalPhase.equals(step.optString("phase"))&&step.has("numericalStatus"))return true;
@@ -39,7 +39,7 @@ final class CostV2ExecutionIndex {
     private static boolean excludedPartial(Path evidence,String scenario,String policy)throws Exception{
         Path file=evidence.resolve("execution-exclusions-r6.json");if(!Files.isRegularFile(file))return false;
         var entries=new JSONObject(Files.readString(file)).getJSONArray("exclusions");
-        var target=SuiteSupport.CostV2Target.configuration();
+        var target=SuiteSupport.CostV2Target.executionConfiguration();
         for(Object row:entries){var entry=(JSONObject)row;
             if(scenario.equals(entry.getString("scenario"))&&policy.equals(entry.getString("policy"))
                     &&target.getString("origin").equals(entry.getString("origin"))&&target.getString("mode").equals(entry.getString("mode"))){

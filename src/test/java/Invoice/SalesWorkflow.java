@@ -89,13 +89,15 @@ public final class SalesWorkflow implements AutoCloseable {
             page.slClearChoice("قوائم الأسعار");
         salesTax = TestSupport.SalesTaxProfile.capture(driver);
         page.slNotes(marker);
+        if(date!=null&&!new Plugin_ERP.Util.AppDatePicker(driver).selectField("date",date.toString()))
+            throw new org.testng.SkipException("Native sales creation date is unavailable; no forced date mutation");
         page.slAddPicker(item.name());
         page.slQuantity(item.name(), quantity);
         page.slSetLine(item.name(), "السعر", "100");
-        if(date!=null&&!new Plugin_ERP.Util.AppDatePicker(driver).selectField("date",date.toString()))
-            throw new org.testng.SkipException("Native sales creation date is unavailable; no forced date mutation");
         page.slWaitNet(
                 net(new BigDecimal(quantity).multiply(new BigDecimal("100")).toPlainString()));
+        if(date!=null)Assert.assertEquals(new Plugin_ERP.Util.AppDatePicker(driver).fieldValue("date"),
+                date.toString(),"Native sale draft must retain its requested date after line entry");
     }
 
     /** Explicit negative-stock rejection using the same native draft and durable capture owner. */

@@ -1,0 +1,11 @@
+{
+  "stocktakingMethod": "Periodic",
+  "discountLevel": "Transaction",
+  "immediatelyUpdateItemBalanceOnSales": false,
+  "additionalTaxPercentage": 0,
+  "costPricePolicy": "PricesAverage",
+  "immediatelyUpdateItemBalanceOnPurch": false,
+  "enableAdditionalTax": false,
+  "activityType": "Public",
+  "taxPolicy": "NetBased"
+}

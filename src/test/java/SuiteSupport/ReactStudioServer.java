@@ -163,7 +163,7 @@ public final class ReactStudioServer {
     private synchronized JSONObject start(JSONObject input) throws IOException {
         if (Boolean.getBoolean("costv2.localOnly")
                 && (!"local".equals(input.optString("mode", "local"))
-                        || !"suites/features/cost-stock-v2-testng.xml".equals(input.optString("suite"))))
+                        || !RunCodeFingerprint.isCostV2Path(input.optString("suite"))))
             throw new IllegalArgumentException("الوضع المحلي للتكلفة يسمح بحزمة Cost & Stock V2 فقط");
         if (!Set.of("local", "github").contains(input.optString("mode", "local")))
             throw new IllegalArgumentException("اختار تشغيل محلي أو GitHub");

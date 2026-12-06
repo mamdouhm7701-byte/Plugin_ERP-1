@@ -294,7 +294,7 @@ final class StudioRunHistory {
     }
 
     static boolean scopedCostRequest(JSONObject request) {
-        return RunCodeFingerprint.COST_V2_LEVEL.equals(request.optString("level"))
+        return RunCodeFingerprint.isCostV2Level(request.optString("level"))
                 && List.of("costV2TestNames", "costV2OpeningPaths", "costV2PurchaseConfigurations",
                         "costV2PurchaseScope", "costV2OpeningRecipes").stream().anyMatch(request::has);
     }

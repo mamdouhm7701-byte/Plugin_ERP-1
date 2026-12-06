@@ -1,3 +1,52 @@
+# Latest evidence review — 2026-12-06
+
+- Latest actual run: `650f6070-0843-4fcc-ac2e-86f8d9b90aa3`; completed 2026-12-05 19:35 Cairo after an existing stop request. Business invocations: 36 passed, 21 failed, 24 skipped. Configuration entries are excluded from these counts. `cleaned=false`, exit2; all original evidence/journals preserved.
+- No Java process was running at review. Standard Cost Studio launcher (`scripts/Start-ERPStudio.ps1 -CostV2`, same script used by `Start-CostV2-Studio.cmd`) rebuilt with skipTests and opened the current reporting classes. Authenticated local state confirmed workspaceBusy=false, cleanupOpen=false, activeRun=null. No live test, external cleanup, merge, commit or push started.
+- Remaining work: triage only exact failed/skipped policy/variant selections, preserving the 36 successful invocations. Failures span lifecycle, sales edits, rejected purchase inputs, return mutations/limits, fractional/free purchase, discarded edits, nonstock documents, post-sale purchase price edits, repeated deletion, unit replacement and indirect-chain CV2-229. Network/browser setup also blocked skips; date-control and partial native-action qualifications remain explicit. Repeated purchase delete recorded500; CV2-101 evidence records a return changing from4 to11. These need scoped diagnosis against intended rules; no blanket cost-engine defect conclusion.
+- Current settings evidence: NetBased starting tax policy, transaction discount level, periodic stocktaking, Public activity; method-level tax changes remain distinct. No claim of all-policy qualification. HEAD unchanged at `dcb9929b2eaf20c79761813bb3e667659def0afe`; repository baseline not advanced and unrelated dirty changes preserved.
+
+---
+
+# Current handover — 2026-12-05: Cost runtime and shared reporting
+
+This section supersedes conflicting older runtime/layout/count/stop statements below. Older material remains historical evidence. Read `../AGENTS.md`, `../docs/project/SYNC_STATE.json` and `CONTINUATION_R6.md` before continuing.
+
+## Workspace and boundaries
+- Work in `G:\مشاريعى\Plugin_ERP`, not the former Desktop backup. Branch `codex/verified-migration-20261203`, HEAD `dcb9929b2eaf20c79761813bb3e667659def0afe` at handover. There are substantial uncommitted/untracked changes from the ongoing task; preserve them. This handover is not a commit or source baseline advancement.
+- Cost catalogue/Studio stay separate and opt-in; actual execution/data/sharing/protection/cleanup use the original project module lifecycles. Do not recreate Cost browser owners, fixture managers or new guards. No merge, commit, push or CI is authorized by this handover. Do not change credentials or erase journals/results.
+- Reporting changes described below are explicitly authorized shared-project changes, not a Cost-suite integration. Do not describe all framework source as byte-identical to the original: shared report observation/presentation was intentionally updated.
+
+## Implemented and locally verified
+- 108 native method families /43 classes remain; these are source coverage counts, not passed invocations or a claim of full qualification. Purchase methods use PurchaseScenarioTest; inventory uses StoreScenarioTest. Historical CostV2Session/CostV2ClassFixtures ownership runtimes were removed. The durable manufacturing borrowed-reference proof remains; do not weaken ownership.
+- User retained all THREE tax policies. Purchase lifecycle defaults to2 cost policies x3 tax policies x2 purchasing modes =12 invocations. Discount/activity/stocktaking follow the selected original run profile. Reports identify starting versus current tax policy, recipe rate/exemption, discount level and actual discount. Lifecycle recipe discount is zero unless an explicit step changes it.
+- A grouped journey mapping20 manual cases does not execute20 independent tests. Each invocation now shows only its applicable planned manual cases and actual recorded checkpoints/interruption; never infer individual manual passes from the mapping.
+- Settings correction: wait for exact header values after refresh; capture original settings before changes; restore even if transition fails before scope publication. Missing Save notification does not cause a second Save: verify persisted target and unrelated fields through original workflow. Unknown outcomes remain failures. This repair is NOT yet qualified by a live rerun of the failed configurations.
+- Shared descriptions now use spaced numbered Arabic steps across the registered project catalogue. Original identifiers, fixture sample values and raw technical evidence remain where necessary. Historical generated reports are unchanged.
+- Shared failure reports include "وقفنا ليه؟", source category, evidence basis and required review. Sources distinguish browser, connection, server/database, login/permissions, protection/setup, test code, confirmed application defect, unexplained result mismatch, screen-step failure and unknown. Timeout/missing element/numeric mismatch alone do not prove a browser/application defect. Confirmed application labels use the existing confirmed issue match. Original outcomes and failure traces remain intact.
+- Browser observation records bounded same-origin failed XHR/fetch responses after installation: path, operation, status and limited message/title. No query strings, request bodies, headers or auth endpoints; credential-shaped content excluded. Original returns/promises preserved, no retries. Capture is not the entire inspector history; absent capture says unrecorded. Fixture-text evidence is separately labelled, not a captured full API address. Several failed requests do not prove each caused the test stop;500 does not reveal its internal cause.
+
+## Verification evidence (offline, not ERP passes)
+- Cost settings/local contracts:98/98, `target/cost-settings-fix-local-20261205`; shared-report regression also98/98, `target/report-clarity-cost-contracts-20261205`.
+- Initial shared reporting checks67/67, `target/report-clarity-verified-20261205`.
+- Latest category/report/catalogue/Studio checks78/78, `target/failure-source-local-20261205/testng-results.xml`.
+- Latest Cost-profile build: `target/failure-source-final-build-20261205.log`; ordinary build: `target/failure-source-normal-build-20261205.log`; both successful.
+- Offline JavaScript observer assertions: `target/report-observer-check/verify.cjs` (returns/promises unchanged, bounded records, stripped query/auth/secrets). No live cases run for report changes.
+
+## Live evidence and open issues
+- Prior authorized original-lifecycle four-invocation sample `13cb846e-e077-4bb9-9f5f-74073da06be2`:4 passed, cleaned=true, exit0,497.885s total. This is not a speed guarantee or all-policy qualification.
+- Last broad run actually reviewed in this chat: `target/cost-v2-workspace/runs/4f766adc-1117-4e32-a6a3-80aece4cac90`:5 business invocations passed /2 failed /85 skipped; cleaned=false, exit2.54 extra broken Allure entries were configuration records, not54 business cases. Successful lifecycle had no financial differences; failed variants stopped before financial steps (null header after refresh; native settings Save confirmation timeout). Later network disconnection also recorded. Preserve all outcomes/journals; do not claim network, store deletion500 or external recovery fixed.
+- There may be a NEWER user-started run: inspect current state and on-disk results before naming the latest result. At this handover the existing Studio returned workspaceBusy=true, cleanupOpen=false, activeRun=null. This does NOT prove idle or identify a run; do not stop it or start competing work.
+- Studio opened from `target/report-clarity-build` (log `target/cost-report-clarity-studio-20261205.log`) includes the shared layout/request capture, but predates the latest source-category classes. Latest verified category classes are in `target/failure-source-build`. Do not overwrite running build output. After all current work is genuinely idle, reopen using `Start-CostV2-Studio.cmd` to rebuild current sources. Studio API key remains only in its private log/fragment; never copy it into documentation/chat.
+- Corrupt original journal bytes remain archived with manifest at `target/recovery-preserved-corrupt-20261205/manifest.json`; no recovery implied. User excluded those records and concrete work, and declined implementations requiring missing ERP source/API contracts. Do not revive excluded cases or invent contracts.
+
+## Start here in the next chat
+1. Confirm this workspace and read the current handover plus synchronization state; preserve the dirty working tree.
+2. Read current Studio state and the newest actual run artifacts. Review failures, skips, cleanup and their evidence without repeating successful cases. Do not infer idle from activeRun=null alone.
+3. Once Studio is truly idle, reopen with the standard Cost launcher so source classifications are loaded. Do not interrupt or force-kill active work. No live test run is requested merely by handing over.
+4. Explain the newest run findings in simple Arabic, including tax/discount context and whether the failure is confirmed or needs review. Propose only the focused next missing verification; no full-suite run, external cleanup or merge by default.
+
+---
+
 # Cost V2 handoff — 2026-11-30
 
 ## Current target — 2026-12-03

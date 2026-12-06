@@ -6,7 +6,7 @@
       "module": "التكلفة والمخزون",
       "kind": "حزمة مركزة",
       "activities": [],
-      "count": 106,
+      "count": 108,
       "methods": [
         "CostCalculationV2.BranchLockProbe#lockedFieldsSurviveNativeListReturn",
         "Purches.CostV2BranchIsolationTest#sameOwnedItemKeepsBranchAndWarehouseCostsSeparateAfterSourceEdit",
@@ -49,6 +49,7 @@
         "Purches.CostV2HistoryReportGapsTest#reportsReconcileAfterHistoricalPurchaseMutation",
         "Purches.CostV2IndirectChainGapsTest#receiptSaleAndFollowingMovementPreserveSourceQuantity",
         "Purches.CostV2IndirectSalesTest#indirectSaleChangesStockOnlyWhenItsExactLinkedIssueIsSaved",
+        "Purches.CostV2InterruptedPurchaseTest#interruptedNativeCreateReconcilesByOwnedMarkerWithoutResubmission",
         "Purches.CostV2LinkedSourceGuardTest#linkedReceivingPreventsDeletingItsIndirectPurchaseInvoice",
         "Purches.CostV2ManufacturingGapsTest#deleteManufacturingAfterSaleReversesRawAndOutputOnce",
         "Purches.CostV2ManufacturingGapsTest#historicalManufacturingSalesReturnsAndExistingProduct",
@@ -101,6 +102,7 @@
         "Purches.CostV2RemainingCasesTest#returnQuantityCumulativeFullAndDeletion",
         "Purches.CostV2ReportGapsTest#nativeItemCostAndDetailedMovementsMatchOwnedPurchaseAndSale",
         "Purches.CostV2ReportGapsTest#profitAndHistoricalBalanceMatchIndependentAmounts",
+        "Purches.CostV2RestrictedPurchaseTest#ownedRestrictedPrincipalCannotEditHistoricalPurchaseOrChangeItsStock",
         "Purches.CostV2StocktakingChainTest#historicalSourceAndOwnedStocktakingHaveOneAdjustmentEach",
         "Purches.CostV2SupplyChainTest#purchaseTransferAndSale",
         "Purches.CostV2TaxPolicyStudyTest#observeNativeTaxPolicyChangeAfterTaxablePurchaseThroughVerifiedTransition",
@@ -118,6 +120,232 @@
       "examples": [
         "الحزمة تستخدم توليفاتها المسجلة للنشاط العام، وتشمل سياسات التكلفة والضريبة والصرف.",
         "الأعداد عائلات مؤتمتة وليست إثباتًا لاكتمال التغطية. التنفيذ متسلسل."
+      ],
+      "studioHidden": true
+    },
+    {
+      "path": "CostCalculationV2/suites/01-purchases-testng.xml",
+      "label": "01 — الشراء والتكلفة الأساسية والوحدات",
+      "module": "التكلفة والمخزون",
+      "kind": "حزمة تكلفة",
+      "activities": [],
+      "count": 38,
+      "methods": [
+        "Purches.CostV2ConfirmedRulesTest#insufficientRawRejectsEntireManufacturing",
+        "Purches.CostV2ConfirmedRulesTest#receivingCannotExceedRemainingPurchaseQuantity",
+        "Purches.CostV2ConfirmedRulesTest#sameDatePurchaseOrderUsesCreationSequence",
+        "Purches.CostV2GapCasesTest#discardedPurchaseEdit",
+        "Purches.CostV2GapCasesTest#doubleSaveCreatesOnePurchase",
+        "Purches.CostV2GapCasesTest#itemDisplayNamePreservesFinancialHistory",
+        "Purches.CostV2GapCasesTest#middlePurchaseDeletion",
+        "Purches.CostV2GapCasesTest#middlePurchaseEdit",
+        "Purches.CostV2GapCasesTest#nonStockDocumentsPreservePurchasedCost",
+        "Purches.CostV2GapCasesTest#purchaseLinesRemainIndependent",
+        "Purches.CostV2GapCasesTest#purchasePriceEditAfterSale",
+        "Purches.CostV2GapCasesTest#purchaseWarehouseReplacementMovesStockOnce",
+        "Purches.CostV2GapCasesTest#recreatedPurchase",
+        "Purches.CostV2GapCasesTest#rejectReturnAboveOriginalAndRemaining",
+        "Purches.CostV2GapCasesTest#repeatedOwnedDeleteDoesNotReverseStockTwice",
+        "Purches.CostV2GapCasesTest#saleAfterTwoPurchases",
+        "Purches.CostV2GapCasesTest#savedSaleItemReplacementReversesOriginalAndUsesReplacementCost",
+        "Purches.CostV2GapCasesTest#sellEntireBalance",
+        "Purches.CostV2IndirectChainGapsTest#receiptSaleAndFollowingMovementPreserveSourceQuantity",
+        "Purches.CostV2LinkedSourceGuardTest#linkedReceivingPreventsDeletingItsIndirectPurchaseInvoice",
+        "Purches.CostV2MasterHistoryStudyTest#changedBomDefinitionUsesNewConsumptionWithoutInventingHistoricalRecalculation",
+        "Purches.CostV2PurchaseLifecycle#createEditItemsDatesAndDelete",
+        "Purches.CostV2PurchaseReturnGapsTest#cumulativePurchaseReturnsCannotExceedSourceQuantity",
+        "Purches.CostV2PurchaseReturnGapsTest#linkedReturnQuantityReplacementAndOwnedReversal",
+        "Purches.CostV2PurchaseReturnGapsTest#observeChangedCostAndUnreceivedIndirectPurchaseReturnValuation",
+        "Purches.CostV2PurchaseReturnGapsTest#purchaseReturnThenSaleHasOneStockEffectEach",
+        "Purches.CostV2PurchaseSmoke#purchaseSaleAndReturnUseTodayCost",
+        "Purches.CostV2PurchaseSmoke#purchaseThenSaleHasExpectedCostAndBalance",
+        "Purches.CostV2PurchaseUnitsTest#changedMajorUnitFactorPreservesEarlierBaseUnitsAndUsesNewFactorOnce",
+        "Purches.CostV2PurchaseUnitsTest#fractionalCartonPurchaseNormalizesQuantityAndCostOnce",
+        "Purches.CostV2PurchaseUnitsTest#savedCartonsReplacedByExplicitEquivalentPieces",
+        "Purches.CostV2ReceivingGapsTest#linkedReceiptPreventsDeletingItemMasterOpening",
+        "Purches.CostV2ReceivingGapsTest#regularReceivingReplacementAndOutwardChain",
+        "Purches.CostV2RemainingCasesTest#editSaleQuantityPriceDatesAndDelete",
+        "Purches.CostV2RemainingCasesTest#fractionalAndFreePurchase",
+        "Purches.CostV2RemainingCasesTest#latestPurchaseQuantityPriceAndLines",
+        "Purches.CostV2RemainingCasesTest#rejectedPurchaseInputsPreserveCostAndStock",
+        "Purches.CostV2RemainingCasesTest#returnQuantityCumulativeFullAndDeletion"
+      ],
+      "examples": [
+        "37 سياق اختبار؛ تشغيل متسلسل في مساحة مستقلة."
+      ]
+    },
+    {
+      "path": "CostCalculationV2/suites/02-sales-returns-testng.xml",
+      "label": "02 — البيع والمرتجعات والرصيد السالب",
+      "module": "التكلفة والمخزون",
+      "kind": "حزمة تكلفة",
+      "activities": [],
+      "count": 13,
+      "methods": [
+        "Purches.CostV2ConfirmedDeletionTest#followingTransactionsDoNotPreventNativeSaleOrReturnDeletion",
+        "Purches.CostV2DateBehaviorStudyTest#observeBackdatedReturnValuationWithoutChoosingDocumentDayOrExecutionDay",
+        "Purches.CostV2DateBehaviorStudyTest#observeFutureSaleEffectWithoutAdoptingItAsAnApprovedRule",
+        "Purches.CostV2DateBehaviorStudyTest#observeLinkedReceiptDateBeforeItsSourceWithoutAssumingAcceptance",
+        "Purches.CostV2IndirectSalesTest#indirectSaleChangesStockOnlyWhenItsExactLinkedIssueIsSaved",
+        "Purches.CostV2NegativeCasesTest#exchangeAndDamageCannotExceedStockWhenNegativeIsPrevented",
+        "Purches.CostV2NegativeCasesTest#manufacturingRejectsAlreadyNegativeRawEvenWhenSalesAllowNegative",
+        "Purches.CostV2NegativeCasesTest#negativeSaleAndReturnUseTheKnownDayCost",
+        "Purches.CostV2NegativeCasesTest#noIncomingHistoryUsesIndependentlyConfiguredDayCost",
+        "Purches.CostV2NegativeCasesTest#saleCannotExceedAvailableStockWhenNegativeIsPrevented",
+        "Purches.CostV2NegativeCoverStudyTest#observeNegativeCoverWithoutInventingPositiveTransitionValuation",
+        "Purches.CostV2OutwardCasesTest#changedPurchaseDateRecalculatesExchangeAndDamage",
+        "Purches.CostV2OutwardCasesTest#independentExchangeDamageAndHistoricalCost"
+      ],
+      "examples": [
+        "13 سياق اختبار؛ تشغيل متسلسل في مساحة مستقلة."
+      ]
+    },
+    {
+      "path": "CostCalculationV2/suites/03-manufacturing-testng.xml",
+      "label": "03 — التصنيع والخامات",
+      "module": "التكلفة والمخزون",
+      "kind": "حزمة تكلفة",
+      "activities": [],
+      "count": 11,
+      "methods": [
+        "Purches.CostV2ManufacturingGapsTest#deleteManufacturingAfterSaleReversesRawAndOutputOnce",
+        "Purches.CostV2ManufacturingGapsTest#historicalManufacturingSalesReturnsAndExistingProduct",
+        "Purches.CostV2ManufacturingGapsTest#historicalRawPurchaseEditRecalculatesManufacturingSaleAndReturn",
+        "Purches.CostV2ManufacturingGapsTest#laterManufacturingAndReturnUseCurrentProductCost",
+        "Purches.CostV2ManufacturingGapsTest#manufacturingDateChangeUsesComponentsAtItsNewDate",
+        "Purches.CostV2ManufacturingGapsTest#rawPurchasePriceEditRecalculatesManufacturedCost",
+        "Purches.CostV2ManufacturingGapsTest#saleReturnAfterCompleteManufacturedProductDamageUsesKnownDayCost",
+        "Purches.CostV2ManufacturingGapsTest#twoManufacturingLevelsConsumeEachComponentOnce",
+        "Purches.CostV2ManufacturingGapsTest#zeroOutputPreservesComponentsAndProductCost",
+        "Purches.CostV2ManufacturingIntegrationTest#rawHistoricalPriceChangeReconcilesManufacturingTransferReturnAndExactCount",
+        "Purches.CostV2ManufacturingViewTest#nativeConsumedMaterialViewReconcilesOwnedManufacturingWithoutClaimingUnqualifiedPrint"
+      ],
+      "examples": [
+        "11 سياق اختبار؛ تشغيل متسلسل في مساحة مستقلة."
+      ]
+    },
+    {
+      "path": "CostCalculationV2/suites/04-transfers-testng.xml",
+      "label": "04 — التحويلات والاستلام وسلاسل المخزون",
+      "module": "التكلفة والمخزون",
+      "kind": "حزمة تكلفة",
+      "activities": [],
+      "count": 10,
+      "methods": [
+        "Purches.CostV2HistoricalCostReadTest#sourcePurchasePriceEditRecalculatesTransferredSale",
+        "Purches.CostV2HistoricalCostReadTest#transferBetweenPurchasesUsesEarlierSourceCost",
+        "Purches.CostV2NegativeCasesTest#transferCannotExceedSourceStockWhenNegativeIsPrevented",
+        "Purches.CostV2OutwardCasesTest#sameWarehouseTransferIsRejectedWithoutStockEffect",
+        "Purches.CostV2PendingTransferTest#genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance",
+        "Purches.CostV2PurchaseUnitsTest#cartonPurchasePieceSaleAndCartonTransferNormalizeOnce",
+        "Purches.CostV2ReceiptTransferChainTest#acceptedTransferAndNativeReceiptDeletionPreserveQuantitiesWithoutInventingOrphanCost",
+        "Purches.CostV2RemainingCasesTest#chainedTransfersReturnAndReverse",
+        "Purches.CostV2SupplyChainTest#purchaseTransferAndSale",
+        "StoreTest.CostV2InventoryLifecycle#transferToDifferentCostWarehouse"
+      ],
+      "examples": [
+        "11 سياق اختبار؛ تشغيل متسلسل في مساحة مستقلة."
+      ]
+    },
+    {
+      "path": "CostCalculationV2/suites/05-opening-testng.xml",
+      "label": "05 — الأرصدة الافتتاحية",
+      "module": "التكلفة والمخزون",
+      "kind": "حزمة تكلفة",
+      "activities": [],
+      "count": 2,
+      "methods": [
+        "CostCalculationV2.BranchLockProbe#lockedFieldsSurviveNativeListReturn",
+        "Purches.CostV2OpeningBalanceLifecycle#itemMasterOpeningThenTransactions"
+      ],
+      "examples": [
+        "13 سياق اختبار؛ تشغيل متسلسل في مساحة مستقلة."
+      ]
+    },
+    {
+      "path": "CostCalculationV2/suites/06-tax-discount-testng.xml",
+      "label": "06 — الضرائب والخصومات والمصاريف",
+      "module": "التكلفة والمخزون",
+      "kind": "حزمة تكلفة",
+      "activities": [],
+      "count": 8,
+      "methods": [
+        "Purches.CostV2PurchaseExpensesTest#additionalPurchaseExpenseIsAllocatedByLineValue",
+        "Purches.CostV2TaxPolicyStudyTest#observeNativeTaxPolicyChangeAfterTaxablePurchaseThroughVerifiedTransition",
+        "Purches.CostV2TaxPurchaseTest#allTaxPoliciesKeepPurchaseCostIndependentOfDiscount",
+        "Purches.CostV2TaxPurchaseTest#enteredHundredSeparatesTaxFromInventoryCost",
+        "Purches.CostV2TaxPurchaseTest#includedPriceDiscountLeavesTaxExclusiveInventoryCostUnchanged",
+        "Purches.CostV2TaxPurchaseTest#includedPriceFractionIsRoundedForDisplay",
+        "Purches.CostV2TaxPurchaseTest#mixedItemRatesPreserveIndependentCosts",
+        "Purches.CostV2TaxPurchaseTest#taxPurchaseSaleAndReturnPreserveNetInventoryCost"
+      ],
+      "examples": [
+        "8 سياق اختبار؛ تشغيل متسلسل في مساحة مستقلة."
+      ]
+    },
+    {
+      "path": "CostCalculationV2/suites/07-reports-history-testng.xml",
+      "label": "07 — التقارير والتاريخ",
+      "module": "التكلفة والمخزون",
+      "kind": "حزمة تكلفة",
+      "activities": [],
+      "count": 8,
+      "methods": [
+        "Purches.CostV2HistoricalCostReadTest#backdatedSaleAndNativeDateEditsRetainCreationOrderCost",
+        "Purches.CostV2HistoricalCostReadTest#eachIncomingSourceMatchesSavedFunctionalHistory",
+        "Purches.CostV2HistoricalCostReadTest#laterPurchaseDoesNotRewriteEarlierDateCost",
+        "Purches.CostV2HistoricalCostReadTest#middleReceiptDeletionRecalculatesFollowingSale",
+        "Purches.CostV2HistoricalCostReadTest#movingSecondPurchaseAfterSaleRecalculatesHistoricalCost",
+        "Purches.CostV2HistoryReportGapsTest#reportsReconcileAfterHistoricalPurchaseMutation",
+        "Purches.CostV2ReportGapsTest#nativeItemCostAndDetailedMovementsMatchOwnedPurchaseAndSale",
+        "Purches.CostV2ReportGapsTest#profitAndHistoricalBalanceMatchIndependentAmounts"
+      ],
+      "examples": [
+        "8 سياق اختبار؛ تشغيل متسلسل في مساحة مستقلة."
+      ]
+    },
+    {
+      "path": "CostCalculationV2/suites/08-stocktaking-testng.xml",
+      "label": "08 — الجرد والتسويات",
+      "module": "التكلفة والمخزون",
+      "kind": "حزمة تكلفة",
+      "activities": [],
+      "count": 9,
+      "methods": [
+        "Purches.CostV2CountReplacementTest#closedStocktakingCannotApplyItsAdjustmentTwice",
+        "Purches.CostV2CountReplacementTest#draftSurplusShortageReplacementHasOneAdjustment",
+        "Purches.CostV2CountReplacementTest#nativeClosedCountDeletionReversesOneAdjustmentWhenSupported",
+        "Purches.CostV2PurchaseDiscountTest#invoiceDiscountDoesNotReduceEitherItemInventoryCost",
+        "Purches.CostV2PurchaseDiscountTest#itemDiscountLeavesInventoryUnitCostUnchanged",
+        "Purches.CostV2StocktakingChainTest#historicalSourceAndOwnedStocktakingHaveOneAdjustmentEach",
+        "StoreTest.CostV2InventoryLifecycle#costAndStockLifecycle",
+        "StoreTest.CostV2InventoryLifecycle#countAndReconcile",
+        "StoreTest.CostV2InventoryLifecycle#manufactureFromDistinctComponentCosts"
+      ],
+      "examples": [
+        "12 سياق اختبار؛ تشغيل متسلسل في مساحة مستقلة."
+      ]
+    },
+    {
+      "path": "CostCalculationV2/suites/09-controls-testng.xml",
+      "label": "09 — الإعدادات والصلاحيات وسلامة الحفظ",
+      "module": "التكلفة والمخزون",
+      "kind": "حزمة تكلفة",
+      "activities": [],
+      "count": 9,
+      "methods": [
+        "Purches.CostV2BranchIsolationTest#sameOwnedItemKeepsBranchAndWarehouseCostsSeparateAfterSourceEdit",
+        "Purches.CostV2BranchPolicyStudyTest#observeNativeCostPolicyChangeAfterOwnedPurchasesWithoutInventingRepricing",
+        "Purches.CostV2BranchPolicyStudyTest#observeNativeDirectPurchaseSettingAfterOwnedHistoryWithoutForcingLockedControl",
+        "Purches.CostV2ClosedPeriodTest#ownedClosedDayRejectsPurchaseOrRequiresVerifiedCurrentPermissionException",
+        "Purches.CostV2DuplicatePurchaseLinesTest#duplicateItemSelectionHasOneAggregateQuantityAndValue",
+        "Purches.CostV2InterruptedPurchaseTest#interruptedNativeCreateReconcilesByOwnedMarkerWithoutResubmission",
+        "Purches.CostV2NativeReopenTest#currentCostSurvivesNativeReopenAndRefresh",
+        "Purches.CostV2QuantityLimitsTest#declaredNativeMaximumAndNextIncrement",
+        "Purches.CostV2RestrictedPurchaseTest#ownedRestrictedPrincipalCannotEditHistoricalPurchaseOrChangeItsStock"
+      ],
+      "examples": [
+        "9 سياق اختبار؛ تشغيل متسلسل في مساحة مستقلة."
       ]
     }
   ]

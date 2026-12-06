@@ -888,3 +888,7 @@ Owner selected two independent run choices. The new owned branch is created and 
 ## Selected branch cost policy — 2026-12-06
 
 Owner requested Average/Last purchase price alongside the independent direct sales/purchase choices. Apply and verify all choices at branch creation, persist them for replay and report them in Arabic. Cost providers honor the chosen policy; conflicting recipes remain Not Applicable and no financial assertion is relaxed. Local-only changes: no staging, commit, push or new live execution. See Cost handoff for validation and preserved failed GitHub run47686220418.
+
+## PR81 conflict resolution — 2026-12-06
+
+Merge origin/main0388b583 into the existing cost/settings branch atcd6e4c2d. Preserve the newer selected-tax, independent direct/indirect sales and purchases, chosen cost policy, original guards and Arabic explanations. Combine historical authorization/publication records with newer run outcomes without changing evidence or claiming recovery. The user explicitly requested resolution and merge; publication is within that current request. Offline gates must pass before publication; no live ERP/HR run is requested. Historical analysis baseline is unchanged.

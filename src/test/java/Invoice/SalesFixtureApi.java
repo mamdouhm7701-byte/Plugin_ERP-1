@@ -2,10 +2,9 @@
  */
 package Invoice;
 
-import org.openqa.selenium.WebDriver;
-
 import java.time.Duration;
 import java.util.Map;
+import org.openqa.selenium.WebDriver;
 
 final class SalesFixtureApi {
     private final Plugin_ERP.BranchProfiles.BranchProfileGuard profileGuard =

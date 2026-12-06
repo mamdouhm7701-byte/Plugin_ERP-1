@@ -38,7 +38,8 @@ public final class SalesRelatedReportSuiteSelectionTest {
                             .toList(),
                     file.equals("additional/internal/reviews/modules/sales/sales-testng.xml")
                             ? java.util.stream.Stream.concat(base.stream(), next.stream()).toList()
-                            : file.equals("additional/internal/reviews/modules/sales/agent-stagnation-report-review-testng.xml")
+                            : file.equals(
+                                            "additional/internal/reviews/modules/sales/agent-stagnation-report-review-testng.xml")
                                     ? next
                                     : base);
         }

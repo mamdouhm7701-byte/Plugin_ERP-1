@@ -12,7 +12,10 @@ public final class ItemBarcodeReportSuiteSelectionTest {
 
     @Test
     public void selectsOnlySelectedItemLabelMethodOnce() throws Exception {
-        for (String file : List.of("additional/internal/reviews/modules/sales/item-barcode-report-review-testng.xml", "additional/internal/reviews/modules/inventory/store-testng.xml")) {
+        for (String file :
+                List.of(
+                        "additional/internal/reviews/modules/sales/item-barcode-report-review-testng.xml",
+                        "additional/internal/reviews/modules/inventory/store-testng.xml")) {
             var matches = entries(file).stream().filter(c -> c.getName().equals(TYPE)).toList();
             Assert.assertEquals(matches.size(), 1);
             Assert.assertEquals(

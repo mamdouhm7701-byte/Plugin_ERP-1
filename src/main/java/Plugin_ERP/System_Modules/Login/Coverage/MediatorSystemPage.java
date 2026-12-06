@@ -2,7 +2,6 @@ package Plugin_ERP.System_Modules.Login.Coverage;
 
 import Plugin_ERP.BranchProfiles.BranchProfileGuard;
 import Plugin_ERP.Util.VueComponentAccess;
-
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
@@ -69,7 +68,7 @@ public final class MediatorSystemPage extends ScreenPage {
                                 .findElements(
                                         By.xpath(
                                                 "//*[self::label or"
-                                                    + " self::legend][normalize-space(.)="
+                                                        + " self::legend][normalize-space(.)="
                                                         + literal(label)
                                                         + "]/following::*[contains(concat('"
                                                         + " ',normalize-space(@class),' '),'"

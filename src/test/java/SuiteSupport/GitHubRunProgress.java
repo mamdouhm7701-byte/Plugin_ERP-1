@@ -2,16 +2,14 @@
 package SuiteSupport;
 
 import Plugin_ERP.Util.Allur.ScenarioCaseDescriptions;
-
-import org.testng.*;
-import org.testng.xml.XmlSuite;
-
 import java.io.PrintStream;
 import java.time.Duration;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicInteger;
+import org.testng.*;
+import org.testng.xml.XmlSuite;
 
 final class GitHubRunProgress implements ITestListener, IInvokedMethodListener, AutoCloseable {
     private record Active(String label, long started, long thread) {}

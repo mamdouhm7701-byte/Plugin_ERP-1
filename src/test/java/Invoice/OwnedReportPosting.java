@@ -3,16 +3,13 @@ package Invoice;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ScreenPage;
 import Plugin_ERP.Util.VueComponentAccess;
-
 import TestSupport.*;
-
-import org.openqa.selenium.*;
-import org.openqa.selenium.support.ui.WebDriverWait;
-import org.testng.Assert;
-
 import java.nio.file.*;
 import java.time.Duration;
 import java.util.*;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
 
 final class OwnedReportPosting implements AutoCloseable {
     private final WebDriver driver;
@@ -176,7 +173,7 @@ final class OwnedReportPosting implements AutoCloseable {
                                     VueComponentAccess.execute(
                                             d,
                                             "return"
-                                                + " window.__reportPosting?.operations.filter(op=>op.url===arguments[0]).at(-1)||null",
+                                                    + " window.__reportPosting?.operations.filter(op=>op.url===arguments[0]).at(-1)||null",
                                             url);
                             if (!(result instanceof Map<?, ?> op)) return false;
                             if ("rejected".equals(op.get("state"))
@@ -235,7 +232,7 @@ final class OwnedReportPosting implements AutoCloseable {
                     VueComponentAccess.execute(
                             driver,
                             "return"
-                                + " !!window.__reportPosting?.operations.some(op=>op.state==='pending')");
+                                    + " !!window.__reportPosting?.operations.some(op=>op.state==='pending')");
             if (Boolean.TRUE.equals(pending)) await("Posting/post");
             var screen = open();
             unpostAttempted = true;

@@ -1,13 +1,11 @@
 /* شرح الملف: يرسل تشغيل GitHub بعد التحقق، ويتابع رقمه وصور المتصفحات، ويمنع تكرار الطلب لو الإرسال غير مؤكد. */
 package SuiteSupport;
 
-import org.json.*;
-
 import java.io.ByteArrayOutputStream;
 import java.util.*;
 import java.util.concurrent.*;
-
 import javax.imageio.ImageIO;
+import org.json.*;
 
 final class StudioGitHubRun {
     private final DesktopGitHubClient client;

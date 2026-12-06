@@ -138,8 +138,9 @@ final class StoreRecordList {
     }
 
     void smDeleteOwn(String marker, boolean confirm) {
-        if (!(marker.startsWith("QA-ST-") || marker.startsWith("COST_V2_TEST-")) || !marker.equals(ownedMarker) || ownedId == null)
-            throw new AssertionError("Refuse unrelated document deletion");
+        if (!(marker.startsWith("QA-ST-") || marker.startsWith("COST_V2_TEST-"))
+                || !marker.equals(ownedMarker)
+                || ownedId == null) throw new AssertionError("Refuse unrelated document deletion");
         ready.until(
                 d -> {
                     for (WebElement row : d.findElements(ownedRow()))

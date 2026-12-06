@@ -2,11 +2,9 @@
 package SuiteSupport;
 
 import Plugin_ERP.BranchProfiles.*;
-
-import org.json.*;
-
 import java.nio.file.*;
 import java.util.*;
+import org.json.*;
 
 final class CleanupRunCatalog {
     record Journal(
@@ -124,8 +122,8 @@ final class CleanupRunCatalog {
                             || !file.getFileName().toString().equals(name.substring(9) + ".json"))
                         throw new IllegalArgumentException("Registry identity");
                     String owner = state.getString("owner");
-                    if (!Set.of("QA-BUS-"+name.substring(9),"COST_V2_TEST-"+name.substring(9)).contains(owner))
-                        throw new IllegalArgumentException("Registry owner");
+                    if (!Set.of("QA-BUS-" + name.substring(9), "COST_V2_TEST-" + name.substring(9))
+                            .contains(owner)) throw new IllegalArgumentException("Registry owner");
                     Path profileFile =
                             project.resolve("config/branch-profiles/" + name + ".properties");
                     within(project, profileFile);

@@ -3,13 +3,11 @@ package Plugin_ERP.System_Modules.HumanResources;
 
 import Plugin_ERP.Util.PropertyReader;
 import Plugin_ERP.Util.VueComponentAccess;
-
-import org.openqa.selenium.*;
-import org.openqa.selenium.support.ui.*;
-
 import java.time.Duration;
 import java.util.Map;
 import java.util.Set;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.*;
 
 public final class HrWorkspace {
     private record Entry(WebDriver driver, String origin) {}
@@ -260,6 +258,7 @@ public final class HrWorkspace {
         try {
             return origin(java.net.URI.create(value));
         } catch (IllegalArgumentException | IllegalStateException | NullPointerException invalid) {
+            Plugin_ERP.Bots.LogUtils.debug("Invalid HR diagnostic origin rejected.");
             return "unavailable";
         }
     }
@@ -279,6 +278,7 @@ public final class HrWorkspace {
                     && (target.getPort() == -1 || target.getPort() == 80)
                     && (actual.getPort() == -1 || actual.getPort() == 443);
         } catch (IllegalArgumentException | NullPointerException invalid) {
+            Plugin_ERP.Bots.LogUtils.debug("Invalid HR entry origin rejected.");
             return false;
         }
     }
@@ -289,7 +289,7 @@ public final class HrWorkspace {
                         VueComponentAccess.execute(
                                 driver,
                                 "return !!erpVue.root()?.$store?.state?.auth?.token &&"
-                                    + " !!erpVue.root()?.$router?.options?.routes?.some(r=>r.path==='/employees')"));
+                                        + " !!erpVue.root()?.$router?.options?.routes?.some(r=>r.path==='/employees')"));
     }
 
     static String linkOrigin(String erpPage, String href) {

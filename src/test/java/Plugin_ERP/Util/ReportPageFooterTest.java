@@ -2,11 +2,9 @@
 package Plugin_ERP.Util;
 
 import Plugin_ERP.Util.PrintedInvoiceAssertions.Cell;
-
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.util.*;
 
 public final class ReportPageFooterTest {
     @Test

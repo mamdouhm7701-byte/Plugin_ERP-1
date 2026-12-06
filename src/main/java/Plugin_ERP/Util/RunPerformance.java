@@ -1,12 +1,11 @@
 /* شرح الملف: يقيس التجهيز والخطوات والتنظيف وطلبات البيانات وانتظار التوازي دون تغيير تنفيذها أو تسجيل بيانات الدخول. */
 package Plugin_ERP.Util;
 
-import org.testng.ITestResult;
-
 import java.nio.file.*;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
+import org.testng.ITestResult;
 
 public final class RunPerformance {
     public record Timing(

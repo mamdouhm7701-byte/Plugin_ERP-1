@@ -1,11 +1,10 @@
 package SuiteSupport;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import org.json.JSONObject;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.nio.file.Files;
-import java.nio.file.Path;
 
 public final class StudioRunHistoryTest {
     @Test

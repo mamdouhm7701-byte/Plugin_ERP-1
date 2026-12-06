@@ -3,11 +3,9 @@
 package SuiteSupport;
 
 import Plugin_ERP.BranchProfiles.*;
-
-import org.testng.xml.XmlSuite;
-
 import java.nio.file.*;
 import java.util.*;
+import org.testng.xml.XmlSuite;
 
 public class BusinessRunListener extends NativeInteractiveSuiteListener {
     private BranchProfile ownedProfile;

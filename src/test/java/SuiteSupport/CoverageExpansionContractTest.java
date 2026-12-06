@@ -12,7 +12,9 @@ public final class CoverageExpansionContractTest {
     public void expansionSelectsEveryRequestedScreenAndOnlyThoseScreens() throws Exception {
         Set<String> actual = new HashSet<>();
         for (var suite :
-                new Parser("src/test/resources/additional/internal/reviews/modules/settings/coverage-expansion-testng.xml").parseToList())
+                new Parser(
+                                "src/test/resources/additional/internal/reviews/modules/settings/coverage-expansion-testng.xml")
+                        .parseToList())
             for (var test : suite.getTests())
                 for (var entry : test.getXmlClasses())
                     Assert.assertTrue(
@@ -46,7 +48,10 @@ public final class CoverageExpansionContractTest {
                         .containsAll(actual),
                 "Regression must retain every expansion screen, regardless of XML file layout");
         boolean existingPriceLists = false;
-        for (var suite : new Parser("src/test/resources/additional/internal/reviews/modules/products/products-testng.xml").parseToList())
+        for (var suite :
+                new Parser(
+                                "src/test/resources/additional/internal/reviews/modules/products/products-testng.xml")
+                        .parseToList())
             for (var test : suite.getTests())
                 for (var entry : test.getXmlClasses())
                     if (entry.getName().equals("ProductsTest.ProductListTest"))

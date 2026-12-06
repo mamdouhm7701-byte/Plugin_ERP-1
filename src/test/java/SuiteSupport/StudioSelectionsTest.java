@@ -1,28 +1,34 @@
 /* شرح الملف: يثبت اختيار الحزم الصحيحة وتطابق إعداداتها ومنع مسارات خارج دليل التشغيل. */
 package SuiteSupport;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import org.json.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.nio.file.Files;
-import java.nio.file.Path;
 
 public final class StudioSelectionsTest {
     @org.testng.annotations.Test
     public void formerRootSelectionsResolveToExistingOrganizedFiles() throws Exception {
         var project = java.nio.file.Path.of("");
-        var aliases = new org.json.JSONObject(
-                java.nio.file.Files.readString(project.resolve("src/test/resources/suites/path-aliases.json")));
+        var aliases =
+                new org.json.JSONObject(
+                        java.nio.file.Files.readString(
+                                project.resolve("src/test/resources/suites/path-aliases.json")));
         for (String previous : aliases.keySet()) {
             String current = SuiteOrganization.canonicalPath(project, previous);
             org.testng.Assert.assertNotEquals(current, previous);
-            org.testng.Assert.assertTrue(java.nio.file.Files.isRegularFile(
-                    project.resolve("src/test/resources").resolve(current)), current);
-            org.testng.Assert.assertFalse(java.nio.file.Files.exists(
-                    project.resolve("src/test/resources").resolve(previous)), previous);
+            org.testng.Assert.assertTrue(
+                    java.nio.file.Files.isRegularFile(
+                            project.resolve("src/test/resources").resolve(current)),
+                    current);
+            org.testng.Assert.assertFalse(
+                    java.nio.file.Files.exists(
+                            project.resolve("src/test/resources").resolve(previous)),
+                    previous);
         }
     }
+
     static JSONObject input() {
         return new JSONObject()
                 .put("environment", "Cloud")
@@ -49,9 +55,9 @@ public final class StudioSelectionsTest {
             Assert.assertFalse(path.contains("/reviews/") || path.contains("/internal/"), path);
             Assert.assertEquals(StudioSelections.suite(input().put("suite", path)), path);
         }
-        Assert.expectThrows(IllegalArgumentException.class,
+        Assert.expectThrows(
+                IllegalArgumentException.class,
                 () -> StudioSelections.suite(input().put("suite", StudioSelections.MATRIX)));
-
     }
 
     @Test
@@ -66,7 +72,10 @@ public final class StudioSelectionsTest {
         Assert.assertTrue(hr.size() > 10);
         Assert.assertTrue(
                 hr.stream()
-                        .anyMatch(item -> item.getString("path").equals("suites/hr/screens/all-testng.xml")));
+                        .anyMatch(
+                                item ->
+                                        item.getString("path")
+                                                .equals("suites/hr/screens/all-testng.xml")));
         for (var entry : hr) {
             String path = entry.getString("path");
             Assert.assertEquals(StudioSelections.suite(input().put("suite", path)), path);
@@ -122,7 +131,8 @@ public final class StudioSelectionsTest {
             try {
                 for (String suite :
                         java.util.List.of(
-                                "suites/hr/screens/all-testng.xml", "suites/levels/smoke-testng.xml")) {
+                                "suites/hr/screens/all-testng.xml",
+                                "suites/levels/smoke-testng.xml")) {
                     var input =
                             input().put("suite", suite)
                                     .put("environment", environment)
@@ -165,7 +175,8 @@ public final class StudioSelectionsTest {
     @Test
     public void salesListMatrixRunsEachActivityOnceWithItsOwnApplicableCases() throws Exception {
         var file = SalesListActivityMatrixListener.FILE;
-        Assert.expectThrows(IllegalArgumentException.class,
+        Assert.expectThrows(
+                IllegalArgumentException.class,
                 () -> StudioSelections.suite(input().put("suite", file)));
         var first = StudioSelections.draft(input()).business();
         var rounds =

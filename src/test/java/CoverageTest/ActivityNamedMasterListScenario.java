@@ -4,17 +4,14 @@ package CoverageTest;
 import Plugin_ERP.System_Modules.Login.Coverage.ScreenPage;
 import Plugin_ERP.Util.DisplayedTableRow;
 import Plugin_ERP.Util.SearchInput;
-
 import TestSupport.BasicDataFixtures;
 import TestSupport.BasicDataScenarioTest;
-
+import java.time.Duration;
+import java.util.*;
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.time.Duration;
-import java.util.*;
 
 public abstract class ActivityNamedMasterListScenario extends BasicDataScenarioTest {
     protected abstract String endpoint();

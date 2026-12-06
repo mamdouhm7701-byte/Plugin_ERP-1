@@ -44,14 +44,18 @@ final class SuiteOrganization {
         var result = new LinkedHashMap<String, JSONObject>();
         if (Boolean.getBoolean("costv2.localOnly")) {
             try {
-                var isolated = new JSONObject(Files.readString(project.resolve("CostCalculationV2/catalog.json")));
+                var isolated =
+                        new JSONObject(
+                                Files.readString(
+                                        project.resolve("CostCalculationV2/catalog.json")));
                 for (Object row : isolated.getJSONArray("entries")) {
                     var entry = (JSONObject) row;
                     result.put(entry.getString("path"), entry);
                 }
                 return result;
             } catch (java.io.IOException failure) {
-                throw new IllegalStateException("Could not read isolated Cost V2 catalogue", failure);
+                throw new IllegalStateException(
+                        "Could not read isolated Cost V2 catalogue", failure);
             }
         }
         for (Object row : array(catalog(project), "entries")) {
@@ -62,12 +66,21 @@ final class SuiteOrganization {
     }
 
     static String description(JSONObject entry) {
-        if(RunCodeFingerprint.isCostV2Path(entry.getString("path")))
-            return entry.getString("label")+"\n"+entry.getString("module")
-                +"\nيشغّل حالات هذا الملف فقط، بالتتابع، في مساحة تكلفة مستقلة وسجلات جديدة."
-                +"\nالعدد المفهرس: "+entry.optInt("count")+" عائلة اختبار قبل بيانات السياسات؛ ليس عدد نجاحات."
-                +"\nتُحفظ الأدلة وسجلات التنظيف؛ الحالات المكتملة في نفس السياق لا تعاد تلقائيًا."
-                +"\n"+String.join("\n",array(entry,"examples").toList().stream().map(Object::toString).toList());
+        if (RunCodeFingerprint.isCostV2Path(entry.getString("path")))
+            return entry.getString("label")
+                    + "\n"
+                    + entry.getString("module")
+                    + "\nيشغّل حالات هذا الملف فقط، بالتتابع، في مساحة تكلفة مستقلة وسجلات جديدة."
+                    + "\nالعدد المفهرس: "
+                    + entry.optInt("count")
+                    + " عائلة اختبار قبل بيانات السياسات؛ ليس عدد نجاحات."
+                    + "\nتُحفظ الأدلة وسجلات التنظيف؛ الحالات المكتملة في نفس السياق لا تعاد تلقائيًا."
+                    + "\n"
+                    + String.join(
+                            "\n",
+                            array(entry, "examples").toList().stream()
+                                    .map(Object::toString)
+                                    .toList());
 
         String purpose =
                 entry.optString("kind").equals("شاشة")

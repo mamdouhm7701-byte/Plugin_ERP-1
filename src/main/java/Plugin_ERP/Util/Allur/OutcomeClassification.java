@@ -125,47 +125,106 @@ public final class OutcomeClassification {
 
     /** Source is separate from verdict: a failed response does not prove a business defect. */
     public record Source(String label, String evidence, String review) {
-        public String summary() { return "تصنيف العطل: " + label + " — " + evidence + " المراجعة المطلوبة: " + review; }
+        public String summary() {
+            return "تصنيف العطل: " + label + " — " + evidence + " المراجعة المطلوبة: " + review;
+        }
+
         public String html() {
-            return "<p><strong>تصنيف العطل: </strong>" + label
-                    + "</p><p><strong>أساس التصنيف: </strong>" + evidence
-                    + "</p><p><strong>المراجعة المطلوبة: </strong>" + review + "</p>";
+            return "<p><strong>تصنيف العطل: </strong>"
+                    + label
+                    + "</p><p><strong>أساس التصنيف: </strong>"
+                    + evidence
+                    + "</p><p><strong>المراجعة المطلوبة: </strong>"
+                    + review
+                    + "</p>";
         }
     }
 
     public static Source source(String message, String trace, String confirmedKind) {
-        String text = ((message == null ? "" : message) + "\n" + (trace == null ? "" : trace)).toLowerCase(Locale.ROOT);
-        if (contains(text, "err_internet_disconnected", "err_name_not_resolved", "err_connection_refused",
-                "network error", "connection refused", "connection reset", "unknownhostexception", "connectexception", "sockettimeoutexception"))
-            return new Source("خطأ في الاتصال", "السجل يوضح تعطل الاتصال؛ لم يثبت وجود خطأ في حسابات البرنامج.",
+        String text =
+                ((message == null ? "" : message) + "\n" + (trace == null ? "" : trace))
+                        .toLowerCase(Locale.ROOT);
+        if (contains(
+                text,
+                "err_internet_disconnected",
+                "err_name_not_resolved",
+                "err_connection_refused",
+                "network error",
+                "connection refused",
+                "connection reset",
+                "unknownhostexception",
+                "connectexception",
+                "sockettimeoutexception"))
+            return new Source(
+                    "خطأ في الاتصال",
+                    "السجل يوضح تعطل الاتصال؛ لم يثبت وجود خطأ في حسابات البرنامج.",
                     "راجع اتصال الجهاز وعنوان الخدمة وإمكانية الوصول إليها.");
-        if (contains(text, "sessionnotcreatedexception", "only supports chrome version", "browser_session_unavailable",
-                "timed out receiving message from renderer", "tab crashed", "chrome not reachable", "invalid session id"))
-            return new Source("خطأ في المتصفح", "السجل يوضح تعطل جلسة المتصفح أو عدم توافق تشغيلها.",
+        if (contains(
+                text,
+                "sessionnotcreatedexception",
+                "only supports chrome version",
+                "browser_session_unavailable",
+                "timed out receiving message from renderer",
+                "tab crashed",
+                "chrome not reachable",
+                "invalid session id"))
+            return new Source(
+                    "خطأ في المتصفح",
+                    "السجل يوضح تعطل جلسة المتصفح أو عدم توافق تشغيلها.",
                     "راجع حالة المتصفح وتوافقه مع أداة تشغيله قبل إعادة الحالة.");
-        if (contains(text, "execution timeout expired", "deadlocked") ||
-                text.matches("(?s).*(?:status code|status|http)[^a-z0-9]{0,6}(5[0-9]{2})\\b.*"))
-            return new Source("خطأ من الخادم", "مسجل رد فاشل من الخادم أو عطل في قاعدة البيانات؛ السبب الداخلي يحتاج مراجعة.",
+        if (contains(text, "execution timeout expired", "deadlocked")
+                || text.matches("(?s).*(?:status code|status|http)[^a-z0-9]{0,6}(5[0-9]{2})\\b.*"))
+            return new Source(
+                    "خطأ من الخادم",
+                    "مسجل رد فاشل من الخادم أو عطل في قاعدة البيانات؛ السبب الداخلي يحتاج مراجعة.",
                     "راجع رقم الرد وعنوان الخدمة ورسالتها، ثم سجل الخادم لنفس الطلب.");
         if (text.matches("(?s).*(?:status code|status|http)[^a-z0-9]{0,6}(401|403)\\b.*"))
-            return new Source("مشكلة دخول أو صلاحيات", "الخدمة رفضت جلسة الدخول أو صلاحية الحساب.",
+            return new Source(
+                    "مشكلة دخول أو صلاحيات",
+                    "الخدمة رفضت جلسة الدخول أو صلاحية الحساب.",
                     "راجع صلاحية الجلسة وصلاحيات الحساب على العملية المطلوبة.");
-        if (text.contains("branch profile") && text.contains("mismatch") ||
-                contains(text, "origin or branch changed", "ownership", "refusing unrelated", "pending fixture recovery"))
-            return new Source("توقف للحماية أو تجهيز البيانات", "الحماية لم تسمح باستكمال التنفيذ بالبيانات أو الإعدادات الحالية.",
+        if (text.contains("branch profile") && text.contains("mismatch")
+                || contains(
+                        text,
+                        "origin or branch changed",
+                        "ownership",
+                        "refusing unrelated",
+                        "pending fixture recovery"))
+            return new Source(
+                    "توقف للحماية أو تجهيز البيانات",
+                    "الحماية لم تسمح باستكمال التنفيذ بالبيانات أو الإعدادات الحالية.",
                     "راجع إعدادات الفرع وملكية السجلات والتنظيف المعلق؛ لا تتجاوز الحماية.");
         Decision existing = classify("failed", message, trace, confirmedKind);
         if (existing.kind() == Kind.TEST_DEFECT)
-            return new Source("خطأ في الاختبار", existing.reason(), "راجع كود الحالة وتجهيزها قبل إعادة التشغيل.");
+            return new Source(
+                    "خطأ في الاختبار",
+                    existing.reason(),
+                    "راجع كود الحالة وتجهيزها قبل إعادة التشغيل.");
         if (existing.kind() == Kind.APPLICATION_DEFECT)
-            return new Source("خطأ مؤكد في البرنامج", existing.reason(), "راجع العيب المسجل مع المسؤول عن البرنامج وأعد اختباره بعد الإصلاح.");
+            return new Source(
+                    "خطأ مؤكد في البرنامج",
+                    existing.reason(),
+                    "راجع العيب المسجل مع المسؤول عن البرنامج وأعد اختباره بعد الإصلاح.");
         if (contains(text, "expected [", "cost difference", "quantity difference", "actual="))
-            return new Source("اختلاف في نتيجة البرنامج — يحتاج مراجعة", "النتيجة مختلفة عن المطلوب، لكن الاختلاف وحده لا يثبت عيبًا في البرنامج.",
+            return new Source(
+                    "اختلاف في نتيجة البرنامج — يحتاج مراجعة",
+                    "النتيجة مختلفة عن المطلوب، لكن الاختلاف وحده لا يثبت عيبًا في البرنامج.",
                     "قارن المتوقع والفعلي بالبيانات والمستندات وإعدادات الضريبة والخصم، ثم راجع توقع الاختبار.");
-        if (contains(text, "no such element", "nosuchelementexception", "stale element", "element click intercepted", "timeoutexception", "expected condition failed"))
-            return new Source("تعذر تنفيذ خطوة على الشاشة — يحتاج مراجعة", "العنصر لم يظهر أو لم يمكن التعامل معه؛ لا يكفي ذلك لاتهام المتصفح أو البرنامج.",
+        if (contains(
+                text,
+                "no such element",
+                "nosuchelementexception",
+                "stale element",
+                "element click intercepted",
+                "timeoutexception",
+                "expected condition failed"))
+            return new Source(
+                    "تعذر تنفيذ خطوة على الشاشة — يحتاج مراجعة",
+                    "العنصر لم يظهر أو لم يمكن التعامل معه؛ لا يكفي ذلك لاتهام المتصفح أو البرنامج.",
                     "راجع صورة الخطوة وحالة الشاشة والعنصر المطلوب وتوقيت الانتظار في الاختبار.");
-        return new Source("مصدر العطل غير محسوم — يحتاج مراجعة", "الأدلة الحالية لا تكفي لتحديد مصدر مؤكد.",
+        return new Source(
+                "مصدر العطل غير محسوم — يحتاج مراجعة",
+                "الأدلة الحالية لا تكفي لتحديد مصدر مؤكد.",
                 "راجع آخر خطوة ورسالة العطل والطلبات المسجلة قبل تحديد الجهة المسؤولة.");
     }
 

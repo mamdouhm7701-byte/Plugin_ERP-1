@@ -12,7 +12,9 @@ public final class DealerStatementSuiteSelectionTest {
         String type = "FinancialMovementsTest.DealerStatementReportContentTest";
         String method = "savedMovementMatchesDealerStatementAndExcludesOtherDealer";
         for (String file :
-                List.of("additional/internal/reviews/modules/finance/dealer-statement-review-testng.xml", "additional/internal/reviews/modules/finance/financial-movements-testng.xml")) {
+                List.of(
+                        "additional/internal/reviews/modules/finance/dealer-statement-review-testng.xml",
+                        "additional/internal/reviews/modules/finance/financial-movements-testng.xml")) {
             var matches = new ArrayList<org.testng.xml.XmlClass>();
             for (var suite : new Parser("src/test/resources/" + file).parseToList())
                 for (var test : suite.getTests())
@@ -130,7 +132,9 @@ public final class DealerStatementSuiteSelectionTest {
     public void debtReviewSelectsOnlyTwoContentCases() throws Exception {
         String type = "FinancialMovementsTest.DealerDebtReportContentTest";
         for (String file :
-                List.of("additional/internal/reviews/modules/finance/dealer-debt-review-testng.xml", "additional/internal/reviews/modules/finance/financial-movements-testng.xml")) {
+                List.of(
+                        "additional/internal/reviews/modules/finance/dealer-debt-review-testng.xml",
+                        "additional/internal/reviews/modules/finance/financial-movements-testng.xml")) {
             var matches = new ArrayList<org.testng.xml.XmlClass>();
             for (var suite : new Parser("src/test/resources/" + file).parseToList())
                 for (var test : suite.getTests())
@@ -190,12 +194,14 @@ public final class DealerStatementSuiteSelectionTest {
                     matches.getFirst().getIncludedMethods().stream()
                             .map(org.testng.xml.XmlInclude::getName)
                             .toList(),
-                    file.equals("additional/internal/reviews/modules/finance/financial-movements-testng.xml")
+                    file.equals(
+                                    "additional/internal/reviews/modules/finance/financial-movements-testng.xml")
                             ? List.of(
                                     "allocatedPartialPaymentMatchesRemainingDebtAndReportTotals",
                                     "allocatedFullPaymentLeavesNoOutstandingDealerDebt")
                             : List.of(
-                                    file.equals("additional/internal/reviews/modules/finance/dealer-debt-full-payment-review-testng.xml")
+                                    file.equals(
+                                                    "additional/internal/reviews/modules/finance/dealer-debt-full-payment-review-testng.xml")
                                             ? "allocatedFullPaymentLeavesNoOutstandingDealerDebt"
                                             : "allocatedPartialPaymentMatchesRemainingDebtAndReportTotals"));
         }

@@ -2,16 +2,14 @@
 package TestSupport;
 
 import Plugin_ERP.BranchProfiles.*;
-
+import java.lang.reflect.Proxy;
+import java.nio.file.*;
+import java.util.*;
 import org.json.JSONObject;
 import org.openqa.selenium.*;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
-
-import java.lang.reflect.Proxy;
-import java.nio.file.*;
-import java.util.*;
 
 public final class WorkerStoreRuntimeTest {
     private static final String TYPE = "Invoice.SalesInvoiceCoverageTest";
@@ -114,6 +112,8 @@ public final class WorkerStoreRuntimeTest {
             System.setProperty("fixture.stores.scope", "class");
             Assert.assertFalse(WorkerStoreRuntime.workerMode());
             Assert.assertNull(WorkerStoreRuntime.open(null, TYPE));
+            Assert.assertNull(
+                    WorkerStoreRuntime.open(null, "Invoice.SelectedBranchSalesPolicyTest"));
             Assert.assertFalse(WorkerStoreRuntime.eligible("HumanResourcesTest.HrEmployeeTest"));
             Assert.assertFalse(WorkerStoreRuntime.eligible("Invoice.StocktakingAccountingTest"));
             Assert.assertFalse(WorkerStoreRuntime.eligible(TYPE + "Subclass"));
@@ -128,6 +128,7 @@ public final class WorkerStoreRuntimeTest {
     public Object[][] sharingClasses() {
         return new Object[][] {
             {TYPE, "Purches.PurchaseInvoiceCoverageTest", false},
+            {TYPE, "Invoice.SelectedBranchSalesPolicyTest", false},
             {"Invoice.SalesSettlementEndToEndTest", "Purches.PurchaseSettlementEndToEndTest", true}
         };
     }

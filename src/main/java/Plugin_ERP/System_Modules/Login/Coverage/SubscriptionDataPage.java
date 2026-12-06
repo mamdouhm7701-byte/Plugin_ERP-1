@@ -2,15 +2,13 @@ package Plugin_ERP.System_Modules.Login.Coverage;
 
 import Plugin_ERP.BranchProfiles.BranchProfileGuard;
 import Plugin_ERP.Util.VueComponentAccess;
-
+import java.time.Duration;
+import java.util.Map;
+import java.util.Set;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
-import java.time.Duration;
-import java.util.Map;
-import java.util.Set;
 
 /** Read-only identity and native legacy quota-card interactions. */
 public final class SubscriptionDataPage {
@@ -87,7 +85,7 @@ public final class SubscriptionDataPage {
         return screen.visibleElement(
                 By.xpath(
                         "//*[contains(@class,'card-statistics')][.//*[contains(@class,'card-title')"
-                            + " and normalize-space(.)="
+                                + " and normalize-space(.)="
                                 + ScreenPage.literal(label(key))
                                 + "]]"));
     }

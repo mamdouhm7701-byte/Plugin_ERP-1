@@ -12,21 +12,30 @@ final class HrReportAssertions {
     }
 
     static void payrollDetail(List<Cell> cells, String name, String expected) {
-        var headings = cells.stream()
-                .filter(c -> Set.of("اسم الموظف", "إسم الموظف").contains(c.text().strip()))
-                .toList();
-        var employees = cells.stream()
-                .filter(c -> normalized(c.text()).equals(normalized(name)))
-                .filter(c -> headings.stream().anyMatch(h ->
-                        h.page().equals(c.page()) && Math.abs(h.y() - c.y()) < 4))
-                .toList();
+        var headings =
+                cells.stream()
+                        .filter(c -> Set.of("اسم الموظف", "إسم الموظف").contains(c.text().strip()))
+                        .toList();
+        var employees =
+                cells.stream()
+                        .filter(c -> normalized(c.text()).equals(normalized(name)))
+                        .filter(
+                                c ->
+                                        headings.stream()
+                                                .anyMatch(
+                                                        h ->
+                                                                h.page().equals(c.page())
+                                                                        && Math.abs(h.y() - c.y())
+                                                                                < 4))
+                        .toList();
         if (employees.size() != 1)
             throw new AssertionError("تفاصيل الراتب لا تعرض هوية موظف واحدة بجانب عنوان الاسم");
         Cell employee = employees.getFirst();
-        var totals = cells.stream()
-                .filter(c -> c.page().equals(employee.page()) && c.y() > employee.y())
-                .filter(c -> normalized(c.text()).equals("إجماليالراتب"))
-                .toList();
+        var totals =
+                cells.stream()
+                        .filter(c -> c.page().equals(employee.page()) && c.y() > employee.y())
+                        .filter(c -> normalized(c.text()).equals("إجماليالراتب"))
+                        .toList();
         if (totals.size() != 1)
             throw new AssertionError("تفاصيل راتب الموظف لا تعرض إجماليًا واحدًا");
         rowAmount(cells, totals.getFirst(), expected);

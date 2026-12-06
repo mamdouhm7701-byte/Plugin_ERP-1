@@ -28,7 +28,7 @@ public final class ScenarioCaseDescriptionTest {
         Assert.assertTrue(html.contains("11.5"));
         Assert.assertTrue(html.contains("25 لكل وحدة"));
         Assert.assertTrue(html.contains("الصنف المعفى يظل بلا ضريبة"));
-        Assert.assertTrue(html.contains("وجود الشرح وحده لا يعني أن الحالة نجحت"));
+        Assert.assertTrue(html.contains("النجاح أو الفشل بيتحدد من الخطوات اللي اتنفذت فعلًا"));
     }
 
     @Test
@@ -100,9 +100,9 @@ public final class ScenarioCaseDescriptionTest {
                 result, type.getName(), type.getMethod("savesOwnedItemByBarcode"));
         String html = result.getDescriptionHtml();
         Assert.assertNotNull(html, "Case details must be provided, not just a translated title");
-        Assert.assertTrue(html.contains("بنختبر إيه؟"));
+        Assert.assertTrue(html.contains("هدف التجربة"));
         Assert.assertTrue(html.contains("خطوات التجربة"));
-        Assert.assertTrue(html.contains("المتوقع"));
+        Assert.assertTrue(html.contains("النتيجة المطلوبة"));
         Assert.assertTrue(html.contains("باركود"));
         Assert.assertFalse(html.contains("DTO"));
         Assert.assertFalse(html.contains("fixture"));
@@ -125,8 +125,8 @@ public final class ScenarioCaseDescriptionTest {
                     key);
             String html = ScenarioCaseDescriptions.html(parts[0], parts[1]);
             Assert.assertNotNull(html, key);
-            Assert.assertTrue(html.contains("<ol>") && html.contains("<li>"), key);
-            Assert.assertTrue(html.contains("المتوقع"), key);
+            Assert.assertTrue(html.contains("<ol>") && html.contains("<li "), key);
+            Assert.assertTrue(html.contains("النتيجة المطلوبة"), key);
             for (String technical :
                     new String[] {
                         "DTO", "fixture", "captured", "assertEquals", "راجع النتيجة أدناه"

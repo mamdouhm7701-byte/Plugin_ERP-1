@@ -165,14 +165,15 @@ final class SpecialSalesFixtureDefinitions {
     }
 
     private Map<String, Object> stockAt(int index) {
-        var stock = fields(
-                "storeId", data.store(index).id(),
-                "openingBalance", 1000,
-                "currentBalance", 1000,
-                "minimumLimit", 0,
-                "reorderLimit", 0,
-                "costPrice", 80,
-                "isActive", true);
+        var stock =
+                fields(
+                        "storeId", data.store(index).id(),
+                        "openingBalance", 1000,
+                        "currentBalance", 1000,
+                        "minimumLimit", 0,
+                        "reorderLimit", 0,
+                        "costPrice", 80,
+                        "isActive", true);
         if (index == 1) stock.put("itemPlace", "QA");
         return stock;
     }

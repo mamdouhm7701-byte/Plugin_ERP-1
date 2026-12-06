@@ -3,11 +3,9 @@ package Plugin_ERP.System_Modules.Login.GenralAccountant;
 import Plugin_ERP.BranchProfiles.BranchProfileGuard;
 import Plugin_ERP.System_Modules.Login.Coverage.ScreenPage;
 import Plugin_ERP.Util.VueComponentAccess;
-
+import java.util.List;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-
-import java.util.List;
 
 /** Reads the closing draft without saving a year-end voucher. */
 public final class ClosedVoucherPreviewPage {
@@ -79,7 +77,7 @@ public final class ClosedVoucherPreviewPage {
                         VueComponentAccess.execute(
                                 driver,
                                 "return"
-                                    + " erpVue.root().$router.currentRoute.matched.at(-1).instances.default.currentYear.year;")));
+                                        + " erpVue.root().$router.currentRoute.matched.at(-1).instances.default.currentYear.year;")));
     }
 
     public Object incomeBalance(Object accountId) {

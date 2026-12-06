@@ -2,7 +2,6 @@
 package CoverageTest;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ScreenPage;
-
 import java.util.Map;
 
 public final class TaxTypesCoverageTest extends MasterCoverageScenario {

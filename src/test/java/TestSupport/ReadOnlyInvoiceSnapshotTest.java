@@ -1,9 +1,8 @@
 package TestSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.util.*;
 
 public final class ReadOnlyInvoiceSnapshotTest {
     private Map<String, Object> invoice() {

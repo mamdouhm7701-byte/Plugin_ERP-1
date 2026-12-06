@@ -9,9 +9,6 @@ public final class FixtureCleanupTest {
     private record Row(String endpoint, Object id, String name, Map<String, Object> values)
             implements OwnedFixtureRecord {}
 
-
-
-
     @Test
     public void successfulCleanupPersistsEachRemovalWithoutRewritingIdenticalFinalState() {
         var first = new Row("Items", "first", "QA-first", Map.of());

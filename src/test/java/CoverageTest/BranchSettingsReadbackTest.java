@@ -4,9 +4,7 @@ import Plugin_ERP.BranchProfiles.BranchProfile;
 import Plugin_ERP.BranchProfiles.BranchProfileScope;
 import Plugin_ERP.BranchProfiles.BranchSettingsPage;
 import Plugin_ERP.Tests.LoginTest.BaseTest;
-
 import io.qameta.allure.Story;
-
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;

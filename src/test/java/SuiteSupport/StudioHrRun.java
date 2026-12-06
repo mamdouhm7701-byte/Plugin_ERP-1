@@ -1,10 +1,9 @@
 package SuiteSupport;
 
-import org.testng.xml.XmlSuite;
-import org.testng.xml.internal.Parser;
-
 import java.nio.file.*;
 import java.util.*;
+import org.testng.xml.XmlSuite;
+import org.testng.xml.internal.Parser;
 
 /** Studio integration for the existing independent HR lifecycle. */
 final class StudioHrRun {
@@ -23,7 +22,9 @@ final class StudioHrRun {
     private StudioHrRun() {}
 
     static boolean isHr(String path) {
-        return LEVELS.containsKey(path) || path.startsWith("suites/hr/screens/") || path.startsWith("additional/internal/reviews/hr/");
+        return LEVELS.containsKey(path)
+                || path.startsWith("suites/hr/screens/")
+                || path.startsWith("additional/internal/reviews/hr/");
     }
 
     static Optional<String> companion(String level) {

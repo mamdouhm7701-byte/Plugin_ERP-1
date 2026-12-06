@@ -13,7 +13,6 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 final class ProductsTestData implements AutoCloseable {
-
     record Record(String endpoint, Object id, String name, Map<String, Object> values)
             implements TestSupport.OwnedFixtureRecord {}
 
@@ -359,9 +358,7 @@ final class ProductsTestData implements AutoCloseable {
     private void recoverPendingFixtures() {
         pendingWrites.recover(
                 (endpoint, values) -> call("get", endpoint, values),
-                (endpoint, id, name, values) -> {
-                    track(endpoint, id, name, values);
-                });
+                (endpoint, id, name, values) -> track(endpoint, id, name, values));
     }
 
     String journalSuffix() {
@@ -369,24 +366,17 @@ final class ProductsTestData implements AutoCloseable {
     }
 
     private void journal() {
-        var rows =
-                created.stream()
-                        .map(
-                                r ->
-                                        fields(
-                                                "origin",
-                                                session.origin,
-                                                "branchId",
-                                                session.branchId,
-                                                "endpoint",
-                                                r.endpoint(),
-                                                "id",
-                                                r.id(),
-                                                "name",
-                                                r.name(),
-                                                "values",
-                                                r.values()))
-                        .toList();
+        var rows = new ArrayList<Map<String, Object>>();
+        for (var record : created) {
+            var row = new LinkedHashMap<String, Object>();
+            row.put("origin", session.origin);
+            row.put("branchId", session.branchId);
+            row.put("endpoint", record.endpoint());
+            row.put("id", record.id());
+            row.put("name", record.name());
+            row.put("values", record.values());
+            rows.add(row);
+        }
         TestSupport.FixtureJournals.write(
                 java.nio.file.Path.of("target", "products-fixtures", suffix + ".json"), rows);
     }

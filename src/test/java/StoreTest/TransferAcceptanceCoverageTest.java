@@ -3,20 +3,16 @@ package StoreTest;
 import Plugin_ERP.System_Modules.Login.StoreModel.TransferAcceptancePage;
 import Plugin_ERP.Tests.LoginTest.BaseTest;
 import Plugin_ERP.Util.DisplayedTableRow;
-
 import TestSupport.DisplayedRowAssertions;
 import TestSupport.WorkflowEntity;
-
 import io.qameta.allure.Story;
-
-import org.testng.Assert;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.Test;
-
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.testng.Assert;
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.Test;
 
 /** Read-only acceptance coverage using transfers saved by the existing native workflow. */
 public final class TransferAcceptanceCoverageTest extends BaseTest {

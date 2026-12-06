@@ -46,12 +46,14 @@ public final class AllocationReportSuiteSelectionTest {
                     selected.getFirst().getIncludedMethods().stream()
                             .map(org.testng.xml.XmlInclude::getName)
                             .toList(),
-                    file.equals("additional/internal/reviews/modules/finance/financial-movements-testng.xml")
+                    file.equals(
+                                    "additional/internal/reviews/modules/finance/financial-movements-testng.xml")
                             ? List.of(
                                     "allocatedReportMatchesExactPaymentInvoiceAmountAndExcludesOtherDealer",
                                     "allocatedInvoiceReportMatchesIndependentNetAllocatedAndRemaining")
                             : List.of(
-                                    file.equals("additional/internal/reviews/modules/finance/allocated-invoice-report-review-testng.xml")
+                                    file.equals(
+                                                    "additional/internal/reviews/modules/finance/allocated-invoice-report-review-testng.xml")
                                             ? "allocatedInvoiceReportMatchesIndependentNetAllocatedAndRemaining"
                                             : "allocatedReportMatchesExactPaymentInvoiceAmountAndExcludesOtherDealer"));
         }

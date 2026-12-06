@@ -1,11 +1,10 @@
 package SuiteSupport;
 
+import java.nio.file.*;
+import java.util.UUID;
 import org.json.JSONObject;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.nio.file.*;
-import java.util.UUID;
 
 public final class StudioHistoryDeletionTest {
     @Test

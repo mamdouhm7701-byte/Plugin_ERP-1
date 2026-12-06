@@ -31,9 +31,11 @@ final class StoreTestData implements AutoCloseable {
     private final List<Map<String, Object>> uncertainDocuments = new ArrayList<>();
     private final TestSupport.OwnedFixtureState<Record> state;
     final CostOwnedReferences costReferences;
+
     StoreTestData(WebDriver driver) {
         this(driver, UUID.randomUUID().toString().substring(0, 12), "QA-ST-");
     }
+
     StoreTestData(WebDriver driver, String suffix, String prefix) {
         if (!java.util.Set.of("QA-ST-", "COST_V2_TEST-").contains(prefix))
             throw new IllegalArgumentException("Unsupported warehouse fixture prefix");
@@ -54,7 +56,9 @@ final class StoreTestData implements AutoCloseable {
                 Plugin_ERP.Util.VueComponentAccess.execute(
                         driver, "return erpVue.root().$store.getters['app/currentBranch'].id");
         api = new StoreFixtureApi(driver, origin, sessionBranchId);
-        costReferences = new CostOwnedReferences(java.nio.file.Path.of("target"), suffix, origin, sessionBranchId);
+        costReferences =
+                new CostOwnedReferences(
+                        java.nio.file.Path.of("target"), suffix, origin, sessionBranchId);
         state =
                 new TestSupport.OwnedFixtureState<>(
                         new TestSupport.FixtureRecoveryJournal.Location(
@@ -71,18 +75,22 @@ final class StoreTestData implements AutoCloseable {
                         MASTERS,
                         TestSupport.FixtureAttemptCapture.Policy.WAREHOUSE_MOVEMENTS);
     }
+
     /** Resume only an explicitly chosen journal, in its original tenant and branch. */
     @SuppressWarnings("unchecked")
     static StoreTestData resume(WebDriver driver, String suffix) throws java.io.IOException {
         return resume(driver, suffix, "QA-ST-");
     }
-    static StoreTestData resume(WebDriver driver, String suffix, String prefix) throws java.io.IOException {
+
+    static StoreTestData resume(WebDriver driver, String suffix, String prefix)
+            throws java.io.IOException {
         if (!suffix.matches("[a-f0-9]{8}-[a-f0-9]{3}"))
             throw new IllegalArgumentException("Invalid warehouse journal ID");
         StoreTestData data = new StoreTestData(driver, suffix, prefix);
         data.state.resume();
         return data;
     }
+
     private int scenarioSequence;
     private String scenarioScope = "";
 
@@ -133,14 +141,6 @@ final class StoreTestData implements AutoCloseable {
         if (borrowed != null)
             return new Record("Stores", borrowed.id(), borrowed.name(), borrowed.values());
         return branchStores().store(index);
-    }
-
-    private Map<String, Object> branchFor(Record link) {
-        return branchStores().branchFor(link);
-    }
-
-    private boolean containsStore(Map<String, Object> branch, Object storeId) {
-        return branchStores().containsStore(branch, storeId);
     }
 
     private void changeBranchStore(Record link, boolean add) {
@@ -301,6 +301,7 @@ final class StoreTestData implements AutoCloseable {
             references.addAll(costReferences.verified(this::read));
         return TestSupport.FixtureOwnership.owns(prefix, MOVEMENTS, record, stored, references);
     }
+
     @SuppressWarnings("unchecked")
     void rememberAttempts(
             List<Map<String, Object>> attempts, List<Map<String, Object>> saves, String marker) {
@@ -342,7 +343,7 @@ final class StoreTestData implements AutoCloseable {
                                 found.id(),
                                 name,
                                 fields("branchId", sessionBranchId, "storeId", found.id()));
-                if (containsStore(branchFor(link), found.id()))
+                if (branchStores().containsStore(branchStores().branchFor(link), found.id()))
                     track(BRANCH_STORE_LINK, found.id(), name, link.values());
             }
         }
@@ -365,17 +366,14 @@ final class StoreTestData implements AutoCloseable {
     }
 
     private void deleteRecord(Record record) {
-        if (record.endpoint().equals(BRANCH_STORE_LINK)
-                && read(
-                                new Record(
-                                        "Stores",
-                                        record.values().get("storeId"),
-                                        record.name(),
-                                        fields()))
-                        == null) {
-            // The owned store may already be gone; remove only its journaled membership ID.
-            changeBranchStore(record, false);
-            return;
+        if (record.endpoint().equals(BRANCH_STORE_LINK)) {
+            var store =
+                    new Record("Stores", record.values().get("storeId"), record.name(), fields());
+            if (read(store) == null) {
+                // Remove only the missing owned store's journaled membership.
+                changeBranchStore(record, false);
+                return;
+            }
         }
         TestSupport.FixtureRecordDeletion.delete(
                 record,

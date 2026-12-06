@@ -17,7 +17,10 @@ public final class WarehouseCodeFilterSuiteSelectionTest {
                         "matchingCodeShowsOnlyItsDocumentAndCorrectVisibleValues",
                         "missingCodeClearsThePreviouslyDisplayedDocument",
                         "clearingCodeRestoresBothOwnedDocumentsAndTheirValues");
-        for (String file : List.of("additional/internal/reviews/modules/inventory/warehouse-code-filter-review-testng.xml", "additional/internal/reviews/modules/inventory/store-testng.xml")) {
+        for (String file :
+                List.of(
+                        "additional/internal/reviews/modules/inventory/warehouse-code-filter-review-testng.xml",
+                        "additional/internal/reviews/modules/inventory/store-testng.xml")) {
             var found = entries(file).stream().filter(c -> c.getName().equals(TYPE)).toList();
             Assert.assertEquals(found.size(), 1);
             var actual =

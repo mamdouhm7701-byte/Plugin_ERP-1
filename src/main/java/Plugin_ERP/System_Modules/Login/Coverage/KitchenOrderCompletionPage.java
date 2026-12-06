@@ -3,14 +3,12 @@ package Plugin_ERP.System_Modules.Login.Coverage;
 import Plugin_ERP.BranchProfiles.BranchProfileGuard;
 import Plugin_ERP.Util.NativeCheckbox;
 import Plugin_ERP.Util.VueComponentAccess;
-
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 /** Completes only one identity-checked owned kitchen order; exposes no close-all action. */
 public final class KitchenOrderCompletionPage {

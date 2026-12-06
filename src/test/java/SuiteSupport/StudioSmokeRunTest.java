@@ -1,15 +1,13 @@
 /* شرح الملف: يثبت أن الاستوديو يفرق بين جاهزية التقرير واكتمال التنضيف ويعرض آخر حالة نشطة. */
 package SuiteSupport;
 
+import java.awt.image.BufferedImage;
+import java.nio.file.Files;
+import javax.imageio.ImageIO;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.awt.image.BufferedImage;
-import java.nio.file.Files;
-
-import javax.imageio.ImageIO;
 
 public final class StudioSmokeRunTest {
     @Test

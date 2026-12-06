@@ -13,7 +13,9 @@ public final class RouteVisitSuiteSelectionTest {
     @Test
     public void selectsOnlyTheIndependentRouteReportMethod() throws Exception {
         for (String file :
-                List.of("additional/internal/reviews/modules/dealers/route-report-content-review-testng.xml", "additional/internal/reviews/modules/dealers/dealer-model-testng.xml")) {
+                List.of(
+                        "additional/internal/reviews/modules/dealers/route-report-content-review-testng.xml",
+                        "additional/internal/reviews/modules/dealers/dealer-model-testng.xml")) {
             var found =
                     entries(file).stream()
                             .filter(
@@ -47,7 +49,9 @@ public final class RouteVisitSuiteSelectionTest {
                         "matchingReferenceFilterKeepsOnlyItsOwnedRoute",
                         "differentAgentExcludesThePreviouslyMatchedRoute");
         for (String file :
-                List.of("additional/internal/reviews/modules/dealers/route-visit-data-review-testng.xml", "additional/internal/reviews/modules/dealers/dealer-model-testng.xml")) {
+                List.of(
+                        "additional/internal/reviews/modules/dealers/route-visit-data-review-testng.xml",
+                        "additional/internal/reviews/modules/dealers/dealer-model-testng.xml")) {
             var selected = entries(file).stream().filter(c -> c.getName().equals(TYPE)).toList();
             Assert.assertEquals(selected.size(), 1);
             var methods =
@@ -61,7 +65,8 @@ public final class RouteVisitSuiteSelectionTest {
         Assert.assertEquals(
                 new DealerModelTest.RouteVisitListValuesTest().conflictingFilters().length, 3);
         Assert.assertEquals(
-                entries("additional/internal/reviews/modules/dealers/dealer-model-testng.xml").stream()
+                entries("additional/internal/reviews/modules/dealers/dealer-model-testng.xml")
+                        .stream()
                         .filter(c -> c.getName().equals("DealerModelTest.RoutLineTest"))
                         .count(),
                 1L);

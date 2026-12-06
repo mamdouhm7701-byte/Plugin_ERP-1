@@ -1,12 +1,11 @@
 /* شرح الملف: يبدأ التشغيل المختار في عملية مستقلة ويعرض سجلها، ويحافظ على بيانات الاسترجاع عند حدوث مشكلة. */
 package SuiteSupport;
 
-import org.json.JSONObject;
-
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.util.*;
 import java.util.function.Consumer;
+import org.json.JSONObject;
 
 final class DesktopRunProcess {
     private DesktopRunProcess() {}
@@ -24,20 +23,22 @@ final class DesktopRunProcess {
         request.put("stocktaking", choice.business().stocktaking().name());
         request.put("additionalTax", choice.business().additionalTax());
         request.put("level", choice.level());
-        var openingScope=CostV2OpeningSelection.requested(choice.level());
-        var testNames=CostV2OpeningSelection.requested(choice.level(),"costv2.suite.contexts");
-        if(testNames!=null && openingScope!=null) throw new IllegalArgumentException("Choose one Cost V2 context filter");
-        if(testNames!=null) {
-            request.put("costV2TestNames",testNames);
-            String configurations=System.getProperty("costv2.configuration","");
-            if(!configurations.isBlank()) request.put("costV2PurchaseConfigurations",configurations);
-            String purchaseScope=System.getProperty("costv2.purchase.scope", "");
-            if(!purchaseScope.isBlank()) request.put("costV2PurchaseScope",purchaseScope);
+        var openingScope = CostV2OpeningSelection.requested(choice.level());
+        var testNames = CostV2OpeningSelection.requested(choice.level(), "costv2.suite.contexts");
+        if (testNames != null && openingScope != null)
+            throw new IllegalArgumentException("Choose one Cost V2 context filter");
+        if (testNames != null) {
+            request.put("costV2TestNames", testNames);
+            String configurations = System.getProperty("costv2.configuration", "");
+            if (!configurations.isBlank())
+                request.put("costV2PurchaseConfigurations", configurations);
+            String purchaseScope = System.getProperty("costv2.purchase.scope", "");
+            if (!purchaseScope.isBlank()) request.put("costV2PurchaseScope", purchaseScope);
         }
-        if(openingScope!=null) {
-            request.put("costV2OpeningPaths",openingScope);
-            String recipes=System.getProperty("costv2.opening.selection","");
-            if(!recipes.isBlank())request.put("costV2OpeningRecipes",recipes);
+        if (openingScope != null) {
+            request.put("costV2OpeningPaths", openingScope);
+            String recipes = System.getProperty("costv2.opening.selection", "");
+            if (!recipes.isBlank()) request.put("costV2OpeningRecipes", recipes);
         }
         request.put("execution", choice.execution());
         request.put("workers", choice.workers());
@@ -46,7 +47,7 @@ final class DesktopRunProcess {
     }
 
     static List<String> command(Path folder, String classpath) {
-        folder=folder.toAbsolutePath().normalize();
+        folder = folder.toAbsolutePath().normalize();
         String java = Path.of(System.getProperty("java.home"), "bin", "java").toString();
         var arguments =
                 new ArrayList<>(
@@ -84,14 +85,17 @@ final class DesktopRunProcess {
         for (String argument : arguments) {
             if (classpath) {
                 var entries = new ArrayList<String>();
-                for (String entry : argument.split(java.util.regex.Pattern.quote(java.io.File.pathSeparator), -1))
+                for (String entry :
+                        argument.split(
+                                java.util.regex.Pattern.quote(java.io.File.pathSeparator), -1))
                     entries.add(relativeLaunchPath(entry, root));
                 portable.add(String.join(java.io.File.pathSeparator, entries));
                 classpath = false;
             } else if (argument.startsWith("-D") && argument.contains("=")) {
                 int separator = argument.indexOf('=');
-                portable.add(argument.substring(0, separator + 1)
-                        + relativeLaunchPath(argument.substring(separator + 1), root));
+                portable.add(
+                        argument.substring(0, separator + 1)
+                                + relativeLaunchPath(argument.substring(separator + 1), root));
             } else {
                 portable.add(relativeLaunchPath(argument, root));
                 classpath = argument.equals("-cp") || argument.equals("-classpath");
@@ -120,7 +124,7 @@ final class DesktopRunProcess {
     }
 
     static List<String> studioCommand(Path folder, String classpath, StudioRunOptions options) {
-        folder=folder.toAbsolutePath().normalize();
+        folder = folder.toAbsolutePath().normalize();
         var arguments = new ArrayList<>(command(folder, classpath));
         arguments.addAll(
                 1,
@@ -185,9 +189,12 @@ final class DesktopRunProcess {
                     studio
                             ? studioCommand(folder, System.getProperty("java.class.path"), options)
                             : command(folder, System.getProperty("java.class.path"));
-            Path project=Path.of("").toAbsolutePath().normalize();
-            var launched=launchCommand(arguments,project);
-            var builder = new ProcessBuilder(launched).directory(project.toFile()).redirectErrorStream(true);
+            Path project = Path.of("").toAbsolutePath().normalize();
+            var launched = launchCommand(arguments, project);
+            var builder =
+                    new ProcessBuilder(launched)
+                            .directory(project.toFile())
+                            .redirectErrorStream(true);
             builder.environment().put("REPORT_MAIL_ENABLED", "false");
             var process = builder.start();
             try (var input = process.getOutputStream()) {
@@ -208,10 +215,9 @@ final class DesktopRunProcess {
                     log.newLine();
                     log.flush();
                     progress.accept(line);
-
                 }
             }
-            int exit=process.waitFor();
+            int exit = process.waitFor();
             return BusinessStabilityLauncher.roundExit(folder, exit);
         } finally {
             credentials.clear();

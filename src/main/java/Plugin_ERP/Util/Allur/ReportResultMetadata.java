@@ -37,17 +37,26 @@ public final class ReportResultMetadata implements TestLifecycleListener {
             setLabel(test, "مرجع المشكلة", issue.optString("id"));
         }
         String trace = test.getStatusDetails() == null ? "" : test.getStatusDetails().getTrace();
-        if(test.getStatus()==Status.FAILED||test.getStatus()==Status.BROKEN||test.getStatus()==Status.SKIPPED){
-            setLabel(test,"وقفنا ليه؟",DirectFailureReason.explain(message,trace));
-            var source = OutcomeClassification.source(message,trace,kind);
-            setLabel(test,"تصنيف العطل",source.label());
-            setLabel(test,"أساس تصنيف العطل",source.evidence());
-            setLabel(test,"المراجعة المطلوبة",source.review());
-            String existing=Objects.toString(test.getDescriptionHtml(),"");
-            existing=existing.replace(OutcomeClassification.source(message,trace,"").html(),source.html());
+        if (test.getStatus() == Status.FAILED
+                || test.getStatus() == Status.BROKEN
+                || test.getStatus() == Status.SKIPPED) {
+            setLabel(test, "وقفنا ليه؟", DirectFailureReason.explain(message, trace));
+            var source = OutcomeClassification.source(message, trace, kind);
+            setLabel(test, "تصنيف العطل", source.label());
+            setLabel(test, "أساس تصنيف العطل", source.evidence());
+            setLabel(test, "المراجعة المطلوبة", source.review());
+            String existing = Objects.toString(test.getDescriptionHtml(), "");
+            existing =
+                    existing.replace(
+                            OutcomeClassification.source(message, trace, "").html(), source.html());
             test.setDescriptionHtml(existing);
-            if(!existing.contains("<h2>وقفنا ليه؟</h2>"))test.setDescriptionHtml(DirectFailureReason.html(message,trace,kind)
-                    +RequestFailureExplanation.html(RequestFailureExplanation.fromRecordedText(message+"\n"+trace))+existing);
+            if (!existing.contains("<h2>وقفنا ليه؟</h2>"))
+                test.setDescriptionHtml(
+                        DirectFailureReason.html(message, trace, kind)
+                                + RequestFailureExplanation.html(
+                                        RequestFailureExplanation.fromRecordedText(
+                                                message + "\n" + trace))
+                                + existing);
         }
         var decision =
                 OutcomeClassification.classify(

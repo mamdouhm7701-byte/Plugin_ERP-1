@@ -1,10 +1,8 @@
 package Plugin_ERP.System_Modules.Login.Coverage;
 
 import Plugin_ERP.Util.VueComponentAccess;
-
-import org.openqa.selenium.WebDriver;
-
 import java.util.Map;
+import org.openqa.selenium.WebDriver;
 
 /** Reads reviewed report parameters while excluding tokens and arbitrary payload values. */
 final class ReportRequestInspection {

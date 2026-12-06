@@ -2,9 +2,7 @@ package CoverageTest;
 
 import Plugin_ERP.System_Modules.Login.Coverage.SupportTicketDraftPage;
 import Plugin_ERP.Tests.LoginTest.BaseTest;
-
 import io.qameta.allure.Story;
-
 import org.testng.Assert;
 import org.testng.annotations.Test;
 

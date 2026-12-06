@@ -2,12 +2,10 @@
 package Plugin_ERP.System_Modules.HumanResources;
 
 import Plugin_ERP.Util.*;
-
-import org.openqa.selenium.*;
-import org.openqa.selenium.support.ui.*;
-
 import java.time.Duration;
 import java.util.*;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.*;
 
 public final class HrMovementRecords {
     public enum Kind {

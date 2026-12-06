@@ -107,21 +107,30 @@ final class SalesFixtureDefinitions {
         var values = itemValues();
         values.put(
                 "stores",
-                includeControlStore ? List.of(stockAt(1, 1000), stockAt(2, 0))
+                includeControlStore
+                        ? List.of(stockAt(1, 1000), stockAt(2, 0))
                         : List.of(stockAt(1, 1000)));
         return data.fixture("item-" + index, "Items", values);
     }
 
     private Map<String, Object> stockAt(int index, int balance) {
         return fields(
-                "storeId", data.store(index).id(),
-                "itemPlace", "QA",
-                "openingBalance", balance,
-                "currentBalance", balance,
-                "minimumLimit", 0,
-                "reorderLimit", 0,
-                "costPrice", 80,
-                "isActive", true);
+                "storeId",
+                data.store(index).id(),
+                "itemPlace",
+                "QA",
+                "openingBalance",
+                balance,
+                "currentBalance",
+                balance,
+                "minimumLimit",
+                0,
+                "reorderLimit",
+                0,
+                "costPrice",
+                80,
+                "isActive",
+                true);
     }
 
     Record agent() {

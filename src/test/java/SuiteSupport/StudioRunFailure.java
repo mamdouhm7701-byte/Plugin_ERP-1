@@ -8,8 +8,8 @@ import org.json.JSONObject;
 
 final class StudioRunFailure {
     private static final String FILE = "launch-failure.json";
-    private static final String DEFAULT =
-            "التشغيل توقف قبل تأكيد اكتمال التنضيف";
+    private static final String DEFAULT = "التشغيل توقف قبل تأكيد اكتمال التنضيف";
+
     private StudioRunFailure() {}
 
     static JSONObject details(Throwable failure) {
@@ -17,7 +17,9 @@ final class StudioRunFailure {
         var seen = Collections.newSetFromMap(new IdentityHashMap<Throwable, Boolean>());
         var delete = Pattern.compile("Fixture delete ([A-Za-z0-9-]+):");
         var status = Pattern.compile("\"status\"\\s*:\\s*(\\d{3})");
-        for (Throwable cause = failure; cause != null && seen.add(cause); cause = cause.getCause()) {
+        for (Throwable cause = failure;
+                cause != null && seen.add(cause);
+                cause = cause.getCause()) {
             String text = String.valueOf(cause.getMessage());
             var endpoint = delete.matcher(text);
             var code = status.matcher(text);
@@ -28,12 +30,18 @@ final class StudioRunFailure {
                 break;
             }
         }
-        var reasons=new StringBuilder();
+        var reasons = new StringBuilder();
         seen.clear();
-        for(Throwable cause=failure;cause!=null&&seen.add(cause);cause=cause.getCause())reasons.append(cause.getClass().getSimpleName()).append(": ").append(cause.getMessage()).append('\n');
-        result.put("directReason",Plugin_ERP.Util.Allur.DirectFailureReason.explain(reasons.toString(),""));
-        var source=Plugin_ERP.Util.Allur.OutcomeClassification.source(reasons.toString(),"","");
-        result.put("failureSource",source.label()).put("reviewRequired",source.review());
+        for (Throwable cause = failure; cause != null && seen.add(cause); cause = cause.getCause())
+            reasons.append(cause.getClass().getSimpleName())
+                    .append(": ")
+                    .append(cause.getMessage())
+                    .append('\n');
+        result.put(
+                "directReason",
+                Plugin_ERP.Util.Allur.DirectFailureReason.explain(reasons.toString(), ""));
+        var source = Plugin_ERP.Util.Allur.OutcomeClassification.source(reasons.toString(), "", "");
+        result.put("failureSource", source.label()).put("reviewRequired", source.review());
         // Persist only categorized facts, never raw exceptions, credentials or response bodies.
         return result;
     }
@@ -49,13 +57,23 @@ final class StudioRunFailure {
     static String message(Path output) {
         try {
             var detail = new JSONObject(Files.readString(output.resolve(FILE)));
-            if(detail.has("directReason")&&!"fixture-cleanup".equals(detail.optString("stage")))return detail.getString("directReason")+(detail.has("failureSource") ? " — تصنيف العطل: "+detail.getString("failureSource")+". المراجعة المطلوبة: "+detail.optString("reviewRequired") : "");
+            if (detail.has("directReason") && !"fixture-cleanup".equals(detail.optString("stage")))
+                return detail.getString("directReason")
+                        + (detail.has("failureSource")
+                                ? " — تصنيف العطل: "
+                                        + detail.getString("failureSource")
+                                        + ". المراجعة المطلوبة: "
+                                        + detail.optString("reviewRequired")
+                                : "");
             if ("fixture-cleanup".equals(detail.optString("stage"))
                     && "Stores".equals(detail.optString("endpoint"))
                     && detail.optInt("httpStatus") >= 500)
                 return "تعذر تأكيد التنضيف: خدمة حذف المخازن رجعت خطأ خادم HTTP "
                         + detail.getInt("httpStatus")
-                        + ". سجلات البيانات محفوظة للاسترجاع — تصنيف العطل: " + detail.optString("failureSource","خطأ من الخادم") + ". المراجعة المطلوبة: " + detail.optString("reviewRequired","راجع خدمة الحذف وسجل الخادم.");
+                        + ". سجلات البيانات محفوظة للاسترجاع — تصنيف العطل: "
+                        + detail.optString("failureSource", "خطأ من الخادم")
+                        + ". المراجعة المطلوبة: "
+                        + detail.optString("reviewRequired", "راجع خدمة الحذف وسجل الخادم.");
         } catch (IOException | org.json.JSONException unavailable) {
             // Older rounds retain their original unconfirmed-cleanup message.
         }

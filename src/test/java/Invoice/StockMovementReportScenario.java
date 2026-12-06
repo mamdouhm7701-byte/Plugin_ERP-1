@@ -2,14 +2,10 @@
 package Invoice;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
-
 import TestSupport.ReportTableAssertions;
-
 import io.qameta.allure.Allure;
-
-import org.testng.annotations.*;
-
 import java.util.*;
+import org.testng.annotations.*;
 
 public abstract class StockMovementReportScenario extends SalesScenarioTest {
     protected abstract String reportRoute();

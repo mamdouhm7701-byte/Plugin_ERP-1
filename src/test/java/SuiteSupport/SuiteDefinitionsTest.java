@@ -322,7 +322,7 @@ public final class SuiteDefinitionsTest {
     private static List<String> selectedCases(String level) throws Exception {
         List<String> selected = new ArrayList<>();
         for (XmlSuite suite :
-                new Parser(RESOURCES.resolve(level + "-testng.xml").toString()).parseToList()) {
+                new Parser(OfflineSuitePaths.resolve(level).toString()).parseToList()) {
             collect(suite, selected);
         }
         return selected;

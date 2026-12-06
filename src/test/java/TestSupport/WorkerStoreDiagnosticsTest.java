@@ -1,10 +1,9 @@
 package TestSupport;
 
-import org.testng.Assert;
-import org.testng.annotations.Test;
-
 import java.nio.file.Files;
 import java.util.*;
+import org.testng.Assert;
+import org.testng.annotations.Test;
 
 public final class WorkerStoreDiagnosticsTest {
     @Test

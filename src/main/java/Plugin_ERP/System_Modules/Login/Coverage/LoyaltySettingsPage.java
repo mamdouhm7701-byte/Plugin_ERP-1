@@ -2,15 +2,13 @@ package Plugin_ERP.System_Modules.Login.Coverage;
 
 import Plugin_ERP.BranchProfiles.BranchProfileGuard;
 import Plugin_ERP.Util.VueComponentAccess;
-
+import java.time.Duration;
+import java.util.Map;
+import java.util.Objects;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
-import java.time.Duration;
-import java.util.Map;
-import java.util.Objects;
 
 /** Reads loyalty conversion settings and exercises changes without saving them. */
 public final class LoyaltySettingsPage {

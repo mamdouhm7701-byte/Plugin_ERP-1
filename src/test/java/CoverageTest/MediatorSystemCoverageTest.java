@@ -1,20 +1,16 @@
 package CoverageTest;
 
 import Plugin_ERP.System_Modules.Login.Coverage.MediatorSystemPage;
-
 import TestSupport.BasicDataFixtures;
 import TestSupport.BasicDataScenarioTest;
-
 import io.qameta.allure.Story;
-
+import java.time.Duration;
+import java.util.List;
+import java.util.Map;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
-
-import java.time.Duration;
-import java.util.List;
-import java.util.Map;
 
 public final class MediatorSystemCoverageTest extends BasicDataScenarioTest {
     private static final String ENDPOINT = "MediatorSystems";

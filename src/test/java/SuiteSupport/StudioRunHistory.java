@@ -1,11 +1,10 @@
 package SuiteSupport;
 
-import org.json.*;
-
 import java.io.IOException;
 import java.nio.file.*;
 import java.time.Instant;
 import java.util.*;
+import org.json.*;
 
 final class StudioRunHistory {
     private static final String LOCAL_ID = "[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}";
@@ -17,15 +16,20 @@ final class StudioRunHistory {
     private String lastRemoteSnapshot = "";
 
     static Path runs(Path project) {
-        return project.resolve(Boolean.getBoolean("costv2.localOnly")
-                ? "target/cost-v2-workspace/runs" : "target/react-studio-runs");
+        return project.resolve(
+                Boolean.getBoolean("costv2.localOnly")
+                        ? "target/cost-v2-workspace/runs"
+                        : "target/react-studio-runs");
     }
 
     StudioRunHistory(Path project, StudioAllureReport allure) {
         this.project = project;
         this.runs = runs(project);
-        this.github = project.resolve(Boolean.getBoolean("costv2.localOnly")
-                ? "target/cost-v2-workspace/github-history" : "target/studio-github-history");
+        this.github =
+                project.resolve(
+                        Boolean.getBoolean("costv2.localOnly")
+                                ? "target/cost-v2-workspace/github-history"
+                                : "target/studio-github-history");
         this.allure = allure;
     }
 
@@ -80,7 +84,9 @@ final class StudioRunHistory {
                                                                         : "blocked")
                                 .put("canRetry", canRetry)
                                 .put("issueCount", issueCount)
-                                .put("canRetryIssues", issueCount > 0 && !scopedCostRequest(request))
+                                .put(
+                                        "canRetryIssues",
+                                        issueCount > 0 && !scopedCostRequest(request))
                                 .put("problem", StudioFailedReplay.preparationProblem(dir))
                                 .put("mailStatus", StudioReportMail.status(dir))
                                 .put("sendMail", request.optBoolean("sendMail"))
@@ -295,8 +301,14 @@ final class StudioRunHistory {
 
     static boolean scopedCostRequest(JSONObject request) {
         return RunCodeFingerprint.isCostV2Level(request.optString("level"))
-                && List.of("costV2TestNames", "costV2OpeningPaths", "costV2PurchaseConfigurations",
-                        "costV2PurchaseScope", "costV2OpeningRecipes").stream().anyMatch(request::has);
+                && List.of(
+                                "costV2TestNames",
+                                "costV2OpeningPaths",
+                                "costV2PurchaseConfigurations",
+                                "costV2PurchaseScope",
+                                "costV2OpeningRecipes")
+                        .stream()
+                        .anyMatch(request::has);
     }
 
     JSONObject retry(String id, boolean issues) throws IOException {
@@ -309,7 +321,8 @@ final class StudioRunHistory {
         if (!issues && (!validCompletion(completion) || !cleanExit))
             throw new IllegalStateException("راجع التنضيف الأول؛ اكتماله غير مؤكد للتشغيل ده");
         if (scopedCostRequest(request))
-            throw new IllegalStateException("إعادة اختيار التكلفة المحدد من السجل لسه غير مؤهلة؛ راجع الحالات والتوليفات في طلب التشغيل المحفوظ قبل الإعادة");
+            throw new IllegalStateException(
+                    "إعادة اختيار التكلفة المحدد من السجل لسه غير مؤهلة؛ راجع الحالات والتوليفات في طلب التشغيل المحفوظ قبل الإعادة");
         return new JSONObject()
                 .put("mode", "local")
                 .put("sendMail", request.optBoolean("sendMail"))

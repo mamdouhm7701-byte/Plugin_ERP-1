@@ -4,18 +4,15 @@ import Plugin_ERP.Business.Calculator.*;
 import Plugin_ERP.Models.DiscountType;
 import Plugin_ERP.System_Modules.Login.Coverage.BulkInvoicePreviewPage;
 import Plugin_ERP.System_Modules.Login.SpecialSales.*;
-
 import io.qameta.allure.Story;
-
-import org.openqa.selenium.support.ui.WebDriverWait;
-import org.testng.Assert;
-import org.testng.annotations.BeforeMethod;
-import org.testng.annotations.Test;
-
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Test;
 
 /** Bulk aggregation applies to POS/restaurant invoices, as confirmed by the user. */
 public class BulkInvoicePreviewContentTest extends SpecialSalesScenario {

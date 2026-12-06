@@ -17,7 +17,9 @@ public final class ActionsSuiteSelectionTest {
                         "codeSearchReturnsOnlyOwnedInvoiceWithCorrectTypeDateAndPayment",
                         "missingCodeClearsThePreviouslyDisplayedInvoice");
         for (String file :
-                List.of("additional/internal/reviews/modules/sales/sales-actions-review-testng.xml", "additional/internal/reviews/modules/settings/coverage-expansion-testng.xml")) {
+                List.of(
+                        "additional/internal/reviews/modules/sales/sales-actions-review-testng.xml",
+                        "additional/internal/reviews/modules/settings/coverage-expansion-testng.xml")) {
             var matches = entries(file).stream().filter(c -> SEARCH.equals(c.getName())).toList();
             Assert.assertEquals(matches.size(), 1);
             var methods =
@@ -28,7 +30,8 @@ public final class ActionsSuiteSelectionTest {
             Assert.assertEquals(Set.copyOf(methods), expected);
         }
         var copy =
-                entries("additional/internal/reviews/modules/sales/sales-actions-review-testng.xml").stream()
+                entries("additional/internal/reviews/modules/sales/sales-actions-review-testng.xml")
+                        .stream()
                         .filter(c -> c.getName().equals("Invoice.ActionsCoverageTest"))
                         .toList();
         Assert.assertEquals(copy.size(), 1);

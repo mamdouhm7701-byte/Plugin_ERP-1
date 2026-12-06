@@ -1,10 +1,9 @@
 package Invoice;
 
-import org.testng.Assert;
-import org.testng.annotations.Test;
-
 import java.util.HashSet;
 import java.util.Set;
+import org.testng.Assert;
+import org.testng.annotations.Test;
 
 public final class SalesPaginationReuseTest {
     @Test

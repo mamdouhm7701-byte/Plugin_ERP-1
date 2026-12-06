@@ -12,7 +12,9 @@ public final class ReservationProgressReportSuiteSelectionTest {
 
     @Test
     public void selectsThreeReservationDeliveryStateMethodsOnce() throws Exception {
-        for (String file : List.of("additional/internal/reviews/business/concrete/reservation-progress-report-review-testng.xml")) {
+        for (String file :
+                List.of(
+                        "additional/internal/reviews/business/concrete/reservation-progress-report-review-testng.xml")) {
             var matches = entries(file).stream().filter(c -> c.getName().equals(TYPE)).toList();
             Assert.assertEquals(matches.size(), 1);
             Assert.assertEquals(

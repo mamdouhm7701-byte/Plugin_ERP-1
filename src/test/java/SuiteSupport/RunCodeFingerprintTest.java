@@ -1,12 +1,11 @@
 package SuiteSupport;
 
-import org.testng.Assert;
-import org.testng.annotations.Test;
-
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.util.*;
 import java.util.function.Function;
+import org.testng.Assert;
+import org.testng.annotations.Test;
 
 public final class RunCodeFingerprintTest {
     private Function<List<String>, byte[]> git(String patch, boolean dirty, String untracked) {

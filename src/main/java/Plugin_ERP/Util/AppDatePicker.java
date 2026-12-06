@@ -1,11 +1,10 @@
 /* شرح الملف: يختار التاريخ أو الفترة من التقويم الجديد، ويتأكد أن القيمة الظاهرة هي المطلوبة، مع ترك التقويم القديم للشاشات التي ما زالت تستخدمه. */
 package Plugin_ERP.Util;
 
-import org.openqa.selenium.*;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.time.*;
 import java.util.*;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public final class AppDatePicker {
     private static final By RANGE = By.cssSelector(".app-date-picker--range");
@@ -109,7 +108,7 @@ public final class AppDatePicker {
                                 () ->
                                         new IllegalStateException(
                                                 "الفترة ناقصة؛ حدّد الطرف الآخر من بيانات الحالة"
-                                                    + " أولًا، أو اختر فترة كاملة"));
+                                                        + " أولًا، أو اختر فترة كاملة"));
         LocalDate start = first ? chosen : other;
         LocalDate end = first ? other : chosen;
         selectRange(start.toString(), end.toString());

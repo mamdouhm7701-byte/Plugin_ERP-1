@@ -20,8 +20,10 @@ public final class ReadableFailure {
             return "تفاصيل التحققات اللي فشلت\n"
                     + comparisonLines(raw.substring("The following asserts failed:".length()));
         String text = raw.toLowerCase(Locale.ROOT);
-        if(text.contains("err_internet_disconnected")||text.contains("branch profile")&&text.contains("mismatch")
-                ||text.contains("branch settings save was not confirmed"))return DirectFailureReason.explain(raw,"");
+        if (text.contains("err_internet_disconnected")
+                || text.contains("branch profile") && text.contains("mismatch")
+                || text.contains("branch settings save was not confirmed"))
+            return DirectFailureReason.explain(raw, "");
         String action = step == null || step.isBlank() ? "الخطوة المطلوبة" : step;
         if (text.contains("browser_session_unavailable")
                 || text.contains("timed out receiving message from renderer"))

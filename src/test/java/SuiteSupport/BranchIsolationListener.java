@@ -2,14 +2,13 @@
  */
 package SuiteSupport;
 
-import org.testng.IClassListener;
-import org.testng.ITestClass;
-
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Set;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
+import org.testng.IClassListener;
+import org.testng.ITestClass;
 
 public final class BranchIsolationListener implements IClassListener {
     private static final Set<String> ACTIVITY_MASTER_BROWSE =

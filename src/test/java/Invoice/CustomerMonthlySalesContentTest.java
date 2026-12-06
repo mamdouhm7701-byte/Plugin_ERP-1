@@ -5,15 +5,12 @@ import Plugin_ERP.BranchProfiles.BranchProfileReader;
 import Plugin_ERP.Business.Calculator.*;
 import Plugin_ERP.Models.DiscountType;
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
-
 import TestSupport.ReportTableAssertions;
-
-import org.testng.annotations.Test;
-
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.util.List;
+import org.testng.annotations.Test;
 
 public final class CustomerMonthlySalesContentTest extends SalesScenarioTest {
     private String date, customerName, customerCode, agentName, otherCustomer, otherAgent;

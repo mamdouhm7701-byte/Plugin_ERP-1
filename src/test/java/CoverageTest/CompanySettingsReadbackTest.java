@@ -3,13 +3,11 @@ package CoverageTest;
 
 import Plugin_ERP.System_Modules.Login.Coverage.CompanySettingsPage;
 import Plugin_ERP.Tests.LoginTest.BaseTest;
-
+import java.util.Map;
+import java.util.UUID;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
-
-import java.util.Map;
-import java.util.UUID;
 
 public final class CompanySettingsReadbackTest extends BaseTest {
     @DataProvider

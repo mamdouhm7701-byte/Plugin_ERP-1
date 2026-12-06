@@ -13,7 +13,9 @@ public final class PurchaseDocumentListSuiteSelectionTest {
     @Test
     public void selectsTheThreeDocumentRowsWithoutGenericPurchaseScenarios() throws Exception {
         for (String file :
-                List.of("additional/internal/reviews/modules/purchases/purchase-document-list-review-testng.xml", "additional/internal/reviews/modules/purchases/purchases-testng.xml")) {
+                List.of(
+                        "additional/internal/reviews/modules/purchases/purchase-document-list-review-testng.xml",
+                        "additional/internal/reviews/modules/purchases/purchases-testng.xml")) {
             var matches = entries(file).stream().filter(c -> c.getName().equals(TYPE)).toList();
             Assert.assertEquals(matches.size(), 1);
             Assert.assertEquals(

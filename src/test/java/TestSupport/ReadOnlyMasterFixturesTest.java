@@ -1,9 +1,8 @@
 package TestSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.*;
-
-import java.util.*;
 
 public final class ReadOnlyMasterFixturesTest {
     private final Map<String, String> previous = new HashMap<>();

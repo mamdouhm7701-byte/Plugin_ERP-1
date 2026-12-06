@@ -6,12 +6,10 @@ import Plugin_ERP.BranchProfiles.*;
 import Plugin_ERP.Drivers.WebDriverFactory;
 import Plugin_ERP.System_Modules.Login.Login.LoginPage;
 import Plugin_ERP.Util.*;
-
-import org.json.*;
-
 import java.nio.file.*;
 import java.time.Duration;
 import java.util.*;
+import org.json.*;
 
 final class BusinessBranchCleanup {
     private BusinessBranchCleanup() {}
@@ -89,11 +87,15 @@ final class BusinessBranchCleanup {
     }
 
     static void remove(Path project, BranchProfile profile, Path output) throws Exception {
-        remove(project,profile,output,null);
+        remove(project, profile, output, null);
     }
 
-    static void remove(Path project, BranchProfile profile, Path output,
-                       org.openqa.selenium.WebDriver authenticated) throws Exception {
+    static void remove(
+            Path project,
+            BranchProfile profile,
+            Path output,
+            org.openqa.selenium.WebDriver authenticated)
+            throws Exception {
         if (!profile.name().matches("business-[a-f0-9]{16}")) return;
         Path registry =
                 project.resolve("config/business-branch-state")
@@ -121,7 +123,7 @@ final class BusinessBranchCleanup {
             throw new IllegalStateException(
                     "Owned branch retained: pending fixture recovery for " + id);
         }
-        boolean ownsDriver=authenticated==null;
+        boolean ownsDriver = authenticated == null;
         var driver = ownsDriver ? WebDriverFactory.initDriver() : authenticated;
         try {
             if (ownsDriver) {

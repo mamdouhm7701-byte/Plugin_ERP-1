@@ -3,11 +3,9 @@ package HumanResourcesTest;
 
 import Plugin_ERP.System_Modules.HumanResources.*;
 import Plugin_ERP.Util.*;
-
-import org.openqa.selenium.WebDriver;
-
 import java.nio.file.*;
 import java.util.*;
+import org.openqa.selenium.WebDriver;
 
 final class HrTestData implements AutoCloseable {
     record Record(String endpoint, String name, Map<String, Object> values)

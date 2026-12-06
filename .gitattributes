@@ -1,0 +1,11 @@
+# Keep formatter inputs identical in Windows and Linux checkouts.
+pom.xml text eol=lf
+README.md text eol=lf
+AGENTS.md text eol=lf
+docs/**/*.md text eol=lf
+src/**/*.xml text eol=lf
+src/**/*.java text eol=lf
+scripts/**/*.java text eol=lf
+scripts/**/*.ps1 text eol=lf
+scripts/**/*.py text eol=lf
+.github/**/*.yml text eol=lf

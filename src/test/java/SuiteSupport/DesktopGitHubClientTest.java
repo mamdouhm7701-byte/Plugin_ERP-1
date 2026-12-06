@@ -110,7 +110,9 @@ public class DesktopGitHubClientTest {
     public void rejectsUnsupportedSuitesAndUnsafeRepositoryOrRef() {
         Assert.assertFalse(DesktopGitHubRequest.validRepository("../.."));
         Assert.assertFalse(DesktopGitHubRequest.validRepository("example/."));
-        Assert.assertFalse(DesktopGitHubRequest.supported("additional/internal/reviews/modules/sales/invoice-tax-review-testng.xml"));
+        Assert.assertFalse(
+                DesktopGitHubRequest.supported(
+                        "additional/internal/reviews/modules/sales/invoice-tax-review-testng.xml"));
         Assert.assertFalse(DesktopGitHubRequest.supported("suites/modules/../secrets-testng.xml"));
         Assert.assertTrue(DesktopGitHubRequest.supported("suites/business/restaurant-testng.xml"));
         Assert.expectThrows(

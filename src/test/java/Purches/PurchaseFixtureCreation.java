@@ -8,7 +8,6 @@ import static Purches.PurchaseTestData.fields;
 
 import Purches.PurchaseFixtureApi.ApiFailure;
 import Purches.PurchaseTestData.Record;
-
 import java.util.*;
 
 final class PurchaseFixtureCreation {
@@ -45,7 +44,7 @@ final class PurchaseFixtureCreation {
                     if (Boolean.TRUE.equals(adopted.get("resolvedAbsent")))
                         throw new AssertionError(
                                 "Invoice create is RESOLVED_ABSENT; creation will not be retried in"
-                                    + " this case");
+                                        + " this case");
                     var storedValues = (Map<String, Object>) pending.get("values");
                     var record = new Record(endpoint, adopted.get("id"), name, storedValues);
                     fixtures.put(key, record);

@@ -1,10 +1,9 @@
 /* شرح الملف: يتأكد أن مشاركة الحساب الرئيسي تقلل التجهيز، مع بقاء العميل وحسابه الفرعي مستقلين وتنظيف الحساب الرئيسي بعد أبنائه فقط. */
 package Purches;
 
+import java.util.Map;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.util.Map;
 
 public final class PurchaseAccountReuseTest {
     @Test

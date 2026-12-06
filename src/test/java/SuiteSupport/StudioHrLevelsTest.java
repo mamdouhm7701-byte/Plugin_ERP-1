@@ -1,11 +1,10 @@
 package SuiteSupport;
 
+import java.nio.file.*;
+import java.util.*;
 import org.json.JSONObject;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.nio.file.*;
-import java.util.*;
 
 public final class StudioHrLevelsTest {
     @Test

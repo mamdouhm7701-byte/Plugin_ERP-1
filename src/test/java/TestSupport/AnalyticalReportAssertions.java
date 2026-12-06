@@ -1,10 +1,8 @@
 package TestSupport;
 
 import Plugin_ERP.Util.PrintedInvoiceAssertions.Cell;
-
-import org.testng.Assert;
-
 import java.util.List;
+import org.testng.Assert;
 
 /**
  * Reads bilingual KPI cards by their own caption and value band, never by a matching number

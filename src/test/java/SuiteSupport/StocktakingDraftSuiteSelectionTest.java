@@ -17,7 +17,9 @@ public final class StocktakingDraftSuiteSelectionTest {
                         "draftRowShowsItsCodeDateStoreAndNewStatusWithoutChangingStock",
                         "reopenedDraftRetainsFractionalActualQuantityAndNotesWithoutChangingStock");
         for (String file :
-                List.of("additional/internal/reviews/modules/inventory/stocktaking-draft-review-testng.xml", "additional/internal/reviews/modules/settings/coverage-expansion-testng.xml")) {
+                List.of(
+                        "additional/internal/reviews/modules/inventory/stocktaking-draft-review-testng.xml",
+                        "additional/internal/reviews/modules/settings/coverage-expansion-testng.xml")) {
             var found = entries(file).stream().filter(c -> c.getName().equals(TYPE)).toList();
             Assert.assertEquals(found.size(), 1);
             var methods =

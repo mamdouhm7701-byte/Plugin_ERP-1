@@ -6995,4 +6995,43 @@
   "studio": "Standard Cost launcher rebuilt current sources with skipTests; local state verified workspaceBusy=false, cleanupOpen=false, activeRun=null",
   "remaining": "Triage 21 failures and 24 skips by exact policy/variant; preserve incomplete cleanup. Numerical discrepancy, blocked native editing and timeout are not automatic application defect confirmations."
 }
+,
+  "merge_check_repair_20261206": {
+    "date": "2026-12-06",
+    "branch": "codex/verified-migration-20261203",
+    "head": "6e5735d676a317127298d01fbf01df4d876b503a",
+    "compared_previous_head": "dcb9929b2eaf20c79761813bb3e667659def0afe",
+    "baseline_advanced": false,
+    "historical_analysis_baseline": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+    "scope": "Repair PR78 offline merge checks; preserve existing WorkerStoreRuntime changes; no application/live operation or Git publication",
+    "changes": [
+      "Project rule requires complete offline gate before commit/push readiness without authorizing publication",
+      "Preserve 400-line budget through scoped fixture/dataset/report registry extraction; safe diagnostics contain no exception values",
+      "Resolve relocated legacy suite contracts and create temporary nested suite directories",
+      "Keep internal catalog inspection explicit while ordinary selection remains public",
+      "Update report-layout contracts, source-backed missing descriptions and owner-excluded pagination references",
+      "Apply existing formatter and enforce LF in formatter inputs on Windows and Linux",
+      "Use Bash fail-fast behavior for the Python CI step on both runners"
+    ],
+    "verification": {
+      "python": "34 offline unit tests passed; credentials and maintainability policies passed",
+      "node": "31 offline transport tests passed",
+      "maven": "1659 tests passed, zero failures/errors/skips on Windows with Java 21 (merge-repair-verified-ci.log). After docs-only LF repair, Maven -Pci -DskipTests verify passed packaging and complete Spotless checks (merge-repair-package-final.log); no Java source changed after the successful suite.",
+      "registry": "159 class-to-screen mappings preserved exactly, without duplicates"
+    },
+    "github_ci": "Not rerun; PR78 previous Windows/Ubuntu checks remain failed until an authorized publication/run",
+    "unrelated_changes_preserved": true,
+    "live_erp_hr_execution": false,
+    "commit_push_merge_ci": false,
+    "preserved_local_scope": "WorkerStoreRuntime eligibility and WorkerStoreRuntimeTest changes existed before this repair; formatter adjusted their presentation only",
+    "formatting_scope": "Existing Spotless formatter repaired previously failing tracked inputs; broad formatting is separate from the scoped behavior repairs",
+    "evidence": [
+      "target/merge-repair-ci.log",
+      "target/merge-repair-focused.log",
+      "target/merge-repair-final-ci.log",
+      "target/merge-repair-verified-ci.log",
+      "target/merge-repair-node-final.log",
+      "target/merge-repair-package-final.log"
+    ]
+  }
 }

@@ -1,3 +1,7 @@
+# Current purchases policy — 2026-12-06
+
+The user approved using the Studio-selected tax policy in each purchases/units run. Purchase lifecycle now schedules4 rows (2 cost methods x2 purchasing modes) for that policy; run the other tax policies separately. Generic owned Cost cases follow the selected business profile. Original guards, assertions and historical results remain. Native linked-source Delete is confirmed present but disabled after receipt deletion; its application-side prohibition is preserved, not converted to a pass. See COST_V2_HANDOFF.md for evidence and verification status.
+
 # Isolated Cost V2 workspace
 
 **2026-12-04 Studio repair:** The Studio now lists9 separate cost files from `suites/`; choose a fresh local run of one file. The original full XML remains a hidden canonical compatibility source. Every Studio Run freezes class JARs and XML/configuration into a new `target/cost-v2-isolated-runtime/<uuid>` working directory. Input resources/evidence are linked; legacy project-root fixture journals and private login files are not. Existing malformed journals are preserved, not bypassed or deleted.87 offline cost contracts and33 shared launcher/catalogue contracts passed. Actual child preflight selected manufacturing only without credentials/browser/ERP access. No business cases were live-run to verify this repair.

@@ -9,6 +9,9 @@ import org.testng.Assert;
 
 /** Scenario input steps only. Data, context checks, sharing, writes and cleanup belong to the original module. */
 public final class CostScenarioSettings implements AutoCloseable {
+    static BranchSnapshot selected(){
+        return BranchProfileScope.currentOrSelected().orElseThrow().expected();
+    }
     private final PurchaseScenarioTest owner;
     private final BranchSnapshot original;
     private Map<String,Object> before;

@@ -1,3 +1,13 @@
+# Selected-policy correction — 2026-12-06
+
+The user explicitly approved a separate run per Studio-selected tax policy. The original all-three-tax lifecycle expansion is superseded:4 rows now cover2 cost methods x2 purchasing modes for the chosen tax. Generic owned Cost cases retain the selected activity, discount and stocktaking. The original branch-profile guard remains unchanged. Original run47653564050 remains5 passed /5 failed /90 skipped with final cleanup confirmed; no historical result was changed.
+
+- Source base: eabf39af on codex/cost-github-purchases; Windows offline checks passed:1664 CI contracts,103 Cost contracts,34 Python checks and31 Node checks; publication prepared. Linux has not been verified.
+- Focused NetBased/indirect replays24a0182f and95f5f6e9 each failed1 invocation with final cleanup confirmed. The second verified both row-ID selectors match the correct owned row, and exactly1 native Delete button is present, visible and disabled. The linked-document badge remains after confirmed receipt deletion. Earlier unlinked invoice deletions succeeded. This is a native prohibition; do not force-enable it or fake successful deletion.
+- The second replay retained NetBased and recorded no profile mismatch, no skipped invocation, and no numerical differences. It does not qualify the remaining unexecuted cases.
+- Added precise Delete/confirmation wait messages and scoped native-control evidence, plus a bounded wait for the existing edit-date field before declaring that field unavailable. The original inclusive receipt23-versus20 observation is unchanged and was not replayed.
+- Reuse only original module lifecycles, selected profiles and cleanup; no new fixture/browser manager, application source change, blanket recovery or successful-case replay.
+
 # GitHub purchases request — 2026-12-06
 
 - User authorized the complete first purchases/units file on GitHub, using the configured Cost URL/tenant, and an English personal display name in Studio and Allure. Selected display name: `Mamdouh QA Studio`; no account or OS identity change.

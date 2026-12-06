@@ -246,6 +246,7 @@
 <class name="StoreTest.StoreLifecycleCleanupTest"/>
             <class name="StoreTest.StoreChoiceTest"/>
             <class name="Plugin_ERP.System_Modules.Login.purches.PurchaseCalendarTest"/>
+            <class name="Plugin_ERP.System_Modules.Login.purches.PurchaseDeletionTest"/>
             <class name="FinancialMovementsTest.FinancialCleanupTest"/>
 <class name="FinancialMovementsTest.FinancialOwnershipCleanupTest"/>
 <class name="FinancialMovementsTest.FinancialRecoveryCleanupTest"/>

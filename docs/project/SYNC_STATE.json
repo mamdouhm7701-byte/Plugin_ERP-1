@@ -7043,7 +7043,7 @@
     "display_name": "Mamdouh QA Studio",
     "xml_contexts": 37,
     "method_families": 38,
-    "status": "Exact task-only branch verified; publication and dispatch authorized",
+    "status": "Selected-policy correction implemented; final offline gate pending; native Delete disabled reproduced",
     "scope": "Exact-file GitHub support, cost profile compilation, explicit named Cost secrets without generic fallback, configured-target validation, run-scoped completion suppression, Studio/Allure display name",
     "preserved": "Unrelated local changes, historical outcomes, malformed-evidence refusal, partial exclusions, original module lifecycles and ownership/cleanup",
     "verification": {
@@ -7062,9 +7062,87 @@
       "github_linux_live_qualification": false,
       "source_scope": "Only task changes; unrelated copied sales/performance changes excluded before final gate"
     },
-    "publication_secret_update_dispatch_live_execution": false,
+    "publication_secret_update_dispatch_live_execution": true,
     "publication_branch": "codex/cost-github-purchases",
     "secrets_configured": true,
-    "publication_progress": "Cost secrets configured; commit/push/dispatch pending"
+    "publication_progress": "Cost secrets configured; commit/push/dispatch pending",
+    "actual_result": {
+      "passed": 5,
+      "failed": 5,
+      "skipped": 90,
+      "cleaned": true,
+      "exit_code": 1,
+      "branch_registry_status": "DELETED",
+      "report": "outputs/Mamdouh-QA-Allure-47653564050.html"
+    },
+    "diagnosis": {
+      "scope": "Retained run XML, owned lifecycle evidence, screenshots and exact source review; no new live run, recovery, code fix or publication",
+      "failed_family": "Five parameterizations of Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete, all PricesAverage",
+      "delete_step_timeouts": [
+        "NetBased/indirect",
+        "PriceIncluded/indirect"
+      ],
+      "timeout_detail": "Stack points to clicking the purchase row delete button; inherited WebDriverWait list-filter message is misleading. Screenshots show matching row and linked-document badge; exact button failure cause unverified.",
+      "disabled_tax_policy": [
+        "ItemBased/direct",
+        "ItemBased/indirect",
+        "PriceIncluded/direct"
+      ],
+      "disabled_limit": "Native control observed disabled at check time; whether persistent business lock, transient state or other cause remains unverified",
+      "inclusive_receipt_observation": {
+        "expected_unit_cost": 20,
+        "actual_unit_cost": 23,
+        "expected_and_actual_quantity": 4,
+        "observation_wait_ms": 16447,
+        "classification": "Recorded financial discrepancy; application-layer root cause not established"
+      },
+      "restoration_failure": "PriceIncluded/indirect retained PriceIncluded after native taxPolicy restore was refused as disabled; selected baseline remained NetBased",
+      "skipped_in_same_lifecycle": 6,
+      "skipped_later_contexts": 84,
+      "all_skip_messages": "Branch profile mismatch: taxPolicy; refusing profile-based scenario preparation",
+      "configuration_failures": {
+        "before_method": 6,
+        "after_method": 7,
+        "class_setup": 35
+      },
+      "final_cleanup_note": "Final owned branch deletion succeeded after skips; it does not mean per-scenario settings restoration succeeded"
+    },
+    "published_commit": "eabf39af2b8a93be2fdbf149040ccf2b9b36d38f",
+    "run_id": 47653564050,
+    "run_url": "https://github.com/mamdouhm7701-byte/Plugin_ERP-1/actions/runs/47653564050",
+    "selected_policy_fix": {
+      "base_commit": "eabf39af2b8a93be2fdbf149040ccf2b9b36d38f",
+      "owner_decision": "User explicitly chose the Studio-selected tax policy per run; other policies are separate runs",
+      "lifecycle_default_invocations": 4,
+      "lifecycle_cost_policies": 2,
+      "purchasing_modes": 2,
+      "ordinary_cases": "Retain selected activity, discount, tax and stocktaking instead of Public/NetBased/Transaction/Periodic defaults",
+      "guard": "Original branch-profile verification unchanged",
+      "date_readiness": "Bounded wait for the existing native edit-date field before declaring it unavailable; no forced date edit",
+      "deletion": "Reuse verified row-ID selectors; report and attach actual native-disabled state without confirmation or forced deletion",
+      "native_checks": [
+        {
+          "run": "24a0182f-09ed-47d1-be6b-a2aea803d625",
+          "passed": 0,
+          "failed": 1,
+          "skipped": 0,
+          "cleaned": true,
+          "purpose": "Reproduce failed NetBased/indirect path"
+        },
+        {
+          "run": "95f5f6e9-fa01-47d8-8d03-553198e43556",
+          "passed": 0,
+          "failed": 1,
+          "skipped": 0,
+          "cleaned": true,
+          "purpose": "Verify exact Delete control; unlinked deletions succeeded, linked-source Delete is present and disabled",
+          "matching_delete_controls": 1,
+          "delete_enabled": false,
+          "tax_drift": false
+        }
+      ],
+      "remaining": "Native linked-source Delete prohibition requires application/business review; original inclusive receipt23-versus20 discrepancy is preserved and not replayed",
+      "publication": "Windows offline verification passed:1664 CI contracts,103 Cost contracts,34 Python checks and31 Node checks; publication prepared. Linux not verified."
+    }
   }
 }

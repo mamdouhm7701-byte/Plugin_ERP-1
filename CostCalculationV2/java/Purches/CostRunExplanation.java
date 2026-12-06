@@ -24,7 +24,7 @@ final class CostRunExplanation {
         case NET_BASED->"الضريبة على صافي الفاتورة";case ITEM_BASED->"الضريبة على كل صنف";case PRICE_INCLUDED->"السعر شامل الضريبة";};}
     static Map<String,String> values(BranchSnapshot branch,TaxPolicy tax,String cost,boolean direct,boolean taxable){
         var values=new LinkedHashMap<String,String>();
-        values.put("نطاق رحلة الشراء","تتكرر على طرق الضريبة الثلاثة؛ كل نتيجة تخص طريقة واحدة فقط");
+        values.put("نطاق رحلة الشراء","تستخدم سياسة الضريبة المختارة في الاستوديو؛ تُختبر السياسات الأخرى في تشغيلات منفصلة");
         values.put("طريقة الضريبة عند بدء الجولة",tax(branch.taxPolicy()));
         values.put("طريقة الضريبة في هذه التجربة",tax(tax));values.put("نسبة الضريبة",taxable?"15٪":"الأصناف غير خاضعة للضريبة");
         values.put("طريقة الخصم",branch.discountLevel()==DiscountLevel.TRANSACTION?"خصم على الفاتورة":"خصم على كل صنف");

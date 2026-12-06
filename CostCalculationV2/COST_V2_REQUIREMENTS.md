@@ -91,3 +91,7 @@ User states master opening represents the tenant-level beginning of item operati
 
 ### 2026-12-01 — Opening boundary rules confirmed
 User confirms negative opening quantities are forbidden; zero quantity with entered cost10 must retain unitcost10; manually entered opening cost rounds to the configured branch decimal places. Discover and record the actual branch setting, apply HALF_UP ordinary rounding, do not assume a fixed precision or change existing calculated-average precision expectations.
+
+## 2026-12-06 — User-selected tax policy per Studio run
+
+The user explicitly approved using the tax policy selected in Studio for the current purchases/units run, with other policies tested in separate runs. This supersedes the previous default all-three-tax expansion inside one purchase lifecycle run. Both cost methods and both purchasing modes remain:4 lifecycle invocations per selected tax, with all3 taxes still supported across separate runs. Ordinary owned Cost cases also retain the selected activity, discount and stocktaking. Explicit data-row filters must match the selected tax; historical foreign-policy results are not relabelled passed. Financial assertions, manual case identities, ownership and cleanup remain unchanged.

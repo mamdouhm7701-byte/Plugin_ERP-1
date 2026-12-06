@@ -57,35 +57,35 @@ final class CostV2OwnedCase implements AutoCloseable {
     }
 
     static void run(PurchaseScenarioTest owner,String policy,String name,Scenario scenario) throws Exception {
-        run(owner,policy,name,TaxPolicy.NET_BASED,scenario);
+        run(owner,policy,name,CostScenarioSettings.selected().taxPolicy(),scenario);
     }
     static void run(PurchaseScenarioTest owner,String policy,String name,TaxPolicy tax,Scenario scenario) throws Exception {
-        run(owner,policy,name,tax,DiscountLevel.TRANSACTION,scenario);
+        run(owner,policy,name,tax,CostScenarioSettings.selected().discountLevel(),scenario);
     }
     static void run(PurchaseScenarioTest owner,String policy,String name,TaxPolicy tax,DiscountLevel discount,Scenario scenario) throws Exception {
         run(owner,policy,name,tax,discount,true,scenario);
     }
     static void runIndirectPurchases(PurchaseScenarioTest owner,String policy,String name,Scenario scenario)throws Exception{
-        run(owner,policy,name,TaxPolicy.NET_BASED,DiscountLevel.TRANSACTION,false,scenario);
+        run(owner,policy,name,CostScenarioSettings.selected().taxPolicy(),CostScenarioSettings.selected().discountLevel(),false,scenario);
     }
     static void runIndirectSales(PurchaseScenarioTest owner,String policy,String name,Scenario scenario)throws Exception{
-        run(owner,policy,name,TaxPolicy.NET_BASED,DiscountLevel.TRANSACTION,true,null,false,false,false,scenario);
+        run(owner,policy,name,CostScenarioSettings.selected().taxPolicy(),CostScenarioSettings.selected().discountLevel(),true,null,false,false,false,scenario);
     }
     static void runOwnedClosedPeriod(PurchaseScenarioTest owner,String policy,String name,Scenario scenario)throws Exception{
-        run(owner,policy,name,TaxPolicy.NET_BASED,DiscountLevel.TRANSACTION,true,null,false,false,true,
+        run(owner,policy,name,CostScenarioSettings.selected().taxPolicy(),CostScenarioSettings.selected().discountLevel(),true,null,false,false,true,
                 java.time.LocalDate.now(java.time.ZoneId.of("Africa/Cairo")).toString(),scenario);
     }
     static void runNegativePolicy(PurchaseScenarioTest owner,String policy,String name,String negativePolicy,Scenario scenario)throws Exception{
-        run(owner,policy,name,TaxPolicy.NET_BASED,DiscountLevel.TRANSACTION,true,negativePolicy,scenario);
+        run(owner,policy,name,CostScenarioSettings.selected().taxPolicy(),CostScenarioSettings.selected().discountLevel(),true,negativePolicy,scenario);
     }
     static void runPendingTransfers(PurchaseScenarioTest owner,String policy,String name,Scenario scenario)throws Exception{
-        run(owner,policy,name,TaxPolicy.NET_BASED,DiscountLevel.TRANSACTION,true,null,true,scenario);
+        run(owner,policy,name,CostScenarioSettings.selected().taxPolicy(),CostScenarioSettings.selected().discountLevel(),true,null,true,scenario);
     }
     static void runIndirectPendingTransfers(PurchaseScenarioTest owner,String policy,String name,Scenario scenario)throws Exception{
-        run(owner,policy,name,TaxPolicy.NET_BASED,DiscountLevel.TRANSACTION,false,"None",true,false,scenario);
+        run(owner,policy,name,CostScenarioSettings.selected().taxPolicy(),CostScenarioSettings.selected().discountLevel(),false,"None",true,false,scenario);
     }
     static void runPurchaseCosts(PurchaseScenarioTest owner,String policy,String name,Scenario scenario)throws Exception{
-        run(owner,policy,name,TaxPolicy.NET_BASED,DiscountLevel.TRANSACTION,true,null,false,true,scenario);
+        run(owner,policy,name,CostScenarioSettings.selected().taxPolicy(),CostScenarioSettings.selected().discountLevel(),true,null,false,true,scenario);
     }
     private static void run(PurchaseScenarioTest owner,String policy,String name,TaxPolicy tax,DiscountLevel discount,boolean directPurchases,Scenario scenario)throws Exception{
         run(owner,policy,name,tax,discount,directPurchases,null,scenario);
@@ -139,12 +139,17 @@ final class CostV2OwnedCase implements AutoCloseable {
         if(purchaseCosts)settings.put("enablePurchaseCosts",true);
         settings.put("enableClosedPeriod",closedPeriodDay!=null);
         if(closedPeriodDay!=null){settings.put("enableClosedPeriod",true);settings.put("closedPeriodFromDate",closedPeriodDay);settings.put("closedPeriodToDate",closedPeriodDay);}
-        var request=new BusinessRunRequest(ActivityType.PUBLIC,discountLevel,taxPolicy,StocktakingMethod.PERIODIC,false);
+        var request=businessRequest(taxPolicy,discountLevel);
         settingsSteps=CostScenarioSettings.open(owner,request,settings,output);
         driver=Plugin_ERP.Drivers.WebDriverFactory.getDriver();
         branch=BranchProfileScope.currentOrSelected().orElseThrow();data=owner.data;
         result.put("ownedBranchId",branch.expected().branchId());result.put("ownedBranchProfile",branch.name());
         result.put("fixtureLifecycle","PurchaseScenarioTest");
+    }
+
+    static BusinessRunRequest businessRequest(TaxPolicy tax,DiscountLevel discount){
+        var selected=CostScenarioSettings.selected();
+        return new BusinessRunRequest(selected.activityType(),discount,tax,selected.stocktakingMethod(),Boolean.parseBoolean(System.getProperty("business.additionalTax","false")));
     }
 
     PurchaseTestData.Record item(String name,int quantity,int cost) {

@@ -29,7 +29,14 @@ final class BusinessRegressionMatrix {
                                         : new boolean[] {false})
                             choices.add(
                                     new BusinessRunRequest(
-                                            activity, discount, tax, stock, additional));
+                                            activity,
+                                            discount,
+                                            tax,
+                                            stock,
+                                            additional,
+                                            first.directSales(),
+                                            first.directPurchases(),
+                                            first.costPolicy()));
         return List.copyOf(choices);
     }
 

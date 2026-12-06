@@ -84,7 +84,10 @@ final class StudioSelections {
                         DiscountLevel.valueOf(input.getString("discount")),
                         TaxPolicy.valueOf(input.getString("tax")),
                         StocktakingMethod.valueOf(input.getString("stocktaking")),
-                        input.getBoolean("additionalTax"));
+                        input.getBoolean("additionalTax"),
+                        input.optBoolean("directSales", true),
+                        input.optBoolean("directPurchases", true),
+                        input.optString("costPolicy", "PricesAverage"));
         if (suite.equals(XmlSuiteCatalog.SALES_POLICY_REVIEW)
                 && business.activity() != ActivityType.RESTAURANT)
             throw new IllegalArgumentException(
@@ -117,11 +120,23 @@ final class StudioSelections {
                         DiscountLevel.valueOf(input.getString("discount")),
                         TaxPolicy.valueOf(input.getString("tax")),
                         StocktakingMethod.valueOf(input.getString("stocktaking")),
-                        input.getBoolean("additionalTax")),
+                        input.getBoolean("additionalTax"),
+                        input.optBoolean("directSales", true),
+                        input.optBoolean("directPurchases", true),
+                        input.optString("costPolicy", "PricesAverage")),
                 input.getString("environment"),
                 input.getString("tenant"),
                 input.getInt("workers"),
                 input.getBoolean("headless"),
                 input.getBoolean("resourceProtection"));
+    }
+
+    static String savedSuite(JSONObject request) {
+        String level = request.getString("level");
+        if (level.equals("MATRIX")) return StudioSelections.MATRIX;
+        if (level.startsWith("XML:")) return level.substring(4);
+        if (Set.of("Smoke", "Sanity", "E2E", "Regression").contains(level))
+            return "suites/levels/" + level.toLowerCase(java.util.Locale.ROOT) + "-testng.xml";
+        throw new IllegalArgumentException("حزمة التشغيل المحفوظة غير معروفة");
     }
 }

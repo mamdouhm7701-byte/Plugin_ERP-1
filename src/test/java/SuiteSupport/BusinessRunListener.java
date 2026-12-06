@@ -176,6 +176,9 @@ public class BusinessRunListener extends NativeInteractiveSuiteListener {
             set("branch.profile.fingerprint", profile.fingerprint());
             set("branch.profile.select", "true");
             set("business.additionalTax", Boolean.toString(choice.business().additionalTax()));
+            set("business.directSales", Boolean.toString(choice.business().directSales()));
+            set("business.directPurchases", Boolean.toString(choice.business().directPurchases()));
+            set("business.costPolicy", choice.business().costPolicy());
             BranchProfileCommand.write(
                     profile.name(),
                     project.resolve("config/branch-profiles"),

@@ -37,6 +37,9 @@ public final class BusinessStabilityLauncher {
             request.put("tax", choice.business().tax().name());
             request.put("stocktaking", choice.business().stocktaking().name());
             request.put("additionalTax", choice.business().additionalTax());
+            request.put("directSales", choice.business().directSales());
+            request.put("directPurchases", choice.business().directPurchases());
+            request.put("costPolicy", choice.business().costPolicy());
             request.put("level", choice.level());
             request.put("execution", choice.execution());
             request.put("workers", choice.workers());

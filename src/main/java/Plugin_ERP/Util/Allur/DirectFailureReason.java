@@ -16,6 +16,14 @@ public final class DirectFailureReason {
             return "الجهاز لم يستطع الوصول لعنوان الخدمة؛ تعذر معرفة عنوان الخادم.";
         if (text.contains("connection refused") || text.contains("err_connection_refused"))
             return "تعذر فتح الاتصال: الخادم رفض الاتصال على العنوان المطلوب.";
+        if (text.contains("not applicable to the selected cost policy"))
+            return "الحالة تحتاج طريقة تكلفة مختلفة عن المختارة؛ لم تُنفذ ولا تُحسب ناجحة. شغّلها منفصلة بالإعداد المناسب.";
+        if (text.contains("branch cost policy differs")
+                || text.contains("persisted cost policy does not match"))
+            return "طريقة التكلفة الفعلية مختلفة عن الاختيار المحفوظ للرن؛ الحماية أوقفت التنفيذ ولم تغيّر إعداد الفرع.";
+        if (text.contains("branch direct sales/purchases differ")
+                || text.contains("persisted direct sales/purchases do not match"))
+            return "وضع المبيعات أو المشتريات الفعلي مختلف عن اختيار المباشر وغير المباشر للرن؛ الحماية أوقفت التنفيذ.";
         if (text.contains("branch profile") && text.contains("mismatch")) {
             if (text.contains("taxpolicy"))
                 return "طريقة الضريبة الموجودة في الفرع مختلفة عن المطلوبة للتجربة؛ الحماية أوقفت الخطوات قبل استخدام إعدادات غلط.";

@@ -44,7 +44,10 @@ public final class StudioRunHistoryTest {
                         .put("stocktaking", "PERIODIC")
                         .put("workers", 3)
                         .put("execution", "LocalHeadless")
+                        .put("costPolicy", "LastPrice")
                         .put("additionalTax", false)
+                        .put("directSales", false)
+                        .put("directPurchases", true)
                         .put("resourceProtection", false)
                         .put("url", "https://example.invalid");
         Files.writeString(run.resolve("request.json"), request.toString());
@@ -63,6 +66,9 @@ public final class StudioRunHistoryTest {
         var saved = history.retry(RUN);
         Assert.assertEquals(saved.getString("suite"), "suites/levels/smoke-testng.xml");
         Assert.assertEquals(saved.getInt("workers"), 3);
+        Assert.assertFalse(saved.getBoolean("directSales"));
+        Assert.assertEquals(saved.getString("costPolicy"), "LastPrice");
+        Assert.assertTrue(saved.getBoolean("directPurchases"));
         Assert.assertTrue(saved.getBoolean("headless"));
         Assert.assertFalse(saved.getBoolean("resourceProtection"));
         Assert.assertTrue(saved.getString("loginUrl").isEmpty());

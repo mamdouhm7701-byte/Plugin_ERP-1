@@ -9,12 +9,16 @@ import org.testng.Assert;
 
 /** Scenario input steps only. Data, context checks, sharing, writes and cleanup belong to the original module. */
 public final class CostScenarioSettings implements AutoCloseable {
+    static BranchSnapshot selected(){
+        return BranchProfileScope.currentOrSelected().orElseThrow().expected();
+    }
     private final PurchaseScenarioTest owner;
     private final BranchSnapshot original;
     private Map<String,Object> before;
     private BranchProfileScope scope;
     private CostScenarioSettings(PurchaseScenarioTest owner,Plugin_ERP.BranchProfiles.BusinessRunRequest request,
             Map<String,Object> settings,Path output)throws Exception {
+        requireSelectedStockEffects(settings);
         this.owner=owner;
         WebDriver driver=Plugin_ERP.Drivers.WebDriverFactory.getDriver();
         original=BranchProfileReader.capture(driver,Duration.ofSeconds(30));
@@ -58,6 +62,7 @@ public final class CostScenarioSettings implements AutoCloseable {
     }
     @SuppressWarnings("unchecked")
     public static Map<String,Object> apply(WebDriver driver,Request request,Map<String,Object> settings,Path evidence)throws Exception {
+        requireSelectedStockEffects(settings);
         var selected=BranchProfileScope.currentOrSelected().orElseThrow();
         Map<String,Object> stored=(Map<String,Object>)request.call("get","Branches",Map.of("id",selected.expected().branchId())).get("entity");
         var before=new LinkedHashMap<String,Object>();
@@ -77,6 +82,15 @@ public final class CostScenarioSettings implements AutoCloseable {
             });
         }
         return before;
+    }
+    static void requireSelectedStockEffects(Map<String,Object> settings){
+        if(System.getProperty("business.costPolicy")!=null && settings.containsKey("costPricePolicy") && !CostPolicySelection.selected().equals(settings.get("costPricePolicy")))
+            throw new org.testng.SkipException("Not applicable to the selected cost policy; run this recipe separately with its required policy");
+        for(var entry:Map.of("immediatelyUpdateItemBalanceOnSales",StockEffectSelection.sales(),
+                "immediatelyUpdateItemBalanceOnPurch",StockEffectSelection.purchases()).entrySet()){
+            if(settings.containsKey(entry.getKey())&&!Objects.equals(settings.get(entry.getKey()),entry.getValue()))
+                throw new org.testng.SkipException("Not applicable to selected branch stock effect: "+entry.getKey()+"; run this scenario separately with its required mode");
+        }
     }
     private static boolean equal(Object actual,Object expected){
         if(actual instanceof Number&&expected instanceof Number)

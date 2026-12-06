@@ -45,7 +45,7 @@ public final class CostV2OpeningBalanceLifecycle extends PurchaseScenarioTest {
         var rows = new ArrayList<Object[]>();
         String selection = System.getProperty("costv2.opening.selection", "all");
         var selections = Set.of(selection.split(","));
-        for (String policy : List.of("PricesAverage", "LastPrice"))
+        for (String policy : Plugin_ERP.BranchProfiles.CostPolicySelection.policies())
             for (String next : List.of("purchase", "sale", "purchase-sale"))
                 if ((!(historical || masterGuards || Set.of("combined", "paired", "backdated-voucher", "master-warehouses", "voucher-warehouses", "uom", "master-boundaries", "voucher-boundaries").contains(openingPath)) || next.equals("purchase-sale")) && (selection.equals("all") || selections.contains(policy + ":" + next)))
                     rows.add(new Object[] {policy, next});

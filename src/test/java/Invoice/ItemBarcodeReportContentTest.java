@@ -8,8 +8,8 @@ import org.testng.annotations.Test;
 public final class ItemBarcodeReportContentTest extends SalesScenarioTest {
     @Test
     public void selectedItemLabelMatchesNameUnitAndPriceAndExcludesOtherItem() {
-        var selected = data.item(1);
-        var control = data.item(2);
+        var selected = data.itemInPrimaryStore(1);
+        var control = data.itemInPrimaryStore(2);
         String unit = data.unit(1).name();
         try (var report = new ReportCataloguePage(driver)) {
             report.open(

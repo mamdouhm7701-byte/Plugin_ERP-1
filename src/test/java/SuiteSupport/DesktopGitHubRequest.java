@@ -44,6 +44,7 @@ record DesktopGitHubRequest(
     }
 
     static boolean supported(String path) {
+        if (costPurchases(path)) return true;
         if (StudioHrRun.isHr(path))
             return StudioHrRun.entries(java.nio.file.Path.of("")).stream()
                     .anyMatch(entry -> entry.path().equals(path));
@@ -59,6 +60,10 @@ record DesktopGitHubRequest(
                         && !path.contains("..")
                         && !path.contains("|")
                         && !path.contains("\\");
+    }
+
+    static boolean costPurchases(String path) {
+        return "CostCalculationV2/suites/01-purchases-testng.xml".equals(path);
     }
 
     static boolean validRepository(String value) {
@@ -87,6 +92,9 @@ record DesktopGitHubRequest(
                         .put("discount", business.discount().name())
                         .put("stocktaking", business.stocktaking().name())
                         .put("additional_tax", business.additionalTax())
+                        .put("direct_sales", business.directSales())
+                        .put("direct_purchases", business.directPurchases())
+                        .put("cost_policy", business.costPolicy())
                         .put("browsers", Integer.toString(draft.workers()))
                         .put("runner", runner);
         if (sendMail) inputs.put("send_mail", true);

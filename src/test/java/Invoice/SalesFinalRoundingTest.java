@@ -14,6 +14,16 @@ import org.testng.Assert;
 import org.testng.annotations.*;
 
 public final class SalesFinalRoundingTest extends SalesScenarioTest {
+    @Override
+    protected SalesTestData.Record preparedScenarioItem() {
+        return data.itemInPrimaryStore();
+    }
+
+    @Override
+    protected List<Integer> initialBalanceStores() {
+        return List.of(1);
+    }
+
     @DataProvider
     public Object[][] itemCounts() {
         return new Object[][] {{1}, {2}};

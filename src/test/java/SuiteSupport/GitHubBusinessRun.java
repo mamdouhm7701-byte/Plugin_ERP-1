@@ -34,6 +34,7 @@ public final class GitHubBusinessRun {
             String path = options.getString("xml_path");
             if (!path.startsWith("suites/modules/")
                     && !path.startsWith("suites/business/")
+                    && !DesktopGitHubRequest.costPurchases(path)
                     && !(StudioHrRun.isHr(path) && DesktopGitHubRequest.supported(path)))
                 throw new IllegalArgumentException(
                         "Custom XML must select organized ERP screen/module paths");
@@ -47,7 +48,10 @@ public final class GitHubBusinessRun {
                         DiscountLevel.valueOf(options.getString("discount")),
                         TaxPolicy.valueOf(options.getString("tax")),
                         StocktakingMethod.valueOf(options.getString("stocktaking")),
-                        options.getBoolean("additional_tax"));
+                        options.getBoolean("additional_tax"),
+                        options.optBoolean("direct_sales", true),
+                        options.optBoolean("direct_purchases", true),
+                        options.optString("cost_policy", "PricesAverage"));
         var target =
                 new BusinessRunTarget(
                         options.getString("environment"),
@@ -55,6 +59,19 @@ public final class GitHubBusinessRun {
                         required(env, "ERP_URL"),
                         required(env, "ERP_USERNAME"),
                         required(env, "ERP_PASSWORD").toCharArray());
+        if (DesktopGitHubRequest.costPurchases(options.optString("xml_path"))
+                && (!"Custom XML".equals(options.optString("suite"))
+                        || !"Cloud".equals(options.optString("environment"))
+                        || !"Cost".equals(options.optString("tenant"))
+                        || !BusinessRunTarget.normalizeUrl(
+                                        Plugin_ERP.Util.PropertyReader.getProperty("Cost"))
+                                .equals(
+                                        BusinessRunTarget.normalizeUrl(
+                                                required(env, "ERP_URL"))))) {
+            target.clearSecrets();
+            throw new IllegalArgumentException(
+                    "Cost purchases require Cloud/Cost and the configured Cost URL");
+        }
         return new BusinessRunDialog.Selection(request, level, "LocalHeadless", target, workers);
     }
 
@@ -80,6 +97,11 @@ public final class GitHubBusinessRun {
                         : UUID.randomUUID().toString();
         Path output = Path.of("target/github-run").resolve(runKey);
         var options = new JSONObject(required(System.getenv(), "ERP_RUN_OPTIONS"));
+        if (DesktopGitHubRequest.costPurchases(options.optString("xml_path"))) {
+            System.setProperty("costv2.localOnly", "true");
+            System.setProperty("project.name", "Mamdouh QA Studio");
+            System.setProperty("costv2.execution.scope", output.toString().replace('\\', '/'));
+        }
         System.setProperty("video.enabled", Boolean.toString(options.optBoolean("record_video")));
         System.setProperty("video.folder", output.resolve("video").toString());
         System.setProperty("erp.rerun.store", output.resolve("rerun-context").toString());

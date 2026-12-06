@@ -1,5 +1,17 @@
 # Project knowledge changelog
 
+## 2026-12-06 — Diagnose retained sales timing without rerunning ERP
+
+Separated231.205s raw process increase into116.661s measured lifecycle increase and114.545s outside that boundary. Serial cleanup records rose35.611s, mainly browser-side service dispatch across unchanged-count endpoints; journal/lock time is negligible. Store record cleanup wall stayed nearly constant. Post-engine journal scan is a candidate, not confirmed cause of the unmeasured interval. Analysis with input hashes retained in target/non-hr-sales-store-audit-20261206/latency-diagnosis.json. No source change, tests, live run or baseline advancement.
+
+## 2026-12-06 — Three sales groups avoid unused secondary stores
+
+Rounding, net-based drafts and barcode report now use existing primary-store fixtures; all assertions and default two-store controls remain. Local contracts 1661/1661, focused35, Python checks and31 Node checks passed. Equal-scope Cloud/Demo comparison passed8/8 per round with cleanup; stores6 to3. Optimized wall time733.112s versus501.907s; deletion aggregate did not improve. Negative timing evidence preserved; no speedup claimed. See PERFORMANCE_HANDOVER_20261206.md and target/non-hr-sales-store-audit-20261206/comparison.json. No baseline advancement or publication.
+
+## 2026-12-06 — Primary-store policy preparation measured
+
+Removed the unused policy-test control store using existing fixtures; other sales/purchase behavior and assertions remain. Local contracts 1660/1660 and 31 Node checks passed. Cloud/Demo focused A/B: 8 passes per round, cleanup confirmed, stores 8 to 7. Observed wall 617.311 to 552.563 seconds is confounded by branch setup/removal variability; no causal runtime speedup established. See PERFORMANCE_HANDOVER_20261206.md and target/non-hr-store-pair-20261206/comparison.json. Historical baseline unchanged; no publication/remote CI.
+
 ## 2026-12-04 — Ordinary Studio startup compilation repaired
 
 Removed the ordinary build dependency on the optional CostV2CleanupHold class through cost-path-only reflective resolution. The guard remains mandatory for cost launches. Ordinary Studio build passed. No ERP tests, recovery, commit or push. Historical baseline unchanged.
@@ -1244,3 +1256,24 @@ The PR is mergeable; failed checks came from maintainability regressions and sta
 Applied the existing formatter to its failing inputs and pinned LF through Spotless/.gitattributes for reproducible Windows/Linux checkouts. The formatting scope is wider than the behavioral repair; no unrelated functional changes are intended. Preserve pre-existing WorkerStoreRuntime eligibility/test edits. Python CI checks now use Bash so both runners stop at the first failure. AGENTS.md requires the full offline gate before publication readiness and forbids weakening checks. Final local verification is recorded in SYNC_STATE.json. No live ERP/HR session, external write, commit, push, merge or CI run. Repository-wide baseline remains unchanged.
 
 Verification: 1659/1659 local TestNG contracts passed with zero failures/errors/skips (`target/merge-repair-verified-ci.log`); 34 Python unit tests plus credentials/maintainability policies passed; 31 Node transport tests passed. All 159 report registry mappings are preserved without duplicates. Final docs-only line-ending correction follows the successful Java run; no Java behavior changed afterward. GitHub/Ubuntu checks were not rerun.
+
+## 2026-12-06 — Prepare complete Cost purchases/units GitHub run
+
+Prepared the exact first Cost file for GitHub using Cloud/Cost, its configured URL and the original module runner/cleanup. Cost-profile compilation retains the workflow classpath; named Cost secrets never fall back to another tenant. Fresh GitHub completion suppression is scoped to the current run while historical results, malformed-evidence failures and partial exclusions remain. Studio and Allure use the requested personal display name `Mamdouh QA Studio`. Offline validation passed:100 Cost contracts,1662 ordinary CI contracts with packaging/Spotless in the isolated checkout,34 Python contracts/policy checks,31 Node contracts and the Studio build. First root CI was interrupted during historical-journal scanning; logs and journals are preserved. These are Windows offline results only. Publication/Cost secret configuration require completion before dispatch; no commit, push, secret update, CI dispatch or live ERP execution occurred. HEAD remains917a433d; historical baseline and unrelated sales/performance work are preserved. See CostCalculationV2/COST_V2_HANDOFF.md.
+
+## 2026-12-06 — Diagnose GitHub Cost purchases outcome
+
+Retained run47653564050 at published source eabf39af completed5 passed /5 failed /90 skipped, exit1, with exact owned-branch cleanup confirmed. All five failures belong to the purchase lifecycle: two row-delete click timeouts with inherited misleading filter text and three native-disabled tax-policy setup failures. The final inclusive/indirect case also recorded cost23 versus20, then failed restoration to NetBased. This tax drift blocked6 remaining lifecycle invocations and84 later invocations in35 contexts. Original outcomes, screenshots and journals are preserved; no rerun, source fix, external recovery or new publication. Allure is available locally; see the latest Cost handover and synchronization entry.
+
+
+## 2026-12-06 — Implement selected-policy Cost execution and precise Delete diagnostics
+
+Purchase lifecycle data now follows Studio's selected tax policy rather than expanding all3 inside one run; generic owned Cost defaults retain the selected activity, discount and stocktaking. Scoped filters reject foreign-tax rows. Updated Arabic report scope and offline contracts. Purchase deletion reuses existing verified row identities, records native control evidence, and replaces inherited filter timeout text with operation-specific diagnostics. Added a bounded existing-date-field readiness wait without forcing missing/locked controls. Two exact failed-case replays each failed with cleanup confirmed; the second proved1 matching disabled Delete button and no tax-policy drift. No application code, financial assertion relaxation, forced recovery or successful-case replay was introduced. Final offline publication gate is pending.
+
+## Independent sales/purchase stock effects — 2026-12-06
+
+Owner selected two independent run choices. The new owned branch is created and verified with both flags; local/GitHub requests, saved history and replay preserve them. Cost lifecycle selects one purchase mode, never changes it mid-run, and marks incompatible fixed-mode recipes Not Applicable without weakening financial assertions. Existing active runs and historical evidence remain unchanged. See Cost handoff for limits and final offline verification.
+
+## Selected branch cost policy — 2026-12-06
+
+Owner requested Average/Last purchase price alongside the independent direct sales/purchase choices. Apply and verify all choices at branch creation, persist them for replay and report them in Arabic. Cost providers honor the chosen policy; conflicting recipes remain Not Applicable and no financial assertion is relaxed. Local-only changes: no staging, commit, push or new live execution. See Cost handoff for validation and preserved failed GitHub run47686220418.

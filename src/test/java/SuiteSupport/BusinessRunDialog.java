@@ -101,12 +101,8 @@ final class BusinessRunDialog {
                                                 TaxPolicy.ITEM_BASED),
                                         new Option<>("السعر شامل الضريبة", TaxPolicy.PRICE_INCLUDED)
                                     });
-                    var stock =
-                            new JComboBox<>(
-                                    new Option[] {
-                                        new Option<>("جرد دوري", StocktakingMethod.PERIODIC),
-                                        new Option<>("جرد مستمر", StocktakingMethod.CONTINUOUS)
-                                    });
+                    var stock = BusinessStockControls.inventory();
+                    var modes = new BusinessStockControls();
                     var additional = new JCheckBox("ضريبة إضافية للمطاعم 100% (بعد الخصم)");
                     additional.setEnabled(false);
                     activity.addActionListener(
@@ -272,6 +268,7 @@ final class BusinessRunDialog {
                                     tax,
                                     new JLabel("نظام الجرد"),
                                     stock,
+                                    modes.panel(),
                                     additional,
                                     new JLabel("حزمة الاختبارات"),
                                     xmlSelection ? xmlPanel : level,
@@ -336,10 +333,11 @@ final class BusinessRunDialog {
                                                     (TaxPolicy)
                                                             ((Option<?>) tax.getSelectedItem())
                                                                     .value(),
-                                                    (StocktakingMethod)
-                                                            ((Option<?>) stock.getSelectedItem())
-                                                                    .value(),
-                                                    additional.isSelected());
+                                                    (StocktakingMethod) stock.getSelectedItem(),
+                                                    additional.isSelected(),
+                                                    modes.sales.getSelectedIndex() == 0,
+                                                    modes.purchases.getSelectedIndex() == 0,
+                                                    modes.costPolicy());
                                     result.complete(
                                             new Selection(
                                                     request,

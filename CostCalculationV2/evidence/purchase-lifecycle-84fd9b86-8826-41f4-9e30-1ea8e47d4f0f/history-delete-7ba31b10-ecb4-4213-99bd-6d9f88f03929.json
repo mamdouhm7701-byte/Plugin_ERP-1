@@ -1,0 +1,33 @@
+{
+  "before": {
+    "transactionType": "AdditionOrder",
+    "code": "1",
+    "notes": "COST_V2_TEST-receipt-9e1c504b-367",
+    "createdUserName": "admin",
+    "isPosted": false,
+    "isOpening": false,
+    "exchangeDestinationType": 0,
+    "id": "403e6ddf7472c165",
+    "lines": [{
+      "lineSerial": 1,
+      "unitEnglishName": "QA-PU-unit-1-43a74556-474",
+      "quantity": 4,
+      "salesPrice": 100,
+      "costPrice": 20,
+      "storeId": "e74b1c251bb15cc8",
+      "itemArabicName": "QA-PU-case-2-lifecycle-item-linked-receipt-43a74556-474",
+      "itemId": "da53d057c34f8c88",
+      "total": 80,
+      "mainUnitBarcode": "ST72b56aa791da416ab4a4d0b8b5646705",
+      "price": 20,
+      "unitConversionRate": 1,
+      "unitId": "d9de7719f6d1010a",
+      "unitArabicName": "QA-PU-unit-1-43a74556-474",
+      "itemEnglishName": "QA-PU-case-2-lifecycle-item-linked-receipt-43a74556-474"
+    }],
+    "storeId": "e74b1c251bb15cc8",
+    "transactionDate": "2026-12-06T00:00:00",
+    "transactionTime": "19:26:17"
+  },
+  "status": "Applied"
+}

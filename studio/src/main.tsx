@@ -298,7 +298,7 @@ function App() {
               ◈
             </span>
             <div>
-              <strong dir="ltr">Plugin ERP Studio</strong>
+              <strong dir="ltr">Mamdouh QA Studio</strong>
               <small>منصة جودة الاختبارات</small>
             </div>
           </div>

@@ -19,6 +19,8 @@ final class CostV2ExecutionIndex {
                             +" and reconcile its owned journals before selecting this scenario again",unreadable);
                 }
                 if(!policy.equals(result.optString("costPolicy"))||!scenario.equals(result.optString("scenario")))continue;
+                String runScope=System.getProperty("costv2.execution.scope","");
+                if(!runScope.isBlank()&&!runScope.equals(result.optString("runEvidence")))continue;
                 var target=result.optJSONObject("executionTarget");
                 if(target!=null&&!target.similar(SuiteSupport.CostV2Target.executionConfiguration()))continue;
                 if(target==null&&!SuiteSupport.CostV2Target.HISTORICAL_ORIGIN.equals(SuiteSupport.CostV2Target.executionConfiguration().getString("origin")))continue;
@@ -32,7 +34,7 @@ final class CostV2ExecutionIndex {
     }
     static Object[][] pending(Path evidence,String scenario,String terminalPhase)throws Exception {
         var rows=new ArrayList<Object[]>();
-        for(String policy:List.of("PricesAverage","LastPrice"))
+        for(String policy:Plugin_ERP.BranchProfiles.CostPolicySelection.policies())
             if(!completed(evidence,scenario,policy,terminalPhase)&&!excludedPartial(evidence,scenario,policy))rows.add(new Object[]{policy});
         return rows.toArray(Object[][]::new);
     }

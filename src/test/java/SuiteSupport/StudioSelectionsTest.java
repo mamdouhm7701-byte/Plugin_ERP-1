@@ -240,4 +240,47 @@ public final class StudioSelectionsTest {
         java.nio.file.Files.writeString(output.resolve("matrix-summary.json"), summary.toString());
         Assert.assertFalse(BusinessStabilityChild.matrixCompleted(output));
     }
+
+    @Test
+    public void independentStockModesReachTheGitHubPayload() {
+        for (boolean sales : new boolean[] {true, false})
+            for (boolean purchases : new boolean[] {true, false}) {
+                var input = input().put("directSales", sales).put("directPurchases", purchases);
+                var draft = StudioSelections.draft(input);
+                Assert.assertEquals(draft.business().directSales(), sales);
+                Assert.assertEquals(draft.business().directPurchases(), purchases);
+                var payload =
+                        new DesktopGitHubRequest(
+                                        "owner/repo",
+                                        "codex/test",
+                                        "hosted",
+                                        "CostCalculationV2/suites/01-purchases-testng.xml",
+                                        draft)
+                                .payload()
+                                .getJSONObject("inputs");
+                Assert.assertEquals(payload.getBoolean("direct_sales"), sales);
+                Assert.assertEquals(payload.getBoolean("direct_purchases"), purchases);
+            }
+    }
+
+    @Test
+    public void costPolicySurvivesTheStudioAndGitHubPayload() {
+        for (String policy : java.util.List.of("PricesAverage", "LastPrice")) {
+            var draft = StudioSelections.draft(input().put("costPolicy", policy));
+            Assert.assertEquals(draft.business().costPolicy(), policy);
+            var payload =
+                    new DesktopGitHubRequest(
+                                    "owner/repo",
+                                    "codex/test",
+                                    "hosted",
+                                    "CostCalculationV2/suites/01-purchases-testng.xml",
+                                    draft)
+                            .payload()
+                            .getJSONObject("inputs");
+            Assert.assertEquals(payload.getString("cost_policy"), policy);
+        }
+        Assert.expectThrows(
+                IllegalArgumentException.class,
+                () -> StudioSelections.draft(input().put("costPolicy", "unsupported")));
+    }
 }

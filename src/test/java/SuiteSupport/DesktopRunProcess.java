@@ -22,6 +22,9 @@ final class DesktopRunProcess {
         request.put("tax", choice.business().tax().name());
         request.put("stocktaking", choice.business().stocktaking().name());
         request.put("additionalTax", choice.business().additionalTax());
+        request.put("directSales", choice.business().directSales());
+        request.put("directPurchases", choice.business().directPurchases());
+        request.put("costPolicy", choice.business().costPolicy());
         request.put("level", choice.level());
         var openingScope = CostV2OpeningSelection.requested(choice.level());
         var testNames = CostV2OpeningSelection.requested(choice.level(), "costv2.suite.contexts");

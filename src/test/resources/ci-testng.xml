@@ -13,6 +13,7 @@
             <class name="TestSupport.WorkerStoreCleanupTest"/>
             <class name="TestSupport.WorkerStoreHealthTest"/>
             <class name="TestSupport.WorkerStoreRuntimeTest"/>
+            <class name="Invoice.SelectedPolicyStorePreparationTest"/>
             <class name="Plugin_ERP.System_Modules.Login.Products.ProductNewFormTest"/>
             <class name="Plugin_ERP.Business.HumanResources.HrSalaryExpectationTest"/>
             <class name="Plugin_ERP.Util.HrWorkspaceContractTest"/>
@@ -246,6 +247,7 @@
 <class name="StoreTest.StoreLifecycleCleanupTest"/>
             <class name="StoreTest.StoreChoiceTest"/>
             <class name="Plugin_ERP.System_Modules.Login.purches.PurchaseCalendarTest"/>
+            <class name="Plugin_ERP.System_Modules.Login.purches.PurchaseDeletionTest"/>
             <class name="FinancialMovementsTest.FinancialCleanupTest"/>
 <class name="FinancialMovementsTest.FinancialOwnershipCleanupTest"/>
 <class name="FinancialMovementsTest.FinancialRecoveryCleanupTest"/>

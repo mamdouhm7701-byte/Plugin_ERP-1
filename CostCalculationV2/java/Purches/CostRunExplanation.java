@@ -24,13 +24,15 @@ final class CostRunExplanation {
         case NET_BASED->"الضريبة على صافي الفاتورة";case ITEM_BASED->"الضريبة على كل صنف";case PRICE_INCLUDED->"السعر شامل الضريبة";};}
     static Map<String,String> values(BranchSnapshot branch,TaxPolicy tax,String cost,boolean direct,boolean taxable){
         var values=new LinkedHashMap<String,String>();
-        values.put("نطاق رحلة الشراء","تتكرر على طرق الضريبة الثلاثة؛ كل نتيجة تخص طريقة واحدة فقط");
+        values.put("نطاق رحلة الشراء","تستخدم سياسة الضريبة ووضع المشتريات وطريقة التكلفة المختارين في الاستوديو؛ تُختبر الاختيارات الأخرى في تشغيلات منفصلة");
         values.put("طريقة الضريبة عند بدء الجولة",tax(branch.taxPolicy()));
         values.put("طريقة الضريبة في هذه التجربة",tax(tax));values.put("نسبة الضريبة",taxable?"15٪":"الأصناف غير خاضعة للضريبة");
         values.put("طريقة الخصم",branch.discountLevel()==DiscountLevel.TRANSACTION?"خصم على الفاتورة":"خصم على كل صنف");
         values.put("قيمة الخصم في هذه التجربة","صفر، إلا عند وجود خطوة تنص على غير ذلك");
         values.put("طريقة حساب التكلفة",cost.equals("LastPrice")?"آخر سعر شراء":"متوسط التكلفة");
         values.put("تأثير الشراء على المخزون",direct?"يزيد المخزون عند حفظ الشراء":"يزيد المخزون عند استلام الكمية");
+        values.put("وضع المبيعات المختار",StockEffectSelection.sales()?"مباشر":"غير مباشر");
+        values.put("ثبات الإعدادات","وضع المبيعات والمشتريات وطريقة التكلفة ثابتة منذ إنشاء الفرع؛ الحالة التي تحتاج وضعًا مختلفًا تخص تشغيلًا منفصلًا");
         values.put("طريقة الجرد",branch.stocktakingMethod()==StocktakingMethod.PERIODIC?"جرد دوري":"جرد مستمر");
         return values;
     }

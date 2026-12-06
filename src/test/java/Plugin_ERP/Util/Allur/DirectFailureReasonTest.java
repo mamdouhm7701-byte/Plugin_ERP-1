@@ -142,4 +142,22 @@ public final class DirectFailureReasonTest {
         }
         Assert.assertTrue(count >= 1649);
     }
+
+    @Test
+    public void selectedBranchModesAndCostPolicyHaveClearArabicReasons() {
+        Assert.assertTrue(
+                DirectFailureReason.explain("Branch cost policy differs from the run selection", "")
+                        .contains("طريقة التكلفة الفعلية"));
+        Assert.assertTrue(
+                DirectFailureReason.explain("Persisted cost policy does not match the request", "")
+                        .contains("لم تغيّر إعداد الفرع"));
+        Assert.assertTrue(
+                DirectFailureReason.explain(
+                                "Not applicable to the selected cost policy; run separately", "")
+                        .contains("لا تُحسب ناجحة"));
+        Assert.assertTrue(
+                DirectFailureReason.explain(
+                                "Branch direct sales/purchases differ from the run selection", "")
+                        .contains("وضع المبيعات أو المشتريات"));
+    }
 }

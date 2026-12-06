@@ -46,23 +46,31 @@ public final class CostV2PurchaseLifecycle extends PurchaseScenarioTest {
             PurchaseTestData.Record item,String marker,Path output,String quantity,String price,LocalDate date) throws Exception {
         currentOutput = output;
         transactions = new ArrayList<>();
-        currentTax = TaxPolicy.NET_BASED;
+        currentTax = CostScenarioSettings.selected().taxPolicy();
         taxable = false;
         return create(page, data, item, data.supplier(), data.agent(), marker, quantity, price,
                 date);
     }
     @DataProvider
     public Object[][] configurations() {
+        return configurations(CostScenarioSettings.selected().taxPolicy(),StockEffectSelection.purchases(),System.getProperty("costv2.configuration", "all"));
+    }
+    static Object[][] configurations(TaxPolicy tax,boolean direct,String configuration) {
         var rows = new ArrayList<Object[]>();
-        var selected = Set.copyOf(Arrays.asList(System.getProperty("costv2.configuration", "all").split(",")));
-        for (String cost : List.of("PricesAverage", "LastPrice"))
-            for (TaxPolicy tax : TaxPolicy.values())
-                for (boolean direct : List.of(true, false))
+        var selected = Set.copyOf(Arrays.asList(configuration.split(",")));
+        for (String cost : Plugin_ERP.BranchProfiles.CostPolicySelection.policies())
                     if (selected.contains("all") || selected.contains(cost + ":" + tax + ":" + direct))
                         rows.add(new Object[] {cost, tax, direct});
         if (rows.isEmpty() || (!selected.equals(Set.of("all")) && rows.size() != selected.size()))
-            throw new IllegalArgumentException("Unknown Cost V2 configuration");
+            throw new IllegalArgumentException("Cost V2 configuration must match the tax policy, purchase mode and cost policy selected in Studio");
         return rows.toArray(Object[][]::new);
+    }
+    static boolean awaitDateField(WebDriver driver,Duration timeout){
+        try{
+            new WebDriverWait(driver,timeout).ignoring(StaleElementReferenceException.class)
+                    .until(d->new AppDatePicker(d).fieldValue("date")!=null);
+            return true;
+        }catch(TimeoutException unavailable){return false;}
     }
 
     @Test(dataProvider = "configurations", groups = {"cost-v2", "purchase-module", "cost-stock-lifecycle"})
@@ -108,8 +116,8 @@ public final class CostV2PurchaseLifecycle extends PurchaseScenarioTest {
             {
                 settingsSteps = CostScenarioSettings.open(this,
                         new BusinessRunRequest(original.activityType(), original.discountLevel(), tax,
-                                original.stocktakingMethod(), Boolean.parseBoolean(System.getProperty("business.additionalTax","false"))),
-                        Map.of("costPricePolicy", cost, "immediatelyUpdateItemBalanceOnSales", direct,
+                                original.stocktakingMethod(), Boolean.parseBoolean(System.getProperty("business.additionalTax","false")),StockEffectSelection.sales(),StockEffectSelection.purchases(),CostPolicySelection.selected()),
+                        Map.of("costPricePolicy", cost, "immediatelyUpdateItemBalanceOnSales", StockEffectSelection.sales(),
                                 "immediatelyUpdateItemBalanceOnPurch", direct),output);
                 owned=BranchProfileScope.currentOrSelected().orElseThrow();
                 result.put("ownedBranch", owned.name());
@@ -187,12 +195,21 @@ public final class CostV2PurchaseLifecycle extends PurchaseScenarioTest {
 
             page.puEdit("purch-invoice", first.id(), firstMarker, b.name());
             page.puCapture(firstMarker, store.id(), b.id(), "Purchases");
-            boolean dateChanged = new AppDatePicker(driver).selectField("date", today.toString());
+            boolean dateChanged = awaitDateField(driver,Duration.ofSeconds(15))
+                    &&new AppDatePicker(driver).selectField("date", today.toString());
             if (dateChanged) {
                 save(page, data, firstMarker);
                 snapshot(data, output, result, b, "date-old-to-today", direct ? "5" : "0", direct ? "8" : "0", differences, steps);
                 snapshot(data, output, result, c, "date-old-to-today-unchanged", direct ? "2" : "0", direct ? "6" : "0", differences, steps);
-            } else blockedChecks.add("No verified editable date control on the existing purchase form; date change not performed");
+            } else {
+                var controls=new ArrayList<Map<String,Object>>();
+                for(var field:driver.findElements(By.cssSelector("fieldset")))
+                    if(field.getText().contains("تاريخ")||Objects.toString(field.getDomAttribute("name"),"").toLowerCase(Locale.ROOT).contains("date"))
+                        controls.add(Map.of("visible",field.isDisplayed(),"html",field.getDomProperty("outerHTML")));
+                Files.writeString(output.resolve("date-edit-controls.json"),new JSONObject(Map.of("controls",controls)).toString(2));
+                Files.write(output.resolve("date-edit-unavailable.png"),((TakesScreenshot)driver).getScreenshotAs(OutputType.BYTES));
+                blockedChecks.add("No verified editable date control on the existing purchase form; date change not performed");
+            }
 
             if (dateChanged) {
                 delete(page, data, second, supplier);

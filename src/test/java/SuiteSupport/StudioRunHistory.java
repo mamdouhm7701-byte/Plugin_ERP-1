@@ -68,7 +68,7 @@ final class StudioRunHistory {
                                 .put("mode", "local")
                                 .put("localId", id)
                                 .put("hidden", hidden(dir.resolve("history-hidden.json")))
-                                .put("suitePath", suite(request))
+                                .put("suitePath", StudioSelections.savedSuite(request))
                                 .put(
                                         "phase",
                                         stoppedOnly
@@ -328,7 +328,7 @@ final class StudioRunHistory {
                 .put("sendMail", request.optBoolean("sendMail"))
                 .put("recordVideo", request.optBoolean("recordVideo"))
                 .put("rerunSource", "")
-                .put("suite", suite(request))
+                .put("suite", StudioSelections.savedSuite(request))
                 .put(
                         "loginUrl",
                         request.optBoolean("customLoginUrl") ? request.getString("url") : "")
@@ -341,6 +341,9 @@ final class StudioRunHistory {
                 .put("workers", request.getInt("workers"))
                 .put("headless", "LocalHeadless".equals(request.getString("execution")))
                 .put("additionalTax", request.getBoolean("additionalTax"))
+                .put("directSales", request.optBoolean("directSales", true))
+                .put("directPurchases", request.optBoolean("directPurchases", true))
+                .put("costPolicy", request.optString("costPolicy", "PricesAverage"))
                 .put("resourceProtection", request.optBoolean("resourceProtection", true))
                 .put("paginationScope", request.optString("paginationScope", "case"))
                 .put("masterBrowseScope", request.optString("masterBrowseScope", "class"))
@@ -364,15 +367,6 @@ final class StudioRunHistory {
     private static boolean validCompletion(JSONObject marker) {
         int code = marker.optInt("exitCode", -1);
         return marker.opt("cleaned") instanceof Boolean && code >= 0 && code <= 2;
-    }
-
-    private static String suite(JSONObject request) {
-        String level = request.getString("level");
-        if (level.equals("MATRIX")) return StudioSelections.MATRIX;
-        if (level.startsWith("XML:")) return level.substring(4);
-        if (Set.of("Smoke", "Sanity", "E2E", "Regression").contains(level))
-            return "suites/levels/" + level.toLowerCase(Locale.ROOT) + "-testng.xml";
-        throw new IllegalArgumentException("حزمة التشغيل المحفوظة غير معروفة");
     }
 
     private static void planCounts(JSONObject entry, JSONObject source) {

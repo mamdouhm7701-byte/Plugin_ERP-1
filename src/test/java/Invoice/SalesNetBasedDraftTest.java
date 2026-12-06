@@ -19,6 +19,18 @@ public final class SalesNetBasedDraftTest extends SalesScenarioTest {
     private SalesDocumentKind selected = SalesDocumentKind.INVOICE;
 
     @Override
+    protected SalesTestData.Record ownItem(int index) {
+        var record = data.itemInPrimaryStore(index);
+        allowedItems.add(record.id());
+        return record;
+    }
+
+    @Override
+    protected List<Integer> initialBalanceStores() {
+        return List.of(1);
+    }
+
+    @Override
     protected SalesDocumentKind kind() {
         return selected;
     }

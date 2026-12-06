@@ -80,9 +80,9 @@ jobs:
     env:
       ERP_RUN_OPTIONS: ${{ toJSON(inputs) }}
       ERP_PRIVATE_REPOSITORY: ${{ github.event.repository.private }}
-      ERP_URL: ${{ secrets[format('ERP_{0}_URL', inputs.tenant)] || secrets.ERP_URL }}
-      ERP_USERNAME: ${{ secrets[format('ERP_{0}_USERNAME', inputs.tenant)] || secrets.ERP_USERNAME }}
-      ERP_PASSWORD: ${{ secrets[format('ERP_{0}_PASSWORD', inputs.tenant)] || secrets.ERP_PASSWORD }}
+      ERP_URL: ${{ inputs.xml_path == 'CostCalculationV2/suites/01-purchases-testng.xml' && secrets.ERP_COST_URL || inputs.xml_path != 'CostCalculationV2/suites/01-purchases-testng.xml' && (secrets[format('ERP_{0}_URL', inputs.tenant)] || secrets.ERP_URL) || '' }}
+      ERP_USERNAME: ${{ inputs.xml_path == 'CostCalculationV2/suites/01-purchases-testng.xml' && secrets.ERP_COST_USERNAME || inputs.xml_path != 'CostCalculationV2/suites/01-purchases-testng.xml' && (secrets[format('ERP_{0}_USERNAME', inputs.tenant)] || secrets.ERP_USERNAME) || '' }}
+      ERP_PASSWORD: ${{ inputs.xml_path == 'CostCalculationV2/suites/01-purchases-testng.xml' && secrets.ERP_COST_PASSWORD || inputs.xml_path != 'CostCalculationV2/suites/01-purchases-testng.xml' && (secrets[format('ERP_{0}_PASSWORD', inputs.tenant)] || secrets.ERP_PASSWORD) || '' }}
       REPORT_MAIL_ENABLED: 'false'
       REPORT_MAIL_USERNAME: ${{ inputs.send_mail && secrets.REPORT_MAIL_USERNAME || '' }}
       REPORT_MAIL_PASSWORD: ${{ inputs.send_mail && secrets.REPORT_MAIL_PASSWORD || '' }}
@@ -110,7 +110,12 @@ jobs:
       - name: Compile and prepare classpath without running a live suite
         shell: pwsh
         run: |
-          mvn --batch-mode --no-transfer-progress '-DskipTests' test-compile
+          $costRunOptions = $env:ERP_RUN_OPTIONS | ConvertFrom-Json
+          $costProfile = @()
+          if ($costRunOptions.xml_path -eq 'CostCalculationV2/suites/01-purchases-testng.xml') {
+            $costProfile = @('-Pcost-v2-workspace', '-Derp.build.directory=target')
+          }
+          mvn --batch-mode --no-transfer-progress @costProfile '-DskipTests' test-compile
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           mvn --batch-mode --no-transfer-progress dependency:build-classpath '-Dmdep.includeScope=test' '-Dmdep.outputFile=target/github-classpath.txt'
           exit $LASTEXITCODE
@@ -131,6 +136,7 @@ jobs:
           path: |
             target/github-live-preview/
             target/github-run/${{ github.run_id }}-${{ github.run_attempt }}/
+            CostCalculationV2/evidence/
             target/validation/
             target/*fixtures*/
             target/hr-case-movements/

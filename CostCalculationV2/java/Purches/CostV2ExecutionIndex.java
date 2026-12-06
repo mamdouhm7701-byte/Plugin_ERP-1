@@ -19,6 +19,8 @@ final class CostV2ExecutionIndex {
                             +" and reconcile its owned journals before selecting this scenario again",unreadable);
                 }
                 if(!policy.equals(result.optString("costPolicy"))||!scenario.equals(result.optString("scenario")))continue;
+                String runScope=System.getProperty("costv2.execution.scope","");
+                if(!runScope.isBlank()&&!runScope.equals(result.optString("runEvidence")))continue;
                 var target=result.optJSONObject("executionTarget");
                 if(target!=null&&!target.similar(SuiteSupport.CostV2Target.executionConfiguration()))continue;
                 if(target==null&&!SuiteSupport.CostV2Target.HISTORICAL_ORIGIN.equals(SuiteSupport.CostV2Target.executionConfiguration().getString("origin")))continue;

@@ -88,19 +88,87 @@ final class PurchaseDocumentTransitions {
     void puDeleteOwned(String supplier, String code) {
         owner.puListScope(supplier);
         owner.puListText("filteredCode", code);
-        ready.until(
-                d ->
-                        owner.puListRows().size() == 1
-                                && code.equals(
-                                        String.valueOf(owner.puListRows().get(0).get("code"))));
-        owner.puClick(
-                By.xpath(
-                        "//table//tbody/tr[.//td[normalize-space()='"
-                                + code
-                                + "']]//button[@data-action-type='delete']"));
+        var source =
+                ready.until(
+                        d -> {
+                            var rows = owner.puListRows();
+                            return rows.size() == 1
+                                            && code.equals(
+                                                    String.valueOf(rows.getFirst().get("code")))
+                                    ? rows.getFirst()
+                                    : null;
+                        });
+        Object sourceId =
+                Objects.requireNonNull(source.get("id"), "Owned purchase identity missing");
+        By delete =
+                By.cssSelector(
+                        "tbody tr[data-pk='"
+                                + sourceId
+                                + "'] button[data-action-type='delete'],tbody tr[id$='__row_"
+                                + sourceId
+                                + "'] button[data-action-type='delete']");
+        try {
+            ready.withMessage(
+                    "Native Delete control was not clickable for the verified owned purchase row");
+            owner.puClick(delete);
+        } catch (TimeoutException failure) {
+            recordDeleteControls(supplier, sourceId, delete, failure);
+            boolean disabled = false;
+            try {
+                disabled =
+                        driver.findElements(delete).stream()
+                                .anyMatch(control -> control.isDisplayed() && !control.isEnabled());
+            } catch (RuntimeException unavailable) {
+                failure.addSuppressed(unavailable);
+            }
+            throw new TimeoutException(
+                    disabled
+                            ? "The application keeps the verified owned purchase Delete control"
+                                    + " disabled; no confirmation click was attempted"
+                            : "Could not click the Delete control for the verified owned purchase row;"
+                                    + " no confirmation click was attempted",
+                    failure);
+        }
+        ready.withMessage("Native purchase Delete confirmation was not clickable");
         owner.puClick(By.cssSelector("button.swal2-confirm"));
         owner.puDismiss();
         owner.puWaitListIds(Set.of());
+    }
+
+    private void recordDeleteControls(
+            String supplier, Object sourceId, By delete, TimeoutException failure) {
+        try {
+            var rows = new ArrayList<Map<String, Object>>();
+            for (var row : driver.findElements(By.cssSelector("table tbody tr"))) {
+                if (!row.getText().contains(supplier)) continue;
+                var controls = new ArrayList<Map<String, Object>>();
+                for (var control : row.findElements(By.cssSelector("button,a,[role=button]")))
+                    controls.add(
+                            Map.of(
+                                    "tag", control.getTagName(),
+                                    "visible", control.isDisplayed(),
+                                    "enabled", control.isEnabled(),
+                                    "action",
+                                            Objects.toString(
+                                                    control.getDomAttribute("data-action-type"),
+                                                    ""),
+                                    "disabled",
+                                            Objects.toString(
+                                                    control.getDomAttribute("disabled"), "")));
+                rows.add(Map.of("html", row.getDomProperty("outerHTML"), "controls", controls));
+            }
+            io.qameta.allure.Allure.addAttachment(
+                    "Owned purchase Delete control",
+                    "application/json",
+                    org.json.simple.JSONValue.toJSONString(
+                            Map.of(
+                                    "sourceId", sourceId,
+                                    "matchingDeleteControls", driver.findElements(delete).size(),
+                                    "rows", rows)),
+                    ".json");
+        } catch (RuntimeException unavailable) {
+            failure.addSuppressed(unavailable);
+        }
     }
 
     void puEdit(String route, Object id, String marker, String itemName) {

@@ -7,6 +7,27 @@ import org.testng.annotations.Test;
 
 /** Offline regression: failed but fully observed cycles must not be repeated as missing tests. */
 public final class CostV2ExecutionIndexTest {
+    @Test public void explicitFreshRunKeepsHistoricalEvidenceAndStopsSameRunReplay()throws Exception{
+        Path evidence=Files.createTempDirectory("cost-fresh-run-");
+        Path file=Files.createDirectories(evidence.resolve("remaining-scope-history")).resolve("result.json");
+        var result=new JSONObject().put("scenario","scope").put("costPolicy","PricesAverage")
+                .put("executionTarget",SuiteSupport.CostV2Target.executionConfiguration())
+                .put("runEvidence","target/github-run/previous-1")
+                .put("steps",new JSONArray().put(new JSONObject().put("phase","final").put("numericalStatus","Matched")));
+        Files.writeString(file,result.toString());
+        String previous=System.getProperty("costv2.execution.scope");
+        try{
+            System.setProperty("costv2.execution.scope","target/github-run/current-1");
+            Assert.assertEquals(CostV2ExecutionIndex.pending(evidence,"scope","final").length,2);
+            Assert.assertEquals(Files.readString(file),result.toString());
+            result.put("runEvidence","target/github-run/current-1");Files.writeString(file,result.toString());
+            Assert.assertEquals(CostV2ExecutionIndex.pending(evidence,"scope","final").length,1);
+            Files.write(file,new byte[64]);
+            Assert.expectThrows(IllegalStateException.class,()->CostV2ExecutionIndex.pending(evidence,"scope","final"));
+        }finally{
+            if(previous==null)System.clearProperty("costv2.execution.scope");else System.setProperty("costv2.execution.scope",previous);
+        }
+    }
     @Test public void preservedPartialFinancialObservationCanBlockReplayWithoutBecomingCompleted()throws Exception{
         Path evidence=Files.createTempDirectory("cost-partial-restriction-");
         Path source=Files.createDirectories(evidence.resolve("remaining-scope-partial")).resolve("result.json");

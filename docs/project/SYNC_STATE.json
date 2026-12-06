@@ -7428,6 +7428,14 @@
         "target/pr81-studio.log"
       ]
     },
-    "publication": "Resolution prepared for existing PR81; remote Windows/Linux checks required before merge"
+    "publication": "Resolution prepared for existing PR81; remote Windows/Linux checks required before merge",
+    "windows_ci_followup": {
+      "run": 47696776113,
+      "linux": "Passed",
+      "windows": "18 failures in6 Studio test classes using temporary fixture paths; lexical absolute paths differed from canonical filesystem paths on hosted Windows",
+      "fix": "Canonicalize already-created test temporary roots with toRealPath. Production traversal, symlink and archive guards unchanged. No skipped tests, coverage reduction or financial changes.",
+      "verification": "Local passed; hosted Windows/Linux rerun pending",
+      "local_verification": "Complete Windows Maven CI verify passed:1672 tests,0 failures/errors/skips, packaging/Spotless passed;34 Python and31 Node gates passed; credential/maintainability violations0"
+    }
   }
 }

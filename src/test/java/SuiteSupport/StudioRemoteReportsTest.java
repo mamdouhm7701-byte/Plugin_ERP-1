@@ -46,7 +46,7 @@ public final class StudioRemoteReportsTest {
     @Test
     public void importsOnlyEvidenceForLocalReviewAndPreservesTheOriginalExitStatus()
             throws Exception {
-        Path project = Files.createTempDirectory("remote-replay-import-").toAbsolutePath();
+        Path project = Files.createTempDirectory("remote-replay-import-").toRealPath();
         var history =
                 new StudioRunHistory(
                         project,

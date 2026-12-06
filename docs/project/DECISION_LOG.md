@@ -892,3 +892,7 @@ Owner requested Average/Last purchase price alongside the independent direct sal
 ## PR81 conflict resolution — 2026-12-06
 
 Merge origin/main0388b583 into the existing cost/settings branch atcd6e4c2d. Preserve the newer selected-tax, independent direct/indirect sales and purchases, chosen cost policy, original guards and Arabic explanations. Combine historical authorization/publication records with newer run outcomes without changing evidence or claiming recovery. The user explicitly requested resolution and merge; publication is within that current request. Offline gates must pass before publication; no live ERP/HR run is requested. Historical analysis baseline is unchanged.
+
+## PR81 hosted Windows fixture roots — 2026-12-06
+
+Linux CI passed; hosted Windows exposed18 failures across6 Studio contracts because their already-created temporary roots were lexical absolute aliases rather than canonical filesystem paths. Resolve those test fixture roots with toRealPath, matching the strict production report/history path contract. Production symlink/traversal guards and all assertions remain unchanged. Revalidate all contracts and both hosted platforms before PR merge.

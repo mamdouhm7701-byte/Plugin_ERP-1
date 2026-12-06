@@ -10,7 +10,7 @@ public final class StudioRunHistoryTest {
     @Test
     public void interruptedRunsCanMailSavedResultsWhileReplayStillRequiresConfirmedCleanup()
             throws Exception {
-        Path project = Files.createTempDirectory("studio-interrupted-mail-").toAbsolutePath();
+        Path project = Files.createTempDirectory("studio-interrupted-mail-").toRealPath();
         String id = java.util.UUID.randomUUID().toString();
         Path run = Files.createDirectories(project.resolve("target/react-studio-runs").resolve(id));
         Files.writeString(
@@ -30,7 +30,7 @@ public final class StudioRunHistoryTest {
 
     @Test
     public void reloadsHistoricalOutcomesAndRejectsRetryAfterUnconfirmedCleanup() throws Exception {
-        Path project = Files.createTempDirectory("studio-history-").toAbsolutePath();
+        Path project = Files.createTempDirectory("studio-history-").toRealPath();
         Path runs = project.resolve("target/react-studio-runs");
         Path run = Files.createDirectories(runs.resolve(RUN));
         var request =
@@ -101,7 +101,7 @@ public final class StudioRunHistoryTest {
 
     @Test
     public void preservesActiveGitHubRunsUntilTheirCompletionIsConfirmed() throws Exception {
-        Path project = Files.createTempDirectory("studio-history-active-").toAbsolutePath();
+        Path project = Files.createTempDirectory("studio-history-active-").toRealPath();
         Path runs = project.resolve("target/react-studio-runs");
         var allure = new StudioAllureReport(runs);
         var running =
@@ -123,7 +123,7 @@ public final class StudioRunHistoryTest {
 
     @Test
     public void reloadsOnlyConfirmedGitHubIdentityWithoutFramesOrSecrets() throws Exception {
-        Path project = Files.createTempDirectory("studio-github-history-").toAbsolutePath();
+        Path project = Files.createTempDirectory("studio-github-history-").toRealPath();
         Path runs = project.resolve("target/react-studio-runs");
         var allure = new StudioAllureReport(runs);
         var history = new StudioRunHistory(project, allure);

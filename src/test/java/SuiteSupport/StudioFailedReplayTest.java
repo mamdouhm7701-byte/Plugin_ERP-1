@@ -33,7 +33,7 @@ public final class StudioFailedReplayTest {
     @Test
     public void readsOnlyTheSelectedRunsDedicatedContextsAndRejectsChangedExecution()
             throws Exception {
-        Path project = Files.createTempDirectory("studio-replay-").toAbsolutePath();
+        Path project = Files.createTempDirectory("studio-replay-").toRealPath();
         Path run = Files.createDirectory(project.resolve("run"));
         Files.writeString(run.resolve("request.json"), selection().toString());
         String session = "session-" + UUID.randomUUID();
@@ -54,7 +54,7 @@ public final class StudioFailedReplayTest {
 
     @Test
     public void legacyImportUsesExactEvidenceIdsFromThatRunsLog() throws Exception {
-        Path project = Files.createTempDirectory("studio-replay-legacy-").toAbsolutePath();
+        Path project = Files.createTempDirectory("studio-replay-legacy-").toRealPath();
         Path run = Files.createDirectory(project.resolve("run"));
         Files.writeString(run.resolve("request.json"), selection().toString());
         String name = "business-" + UUID.randomUUID();
@@ -75,7 +75,7 @@ public final class StudioFailedReplayTest {
 
     @Test
     public void savedFailuresCanBeReplayedWithPendingRecovery() throws Exception {
-        Path project = Files.createTempDirectory("studio-replay-recovery-").toAbsolutePath();
+        Path project = Files.createTempDirectory("studio-replay-recovery-").toRealPath();
         Path runs = project.resolve("target/react-studio-runs");
         String id = UUID.randomUUID().toString();
         Path run = Files.createDirectories(runs.resolve(id));
@@ -109,7 +109,7 @@ public final class StudioFailedReplayTest {
 
     @Test
     public void replayPreparationFailureRetainsSavedCasesAndShowsTheCause() throws Exception {
-        Path project = Files.createTempDirectory("studio-replay-startup-").toAbsolutePath();
+        Path project = Files.createTempDirectory("studio-replay-startup-").toRealPath();
         String id = UUID.randomUUID().toString();
         Path run = Files.createDirectories(project.resolve("target/react-studio-runs").resolve(id));
         var request = selection().put("rerunContexts", new JSONArray().put(context()));

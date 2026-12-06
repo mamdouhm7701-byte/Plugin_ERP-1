@@ -15,7 +15,7 @@ public final class ModuleFixtureContractTest {
     public void everyBasicAndAccountingScreenOwnsItsLifecycle() throws Exception {
         for (String suite : List.of("basic-data", "general-accounting")) {
             for (var definition :
-                    new Parser("src/test/resources/" + suite + "-testng.xml").parseToList()) {
+                    new Parser(OfflineSuitePaths.resolve(suite).toString()).parseToList()) {
                 for (var test : definition.getTests()) {
                     for (var entry : test.getXmlClasses()) {
                         Class<?> type = Class.forName(entry.getName());

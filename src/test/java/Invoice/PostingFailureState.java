@@ -2,11 +2,9 @@
 package Invoice;
 
 import TestSupport.FixtureJournals;
-
-import org.json.*;
-
 import java.nio.file.*;
 import java.util.*;
+import org.json.*;
 
 final class PostingFailureState {
     private PostingFailureState() {}

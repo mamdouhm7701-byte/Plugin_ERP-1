@@ -3,14 +3,12 @@ package Plugin_ERP.System_Modules.Login.Coverage;
 import Plugin_ERP.BranchProfiles.BranchProfileGuard;
 import Plugin_ERP.Util.PropertyReader;
 import Plugin_ERP.Util.VueComponentAccess;
-
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.util.Map;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 /** Reads the native home cards in either source-verified home layout. */
 public final class HomeDashboardPage {
@@ -95,8 +93,8 @@ public final class HomeDashboardPage {
             card =
                     By.xpath(
                             "//*[@id='mainTable']//*[contains(concat(' ',normalize-space(@class),'"
-                                + " '),' home-stat ')][.//span[contains(@class,'home-stat__label')"
-                                + " and normalize-space(.)="
+                                    + " '),' home-stat ')][.//span[contains(@class,'home-stat__label')"
+                                    + " and normalize-space(.)="
                                     + ScreenPage.literal(label.trim())
                                     + "]]//*[contains(@class,'home-stat__value')]");
         }

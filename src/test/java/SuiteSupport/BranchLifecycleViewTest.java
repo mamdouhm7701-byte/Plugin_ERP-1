@@ -1,10 +1,9 @@
 package SuiteSupport;
 
+import java.nio.file.*;
 import org.json.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.nio.file.*;
 
 public final class BranchLifecycleViewTest {
     @Test

@@ -1,11 +1,10 @@
 /* شرح الملف: يحوّل اختيارات الشاشة إلى مدخلات GitHub المعروفة، بدون إرسال رابط ERP المحلي أو اسم المستخدم أو كلمة السر. */
 package SuiteSupport;
 
-import org.json.JSONObject;
-
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
+import org.json.JSONObject;
 
 record DesktopGitHubRequest(
         String repository,

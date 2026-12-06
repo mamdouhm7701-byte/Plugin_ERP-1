@@ -1,10 +1,9 @@
 package SuiteSupport;
 
-import org.json.*;
-
 import java.nio.file.*;
 import java.util.*;
 import java.util.regex.Pattern;
+import org.json.*;
 
 final class StudioFailedReplay {
     private StudioFailedReplay() {}

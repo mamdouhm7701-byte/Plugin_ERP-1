@@ -89,9 +89,11 @@ public final class PointOfSalePage extends SpecialSalesPage {
             ready.until(
                     d ->
                             document().get("lines") instanceof java.util.List<?> lines
-                                    && lines.stream().anyMatch(
-                                            row -> row instanceof java.util.Map<?, ?> line
-                                                    && line.containsValue(name)));
+                                    && lines.stream()
+                                            .anyMatch(
+                                                    row ->
+                                                            row instanceof java.util.Map<?, ?> line
+                                                                    && line.containsValue(name)));
         } catch (TimeoutException failure) {
             throw new TimeoutException(
                     "نقاط البيع: ضغطنا Enter بعد البحث بالباركود "

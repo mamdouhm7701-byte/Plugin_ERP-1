@@ -1,12 +1,11 @@
 package SuiteSupport;
 
-import org.json.JSONObject;
-import org.testng.Assert;
-import org.testng.annotations.Test;
-
 import java.nio.file.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.zip.ZipFile;
+import org.json.JSONObject;
+import org.testng.Assert;
+import org.testng.annotations.Test;
 
 public final class StudioReportMailTest {
     @Test
@@ -65,7 +64,7 @@ public final class StudioReportMailTest {
         Files.writeString(
                 results.resolve("one-result.json"),
                 "{\"uuid\":\"one\",\"fullName\":\"fake.test\",\"status\":\"failed\",\"start\":100,\"stop\":400,\"statusDetails\":{\"message\":\"example"
-                    + " failure\"}}");
+                        + " failure\"}}");
         Files.writeString(
                 results.resolve("two-result.json"),
                 "{\"uuid\":\"two\",\"status\":\"passed\",\"start\":150,\"stop\":450}");

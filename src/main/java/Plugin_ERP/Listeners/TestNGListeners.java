@@ -10,18 +10,16 @@ import Plugin_ERP.Util.Allur.AllureEnvironment;
 import Plugin_ERP.Util.Allur.AllureReportPolicy;
 import Plugin_ERP.Util.PropertyReader;
 import Plugin_ERP.Util.ScreenShotsUtils;
-
-import org.openqa.selenium.WebDriver;
-import org.testng.IExecutionListener;
-import org.testng.ITestListener;
-import org.testng.ITestResult;
-
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
+import org.openqa.selenium.WebDriver;
+import org.testng.IExecutionListener;
+import org.testng.ITestListener;
+import org.testng.ITestResult;
 
 public class TestNGListeners
         implements IExecutionListener,
@@ -55,9 +53,9 @@ public class TestNGListeners
         if (suites.stream().allMatch(suite -> suite.getAllMethods().isEmpty())) {
             System.out.println(
                     "No test cases were selected. IntelliJ may have rerun configuration methods"
-                        + " only (setup/fixtures/cleanup). Use Alt+Shift+F10 > ERP - Business run"
-                        + " or run an actual @Test method; no business checks ran in this"
-                        + " selection.");
+                            + " only (setup/fixtures/cleanup). Use Alt+Shift+F10 > ERP - Business run"
+                            + " or run an actual @Test method; no business checks ran in this"
+                            + " selection.");
             return;
         }
         if (!Plugin_ERP.Util.Allur.ReportMail.enabled() || !hasAllureResults()) return;

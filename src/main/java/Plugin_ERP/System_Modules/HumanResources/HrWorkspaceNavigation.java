@@ -1,12 +1,10 @@
 package Plugin_ERP.System_Modules.HumanResources;
 
 import Plugin_ERP.Util.VueComponentAccess;
-
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.time.Duration;
 import java.util.Map;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 /** Keeps HR route readiness and record loading separate from the authenticated ERP handoff. */
 final class HrWorkspaceNavigation {

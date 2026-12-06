@@ -87,6 +87,7 @@ public final class SalesInvoicePolicyMatrixTest {
     private Path project() throws Exception {
         Path root = Files.createTempDirectory("sales-policy-matrix-");
         Path resources = Files.createDirectories(root.resolve("src/test/resources"));
+        Files.createDirectories(resources.resolve(XmlSuiteCatalog.SALES_POLICY_REVIEW).getParent());
         Files.writeString(
                 resources.resolve(XmlSuiteCatalog.SALES_POLICY_REVIEW),
                 "<!DOCTYPE suite SYSTEM \"https://testng.org/testng-1.0.dtd\">"
@@ -247,7 +248,7 @@ public final class SalesInvoicePolicyMatrixTest {
         Assert.assertEquals(
                 entry.getListeners(), List.of(SalesInvoicePolicyMatrixListener.class.getName()));
         Assert.assertTrue(entry.getTests().isEmpty());
-        var catalog = XmlSuiteCatalog.load(Path.of(""));
+        var catalog = XmlSuiteCatalog.loadInternal(Path.of(""));
         Assert.assertTrue(
                 catalog.stream()
                         .anyMatch(e -> e.path().equals(XmlSuiteCatalog.SALES_POLICY_REVIEW)));
@@ -274,7 +275,7 @@ public final class SalesInvoicePolicyMatrixTest {
                     Assert.assertTrue(discount.isEnabled());
                     Assert.assertTrue(tax.isEnabled());
                     activity.setSelectedIndex(0);
-                    var catalog = XmlSuiteCatalog.load(Path.of(""));
+                    var catalog = XmlSuiteCatalog.loadInternal(Path.of(""));
                     var picker =
                             new XmlSuitePicker(
                                     catalog,

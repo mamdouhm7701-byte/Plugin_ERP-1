@@ -2,20 +2,26 @@
  */
 package SuiteSupport;
 
+import java.nio.file.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-import java.nio.file.*;
-
 public final class BusinessBranchCleanupTest {
-    @Test public void originalGuardKeepsHistoricalCostJournalsBlockingRegardlessOfOrigin()throws Exception{
-        Path project=Files.createTempDirectory("original-historical-recovery-");
-        Path file=project.resolve("target/purchase-fixtures/historical.json");Files.createDirectories(file.getParent());
-        String text="[{\"branchId\":\"same-id\",\"origin\":\"http://historical\",\"name\":\"COST_V2_TEST-owned\"}]";
-        Files.writeString(file,text);
-        Assert.assertEquals(BusinessBranchCleanup.pendingRecoveryFiles(project,"same-id"),java.util.List.of("target/purchase-fixtures/historical.json"));
-        Assert.assertEquals(Files.readString(file),text);
+    @Test
+    public void originalGuardKeepsHistoricalCostJournalsBlockingRegardlessOfOrigin()
+            throws Exception {
+        Path project = Files.createTempDirectory("original-historical-recovery-");
+        Path file = project.resolve("target/purchase-fixtures/historical.json");
+        Files.createDirectories(file.getParent());
+        String text =
+                "[{\"branchId\":\"same-id\",\"origin\":\"http://historical\",\"name\":\"COST_V2_TEST-owned\"}]";
+        Files.writeString(file, text);
+        Assert.assertEquals(
+                BusinessBranchCleanup.pendingRecoveryFiles(project, "same-id"),
+                java.util.List.of("target/purchase-fixtures/historical.json"));
+        Assert.assertEquals(Files.readString(file), text);
     }
+
     @Test
     public void absentBranchRequiresCompleteIdentityAndPaginationEvidence() {
         var valid =

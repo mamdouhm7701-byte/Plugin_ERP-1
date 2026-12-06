@@ -1,11 +1,8 @@
 package Invoice;
 
 import Plugin_ERP.System_Modules.Login.Coverage.TransactionDashboardPage;
-
 import TestSupport.DecimalAmountAssertions;
-
 import io.qameta.allure.Story;
-
 import org.testng.annotations.Test;
 
 public final class SalesDashboardContentTest extends SalesScenarioTest {

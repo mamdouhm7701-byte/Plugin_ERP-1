@@ -2,11 +2,10 @@
  */
 package SuiteSupport;
 
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.*;
-
-import java.util.*;
 
 public final class BusinessSuiteSchedulingTest {
     @Test

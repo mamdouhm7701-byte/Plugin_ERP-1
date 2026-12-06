@@ -4,22 +4,18 @@
 package Purches;
 
 import Plugin_ERP.Util.DocumentDates;
-
 import TestSupport.DecimalAmountAssertions;
 import TestSupport.DisplayedRowAssertions;
-
 import io.qameta.allure.Allure;
 import io.qameta.allure.Description;
 import io.qameta.allure.Story;
-
-import org.testng.Assert;
-import org.testng.annotations.DataProvider;
-import org.testng.annotations.Test;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.Collectors;
+import org.testng.Assert;
+import org.testng.annotations.DataProvider;
+import org.testng.annotations.Test;
 
 public final class PurchaseListFilterValuesTest extends PurchaseScenarioTest {
     private static final int PAGE_SIZE = 15;
@@ -78,8 +74,8 @@ public final class PurchaseListFilterValuesTest extends PurchaseScenarioTest {
     @Story("فلتر السداد يعرض فواتير المشتريات المطابقة ومبالغها")
     @Description(
             "جهّز ثلاث فواتير لمورد واحد، صافي كل فاتورة 100. اجعل المدفوع 0 و40 و100، ثم اختر حالة"
-                + " السداد المطلوبة. راجع الفاتورة المطابقة والمتبقي، وعند اختيار الكل راجع رجوع"
-                + " الفواتير الثلاث دون تكرار.")
+                    + " السداد المطلوبة. راجع الفاتورة المطابقة والمتبقي، وعند اختيار الكل راجع رجوع"
+                    + " الفواتير الثلاث دون تكرار.")
     public void paymentStatusShowsOnlyMatchingOwnedRows(PaymentFilter filter) {
         filters()
                 .run(
@@ -125,7 +121,7 @@ public final class PurchaseListFilterValuesTest extends PurchaseScenarioTest {
     @Story("فلتر نوع حركة المشتريات يفرق بين الفاتورة والأمر والمرتجع")
     @Description(
             "جهّز فاتورة وأمر شراء ومرتجعًا لمورد الاختبار. اختر نوعًا واحدًا وتأكد من ظهور مستنده"
-                + " فقط بالقيم الصحيحة. عند اختيار الكل بعد التصفية تأكد من عودة الأنواع الثلاثة.")
+                    + " فقط بالقيم الصحيحة. عند اختيار الكل بعد التصفية تأكد من عودة الأنواع الثلاثة.")
     public void documentTypeShowsOnlyMatchingOwnedRows(TypeFilter filter) {
         filters()
                 .run(

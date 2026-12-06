@@ -1,12 +1,11 @@
 /* شرح الملف: يعرض حالات كل جولة في شجرة IntelliJ نفسها، ويجهز فرع الجولة وينظفه قبل الانتقال للتركيبة التالية. */
 package SuiteSupport;
 
+import java.nio.file.*;
+import java.util.*;
 import org.json.*;
 import org.testng.*;
 import org.testng.xml.*;
-
-import java.nio.file.*;
-import java.util.*;
 
 public class BusinessMatrixSuiteListener
         implements IAlterSuiteListener,

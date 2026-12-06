@@ -19,14 +19,19 @@ public final class AccountGroupSuiteSelectionTest {
     @Test
     public void standaloneReviewKeepsLifecycleListAndFiltersSeparate() throws Exception {
         Assert.assertEquals(
-                classes("additional/internal/reviews/modules/accounting/account-group-review-testng.xml"),
+                classes(
+                        "additional/internal/reviews/modules/accounting/account-group-review-testng.xml"),
                 List.of(
                         "CoverageTest.AccountGroupsCoverageTest",
                         "CoverageTest.AccountGroupListValuesTest",
                         "CoverageTest.AccountGroupFilterValuesTest"));
         var entry =
-                XmlSuiteCatalog.load(Path.of("")).stream()
-                        .filter(e -> e.path().equals("additional/internal/reviews/modules/accounting/account-group-review-testng.xml"))
+                XmlSuiteCatalog.loadInternal(Path.of("")).stream()
+                        .filter(
+                                e ->
+                                        e.path()
+                                                .equals(
+                                                        "additional/internal/reviews/modules/accounting/account-group-review-testng.xml"))
                         .findFirst()
                         .orElseThrow();
         Assert.assertTrue(entry.description().contains("البحث"));
@@ -35,7 +40,10 @@ public final class AccountGroupSuiteSelectionTest {
 
     @Test
     public void accountFiltersAreSelectedOnceInEachRelevantReview() throws Exception {
-        for (String file : List.of("additional/internal/reviews/modules/accounting/general-accounting-testng.xml", "additional/internal/reviews/modules/inventory/list-data-depth-testng.xml"))
+        for (String file :
+                List.of(
+                        "additional/internal/reviews/modules/accounting/general-accounting-testng.xml",
+                        "additional/internal/reviews/modules/inventory/list-data-depth-testng.xml"))
             Assert.assertEquals(
                     Collections.frequency(
                             classes(file), "CoverageTest.AccountGroupFilterValuesTest"),
@@ -46,9 +54,13 @@ public final class AccountGroupSuiteSelectionTest {
     @Test
     public void treeReviewKeepsTenDataAndSearchCasesOutOfCrud() throws Exception {
         Assert.assertEquals(
-                classes("additional/internal/reviews/modules/accounting/account-tree-review-testng.xml"),
+                classes(
+                        "additional/internal/reviews/modules/accounting/account-tree-review-testng.xml"),
                 List.of("CoverageTest.AccountTreeValuesTest"));
-        for (String file : List.of("additional/internal/reviews/modules/accounting/general-accounting-testng.xml", "additional/internal/reviews/modules/inventory/list-data-depth-testng.xml"))
+        for (String file :
+                List.of(
+                        "additional/internal/reviews/modules/accounting/general-accounting-testng.xml",
+                        "additional/internal/reviews/modules/inventory/list-data-depth-testng.xml"))
             Assert.assertEquals(
                     Collections.frequency(classes(file), "CoverageTest.AccountTreeValuesTest"),
                     1,
@@ -67,9 +79,13 @@ public final class AccountGroupSuiteSelectionTest {
     @Test
     public void tableReviewSelectsOnlyItsIndependentDataAndFilterClass() throws Exception {
         Assert.assertEquals(
-                classes("additional/internal/reviews/modules/accounting/account-table-review-testng.xml"),
+                classes(
+                        "additional/internal/reviews/modules/accounting/account-table-review-testng.xml"),
                 List.of("CoverageTest.AccountTableValuesTest"));
-        for (String file : List.of("additional/internal/reviews/modules/accounting/general-accounting-testng.xml", "additional/internal/reviews/modules/inventory/list-data-depth-testng.xml"))
+        for (String file :
+                List.of(
+                        "additional/internal/reviews/modules/accounting/general-accounting-testng.xml",
+                        "additional/internal/reviews/modules/inventory/list-data-depth-testng.xml"))
             Assert.assertEquals(
                     Collections.frequency(classes(file), "CoverageTest.AccountTableValuesTest"),
                     1,
@@ -80,10 +96,12 @@ public final class AccountGroupSuiteSelectionTest {
                         .count();
         Assert.assertEquals(methods, 5L);
         Assert.assertTrue(
-                XmlSuiteCatalog.load(Path.of("")).stream()
+                XmlSuiteCatalog.loadInternal(Path.of("")).stream()
                         .anyMatch(
                                 entry ->
-                                        entry.path().equals("additional/internal/reviews/modules/accounting/account-table-review-testng.xml")
+                                        entry.path()
+                                                        .equals(
+                                                                "additional/internal/reviews/modules/accounting/account-table-review-testng.xml")
                                                 && entry.description().contains("الرصيد")));
     }
 }

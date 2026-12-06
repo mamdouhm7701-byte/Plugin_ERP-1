@@ -2,15 +2,12 @@ package CoverageTest;
 
 import Plugin_ERP.System_Modules.Login.Coverage.SnaPosConfigurationPage;
 import Plugin_ERP.Tests.LoginTest.BaseTest;
-
 import io.qameta.allure.Story;
-
+import java.util.List;
+import java.util.Map;
 import org.openqa.selenium.By;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.util.List;
-import java.util.Map;
 
 public final class SnaPosConfigurationReadbackTest extends BaseTest {
     private SnaPosConfigurationPage open() {

@@ -1,11 +1,10 @@
 package SuiteSupport;
 
+import java.nio.file.*;
+import java.util.UUID;
 import org.json.JSONObject;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.nio.file.*;
-import java.util.UUID;
 
 public final class StudioAllureReportTest {
     @Test
@@ -76,8 +75,11 @@ public final class StudioAllureReportTest {
 
     @Test
     public void generatesReportInsideTheCopiedProjectWithoutChangingResults() throws Exception {
-        Path runs = Files.createDirectories(Path.of("target", "allure-path-contract-" + UUID.randomUUID()))
-                .toAbsolutePath().normalize();
+        Path runs =
+                Files.createDirectories(
+                                Path.of("target", "allure-path-contract-" + UUID.randomUUID()))
+                        .toAbsolutePath()
+                        .normalize();
         String id = UUID.randomUUID().toString();
         Path results = Files.createDirectories(runs.resolve(id).resolve("allure-results"));
         result(results, "local-path", "passed");

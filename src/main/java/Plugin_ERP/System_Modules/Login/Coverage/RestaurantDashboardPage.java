@@ -3,14 +3,12 @@ package Plugin_ERP.System_Modules.Login.Coverage;
 import Plugin_ERP.BranchProfiles.BranchProfileGuard;
 import Plugin_ERP.Util.AppDatePicker;
 import Plugin_ERP.Util.VueComponentAccess;
-
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.util.Map;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 /** Native restaurant dashboard period controls and rendered financial/count cards. */
 public final class RestaurantDashboardPage {
@@ -68,7 +66,7 @@ public final class RestaurantDashboardPage {
         var card =
                 By.xpath(
                         "//section[@id='mainTable']//span[contains(concat('"
-                            + " ',normalize-space(@class),' '),' h2 ')][span[normalize-space(.)="
+                                + " ',normalize-space(@class),' '),' h2 ')][span[normalize-space(.)="
                                 + ScreenPage.literal(label("totalSales") + " :")
                                 + "]]");
         String text = screen.visibleElement(card).getText();

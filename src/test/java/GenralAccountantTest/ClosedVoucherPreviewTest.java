@@ -4,19 +4,15 @@ import Plugin_ERP.BranchProfiles.BranchProfileScope;
 import Plugin_ERP.System_Modules.Login.GenralAccountant.ClosedVoucherPreviewPage;
 import Plugin_ERP.Util.DisplayedTableRow;
 import Plugin_ERP.Util.DocumentDates;
-
 import TestSupport.BasicDataFixtures;
 import TestSupport.DecimalAmountAssertions;
 import TestSupport.DisplayedRowAssertions;
-
 import io.qameta.allure.Story;
-
-import org.testng.Assert;
-import org.testng.annotations.Test;
-
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
+import org.testng.Assert;
+import org.testng.annotations.Test;
 
 public final class ClosedVoucherPreviewTest extends VouchersCaseSupport {
     private BasicDataFixtures.Record income, cash, sourceVoucher;

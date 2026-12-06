@@ -2,17 +2,13 @@ package GenralAccountantTest;
 
 import Plugin_ERP.BranchProfiles.BranchProfileScope;
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
-
 import TestSupport.AnalyticalReportAssertions;
 import TestSupport.ReportTableAssertions;
-
 import io.qameta.allure.Allure;
 import io.qameta.allure.Story;
-
+import java.util.Map;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.util.Map;
 
 /** Native account selection, isolated journal indicators and complete report output. */
 public final class AnalyticalAccountReportSelectionTest extends VoucherContentScenario {

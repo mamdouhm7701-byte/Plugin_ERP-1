@@ -1,15 +1,12 @@
 package Invoice;
 
 import Plugin_ERP.System_Modules.Login.Coverage.HomeDashboardPage;
-
 import io.qameta.allure.Story;
-
-import org.testng.Assert;
-import org.testng.annotations.Test;
-
 import java.math.BigDecimal;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import org.testng.Assert;
+import org.testng.annotations.Test;
 
 /** One native owned credit invoice provides a positive net-sales control and three exclusions. */
 public final class HomeDashboardContentTest extends SalesScenarioTest {

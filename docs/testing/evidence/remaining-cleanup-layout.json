@@ -188,7 +188,8 @@
       "interruptedPageCleanupResumesOnlyRemainingOwnedRecords",
       "resumesUncertainCreateBeforeDeletingItsDependencies",
       "refusesRecoveryInAnotherBranch",
-      "actualCallbacksKeepCasesUntilPageEndEvenAfterFailure"
+      "actualCallbacksKeepCasesUntilPageEndEvenAfterFailure",
+      "readOnlyPriceListSharesItsItemAndCleansBeforeIt"
     ],
     "groups": [
       "ProductsTest.ProductsCleanupTest",

@@ -3,12 +3,10 @@
 package Plugin_ERP.BranchProfiles;
 
 import Plugin_ERP.Util.*;
-
-import org.openqa.selenium.*;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.time.Duration;
 import java.util.*;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public final class BranchSettingsPage implements BranchConfigurationWorkflow.Settings {
     private final WebDriver driver;
@@ -132,12 +130,12 @@ public final class BranchSettingsPage implements BranchConfigurationWorkflow.Set
             actions.click(
                     By.xpath(
                             "//*[@role='tab'][contains(normalize-space(),'البيانات')] |"
-                                + " //a[contains(@class,'nav-link')][contains(normalize-space(),'البيانات')]"));
+                                    + " //a[contains(@class,'nav-link')][contains(normalize-space(),'البيانات')]"));
         if (!field.equals("activityType"))
             actions.click(
                     By.xpath(
                             "//*[self::a or self::button][contains(normalize-space(),'عدادات"
-                                + " الفرع')]"));
+                                    + " الفرع')]"));
         String label = policyLabel(code);
         String selector =
                 field.equals("activityType")
@@ -190,8 +188,8 @@ public final class BranchSettingsPage implements BranchConfigurationWorkflow.Set
                                     input.findElement(
                                                     By.xpath(
                                                             "ancestor::div[contains(concat('"
-                                                                + " ',normalize-space(@class),'"
-                                                                + " '),' v-select ')][1]"))
+                                                                    + " ',normalize-space(@class),'"
+                                                                    + " '),' v-select ')][1]"))
                                             .findElements(By.cssSelector(".vs__selected"));
                             return code.equals(formValues().get(field))
                                     && selected.stream()
@@ -243,7 +241,7 @@ public final class BranchSettingsPage implements BranchConfigurationWorkflow.Set
                                                 .findElements(
                                                         By.cssSelector(
                                                                 ".swal2-success, .toast-success,"
-                                                                    + " .b-toast-success"))
+                                                                        + " .b-toast-success"))
                                                 .stream()
                                                 .anyMatch(WebElement::isDisplayed));
     }

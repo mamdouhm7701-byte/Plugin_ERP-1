@@ -25,7 +25,8 @@ public final class BasicMasterFilterSuiteSelectionTest {
                         "additional/internal/reviews/modules/basic-data/basic-master-filter-review-testng.xml"))
             Assert.assertEquals(Collections.frequency(classes(file), type), 1, file);
         Assert.assertEquals(
-                classes("additional/internal/reviews/modules/basic-data/basic-master-filter-review-testng.xml"),
+                classes(
+                        "additional/internal/reviews/modules/basic-data/basic-master-filter-review-testng.xml"),
                 List.of(type, "Plugin_ERP.Tests.LoginTest.BasicDataTest.BankListFilterValuesTest"));
     }
 

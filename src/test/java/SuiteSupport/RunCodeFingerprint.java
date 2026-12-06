@@ -1,13 +1,12 @@
 /* شرح الملف: يسجل نسخة Git وبصمة التعديلات المحلية وبصمات الكلاسات المحملة دون حفظ قيم الإعدادات أو الأسرار. */
 package SuiteSupport;
 
-import org.json.JSONObject;
-
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.security.MessageDigest;
 import java.util.*;
 import java.util.function.Function;
+import org.json.JSONObject;
 
 public final class RunCodeFingerprint {
     static final String REFERENCE_PROPERTY = "erp.run.codeFingerprintReference";
@@ -15,10 +14,11 @@ public final class RunCodeFingerprint {
 
     static boolean isCostV2Path(String path) {
         return "suites/features/cost-stock-v2-testng.xml".equals(path)
-                || path!=null&&path.matches("CostCalculationV2/suites/[a-z0-9-]+-testng\\.xml");
+                || path != null && path.matches("CostCalculationV2/suites/[a-z0-9-]+-testng\\.xml");
     }
+
     static boolean isCostV2Level(String level) {
-        return level!=null&&level.startsWith("XML:")&&isCostV2Path(level.substring(4));
+        return level != null && level.startsWith("XML:") && isCostV2Path(level.substring(4));
     }
 
     private static final List<String> VERIFIED_CLASSES =
@@ -107,8 +107,11 @@ public final class RunCodeFingerprint {
     static List<String> differences(JSONObject reference, JSONObject actual) {
         if ("LOCAL_COST_V2_NO_GIT".equals(reference.optString("mode"))
                 || "LOCAL_COST_V2_NO_GIT".equals(actual.optString("mode"))) {
-            return reference.optBoolean("available") && actual.optBoolean("available")
-                    && reference.similar(actual) ? List.of() : List.of("Local Cost V2 fingerprint mismatch");
+            return reference.optBoolean("available")
+                            && actual.optBoolean("available")
+                            && reference.similar(actual)
+                    ? List.of()
+                    : List.of("Local Cost V2 fingerprint mismatch");
         }
         if (!reference.optBoolean("available") || !actual.optBoolean("available"))
             return List.of("Git fingerprint unavailable");

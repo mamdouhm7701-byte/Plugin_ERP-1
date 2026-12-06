@@ -3,12 +3,10 @@ package SuiteSupport;
 
 import Plugin_ERP.BranchProfiles.*;
 import Plugin_ERP.BranchProfiles.BranchPolicies.*;
-
-import org.json.*;
-import org.testng.xml.*;
-
 import java.nio.file.*;
 import java.util.*;
+import org.json.*;
+import org.testng.xml.*;
 
 class FailedRunMatrixListener extends BusinessMatrixSuiteListener {
     private final List<JSONObject> contexts;
@@ -34,7 +32,7 @@ class FailedRunMatrixListener extends BusinessMatrixSuiteListener {
                 .equals(value.getString("userHash")))
             throw new IllegalStateException(
                     "TEST_CONFIGURATION: مستخدم إعادة التشغيل مختلف عن المستخدم الأصلي؛ راجع بيانات"
-                        + " الدخول المحلية");
+                            + " الدخول المحلية");
         settings.clear();
         return new BusinessRunDialog.Selection(
                 new BusinessRunRequest(
@@ -121,7 +119,7 @@ class FailedRunMatrixListener extends BusinessMatrixSuiteListener {
         if (result.isEmpty())
             throw new IllegalStateException(
                     "لا توجد حالات مناسبة لإعداد إعادة التشغيل؛ راجع ملفات rerun-applicability في"
-                        + " مجلد النتائج. الحالات الأصلية محفوظة ولم تُحسب ناجحة.");
+                            + " مجلد النتائج. الحالات الأصلية محفوظة ولم تُحسب ناجحة.");
         return result;
     }
 

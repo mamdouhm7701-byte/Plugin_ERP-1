@@ -3,12 +3,11 @@
  */
 package Plugin_ERP.System_Modules.Login.SpecialSales;
 
+import java.util.List;
+import java.util.Map;
 import org.openqa.selenium.By;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
-
-import java.util.List;
-import java.util.Map;
 
 final class CounterDocumentLines {
     private final SpecialSalesPage owner;
@@ -41,7 +40,7 @@ final class CounterDocumentLines {
         card.findElement(
                         By.xpath(
                                 ".//div[contains(@class,'quantity-input')]//button[.//*[local-name()='svg'"
-                                    + " and contains(@class,'feather-"
+                                        + " and contains(@class,'feather-"
                                         + (plus ? "plus" : "minus")
                                         + "')]]"))
                 .click();

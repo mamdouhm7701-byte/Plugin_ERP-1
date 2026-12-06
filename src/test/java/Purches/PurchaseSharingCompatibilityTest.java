@@ -1,11 +1,9 @@
 package Purches;
 
 import Plugin_ERP.Util.FixtureSharingSettings;
-
+import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.*;
-
-import java.util.*;
 
 /** MIN-PERF-D1: exercise the unchanged purchase resolver, not a substitute implementation. */
 public final class PurchaseSharingCompatibilityTest {

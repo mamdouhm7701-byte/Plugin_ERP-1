@@ -13,21 +13,47 @@ public final class FixtureRecordDeletionTest {
 
     private final Row row = new Row("Items", "item", "QA-owned", Map.of());
 
-    @Test public void costEntitySaveRejectionUsesTheSameVerifiedRetryPolicyAsOtherModules(){
-        var deletes=new AtomicInteger();var reads=new AtomicInteger();
-        var owned=new Row("Stores","store","COST_V2_TEST-owned",Map.of());
-        var error=Assert.expectThrows(AssertionError.class,()->FixtureRecordDeletion.delete(owned,
-                r->{reads.incrementAndGet();return Map.of("id","store");},(r,s)->true,
-                r->{deletes.incrementAndGet();throw new FixtureApiFailure(500,"An error occurred while saving the entity changes. See the inner exception for details.");}));
-        Assert.assertEquals(deletes.get(),3);Assert.assertEquals(reads.get(),4);
-        Assert.assertTrue(error.getMessage().contains("An error occurred while saving the entity changes."));
+    @Test
+    public void costEntitySaveRejectionUsesTheSameVerifiedRetryPolicyAsOtherModules() {
+        var deletes = new AtomicInteger();
+        var reads = new AtomicInteger();
+        var owned = new Row("Stores", "store", "COST_V2_TEST-owned", Map.of());
+        var error =
+                Assert.expectThrows(
+                        AssertionError.class,
+                        () ->
+                                FixtureRecordDeletion.delete(
+                                        owned,
+                                        r -> {
+                                            reads.incrementAndGet();
+                                            return Map.of("id", "store");
+                                        },
+                                        (r, s) -> true,
+                                        r -> {
+                                            deletes.incrementAndGet();
+                                            throw new FixtureApiFailure(
+                                                    500,
+                                                    "An error occurred while saving the entity changes. See the inner exception for details.");
+                                        }));
+        Assert.assertEquals(deletes.get(), 3);
+        Assert.assertEquals(reads.get(), 4);
+        Assert.assertTrue(
+                error.getMessage().contains("An error occurred while saving the entity changes."));
     }
-    @Test public void committedCostEntitySaveErrorStillSucceedsOnlyWithConfirmedAbsence(){
-        var deletes=new AtomicInteger();
-        FixtureRecordDeletion.delete(new Row("Stores","store","COST_V2_TEST-owned",Map.of()),
-                r->deletes.get()==0?Map.of("id","store"):null,(r,s)->true,
-                r->{deletes.incrementAndGet();throw new FixtureApiFailure(500,"An error occurred while saving the entity changes.");});
-        Assert.assertEquals(deletes.get(),1);
+
+    @Test
+    public void committedCostEntitySaveErrorStillSucceedsOnlyWithConfirmedAbsence() {
+        var deletes = new AtomicInteger();
+        FixtureRecordDeletion.delete(
+                new Row("Stores", "store", "COST_V2_TEST-owned", Map.of()),
+                r -> deletes.get() == 0 ? Map.of("id", "store") : null,
+                (r, s) -> true,
+                r -> {
+                    deletes.incrementAndGet();
+                    throw new FixtureApiFailure(
+                            500, "An error occurred while saving the entity changes.");
+                });
+        Assert.assertEquals(deletes.get(), 1);
     }
 
     @Test

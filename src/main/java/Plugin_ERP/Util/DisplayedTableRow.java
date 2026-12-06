@@ -1,11 +1,10 @@
 /* شرح الملف: يقرأ القيم التي يراها المستخدم تحت أعمدة صف محدد بالكود، ويرفض خلط الأعمدة أو الصفوف. */
 package Plugin_ERP.Util;
 
-import org.openqa.selenium.*;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.time.Duration;
 import java.util.*;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public final class DisplayedTableRow {
     private DisplayedTableRow() {}

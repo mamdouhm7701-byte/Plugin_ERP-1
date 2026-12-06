@@ -4,12 +4,10 @@ package SuiteSupport;
 import Plugin_ERP.BranchProfiles.BranchPolicies.*;
 import Plugin_ERP.BranchProfiles.BusinessRunRequest;
 import Plugin_ERP.Util.PropertyReader;
-
-import org.json.*;
-
 import java.nio.file.Path;
 import java.util.Objects;
 import java.util.Set;
+import org.json.*;
 
 final class StudioSelections {
     static final String MATRIX = "regression-business-matrix-testng.xml";
@@ -19,8 +17,15 @@ final class StudioSelections {
     static JSONArray catalog(Path project) {
         var result = new JSONArray();
         var organized = SuiteOrganization.entries(project);
-        for (var entry : XmlSuiteCatalog.load(project).stream()
-                .filter(entry -> organized.containsKey(entry.path()) && !organized.get(entry.path()).optBoolean("studioHidden")).toList())
+        for (var entry :
+                XmlSuiteCatalog.load(project).stream()
+                        .filter(
+                                entry ->
+                                        organized.containsKey(entry.path())
+                                                && !organized
+                                                        .get(entry.path())
+                                                        .optBoolean("studioHidden"))
+                        .toList())
             result.put(
                     new JSONObject()
                             .put("path", entry.path())
@@ -28,19 +33,29 @@ final class StudioSelections {
                             .put("module", entry.module())
                             .put("description", entry.description())
                             .put("remote", DesktopGitHubRequest.supported(entry.path())));
-        for (var entry : StudioHrRun.entries(project).stream()
-                .filter(entry -> organized.containsKey(entry.path()) && !organized.get(entry.path()).optBoolean("studioHidden")).toList())
-            result.put(new JSONObject()
-                    .put("path", entry.path())
-                    .put("label", entry.label())
-                    .put("module", entry.module())
-                    .put("description", entry.description())
-                    .put("remote", true));
+        for (var entry :
+                StudioHrRun.entries(project).stream()
+                        .filter(
+                                entry ->
+                                        organized.containsKey(entry.path())
+                                                && !organized
+                                                        .get(entry.path())
+                                                        .optBoolean("studioHidden"))
+                        .toList())
+            result.put(
+                    new JSONObject()
+                            .put("path", entry.path())
+                            .put("label", entry.label())
+                            .put("module", entry.module())
+                            .put("description", entry.description())
+                            .put("remote", true));
         return result;
     }
 
     static String suite(JSONObject input) {
-        String path = SuiteOrganization.canonicalPath(Path.of(""), input.optString("suite", "suites/levels/smoke-testng.xml"));
+        String path =
+                SuiteOrganization.canonicalPath(
+                        Path.of(""), input.optString("suite", "suites/levels/smoke-testng.xml"));
         if (catalog(Path.of("")).toList().stream()
                 .map(value -> (java.util.Map<?, ?>) value)
                 .noneMatch(value -> path.equals(value.get("path"))))

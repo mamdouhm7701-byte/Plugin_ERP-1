@@ -3,13 +3,11 @@ package SuiteSupport;
 
 import Plugin_ERP.BranchProfiles.*;
 import Plugin_ERP.BranchProfiles.BranchPolicies.*;
-
+import java.nio.file.*;
+import java.util.*;
 import org.testng.*;
 import org.testng.annotations.Test;
 import org.testng.xml.*;
-
-import java.nio.file.*;
-import java.util.*;
 
 public final class XmlReviewSuiteListenerTest {
     static final List<String> events = new ArrayList<>();
@@ -90,6 +88,7 @@ public final class XmlReviewSuiteListenerTest {
     private static Path project() throws Exception {
         Path root = Files.createTempDirectory("native-xml-review");
         Path resources = Files.createDirectories(root.resolve("src/test/resources"));
+        Files.createDirectories(resources.resolve(XmlSuiteCatalog.INVOICE_REVIEW).getParent());
         Files.writeString(
                 resources.resolve(XmlSuiteCatalog.INVOICE_REVIEW),
                 """

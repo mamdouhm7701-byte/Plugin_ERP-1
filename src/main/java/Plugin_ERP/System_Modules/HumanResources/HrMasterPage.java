@@ -1,11 +1,10 @@
 /* شرح الملف: يضيف تعريفًا للموظفين من الواجهة ويقرأه ويعدله ويحذفه بالاسم والمعرف المحددين، مع مراجعة بيانات الاستعراض. */
 package Plugin_ERP.System_Modules.HumanResources;
 
-import org.openqa.selenium.*;
-import org.openqa.selenium.support.ui.*;
-
 import java.time.Duration;
 import java.util.*;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.*;
 
 public final class HrMasterPage {
     private final WebDriver driver;
@@ -210,8 +209,8 @@ public final class HrMasterPage {
                                 .findElements(
                                         By.cssSelector(
                                                 ".b-sidebar"
-                                                    + " input[id='arabicName'].is-invalid,.b-sidebar"
-                                                    + " input[id='arabicName'][aria-invalid='true']"))
+                                                        + " input[id='arabicName'].is-invalid,.b-sidebar"
+                                                        + " input[id='arabicName'][aria-invalid='true']"))
                                 .stream()
                                 .anyMatch(WebElement::isDisplayed));
     }

@@ -1,17 +1,16 @@
 /* شرح الملف: يراجع وضوح سجل التقدم وعدم كشف تفاصيل الأخطاء الخاصة أو تغيير نتائج الحالات. */
 package SuiteSupport;
 
-import org.json.JSONObject;
-import org.testng.*;
-import org.testng.annotations.DataProvider;
-import org.testng.annotations.Test;
-import org.testng.xml.*;
-
 import java.io.*;
 import java.lang.reflect.Proxy;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.util.List;
+import org.json.JSONObject;
+import org.testng.*;
+import org.testng.annotations.DataProvider;
+import org.testng.annotations.Test;
+import org.testng.xml.*;
 
 public final class GitHubRunProgressTest {
     @Test

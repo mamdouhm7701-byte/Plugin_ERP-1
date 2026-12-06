@@ -3,13 +3,11 @@ package Plugin_ERP.System_Modules.Login.Coverage;
 import Plugin_ERP.BranchProfiles.BranchProfileGuard;
 import Plugin_ERP.Util.DecimalAmountComparison;
 import Plugin_ERP.Util.VueComponentAccess;
-
+import java.time.Duration;
 import org.openqa.selenium.By;
 import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
-import java.time.Duration;
 
 /** Reads the rendered financial cards used by the sales and purchase dashboards. */
 public final class TransactionDashboardPage {

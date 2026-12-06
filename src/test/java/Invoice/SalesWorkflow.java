@@ -39,46 +39,64 @@ public final class SalesWorkflow implements AutoCloseable {
             WorkflowEntity store,
             WorkflowEntity customer,
             WorkflowEntity agent) {
-        this(driver,item,store,customer,agent,"QA-SL-");
+        this(driver, item, store, customer, agent, "QA-SL-");
     }
 
-    public SalesWorkflow(WebDriver driver, WorkflowEntity item, WorkflowEntity store,
-                         WorkflowEntity customer, WorkflowEntity agent, String prefix) {
+    public SalesWorkflow(
+            WebDriver driver,
+            WorkflowEntity item,
+            WorkflowEntity store,
+            WorkflowEntity customer,
+            WorkflowEntity agent,
+            String prefix) {
         this.prefix = prefix;
         this.driver = driver;
         this.item = item;
         this.store = store;
         this.customer = customer;
         this.agent = agent;
-        data = new SalesTestData(driver,UUID.randomUUID().toString().substring(0,12),"sales",prefix);
+        data =
+                new SalesTestData(
+                        driver, UUID.randomUUID().toString().substring(0, 12), "sales", prefix);
         data.beginScenario();
         page = new SalesModulePage(driver);
         wait = new WebDriverWait(driver, Duration.ofSeconds(45));
     }
 
     public Document sell(String quantity) {
-        return sell(quantity,null);
+        return sell(quantity, null);
     }
 
-    public Document sell(String quantity,java.time.LocalDate date) {
-        return create(SalesDocumentKind.INVOICE,quantity,date);
+    public Document sell(String quantity, java.time.LocalDate date) {
+        return create(SalesDocumentKind.INVOICE, quantity, date);
     }
 
-    public Document quote(String quantity){return create(SalesDocumentKind.QUOTATION,quantity,null);}
-    public Document order(String quantity){return create(SalesDocumentKind.ORDER,quantity,null);}
+    public Document quote(String quantity) {
+        return create(SalesDocumentKind.QUOTATION, quantity, null);
+    }
 
-    private Document create(SalesDocumentKind requested,String quantity,java.time.LocalDate date){
-        prepare(requested,quantity,date);
-        var document=save(quantity, null);
-        if(date!=null)Assert.assertTrue(readOwned(document).get("transactionDate").toString().startsWith(date.toString()),
-                "Saved sale must retain its requested historical creation date");
+    public Document order(String quantity) {
+        return create(SalesDocumentKind.ORDER, quantity, null);
+    }
+
+    private Document create(
+            SalesDocumentKind requested, String quantity, java.time.LocalDate date) {
+        prepare(requested, quantity, date);
+        var document = save(quantity, null);
+        if (date != null)
+            Assert.assertTrue(
+                    readOwned(document)
+                            .get("transactionDate")
+                            .toString()
+                            .startsWith(date.toString()),
+                    "Saved sale must retain its requested historical creation date");
         return document;
     }
 
-    private void prepare(SalesDocumentKind requested,String quantity,java.time.LocalDate date){
+    private void prepare(SalesDocumentKind requested, String quantity, java.time.LocalDate date) {
         capture();
         kind = requested;
-        page.slOpen(kind.route+"/new");
+        page.slOpen(kind.route + "/new");
         page.slFormReady();
         beginCapture();
         page.slChoose("المخزن", store.name());
@@ -89,31 +107,54 @@ public final class SalesWorkflow implements AutoCloseable {
             page.slClearChoice("قوائم الأسعار");
         salesTax = TestSupport.SalesTaxProfile.capture(driver);
         page.slNotes(marker);
-        if(date!=null&&!new Plugin_ERP.Util.AppDatePicker(driver).selectField("date",date.toString()))
-            throw new org.testng.SkipException("Native sales creation date is unavailable; no forced date mutation");
+        if (date != null
+                && !new Plugin_ERP.Util.AppDatePicker(driver).selectField("date", date.toString()))
+            throw new org.testng.SkipException(
+                    "Native sales creation date is unavailable; no forced date mutation");
         page.slAddPicker(item.name());
         page.slQuantity(item.name(), quantity);
         page.slSetLine(item.name(), "السعر", "100");
         page.slWaitNet(
                 net(new BigDecimal(quantity).multiply(new BigDecimal("100")).toPlainString()));
-        if(date!=null)Assert.assertEquals(new Plugin_ERP.Util.AppDatePicker(driver).fieldValue("date"),
-                date.toString(),"Native sale draft must retain its requested date after line entry");
+        if (date != null)
+            Assert.assertEquals(
+                    new Plugin_ERP.Util.AppDatePicker(driver).fieldValue("date"),
+                    date.toString(),
+                    "Native sale draft must retain its requested date after line entry");
     }
 
     /** Explicit negative-stock rejection using the same native draft and durable capture owner. */
-    public Map<String,Object> rejectSale(String quantity){
-        prepare(SalesDocumentKind.INVOICE,quantity,null);var before=data.documentIdentities();
-        var evidence=new java.util.LinkedHashMap<String,Object>();evidence.put("attemptedQuantity",quantity);
+    public Map<String, Object> rejectSale(String quantity) {
+        prepare(SalesDocumentKind.INVOICE, quantity, null);
+        var before = data.documentIdentities();
+        var evidence = new java.util.LinkedHashMap<String, Object>();
+        evidence.put("attemptedQuantity", quantity);
         try {
-            boolean disabled=page.slSaveDisabled();evidence.put("saveDisabled",disabled);
-            if(!disabled)page.slSave(false);
-            wait.until(d->{capture();return !page.slSaves().isEmpty()||page.slSaveDisabled()||!page.slSaveErrors().equals("[]")
-                    ||d.findElements(org.openqa.selenium.By.cssSelector("form [aria-invalid='true'],form input:invalid,.invalid-feedback,.text-danger,.swal2-icon-error"))
-                        .stream().anyMatch(org.openqa.selenium.WebElement::isDisplayed);});
+            boolean disabled = page.slSaveDisabled();
+            evidence.put("saveDisabled", disabled);
+            if (!disabled) page.slSave(false);
+            wait.until(
+                    d -> {
+                        capture();
+                        return !page.slSaves().isEmpty()
+                                || page.slSaveDisabled()
+                                || !page.slSaveErrors().equals("[]")
+                                || d
+                                        .findElements(
+                                                org.openqa.selenium.By.cssSelector(
+                                                        "form [aria-invalid='true'],form input:invalid,.invalid-feedback,.text-danger,.swal2-icon-error"))
+                                        .stream()
+                                        .anyMatch(org.openqa.selenium.WebElement::isDisplayed);
+                    });
             page.slSettled();
-        } finally {capture();evidence.put("capturedSaves",page.slSaves());evidence.put("saveErrors",page.slSaveErrors());}
-        boolean rejected=page.slSaves().isEmpty();evidence.put("rejected",rejected);
-        if(rejected)data.verifyNoNewDocuments(before);
+        } finally {
+            capture();
+            evidence.put("capturedSaves", page.slSaves());
+            evidence.put("saveErrors", page.slSaveErrors());
+        }
+        boolean rejected = page.slSaves().isEmpty();
+        evidence.put("rejected", rejected);
+        if (rejected) data.verifyNoNewDocuments(before);
         return evidence;
     }
 
@@ -146,15 +187,18 @@ public final class SalesWorkflow implements AutoCloseable {
         page.slAddPicker(item.name());
         page.slQuantity(item.name(), quantity);
         page.slSetLine(item.name(), "السعر", "100");
-        page.slWaitNet(net(new BigDecimal(quantity).multiply(new BigDecimal("100")).toPlainString()));
+        page.slWaitNet(
+                net(new BigDecimal(quantity).multiply(new BigDecimal("100")).toPlainString()));
         return save(quantity, null);
     }
 
     public Map<String, Object> readOwned(Document document) {
-        var record = new SalesTestData.Record(document.endpoint(), document.id(),
-                document.note(), document.values());
+        var record =
+                new SalesTestData.Record(
+                        document.endpoint(), document.id(), document.note(), document.values());
         var stored = data.read(record);
-        Assert.assertTrue(stored != null && data.owns(record, stored), "Refusing unrelated sales readback");
+        Assert.assertTrue(
+                stored != null && data.owns(record, stored), "Refusing unrelated sales readback");
         return stored;
     }
 

@@ -2,10 +2,8 @@
 package TestSupport;
 
 import Plugin_ERP.Util.DisplayedTableRow;
-
-import org.openqa.selenium.*;
-
 import java.util.*;
+import org.openqa.selenium.*;
 
 public final class MasterSortFailureEvidence {
     private MasterSortFailureEvidence() {}

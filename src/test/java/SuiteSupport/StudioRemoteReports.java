@@ -1,12 +1,10 @@
 package SuiteSupport;
 
 import Plugin_ERP.Util.Allur.*;
-
-import org.json.JSONObject;
-
 import java.nio.file.*;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
+import org.json.JSONObject;
 
 final class StudioRemoteReports {
     private final Path project;

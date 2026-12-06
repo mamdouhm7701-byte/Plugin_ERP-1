@@ -177,7 +177,9 @@ public final class ScenarioFailureReportTest {
             Assert.assertEquals(original.getName(), "حفظ فاتورة نقدية");
             Assert.assertEquals(original.getSteps().getFirst().getStatus(), Status.FAILED);
             Assert.assertEquals(original.getAttachments().size(), 3);
-            Assert.assertTrue(original.getAttachments().stream().anyMatch(a -> "تفاصيل الطلب الذي فشل".equals(a.getName())));
+            Assert.assertTrue(
+                    original.getAttachments().stream()
+                            .anyMatch(a -> "تفاصيل الطلب الذي فشل".equals(a.getName())));
             var htmlAttachment =
                     original.getAttachments().stream()
                             .filter(a -> "text/html".equals(a.getType()))

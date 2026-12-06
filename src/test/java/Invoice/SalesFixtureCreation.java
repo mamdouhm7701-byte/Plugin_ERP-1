@@ -8,7 +8,6 @@ import static Invoice.SalesTestData.fields;
 
 import Invoice.SalesFixtureApi.ApiFailure;
 import Invoice.SalesTestData.Record;
-
 import java.util.*;
 
 final class SalesFixtureCreation {
@@ -45,7 +44,7 @@ final class SalesFixtureCreation {
                     if (Boolean.TRUE.equals(adopted.get("resolvedAbsent")))
                         throw new AssertionError(
                                 "Invoice create is RESOLVED_ABSENT; creation will not be retried in"
-                                    + " this case");
+                                        + " this case");
                     var storedValues = (Map<String, Object>) pending.get("values");
                     var record = new Record(endpoint, adopted.get("id"), name, storedValues);
                     fixtures.put(key, record);

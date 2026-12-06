@@ -2,15 +2,13 @@ package Plugin_ERP.System_Modules.HumanResources;
 
 import Plugin_ERP.Util.DisplayedTableRow;
 import Plugin_ERP.Util.VueComponentAccess;
-
+import java.time.Duration;
+import java.util.Locale;
+import java.util.Set;
 import org.openqa.selenium.By;
 import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
-import java.time.Duration;
-import java.util.Locale;
-import java.util.Set;
 
 /** Uses the observed HR sidebar links without creating or editing employee records. */
 public final class HrHomePage {

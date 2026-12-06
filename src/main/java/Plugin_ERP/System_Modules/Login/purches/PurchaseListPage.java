@@ -4,14 +4,11 @@
 package Plugin_ERP.System_Modules.Login.purches;
 
 import Plugin_ERP.System_Modules.Login.AbstractForPurchases;
-
 import io.qameta.allure.Step;
-
-import org.openqa.selenium.*;
-import org.openqa.selenium.support.ui.*;
-
 import java.time.Duration;
 import java.util.*;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.*;
 
 public abstract class PurchaseListPage extends AbstractForPurchases {
     protected final WebDriverWait ready;

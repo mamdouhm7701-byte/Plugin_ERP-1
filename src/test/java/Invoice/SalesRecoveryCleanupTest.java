@@ -3,13 +3,11 @@
 package Invoice;
 
 import io.qameta.allure.Story;
-
-import org.testng.Assert;
-import org.testng.annotations.Test;
-
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import org.testng.Assert;
+import org.testng.annotations.Test;
 
 public class SalesRecoveryCleanupTest {
     @Test

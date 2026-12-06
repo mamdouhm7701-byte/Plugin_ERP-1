@@ -51,19 +51,37 @@ public final class ScenarioFailureReport {
                                     ? null
                                     : test.getStatusDetails().getMessage()
                             : failure.getMessage();
-            var requests=Plugin_ERP.Util.BrowserRequestFailures.read(Plugin_ERP.Drivers.WebDriverFactory.getDriver());
-            String requestHtml=RequestFailureExplanation.html(requests);
-            if(failure!=null){
-                var chain=new StringWriter();failure.printStackTrace(new PrintWriter(chain));
-                test.setStatusDetails(new StatusDetails().setMessage(message).setTrace(chain.toString()));
+            var requests =
+                    Plugin_ERP.Util.BrowserRequestFailures.read(
+                            Plugin_ERP.Drivers.WebDriverFactory.getDriver());
+            String requestHtml = RequestFailureExplanation.html(requests);
+            if (failure != null) {
+                var chain = new StringWriter();
+                failure.printStackTrace(new PrintWriter(chain));
+                test.setStatusDetails(
+                        new StatusDetails().setMessage(message).setTrace(chain.toString()));
             }
-            String readable=render(test,message).replace("</main>",requestHtml+"</main>");
-            Allure.addAttachment("شرح مبسط للفشل", "text/html",readable,".html");
-            Allure.addAttachment("تفاصيل الطلب الذي فشل", "text/html",requestHtml,".html");
-            Allure.getLifecycle().updateTestCase(current.get(),record->{
-                String prior=record.getDescriptionHtml()==null?"":record.getDescriptionHtml();
-                record.setDescriptionHtml(DirectFailureReason.html(message,test.getStatusDetails()==null?"":test.getStatusDetails().getTrace())+requestHtml+prior);
-            });
+            String readable = render(test, message).replace("</main>", requestHtml + "</main>");
+            Allure.addAttachment("شرح مبسط للفشل", "text/html", readable, ".html");
+            Allure.addAttachment("تفاصيل الطلب الذي فشل", "text/html", requestHtml, ".html");
+            Allure.getLifecycle()
+                    .updateTestCase(
+                            current.get(),
+                            record -> {
+                                String prior =
+                                        record.getDescriptionHtml() == null
+                                                ? ""
+                                                : record.getDescriptionHtml();
+                                record.setDescriptionHtml(
+                                        DirectFailureReason.html(
+                                                        message,
+                                                        test.getStatusDetails() == null
+                                                                ? ""
+                                                                : test.getStatusDetails()
+                                                                        .getTrace())
+                                                + requestHtml
+                                                + prior);
+                            });
             if (failure != null) {
                 StringWriter trace = new StringWriter();
                 failure.printStackTrace(new PrintWriter(trace));
@@ -129,7 +147,10 @@ public final class ScenarioFailureReport {
                 .note{color:#465b75}.failed{color:#a62626}.broken{color:#995500}
                 </style></head><body><main><h1>شرح الفشل المسجل</h1>
                 """);
-        html.append(DirectFailureReason.html(originalFailureMessage,test.getStatusDetails()==null?"":test.getStatusDetails().getTrace()));
+        html.append(
+                DirectFailureReason.html(
+                        originalFailureMessage,
+                        test.getStatusDetails() == null ? "" : test.getStatusDetails().getTrace()));
         html.append("<p><strong>الشاشة أو المجموعة: </strong>")
                 .append(value(screen(test, steps)))
                 .append("</p>");
@@ -307,7 +328,9 @@ public final class ScenarioFailureReport {
         TestResult copy = new TestResult().setName(source.getName()).setStatus(source.getStatus());
         if (source.getStatusDetails() != null)
             copy.setStatusDetails(
-                    new StatusDetails().setMessage(source.getStatusDetails().getMessage()).setTrace(source.getStatusDetails().getTrace()));
+                    new StatusDetails()
+                            .setMessage(source.getStatusDetails().getMessage())
+                            .setTrace(source.getStatusDetails().getTrace()));
         if (source.getLabels() != null)
             for (Label label : source.getLabels())
                 copy.getLabels()

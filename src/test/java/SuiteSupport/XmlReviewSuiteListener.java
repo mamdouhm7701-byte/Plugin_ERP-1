@@ -3,12 +3,10 @@ package SuiteSupport;
 
 import Plugin_ERP.BranchProfiles.*;
 import Plugin_ERP.BranchProfiles.BranchPolicies.*;
-
-import org.testng.*;
-import org.testng.xml.XmlSuite;
-
 import java.nio.file.*;
 import java.util.*;
+import org.testng.*;
+import org.testng.xml.XmlSuite;
 
 public class XmlReviewSuiteListener extends NativeInteractiveSuiteListener
         implements ISuiteListener, IInvokedMethodListener {

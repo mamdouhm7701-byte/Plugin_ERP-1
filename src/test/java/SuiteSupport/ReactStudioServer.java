@@ -2,11 +2,7 @@
 package SuiteSupport;
 
 import Plugin_ERP.Util.PropertyReader;
-
 import com.sun.net.httpserver.*;
-
-import org.json.JSONObject;
-
 import java.awt.Desktop;
 import java.io.IOException;
 import java.net.*;
@@ -15,6 +11,7 @@ import java.nio.file.*;
 import java.security.SecureRandom;
 import java.util.*;
 import java.util.concurrent.Executors;
+import org.json.JSONObject;
 
 public final class ReactStudioServer {
     private final Path assets = Path.of("studio/dist").toAbsolutePath();
@@ -138,7 +135,9 @@ public final class ReactStudioServer {
         var properties = PropertyReader.loadProperties();
         return new JSONObject()
                 .put("suites", StudioSelections.catalog(Path.of("")))
-                .put("repository", Boolean.getBoolean("costv2.localOnly") ? "" : DesktopCommands.repository())
+                .put(
+                        "repository",
+                        Boolean.getBoolean("costv2.localOnly") ? "" : DesktopCommands.repository())
                 .put("mail", StudioReportMail.configuration())
                 .put("Cloud", BusinessRunTarget.tenants(properties, "Cloud"))
                 .put("Test", BusinessRunTarget.tenants(properties, "Test"))
@@ -164,7 +163,8 @@ public final class ReactStudioServer {
         if (Boolean.getBoolean("costv2.localOnly")
                 && (!"local".equals(input.optString("mode", "local"))
                         || !RunCodeFingerprint.isCostV2Path(input.optString("suite"))))
-            throw new IllegalArgumentException("الوضع المحلي للتكلفة يسمح بحزمة Cost & Stock V2 فقط");
+            throw new IllegalArgumentException(
+                    "الوضع المحلي للتكلفة يسمح بحزمة Cost & Stock V2 فقط");
         if (!Set.of("local", "github").contains(input.optString("mode", "local")))
             throw new IllegalArgumentException("اختار تشغيل محلي أو GitHub");
         if (cleanupOpen()) throw new IllegalStateException("اقفل نافذة التنضيف قبل بدء تشغيل جديد");

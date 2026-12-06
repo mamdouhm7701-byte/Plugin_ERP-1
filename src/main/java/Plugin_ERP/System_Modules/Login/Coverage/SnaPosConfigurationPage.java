@@ -2,15 +2,13 @@ package Plugin_ERP.System_Modules.Login.Coverage;
 
 import Plugin_ERP.BranchProfiles.BranchProfileGuard;
 import Plugin_ERP.Util.VueComponentAccess;
-
+import java.time.Duration;
+import java.util.List;
+import java.util.Map;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
-import java.time.Duration;
-import java.util.List;
-import java.util.Map;
 
 /** Observes configured local mappings; does not sync or save integration settings. */
 public final class SnaPosConfigurationPage {

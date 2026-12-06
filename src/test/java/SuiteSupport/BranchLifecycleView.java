@@ -1,10 +1,9 @@
 /* شرح الملف: يعرض حالة الفرع من ملفات التجهيز والتنظيف الحالية، ويمنع بدء عمل جديد على فرع انتهى تشغيله ببيانات معلقة. */
 package SuiteSupport;
 
-import org.json.*;
-
 import java.nio.file.*;
 import java.util.*;
+import org.json.*;
 
 public final class BranchLifecycleView {
     private BranchLifecycleView() {}
@@ -37,8 +36,11 @@ public final class BranchLifecycleView {
                                             + ".json"));
             var cleanup = json(cleanupFolder.resolve("branch-cleanup.json"));
             Path erpCompletion = run.resolve("erp-completion.json");
-            var completion = json(Files.isRegularFile(erpCompletion) ? erpCompletion
-                    : run.resolve("round-completion.json"));
+            var completion =
+                    json(
+                            Files.isRegularFile(erpCompletion)
+                                    ? erpCompletion
+                                    : run.resolve("round-completion.json"));
             String branch = registry.optString("branchId");
             boolean pending = false;
             for (Object item :
@@ -114,7 +116,7 @@ public final class BranchLifecycleView {
         Files.writeString(
                 run.resolve("branch-lifecycle.html"),
                 "<!doctype html><html lang='ar' dir='rtl'><meta charset='utf-8'><title>حالة"
-                    + " الفرع</title>"
+                        + " الفرع</title>"
                         + fragment
                         + "</html>");
         Path summaryFile = run.resolve("failure-review/summary.json");

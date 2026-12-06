@@ -44,8 +44,8 @@ final class ReportDelivery {
                         throw new IllegalArgumentException("Invalid Drive link");
                     html.append(
                                     "<p><a"
-                                        + " style=\"display:inline-block;background:#101e38;color:#ffffff;padding:12px"
-                                        + " 20px;border-radius:8px;text-decoration:none\" href=\"")
+                                            + " style=\"display:inline-block;background:#101e38;color:#ffffff;padding:12px"
+                                            + " 20px;border-radius:8px;text-decoration:none\" href=\"")
                             .append(link)
                             .append("\">تحميل ")
                             .append(safe)

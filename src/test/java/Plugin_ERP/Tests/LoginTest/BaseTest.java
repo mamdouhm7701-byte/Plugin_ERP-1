@@ -6,15 +6,12 @@ import Plugin_ERP.Drivers.WebDriverFactory;
 import Plugin_ERP.Listeners.TestNGListeners;
 import Plugin_ERP.System_Modules.Login.Login.LoginPage;
 import Plugin_ERP.Util.PropertyReader;
-
 import io.qameta.allure.Step;
 import io.qameta.allure.testng.AllureTestNg;
-
+import java.time.Duration;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.*;
-
-import java.time.Duration;
 
 @Listeners({AllureTestNg.class, TestNGListeners.class})
 public class BaseTest implements Plugin_ERP.Util.RunEnvironmentGate.ProtectedScenario {

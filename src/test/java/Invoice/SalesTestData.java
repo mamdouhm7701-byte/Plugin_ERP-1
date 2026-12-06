@@ -4,17 +4,15 @@ package Invoice;
 
 import static Invoice.SalesFixtureEndpoints.*;
 
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.time.Duration;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 final class SalesTestData implements AutoCloseable {
     record Record(String endpoint, Object id, String name, Map<String, Object> values)
@@ -47,97 +45,30 @@ final class SalesTestData implements AutoCloseable {
         new TestSupport.FixtureContextGuard(driver, origin, sessionBranchId).verify();
     }
 
-    private String classDatasetScope;
-    private String browseTestClass = "", browseTestMethod = "";
+    private final SalesDatasetScope dataset = new SalesDatasetScope(this, created);
 
     void browsePairContext(String testClass, String method) {
-        browseTestClass = testClass;
-        browseTestMethod = method;
+        dataset.browsePairContext(testClass, method);
     }
 
     boolean sharesBrowsePair() {
-        return Plugin_ERP.Util.FixtureSharingSettings.sharedSalesBrowse(
-                browseTestClass, browseTestMethod);
+        return dataset.sharesBrowsePair();
     }
 
-    private final TestSupport.ReadOnlyInvoiceSnapshot browseSnapshot =
-            new TestSupport.ReadOnlyInvoiceSnapshot();
-
     static boolean usesClassPaginationDataset() {
-        return "class"
-                .equals(
-                        System.getProperty(
-                                "fixture.pagination.scope",
-                                System.getProperty("fixture.dataset.scope", "case")));
+        return SalesDatasetScope.usesClassPaginationDataset();
     }
 
     <T> T paginationFixtures(java.util.function.Supplier<T> fixtures) {
-        return withDatasetScope(
-                usesClassPaginationDataset() ? "class-pagination-" : null, fixtures);
+        return dataset.paginationFixtures(fixtures);
     }
 
     <T> T classDatasetFixtures(String dataset, java.util.function.Supplier<T> fixtures) {
-        return withDatasetScope(
-                (dataset.equals("browse-pair")
-                                ? sharesBrowsePair()
-                                : "class"
-                                        .equals(
-                                                System.getProperty(
-                                                        "fixture.dataset.scope", "case")))
-                        ? "class-" + dataset + "-"
-                        : null,
-                fixtures);
-    }
-
-    private <T> T withDatasetScope(String scope, java.util.function.Supplier<T> fixtures) {
-        String previous = classDatasetScope;
-        classDatasetScope = scope;
-        try {
-            return fixtures.get();
-        } finally {
-            classDatasetScope = previous;
-        }
+        return this.dataset.classDatasetFixtures(dataset, fixtures);
     }
 
     void verifyDatasetInvoices(Record customer, Set<Object> expected) {
-        String dealerId =
-                java.net.URLEncoder.encode(
-                        customer.id().toString(), java.nio.charset.StandardCharsets.UTF_8);
-        Object entity =
-                call(
-                                "get",
-                                "SalesTransactions?pageNumber=1&pageSize=50&dealerId=" + dealerId,
-                                fields())
-                        .get("entity");
-        if (!(entity instanceof Map<?, ?> result)
-                || !(result.get("totalRecords") instanceof Number total)
-                || !(result.get("pageData") instanceof List<?> rows)
-                || total.intValue() != expected.size()
-                || rows.size() != expected.size())
-            throw new AssertionError("Unexpected dataset invoice count");
-        var actual = new HashSet<Object>();
-        for (Object value : rows) {
-            if (!(value instanceof Map<?, ?> row) || !actual.add(row.get("id")))
-                throw new AssertionError("Duplicate or invalid dataset invoice");
-        }
-        if (!actual.equals(expected)) throw new AssertionError("Unexpected dataset invoice IDs");
-        if ("class-browse-pair-".equals(classDatasetScope)) {
-            for (Object id : expected) {
-                var record =
-                        created.stream()
-                                .filter(
-                                        value ->
-                                                value.id().equals(id)
-                                                        && value.endpoint()
-                                                                .equals("ItemTransactions-Sales"))
-                                .findFirst()
-                                .orElseThrow(
-                                        () ->
-                                                new AssertionError(
-                                                        "dataset تلوّث: فاتورة غير مملوكة"));
-                browseSnapshot.verify(id, read(record), customer.id());
-            }
-        }
+        dataset.verifyDatasetInvoices(customer, expected);
     }
 
     String fixtureKey(String key) {
@@ -149,7 +80,10 @@ final class SalesTestData implements AutoCloseable {
                         || key.startsWith("account-main-pool-")
                         || key.startsWith("account-main-store-")
                         || key.startsWith("account-sub-store-");
-        return shared ? key : (classDatasetScope == null ? scenarioScope : classDatasetScope) + key;
+        return shared
+                ? key
+                : (dataset.classDatasetScope == null ? scenarioScope : dataset.classDatasetScope)
+                        + key;
     }
 
     SalesTestData(WebDriver driver) {
@@ -176,7 +110,7 @@ final class SalesTestData implements AutoCloseable {
                                 Plugin_ERP.Util.VueComponentAccess.execute(
                                         d,
                                         "return"
-                                            + " Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)"));
+                                                + " Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)"));
         Object currentOrigin =
                 Plugin_ERP.Util.VueComponentAccess.execute(driver, "return location.origin");
         origin = currentOrigin instanceof String value ? value : "offline";
@@ -211,7 +145,7 @@ final class SalesTestData implements AutoCloseable {
             throws java.io.IOException {
         if (!suffix.matches("[a-f0-9]{8}-[a-f0-9]{3}"))
             throw new IllegalArgumentException("Invalid sales journal ID");
-        return resume(driver,suffix,folder,"QA-SL-");
+        return resume(driver, suffix, folder, "QA-SL-");
     }
 
     static SalesTestData resume(WebDriver driver, String suffix, String folder, String prefix)
@@ -247,7 +181,7 @@ final class SalesTestData implements AutoCloseable {
         return definitions.category();
     }
 
-    private SalesBranchStores branchStores() {
+    SalesBranchStores branchStores() {
         return new SalesBranchStores(this, driver, created, fixtures, this::journal);
     }
 
@@ -262,11 +196,11 @@ final class SalesTestData implements AutoCloseable {
         return branchStores().store(index);
     }
 
-    private Map<String, Object> branchFor(Record link) {
+    Map<String, Object> branchFor(Record link) {
         return branchStores().branchFor(link);
     }
 
-    private boolean containsStore(Map<String, Object> branch, Object storeId) {
+    boolean containsStore(Map<String, Object> branch, Object storeId) {
         return branchStores().containsStore(branch, storeId);
     }
 
@@ -377,18 +311,7 @@ final class SalesTestData implements AutoCloseable {
     }
 
     void recoverAttemptedItems(List<Map<String, Object>> attempts) {
-        TestSupport.PartialItemRecovery.recover(
-                attempts,
-                new TestSupport.PartialItemRecovery.Access<Record>(
-                        prefix,
-                        created,
-                        (url, query) -> call("get", url, query),
-                        Record::new,
-                        this::read,
-                        record -> {
-                            created.add(record);
-                            journal();
-                        }));
+        recovery().recoverAttemptedItems(attempts);
     }
 
     @SuppressWarnings("unchecked")
@@ -429,52 +352,16 @@ final class SalesTestData implements AutoCloseable {
     }
 
     void trackCreatedInvoice(String endpoint, Object id, String name, Map<String, Object> values) {
-        boolean alreadyRecorded =
-                created.stream()
-                        .anyMatch(
-                                record ->
-                                        endpoint.equals(record.endpoint())
-                                                && id.equals(record.id()));
-        if (!alreadyRecorded) track(endpoint, id, name, values);
+        recovery().trackCreatedInvoice(endpoint, id, name, values);
     }
 
     List<TestSupport.InvoiceCreationGuard.Candidate> findInvoiceByReference(
             Map<String, Object> attempt) {
-        String endpoint = (String) attempt.get("endpoint");
-        String name = (String) attempt.get("name");
-        var expected = (Map<String, Object>) attempt.get("values");
-        try {
-            Object timing =
-                    Plugin_ERP.Util.VueComponentAccess.execute(
-                            driver,
-                            "return window.__invoiceCreateTimings?.[arguments[0]] ||"
-                                    + " {available:false};",
-                            expected.get("referenceNumber"));
-            if (timing != null) attempt.put("browserTiming", timing);
-        } catch (RuntimeException timingUnavailable) {
-            attempt.put("browserTiming", Map.of("available", false));
-        }
-        return TestSupport.InvoiceReferenceLookup.find(
-                attempt,
-                (url, query) -> call("get", url, query),
-                id -> read(new Record(endpoint, id, name, expected)),
-                stored -> owns(new Record(endpoint, stored.get("id"), name, expected), stored),
-                stored -> trackCreatedInvoice(endpoint, stored.get("id"), name, stored));
+        return recovery().findInvoiceByReference(attempt);
     }
 
     Map<String, Object> resolveInvoiceAttempt(Map<String, Object> attempt) {
-        return new TestSupport.InvoiceCreationGuard()
-                .resolve(
-                        attempt,
-                        () -> findInvoiceByReference(attempt),
-                        stored ->
-                                trackCreatedInvoice(
-                                        (String) attempt.get("endpoint"),
-                                        stored.get("id"),
-                                        (String) attempt.get("name"),
-                                        stored),
-                        this::journalAttempts,
-                        false);
+        return recovery().resolveInvoiceAttempt(attempt);
     }
 
     void journalAttempts() {
@@ -486,57 +373,16 @@ final class SalesTestData implements AutoCloseable {
         return state.capture().rememberMaster(endpoint, name, values);
     }
 
-    @SuppressWarnings("unchecked")
-    private void recoverFixtureAttempt(Map<String, Object> attempt) {
-        String endpoint = (String) attempt.get("endpoint"), name = (String) attempt.get("name");
-        Map<String, Object> values = (Map<String, Object>) attempt.get("values");
-        var recovered =
-                TestSupport.FixtureMasterRecovery.find(
-                        attempt,
-                        new TestSupport.FixtureMasterRecovery.Access<Record>(
-                                prefix,
-                                MASTERS,
-                                sessionBranchId,
-                                (url, query) -> call("get", url, query),
-                                Record::new,
-                                this::read,
-                                this::owns,
-                                true));
-        if (recovered.isPresent()) {
-            Record found = recovered.orElseThrow();
-            track(endpoint, found.id(), name, values);
-            if (endpoint.equals("Stores")) {
-                Record link =
-                        new Record(
-                                BRANCH_STORE_LINK,
-                                found.id(),
-                                name,
-                                fields("branchId", sessionBranchId, "storeId", found.id()));
-                if (containsStore(branchFor(link), found.id()))
-                    track(BRANCH_STORE_LINK, found.id(), name, link.values());
-            }
-        }
-        uncertainDocuments.remove(attempt);
-        journalAttempts();
-    }
-
-    private void recoverUncertainDocuments() {
-        var movements =
-                new SalesMovementRecovery(this, created, (url, values) -> call("get", url, values));
-        for (var attempt : new ArrayList<>(uncertainDocuments)) {
-            if (Boolean.TRUE.equals(attempt.get("factory"))) {
-                recoverFixtureAttempt(attempt);
-                continue;
-            }
-            if (TestSupport.InvoiceCreationGuard.manages(attempt)) resolveInvoiceAttempt(attempt);
-            else movements.recover(attempt);
-            uncertainDocuments.remove(attempt);
-            journalAttempts();
-        }
+    void recoverUncertainDocuments() {
+        recovery().recoverUncertainDocuments();
     }
 
     private void deleteRecord(Record record) {
         new SalesRecordDeletion(this, branchStores()).remove(record);
+    }
+
+    private SalesPendingRecovery recovery() {
+        return new SalesPendingRecovery(this, driver, created, uncertainDocuments, sessionBranchId);
     }
 
     @Override

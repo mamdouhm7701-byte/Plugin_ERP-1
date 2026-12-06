@@ -6,7 +6,6 @@ package Purches;
 import static Purches.PurchaseTestData.fields;
 
 import Purches.PurchaseTestData.Record;
-
 import java.util.*;
 
 final class PurchaseSeedInvoices {

@@ -4,19 +4,15 @@ import Plugin_ERP.BranchProfiles.BranchProfileScope;
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
 import Plugin_ERP.System_Modules.Login.FinancialMovements.FinancialMovementKind;
 import Plugin_ERP.System_Modules.Login.FinancialMovements.FinancialMovementPage;
-
 import TestSupport.AnalyticalReportAssertions;
 import TestSupport.DecimalAmountAssertions;
 import TestSupport.ReportTableAssertions;
-
 import io.qameta.allure.Allure;
 import io.qameta.allure.Story;
-
-import org.testng.Assert;
-import org.testng.annotations.Test;
-
 import java.util.List;
 import java.util.Map;
+import org.testng.Assert;
+import org.testng.annotations.Test;
 
 /** Native customer selection, independent receipt indicators and complete report output. */
 public final class AnalyticalCustomerReportSelectionTest extends FinancialScenarioTest {

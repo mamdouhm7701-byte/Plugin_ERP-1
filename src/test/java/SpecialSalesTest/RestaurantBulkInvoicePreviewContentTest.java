@@ -2,9 +2,7 @@ package SpecialSalesTest;
 
 import Plugin_ERP.System_Modules.Login.SpecialSales.RestaurantInvoicePage;
 import Plugin_ERP.System_Modules.Login.SpecialSales.SpecialSalesPage;
-
 import io.qameta.allure.Feature;
-
 import org.testng.Assert;
 
 /** Reuses the aggregate contract with native paid restaurant invoices; never posts a bulk. */

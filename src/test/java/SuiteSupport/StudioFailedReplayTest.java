@@ -1,11 +1,10 @@
 package SuiteSupport;
 
+import java.nio.file.*;
+import java.util.*;
 import org.json.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.nio.file.*;
-import java.util.*;
 
 public final class StudioFailedReplayTest {
     private static JSONObject selection() {

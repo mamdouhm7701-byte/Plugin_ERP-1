@@ -17,7 +17,9 @@ public final class WarehouseListSuiteSelectionTest {
                         "StoreTest.ManufacturingTest",
                         "StoreTest.TransBetweenStoreTest",
                         "StoreTest.DamageAdjustmentTest");
-        var classes = entries("additional/internal/reviews/modules/inventory/warehouse-list-values-review-testng.xml");
+        var classes =
+                entries(
+                        "additional/internal/reviews/modules/inventory/warehouse-list-values-review-testng.xml");
         Assert.assertEquals(classes.size(), 5);
         Assert.assertEquals(
                 classes.stream()

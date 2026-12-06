@@ -3,7 +3,6 @@
 package Plugin_ERP.Util.Allur;
 
 import Plugin_ERP.Util.PropertyReader;
-
 import java.nio.file.*;
 import java.time.*;
 import java.time.format.DateTimeFormatter;
@@ -297,14 +296,14 @@ public final class ReportMailTemplate {
                             f ->
                                     html.append(
                                                     "<div style=\"border:1px solid"
-                                                        + " #f5d4cf;border-right:4px solid"
-                                                        + " #d94a38;border-radius:10px;padding:15px;margin-bottom:10px;background:#fffafa\"><div"
-                                                        + " dir=\"ltr\""
-                                                        + " style=\"font-size:12px;font-weight:bold;line-height:1.8;overflow-wrap:anywhere;word-break:break-word;text-align:left\">")
+                                                            + " #f5d4cf;border-right:4px solid"
+                                                            + " #d94a38;border-radius:10px;padding:15px;margin-bottom:10px;background:#fffafa\"><div"
+                                                            + " dir=\"ltr\""
+                                                            + " style=\"font-size:12px;font-weight:bold;line-height:1.8;overflow-wrap:anywhere;word-break:break-word;text-align:left\">")
                                             .append(escape(f.name()))
                                             .append(
                                                     "</div><div dir=\"auto\""
-                                                        + " style=\"font-size:12px;color:#7a4844;line-height:1.9;margin-top:8px;word-break:break-word\">")
+                                                            + " style=\"font-size:12px;color:#7a4844;line-height:1.9;margin-top:8px;word-break:break-word\">")
                                             .append(escape(shortMessage(f.message())))
                                             .append("</div></div>"));
             if (r.failures().size() > 5)

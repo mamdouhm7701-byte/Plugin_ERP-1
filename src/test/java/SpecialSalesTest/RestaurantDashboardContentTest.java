@@ -7,18 +7,15 @@ import Plugin_ERP.Models.DiscountType;
 import Plugin_ERP.System_Modules.Login.Coverage.RestaurantDashboardPage;
 import Plugin_ERP.System_Modules.Login.SpecialSales.RestaurantInvoicePage;
 import Plugin_ERP.System_Modules.Login.SpecialSales.SpecialSalesPage;
-
 import io.qameta.allure.Story;
-
-import org.testng.Assert;
-import org.testng.annotations.BeforeMethod;
-import org.testng.annotations.Test;
-
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
+import org.testng.Assert;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Test;
 
 /**
  * Two completed, owned external orders provide independent dashboard amounts and count controls.

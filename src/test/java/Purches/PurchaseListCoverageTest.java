@@ -6,16 +6,13 @@
 package Purches;
 
 import Plugin_ERP.Util.DisplayedTableRow;
-
 import io.qameta.allure.*;
-
-import org.openqa.selenium.support.ui.WebDriverWait;
-import org.testng.Assert;
-import org.testng.annotations.*;
-
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.util.*;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
+import org.testng.annotations.*;
 
 @Epic("Web Cloud")
 @Feature("قائمة المشتريات")

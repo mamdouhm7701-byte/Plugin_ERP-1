@@ -3,18 +3,15 @@ package CoverageTest;
 import Plugin_ERP.System_Modules.Login.Coverage.SubscriptionDataPage;
 import Plugin_ERP.Tests.LoginTest.BaseTest;
 import Plugin_ERP.Util.DocumentDates;
-
 import io.qameta.allure.Story;
-
-import org.openqa.selenium.support.ui.WebDriverWait;
-import org.testng.Assert;
-import org.testng.annotations.DataProvider;
-import org.testng.annotations.Test;
-
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
+import org.testng.annotations.DataProvider;
+import org.testng.annotations.Test;
 
 public final class SubscriptionDataReadbackTest extends BaseTest {
     private SubscriptionDataPage open() {

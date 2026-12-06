@@ -37,6 +37,11 @@ class CleanupLayoutTest(unittest.TestCase):
                     self.assertNotIn(name, found, "Duplicate cleanup case")
                     found[name] = class_name
                 for suite in entry["suites"]:
+                    suite = {
+                        "store-testng.xml": "additional/internal/reviews/modules/inventory/store-testng.xml",
+                        "financial-movements-testng.xml": "additional/internal/reviews/modules/finance/financial-movements-testng.xml",
+                        "products-testng.xml": "additional/internal/reviews/modules/products/products-testng.xml",
+                    }.get(suite, suite)
                     classes = [node.get("name") for node in ET.parse(ROOT / "src/test/resources" / suite).iter("class")]
                     # The dated manifest includes live module entries. Offline fixture
                     # contracts now live in CI, legacy data suites and fixture-lifecycle.

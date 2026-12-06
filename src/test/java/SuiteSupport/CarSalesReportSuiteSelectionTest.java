@@ -16,7 +16,8 @@ public final class CarSalesReportSuiteSelectionTest {
     @Test
     public void focusedXmlSelectsOnlyOneChassisReportMethod() throws Exception {
         var classes =
-                new Parser("src/test/resources/additional/internal/reviews/business/carshowroom/car-sales-report-review-testng.xml")
+                new Parser(
+                                "src/test/resources/additional/internal/reviews/business/carshowroom/car-sales-report-review-testng.xml")
                         .parseToList().stream()
                                 .flatMap(s -> s.getTests().stream())
                                 .flatMap(t -> t.getXmlClasses().stream())

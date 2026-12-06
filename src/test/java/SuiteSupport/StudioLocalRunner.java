@@ -1,9 +1,8 @@
 package SuiteSupport;
 
-import org.json.JSONObject;
-
 import java.nio.file.*;
 import java.util.UUID;
+import org.json.JSONObject;
 
 final class StudioLocalRunner {
     private final Path project, runs;

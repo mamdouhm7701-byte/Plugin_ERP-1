@@ -26,7 +26,7 @@ public class LiveModuleIsolationTest {
                         "smoke",
                         "sanity",
                         "e2e"))
-            for (String name : classes(root.resolve(module + "-testng.xml")))
+            for (String name : classes(OfflineSuitePaths.resolve(module)))
                 if (ci.contains(name)) collisions.add(module + ":" + name);
         Assert.assertTrue(
                 collisions.isEmpty(),

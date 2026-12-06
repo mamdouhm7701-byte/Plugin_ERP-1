@@ -3,15 +3,12 @@ package CoverageTest;
 import Plugin_ERP.System_Modules.Login.Coverage.ZatcaSendDraftPage;
 import Plugin_ERP.Tests.LoginTest.BaseTest;
 import Plugin_ERP.Util.DocumentDates;
-
 import io.qameta.allure.Story;
-
+import java.time.LocalDate;
+import java.util.Map;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
-
-import java.time.LocalDate;
-import java.util.Map;
 
 public final class ZatcaSendDraftCoverageTest extends BaseTest {
     private ZatcaSendDraftPage open() {

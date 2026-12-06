@@ -3,14 +3,12 @@ package SuiteSupport;
 import Plugin_ERP.BranchProfiles.*;
 import Plugin_ERP.BranchProfiles.BranchPolicies.*;
 import Plugin_ERP.Util.FixtureSharingSettings;
-
+import java.nio.file.*;
+import java.util.*;
 import org.json.JSONObject;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.xml.*;
-
-import java.nio.file.*;
-import java.util.*;
 
 public final class MinPerfEvidenceTest {
     @Test

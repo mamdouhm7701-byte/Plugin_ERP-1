@@ -9,18 +9,29 @@ import org.testng.annotations.Test;
 public final class HrReportAssertionsTest {
     @Test
     public void payrollDetailRequiresEmployeeIdentityAndItsLabeledTotal() {
-        var cells = List.of(cell("اسم الموظف", 300, 100), cell("QA-HR-employee", 200, 101),
-                cell("إجمالي الراتب", 300, 145), cell("3,000.00", 200, 146));
+        var cells =
+                List.of(
+                        cell("اسم الموظف", 300, 100),
+                        cell("QA-HR-employee", 200, 101),
+                        cell("إجمالي الراتب", 300, 145),
+                        cell("3,000.00", 200, 146));
         HrReportAssertions.payrollDetail(cells, "QA-HR-employee", "3000");
-        Assert.expectThrows(AssertionError.class,
+        Assert.expectThrows(
+                AssertionError.class,
                 () -> HrReportAssertions.payrollDetail(cells, "another-employee", "3000"));
-        Assert.expectThrows(AssertionError.class,
+        Assert.expectThrows(
+                AssertionError.class,
                 () -> HrReportAssertions.payrollDetail(cells, "QA-HR-employee", "999"));
-        Assert.expectThrows(AssertionError.class,
-                () -> HrReportAssertions.payrollDetail(
-                        List.of(cell("QA-HR-employee", 200, 50), cell("اسم الموظف", 300, 100),
-                                cell("إجمالي الراتب", 300, 145), cell("3000", 200, 146)),
-                        "QA-HR-employee", "3000"));
+        Assert.expectThrows(
+                AssertionError.class,
+                () ->
+                        HrReportAssertions.payrollDetail(
+                                List.of(
+                                        cell("QA-HR-employee", 200, 50),
+                                                cell("اسم الموظف", 300, 100),
+                                        cell("إجمالي الراتب", 300, 145), cell("3000", 200, 146)),
+                                "QA-HR-employee",
+                                "3000"));
     }
 
     private Cell cell(String text, double x, double y) {

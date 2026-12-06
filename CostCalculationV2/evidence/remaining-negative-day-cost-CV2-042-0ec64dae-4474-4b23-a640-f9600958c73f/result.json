@@ -1,0 +1,93 @@
+{
+  "costPolicy": "LastPrice",
+  "discountLevel": "TRANSACTION",
+  "transferAcceptanceRequired": false,
+  "codeFingerprintEvidence": "target/run/code-fingerprint.json",
+  "differences": [],
+  "ownedBranchProfile": "business-ad5269d484545311",
+  "steps": [
+    {
+      "phase": "known-day-cost-before-negative",
+      "derivedInventoryValue": 20,
+      "itemId": "a572c4fba8587ec5",
+      "actualUnitCost": 10,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "10",
+      "actualQuantity": 2,
+      "expectedQuantity": "2",
+      "caseIds": ["CV2-042"],
+      "warehouse": 1
+    },
+    {
+      "phase": "saved-sale-cost",
+      "actualUnitCost": 10,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": 10,
+      "actualCOGS": 50,
+      "caseIds": ["CV2-042"],
+      "documentId": "8dfd16f180a6d429",
+      "expectedCOGS": 50
+    },
+    {
+      "phase": "after-negative-sale",
+      "derivedInventoryValue": -30,
+      "itemId": "a572c4fba8587ec5",
+      "actualUnitCost": 10,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "10",
+      "actualQuantity": -3,
+      "expectedQuantity": "-3",
+      "caseIds": ["CV2-042"],
+      "warehouse": 1
+    },
+    {
+      "phase": "negative-control-unchanged",
+      "derivedInventoryValue": 119,
+      "itemId": "ddea8dcb987e3253",
+      "actualUnitCost": 7,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "7",
+      "actualQuantity": 17,
+      "expectedQuantity": "17",
+      "caseIds": ["CV2-042"],
+      "warehouse": 1
+    },
+    {
+      "phase": "negative-day-final",
+      "derivedInventoryValue": -30,
+      "itemId": "a572c4fba8587ec5",
+      "actualUnitCost": 10,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "10",
+      "actualQuantity": -3,
+      "expectedQuantity": "-3",
+      "caseIds": ["CV2-042"],
+      "warehouse": 1
+    }
+  ],
+  "taxPolicy": "NetBased",
+  "journal": "f99c703d-6a7",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-03: continue isolated cost execution at http://test.plugin-erp.com:2346/#/login after reported cost deployment; preserve isolation, no integration.",
+    "v2Qualified": false,
+    "verificationTarget": "http://test.plugin-erp.com:2346",
+    "origin": "http://test.plugin-erp.com:2346",
+    "deploymentQualification": "User reports expected deployment; runtime behavior and engine/version confirmation remain separate evidence",
+    "deploymentContext": "user-reported-cost-deployment-20261203-port2346",
+    "integrationAuthorized": false
+  },
+  "scenario": "negative-day-cost-CV2-042",
+  "cleanup": "Completed",
+  "ownedBranchId": "30f6df01181d9cd0",
+  "sourceWorkspace": "G:\\مشاريعى\\Plugin_ERP",
+  "directPurchases": true,
+  "branchCleanup": "Completed or no owned branch created",
+  "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\e7a0ab51-0a50-4fdb-b8e5-f708819e5ecd",
+  "caseIds": ["CV2-042"],
+  "runEvidence": "target/run",
+  "directSales": true,
+  "purchaseCostsEnabled": false,
+  "negativeItemBalancePolicy": "None",
+  "status": "Scoped numerical checks matched"
+}

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="04 — التحويلات والاستلام وسلاسل المخزون" parallel="none" data-provider-thread-count="1">
+  <test name="Transfer to different cost warehouse - Average Cost">
+    <parameter name="costPolicy" value="PricesAverage" />
+    <parameter name="transferAcceptance" value="false" />
+    <classes>
+      <class name="StoreTest.CostV2InventoryLifecycle">
+        <methods>
+          <include name="transferToDifferentCostWarehouse" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Transfer to different cost warehouse - Last Price">
+    <parameter name="costPolicy" value="LastPrice" />
+    <parameter name="transferAcceptance" value="false" />
+    <classes>
+      <class name="StoreTest.CostV2InventoryLifecycle">
+        <methods>
+          <include name="transferToDifferentCostWarehouse" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Purchase transfer and sale compound journey">
+    <classes>
+      <class name="Purches.CostV2SupplyChainTest">
+        <methods>
+          <include name="purchaseTransferAndSale" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Chained transfers return and accepted document reversal">
+    <classes>
+      <class name="Purches.CostV2RemainingCasesTest">
+        <methods>
+          <include name="chainedTransfersReturnAndReverse" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Source purchase edit after transfer and sale">
+    <classes>
+      <class name="Purches.CostV2HistoricalCostReadTest">
+        <methods>
+          <include name="sourcePurchasePriceEditRecalculatesTransferredSale" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Carton purchase piece sale carton transfer">
+    <classes>
+      <class name="Purches.CostV2PurchaseUnitsTest">
+        <methods>
+          <include name="cartonPurchasePieceSaleAndCartonTransferNormalizeOnce" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Historical transfer between differently priced purchases">
+    <classes>
+      <class name="Purches.CostV2HistoricalCostReadTest">
+        <methods>
+          <include name="transferBetweenPurchasesUsesEarlierSourceCost" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Same warehouse native transfer rejection">
+    <classes>
+      <class name="Purches.CostV2OutwardCasesTest">
+        <methods>
+          <include name="sameWarehouseTransferIsRejectedWithoutStockEffect" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Configured negative transfer prevention">
+    <classes>
+      <class name="Purches.CostV2NegativeCasesTest">
+        <methods>
+          <include name="transferCannotExceedSourceStockWhenNegativeIsPrevented" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Conditional genuinely pending transfer lifecycle">
+    <classes>
+      <class name="Purches.CostV2PendingTransferTest">
+        <methods>
+          <include name="genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Linked receipt genuine Pending acceptance and native receipt deletion">
+    <classes>
+      <class name="Purches.CostV2ReceiptTransferChainTest">
+        <methods>
+          <include name="acceptedTransferAndNativeReceiptDeletionPreserveQuantitiesWithoutInventingOrphanCost" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+</suite>

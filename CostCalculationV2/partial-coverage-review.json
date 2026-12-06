@@ -1,0 +1,242 @@
+{
+  "mode": "OFFLINE_REVIEW_ONLY",
+  "serverAccessed": false,
+  "remainingPartialCount": 19,
+  "entries": [
+    {
+      "id": "CV2-057",
+      "title": "شراء ثم صرف ثم استلام ثم جرد",
+      "methods": [
+        "Purches.CostV2StocktakingChainTest.historicalSourceAndOwnedStocktakingHaveOneAdjustmentEach"
+      ],
+      "status": "PARTIAL_NOT_PROMOTED",
+      "remainingIndependentRequirement": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "expectedFromManual": "الأرصدة المتتابعة 100 ثم 80 ثم 90 ثم 92 ؛ قبل الجرد المتوسط 1000÷90 وآخر سعر 20 ؛ سعر الفائض 2 يحتاج توثيقًا قبل مقارنة تكلفة ما بعد الجرد.",
+      "reviewChange": "Existing conditional path retained; no guessed financial rule or native action introduced",
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-059",
+      "title": "بيع بالسالب ثم شراء",
+      "methods": [
+        "Purches.CostV2NegativeCoverStudyTest.observeNegativeCoverWithoutInventingPositiveTransitionValuation"
+      ],
+      "status": "PARTIAL_NOT_PROMOTED",
+      "remainingIndependentRequirement": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "expectedFromManual": "الرصيد بعد البيع-3 وبعد الشراء 7 ؛ تكلفة تغطية السالب وتكلفة البيع التاريخية تحتاج قاعدة صريحة قبل اعتماد الأرقام.",
+      "reviewChange": "Added assertions against freshly reread historical sale after partial/full cover, replacing the stale before-cover comparison",
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-060",
+      "title": "حذف تصنيع بعد بيع التام",
+      "methods": [
+        "Purches.CostV2ManufacturingGapsTest.deleteManufacturingAfterSaleReversesRawAndOutputOnce"
+      ],
+      "status": "PARTIAL_NOT_PROMOTED",
+      "remainingIndependentRequirement": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "expectedFromManual": "وجود بيع من الإنتاج لا يمنع حذف التصنيع وفق تأكيد المستخدم؛ يعكس استهلاك الخام وكمية الإنتاج مرة واحدة، وتراجع تكلفة الحركات التابعة بعد الحذف بدليل مستقل.",
+      "reviewChange": "Existing conditional path retained; no guessed financial rule or native action introduced",
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-084",
+      "title": "نقل الاستلام قبل الشراء",
+      "methods": [
+        "Purches.CostV2DateBehaviorStudyTest.observeLinkedReceiptDateBeforeItsSourceWithoutAssumingAcceptance"
+      ],
+      "status": "PARTIAL_NOT_PROMOTED",
+      "remainingIndependentRequirement": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "expectedFromManual": "القبول أو الرفض حسب قاعدة تاريخ الربط المؤكدة؛ الرفض لا يغير شيئًا، والقبول يجب أن يعيد الحساب التاريخي دون ازدواج.",
+      "reviewChange": "Existing conditional path retained; no guessed financial rule or native action introduced",
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-086",
+      "title": "استلام بعد رصيد سالب",
+      "methods": [
+        "Purches.CostV2NegativeCoverStudyTest.observeNegativeCoverWithoutInventingPositiveTransitionValuation"
+      ],
+      "status": "PARTIAL_NOT_PROMOTED",
+      "remainingIndependentRequirement": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "expectedFromManual": "الرصيد 7 ؛ قاعدة تقويم تغطية السالب وإعادة حساب التكلفة تحتاج حسمًا مستقلًا.",
+      "reviewChange": "Added assertions against freshly reread historical sale after partial/full cover, replacing the stale before-cover comparison",
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-097",
+      "title": "بيع مستقبلي إن متاح",
+      "methods": [
+        "Purches.CostV2DateBehaviorStudyTest.observeFutureSaleEffectWithoutAdoptingItAsAnApprovedRule"
+      ],
+      "status": "PARTIAL_NOT_PROMOTED",
+      "remainingIndependentRequirement": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "expectedFromManual": "يعتمد قبول التاريخ على إعداد موثق؛ عند القبول يوضح هل الأثر فوري أم بتاريخ الاستحقاق، ولا يفترض ذلك قبل الحسم.",
+      "reviewChange": "Existing conditional path retained; no guessed financial rule or native action introduced",
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-115",
+      "title": "حذف تصنيع بعد بيع ناتج",
+      "methods": [
+        "Purches.CostV2ManufacturingGapsTest.deleteManufacturingAfterSaleReversesRawAndOutputOnce"
+      ],
+      "status": "PARTIAL_NOT_PROMOTED",
+      "remainingIndependentRequirement": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "expectedFromManual": "بيع الناتج لا يمنع حذف التصنيع؛ يعكس الناتج واستهلاك الخام مرة واحدة. لا يفترض تلقائيًا أساس تكلفة البيع بعد حذف مصدره الوحيد.",
+      "reviewChange": "Existing conditional path retained; no guessed financial rule or native action introduced",
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-117",
+      "title": "جرد من صفر بلا تاريخ",
+      "methods": [
+        "Purches.CostV2StocktakingChainTest.historicalSourceAndOwnedStocktakingHaveOneAdjustmentEach"
+      ],
+      "status": "PARTIAL_NOT_PROMOTED",
+      "remainingIndependentRequirement": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "expectedFromManual": "الكمية 5 ؛ مصدر تكلفة فائض بلا تاريخ يحتاج تأكيدًا، ولا تعتمد قيمة مخزون مختلقة.",
+      "reviewChange": "Existing conditional path retained; no guessed financial rule or native action introduced",
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-118",
+      "title": "جرد رصيد سالب إلى موجب",
+      "methods": [
+        "Purches.CostV2StocktakingChainTest.historicalSourceAndOwnedStocktakingHaveOneAdjustmentEach"
+      ],
+      "status": "PARTIAL_NOT_PROMOTED",
+      "remainingIndependentRequirement": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "expectedFromManual": "الفرق الكمي 5 والرصيد النهائي 2 ؛ تكلفة تسوية السالب تتطلب قاعدة مؤكدة.",
+      "reviewChange": "Existing conditional path retained; no guessed financial rule or native action introduced",
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-140",
+      "title": "مرتجع شراء بعد تغير التكلفة",
+      "methods": [
+        "Purches.CostV2PurchaseReturnGapsTest.observeChangedCostAndUnreceivedIndirectPurchaseReturnValuation"
+      ],
+      "status": "PARTIAL_NOT_PROMOTED",
+      "remainingIndependentRequirement": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "expectedFromManual": "الرصيد 16 ؛ أساس تكلفة مرتجع الشراء، سعر المصدر أم التكلفة الحالية، يحتاج تأكيدًا قبل اعتماد القيمة.",
+      "reviewChange": "Existing conditional path retained; no guessed financial rule or native action introduced",
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-144",
+      "title": "مرتجع شراء غير مباشر",
+      "methods": [
+        "Purches.CostV2PurchaseReturnGapsTest.observeChangedCostAndUnreceivedIndirectPurchaseReturnValuation"
+      ],
+      "status": "PARTIAL_NOT_PROMOTED",
+      "remainingIndependentRequirement": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "expectedFromManual": "أثر المخزون يتبع المستند المخزني المرتبط؛ لا يفترض خصم 4 من المخزن قبل توثيق قاعدة المرتجع غير المباشر.",
+      "reviewChange": "Existing conditional path retained; no guessed financial rule or native action introduced",
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-151",
+      "title": "بعد تصنيع سابق BOM",
+      "methods": [
+        "Purches.CostV2MasterHistoryStudyTest.changedBomDefinitionUsesNewConsumptionWithoutInventingHistoricalRecalculation"
+      ],
+      "status": "PARTIAL_NOT_PROMOTED",
+      "remainingIndependentRequirement": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "expectedFromManual": "الحركات المحفوظة لا تتغير لمجرد تعديل التعريف إلا بقاعدة إعادة حساب صريحة؛ أثر التعريف على تصنيع جديد يفصل عن القديم.",
+      "reviewChange": "Existing conditional path retained; no guessed financial rule or native action introduced",
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-156",
+      "title": "تغيير سياسة التكلفة بوجود تاريخ إن مسموح",
+      "methods": [
+        "Purches.CostV2BranchPolicyStudyTest.observeNativeCostPolicyChangeAfterOwnedPurchasesWithoutInventingRepricing"
+      ],
+      "status": "PARTIAL_NOT_PROMOTED",
+      "remainingIndependentRequirement": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "expectedFromManual": "إن كان التغيير ممنوعًا يثبت الرفض الذري؛ إن كان مسموحًا يلزم توثيق أثره على التاريخ قبل توقع إعادة تقييم.",
+      "reviewChange": "Existing conditional path retained; no guessed financial rule or native action introduced",
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-157",
+      "title": "تغيير وضع الصرف بعد شراء سابق",
+      "methods": [
+        "Purches.CostV2BranchPolicyStudyTest.observeNativeDirectPurchaseSettingAfterOwnedHistoryWithoutForcingLockedControl"
+      ],
+      "status": "PARTIAL_NOT_PROMOTED",
+      "remainingIndependentRequirement": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "expectedFromManual": "لا يتضاعف أثر الشراء القديم؛ دعم تغيير الإعداد ومعالجة التاريخ يحتاج قرارًا قبل اعتماد النتيجة.",
+      "reviewChange": "Existing conditional path retained; no guessed financial rule or native action introduced",
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-177",
+      "title": "تغيير سياسة ضريبية تاريخية",
+      "methods": [
+        "Purches.CostV2TaxPolicyStudyTest.observeNativeTaxPolicyChangeAfterTaxablePurchaseThroughVerifiedTransition"
+      ],
+      "status": "PARTIAL_NOT_PROMOTED",
+      "remainingIndependentRequirement": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "expectedFromManual": "البداية كمية 10 بتكلفة 100 وضريبة فاتورة 150 وصافٍ 1150. إذا أغلق البرنامج عنصر السياسة تسجل فجوة الإتاحة مع ثبات الفاتورة والمخزون دون فرض تغيير. إذا أتاحه، تتحقق هوية الفرع والإعداد المستهدف وثبات الحقول غير المقصودة بسير إعداد الفرع القائم، ثم تسجل آثار التاريخ والشراء الجديد والكمية الإجمالية 15 ؛ لا تعتمد إعادة تسعير التاريخ أو التطبيق المستقبلي تلقائيًا كتوقع مالي. تظل نسب الضرائب المرجعية دون تغيير ويظل سجل ملكية الفرع الأصلي محفوظًا منفصلًا عن دليل الانتقال.",
+      "reviewChange": "Existing conditional path retained; no guessed financial rule or native action introduced",
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-183",
+      "title": "لًا لا بيع سالب ثم شراء يغطي السالب جزئيلًاا ثم كام",
+      "methods": [
+        "Purches.CostV2NegativeCoverStudyTest.observeNegativeCoverWithoutInventingPositiveTransitionValuation"
+      ],
+      "status": "PARTIAL_NOT_PROMOTED",
+      "remainingIndependentRequirement": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "expectedFromManual": "الأرصدة-5 ثم-3 ثم 0 ؛ أساس تسوية تكلفة السالب يحتاج حسمًا، ولا تستخدم معادلة متوسط غير معرفة عند مقام صفر.",
+      "reviewChange": "Added assertions against freshly reread historical sale after partial/full cover, replacing the stale before-cover comparison",
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-188",
+      "title": "شراء ثم بيع ثم مرتجع ثم حذف البيع المرتبط",
+      "methods": [
+        "Purches.CostV2ConfirmedDeletionTest.followingTransactionsDoNotPreventNativeSaleOrReturnDeletion"
+      ],
+      "status": "PARTIAL_NOT_PROMOTED",
+      "remainingIndependentRequirement": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "expectedFromManual": "ارتباط فاتورة البيع بمرتجع لا يفرض منع حذفها وفق تأكيد المستخدم؛ يراجع حذف المصدر والأثر على المرتجع والأرصدة دون حذف مستندات أخرى بالقوة.",
+      "reviewChange": "Existing conditional path retained; no guessed financial rule or native action introduced",
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-200",
+      "title": "مطابقة تقرير التصنيع",
+      "methods": [
+        "Purches.CostV2ManufacturingViewTest.nativeConsumedMaterialViewReconcilesOwnedManufacturingWithoutClaimingUnqualifiedPrint"
+      ],
+      "status": "PARTIAL_NOT_PROMOTED",
+      "remainingIndependentRequirement": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "expectedFromManual": "الخام المتبقي 92 بتكلفة 10 والمنتج 4 بتكلفة 20 ؛ خامات الأمر 8 بالوحدة الأصلية، تكلفة الوحدة 10 وإجمالي 80. العرض للقراءة لا يغير الأرصدة أو الصنف الرقابي. إذا لم تثبت علاقة معرف أمر التصنيع بعرض الخامات أو غابت أعمدة التكلفة تسجل فجوة تأهيل؛ معرفة اسم قالب الطباعة وحدها لا تثبت مطابقة التقرير المطبوع، وتظل تغطيته جزئية حتى قراءة محتواه.",
+      "reviewChange": "Existing conditional path retained; no guessed financial rule or native action introduced",
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-230",
+      "title": "استلام مرتبط ثم تحويل وقبول ثم حذف الاستلام",
+      "methods": [
+        "Purches.CostV2ReceiptTransferChainTest.acceptedTransferAndNativeReceiptDeletionPreserveQuantitiesWithoutInventingOrphanCost"
+      ],
+      "status": "PARTIAL_NOT_PROMOTED",
+      "remainingIndependentRequirement": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "expectedFromManual": "قبل القبول يظل المصدر 10 بتكلفة 20 والوجهة صفرًا؛ بعد القبول المصدر 6 والوجهة 4 بتكلفة 20 ، ولا تتغير الكمية المطلوبة. حذف الاستلام مسموح رغم التحويل التابع؛ عند تنفيذه يصبح المصدر -4 وتظل الوجهة 4 والمستند المقبول وفاتورة الشراء ثابتين ماليًا. تكلفة السلسلة بعد إزالة مصدر الوارد الوحيد تحتاج توقعًا مستقلًا؛ لا تعتمد القيمة الفعلية كتوقع ولا تمنح الحالة نجاحًا ماليًا كاملًا.",
+      "reviewChange": "Existing conditional path retained; no guessed financial rule or native action introduced",
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-102",
+      "status": "PREPARED_COMPLETE_FINANCIAL_ASSERTIONS_PENDING_NATIVE_RUN",
+      "reviewChange": "Independent creation-order oracle:Average22.5/Last30 before and after historical return date edit, original sale10 unchanged, final quantity17",
+      "fullCasePassClaim": false
+    }
+  ],
+  "overallTaskComplete": false
+}

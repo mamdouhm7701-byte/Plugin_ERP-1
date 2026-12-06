@@ -11,7 +11,7 @@ public final class CostV2ExecutionIndexTest {
         Path evidence=Files.createTempDirectory("cost-partial-restriction-");
         Path source=Files.createDirectories(evidence.resolve("remaining-scope-partial")).resolve("result.json");
         var observed=new JSONObject().put("scenario","scope").put("costPolicy","LastPrice").put("steps",new JSONArray());
-        Files.writeString(source,observed.toString());var target=SuiteSupport.CostV2Target.configuration();
+        Files.writeString(source,observed.toString());var target=SuiteSupport.CostV2Target.executionConfiguration();
         var entry=new JSONObject().put("scenario","scope").put("policy","LastPrice").put("origin",target.getString("origin"))
                 .put("mode",target.getString("mode")).put("evidence","remaining-scope-partial/result.json");
         Files.writeString(evidence.resolve("execution-exclusions-r6.json"),new JSONObject().put("exclusions",new JSONArray().put(entry)).toString());
@@ -32,7 +32,7 @@ public final class CostV2ExecutionIndexTest {
         Path evidence=Files.createTempDirectory("cost-execution-index-");
         Path folder=Files.createDirectories(evidence.resolve("remaining-scope-owned"));
         var result=new JSONObject().put("scenario","scope").put("costPolicy","PricesAverage")
-                .put("executionTarget",SuiteSupport.CostV2Target.configuration())
+                .put("executionTarget",SuiteSupport.CostV2Target.executionConfiguration())
                 .put("status","Failed").put("cleanup","Dependencies retained")
                 .put("steps",new JSONArray().put(new JSONObject().put("phase","before").put("numericalStatus","Matched")));
         Files.writeString(folder.resolve("result.json"),result.toString());
@@ -43,7 +43,8 @@ public final class CostV2ExecutionIndexTest {
         Assert.assertEquals(pending.length,1);Assert.assertEquals(pending[0][0],"LastPrice");
         Assert.assertFalse(CostV2ExecutionIndex.completed(evidence,"different","PricesAverage","final"));
         Assert.assertEquals(new JSONObject(Files.readString(folder.resolve("result.json"))).getString("cleanup"),"Dependencies retained");
-        result.getJSONObject("executionTarget").put("origin",SuiteSupport.CostV2Target.HISTORICAL_ORIGIN);
+        result.getJSONObject("executionTarget").put("origin",SuiteSupport.CostV2Target.origin().equals(SuiteSupport.CostV2Target.HISTORICAL_ORIGIN)
+                ?SuiteSupport.CostV2Target.ORDINARY_TEST_ORIGIN:SuiteSupport.CostV2Target.HISTORICAL_ORIGIN);
         Files.writeString(folder.resolve("result.json"),result.toString());
         Assert.assertEquals(CostV2ExecutionIndex.pending(evidence,"scope","final").length,2,
                 "Old-domain terminal phases must not count as execution on ordinary Test");

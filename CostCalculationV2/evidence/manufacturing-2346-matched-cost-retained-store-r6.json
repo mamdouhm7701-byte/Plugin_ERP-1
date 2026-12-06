@@ -1,0 +1,27 @@
+{
+  "scope": "Preserved failed native fixture cleanup; no recovery or engine qualification",
+  "origin": "http://test.plugin-erp.com:2346",
+  "runtime": "ebc151bb-c504-4107-9000-019837bcab5c",
+  "case": "remaining-manufacturing-consumed-view-bc9b371a-c2a8-4f1f-9073-b0991cd92052",
+  "branchId": "f6ab4602eb7069d9",
+  "result": "evidence/remaining-manufacturing-consumed-view-bc9b371a-c2a8-4f1f-9073-b0991cd92052/result.json",
+  "observedManufacturing": {
+    "quantity": 4,
+    "unitCost": 20,
+    "totalCost": 80,
+    "rawQuantityAfter": 92,
+    "rawUnitCost": 10
+  },
+  "fullCasePassed": false,
+  "storeDeleteStatus": 500,
+  "serverDetail": "An error occurred while saving the entity changes. See the inner exception for details.",
+  "retainedJournal": "target/cost-v2-isolated-runtime/ebc151bb-c504-4107-9000-019837bcab5c/target/purchase-fixtures/1e99aab1-6ae.json",
+  "retainedJournalSha256": "735e80141db89a8e58436610f4180ffebbf0f7c3896b4060d6d937c9088ef67f",
+  "retainedEndpoints": [
+    "Accounts",
+    "Accounts",
+    "Stores"
+  ],
+  "originalBranchAndJournalsPreserved": true,
+  "nextAction": "Qualify source-linked consumed-material view and obtain server inner exception for exact owned Stores deletion; no forced cleanup or duplicate manufacturing replay"
+}

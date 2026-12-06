@@ -10,16 +10,17 @@ import org.testng.Assert;
 import org.testng.annotations.*;
 
 /** A branch-local date guard fixture. Never closes/reopens a shared fiscal period or edits permissions. */
-public final class CostV2ClosedPeriodTest {
+public final class CostV2ClosedPeriodTest extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     @DataProvider public Object[][] missing()throws Exception{
         return CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"owned-closed-period-purchase","owned-closed-period-final");
     }
     @Test(dataProvider="missing",groups={"cost-v2","owned-closed-period"})
     @SuppressWarnings("unchecked")
     public void ownedClosedDayRejectsPurchaseOrRequiresVerifiedCurrentPermissionException(String policy)throws Exception{
-        CostV2OwnedCase.runOwnedClosedPeriod(policy,"owned-closed-period-purchase",c->{
+        CostV2OwnedCase.runOwnedClosedPeriod(this,policy,"owned-closed-period-purchase",c->{
             String id="CV2-216";c.result.put("caseIds",List.of(id));var item=c.item("closed-period-purchase",0,0);var control=c.item("closed-period-control",17,7);
-            String marker="COST_V2_TEST-closed-period-"+UUID.randomUUID().toString().substring(0,12);
+            String marker="QA-PU-closed-period-"+UUID.randomUUID().toString().substring(0,12);
             var page=new CostV2PurchaseGaps(c).draft(item,marker,"10","20");
             var context=(Map<String,Object>)VueComponentAccess.execute(c.driver,"""
                 const root=erpVue.root(),branch=root.$store.getters['app/currentBranch'];

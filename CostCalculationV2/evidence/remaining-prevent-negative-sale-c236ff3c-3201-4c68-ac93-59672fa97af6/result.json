@@ -1,0 +1,52 @@
+{
+  "costPolicy": "LastPrice",
+  "aboveAvailableSale": {
+    "attemptedQuantity": "3",
+    "rejected": true,
+    "saveDisabled": false,
+    "capturedSaves": [],
+    "saveErrors": "[]"
+  },
+  "discountLevel": "TRANSACTION",
+  "transferAcceptanceRequired": false,
+  "codeFingerprintEvidence": "target/run/code-fingerprint.json",
+  "differences": [],
+  "ownedBranchProfile": "business-d8435c340ef18e9a",
+  "steps": [{
+    "phase": "prevent-negative-sale-final",
+    "derivedInventoryValue": 20,
+    "itemId": "2e42012ef16ad492",
+    "actualUnitCost": 10,
+    "numericalStatus": "Matched",
+    "expectedUnitCost": "10",
+    "actualQuantity": 2,
+    "expectedQuantity": "2",
+    "caseIds": ["CV2-094"],
+    "warehouse": 1
+  }],
+  "taxPolicy": "NetBased",
+  "journal": "7cc4db80-bed",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-03: continue isolated cost execution at http://test.plugin-erp.com:2346/#/login after reported cost deployment; preserve isolation, no integration.",
+    "v2Qualified": false,
+    "verificationTarget": "http://test.plugin-erp.com:2346",
+    "origin": "http://test.plugin-erp.com:2346",
+    "deploymentQualification": "User reports expected deployment; runtime behavior and engine/version confirmation remain separate evidence",
+    "deploymentContext": "user-reported-cost-deployment-20261203-port2346",
+    "integrationAuthorized": false
+  },
+  "scenario": "prevent-negative-sale",
+  "cleanup": "Dependencies retained",
+  "ownedBranchId": "bde0272b7276e9d8",
+  "sourceWorkspace": "G:\\مشاريعى\\Plugin_ERP",
+  "directPurchases": true,
+  "branchCleanup": "Retained",
+  "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\809b4e41-d7c4-4000-b098-075c2d319cb4",
+  "caseIds": ["CV2-094"],
+  "runEvidence": "target/run",
+  "directSales": true,
+  "purchaseCostsEnabled": false,
+  "negativeItemBalancePolicy": "Error",
+  "status": "Scoped numerical checks matched"
+}

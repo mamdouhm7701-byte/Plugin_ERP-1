@@ -13,6 +13,14 @@ public final class RunCodeFingerprint {
     static final String REFERENCE_PROPERTY = "erp.run.codeFingerprintReference";
     static final String COST_V2_LEVEL = "XML:suites/features/cost-stock-v2-testng.xml";
 
+    static boolean isCostV2Path(String path) {
+        return "suites/features/cost-stock-v2-testng.xml".equals(path)
+                || path!=null&&path.matches("CostCalculationV2/suites/[a-z0-9-]+-testng\\.xml");
+    }
+    static boolean isCostV2Level(String level) {
+        return level!=null&&level.startsWith("XML:")&&isCostV2Path(level.substring(4));
+    }
+
     private static final List<String> VERIFIED_CLASSES =
             List.of(
                     "SuiteSupport/BusinessStabilityChild.class",
@@ -36,68 +44,11 @@ public final class RunCodeFingerprint {
     }
 
     static JSONObject capture(Path project) {
-        if (Boolean.getBoolean("costv2.localOnly")) return captureLocalCost(project);
         try {
             return capture(project, args -> git(project, args));
         } catch (Exception failure) {
             return new JSONObject()
                     .put("available", false)
-                    .put("reason", failure.getClass().getSimpleName());
-        }
-    }
-
-    static JSONObject captureLocalCost(Path project) {
-        try {
-            var sources = new JSONObject();
-            var loaded = new JSONObject();
-            for (String name : List.of("CostCalculationV2/CostOracle", "CostCalculationV2/CostV2Session",
-                    "Purches/CostV2PurchaseSmoke", "Purches/CostV2PurchaseLifecycle",
-                    "Purches/CostV2OpeningBalanceLifecycle",
-                    "Purches/CostV2SupplyChainTest", "Purches/CostV2PurchaseTransferSale",
-                    "StoreTest/CostV2TransferAcceptance", "StoreTest/TransferWorkflow",
-                    "StoreTest/CostV2AuditPages", "StoreTest/CostV2MultiComponentManufacturing",
-                    "Purches/CostV2OwnedCase", "Purches/CostV2SourceDocument", "Purches/CostV2ConfirmedRulesTest", "Purches/CostV2ConfirmedDeletionTest", "Purches/CostV2PurchaseExpensesTest", "Purches/CostV2StocktakingChainTest", "Purches/CostV2MasterHistoryStudyTest", "Purches/CostV2BranchPolicyStudyTest", "Purches/CostV2ManufacturingIntegrationTest",
-                    "Purches/CostV2NegativeCasesTest", "Purches/CostV2NegativeCoverStudyTest", "Purches/CostV2DateBehaviorStudyTest", "Purches/CostV2LinkedSourceGuardTest", "Purches/CostV2PendingTransferTest", "Purches/CostV2BranchIsolationTest", "Purches/CostV2ReceiptTransferChainTest", "Purches/CostV2IndirectSalesTest", "Purches/CostV2TaxPolicyStudyTest", "Purches/CostV2ClosedPeriodTest", "Purches/CostV2RemainingCasesTest", "Invoice/CostV2SalesEdits",
-                    "Purches/CostV2LatestPurchase", "Purches/CostV2ChainedTransfers",
-                    "Purches/CostV2PurchaseBoundaries", "Purches/CostV2PurchaseNumericControl",
-                    "Purches/CostV2ExecutionIndex", "Purches/CostV2GapCasesTest",
-                    "Purches/CostV2PurchaseDiscountTest", "Purches/CostV2PurchaseUnitsTest", "Purches/CostV2IndirectChainGapsTest", "Purches/CostV2DuplicatePurchaseLinesTest", "Purches/CostV2NativeReopenTest", "Purches/CostV2NativeItemCost", "Purches/CostV2CountReplacementTest", "Purches/CostV2HistoryReportGapsTest", "Purches/CostV2HistoricalCostReadTest", "Purches/CostV2QuantityLimitsTest", "Purches/CostV2ReportGapsTest", "Purches/CostV2ReceivingGapsTest", "Purches/CostV2TaxPurchaseTest", "Purches/CostV2PurchaseReturnGapsTest", "Purches/CostV2PurchaseGaps", "Purches/CostV2ItemMetadata", "Invoice/CostV2ReturnLimits",
-                    "Purches/CostV2OutwardCasesTest", "StoreTest/CostV2WarehouseFlow", "Purches/CostV2ManufacturingGapsTest",
-                    "SuiteSupport/CostV2Target", "SuiteSupport/CostV2PreparationRuntime",
-                    "Purches/PurchaseBranchStores", "StoreTest/CostV2OpeningVoucherWorkflow", "StoreTest/StoreFixtureCreation",
-                    "Purches/CostV2OpeningVoucherHistory",
-                    "Purches/CostV2OpeningMasterGuard",
-                    "Purches/CostV2OpeningCombination",
-                    "Purches/CostV2NativeMasterOpening",
-                    "Purches/CostV2OpeningCheckpoints",
-                    "Purches/CostV2OpeningPaired",
-                    "Purches/CostV2OpeningBackdated",
-                    "Purches/CostV2OpeningWarehouses", "Purches/CostV2OpeningUnits", "Purches/CostV2OpeningBoundaries",
-                    "SuiteSupport/CostV2OpeningSelection",
-                    "SuiteSupport/DesktopRunProcess", "SuiteSupport/BusinessStabilityChild",
-                    "main:Plugin_ERP/BranchProfiles/BranchSettingsPage", "main:Plugin_ERP/Drivers/Chrome", "main:Plugin_ERP/System_Modules/Login/StoreModel/AdditionOrderPage",
-                    "main:Plugin_ERP/System_Modules/Login/StoreModel/StoreRecordList",
-                    "StoreTest/CostV2InventoryLifecycle", "StoreTest/CostV2Stocktaking",
-                    "main:Plugin_ERP/System_Modules/Login/StoreModel/StocktakingDraftPage",
-                    "Purches/PurchaseTestData",
-                    "Invoice/SalesWorkflow", "StoreTest/StoreTestData",
-                    "SuiteSupport/BusinessBranchPreparation", "SuiteSupport/BusinessBranchCleanup")) {
-                String resource = name.startsWith("main:") ? name.substring(5) : name;
-                Path sourcePath = project.resolve((name.startsWith("main:") ? "src/main/java/" : "src/test/java/") + resource + ".java");
-                Path isolated = project.resolve("CostCalculationV2/java/" + resource + ".java");
-                if (!name.startsWith("main:") && Files.isRegularFile(isolated)) sourcePath = isolated;
-                byte[] source = Files.readAllBytes(sourcePath);
-                sources.put(name, HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(source)));
-                try (var bytes = RunCodeFingerprint.class.getClassLoader().getResourceAsStream(resource + ".class")) {
-                    if (bytes == null) throw new IllegalStateException("Missing Cost V2 compiled class");
-                    loaded.put(name, HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes.readAllBytes())));
-                }
-            }
-            return new JSONObject().put("available", true).put("mode", "LOCAL_COST_V2_NO_GIT")
-                    .put("targetConfiguration",CostV2Target.configuration())
-                    .put("sourceSha256", sources).put("loadedClassSha256", loaded);
-        } catch (Exception failure) {
-            return new JSONObject().put("available", false).put("mode", "LOCAL_COST_V2_NO_GIT")
                     .put("reason", failure.getClass().getSimpleName());
         }
     }

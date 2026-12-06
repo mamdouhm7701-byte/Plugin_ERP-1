@@ -29,7 +29,7 @@ public final class BusinessStabilityLauncherTest {
         var evidence =
                 new org.json.JSONObject(
                         Files.readString(output.resolve("selection-manifest.json")));
-        Assert.assertEquals(evidence.getJSONArray("expectedMethods").length(), 33);
+        Assert.assertEquals(evidence.getJSONArray("expectedMethods").length(), 38);
         Assert.assertTrue(
                 evidence.getJSONArray("expectedMethods")
                         .toList()

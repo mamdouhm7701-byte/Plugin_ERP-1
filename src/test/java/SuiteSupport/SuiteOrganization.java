@@ -62,6 +62,13 @@ final class SuiteOrganization {
     }
 
     static String description(JSONObject entry) {
+        if(RunCodeFingerprint.isCostV2Path(entry.getString("path")))
+            return entry.getString("label")+"\n"+entry.getString("module")
+                +"\nيشغّل حالات هذا الملف فقط، بالتتابع، في مساحة تكلفة مستقلة وسجلات جديدة."
+                +"\nالعدد المفهرس: "+entry.optInt("count")+" عائلة اختبار قبل بيانات السياسات؛ ليس عدد نجاحات."
+                +"\nتُحفظ الأدلة وسجلات التنظيف؛ الحالات المكتملة في نفس السياق لا تعاد تلقائيًا."
+                +"\n"+String.join("\n",array(entry,"examples").toList().stream().map(Object::toString).toList());
+
         String purpose =
                 entry.optString("kind").equals("شاشة")
                         ? "كل الاختبارات المكتوبة حاليًا لهذه الشاشة."

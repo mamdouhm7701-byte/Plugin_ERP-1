@@ -1,0 +1,33 @@
+{
+  "before": {
+    "transactionType": "AdditionOrder",
+    "code": "1",
+    "notes": "COST_V2_TEST-receipt-b91bee6f-565",
+    "createdUserName": "admin",
+    "isPosted": false,
+    "isOpening": false,
+    "exchangeDestinationType": 0,
+    "id": "0ae02daf134a0966",
+    "lines": [{
+      "lineSerial": 1,
+      "unitEnglishName": "COST_V2_TEST-unit-1-a8f521d4-e14",
+      "quantity": 4,
+      "salesPrice": 100,
+      "costPrice": 20,
+      "storeId": "ff9464651ac612d4",
+      "itemArabicName": "COST_V2_TEST-case-1-lifecycle-item-linked-receipt-a8f521d4-e14",
+      "itemId": "327f80f0f8dcfe02",
+      "total": 80,
+      "mainUnitBarcode": "STd425a2adfc634972ad11f22e1860f94a",
+      "price": 20,
+      "unitConversionRate": 1,
+      "unitId": "9c2c2b5107e881b8",
+      "unitArabicName": "COST_V2_TEST-unit-1-a8f521d4-e14",
+      "itemEnglishName": "COST_V2_TEST-case-1-lifecycle-item-linked-receipt-a8f521d4-e14"
+    }],
+    "storeId": "ff9464651ac612d4",
+    "transactionDate": "2026-12-05T00:00:00",
+    "transactionTime": "14:27:09"
+  },
+  "status": "Applied"
+}

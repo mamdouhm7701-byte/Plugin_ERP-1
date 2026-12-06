@@ -12,16 +12,12 @@ final class DesktopRunProcess {
     private DesktopRunProcess() {}
 
     static JSONObject request(BusinessRunDialog.Selection choice) {
-        if (choice.level().equals(RunCodeFingerprint.COST_V2_LEVEL)
+        if (RunCodeFingerprint.isCostV2Level(choice.level())
                 && !Boolean.getBoolean("costv2.localOnly"))
             throw new IllegalArgumentException("Open Cost V2 from its isolated workspace launcher");
-        if(choice.level().equals(RunCodeFingerprint.COST_V2_LEVEL)&&!CostV2Target.origin().equals(choice.target().description().get("url")))
-            throw new IllegalArgumentException("Choose the explicitly configured isolated cost target");
         var request = new JSONObject(choice.target().description());
         request.put("sharingSettingsVersion", Plugin_ERP.Util.FixtureSharingSettings.VERSION);
-        request.put("codeFingerprint", choice.level().equals(RunCodeFingerprint.COST_V2_LEVEL)
-                ? RunCodeFingerprint.captureLocalCost(Path.of("").toAbsolutePath())
-                : RunCodeFingerprint.capture(Path.of("").toAbsolutePath()));
+        request.put("codeFingerprint", RunCodeFingerprint.capture(Path.of("").toAbsolutePath()));
         request.put("activity", choice.business().activity().name());
         request.put("discount", choice.business().discount().name());
         request.put("tax", choice.business().tax().name());
@@ -50,6 +46,7 @@ final class DesktopRunProcess {
     }
 
     static List<String> command(Path folder, String classpath) {
+        folder=folder.toAbsolutePath().normalize();
         String java = Path.of(System.getProperty("java.home"), "bin", "java").toString();
         var arguments =
                 new ArrayList<>(
@@ -80,12 +77,50 @@ final class DesktopRunProcess {
         return arguments;
     }
 
+    static List<String> launchCommand(List<String> arguments, Path project) {
+        Path root = project.toAbsolutePath().normalize();
+        var portable = new ArrayList<String>();
+        boolean classpath = false;
+        for (String argument : arguments) {
+            if (classpath) {
+                var entries = new ArrayList<String>();
+                for (String entry : argument.split(java.util.regex.Pattern.quote(java.io.File.pathSeparator), -1))
+                    entries.add(relativeLaunchPath(entry, root));
+                portable.add(String.join(java.io.File.pathSeparator, entries));
+                classpath = false;
+            } else if (argument.startsWith("-D") && argument.contains("=")) {
+                int separator = argument.indexOf('=');
+                portable.add(argument.substring(0, separator + 1)
+                        + relativeLaunchPath(argument.substring(separator + 1), root));
+            } else {
+                portable.add(relativeLaunchPath(argument, root));
+                classpath = argument.equals("-cp") || argument.equals("-classpath");
+            }
+        }
+        return portable;
+    }
+
+    private static String relativeLaunchPath(String value, Path root) {
+        if (value.isEmpty()) return value;
+        try {
+            Path path = Path.of(value);
+            if (path.isAbsolute() && path.normalize().startsWith(root)) {
+                String relative = root.relativize(path.normalize()).toString();
+                return relative.isEmpty() ? "." : relative;
+            }
+        } catch (InvalidPathException ignored) {
+            // Non-path JVM switches and class names must pass through unchanged.
+        }
+        return value;
+    }
+
     static int run(BusinessRunDialog.Selection choice, Path folder, Consumer<String> progress)
             throws Exception {
         return run(choice, folder, progress, false);
     }
 
     static List<String> studioCommand(Path folder, String classpath, StudioRunOptions options) {
+        folder=folder.toAbsolutePath().normalize();
         var arguments = new ArrayList<>(command(folder, classpath));
         arguments.addAll(
                 1,
@@ -150,7 +185,9 @@ final class DesktopRunProcess {
                     studio
                             ? studioCommand(folder, System.getProperty("java.class.path"), options)
                             : command(folder, System.getProperty("java.class.path"));
-            var builder = new ProcessBuilder(arguments).redirectErrorStream(true);
+            Path project=Path.of("").toAbsolutePath().normalize();
+            var launched=launchCommand(arguments,project);
+            var builder = new ProcessBuilder(launched).directory(project.toFile()).redirectErrorStream(true);
             builder.environment().put("REPORT_MAIL_ENABLED", "false");
             var process = builder.start();
             try (var input = process.getOutputStream()) {
@@ -171,9 +208,11 @@ final class DesktopRunProcess {
                     log.newLine();
                     log.flush();
                     progress.accept(line);
+
                 }
             }
-            return BusinessStabilityLauncher.roundExit(folder, process.waitFor());
+            int exit=process.waitFor();
+            return BusinessStabilityLauncher.roundExit(folder, exit);
         } finally {
             credentials.clear();
             choice.target().clearSecrets();

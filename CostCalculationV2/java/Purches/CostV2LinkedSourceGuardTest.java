@@ -12,13 +12,14 @@ import org.testng.Assert;
 import org.testng.annotations.*;
 
 /** The specifically confirmed exception: indirect purchase invoice with a linked receipt. */
-public final class CostV2LinkedSourceGuardTest {
+public final class CostV2LinkedSourceGuardTest extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     @DataProvider public Object[][] missing()throws Exception{
         return CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"indirect-source-delete-guard","indirect-source-guard-final");
     }
     @Test(dataProvider="missing",groups={"cost-v2","confirmed-linked-purchase-guard"})
     public void linkedReceivingPreventsDeletingItsIndirectPurchaseInvoice(String policy)throws Exception{
-        CostV2OwnedCase.runIndirectPurchases(policy,"indirect-source-delete-guard",c->{
+        CostV2OwnedCase.runIndirectPurchases(this,policy,"indirect-source-delete-guard",c->{
             String id="CV2-085";c.result.put("caseIds",List.of(id));var item=c.item("indirect-source-guard",0,0);
             var source=new CostV2PurchaseGaps(c).create(item,"10","20",LocalDate.now(ZoneId.of("Africa/Cairo")));
             var original=c.data.read(source);String code=original.get("code").toString();var page=new PurchaseModulePage(c.driver);

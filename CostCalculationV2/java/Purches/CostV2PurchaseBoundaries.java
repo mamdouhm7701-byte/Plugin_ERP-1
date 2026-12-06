@@ -21,7 +21,7 @@ final class CostV2PurchaseBoundaries {
 
     @SuppressWarnings("unchecked")
     private void invalid(String name,String quantity,String price,String id)throws Exception {
-        var item=c.item(name,10,10);String marker="COST_V2_TEST-invalid-"+UUID.randomUUID().toString().substring(0,12);
+        var item=c.item(name,10,10);String marker="QA-PU-invalid-"+UUID.randomUUID().toString().substring(0,12);
         var supplier=c.data.supplier();var agent=c.data.agent();var store=c.data.store(1);
         page.puOpen("purch-invoice/new");page.puFormReady();
         page.puAwaitOwnedLookups(store.id(),supplier.id(),agent.id());

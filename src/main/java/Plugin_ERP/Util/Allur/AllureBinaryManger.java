@@ -182,14 +182,10 @@ public class AllureBinaryManger {
 
             // 2) open (detached)
             ProcessBuilder pb =
-                    new ProcessBuilder(
-                            exe.toString(),
-                            "open",
+                    new ProcessBuilder(allureCommand(
+                            exe.toString(), "open",
                             AllureConstants.ALLURE_REPORT_DIR.toString(),
-                            "--host",
-                            "localhost",
-                            "--port",
-                            "0");
+                            "--host", "localhost", "--port", "0"));
 
             pb.redirectErrorStream(true);
             pb.redirectOutput(ProcessBuilder.Redirect.DISCARD);
@@ -318,8 +314,35 @@ public class AllureBinaryManger {
         }
     }
 
+    private static java.util.List<String> allureCommand(String... cmd) {
+        if (!System.getProperty("os.name").toLowerCase().contains("win")
+                || !(cmd[0].toLowerCase().endsWith(".bat")
+                        || cmd[0].toLowerCase().endsWith(".cmd")))
+            return java.util.List.of(cmd);
+        // The batch launcher expands APP_HOME to a non-ASCII absolute classpath.
+        // Launch the same installed CLI main class directly with project-relative paths.
+        Path home = Path.of(cmd[0]).toAbsolutePath().getParent().getParent();
+        var command = new java.util.ArrayList<String>();
+        command.add(Path.of(System.getProperty("java.home"), "bin", "java.exe").toString());
+        command.add("-Dfile.encoding=UTF-8");
+        command.add("-cp");
+        command.add(cliPath(home.resolve("lib") + java.io.File.separator + "*") + java.io.File.pathSeparator
+                + cliPath(home.resolve("lib/config").toString()));
+        command.add("io.qameta.allure.CommandLine");
+        for (int index = 1; index < cmd.length; index++) command.add(cliPath(cmd[index]));
+        return command;
+    }
+
+    private static String cliPath(String value) {
+        Path project = AllureConstants.PROJECT_DIR.toAbsolutePath().normalize();
+        // Wildcard classpath components are not valid Windows Path values.
+        String prefix = project + java.io.File.separator;
+        if (value.startsWith(prefix)) return value.substring(prefix.length());
+        return value;
+    }
+
     private static void runCommand(String... cmd) throws Exception {
-        ProcessBuilder pb = new ProcessBuilder(cmd);
+        ProcessBuilder pb = new ProcessBuilder(allureCommand(cmd));
         pb.redirectErrorStream(true);
         pb.redirectOutput(ProcessBuilder.Redirect.DISCARD);
         // IMPORTANT: do NOT redirect input (fixes Windows "Redirect invalid for reading: WRITE")

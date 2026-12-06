@@ -1,0 +1,22 @@
+{
+  "request": {
+    "method": "nativeConsumedMaterialViewReconcilesOwnedManufacturingWithoutClaimingUnqualifiedPrint",
+    "variant": "",
+    "testClass": "Purches.CostV2ManufacturingViewTest",
+    "policy": "PricesAverage"
+  },
+  "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\b5e1f578-f88b-4cef-816c-06aa4890616c",
+  "origin": "http://test.plugin-erp.com:15055",
+  "completed": true,
+  "failed": 1,
+  "integrationAuthorized": false,
+  "hasFailure": true,
+  "skipped": 0,
+  "mode": "preparation",
+  "testngStatus": 1,
+  "hasSkip": false,
+  "historicalRecoveryAccess": false,
+  "passed": 0,
+  "cleanupIncomplete": false,
+  "status": "FAILED"
+}

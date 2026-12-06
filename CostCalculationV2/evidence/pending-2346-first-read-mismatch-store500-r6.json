@@ -1,0 +1,33 @@
+{
+  "scope": "Preserved whole-transfer qualification failure; no recovery or pass",
+  "scenario": "confirmed-pending-accept",
+  "costPolicy": "PricesAverage",
+  "origin": "http://test.plugin-erp.com:2346",
+  "runtime": "1034429c-e939-45fb-9d68-a1f5a84939a5",
+  "evidence": "evidence/remaining-confirmed-pending-accept-d47bf4f3-b36d-4d03-b961-0dad08ec4b23/result.json",
+  "firstRead": {
+    "sourceQuantity": 100,
+    "destinationQuantity": 50,
+    "destinationCost": 20
+  },
+  "laterRead": {
+    "sourceQuantity": 0,
+    "destinationQuantity": 150,
+    "destinationCost": 13.333333
+  },
+  "timingRootCause": "Unqualified; later match does not erase earlier mismatch",
+  "cleanupIncomplete": true,
+  "storeDeleteStatus": 500,
+  "retainedEndpoints": [
+    "Accounts",
+    "Accounts",
+    "Stores",
+    "Accounts",
+    "Accounts",
+    "Stores"
+  ],
+  "retainedJournal": "target/cost-v2-isolated-runtime/1034429c-e939-45fb-9d68-a1f5a84939a5/target/store-fixtures/9fa814e5-451.json",
+  "retainedJournalSha256": "1b75801a077553894cfc5219e9fedd73b5030600b1ade636c4486d50de272db6",
+  "fullCasePassed": false,
+  "automaticReplayAllowed": false
+}

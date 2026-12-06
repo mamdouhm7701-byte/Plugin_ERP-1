@@ -14,7 +14,8 @@ import org.testng.Assert;
 import org.testng.annotations.*;
 
 /** Native expenses component observed on ordinary Test; allocate by value using unequal quantities. */
-public final class CostV2PurchaseExpensesTest {
+public final class CostV2PurchaseExpensesTest extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     @DataProvider public Object[][] missing()throws Exception{
         // Do not create another financial expense fixture while the first native dependency
         // cannot be removed normally. This hold is not a completion/pass for either policy.
@@ -22,7 +23,7 @@ public final class CostV2PurchaseExpensesTest {
         if(java.nio.file.Files.isDirectory(evidence))try(var paths=java.nio.file.Files.newDirectoryStream(evidence,"remaining-purchase-expenses-by-value-*")){
             for(Path folder:paths){Path file=folder.resolve("result.json");if(!java.nio.file.Files.isRegularFile(file))continue;
                 var saved=new org.json.JSONObject(java.nio.file.Files.readString(file));var target=saved.optJSONObject("executionTarget");
-                if(target!=null&&target.similar(SuiteSupport.CostV2Target.configuration())
+                if(target!=null&&target.similar(SuiteSupport.CostV2Target.executionConfiguration())
                         &&("Dependencies retained".equals(saved.optString("cleanup"))||"Retained".equals(saved.optString("branchCleanup"))))
                     throw new org.testng.SkipException("Purchase-expense fixture cleanup contract is unresolved; preserve the original source-linked financial history and journals before another policy creates similar dependencies");
             }
@@ -32,13 +33,13 @@ public final class CostV2PurchaseExpensesTest {
     @Test(dataProvider="missing",groups={"cost-v2","purchase-expense-value-allocation"})
     @SuppressWarnings("unchecked")
     public void additionalPurchaseExpenseIsAllocatedByLineValue(String policy)throws Exception{
-        CostV2OwnedCase.runPurchaseCosts(policy,"purchase-expenses-by-value",c->{
+        CostV2OwnedCase.runPurchaseCosts(this,policy,"purchase-expenses-by-value",c->{
             String id="CV2-081";c.result.put("caseIds",List.of(id));var basic=new BasicDataFixtures(c.driver);
             // Purchase must be removed before its expense master/safe, including failures after capture.
             c.dependencies.add(()->{c.data.close();basic.close();});
             var expense=basic.fixture("cost-v2-freight","Expenses",PurchaseTestData.fields("accountId",basic.account("cost-v2-freight").id()));
             var safe=basic.safe(1);var a=c.item("freight-a",0,0);var b=c.item("freight-b",0,0);
-            var control=c.item("freight-control",17,7);String marker="COST_V2_TEST-freight-"+UUID.randomUUID().toString().substring(0,12);
+            var control=c.item("freight-control",17,7);String marker="QA-PU-freight-"+UUID.randomUUID().toString().substring(0,12);
             var page=new CostV2PurchaseGaps(c).draft(a,marker,"10","10");page.puAddPicker(b.name());page.puQuantity(b.name(),"5");page.puSetLine(b.name(),"سعر الشراء","20");
             String expenseTitle=translated(c,"enablePurchaseCosts");
             // Published purchase footer renders this action alongside the document form.

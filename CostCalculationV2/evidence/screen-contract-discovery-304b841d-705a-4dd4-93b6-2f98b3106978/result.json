@@ -1,0 +1,253 @@
+{
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-02: prepare cost cases on the ordinary test domain; choose the verification target after the developer change is deployed.",
+    "v2Qualified": false,
+    "verificationTarget": null,
+    "origin": "http://test.plugin-erp.com:15055",
+    "integrationAuthorized": false
+  },
+  "screens": [{
+    "unboundTemplateProbe": true,
+    "reports": [],
+    "component": "",
+    "components": [{
+      "functions": [
+        {
+          "key": "columns",
+          "group": "computed",
+          "source": "columns() {\n      return [{\n        key: 'lineSerial',\n        label: '',\n        sortable: false,\n        thStyle: {\n          width: '10px'\n        }\n      }, {\n        key: 'itemCode',\n        sortable: false,\n        label: this.$t('code'),\n        thStyle: {\n          width: '10px'\n        }\n      }, {\n        key: this.isRight ? 'itemArabicName' : 'itemEnglishName',\n        label: this.$t('name'),\n        sortable: false,\n        thStyle: {\n          width: '300px'\n        },\n        tdClass: ['nameTd', 'td-width']\n      }, {\n        key: 'mainUnitId',\n        label: this.$t('unit'),\n        sortable: false,\n        thStyle: {\n          width: '200px'\n        },\n        tdClass: ['td-width']\n      },\n      // {\n      //   key: 'originalQuantity',\n      //   label: this.$t('originalQuantity'),\n      //   sortable: false,\n      //   thStyle: { width: '200px' },\n      // },\n      {\n        key: 'quantity',\n        label: this.$t('Count'),\n        sortable: false,\n        thStyle: {\n          width: '200px'\n        }\n      }, {\n        key: 'costPrice',\n        label: this.$t('costPrice'),\n        sortable: false,\n        thStyle: {\n          width: '200px'\n        },\n        tdClass: this.showCostPrice ? '' : 'd-none',\n        thClass: this.showCostPrice ? '' : 'd-none'\n      }, {\n        key: 'total',\n        label: this.$t('total'),\n        sortable: false,\n        thStyle: {\n          width: '200px'\n        },\n        tdClass: this.showCostPrice ? '' : 'd-none',\n        thClass: this.showCostPrice ? '' : 'd-none'\n      }, {\n        key: 'actions',\n        sortable: false,\n        thStyle: {\n          width: '200px'\n        }\n      }];\n    }"
+        },
+        {
+          "key": "cachedItems",
+          "group": "methods",
+          "source": "cachedItems({\n      currentPage,\n      perPage\n    }) {\n      this.isManufacturingItem = true;\n      var params = `?pageNumber=${currentPage}&pageSize=${perPage}&itemType=sales&storeId=${this.currentBranch.defaultStoreId}&type=perfectlyMade&isManufacturingItem=true&isManufacturingItem=${this.isManufacturingItem}`;\n      // params += this.getFilterObj(this.filter);\n      this.get({\n        url: `items${params}`\n      }).then(({\n        pageData\n      }) => {\n        this.cachedArray = pageData;\n        window.sessionStorage.setItem('cachedArray', JSON.stringify(this.cachedArray));\n        // this.totalCount = totalCount;\n      });\n    }"
+        },
+        {
+          "key": "onInputChange",
+          "group": "methods",
+          "source": "onInputChange(text) {\n      if (text === '' || text === undefined) {\n        this.filteredOptions = [];\n        return;\n      }\n      var itemArr = [];\n      if (JSON.parse(sessionStorage.getItem('cachedArray'))) {\n        this.demo().then(data => {\n          data.forEach(item => {\n            if (!item || !item.id) return;\n            const store = item.stores.find(val => val.storeId === this.storeId) || {\n              currentBalance: 0,\n              costprice: 0\n            };\n            item.currentBalance = store.currentBalance;\n            item.costPrice = store.costPrice;\n            item.units = item.subUnits.map(unit => {\n              return {\n                ...unit,\n                itemId: item.id,\n                costPrice: store.costPrice * unit.conversionRate\n              };\n            });\n            const units = item.subUnits;\n            units.push({\n              unitId: item.mainUnitId,\n              unitArabicName: item.mainUnitArabicName,\n              unitEnglishName: item.mainUnitEnglishName,\n              salesPrice: item.salesPrice,\n              minSalesPrice: item.minSalesPrice,\n              conversionRate: 1,\n              maxSalesPrice: item.maxSalesPrice,\n              barcode: item.mainUnitBarcode,\n              isMain: true\n            });\n            itemArr.push({\n              ...item,\n              itemArabicName: item.arabicName,\n              itemEnglishName: item.englishName,\n              unitId: item.mainUnitId,\n              itemCode: item.code,\n              storeId: this.storeId,\n              itemId: item.id,\n              quantity: 1,\n              price: store.costPrice,\n              costPrice: store.costPrice,\n              discountPercentage: 0,\n              discountValue: 0,\n              total: 0,\n              net: 0,\n              stores: store,\n              units\n            });\n          });\n          if (data && data.length > 0) {\n            return itemArr;\n          }\n        }).then(data => {\n          if (data && data.length > 0) {\n            const filteredItemsData = data.filter(item => item.itemArabicName.toLowerCase().indexOf(text.toLowerCase()) > -1).slice(0, this.limit);\n            const filteredData = filteredItemsData;\n            this.filteredOptions = [{\n              data: filteredData\n            }];\n          } else {\n            this.filteredOptions = [{\n              data: []\n            }];\n          }\n        });\n      } else {\n        this.isManufacturingItem = true;\n        this.get({\n          url: `items?arabicNamePart=${text}&WholeWord=false&type=perfectlyMade&storeId=${this.storeId}&pageSize=25&isManufacturingItem=true&isManufacturingItem=${this.isManufacturingItem}`\n        }).then(({\n          pageData\n        }) => {\n          pageData.forEach(item => {\n            if (!item || !item.id) return;\n            const store = item.stores.find(val => val.storeId === this.storeId) || {\n              currentBalance: 0,\n              costprice: 0\n            };\n            item.currentBalance = store.currentBalance;\n            item.costPrice = store.costPrice;\n            item.units = item.subUnits.map(unit => {\n              return {\n                ...unit,\n                itemId: item.id,\n                costPrice: store.costPrice * unit.conversionRate\n              };\n            });\n            item.units = item.subUnits.map(unit => {\n              return {\n                ...unit,\n                itemId: item.id,\n                costPrice: store.costPrice * unit.conversionRate\n              };\n            });\n            const units = item.subUnits;\n            units.push({\n              unitId: item.mainUnitId,\n              unitArabicName: item.mainUnitArabicName,\n              unitEnglishName: item.mainUnitEnglishName,\n              salesPrice: item.salesPrice,\n              minSalesPrice: item.minSalesPrice,\n              conversionRate: 1,\n              maxSalesPrice: item.maxSalesPrice,\n              barcode: item.mainUnitBarcode,\n              isMain: true\n            });\n            itemArr.push({\n              ...item,\n              itemArabicName: item.arabicName,\n              itemEnglishName: item.englishName,\n              unitId: item.mainUnitId,\n              itemCode: item.code,\n              storeId: this.storeId,\n              itemId: item.id,\n              quantity: 1,\n              price: store.costPrice * (units.find(u => u.unitId === item.mainUnitId).conversionRate || 1) || 0,\n              costPrice: store.costPrice * (units.find(u => u.unitId === item.mainUnitId).conversionRate || 1) || 0,\n              discountPercentage: 0,\n              discountValue: 0,\n              total: 0,\n              net: 0,\n              stores: store,\n              units\n            });\n          });\n          if (pageData && pageData.length > 0) {\n            return itemArr;\n          }\n        }).then(data => {\n          if (data && data.length > 0) {\n            const filteredItemsData = data.filter(item => item.itemArabicName.toLowerCase().indexOf(text.toLowerCase()) > -1).slice(0, this.limit);\n            const filteredData = filteredItemsData;\n            this.filteredOptions = [{\n              data: filteredData\n            }];\n          } else {\n            this.filteredOptions = [{\n              data: []\n            }];\n          }\n        });\n      }\n    }"
+        },
+        {
+          "key": "deleteItem",
+          "group": "methods",
+          "source": "deleteItem(item) {\n      const filteredItems = this.items.reduce((items, val) => {\n        if (val !== item) {\n          const index = items.length > 0 ? items[items.length - 1].lineSerial : 0;\n          val.lineSerial = index + 1;\n          items.push(val);\n        }\n        return items;\n      }, []);\n      this.$emit('update:items', filteredItems);\n    }"
+        },
+        {
+          "key": "getItemWithBarcode",
+          "group": "methods",
+          "source": "getItemWithBarcode() {\n      if (!this.storeId || !this.filter.barcode) return false;\n      this.isManufacturingItem = true;\n      this.get({\n        url: `items?barcode=${this.filter.barcode}&WholeWord=true&type=perfectlyMade&storeId=${this.storeId}&pageSize=1&isManufacturingItem=true&isManufacturingItem=${this.isManufacturingItem}`\n      }).then(({\n        pageData\n      }) => {\n        const item = pageData[0];\n        if (!item || !item.id) return;\n        const units = item.subUnits;\n        units.push({\n          unitId: item.mainUnitId,\n          unitArabicName: item.mainUnitArabicName,\n          unitEnglishName: item.mainUnitEnglishName,\n          salesPrice: item.salesPrice,\n          minSalesPrice: item.minSalesPrice,\n          maxSalesPrice: item.maxSalesPrice,\n          barcode: item.mainUnitBarcode,\n          isMain: true\n        });\n        const store = item.stores.find(val => val.storeId === this.storeId) || {\n          currentBalance: 0,\n          costprice: 0\n        };\n        if (pageData && pageData.length > 0) {\n          this.addItems([{\n            itemArabicName: item.arabicName,\n            itemEnglishName: item.englishName,\n            unitId: item.mainUnitId,\n            itemCode: item.code,\n            storeId: this.storeId,\n            itemId: item.id,\n            quantity: 1,\n            price: store.costPrice,\n            costPrice: store.costPrice,\n            discountPercentage: 0,\n            discountValue: 0,\n            total: 0,\n            net: 0,\n            stores: store,\n            units\n          }]);\n        }\n        this.filter.barcode = '';\n      });\n      return false;\n    }"
+        },
+        {
+          "key": "getSummary",
+          "group": "methods",
+          "source": "getSummary() {\n      this.totalQuantity = 0;\n      this.totalPrices = 0;\n      this.totalNetPrice = 0;\n      this.totalDiscountValue = 0;\n      this.items.forEach(item => {\n        item.total = item.quantity * item.costPrice;\n        this.totalQuantity += parseFloat(item.quantity) || 0;\n        this.totalPrices += parseFloat(item.total) || 0;\n        this.totalNetPrice += parseFloat(item.net) || 0;\n        this.totalDiscountValue += parseFloat(item.discountValue) || 0;\n      });\n    }"
+        },
+        {
+          "key": "computeTotal",
+          "group": "methods",
+          "source": "computeTotal({\n      item,\n      discountValue,\n      discountPercentage\n    }) {\n      item.total = this.fraction(item.costPrice * item.quantity);\n      item.net = item.total;\n      if (discountPercentage >= 0) {\n        item.discountValue = (item.total * (discountPercentage / 100)).toFixed(2);\n        item.net -= item.total * discountPercentage / 100;\n      } else if (discountValue >= 0) {\n        item.discountPercentage = (discountValue / item.total * 100).toFixed(2);\n        item.net -= discountValue || 0;\n      } else {\n        item.net -= item.discountValue || 0;\n        item.discountPercentage = (item.discountValue / item.total * 100).toFixed(2);\n      }\n      this.getSummary();\n    }"
+        },
+        {
+          "key": "addItems",
+          "group": "methods",
+          "source": "addItems(newItems) {\n      newItems.forEach(item => {\n        const existItem = this.items.find(val => val.itemId === item.itemId && val.unitId === item.unitId);\n        // const itemUnit = item.units.find((unit) => unit.unitId === item.unitId);\n        // item.price = item.stores.costPrice || 0;\n        if (!existItem) {\n          item.total = item.price * item.quantity;\n          item.net = item.total;\n          this.items.push({\n            ...item,\n            // price: item.price ? item.price : item.stores.costPrice,\n            lineSerial: this.items.length + 1\n          });\n        } else {\n          existItem.quantity = item.quantity;\n          this.computeTotal({\n            item: existItem\n          });\n        }\n        return true;\n      });\n      this.items.forEach(element => {\n        if (element.discountPercentage && (Number.isNaN(element.discountPercentage) || element.discountPercentage === 'NaN')) {\n          element.discountPercentage = 0;\n        }\n      });\n      this.getSummary();\n    }"
+        }
+      ],
+      "name": "items",
+      "render": ""
+    }],
+    "route": "/view/0",
+    "visibleReportLabels": [],
+    "recordEvidenceQualified": false,
+    "renderExcerpts": [
+      {
+        "term": "sourceTransactionId",
+        "source": " \"ltr\",\n      label: _vm.isRight ? \"arabicName\" : \"englishName\",\n      disabled: _vm.hasSource || _vm.isClosed || _vm.selectedItem.lines && _vm.selectedItem.lines.length > 0\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"storeId\", $event);\n      }\n    }\n  })], 1)], 1)])], 1), !_vm.selectedItem.sourceTransactionId ? _c(\"b-row\", [_vm.id ? _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      \"label-text\": \"createdBy\",\n      value: _vm.selectedItem.createdUserName,\n      placeholder: \"createdBy\",\n      name: \"createdBy\",\n      readonly: \"\"\n    }\n  })], 1) : _vm._e(), _vm.id && _vm.selectedItem.updatedUserName ? _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      \"label-text\": \"updatedBy\",\n      value: _vm.selectedItem.updatedUserName,\n      placeholder: \"updatedBy\",\n      name: \"updatedBy\",\n      readonly: \"\"\n    }\n  })], 1) : _vm._e()], 1) : _vm._e(), _c(\"b-row\", {"
+      },
+      {
+        "term": "ExchangeOrder",
+        "source": "_vm.$set(_vm.selectedItem, \"lines\", $event);\n      },\n      \"validate-balance\": () => _vm.validate(_vm.invoiceValidationTypes.balance)\n    }\n  })], 1), _c(\"b-col\", {\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"hr\")])], 1), _c(\"b-row\", {\n    directives: [{\n      name: \"show\",\n      rawName: \"v-show\",\n      value: _vm.$route.name === \"manufacturingExchangeOrder\",\n      expression: \"$route.name === 'manufacturingExchangeOrder'\"\n    }]\n  }, [_c(\"b-col\", {\n    staticClass: \"d-flex justify-content-end sticky-bottom\",\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_vm.id || _vm.currentBranch.isMaster ? _c(\"b-button\", {\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"primary\",\n      disabled: _vm.selectedItem.lines.length <= 0\n    },\n    on: {\n      click: function ($event) {\n        return _vm.printManufacturingExchangeOrder(_vm.id);\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"print\")) + \" \")]) : _vm._e()], 1)], 1), _c(\"b-row\", {\n    directives: [{\n      name: \"show\",\n      rawName: \"v"
+      },
+      {
+        "term": "ExchangeOrder",
+        "source": "date-balance\": () => _vm.validate(_vm.invoiceValidationTypes.balance)\n    }\n  })], 1), _c(\"b-col\", {\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"hr\")])], 1), _c(\"b-row\", {\n    directives: [{\n      name: \"show\",\n      rawName: \"v-show\",\n      value: _vm.$route.name === \"manufacturingExchangeOrder\",\n      expression: \"$route.name === 'manufacturingExchangeOrder'\"\n    }]\n  }, [_c(\"b-col\", {\n    staticClass: \"d-flex justify-content-end sticky-bottom\",\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_vm.id || _vm.currentBranch.isMaster ? _c(\"b-button\", {\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"primary\",\n      disabled: _vm.selectedItem.lines.length <= 0\n    },\n    on: {\n      click: function ($event) {\n        return _vm.printManufacturingExchangeOrder(_vm.id);\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"print\")) + \" \")]) : _vm._e()], 1)], 1), _c(\"b-row\", {\n    directives: [{\n      name: \"show\",\n      rawName: \"v-show\",\n      value: _vm.$route.name !== \"manufacturingExchangeOr"
+      },
+      {
+        "term": "ExchangeOrder",
+        "source": "lass: \"d-flex justify-content-end sticky-bottom\",\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_vm.id || _vm.currentBranch.isMaster ? _c(\"b-button\", {\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"primary\",\n      disabled: _vm.selectedItem.lines.length <= 0\n    },\n    on: {\n      click: function ($event) {\n        return _vm.printManufacturingExchangeOrder(_vm.id);\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"print\")) + \" \")]) : _vm._e()], 1)], 1), _c(\"b-row\", {\n    directives: [{\n      name: \"show\",\n      rawName: \"v-show\",\n      value: _vm.$route.name !== \"manufacturingExchangeOrder\",\n      expression: \"$route.name !== 'manufacturingExchangeOrder'\"\n    }]\n  }, [_c(\"b-col\", {\n    staticClass: \"d-flex justify-content-end sticky-bottom\",\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_vm.id || _vm.currentBranch.isMaster ? _c(\"b-button\", {\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"primary\",\n      disabled: _vm.selectedItem.lines.length <= 0\n    },\n    on: {\n      click: fu"
+      },
+      {
+        "term": "expenses",
+        "source": "     value: _vm.selectedItem.updatedUserName,\n      placeholder: \"updatedBy\",\n      name: \"updatedBy\",\n      readonly: \"\"\n    }\n  })], 1) : _vm._e()], 1) : _vm._e(), _c(\"b-row\", {\n    staticClass: \"mt-2\"\n  }, [_c(\"b-col\", {\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"items\", {\n    attrs: {\n      \"store-id\": _vm.selectedItem.storeId,\n      \"total-expenses\": _vm.totalExpenses,\n      \"invoice-total\": _vm.total,\n      items: _vm.selectedItem.lines,\n      \"has-source\": _vm.hasSource || _vm.isClosed,\n      \"transaction-type\": \"sales\"\n    },\n    on: {\n      \"update:items\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"lines\", $event);\n      },\n      \"validate-balance\": () => _vm.validate(_vm.invoiceValidationTypes.balance)\n    }\n  })], 1), _c(\"b-col\", {\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"hr\")])], 1), _c(\"b-row\", {\n    directives: [{\n      name: \"show\",\n      rawName: \"v-show\",\n      value: _vm.$route.name === \"manufacturingExchangeOrder\",\n      expression: \"$rout"
+      },
+      {
+        "term": "Expenses",
+        "source": "ctedItem.updatedUserName,\n      placeholder: \"updatedBy\",\n      name: \"updatedBy\",\n      readonly: \"\"\n    }\n  })], 1) : _vm._e()], 1) : _vm._e(), _c(\"b-row\", {\n    staticClass: \"mt-2\"\n  }, [_c(\"b-col\", {\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"items\", {\n    attrs: {\n      \"store-id\": _vm.selectedItem.storeId,\n      \"total-expenses\": _vm.totalExpenses,\n      \"invoice-total\": _vm.total,\n      items: _vm.selectedItem.lines,\n      \"has-source\": _vm.hasSource || _vm.isClosed,\n      \"transaction-type\": \"sales\"\n    },\n    on: {\n      \"update:items\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"lines\", $event);\n      },\n      \"validate-balance\": () => _vm.validate(_vm.invoiceValidationTypes.balance)\n    }\n  })], 1), _c(\"b-col\", {\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"hr\")])], 1), _c(\"b-row\", {\n    directives: [{\n      name: \"show\",\n      rawName: \"v-show\",\n      value: _vm.$route.name === \"manufacturingExchangeOrder\",\n      expression: \"$route.name === 'manufact"
+      },
+      {
+        "term": "transactionDate",
+        "source": "ext\": \"code\",\n      readonly: \"\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"code\", $event);\n      }\n    }\n  })], 1) : _vm._e(), _vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-picker\", {\n    attrs: {\n      value: _vm.selectedItem.transactionDate,\n      \"label-text\": \"date\",\n      name: \"date\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"transactionDate\", $event);\n      }\n    }\n  })], 1) : _vm._e(), !_vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.getDate(_vm.selectedItem.transactionDate),\n      \"label-text\": \"date\",\n      disabled: \"\",\n      name: \"date\"\n    }\n  })], 1) : _vm._e(), _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.selectedItem.transactionTime,\n    "
+      },
+      {
+        "term": "transactionDate",
+        "source": " })], 1) : _vm._e(), _vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-picker\", {\n    attrs: {\n      value: _vm.selectedItem.transactionDate,\n      \"label-text\": \"date\",\n      name: \"date\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"transactionDate\", $event);\n      }\n    }\n  })], 1) : _vm._e(), !_vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.getDate(_vm.selectedItem.transactionDate),\n      \"label-text\": \"date\",\n      disabled: \"\",\n      name: \"date\"\n    }\n  })], 1) : _vm._e(), _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.selectedItem.transactionTime,\n      \"label-text\": \"transactionTime\",\n      name: \"transactionTime\",\n      readonly: \"\"\n    }\n  })], 1), _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field"
+      },
+      {
+        "term": "transactionDate",
+        "source": "e: \"date\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"transactionDate\", $event);\n      }\n    }\n  })], 1) : _vm._e(), !_vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.getDate(_vm.selectedItem.transactionDate),\n      \"label-text\": \"date\",\n      disabled: \"\",\n      name: \"date\"\n    }\n  })], 1) : _vm._e(), _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.selectedItem.transactionTime,\n      \"label-text\": \"transactionTime\",\n      name: \"transactionTime\",\n      readonly: \"\"\n    }\n  })], 1), _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      options: _vm.stores,\n      \"label-text\": \"store\",\n      field: \"select\",\n      rules: \"required\",\n      name: \"StoreId\",\n      value: _vm.selectedItem.storeId,\n      dir: _vm.isRight ? \"rtl\" : \"ltr\",\n      label: _"
+      },
+      {
+        "term": "manufacturing",
+        "source": "      return _vm.$set(_vm.selectedItem, \"lines\", $event);\n      },\n      \"validate-balance\": () => _vm.validate(_vm.invoiceValidationTypes.balance)\n    }\n  })], 1), _c(\"b-col\", {\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"hr\")])], 1), _c(\"b-row\", {\n    directives: [{\n      name: \"show\",\n      rawName: \"v-show\",\n      value: _vm.$route.name === \"manufacturingExchangeOrder\",\n      expression: \"$route.name === 'manufacturingExchangeOrder'\"\n    }]\n  }, [_c(\"b-col\", {\n    staticClass: \"d-flex justify-content-end sticky-bottom\",\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_vm.id || _vm.currentBranch.isMaster ? _c(\"b-button\", {\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"primary\",\n      disabled: _vm.selectedItem.lines.length <= 0\n    },\n    on: {\n      click: function ($event) {\n        return _vm.printManufacturingExchangeOrder(_vm.id);\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"print\")) + \" \")]) : _vm._e()], 1)], 1), _c(\"b-row\", {\n    directives: [{\n      name: \"show\",\n    "
+      },
+      {
+        "term": "manufacturing",
+        "source": ",\n      \"validate-balance\": () => _vm.validate(_vm.invoiceValidationTypes.balance)\n    }\n  })], 1), _c(\"b-col\", {\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"hr\")])], 1), _c(\"b-row\", {\n    directives: [{\n      name: \"show\",\n      rawName: \"v-show\",\n      value: _vm.$route.name === \"manufacturingExchangeOrder\",\n      expression: \"$route.name === 'manufacturingExchangeOrder'\"\n    }]\n  }, [_c(\"b-col\", {\n    staticClass: \"d-flex justify-content-end sticky-bottom\",\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_vm.id || _vm.currentBranch.isMaster ? _c(\"b-button\", {\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"primary\",\n      disabled: _vm.selectedItem.lines.length <= 0\n    },\n    on: {\n      click: function ($event) {\n        return _vm.printManufacturingExchangeOrder(_vm.id);\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"print\")) + \" \")]) : _vm._e()], 1)], 1), _c(\"b-row\", {\n    directives: [{\n      name: \"show\",\n      rawName: \"v-show\",\n      value: _vm.$route.name !== \"manufactur"
+      },
+      {
+        "term": "manufacturing",
+        "source": "led: _vm.selectedItem.lines.length <= 0\n    },\n    on: {\n      click: function ($event) {\n        return _vm.printManufacturingExchangeOrder(_vm.id);\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"print\")) + \" \")]) : _vm._e()], 1)], 1), _c(\"b-row\", {\n    directives: [{\n      name: \"show\",\n      rawName: \"v-show\",\n      value: _vm.$route.name !== \"manufacturingExchangeOrder\",\n      expression: \"$route.name !== 'manufacturingExchangeOrder'\"\n    }]\n  }, [_c(\"b-col\", {\n    staticClass: \"d-flex justify-content-end sticky-bottom\",\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_vm.id || _vm.currentBranch.isMaster ? _c(\"b-button\", {\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"primary\",\n      disabled: _vm.selectedItem.lines.length <= 0\n    },\n    on: {\n      click: function ($event) {\n        return _vm.print(_vm.id);\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"print\")) + \" \")]) : _vm._e()], 1)], 1)], 1)], 1);\n}"
+      },
+      {
+        "term": "Manufacturing",
+        "source": "{\n    staticClass: \"d-flex justify-content-end sticky-bottom\",\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_vm.id || _vm.currentBranch.isMaster ? _c(\"b-button\", {\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"primary\",\n      disabled: _vm.selectedItem.lines.length <= 0\n    },\n    on: {\n      click: function ($event) {\n        return _vm.printManufacturingExchangeOrder(_vm.id);\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"print\")) + \" \")]) : _vm._e()], 1)], 1), _c(\"b-row\", {\n    directives: [{\n      name: \"show\",\n      rawName: \"v-show\",\n      value: _vm.$route.name !== \"manufacturingExchangeOrder\",\n      expression: \"$route.name !== 'manufacturingExchangeOrder'\"\n    }]\n  }, [_c(\"b-col\", {\n    staticClass: \"d-flex justify-content-end sticky-bottom\",\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_vm.id || _vm.currentBranch.isMaster ? _c(\"b-button\", {\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"primary\",\n      disabled: _vm.selectedItem.lines.length <= 0\n    },\n    on: {\n  "
+      }
+    ],
+    "pageFunctions": [
+      {
+        "key": "isClosed",
+        "group": "computed",
+        "source": "isClosed() {\n      return this.selectedItem.isPosted || this.selectedItem.isComplete || this.selectedItem.lines.some(i => i.consumedQuantity);\n    }"
+      },
+      {
+        "key": "hasSource",
+        "group": "computed",
+        "source": "hasSource() {\n      return !!this.selectedItem.sourceTransactionId;\n    }"
+      },
+      {
+        "key": "isEditable",
+        "group": "computed",
+        "source": "isEditable() {\n      return this.selectedItem.id || this.selectedItem.sourceTransactionId;\n    }"
+      },
+      {
+        "key": "valid",
+        "group": "computed",
+        "source": "valid() {\n      this.selectedItem.lines.forEach(res => {\n        if (this.selectedItem.sourceTransactionId && res.originalQuantity && (res.originalQuantity - res.consumedQuantity || 0) < res.quantity) {\n          res.isValid = false;\n        } else if (this.selectedItem.sourceTransactionId && res.originalQuantity && (res.originalQuantity - res.consumedQuantity || 0) >= res.quantity) {\n          res.isValid = true;\n        }\n      });\n      for (let i = 0; i < this.selectedItem.lines.length; i++) {\n        const element = this.selectedItem.lines[i];\n        if (element.isValid === false) {\n          this.doneAlert({\n            text: this.$t('originalQuantityIsLessThanQty'),\n            type: 'error'\n          });\n          this.isValid = false;\n          break;\n        } else {\n          this.isValid = true;\n        }\n      }\n      return this.isValid;\n    }"
+      },
+      {
+        "key": "isAllowedPeriod",
+        "group": "methods",
+        "source": "isAllowedPeriod(transactionDate) {\n      // if !enableClosedPeriod\n      if (!this.currentBranch.enableClosedPeriod) {\n        return true;\n      }\n      // if user can skipClosedPeriod\n      if (this.$can('skipClosedPeriod')) {\n        return true;\n      }\n      // enableClosedPeriod && user cann't skipClosedPeriod\n      const fromDate = new Date(this.currentBranch.closedPeriodFromDate);\n      const toDate = new Date(this.currentBranch.closedPeriodToDate);\n      const tranDate = new Date(transactionDate);\n      fromDate.setHours(0, 0, 0, 0);\n      toDate.setHours(23, 59, 59, 999);\n      tranDate.setHours(0, 0, 0, 0);\n      const isInClosedPeriod = tranDate >= fromDate && tranDate <= toDate;\n      return !isInClosedPeriod;\n    }"
+      },
+      {
+        "key": "validateDiscount",
+        "group": "methods",
+        "source": "validateDiscount(v, item) {\n      if (v < 0) {\n        item.discountValue = 0;\n      }\n    }"
+      },
+      {
+        "key": "confirmAction",
+        "group": "methods",
+        "source": "confirmAction(data, confirmCallback, cancelCallback) {\n      const {\n        title,\n        text,\n        html,\n        type,\n        confirmText,\n        cancelText\n      } = data;\n      this.$swal({\n        title: title || this.$t('Are you sure?'),\n        html: html || text,\n        icon: type || 'warning',\n        showCancelButton: true,\n        confirmButtonText: confirmText || this.$t('Yes!'),\n        cancelButtonText: cancelText || this.$t('Cancel'),\n        customClass: {\n          confirmButton: 'btn btn-primary',\n          cancelButton: 'btn btn-outline-danger ml-1'\n        },\n        buttonsStyling: false\n      }).then(result => {\n        if (result.isConfirmed) {\n          if (confirmCallback) confirmCallback();\n        } else if (result.isDismissed) {\n          if (cancelCallback) cancelCallback();\n        }\n      });\n    }"
+      },
+      {
+        "key": "confirmActionAdd",
+        "group": "methods",
+        "source": "confirmActionAdd(data, callbackFn) {\n      const {\n        title,\n        text,\n        type,\n        confirmText,\n        cancelText\n      } = data;\n      this.$swal({\n        title: title || this.$t('codeIsNotExsist'),\n        text: text,\n        icon: type || 'warning',\n        showCancelButton: true,\n        confirmButtonText: confirmText || this.$t('Yes!'),\n        cancelButtonText: cancelText || this.$t('Cancel'),\n        customClass: {\n          confirmButton: 'btn btn-primary',\n          cancelButton: 'btn btn-outline-danger ml-1'\n        },\n        buttonsStyling: false\n      }).then(result => {\n        if (result.value) {\n          if (callbackFn) callbackFn();\n        }\n      });\n    }"
+      },
+      {
+        "key": "confirmActivate",
+        "group": "methods",
+        "source": "confirmActivate(data, callbackFn) {\n      const {\n        title,\n        text,\n        type,\n        confirmText,\n        cancelText\n      } = data;\n      this.$swal({\n        title: title || this.$t('Are you sure?'),\n        text: text,\n        icon: type || 'warning',\n        showCancelButton: true,\n        confirmButtonText: confirmText || this.$t('Yes!'),\n        cancelButtonText: cancelText || this.$t('Cancel'),\n        customClass: {\n          confirmButton: 'btn btn-primary',\n          cancelButton: 'btn btn-outline-danger ml-1'\n        },\n        buttonsStyling: false\n      }).then(result => {\n        if (result.value) {\n          if (callbackFn) callbackFn();\n        }\n      });\n    }"
+      },
+      {
+        "key": "confirmActionTechSupport",
+        "group": "methods",
+        "source": "confirmActionTechSupport(data, callbackFn) {\n      const {\n        title,\n        text,\n        type,\n        confirmText,\n        cancelText\n      } = data;\n      this.$swal({\n        title: title,\n        text: text,\n        icon: type || 'warning',\n        showCancelButton: true,\n        confirmButtonText: confirmText || this.$t('Yes!'),\n        cancelButtonText: cancelText || this.$t('Cancel'),\n        customClass: {\n          confirmButton: 'btn btn-primary',\n          cancelButton: 'btn btn-outline-danger ml-1'\n        },\n        buttonsStyling: false\n      }).then(result => {\n        if (result.value) {\n          if (callbackFn) callbackFn();\n        }\n      });\n    }"
+      },
+      {
+        "key": "getSelectedItemObj",
+        "group": "methods",
+        "source": "getSelectedItemObj() {\n      this.selectedItem = {\n        code: null,\n        isOffline: false,\n        transactionSource: 'web',\n        transactionDate: '',\n        notes: '',\n        isPosted: false,\n        postedVoucherId: null,\n        transactionType: 'manufacturing',\n        transactionChannel: 'normal',\n        sourceTransactionId: null,\n        sourceTransactionType: null,\n        paymentType: null,\n        priceListId: null,\n        dealerId: null,\n        onTheFlyDealerName: '',\n        agentId: null,\n        storeId: null,\n        total: 0,\n        net: 0,\n        isComplete: false,\n        lines: []\n      };\n      this.setupDefaults();\n    }"
+      },
+      {
+        "key": "getModel",
+        "group": "methods",
+        "source": "getModel() {\n      const model = JSON.parse(JSON.stringify(this.selectedItem));\n      model.lines = model.lines.map(item => ({\n        transactionId: model.id !== 0 ? item.transactionId : 0,\n        lineSerial: item.lineSerial,\n        storeId: item.storeId,\n        itemId: item.itemId,\n        unitId: item.unitId,\n        unitConversionRate: item.unitConversionRate,\n        quantity: item.quantity || 0,\n        total: this.fraction(item.total) || 0,\n        costPrice: item.costPrice,\n        net: item.net || 0,\n        notes: item.notes\n      }));\n      return model;\n    }"
+      },
+      {
+        "key": "setupDefaults",
+        "group": "methods",
+        "source": "setupDefaults() {\n      this.selectedItem.transactionDate = this.today;\n      this.selectedItem.transactionTime = this.getTime();\n      this.selectedItem.storeId = this.currentBranch.defaultStoreId || null;\n      this.selectedItem.dealerId = this.selectedItem.dealerId || this.currentBranch.defaultCustomerId || null;\n    }"
+      },
+      {
+        "key": "updateViewModel",
+        "group": "methods",
+        "source": "async updateViewModel() {\n      try {\n        this.handelLookups();\n        if (!this.id && !this.selectedItem.sourceTransactionId) {\n          this.setupDefaults();\n        }\n      } catch (error) {\n        this.doneAlert({\n          text: error,\n          type: 'error'\n        });\n      }\n    }"
+      },
+      {
+        "key": "prepareItemfromSource",
+        "group": "methods",
+        "source": "prepareItemfromSource() {\n      this.selectedItem.id = 0;\n      if (this.sourceId) {\n        this.selectedItem.isPosted = false;\n        this.selectedItem.postedVoucherId = null;\n        this.selectedItem.voucherCode = null;\n      }\n      this.selectedItem.transactionType = this.transactionType;\n      this.selectedItem.lines = this.selectedItem.lines.map(item => {\n        item.oldTotal = item.total;\n        item.oldNet = item.net;\n        if (this.selectedItem.expenses.length > 0) {\n          // get total costs for item like in invoice\n          item.totalCosts = this.fraction(item.oldTotal / this.total * this.totalExpenses);\n          // recalc costprice for item with new costs\n          item.costPrice = this.fraction(item.totalCosts / item.quantity + item.price);\n          item.total = this.fraction(item.costPrice * item.quantity);\n          item.net = item.total;\n        } else {\n          item.costPrice = this.selectedItem.sourceTransactionId ? item.price : item.costPrice;\n        }\n        return {\n          ...item,\n          consumedQuantity: item.consumedQuantity === null ? 0 : item.consumedQuantity,\n          originalQuantity: item.quantity,\n          quantity: item.quantity - (item.consumedQuantity || 0),\n          costPrice: this.selectedItem.expenses.length > 0 ? item.costPrice : item.price\n        };\n      });\n      this.selectedItem.uuid = '00000000-0000-0000-0000-000000000000';\n      this.selectedItem.transactionTime = this.time;\n      this.selectedItem.transactionDate = this.today;\n      this.selectedItem.code = null;\n      this.selectedItem.referenceNumber = null;\n      this.selectedItem.sourceTransactionId = this.sourceId;\n      this.selectedItem.taxes = [];\n      this.selectedItem.total = this.selectedItem.netBeforeTaxes;\n      this.selectedItem.discountPercentage = 0;\n      this.selectedItem.discountValue = 0;\n      this.selectedItem.totalTaxes = 0;\n      this.selectedItem.net = this.selectedItem.netBeforeTaxes;\n      this.selectedItem.payments = [];\n      // this.selectedItem.expenses = [];\n    }"
+      },
+      {
+        "key": "save",
+        "group": "methods",
+        "source": "save(type) {\n      this.selectedItem.expenses = [];\n      this.selectedItem.netBeforeTaxes = this.selectedItem.lines.reduce((sum, item) => {\n        sum += item.net;\n        return sum;\n      }, 0);\n      this.selectedItem.net = this.selectedItem.netBeforeTaxes;\n      this.selectedItem.total = this.selectedItem.netBeforeTaxes;\n      if (this.selectedItem.lines.find(a => a.quantity <= 0)) {\n        this.doneAlert({\n          text: this.$t('youAreNotAllowedToAddQtyEqualZero'),\n          type: 'error'\n        });\n        return;\n      }\n      if (this.errors.length > 0) {\n        this.doneAlert(this.errors[0]);\n        return;\n      }\n      // if paid amount more than needed\n      if (this.remaindered < 0) {\n        this.doneAlert({\n          type: 'error',\n          text: this.$t('paidMoreThanRequired')\n        });\n        return;\n      }\n      if (Number.isNaN(this.selectedItem.total) || this.selectedItem.total === null) this.selectedItem.total = 0;\n      this.id ? this.update({\n        url: 'ManufacturingOrders',\n        data: this.getModel()\n      }).then(() => {\n        this.doneAlert({\n          title: this.$t('savedSuccessfully'),\n          type: 'success'\n        });\n        const id = this.id;\n        if (type === 'saveAndPrint') this.print(id);\n        this.selectedItem.transactionType = this.transactionType;\n        if (this.selectedItem.id || this.$route.query.sourceTransactionType) this.$router.push({\n          name: 'orders'\n        });\n        return this.getSelecteItemObj();\n      }) : this.create({\n        url: 'ManufacturingOrders',\n        data: this.getModel()\n      }).then(data => {\n        this.doneAlert({\n          title: this.$t('savedSuccessfully'),\n          type: 'success'\n        });\n        const id = data.id;\n        if (type === 'saveAndPrint') this.print(id);\n        this.selectedItem.transactionType = this.transactionType;\n        if (this.selectedItem.id || this.$route.query.sourceTransactionType) this.$router.push({\n          name: 'orders'\n        });\n        return this.getSelecteItemObj();\n      });\n    }"
+      },
+      {
+        "key": "printManufacturingExchangeOrder",
+        "group": "methods",
+        "source": "printManufacturingExchangeOrder(id) {\n      const printedItem = {\n        id: id\n      };\n      this.printReport('ManufacturingExchangeOrder-ar', printedItem);\n    }"
+      },
+      {
+        "key": "created",
+        "group": "lifecycle",
+        "source": "function created() {\n      this.$gmapDefaultResizeBus = defaultResizeBus;\n      this.$gmapOptions = options;\n      this.$gmapApiPromiseLazy = gmapApiPromiseLazy;\n    }"
+      },
+      {
+        "key": "mounted",
+        "group": "lifecycle",
+        "source": "mounted(){u&&l&&(l.refreshQueries(),u=!1)}"
+      },
+      {
+        "key": "mounted",
+        "group": "lifecycle",
+        "source": "async mounted() {\n    const {\n      query\n    } = this.$route;\n    Object.keys(query).filter(key => this.selectedItem[key] !== undefined).forEach(key => {\n      this.selectedItem[key] = query[key];\n    });\n    try {\n      await this.updateViewModel();\n    } catch (error) {\n      this.doneAlert({\n        text: error,\n        type: 'error'\n      });\n    }\n  }"
+      },
+      {
+        "key": "mounted",
+        "group": "lifecycle",
+        "source": "mounted() {\n    this.sourceId = this.selectedItem.sourceTransactionId;\n    this.selectedItem.transactionDate = this.today;\n    this.get({\n      url: 'Stores/lookup'\n    }).then(data => {\n      this.stores = data;\n    }).then(() => {\n      const id = this.id || this.selectedItem.sourceTransactionId;\n      if (id) {\n        let transactionType = this.$route.query.sourceTransactionType;\n        if (this.id) transactionType = this.transactionType;\n        this.get({\n          url: `ManufacturingExchangeOrders/${id}`\n        }).then(data => {\n          this.selectedItem = data;\n          this.selectedItem.lines.forEach(item => {\n            item.originalQuantity = item.quantity;\n            item.consumedQuantity = item.consumedQuantity === null ? 0 : item.consumedQuantity;\n            item.units = [{\n              unitId: item.unitId,\n              unitArabicName: item.unitArabicName,\n              unitEnglishName: item.unitEnglishName,\n              price: this.selectedItem.sourceTransactionId ? item.price : item.salesPrice,\n              minSalesPrice: item.minSalesPrice,\n              maxSalesPrice: item.maxSalesPrice,\n              barcode: item.mainUnitBarcode,\n              isMain: true\n            }];\n            item.oldTotal = item.total;\n            item.oldNet = item.net;\n            item.costPrice = this.selectedItem.sourceTransactionId ? item.price : item.costPrice;\n          });\n          if (this.sourceId) this.prepareItemfromSource();\n        });\n      }\n    });\n  }"
+      }
+    ],
+    "documentFieldNames": [
+      "code",
+      "isOffline",
+      "transactionSource",
+      "transactionDate",
+      "notes",
+      "isPosted",
+      "postedVoucherId",
+      "transactionType",
+      "transactionChannel",
+      "sourceTransactionId",
+      "sourceTransactionType",
+      "paymentType",
+      "priceListId",
+      "dealerId",
+      "onTheFlyDealerName",
+      "agentId",
+      "storeId",
+      "total",
+      "net",
+      "isComplete",
+      "exchangeDestinationType",
+      "selectedDestinationId",
+      "lines"
+    ],
+    "unboundPageRender": "function render() {\n  var _vm = this,\n    _c = _vm._self._c;\n  return _c(\"b-card\", [_c(\"g-form\", {\n    ref: \"form\",\n    on: {\n      submit: _vm.save\n    }\n  }, [_c(\"b-row\", {\n    staticClass: \"my-2\"\n  }, [_c(\"b-col\", {\n    staticClass: \"border-end\",\n    attrs: {\n      md: \"12\"\n    }\n  }, [_c(\"div\", {\n    staticClass: \"row\"\n  }, [_vm.id ? _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.selectedItem.code,\n      \"label-text\": \"code\",\n      readonly: \"\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"code\", $event);\n      }\n    }\n  })], 1) : _vm._e(), _vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-picker\", {\n    attrs: {\n      value: _vm.selectedItem.transactionDate,\n      \"label-text\": \"date\",\n      name: \"date\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"transactionDate\", $event);\n      }\n    }\n  })], 1) : _vm._e(), !_vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.getDate(_vm.selectedItem.transactionDate),\n      \"label-text\": \"date\",\n      disabled: \"\",\n      name: \"date\"\n    }\n  })], 1) : _vm._e(), _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.selectedItem.transactionTime,\n      \"label-text\": \"transactionTime\",\n      name: \"transactionTime\",\n      readonly: \"\"\n    }\n  })], 1), _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      options: _vm.stores,\n      \"label-text\": \"store\",\n      field: \"select\",\n      rules: \"required\",\n      name: \"StoreId\",\n      value: _vm.selectedItem.storeId,\n      dir: _vm.isRight ? \"rtl\" : \"ltr\",\n      label: _vm.isRight ? \"arabicName\" : \"englishName\",\n      disabled: _vm.hasSource || _vm.isClosed || _vm.selectedItem.lines && _vm.selectedItem.lines.length > 0\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"storeId\", $event);\n      }\n    }\n  })], 1)], 1)])], 1), !_vm.selectedItem.sourceTransactionId ? _c(\"b-row\", [_vm.id ? _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      \"label-text\": \"createdBy\",\n      value: _vm.selectedItem.createdUserName,\n      placeholder: \"createdBy\",\n      name: \"createdBy\",\n      readonly: \"\"\n    }\n  })], 1) : _vm._e(), _vm.id && _vm.selectedItem.updatedUserName ? _c(\"b-col\", {\n    attrs: {\n      md: \"3\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      \"label-text\": \"updatedBy\",\n      value: _vm.selectedItem.updatedUserName,\n      placeholder: \"updatedBy\",\n      name: \"updatedBy\",\n      readonly: \"\"\n    }\n  })], 1) : _vm._e()], 1) : _vm._e(), _c(\"b-row\", {\n    staticClass: \"mt-2\"\n  }, [_c(\"b-col\", {\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"items\", {\n    attrs: {\n      \"store-id\": _vm.selectedItem.storeId,\n      \"total-expenses\": _vm.totalExpenses,\n      \"invoice-total\": _vm.total,\n      items: _vm.selectedItem.lines,\n      \"has-source\": _vm.hasSource || _vm.isClosed,\n      \"transaction-type\": \"sales\"\n    },\n    on: {\n      \"update:items\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"lines\", $event);\n      },\n      \"validate-balance\": () => _vm.validate(_vm.invoiceValidationTypes.balance)\n    }\n  })], 1), _c(\"b-col\", {\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"hr\")])], 1), _c(\"b-row\", {\n    directives: [{\n      name: \"show\",\n      rawName: \"v-show\",\n      value: _vm.$route.name === \"manufacturingExchangeOrder\",\n      expression: \"$route.name === 'manufacturingExchangeOrder'\"\n    }]\n  }, [_c(\"b-col\", {\n    staticClass: \"d-flex justify-content-end sticky-bottom\",\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_vm.id || _vm.currentBranch.isMaster ? _c(\"b-button\", {\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"primary\",\n      disabled: _vm.selectedItem.lines.length <= 0\n    },\n    on: {\n      click: function ($event) {\n        return _vm.printManufacturingExchangeOrder(_vm.id);\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"print\")) + \" \")]) : _vm._e()], 1)], 1), _c(\"b-row\", {\n    directives: [{\n      name: \"show\",\n      rawName: \"v-show\",\n      value: _vm.$route.name !== \"manufacturingExchangeOrder\",\n      expression: \"$route.name !== 'manufacturingExchangeOrder'\"\n    }]\n  }, [_c(\"b-col\", {\n    staticClass: \"d-flex justify-content-end sticky-bottom\",\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_vm.id || _vm.currentBranch.isMaster ? _c(\"b-button\", {\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"primary\",\n      disabled: _vm.selectedItem.lines.length <= 0\n    },\n    on: {\n      click: function ($event) {\n        return _vm.print(_vm.id);\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"print\")) + \" \")]) : _vm._e()], 1)], 1)], 1)], 1);\n}"
+  }],
+  "scope": "Read-only form templates, field names and report catalogue definitions on ordinary Test",
+  "status": "Read-only screen discovery completed"
+}

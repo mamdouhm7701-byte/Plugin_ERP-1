@@ -7,7 +7,8 @@ import org.json.JSONObject;
 import org.testng.annotations.*;
 
 /** Reuse the existing full-document decision journey; automatic acceptance is never a Pending pass. */
-public final class CostV2PendingTransferTest {
+public final class CostV2PendingTransferTest extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     @DataProvider public Object[][] missing()throws Exception{
         var rows=new ArrayList<Object[]>();
         for(String mode:List.of("reject","accept","observe","delete"))
@@ -17,7 +18,7 @@ public final class CostV2PendingTransferTest {
     }
     @Test(dataProvider="missing",groups={"cost-v2","conditional-genuine-pending-transfer"})
     public void genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance(String policy,String mode)throws Exception{
-        CostV2OwnedCase.runPendingTransfers(policy,"confirmed-pending-"+mode,c->{
+        CostV2OwnedCase.runPendingTransfers(this,policy,"confirmed-pending-"+mode,c->{
             var ids=switch(mode){case "accept"->List.of("CV2-034","CV2-036","CV2-130");case "reject"->List.of("CV2-033");
                 case "observe"->List.of("CV2-123");case "delete"->List.of("CV2-124");default->throw new IllegalArgumentException("Unknown pending mode");};
             c.result.put("caseIds",ids);

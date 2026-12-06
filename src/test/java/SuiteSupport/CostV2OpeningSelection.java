@@ -16,7 +16,7 @@ final class CostV2OpeningSelection {
     static JSONArray requested(String level,String property) {
         String scope=System.getProperty(property, "").strip();
         if(scope.isEmpty())return null;
-        if(!RunCodeFingerprint.COST_V2_LEVEL.equals(level))
+        if(!RunCodeFingerprint.isCostV2Level(level))
             throw new IllegalArgumentException("Opening context selection is restricted to Cost V2");
         return new JSONArray(Arrays.asList(scope.split(",", -1)));
     }

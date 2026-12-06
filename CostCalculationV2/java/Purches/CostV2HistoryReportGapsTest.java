@@ -10,7 +10,8 @@ import org.json.JSONObject;
 import org.testng.annotations.*;
 
 /** Reconcile actual report rows after an owned historical price change or middle receipt deletion. */
-public final class CostV2HistoryReportGapsTest {
+public final class CostV2HistoryReportGapsTest extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     @DataProvider public Object[][] missing()throws Exception{
         var rows=new ArrayList<Object[]>();
         for(String id:List.of("CV2-203","CV2-204"))
@@ -20,7 +21,7 @@ public final class CostV2HistoryReportGapsTest {
     }
     @Test(dataProvider="missing",groups={"cost-v2","historical-report-reconciliation"})
     public void reportsReconcileAfterHistoricalPurchaseMutation(String policy,String id)throws Exception{
-        CostV2OwnedCase.run(policy,"history-reports-"+id,c->{
+        CostV2OwnedCase.run(this,policy,"history-reports-"+id,c->{
             c.result.put("caseIds",List.of(id));boolean deletion=id.equals("CV2-204");
             var item=c.item("history-report",0,0);var today=LocalDate.now(ZoneId.of("Africa/Cairo"));var p=new CostV2PurchaseGaps(c);
             var first=p.create(item,"10","10",today.minusDays(3));

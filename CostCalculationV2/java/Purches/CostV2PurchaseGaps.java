@@ -70,7 +70,7 @@ final class CostV2PurchaseGaps {
     }
 
     PurchaseTestData.Record create(PurchaseTestData.Record item,String quantity,String price,LocalDate date)throws Exception {
-        return purchases.openingFollowUp(page,c.data,item,"COST_V2_TEST-gap-"+UUID.randomUUID().toString().substring(0,12),c.output,quantity,price,date);
+        return purchases.openingFollowUp(page,c.data,item,"QA-PU-gap-"+UUID.randomUUID().toString().substring(0,12),c.output,quantity,price,date);
     }
     PurchaseModulePage draft(PurchaseTestData.Record item,String marker,String quantity,String price){
         var store=c.data.store(1);var supplier=c.data.supplier();var agent=c.data.agent();
@@ -82,7 +82,7 @@ final class CostV2PurchaseGaps {
     }
     @SuppressWarnings("unchecked") void doubleSave()throws Exception {
         c.result.put("caseIds",List.of("CV2-219"));var item=c.item("double-save",0,0);
-        String marker="COST_V2_TEST-double-"+UUID.randomUUID().toString().substring(0,12);
+        String marker="QA-PU-double-"+UUID.randomUUID().toString().substring(0,12);
         draft(item,marker,"10","20");
         var before=c.data.documentIdentities();
         try{

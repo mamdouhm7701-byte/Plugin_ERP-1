@@ -126,7 +126,7 @@ public final class RunFailureOverview {
                                         "reason",
                                         status.equals("passed")
                                                 ? "اكتملت الحالة بنجاح في هذا التشغيل؛ راجع الدليل قبل إغلاق العيب."
-                                                : ReadableFailure.describe(message, step))
+                                                : OutcomeClassification.source(message,trace,issue==null?"":issue.optString("kind")).summary()+"\nوقفنا ليه؟ "+DirectFailureReason.explain(message,trace)+"\n"+ReadableFailure.describe(message, step))
                                 .put("issue", issueId)
                                 .put("failedRuns", count)
                                 .put("retest", retest)

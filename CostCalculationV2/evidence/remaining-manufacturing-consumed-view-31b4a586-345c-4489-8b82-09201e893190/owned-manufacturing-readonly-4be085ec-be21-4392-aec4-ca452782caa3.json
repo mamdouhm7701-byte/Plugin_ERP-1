@@ -1,0 +1,47 @@
+{
+  "branchId": "7487af282802e584",
+  "scope": "Exact owned manufacturing read-only diagnostic; no mutation/recovery",
+  "runtime": "ed807303-0e96-4571-b2a7-0931518aa166",
+  "journaledRecord": {
+    "branchId": "7487af282802e584",
+    "endpoint": "ManufacturingOrders",
+    "origin": "http://test.plugin-erp.com:15055",
+    "values": {
+      "transactionSource": "web",
+      "notes": "",
+      "totalTaxes": 0,
+      "storeId": "1d281974bd828e36",
+      "transactionDate": "2026-12-03",
+      "discountPercentage": 0,
+      "transactionType": "purch",
+      "total": 0,
+      "transactionChannel": "normal",
+      "onTheFlyDealerName": "",
+      "isPosted": false,
+      "isOffline": false,
+      "lines": [{
+        "attachmentDetails": [],
+        "lineSerial": 1,
+        "quantity": "4",
+        "costPrice": 0,
+        "storeId": "1d281974bd828e36",
+        "transactionId": 0,
+        "discountPercentage": 0,
+        "itemId": "a9abe349fe640eb8",
+        "total": 0,
+        "price": 0,
+        "unitId": "63e6d045c0a58aac",
+        "net": 0,
+        "discountValue": 0
+      }],
+      "net": 0,
+      "discountValue": 0,
+      "netBeforeTaxes": 0,
+      "expenses": [],
+      "isComplete": false
+    },
+    "name": "COST_V2_TEST-outward-f0fdde59-551",
+    "id": "3dafd340dac7d274"
+  },
+  "case": "remaining-manufacturing-consumed-view-31b4a586-345c-4489-8b82-09201e893190"
+}

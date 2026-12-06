@@ -10,13 +10,14 @@ import org.testng.Assert;
 import org.testng.annotations.*;
 
 /** Missing regular receiving replacement and purchase/exchange/damage/receipt chain. */
-public final class CostV2ReceivingGapsTest {
+public final class CostV2ReceivingGapsTest extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     @DataProvider public Object[][] openingAfterReceipt()throws Exception{
         return CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"master-opening-delete-after-receipt","opening-receipt-guard-final");
     }
     @Test(dataProvider="openingAfterReceipt",groups={"cost-v2","master-opening-linked-receipt-guard"})
     public void linkedReceiptPreventsDeletingItemMasterOpening(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"master-opening-delete-after-receipt",c->{
+        CostV2OwnedCase.run(this,policy,"master-opening-delete-after-receipt",c->{
             String id="CV2-016";c.result.put("caseIds",List.of(id));var item=c.item("opening-after-receipt",100,10);var control=c.item("opening-guard-control",17,7);
             var receipts=new CostV2OpeningVoucherWorkflow(c.driver,ref(item),ref(c.data.store(1)),ref(c.data.agent()),c.output);
             c.dependencies.add(receipts);var receipt=receipts.createRegular("10","10",LocalDate.now(ZoneId.of("Africa/Cairo")));
@@ -41,7 +42,7 @@ public final class CostV2ReceivingGapsTest {
     }
     @Test(dataProvider="missing",groups={"cost-v2","regular-receiving-gaps"})
     public void regularReceivingReplacementAndOutwardChain(String policy,String id)throws Exception{
-        CostV2OwnedCase.run(policy,"regular-receiving-"+id,c->{
+        CostV2OwnedCase.run(this,policy,"regular-receiving-"+id,c->{
             c.result.put("caseIds",List.of(id));var item=c.item("regular-receiving",0,0);
             var today=LocalDate.now(ZoneId.of("Africa/Cairo"));
             var receipt=new CostV2OpeningVoucherWorkflow(c.driver,ref(item),ref(c.data.store(1)),ref(c.data.agent()),c.output);

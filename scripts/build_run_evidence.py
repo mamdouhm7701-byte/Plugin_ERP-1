@@ -93,9 +93,12 @@ def build(results, matrix):
                 else: totals["unattributedFixtureMs"] += duration
                 all_intervals.append(times); fixture_intervals.append(times)
     coverage = []
+    tests_by_activity = defaultdict(list)
+    for test in tests:
+        tests_by_activity[test["activity"]].append(test)
     for screen in matrix:
         classes = {c.strip() for c in screen.get("classes", "").split(";") if c.strip()}
-        matching = [t for t in tests if t["activity"] == screen["activity"] and t["owner"] in classes]
+        matching = [t for t in tests_by_activity.get(screen["activity"], ()) if t["owner"] in classes]
         counts = Counter(t["status"] for t in matching)
         coverage.append({"activity": screen["activity"], "route": screen["route"],
                          "screen": screen.get("screen", ""), "matchingResults": len(matching),

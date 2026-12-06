@@ -1,0 +1,29 @@
+{
+  "origin": "http://test.plugin-erp.com:2346",
+  "scenario": "creation-order-sale-dates",
+  "policy": "LastPrice",
+  "runtime": "6c618542-51bf-4449-a92f-e536f5a9445f",
+  "case": "remaining-creation-order-sale-dates-896cbb0b-0f63-4108-80ff-1368d44e643a",
+  "classification": "PRE_SAVE_DRAFT_NET_BLOCKED",
+  "expectedDraftNet": "460.00",
+  "actualDraftNet": "0",
+  "financialCheckpointsCompleted": 0,
+  "cleanupIncomplete": false,
+  "rootCauseQualified": false,
+  "fullCasePassed": false,
+  "explanation": "SalesWorkflow.prepare failed in slWaitNet after native date selection and before save. This does not establish an inventory-cost mismatch. Do not weaken net/date assertions or claim a qualified fix.",
+  "proofs": [
+    {
+      "path": "CostCalculationV2/evidence/remaining-creation-order-sale-dates-896cbb0b-0f63-4108-80ff-1368d44e643a/result.json",
+      "sha256": "684b639421023a69611f81b4154b1f0fc7cb3476f4d3e3d8271283f3344a7daf"
+    },
+    {
+      "path": "CostCalculationV2/evidence/isolated-runtime-6c618542-51bf-4449-a92f-e536f5a9445f/result.json",
+      "sha256": "32c2d909c549736785f2914352cecf5708c9eded9984bb898299571d22a4e248"
+    },
+    {
+      "path": "target/cost-v2-isolated-runtime/6c618542-51bf-4449-a92f-e536f5a9445f/target/testng/testng-results.xml",
+      "sha256": "42b6f3de7c7854c165c1ccc88be95a49804b9e392ea05c12d3e403d007c3c2ed"
+    }
+  ]
+}

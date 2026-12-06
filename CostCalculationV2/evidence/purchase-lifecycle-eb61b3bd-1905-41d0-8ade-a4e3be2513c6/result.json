@@ -1,0 +1,15 @@
+{
+  "costPolicy": "PricesAverage",
+  "taxScope": "Taxable, controlled 15% recipe",
+  "errorType": "TimeoutException",
+  "differences": [],
+  "direct": true,
+  "businessStatus": "Incomplete \u2013 inspect completed checkpoints",
+  "transactions": [],
+  "steps": [],
+  "taxPolicy": "NetBased",
+  "executionScope": "Full purchase lifecycle",
+  "caseId": "COST-V2-PUR-LIFECYCLE-001",
+  "errorDetail": "timeout: Timed out receiving message from renderer: -0.001\n  (Session info: chrome=158.0.8127.89)\nBuild info: version: '4.38.0', revision: '6b412e825c*'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.12.1'\nDriver info: org.openqa.selenium.chrome.ChromeDriver\nCommand: [ea9e7b7d34c62be106045391a02687e9, get {url=http://test.plugin-erp.com:2346/#/login}]\nCapabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 158.0.8127.89, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: C:\\Users\\pcx\\AppData\\Local\\...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:53261}, goog:processID: 23768, networkConnectionEnabled: false, pageLoadStrategy: eager, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:53261/devtoo..., se:cdpVersion: 158.0.8127.89, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: ea9e7b7d34c62be106045391a02687e9",
+  "blockedChecks": []
+}

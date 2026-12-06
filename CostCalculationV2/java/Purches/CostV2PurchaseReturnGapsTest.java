@@ -8,7 +8,8 @@ import org.testng.Assert;
 import org.testng.annotations.*;
 
 /** Constant-price returns isolate quantity replacement/reversal from unresolved changed-cost rules. */
-public final class CostV2PurchaseReturnGapsTest {
+public final class CostV2PurchaseReturnGapsTest extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     @DataProvider public Object[][] valuationStudy()throws Exception{
         var rows=new ArrayList<Object[]>();
         for(String id:List.of("CV2-140","CV2-144"))
@@ -26,7 +27,7 @@ public final class CostV2PurchaseReturnGapsTest {
             c.snapshot(item,1,"before-return-valuation-study",indirect?"0":"20",indirect?"0":policy.equals("LastPrice")?"30":"20",id);
             var page=new PurchaseModulePage(c.driver);page.puLinkedReturn(source.id(),item.name());
             if(page.puLineReadOnly(item.name(),"الكمية")){blocked(c,"linked-return-study-quantity-unavailable",id);return;}
-            String marker="COST_V2_TEST-return-study-"+UUID.randomUUID().toString().substring(0,12);
+            String marker="QA-PU-return-study-"+UUID.randomUUID().toString().substring(0,12);
             page.puCapture(marker,c.data.store(1).id(),item.id(),"ReturnPurchases");page.puNotes(marker);page.puQuantity(item.name(),"4");
             var returned=save(c,page,marker,null);var stored=c.data.read(returned);c.result.put("returnValuationDocument",stored);
             Assert.assertEquals(returned.values().get("sourceTransactionId"),source.id(),"Native return must send the exact owned purchase source");
@@ -42,21 +43,21 @@ public final class CostV2PurchaseReturnGapsTest {
                     "reason",indirect?"Unreceived indirect purchase and source-linked return are persisted; whether inventory changes before a linked stock movement is observation, not an adopted stock-effect rule."
                             :"Source purchase price10 and returned quantity4 are checked after later purchase30. Inventory valuation basis (original source versus current cost) is recorded, not inferred as approved financial behavior.")));c.persist();
         };
-        if(id.equals("CV2-144"))CostV2OwnedCase.runIndirectPurchases(policy,"purchase-return-study-"+id,scenario);
-        else CostV2OwnedCase.run(policy,"purchase-return-study-"+id,scenario);
+        if(id.equals("CV2-144"))CostV2OwnedCase.runIndirectPurchases(this,policy,"purchase-return-study-"+id,scenario);
+        else CostV2OwnedCase.run(this,policy,"purchase-return-study-"+id,scenario);
     }
     @DataProvider public Object[][] remainingLimit()throws Exception{
         return CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"confirmed-purchase-return-limit","confirmed-purchase-return-final");
     }
     @Test(dataProvider="remainingLimit",groups={"cost-v2","confirmed-source-limits"})
     public void cumulativePurchaseReturnsCannotExceedSourceQuantity(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"confirmed-purchase-return-limit",c->{
+        CostV2OwnedCase.run(this,policy,"confirmed-purchase-return-limit",c->{
             String id="CV2-143";c.result.put("caseIds",List.of(id));var item=c.item("cumulative-purchase-return-limit",0,0);
             var source=new CostV2PurchaseGaps(c).create(item,"10","10",LocalDate.now(ZoneId.of("Africa/Cairo")));
             var original=c.data.read(source);var page=new PurchaseModulePage(c.driver);
             page.puLinkedReturn(source.id(),item.name());
             if(page.puLineReadOnly(item.name(),"الكمية")){blocked(c,"first-return-quantity-unavailable",id);return;}
-            String marker="COST_V2_TEST-return-limit-first-"+UUID.randomUUID().toString().substring(0,12);
+            String marker="QA-PU-return-limit-first-"+UUID.randomUUID().toString().substring(0,12);
             page.puCapture(marker,c.data.store(1).id(),item.id(),"ReturnPurchases");page.puNotes(marker);page.puQuantity(item.name(),"4");
             var partial=save(c,page,marker,null);var before=c.data.read(partial);
             Assert.assertEquals(partial.values().get("sourceTransactionId"),source.id(),"First partial return must retain the owned source");
@@ -64,7 +65,7 @@ public final class CostV2PurchaseReturnGapsTest {
             c.snapshot(item,1,"before-cumulative-return-excess","6","10",id);
             var identities=c.data.documentIdentities();page.puLinkedReturn(source.id(),item.name());
             if(page.puLineReadOnly(item.name(),"الكمية")){blocked(c,"second-return-quantity-unavailable",id);return;}
-            String excess="COST_V2_TEST-return-limit-excess-"+UUID.randomUUID().toString().substring(0,12);
+            String excess="QA-PU-return-limit-excess-"+UUID.randomUUID().toString().substring(0,12);
             page.puCapture(excess,c.data.store(1).id(),item.id(),"ReturnPurchases");page.puNotes(excess);
             boolean disabled=false;String feedback="";
             try {
@@ -97,12 +98,12 @@ public final class CostV2PurchaseReturnGapsTest {
     }
     @Test(dataProvider="returnSale",groups={"cost-v2","purchase-return-sale-chain"})
     public void purchaseReturnThenSaleHasOneStockEffectEach(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"purchase-return-sale-chain",c->{
+        CostV2OwnedCase.run(this,policy,"purchase-return-sale-chain",c->{
             String id="CV2-228";c.result.put("caseIds",List.of(id));var item=c.item("purchase-return-sale",0,0);
             var source=new CostV2PurchaseGaps(c).create(item,"20","10",LocalDate.now(ZoneId.of("Africa/Cairo")));
             var original=c.data.read(source);var page=new PurchaseModulePage(c.driver);page.puLinkedReturn(source.id(),item.name());
             if(page.puLineReadOnly(item.name(),"الكمية")){blocked(c,"purchase-return-line-unavailable",id);return;}
-            String marker="COST_V2_TEST-return-sale-"+UUID.randomUUID().toString().substring(0,12);
+            String marker="QA-PU-return-sale-"+UUID.randomUUID().toString().substring(0,12);
             page.puCapture(marker,c.data.store(1).id(),item.id(),"ReturnPurchases");page.puNotes(marker);page.puQuantity(item.name(),"5");
             var returned=save(c,page,marker,null);var returnedValues=c.data.read(returned);c.result.put("purchaseReturn",returnedValues);
             var lines=(List<?>)returnedValues.get("lines");Assert.assertEquals(lines.size(),1);var line=(Map<?,?>)lines.getFirst();
@@ -127,10 +128,10 @@ public final class CostV2PurchaseReturnGapsTest {
     }
     @Test(dataProvider="missing",groups={"cost-v2","purchase-return-cost-gaps"})
     public void linkedReturnQuantityReplacementAndOwnedReversal(String policy,String id)throws Exception{
-        CostV2OwnedCase.run(policy,"purchase-return-"+id,c->{
+        CostV2OwnedCase.run(this,policy,"purchase-return-"+id,c->{
             c.result.put("caseIds",List.of(id));var item=c.item("purchase-return",0,0);
             var source=new CostV2PurchaseGaps(c).create(item,"100","10",LocalDate.now(ZoneId.of("Africa/Cairo")));
-            var original=c.data.read(source);String marker="COST_V2_TEST-purchase-return-"+UUID.randomUUID().toString().substring(0,12);
+            var original=c.data.read(source);String marker="QA-PU-purchase-return-"+UUID.randomUUID().toString().substring(0,12);
             var page=new PurchaseModulePage(c.driver);page.puLinkedReturn(source.id(),item.name());
             if(page.puLineReadOnly(item.name(),"الكمية")){
                 blocked(c,"linked-return-quantity-unavailable",id);return;

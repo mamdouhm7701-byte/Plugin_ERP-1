@@ -20,7 +20,7 @@ final class StudioSelections {
         var result = new JSONArray();
         var organized = SuiteOrganization.entries(project);
         for (var entry : XmlSuiteCatalog.load(project).stream()
-                .filter(entry -> organized.containsKey(entry.path())).toList())
+                .filter(entry -> organized.containsKey(entry.path()) && !organized.get(entry.path()).optBoolean("studioHidden")).toList())
             result.put(
                     new JSONObject()
                             .put("path", entry.path())
@@ -29,7 +29,7 @@ final class StudioSelections {
                             .put("description", entry.description())
                             .put("remote", DesktopGitHubRequest.supported(entry.path())));
         for (var entry : StudioHrRun.entries(project).stream()
-                .filter(entry -> organized.containsKey(entry.path())).toList())
+                .filter(entry -> organized.containsKey(entry.path()) && !organized.get(entry.path()).optBoolean("studioHidden")).toList())
             result.put(new JSONObject()
                     .put("path", entry.path())
                     .put("label", entry.label())

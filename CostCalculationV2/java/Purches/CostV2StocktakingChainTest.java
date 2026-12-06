@@ -10,7 +10,8 @@ import org.json.JSONObject;
 import org.testng.annotations.*;
 
 /** Reuse count/adjustment workflow with caller-owned historical sources; closed audit is retained. */
-public final class CostV2StocktakingChainTest {
+public final class CostV2StocktakingChainTest extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     @DataProvider public Object[][] missing()throws Exception{
         var rows=new ArrayList<Object[]>();
         for(String id:List.of("CV2-057","CV2-117","CV2-118","CV2-184","CV2-231"))
@@ -20,7 +21,7 @@ public final class CostV2StocktakingChainTest {
     }
     @Test(dataProvider="missing",groups={"cost-v2","stocktaking-source-chains","retained-inventory-audit"})
     public void historicalSourceAndOwnedStocktakingHaveOneAdjustmentEach(String policy,String id)throws Exception{
-        CostV2OwnedCase.runNegativePolicy(policy,"count-chain-"+id,"None",c->{
+        CostV2OwnedCase.runNegativePolicy(this,policy,"count-chain-"+id,"None",c->{
             c.result.put("caseIds",List.of(id));boolean empty=id.equals("CV2-117"),negative=id.equals("CV2-118");
             var item=c.item("count-chain",negative?2:0,negative?10:0);var day=LocalDate.now(ZoneId.of("Africa/Cairo"));
             var purchases=new CostV2PurchaseGaps(c);String start="0",counted="5";BigDecimal knownCost=null;

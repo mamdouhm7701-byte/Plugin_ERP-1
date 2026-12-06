@@ -9,13 +9,14 @@ import org.testng.annotations.*;
 import org.testng.Assert;
 
 /** Functional historical-cost evidence: an already saved earlier sale is re-read after a later receipt. */
-public final class CostV2HistoricalCostReadTest {
+public final class CostV2HistoricalCostReadTest extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     @DataProvider public Object[][] creationDates()throws Exception{
         return CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"creation-order-sale-dates","creation-order-sale-terminal");
     }
     @Test(dataProvider="creationDates",groups={"cost-v2","creation-order-sale-dates"})
     public void backdatedSaleAndNativeDateEditsRetainCreationOrderCost(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"creation-order-sale-dates",c->{
+        CostV2OwnedCase.run(this,policy,"creation-order-sale-dates",c->{
             c.result.put("caseIds",List.of("CV2-038","CV2-039","CV2-090"));var item=c.item("creation-order-sale",0,0);
             var day=LocalDate.now(ZoneId.of("Africa/Cairo")).minusDays(4);var purchases=new CostV2PurchaseGaps(c);
             purchases.create(item,"100","10",day);purchases.create(item,"100","20",day.plusDays(2));
@@ -39,13 +40,13 @@ public final class CostV2HistoricalCostReadTest {
     }
     @Test(dataProvider="historicalTransfer",groups={"cost-v2","historical-transfer-date"})
     public void transferBetweenPurchasesUsesEarlierSourceCost(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"transfer-between-purchases",c->{
+        CostV2OwnedCase.run(this,policy,"transfer-between-purchases",c->{
             String id="CV2-131";c.result.put("caseIds",List.of(id));var destination=c.data.store(2);
             var values=c.data.itemValues();values.put("isTaxable",false);values.put("itemTax",0);
             values.put("stores",List.of(CostV2OwnedCase.stock(c.data.store(1),0,0),CostV2OwnedCase.stock(destination,0,0)));
             var item=c.data.fixture("historical-transfer","Items",values);var day=LocalDate.now(ZoneId.of("Africa/Cairo")).minusDays(2);
             var purchases=new CostV2PurchaseGaps(c);purchases.create(item,"10","10",day);purchases.create(item,"10","30",day.plusDays(2));
-            var transfer=new StoreTest.TransferWorkflow(c.driver,new TestSupport.WorkflowEntity(item.id(),item.name()),"COST_V2_TEST-");
+            var transfer=new StoreTest.TransferWorkflow(c.driver,new TestSupport.WorkflowEntity(item.id(),item.name()));
             c.dependencies.add(transfer);transfer.transfer(new TestSupport.WorkflowEntity(c.data.store(1).id(),c.data.store(1).name()),
                     new TestSupport.WorkflowEntity(destination.id(),destination.name()),"10",null,day.plusDays(1));
             var saved=transfer.readOwnedTransfer();c.result.put("backdatedTransfer",saved);
@@ -62,19 +63,19 @@ public final class CostV2HistoricalCostReadTest {
     }
     @Test(dataProvider="transferHistory",groups={"cost-v2","purchase-history-across-warehouses"})
     public void sourcePurchasePriceEditRecalculatesTransferredSale(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"source-price-transfer-sale",c->{
+        CostV2OwnedCase.run(this,policy,"source-price-transfer-sale",c->{
             String id="CV2-186";c.result.put("caseIds",List.of(id));var destination=c.data.store(2);
             var values=c.data.itemValues();values.put("isTaxable",false);values.put("itemTax",0);
             values.put("stores",List.of(CostV2OwnedCase.stock(c.data.store(1),0,0),CostV2OwnedCase.stock(destination,0,0)));
             var item=c.data.fixture("source-price-transfer","Items",values);var purchases=new CostV2PurchaseGaps(c);
             var purchase=purchases.create(item,"10","20",LocalDate.now(ZoneId.of("Africa/Cairo")));
-            var transfer=new StoreTest.TransferWorkflow(c.driver,new TestSupport.WorkflowEntity(item.id(),item.name()),"COST_V2_TEST-");
+            var transfer=new StoreTest.TransferWorkflow(c.driver,new TestSupport.WorkflowEntity(item.id(),item.name()));
             c.dependencies.add(transfer);transfer.transfer(new TestSupport.WorkflowEntity(c.data.store(1).id(),c.data.store(1).name()),
                     new TestSupport.WorkflowEntity(destination.id(),destination.name()),"4");
             var sales=new Invoice.SalesWorkflow(c.driver,new TestSupport.WorkflowEntity(item.id(),item.name()),
                     new TestSupport.WorkflowEntity(destination.id(),destination.name()),
                     new TestSupport.WorkflowEntity(c.data.customer().id(),c.data.customer().name()),
-                    new TestSupport.WorkflowEntity(c.data.agent(false).id(),c.data.agent(false).name()),"COST_V2_TEST-");
+                    new TestSupport.WorkflowEntity(c.data.agent(false).id(),c.data.agent(false).name()));
             c.dependencies.add(sales);var sale=sales.sell("1");c.result.put("destinationSaleBeforeSourceEdit",sales.readOwned(sale));
             c.snapshot(item,1,"source-before-price-edit","6","20",id);c.snapshot(item,2,"destination-before-source-edit","3","20",id);
             CostV2GapCasesTest.saleCost(c,sales.readOwned(sale),"1","20",id);
@@ -93,7 +94,7 @@ public final class CostV2HistoricalCostReadTest {
     }
     @Test(dataProvider="movedPurchase",groups={"cost-v2","purchase-date-dependent-sale"})
     public void movingSecondPurchaseAfterSaleRecalculatesHistoricalCost(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"purchase-moved-after-sale",c->{
+        CostV2OwnedCase.run(this,policy,"purchase-moved-after-sale",c->{
             String id="CV2-178";c.result.put("caseIds",List.of("CV2-007",id));var item=c.item("purchase-moved-after-sale",0,0);
             var day=LocalDate.now(ZoneId.of("Africa/Cairo")).minusDays(4);var purchases=new CostV2PurchaseGaps(c);
             var first=purchases.create(item,"10","10",day);var second=purchases.create(item,"10","30",day.plusDays(2));
@@ -125,7 +126,7 @@ public final class CostV2HistoricalCostReadTest {
     }
     @Test(dataProvider="sequences",groups={"cost-v2","incoming-source-traceability"})
     public void eachIncomingSourceMatchesSavedFunctionalHistory(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"incoming-source-identities",c->{
+        CostV2OwnedCase.run(this,policy,"incoming-source-identities",c->{
             String id="CV2-191";c.result.put("caseIds",List.of(id));var item=c.item("incoming-identities",0,0);
             var day=LocalDate.now(ZoneId.of("Africa/Cairo")).minusDays(1);var purchases=new CostV2PurchaseGaps(c);
             var first=purchases.create(item,"10","10",day);c.snapshot(item,1,"first-incoming","10","10",id);
@@ -147,7 +148,7 @@ public final class CostV2HistoricalCostReadTest {
     }
     @Test(dataProvider="sequences",groups={"cost-v2","historical-inward-delete-sale"})
     public void middleReceiptDeletionRecalculatesFollowingSale(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"middle-receipt-before-sale",c->{
+        CostV2OwnedCase.run(this,policy,"middle-receipt-before-sale",c->{
             String id="CV2-179";c.result.put("caseIds",List.of(id));var item=c.item("middle-receipt-sale",0,0);
             var day=LocalDate.now(ZoneId.of("Africa/Cairo")).minusDays(2);var purchases=new CostV2PurchaseGaps(c);
             var first=purchases.create(item,"10","10",day);var middle=purchases.create(item,"10","30",day.plusDays(1));
@@ -166,7 +167,7 @@ public final class CostV2HistoricalCostReadTest {
     }
     @Test(dataProvider="missing",groups={"cost-v2","historical-cost-stability"})
     public void laterPurchaseDoesNotRewriteEarlierDateCost(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"historical-cost-read",c->{
+        CostV2OwnedCase.run(this,policy,"historical-cost-read",c->{
             c.result.put("caseIds",List.of("CV2-194"));var item=c.item("historical-cost-read",0,0);
             var today=LocalDate.now(ZoneId.of("Africa/Cairo"));var purchases=new CostV2PurchaseGaps(c);
             var first=purchases.create(item,"100","10",today.minusDays(2));

@@ -142,4 +142,15 @@ public final class CostOracleTest {
         equal(beforeSale.quantity(), "150");
         equal(beforeSale.saleCost(), "0");
     }
+    @Test public void savedReturnDateChangeCannotRepriceOriginalSaleOrReorderReturn(){
+        for(var policy:Policy.values()){
+            var steps=replay(policy,List.of(move("first",1,Kind.RECEIPT,"10","10"),
+                    move("sale",2,Kind.ISSUE,"4",null),move("second",3,Kind.RECEIPT,"10","30"),
+                    new Movement("returned",LocalDate.of(2026,11,2),4,Kind.RETURN,n("1"),null)));
+            equal(steps.get(1).transactionCost(),"10");
+            equal(steps.getLast().transactionCost(),policy==Policy.LAST_PRICE?"30":"22.5");
+            equal(steps.getLast().after().quantity(),"17");
+            equal(steps.getLast().after().unitCost(),policy==Policy.LAST_PRICE?"30":"22.5");
+        }
+    }
 }

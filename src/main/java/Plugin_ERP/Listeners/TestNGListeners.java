@@ -209,6 +209,7 @@ public class TestNGListeners
     @Override
     public void onTestStart(ITestResult result) {
         testStartTime.set(System.currentTimeMillis());
+        Plugin_ERP.Util.BrowserRequestFailures.begin(WebDriverFactory.getDriver());
         Plugin_ERP.Util.FailureVideoRecorder.begin(
                 result.getTestClass().getName() + "." + result.getName());
         var scenarioMethod = result.getMethod().getConstructorOrMethod().getMethod();

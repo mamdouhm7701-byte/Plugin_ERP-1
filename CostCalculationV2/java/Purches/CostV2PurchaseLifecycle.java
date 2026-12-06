@@ -1,6 +1,5 @@
 package Purches;
 
-import CostCalculationV2.CostV2Session;
 import Plugin_ERP.BranchProfiles.*;
 import Plugin_ERP.BranchProfiles.BranchPolicies.*;
 import Plugin_ERP.Drivers.WebDriverFactory;
@@ -18,7 +17,8 @@ import org.testng.Assert;
 import org.testng.annotations.*;
 
 /** Focused purchase lifecycle using exact-dividing prices under the user-confirmed tax rules. */
-public final class CostV2PurchaseLifecycle {
+public final class CostV2PurchaseLifecycle extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     private Path currentOutput;
     private List<Map<String, Object>> transactions;
     private TaxPolicy currentTax;
@@ -69,7 +69,7 @@ public final class CostV2PurchaseLifecycle {
     @SuppressWarnings("unchecked")
     public void createEditItemsDatesAndDelete(String cost, TaxPolicy tax, boolean direct) throws Exception {
         boolean linkedOnly = linkedReceiptOnly(direct);
-        CostV2Session.requireVersion();
+
         Path project = Path.of("").toAbsolutePath().normalize();
         Path output = project.resolve("CostCalculationV2/evidence/purchase-lifecycle-" + UUID.randomUUID());
         Files.createDirectories(output);
@@ -96,33 +96,37 @@ public final class CostV2PurchaseLifecycle {
         PurchaseTestData data = null;
         PurchaseModulePage page = null;
         BranchProfile owned = null;
+        CostScenarioSettings settingsSteps=null;
+        BranchProfileScope ownedScope=null;
         StoreTest.CostV2OpeningVoucherWorkflow linkedReceipt=null;
         Throwable problem = null;
         try {
-            driver = CostV2Session.open();
+            driver = Plugin_ERP.Drivers.WebDriverFactory.getDriver();
             var original = BranchProfileReader.capture(driver, Duration.ofSeconds(45));
             result.put("originalBranchId", original.branchId());
+            CostRunExplanation.describe(original,tax,cost,direct,taxable,output,result,false);
             {
-                owned = BusinessBranchPreparation.prepareCostV2(driver,
-                        new BusinessRunRequest(ActivityType.PUBLIC, DiscountLevel.TRANSACTION, tax,
-                                StocktakingMethod.PERIODIC, false), project, output,
+                settingsSteps = CostScenarioSettings.open(this,
+                        new BusinessRunRequest(original.activityType(), original.discountLevel(), tax,
+                                original.stocktakingMethod(), Boolean.parseBoolean(System.getProperty("business.additionalTax","false"))),
                         Map.of("costPricePolicy", cost, "immediatelyUpdateItemBalanceOnSales", direct,
-                                "immediatelyUpdateItemBalanceOnPurch", direct));
+                                "immediatelyUpdateItemBalanceOnPurch", direct),output);
+                owned=BranchProfileScope.currentOrSelected().orElseThrow();
                 result.put("ownedBranch", owned.name());
-                driver.navigate().refresh();
-                BranchProfileReader.capture(driver, Duration.ofSeconds(45));
-                BranchSessionSelector.select(driver, owned);
-                CostV2Session.requireAutomaticPostingDisabled(driver);
+
             }
-            var policy = (Map<String, Object>) Plugin_ERP.Util.VueComponentAccess.execute(driver,
-                    "const b=erpVue.root().$store.getters['app/currentBranch'];return {cost:b.costPricePolicy,tax:b.taxPolicy,direct:b.immediatelyUpdateItemBalanceOnPurch};");
-            Assert.assertEquals(policy.get("cost"), cost);
-            Assert.assertEquals(policy.get("tax"), tax.code());
-            Assert.assertEquals(policy.get("direct"), direct);
+            new WebDriverWait(driver,Duration.ofSeconds(30)).until(d->{
+                var value=(Map<String,Object>)Plugin_ERP.Util.VueComponentAccess.execute(d,
+                    "const b=erpVue.root()?.$store?.getters['app/currentBranch'];return b?{cost:b.costPricePolicy,tax:b.taxPolicy,direct:b.immediatelyUpdateItemBalanceOnPurch}:null;");
+                return value!=null&&cost.equals(value.get("cost"))&&tax.code().equals(value.get("tax"))
+                        &&Boolean.valueOf(direct).equals(value.get("direct"));
+            });
+            result.put("discountLevel",original.discountLevel().code());
+            result.put("taxRate",taxable?15:0);
+            CostRunExplanation.attach(original,tax,cost,direct,taxable,output,result);
             String journal = UUID.randomUUID().toString().substring(0, 12);
             result.put("journal", journal);
-            data = new PurchaseTestData(driver, journal, "COST_V2_TEST-");
-            data.beginScenario();
+            data = this.data;
             var supplier = new PurchaseFixtureDefinitions(data).supplier(taxable);
             var agent = data.agent();
             var store = data.store(1);
@@ -133,8 +137,8 @@ public final class CostV2PurchaseLifecycle {
             var b = zeroItem(data, "b");
             var c = zeroItem(data, "c");
             snapshot(data, output, result, a, "before", "0", "0", differences, steps);
-            String firstMarker = "COST_V2_TEST-lifecycle-first-" + journal;
-            String secondMarker = "COST_V2_TEST-lifecycle-second-" + journal;
+            String firstMarker = "QA-PU-lifecycle-first-" + journal;
+            String secondMarker = "QA-PU-lifecycle-second-" + journal;
             var first = create(page, data, a, supplier, agent, firstMarker, "10", "10", today.minusDays(2));
             snapshot(data, output, result, a, "create-first", direct ? "10" : "0", direct ? "10" : "0", differences, steps);
             var second = create(page, data, a, supplier, agent, secondMarker, "10", "30", today.minusDays(1));
@@ -210,7 +214,7 @@ public final class CostV2PurchaseLifecycle {
             if(!direct) {
                 var linkedItem=zeroItem(data,"linked-receipt");
                 snapshot(data,output,result,linkedItem,"before-linked-purchase","0","0",differences,steps);
-                var source=create(page,data,linkedItem,supplier,agent,"COST_V2_TEST-linked-"+journal,"10","20",today);
+                var source=create(page,data,linkedItem,supplier,agent,"QA-PU-linked-"+journal,"10","20",today);
                 snapshot(data,output,result,linkedItem,"after-indirect-purchase","0","0",differences,steps);
                 var sourceRead=data.read(source);
                 page.puOpenLinkedReceipt(supplier.name(),sourceRead.get("code").toString(),source.id());
@@ -247,6 +251,7 @@ public final class CostV2PurchaseLifecycle {
             if (driver != null && data != null)
                 Files.write(output.resolve("failure.png"), ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES));
         } finally {
+            CostRunExplanation.completed(output,result,steps,problem);
             Files.writeString(output.resolve("result.json"), new JSONObject(result).toString(2));
             boolean dependenciesCleared=true;
             if(linkedReceipt!=null) try {linkedReceipt.close();}
@@ -257,14 +262,15 @@ public final class CostV2PurchaseLifecycle {
                 if(problem==null)problem=cleanup;
             }
             if (data != null && dependenciesCleared) {
-                try { data.close(); result.put("cleanup", "Completed"); }
+                try { data.journal(); result.put("cleanup", "Original class cleanup"); }
                 catch (Throwable cleanup) { System.setProperty("costv2.cleanup.incomplete", "true"); result.put("cleanup", "Retained owned journal"); result.put("cleanupDetail", redact(cleanup.getMessage())); if (problem == null) problem = cleanup; }
             }
             if (owned != null && driver != null) {
-                try { BusinessBranchPreparation.cleanupCostV2(driver, project, owned, output); result.put("branchCleanup", "Completed"); }
+                try { if(settingsSteps!=null)settingsSteps.close(); result.put("branchCleanup", "Completed"); }
                 catch (Throwable cleanup) { System.setProperty("costv2.cleanup.incomplete", "true"); result.put("branchCleanup", "Retained with recovery evidence"); result.put("branchCleanupDetail", redact(cleanup.getMessage())); if (problem == null) problem = cleanup; }
             }
-            if (driver != null) WebDriverFactory.quitDriver(driver);
+            if(ownedScope!=null)ownedScope.close();
+            if (driver != null) {}
             Files.writeString(output.resolve("result.json"), new JSONObject(result).toString(2));
             System.out.println("Cost V2 lifecycle evidence: " + project.relativize(output));
         }

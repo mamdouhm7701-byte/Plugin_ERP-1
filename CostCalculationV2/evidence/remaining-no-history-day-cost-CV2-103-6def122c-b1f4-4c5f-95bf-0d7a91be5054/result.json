@@ -1,0 +1,58 @@
+{
+  "costPolicy": "LastPrice",
+  "discountLevel": "TRANSACTION",
+  "transferAcceptanceRequired": false,
+  "codeFingerprintEvidence": "target/run/code-fingerprint.json",
+  "differences": [],
+  "ownedBranchProfile": "business-cf66f9917732ee7e",
+  "dayCostBasis": "New owned item, no incoming transaction, zero opening quantity, explicitly configured warehouse cost17 before transaction",
+  "steps": [
+    {
+      "phase": "saved-sale-cost",
+      "actualUnitCost": 17,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": 17,
+      "actualCOGS": 17,
+      "caseIds": ["CV2-103"],
+      "documentId": "cba8ce92a4560c0b",
+      "expectedCOGS": 17
+    },
+    {
+      "phase": "no-history-day-final",
+      "derivedInventoryValue": 17,
+      "itemId": "b86837abdee3127c",
+      "actualUnitCost": 17,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "17",
+      "actualQuantity": 1,
+      "expectedQuantity": "1",
+      "caseIds": ["CV2-103"],
+      "warehouse": 1
+    }
+  ],
+  "taxPolicy": "NetBased",
+  "journal": "1071887b-aaa",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-03: continue isolated cost execution at http://test.plugin-erp.com:2346/#/login after reported cost deployment; preserve isolation, no integration.",
+    "v2Qualified": false,
+    "verificationTarget": "http://test.plugin-erp.com:2346",
+    "origin": "http://test.plugin-erp.com:2346",
+    "deploymentQualification": "User reports expected deployment; runtime behavior and engine/version confirmation remain separate evidence",
+    "deploymentContext": "user-reported-cost-deployment-20261203-port2346",
+    "integrationAuthorized": false
+  },
+  "scenario": "no-history-day-cost-CV2-103",
+  "cleanup": "Dependencies retained",
+  "ownedBranchId": "8eca472c9da0938a",
+  "sourceWorkspace": "G:\\مشاريعى\\Plugin_ERP",
+  "directPurchases": true,
+  "branchCleanup": "Retained",
+  "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\beb2a84b-372b-4cf0-b402-cd2e9383cabc",
+  "caseIds": ["CV2-103"],
+  "runEvidence": "target/run",
+  "directSales": true,
+  "purchaseCostsEnabled": false,
+  "negativeItemBalancePolicy": "None",
+  "status": "Scoped numerical checks matched"
+}

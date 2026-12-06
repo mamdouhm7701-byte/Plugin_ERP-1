@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="01 — الشراء والتكلفة الأساسية والوحدات" parallel="none" data-provider-thread-count="1">
+  <test name="COST-V2-E2E-SMOKE-001">
+    <classes>
+      <class name="Purches.CostV2PurchaseSmoke">
+        <methods>
+          <include name="purchaseThenSaleHasExpectedCostAndBalance" />
+          <include name="purchaseSaleAndReturnUseTodayCost" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Cost and stock purchase lifecycle">
+    <classes>
+      <class name="Purches.CostV2PurchaseLifecycle">
+        <methods>
+          <include name="createEditItemsDatesAndDelete" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Sales quantity price date and deletion cost lifecycle">
+    <classes>
+      <class name="Purches.CostV2RemainingCasesTest">
+        <methods>
+          <include name="editSaleQuantityPriceDatesAndDelete" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Latest purchase quantity price and line mutations">
+    <classes>
+      <class name="Purches.CostV2RemainingCasesTest">
+        <methods>
+          <include name="latestPurchaseQuantityPriceAndLines" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Rejected purchase inputs preserve stock and cost">
+    <classes>
+      <class name="Purches.CostV2RemainingCasesTest">
+        <methods>
+          <include name="rejectedPurchaseInputsPreserveCostAndStock" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Sales return edit cumulative full and deletion lifecycle">
+    <classes>
+      <class name="Purches.CostV2RemainingCasesTest">
+        <methods>
+          <include name="returnQuantityCumulativeFullAndDeletion" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Fractional quantity and free purchase cost">
+    <classes>
+      <class name="Purches.CostV2RemainingCasesTest">
+        <methods>
+          <include name="fractionalAndFreePurchase" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Middle purchase edit and deletion gaps">
+    <classes>
+      <class name="Purches.CostV2GapCasesTest">
+        <methods>
+          <include name="middlePurchaseEdit" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Independent item histories in purchase lines">
+    <classes>
+      <class name="Purches.CostV2GapCasesTest">
+        <methods>
+          <include name="purchaseLinesRemainIndependent" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Discarded price edit and recreated purchase identity">
+    <classes>
+      <class name="Purches.CostV2GapCasesTest">
+        <methods>
+          <include name="discardedPurchaseEdit" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Sale after two differently priced purchases">
+    <classes>
+      <class name="Purches.CostV2GapCasesTest">
+        <methods>
+          <include name="saleAfterTwoPurchases" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Sale consumes the entire owned balance">
+    <classes>
+      <class name="Purches.CostV2GapCasesTest">
+        <methods>
+          <include name="sellEntireBalance" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Linked return original and remaining limits">
+    <classes>
+      <class name="Purches.CostV2GapCasesTest">
+        <methods>
+          <include name="rejectReturnAboveOriginalAndRemaining" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Middle purchase deletion without replaying edit">
+    <classes>
+      <class name="Purches.CostV2GapCasesTest">
+        <methods>
+          <include name="middlePurchaseDeletion" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Deleted purchase recreated with a new identity">
+    <classes>
+      <class name="Purches.CostV2GapCasesTest">
+        <methods>
+          <include name="recreatedPurchase" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Double save creates one owned purchase">
+    <classes>
+      <class name="Purches.CostV2GapCasesTest">
+        <methods>
+          <include name="doubleSaveCreatesOnePurchase" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Item display name preserves financial history">
+    <classes>
+      <class name="Purches.CostV2GapCasesTest">
+        <methods>
+          <include name="itemDisplayNamePreservesFinancialHistory" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Non stock documents preserve purchased cost">
+    <classes>
+      <class name="Purches.CostV2GapCasesTest">
+        <methods>
+          <include name="nonStockDocumentsPreservePurchasedCost" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Linked purchase return quantity and owned reversal gaps">
+    <classes>
+      <class name="Purches.CostV2PurchaseReturnGapsTest">
+        <methods>
+          <include name="linkedReturnQuantityReplacementAndOwnedReversal" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Regular receiving replacement and outward chain gaps">
+    <classes>
+      <class name="Purches.CostV2ReceivingGapsTest">
+        <methods>
+          <include name="regularReceivingReplacementAndOutwardChain" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Historical purchase price edit after sale">
+    <classes>
+      <class name="Purches.CostV2GapCasesTest">
+        <methods>
+          <include name="purchasePriceEditAfterSale" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Repeated exact owned purchase deletion">
+    <classes>
+      <class name="Purches.CostV2GapCasesTest">
+        <methods>
+          <include name="repeatedOwnedDeleteDoesNotReverseStockTwice" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Fractional secondary unit purchase">
+    <classes>
+      <class name="Purches.CostV2PurchaseUnitsTest">
+        <methods>
+          <include name="fractionalCartonPurchaseNormalizesQuantityAndCostOnce" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Purchase warehouse replacement">
+    <classes>
+      <class name="Purches.CostV2GapCasesTest">
+        <methods>
+          <include name="purchaseWarehouseReplacementMovesStockOnce" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Purchase return followed by sale">
+    <classes>
+      <class name="Purches.CostV2PurchaseReturnGapsTest">
+        <methods>
+          <include name="purchaseReturnThenSaleHasOneStockEffectEach" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Saved purchase equivalent unit replacement">
+    <classes>
+      <class name="Purches.CostV2PurchaseUnitsTest">
+        <methods>
+          <include name="savedCartonsReplacedByExplicitEquivalentPieces" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Indirect receipt sale and later movement gaps">
+    <classes>
+      <class name="Purches.CostV2IndirectChainGapsTest">
+        <methods>
+          <include name="receiptSaleAndFollowingMovementPreserveSourceQuantity" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Item master opening deletion after receiving">
+    <classes>
+      <class name="Purches.CostV2ReceivingGapsTest">
+        <methods>
+          <include name="linkedReceiptPreventsDeletingItemMasterOpening" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Conditional native saved sale item replacement">
+    <classes>
+      <class name="Purches.CostV2GapCasesTest">
+        <methods>
+          <include name="savedSaleItemReplacementReversesOriginalAndUsesReplacementCost" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Confirmed remaining purchase receiving limit">
+    <classes>
+      <class name="Purches.CostV2ConfirmedRulesTest">
+        <methods>
+          <include name="receivingCannotExceedRemainingPurchaseQuantity" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Confirmed manufacturing raw balance limit">
+    <classes>
+      <class name="Purches.CostV2ConfirmedRulesTest">
+        <methods>
+          <include name="insufficientRawRejectsEntireManufacturing" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Confirmed document creation order">
+    <classes>
+      <class name="Purches.CostV2ConfirmedRulesTest">
+        <methods>
+          <include name="sameDatePurchaseOrderUsesCreationSequence" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Confirmed cumulative purchase return limit">
+    <classes>
+      <class name="Purches.CostV2PurchaseReturnGapsTest">
+        <methods>
+          <include name="cumulativePurchaseReturnsCannotExceedSourceQuantity" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Confirmed indirect purchase linked receipt deletion guard">
+    <classes>
+      <class name="Purches.CostV2LinkedSourceGuardTest">
+        <methods>
+          <include name="linkedReceivingPreventsDeletingItsIndirectPurchaseInvoice" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Changed unit factor preserves historical base units">
+    <classes>
+      <class name="Purches.CostV2PurchaseUnitsTest">
+        <methods>
+          <include name="changedMajorUnitFactorPreservesEarlierBaseUnitsAndUsesNewFactorOnce" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="BOM definition and historical manufacturing study">
+    <classes>
+      <class name="Purches.CostV2MasterHistoryStudyTest">
+        <methods>
+          <include name="changedBomDefinitionUsesNewConsumptionWithoutInventingHistoricalRecalculation" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Source-linked purchase return valuation behavior">
+    <classes>
+      <class name="Purches.CostV2PurchaseReturnGapsTest">
+        <methods>
+          <include name="observeChangedCostAndUnreceivedIndirectPurchaseReturnValuation" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+</suite>

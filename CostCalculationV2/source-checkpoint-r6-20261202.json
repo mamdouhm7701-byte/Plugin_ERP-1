@@ -1,151 +1,214 @@
 {
-  "createdAtUtc": "2026-12-02T21:40:03.678322+00:00",
-  "scope": "User-confirmed r6 cost preparation and isolated ordinary-Test verification",
+  "createdAtUtc": "2026-12-05T13:36:18.154105+00:00",
+  "scope": "User-confirmed r6 isolated cost execution at the explicitly configured deployment target",
   "baselineAdvanced": false,
   "lastObservedHead": "6b70fe100c416bf90499616958cef8e3afb51045",
   "headReverified": false,
   "gitOperationsUsed": false,
   "sourceSha256": {
-    "CostCalculationV2/CONTINUATION_R6.md": "4dd63104c255a7996995c487cb0e28ef399163f21b8bc796484d323e01407279",
-    "CostCalculationV2/MANUAL_TEST_CASES.html": "63a709c93b404e04ac196b49639df699b1ae26698bd2680db3e49809b7fd25ff",
-    "CostCalculationV2/Start-CostV2-Preparation.ps1": "4f23c384c9dd9978e7d280bf3718be85223a2a23de791eb3c3eb361e95227903",
+    "CostCalculationV2/CONTINUATION_R6.md": "670348c833e891ef5d9f7f015fdeb22e355ab524aec1428c22f1a3dae285e3ae",
+    "CostCalculationV2/MANUAL_TEST_CASES.html": "77221facfece4e21b1ee6f17bacc69afe5861ca3acbf83421784043e28d74716",
+    "CostCalculationV2/Start-CostV2-Preparation.ps1": "5fff4bd10c1363045b66003a5e07bb5435cff2c738bd749a2e5172c0d74eeb12",
+    "CostCalculationV2/automation-deferrals.json": "f72a4c64af8933cb86579c57416c71bde3b3715488a1cb0ca85adbb3161c8984",
     "CostCalculationV2/build_html.py": "078b61adc819c409fb51e8118d645e7ec0df2c172852b4dd042c57968aca77b7",
-    "CostCalculationV2/catalog.json": "12cd0646f67fe28a0a0bb0870f81cc01cf23870bda0fb4ddeb08f5faa6022680",
-    "CostCalculationV2/checkpoint_r6.py": "a0e70b7a717c94a1c73297bb54cc8d8c70e4c918fd9c2e7e064685a2640f3e60",
+    "CostCalculationV2/catalog.json": "db77349b57f8d6f49b08ab84971a6bc6091e4a92f5eec719fdd870c1936de841",
+    "CostCalculationV2/checkpoint_r6.py": "8e73b03ffba6ff47ba7e1280c7ad8e9f600199fe7f149eb40a4af0c8ed86f193",
     "CostCalculationV2/confirmed-rules-20261202.json": "3444c317830db912c8d3a23806e9277464fdf8dcd2bdcd1ef98ad250edd2346d",
-    "CostCalculationV2/cost-stock-v2-testng.xml": "33d48a782a2daafd09cfc43e3a11bfc8811dbdebc09d2143c578a3fb2ad52e1a",
-    "CostCalculationV2/evidence/execution-exclusions-r6.json": "3eface40d3adc907f72da70dea89d6a6801dfd77f19ad084744d2b3ea420e57f",
-    "CostCalculationV2/java/CostCalculationV2/BranchLockProbe.java": "43b71f2a59ea0b1024e5b110773d47755c9ae6161a70da402eb00645785cfb01",
-    "CostCalculationV2/java/CostCalculationV2/CostBehaviorDiscovery.java": "7e2345cbbdb57ae65ae53d90623f087f2a59607203943e45fdd04d65550450ad",
+    "CostCalculationV2/continuation-policy.json": "156f16d50fd4e5058e9117287f03a9f4dc4214e351342a3828945bfa1b55e6b9",
+    "CostCalculationV2/cost-stock-v2-testng.xml": "bba97f14202f46b1c53d1a72b2c732786fd986ef6e7906bd6e2f9963e811fd53",
+    "CostCalculationV2/current_progress.py": "a6dc4d6b1450b2375723659a88e3c7269b30d2a2fc149bd4427ee3d69be21b7c",
+    "CostCalculationV2/design_details.py": "1a77e48226057ee6b18ed6898d0183f99759bffe427e4b0ce968b23448c2269b",
+    "CostCalculationV2/evidence/execution-exclusions-r6.json": "07d6a6e5f7d85fb293d977ee85709710be6f979b033f66b04e54d50fd2249978",
+    "CostCalculationV2/generate_descriptions.py": "872d34d612d46f9664df98570a44c2306a37562ee5c7cca729e01d30f4edf3d4",
+    "CostCalculationV2/java/CostCalculationV2/BranchLockProbe.java": "0a06bc1096f61e82fed8bea9336e9443db3a84e4980c90d58275e24212fcca7a",
+    "CostCalculationV2/java/CostCalculationV2/CostIntegrityOracle.java": "31f4c607a2e5387383cae899937ad5a71d317ac258b6527d7db42efd74cbf4b7",
+    "CostCalculationV2/java/CostCalculationV2/CostIntegrityOracleTest.java": "4be5a440f828bb571449a060eadefcacb140fe799db2cf8fc8b1a665029806aa",
     "CostCalculationV2/java/CostCalculationV2/CostOracle.java": "6f33c0146cc35eecf7db59e1c635df406031a29d614e75bfe13c94ae1cc5f078",
-    "CostCalculationV2/java/CostCalculationV2/CostOracleTest.java": "81b78d676bc33d903592daf40366cc9b3ac003c8a7fda6eb1cf44d300ab22e73",
-    "CostCalculationV2/java/CostCalculationV2/CostScreenDiscovery.java": "373e6235e6b6b40d7fead7384f9d4212ca72cbbb3bdec73b0a7a4bdc7a7a755b",
-    "CostCalculationV2/java/CostCalculationV2/CostV2Session.java": "11d5e1ff7c7bba50816f8802978a48329032ecc3b1adea3cd3cd1db7e3a567b1",
-    "CostCalculationV2/java/CostCalculationV2/OpeningInitializationOracleTest.java": "4f1bd8ee87ead3f0b2cab7427227caaed307a9879ee6cd40414ca02bfeb1a11f",
-    "CostCalculationV2/java/Invoice/CostV2ReturnLimits.java": "387aa8bfcd14b5f6555da9d61f9664750af5742ba879ba3e49fb40fa8f1e1aed",
-    "CostCalculationV2/java/Invoice/CostV2SalesEdits.java": "24fe7e1f982edad639fc82c34d66e1ef055b47bca5fcab90aa91b25abf7ea349",
-    "CostCalculationV2/java/Invoice/CostV2SalesPrefixTest.java": "745a60bcd8b38f808d50811987a41cc0eb927ddf218e5fe64bfa5c7bda7e3f2e",
-    "CostCalculationV2/java/Purches/CostV2BranchIsolationTest.java": "541507e1cfb4478c062ad9b6c0534e17af119a3cf61cf91975bf0368bf864b4a",
-    "CostCalculationV2/java/Purches/CostV2BranchPolicyStudyTest.java": "f9b8f6e2e1626463feb5bf8a338d448603f8dcc6dc356252cd3bd14077c5ee16",
-    "CostCalculationV2/java/Purches/CostV2ChainedTransfers.java": "cf600fcd35e4cb0c28c95bd24c7a6afb5f1938aa7e4280d584e18a56f1f05c86",
-    "CostCalculationV2/java/Purches/CostV2ClosedPeriodTest.java": "19b40c5dcb3bb91703e1baedec6260a94a28745434410e7d5ef20d8970196d4e",
-    "CostCalculationV2/java/Purches/CostV2ConfirmedDeletionTest.java": "5594d5a98a8b8484d71766d79c1279f7ef749225179f9de6672db4687f6cccee",
-    "CostCalculationV2/java/Purches/CostV2ConfirmedRulesTest.java": "0bd597e91f366ee6e90ee579ded41b05db93a01882bf22059a204daa83458d7a",
-    "CostCalculationV2/java/Purches/CostV2CountReplacementTest.java": "04aba987dc58c47041c6056f09424404de429236aa904f4ef9cd616d77126a25",
-    "CostCalculationV2/java/Purches/CostV2DateBehaviorStudyTest.java": "1326fca3656794ca354726e76e045918584cb887691fbfa639f9cac74da2f990",
-    "CostCalculationV2/java/Purches/CostV2DuplicatePurchaseLinesTest.java": "337249d27e6a56ac312ba5852ededff641256ad2b64d3f0b813c31a50473ad8a",
-    "CostCalculationV2/java/Purches/CostV2ExecutionIndex.java": "ba14dcdfe602a0d6bf4d3ba604373f26bcb0dc24558b84361e9263e20f66cc47",
-    "CostCalculationV2/java/Purches/CostV2ExecutionIndexTest.java": "f3f0760e01b84086a35264ddab2348de86fac4a575fec9cce3238c30f8a2ecdc",
+    "CostCalculationV2/java/CostCalculationV2/CostOracleTest.java": "9de9c42a7dd04c428329844bd76fd198d4018e87819d9cd3d2f1c693f4ce9423",
+    "CostCalculationV2/java/CostCalculationV2/OpeningInitializationOracleTest.java": "9402573843788b96f351ada14dc09f447c038d74f80ac50fbe3a4a590d0f07c3",
+    "CostCalculationV2/java/Invoice/CostV2ReturnLimits.java": "9f1ab24fbf5c21086da6b30e147f3c8f32b731baceec3310b85490dfcf1bc754",
+    "CostCalculationV2/java/Invoice/CostV2SalesEdits.java": "4523e73dba6046a1c63d370f8890d0b3dcfc1d68d539764d93eae6cc6d3e353f",
+    "CostCalculationV2/java/Invoice/CostV2SalesPrefixTest.java": "0590c74120a340787f6b940c7de05aa032543708e19fe6ca533e15704df0a144",
+    "CostCalculationV2/java/Purches/CostScenarioSettings.java": "23a049e5aa5c3b075d2b0b301841a849f357a51535d3180645a736936249730a",
+    "CostCalculationV2/java/Purches/CostScenarioSettingsTest.java": "4b9663e17280fc65d42cd8299bdf47a2d86509847cf40cb09a226d5bd7df4694",
+    "CostCalculationV2/java/Purches/CostStockCheckpoint.java": "402d6ed25650d235948025e0dd2b13f52d315095874546ad9ad3925629f239cc",
+    "CostCalculationV2/java/Purches/CostStockCheckpointTest.java": "c28981e97435e97d7020e5c1b284083cefe6049a111b9cbd318e8f486042259b",
+    "CostCalculationV2/java/Purches/CostV2BranchIsolationTest.java": "464fdff7b8899d70c8bad5763afafdf493b522d0cf28504773ffb02f3c963388",
+    "CostCalculationV2/java/Purches/CostV2BranchPolicyStudyTest.java": "cf27c6d622dcf18d763dc92dbde3cdbc534ba5ad9b45443fc01398d5690570a8",
+    "CostCalculationV2/java/Purches/CostV2ChainedTransfers.java": "89d18a69f605e00ef983760c3b6a76235773bbf585ceb12c51b0766a04ccdaa3",
+    "CostCalculationV2/java/Purches/CostV2ClassFixturesTest.java": "f2a45892fa88eb1ab68795095423467df60564ee14ee8d2590c26780fa43d500",
+    "CostCalculationV2/java/Purches/CostV2ClosedPeriodTest.java": "511e28cee96c4a9aca511361f3b9fe5357e3ead772a8d51abc35f86a7d34085c",
+    "CostCalculationV2/java/Purches/CostV2ConfirmedDeletionTest.java": "41920e37ff111db59bd1b4d75dc957f12eee93fa1f44ebcff400ee62961416fc",
+    "CostCalculationV2/java/Purches/CostV2ConfirmedRulesTest.java": "fb86201d02ace410c113f841e63031fbb6d982c7f814e19323491daaa656d22b",
+    "CostCalculationV2/java/Purches/CostV2CountReplacementTest.java": "708a36e5854995ac2422e5e0f0fc4a959dcf44dc5fdbcb6ecc43a0467d33bdd1",
+    "CostCalculationV2/java/Purches/CostV2DateBehaviorStudyTest.java": "86a05d457154d6450514fc62df6d3581cdc3725228a57894c0f61589dc7a7d26",
+    "CostCalculationV2/java/Purches/CostV2DuplicatePurchaseLinesTest.java": "401f9b8ff42ea079e8d26bb401c6defb0a9047cb97e3742ebf1d3f47dc8f636a",
+    "CostCalculationV2/java/Purches/CostV2ExecutionIndex.java": "3d575e8dceccf0dcbc654612be7772ecd86aea91862d8f2ad660add0056754d3",
+    "CostCalculationV2/java/Purches/CostV2ExecutionIndexTest.java": "15295de4e10edab0221284f00f864e83652b0e9eee2762dd23f9dd21652be2fe",
     "CostCalculationV2/java/Purches/CostV2FixturePrefixTest.java": "bba556cc7a8d456c4f8af12d3548fc165c4bcb095b4029473534823b378d0a52",
-    "CostCalculationV2/java/Purches/CostV2GapCasesTest.java": "a8dd27992353d0a5fa61d7164e4155b6395003cce77f048916abb67d00499921",
-    "CostCalculationV2/java/Purches/CostV2HistoricalCostReadTest.java": "d538f994967fa5fb9875dfa63dc509d016b4b11fe4787634df7bb96c8535dde2",
-    "CostCalculationV2/java/Purches/CostV2HistoryReportGapsTest.java": "d677c0af62cfaf1b099073f768de2e2029d1ff727fd48ec02c8e428ee8465dc3",
-    "CostCalculationV2/java/Purches/CostV2IndirectChainGapsTest.java": "2e964146e27b052571d341f3734220080a2bec3ec13e186968aa76caea497272",
-    "CostCalculationV2/java/Purches/CostV2IndirectSalesTest.java": "b737b5ea0b3d1dac5b049524a3b06dd4986abe8d67d157312cd8f2a146ccc95c",
-    "CostCalculationV2/java/Purches/CostV2ItemMetadata.java": "baa195f014c0a5f70506c940374a5041eb76f8e1b5df3ac8aebfba37a2511c39",
-    "CostCalculationV2/java/Purches/CostV2LatestPurchase.java": "246c4bbb5598bbab0390b3e330eee09ac8e8cbd06eeabb215d83b5e9a7a38ac9",
-    "CostCalculationV2/java/Purches/CostV2LinkedSourceGuardTest.java": "dad53a39a496851c71f05500368425abe37155216afe61fe93cecc76c6bea5ac",
-    "CostCalculationV2/java/Purches/CostV2ManufacturingGapsTest.java": "50a3a3e5c6686a9e055e739b63457d438c88b925ef98997600b72efddfc26d64",
-    "CostCalculationV2/java/Purches/CostV2ManufacturingIntegrationTest.java": "38871582dfbb56fb30c3b119f6d799728bd488bb6147bd55a604908c5f5e3f55",
-    "CostCalculationV2/java/Purches/CostV2MasterHistoryStudyTest.java": "07c1adb8eaa27c75d8d248057da03c00457f5bc39e9c19a04ccebcda030f1242",
-    "CostCalculationV2/java/Purches/CostV2NativeItemCost.java": "4b9571029685c635e75c0ef8c8ac1462c77d29ff1fa3d7b0d39f5b7e04cd76eb",
+    "CostCalculationV2/java/Purches/CostV2GapCasesTest.java": "f771f27275fcbe59e048bef0819881c50bb730f8067dd73c87ddb946aabaec9f",
+    "CostCalculationV2/java/Purches/CostV2HistoricalCostReadTest.java": "7a6d79ce6be7028ce5a1c7277a14c38113703ad3f905d36d4fbf028145458b19",
+    "CostCalculationV2/java/Purches/CostV2HistoryReportGapsTest.java": "82216a4df8bb9eae83d99c3bd678b8dc4a9d78423a5ab978d9c362c6462b0742",
+    "CostCalculationV2/java/Purches/CostV2IndirectChainGapsTest.java": "dfec4733d5bae2529634eafe7e46871d58eab8caeb05b8ae22d2548828a0c999",
+    "CostCalculationV2/java/Purches/CostV2IndirectSalesTest.java": "1ece448b466f6e1aef746d3f642eb73b3319f39fc21f4a8d0d9a47acdc3cc027",
+    "CostCalculationV2/java/Purches/CostV2InterruptedPurchaseTest.java": "652e9f376c5bb2f6bee8f7e52a5fc4edd01a33b6b9988c540345d9a4800741bb",
+    "CostCalculationV2/java/Purches/CostV2ItemMetadata.java": "56707ff11d23888a71e3d01c56b61a3fe7e38dc1f47ea81d0b064ad14786483f",
+    "CostCalculationV2/java/Purches/CostV2LatestPurchase.java": "8873788927688b928162fb5834534cda0c7a75dc351d699377ad46c48c00d295",
+    "CostCalculationV2/java/Purches/CostV2LinkedSourceGuardTest.java": "7f85522f891594d681ed3589df264dba055a0fba8c74d1b4a54973ee5b2f25a7",
+    "CostCalculationV2/java/Purches/CostV2ManufacturingGapsTest.java": "78444854ac01bb8a6888a5aaeff99894e7675ec9a7a4c2713ec9feb5939388d1",
+    "CostCalculationV2/java/Purches/CostV2ManufacturingIntegrationTest.java": "eb91785bb0e11f5d7ac394d8a72a5029892b4d24a9b0f401dff1403211202407",
+    "CostCalculationV2/java/Purches/CostV2ManufacturingViewTest.java": "20966a278b1707f1d612698e64bbe84465e2a08b6644722ba843b3d6a1cd27ea",
+    "CostCalculationV2/java/Purches/CostV2MasterHistoryStudyTest.java": "221e2b202589af112f8f1a4013c83ac2294fb73a722b7776667b3217c76fa791",
+    "CostCalculationV2/java/Purches/CostV2NativeItemCost.java": "7a10402088ff90f42bf6c8de5eab6af5ed6dfd284337278b1f511385db159347",
     "CostCalculationV2/java/Purches/CostV2NativeMasterOpening.java": "efc7b676c1ee6d01749aeeae7fc6920ef4ce624a0d87cd223e253a534b3f95d8",
-    "CostCalculationV2/java/Purches/CostV2NativeReopenTest.java": "ba553c9839dc3bc66c0cca7c49aa5af2f379a34a1691124ec2fbb4d6f2b44a5d",
-    "CostCalculationV2/java/Purches/CostV2NegativeCasesTest.java": "b55ea7af60abab40d185934dc1618f801bc167d9df682b7ae21008c463ac468e",
-    "CostCalculationV2/java/Purches/CostV2NegativeCoverStudyTest.java": "91c11083de891ba09b4149c15336d73aeae143bfd8efc4366aca5e84e4f2dc42",
-    "CostCalculationV2/java/Purches/CostV2OpeningBackdated.java": "57c204dce91c55724bc72010346fb113f8c02dfca01cbf8e980eb9e96dfc8b90",
-    "CostCalculationV2/java/Purches/CostV2OpeningBalanceLifecycle.java": "892607004e98969c815e2168f7e8f007190d6942f3ff85ec0e6fbab29d5954b3",
-    "CostCalculationV2/java/Purches/CostV2OpeningBoundaries.java": "57bc8be669305f3c0c17479a2d798bd2d39508e8353364d6aabac4b1a4117764",
+    "CostCalculationV2/java/Purches/CostV2NativeReopenTest.java": "34132a28807f751984cd8dc739943d29a4fa9296d901d12df0086b6894ba6936",
+    "CostCalculationV2/java/Purches/CostV2NegativeCasesTest.java": "9598e248476fa6bf5bdab6354e39c36e24897af0d7e649a43848db9b200bbdb4",
+    "CostCalculationV2/java/Purches/CostV2NegativeCoverStudyTest.java": "308709eb2ad9cffa1b2c89160eb5ad86f0c7e7e1e2e1df063b8aaf738b65a7d1",
+    "CostCalculationV2/java/Purches/CostV2OpeningBackdated.java": "dab23bf96f2080f6d1777cbecb9f5c68f5d48d5e8958f34129281acfaec0ab43",
+    "CostCalculationV2/java/Purches/CostV2OpeningBalanceLifecycle.java": "82beecd6bf6679d9caac5e4abc827919dab836a1261477410ec5b50245b5db15",
+    "CostCalculationV2/java/Purches/CostV2OpeningBoundaries.java": "b0c68b49320ea1f17a6c5f465e56f37fcf695074ae2f9bb3a74e182a5a198532",
     "CostCalculationV2/java/Purches/CostV2OpeningCheckpoints.java": "9b326ce443b3d178403c22eda5f7702cdf6ba7500955beb4d99d12e301bc192a",
     "CostCalculationV2/java/Purches/CostV2OpeningCombination.java": "ddd6c4f8769d02f4f2a52e85eff980510c9fe242b6657d65575dc89be5b05190",
-    "CostCalculationV2/java/Purches/CostV2OpeningMasterGuard.java": "4a29ac2b2bf68ac24a1daadff4ffebaa2e9caa3e03a1c24072ec6133d682211d",
-    "CostCalculationV2/java/Purches/CostV2OpeningPaired.java": "8ef679109be790ad6820cc916cd6fecb9ccb4cd41d2565bb7fa73010c64e6503",
-    "CostCalculationV2/java/Purches/CostV2OpeningUnits.java": "e72ed58bbcac5a79e196cd74b6ad78957ab469d402ca83f95f29a66ea5e4a00b",
-    "CostCalculationV2/java/Purches/CostV2OpeningVoucherHistory.java": "e1dc22899781f3837798946433cbbbcee6c5324a0d3688903b206f52fdbcbf37",
+    "CostCalculationV2/java/Purches/CostV2OpeningMasterGuard.java": "56b94596a5474caad600b03b194454628216684ef8dfba3c30605e5581638bf8",
+    "CostCalculationV2/java/Purches/CostV2OpeningPaired.java": "7bdec7fc28d92a812712c4adaaa5313b634fb8ce4fdd616c023dbe56355afb70",
+    "CostCalculationV2/java/Purches/CostV2OpeningUnits.java": "7a70c0bdea7d7274aaa01575450543169c41d4a51595c0e1524d0afe2bc392d0",
+    "CostCalculationV2/java/Purches/CostV2OpeningVoucherHistory.java": "a1f9170d3442aa501a9bc83d7bd82c831cce22b60dfe45abd54f892d4af41fcb",
     "CostCalculationV2/java/Purches/CostV2OpeningWarehouses.java": "4eb06208e948b1f02898e22dfba7968e19a0b101a4dbcf32e06622b679877379",
-    "CostCalculationV2/java/Purches/CostV2OutwardCasesTest.java": "700db81e24065b1581649ea9420137b7e348f0fb45311f05e195bc8c179f636b",
-    "CostCalculationV2/java/Purches/CostV2OwnedCase.java": "8d62e5ca5db25dba09ca35fe4ef64e572c9c7b2b507e3bca3eb37eb5f91c429d",
-    "CostCalculationV2/java/Purches/CostV2PendingTransferTest.java": "b3697216d45e22b6902e1343c5111a2298fa061372094ad58237f46cb9357fc3",
-    "CostCalculationV2/java/Purches/CostV2PurchaseBoundaries.java": "3d52e1326076bf5cc7702dca96b2306a182d2c7c2c7a87630fcac37cfe8ff1ab",
-    "CostCalculationV2/java/Purches/CostV2PurchaseDiscountTest.java": "7837d02598c3b3cf1a8700c6763ece98a2a6644630b43bb008cd961b553f3324",
-    "CostCalculationV2/java/Purches/CostV2PurchaseExpensesTest.java": "03062f258a45d741fd65ef89e759b1537c29f698881a1104ee856748e436428e",
-    "CostCalculationV2/java/Purches/CostV2PurchaseGaps.java": "0079931ba4f85a25519d483e2699b0cdf4354a8fa6104f38dff64f0d3ca7704e",
-    "CostCalculationV2/java/Purches/CostV2PurchaseLifecycle.java": "855703c24ad194ccfb6e89804d34ee0a5b7bc53cfc99520e25cec42edf133eaa",
-    "CostCalculationV2/java/Purches/CostV2PurchaseNumericControl.java": "21481d46ca9819bd7d8e3fa8f8f229229cb00d16f0be963841617dd50cee1c8f",
-    "CostCalculationV2/java/Purches/CostV2PurchaseReturnGapsTest.java": "ad8d32768ea9210f9a30ea878c2aa477d3ad5aa901029a2a9e52f471e98b32f1",
-    "CostCalculationV2/java/Purches/CostV2PurchaseSmoke.java": "3138110aad0be35c7bee8df45b394c9aef4e153a6d548257639f951a1d424086",
-    "CostCalculationV2/java/Purches/CostV2PurchaseTransferSale.java": "6b61aba6cc5da1d14c272e4d377709625e62c642069b2f5fae991fe0d29fb429",
-    "CostCalculationV2/java/Purches/CostV2PurchaseUnitsTest.java": "a148f39084d25fc9a0b3b39f710c2ef3b7245b0b3ad608b6cce8d0b35949553a",
-    "CostCalculationV2/java/Purches/CostV2QuantityLimitsTest.java": "81e8902205049c86dac03e855c76a78d220680391230ff01c68c5ed717a212aa",
-    "CostCalculationV2/java/Purches/CostV2ReceiptTransferChainTest.java": "051b13462d82a1b01403c3a2230679ab93d1af5543be17863aeb1c7f51954dfd",
-    "CostCalculationV2/java/Purches/CostV2ReceivingGapsTest.java": "f7a07b79eaecbc2252a86895e00ac2ca864d70c13959e340e148974a99367496",
-    "CostCalculationV2/java/Purches/CostV2RemainingCasesTest.java": "e017b97defd1cc8eb96e47f682f5571cc1d7fddcb3ebe0e386c3d4e3878f591c",
-    "CostCalculationV2/java/Purches/CostV2ReportGapsTest.java": "b8b80f382f5b6fd94e7ea3b08ccc0a8154ee7513f689f4ef80857736a57d5fb9",
-    "CostCalculationV2/java/Purches/CostV2SourceDocument.java": "11bde172e91ab73f200f9ec075b90c4dfbd8f3aadd27c0df86f05210712346e5",
-    "CostCalculationV2/java/Purches/CostV2SourceDocumentTest.java": "b4c7560b0d690ea979f5360f0fab2343d518f0d229505a5627345d49909e4394",
-    "CostCalculationV2/java/Purches/CostV2StocktakingChainTest.java": "0a5eba998379a26a923b9d65fc4fe571a469e0cec3d2384d454d50a55d87e291",
-    "CostCalculationV2/java/Purches/CostV2SupplyChainTest.java": "74d63c818700b55c27edf2693c4369ea40c613868e03bef63f798cb896e69089",
-    "CostCalculationV2/java/Purches/CostV2TaxPolicyStudyTest.java": "186daf9c78b3cd8e3790f78b6ba0f91a9b67d3a55230802618bb5e4c877ffa85",
-    "CostCalculationV2/java/Purches/CostV2TaxPurchaseTest.java": "88ebdbc029e53a77d0ad05dc1014cdab6c2d2bd5e6df28116687dcd403f07791",
-    "CostCalculationV2/java/StoreTest/CostV2AuditPages.java": "dffa99f7c2c2ca1f27812684059c62cad7d02e2e08532d856b9437efa5344eb6",
-    "CostCalculationV2/java/StoreTest/CostV2AuditPagesTest.java": "2b035d2a2ceb26aaba2bfe5bd9dcdaf8509f773394ca36fe071018c68a6efaa1",
-    "CostCalculationV2/java/StoreTest/CostV2InventoryLifecycle.java": "450b66b846956c5b02ce1202cfdbd4896d3bdeb70e0f338c909f6322d1c6adee",
-    "CostCalculationV2/java/StoreTest/CostV2MultiComponentManufacturing.java": "e5de4c8936a05b038c8865d1ed8f37918314c3b9e7244056bfcfa12dbf22a9ad",
-    "CostCalculationV2/java/StoreTest/CostV2OpeningVoucherPrefixTest.java": "12515e6ac4ad4cd3a4372ca61cd7ed4943c683de083562a4ee92b62e562b208a",
+    "CostCalculationV2/java/Purches/CostV2OutwardCasesTest.java": "52e97dc2574774864f97270867b6d3a770883994d4841db6e8357b9c07fea903",
+    "CostCalculationV2/java/Purches/CostV2OwnedCase.java": "41330d0e44d1580eed92fce2b3d680ac5bfc1dc0bfaee626c211595008908efb",
+    "CostCalculationV2/java/Purches/CostV2PendingTransferTest.java": "b4255cb2b822dd0cadaf9daec6328d3d2cb75c25d90b47ba2eedb937451a7b7c",
+    "CostCalculationV2/java/Purches/CostV2PurchaseBoundaries.java": "8613d2f34faa23fa358ee24859ae7943b66788279bdf6b6427df15a10888d0ea",
+    "CostCalculationV2/java/Purches/CostV2PurchaseDiscountTest.java": "1ece2c1af81a59dcc7cdab6d16e08d02acd65f2de92275fffdec67cddcb0441f",
+    "CostCalculationV2/java/Purches/CostV2PurchaseExpensesTest.java": "60ef5f73075c63033082f46bfe05c3bc80a2c40dff2d76a562456a8e71dc72b4",
+    "CostCalculationV2/java/Purches/CostV2PurchaseGaps.java": "bb8fedc5061ffe2bdd0966799c77d7b3467f2b49e3e35980a0cdbb9bee8bc35c",
+    "CostCalculationV2/java/Purches/CostV2PurchaseLifecycle.java": "6d207a9749968ebf843cdcf5daa1467a533a5a5a6814af68356e882d0caa2adf",
+    "CostCalculationV2/java/Purches/CostV2PurchaseNumericControl.java": "9d21052c50ad2e8158ff556e912b640b5b48199c2a9f42e418e7be40303e5ba4",
+    "CostCalculationV2/java/Purches/CostV2PurchaseReturnGapsTest.java": "1985bef3a8bfe39679d2a60d60ee3077123392d321555e7f613df4808de44ec3",
+    "CostCalculationV2/java/Purches/CostV2PurchaseSmoke.java": "cf3adc583bbef2711e4b49be09395f4ca35f869281afe4bceef89298c8af9bb7",
+    "CostCalculationV2/java/Purches/CostV2PurchaseTransferSale.java": "92b636928ec0565a2146ad19f48ac24538cda9ec7e11d447193bf5cf6bf4e911",
+    "CostCalculationV2/java/Purches/CostV2PurchaseUnitsTest.java": "77520d6cf2e1f75a39596db0292b0071dc4bb85ffa1656d13add87de548b67cb",
+    "CostCalculationV2/java/Purches/CostV2QuantityLimitsTest.java": "f7bc6834da06b9bc8d8c205eb90a14759ec8b15db054ceb3381f63be75cb765c",
+    "CostCalculationV2/java/Purches/CostV2ReceiptTransferChainTest.java": "3adcf6427522532b9542eeb93680beef80ee0efbf116ba1edc90485654997af5",
+    "CostCalculationV2/java/Purches/CostV2ReceivingGapsTest.java": "6f83e8a345ce9be2aabb3788296da99e730c9c5f3273d776c69181d1dc3c5c3b",
+    "CostCalculationV2/java/Purches/CostV2RemainingCasesTest.java": "dc21a311511596d788050dc900b87cd8d76b92ce4b24ec5dc9c8bf29dc897f05",
+    "CostCalculationV2/java/Purches/CostV2ReportGapsTest.java": "f13825a32d61083a8e281904e5d86bf7496c999cfcdc349377f8d4195a19ff93",
+    "CostCalculationV2/java/Purches/CostV2RestrictedPurchaseTest.java": "1943257fa3e6e8483f57e85065d29a127b43ef268f534eb77884ad82d1c4e300",
+    "CostCalculationV2/java/Purches/CostV2SourceDocument.java": "1f8d4d0220e5c942eafd360730ceda948a3cc32dd0aeec61465654bb5f120d01",
+    "CostCalculationV2/java/Purches/CostV2SourceDocumentTest.java": "5c207ec9d1fe5d3ef6767654b4538a637b69826fd3d9d2a2e7b23cb59f2951e1",
+    "CostCalculationV2/java/Purches/CostV2StocktakingChainTest.java": "40ec6a34569c4e409255fc22b3fa2f46b1fa07354b85c118a69b01484a76e2c6",
+    "CostCalculationV2/java/Purches/CostV2SupplyChainTest.java": "9b0cbcb2e79688704ca267d3d386abbb7ee0e917f8b69a191143f73e16c67f86",
+    "CostCalculationV2/java/Purches/CostV2TaxPolicyStudyTest.java": "c737c5b5d76b8e025725d61178879d30330054ca7bb7d40ba5cf274cc16d36cd",
+    "CostCalculationV2/java/Purches/CostV2TaxPurchaseTest.java": "5944b981a206f632dde2a2f5c11c443434e5ce63441c4294ffa4cb5a7cda7980",
+    "CostCalculationV2/java/StoreTest/CostOwnedReferencesTest.java": "3393760a99089a83a7151bd7266394fd0d7e9f9f22b8aa52a9738927652309d8",
+    "CostCalculationV2/java/StoreTest/CostV2AuditPages.java": "e72026a668564672cf9e32d0640ad5d3c1d179aea4b6177e56ae514ba770e051",
+    "CostCalculationV2/java/StoreTest/CostV2AuditPagesTest.java": "ed45bb4c281ccc6f6b16ea400d65920b05be5a443ef9b5ab7a6d4e40573cf531",
+    "CostCalculationV2/java/StoreTest/CostV2InventoryLifecycle.java": "0ba644522165c40baf3c7ef7b43cb87d9664656f132158cd9ba296e1f33a4d81",
+    "CostCalculationV2/java/StoreTest/CostV2MultiComponentManufacturing.java": "7127a48b3af3e1db7b15152bf0205be476189a0edb9f11c8d2ca23777233ded5",
+    "CostCalculationV2/java/StoreTest/CostV2OpeningVoucherPrefixTest.java": "5ac3fd51e24a9176548eb86f44b244cbe9ad32bce83b72a26224f26f2e04ccea",
     "CostCalculationV2/java/StoreTest/CostV2OpeningVoucherWorkflow.java": "856aa85babfb26baa0ebabddcb64ef02ef62db3912452e389b30368334981cfb",
     "CostCalculationV2/java/StoreTest/CostV2Stocktaking.java": "ef0c23c08e21f9d3ad82c4d7bd44dd2246105b16a690bd1d426c96586ea3f12d",
-    "CostCalculationV2/java/StoreTest/CostV2TransferAcceptance.java": "2d8ebf7a84ab14c465a21b6a773c466ee9bd247a6ba1b499c6442a327352459f",
-    "CostCalculationV2/java/StoreTest/CostV2WarehouseFlow.java": "478a6b8a271052045d185642165e5eeb70a0d4aff0209f522a222bb40b3a18ad",
-    "CostCalculationV2/java/SuiteSupport/CostV2OpeningSelectionTest.java": "a465d9b0643a1d4624dcf736b423cff5dfb8f780620edea725078857f2d74afc",
-    "CostCalculationV2/java/SuiteSupport/CostV2PreparationRuntime.java": "e9f5db5177b64a544a6bfc768a3875287e978ac2ac86d45361106e7f54eb562c",
-    "CostCalculationV2/java/SuiteSupport/CostV2PreparationRuntimeTest.java": "41fd73bbf52d37f341f13b683a26372420a5dc037f628e3caa783093e6a54d96",
-    "CostCalculationV2/java/SuiteSupport/CostV2SuiteContractTest.java": "4a7616462a1b347f6b3df3e78a1159f4ca1bece7a600ce510229cc410e17be74",
-    "CostCalculationV2/java/SuiteSupport/CostV2TargetTest.java": "8f88c6fc06090a66410a04ef3205e0a98a5aaa9c800d2cc2db51ffcc4f46b8a2",
-    "CostCalculationV2/local-contracts-testng.xml": "10bf526aebffb1f619ca45b9d357e078193931ad659694c69f6ca15361e67abb",
-    "CostCalculationV2/manual-cases.json": "58a4469705d96ff05aba1530f41a92d3a372090a0345e0daa405440e65d8974d",
-    "CostCalculationV2/manual-rule-overrides-r6.json": "3538abbbc33f2edcd19d25b568405759f38d5836206f9270886aa5668e7a8796",
-    "CostCalculationV2/manual_cases.py": "96b25f655902742ed9d24ba78e102b7961f2d1c97bb705680d6312a7be19f711",
+    "CostCalculationV2/java/StoreTest/CostV2TransferAcceptance.java": "339f91b454de1b02686b6bf246808c693e5bc75e6bf425a337411f4ef3a83485",
+    "CostCalculationV2/java/StoreTest/CostV2WarehouseFlow.java": "ed718c359b6b93e9a136139726ed05af1fd40030e0d6e5528ce34fd2364d79f7",
+    "CostCalculationV2/java/SuiteSupport/CostBranchIsolationSteps.java": "dbc382b583d0406a524578df491cf5a104000fb1721252123058ff8f2e06ccbc",
+    "CostCalculationV2/java/SuiteSupport/CostProgressAndArabicTest.java": "729772fafe75dd34f564ddb3e8dbf99445bbf47c703b5ffea6a3a6cc05b3bbf8",
+    "CostCalculationV2/java/SuiteSupport/CostStudioRuntimeTest.java": "f470fba0fe6266b2ae82f860bd71280cbf029770b64d48d055ccccb28e85370d",
+    "CostCalculationV2/java/SuiteSupport/CostV2OpeningSelectionTest.java": "ceea8acc7acc99c7c9b568c899f9e538696dee612844fb10f8f8864c9eb4cea0",
+    "CostCalculationV2/java/SuiteSupport/CostV2SuiteContractTest.java": "7a80342bc93e399b5ebcacdfd8d4fc6ccaff0d3b566110571315755a0d708436",
+    "CostCalculationV2/java/SuiteSupport/CostV2TargetTest.java": "2e71e1514f725cf8fab0c91b2e2b2304166a74b66c699a0650e34a125d99ffbb",
+    "CostCalculationV2/local-contracts-testng.xml": "f22fd49b64ce893db37115b67ba1aaa9872282b96b1d9a76b2678fb811b7a5ff",
+    "CostCalculationV2/manual-cases.json": "ad4415ca7f7f6ada7360edfbec01d75a86322ae0dc89abb0a076e0e254132f4c",
+    "CostCalculationV2/manual-rule-overrides-r6.json": "43a8a19196b332fb54f880116a761dc7820eb8634fde570468c86104fd73e3fb",
+    "CostCalculationV2/manual_cases.py": "e994bcd6f9ae2c1f1a97cf0e8acab363181cd3293dc0fb10e34e1b0f6ce5749c",
+    "CostCalculationV2/partial-coverage-review.json": "96f3e7d425b92c726499e5dd2ff17a901feb7357d4f591a78cdf75f54c262619",
+    "CostCalculationV2/preparation-readiness.json": "6beb9b13ee91e8d3a286c0955623e4d3e3371fd7d457f08f00773f39b79a4f4f",
+    "CostCalculationV2/preparation_audit.py": "47aa200e3144b0e391e06e4e4e2f62fe8066f098703205896f56a7dc2563dc9e",
     "CostCalculationV2/requirements-source.json": "018a26e0a7f892bbc581329e19bf113a4726102971d64ba434ff03f8e9a61fa4",
-    "CostCalculationV2/sync_rule_revision.py": "36ef08384600d037eb9f6b3478c40eb3d61ff964a7cfb6cd375325d7428184fd",
-    "CostCalculationV2/target.json": "914e183910e6f911630a1332b61185557eb056b390b6dfec11747c28ff61780b",
+    "CostCalculationV2/resources/allure-case-descriptions-cost-v2.json": "757bdb9383c87c07639f60f67604a2b00f3114b7db609395563b1c968e94d4cf",
+    "CostCalculationV2/split_suites.py": "cbdec24080a25f4747a7a1f034c7ae7e87ac8eeb9f856c7f90816389bd055675",
+    "CostCalculationV2/suites/01-purchases-testng.xml": "6971184459b5930929213ebe0b13f8327f1df91eb159ee253fc716b27a51f7e8",
+    "CostCalculationV2/suites/02-sales-returns-testng.xml": "bd654818b072ff401e8e012c5d17d78f528d9663a2d8bb35356639e6636ae4c7",
+    "CostCalculationV2/suites/03-manufacturing-testng.xml": "b42f721eec7d90c427bfa21870f7e91284991adc719e64c6323d343a695c7ec1",
+    "CostCalculationV2/suites/04-transfers-testng.xml": "43740efff39ac0292178b4ca78380d78a1ef96d8e77eb1a97e90844368cd75d0",
+    "CostCalculationV2/suites/05-opening-testng.xml": "1c01fb2a5a4fd89481d916ad67cb1ceb17da52388bba0ac0781c5f6bf858d982",
+    "CostCalculationV2/suites/06-tax-discount-testng.xml": "2cfac4a583c06a60696a60c9a04fa14fa43cf6381aac9addb3fa3f6afec3afde",
+    "CostCalculationV2/suites/07-reports-history-testng.xml": "0e77b25afbaa0d77dc54d7874b251c7c89ac2f9a56780cb5531721ffb309063a",
+    "CostCalculationV2/suites/08-stocktaking-testng.xml": "64d87f15eb0f6455db693a550b53759a788e5bf70f4e8ab90a470b1b7b8a8821",
+    "CostCalculationV2/suites/09-controls-testng.xml": "7892e5a29572d10c6ebf0fb8b2ffd1dfba5d83a2ac8fc43946cb0ca309e0260f",
+    "CostCalculationV2/sync_rule_revision.py": "8218717dc8e83b6c798103c1f6b1e754b7594680f65e4c4aa518d1c282c52fa4",
+    "CostCalculationV2/target.json": "24d347378a15e9bcfdf801c32102c66e9b138caba6cfc2ea41ab0676b7f335a2",
+    "CostCalculationV2/test_fault_hook.cjs": "fb1b825f386d9b18911b9aa49d2d1a29abbaed6161fc1f4773a932c306695daf",
     "docs/project/BUSINESS_RULES.md": "6720e12ef9d44594e15ab65716302202c186e6bbd934e3f0a30788d3445a1146",
+    "pom.xml": "4c39be02964447e3713cebac1f6c1348dbde95d668ab409c8841d1224aa83334",
+    "scripts/Start-ERPStudio.ps1": "aac86b064bd4a83b68d5753facf76f9aaaf7128d55501b74e2959a6716d731bf",
     "src/main/java/Plugin_ERP/BranchProfiles/BranchSettingsPage.java": "a05df67b5a9798a2793dbbb800f66d9f422be1913f2f2830ca65498363bda592",
-    "src/test/java/Invoice/SalesWorkflow.java": "87237741285037a8c8ad9f8f05fbfb3fdceac2acf80a30fa7872e5e60f31ffc8",
-    "src/test/java/Purches/PurchaseTestData.java": "9613b57133e6c2765f4c6bfa5dfd8d126f7991e779f667194d9da4824d818866",
+    "src/main/java/Plugin_ERP/System_Modules/Login/StoreModel/TransferAcceptancePage.java": "84f9f90642738993b817ac237f5a68737035ff2c22a7bf54ed7a2b9653a3026d",
+    "src/main/java/Plugin_ERP/Util/Allur/ReportResultMetadata.java": "39a511662703b4012f1f8afa6496079d618ccec2836b285067a12d6b28a8edfd",
+    "src/main/java/Plugin_ERP/Util/Allur/ScenarioCaseDescriptions.java": "d3c30eb48577954812e14090b23559792d102a82cef3c270dc2d15185d36fd30",
+    "src/main/java/Plugin_ERP/Util/ApiLoginRequest.java": "df240000f2dd16108347fe8c057c7f85b8f1d4675d21d5bc16afe531e81cb076",
+    "src/main/java/Plugin_ERP/Util/ApiLoginSession.java": "9e571452b79359d5b54ccf44d749f6a5aaf69bd5f60fcc107c7a215e07294ebd",
+    "src/test/java/Invoice/SalesWorkflow.java": "acc9caeb4a60ad1c3b590a98537ab8bc4a6c3eaedb4699458df4d1c22e30aeee",
+    "src/test/java/Plugin_ERP/Tests/LoginTest/BaseTest.java": "4d45b6fc68c6bd457189cadab7ed49dce90e8dfb2754e5f342861fe3d1b8b691",
+    "src/test/java/Purches/PurchaseFixtureApi.java": "2899454cc92fe0e9fa52ac3b89c5f7750220a13df4f09724d966a7e2c3272a09",
+    "src/test/java/Purches/PurchaseTestData.java": "038181a653ce0c301f35189b89d2fb9ec090e51ea7907d6a97200948c1406102",
+    "src/test/java/StoreTest/CostOwnedReferences.java": "abae6773bad7d843de85d69f15b80b6e5e56b062cab1878ec045b9351b660787",
+    "src/test/java/StoreTest/StoreTestData.java": "e0007d2f2ae2343867e4e4795bcdf5f870291c85c2cb5b974cc6bdd108f06a58",
     "src/test/java/StoreTest/TransferWorkflow.java": "158ef2e80f70c88b600ce9d2d49b85725c66d4df49ebe977e4a31eaa1057d2db",
-    "src/test/java/SuiteSupport/BusinessBranchCleanup.java": "4a62450d5b6839747d64bda6922a6f3c685ef9883233f9cf62151002e7e08141",
-    "src/test/java/SuiteSupport/BusinessBranchCleanupTest.java": "4ee7f45dcba89ee4a19498e282d356c2a8ada5b7486fe60ffd0d345300a9ce38",
-    "src/test/java/SuiteSupport/BusinessBranchPreparation.java": "62032ea6ca9fadfd690f54c169037f5ee839879f0890627b7767c98544071bab",
-    "src/test/java/SuiteSupport/BusinessStabilityChild.java": "3dc07462db7d67f4794e44f74afb139b030338466ac949e951cf3fb1dff3e0b3",
-    "src/test/java/SuiteSupport/CostV2Target.java": "e36d505ee21f8139f2fa5ffba7263bd04798852c564803f274db622bec93ead4",
-    "src/test/java/SuiteSupport/DesktopRunProcess.java": "a328654038f5196d67f33599cb7570a52534f023413eb58821e4054c1c9c8ab5",
-    "src/test/java/SuiteSupport/RunCodeFingerprint.java": "cf0b9a3464cf5a4dc6c5b658c2bcf6166b4cfb1324921ffca71a05b817af6e82"
+    "src/test/java/SuiteSupport/BusinessBranchCleanup.java": "a3fd31d249e69cd80b8257783bacdffef0a8663f36d750e715d40a3c067d1427",
+    "src/test/java/SuiteSupport/BusinessBranchCleanupTest.java": "10aa29a02e96071451a85d26bff89bb81c7940b007f4898ba71289748ce0c05a",
+    "src/test/java/SuiteSupport/BusinessBranchPreparation.java": "fc9b4e9acc2ef2e4649ca6353a03640328840f8b9ef84affe12ff439ba000fbf",
+    "src/test/java/SuiteSupport/BusinessRunListener.java": "7e84bac51ffff58f2587ed689b2744305507b29bb78e334e14b2cf723eded594",
+    "src/test/java/SuiteSupport/BusinessStabilityChild.java": "6619597839006634a6c976509b405b28c8f33434aadb5a436afbc67b153e9b40",
+    "src/test/java/SuiteSupport/BusinessStabilityLauncherTest.java": "434c5bd5b7fdbc43d9d5a43f56162550432b8bca0be9f5a00147f72d7869c520",
+    "src/test/java/SuiteSupport/BusinessSuiteScheduling.java": "ee62bf55b1b22f315a437901bdd616220e16cd5c33887b9133b0a2c6deaefdab",
+    "src/test/java/SuiteSupport/BusinessSuiteSchedulingTest.java": "406aa50de7f78c0a1ae73fb5dc3e3d3c0cb94c35ec01c28e26ecf990090014a6",
+    "src/test/java/SuiteSupport/CostV2OpeningSelection.java": "755910a04cb08e3df8a9c22937555188b74863304f112c9f7c7d296a613122b4",
+    "src/test/java/SuiteSupport/CostV2Target.java": "21a609c24f4e9a3ce5f7f0ab14a022d281ece45c72b440e09e4361c6e9a9f090",
+    "src/test/java/SuiteSupport/DesktopRunProcess.java": "de4d1cac9c9527cb81a8d9cff7de735eb663034afc347cf2e30d730ef0419d53",
+    "src/test/java/SuiteSupport/GitHubRunProgress.java": "12b05a63fb3183c226b5ab2e2b182cd98da9b56040b51d264c2ed30c56b16727",
+    "src/test/java/SuiteSupport/ReactStudioServer.java": "21f4845d7edd20e63af00c6bb6cac60f42c248c0ff713fc233dbe0d0abbd8916",
+    "src/test/java/SuiteSupport/RunCodeFingerprint.java": "670797d0a018149e9820cc92329b33318b17bc4a362badc24fcad7fe2a85183e",
+    "src/test/java/SuiteSupport/StudioRunHistory.java": "b5455b6a4a04ab438e1bfbad141b5301f557fb42547fd93702d55cb05dd15bba",
+    "src/test/java/SuiteSupport/StudioSelections.java": "cf76d7c1ea4191edf2178fc7a06dbd15caf942e49611f67fcc52713243eb9a93",
+    "src/test/java/SuiteSupport/SuiteOrganization.java": "76fc01f42fd94eb065a93410e58af466de7eeff79abcecc31f54a8fff28a3bab",
+    "src/test/java/SuiteSupport/XmlSuiteCatalog.java": "39b0670a437c2fef7e3fdc2af596c96af03311051d9beb9610182d6eb9c5fc07",
+    "src/test/java/TestSupport/BasicDataFixturesApi.java": "5ccfdb3ad33237e1fa69dd1eb3b7fafbc8a84906c91df6ff6c14898d1d7859ce",
+    "src/test/java/TestSupport/FixtureCleanup.java": "ebb5b469827fdb2d6fd12da864d93e7d33440e95a4739eb7d7bec4b72c900cc2",
+    "src/test/java/TestSupport/FixtureCleanupTest.java": "dd95771846fb572ad97013f0fc2dd98cafee1b71f2f90327e646db6de085e06c",
+    "src/test/java/TestSupport/FixtureCleanupTiming.java": "f395a5482721206d7f92fcb69d70b9ce44981ed3efeec61ca267dcd8b754acf5",
+    "src/test/java/TestSupport/FixtureRecordDeletion.java": "b8018db8d1bc57d7df3b63b6ae66580208eb6a57d5cf2659b0eebbd4b441caab",
+    "src/test/java/TestSupport/FixtureRecordDeletionTest.java": "b77c8d42ca8d05391737ce6ddc73d82bc7c29978d628c9d4ece99b458adb4fae",
+    "studio/src/RunMonitor.tsx": "4618e10603185fd9fdba7600415ef3ebd5ed1f36353f49384e24c344358089e5"
   },
   "changedSincePreviousFocusedSnapshot": [
     {
       "path": "CostCalculationV2/CONTINUATION_R6.md",
       "oldSha256": null,
-      "currentSha256": "4dd63104c255a7996995c487cb0e28ef399163f21b8bc796484d323e01407279"
+      "currentSha256": "670348c833e891ef5d9f7f015fdeb22e355ab524aec1428c22f1a3dae285e3ae"
     },
     {
       "path": "CostCalculationV2/MANUAL_TEST_CASES.html",
       "oldSha256": "2ec895b7a522e741e89f9e13c73398aa17713ea9234f5bafee3a97c03113d94b",
-      "currentSha256": "63a709c93b404e04ac196b49639df699b1ae26698bd2680db3e49809b7fd25ff"
+      "currentSha256": "77221facfece4e21b1ee6f17bacc69afe5861ca3acbf83421784043e28d74716"
     },
     {
       "path": "CostCalculationV2/Start-CostV2-Preparation.ps1",
       "oldSha256": null,
-      "currentSha256": "4f23c384c9dd9978e7d280bf3718be85223a2a23de791eb3c3eb361e95227903"
+      "currentSha256": "5fff4bd10c1363045b66003a5e07bb5435cff2c738bd749a2e5172c0d74eeb12"
+    },
+    {
+      "path": "CostCalculationV2/automation-deferrals.json",
+      "oldSha256": null,
+      "currentSha256": "f72a4c64af8933cb86579c57416c71bde3b3715488a1cb0ca85adbb3161c8984"
     },
     {
       "path": "CostCalculationV2/catalog.json",
       "oldSha256": "da44829b4fa6139abf27248407e13aebdef69d0abdd7a22986ad1d6b342735d7",
-      "currentSha256": "12cd0646f67fe28a0a0bb0870f81cc01cf23870bda0fb4ddeb08f5faa6022680"
+      "currentSha256": "db77349b57f8d6f49b08ab84971a6bc6091e4a92f5eec719fdd870c1936de841"
     },
     {
       "path": "CostCalculationV2/checkpoint_r6.py",
       "oldSha256": null,
-      "currentSha256": "a0e70b7a717c94a1c73297bb54cc8d8c70e4c918fd9c2e7e064685a2640f3e60"
+      "currentSha256": "8e73b03ffba6ff47ba7e1280c7ad8e9f600199fe7f149eb40a4af0c8ed86f193"
     },
     {
       "path": "CostCalculationV2/confirmed-rules-20261202.json",
@@ -153,19 +216,49 @@
       "currentSha256": "3444c317830db912c8d3a23806e9277464fdf8dcd2bdcd1ef98ad250edd2346d"
     },
     {
+      "path": "CostCalculationV2/continuation-policy.json",
+      "oldSha256": null,
+      "currentSha256": "156f16d50fd4e5058e9117287f03a9f4dc4214e351342a3828945bfa1b55e6b9"
+    },
+    {
       "path": "CostCalculationV2/cost-stock-v2-testng.xml",
       "oldSha256": "69f3a646f33d3b9e01ad10dab83f6a5e909a6b34bf574913fbe2a01fd11b8bce",
-      "currentSha256": "33d48a782a2daafd09cfc43e3a11bfc8811dbdebc09d2143c578a3fb2ad52e1a"
+      "currentSha256": "bba97f14202f46b1c53d1a72b2c732786fd986ef6e7906bd6e2f9963e811fd53"
+    },
+    {
+      "path": "CostCalculationV2/current_progress.py",
+      "oldSha256": null,
+      "currentSha256": "a6dc4d6b1450b2375723659a88e3c7269b30d2a2fc149bd4427ee3d69be21b7c"
+    },
+    {
+      "path": "CostCalculationV2/design_details.py",
+      "oldSha256": null,
+      "currentSha256": "1a77e48226057ee6b18ed6898d0183f99759bffe427e4b0ce968b23448c2269b"
     },
     {
       "path": "CostCalculationV2/evidence/execution-exclusions-r6.json",
       "oldSha256": null,
-      "currentSha256": "3eface40d3adc907f72da70dea89d6a6801dfd77f19ad084744d2b3ea420e57f"
+      "currentSha256": "07d6a6e5f7d85fb293d977ee85709710be6f979b033f66b04e54d50fd2249978"
     },
     {
-      "path": "CostCalculationV2/java/CostCalculationV2/CostBehaviorDiscovery.java",
+      "path": "CostCalculationV2/generate_descriptions.py",
       "oldSha256": null,
-      "currentSha256": "7e2345cbbdb57ae65ae53d90623f087f2a59607203943e45fdd04d65550450ad"
+      "currentSha256": "872d34d612d46f9664df98570a44c2306a37562ee5c7cca729e01d30f4edf3d4"
+    },
+    {
+      "path": "CostCalculationV2/java/CostCalculationV2/BranchLockProbe.java",
+      "oldSha256": "43b71f2a59ea0b1024e5b110773d47755c9ae6161a70da402eb00645785cfb01",
+      "currentSha256": "0a06bc1096f61e82fed8bea9336e9443db3a84e4980c90d58275e24212fcca7a"
+    },
+    {
+      "path": "CostCalculationV2/java/CostCalculationV2/CostIntegrityOracle.java",
+      "oldSha256": null,
+      "currentSha256": "31f4c607a2e5387383cae899937ad5a71d317ac258b6527d7db42efd74cbf4b7"
+    },
+    {
+      "path": "CostCalculationV2/java/CostCalculationV2/CostIntegrityOracleTest.java",
+      "oldSha256": null,
+      "currentSha256": "4be5a440f828bb571449a060eadefcacb140fe799db2cf8fc8b1a665029806aa"
     },
     {
       "path": "CostCalculationV2/java/CostCalculationV2/CostOracle.java",
@@ -175,52 +268,107 @@
     {
       "path": "CostCalculationV2/java/CostCalculationV2/CostOracleTest.java",
       "oldSha256": "384a00a80d1ea09bdf554d86baa8e117c59dc86fa282beccbfa2e98aa11dc543",
-      "currentSha256": "81b78d676bc33d903592daf40366cc9b3ac003c8a7fda6eb1cf44d300ab22e73"
+      "currentSha256": "9de9c42a7dd04c428329844bd76fd198d4018e87819d9cd3d2f1c693f4ce9423"
     },
     {
-      "path": "CostCalculationV2/java/CostCalculationV2/CostScreenDiscovery.java",
+      "path": "CostCalculationV2/java/CostCalculationV2/OpeningInitializationOracleTest.java",
+      "oldSha256": "4f1bd8ee87ead3f0b2cab7427227caaed307a9879ee6cd40414ca02bfeb1a11f",
+      "currentSha256": "9402573843788b96f351ada14dc09f447c038d74f80ac50fbe3a4a590d0f07c3"
+    },
+    {
+      "path": "CostCalculationV2/java/Invoice/CostV2ReturnLimits.java",
+      "oldSha256": "387aa8bfcd14b5f6555da9d61f9664750af5742ba879ba3e49fb40fa8f1e1aed",
+      "currentSha256": "9f1ab24fbf5c21086da6b30e147f3c8f32b731baceec3310b85490dfcf1bc754"
+    },
+    {
+      "path": "CostCalculationV2/java/Invoice/CostV2SalesEdits.java",
+      "oldSha256": "24fe7e1f982edad639fc82c34d66e1ef055b47bca5fcab90aa91b25abf7ea349",
+      "currentSha256": "4523e73dba6046a1c63d370f8890d0b3dcfc1d68d539764d93eae6cc6d3e353f"
+    },
+    {
+      "path": "CostCalculationV2/java/Invoice/CostV2SalesPrefixTest.java",
+      "oldSha256": "745a60bcd8b38f808d50811987a41cc0eb927ddf218e5fe64bfa5c7bda7e3f2e",
+      "currentSha256": "0590c74120a340787f6b940c7de05aa032543708e19fe6ca533e15704df0a144"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostScenarioSettings.java",
       "oldSha256": null,
-      "currentSha256": "373e6235e6b6b40d7fead7384f9d4212ca72cbbb3bdec73b0a7a4bdc7a7a755b"
+      "currentSha256": "23a049e5aa5c3b075d2b0b301841a849f357a51535d3180645a736936249730a"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostScenarioSettingsTest.java",
+      "oldSha256": null,
+      "currentSha256": "4b9663e17280fc65d42cd8299bdf47a2d86509847cf40cb09a226d5bd7df4694"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostStockCheckpoint.java",
+      "oldSha256": null,
+      "currentSha256": "402d6ed25650d235948025e0dd2b13f52d315095874546ad9ad3925629f239cc"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostStockCheckpointTest.java",
+      "oldSha256": null,
+      "currentSha256": "c28981e97435e97d7020e5c1b284083cefe6049a111b9cbd318e8f486042259b"
     },
     {
       "path": "CostCalculationV2/java/Purches/CostV2BranchIsolationTest.java",
       "oldSha256": null,
-      "currentSha256": "541507e1cfb4478c062ad9b6c0534e17af119a3cf61cf91975bf0368bf864b4a"
+      "currentSha256": "464fdff7b8899d70c8bad5763afafdf493b522d0cf28504773ffb02f3c963388"
     },
     {
       "path": "CostCalculationV2/java/Purches/CostV2BranchPolicyStudyTest.java",
       "oldSha256": null,
-      "currentSha256": "f9b8f6e2e1626463feb5bf8a338d448603f8dcc6dc356252cd3bd14077c5ee16"
+      "currentSha256": "cf27c6d622dcf18d763dc92dbde3cdbc534ba5ad9b45443fc01398d5690570a8"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostV2ChainedTransfers.java",
+      "oldSha256": "cf600fcd35e4cb0c28c95bd24c7a6afb5f1938aa7e4280d584e18a56f1f05c86",
+      "currentSha256": "89d18a69f605e00ef983760c3b6a76235773bbf585ceb12c51b0766a04ccdaa3"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostV2ClassFixturesTest.java",
+      "oldSha256": null,
+      "currentSha256": "f2a45892fa88eb1ab68795095423467df60564ee14ee8d2590c26780fa43d500"
     },
     {
       "path": "CostCalculationV2/java/Purches/CostV2ClosedPeriodTest.java",
       "oldSha256": null,
-      "currentSha256": "19b40c5dcb3bb91703e1baedec6260a94a28745434410e7d5ef20d8970196d4e"
+      "currentSha256": "511e28cee96c4a9aca511361f3b9fe5357e3ead772a8d51abc35f86a7d34085c"
     },
     {
       "path": "CostCalculationV2/java/Purches/CostV2ConfirmedDeletionTest.java",
       "oldSha256": null,
-      "currentSha256": "5594d5a98a8b8484d71766d79c1279f7ef749225179f9de6672db4687f6cccee"
+      "currentSha256": "41920e37ff111db59bd1b4d75dc957f12eee93fa1f44ebcff400ee62961416fc"
     },
     {
       "path": "CostCalculationV2/java/Purches/CostV2ConfirmedRulesTest.java",
       "oldSha256": null,
-      "currentSha256": "0bd597e91f366ee6e90ee579ded41b05db93a01882bf22059a204daa83458d7a"
+      "currentSha256": "fb86201d02ace410c113f841e63031fbb6d982c7f814e19323491daaa656d22b"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostV2CountReplacementTest.java",
+      "oldSha256": "04aba987dc58c47041c6056f09424404de429236aa904f4ef9cd616d77126a25",
+      "currentSha256": "708a36e5854995ac2422e5e0f0fc4a959dcf44dc5fdbcb6ecc43a0467d33bdd1"
     },
     {
       "path": "CostCalculationV2/java/Purches/CostV2DateBehaviorStudyTest.java",
       "oldSha256": null,
-      "currentSha256": "1326fca3656794ca354726e76e045918584cb887691fbfa639f9cac74da2f990"
+      "currentSha256": "86a05d457154d6450514fc62df6d3581cdc3725228a57894c0f61589dc7a7d26"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostV2DuplicatePurchaseLinesTest.java",
+      "oldSha256": "337249d27e6a56ac312ba5852ededff641256ad2b64d3f0b813c31a50473ad8a",
+      "currentSha256": "401f9b8ff42ea079e8d26bb401c6defb0a9047cb97e3742ebf1d3f47dc8f636a"
     },
     {
       "path": "CostCalculationV2/java/Purches/CostV2ExecutionIndex.java",
       "oldSha256": "f863bf67dab29a89d703e78b50950b35dbe33573bb993ef5a287e094e03447aa",
-      "currentSha256": "ba14dcdfe602a0d6bf4d3ba604373f26bcb0dc24558b84361e9263e20f66cc47"
+      "currentSha256": "3d575e8dceccf0dcbc654612be7772ecd86aea91862d8f2ad660add0056754d3"
     },
     {
       "path": "CostCalculationV2/java/Purches/CostV2ExecutionIndexTest.java",
       "oldSha256": "201bf1cb64deb23e77df8079ca84aa513055d6dc354828f518d2790e4559cce2",
-      "currentSha256": "f3f0760e01b84086a35264ddab2348de86fac4a575fec9cce3238c30f8a2ecdc"
+      "currentSha256": "15295de4e10edab0221284f00f864e83652b0e9eee2762dd23f9dd21652be2fe"
     },
     {
       "path": "CostCalculationV2/java/Purches/CostV2FixturePrefixTest.java",
@@ -230,112 +378,277 @@
     {
       "path": "CostCalculationV2/java/Purches/CostV2GapCasesTest.java",
       "oldSha256": "a3e26329e521b89a878dbc7a008aca7acd253f40e790c2fcfd93f16678bbecfa",
-      "currentSha256": "a8dd27992353d0a5fa61d7164e4155b6395003cce77f048916abb67d00499921"
+      "currentSha256": "f771f27275fcbe59e048bef0819881c50bb730f8067dd73c87ddb946aabaec9f"
     },
     {
       "path": "CostCalculationV2/java/Purches/CostV2HistoricalCostReadTest.java",
       "oldSha256": "4fae138be4fc02d7b0dbca02a00cb8b893c9148f89a80534323cd94a57dc3f3f",
-      "currentSha256": "d538f994967fa5fb9875dfa63dc509d016b4b11fe4787634df7bb96c8535dde2"
+      "currentSha256": "7a6d79ce6be7028ce5a1c7277a14c38113703ad3f905d36d4fbf028145458b19"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostV2HistoryReportGapsTest.java",
+      "oldSha256": "d677c0af62cfaf1b099073f768de2e2029d1ff727fd48ec02c8e428ee8465dc3",
+      "currentSha256": "82216a4df8bb9eae83d99c3bd678b8dc4a9d78423a5ab978d9c362c6462b0742"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostV2IndirectChainGapsTest.java",
+      "oldSha256": "2e964146e27b052571d341f3734220080a2bec3ec13e186968aa76caea497272",
+      "currentSha256": "dfec4733d5bae2529634eafe7e46871d58eab8caeb05b8ae22d2548828a0c999"
     },
     {
       "path": "CostCalculationV2/java/Purches/CostV2IndirectSalesTest.java",
       "oldSha256": null,
-      "currentSha256": "b737b5ea0b3d1dac5b049524a3b06dd4986abe8d67d157312cd8f2a146ccc95c"
+      "currentSha256": "1ece448b466f6e1aef746d3f642eb73b3319f39fc21f4a8d0d9a47acdc3cc027"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostV2InterruptedPurchaseTest.java",
+      "oldSha256": null,
+      "currentSha256": "652e9f376c5bb2f6bee8f7e52a5fc4edd01a33b6b9988c540345d9a4800741bb"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostV2ItemMetadata.java",
+      "oldSha256": "baa195f014c0a5f70506c940374a5041eb76f8e1b5df3ac8aebfba37a2511c39",
+      "currentSha256": "56707ff11d23888a71e3d01c56b61a3fe7e38dc1f47ea81d0b064ad14786483f"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostV2LatestPurchase.java",
+      "oldSha256": "246c4bbb5598bbab0390b3e330eee09ac8e8cbd06eeabb215d83b5e9a7a38ac9",
+      "currentSha256": "8873788927688b928162fb5834534cda0c7a75dc351d699377ad46c48c00d295"
     },
     {
       "path": "CostCalculationV2/java/Purches/CostV2LinkedSourceGuardTest.java",
       "oldSha256": null,
-      "currentSha256": "dad53a39a496851c71f05500368425abe37155216afe61fe93cecc76c6bea5ac"
+      "currentSha256": "7f85522f891594d681ed3589df264dba055a0fba8c74d1b4a54973ee5b2f25a7"
     },
     {
       "path": "CostCalculationV2/java/Purches/CostV2ManufacturingGapsTest.java",
       "oldSha256": "69c3801209c1b1ba7915e7d9d801689fa68a10234d75c05ad689ef77e0f4f31e",
-      "currentSha256": "50a3a3e5c6686a9e055e739b63457d438c88b925ef98997600b72efddfc26d64"
+      "currentSha256": "78444854ac01bb8a6888a5aaeff99894e7675ec9a7a4c2713ec9feb5939388d1"
     },
     {
       "path": "CostCalculationV2/java/Purches/CostV2ManufacturingIntegrationTest.java",
       "oldSha256": null,
-      "currentSha256": "38871582dfbb56fb30c3b119f6d799728bd488bb6147bd55a604908c5f5e3f55"
+      "currentSha256": "eb91785bb0e11f5d7ac394d8a72a5029892b4d24a9b0f401dff1403211202407"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostV2ManufacturingViewTest.java",
+      "oldSha256": null,
+      "currentSha256": "20966a278b1707f1d612698e64bbe84465e2a08b6644722ba843b3d6a1cd27ea"
     },
     {
       "path": "CostCalculationV2/java/Purches/CostV2MasterHistoryStudyTest.java",
       "oldSha256": null,
-      "currentSha256": "07c1adb8eaa27c75d8d248057da03c00457f5bc39e9c19a04ccebcda030f1242"
+      "currentSha256": "221e2b202589af112f8f1a4013c83ac2294fb73a722b7776667b3217c76fa791"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostV2NativeItemCost.java",
+      "oldSha256": "4b9571029685c635e75c0ef8c8ac1462c77d29ff1fa3d7b0d39f5b7e04cd76eb",
+      "currentSha256": "7a10402088ff90f42bf6c8de5eab6af5ed6dfd284337278b1f511385db159347"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostV2NativeReopenTest.java",
+      "oldSha256": "ba553c9839dc3bc66c0cca7c49aa5af2f379a34a1691124ec2fbb4d6f2b44a5d",
+      "currentSha256": "34132a28807f751984cd8dc739943d29a4fa9296d901d12df0086b6894ba6936"
     },
     {
       "path": "CostCalculationV2/java/Purches/CostV2NegativeCasesTest.java",
       "oldSha256": null,
-      "currentSha256": "b55ea7af60abab40d185934dc1618f801bc167d9df682b7ae21008c463ac468e"
+      "currentSha256": "9598e248476fa6bf5bdab6354e39c36e24897af0d7e649a43848db9b200bbdb4"
     },
     {
       "path": "CostCalculationV2/java/Purches/CostV2NegativeCoverStudyTest.java",
       "oldSha256": null,
-      "currentSha256": "91c11083de891ba09b4149c15336d73aeae143bfd8efc4366aca5e84e4f2dc42"
+      "currentSha256": "308709eb2ad9cffa1b2c89160eb5ad86f0c7e7e1e2e1df063b8aaf738b65a7d1"
     },
     {
       "path": "CostCalculationV2/java/Purches/CostV2OpeningBackdated.java",
       "oldSha256": "edf5302ba472150bd206553f96a9320b58860b081248a8ec49bc3b6f71b18b1a",
-      "currentSha256": "57c204dce91c55724bc72010346fb113f8c02dfca01cbf8e980eb9e96dfc8b90"
+      "currentSha256": "dab23bf96f2080f6d1777cbecb9f5c68f5d48d5e8958f34129281acfaec0ab43"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostV2OpeningBalanceLifecycle.java",
+      "oldSha256": "892607004e98969c815e2168f7e8f007190d6942f3ff85ec0e6fbab29d5954b3",
+      "currentSha256": "82beecd6bf6679d9caac5e4abc827919dab836a1261477410ec5b50245b5db15"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostV2OpeningBoundaries.java",
+      "oldSha256": "57bc8be669305f3c0c17479a2d798bd2d39508e8353364d6aabac4b1a4117764",
+      "currentSha256": "b0c68b49320ea1f17a6c5f465e56f37fcf695074ae2f9bb3a74e182a5a198532"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostV2OpeningMasterGuard.java",
+      "oldSha256": "4a29ac2b2bf68ac24a1daadff4ffebaa2e9caa3e03a1c24072ec6133d682211d",
+      "currentSha256": "56b94596a5474caad600b03b194454628216684ef8dfba3c30605e5581638bf8"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostV2OpeningPaired.java",
+      "oldSha256": "8ef679109be790ad6820cc916cd6fecb9ccb4cd41d2565bb7fa73010c64e6503",
+      "currentSha256": "7bdec7fc28d92a812712c4adaaa5313b634fb8ce4fdd616c023dbe56355afb70"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostV2OpeningUnits.java",
+      "oldSha256": "e72ed58bbcac5a79e196cd74b6ad78957ab469d402ca83f95f29a66ea5e4a00b",
+      "currentSha256": "7a70c0bdea7d7274aaa01575450543169c41d4a51595c0e1524d0afe2bc392d0"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostV2OpeningVoucherHistory.java",
+      "oldSha256": "e1dc22899781f3837798946433cbbbcee6c5324a0d3688903b206f52fdbcbf37",
+      "currentSha256": "a1f9170d3442aa501a9bc83d7bd82c831cce22b60dfe45abd54f892d4af41fcb"
     },
     {
       "path": "CostCalculationV2/java/Purches/CostV2OutwardCasesTest.java",
       "oldSha256": "6ad83fff102cbc7f46f646b3bf52ad2d92322480e10abd6ecc4a4fc0a6919638",
-      "currentSha256": "700db81e24065b1581649ea9420137b7e348f0fb45311f05e195bc8c179f636b"
+      "currentSha256": "52e97dc2574774864f97270867b6d3a770883994d4841db6e8357b9c07fea903"
     },
     {
       "path": "CostCalculationV2/java/Purches/CostV2OwnedCase.java",
       "oldSha256": "a9bc1dcb98dfb64bc9b0b9f2db14ba6e95d9a3614a6ac023d3ef9741a19516c1",
-      "currentSha256": "8d62e5ca5db25dba09ca35fe4ef64e572c9c7b2b507e3bca3eb37eb5f91c429d"
+      "currentSha256": "41330d0e44d1580eed92fce2b3d680ac5bfc1dc0bfaee626c211595008908efb"
     },
     {
       "path": "CostCalculationV2/java/Purches/CostV2PendingTransferTest.java",
       "oldSha256": null,
-      "currentSha256": "b3697216d45e22b6902e1343c5111a2298fa061372094ad58237f46cb9357fc3"
+      "currentSha256": "b4255cb2b822dd0cadaf9daec6328d3d2cb75c25d90b47ba2eedb937451a7b7c"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostV2PurchaseBoundaries.java",
+      "oldSha256": "3d52e1326076bf5cc7702dca96b2306a182d2c7c2c7a87630fcac37cfe8ff1ab",
+      "currentSha256": "8613d2f34faa23fa358ee24859ae7943b66788279bdf6b6427df15a10888d0ea"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostV2PurchaseDiscountTest.java",
+      "oldSha256": "7837d02598c3b3cf1a8700c6763ece98a2a6644630b43bb008cd961b553f3324",
+      "currentSha256": "1ece2c1af81a59dcc7cdab6d16e08d02acd65f2de92275fffdec67cddcb0441f"
     },
     {
       "path": "CostCalculationV2/java/Purches/CostV2PurchaseExpensesTest.java",
       "oldSha256": null,
-      "currentSha256": "03062f258a45d741fd65ef89e759b1537c29f698881a1104ee856748e436428e"
+      "currentSha256": "60ef5f73075c63033082f46bfe05c3bc80a2c40dff2d76a562456a8e71dc72b4"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostV2PurchaseGaps.java",
+      "oldSha256": "0079931ba4f85a25519d483e2699b0cdf4354a8fa6104f38dff64f0d3ca7704e",
+      "currentSha256": "bb8fedc5061ffe2bdd0966799c77d7b3467f2b49e3e35980a0cdbb9bee8bc35c"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostV2PurchaseLifecycle.java",
+      "oldSha256": "855703c24ad194ccfb6e89804d34ee0a5b7bc53cfc99520e25cec42edf133eaa",
+      "currentSha256": "6d207a9749968ebf843cdcf5daa1467a533a5a5a6814af68356e882d0caa2adf"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostV2PurchaseNumericControl.java",
+      "oldSha256": "21481d46ca9819bd7d8e3fa8f8f229229cb00d16f0be963841617dd50cee1c8f",
+      "currentSha256": "9d21052c50ad2e8158ff556e912b640b5b48199c2a9f42e418e7be40303e5ba4"
     },
     {
       "path": "CostCalculationV2/java/Purches/CostV2PurchaseReturnGapsTest.java",
       "oldSha256": "1b544819c2f9ebe5c2de096944d8088c88dbce859ea78e2c30e43c1427553a90",
-      "currentSha256": "ad8d32768ea9210f9a30ea878c2aa477d3ad5aa901029a2a9e52f471e98b32f1"
+      "currentSha256": "1985bef3a8bfe39679d2a60d60ee3077123392d321555e7f613df4808de44ec3"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostV2PurchaseSmoke.java",
+      "oldSha256": "3138110aad0be35c7bee8df45b394c9aef4e153a6d548257639f951a1d424086",
+      "currentSha256": "cf3adc583bbef2711e4b49be09395f4ca35f869281afe4bceef89298c8af9bb7"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostV2PurchaseTransferSale.java",
+      "oldSha256": "6b61aba6cc5da1d14c272e4d377709625e62c642069b2f5fae991fe0d29fb429",
+      "currentSha256": "92b636928ec0565a2146ad19f48ac24538cda9ec7e11d447193bf5cf6bf4e911"
     },
     {
       "path": "CostCalculationV2/java/Purches/CostV2PurchaseUnitsTest.java",
       "oldSha256": "5379c2e1eb014de4f0e3b37179401323f5cbca07ddf658e4d34ec1acd85b2f5e",
-      "currentSha256": "a148f39084d25fc9a0b3b39f710c2ef3b7245b0b3ad608b6cce8d0b35949553a"
+      "currentSha256": "77520d6cf2e1f75a39596db0292b0071dc4bb85ffa1656d13add87de548b67cb"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostV2QuantityLimitsTest.java",
+      "oldSha256": "81e8902205049c86dac03e855c76a78d220680391230ff01c68c5ed717a212aa",
+      "currentSha256": "f7bc6834da06b9bc8d8c205eb90a14759ec8b15db054ceb3381f63be75cb765c"
     },
     {
       "path": "CostCalculationV2/java/Purches/CostV2ReceiptTransferChainTest.java",
       "oldSha256": null,
-      "currentSha256": "051b13462d82a1b01403c3a2230679ab93d1af5543be17863aeb1c7f51954dfd"
+      "currentSha256": "3adcf6427522532b9542eeb93680beef80ee0efbf116ba1edc90485654997af5"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostV2ReceivingGapsTest.java",
+      "oldSha256": "f7a07b79eaecbc2252a86895e00ac2ca864d70c13959e340e148974a99367496",
+      "currentSha256": "6f83e8a345ce9be2aabb3788296da99e730c9c5f3273d776c69181d1dc3c5c3b"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostV2RemainingCasesTest.java",
+      "oldSha256": "e017b97defd1cc8eb96e47f682f5571cc1d7fddcb3ebe0e386c3d4e3878f591c",
+      "currentSha256": "dc21a311511596d788050dc900b87cd8d76b92ce4b24ec5dc9c8bf29dc897f05"
     },
     {
       "path": "CostCalculationV2/java/Purches/CostV2ReportGapsTest.java",
       "oldSha256": "2db60d6bed04aafb5d545c33831184bc7098dabc73e626cfbb3fccb70aedf413",
-      "currentSha256": "b8b80f382f5b6fd94e7ea3b08ccc0a8154ee7513f689f4ef80857736a57d5fb9"
+      "currentSha256": "f13825a32d61083a8e281904e5d86bf7496c999cfcdc349377f8d4195a19ff93"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostV2RestrictedPurchaseTest.java",
+      "oldSha256": null,
+      "currentSha256": "1943257fa3e6e8483f57e85065d29a127b43ef268f534eb77884ad82d1c4e300"
     },
     {
       "path": "CostCalculationV2/java/Purches/CostV2SourceDocument.java",
       "oldSha256": null,
-      "currentSha256": "11bde172e91ab73f200f9ec075b90c4dfbd8f3aadd27c0df86f05210712346e5"
+      "currentSha256": "1f8d4d0220e5c942eafd360730ceda948a3cc32dd0aeec61465654bb5f120d01"
     },
     {
       "path": "CostCalculationV2/java/Purches/CostV2SourceDocumentTest.java",
       "oldSha256": null,
-      "currentSha256": "b4c7560b0d690ea979f5360f0fab2343d518f0d229505a5627345d49909e4394"
+      "currentSha256": "5c207ec9d1fe5d3ef6767654b4538a637b69826fd3d9d2a2e7b23cb59f2951e1"
     },
     {
       "path": "CostCalculationV2/java/Purches/CostV2StocktakingChainTest.java",
       "oldSha256": null,
-      "currentSha256": "0a5eba998379a26a923b9d65fc4fe571a469e0cec3d2384d454d50a55d87e291"
+      "currentSha256": "40ec6a34569c4e409255fc22b3fa2f46b1fa07354b85c118a69b01484a76e2c6"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostV2SupplyChainTest.java",
+      "oldSha256": "74d63c818700b55c27edf2693c4369ea40c613868e03bef63f798cb896e69089",
+      "currentSha256": "9b0cbcb2e79688704ca267d3d386abbb7ee0e917f8b69a191143f73e16c67f86"
     },
     {
       "path": "CostCalculationV2/java/Purches/CostV2TaxPolicyStudyTest.java",
       "oldSha256": null,
-      "currentSha256": "186daf9c78b3cd8e3790f78b6ba0f91a9b67d3a55230802618bb5e4c877ffa85"
+      "currentSha256": "c737c5b5d76b8e025725d61178879d30330054ca7bb7d40ba5cf274cc16d36cd"
+    },
+    {
+      "path": "CostCalculationV2/java/Purches/CostV2TaxPurchaseTest.java",
+      "oldSha256": "88ebdbc029e53a77d0ad05dc1014cdab6c2d2bd5e6df28116687dcd403f07791",
+      "currentSha256": "5944b981a206f632dde2a2f5c11c443434e5ce63441c4294ffa4cb5a7cda7980"
+    },
+    {
+      "path": "CostCalculationV2/java/StoreTest/CostOwnedReferencesTest.java",
+      "oldSha256": null,
+      "currentSha256": "3393760a99089a83a7151bd7266394fd0d7e9f9f22b8aa52a9738927652309d8"
+    },
+    {
+      "path": "CostCalculationV2/java/StoreTest/CostV2AuditPages.java",
+      "oldSha256": "dffa99f7c2c2ca1f27812684059c62cad7d02e2e08532d856b9437efa5344eb6",
+      "currentSha256": "e72026a668564672cf9e32d0640ad5d3c1d179aea4b6177e56ae514ba770e051"
+    },
+    {
+      "path": "CostCalculationV2/java/StoreTest/CostV2AuditPagesTest.java",
+      "oldSha256": "2b035d2a2ceb26aaba2bfe5bd9dcdaf8509f773394ca36fe071018c68a6efaa1",
+      "currentSha256": "ed45bb4c281ccc6f6b16ea400d65920b05be5a443ef9b5ab7a6d4e40573cf531"
+    },
+    {
+      "path": "CostCalculationV2/java/StoreTest/CostV2InventoryLifecycle.java",
+      "oldSha256": "450b66b846956c5b02ce1202cfdbd4896d3bdeb70e0f338c909f6322d1c6adee",
+      "currentSha256": "0ba644522165c40baf3c7ef7b43cb87d9664656f132158cd9ba296e1f33a4d81"
+    },
+    {
+      "path": "CostCalculationV2/java/StoreTest/CostV2MultiComponentManufacturing.java",
+      "oldSha256": "e5de4c8936a05b038c8865d1ed8f37918314c3b9e7244056bfcfa12dbf22a9ad",
+      "currentSha256": "7127a48b3af3e1db7b15152bf0205be476189a0edb9f11c8d2ca23777233ded5"
+    },
+    {
+      "path": "CostCalculationV2/java/StoreTest/CostV2OpeningVoucherPrefixTest.java",
+      "oldSha256": "12515e6ac4ad4cd3a4372ca61cd7ed4943c683de083562a4ee92b62e562b208a",
+      "currentSha256": "5ac3fd51e24a9176548eb86f44b244cbe9ad32bce83b72a26224f26f2e04ccea"
     },
     {
       "path": "CostCalculationV2/java/StoreTest/CostV2OpeningVoucherWorkflow.java",
@@ -350,52 +663,147 @@
     {
       "path": "CostCalculationV2/java/StoreTest/CostV2TransferAcceptance.java",
       "oldSha256": "33db3b98f2bb6e2673bd3cf397cd7edff0b7082918f582f92b6b2ace4cc5d2fb",
-      "currentSha256": "2d8ebf7a84ab14c465a21b6a773c466ee9bd247a6ba1b499c6442a327352459f"
+      "currentSha256": "339f91b454de1b02686b6bf246808c693e5bc75e6bf425a337411f4ef3a83485"
     },
     {
       "path": "CostCalculationV2/java/StoreTest/CostV2WarehouseFlow.java",
       "oldSha256": "2051d27079abde8cbaa69026994e398e57de5279dc3e34e2c8407c73429f337f",
-      "currentSha256": "478a6b8a271052045d185642165e5eeb70a0d4aff0209f522a222bb40b3a18ad"
+      "currentSha256": "ed718c359b6b93e9a136139726ed05af1fd40030e0d6e5528ce34fd2364d79f7"
     },
     {
-      "path": "CostCalculationV2/java/SuiteSupport/CostV2PreparationRuntime.java",
+      "path": "CostCalculationV2/java/SuiteSupport/CostBranchIsolationSteps.java",
       "oldSha256": null,
-      "currentSha256": "e9f5db5177b64a544a6bfc768a3875287e978ac2ac86d45361106e7f54eb562c"
+      "currentSha256": "dbc382b583d0406a524578df491cf5a104000fb1721252123058ff8f2e06ccbc"
     },
     {
-      "path": "CostCalculationV2/java/SuiteSupport/CostV2PreparationRuntimeTest.java",
+      "path": "CostCalculationV2/java/SuiteSupport/CostProgressAndArabicTest.java",
       "oldSha256": null,
-      "currentSha256": "41fd73bbf52d37f341f13b683a26372420a5dc037f628e3caa783093e6a54d96"
+      "currentSha256": "729772fafe75dd34f564ddb3e8dbf99445bbf47c703b5ffea6a3a6cc05b3bbf8"
+    },
+    {
+      "path": "CostCalculationV2/java/SuiteSupport/CostStudioRuntimeTest.java",
+      "oldSha256": null,
+      "currentSha256": "f470fba0fe6266b2ae82f860bd71280cbf029770b64d48d055ccccb28e85370d"
+    },
+    {
+      "path": "CostCalculationV2/java/SuiteSupport/CostV2OpeningSelectionTest.java",
+      "oldSha256": "a465d9b0643a1d4624dcf736b423cff5dfb8f780620edea725078857f2d74afc",
+      "currentSha256": "ceea8acc7acc99c7c9b568c899f9e538696dee612844fb10f8f8864c9eb4cea0"
     },
     {
       "path": "CostCalculationV2/java/SuiteSupport/CostV2SuiteContractTest.java",
       "oldSha256": "680e4fe927c09dd609fe56d6cacb124cc743cfd61f654571879df477f3bf8f2e",
-      "currentSha256": "4a7616462a1b347f6b3df3e78a1159f4ca1bece7a600ce510229cc410e17be74"
+      "currentSha256": "7a80342bc93e399b5ebcacdfd8d4fc6ccaff0d3b566110571315755a0d708436"
+    },
+    {
+      "path": "CostCalculationV2/java/SuiteSupport/CostV2TargetTest.java",
+      "oldSha256": "8f88c6fc06090a66410a04ef3205e0a98a5aaa9c800d2cc2db51ffcc4f46b8a2",
+      "currentSha256": "2e71e1514f725cf8fab0c91b2e2b2304166a74b66c699a0650e34a125d99ffbb"
     },
     {
       "path": "CostCalculationV2/local-contracts-testng.xml",
       "oldSha256": "3961826879bb1b53e6767b4326a14a51f243a28cb2aeb8d06501e6ddd3fffb38",
-      "currentSha256": "10bf526aebffb1f619ca45b9d357e078193931ad659694c69f6ca15361e67abb"
+      "currentSha256": "f22fd49b64ce893db37115b67ba1aaa9872282b96b1d9a76b2678fb811b7a5ff"
     },
     {
       "path": "CostCalculationV2/manual-cases.json",
       "oldSha256": "9333ff8ebaad08a015f251d7816726cc3d59fcde2b21aa48e30287819e5f9213",
-      "currentSha256": "58a4469705d96ff05aba1530f41a92d3a372090a0345e0daa405440e65d8974d"
+      "currentSha256": "ad4415ca7f7f6ada7360edfbec01d75a86322ae0dc89abb0a076e0e254132f4c"
     },
     {
       "path": "CostCalculationV2/manual-rule-overrides-r6.json",
       "oldSha256": null,
-      "currentSha256": "3538abbbc33f2edcd19d25b568405759f38d5836206f9270886aa5668e7a8796"
+      "currentSha256": "43a8a19196b332fb54f880116a761dc7820eb8634fde570468c86104fd73e3fb"
     },
     {
       "path": "CostCalculationV2/manual_cases.py",
       "oldSha256": "e784ea3181dcd113b14963b653d7fe8a160558036ac209a3236bbfca9e42f191",
-      "currentSha256": "96b25f655902742ed9d24ba78e102b7961f2d1c97bb705680d6312a7be19f711"
+      "currentSha256": "e994bcd6f9ae2c1f1a97cf0e8acab363181cd3293dc0fb10e34e1b0f6ce5749c"
+    },
+    {
+      "path": "CostCalculationV2/partial-coverage-review.json",
+      "oldSha256": null,
+      "currentSha256": "96f3e7d425b92c726499e5dd2ff17a901feb7357d4f591a78cdf75f54c262619"
+    },
+    {
+      "path": "CostCalculationV2/preparation-readiness.json",
+      "oldSha256": null,
+      "currentSha256": "6beb9b13ee91e8d3a286c0955623e4d3e3371fd7d457f08f00773f39b79a4f4f"
+    },
+    {
+      "path": "CostCalculationV2/preparation_audit.py",
+      "oldSha256": null,
+      "currentSha256": "47aa200e3144b0e391e06e4e4e2f62fe8066f098703205896f56a7dc2563dc9e"
+    },
+    {
+      "path": "CostCalculationV2/resources/allure-case-descriptions-cost-v2.json",
+      "oldSha256": null,
+      "currentSha256": "757bdb9383c87c07639f60f67604a2b00f3114b7db609395563b1c968e94d4cf"
+    },
+    {
+      "path": "CostCalculationV2/split_suites.py",
+      "oldSha256": null,
+      "currentSha256": "cbdec24080a25f4747a7a1f034c7ae7e87ac8eeb9f856c7f90816389bd055675"
+    },
+    {
+      "path": "CostCalculationV2/suites/01-purchases-testng.xml",
+      "oldSha256": null,
+      "currentSha256": "6971184459b5930929213ebe0b13f8327f1df91eb159ee253fc716b27a51f7e8"
+    },
+    {
+      "path": "CostCalculationV2/suites/02-sales-returns-testng.xml",
+      "oldSha256": null,
+      "currentSha256": "bd654818b072ff401e8e012c5d17d78f528d9663a2d8bb35356639e6636ae4c7"
+    },
+    {
+      "path": "CostCalculationV2/suites/03-manufacturing-testng.xml",
+      "oldSha256": null,
+      "currentSha256": "b42f721eec7d90c427bfa21870f7e91284991adc719e64c6323d343a695c7ec1"
+    },
+    {
+      "path": "CostCalculationV2/suites/04-transfers-testng.xml",
+      "oldSha256": null,
+      "currentSha256": "43740efff39ac0292178b4ca78380d78a1ef96d8e77eb1a97e90844368cd75d0"
+    },
+    {
+      "path": "CostCalculationV2/suites/05-opening-testng.xml",
+      "oldSha256": null,
+      "currentSha256": "1c01fb2a5a4fd89481d916ad67cb1ceb17da52388bba0ac0781c5f6bf858d982"
+    },
+    {
+      "path": "CostCalculationV2/suites/06-tax-discount-testng.xml",
+      "oldSha256": null,
+      "currentSha256": "2cfac4a583c06a60696a60c9a04fa14fa43cf6381aac9addb3fa3f6afec3afde"
+    },
+    {
+      "path": "CostCalculationV2/suites/07-reports-history-testng.xml",
+      "oldSha256": null,
+      "currentSha256": "0e77b25afbaa0d77dc54d7874b251c7c89ac2f9a56780cb5531721ffb309063a"
+    },
+    {
+      "path": "CostCalculationV2/suites/08-stocktaking-testng.xml",
+      "oldSha256": null,
+      "currentSha256": "64d87f15eb0f6455db693a550b53759a788e5bf70f4e8ab90a470b1b7b8a8821"
+    },
+    {
+      "path": "CostCalculationV2/suites/09-controls-testng.xml",
+      "oldSha256": null,
+      "currentSha256": "7892e5a29572d10c6ebf0fb8b2ffd1dfba5d83a2ac8fc43946cb0ca309e0260f"
     },
     {
       "path": "CostCalculationV2/sync_rule_revision.py",
       "oldSha256": null,
-      "currentSha256": "36ef08384600d037eb9f6b3478c40eb3d61ff964a7cfb6cd375325d7428184fd"
+      "currentSha256": "8218717dc8e83b6c798103c1f6b1e754b7594680f65e4c4aa518d1c282c52fa4"
+    },
+    {
+      "path": "CostCalculationV2/target.json",
+      "oldSha256": "914e183910e6f911630a1332b61185557eb056b390b6dfec11747c28ff61780b",
+      "currentSha256": "24d347378a15e9bcfdf801c32102c66e9b138caba6cfc2ea41ab0676b7f335a2"
+    },
+    {
+      "path": "CostCalculationV2/test_fault_hook.cjs",
+      "oldSha256": null,
+      "currentSha256": "fb1b825f386d9b18911b9aa49d2d1a29abbaed6161fc1f4773a932c306695daf"
     },
     {
       "path": "docs/project/BUSINESS_RULES.md",
@@ -403,19 +811,74 @@
       "currentSha256": "6720e12ef9d44594e15ab65716302202c186e6bbd934e3f0a30788d3445a1146"
     },
     {
+      "path": "pom.xml",
+      "oldSha256": null,
+      "currentSha256": "4c39be02964447e3713cebac1f6c1348dbde95d668ab409c8841d1224aa83334"
+    },
+    {
+      "path": "scripts/Start-ERPStudio.ps1",
+      "oldSha256": null,
+      "currentSha256": "aac86b064bd4a83b68d5753facf76f9aaaf7128d55501b74e2959a6716d731bf"
+    },
+    {
       "path": "src/main/java/Plugin_ERP/BranchProfiles/BranchSettingsPage.java",
       "oldSha256": null,
       "currentSha256": "a05df67b5a9798a2793dbbb800f66d9f422be1913f2f2830ca65498363bda592"
     },
     {
+      "path": "src/main/java/Plugin_ERP/System_Modules/Login/StoreModel/TransferAcceptancePage.java",
+      "oldSha256": null,
+      "currentSha256": "84f9f90642738993b817ac237f5a68737035ff2c22a7bf54ed7a2b9653a3026d"
+    },
+    {
+      "path": "src/main/java/Plugin_ERP/Util/Allur/ReportResultMetadata.java",
+      "oldSha256": null,
+      "currentSha256": "39a511662703b4012f1f8afa6496079d618ccec2836b285067a12d6b28a8edfd"
+    },
+    {
+      "path": "src/main/java/Plugin_ERP/Util/Allur/ScenarioCaseDescriptions.java",
+      "oldSha256": null,
+      "currentSha256": "d3c30eb48577954812e14090b23559792d102a82cef3c270dc2d15185d36fd30"
+    },
+    {
+      "path": "src/main/java/Plugin_ERP/Util/ApiLoginRequest.java",
+      "oldSha256": null,
+      "currentSha256": "df240000f2dd16108347fe8c057c7f85b8f1d4675d21d5bc16afe531e81cb076"
+    },
+    {
+      "path": "src/main/java/Plugin_ERP/Util/ApiLoginSession.java",
+      "oldSha256": null,
+      "currentSha256": "9e571452b79359d5b54ccf44d749f6a5aaf69bd5f60fcc107c7a215e07294ebd"
+    },
+    {
       "path": "src/test/java/Invoice/SalesWorkflow.java",
       "oldSha256": "0179f5376be4622eae63e8a5783a722a27f3ecc30f54ce4ffd51755d6b2c95ce",
-      "currentSha256": "87237741285037a8c8ad9f8f05fbfb3fdceac2acf80a30fa7872e5e60f31ffc8"
+      "currentSha256": "acc9caeb4a60ad1c3b590a98537ab8bc4a6c3eaedb4699458df4d1c22e30aeee"
+    },
+    {
+      "path": "src/test/java/Plugin_ERP/Tests/LoginTest/BaseTest.java",
+      "oldSha256": null,
+      "currentSha256": "4d45b6fc68c6bd457189cadab7ed49dce90e8dfb2754e5f342861fe3d1b8b691"
+    },
+    {
+      "path": "src/test/java/Purches/PurchaseFixtureApi.java",
+      "oldSha256": null,
+      "currentSha256": "2899454cc92fe0e9fa52ac3b89c5f7750220a13df4f09724d966a7e2c3272a09"
     },
     {
       "path": "src/test/java/Purches/PurchaseTestData.java",
       "oldSha256": null,
-      "currentSha256": "9613b57133e6c2765f4c6bfa5dfd8d126f7991e779f667194d9da4824d818866"
+      "currentSha256": "038181a653ce0c301f35189b89d2fb9ec090e51ea7907d6a97200948c1406102"
+    },
+    {
+      "path": "src/test/java/StoreTest/CostOwnedReferences.java",
+      "oldSha256": null,
+      "currentSha256": "abae6773bad7d843de85d69f15b80b6e5e56b062cab1878ec045b9351b660787"
+    },
+    {
+      "path": "src/test/java/StoreTest/StoreTestData.java",
+      "oldSha256": null,
+      "currentSha256": "e0007d2f2ae2343867e4e4795bcdf5f870291c85c2cb5b974cc6bdd108f06a58"
     },
     {
       "path": "src/test/java/StoreTest/TransferWorkflow.java",
@@ -423,14 +886,129 @@
       "currentSha256": "158ef2e80f70c88b600ce9d2d49b85725c66d4df49ebe977e4a31eaa1057d2db"
     },
     {
+      "path": "src/test/java/SuiteSupport/BusinessBranchCleanup.java",
+      "oldSha256": "4a62450d5b6839747d64bda6922a6f3c685ef9883233f9cf62151002e7e08141",
+      "currentSha256": "a3fd31d249e69cd80b8257783bacdffef0a8663f36d750e715d40a3c067d1427"
+    },
+    {
+      "path": "src/test/java/SuiteSupport/BusinessBranchCleanupTest.java",
+      "oldSha256": "4ee7f45dcba89ee4a19498e282d356c2a8ada5b7486fe60ffd0d345300a9ce38",
+      "currentSha256": "10aa29a02e96071451a85d26bff89bb81c7940b007f4898ba71289748ce0c05a"
+    },
+    {
       "path": "src/test/java/SuiteSupport/BusinessBranchPreparation.java",
       "oldSha256": "f8d1e4e5fa587c85b1166c25db669bba7f700d3d143ebd4c2f94914c443c916f",
-      "currentSha256": "62032ea6ca9fadfd690f54c169037f5ee839879f0890627b7767c98544071bab"
+      "currentSha256": "fc9b4e9acc2ef2e4649ca6353a03640328840f8b9ef84affe12ff439ba000fbf"
+    },
+    {
+      "path": "src/test/java/SuiteSupport/BusinessRunListener.java",
+      "oldSha256": null,
+      "currentSha256": "7e84bac51ffff58f2587ed689b2744305507b29bb78e334e14b2cf723eded594"
+    },
+    {
+      "path": "src/test/java/SuiteSupport/BusinessStabilityChild.java",
+      "oldSha256": "3dc07462db7d67f4794e44f74afb139b030338466ac949e951cf3fb1dff3e0b3",
+      "currentSha256": "6619597839006634a6c976509b405b28c8f33434aadb5a436afbc67b153e9b40"
+    },
+    {
+      "path": "src/test/java/SuiteSupport/BusinessStabilityLauncherTest.java",
+      "oldSha256": null,
+      "currentSha256": "434c5bd5b7fdbc43d9d5a43f56162550432b8bca0be9f5a00147f72d7869c520"
+    },
+    {
+      "path": "src/test/java/SuiteSupport/BusinessSuiteScheduling.java",
+      "oldSha256": null,
+      "currentSha256": "ee62bf55b1b22f315a437901bdd616220e16cd5c33887b9133b0a2c6deaefdab"
+    },
+    {
+      "path": "src/test/java/SuiteSupport/BusinessSuiteSchedulingTest.java",
+      "oldSha256": null,
+      "currentSha256": "406aa50de7f78c0a1ae73fb5dc3e3d3c0cb94c35ec01c28e26ecf990090014a6"
+    },
+    {
+      "path": "src/test/java/SuiteSupport/CostV2OpeningSelection.java",
+      "oldSha256": null,
+      "currentSha256": "755910a04cb08e3df8a9c22937555188b74863304f112c9f7c7d296a613122b4"
+    },
+    {
+      "path": "src/test/java/SuiteSupport/CostV2Target.java",
+      "oldSha256": "e36d505ee21f8139f2fa5ffba7263bd04798852c564803f274db622bec93ead4",
+      "currentSha256": "21a609c24f4e9a3ce5f7f0ab14a022d281ece45c72b440e09e4361c6e9a9f090"
+    },
+    {
+      "path": "src/test/java/SuiteSupport/DesktopRunProcess.java",
+      "oldSha256": "a328654038f5196d67f33599cb7570a52534f023413eb58821e4054c1c9c8ab5",
+      "currentSha256": "de4d1cac9c9527cb81a8d9cff7de735eb663034afc347cf2e30d730ef0419d53"
+    },
+    {
+      "path": "src/test/java/SuiteSupport/GitHubRunProgress.java",
+      "oldSha256": null,
+      "currentSha256": "12b05a63fb3183c226b5ab2e2b182cd98da9b56040b51d264c2ed30c56b16727"
+    },
+    {
+      "path": "src/test/java/SuiteSupport/ReactStudioServer.java",
+      "oldSha256": null,
+      "currentSha256": "21f4845d7edd20e63af00c6bb6cac60f42c248c0ff713fc233dbe0d0abbd8916"
     },
     {
       "path": "src/test/java/SuiteSupport/RunCodeFingerprint.java",
       "oldSha256": "c4313a7e81b4527aeaa5f11ac63973050ce14e386d2f45cc4b03c9520b7b03ed",
-      "currentSha256": "cf0b9a3464cf5a4dc6c5b658c2bcf6166b4cfb1324921ffca71a05b817af6e82"
+      "currentSha256": "670797d0a018149e9820cc92329b33318b17bc4a362badc24fcad7fe2a85183e"
+    },
+    {
+      "path": "src/test/java/SuiteSupport/StudioRunHistory.java",
+      "oldSha256": null,
+      "currentSha256": "b5455b6a4a04ab438e1bfbad141b5301f557fb42547fd93702d55cb05dd15bba"
+    },
+    {
+      "path": "src/test/java/SuiteSupport/StudioSelections.java",
+      "oldSha256": null,
+      "currentSha256": "cf76d7c1ea4191edf2178fc7a06dbd15caf942e49611f67fcc52713243eb9a93"
+    },
+    {
+      "path": "src/test/java/SuiteSupport/SuiteOrganization.java",
+      "oldSha256": null,
+      "currentSha256": "76fc01f42fd94eb065a93410e58af466de7eeff79abcecc31f54a8fff28a3bab"
+    },
+    {
+      "path": "src/test/java/SuiteSupport/XmlSuiteCatalog.java",
+      "oldSha256": null,
+      "currentSha256": "39b0670a437c2fef7e3fdc2af596c96af03311051d9beb9610182d6eb9c5fc07"
+    },
+    {
+      "path": "src/test/java/TestSupport/BasicDataFixturesApi.java",
+      "oldSha256": null,
+      "currentSha256": "5ccfdb3ad33237e1fa69dd1eb3b7fafbc8a84906c91df6ff6c14898d1d7859ce"
+    },
+    {
+      "path": "src/test/java/TestSupport/FixtureCleanup.java",
+      "oldSha256": null,
+      "currentSha256": "ebb5b469827fdb2d6fd12da864d93e7d33440e95a4739eb7d7bec4b72c900cc2"
+    },
+    {
+      "path": "src/test/java/TestSupport/FixtureCleanupTest.java",
+      "oldSha256": null,
+      "currentSha256": "dd95771846fb572ad97013f0fc2dd98cafee1b71f2f90327e646db6de085e06c"
+    },
+    {
+      "path": "src/test/java/TestSupport/FixtureCleanupTiming.java",
+      "oldSha256": null,
+      "currentSha256": "f395a5482721206d7f92fcb69d70b9ce44981ed3efeec61ca267dcd8b754acf5"
+    },
+    {
+      "path": "src/test/java/TestSupport/FixtureRecordDeletion.java",
+      "oldSha256": null,
+      "currentSha256": "b8018db8d1bc57d7df3b63b6ae66580208eb6a57d5cf2659b0eebbd4b441caab"
+    },
+    {
+      "path": "src/test/java/TestSupport/FixtureRecordDeletionTest.java",
+      "oldSha256": null,
+      "currentSha256": "b77c8d42ca8d05391737ce6ddc73d82bc7c29978d628c9d4ece99b458adb4fae"
+    },
+    {
+      "path": "studio/src/RunMonitor.tsx",
+      "oldSha256": null,
+      "currentSha256": "4618e10603185fd9fdba7600415ef3ebd5ed1f36353f49384e24c344358089e5"
     }
   ],
   "previousFocusedSnapshot": "CostCalculationV2/source-checkpoint-continuation-20261202.json",
@@ -438,6 +1016,16 @@
   "currentState": {
     "revision": "MANUAL-r6-20261202",
     "rulesSource": "confirmed-rules-20261202.json",
+    "executionTarget": {
+      "mode": "preparation",
+      "origin": "http://test.plugin-erp.com:2346",
+      "authorization": "User instruction on 2026-12-03: continue isolated cost execution at http://test.plugin-erp.com:2346/#/login after reported cost deployment; preserve isolation, no integration.",
+      "v2Qualified": false,
+      "verificationTarget": "http://test.plugin-erp.com:2346",
+      "deploymentContext": "user-reported-cost-deployment-20261203-port2346",
+      "deploymentQualification": "User reports expected deployment; runtime behavior and engine/version confirmation remain separate evidence",
+      "integrationAuthorized": false
+    },
     "newlyPreparedIds": [
       "CV2-007",
       "CV2-033",
@@ -493,15 +1081,18 @@
       "CV2-192",
       "CV2-197",
       "CV2-198",
+      "CV2-200",
       "CV2-216",
+      "CV2-217",
+      "CV2-222",
       "CV2-230",
       "CV2-231",
       "CV2-232"
     ],
-    "newlyPreparedCount": 58,
-    "contexts": 119,
-    "methodFamilies": 105,
-    "mappedManualIds": 224,
+    "newlyPreparedCount": 61,
+    "contexts": 122,
+    "methodFamilies": 108,
+    "mappedManualIds": 227,
     "applicableManualIds": 239,
     "temporarilyExcluded": [
       "CV2-049",
@@ -524,16 +1115,13 @@
       "CV2-161",
       "CV2-166",
       "CV2-171",
-      "CV2-200",
       "CV2-214",
       "CV2-215",
-      "CV2-217",
-      "CV2-222",
       "CV2-223",
       "CV2-224",
       "CV2-225"
     ],
-    "remainingApplicableUnmappedCount": 15,
+    "remainingApplicableUnmappedCount": 12,
     "liveFinancialExecution": true,
     "partialFinancialOracleIds": [
       "CV2-057",
@@ -542,7 +1130,6 @@
       "CV2-084",
       "CV2-086",
       "CV2-097",
-      "CV2-102",
       "CV2-115",
       "CV2-117",
       "CV2-118",
@@ -554,10 +1141,63 @@
       "CV2-177",
       "CV2-183",
       "CV2-188",
+      "CV2-200",
       "CV2-230"
     ],
     "sourceMappingsAreNotFullManualCaseCoverage": true,
     "runtimeResults": [
+      {
+        "evidence": "evidence/isolated-runtime-052f88e6-2454-4e69-a3eb-43242d128a4a/result.json",
+        "request": {
+          "method": "nativeConsumedMaterialViewReconcilesOwnedManufacturingWithoutClaimingUnqualifiedPrint",
+          "variant": "",
+          "testClass": "Purches.CostV2ManufacturingViewTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\052f88e6-2454-4e69-a3eb-43242d128a4a",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": true,
+        "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-09c634d0-c810-4b74-9640-5ea9f8e83105/result.json",
+        "request": {
+          "method": "cartonPurchasePieceSaleAndCartonTransferNormalizeOnce",
+          "variant": "",
+          "testClass": "Purches.CostV2PurchaseUnitsTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\09c634d0-c810-4b74-9640-5ea9f8e83105",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
       {
         "evidence": "evidence/isolated-runtime-0eb551cd-3251-4f9e-b91b-1af39bbf8019/result.json",
         "request": {
@@ -603,6 +1243,87 @@
         "passed": 0,
         "cleanupIncomplete": false,
         "status": "BLOCKED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-1034429c-e939-45fb-9d68-a1f5a84939a5/result.json",
+        "request": {
+          "method": "genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance",
+          "variant": "accept",
+          "testClass": "Purches.CostV2PendingTransferTest",
+          "policy": "PricesAverage"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\1034429c-e939-45fb-9d68-a1f5a84939a5",
+        "origin": "http://test.plugin-erp.com:2346",
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": true,
+        "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-12a1e502-a1fb-4f60-966a-73580bc31b64/result.json",
+        "request": {
+          "method": "purchaseReturnThenSaleHasOneStockEffectEach",
+          "variant": "",
+          "testClass": "Purches.CostV2PurchaseReturnGapsTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\12a1e502-a1fb-4f60-966a-73580bc31b64",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-2962b073-2f78-43ec-bba2-c2f0a8df219e/result.json",
+        "request": {
+          "method": "enteredHundredSeparatesTaxFromInventoryCost",
+          "variant": "PRICE_INCLUDED",
+          "testClass": "Purches.CostV2TaxPurchaseTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\2962b073-2f78-43ec-bba2-c2f0a8df219e",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
       },
       {
         "evidence": "evidence/isolated-runtime-2dff0a22-ecae-434a-b53f-f2881458002d/result.json",
@@ -651,6 +1372,64 @@
         "status": "FAILED"
       },
       {
+        "evidence": "evidence/isolated-runtime-34f7d285-f60d-41d2-8659-54ce0adaed98/result.json",
+        "request": {
+          "method": "insufficientRawRejectsEntireManufacturing",
+          "variant": "",
+          "testClass": "Purches.CostV2ConfirmedRulesTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\34f7d285-f60d-41d2-8659-54ce0adaed98",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": true,
+        "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-3594fe37-4cf2-43b7-a096-9da461a9aa81/result.json",
+        "request": {
+          "method": "genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance",
+          "variant": "accept",
+          "testClass": "Purches.CostV2PendingTransferTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\3594fe37-4cf2-43b7-a096-9da461a9aa81",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
         "evidence": "evidence/isolated-runtime-37c65afc-bae0-4055-a226-0d5ab7631d10/result.json",
         "request": {
           "method": "indirectSaleChangesStockOnlyWhenItsExactLinkedIssueIsSaved",
@@ -683,6 +1462,35 @@
         },
         "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\387eb54e-d302-478d-b12b-5b6ef73499eb",
         "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-3b29a9b1-c5b2-4788-b79b-ce59168ee4bb/result.json",
+        "request": {
+          "method": "fractionalCartonPurchaseNormalizesQuantityAndCostOnce",
+          "variant": "",
+          "testClass": "Purches.CostV2PurchaseUnitsTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\3b29a9b1-c5b2-4788-b79b-ce59168ee4bb",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
         "completed": true,
         "failed": 0,
         "integrationAuthorized": false,
@@ -743,6 +1551,35 @@
         "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
       },
       {
+        "evidence": "evidence/isolated-runtime-431b8b77-b40e-4233-af4f-ae99a05247d0/result.json",
+        "request": {
+          "method": "sameWarehouseTransferIsRejectedWithoutStockEffect",
+          "variant": "",
+          "testClass": "Purches.CostV2OutwardCasesTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\431b8b77-b40e-4233-af4f-ae99a05247d0",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": true,
+        "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
+      },
+      {
         "evidence": "evidence/isolated-runtime-444a4c0e-dd50-4787-aad5-056189ad0853/result.json",
         "request": {
           "method": "genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance",
@@ -752,6 +1589,203 @@
         },
         "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\444a4c0e-dd50-4787-aad5-056189ad0853",
         "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": false,
+        "status": "FAILED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-49c0cf97-21a9-42dc-a6d3-2013067bf72c/result.json",
+        "request": {
+          "method": "nativeConsumedMaterialViewReconcilesOwnedManufacturingWithoutClaimingUnqualifiedPrint",
+          "variant": "",
+          "testClass": "Purches.CostV2ManufacturingViewTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\49c0cf97-21a9-42dc-a6d3-2013067bf72c",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 1,
+        "mode": "preparation",
+        "testngStatus": 2,
+        "hasSkip": true,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": false,
+        "status": "BLOCKED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-5b59cb64-8b02-4ddc-98e4-6797e52fe359/result.json",
+        "request": {
+          "method": "receivingCannotExceedRemainingPurchaseQuantity",
+          "variant": "",
+          "testClass": "Purches.CostV2ConfirmedRulesTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\5b59cb64-8b02-4ddc-98e4-6797e52fe359",
+        "origin": "http://test.plugin-erp.com:2346",
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-5f8a2053-505f-437d-8788-2f5c7ef25bb8/result.json",
+        "request": {
+          "method": "sameDatePurchaseOrderUsesCreationSequence",
+          "variant": "CV2-062",
+          "testClass": "Purches.CostV2ConfirmedRulesTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\5f8a2053-505f-437d-8788-2f5c7ef25bb8",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-648fdcda-4d4e-4f50-8892-74891f1ab06e/result.json",
+        "request": {
+          "method": "sameDatePurchaseOrderUsesCreationSequence",
+          "variant": "CV2-062",
+          "testClass": "Purches.CostV2ConfirmedRulesTest",
+          "policy": "PricesAverage"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\648fdcda-4d4e-4f50-8892-74891f1ab06e",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-67539be4-1d46-4443-b87a-fd39e4c6c058/result.json",
+        "request": {
+          "method": "cumulativePurchaseReturnsCannotExceedSourceQuantity",
+          "variant": "",
+          "testClass": "Purches.CostV2PurchaseReturnGapsTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\67539be4-1d46-4443-b87a-fd39e4c6c058",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-677af231-18e9-4432-9550-54c95f6f6a9b/result.json",
+        "request": {
+          "method": "invoiceDiscountDoesNotReduceEitherItemInventoryCost",
+          "variant": "",
+          "testClass": "Purches.CostV2PurchaseDiscountTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\677af231-18e9-4432-9550-54c95f6f6a9b",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 1,
+        "mode": "preparation",
+        "testngStatus": 2,
+        "hasSkip": true,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": false,
+        "status": "BLOCKED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-6c618542-51bf-4449-a92f-e536f5a9445f/result.json",
+        "request": {
+          "method": "backdatedSaleAndNativeDateEditsRetainCreationOrderCost",
+          "variant": "",
+          "testClass": "Purches.CostV2HistoricalCostReadTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\6c618542-51bf-4449-a92f-e536f5a9445f",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
         "completed": true,
         "failed": 1,
         "integrationAuthorized": false,
@@ -787,6 +1821,64 @@
         "passed": 0,
         "cleanupIncomplete": false,
         "status": "FAILED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-6f8db8fa-6c8d-4f1b-9c23-e14e54b6a78e/result.json",
+        "request": {
+          "method": "mixedItemRatesPreserveIndependentCosts",
+          "variant": "",
+          "testClass": "Purches.CostV2TaxPurchaseTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\6f8db8fa-6c8d-4f1b-9c23-e14e54b6a78e",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": true,
+        "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-809b4e41-d7c4-4000-b098-075c2d319cb4/result.json",
+        "request": {
+          "method": "saleCannotExceedAvailableStockWhenNegativeIsPrevented",
+          "variant": "",
+          "testClass": "Purches.CostV2NegativeCasesTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\809b4e41-d7c4-4000-b098-075c2d319cb4",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": true,
+        "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
       },
       {
         "evidence": "evidence/isolated-runtime-8425b0f7-ca10-4ffe-87ee-a604155c5a60/result.json",
@@ -950,6 +2042,87 @@
         "status": "SCOPED_CHECKS_PASSED"
       },
       {
+        "evidence": "evidence/isolated-runtime-b348b922-067d-427b-adb9-39c0d00699e4/result.json",
+        "request": {
+          "method": "enteredHundredSeparatesTaxFromInventoryCost",
+          "variant": "NET_BASED",
+          "testClass": "Purches.CostV2TaxPurchaseTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\b348b922-067d-427b-adb9-39c0d00699e4",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-b56627da-fbba-469b-b766-ea922159c2e0/result.json",
+        "request": {
+          "method": "sameDatePurchaseOrderUsesCreationSequence",
+          "variant": "CV2-192",
+          "testClass": "Purches.CostV2ConfirmedRulesTest",
+          "policy": "PricesAverage"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\b56627da-fbba-469b-b766-ea922159c2e0",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-b5e1f578-f88b-4cef-816c-06aa4890616c/result.json",
+        "request": {
+          "method": "nativeConsumedMaterialViewReconcilesOwnedManufacturingWithoutClaimingUnqualifiedPrint",
+          "variant": "",
+          "testClass": "Purches.CostV2ManufacturingViewTest",
+          "policy": "PricesAverage"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\b5e1f578-f88b-4cef-816c-06aa4890616c",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": false,
+        "status": "FAILED"
+      },
+      {
         "evidence": "evidence/isolated-runtime-b90d4878-15e1-4d22-ae3e-c830e623c72f/result.json",
         "request": {
           "method": "genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance",
@@ -996,6 +2169,35 @@
         "status": "SCOPED_CHECKS_PASSED"
       },
       {
+        "evidence": "evidence/isolated-runtime-beb2a84b-372b-4cf0-b402-cd2e9383cabc/result.json",
+        "request": {
+          "method": "noIncomingHistoryUsesIndependentlyConfiguredDayCost",
+          "variant": "CV2-103",
+          "testClass": "Purches.CostV2NegativeCasesTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\beb2a84b-372b-4cf0-b402-cd2e9383cabc",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": true,
+        "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
+      },
+      {
         "evidence": "evidence/isolated-runtime-d6f09af1-b921-42e9-9a18-1bf9533847ad/result.json",
         "request": {
           "method": "genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance",
@@ -1005,6 +2207,110 @@
         },
         "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\d6f09af1-b921-42e9-9a18-1bf9533847ad",
         "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-e7a0ab51-0a50-4fdb-b8e5-f708819e5ecd/result.json",
+        "request": {
+          "method": "negativeSaleAndReturnUseTheKnownDayCost",
+          "variant": "CV2-042",
+          "testClass": "Purches.CostV2NegativeCasesTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\e7a0ab51-0a50-4fdb-b8e5-f708819e5ecd",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-ebc151bb-c504-4107-9000-019837bcab5c/result.json",
+        "request": {
+          "method": "nativeConsumedMaterialViewReconcilesOwnedManufacturingWithoutClaimingUnqualifiedPrint",
+          "variant": "",
+          "testClass": "Purches.CostV2ManufacturingViewTest",
+          "policy": "PricesAverage"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\ebc151bb-c504-4107-9000-019837bcab5c",
+        "origin": "http://test.plugin-erp.com:2346",
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": true,
+        "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-ed807303-0e96-4571-b2a7-0931518aa166/result.json",
+        "request": {
+          "method": "nativeConsumedMaterialViewReconcilesOwnedManufacturingWithoutClaimingUnqualifiedPrint",
+          "variant": "",
+          "testClass": "Purches.CostV2ManufacturingViewTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\ed807303-0e96-4571-b2a7-0931518aa166",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": true,
+        "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-fac0501e-f254-463f-aac0-e7100e55e2f3/result.json",
+        "request": {
+          "method": "includedPriceFractionIsRoundedForDisplay",
+          "variant": "",
+          "testClass": "Purches.CostV2TaxPurchaseTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\fac0501e-f254-463f-aac0-e7100e55e2f3",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
         "completed": true,
         "failed": 0,
         "integrationAuthorized": false,
@@ -1040,12 +2346,101 @@
         "passed": 1,
         "cleanupIncomplete": false,
         "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-fda1484f-9744-4f1c-8b96-0b26951b4eb2/result.json",
+        "request": {
+          "method": "enteredHundredSeparatesTaxFromInventoryCost",
+          "variant": "ITEM_BASED",
+          "testClass": "Purches.CostV2TaxPurchaseTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\fda1484f-9744-4f1c-8b96-0b26951b4eb2",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
       }
     ],
     "affectedRecovery": "Ignored/outside current work; original evidence and replay hold preserved",
     "integrationAuthorized": false,
     "overallTaskComplete": false,
     "executions": [
+      {
+        "scenario": "confirmed-manufacturing-insufficient",
+        "caseIds": [
+          "CV2-111"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Retained",
+        "numericalPhases": 3,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-manufacturing-insufficient-35916b53-d8e3-4602-add2-a6e1b3619004/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\34f7d285-f60d-41d2-8659-54ce0adaed98"
+      },
+      {
+        "scenario": "confirmed-order-CV2-062",
+        "caseIds": [
+          "CV2-062"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 3,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-order-CV2-062-60ed684b-7698-448b-8f9c-0d40828261ee/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\5f8a2053-505f-437d-8788-2f5c7ef25bb8"
+      },
+      {
+        "scenario": "confirmed-order-CV2-062",
+        "caseIds": [
+          "CV2-062"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 3,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-order-CV2-062-891249f4-3f8e-4c0a-9e2e-89bd7f274ffb/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\648fdcda-4d4e-4f50-8892-74891f1ab06e"
+      },
+      {
+        "scenario": "confirmed-order-CV2-192",
+        "caseIds": [
+          "CV2-192"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 3,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-order-CV2-192-dc2005d0-0192-42ff-b21d-51facc2dafdc/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\b56627da-fbba-469b-b766-ea922159c2e0"
+      },
       {
         "scenario": "confirmed-pending-accept",
         "caseIds": [
@@ -1077,8 +2472,42 @@
         "numericalPhases": 1,
         "numericalMismatches": 0,
         "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-pending-accept-4023b546-bfd7-462d-a7f4-31ef98b24496/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\3594fe37-4cf2-43b7-a096-9da461a9aa81"
+      },
+      {
+        "scenario": "confirmed-pending-accept",
+        "caseIds": [
+          "CV2-034",
+          "CV2-036",
+          "CV2-130"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 1,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
         "evidence": "evidence/remaining-confirmed-pending-accept-7b8e2520-b320-4364-adc5-3fa0704c12fe/result.json",
         "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\b90d4878-15e1-4d22-ae3e-c830e623c72f"
+      },
+      {
+        "scenario": "confirmed-pending-accept",
+        "caseIds": [
+          "CV2-034",
+          "CV2-036",
+          "CV2-130"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Retained",
+        "numericalPhases": 1,
+        "numericalMismatches": 1,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-pending-accept-d47bf4f3-b36d-4d03-b961-0dad08ec4b23/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\1034429c-e939-45fb-9d68-a1f5a84939a5"
       },
       {
         "scenario": "confirmed-pending-delete",
@@ -1156,6 +2585,36 @@
         "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\a63f4bed-cc12-4dbe-84e9-8fcb7a35233b"
       },
       {
+        "scenario": "confirmed-purchase-return-limit",
+        "caseIds": [
+          "CV2-143"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 2,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-purchase-return-limit-c9be4df3-a885-4402-a043-30e048856cfc/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\67539be4-1d46-4443-b87a-fd39e4c6c058"
+      },
+      {
+        "scenario": "confirmed-receiving-limit",
+        "caseIds": [
+          "CV2-083"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 3,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-receiving-limit-23670e57-0b8e-4f95-8f5b-dff640884142/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\5b59cb64-8b02-4ddc-98e4-6797e52fe359"
+      },
+      {
         "scenario": "confirmed-receiving-limit",
         "caseIds": [
           "CV2-083"
@@ -1169,6 +2628,23 @@
         "nativeBlocked": 0,
         "evidence": "evidence/remaining-confirmed-receiving-limit-69e83ff6-e179-4671-836a-4d6fc3940165/result.json",
         "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\6d9b566b-08cd-43e6-9e49-0a1fe7c21767"
+      },
+      {
+        "scenario": "creation-order-sale-dates",
+        "caseIds": [
+          "CV2-038",
+          "CV2-039",
+          "CV2-090"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-creation-order-sale-dates-896cbb0b-0f63-4108-80ff-1368d44e643a/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\6c618542-51bf-4449-a92f-e536f5a9445f"
       },
       {
         "scenario": "indirect-sale-linked-issue",
@@ -1201,6 +2677,81 @@
         "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\0f78acdb-c439-40c2-84d3-99a1bda427cf"
       },
       {
+        "scenario": "manufacturing-consumed-view",
+        "caseIds": [
+          "CV2-200"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Dependencies retained",
+        "branchCleanup": "Retained",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-manufacturing-consumed-view-2ad217fe-fd42-4e59-8b3c-642684cb30c5/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\052f88e6-2454-4e69-a3eb-43242d128a4a"
+      },
+      {
+        "scenario": "manufacturing-consumed-view",
+        "caseIds": [
+          "CV2-200"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Dependencies retained",
+        "branchCleanup": "Retained",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-manufacturing-consumed-view-31b4a586-345c-4489-8b82-09201e893190/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\ed807303-0e96-4571-b2a7-0931518aa166"
+      },
+      {
+        "scenario": "manufacturing-consumed-view",
+        "caseIds": [
+          "CV2-200"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Partial: completed numerical checks matched; native actions blocked",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 3,
+        "numericalMismatches": 0,
+        "nativeBlocked": 1,
+        "evidence": "evidence/remaining-manufacturing-consumed-view-55aeaa18-9fd4-48d1-92c2-5ef0349aaaf4/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\49c0cf97-21a9-42dc-a6d3-2013067bf72c"
+      },
+      {
+        "scenario": "manufacturing-consumed-view",
+        "caseIds": [
+          "CV2-200"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 3,
+        "numericalMismatches": 2,
+        "nativeBlocked": 1,
+        "evidence": "evidence/remaining-manufacturing-consumed-view-85f2b37d-ab35-4671-ad98-ee53120807fd/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\b5e1f578-f88b-4cef-816c-06aa4890616c"
+      },
+      {
+        "scenario": "manufacturing-consumed-view",
+        "caseIds": [
+          "CV2-200"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Partial: completed numerical checks matched; native actions blocked",
+        "cleanup": "Dependencies retained",
+        "branchCleanup": "Retained",
+        "numericalPhases": 3,
+        "numericalMismatches": 0,
+        "nativeBlocked": 1,
+        "evidence": "evidence/remaining-manufacturing-consumed-view-bc9b371a-c2a8-4f1f-9073-b0991cd92052/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\ebc151bb-c504-4107-9000-019837bcab5c"
+      },
+      {
         "scenario": "manufacturing-negative-raw",
         "caseIds": [
           "CV2-113"
@@ -1229,6 +2780,21 @@
         "nativeBlocked": 0,
         "evidence": "evidence/remaining-negative-day-cost-CV2-042-0e5fc3f3-6321-4141-b450-3b426803e7d5/result.json",
         "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\fcc3f12b-c642-4863-9a08-99387c3d03a8"
+      },
+      {
+        "scenario": "negative-day-cost-CV2-042",
+        "caseIds": [
+          "CV2-042"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 5,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-negative-day-cost-CV2-042-0ec64dae-4474-4b23-a640-f9600958c73f/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\e7a0ab51-0a50-4fdb-b8e5-f708819e5ecd"
       },
       {
         "scenario": "negative-day-cost-CV2-042",
@@ -1276,6 +2842,21 @@
         "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\8425b0f7-ca10-4ffe-87ee-a604155c5a60"
       },
       {
+        "scenario": "no-history-day-cost-CV2-103",
+        "caseIds": [
+          "CV2-103"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Dependencies retained",
+        "branchCleanup": "Retained",
+        "numericalPhases": 2,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-no-history-day-cost-CV2-103-6def122c-b1f4-4c5f-95bf-0d7a91be5054/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\beb2a84b-372b-4cf0-b402-cd2e9383cabc"
+      },
+      {
         "scenario": "owned-closed-period-purchase",
         "caseIds": [
           "CV2-216"
@@ -1289,6 +2870,21 @@
         "nativeBlocked": 0,
         "evidence": "evidence/remaining-owned-closed-period-purchase-00a6225c-beb8-4595-b4b5-b4aad0438c03/result.json",
         "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\3f5ac65e-a0cd-4895-af55-5d0a383dc6c8"
+      },
+      {
+        "scenario": "prevent-negative-sale",
+        "caseIds": [
+          "CV2-094"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Dependencies retained",
+        "branchCleanup": "Retained",
+        "numericalPhases": 1,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-prevent-negative-sale-c236ff3c-3201-4c68-ac93-59672fa97af6/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\809b4e41-d7c4-4000-b098-075c2d319cb4"
       },
       {
         "scenario": "purchase-expenses-by-value",
@@ -1369,7 +2965,7 @@
     ]
   },
   "manualRevision": "MANUAL-r6-20261202",
-  "manualSha256": "58a4469705d96ff05aba1530f41a92d3a372090a0345e0daa405440e65d8974d",
+  "manualSha256": "ad4415ca7f7f6ada7360edfbec01d75a86322ae0dc89abb0a076e0e254132f4c",
   "preservedIncidentFiles": [
     "CostCalculationV2/evidence/remaining-native-item-reopen-5ac6ea98-5b7d-4d05-bd10-da8ffee4c12f/after-refresh-and-list-reopen-native-store-row.json",
     "CostCalculationV2/evidence/remaining-native-item-reopen-5ac6ea98-5b7d-4d05-bd10-da8ffee4c12f/first-open-native-store-row.json",
@@ -1379,11 +2975,29 @@
     "target/purchase-attempts/8fe69e41-2cc.json",
     "target/purchase-fixtures/8fe69e41-2cc.json"
   ],
+  "preservedIncidentRelocations": [
+    {
+      "original": "target/purchase-fixtures/8fe69e41-2cc.json",
+      "preservedSibling": "target/purchase-fixtures/8fe69e41-2cc.json.damaged-preserved-20261205",
+      "backup": "target\\recovery-preserved-corrupt-20261205\\target\\purchase-fixtures\\8fe69e41-2cc.json",
+      "sha256": "a5b11803681faa9e711d4bccc801f5b3965481757a5cb87a691b1bb26ef71c2f",
+      "bytes": 7697,
+      "externalRecoveryPerformed": false
+    },
+    {
+      "original": "target/purchase-attempts/8fe69e41-2cc.json",
+      "preservedSibling": "target/purchase-attempts/8fe69e41-2cc.json.damaged-preserved-20261205",
+      "backup": "target\\recovery-preserved-corrupt-20261205\\target\\purchase-attempts\\8fe69e41-2cc.json",
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "bytes": 2,
+      "externalRecoveryPerformed": false
+    }
+  ],
   "integrationAuthorized": false,
-  "localContractsPassed": 65,
-  "localContractsLog": "target/cost-r6-owned-period-default-local-20261202.log",
-  "sharedContractsPassed": 30,
-  "sharedContractsLog": "target/cost-r6-shared-offline-current-20261202.log",
+  "localContractsPassed": 95,
+  "localContractsLog": "target/cost-direct-original-delivery-local-20261205.log",
+  "sharedContractsPassed": 48,
+  "sharedContractsLog": "target/cost-direct-original-shared-20261205.log",
   "branchConfigurationContractsPassed": 8,
   "branchConfigurationContractsLog": "target/cost-r6-branch-config-offline-20261202.log"
 }

@@ -129,9 +129,9 @@ final class XmlSuiteCatalog {
     static List<XmlSuite> plan(Path project, String selected, int workers, Path output)
             throws Exception {
         if (Boolean.getBoolean("costv2.localOnly")
-                && !selected.equals("suites/features/cost-stock-v2-testng.xml"))
+                && !RunCodeFingerprint.isCostV2Path(selected))
             throw new IllegalArgumentException("The isolated Cost V2 workspace cannot plan ERP/HR suites");
-        if (selected.equals("suites/features/cost-stock-v2-testng.xml")
+        if (RunCodeFingerprint.isCostV2Path(selected)
                 && !Boolean.getBoolean("costv2.localOnly"))
             throw new IllegalArgumentException("Cost V2 is available only in its isolated workspace");
         String canonical = SuiteOrganization.canonicalPath(project, selected);
@@ -164,8 +164,9 @@ final class XmlSuiteCatalog {
                         .normalize()
                         .resolve("src/test/resources")
                         .resolve(entry.path());
-        if (selected.equals("suites/features/cost-stock-v2-testng.xml"))
+        if (RunCodeFingerprint.isCostV2Path(selected))
             file = project.toAbsolutePath().normalize().resolve("CostCalculationV2/cost-stock-v2-testng.xml");
+        if(selected.startsWith("CostCalculationV2/suites/"))file=project.toAbsolutePath().normalize().resolve(selected);
         var suites = new Parser(file.toString()).parseToList();
         // Preserve parameters, method filters, suite listeners and ordering. XML runs are
         // sequential initially.
@@ -178,7 +179,6 @@ final class XmlSuiteCatalog {
         if (parallelReview)
             suites = BusinessSuiteScheduling.partition(suites, Math.min(2, workers));
         if (selected.startsWith("suites/")
-                && !selected.equals("suites/features/cost-stock-v2-testng.xml")
                 && !selected.contains("/reviews/")
                 && workers > 1
                 && suites.stream()

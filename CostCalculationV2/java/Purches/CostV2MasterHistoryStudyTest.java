@@ -14,14 +14,15 @@ import org.testng.Assert;
 import org.testng.annotations.*;
 
 /** Native BOM-definition changes and new consumption are separated from unconfirmed historical repricing. */
-public final class CostV2MasterHistoryStudyTest {
+public final class CostV2MasterHistoryStudyTest extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     @DataProvider public Object[][] missing()throws Exception{
         return CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"bom-definition-history","bom-definition-observed");
     }
     @Test(dataProvider="missing",groups={"cost-v2","bom-definition-history-study"})
     @SuppressWarnings("unchecked")
     public void changedBomDefinitionUsesNewConsumptionWithoutInventingHistoricalRecalculation(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"bom-definition-history",c->{
+        CostV2OwnedCase.run(this,policy,"bom-definition-history",c->{
             String id="CV2-151";c.result.put("caseIds",List.of(id));var raw=c.item("bom-history-raw",100,10);
             var values=c.data.itemValues();values.put("isTaxable",false);values.put("itemTax",0);values.put("isManufacturingItem",true);
             values.put("componentsStoreId",c.data.store(1).id());values.put("stores",List.of(CostV2OwnedCase.stock(c.data.store(1),0,0)));

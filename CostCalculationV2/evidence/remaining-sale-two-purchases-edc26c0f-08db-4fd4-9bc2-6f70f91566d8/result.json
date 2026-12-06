@@ -1,0 +1,53 @@
+{
+  "costPolicy": "LastPrice",
+  "fixtureLifecycle": "PurchaseScenarioTest",
+  "discountLevel": "TRANSACTION",
+  "transferAcceptanceRequired": false,
+  "codeFingerprintEvidence": "target/cost-v2-workspace/runs/650f6070-0843-4fcc-ac2e-86f8d9b90aa3/code-fingerprint.json",
+  "differences": [],
+  "ownedBranchProfile": "business-36fd4734b0873f28",
+  "steps": [
+    {
+      "phase": "after-sale",
+      "derivedInventoryValue": 480,
+      "itemId": "c43156f3f71f92d1",
+      "actualUnitCost": 30,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": "30",
+      "actualQuantity": 16,
+      "expectedQuantity": "16",
+      "caseIds": ["CV2-088"],
+      "warehouse": 1
+    },
+    {
+      "phase": "saved-sale-cost",
+      "actualUnitCost": 30,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": 30,
+      "actualCOGS": 120,
+      "caseIds": ["CV2-088"],
+      "documentId": "4e436c43ecc8fa67",
+      "expectedCOGS": 120
+    }
+  ],
+  "taxPolicy": "NetBased",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-03: continue isolated cost execution at http://test.plugin-erp.com:2346/#/login after reported cost deployment; preserve isolation, no integration.",
+    "v2Qualified": false,
+    "verificationTarget": "http://test.plugin-erp.com:2346",
+    "origin": "http://test.plugin-erp.com:2346",
+    "deploymentQualification": "User reports expected deployment; runtime behavior and engine/version confirmation remain separate evidence",
+    "deploymentContext": "user-reported-cost-deployment-20261203-port2346",
+    "integrationAuthorized": false
+  },
+  "scenario": "sale-two-purchases",
+  "cleanup": "Original purchase class cleanup owns journaled records",
+  "ownedBranchId": "283b399c1a245f71",
+  "directPurchases": true,
+  "caseIds": ["CV2-088"],
+  "runEvidence": "target/cost-v2-workspace/runs/650f6070-0843-4fcc-ac2e-86f8d9b90aa3",
+  "directSales": true,
+  "purchaseCostsEnabled": false,
+  "status": "Scoped numerical checks matched"
+}

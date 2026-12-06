@@ -1,0 +1,3974 @@
+{
+  "mode": "OFFLINE_PREPARATION_ONLY",
+  "serverAccessed": false,
+  "integrationAuthorized": false,
+  "sourceCases": 248,
+  "applicableCases": 239,
+  "nativeMappedCases": 227,
+  "detailedRemainingCases": 14,
+  "offlineTraceVerifierCases": 5,
+  "deferredNativeUnboundIds": [
+    "CV2-019",
+    "CV2-114",
+    "CV2-121",
+    "CV2-122",
+    "CV2-161",
+    "CV2-166",
+    "CV2-171",
+    "CV2-214",
+    "CV2-215"
+  ],
+  "activeNativeUnboundIds": [
+    "CV2-223",
+    "CV2-224",
+    "CV2-225"
+  ],
+  "liveExecutionAuthorized": false,
+  "allManualActualsRemainNull": true,
+  "fullNativeAutomationComplete": false,
+  "overallTaskComplete": false,
+  "manualSha256": "ad4415ca7f7f6ada7360edfbec01d75a86322ae0dc89abb0a076e0e254132f4c",
+  "cases": [
+    {
+      "id": "CV2-001",
+      "title": "أول شراء مباشر",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-002",
+      "title": "شراء بسعر مختلف",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-003",
+      "title": "تعديل سعر آخر شراء",
+      "nativeMethods": [
+        "Purches.CostV2RemainingCasesTest.latestPurchaseQuantityPriceAndLines"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-004",
+      "title": "تعديل كمية آخر شراء",
+      "nativeMethods": [
+        "Purches.CostV2RemainingCasesTest.latestPurchaseQuantityPriceAndLines"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-005",
+      "title": "حذف آخر شراء",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-006",
+      "title": "حذف أول شراء",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-007",
+      "title": "تغيير ترتيب تواريخ الشراء",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete",
+        "Purches.CostV2HistoricalCostReadTest.movingSecondPurchaseAfterSaleRecalculatesHistoricalCost"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-008",
+      "title": "شراء غير مباشر ثم استلام",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-009",
+      "title": "منع مضاعفة الكمية والتكلفة",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-010",
+      "title": "إضافة وحذف صنف من الفاتورة",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-011",
+      "title": "رصيد افتتاحي",
+      "nativeMethods": [
+        "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-012",
+      "title": "استلام عادي بعد افتتاحي",
+      "nativeMethods": [
+        "StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-013",
+      "title": "تعديل تكلفة الاستلام",
+      "nativeMethods": [
+        "StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-014",
+      "title": "تعديل كمية الاستلام",
+      "nativeMethods": [
+        "StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-015",
+      "title": "حذف الاستلام العادي",
+      "nativeMethods": [
+        "StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-016",
+      "title": "حذف الرصيد الافتتاحي بعد استلام",
+      "nativeMethods": [
+        "Purches.CostV2ReceivingGapsTest#linkedReceiptPreventsDeletingItemMasterOpening"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-017",
+      "title": "تكلفة منتج من خام واحد",
+      "nativeMethods": [
+        "StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-018",
+      "title": "تكلفة منتج من عدة خامات",
+      "nativeMethods": [
+        "StoreTest.CostV2InventoryLifecycle.manufactureFromDistinctComponentCosts"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-019",
+      "title": "تعديل كمية خام مستهلكة",
+      "nativeMethods": [],
+      "detailedPreparation": true,
+      "nativeQualificationGates": [
+        "محرر مستند الاستهلاك المحفوظ ومعنى وحدة حقل الكمية وربط المصدر"
+      ],
+      "offlineVerifier": "CostCalculationV2.CostIntegrityOracle.consumedLine",
+      "automationReadiness": "AUTOMATION_DEFERRED_BY_USER",
+      "remainingFinancialOracle": null,
+      "nativeBound": false,
+      "deferredByUser": true,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-020",
+      "title": "تعديل كمية المنتج التام",
+      "nativeMethods": [
+        "StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-021",
+      "title": "حذف آخر تصنيع",
+      "nativeMethods": [
+        "StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-022",
+      "title": "التصنيع بتاريخ تكلفة قديمة",
+      "nativeMethods": [
+        "Purches.CostV2ManufacturingGapsTest#historicalManufacturingSalesReturnsAndExistingProduct"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-023",
+      "title": "تعديل سعر الخام بعد التصنيع",
+      "nativeMethods": [
+        "Purches.CostV2ManufacturingGapsTest#rawPurchasePriceEditRecalculatesManufacturedCost"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-024",
+      "title": "جرد فائض فقط",
+      "nativeMethods": [
+        "StoreTest.CostV2InventoryLifecycle.countAndReconcile"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-025",
+      "title": "جرد عجز فقط",
+      "nativeMethods": [
+        "StoreTest.CostV2InventoryLifecycle.countAndReconcile"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-026",
+      "title": "جرد مطابق",
+      "nativeMethods": [
+        "StoreTest.CostV2InventoryLifecycle.countAndReconcile"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-027",
+      "title": "جرد مختلط فائض وعجز",
+      "nativeMethods": [
+        "StoreTest.CostV2InventoryLifecycle.countAndReconcile"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-028",
+      "title": "تحويل الفائض إلى عجز",
+      "nativeMethods": [
+        "Purches.CostV2CountReplacementTest#draftSurplusShortageReplacementHasOneAdjustment"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-029",
+      "title": "حذف جرد فائض",
+      "nativeMethods": [
+        "Purches.CostV2CountReplacementTest#nativeClosedCountDeletionReversesOneAdjustmentWhenSupported"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-030",
+      "title": "حذف جرد عجز",
+      "nativeMethods": [
+        "Purches.CostV2CountReplacementTest#nativeClosedCountDeletionReversesOneAdjustmentWhenSupported"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-031",
+      "title": "تحويل لمخزن رصيده صفر",
+      "nativeMethods": [
+        "StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-032",
+      "title": "تحويل لمخزن بتكلفة مختلفة",
+      "nativeMethods": [
+        "StoreTest.CostV2InventoryLifecycle.transferToDifferentCostWarehouse"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-033",
+      "title": "رفض تحويل معلق",
+      "nativeMethods": [
+        "Purches.CostV2PendingTransferTest.genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-034",
+      "title": "تعديل كمية قبل القبول",
+      "nativeMethods": [
+        "Purches.CostV2PendingTransferTest.genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "يجب تأهيل تحويل معلق حقيقي؛ التحويل المقبول تلقائيًا لا يثبت هذه الحالة."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-035",
+      "title": "حذف تحويل مقبول",
+      "nativeMethods": [
+        "Purches.CostV2RemainingCasesTest.chainedTransfersReturnAndReverse"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-036",
+      "title": "قبول التحويل مرتين",
+      "nativeMethods": [
+        "Purches.CostV2PendingTransferTest.genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-037",
+      "title": "بيع بالتكلفة الحالية",
+      "nativeMethods": [
+        "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions",
+        "Purches.CostV2PurchaseSmoke.purchaseThenSaleHasExpectedCostAndBalance"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-038",
+      "title": "بيع بتاريخ قديم",
+      "nativeMethods": [
+        "Purches.CostV2RemainingCasesTest.editSaleQuantityPriceDatesAndDelete",
+        "Purches.CostV2HistoricalCostReadTest.backdatedSaleAndNativeDateEditsRetainCreationOrderCost"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-039",
+      "title": "تعديل تاريخ البيع من قديم إلى حديث",
+      "nativeMethods": [
+        "Purches.CostV2RemainingCasesTest.editSaleQuantityPriceDatesAndDelete",
+        "Purches.CostV2HistoricalCostReadTest.backdatedSaleAndNativeDateEditsRetainCreationOrderCost"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-040",
+      "title": "تعديل كمية البيع",
+      "nativeMethods": [
+        "Purches.CostV2RemainingCasesTest.editSaleQuantityPriceDatesAndDelete"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-041",
+      "title": "حذف فاتورة البيع",
+      "nativeMethods": [
+        "Purches.CostV2RemainingCasesTest.editSaleQuantityPriceDatesAndDelete"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-042",
+      "title": "بيع بالسالب",
+      "nativeMethods": [
+        "Purches.CostV2NegativeCasesTest.negativeSaleAndReturnUseTheKnownDayCost"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-043",
+      "title": "مرتجع مرتبط بعد تغير التكلفة",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseSmoke.purchaseSaleAndReturnUseTodayCost"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-044",
+      "title": "مرتجع حر",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseSmoke.purchaseSaleAndReturnUseTodayCost"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-045",
+      "title": "تعديل كمية المرتجع",
+      "nativeMethods": [
+        "Purches.CostV2RemainingCasesTest.returnQuantityCumulativeFullAndDeletion"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-046",
+      "title": "حذف المرتجع",
+      "nativeMethods": [
+        "Purches.CostV2RemainingCasesTest.returnQuantityCumulativeFullAndDeletion"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-047",
+      "title": "مرتجع أكبر من المباع",
+      "nativeMethods": [
+        "Purches.CostV2GapCasesTest#rejectReturnAboveOriginalAndRemaining"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-048",
+      "title": "إذن صرف ثم حذفه",
+      "nativeMethods": [
+        "StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-051",
+      "title": "شراء ثم بيع ثم تعديل سعر الشراء",
+      "nativeMethods": [
+        "Purches.CostV2GapCasesTest#purchasePriceEditAfterSale"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-052",
+      "title": "تعديل شراء في وسط السلسلة",
+      "nativeMethods": [
+        "Purches.CostV2GapCasesTest#middlePurchaseEdit"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-053",
+      "title": "حذف شراء وسط السلسلة",
+      "nativeMethods": [
+        "Purches.CostV2GapCasesTest#middlePurchaseDeletion"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-054",
+      "title": "شراء ثم تحويل ثم بيع",
+      "nativeMethods": [
+        "Purches.CostV2SupplyChainTest.purchaseTransferAndSale"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-055",
+      "title": "شراء خام ثم تصنيع ثم بيع التام",
+      "nativeMethods": [
+        "Purches.CostV2ManufacturingGapsTest#historicalManufacturingSalesReturnsAndExistingProduct"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-056",
+      "title": "تصنيع ثم بيع ثم مرتجع",
+      "nativeMethods": [
+        "Purches.CostV2ManufacturingGapsTest#historicalManufacturingSalesReturnsAndExistingProduct"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-057",
+      "title": "شراء ثم صرف ثم استلام ثم جرد",
+      "nativeMethods": [
+        "Purches.CostV2StocktakingChainTest.historicalSourceAndOwnedStocktakingHaveOneAdjustmentEach"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "PARTIAL_BEHAVIOR_STUDY_VALUATION_ORACLE_UNCONFIRMED",
+      "remainingFinancialOracle": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-058",
+      "title": "تحويل متسلسل ثم رجوع للمصدر",
+      "nativeMethods": [
+        "Purches.CostV2RemainingCasesTest.chainedTransfersReturnAndReverse"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-059",
+      "title": "بيع بالسالب ثم شراء",
+      "nativeMethods": [
+        "Purches.CostV2NegativeCoverStudyTest.observeNegativeCoverWithoutInventingPositiveTransitionValuation"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "PARTIAL_BEHAVIOR_STUDY_VALUATION_ORACLE_UNCONFIRMED",
+      "remainingFinancialOracle": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-060",
+      "title": "حذف تصنيع بعد بيع التام",
+      "nativeMethods": [
+        "Purches.CostV2ManufacturingGapsTest.deleteManufacturingAfterSaleReversesRawAndOutputOnce"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "تحتاج تكلفة المنتج والبيع بعد إزالة مصدر الإنتاج الوحيد إلى توثيق مستقل؛ السماح بالحذف لا يحدد هذه القيمة."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "PARTIAL_BEHAVIOR_STUDY_VALUATION_ORACLE_UNCONFIRMED",
+      "remainingFinancialOracle": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-061",
+      "title": "مطابقة الحركات المؤثرة وغير المؤثرة",
+      "nativeMethods": [
+        "Purches.CostV2GapCasesTest#nonStockDocumentsPreservePurchasedCost"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-062",
+      "title": "حركات بنفس التاريخ",
+      "nativeMethods": [
+        "Purches.CostV2ConfirmedRulesTest.sameDatePurchaseOrderUsesCreationSequence"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-063",
+      "title": "مطابقة الكارت والتقارير",
+      "nativeMethods": [
+        "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-064",
+      "title": "حركة غير صالحة لا تغير التكلفة",
+      "nativeMethods": [
+        "Purches.CostV2RemainingCasesTest.rejectedPurchaseInputsPreserveCostAndStock"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-065",
+      "title": "تغيير بيانات كارت الصنف غير المؤثرة",
+      "nativeMethods": [
+        "Purches.CostV2GapCasesTest#itemDisplayNamePreservesFinancialHistory"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-066",
+      "title": "وحدات قياس مختلفة",
+      "nativeMethods": [
+        "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-067",
+      "title": "ضريبة أو خصم يؤثران على تكلفة الشراء",
+      "nativeMethods": [
+        "Purches.CostV2TaxPurchaseTest#allTaxPoliciesKeepPurchaseCostIndependentOfDiscount"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-068",
+      "title": "شراء بسعر أقل من السابق",
+      "nativeMethods": [
+        "Purches.CostV2RemainingCasesTest.latestPurchaseQuantityPriceAndLines"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-069",
+      "title": "تعديل سعر الشراء الأقدم",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-070",
+      "title": "فاتورة متعددة الأصناف",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-071",
+      "title": "إضافة بند دون المساس بالبند الأصلي",
+      "nativeMethods": [
+        "Purches.CostV2RemainingCasesTest.latestPurchaseQuantityPriceAndLines"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-072",
+      "title": "حذف بند من فاتورة متعددة",
+      "nativeMethods": [
+        "Purches.CostV2RemainingCasesTest.latestPurchaseQuantityPriceAndLines"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-073",
+      "title": "حفظ فاتورة دون تغيير",
+      "nativeMethods": [
+        "Purches.CostV2RemainingCasesTest.latestPurchaseQuantityPriceAndLines"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-074",
+      "title": "شراء مقفل بتبعية لاحقة",
+      "nativeMethods": [
+        "Purches.CostV2GapCasesTest.purchasePriceEditAfterSale"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-075",
+      "title": "شراء مجاني",
+      "nativeMethods": [
+        "Purches.CostV2RemainingCasesTest.fractionalAndFreePurchase"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-076",
+      "title": "خصم بند",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseDiscountTest#itemDiscountLeavesInventoryUnitCostUnchanged"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-077",
+      "title": "خصم فاتورة متعدد البنود",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseDiscountTest#invoiceDiscountDoesNotReduceEitherItemInventoryCost"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-078",
+      "title": "تغيير مخزن فاتورة",
+      "nativeMethods": [
+        "Purches.CostV2GapCasesTest#purchaseWarehouseReplacementMovesStockOnce"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-079",
+      "title": "حذف آخر مصدر تكلفة لصنف",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-080",
+      "title": "شراء غير مباشر دون استلام",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-081",
+      "title": "شراء بتكاليف إضافية إن مدعومة",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseExpensesTest.additionalPurchaseExpenseIsAllocatedByLineValue"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "يجب التحقق من مسار إدخال المصاريف الإضافية الفعلي؛ لا ينشأ حقل أو مستند بديل غير مثبت."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-082",
+      "title": "استلام جزئي من فاتورة",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-083",
+      "title": "استلام فوق المتبقي",
+      "nativeMethods": [
+        "Purches.CostV2ConfirmedRulesTest.receivingCannotExceedRemainingPurchaseQuantity"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-084",
+      "title": "نقل الاستلام قبل الشراء",
+      "nativeMethods": [
+        "Purches.CostV2DateBehaviorStudyTest.observeLinkedReceiptDateBeforeItsSourceWithoutAssumingAcceptance"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "PARTIAL_BEHAVIOR_STUDY_VALUATION_ORACLE_UNCONFIRMED",
+      "remainingFinancialOracle": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-085",
+      "title": "حذف فاتورة مرتبطة باستلام",
+      "nativeMethods": [
+        "Purches.CostV2LinkedSourceGuardTest.linkedReceivingPreventsDeletingItsIndirectPurchaseInvoice"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-086",
+      "title": "استلام بعد رصيد سالب",
+      "nativeMethods": [
+        "Purches.CostV2NegativeCoverStudyTest.observeNegativeCoverWithoutInventingPositiveTransitionValuation"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "PARTIAL_BEHAVIOR_STUDY_VALUATION_ORACLE_UNCONFIRMED",
+      "remainingFinancialOracle": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-087",
+      "title": "استبدال صنف بإذن الاستلام",
+      "nativeMethods": [
+        "Purches.CostV2ReceivingGapsTest#regularReceivingReplacementAndOutwardChain"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-088",
+      "title": "بيع بعد شراءين",
+      "nativeMethods": [
+        "Purches.CostV2GapCasesTest#saleAfterTwoPurchases"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-089",
+      "title": "تغيير سعر البيع فقط",
+      "nativeMethods": [
+        "Purches.CostV2RemainingCasesTest.editSaleQuantityPriceDatesAndDelete"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-090",
+      "title": "نقل بيع حديث لتاريخ قديم",
+      "nativeMethods": [
+        "Purches.CostV2RemainingCasesTest.editSaleQuantityPriceDatesAndDelete",
+        "Purches.CostV2HistoricalCostReadTest.backdatedSaleAndNativeDateEditsRetainCreationOrderCost"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-091",
+      "title": "حذف بيع بين شراءين",
+      "nativeMethods": [
+        "Purches.CostV2ConfirmedDeletionTest.followingTransactionsDoNotPreventNativeSaleOrReturnDeletion"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-092",
+      "title": "بيع كل الرصيد",
+      "nativeMethods": [
+        "Purches.CostV2GapCasesTest#sellEntireBalance"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-093",
+      "title": "بيع بلا أي تاريخ تكلفة",
+      "nativeMethods": [
+        "Purches.CostV2NegativeCasesTest.noIncomingHistoryUsesIndependentlyConfiguredDayCost"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-094",
+      "title": "بيع أعلى من الرصيد مع منع السالب",
+      "nativeMethods": [
+        "Purches.CostV2NegativeCasesTest.saleCannotExceedAvailableStockWhenNegativeIsPrevented"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-095",
+      "title": "استبدال صنف في البيع",
+      "nativeMethods": [
+        "Purches.CostV2GapCasesTest#savedSaleItemReplacementReversesOriginalAndUsesReplacementCost"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-096",
+      "title": "بيع غير مباشر ثم صرف مرتبط",
+      "nativeMethods": [
+        "Purches.CostV2IndirectSalesTest.indirectSaleChangesStockOnlyWhenItsExactLinkedIssueIsSaved"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "يلزم تأهيل ربط المصدر وقراءة الكمية المستهلكة من البرنامج الحالي؛ لا يفرض الاختبار تعيينًا خفيًا للربط."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-097",
+      "title": "بيع مستقبلي إن متاح",
+      "nativeMethods": [
+        "Purches.CostV2DateBehaviorStudyTest.observeFutureSaleEffectWithoutAdoptingItAsAnApprovedRule"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "قبول تاريخ بيع مستقبلي وتوقيت أثره المخزني غير محسومين؛ يلزم مثال معتمد قبل تحديد الكمية المتوقعة في اليوم الحالي."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "PARTIAL_BEHAVIOR_STUDY_VALUATION_ORACLE_UNCONFIRMED",
+      "remainingFinancialOracle": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-098",
+      "title": "مرتجع كامل",
+      "nativeMethods": [
+        "Purches.CostV2RemainingCasesTest.returnQuantityCumulativeFullAndDeletion"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-099",
+      "title": "مرتجعان جزئيان",
+      "nativeMethods": [
+        "Purches.CostV2RemainingCasesTest.returnQuantityCumulativeFullAndDeletion"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-100",
+      "title": "تجاوز المباع بعد مرتجع جزئي",
+      "nativeMethods": [
+        "Purches.CostV2GapCasesTest#rejectReturnAboveOriginalAndRemaining"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-101",
+      "title": "زيادة مرتجع فوق المباع",
+      "nativeMethods": [
+        "Purches.CostV2GapCasesTest#rejectReturnAboveOriginalAndRemaining"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-102",
+      "title": "مرتجع بتاريخ قديم بعد تغير التكلفة",
+      "nativeMethods": [
+        "Purches.CostV2DateBehaviorStudyTest.observeBackdatedReturnValuationWithoutChoosingDocumentDayOrExecutionDay"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_COMPLETE_FINANCIAL_ASSERTIONS_PENDING_NATIVE_RUN",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-103",
+      "title": "مرتجع حر دون تاريخ تكلفة",
+      "nativeMethods": [
+        "Purches.CostV2NegativeCasesTest.noIncomingHistoryUsesIndependentlyConfiguredDayCost"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-104",
+      "title": "مرتجع مع رصيد سالب",
+      "nativeMethods": [
+        "Purches.CostV2NegativeCasesTest.negativeSaleAndReturnUseTheKnownDayCost"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-105",
+      "title": "حذف مرتجع له بيع لاحق",
+      "nativeMethods": [
+        "Purches.CostV2ConfirmedDeletionTest.followingTransactionsDoNotPreventNativeSaleOrReturnDeletion"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-106",
+      "title": "تصنيع عدة وحدات بوصفة وحدتين من الخام لكل منتج",
+      "nativeMethods": [
+        "StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-107",
+      "title": "زيادة الناتج مع ثبات وصفة التصنيع",
+      "nativeMethods": [
+        "StoreTest.CostV2InventoryLifecycle.costAndStockLifecycle"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-108",
+      "title": "منتج تام له تكلفة سابقة",
+      "nativeMethods": [
+        "Purches.CostV2ManufacturingGapsTest#historicalManufacturingSalesReturnsAndExistingProduct"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-109",
+      "title": "تغيير تاريخ التصنيع بعد تغير الخام",
+      "nativeMethods": [
+        "Purches.CostV2ManufacturingGapsTest#manufacturingDateChangeUsesComponentsAtItsNewDate"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-110",
+      "title": "تصنيع متعدد المستويات إن مدعوم",
+      "nativeMethods": [
+        "Purches.CostV2ManufacturingGapsTest#twoManufacturingLevelsConsumeEachComponentOnce"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-111",
+      "title": "خام غير كاف ومنع السالب",
+      "nativeMethods": [
+        "Purches.CostV2ConfirmedRulesTest.insufficientRawRejectsEntireManufacturing"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-112",
+      "title": "صفر ناتج تصنيع",
+      "nativeMethods": [
+        "Purches.CostV2ManufacturingGapsTest#zeroOutputPreservesComponentsAndProductCost"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-113",
+      "title": "تصنيع مع خام سالب",
+      "nativeMethods": [
+        "Purches.CostV2NegativeCasesTest.manufacturingRejectsAlreadyNegativeRawEvenWhenSalesAllowNegative"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-114",
+      "title": "هالك تصنيع إن مدعوم",
+      "nativeMethods": [],
+      "detailedPreparation": true,
+      "nativeQualificationGates": [
+        "دعم الهالك ووحدته وهل يدخل ضمن الاستهلاك وسياسة تحميل قيمته"
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "AUTOMATION_DEFERRED_BY_USER",
+      "remainingFinancialOracle": null,
+      "nativeBound": false,
+      "deferredByUser": true,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-115",
+      "title": "حذف تصنيع بعد بيع ناتج",
+      "nativeMethods": [
+        "Purches.CostV2ManufacturingGapsTest.deleteManufacturingAfterSaleReversesRawAndOutputOnce"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "يلزم توثيق تكلفة الحركات التابعة بعد حذف مصدر التصنيع الوحيد."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "PARTIAL_BEHAVIOR_STUDY_VALUATION_ORACLE_UNCONFIRMED",
+      "remainingFinancialOracle": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-116",
+      "title": "تحويل عجز إلى فائض",
+      "nativeMethods": [
+        "Purches.CostV2CountReplacementTest#draftSurplusShortageReplacementHasOneAdjustment"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-117",
+      "title": "جرد من صفر بلا تاريخ",
+      "nativeMethods": [
+        "Purches.CostV2StocktakingChainTest.historicalSourceAndOwnedStocktakingHaveOneAdjustmentEach"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "PARTIAL_BEHAVIOR_STUDY_VALUATION_ORACLE_UNCONFIRMED",
+      "remainingFinancialOracle": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-118",
+      "title": "جرد رصيد سالب إلى موجب",
+      "nativeMethods": [
+        "Purches.CostV2StocktakingChainTest.historicalSourceAndOwnedStocktakingHaveOneAdjustmentEach"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "PARTIAL_BEHAVIOR_STUDY_VALUATION_ORACLE_UNCONFIRMED",
+      "remainingFinancialOracle": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-119",
+      "title": "جرد مسودة ثم اعتماد",
+      "nativeMethods": [
+        "StoreTest.CostV2InventoryLifecycle.countAndReconcile"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-120",
+      "title": "اعتماد جرد مرتين",
+      "nativeMethods": [
+        "Purches.CostV2CountReplacementTest#closedStocktakingCannotApplyItsAdjustmentTwice"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-121",
+      "title": "تغيير تاريخ جرد وسط سلسلة",
+      "nativeMethods": [],
+      "detailedPreparation": true,
+      "nativeQualificationGates": [
+        "محرر تاريخ الجرد المعتمد مع بقاء هوية تسوياته"
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "AUTOMATION_DEFERRED_BY_USER",
+      "remainingFinancialOracle": null,
+      "nativeBound": false,
+      "deferredByUser": true,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-122",
+      "title": "إلغاء جرد معتمد وإعادة فتحه",
+      "nativeMethods": [],
+      "detailedPreparation": true,
+      "nativeQualificationGates": [
+        "إجراء إلغاء/حذف الجرد المعتمد؛ عقد مستقل لإعادة الفتح إن كان مدعومًا"
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "AUTOMATION_DEFERRED_BY_USER",
+      "remainingFinancialOracle": null,
+      "nativeBound": false,
+      "deferredByUser": true,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-123",
+      "title": "تحويل معلق دون قبول",
+      "nativeMethods": [
+        "Purches.CostV2PendingTransferTest.genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-124",
+      "title": "حذف تحويل معلق",
+      "nativeMethods": [
+        "Purches.CostV2PendingTransferTest.genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-125",
+      "title": "تعديل تحويل بعد القبول",
+      "nativeMethods": [
+        "StoreTest.CostV2InventoryLifecycle#costAndStockLifecycle"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-126",
+      "title": "تحويل كامل المخزون",
+      "nativeMethods": [
+        "StoreTest.CostV2InventoryLifecycle#transferToDifferentCostWarehouse"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-127",
+      "title": "تحويل فوق الرصيد",
+      "nativeMethods": [
+        "Purches.CostV2NegativeCasesTest.transferCannotExceedSourceStockWhenNegativeIsPrevented"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-128",
+      "title": "تحويل لنفس المخزن",
+      "nativeMethods": [
+        "Purches.CostV2OutwardCasesTest#sameWarehouseTransferIsRejectedWithoutStockEffect"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-130",
+      "title": "قبول جزئي إن مدعوم",
+      "nativeMethods": [
+        "Purches.CostV2PendingTransferTest.genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "يلزم تجهيز تحويل معلق حقيقي؛ لا يستخدم التحويل المقبول تلقائيًا لتأهيل القبول."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-131",
+      "title": "تحويل بأثر رجعي بين شراءين",
+      "nativeMethods": [
+        "Purches.CostV2HistoricalCostReadTest#transferBetweenPurchasesUsesEarlierSourceCost"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-133",
+      "title": "صرف مستقل بعد شراءين",
+      "nativeMethods": [
+        "Purches.CostV2OutwardCasesTest#independentExchangeDamageAndHistoricalCost"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-134",
+      "title": "تعديل إذن صرف",
+      "nativeMethods": [
+        "Purches.CostV2OutwardCasesTest#independentExchangeDamageAndHistoricalCost"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-135",
+      "title": "صرف تاريخي",
+      "nativeMethods": [
+        "Purches.CostV2OutwardCasesTest#independentExchangeDamageAndHistoricalCost"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-136",
+      "title": "إهلاك مخزون",
+      "nativeMethods": [
+        "Purches.CostV2OutwardCasesTest#independentExchangeDamageAndHistoricalCost"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-137",
+      "title": "تعديل إذن إهلاك",
+      "nativeMethods": [
+        "Purches.CostV2OutwardCasesTest#independentExchangeDamageAndHistoricalCost"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-138",
+      "title": "صرف فوق الرصيد مع منع السالب",
+      "nativeMethods": [
+        "Purches.CostV2NegativeCasesTest.exchangeAndDamageCannotExceedStockWhenNegativeIsPrevented"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-139",
+      "title": "إهلاك فوق الرصيد مع منع السالب",
+      "nativeMethods": [
+        "Purches.CostV2NegativeCasesTest.exchangeAndDamageCannotExceedStockWhenNegativeIsPrevented"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-140",
+      "title": "مرتجع شراء بعد تغير التكلفة",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseReturnGapsTest.observeChangedCostAndUnreceivedIndirectPurchaseReturnValuation"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "PARTIAL_BEHAVIOR_STUDY_VALUATION_ORACLE_UNCONFIRMED",
+      "remainingFinancialOracle": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-141",
+      "title": "زيادة مرتجع شراء",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseReturnGapsTest#linkedReturnQuantityReplacementAndOwnedReversal"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-142",
+      "title": "حذف مرتجع شراء",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseReturnGapsTest#linkedReturnQuantityReplacementAndOwnedReversal"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-143",
+      "title": "مرتجع شراء فوق المتبقي",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseReturnGapsTest.cumulativePurchaseReturnsCannotExceedSourceQuantity"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-144",
+      "title": "مرتجع شراء غير مباشر",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseReturnGapsTest.observeChangedCostAndUnreceivedIndirectPurchaseReturnValuation"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "مرتجع الشراء غير المباشر قبل الاستلام يحتاج تحديد المستند المخزني المؤثر؛ لا يفترض خصم رصيد بلا مصدر مستلم."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "PARTIAL_BEHAVIOR_STUDY_VALUATION_ORACLE_UNCONFIRMED",
+      "remainingFinancialOracle": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-149",
+      "title": "صنف جديد بلا افتتاحي",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-150",
+      "title": "تعديل معامل الوحدة بعد شراء سابق",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseUnitsTest.changedMajorUnitFactorPreservesEarlierBaseUnitsAndUsesNewFactorOnce"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "يتحقق المسار الأصلي لتغيير معامل تعريف الصنف؛ إزالة الوحدة الفرعية وإعادة إضافتها في المسودة توثق منفصلة عن تعديل فاتورة الشراء القديمة."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-151",
+      "title": "تعديل وصفة التصنيع بعد تصنيع سابق",
+      "nativeMethods": [
+        "Purches.CostV2MasterHistoryStudyTest.changedBomDefinitionUsesNewConsumptionWithoutInventingHistoricalRecalculation"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "تأثير تعديل الوصفة على مستندات التصنيع المحفوظة يحتاج قرارًا؛ افصل أثر التعريف الجديد عن التاريخ القائم."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "PARTIAL_BEHAVIOR_STUDY_VALUATION_ORACLE_UNCONFIRMED",
+      "remainingFinancialOracle": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-152",
+      "title": "تعديل حقل تكلفة مقفل",
+      "nativeMethods": [
+        "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-153",
+      "title": "افتتاحي عبر كارت الصنف إن مدعوم",
+      "nativeMethods": [
+        "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-154",
+      "title": "الحقول المقفلة بعد الرجوع لقائمة الفروع",
+      "nativeMethods": [
+        "CostCalculationV2.BranchLockProbe.lockedFieldsSurviveNativeListReturn"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-155",
+      "title": "الحقول المقفلة بعد التحديث والرجوع",
+      "nativeMethods": [
+        "CostCalculationV2.BranchLockProbe#lockedFieldsSurviveNativeListReturn"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-156",
+      "title": "تغيير سياسة التكلفة بوجود تاريخ إن مسموح",
+      "nativeMethods": [
+        "Purches.CostV2BranchPolicyStudyTest.observeNativeCostPolicyChangeAfterOwnedPurchasesWithoutInventingRepricing"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "PARTIAL_BEHAVIOR_STUDY_VALUATION_ORACLE_UNCONFIRMED",
+      "remainingFinancialOracle": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-157",
+      "title": "تغيير وضع الصرف بعد شراء سابق",
+      "nativeMethods": [
+        "Purches.CostV2BranchPolicyStudyTest.observeNativeDirectPurchaseSettingAfterOwnedHistoryWithoutForcingLockedControl"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "PARTIAL_BEHAVIOR_STUDY_VALUATION_ORACLE_UNCONFIRMED",
+      "remainingFinancialOracle": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-158",
+      "title": "عزل التكلفة بين الفروع",
+      "nativeMethods": [
+        "Purches.CostV2BranchIsolationTest.sameOwnedItemKeepsBranchAndWarehouseCostsSeparateAfterSourceEdit"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "تأهيل تعريف نفس الصنف بعضويات مخازنه في الفرعين مطلوب من البرنامج؛ تكرار الاسم بهويتين مختلفتين لا يغطي الحالة."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-159",
+      "title": "شراء بسعر 100 وضريبة 15% — NetBased",
+      "nativeMethods": [
+        "Purches.CostV2TaxPurchaseTest#enteredHundredSeparatesTaxFromInventoryCost"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-160",
+      "title": "شراء ضريبي بعد رصيد سابق — NetBased",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-161",
+      "title": "تعديل الضريبة من 15% إلى 0% — NetBased",
+      "nativeMethods": [],
+      "detailedPreparation": true,
+      "nativeQualificationGates": [
+        "محرر معدل ضريبة الفاتورة التاريخية المملوكة؛ لا تغيير مرجع ضريبي مشترك"
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "AUTOMATION_DEFERRED_BY_USER",
+      "remainingFinancialOracle": null,
+      "nativeBound": false,
+      "deferredByUser": true,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-162",
+      "title": "حذف شراء ضريبي — NetBased",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-163",
+      "title": "بيع ومرتجع بعد شراء ضريبي — NetBased",
+      "nativeMethods": [
+        "Purches.CostV2TaxPurchaseTest#taxPurchaseSaleAndReturnPreserveNetInventoryCost"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-164",
+      "title": "شراء بسعر 100 وضريبة 15% — ItemBased",
+      "nativeMethods": [
+        "Purches.CostV2TaxPurchaseTest#enteredHundredSeparatesTaxFromInventoryCost"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-165",
+      "title": "شراء ضريبي بعد رصيد سابق — ItemBased",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-166",
+      "title": "تعديل الضريبة من 15% إلى 0% — ItemBased",
+      "nativeMethods": [],
+      "detailedPreparation": true,
+      "nativeQualificationGates": [
+        "محرر معدل ضريبة الفاتورة التاريخية المملوكة؛ لا تغيير مرجع ضريبي مشترك"
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "AUTOMATION_DEFERRED_BY_USER",
+      "remainingFinancialOracle": null,
+      "nativeBound": false,
+      "deferredByUser": true,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-167",
+      "title": "حذف شراء ضريبي — ItemBased",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-168",
+      "title": "بيع ومرتجع بعد شراء ضريبي — ItemBased",
+      "nativeMethods": [
+        "Purches.CostV2TaxPurchaseTest#taxPurchaseSaleAndReturnPreserveNetInventoryCost"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-169",
+      "title": "شراء بسعر 100 وضريبة 15% — PriceIncluded",
+      "nativeMethods": [
+        "Purches.CostV2TaxPurchaseTest#enteredHundredSeparatesTaxFromInventoryCost"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-170",
+      "title": "شراء ضريبي بعد رصيد سابق — PriceIncluded",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-171",
+      "title": "تعديل الضريبة من 15% إلى 0% — PriceIncluded",
+      "nativeMethods": [],
+      "detailedPreparation": true,
+      "nativeQualificationGates": [
+        "محرر معدل ضريبة الفاتورة التاريخية المملوكة؛ لا تغيير مرجع ضريبي مشترك"
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "AUTOMATION_DEFERRED_BY_USER",
+      "remainingFinancialOracle": null,
+      "nativeBound": false,
+      "deferredByUser": true,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-172",
+      "title": "حذف شراء ضريبي — PriceIncluded",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseLifecycle.createEditItemsDatesAndDelete"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-173",
+      "title": "بيع ومرتجع بعد شراء ضريبي — PriceIncluded",
+      "nativeMethods": [
+        "Purches.CostV2TaxPurchaseTest#taxPurchaseSaleAndReturnPreserveNetInventoryCost"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-174",
+      "title": "اختلاف معدل الضريبة بين البنود",
+      "nativeMethods": [
+        "Purches.CostV2TaxPurchaseTest#mixedItemRatesPreserveIndependentCosts"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "مثال ضريبة 150 للبند الخاضع وحده يقتصر على سياسة البنود ItemBased؛ الحاسب الموجود يطبق ضريبة الشركة على جميع البنود في NetBased. يلزم توثيق النطاق قبل تعميم التوقع بين السياسات."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-175",
+      "title": "خصم مع سعر شامل",
+      "nativeMethods": [
+        "Purches.CostV2TaxPurchaseTest#includedPriceDiscountLeavesTaxExclusiveInventoryCostUnchanged"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-176",
+      "title": "تقريب سعر شامل كسري",
+      "nativeMethods": [
+        "Purches.CostV2TaxPurchaseTest#includedPriceFractionIsRoundedForDisplay"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-177",
+      "title": "تغيير سياسة ضريبية تاريخية",
+      "nativeMethods": [
+        "Purches.CostV2TaxPolicyStudyTest.observeNativeTaxPolicyChangeAfterTaxablePurchaseThroughVerifiedTransition"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "أثر تغيير السياسة على المستندات السابقة مقابل الجديدة يحتاج قاعدة مستقلة قبل نجاح التقييم المالي الكامل؛ سلوك الشاشة دليل إتاحة فقط."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "PARTIAL_BEHAVIOR_STUDY_VALUATION_ORACLE_UNCONFIRMED",
+      "remainingFinancialOracle": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-178",
+      "title": "شراءان ثم بيع ثم تغيير تاريخ الشراء",
+      "nativeMethods": [
+        "Purches.CostV2HistoricalCostReadTest#movingSecondPurchaseAfterSaleRecalculatesHistoricalCost"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-179",
+      "title": "حذف حركة وسط سلسلة تغير التكلفة",
+      "nativeMethods": [
+        "Purches.CostV2HistoricalCostReadTest#middleReceiptDeletionRecalculatesFollowingSale"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-180",
+      "title": "شراء غير مباشر ثم استلام ثم بيع وصرف",
+      "nativeMethods": [
+        "Purches.CostV2IndirectChainGapsTest#receiptSaleAndFollowingMovementPreserveSourceQuantity"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-181",
+      "title": "تصنيع ثم بيع ثم تصنيع أحدث ثم مرتجع",
+      "nativeMethods": [
+        "Purches.CostV2ManufacturingGapsTest#laterManufacturingAndReturnUseCurrentProductCost"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-182",
+      "title": "تعديل خام قديم يؤثر في تصنيع وبيع ومرتجع",
+      "nativeMethods": [
+        "Purches.CostV2ManufacturingGapsTest#historicalRawPurchaseEditRecalculatesManufacturingSaleAndReturn"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-183",
+      "title": "بيع بالسالب ثم شراء يغطي السالب جزئيًا ثم بالكامل",
+      "nativeMethods": [
+        "Purches.CostV2NegativeCoverStudyTest.observeNegativeCoverWithoutInventingPositiveTransitionValuation"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "PARTIAL_BEHAVIOR_STUDY_VALUATION_ORACLE_UNCONFIRMED",
+      "remainingFinancialOracle": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-184",
+      "title": "شراء ثم بيع ثم جرد فائض ثم حذف الجرد",
+      "nativeMethods": [
+        "Purches.CostV2StocktakingChainTest.historicalSourceAndOwnedStocktakingHaveOneAdjustmentEach"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-185",
+      "title": "شراء ثم صرف ثم إهلاك ثم استلام",
+      "nativeMethods": [
+        "Purches.CostV2ReceivingGapsTest#regularReceivingReplacementAndOutwardChain"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-186",
+      "title": "تعديل شراء المصدر بعد تحويل وبيع الوجهة",
+      "nativeMethods": [
+        "Purches.CostV2HistoricalCostReadTest#sourcePurchasePriceEditRecalculatesTransferredSale"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-187",
+      "title": "دورة خام وتصنيع وتحويل وبيع ومرتجع وجرد وتعديل تاريخي",
+      "nativeMethods": [
+        "Purches.CostV2ManufacturingIntegrationTest.rawHistoricalPriceChangeReconcilesManufacturingTransferReturnAndExactCount"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "دعم تعديل سعر المصدر وإعادة حساب السلسلة من الواجهة الأصلية يحتاج التأهيل؛ لا تستخدم تسوية جرد ذات تقييم غير محسوم في هذه الرحلة."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-188",
+      "title": "شراء ثم بيع ثم مرتجع ثم حذف البيع المرتبط",
+      "nativeMethods": [
+        "Purches.CostV2ConfirmedDeletionTest.followingTransactionsDoNotPreventNativeSaleOrReturnDeletion"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "تحتاج قاعدة تكلفة وربط المرتجع المتبقي بعد حذف البيع المصدر إلى توثيق مستقل."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "PARTIAL_BEHAVIOR_STUDY_VALUATION_ORACLE_UNCONFIRMED",
+      "remainingFinancialOracle": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-189",
+      "title": "شراء صندوق ثم بيع قطعة ثم تحويل صندوق",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseUnitsTest#cartonPurchasePieceSaleAndCartonTransferNormalizeOnce"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-190",
+      "title": "تاريخ شراء يؤثر على صرف وإهلاك",
+      "nativeMethods": [
+        "Purches.CostV2OutwardCasesTest#changedPurchaseDateRecalculatesExchangeAndDamage"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-191",
+      "title": "تطابق تفاصيل كل قيد وارد",
+      "nativeMethods": [
+        "Purches.CostV2HistoricalCostReadTest#eachIncomingSourceMatchesSavedFunctionalHistory"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-192",
+      "title": "تعديل حركة في يوم واحد",
+      "nativeMethods": [
+        "Purches.CostV2ConfirmedRulesTest.sameDatePurchaseOrderUsesCreationSequence"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-193",
+      "title": "عدم ظهور قيد لعملية مرفوضة",
+      "nativeMethods": [
+        "Purches.CostV2RemainingCasesTest.rejectedPurchaseInputsPreserveCostAndStock"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-194",
+      "title": "تكلفة تاريخ سابق لا تتأثر بمجرد شراء لاحق",
+      "nativeMethods": [
+        "Purches.CostV2HistoricalCostReadTest#laterPurchaseDoesNotRewriteEarlierDateCost"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-195",
+      "title": "التاريخ بعد حذف المستند وإعادة إنشائه",
+      "nativeMethods": [
+        "Purches.CostV2GapCasesTest#recreatedPurchase"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-196",
+      "title": "فصل التاريخ لصنفين في المستند نفسه",
+      "nativeMethods": [
+        "Purches.CostV2GapCasesTest#purchaseLinesRemainIndependent"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-197",
+      "title": "فصل مخزنين وفروع في التاريخ",
+      "nativeMethods": [
+        "Purches.CostV2BranchIsolationTest.sameOwnedItemKeepsBranchAndWarehouseCostsSeparateAfterSourceEdit"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "تأهيل تعريف نفس الصنف بعضويات مخازنه في الفرعين مطلوب من البرنامج؛ تكرار الاسم بهويتين مختلفتين لا يغطي الحالة."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-198",
+      "title": "مطابقة كارت الصنف مع حركة المخزون",
+      "nativeMethods": [
+        "Purches.CostV2ReportGapsTest.nativeItemCostAndDetailedMovementsMatchOwnedPurchaseAndSale"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-199",
+      "title": "مطابقة الأرباح مع تكلفة البيع",
+      "nativeMethods": [
+        "Purches.CostV2ReportGapsTest#profitAndHistoricalBalanceMatchIndependentAmounts"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-200",
+      "title": "مطابقة تقرير التصنيع",
+      "nativeMethods": [
+        "Purches.CostV2ManufacturingViewTest.nativeConsumedMaterialViewReconcilesOwnedManufacturingWithoutClaimingUnqualifiedPrint"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "معرف قالب الطباعة ManufacturingExchangeOrder-ar ظاهر في البرنامج، لكن ربط التقرير المطبوع وأعمدته وهويات صفوفه يحتاج تأهيلًا؛ عرض الخامات ليس بديلًا صامتًا للتقرير."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "PARTIAL_BEHAVIOR_STUDY_VALUATION_ORACLE_UNCONFIRMED",
+      "remainingFinancialOracle": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-201",
+      "title": "تقرير رصيد بتاريخ قديم",
+      "nativeMethods": [
+        "Purches.CostV2ReportGapsTest#profitAndHistoricalBalanceMatchIndependentAmounts"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-202",
+      "title": "مطابقة التقييم عبر مخازن",
+      "nativeMethods": [
+        "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-203",
+      "title": "مطابقة التقارير بعد تعديل تاريخي",
+      "nativeMethods": [
+        "Purches.CostV2HistoryReportGapsTest#reportsReconcileAfterHistoricalPurchaseMutation"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-204",
+      "title": "مطابقة التقارير بعد حذف حركة",
+      "nativeMethods": [
+        "Purches.CostV2HistoryReportGapsTest#reportsReconcileAfterHistoricalPurchaseMutation"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-205",
+      "title": "كمية شراء صفر",
+      "nativeMethods": [
+        "Purches.CostV2RemainingCasesTest.rejectedPurchaseInputsPreserveCostAndStock"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-206",
+      "title": "كمية شراء سالبة دون مستند مرتجع",
+      "nativeMethods": [
+        "Purches.CostV2RemainingCasesTest.rejectedPurchaseInputsPreserveCostAndStock"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-207",
+      "title": "سعر شراء سالب",
+      "nativeMethods": [
+        "Purches.CostV2RemainingCasesTest.rejectedPurchaseInputsPreserveCostAndStock"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-208",
+      "title": "كمية كسرية بأصغر وحدة",
+      "nativeMethods": [
+        "Purches.CostV2RemainingCasesTest.fractionalAndFreePurchase"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-209",
+      "title": "كمية وقيمة كبيرة ضمن الحد",
+      "nativeMethods": [
+        "Purches.CostV2QuantityLimitsTest#declaredNativeMaximumAndNextIncrement"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-210",
+      "title": "كمية تتجاوز الحد المسموح",
+      "nativeMethods": [
+        "Purches.CostV2QuantityLimitsTest#declaredNativeMaximumAndNextIncrement"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-211",
+      "title": "وحدة صندوق مع كسور تحويل",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseUnitsTest#fractionalCartonPurchaseNormalizesQuantityAndCostOnce"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-212",
+      "title": "تغيير وحدة القياس في فاتورة قائمة",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseUnitsTest#savedCartonsReplacedByExplicitEquivalentPieces"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-213",
+      "title": "بندان مكرران لنفس الصنف",
+      "nativeMethods": [
+        "Purches.CostV2DuplicatePurchaseLinesTest#duplicateItemSelectionHasOneAggregateQuantityAndValue"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-214",
+      "title": "مخزن غير نشط",
+      "nativeMethods": [],
+      "detailedPreparation": true,
+      "nativeQualificationGates": [
+        "محرر الحالة العامة للمخزن؛ قاعدة المنع والاستثناء لحساب الاختبار"
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "AUTOMATION_DEFERRED_BY_USER",
+      "remainingFinancialOracle": null,
+      "nativeBound": false,
+      "deferredByUser": true,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-215",
+      "title": "صنف غير نشط",
+      "nativeMethods": [],
+      "detailedPreparation": true,
+      "nativeQualificationGates": [
+        "محرر الحالة العامة للصنف وقاعدة عدم النشاط والصلاحيات"
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "AUTOMATION_DEFERRED_BY_USER",
+      "remainingFinancialOracle": null,
+      "nativeBound": false,
+      "deferredByUser": true,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-216",
+      "title": "تاريخ في فترة مالية مغلقة",
+      "nativeMethods": [
+        "Purches.CostV2ClosedPeriodTest.ownedClosedDayRejectsPurchaseOrRequiresVerifiedCurrentPermissionException"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "تأهيل إعداد حدود الفترة على الفرع المملوك وقراءة الصلاحية الحالية مطلوبان؛ اختبار الحساب المقابل يحتاج حسابه المخصص ولا يستعير صلاحية أو بيانات شخص آخر."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-217",
+      "title": "مستخدم بلا صلاحية تعديل شراء تاريخي",
+      "nativeMethods": [
+        "Purches.CostV2RestrictedPurchaseTest.ownedRestrictedPrincipalCannotEditHistoricalPurchaseOrChangeItsStock"
+      ],
+      "detailedPreparation": true,
+      "nativeQualificationGates": [
+        "حساب اختبار محدود مخصص وبيان صلاحياته؛ عقد فحص الخدمة عند إدراجه"
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-218",
+      "title": "مدخل غير رقمي في الكمية أو السعر",
+      "nativeMethods": [
+        "Purches.CostV2RemainingCasesTest.rejectedPurchaseInputsPreserveCostAndStock"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-219",
+      "title": "نقر حفظ مرتين لشراء",
+      "nativeMethods": [
+        "Purches.CostV2GapCasesTest#doubleSaveCreatesOnePurchase"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-220",
+      "title": "فشل الحفظ بعد تعبئة بند صحيح وآخر غير صالح",
+      "nativeMethods": [
+        "Purches.CostV2RemainingCasesTest.rejectedPurchaseInputsPreserveCostAndStock"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-221",
+      "title": "إلغاء تعديل سعر قبل الحفظ",
+      "nativeMethods": [
+        "Purches.CostV2GapCasesTest#discardedPurchaseEdit"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-222",
+      "title": "انقطاع الاتصال قبل معرفة نتيجة الحفظ",
+      "nativeMethods": [
+        "Purches.CostV2InterruptedPurchaseTest.interruptedNativeCreateReconcilesByOwnedMarkerWithoutResubmission"
+      ],
+      "detailedPreparation": true,
+      "nativeQualificationGates": [
+        "آلية قطع استجابة محددة؛ بحث كامل بالعلامة؛ تحقق الالتزام وعدم الالتزام"
+      ],
+      "offlineVerifier": "CostCalculationV2.CostIntegrityOracle.interruptedCreate",
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-223",
+      "title": "شراءان متزامنان لنفس الصنف",
+      "nativeMethods": [],
+      "detailedPreparation": true,
+      "nativeQualificationGates": [
+        "جلستان مملوكتان ومنسق واحد؛ ترتيب إنشاء محفوظ لا لبس فيه"
+      ],
+      "offlineVerifier": "CostCalculationV2.CostIntegrityOracle.concurrentPurchases",
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": false,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-224",
+      "title": "بيعان متزامنان مع منع السالب",
+      "nativeMethods": [],
+      "detailedPreparation": true,
+      "nativeQualificationGates": [
+        "منسق جلستين؛ إثبات منع السالب؛ قراءة نتيجتي الالتزام الفعليتين"
+      ],
+      "offlineVerifier": "CostCalculationV2.CostIntegrityOracle.concurrentSales",
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": false,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-225",
+      "title": "محاولة تعديل مستند أثناء حذفه",
+      "nativeMethods": [],
+      "detailedPreparation": true,
+      "nativeQualificationGates": [
+        "تنسيق تعديل وحذف لنفس الهوية وعقد نتائج التعارض/الالتزام"
+      ],
+      "offlineVerifier": "CostCalculationV2.CostIntegrityOracle.editVersusDelete",
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": false,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-226",
+      "title": "محاولة حذف نفس المستند مرة أخرى",
+      "nativeMethods": [
+        "Purches.CostV2GapCasesTest#repeatedOwnedDeleteDoesNotReverseStockTwice"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-227",
+      "title": "إعادة فتح الكارت بعد حفظ حركة",
+      "nativeMethods": [
+        "Purches.CostV2NativeReopenTest#currentCostSurvivesNativeReopenAndRefresh"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-228",
+      "title": "شراء ثم مرتجع مشتريات ثم بيع",
+      "nativeMethods": [
+        "Purches.CostV2PurchaseReturnGapsTest#purchaseReturnThenSaleHasOneStockEffectEach"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-229",
+      "title": "استلام مرتبط ثم بيع ثم تعديل تكلفة الاستلام",
+      "nativeMethods": [
+        "Purches.CostV2IndirectChainGapsTest#receiptSaleAndFollowingMovementPreserveSourceQuantity"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "الجزء المشروط في الخطوة الرئيسية يحتاج توثيق القاعدة أو إثبات إتاحة الواجهة قبل اعتماد نتيجته النهائية."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-230",
+      "title": "استلام مرتبط ثم تحويل وقبول ثم حذف الاستلام",
+      "nativeMethods": [
+        "Purches.CostV2ReceiptTransferChainTest.acceptedTransferAndNativeReceiptDeletionPreserveQuantitiesWithoutInventingOrphanCost"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "تقييم التحويل المقبول بعد حذف مصدر الوارد الوحيد غير محسوم؛ تجهيز الرحلة يظل جزئيًا ماليًا ولا يتجاوز تعذر إجراء الحذف الأصلي."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": "PARTIAL_BEHAVIOR_STUDY_VALUATION_ORACLE_UNCONFIRMED",
+      "remainingFinancialOracle": "Independent intended-rule reconciliation remains required; observed valuation/date behavior and quantity coverage do not establish full financial correctness",
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-231",
+      "title": "جرد عجز ثم شراء بسعر مختلف",
+      "nativeMethods": [
+        "Purches.CostV2StocktakingChainTest.historicalSourceAndOwnedStocktakingHaveOneAdjustmentEach"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-232",
+      "title": "إهلاك تام بعد التصنيع ثم مرتجع بيع",
+      "nativeMethods": [
+        "Purches.CostV2ManufacturingGapsTest.saleReturnAfterCompleteManufacturedProductDamageUsesKnownDayCost"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": "PREPARED_PENDING_NATIVE_QUALIFICATION_NOT_EXECUTED",
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-234",
+      "title": "افتتاحي من كارت الصنف ثم شراء",
+      "nativeMethods": [
+        "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "راجع قيود المسار والنتيجة المشروطة الواردة في الخطوات؛ لا تحول دعمًا غير مؤكد إلى قاعدة مطبقة."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-235",
+      "title": "افتتاحي من كارت الصنف ثم بيع",
+      "nativeMethods": [
+        "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-236",
+      "title": "تعديل كمية افتتاحي الكارت بعد شراء",
+      "nativeMethods": [
+        "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "راجع قيود المسار والنتيجة المشروطة الواردة في الخطوات؛ لا تحول دعمًا غير مؤكد إلى قاعدة مطبقة."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-237",
+      "title": "تعديل تكلفة افتتاحي الكارت بعد البيع",
+      "nativeMethods": [
+        "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-238",
+      "title": "حذف افتتاحي الكارت إن كان مسموحًا",
+      "nativeMethods": [
+        "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-239",
+      "title": "افتتاحي من إذن استلام افتتاحي ثم شراء",
+      "nativeMethods": [
+        "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "راجع قيود المسار والنتيجة المشروطة الواردة في الخطوات؛ لا تحول دعمًا غير مؤكد إلى قاعدة مطبقة."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-240",
+      "title": "افتتاحي من إذن استلام افتتاحي ثم بيع",
+      "nativeMethods": [
+        "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-241",
+      "title": "تعديل كمية إذن الافتتاحي بعد البيع",
+      "nativeMethods": [
+        "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-242",
+      "title": "تعديل سعر إذن الافتتاحي بعد البيع",
+      "nativeMethods": [
+        "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-243",
+      "title": "حذف إذن الاستلام الافتتاحي بعد البيع",
+      "nativeMethods": [
+        "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-244",
+      "title": "الجمع بين افتتاحي الكارت وإذن افتتاحي دون ازدواج",
+      "nativeMethods": [
+        "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "راجع قيود المسار والنتيجة المشروطة الواردة في الخطوات؛ لا تحول دعمًا غير مؤكد إلى قاعدة مطبقة."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-245",
+      "title": "افتتاحي لنفس الصنف في مخازن متعددة",
+      "nativeMethods": [
+        "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-246",
+      "title": "افتتاحي بوحدات قياس مختلفة",
+      "nativeMethods": [
+        "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [
+        "راجع قيود المسار والنتيجة المشروطة الواردة في الخطوات؛ لا تحول دعمًا غير مؤكد إلى قاعدة مطبقة."
+      ],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-247",
+      "title": "إضافة افتتاحي بتاريخ سابق لحركات قائمة",
+      "nativeMethods": [
+        "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    },
+    {
+      "id": "CV2-248",
+      "title": "مقارنة المسارين بنفس البيانات والحركات",
+      "nativeMethods": [
+        "Purches.CostV2OpeningBalanceLifecycle.itemMasterOpeningThenTransactions"
+      ],
+      "detailedPreparation": false,
+      "nativeQualificationGates": [],
+      "offlineVerifier": null,
+      "automationReadiness": null,
+      "remainingFinancialOracle": null,
+      "nativeBound": true,
+      "deferredByUser": false,
+      "liveQualifiedByThisAudit": false,
+      "fullCasePassClaim": false
+    }
+  ]
+}

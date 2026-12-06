@@ -26,11 +26,11 @@ final class CostV2PurchaseTransferSale implements AutoCloseable {
     void execute(Check check,Map<String,Object> result,List<String> differences) throws Exception {
         check.stock(1,"chain-after-purchase-source","10","20");
         check.stock(2,"chain-before-transfer-destination","0","0");
-        transfer=new TransferWorkflow(driver,ref(item),"COST_V2_TEST-");
+        transfer=new TransferWorkflow(driver,ref(item));
         transfer.transfer(ref(data.store(1)),ref(data.store(2)),"4");
         check.stock(1,"chain-after-transfer-source","6","20");
         check.stock(2,"chain-after-transfer-destination","4","20");
-        sale=new SalesWorkflow(driver,ref(item),ref(data.store(2)),ref(data.customer()),ref(data.agent(false)),"COST_V2_TEST-");
+        sale=new SalesWorkflow(driver,ref(item),ref(data.store(2)),ref(data.customer()),ref(data.agent(false)));
         var saved=sale.readOwned(sale.sell("1"));
         var line=(Map<?,?>)((List<?>)saved.get("lines")).getFirst();
         var cogs=new BigDecimal(line.get("costPrice").toString()).multiply(new BigDecimal(line.get("quantity").toString()));

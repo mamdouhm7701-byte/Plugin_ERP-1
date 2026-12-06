@@ -79,4 +79,15 @@ public final class TransferAcceptancePage {
         controls.getFirst().click();
         return true;
     }
+
+    /** Native changeStatus returns here only after its update promise resolves successfully. */
+    public void awaitDecisionCompletion() {
+        new org.openqa.selenium.support.ui.WebDriverWait(driver,java.time.Duration.ofSeconds(35))
+                .withMessage("Native transfer decision has not completed its successful return to the acceptance list")
+                .until(d -> {
+                    guard.verify(d);
+                    return Boolean.TRUE.equals(Plugin_ERP.Util.VueComponentAccess.execute(d,
+                            "return erpVue.root().$router.currentRoute.name==='storage-transfer-acceptance';"));
+                });
+    }
 }

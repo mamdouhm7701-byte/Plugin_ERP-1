@@ -63,4 +63,44 @@ public class DesktopRunProcessTest {
         Assert.assertTrue(ErpDesktopLauncher.matches(entry, "حالات البيع"));
         Assert.assertFalse(ErpDesktopLauncher.matches(entry, "المشتريات"));
     }
+    @Test
+    public void childReadsRequestAndOutputPropertiesFromNonAsciiProjectPath() throws Exception {
+        Path project = Path.of("").toAbsolutePath();
+        Path folder = project.resolve("target/studio path contract-" + java.util.UUID.randomUUID());
+        java.nio.file.Files.createDirectories(folder);
+        java.nio.file.Files.writeString(folder.resolve("request.json"), "local-path-contract");
+        var command = DesktopRunProcess.studioCommand(
+                folder, System.getProperty("java.class.path"), StudioRunOptions.DEFAULT);
+        command.set(command.indexOf(BusinessStabilityChild.class.getName()), PathProbe.class.getName());
+        var portable = DesktopRunProcess.launchCommand(command, project);
+        Assert.assertFalse(portable.stream().anyMatch(arg -> arg.contains(project.toString())));
+        Process process = new ProcessBuilder(portable).directory(project.toFile())
+                .redirectErrorStream(true).start();
+        try {
+            Assert.assertTrue(process.waitFor(30, java.util.concurrent.TimeUnit.SECONDS),
+                    "Local path probe timed out");
+            String output = new String(process.getInputStream().readAllBytes(),
+                    java.nio.charset.StandardCharsets.UTF_8);
+            Assert.assertEquals(process.exitValue(), 0, output);
+            Assert.assertTrue(output.contains("local-path-contract-ok"), output);
+        } finally {
+            if (process.isAlive()) process.destroyForcibly();
+        }
+    }
+
+    public static final class PathProbe {
+        public static void main(String[] args) throws Exception {
+            Path request = Path.of(args[0]).toAbsolutePath().normalize();
+            Path output = Path.of(args[1]).toAbsolutePath().normalize();
+            if (!java.nio.file.Files.readString(request).equals("local-path-contract")
+                    || !request.getParent().equals(output)
+                    || !Path.of(System.getProperty("erp.studio.preview.dir"))
+                            .toAbsolutePath().normalize().equals(output.resolve("live-preview"))
+                    || !Path.of(System.getProperty("erp.rerun.store"))
+                            .toAbsolutePath().normalize().equals(output.resolve("rerun-context")))
+                throw new IllegalStateException("Child launch paths did not survive transport");
+            System.out.println("local-path-contract-ok");
+        }
+    }
+
 }

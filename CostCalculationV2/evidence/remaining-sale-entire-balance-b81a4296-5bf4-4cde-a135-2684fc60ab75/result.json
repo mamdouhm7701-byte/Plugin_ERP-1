@@ -1,0 +1,52 @@
+{
+  "costPolicy": "PricesAverage",
+  "fixtureLifecycle": "PurchaseScenarioTest",
+  "discountLevel": "TRANSACTION",
+  "transferAcceptanceRequired": false,
+  "codeFingerprintEvidence": "target/cost-v2-workspace/runs/650f6070-0843-4fcc-ac2e-86f8d9b90aa3/code-fingerprint.json",
+  "differences": [],
+  "ownedBranchProfile": "business-36fd4734b0873f28",
+  "steps": [
+    {
+      "phase": "entire-balance-sold",
+      "derivedInventoryValue": 0,
+      "itemId": "2e09e0b585d5ab18",
+      "actualUnitCost": 20,
+      "numericalStatus": "Matched",
+      "actualQuantity": 0,
+      "expectedQuantity": "0",
+      "caseIds": ["CV2-092"],
+      "warehouse": 1
+    },
+    {
+      "phase": "saved-sale-cost",
+      "actualUnitCost": 20,
+      "numericalStatus": "Matched",
+      "expectedUnitCost": 20,
+      "actualCOGS": 200,
+      "caseIds": ["CV2-092"],
+      "documentId": "8cb49bdfda048117",
+      "expectedCOGS": 200
+    }
+  ],
+  "taxPolicy": "NetBased",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-03: continue isolated cost execution at http://test.plugin-erp.com:2346/#/login after reported cost deployment; preserve isolation, no integration.",
+    "v2Qualified": false,
+    "verificationTarget": "http://test.plugin-erp.com:2346",
+    "origin": "http://test.plugin-erp.com:2346",
+    "deploymentQualification": "User reports expected deployment; runtime behavior and engine/version confirmation remain separate evidence",
+    "deploymentContext": "user-reported-cost-deployment-20261203-port2346",
+    "integrationAuthorized": false
+  },
+  "scenario": "sale-entire-balance",
+  "cleanup": "Original purchase class cleanup owns journaled records",
+  "ownedBranchId": "283b399c1a245f71",
+  "directPurchases": true,
+  "caseIds": ["CV2-092"],
+  "runEvidence": "target/cost-v2-workspace/runs/650f6070-0843-4fcc-ac2e-86f8d9b90aa3",
+  "directSales": true,
+  "purchaseCostsEnabled": false,
+  "status": "Scoped numerical checks matched"
+}

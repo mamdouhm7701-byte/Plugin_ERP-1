@@ -12,10 +12,10 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-public final class BranchLockProbe {
+public final class BranchLockProbe extends Plugin_ERP.Tests.LoginTest.BaseTest {
     @org.testng.annotations.Test(groups={"cost-v2", "branch-lock"})
     public void lockedFieldsSurviveNativeListReturn() throws Exception {
-        main(new String[0]);
+        runNativeObservation();
     }
     @SuppressWarnings("unchecked")
     private static Set<String> locked(WebDriver driver) {
@@ -28,15 +28,13 @@ public final class BranchLockProbe {
             """);
         return new LinkedHashSet<>((List<String>)value);
     }
-    public static void main(String[] args) throws Exception {
+    private void runNativeObservation() throws Exception {
         Path output=Path.of("CostCalculationV2/evidence/branch-lock-native-" + UUID.randomUUID());
         Files.createDirectories(output);
         var result=new LinkedHashMap<String,Object>();
         result.put("caseId","COST-V2-BRN-LOCK-NATIVE-001");
         result.put("scope","Native list return and reopening; observed locked controls across existing tabs; no field writes or Save");
-        WebDriver driver=null;
         try {
-            driver=CostV2Session.open();
             var identity=BranchProfileReader.capture(driver,Duration.ofSeconds(60));
             var page=new BranchSettingsPage(driver,identity);
             page.openForm();
@@ -73,7 +71,6 @@ public final class BranchLockProbe {
             result.put("status","Failed – Automation Issue");
             result.put("errorType",failure.getClass().getSimpleName());
         } finally {
-            if(driver!=null) WebDriverFactory.quitDriver(driver);
             Files.writeString(output.resolve("result.json"),new org.json.JSONObject(result).toString(2));
         }
         if ("Blocked".equals(result.get("status"))) throw new org.testng.SkipException(result.get("reason").toString());

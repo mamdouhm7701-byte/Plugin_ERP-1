@@ -1,0 +1,171 @@
+{
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-03: continue isolated cost execution at http://test.plugin-erp.com:2346/#/login after reported cost deployment; preserve isolation, no integration.",
+    "v2Qualified": false,
+    "verificationTarget": "http://test.plugin-erp.com:2346",
+    "origin": "http://test.plugin-erp.com:2346",
+    "deploymentQualification": "User reports expected deployment; runtime behavior and engine/version confirmation remain separate evidence",
+    "deploymentContext": "user-reported-cost-deployment-20261203-port2346",
+    "integrationAuthorized": false
+  },
+  "screens": [{
+    "unboundTemplateProbe": true,
+    "reports": [],
+    "component": "",
+    "components": [{
+      "functions": [
+        {
+          "key": "columns",
+          "group": "computed",
+          "source": "columns() {\n      return [{\n        key: 'lineSerial',\n        label: '',\n        sortable: false,\n        thStyle: {\n          width: '10px'\n        }\n      }, {\n        key: 'itemCode',\n        sortable: false,\n        label: this.$t('code'),\n        thStyle: {\n          width: '10px'\n        }\n      }, {\n        key: this.isRight ? 'itemArabicName' : 'itemEnglishName',\n        label: this.$t('name'),\n        sortable: false,\n        thStyle: {\n          width: '300px'\n        },\n        tdClass: ['nameTd', 'td-width']\n      }, {\n        key: 'mainUnitId',\n        label: this.$t('unit'),\n        sortable: false,\n        thStyle: {\n          width: '15%'\n        },\n        tdClass: ['td-width']\n      }, {\n        key: 'quantity',\n        label: this.$t('Count'),\n        sortable: false,\n        thStyle: {\n          width: '200px'\n        }\n      }, {\n        key: 'costPrice',\n        label: this.$t('costPrice'),\n        sortable: false,\n        thStyle: {\n          width: '200px'\n        }\n      }, {\n        key: 'total',\n        label: this.$t('total'),\n        sortable: false,\n        thStyle: {\n          width: '200px'\n        }\n      }, {\n        key: 'actions',\n        sortable: false,\n        thStyle: {\n          width: '200px'\n        }\n      }];\n    }"
+        },
+        {
+          "key": "cachedItems",
+          "group": "methods",
+          "source": "cachedItems({\n      currentPage,\n      perPage\n    }) {\n      var params = `?pageNumber=${currentPage}&pageSize=${perPage}&itemType=sales&storeId=${this.currentBranch.defaultStoreId}&destinationStoreId=${this.destinationStoreId}`;\n      // params += this.getFilterObj(this.filter);\n      this.get({\n        url: `items${params}`\n      }).then(({\n        pageData\n      }) => {\n        this.cachedArray = pageData;\n        window.sessionStorage.setItem('cachedArray', JSON.stringify(this.cachedArray));\n        // this.totalCount = totalCount;\n      });\n    }"
+        },
+        {
+          "key": "onInputChange",
+          "group": "methods",
+          "source": "onInputChange(text) {\n      if (text === '' || text === undefined) {\n        this.filteredOptions = [];\n        return;\n      }\n      var itemArr = [];\n      if (JSON.parse(sessionStorage.getItem('cachedArray'))) {\n        this.demo().then(data => {\n          data.forEach(item => {\n            if (!item || !item.id) return;\n            const store = item.stores.find(val => val.storeId === this.storeId) || {\n              currentBalance: 0,\n              costprice: 0\n            };\n            item.currentBalance = store.currentBalance;\n            item.costPrice = store.costPrice;\n            item.units = item.subUnits.map(unit => {\n              return {\n                ...unit,\n                itemId: item.id,\n                costPrice: store.costPrice * unit.conversionRate\n              };\n            });\n            const units = item.subUnits;\n            units.push({\n              unitId: item.mainUnitId,\n              unitArabicName: item.mainUnitArabicName,\n              unitEnglishName: item.mainUnitEnglishName,\n              salesPrice: item.salesPrice,\n              minSalesPrice: item.minSalesPrice,\n              maxSalesPrice: item.maxSalesPrice,\n              barcode: item.mainUnitBarcode,\n              isMain: true\n            });\n            itemArr.push({\n              ...item,\n              itemArabicName: item.arabicName,\n              itemEnglishName: item.englishName,\n              unitId: item.mainUnitId,\n              barcode: item.matchedUnitId ? units.find(u => u.unitId === item.matchedUnitId).barcode : item.mainUnitBarcode,\n              code: item.code,\n              storeId: this.storeId,\n              itemId: item.id,\n              quantity: 1,\n              price: store.costPrice,\n              costPrice: store.costPrice,\n              discountPercentage: 0,\n              discountValue: 0,\n              total: 0,\n              net: 0,\n              stores: item.stores,\n              units\n            });\n          });\n          if (data && data.length > 0) {\n            return itemArr;\n          }\n        }).then(data => {\n          if (data && data.length > 0) {\n            const filteredItemsData = data.filter(item => item.itemArabicName.toLowerCase().indexOf(text.toLowerCase()) > -1).slice(0, this.limit);\n            const filteredData = filteredItemsData;\n            this.filteredOptions = [{\n              data: filteredData\n            }];\n          } else {\n            this.filteredOptions = [{\n              data: []\n            }];\n          }\n        });\n      } else {\n        this.get({\n          url: `items?arabicNamePart=${text}&WholeWord=false&storeId=${this.storeId}&pageSize=25&destinationStoreId=${this.destinationStoreId}`\n        }).then(({\n          pageData\n        }) => {\n          pageData.forEach(item => {\n            if (!item || !item.id) return;\n            const store = item.stores.find(val => val.storeId === this.storeId) || {\n              currentBalance: 0,\n              costprice: 0\n            };\n            item.currentBalance = store.currentBalance;\n            item.costPrice = store.costPrice;\n            item.units = item.subUnits.map(unit => {\n              return {\n                ...unit,\n                itemId: item.id,\n                costPrice: store.costPrice * unit.conversionRate\n              };\n            });\n            const units = item.subUnits;\n            units.push({\n              unitId: item.mainUnitId,\n              unitArabicName: item.mainUnitArabicName,\n              unitEnglishName: item.mainUnitEnglishName,\n              salesPrice: item.salesPrice,\n              minSalesPrice: item.minSalesPrice,\n              maxSalesPrice: item.maxSalesPrice,\n              barcode: item.mainUnitBarcode,\n              isMain: true\n            });\n            itemArr.push({\n              ...item,\n              itemArabicName: item.arabicName,\n              itemEnglishName: item.englishName,\n              unitId: item.mainUnitId,\n              barcode: item.matchedUnitId ? units.find(u => u.unitId === item.matchedUnitId).barcode : item.mainUnitBarcode,\n              code: item.code,\n              storeId: this.storeId,\n              itemId: item.id,\n              quantity: 1,\n              price: store.costPrice,\n              costPrice: store.costPrice,\n              discountPercentage: 0,\n              discountValue: 0,\n              total: 0,\n              net: 0,\n              stores: item.stores,\n              units\n            });\n          });\n          if (pageData && pageData.length > 0) {\n            return itemArr;\n          }\n        }).then(data => {\n          if (data && data.length > 0) {\n            const filteredItemsData = data.filter(item => item.itemArabicName.toLowerCase().indexOf(text.toLowerCase()) > -1).slice(0, this.limit);\n            const filteredData = filteredItemsData;\n            this.filteredOptions = [{\n              data: filteredData\n            }];\n          } else {\n            this.filteredOptions = [{\n              data: []\n            }];\n          }\n        });\n      }\n    }"
+        },
+        {
+          "key": "deleteItem",
+          "group": "methods",
+          "source": "deleteItem(item) {\n      const filteredItems = this.items.reduce((items, val) => {\n        if (val !== item) {\n          const index = items.length > 0 ? items[items.length - 1].lineSerial : 0;\n          val.lineSerial = index + 1;\n          items.push(val);\n        }\n        return items;\n      }, []);\n      this.$emit('update:items', filteredItems);\n    }"
+        },
+        {
+          "key": "getItemWithBarcode",
+          "group": "methods",
+          "source": "getItemWithBarcode() {\n      if (!this.storeId || !this.filter.barcode) return false;\n      this.get({\n        url: `items?barcode=${this.filter.barcode}&WholeWord=true&storeId=${this.storeId}&pageSize=1&destinationStoreId=${this.destinationStoreId}`\n      }).then(({\n        pageData\n      }) => {\n        const item = pageData[0];\n        if (!item || !item.id) return;\n        const store = item.stores.find(val => val.storeId === this.storeId) || {\n          currentBalance: 0,\n          costprice: 0\n        };\n        item.units = item.subUnits.map(unit => {\n          return {\n            ...unit,\n            itemId: item.id,\n            costPrice: store.costPrice * unit.conversionRate\n          };\n        });\n        const units = item.subUnits;\n        units.push({\n          unitId: item.mainUnitId,\n          unitArabicName: item.mainUnitArabicName,\n          unitEnglishName: item.mainUnitEnglishName,\n          salesPrice: item.salesPrice,\n          minSalesPrice: item.minSalesPrice,\n          conversionRate: 1,\n          maxSalesPrice: item.maxSalesPrice,\n          barcode: item.mainUnitBarcode,\n          isMain: true\n        });\n        if (pageData && pageData.length > 0) {\n          this.addItems([{\n            itemArabicName: item.arabicName,\n            itemEnglishName: item.englishName,\n            unitId: units.find(u => u.barcode === this.filter.barcode).unitId,\n            itemCode: units.find(u => u.barcode === this.filter.barcode).barcode,\n            storeId: this.storeId,\n            itemId: item.id,\n            quantity: 1,\n            price: store.costPrice * (units.find(u => u.barcode === this.filter.barcode).conversionRate || 1) || 0,\n            costPrice: store.costPrice * (units.find(u => u.barcode === this.filter.barcode).conversionRate || 1) || 0,\n            discountPercentage: 0,\n            discountValue: 0,\n            total: 0,\n            net: 0,\n            stores: store,\n            units\n          }]);\n        }\n        this.filter.barcode = '';\n      });\n      return false;\n    }"
+        },
+        {
+          "key": "computeTotal",
+          "group": "methods",
+          "source": "computeTotal({\n      item\n    }) {\n      item.total = item.costPrice * item.quantity;\n      item.net = item.total;\n      this.getSummary();\n    }"
+        },
+        {
+          "key": "addItems",
+          "group": "methods",
+          "source": "addItems(newItems) {\n      newItems.forEach(item => {\n        const existItem = this.items.find(val => val.itemId === item.itemId && val.unitId === item.unitId);\n        if (!existItem) {\n          item.total = item.costPrice * item.quantity;\n          item.net = item.total;\n          this.items.push({\n            ...item,\n            lineSerial: this.items.length + 1\n          });\n        } else {\n          existItem.quantity = item.quantity;\n          this.computeTotal({\n            item: existItem\n          });\n        }\n        return true;\n      });\n      this.getSummary();\n      this.$emit('validate-balance');\n    }"
+        }
+      ],
+      "name": "items",
+      "render": ""
+    }],
+    "route": "/storage-transfer-acceptance/edit/0",
+    "visibleReportLabels": [],
+    "recordEvidenceQualified": false,
+    "renderExcerpts": [
+      {
+        "term": "Acceptance",
+        "source": "\"primary\",\n      disabled: _vm.selectedItem.lines.length <= 0\n    },\n    on: {\n      click: function ($event) {\n        return _vm.print(_vm.id);\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"print\")) + \" \")]) : _vm._e(), _c(\"b-button\", {\n    directives: [{\n      name: \"permission\",\n      rawName: \"v-permission\",\n      value: \"editStorageTransferAcceptanceStatus\",\n      expression: \"'editStorageTransferAcceptanceStatus'\"\n    }],\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"primary\"\n    },\n    on: {\n      click: function ($event) {\n        return _vm.changeStatus(\"Accepted\");\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"accept\")) + \" \")]), _c(\"b-button\", {\n    directives: [{\n      name: \"permission\",\n      rawName: \"v-permission\",\n      value: \"editStorageTransferAcceptanceStatus\",\n      expression: \"'editStorageTransferAcceptanceStatus'\"\n    }],\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"primary\"\n    },\n    on: {\n      click: function ($event) {\n        return "
+      },
+      {
+        "term": "Acceptance",
+        "source": "= 0\n    },\n    on: {\n      click: function ($event) {\n        return _vm.print(_vm.id);\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"print\")) + \" \")]) : _vm._e(), _c(\"b-button\", {\n    directives: [{\n      name: \"permission\",\n      rawName: \"v-permission\",\n      value: \"editStorageTransferAcceptanceStatus\",\n      expression: \"'editStorageTransferAcceptanceStatus'\"\n    }],\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"primary\"\n    },\n    on: {\n      click: function ($event) {\n        return _vm.changeStatus(\"Accepted\");\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"accept\")) + \" \")]), _c(\"b-button\", {\n    directives: [{\n      name: \"permission\",\n      rawName: \"v-permission\",\n      value: \"editStorageTransferAcceptanceStatus\",\n      expression: \"'editStorageTransferAcceptanceStatus'\"\n    }],\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"primary\"\n    },\n    on: {\n      click: function ($event) {\n        return _vm.changeStatus(\"Rejected\");\n      }\n    }\n  }, [_vm._v(\""
+      },
+      {
+        "term": "Acceptance",
+        "source": "  staticClass: \"mx-1\",\n    attrs: {\n      variant: \"primary\"\n    },\n    on: {\n      click: function ($event) {\n        return _vm.changeStatus(\"Accepted\");\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"accept\")) + \" \")]), _c(\"b-button\", {\n    directives: [{\n      name: \"permission\",\n      rawName: \"v-permission\",\n      value: \"editStorageTransferAcceptanceStatus\",\n      expression: \"'editStorageTransferAcceptanceStatus'\"\n    }],\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"primary\"\n    },\n    on: {\n      click: function ($event) {\n        return _vm.changeStatus(\"Rejected\");\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"reject\")) + \" \")])], 1)], 1)], 1)], 1);\n}"
+      },
+      {
+        "term": "transactionDate",
+        "source": "ext\": \"code\",\n      readonly: \"\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"code\", $event);\n      }\n    }\n  })], 1) : _vm._e(), _vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-picker\", {\n    attrs: {\n      value: _vm.selectedItem.transactionDate,\n      \"label-text\": \"date\",\n      name: \"date\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"transactionDate\", $event);\n      }\n    }\n  })], 1) : _vm._e(), !_vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.getDate(_vm.selectedItem.transactionDate),\n      \"label-text\": \"date\",\n      disabled: \"\",\n      name: \"date\"\n    }\n  })], 1) : _vm._e(), _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.selectedItem.transactionTime,\n    "
+      },
+      {
+        "term": "transactionDate",
+        "source": " })], 1) : _vm._e(), _vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-picker\", {\n    attrs: {\n      value: _vm.selectedItem.transactionDate,\n      \"label-text\": \"date\",\n      name: \"date\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"transactionDate\", $event);\n      }\n    }\n  })], 1) : _vm._e(), !_vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.getDate(_vm.selectedItem.transactionDate),\n      \"label-text\": \"date\",\n      disabled: \"\",\n      name: \"date\"\n    }\n  })], 1) : _vm._e(), _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.selectedItem.transactionTime,\n      \"label-text\": \"transactionTime\",\n      name: \"transactionTime\",\n      readonly: \"\"\n    }\n  })], 1), _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field"
+      },
+      {
+        "term": "transactionDate",
+        "source": "e: \"date\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"transactionDate\", $event);\n      }\n    }\n  })], 1) : _vm._e(), !_vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.getDate(_vm.selectedItem.transactionDate),\n      \"label-text\": \"date\",\n      disabled: \"\",\n      name: \"date\"\n    }\n  })], 1) : _vm._e(), _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.selectedItem.transactionTime,\n      \"label-text\": \"transactionTime\",\n      name: \"transactionTime\",\n      readonly: \"\"\n    }\n  })], 1), _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.selectedItem.code,\n      \"label-text\": \"code\",\n      readonly: \"\",\n      name: \"code\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"code\", $event);"
+      }
+    ],
+    "pageFunctions": [
+      {
+        "key": "isAllowedPeriod",
+        "group": "methods",
+        "source": "isAllowedPeriod(transactionDate) {\n      // if !enableClosedPeriod\n      if (!this.currentBranch.enableClosedPeriod) {\n        return true;\n      }\n      // if user can skipClosedPeriod\n      if (this.$can('skipClosedPeriod')) {\n        return true;\n      }\n      // enableClosedPeriod && user cann't skipClosedPeriod\n      const fromDate = new Date(this.currentBranch.closedPeriodFromDate);\n      const toDate = new Date(this.currentBranch.closedPeriodToDate);\n      const tranDate = new Date(transactionDate);\n      fromDate.setHours(0, 0, 0, 0);\n      toDate.setHours(23, 59, 59, 999);\n      tranDate.setHours(0, 0, 0, 0);\n      const isInClosedPeriod = tranDate >= fromDate && tranDate <= toDate;\n      return !isInClosedPeriod;\n    }"
+      },
+      {
+        "key": "validateDiscount",
+        "group": "methods",
+        "source": "validateDiscount(v, item) {\n      if (v < 0) {\n        item.discountValue = 0;\n      }\n    }"
+      },
+      {
+        "key": "confirmAction",
+        "group": "methods",
+        "source": "confirmAction(data, confirmCallback, cancelCallback) {\n      const {\n        title,\n        text,\n        html,\n        type,\n        confirmText,\n        cancelText\n      } = data;\n      this.$swal({\n        title: title || this.$t('Are you sure?'),\n        html: html || text,\n        icon: type || 'warning',\n        showCancelButton: true,\n        confirmButtonText: confirmText || this.$t('Yes!'),\n        cancelButtonText: cancelText || this.$t('Cancel'),\n        customClass: {\n          confirmButton: 'btn btn-primary',\n          cancelButton: 'btn btn-outline-danger ml-1'\n        },\n        buttonsStyling: false\n      }).then(result => {\n        if (result.isConfirmed) {\n          if (confirmCallback) confirmCallback();\n        } else if (result.isDismissed) {\n          if (cancelCallback) cancelCallback();\n        }\n      });\n    }"
+      },
+      {
+        "key": "confirmActionAdd",
+        "group": "methods",
+        "source": "confirmActionAdd(data, callbackFn) {\n      const {\n        title,\n        text,\n        type,\n        confirmText,\n        cancelText\n      } = data;\n      this.$swal({\n        title: title || this.$t('codeIsNotExsist'),\n        text: text,\n        icon: type || 'warning',\n        showCancelButton: true,\n        confirmButtonText: confirmText || this.$t('Yes!'),\n        cancelButtonText: cancelText || this.$t('Cancel'),\n        customClass: {\n          confirmButton: 'btn btn-primary',\n          cancelButton: 'btn btn-outline-danger ml-1'\n        },\n        buttonsStyling: false\n      }).then(result => {\n        if (result.value) {\n          if (callbackFn) callbackFn();\n        }\n      });\n    }"
+      },
+      {
+        "key": "confirmActivate",
+        "group": "methods",
+        "source": "confirmActivate(data, callbackFn) {\n      const {\n        title,\n        text,\n        type,\n        confirmText,\n        cancelText\n      } = data;\n      this.$swal({\n        title: title || this.$t('Are you sure?'),\n        text: text,\n        icon: type || 'warning',\n        showCancelButton: true,\n        confirmButtonText: confirmText || this.$t('Yes!'),\n        cancelButtonText: cancelText || this.$t('Cancel'),\n        customClass: {\n          confirmButton: 'btn btn-primary',\n          cancelButton: 'btn btn-outline-danger ml-1'\n        },\n        buttonsStyling: false\n      }).then(result => {\n        if (result.value) {\n          if (callbackFn) callbackFn();\n        }\n      });\n    }"
+      },
+      {
+        "key": "confirmActionTechSupport",
+        "group": "methods",
+        "source": "confirmActionTechSupport(data, callbackFn) {\n      const {\n        title,\n        text,\n        type,\n        confirmText,\n        cancelText\n      } = data;\n      this.$swal({\n        title: title,\n        text: text,\n        icon: type || 'warning',\n        showCancelButton: true,\n        confirmButtonText: confirmText || this.$t('Yes!'),\n        cancelButtonText: cancelText || this.$t('Cancel'),\n        customClass: {\n          confirmButton: 'btn btn-primary',\n          cancelButton: 'btn btn-outline-danger ml-1'\n        },\n        buttonsStyling: false\n      }).then(result => {\n        if (result.value) {\n          if (callbackFn) callbackFn();\n        }\n      });\n    }"
+      },
+      {
+        "key": "printReport",
+        "group": "methods",
+        "source": "async printReport(reportName, parameters) {\n      if (!parameters) parameters = {};\n      if (!Object.prototype.hasOwnProperty.call(parameters, 'token')) {\n        // parameters.token = window.localStorage.getItem(TOKEN_KEY);\n        parameters.token = await this.getReportToken();\n      }\n      if (!Object.prototype.hasOwnProperty.call(parameters, 'userName')) {\n        parameters.userName = this.profile.userName;\n      }\n      if (!Object.prototype.hasOwnProperty.call(parameters, 'branchId')) {\n        parameters.branchId = this.currentBranch.id;\n      }\n      if (!Object.prototype.hasOwnProperty.call(parameters, 'fiscalYear')) {\n        parameters.fiscalYear = this.currentYear.year;\n      }\n      parameters.AppBaseUrl = this.domain;\n      const objJsonStr = JSON.stringify(parameters);\n      const objJsonB64 = btoa(unescape(encodeURIComponent(objJsonStr)));\n      //this.auditReportLog(reportName, objJsonB64);\n      window.open(`${this.baseReportURL}?reportName=${reportName}&q=${objJsonB64}`);\n    }"
+      },
+      {
+        "key": "changeStatus",
+        "group": "methods",
+        "source": "changeStatus(status) {\n      const data = {\n        id: this.id,\n        storageTransferStatus: status,\n        sourceStoreId: this.selectedItem.storeId\n      };\n      this.update({\n        url: 'ItemTransactions-StorageTransfer/storage-transfer-status',\n        data: data\n      }).then(() => {\n        this.doneAlert({\n          text: this.$t('updatedSuccessfully')\n        });\n        this.$router.push({\n          name: 'storage-transfer-acceptance'\n        });\n      });\n    }"
+      },
+      {
+        "key": "getData",
+        "group": "methods",
+        "source": "getData() {\n      this.get({\n        url: 'Stores/lookup'\n      }).then(data => {\n        this.stores = data;\n      });\n    }"
+      },
+      {
+        "key": "print",
+        "group": "methods",
+        "source": "print(id) {\n      const printedItem = {\n        id: id\n      };\n      this.printReport('StorageTransfer-ar', printedItem);\n    }"
+      },
+      {
+        "key": "created",
+        "group": "lifecycle",
+        "source": "function created() {\n      this.$gmapDefaultResizeBus = defaultResizeBus;\n      this.$gmapOptions = options;\n      this.$gmapApiPromiseLazy = gmapApiPromiseLazy;\n    }"
+      },
+      {
+        "key": "mounted",
+        "group": "lifecycle",
+        "source": "mounted(){u&&l&&(l.refreshQueries(),u=!1)}"
+      },
+      {
+        "key": "mounted",
+        "group": "lifecycle",
+        "source": "mounted() {\n    this.selectedItem.transactionDate = this.today;\n    this.selectedItem.transactionTime = this.time;\n    this.getData();\n    if (this.id) {\n      this.get({\n        url: `ItemTransactions-storageTransfer/${this.id}`\n      }).then(data => {\n        this.selectedItem = data;\n        data.lines.forEach(item => {\n          item.transactionId = this.selectedItem.id;\n          item.costPrice = this.fraction(item.total / item.quantity);\n          item.units = [{\n            unitId: item.unitId,\n            unitArabicName: item.unitArabicName,\n            unitEnglishName: item.unitEnglishName,\n            price: item.salesPrice,\n            minSalesPrice: item.minSalesPrice,\n            maxSalesPrice: item.maxSalesPrice,\n            barcode: item.mainUnitBarcode,\n            isMain: true\n          }];\n        });\n      });\n    }\n  }"
+      }
+    ],
+    "documentFieldNames": [
+      "code",
+      "branchId",
+      "transactionDate",
+      "transactionTime",
+      "notes",
+      "transactionType",
+      "storeId",
+      "destinationStoreId",
+      "total",
+      "discountPercentage",
+      "net",
+      "lines"
+    ],
+    "unboundPageRender": "function render() {\n  var _vm = this,\n    _c = _vm._self._c;\n  return _c(\"b-card\", [_c(\"g-form\", [_c(\"b-row\", [_vm.id > 0 ? _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.selectedItem.code,\n      \"label-text\": \"code\",\n      readonly: \"\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"code\", $event);\n      }\n    }\n  })], 1) : _vm._e(), _vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-picker\", {\n    attrs: {\n      value: _vm.selectedItem.transactionDate,\n      \"label-text\": \"date\",\n      name: \"date\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"transactionDate\", $event);\n      }\n    }\n  })], 1) : _vm._e(), !_vm.currentBranch.enableEditingTransactionDates ? _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.getDate(_vm.selectedItem.transactionDate),\n      \"label-text\": \"date\",\n      disabled: \"\",\n      name: \"date\"\n    }\n  })], 1) : _vm._e(), _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.selectedItem.transactionTime,\n      \"label-text\": \"transactionTime\",\n      name: \"transactionTime\",\n      readonly: \"\"\n    }\n  })], 1), _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      value: _vm.selectedItem.code,\n      \"label-text\": \"code\",\n      readonly: \"\",\n      name: \"code\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"code\", $event);\n      }\n    }\n  })], 1)], 1), _c(\"b-row\", [_c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      options: _vm.stores,\n      \"label-text\": \"storeFrom\",\n      field: \"select\",\n      rules: \"required\",\n      name: \"StoreId\",\n      value: _vm.selectedItem.storeId,\n      disabled: _vm.selectedItem.lines.length > 0,\n      dir: _vm.isRight ? \"rtl\" : \"ltr\",\n      label: _vm.isRight ? \"arabicName\" : \"englishName\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"storeId\", $event);\n      },\n      change: () => {\n        if (!_vm.beforeSaveValidationFrom()) return;\n      }\n    }\n  })], 1), _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      options: _vm.stores,\n      disabled: _vm.selectedItem.lines.length > 0 && !!_vm.selectedItem.destinationStoreId,\n      \"label-text\": \"storeTo\",\n      field: \"select\",\n      rules: \"required\",\n      name: \"StoreId\",\n      value: _vm.selectedItem.destinationStoreId,\n      dir: _vm.isRight ? \"rtl\" : \"ltr\",\n      label: _vm.isRight ? \"arabicName\" : \"englishName\"\n    },\n    on: {\n      \"update:value\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"destinationStoreId\", $event);\n      },\n      change: () => {\n        if (!_vm.beforeSaveValidationTo()) return;\n      }\n    }\n  })], 1), _vm.id ? _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      \"label-text\": \"createdBy\",\n      value: _vm.selectedItem.createdUserName,\n      placeholder: \"createdBy\",\n      name: \"createdBy\",\n      readonly: \"\"\n    }\n  })], 1) : _vm._e(), _vm.id && _vm.selectedItem.updatedUserName ? _c(\"b-col\", {\n    attrs: {\n      md: \"4\"\n    }\n  }, [_c(\"g-field\", {\n    attrs: {\n      \"label-text\": \"updatedBy\",\n      value: _vm.selectedItem.updatedUserName,\n      placeholder: \"updatedBy\",\n      name: \"updatedBy\",\n      readonly: \"\"\n    }\n  })], 1) : _vm._e()], 1), _c(\"b-row\", {\n    staticClass: \"pt-1\"\n  }, [_c(\"b-col\", {\n    attrs: {\n      md: \"12\"\n    }\n  }, [_c(\"b-form-group\", {\n    attrs: {\n      label: _vm.$t(\"notes\")\n    }\n  }, [_c(\"b-form-textarea\", {\n    attrs: {\n      \"label-text\": \"notes\",\n      rows: \"3\",\n      \"max-rows\": \"6\"\n    },\n    model: {\n      value: _vm.selectedItem.notes,\n      callback: function ($$v) {\n        _vm.$set(_vm.selectedItem, \"notes\", $$v);\n      },\n      expression: \"selectedItem.notes\"\n    }\n  })], 1)], 1)], 1), _c(\"b-row\", {\n    staticClass: \"mt-2\"\n  }, [_c(\"b-col\", {\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"items\", {\n    attrs: {\n      \"store-id\": _vm.selectedItem.storeId,\n      \"destination-store-id\": _vm.selectedItem.destinationStoreId,\n      items: _vm.selectedItem.lines,\n      \"transaction-type\": _vm.selectedItem.transactionType\n    },\n    on: {\n      \"update:items\": function ($event) {\n        return _vm.$set(_vm.selectedItem, \"lines\", $event);\n      }\n    }\n  })], 1), _c(\"b-col\", {\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"hr\")])], 1), _c(\"b-row\", [_c(\"b-col\", {\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_c(\"hr\")]), _c(\"b-col\", {\n    staticClass: \"d-flex justify-content-end\",\n    attrs: {\n      cols: \"12\"\n    }\n  }, [_vm.id || _vm.currentBranch.isMaster ? _c(\"b-button\", {\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"primary\",\n      disabled: _vm.selectedItem.lines.length <= 0\n    },\n    on: {\n      click: function ($event) {\n        return _vm.print(_vm.id);\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"print\")) + \" \")]) : _vm._e(), _c(\"b-button\", {\n    directives: [{\n      name: \"permission\",\n      rawName: \"v-permission\",\n      value: \"editStorageTransferAcceptanceStatus\",\n      expression: \"'editStorageTransferAcceptanceStatus'\"\n    }],\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"primary\"\n    },\n    on: {\n      click: function ($event) {\n        return _vm.changeStatus(\"Accepted\");\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"accept\")) + \" \")]), _c(\"b-button\", {\n    directives: [{\n      name: \"permission\",\n      rawName: \"v-permission\",\n      value: \"editStorageTransferAcceptanceStatus\",\n      expression: \"'editStorageTransferAcceptanceStatus'\"\n    }],\n    staticClass: \"mx-1\",\n    attrs: {\n      variant: \"primary\"\n    },\n    on: {\n      click: function ($event) {\n        return _vm.changeStatus(\"Rejected\");\n      }\n    }\n  }, [_vm._v(\" \" + _vm._s(_vm.$t(\"reject\")) + \" \")])], 1)], 1)], 1)], 1);\n}"
+  }],
+  "scope": "Read-only form templates, field names and report catalogue definitions on ordinary Test",
+  "status": "Read-only screen discovery completed"
+}

@@ -10,7 +10,8 @@ import org.testng.Assert;
 import org.testng.annotations.*;
 
 /** Exact entered-price100 examples, independent of the older net-price100 purchase matrix. */
-public final class CostV2TaxPurchaseTest {
+public final class CostV2TaxPurchaseTest extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     @DataProvider public Object[][] missing()throws Exception{
         var rows=new ArrayList<Object[]>();
         for(var tax:TaxPolicy.values())for(var policy:CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"tax-entered100-"+tax.code(),"tax-purchase-stock"))
@@ -58,11 +59,11 @@ public final class CostV2TaxPurchaseTest {
     }
     @Test(dataProvider="mixed",groups={"cost-v2","mixed-item-tax-cost"})
     public void mixedItemRatesPreserveIndependentCosts(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"tax-mixed-item-based",TaxPolicy.ITEM_BASED,c->{
+        CostV2OwnedCase.run(this,policy,"tax-mixed-item-based",TaxPolicy.ITEM_BASED,c->{
             c.result.put("caseIds",List.of("CV2-174"));c.result.put("scope","ItemBased only; no NetBased exemption inference");
             var a=taxItem(c,"mixed-tax15",true);var b=taxItem(c,"mixed-tax0",false);
             var supplier=new PurchaseFixtureDefinitions(c.data).supplier(true);var agent=c.data.agent();var store=c.data.store(1);
-            String marker="COST_V2_TEST-taxmix-"+UUID.randomUUID().toString().substring(0,12);
+            String marker="QA-PU-taxmix-"+UUID.randomUUID().toString().substring(0,12);
             var page=new PurchaseModulePage(c.driver);page.puOpen("purch-invoice/new");page.puFormReady();
             var profile=TestSupport.SalesTaxProfile.capture(c.driver);
             if(profile.rates().size()!=1||profile.rates().getFirst().compareTo(new BigDecimal("15"))!=0)
@@ -98,7 +99,7 @@ public final class CostV2TaxPurchaseTest {
         execute(policy,tax,fractional,saleReturn,discounted,false);
     }
     private void execute(String policy,TaxPolicy tax,boolean fractional,boolean saleReturn,boolean discounted,boolean compareTax)throws Exception{
-        CostV2OwnedCase.run(policy,compareTax?"tax-discount-inventory-"+tax.code():discounted?"included-price-discount":saleReturn?"tax-sale-return-"+tax.code():fractional?"tax-fractional-display":"tax-entered100-"+tax.code(),tax,c->{
+        CostV2OwnedCase.run(this,policy,compareTax?"tax-discount-inventory-"+tax.code():discounted?"included-price-discount":saleReturn?"tax-sale-return-"+tax.code():fractional?"tax-fractional-display":"tax-entered100-"+tax.code(),tax,c->{
             String id=compareTax?"CV2-067":discounted?"CV2-175":saleReturn?switch(tax){case NET_BASED->"CV2-163";case ITEM_BASED->"CV2-168";case PRICE_INCLUDED->"CV2-173";}
                     :fractional?"CV2-176":switch(tax){case NET_BASED->"CV2-159";case ITEM_BASED->"CV2-164";case PRICE_INCLUDED->"CV2-169";};
             String quantity=fractional?"1":"10";
@@ -107,7 +108,7 @@ public final class CostV2TaxPurchaseTest {
             values.put("stores",List.of(CostV2OwnedCase.stock(c.data.store(1),0,0)));
             var item=c.data.fixture("tax-entered100","Items",values);
             var supplier=new PurchaseFixtureDefinitions(c.data).supplier(true);var agent=c.data.agent();var store=c.data.store(1);
-            String marker="COST_V2_TEST-tax100-"+UUID.randomUUID().toString().substring(0,12);
+            String marker="QA-PU-tax100-"+UUID.randomUUID().toString().substring(0,12);
             var page=new PurchaseModulePage(c.driver);page.puOpen("purch-invoice/new");page.puFormReady();
             var profile=TestSupport.SalesTaxProfile.capture(c.driver);
             if(profile.rates().size()!=1||profile.rates().getFirst().compareTo(new BigDecimal("15"))!=0)

@@ -1,0 +1,63 @@
+{
+  "before": {
+    "transactionType": "AdditionOrder",
+    "code": "1",
+    "notes": "COST_V2_TEST-receipt-d9007ec7-ad9",
+    "createdUserName": "admin",
+    "isPosted": false,
+    "isOpening": false,
+    "exchangeDestinationType": 0,
+    "id": "747cf94beaaac016",
+    "lines": [{
+      "lineSerial": 1,
+      "unitEnglishName": "QA-PU-unit-1-2358f722-fb0",
+      "quantity": 10,
+      "salesPrice": 100,
+      "costPrice": 20,
+      "storeId": "1a89294621f27b90",
+      "itemArabicName": "QA-PU-case-3-remaining-indirect-chain-2358f722-fb0",
+      "itemId": "42721fbbcc4895f4",
+      "total": 200,
+      "mainUnitBarcode": "ST8a3398af5b654b9a86f3d17c6ef3cd82",
+      "price": 20,
+      "unitConversionRate": 1,
+      "unitId": "2d3505a9e85ceebc",
+      "unitArabicName": "QA-PU-unit-1-2358f722-fb0",
+      "itemEnglishName": "QA-PU-case-3-remaining-indirect-chain-2358f722-fb0"
+    }],
+    "storeId": "1a89294621f27b90",
+    "transactionDate": "2026-12-05T00:00:00",
+    "transactionTime": "19:20:48"
+  },
+  "status": "Blocked \u2013 native operation did not complete: TimeoutException",
+  "after": {
+    "transactionType": "AdditionOrder",
+    "code": "1",
+    "notes": "COST_V2_TEST-receipt-d9007ec7-ad9",
+    "createdUserName": "admin",
+    "isPosted": false,
+    "isOpening": false,
+    "exchangeDestinationType": 0,
+    "id": "747cf94beaaac016",
+    "lines": [{
+      "lineSerial": 1,
+      "unitEnglishName": "QA-PU-unit-1-2358f722-fb0",
+      "quantity": 10,
+      "salesPrice": 100,
+      "costPrice": 20,
+      "storeId": "1a89294621f27b90",
+      "itemArabicName": "QA-PU-case-3-remaining-indirect-chain-2358f722-fb0",
+      "itemId": "42721fbbcc4895f4",
+      "total": 200,
+      "mainUnitBarcode": "ST8a3398af5b654b9a86f3d17c6ef3cd82",
+      "price": 20,
+      "unitConversionRate": 1,
+      "unitId": "2d3505a9e85ceebc",
+      "unitArabicName": "QA-PU-unit-1-2358f722-fb0",
+      "itemEnglishName": "QA-PU-case-3-remaining-indirect-chain-2358f722-fb0"
+    }],
+    "storeId": "1a89294621f27b90",
+    "transactionDate": "2026-12-05T00:00:00",
+    "transactionTime": "19:20:48"
+  }
+}

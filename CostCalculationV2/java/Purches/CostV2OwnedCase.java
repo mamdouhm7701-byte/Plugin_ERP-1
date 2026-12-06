@@ -1,6 +1,5 @@
 package Purches;
 
-import CostCalculationV2.CostV2Session;
 import Plugin_ERP.BranchProfiles.*;
 import Plugin_ERP.BranchProfiles.BranchPolicies.*;
 import Plugin_ERP.Drivers.WebDriverFactory;
@@ -34,12 +33,14 @@ final class CostV2OwnedCase implements AutoCloseable {
     WebDriver driver;
     PurchaseTestData data;
     private BranchProfile branch;
+    private final PurchaseScenarioTest owner;
+    private CostScenarioSettings settingsSteps;
     private final Path project=Path.of("").toAbsolutePath();
 
-    private CostV2OwnedCase(String policy,String name) throws Exception {
-        this.policy=policy;output=project.resolve("CostCalculationV2/evidence/remaining-"+name+"-"+UUID.randomUUID());
+    private CostV2OwnedCase(PurchaseScenarioTest owner,String policy,String name) throws Exception {
+        this.owner=owner;this.policy=policy;output=project.resolve("CostCalculationV2/evidence/remaining-"+name+"-"+UUID.randomUUID());
         Files.createDirectories(output);result.put("scenario",name);result.put("costPolicy",policy);
-        result.put("executionTarget",SuiteSupport.CostV2Target.configuration());
+        result.put("executionTarget",SuiteSupport.CostV2Target.executionConfiguration());
         if(System.getProperty("costv2.runtime.root")!=null){
             result.put("isolatedRuntimeRoot",System.getProperty("costv2.runtime.root"));
             result.put("sourceWorkspace",System.getProperty("costv2.source.root"));
@@ -55,54 +56,54 @@ final class CostV2OwnedCase implements AutoCloseable {
         result.put("steps",steps);result.put("differences",differences);
     }
 
-    static void run(String policy,String name,Scenario scenario) throws Exception {
-        run(policy,name,TaxPolicy.NET_BASED,scenario);
+    static void run(PurchaseScenarioTest owner,String policy,String name,Scenario scenario) throws Exception {
+        run(owner,policy,name,TaxPolicy.NET_BASED,scenario);
     }
-    static void run(String policy,String name,TaxPolicy tax,Scenario scenario) throws Exception {
-        run(policy,name,tax,DiscountLevel.TRANSACTION,scenario);
+    static void run(PurchaseScenarioTest owner,String policy,String name,TaxPolicy tax,Scenario scenario) throws Exception {
+        run(owner,policy,name,tax,DiscountLevel.TRANSACTION,scenario);
     }
-    static void run(String policy,String name,TaxPolicy tax,DiscountLevel discount,Scenario scenario) throws Exception {
-        run(policy,name,tax,discount,true,scenario);
+    static void run(PurchaseScenarioTest owner,String policy,String name,TaxPolicy tax,DiscountLevel discount,Scenario scenario) throws Exception {
+        run(owner,policy,name,tax,discount,true,scenario);
     }
-    static void runIndirectPurchases(String policy,String name,Scenario scenario)throws Exception{
-        run(policy,name,TaxPolicy.NET_BASED,DiscountLevel.TRANSACTION,false,scenario);
+    static void runIndirectPurchases(PurchaseScenarioTest owner,String policy,String name,Scenario scenario)throws Exception{
+        run(owner,policy,name,TaxPolicy.NET_BASED,DiscountLevel.TRANSACTION,false,scenario);
     }
-    static void runIndirectSales(String policy,String name,Scenario scenario)throws Exception{
-        run(policy,name,TaxPolicy.NET_BASED,DiscountLevel.TRANSACTION,true,null,false,false,false,scenario);
+    static void runIndirectSales(PurchaseScenarioTest owner,String policy,String name,Scenario scenario)throws Exception{
+        run(owner,policy,name,TaxPolicy.NET_BASED,DiscountLevel.TRANSACTION,true,null,false,false,false,scenario);
     }
-    static void runOwnedClosedPeriod(String policy,String name,Scenario scenario)throws Exception{
-        run(policy,name,TaxPolicy.NET_BASED,DiscountLevel.TRANSACTION,true,null,false,false,true,
+    static void runOwnedClosedPeriod(PurchaseScenarioTest owner,String policy,String name,Scenario scenario)throws Exception{
+        run(owner,policy,name,TaxPolicy.NET_BASED,DiscountLevel.TRANSACTION,true,null,false,false,true,
                 java.time.LocalDate.now(java.time.ZoneId.of("Africa/Cairo")).toString(),scenario);
     }
-    static void runNegativePolicy(String policy,String name,String negativePolicy,Scenario scenario)throws Exception{
-        run(policy,name,TaxPolicy.NET_BASED,DiscountLevel.TRANSACTION,true,negativePolicy,scenario);
+    static void runNegativePolicy(PurchaseScenarioTest owner,String policy,String name,String negativePolicy,Scenario scenario)throws Exception{
+        run(owner,policy,name,TaxPolicy.NET_BASED,DiscountLevel.TRANSACTION,true,negativePolicy,scenario);
     }
-    static void runPendingTransfers(String policy,String name,Scenario scenario)throws Exception{
-        run(policy,name,TaxPolicy.NET_BASED,DiscountLevel.TRANSACTION,true,null,true,scenario);
+    static void runPendingTransfers(PurchaseScenarioTest owner,String policy,String name,Scenario scenario)throws Exception{
+        run(owner,policy,name,TaxPolicy.NET_BASED,DiscountLevel.TRANSACTION,true,null,true,scenario);
     }
-    static void runIndirectPendingTransfers(String policy,String name,Scenario scenario)throws Exception{
-        run(policy,name,TaxPolicy.NET_BASED,DiscountLevel.TRANSACTION,false,"None",true,false,scenario);
+    static void runIndirectPendingTransfers(PurchaseScenarioTest owner,String policy,String name,Scenario scenario)throws Exception{
+        run(owner,policy,name,TaxPolicy.NET_BASED,DiscountLevel.TRANSACTION,false,"None",true,false,scenario);
     }
-    static void runPurchaseCosts(String policy,String name,Scenario scenario)throws Exception{
-        run(policy,name,TaxPolicy.NET_BASED,DiscountLevel.TRANSACTION,true,null,false,true,scenario);
+    static void runPurchaseCosts(PurchaseScenarioTest owner,String policy,String name,Scenario scenario)throws Exception{
+        run(owner,policy,name,TaxPolicy.NET_BASED,DiscountLevel.TRANSACTION,true,null,false,true,scenario);
     }
-    private static void run(String policy,String name,TaxPolicy tax,DiscountLevel discount,boolean directPurchases,Scenario scenario)throws Exception{
-        run(policy,name,tax,discount,directPurchases,null,scenario);
+    private static void run(PurchaseScenarioTest owner,String policy,String name,TaxPolicy tax,DiscountLevel discount,boolean directPurchases,Scenario scenario)throws Exception{
+        run(owner,policy,name,tax,discount,directPurchases,null,scenario);
     }
-    private static void run(String policy,String name,TaxPolicy tax,DiscountLevel discount,boolean directPurchases,String negativePolicy,Scenario scenario)throws Exception{
-        run(policy,name,tax,discount,directPurchases,negativePolicy,false,scenario);
+    private static void run(PurchaseScenarioTest owner,String policy,String name,TaxPolicy tax,DiscountLevel discount,boolean directPurchases,String negativePolicy,Scenario scenario)throws Exception{
+        run(owner,policy,name,tax,discount,directPurchases,negativePolicy,false,scenario);
     }
-    private static void run(String policy,String name,TaxPolicy tax,DiscountLevel discount,boolean directPurchases,String negativePolicy,boolean transferAcceptance,Scenario scenario)throws Exception{
-        run(policy,name,tax,discount,directPurchases,negativePolicy,transferAcceptance,false,scenario);
+    private static void run(PurchaseScenarioTest owner,String policy,String name,TaxPolicy tax,DiscountLevel discount,boolean directPurchases,String negativePolicy,boolean transferAcceptance,Scenario scenario)throws Exception{
+        run(owner,policy,name,tax,discount,directPurchases,negativePolicy,transferAcceptance,false,scenario);
     }
-    private static void run(String policy,String name,TaxPolicy tax,DiscountLevel discount,boolean directPurchases,String negativePolicy,boolean transferAcceptance,boolean purchaseCosts,Scenario scenario)throws Exception{
-        run(policy,name,tax,discount,directPurchases,negativePolicy,transferAcceptance,purchaseCosts,true,scenario);
+    private static void run(PurchaseScenarioTest owner,String policy,String name,TaxPolicy tax,DiscountLevel discount,boolean directPurchases,String negativePolicy,boolean transferAcceptance,boolean purchaseCosts,Scenario scenario)throws Exception{
+        run(owner,policy,name,tax,discount,directPurchases,negativePolicy,transferAcceptance,purchaseCosts,true,scenario);
     }
-    private static void run(String policy,String name,TaxPolicy tax,DiscountLevel discount,boolean directPurchases,String negativePolicy,boolean transferAcceptance,boolean purchaseCosts,boolean directSales,Scenario scenario)throws Exception{
-        run(policy,name,tax,discount,directPurchases,negativePolicy,transferAcceptance,purchaseCosts,directSales,null,scenario);
+    private static void run(PurchaseScenarioTest owner,String policy,String name,TaxPolicy tax,DiscountLevel discount,boolean directPurchases,String negativePolicy,boolean transferAcceptance,boolean purchaseCosts,boolean directSales,Scenario scenario)throws Exception{
+        run(owner,policy,name,tax,discount,directPurchases,negativePolicy,transferAcceptance,purchaseCosts,directSales,null,scenario);
     }
-    private static void run(String policy,String name,TaxPolicy tax,DiscountLevel discount,boolean directPurchases,String negativePolicy,boolean transferAcceptance,boolean purchaseCosts,boolean directSales,String closedDay,Scenario scenario)throws Exception{
-        var c=new CostV2OwnedCase(policy,name);c.taxPolicy=tax;c.discountLevel=discount;
+    private static void run(PurchaseScenarioTest owner,String policy,String name,TaxPolicy tax,DiscountLevel discount,boolean directPurchases,String negativePolicy,boolean transferAcceptance,boolean purchaseCosts,boolean directSales,String closedDay,Scenario scenario)throws Exception{
+        var c=new CostV2OwnedCase(owner,policy,name);c.taxPolicy=tax;c.discountLevel=discount;
         c.closedPeriodDay=closedDay;
         c.directSales=directSales;c.result.put("directSales",directSales);
         c.purchaseCosts=purchaseCosts;c.result.put("purchaseCostsEnabled",purchaseCosts);
@@ -132,27 +133,18 @@ final class CostV2OwnedCase implements AutoCloseable {
     }
 
     private void open() throws Exception {
-        if(Boolean.getBoolean("costv2.cleanup.incomplete"))
-            throw new org.testng.SkipException("Earlier owned cleanup is incomplete; preserve journals before another cost case");
-        try{SuiteSupport.BusinessBranchPreparation.verifyCostV2CleanupReadable(project);}
-        catch(org.json.JSONException unreadable){
-            throw new org.testng.SkipException("Owned live preparation held before login or branch creation: cleanup journals are unreadable. Offline preparation/read-only discovery remain available.",unreadable);
-        }
-        CostV2Session.requireVersion();driver=CostV2Session.open();
         var settings=new LinkedHashMap<String,Object>(Map.of("costPricePolicy",policy,"immediatelyUpdateItemBalanceOnSales",directSales,
                 "immediatelyUpdateItemBalanceOnPurch",directPurchases,"enableStorageTransferAcceptance",transferAcceptance));
         if(negativePolicy!=null)settings.put("negativeItemBalancePolicy",negativePolicy);
         if(purchaseCosts)settings.put("enablePurchaseCosts",true);
         settings.put("enableClosedPeriod",closedPeriodDay!=null);
         if(closedPeriodDay!=null){settings.put("enableClosedPeriod",true);settings.put("closedPeriodFromDate",closedPeriodDay);settings.put("closedPeriodToDate",closedPeriodDay);}
-        branch=SuiteSupport.BusinessBranchPreparation.prepareCostV2(driver,
-                new BusinessRunRequest(ActivityType.PUBLIC,discountLevel,taxPolicy,StocktakingMethod.PERIODIC,false),
-                project,output,settings);
+        var request=new BusinessRunRequest(ActivityType.PUBLIC,discountLevel,taxPolicy,StocktakingMethod.PERIODIC,false);
+        settingsSteps=CostScenarioSettings.open(owner,request,settings,output);
+        driver=Plugin_ERP.Drivers.WebDriverFactory.getDriver();
+        branch=BranchProfileScope.currentOrSelected().orElseThrow();data=owner.data;
         result.put("ownedBranchId",branch.expected().branchId());result.put("ownedBranchProfile",branch.name());
-        driver.navigate().refresh();BranchProfileReader.capture(driver,Duration.ofSeconds(45));
-        BranchSessionSelector.select(driver,branch);CostV2Session.requireAutomaticPostingDisabled(driver);
-        String journal=UUID.randomUUID().toString().substring(0,12);result.put("journal",journal);
-        data=new PurchaseTestData(driver,journal,"COST_V2_TEST-");data.beginScenario();
+        result.put("fixtureLifecycle","PurchaseScenarioTest");
     }
 
     PurchaseTestData.Record item(String name,int quantity,int cost) {
@@ -189,26 +181,21 @@ final class CostV2OwnedCase implements AutoCloseable {
     static BigDecimal number(Object value){return new BigDecimal(value.toString());}
     void persist() throws Exception {Files.writeString(output.resolve("result.json"),new JSONObject(result).toString(2));}
     void retainInventoryAudit(){retainInventoryAudit=true;result.put("auditRetention","Owned stocktaking close may retain immutable audit/source history; preserve original runtime journals and branch, no master deletion");}
+    void retainUncertainWrite(String reason){
+        if(reason==null||reason.isBlank())throw new IllegalArgumentException("Retention reason required");
+        retainInventoryAudit=true;
+        result.put("auditRetention",reason+"; preserve owned intents, documents, masters and branch; no cleanup while commit outcome is uncertain");
+    }
     BranchProfile ownedProfile(){return Objects.requireNonNull(branch,"Owned branch preparation is incomplete");}
 
-    @Override public void close() throws Exception {
+    @Override public void close()throws Exception {
         if(retainInventoryAudit){
-            result.put("cleanup","Intentionally retained owned closed/uncertain inventory audit and source journals");
-            result.put("branchCleanup","Intentionally retained audit owner branch; no deletion attempted");
-            System.setProperty("costv2.cleanup.incomplete","true");
-            if(driver!=null)WebDriverFactory.quitDriver(driver);
-            return;
+            data.journal();result.put("cleanup","Original recovery journals retained for audit/uncertain write");
+            throw new AssertionError("Audit/uncertain write requires original recovery before cleanup");
         }
-        Throwable problem=null;
-        try {
-            for(var dependency:dependencies.reversed())dependency.close();
-            if(data!=null)data.close();result.put("cleanup","Completed");
-        }catch(Throwable failure){problem=failure;result.put("cleanup","Dependencies retained");System.setProperty("costv2.cleanup.incomplete","true");}
-        try {
-            if(branch!=null)SuiteSupport.BusinessBranchPreparation.cleanupCostV2(driver,project,branch,output);
-            result.put("branchCleanup","Completed or no owned branch created");
-        }catch(Throwable failure){if(problem==null)problem=failure;else problem.addSuppressed(failure);result.put("branchCleanup","Retained");System.setProperty("costv2.cleanup.incomplete","true");}
-        finally {if(driver!=null)WebDriverFactory.quitDriver(driver);}
-        if(problem!=null)throw new AssertionError("Owned case cleanup incomplete; preserve journals",problem);
+        for(var dependency:dependencies.reversed())dependency.close();
+        if(data!=null)data.journal();
+        if(settingsSteps!=null)settingsSteps.close();
+        result.put("cleanup","Original purchase class cleanup owns journaled records");
     }
 }

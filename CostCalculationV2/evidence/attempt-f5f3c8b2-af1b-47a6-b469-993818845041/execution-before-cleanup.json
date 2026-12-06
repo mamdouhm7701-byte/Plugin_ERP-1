@@ -1,0 +1,21 @@
+{
+  "returnQuantity": "2",
+  "journal": "5e7cd893-698",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-03: continue isolated cost execution at http://test.plugin-erp.com:2346/#/login after reported cost deployment; preserve isolation, no integration.",
+    "v2Qualified": false,
+    "verificationTarget": "http://test.plugin-erp.com:2346",
+    "origin": "http://test.plugin-erp.com:2346",
+    "deploymentQualification": "User reports expected deployment; runtime behavior and engine/version confirmation remain separate evidence",
+    "deploymentContext": "user-reported-cost-deployment-20261203-port2346",
+    "integrationAuthorized": false
+  },
+  "phaseMilliseconds": {},
+  "prefix": "COST_V2_TEST-",
+  "errorType": "IllegalStateException",
+  "caseId": "COST-V2-RET-FREE-001",
+  "errorDetail": "Cost class prerequisites are closed or retained",
+  "versionEvidence": "Ordinary Test preparation only; V2 qualification not claimed",
+  "status": "Failed \u2013 Automation Issue"
+}

@@ -9,13 +9,14 @@ import org.testng.Assert;
 import org.testng.annotations.*;
 
 /** Only the freshly owned branch is edited. Cost policy is outside the immutable six-field profile. */
-public final class CostV2BranchPolicyStudyTest {
+public final class CostV2BranchPolicyStudyTest extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     @DataProvider public Object[][] purchaseSetting()throws Exception{
         return CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"branch-direct-purchase-history","branch-direct-purchase-observed");
     }
     @Test(dataProvider="purchaseSetting",groups={"cost-v2","owned-branch-purchase-setting-study"})
     public void observeNativeDirectPurchaseSettingAfterOwnedHistoryWithoutForcingLockedControl(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"branch-direct-purchase-history",c->{
+        CostV2OwnedCase.run(this,policy,"branch-direct-purchase-history",c->{
             String id="CV2-157";c.result.put("caseIds",List.of(id));var item=c.item("direct-setting-history",0,0);
             var purchases=new CostV2PurchaseGaps(c);var day=LocalDate.now(ZoneId.of("Africa/Cairo"));
             var first=purchases.create(item,"10","20",day);var before=c.data.read(first);
@@ -57,7 +58,7 @@ public final class CostV2BranchPolicyStudyTest {
     }
     @Test(dataProvider="missing",groups={"cost-v2","owned-branch-cost-policy-study"})
     public void observeNativeCostPolicyChangeAfterOwnedPurchasesWithoutInventingRepricing(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"branch-cost-policy-history",c->{
+        CostV2OwnedCase.run(this,policy,"branch-cost-policy-history",c->{
             String id="CV2-156";c.result.put("caseIds",List.of(id));var item=c.item("policy-history",0,0);
             var purchases=new CostV2PurchaseGaps(c);var day=LocalDate.now(ZoneId.of("Africa/Cairo"));
             var first=purchases.create(item,"10","10",day);var second=purchases.create(item,"10","30",day);

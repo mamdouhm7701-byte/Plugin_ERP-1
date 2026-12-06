@@ -1,0 +1,28 @@
+{
+  "request": {
+    "method": "mixedItemRatesPreserveIndependentCosts",
+    "variant": "",
+    "testClass": "Purches.CostV2TaxPurchaseTest",
+    "policy": "LastPrice"
+  },
+  "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\6f8db8fa-6c8d-4f1b-9c23-e14e54b6a78e",
+  "origin": "http://test.plugin-erp.com:2346",
+  "continuationPolicy": {
+    "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+    "origin": "http://test.plugin-erp.com:2346",
+    "continuePastRetainedCleanup": true,
+    "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+  },
+  "completed": true,
+  "failed": 1,
+  "integrationAuthorized": false,
+  "hasFailure": true,
+  "skipped": 0,
+  "mode": "preparation",
+  "testngStatus": 1,
+  "hasSkip": false,
+  "historicalRecoveryAccess": false,
+  "passed": 0,
+  "cleanupIncomplete": true,
+  "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
+}

@@ -1,3 +1,5 @@
+> Shared reporting update (2026-12-05): current Cost/shared-report continuation is in [Cost handover](../../CostCalculationV2/COST_V2_HANDOFF.md), opening section. Arabic numbered descriptions, direct failure reasons, failed-request evidence and source/review classifications apply through shared reporting.78/78 latest offline report contracts passed; existing busy Studio was preserved and must be reopened after its work finishes to load the newest classification classes. This update does not qualify live coverage or authorize merging/running the full suite.
+
 # ERP Coverage Expansion Handover
 
 Updated: 2026-11-30, Africa/Cairo. Start here in the next chat.

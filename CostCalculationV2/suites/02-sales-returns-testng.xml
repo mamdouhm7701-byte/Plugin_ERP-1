@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="02 — البيع والمرتجعات والرصيد السالب" parallel="none" data-provider-thread-count="1">
+  <test name="Independent exchange damage and historical cost gaps">
+    <classes>
+      <class name="Purches.CostV2OutwardCasesTest">
+        <methods>
+          <include name="independentExchangeDamageAndHistoricalCost" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Purchase date changes exchange and damage history">
+    <classes>
+      <class name="Purches.CostV2OutwardCasesTest">
+        <methods>
+          <include name="changedPurchaseDateRecalculatesExchangeAndDamage" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Confirmed following transaction deletion">
+    <classes>
+      <class name="Purches.CostV2ConfirmedDeletionTest">
+        <methods>
+          <include name="followingTransactionsDoNotPreventNativeSaleOrReturnDeletion" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Configured negative sale prevention">
+    <classes>
+      <class name="Purches.CostV2NegativeCasesTest">
+        <methods>
+          <include name="saleCannotExceedAvailableStockWhenNegativeIsPrevented" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Confirmed negative day cost sale and return">
+    <classes>
+      <class name="Purches.CostV2NegativeCasesTest">
+        <methods>
+          <include name="negativeSaleAndReturnUseTheKnownDayCost" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Negative raw manufacturing rejection">
+    <classes>
+      <class name="Purches.CostV2NegativeCasesTest">
+        <methods>
+          <include name="manufacturingRejectsAlreadyNegativeRawEvenWhenSalesAllowNegative" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Configured negative exchange and damage prevention">
+    <classes>
+      <class name="Purches.CostV2NegativeCasesTest">
+        <methods>
+          <include name="exchangeAndDamageCannotExceedStockWhenNegativeIsPrevented" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="No history independently configured day cost">
+    <classes>
+      <class name="Purches.CostV2NegativeCasesTest">
+        <methods>
+          <include name="noIncomingHistoryUsesIndependentlyConfiguredDayCost" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Negative balance cover behavioral observation without inferred oracle">
+    <classes>
+      <class name="Purches.CostV2NegativeCoverStudyTest">
+        <methods>
+          <include name="observeNegativeCoverWithoutInventingPositiveTransitionValuation" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Future sale date behavior study">
+    <classes>
+      <class name="Purches.CostV2DateBehaviorStudyTest">
+        <methods>
+          <include name="observeFutureSaleEffectWithoutAdoptingItAsAnApprovedRule" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Backdated return valuation study">
+    <classes>
+      <class name="Purches.CostV2DateBehaviorStudyTest">
+        <methods>
+          <include name="observeBackdatedReturnValuationWithoutChoosingDocumentDayOrExecutionDay" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Linked receiving before source date behavior">
+    <classes>
+      <class name="Purches.CostV2DateBehaviorStudyTest">
+        <methods>
+          <include name="observeLinkedReceiptDateBeforeItsSourceWithoutAssumingAcceptance" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Indirect sale stock effect only through exact linked native issue">
+    <classes>
+      <class name="Purches.CostV2IndirectSalesTest">
+        <methods>
+          <include name="indirectSaleChangesStockOnlyWhenItsExactLinkedIssueIsSaved" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+</suite>

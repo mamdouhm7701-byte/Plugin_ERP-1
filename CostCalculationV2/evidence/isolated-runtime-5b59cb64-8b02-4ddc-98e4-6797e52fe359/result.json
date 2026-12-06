@@ -1,0 +1,22 @@
+{
+  "request": {
+    "method": "receivingCannotExceedRemainingPurchaseQuantity",
+    "variant": "",
+    "testClass": "Purches.CostV2ConfirmedRulesTest",
+    "policy": "LastPrice"
+  },
+  "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\5b59cb64-8b02-4ddc-98e4-6797e52fe359",
+  "origin": "http://test.plugin-erp.com:2346",
+  "completed": true,
+  "failed": 0,
+  "integrationAuthorized": false,
+  "hasFailure": false,
+  "skipped": 0,
+  "mode": "preparation",
+  "testngStatus": 0,
+  "hasSkip": false,
+  "historicalRecoveryAccess": false,
+  "passed": 1,
+  "cleanupIncomplete": false,
+  "status": "SCOPED_CHECKS_PASSED"
+}

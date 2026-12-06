@@ -79,7 +79,7 @@ final class CostV2OpeningUnits implements AutoCloseable {
                 checkpoint.read(item,"after-uom-"+path+"-purchase",cartonBasis?"15":"150",reference.displayedUnitCost().toPlainString());
                 for(var other:items)if(other!=item)Assert.assertEquals(data.read(other).get("stores"),otherBefore.get(other.name()),"UOM purchase changed another item");
                 checkpoint.read(item,"before-uom-"+path+"-sale",cartonBasis?"15":"150",reference.displayedUnitCost().toPlainString());
-                var workflow=new SalesWorkflow(driver,entity(item),entity(store),entity(data.customer()),entity(data.agent(false)),"COST_V2_TEST-");
+                var workflow=new SalesWorkflow(driver,entity(item),entity(store),entity(data.customer()),entity(data.agent(false)));
                 sales.add(workflow);var sold=workflow.sell(cartonBasis?"3":"30");var stored=workflow.readOwned(sold);
                 var line=((List<Map<String,Object>>)stored.get("lines")).getFirst();
                 BigDecimal cogs=decimal(line.get("costPrice")).multiply(decimal(line.get("quantity")));

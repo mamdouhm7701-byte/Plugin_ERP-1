@@ -109,7 +109,7 @@ final class StudioSmokeRun {
                 switch (code) {
                     case 0 -> "الاختبارات والتنضيف خلصوا";
                     case 1 -> "التنضيف خلص وفيه حالات محتاجة مراجعة";
-                    default -> "التشغيل توقف قبل تأكيد اكتمال التنضيف";
+                    default -> StudioRunFailure.message(output);
                 };
         if (stopRequested && code < 2) {
             phase = "stopped";

@@ -1,0 +1,18 @@
+{
+  "costPolicy": "PricesAverage",
+  "originalBranchId": "b492ce6dc8c5d13a",
+  "taxScope": "Taxable, controlled 15% recipe",
+  "errorType": "AssertionError",
+  "differences": [],
+  "direct": false,
+  "ownedBranch": "business-1a408779c9aeafd5",
+  "businessStatus": "Incomplete \u2013 inspect completed checkpoints",
+  "transactions": [],
+  "steps": [],
+  "taxPolicy": "NetBased",
+  "executionScope": "Full purchase lifecycle",
+  "caseId": "COST-V2-PUR-LIFECYCLE-001",
+  "branchCleanup": "Completed",
+  "errorDetail": "expected [PricesAverage] but found [null]",
+  "blockedChecks": []
+}

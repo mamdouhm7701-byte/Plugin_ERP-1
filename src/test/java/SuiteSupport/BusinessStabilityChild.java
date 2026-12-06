@@ -32,16 +32,21 @@ public final class BusinessStabilityChild {
             System.setProperty(
                     "erp.studio.stop.file", output.resolve(StudioStopControl.FILE).toString());
         var values = new JSONObject(Files.readString(request));
-        boolean costV2 = RunCodeFingerprint.COST_V2_LEVEL.equals(values.optString("level"));
-        if (costV2) {
-            if(!CostV2Target.origin().equals(values.optString("url")))
-                throw new IllegalArgumentException("Cost request differs from the explicit workspace target");
-            System.setProperty("costv2.localOnly", "true");
-            var actual = RunCodeFingerprint.captureLocalCost(Path.of("").toAbsolutePath());
-            var differences = RunCodeFingerprint.differences(values.getJSONObject("codeFingerprint"), actual);
-            Files.writeString(output.resolve("code-fingerprint.json"), actual.toString(2));
-            if (!differences.isEmpty()) throw new IllegalStateException(String.join("; ", differences));
-        } else RunCodeFingerprint.verifyLaunch(Path.of("").toAbsolutePath(), output);
+        boolean costV2 = RunCodeFingerprint.isCostV2Level(values.optString("level"));
+        if (costV2) System.setProperty("costv2.localOnly", "true");
+        RunCodeFingerprint.verifyLaunch(Path.of("").toAbsolutePath(), output);
+        if(costV2&&Boolean.getBoolean("costv2.preflightOnly")){
+            var planned=XmlSuiteCatalog.plan(Path.of(""),values.getString("level").substring(4),1,output);
+            Class.forName("Plugin_ERP.Util.Allur.AllureConstants");
+            Plugin_ERP.Util.Allur.AllureBinaryManger.prepareResultsForRun();
+            Files.writeString(output.resolve("cost-studio-preflight.json"),new JSONObject()
+                .put("selectedSuite",values.getString("level").substring(4))
+                .put("contexts",planned.stream().mapToInt(s->s.getTests().size()).sum())
+                .put("projectRoot",Path.of("").toAbsolutePath().toString())
+                .put("sharedOriginalRunner",true).put("erpAccessed",false).toString(2));
+            System.out.println("Cost Studio preflight passed; no credentials, browser or ERP requests used.");
+            return;
+        }
         validateSharing(values);
         var secrets =
                 new JSONObject(
@@ -74,47 +79,12 @@ public final class BusinessStabilityChild {
                         values.getInt("workers"),
                         values.optBoolean("resourceProtection", true));
         if (costV2) {
-            target.settings().forEach(System::setProperty);
-            System.setProperty("ExecutionType",choice.execution());
-            System.setProperty("chrome.noProxyServer","true");
             if(values.has("costV2TestNames") && values.has("costV2PurchaseConfigurations"))
                 System.setProperty("costv2.configuration", values.getString("costV2PurchaseConfigurations"));
-            if(values.has("costV2PurchaseScope")) {
-                String scope=values.getString("costV2PurchaseScope");
-                if(!Set.of("full","linked-only").contains(scope)) throw new IllegalArgumentException("Unknown purchase scope");
-                System.setProperty("costv2.purchase.scope",scope);
-            }
+            if(values.has("costV2PurchaseScope"))
+                System.setProperty("costv2.purchase.scope",values.getString("costV2PurchaseScope"));
             if(values.has("costV2OpeningPaths") && values.has("costV2OpeningRecipes"))
                 System.setProperty("costv2.opening.selection",values.getString("costV2OpeningRecipes"));
-            System.clearProperty("erp.studio.preview.dir");
-            System.setProperty("video.enabled", "false");
-            System.setProperty("report.mail.enabled", "false");
-            System.setProperty("erp.run.evidence.output", output.toAbsolutePath().toString());
-            var workspace = new NativeInteractiveSuiteListener();
-            workspace.acquire(Path.of("").toAbsolutePath());
-            int exit;
-            try (var progress = new GitHubRunProgress()) {
-                var testng = engine();
-                testng.addListener(progress);
-                var suites=XmlSuiteCatalog.plan(Path.of(""), "suites/features/cost-stock-v2-testng.xml", 1, output);
-                boolean byName=values.has("costV2TestNames");
-                if(byName && values.has("costV2OpeningPaths")) throw new IllegalArgumentException("Ambiguous Cost V2 test selection");
-                String selectionKey=byName?"costV2TestNames":"costV2OpeningPaths";
-                var selected=CostV2OpeningSelection.apply(suites,values.optJSONArray(selectionKey),byName);
-                if(!selected.isEmpty()) {
-                    Files.writeString(output.resolve(byName?"cost-v2-context-scope.json":"cost-v2-opening-scope.json"),new JSONObject()
-                            .put(byName?"testNames":"paths",values.getJSONArray(selectionKey)).put("contexts",selected).toString(2));
-                    Files.writeString(output.resolve("cost-v2-selected-suite.xml"),suites.getFirst().toXml());
-                }
-                testng.setXmlSuites(suites);
-                testng.setOutputDirectory(output.resolve("testng").toString());
-                testng.run();
-                boolean cleaned = !Boolean.getBoolean("costv2.cleanup.incomplete");
-                exit = !cleaned ? 2 : testng.getStatus() == 0 ? 0 : 1;
-                Files.writeString(output.resolve("round-completion.json"), completion(cleaned, exit).toString(2));
-            } finally { workspace.onExecutionFinish(); target.clearSecrets(); }
-            System.exit(exit);
-            return;
         }
         if (values.has("rerunContexts")) {
             var contexts = new ArrayList<JSONObject>();
@@ -165,8 +135,9 @@ public final class BusinessStabilityChild {
             if (matrixMethods.isEmpty()) throw new IllegalArgumentException("Empty matrix round");
         }
         System.setProperty("erp.run.evidence.output", output.toAbsolutePath().toString());
-        boolean includeHr = Boolean.getBoolean("erp.levels.include.hr") && matrixMethods == null;
+        boolean includeHr = !costV2 && Boolean.getBoolean("erp.levels.include.hr") && matrixMethods == null;
         var listener = new RoundListener(choice, output, matrixMethods, includeHr);
+        if(costV2)listener.costSelection=values;
         int exit;
         try (var progress =
                 Boolean.getBoolean("desktop.run.progress") ? new GitHubRunProgress() : null) {
@@ -195,6 +166,7 @@ public final class BusinessStabilityChild {
                             ? 2
                             : testng.getStatus() == 0 ? 0 : 1;
         } catch (Exception | AssertionError failure) {
+            StudioRunFailure.save(output, failure);
             System.err.println(
                     "Stability round stopped: "
                             + failure.getClass().getSimpleName()
@@ -342,6 +314,7 @@ public final class BusinessStabilityChild {
         private boolean cleaned;
         private final Set<String> matrixMethods;
         private final boolean includeHr;
+        private JSONObject costSelection;
 
         RoundListener(
                 BusinessRunDialog.Selection choice,
@@ -363,6 +336,14 @@ public final class BusinessStabilityChild {
         List<XmlSuite> plan(Path project, BusinessRunDialog.Selection selection, Path folder)
                 throws Exception {
             var suites = StudioHrRun.planRun(project, selection, folder, includeHr);
+            if(costSelection!=null){
+                boolean byName=costSelection.has("costV2TestNames");
+                if(byName&&costSelection.has("costV2OpeningPaths"))throw new IllegalArgumentException("Ambiguous cost selection");
+                String key=byName?"costV2TestNames":"costV2OpeningPaths";
+                CostV2OpeningSelection.apply(suites,costSelection.optJSONArray(key),byName);
+                if(!SuiteOrganization.hasCases(suites))throw new IllegalArgumentException("Empty selected cost scope");
+                Files.writeString(output.resolve("cost-v2-selected-suite.xml"),suites.getFirst().toXml());
+            }
             BranchLifecycleView.sources(
                     project.toAbsolutePath(),
                     output,

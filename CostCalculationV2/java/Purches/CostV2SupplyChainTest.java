@@ -1,6 +1,5 @@
 package Purches;
 
-import CostCalculationV2.CostV2Session;
 import Plugin_ERP.BranchProfiles.*;
 import Plugin_ERP.BranchProfiles.BranchPolicies.*;
 import Plugin_ERP.Drivers.WebDriverFactory;
@@ -17,13 +16,14 @@ import org.testng.Assert;
 import org.testng.annotations.*;
 
 /** CV2-054: purchase, warehouse transfer and sale using existing native workflows. */
-public final class CostV2SupplyChainTest {
+public final class CostV2SupplyChainTest extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     @DataProvider
     public Object[][] policies() { return new Object[][] {{"PricesAverage"}, {"LastPrice"}}; }
 
     @Test(dataProvider = "policies", groups = {"cost-v2", "compound-movements"})
     public void purchaseTransferAndSale(String policy) throws Exception {
-        CostV2Session.requireVersion();
+
         Path project = Path.of("").toAbsolutePath();
         Path output = project.resolve("CostCalculationV2/evidence/supply-chain-" + UUID.randomUUID());
         Files.createDirectories(output);
@@ -36,24 +36,22 @@ public final class CostV2SupplyChainTest {
         result.put("differences", differences);
         WebDriver driver = null;
         BranchProfile branch = null;
+        CostScenarioSettings settingsSteps=null;
         PurchaseTestData data = null;
         CostV2PurchaseTransferSale chain = null;
         Throwable problem = null;
         try {
-            driver = CostV2Session.open();
-            branch = BusinessBranchPreparation.prepareCostV2(driver,
+            driver = Plugin_ERP.Drivers.WebDriverFactory.getDriver();
+            settingsSteps = CostScenarioSettings.open(this,
                     new BusinessRunRequest(ActivityType.PUBLIC, DiscountLevel.TRANSACTION,
-                            TaxPolicy.NET_BASED, StocktakingMethod.PERIODIC, false), project, output,
+                            TaxPolicy.NET_BASED, StocktakingMethod.PERIODIC, false),
                     Map.of("costPricePolicy", policy, "immediatelyUpdateItemBalanceOnSales", true,
-                            "immediatelyUpdateItemBalanceOnPurch", true, "enableStorageTransferAcceptance", false));
-            driver.navigate().refresh();
-            BranchProfileReader.capture(driver, Duration.ofSeconds(45));
-            BranchSessionSelector.select(driver, branch);
-            CostV2Session.requireAutomaticPostingDisabled(driver);
+                            "immediatelyUpdateItemBalanceOnPurch", true, "enableStorageTransferAcceptance", false),output);
+            branch=BranchProfileScope.currentOrSelected().orElseThrow();
+
             String journal = UUID.randomUUID().toString().substring(0, 12);
             result.put("journal", journal);
-            data = new PurchaseTestData(driver, journal, "COST_V2_TEST-");
-            data.beginScenario();
+            data = this.data;
             var values = data.itemValues();
             values.put("isTaxable", false);
             values.put("itemTax", 0);
@@ -63,7 +61,7 @@ public final class CostV2SupplyChainTest {
             Object controlBefore = data.read(control).get("stores");
             var page = new PurchaseModulePage(driver);
             new CostV2PurchaseLifecycle().openingFollowUp(page, data, item,
-                    "COST_V2_TEST-chain-purchase-" + journal, output, "10", "20");
+                    "QA-PU-chain-purchase-" + journal, output, "10", "20");
             chain = new CostV2PurchaseTransferSale(driver, data, item);
             final PurchaseTestData owned = data;
             final WebDriver browser = driver;
@@ -101,7 +99,7 @@ public final class CostV2SupplyChainTest {
         } finally {
             try {
                 if (chain != null) chain.close();
-                if (data != null) data.close();
+                if (data != null) data.journal();
                 result.put("cleanup", "Completed");
             } catch (Throwable failure) {
                 System.setProperty("costv2.cleanup.incomplete", "true");
@@ -109,7 +107,7 @@ public final class CostV2SupplyChainTest {
                 if (problem == null) problem = failure; else problem.addSuppressed(failure);
             }
             try {
-                if (branch != null) BusinessBranchPreparation.cleanupCostV2(driver, project, branch, output);
+                if (branch != null) if(settingsSteps!=null)settingsSteps.close();
                 result.put("branchCleanup", "Completed or no owned branch created");
             } catch (Throwable failure) {
                 System.setProperty("costv2.cleanup.incomplete", "true");
@@ -117,7 +115,7 @@ public final class CostV2SupplyChainTest {
                 if (problem == null) problem = failure; else problem.addSuppressed(failure);
             }
             Files.writeString(output.resolve("result.json"), new JSONObject(result).toString(2));
-            if (driver != null) WebDriverFactory.quitDriver(driver);
+            if (driver != null) {}
         }
         if (problem != null) throw new AssertionError("CV2-054 incomplete or failed; inspect isolated evidence", problem);
     }
@@ -132,5 +130,5 @@ public final class CostV2SupplyChainTest {
                 .filter(v -> data.store(warehouse).id().equals(v.get("storeId"))).findFirst().orElseThrow();
     }
 
-    private static BigDecimal number(Object value) { return new BigDecimal(value.toString()); }
+    protected static BigDecimal number(Object value) { return new BigDecimal(value.toString()); }
 }

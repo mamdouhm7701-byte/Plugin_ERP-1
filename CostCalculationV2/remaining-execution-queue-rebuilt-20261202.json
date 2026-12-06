@@ -123,6 +123,7 @@
       "CV2-197",
       "CV2-198",
       "CV2-199",
+      "CV2-200",
       "CV2-201",
       "CV2-203",
       "CV2-204",
@@ -132,8 +133,10 @@
       "CV2-212",
       "CV2-213",
       "CV2-216",
+      "CV2-217",
       "CV2-219",
       "CV2-221",
+      "CV2-222",
       "CV2-226",
       "CV2-227",
       "CV2-228",
@@ -142,10 +145,10 @@
       "CV2-231",
       "CV2-232"
     ],
-    "newManualCount": 134,
-    "newMethods": 89,
-    "canonicalContexts": 119,
-    "canonicalMethodFamilies": 105,
+    "newManualCount": 137,
+    "newMethods": 92,
+    "canonicalContexts": 122,
+    "canonicalMethodFamilies": 108,
     "localContractsPassed": 54,
     "liveRun": "cb090d57-e0e9-4185-aaec-7db93b0b78f7",
     "integration": false,
@@ -159,7 +162,7 @@
     ],
     "newlyLinkedManualCount": 79,
     "localContractsLog": "target/cost-remaining89-current-local-20261202.log",
-    "mappedBaseIds": 224,
+    "mappedBaseIds": 227,
     "liveSummary": {
       "passed": 2,
       "failed": 1,
@@ -762,6 +765,66 @@
         "evidence": "evidence/remaining-tax-sale-return-PriceIncluded-bb056a78-fc34-497a-8c2d-2685c0ca83c0/result.json"
       },
       {
+        "scenario": "confirmed-manufacturing-insufficient",
+        "caseIds": [
+          "CV2-111"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Retained",
+        "numericalPhases": 3,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-manufacturing-insufficient-35916b53-d8e3-4602-add2-a6e1b3619004/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\34f7d285-f60d-41d2-8659-54ce0adaed98"
+      },
+      {
+        "scenario": "confirmed-order-CV2-062",
+        "caseIds": [
+          "CV2-062"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 3,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-order-CV2-062-60ed684b-7698-448b-8f9c-0d40828261ee/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\5f8a2053-505f-437d-8788-2f5c7ef25bb8"
+      },
+      {
+        "scenario": "confirmed-order-CV2-062",
+        "caseIds": [
+          "CV2-062"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 3,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-order-CV2-062-891249f4-3f8e-4c0a-9e2e-89bd7f274ffb/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\648fdcda-4d4e-4f50-8892-74891f1ab06e"
+      },
+      {
+        "scenario": "confirmed-order-CV2-192",
+        "caseIds": [
+          "CV2-192"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 3,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-order-CV2-192-dc2005d0-0192-42ff-b21d-51facc2dafdc/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\b56627da-fbba-469b-b766-ea922159c2e0"
+      },
+      {
         "scenario": "confirmed-pending-accept",
         "caseIds": [
           "CV2-034",
@@ -792,8 +855,42 @@
         "numericalPhases": 1,
         "numericalMismatches": 0,
         "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-pending-accept-4023b546-bfd7-462d-a7f4-31ef98b24496/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\3594fe37-4cf2-43b7-a096-9da461a9aa81"
+      },
+      {
+        "scenario": "confirmed-pending-accept",
+        "caseIds": [
+          "CV2-034",
+          "CV2-036",
+          "CV2-130"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 1,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
         "evidence": "evidence/remaining-confirmed-pending-accept-7b8e2520-b320-4364-adc5-3fa0704c12fe/result.json",
         "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\b90d4878-15e1-4d22-ae3e-c830e623c72f"
+      },
+      {
+        "scenario": "confirmed-pending-accept",
+        "caseIds": [
+          "CV2-034",
+          "CV2-036",
+          "CV2-130"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Retained",
+        "numericalPhases": 1,
+        "numericalMismatches": 1,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-pending-accept-d47bf4f3-b36d-4d03-b961-0dad08ec4b23/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\1034429c-e939-45fb-9d68-a1f5a84939a5"
       },
       {
         "scenario": "confirmed-pending-delete",
@@ -871,6 +968,36 @@
         "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\a63f4bed-cc12-4dbe-84e9-8fcb7a35233b"
       },
       {
+        "scenario": "confirmed-purchase-return-limit",
+        "caseIds": [
+          "CV2-143"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 2,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-purchase-return-limit-c9be4df3-a885-4402-a043-30e048856cfc/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\67539be4-1d46-4443-b87a-fd39e4c6c058"
+      },
+      {
+        "scenario": "confirmed-receiving-limit",
+        "caseIds": [
+          "CV2-083"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 3,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-receiving-limit-23670e57-0b8e-4f95-8f5b-dff640884142/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\5b59cb64-8b02-4ddc-98e4-6797e52fe359"
+      },
+      {
         "scenario": "confirmed-receiving-limit",
         "caseIds": [
           "CV2-083"
@@ -884,6 +1011,23 @@
         "nativeBlocked": 0,
         "evidence": "evidence/remaining-confirmed-receiving-limit-69e83ff6-e179-4671-836a-4d6fc3940165/result.json",
         "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\6d9b566b-08cd-43e6-9e49-0a1fe7c21767"
+      },
+      {
+        "scenario": "creation-order-sale-dates",
+        "caseIds": [
+          "CV2-038",
+          "CV2-039",
+          "CV2-090"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-creation-order-sale-dates-896cbb0b-0f63-4108-80ff-1368d44e643a/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\6c618542-51bf-4449-a92f-e536f5a9445f"
       },
       {
         "scenario": "indirect-sale-linked-issue",
@@ -916,6 +1060,81 @@
         "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\0f78acdb-c439-40c2-84d3-99a1bda427cf"
       },
       {
+        "scenario": "manufacturing-consumed-view",
+        "caseIds": [
+          "CV2-200"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Dependencies retained",
+        "branchCleanup": "Retained",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-manufacturing-consumed-view-2ad217fe-fd42-4e59-8b3c-642684cb30c5/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\052f88e6-2454-4e69-a3eb-43242d128a4a"
+      },
+      {
+        "scenario": "manufacturing-consumed-view",
+        "caseIds": [
+          "CV2-200"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Dependencies retained",
+        "branchCleanup": "Retained",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-manufacturing-consumed-view-31b4a586-345c-4489-8b82-09201e893190/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\ed807303-0e96-4571-b2a7-0931518aa166"
+      },
+      {
+        "scenario": "manufacturing-consumed-view",
+        "caseIds": [
+          "CV2-200"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Partial: completed numerical checks matched; native actions blocked",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 3,
+        "numericalMismatches": 0,
+        "nativeBlocked": 1,
+        "evidence": "evidence/remaining-manufacturing-consumed-view-55aeaa18-9fd4-48d1-92c2-5ef0349aaaf4/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\49c0cf97-21a9-42dc-a6d3-2013067bf72c"
+      },
+      {
+        "scenario": "manufacturing-consumed-view",
+        "caseIds": [
+          "CV2-200"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 3,
+        "numericalMismatches": 2,
+        "nativeBlocked": 1,
+        "evidence": "evidence/remaining-manufacturing-consumed-view-85f2b37d-ab35-4671-ad98-ee53120807fd/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\b5e1f578-f88b-4cef-816c-06aa4890616c"
+      },
+      {
+        "scenario": "manufacturing-consumed-view",
+        "caseIds": [
+          "CV2-200"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Partial: completed numerical checks matched; native actions blocked",
+        "cleanup": "Dependencies retained",
+        "branchCleanup": "Retained",
+        "numericalPhases": 3,
+        "numericalMismatches": 0,
+        "nativeBlocked": 1,
+        "evidence": "evidence/remaining-manufacturing-consumed-view-bc9b371a-c2a8-4f1f-9073-b0991cd92052/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\ebc151bb-c504-4107-9000-019837bcab5c"
+      },
+      {
         "scenario": "manufacturing-negative-raw",
         "caseIds": [
           "CV2-113"
@@ -944,6 +1163,21 @@
         "nativeBlocked": 0,
         "evidence": "evidence/remaining-negative-day-cost-CV2-042-0e5fc3f3-6321-4141-b450-3b426803e7d5/result.json",
         "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\fcc3f12b-c642-4863-9a08-99387c3d03a8"
+      },
+      {
+        "scenario": "negative-day-cost-CV2-042",
+        "caseIds": [
+          "CV2-042"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 5,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-negative-day-cost-CV2-042-0ec64dae-4474-4b23-a640-f9600958c73f/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\e7a0ab51-0a50-4fdb-b8e5-f708819e5ecd"
       },
       {
         "scenario": "negative-day-cost-CV2-042",
@@ -991,6 +1225,21 @@
         "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\8425b0f7-ca10-4ffe-87ee-a604155c5a60"
       },
       {
+        "scenario": "no-history-day-cost-CV2-103",
+        "caseIds": [
+          "CV2-103"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Dependencies retained",
+        "branchCleanup": "Retained",
+        "numericalPhases": 2,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-no-history-day-cost-CV2-103-6def122c-b1f4-4c5f-95bf-0d7a91be5054/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\beb2a84b-372b-4cf0-b402-cd2e9383cabc"
+      },
+      {
         "scenario": "owned-closed-period-purchase",
         "caseIds": [
           "CV2-216"
@@ -1004,6 +1253,21 @@
         "nativeBlocked": 0,
         "evidence": "evidence/remaining-owned-closed-period-purchase-00a6225c-beb8-4595-b4b5-b4aad0438c03/result.json",
         "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\3f5ac65e-a0cd-4895-af55-5d0a383dc6c8"
+      },
+      {
+        "scenario": "prevent-negative-sale",
+        "caseIds": [
+          "CV2-094"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Dependencies retained",
+        "branchCleanup": "Retained",
+        "numericalPhases": 1,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-prevent-negative-sale-c236ff3c-3201-4c68-ac93-59672fa97af6/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\809b4e41-d7c4-4000-b098-075c2d319cb4"
       },
       {
         "scenario": "purchase-expenses-by-value",
@@ -1413,11 +1677,8 @@
       "CV2-161",
       "CV2-166",
       "CV2-171",
-      "CV2-200",
       "CV2-214",
       "CV2-215",
-      "CV2-217",
-      "CV2-222",
       "CV2-223",
       "CV2-224",
       "CV2-225",
@@ -1445,9 +1706,18 @@
           "notExecuted": true,
           "noPlaceholderTestAdded": true,
           "affectedRecoveryStillHeld": true,
-          "businessExpectedResultUnchanged": true
+          "businessExpectedResultUnchanged": true,
+          "currentNativeContractEvidenceR6": "screen-contract-discovery-48a11bfd-ee9a-48d6-b7e0-ed0861b9357c",
+          "currentRemainingDependencyR6": "Published ManufacturingExchangeOrders consumed-material view is distinct from output/BOM. Current render exposes Print but no native Save action or waste field. Template-only view/0 does not qualify editing a real owned consumed line or waste allocation.",
+          "currentDeploymentReadOnlyEvidence20261203": "screen-contract-discovery-3fa8b899-42a3-445c-9960-6833eff2b5bc",
+          "currentDeploymentReadOnlyMeaning": "Fresh2346 template review, no record qualification or write: consumed view has no qualified Save/waste editor; inventory exposes Close, not qualified Reopen; warehouse/item lack a global activation contract; purchase exposes no qualified historical invoice tax-rate editor. Inherited methods/field absence do not prove backend impossibility. Original intended outcomes remain unchanged."
         },
-        "scopeStatus": "IN_SCOPE"
+        "scopeStatus": "IN_SCOPE",
+        "automationDeferredByUser": {
+          "source": "automation-deferrals.json",
+          "meaning": "Defer implementing these native adapters; preserve manual requirements and do not count them as passed or automated"
+        },
+        "automationReadiness": "AUTOMATION_DEFERRED_BY_USER"
       },
       {
         "id": "CV2-049",
@@ -1520,9 +1790,18 @@
           "notExecuted": true,
           "noPlaceholderTestAdded": true,
           "affectedRecoveryStillHeld": true,
-          "businessExpectedResultUnchanged": true
+          "businessExpectedResultUnchanged": true,
+          "currentNativeContractEvidenceR6": "screen-contract-discovery-48a11bfd-ee9a-48d6-b7e0-ed0861b9357c",
+          "currentRemainingDependencyR6": "Published ManufacturingExchangeOrders consumed-material view is distinct from output/BOM. Current render exposes Print but no native Save action or waste field. Template-only view/0 does not qualify editing a real owned consumed line or waste allocation.",
+          "currentDeploymentReadOnlyEvidence20261203": "screen-contract-discovery-3fa8b899-42a3-445c-9960-6833eff2b5bc",
+          "currentDeploymentReadOnlyMeaning": "Fresh2346 template review, no record qualification or write: consumed view has no qualified Save/waste editor; inventory exposes Close, not qualified Reopen; warehouse/item lack a global activation contract; purchase exposes no qualified historical invoice tax-rate editor. Inherited methods/field absence do not prove backend impossibility. Original intended outcomes remain unchanged."
         },
-        "scopeStatus": "IN_SCOPE"
+        "scopeStatus": "IN_SCOPE",
+        "automationDeferredByUser": {
+          "source": "automation-deferrals.json",
+          "meaning": "Defer implementing these native adapters; preserve manual requirements and do not count them as passed or automated"
+        },
+        "automationReadiness": "AUTOMATION_DEFERRED_BY_USER"
       },
       {
         "id": "CV2-121",
@@ -1549,7 +1828,9 @@
           "currentNativeContractEvidenceR6": "screen-contract-discovery-f4eb19ea-2ba9-4dd1-9eea-651d8a31dfa2",
           "currentRemainingDependencyR6": "Close is qualified; no supported closed-count date editor or adjustment re-dating operation has been established. Preserve audit history.",
           "confirmedRuleSource": "confirmed-rules-20261202.json",
-          "businessClarificationStatus": "User answered relevant rules; remaining native/valuation contract requires review, not a repeated user questionnaire"
+          "businessClarificationStatus": "User answered relevant rules; remaining native/valuation contract requires review, not a repeated user questionnaire",
+          "currentDeploymentReadOnlyEvidence20261203": "screen-contract-discovery-3fa8b899-42a3-445c-9960-6833eff2b5bc",
+          "currentDeploymentReadOnlyMeaning": "Fresh2346 template review, no record qualification or write: consumed view has no qualified Save/waste editor; inventory exposes Close, not qualified Reopen; warehouse/item lack a global activation contract; purchase exposes no qualified historical invoice tax-rate editor. Inherited methods/field absence do not prove backend impossibility. Original intended outcomes remain unchanged."
         },
         "scopeStatus": "IN_SCOPE",
         "currentRuleRevision": "MANUAL-r6-20261202",
@@ -1569,7 +1850,12 @@
           "businessExpectedResultUnchanged": true,
           "currentNativeContractEvidenceR6": "screen-contract-discovery-f4eb19ea-2ba9-4dd1-9eea-651d8a31dfa2",
           "currentRemainingDependencyR6": "Close is qualified; no supported closed-count date editor or adjustment re-dating operation has been established. Preserve audit history."
-        }
+        },
+        "automationDeferredByUser": {
+          "source": "automation-deferrals.json",
+          "meaning": "Defer implementing these native adapters; preserve manual requirements and do not count them as passed or automated"
+        },
+        "automationReadiness": "AUTOMATION_DEFERRED_BY_USER"
       },
       {
         "id": "CV2-122",
@@ -1594,9 +1880,16 @@
           "affectedRecoveryStillHeld": true,
           "businessExpectedResultUnchanged": true,
           "currentNativeContractEvidenceR6": "screen-contract-discovery-f4eb19ea-2ba9-4dd1-9eea-651d8a31dfa2",
-          "currentRemainingDependencyR6": "User cancellation equals deletion; this does not prove reopening support. Published inventory list methods expose Close, not a qualified Reopen operation."
+          "currentRemainingDependencyR6": "User cancellation equals deletion; this does not prove reopening support. Published inventory list methods expose Close, not a qualified Reopen operation.",
+          "currentDeploymentReadOnlyEvidence20261203": "screen-contract-discovery-3fa8b899-42a3-445c-9960-6833eff2b5bc",
+          "currentDeploymentReadOnlyMeaning": "Fresh2346 template review, no record qualification or write: consumed view has no qualified Save/waste editor; inventory exposes Close, not qualified Reopen; warehouse/item lack a global activation contract; purchase exposes no qualified historical invoice tax-rate editor. Inherited methods/field absence do not prove backend impossibility. Original intended outcomes remain unchanged."
         },
-        "scopeStatus": "IN_SCOPE"
+        "scopeStatus": "IN_SCOPE",
+        "automationDeferredByUser": {
+          "source": "automation-deferrals.json",
+          "meaning": "Defer implementing these native adapters; preserve manual requirements and do not count them as passed or automated"
+        },
+        "automationReadiness": "AUTOMATION_DEFERRED_BY_USER"
       },
       {
         "id": "CV2-129",
@@ -1769,9 +2062,18 @@
           "notExecuted": true,
           "noPlaceholderTestAdded": true,
           "affectedRecoveryStillHeld": true,
-          "businessExpectedResultUnchanged": true
+          "businessExpectedResultUnchanged": true,
+          "currentNativeContractEvidenceR6": "screen-contract-discovery-6288809f-2b1f-4c86-b972-207d36584da7",
+          "currentRemainingDependencyR6": "Published purchase item columns contain quantity/price/discount/cost, not an editable tax-rate field. An owned historical invoice rate editor or dedicated tax context remains required; never change shared company15% rates or relabel item-master exemption as invoice-rate editing.",
+          "currentDeploymentReadOnlyEvidence20261203": "screen-contract-discovery-3fa8b899-42a3-445c-9960-6833eff2b5bc",
+          "currentDeploymentReadOnlyMeaning": "Fresh2346 template review, no record qualification or write: consumed view has no qualified Save/waste editor; inventory exposes Close, not qualified Reopen; warehouse/item lack a global activation contract; purchase exposes no qualified historical invoice tax-rate editor. Inherited methods/field absence do not prove backend impossibility. Original intended outcomes remain unchanged."
         },
-        "scopeStatus": "IN_SCOPE"
+        "scopeStatus": "IN_SCOPE",
+        "automationDeferredByUser": {
+          "source": "automation-deferrals.json",
+          "meaning": "Defer implementing these native adapters; preserve manual requirements and do not count them as passed or automated"
+        },
+        "automationReadiness": "AUTOMATION_DEFERRED_BY_USER"
       },
       {
         "id": "CV2-166",
@@ -1794,9 +2096,18 @@
           "notExecuted": true,
           "noPlaceholderTestAdded": true,
           "affectedRecoveryStillHeld": true,
-          "businessExpectedResultUnchanged": true
+          "businessExpectedResultUnchanged": true,
+          "currentNativeContractEvidenceR6": "screen-contract-discovery-6288809f-2b1f-4c86-b972-207d36584da7",
+          "currentRemainingDependencyR6": "Published purchase item columns contain quantity/price/discount/cost, not an editable tax-rate field. An owned historical invoice rate editor or dedicated tax context remains required; never change shared company15% rates or relabel item-master exemption as invoice-rate editing.",
+          "currentDeploymentReadOnlyEvidence20261203": "screen-contract-discovery-3fa8b899-42a3-445c-9960-6833eff2b5bc",
+          "currentDeploymentReadOnlyMeaning": "Fresh2346 template review, no record qualification or write: consumed view has no qualified Save/waste editor; inventory exposes Close, not qualified Reopen; warehouse/item lack a global activation contract; purchase exposes no qualified historical invoice tax-rate editor. Inherited methods/field absence do not prove backend impossibility. Original intended outcomes remain unchanged."
         },
-        "scopeStatus": "IN_SCOPE"
+        "scopeStatus": "IN_SCOPE",
+        "automationDeferredByUser": {
+          "source": "automation-deferrals.json",
+          "meaning": "Defer implementing these native adapters; preserve manual requirements and do not count them as passed or automated"
+        },
+        "automationReadiness": "AUTOMATION_DEFERRED_BY_USER"
       },
       {
         "id": "CV2-171",
@@ -1819,34 +2130,18 @@
           "notExecuted": true,
           "noPlaceholderTestAdded": true,
           "affectedRecoveryStillHeld": true,
-          "businessExpectedResultUnchanged": true
+          "businessExpectedResultUnchanged": true,
+          "currentNativeContractEvidenceR6": "screen-contract-discovery-6288809f-2b1f-4c86-b972-207d36584da7",
+          "currentRemainingDependencyR6": "Published purchase item columns contain quantity/price/discount/cost, not an editable tax-rate field. An owned historical invoice rate editor or dedicated tax context remains required; never change shared company15% rates or relabel item-master exemption as invoice-rate editing.",
+          "currentDeploymentReadOnlyEvidence20261203": "screen-contract-discovery-3fa8b899-42a3-445c-9960-6833eff2b5bc",
+          "currentDeploymentReadOnlyMeaning": "Fresh2346 template review, no record qualification or write: consumed view has no qualified Save/waste editor; inventory exposes Close, not qualified Reopen; warehouse/item lack a global activation contract; purchase exposes no qualified historical invoice tax-rate editor. Inherited methods/field absence do not prove backend impossibility. Original intended outcomes remain unchanged."
         },
-        "scopeStatus": "IN_SCOPE"
-      },
-      {
-        "id": "CV2-200",
-        "title": "مطابقة تقرير التصنيع",
-        "section": "مطابقة التقارير",
-        "category": "Integration",
-        "priority": "P0",
-        "page": 9,
-        "status": "Not Executed",
-        "preparationDependency20261202": {
-          "category": "NATIVE_REPORT_CARD_CONTRACT",
-          "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
-          "reason": "تتوفر تقارير حركة/ربح/تقييم مؤهلة، لكن لا يوجد عقد صفوف وأعمدة موثق لربط كارت الصنف التفصيلي أو تقرير التصنيع بكميات المكونات المطلوبة.",
-          "requiredToProceed": "تحديد التقرير ومفاتيح فلاتره وأعمدته وهويات سطور المصدر؛ وجود عنوان أو صف وحده لا يثبت المطابقة.",
-          "sourceEvidence": [
-            "CostCalculationV2/java/Purches/CostV2HistoryReportGapsTest.java",
-            "src/main/java/Plugin_ERP/System_Modules/Login/Coverage/ReportCataloguePage.java"
-          ],
-          "notImplemented": true,
-          "notExecuted": true,
-          "noPlaceholderTestAdded": true,
-          "affectedRecoveryStillHeld": true,
-          "businessExpectedResultUnchanged": true
+        "scopeStatus": "IN_SCOPE",
+        "automationDeferredByUser": {
+          "source": "automation-deferrals.json",
+          "meaning": "Defer implementing these native adapters; preserve manual requirements and do not count them as passed or automated"
         },
-        "scopeStatus": "IN_SCOPE"
+        "automationReadiness": "AUTOMATION_DEFERRED_BY_USER"
       },
       {
         "id": "CV2-214",
@@ -1871,9 +2166,16 @@
           "affectedRecoveryStillHeld": true,
           "businessExpectedResultUnchanged": true,
           "currentNativeContractEvidenceR6": "screen-contract-discovery-291ab83f-d47d-4e6f-abb1-16840e54bf75",
-          "currentRemainingDependencyR6": "Native initStore.isActive is an item/store association, not a verified global item or warehouse activation contract. No invented global API flag or silent scope substitution."
+          "currentRemainingDependencyR6": "Native initStore.isActive is an item/store association, not a verified global item or warehouse activation contract. No invented global API flag or silent scope substitution.",
+          "currentDeploymentReadOnlyEvidence20261203": "screen-contract-discovery-3fa8b899-42a3-445c-9960-6833eff2b5bc",
+          "currentDeploymentReadOnlyMeaning": "Fresh2346 template review, no record qualification or write: consumed view has no qualified Save/waste editor; inventory exposes Close, not qualified Reopen; warehouse/item lack a global activation contract; purchase exposes no qualified historical invoice tax-rate editor. Inherited methods/field absence do not prove backend impossibility. Original intended outcomes remain unchanged."
         },
-        "scopeStatus": "IN_SCOPE"
+        "scopeStatus": "IN_SCOPE",
+        "automationDeferredByUser": {
+          "source": "automation-deferrals.json",
+          "meaning": "Defer implementing these native adapters; preserve manual requirements and do not count them as passed or automated"
+        },
+        "automationReadiness": "AUTOMATION_DEFERRED_BY_USER"
       },
       {
         "id": "CV2-215",
@@ -1898,60 +2200,16 @@
           "affectedRecoveryStillHeld": true,
           "businessExpectedResultUnchanged": true,
           "currentNativeContractEvidenceR6": "screen-contract-discovery-291ab83f-d47d-4e6f-abb1-16840e54bf75",
-          "currentRemainingDependencyR6": "Native initStore.isActive is an item/store association, not a verified global item or warehouse activation contract. No invented global API flag or silent scope substitution."
+          "currentRemainingDependencyR6": "Native initStore.isActive is an item/store association, not a verified global item or warehouse activation contract. No invented global API flag or silent scope substitution.",
+          "currentDeploymentReadOnlyEvidence20261203": "screen-contract-discovery-3fa8b899-42a3-445c-9960-6833eff2b5bc",
+          "currentDeploymentReadOnlyMeaning": "Fresh2346 template review, no record qualification or write: consumed view has no qualified Save/waste editor; inventory exposes Close, not qualified Reopen; warehouse/item lack a global activation contract; purchase exposes no qualified historical invoice tax-rate editor. Inherited methods/field absence do not prove backend impossibility. Original intended outcomes remain unchanged."
         },
-        "scopeStatus": "IN_SCOPE"
-      },
-      {
-        "id": "CV2-217",
-        "title": "مستخدم بلا صلاحية تعديل شراء تاريخي",
-        "section": "الحدود والوحدات",
-        "category": "Sad",
-        "priority": "P0",
-        "page": 10,
-        "status": "Not Executed",
-        "preparationDependency20261202": {
-          "category": "RESTRICTED_TEST_PRINCIPAL",
-          "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
-          "reason": "لا يتوفر حساب مخصص موثق بدون صلاحية تعديل الشراء التاريخي ضمن نطاق الحالة.",
-          "requiredToProceed": "حساب اختبار محدود وصلاحياته الموثقة ونطاق استخدامه؛ لا تستخدم بيانات شخص آخر أو تغير صلاحيات مستخدم قائم.",
-          "sourceEvidence": [
-            "CostCalculationV2/java/CostCalculationV2/CostV2Session.java",
-            "CostCalculationV2/manual-cases.json"
-          ],
-          "notImplemented": true,
-          "notExecuted": true,
-          "noPlaceholderTestAdded": true,
-          "affectedRecoveryStillHeld": true,
-          "businessExpectedResultUnchanged": true
+        "scopeStatus": "IN_SCOPE",
+        "automationDeferredByUser": {
+          "source": "automation-deferrals.json",
+          "meaning": "Defer implementing these native adapters; preserve manual requirements and do not count them as passed or automated"
         },
-        "scopeStatus": "IN_SCOPE"
-      },
-      {
-        "id": "CV2-222",
-        "title": "انقطاع الاتصال قبل معرفة نتيجة الحفظ",
-        "section": "سلامة المعاملات",
-        "category": "Sad",
-        "priority": "P0",
-        "page": 10,
-        "status": "Not Executed",
-        "preparationDependency20261202": {
-          "category": "FAULT_OR_CONCURRENT_WRITE_SCOPE",
-          "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
-          "reason": "حقن انقطاع أو كتابة متزامنة ليس تشغيلًا عاديًا؛ يحتاج جلسات مملوكة ومنسقة وعقد تعارض/التزام واسترجاع مؤهلًا. سجل تالف حالي لا يؤهل إعادة التجربة.",
-          "requiredToProceed": "عقد حقن عطل محدود أو تزامن داخل مشغل واحد آمن، وموافقة نطاق التنفيذ المخصص ونتائج التعارض ومنع السالب حيث ينطبق.",
-          "sourceEvidence": [
-            "src/test/java/TestSupport/FixtureJournals.java",
-            "CostCalculationV2/java/Purches/CostV2ExecutionIndex.java",
-            "CostCalculationV2/manual-cases.json"
-          ],
-          "notImplemented": true,
-          "notExecuted": true,
-          "noPlaceholderTestAdded": true,
-          "affectedRecoveryStillHeld": true,
-          "businessExpectedResultUnchanged": true
-        },
-        "scopeStatus": "IN_SCOPE"
+        "automationReadiness": "AUTOMATION_DEFERRED_BY_USER"
       },
       {
         "id": "CV2-223",
@@ -2184,6 +2442,16 @@
   "confirmedRulesContinuationR6": {
     "revision": "MANUAL-r6-20261202",
     "rulesSource": "confirmed-rules-20261202.json",
+    "executionTarget": {
+      "mode": "preparation",
+      "origin": "http://test.plugin-erp.com:2346",
+      "authorization": "User instruction on 2026-12-03: continue isolated cost execution at http://test.plugin-erp.com:2346/#/login after reported cost deployment; preserve isolation, no integration.",
+      "v2Qualified": false,
+      "verificationTarget": "http://test.plugin-erp.com:2346",
+      "deploymentContext": "user-reported-cost-deployment-20261203-port2346",
+      "deploymentQualification": "User reports expected deployment; runtime behavior and engine/version confirmation remain separate evidence",
+      "integrationAuthorized": false
+    },
     "newlyPreparedIds": [
       "CV2-007",
       "CV2-033",
@@ -2239,15 +2507,18 @@
       "CV2-192",
       "CV2-197",
       "CV2-198",
+      "CV2-200",
       "CV2-216",
+      "CV2-217",
+      "CV2-222",
       "CV2-230",
       "CV2-231",
       "CV2-232"
     ],
-    "newlyPreparedCount": 58,
-    "contexts": 119,
-    "methodFamilies": 105,
-    "mappedManualIds": 224,
+    "newlyPreparedCount": 61,
+    "contexts": 122,
+    "methodFamilies": 108,
+    "mappedManualIds": 227,
     "applicableManualIds": 239,
     "temporarilyExcluded": [
       "CV2-049",
@@ -2270,16 +2541,13 @@
       "CV2-161",
       "CV2-166",
       "CV2-171",
-      "CV2-200",
       "CV2-214",
       "CV2-215",
-      "CV2-217",
-      "CV2-222",
       "CV2-223",
       "CV2-224",
       "CV2-225"
     ],
-    "remainingApplicableUnmappedCount": 15,
+    "remainingApplicableUnmappedCount": 12,
     "liveFinancialExecution": true,
     "partialFinancialOracleIds": [
       "CV2-057",
@@ -2288,7 +2556,6 @@
       "CV2-084",
       "CV2-086",
       "CV2-097",
-      "CV2-102",
       "CV2-115",
       "CV2-117",
       "CV2-118",
@@ -2300,10 +2567,63 @@
       "CV2-177",
       "CV2-183",
       "CV2-188",
+      "CV2-200",
       "CV2-230"
     ],
     "sourceMappingsAreNotFullManualCaseCoverage": true,
     "runtimeResults": [
+      {
+        "evidence": "evidence/isolated-runtime-052f88e6-2454-4e69-a3eb-43242d128a4a/result.json",
+        "request": {
+          "method": "nativeConsumedMaterialViewReconcilesOwnedManufacturingWithoutClaimingUnqualifiedPrint",
+          "variant": "",
+          "testClass": "Purches.CostV2ManufacturingViewTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\052f88e6-2454-4e69-a3eb-43242d128a4a",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": true,
+        "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-09c634d0-c810-4b74-9640-5ea9f8e83105/result.json",
+        "request": {
+          "method": "cartonPurchasePieceSaleAndCartonTransferNormalizeOnce",
+          "variant": "",
+          "testClass": "Purches.CostV2PurchaseUnitsTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\09c634d0-c810-4b74-9640-5ea9f8e83105",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
       {
         "evidence": "evidence/isolated-runtime-0eb551cd-3251-4f9e-b91b-1af39bbf8019/result.json",
         "request": {
@@ -2349,6 +2669,87 @@
         "passed": 0,
         "cleanupIncomplete": false,
         "status": "BLOCKED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-1034429c-e939-45fb-9d68-a1f5a84939a5/result.json",
+        "request": {
+          "method": "genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance",
+          "variant": "accept",
+          "testClass": "Purches.CostV2PendingTransferTest",
+          "policy": "PricesAverage"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\1034429c-e939-45fb-9d68-a1f5a84939a5",
+        "origin": "http://test.plugin-erp.com:2346",
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": true,
+        "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-12a1e502-a1fb-4f60-966a-73580bc31b64/result.json",
+        "request": {
+          "method": "purchaseReturnThenSaleHasOneStockEffectEach",
+          "variant": "",
+          "testClass": "Purches.CostV2PurchaseReturnGapsTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\12a1e502-a1fb-4f60-966a-73580bc31b64",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-2962b073-2f78-43ec-bba2-c2f0a8df219e/result.json",
+        "request": {
+          "method": "enteredHundredSeparatesTaxFromInventoryCost",
+          "variant": "PRICE_INCLUDED",
+          "testClass": "Purches.CostV2TaxPurchaseTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\2962b073-2f78-43ec-bba2-c2f0a8df219e",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
       },
       {
         "evidence": "evidence/isolated-runtime-2dff0a22-ecae-434a-b53f-f2881458002d/result.json",
@@ -2397,6 +2798,64 @@
         "status": "FAILED"
       },
       {
+        "evidence": "evidence/isolated-runtime-34f7d285-f60d-41d2-8659-54ce0adaed98/result.json",
+        "request": {
+          "method": "insufficientRawRejectsEntireManufacturing",
+          "variant": "",
+          "testClass": "Purches.CostV2ConfirmedRulesTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\34f7d285-f60d-41d2-8659-54ce0adaed98",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": true,
+        "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-3594fe37-4cf2-43b7-a096-9da461a9aa81/result.json",
+        "request": {
+          "method": "genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance",
+          "variant": "accept",
+          "testClass": "Purches.CostV2PendingTransferTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\3594fe37-4cf2-43b7-a096-9da461a9aa81",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
         "evidence": "evidence/isolated-runtime-37c65afc-bae0-4055-a226-0d5ab7631d10/result.json",
         "request": {
           "method": "indirectSaleChangesStockOnlyWhenItsExactLinkedIssueIsSaved",
@@ -2429,6 +2888,35 @@
         },
         "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\387eb54e-d302-478d-b12b-5b6ef73499eb",
         "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-3b29a9b1-c5b2-4788-b79b-ce59168ee4bb/result.json",
+        "request": {
+          "method": "fractionalCartonPurchaseNormalizesQuantityAndCostOnce",
+          "variant": "",
+          "testClass": "Purches.CostV2PurchaseUnitsTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\3b29a9b1-c5b2-4788-b79b-ce59168ee4bb",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
         "completed": true,
         "failed": 0,
         "integrationAuthorized": false,
@@ -2489,6 +2977,35 @@
         "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
       },
       {
+        "evidence": "evidence/isolated-runtime-431b8b77-b40e-4233-af4f-ae99a05247d0/result.json",
+        "request": {
+          "method": "sameWarehouseTransferIsRejectedWithoutStockEffect",
+          "variant": "",
+          "testClass": "Purches.CostV2OutwardCasesTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\431b8b77-b40e-4233-af4f-ae99a05247d0",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": true,
+        "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
+      },
+      {
         "evidence": "evidence/isolated-runtime-444a4c0e-dd50-4787-aad5-056189ad0853/result.json",
         "request": {
           "method": "genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance",
@@ -2498,6 +3015,203 @@
         },
         "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\444a4c0e-dd50-4787-aad5-056189ad0853",
         "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": false,
+        "status": "FAILED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-49c0cf97-21a9-42dc-a6d3-2013067bf72c/result.json",
+        "request": {
+          "method": "nativeConsumedMaterialViewReconcilesOwnedManufacturingWithoutClaimingUnqualifiedPrint",
+          "variant": "",
+          "testClass": "Purches.CostV2ManufacturingViewTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\49c0cf97-21a9-42dc-a6d3-2013067bf72c",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 1,
+        "mode": "preparation",
+        "testngStatus": 2,
+        "hasSkip": true,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": false,
+        "status": "BLOCKED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-5b59cb64-8b02-4ddc-98e4-6797e52fe359/result.json",
+        "request": {
+          "method": "receivingCannotExceedRemainingPurchaseQuantity",
+          "variant": "",
+          "testClass": "Purches.CostV2ConfirmedRulesTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\5b59cb64-8b02-4ddc-98e4-6797e52fe359",
+        "origin": "http://test.plugin-erp.com:2346",
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-5f8a2053-505f-437d-8788-2f5c7ef25bb8/result.json",
+        "request": {
+          "method": "sameDatePurchaseOrderUsesCreationSequence",
+          "variant": "CV2-062",
+          "testClass": "Purches.CostV2ConfirmedRulesTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\5f8a2053-505f-437d-8788-2f5c7ef25bb8",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-648fdcda-4d4e-4f50-8892-74891f1ab06e/result.json",
+        "request": {
+          "method": "sameDatePurchaseOrderUsesCreationSequence",
+          "variant": "CV2-062",
+          "testClass": "Purches.CostV2ConfirmedRulesTest",
+          "policy": "PricesAverage"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\648fdcda-4d4e-4f50-8892-74891f1ab06e",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-67539be4-1d46-4443-b87a-fd39e4c6c058/result.json",
+        "request": {
+          "method": "cumulativePurchaseReturnsCannotExceedSourceQuantity",
+          "variant": "",
+          "testClass": "Purches.CostV2PurchaseReturnGapsTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\67539be4-1d46-4443-b87a-fd39e4c6c058",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-677af231-18e9-4432-9550-54c95f6f6a9b/result.json",
+        "request": {
+          "method": "invoiceDiscountDoesNotReduceEitherItemInventoryCost",
+          "variant": "",
+          "testClass": "Purches.CostV2PurchaseDiscountTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\677af231-18e9-4432-9550-54c95f6f6a9b",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 1,
+        "mode": "preparation",
+        "testngStatus": 2,
+        "hasSkip": true,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": false,
+        "status": "BLOCKED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-6c618542-51bf-4449-a92f-e536f5a9445f/result.json",
+        "request": {
+          "method": "backdatedSaleAndNativeDateEditsRetainCreationOrderCost",
+          "variant": "",
+          "testClass": "Purches.CostV2HistoricalCostReadTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\6c618542-51bf-4449-a92f-e536f5a9445f",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
         "completed": true,
         "failed": 1,
         "integrationAuthorized": false,
@@ -2533,6 +3247,64 @@
         "passed": 0,
         "cleanupIncomplete": false,
         "status": "FAILED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-6f8db8fa-6c8d-4f1b-9c23-e14e54b6a78e/result.json",
+        "request": {
+          "method": "mixedItemRatesPreserveIndependentCosts",
+          "variant": "",
+          "testClass": "Purches.CostV2TaxPurchaseTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\6f8db8fa-6c8d-4f1b-9c23-e14e54b6a78e",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": true,
+        "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-809b4e41-d7c4-4000-b098-075c2d319cb4/result.json",
+        "request": {
+          "method": "saleCannotExceedAvailableStockWhenNegativeIsPrevented",
+          "variant": "",
+          "testClass": "Purches.CostV2NegativeCasesTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\809b4e41-d7c4-4000-b098-075c2d319cb4",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": true,
+        "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
       },
       {
         "evidence": "evidence/isolated-runtime-8425b0f7-ca10-4ffe-87ee-a604155c5a60/result.json",
@@ -2696,6 +3468,87 @@
         "status": "SCOPED_CHECKS_PASSED"
       },
       {
+        "evidence": "evidence/isolated-runtime-b348b922-067d-427b-adb9-39c0d00699e4/result.json",
+        "request": {
+          "method": "enteredHundredSeparatesTaxFromInventoryCost",
+          "variant": "NET_BASED",
+          "testClass": "Purches.CostV2TaxPurchaseTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\b348b922-067d-427b-adb9-39c0d00699e4",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-b56627da-fbba-469b-b766-ea922159c2e0/result.json",
+        "request": {
+          "method": "sameDatePurchaseOrderUsesCreationSequence",
+          "variant": "CV2-192",
+          "testClass": "Purches.CostV2ConfirmedRulesTest",
+          "policy": "PricesAverage"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\b56627da-fbba-469b-b766-ea922159c2e0",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-b5e1f578-f88b-4cef-816c-06aa4890616c/result.json",
+        "request": {
+          "method": "nativeConsumedMaterialViewReconcilesOwnedManufacturingWithoutClaimingUnqualifiedPrint",
+          "variant": "",
+          "testClass": "Purches.CostV2ManufacturingViewTest",
+          "policy": "PricesAverage"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\b5e1f578-f88b-4cef-816c-06aa4890616c",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": false,
+        "status": "FAILED"
+      },
+      {
         "evidence": "evidence/isolated-runtime-b90d4878-15e1-4d22-ae3e-c830e623c72f/result.json",
         "request": {
           "method": "genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance",
@@ -2742,6 +3595,35 @@
         "status": "SCOPED_CHECKS_PASSED"
       },
       {
+        "evidence": "evidence/isolated-runtime-beb2a84b-372b-4cf0-b402-cd2e9383cabc/result.json",
+        "request": {
+          "method": "noIncomingHistoryUsesIndependentlyConfiguredDayCost",
+          "variant": "CV2-103",
+          "testClass": "Purches.CostV2NegativeCasesTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\beb2a84b-372b-4cf0-b402-cd2e9383cabc",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": true,
+        "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
+      },
+      {
         "evidence": "evidence/isolated-runtime-d6f09af1-b921-42e9-9a18-1bf9533847ad/result.json",
         "request": {
           "method": "genuinePendingTransferHasNoEffectUntilWholeDocumentAcceptance",
@@ -2751,6 +3633,110 @@
         },
         "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\d6f09af1-b921-42e9-9a18-1bf9533847ad",
         "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-e7a0ab51-0a50-4fdb-b8e5-f708819e5ecd/result.json",
+        "request": {
+          "method": "negativeSaleAndReturnUseTheKnownDayCost",
+          "variant": "CV2-042",
+          "testClass": "Purches.CostV2NegativeCasesTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\e7a0ab51-0a50-4fdb-b8e5-f708819e5ecd",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-ebc151bb-c504-4107-9000-019837bcab5c/result.json",
+        "request": {
+          "method": "nativeConsumedMaterialViewReconcilesOwnedManufacturingWithoutClaimingUnqualifiedPrint",
+          "variant": "",
+          "testClass": "Purches.CostV2ManufacturingViewTest",
+          "policy": "PricesAverage"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\ebc151bb-c504-4107-9000-019837bcab5c",
+        "origin": "http://test.plugin-erp.com:2346",
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": true,
+        "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-ed807303-0e96-4571-b2a7-0931518aa166/result.json",
+        "request": {
+          "method": "nativeConsumedMaterialViewReconcilesOwnedManufacturingWithoutClaimingUnqualifiedPrint",
+          "variant": "",
+          "testClass": "Purches.CostV2ManufacturingViewTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\ed807303-0e96-4571-b2a7-0931518aa166",
+        "origin": "http://test.plugin-erp.com:15055",
+        "completed": true,
+        "failed": 1,
+        "integrationAuthorized": false,
+        "hasFailure": true,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 1,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 0,
+        "cleanupIncomplete": true,
+        "status": "OWNED_AUDIT_OR_RECOVERY_RETAINED_REVIEW_REQUIRED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-fac0501e-f254-463f-aac0-e7100e55e2f3/result.json",
+        "request": {
+          "method": "includedPriceFractionIsRoundedForDisplay",
+          "variant": "",
+          "testClass": "Purches.CostV2TaxPurchaseTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\fac0501e-f254-463f-aac0-e7100e55e2f3",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
         "completed": true,
         "failed": 0,
         "integrationAuthorized": false,
@@ -2786,12 +3772,101 @@
         "passed": 1,
         "cleanupIncomplete": false,
         "status": "SCOPED_CHECKS_PASSED"
+      },
+      {
+        "evidence": "evidence/isolated-runtime-fda1484f-9744-4f1c-8b96-0b26951b4eb2/result.json",
+        "request": {
+          "method": "enteredHundredSeparatesTaxFromInventoryCost",
+          "variant": "ITEM_BASED",
+          "testClass": "Purches.CostV2TaxPurchaseTest",
+          "policy": "LastPrice"
+        },
+        "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\fda1484f-9744-4f1c-8b96-0b26951b4eb2",
+        "origin": "http://test.plugin-erp.com:2346",
+        "continuationPolicy": {
+          "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+          "origin": "http://test.plugin-erp.com:2346",
+          "continuePastRetainedCleanup": true,
+          "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+        },
+        "completed": true,
+        "failed": 0,
+        "integrationAuthorized": false,
+        "hasFailure": false,
+        "skipped": 0,
+        "mode": "preparation",
+        "testngStatus": 0,
+        "hasSkip": false,
+        "historicalRecoveryAccess": false,
+        "passed": 1,
+        "cleanupIncomplete": false,
+        "status": "SCOPED_CHECKS_PASSED"
       }
     ],
     "affectedRecovery": "Ignored/outside current work; original evidence and replay hold preserved",
     "integrationAuthorized": false,
     "overallTaskComplete": false,
     "executions": [
+      {
+        "scenario": "confirmed-manufacturing-insufficient",
+        "caseIds": [
+          "CV2-111"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Retained",
+        "numericalPhases": 3,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-manufacturing-insufficient-35916b53-d8e3-4602-add2-a6e1b3619004/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\34f7d285-f60d-41d2-8659-54ce0adaed98"
+      },
+      {
+        "scenario": "confirmed-order-CV2-062",
+        "caseIds": [
+          "CV2-062"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 3,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-order-CV2-062-60ed684b-7698-448b-8f9c-0d40828261ee/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\5f8a2053-505f-437d-8788-2f5c7ef25bb8"
+      },
+      {
+        "scenario": "confirmed-order-CV2-062",
+        "caseIds": [
+          "CV2-062"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 3,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-order-CV2-062-891249f4-3f8e-4c0a-9e2e-89bd7f274ffb/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\648fdcda-4d4e-4f50-8892-74891f1ab06e"
+      },
+      {
+        "scenario": "confirmed-order-CV2-192",
+        "caseIds": [
+          "CV2-192"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 3,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-order-CV2-192-dc2005d0-0192-42ff-b21d-51facc2dafdc/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\b56627da-fbba-469b-b766-ea922159c2e0"
+      },
       {
         "scenario": "confirmed-pending-accept",
         "caseIds": [
@@ -2823,8 +3898,42 @@
         "numericalPhases": 1,
         "numericalMismatches": 0,
         "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-pending-accept-4023b546-bfd7-462d-a7f4-31ef98b24496/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\3594fe37-4cf2-43b7-a096-9da461a9aa81"
+      },
+      {
+        "scenario": "confirmed-pending-accept",
+        "caseIds": [
+          "CV2-034",
+          "CV2-036",
+          "CV2-130"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 1,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
         "evidence": "evidence/remaining-confirmed-pending-accept-7b8e2520-b320-4364-adc5-3fa0704c12fe/result.json",
         "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\b90d4878-15e1-4d22-ae3e-c830e623c72f"
+      },
+      {
+        "scenario": "confirmed-pending-accept",
+        "caseIds": [
+          "CV2-034",
+          "CV2-036",
+          "CV2-130"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Retained",
+        "numericalPhases": 1,
+        "numericalMismatches": 1,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-pending-accept-d47bf4f3-b36d-4d03-b961-0dad08ec4b23/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\1034429c-e939-45fb-9d68-a1f5a84939a5"
       },
       {
         "scenario": "confirmed-pending-delete",
@@ -2902,6 +4011,36 @@
         "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\a63f4bed-cc12-4dbe-84e9-8fcb7a35233b"
       },
       {
+        "scenario": "confirmed-purchase-return-limit",
+        "caseIds": [
+          "CV2-143"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 2,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-purchase-return-limit-c9be4df3-a885-4402-a043-30e048856cfc/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\67539be4-1d46-4443-b87a-fd39e4c6c058"
+      },
+      {
+        "scenario": "confirmed-receiving-limit",
+        "caseIds": [
+          "CV2-083"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 3,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-confirmed-receiving-limit-23670e57-0b8e-4f95-8f5b-dff640884142/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\5b59cb64-8b02-4ddc-98e4-6797e52fe359"
+      },
+      {
         "scenario": "confirmed-receiving-limit",
         "caseIds": [
           "CV2-083"
@@ -2915,6 +4054,23 @@
         "nativeBlocked": 0,
         "evidence": "evidence/remaining-confirmed-receiving-limit-69e83ff6-e179-4671-836a-4d6fc3940165/result.json",
         "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\6d9b566b-08cd-43e6-9e49-0a1fe7c21767"
+      },
+      {
+        "scenario": "creation-order-sale-dates",
+        "caseIds": [
+          "CV2-038",
+          "CV2-039",
+          "CV2-090"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-creation-order-sale-dates-896cbb0b-0f63-4108-80ff-1368d44e643a/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\6c618542-51bf-4449-a92f-e536f5a9445f"
       },
       {
         "scenario": "indirect-sale-linked-issue",
@@ -2947,6 +4103,81 @@
         "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\0f78acdb-c439-40c2-84d3-99a1bda427cf"
       },
       {
+        "scenario": "manufacturing-consumed-view",
+        "caseIds": [
+          "CV2-200"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Dependencies retained",
+        "branchCleanup": "Retained",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-manufacturing-consumed-view-2ad217fe-fd42-4e59-8b3c-642684cb30c5/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\052f88e6-2454-4e69-a3eb-43242d128a4a"
+      },
+      {
+        "scenario": "manufacturing-consumed-view",
+        "caseIds": [
+          "CV2-200"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Dependencies retained",
+        "branchCleanup": "Retained",
+        "numericalPhases": 0,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-manufacturing-consumed-view-31b4a586-345c-4489-8b82-09201e893190/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\ed807303-0e96-4571-b2a7-0931518aa166"
+      },
+      {
+        "scenario": "manufacturing-consumed-view",
+        "caseIds": [
+          "CV2-200"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Partial: completed numerical checks matched; native actions blocked",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 3,
+        "numericalMismatches": 0,
+        "nativeBlocked": 1,
+        "evidence": "evidence/remaining-manufacturing-consumed-view-55aeaa18-9fd4-48d1-92c2-5ef0349aaaf4/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\49c0cf97-21a9-42dc-a6d3-2013067bf72c"
+      },
+      {
+        "scenario": "manufacturing-consumed-view",
+        "caseIds": [
+          "CV2-200"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Incomplete or failed; inspect per-phase evidence",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 3,
+        "numericalMismatches": 2,
+        "nativeBlocked": 1,
+        "evidence": "evidence/remaining-manufacturing-consumed-view-85f2b37d-ab35-4671-ad98-ee53120807fd/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\b5e1f578-f88b-4cef-816c-06aa4890616c"
+      },
+      {
+        "scenario": "manufacturing-consumed-view",
+        "caseIds": [
+          "CV2-200"
+        ],
+        "costPolicy": "PricesAverage",
+        "status": "Partial: completed numerical checks matched; native actions blocked",
+        "cleanup": "Dependencies retained",
+        "branchCleanup": "Retained",
+        "numericalPhases": 3,
+        "numericalMismatches": 0,
+        "nativeBlocked": 1,
+        "evidence": "evidence/remaining-manufacturing-consumed-view-bc9b371a-c2a8-4f1f-9073-b0991cd92052/result.json",
+        "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\ebc151bb-c504-4107-9000-019837bcab5c"
+      },
+      {
         "scenario": "manufacturing-negative-raw",
         "caseIds": [
           "CV2-113"
@@ -2975,6 +4206,21 @@
         "nativeBlocked": 0,
         "evidence": "evidence/remaining-negative-day-cost-CV2-042-0e5fc3f3-6321-4141-b450-3b426803e7d5/result.json",
         "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\fcc3f12b-c642-4863-9a08-99387c3d03a8"
+      },
+      {
+        "scenario": "negative-day-cost-CV2-042",
+        "caseIds": [
+          "CV2-042"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Completed",
+        "branchCleanup": "Completed or no owned branch created",
+        "numericalPhases": 5,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-negative-day-cost-CV2-042-0ec64dae-4474-4b23-a640-f9600958c73f/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\e7a0ab51-0a50-4fdb-b8e5-f708819e5ecd"
       },
       {
         "scenario": "negative-day-cost-CV2-042",
@@ -3022,6 +4268,21 @@
         "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\8425b0f7-ca10-4ffe-87ee-a604155c5a60"
       },
       {
+        "scenario": "no-history-day-cost-CV2-103",
+        "caseIds": [
+          "CV2-103"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Dependencies retained",
+        "branchCleanup": "Retained",
+        "numericalPhases": 2,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-no-history-day-cost-CV2-103-6def122c-b1f4-4c5f-95bf-0d7a91be5054/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\beb2a84b-372b-4cf0-b402-cd2e9383cabc"
+      },
+      {
         "scenario": "owned-closed-period-purchase",
         "caseIds": [
           "CV2-216"
@@ -3035,6 +4296,21 @@
         "nativeBlocked": 0,
         "evidence": "evidence/remaining-owned-closed-period-purchase-00a6225c-beb8-4595-b4b5-b4aad0438c03/result.json",
         "isolatedRuntimeRoot": "C:\\Users\\pcx\\Desktop\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\3f5ac65e-a0cd-4895-af55-5d0a383dc6c8"
+      },
+      {
+        "scenario": "prevent-negative-sale",
+        "caseIds": [
+          "CV2-094"
+        ],
+        "costPolicy": "LastPrice",
+        "status": "Scoped numerical checks matched",
+        "cleanup": "Dependencies retained",
+        "branchCleanup": "Retained",
+        "numericalPhases": 1,
+        "numericalMismatches": 0,
+        "nativeBlocked": 0,
+        "evidence": "evidence/remaining-prevent-negative-sale-c236ff3c-3201-4c68-ac93-59672fa97af6/result.json",
+        "isolatedRuntimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\809b4e41-d7c4-4000-b098-075c2d319cb4"
       },
       {
         "scenario": "purchase-expenses-by-value",
@@ -3136,9 +4412,18 @@
         "notExecuted": true,
         "noPlaceholderTestAdded": true,
         "affectedRecoveryStillHeld": true,
-        "businessExpectedResultUnchanged": true
+        "businessExpectedResultUnchanged": true,
+        "currentNativeContractEvidenceR6": "screen-contract-discovery-48a11bfd-ee9a-48d6-b7e0-ed0861b9357c",
+        "currentRemainingDependencyR6": "Published ManufacturingExchangeOrders consumed-material view is distinct from output/BOM. Current render exposes Print but no native Save action or waste field. Template-only view/0 does not qualify editing a real owned consumed line or waste allocation.",
+        "currentDeploymentReadOnlyEvidence20261203": "screen-contract-discovery-3fa8b899-42a3-445c-9960-6833eff2b5bc",
+        "currentDeploymentReadOnlyMeaning": "Fresh2346 template review, no record qualification or write: consumed view has no qualified Save/waste editor; inventory exposes Close, not qualified Reopen; warehouse/item lack a global activation contract; purchase exposes no qualified historical invoice tax-rate editor. Inherited methods/field absence do not prove backend impossibility. Original intended outcomes remain unchanged."
       },
-      "scopeStatus": "IN_SCOPE"
+      "scopeStatus": "IN_SCOPE",
+      "automationDeferredByUser": {
+        "source": "automation-deferrals.json",
+        "meaning": "Defer implementing these native adapters; preserve manual requirements and do not count them as passed or automated"
+      },
+      "automationReadiness": "AUTOMATION_DEFERRED_BY_USER"
     },
     {
       "id": "CV2-114",
@@ -3161,9 +4446,18 @@
         "notExecuted": true,
         "noPlaceholderTestAdded": true,
         "affectedRecoveryStillHeld": true,
-        "businessExpectedResultUnchanged": true
+        "businessExpectedResultUnchanged": true,
+        "currentNativeContractEvidenceR6": "screen-contract-discovery-48a11bfd-ee9a-48d6-b7e0-ed0861b9357c",
+        "currentRemainingDependencyR6": "Published ManufacturingExchangeOrders consumed-material view is distinct from output/BOM. Current render exposes Print but no native Save action or waste field. Template-only view/0 does not qualify editing a real owned consumed line or waste allocation.",
+        "currentDeploymentReadOnlyEvidence20261203": "screen-contract-discovery-3fa8b899-42a3-445c-9960-6833eff2b5bc",
+        "currentDeploymentReadOnlyMeaning": "Fresh2346 template review, no record qualification or write: consumed view has no qualified Save/waste editor; inventory exposes Close, not qualified Reopen; warehouse/item lack a global activation contract; purchase exposes no qualified historical invoice tax-rate editor. Inherited methods/field absence do not prove backend impossibility. Original intended outcomes remain unchanged."
       },
-      "scopeStatus": "IN_SCOPE"
+      "scopeStatus": "IN_SCOPE",
+      "automationDeferredByUser": {
+        "source": "automation-deferrals.json",
+        "meaning": "Defer implementing these native adapters; preserve manual requirements and do not count them as passed or automated"
+      },
+      "automationReadiness": "AUTOMATION_DEFERRED_BY_USER"
     },
     {
       "id": "CV2-121",
@@ -3190,7 +4484,9 @@
         "currentNativeContractEvidenceR6": "screen-contract-discovery-f4eb19ea-2ba9-4dd1-9eea-651d8a31dfa2",
         "currentRemainingDependencyR6": "Close is qualified; no supported closed-count date editor or adjustment re-dating operation has been established. Preserve audit history.",
         "confirmedRuleSource": "confirmed-rules-20261202.json",
-        "businessClarificationStatus": "User answered relevant rules; remaining native/valuation contract requires review, not a repeated user questionnaire"
+        "businessClarificationStatus": "User answered relevant rules; remaining native/valuation contract requires review, not a repeated user questionnaire",
+        "currentDeploymentReadOnlyEvidence20261203": "screen-contract-discovery-3fa8b899-42a3-445c-9960-6833eff2b5bc",
+        "currentDeploymentReadOnlyMeaning": "Fresh2346 template review, no record qualification or write: consumed view has no qualified Save/waste editor; inventory exposes Close, not qualified Reopen; warehouse/item lack a global activation contract; purchase exposes no qualified historical invoice tax-rate editor. Inherited methods/field absence do not prove backend impossibility. Original intended outcomes remain unchanged."
       },
       "scopeStatus": "IN_SCOPE",
       "currentRuleRevision": "MANUAL-r6-20261202",
@@ -3210,7 +4506,12 @@
         "businessExpectedResultUnchanged": true,
         "currentNativeContractEvidenceR6": "screen-contract-discovery-f4eb19ea-2ba9-4dd1-9eea-651d8a31dfa2",
         "currentRemainingDependencyR6": "Close is qualified; no supported closed-count date editor or adjustment re-dating operation has been established. Preserve audit history."
-      }
+      },
+      "automationDeferredByUser": {
+        "source": "automation-deferrals.json",
+        "meaning": "Defer implementing these native adapters; preserve manual requirements and do not count them as passed or automated"
+      },
+      "automationReadiness": "AUTOMATION_DEFERRED_BY_USER"
     },
     {
       "id": "CV2-122",
@@ -3235,9 +4536,16 @@
         "affectedRecoveryStillHeld": true,
         "businessExpectedResultUnchanged": true,
         "currentNativeContractEvidenceR6": "screen-contract-discovery-f4eb19ea-2ba9-4dd1-9eea-651d8a31dfa2",
-        "currentRemainingDependencyR6": "User cancellation equals deletion; this does not prove reopening support. Published inventory list methods expose Close, not a qualified Reopen operation."
+        "currentRemainingDependencyR6": "User cancellation equals deletion; this does not prove reopening support. Published inventory list methods expose Close, not a qualified Reopen operation.",
+        "currentDeploymentReadOnlyEvidence20261203": "screen-contract-discovery-3fa8b899-42a3-445c-9960-6833eff2b5bc",
+        "currentDeploymentReadOnlyMeaning": "Fresh2346 template review, no record qualification or write: consumed view has no qualified Save/waste editor; inventory exposes Close, not qualified Reopen; warehouse/item lack a global activation contract; purchase exposes no qualified historical invoice tax-rate editor. Inherited methods/field absence do not prove backend impossibility. Original intended outcomes remain unchanged."
       },
-      "scopeStatus": "IN_SCOPE"
+      "scopeStatus": "IN_SCOPE",
+      "automationDeferredByUser": {
+        "source": "automation-deferrals.json",
+        "meaning": "Defer implementing these native adapters; preserve manual requirements and do not count them as passed or automated"
+      },
+      "automationReadiness": "AUTOMATION_DEFERRED_BY_USER"
     },
     {
       "id": "CV2-161",
@@ -3260,9 +4568,18 @@
         "notExecuted": true,
         "noPlaceholderTestAdded": true,
         "affectedRecoveryStillHeld": true,
-        "businessExpectedResultUnchanged": true
+        "businessExpectedResultUnchanged": true,
+        "currentNativeContractEvidenceR6": "screen-contract-discovery-6288809f-2b1f-4c86-b972-207d36584da7",
+        "currentRemainingDependencyR6": "Published purchase item columns contain quantity/price/discount/cost, not an editable tax-rate field. An owned historical invoice rate editor or dedicated tax context remains required; never change shared company15% rates or relabel item-master exemption as invoice-rate editing.",
+        "currentDeploymentReadOnlyEvidence20261203": "screen-contract-discovery-3fa8b899-42a3-445c-9960-6833eff2b5bc",
+        "currentDeploymentReadOnlyMeaning": "Fresh2346 template review, no record qualification or write: consumed view has no qualified Save/waste editor; inventory exposes Close, not qualified Reopen; warehouse/item lack a global activation contract; purchase exposes no qualified historical invoice tax-rate editor. Inherited methods/field absence do not prove backend impossibility. Original intended outcomes remain unchanged."
       },
-      "scopeStatus": "IN_SCOPE"
+      "scopeStatus": "IN_SCOPE",
+      "automationDeferredByUser": {
+        "source": "automation-deferrals.json",
+        "meaning": "Defer implementing these native adapters; preserve manual requirements and do not count them as passed or automated"
+      },
+      "automationReadiness": "AUTOMATION_DEFERRED_BY_USER"
     },
     {
       "id": "CV2-166",
@@ -3285,9 +4602,18 @@
         "notExecuted": true,
         "noPlaceholderTestAdded": true,
         "affectedRecoveryStillHeld": true,
-        "businessExpectedResultUnchanged": true
+        "businessExpectedResultUnchanged": true,
+        "currentNativeContractEvidenceR6": "screen-contract-discovery-6288809f-2b1f-4c86-b972-207d36584da7",
+        "currentRemainingDependencyR6": "Published purchase item columns contain quantity/price/discount/cost, not an editable tax-rate field. An owned historical invoice rate editor or dedicated tax context remains required; never change shared company15% rates or relabel item-master exemption as invoice-rate editing.",
+        "currentDeploymentReadOnlyEvidence20261203": "screen-contract-discovery-3fa8b899-42a3-445c-9960-6833eff2b5bc",
+        "currentDeploymentReadOnlyMeaning": "Fresh2346 template review, no record qualification or write: consumed view has no qualified Save/waste editor; inventory exposes Close, not qualified Reopen; warehouse/item lack a global activation contract; purchase exposes no qualified historical invoice tax-rate editor. Inherited methods/field absence do not prove backend impossibility. Original intended outcomes remain unchanged."
       },
-      "scopeStatus": "IN_SCOPE"
+      "scopeStatus": "IN_SCOPE",
+      "automationDeferredByUser": {
+        "source": "automation-deferrals.json",
+        "meaning": "Defer implementing these native adapters; preserve manual requirements and do not count them as passed or automated"
+      },
+      "automationReadiness": "AUTOMATION_DEFERRED_BY_USER"
     },
     {
       "id": "CV2-171",
@@ -3310,34 +4636,18 @@
         "notExecuted": true,
         "noPlaceholderTestAdded": true,
         "affectedRecoveryStillHeld": true,
-        "businessExpectedResultUnchanged": true
+        "businessExpectedResultUnchanged": true,
+        "currentNativeContractEvidenceR6": "screen-contract-discovery-6288809f-2b1f-4c86-b972-207d36584da7",
+        "currentRemainingDependencyR6": "Published purchase item columns contain quantity/price/discount/cost, not an editable tax-rate field. An owned historical invoice rate editor or dedicated tax context remains required; never change shared company15% rates or relabel item-master exemption as invoice-rate editing.",
+        "currentDeploymentReadOnlyEvidence20261203": "screen-contract-discovery-3fa8b899-42a3-445c-9960-6833eff2b5bc",
+        "currentDeploymentReadOnlyMeaning": "Fresh2346 template review, no record qualification or write: consumed view has no qualified Save/waste editor; inventory exposes Close, not qualified Reopen; warehouse/item lack a global activation contract; purchase exposes no qualified historical invoice tax-rate editor. Inherited methods/field absence do not prove backend impossibility. Original intended outcomes remain unchanged."
       },
-      "scopeStatus": "IN_SCOPE"
-    },
-    {
-      "id": "CV2-200",
-      "title": "مطابقة تقرير التصنيع",
-      "section": "مطابقة التقارير",
-      "category": "Integration",
-      "priority": "P0",
-      "page": 9,
-      "status": "Not Executed",
-      "preparationDependency20261202": {
-        "category": "NATIVE_REPORT_CARD_CONTRACT",
-        "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
-        "reason": "تتوفر تقارير حركة/ربح/تقييم مؤهلة، لكن لا يوجد عقد صفوف وأعمدة موثق لربط كارت الصنف التفصيلي أو تقرير التصنيع بكميات المكونات المطلوبة.",
-        "requiredToProceed": "تحديد التقرير ومفاتيح فلاتره وأعمدته وهويات سطور المصدر؛ وجود عنوان أو صف وحده لا يثبت المطابقة.",
-        "sourceEvidence": [
-          "CostCalculationV2/java/Purches/CostV2HistoryReportGapsTest.java",
-          "src/main/java/Plugin_ERP/System_Modules/Login/Coverage/ReportCataloguePage.java"
-        ],
-        "notImplemented": true,
-        "notExecuted": true,
-        "noPlaceholderTestAdded": true,
-        "affectedRecoveryStillHeld": true,
-        "businessExpectedResultUnchanged": true
+      "scopeStatus": "IN_SCOPE",
+      "automationDeferredByUser": {
+        "source": "automation-deferrals.json",
+        "meaning": "Defer implementing these native adapters; preserve manual requirements and do not count them as passed or automated"
       },
-      "scopeStatus": "IN_SCOPE"
+      "automationReadiness": "AUTOMATION_DEFERRED_BY_USER"
     },
     {
       "id": "CV2-214",
@@ -3362,9 +4672,16 @@
         "affectedRecoveryStillHeld": true,
         "businessExpectedResultUnchanged": true,
         "currentNativeContractEvidenceR6": "screen-contract-discovery-291ab83f-d47d-4e6f-abb1-16840e54bf75",
-        "currentRemainingDependencyR6": "Native initStore.isActive is an item/store association, not a verified global item or warehouse activation contract. No invented global API flag or silent scope substitution."
+        "currentRemainingDependencyR6": "Native initStore.isActive is an item/store association, not a verified global item or warehouse activation contract. No invented global API flag or silent scope substitution.",
+        "currentDeploymentReadOnlyEvidence20261203": "screen-contract-discovery-3fa8b899-42a3-445c-9960-6833eff2b5bc",
+        "currentDeploymentReadOnlyMeaning": "Fresh2346 template review, no record qualification or write: consumed view has no qualified Save/waste editor; inventory exposes Close, not qualified Reopen; warehouse/item lack a global activation contract; purchase exposes no qualified historical invoice tax-rate editor. Inherited methods/field absence do not prove backend impossibility. Original intended outcomes remain unchanged."
       },
-      "scopeStatus": "IN_SCOPE"
+      "scopeStatus": "IN_SCOPE",
+      "automationDeferredByUser": {
+        "source": "automation-deferrals.json",
+        "meaning": "Defer implementing these native adapters; preserve manual requirements and do not count them as passed or automated"
+      },
+      "automationReadiness": "AUTOMATION_DEFERRED_BY_USER"
     },
     {
       "id": "CV2-215",
@@ -3389,60 +4706,16 @@
         "affectedRecoveryStillHeld": true,
         "businessExpectedResultUnchanged": true,
         "currentNativeContractEvidenceR6": "screen-contract-discovery-291ab83f-d47d-4e6f-abb1-16840e54bf75",
-        "currentRemainingDependencyR6": "Native initStore.isActive is an item/store association, not a verified global item or warehouse activation contract. No invented global API flag or silent scope substitution."
+        "currentRemainingDependencyR6": "Native initStore.isActive is an item/store association, not a verified global item or warehouse activation contract. No invented global API flag or silent scope substitution.",
+        "currentDeploymentReadOnlyEvidence20261203": "screen-contract-discovery-3fa8b899-42a3-445c-9960-6833eff2b5bc",
+        "currentDeploymentReadOnlyMeaning": "Fresh2346 template review, no record qualification or write: consumed view has no qualified Save/waste editor; inventory exposes Close, not qualified Reopen; warehouse/item lack a global activation contract; purchase exposes no qualified historical invoice tax-rate editor. Inherited methods/field absence do not prove backend impossibility. Original intended outcomes remain unchanged."
       },
-      "scopeStatus": "IN_SCOPE"
-    },
-    {
-      "id": "CV2-217",
-      "title": "مستخدم بلا صلاحية تعديل شراء تاريخي",
-      "section": "الحدود والوحدات",
-      "category": "Sad",
-      "priority": "P0",
-      "page": 10,
-      "status": "Not Executed",
-      "preparationDependency20261202": {
-        "category": "RESTRICTED_TEST_PRINCIPAL",
-        "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
-        "reason": "لا يتوفر حساب مخصص موثق بدون صلاحية تعديل الشراء التاريخي ضمن نطاق الحالة.",
-        "requiredToProceed": "حساب اختبار محدود وصلاحياته الموثقة ونطاق استخدامه؛ لا تستخدم بيانات شخص آخر أو تغير صلاحيات مستخدم قائم.",
-        "sourceEvidence": [
-          "CostCalculationV2/java/CostCalculationV2/CostV2Session.java",
-          "CostCalculationV2/manual-cases.json"
-        ],
-        "notImplemented": true,
-        "notExecuted": true,
-        "noPlaceholderTestAdded": true,
-        "affectedRecoveryStillHeld": true,
-        "businessExpectedResultUnchanged": true
+      "scopeStatus": "IN_SCOPE",
+      "automationDeferredByUser": {
+        "source": "automation-deferrals.json",
+        "meaning": "Defer implementing these native adapters; preserve manual requirements and do not count them as passed or automated"
       },
-      "scopeStatus": "IN_SCOPE"
-    },
-    {
-      "id": "CV2-222",
-      "title": "انقطاع الاتصال قبل معرفة نتيجة الحفظ",
-      "section": "سلامة المعاملات",
-      "category": "Sad",
-      "priority": "P0",
-      "page": 10,
-      "status": "Not Executed",
-      "preparationDependency20261202": {
-        "category": "FAULT_OR_CONCURRENT_WRITE_SCOPE",
-        "status": "BLOCKED_DURING_AUTOMATION_PREPARATION",
-        "reason": "حقن انقطاع أو كتابة متزامنة ليس تشغيلًا عاديًا؛ يحتاج جلسات مملوكة ومنسقة وعقد تعارض/التزام واسترجاع مؤهلًا. سجل تالف حالي لا يؤهل إعادة التجربة.",
-        "requiredToProceed": "عقد حقن عطل محدود أو تزامن داخل مشغل واحد آمن، وموافقة نطاق التنفيذ المخصص ونتائج التعارض ومنع السالب حيث ينطبق.",
-        "sourceEvidence": [
-          "src/test/java/TestSupport/FixtureJournals.java",
-          "CostCalculationV2/java/Purches/CostV2ExecutionIndex.java",
-          "CostCalculationV2/manual-cases.json"
-        ],
-        "notImplemented": true,
-        "notExecuted": true,
-        "noPlaceholderTestAdded": true,
-        "affectedRecoveryStillHeld": true,
-        "businessExpectedResultUnchanged": true
-      },
-      "scopeStatus": "IN_SCOPE"
+      "automationReadiness": "AUTOMATION_DEFERRED_BY_USER"
     },
     {
       "id": "CV2-223",

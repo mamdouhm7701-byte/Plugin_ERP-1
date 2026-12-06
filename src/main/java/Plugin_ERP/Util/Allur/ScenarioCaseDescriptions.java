@@ -20,30 +20,64 @@ public final class ScenarioCaseDescriptions {
     public static String html(String className, String method) {
         CaseDetails details = CASES.get(className + "#" + method);
         if (details == null) return null;
-        StringBuilder out =
-                new StringBuilder(
-                        "<div lang=\"ar\" dir=\"rtl\" style=\"text-align:right;line-height:1.8\">");
-        section(out, "بنختبر إيه؟", details.objective());
-        section(out, "قبل التجربة", details.preconditions());
-        out.append("<h3>بيانات التجربة</h3><ul>");
-        for (String item : details.data().split("[؛;]"))
-            if (!item.isBlank()) out.append("<li>").append(escape(item.trim())).append("</li>");
-        out.append("</ul>");
-        out.append("<h3>خطوات التجربة</h3><ol>");
-        for (String step : details.steps()) out.append("<li>").append(escape(step)).append("</li>");
-        out.append("</ol>");
-        section(
-                out,
-                "اقرأ النتيجة صح",
-                "دي طريقة التجربة والنتيجة المطلوبة. الخطوات التي اتنفذت فعلًا وموضع التوقف تظهر في سجل التنفيذ؛ وجود الشرح وحده لا يعني أن الحالة نجحت.");
-        section(out, "المتوقع", details.expected());
-        section(
-                out,
-                "مقارنة المبالغ",
-                "لو المبلغ المتوقع فيه كسور، نقرب المبلغين لرقمين عشريين ثم نقبل فرقًا بالزيادة أو النقص لحد "
-                        + Plugin_ERP.Util.DecimalAmountComparison.tolerance().toPlainString()
-                        + ". لو المتوقع رقم صحيح، يفضل مطابقًا تمامًا. السماح لا ينطبق على كميات الأصناف أو الأكواد.");
+        boolean cost=className.startsWith("Purches.CostV2")||className.startsWith("StoreTest.CostV2")||className.startsWith("CostCalculationV2.");
+        return explanationHtml(details,cost);
+    }
+
+    private static String explanationHtml(CaseDetails details,boolean cost) {
+        var out=new StringBuilder("<div lang=\"ar\" dir=\"rtl\" style=\"text-align:right;line-height:2;max-width:900px;padding:16px\">");
+        listSection(out,"هدف التجربة",details.objective());
+        listSection(out,"قبل ما تبدأ",details.preconditions());
+        listSection(out,"بيانات التجربة",details.data());
+        out.append("<h3 style=\"margin-top:28px\">خطوات التجربة</h3>");
+        String group="";
+        for(String step:details.steps()) {
+            String[] parts=step.split(" \\|\\| ",3);
+            if(parts.length!=3){
+                String[] old=step.split("النتيجة المطلوبة:",2);
+                parts=new String[]{"خطوات هذه الحالة",old[0].trim(),old.length==2?old[1].trim():""};
+            }
+            if(!group.equals(parts[0])){
+                if(!group.isEmpty())out.append("</ol>");
+                group=parts[0];
+                if(!group.equals("خطوات هذه الحالة"))out.append("<h4 style=\"margin-top:24px\">").append(escape(group)).append("</h4>");
+                out.append("<ol>");
+            }
+            out.append("<li style=\"margin-bottom:20px;padding:8px\"><div><strong>اعمل إيه؟</strong></div><div>")
+                .append(escape(parts[1])).append("</div>");
+            if(!parts[2].isBlank())out.append("<div style=\"margin-top:8px\"><strong>المفروض يحصل إيه؟</strong></div><div>")
+                .append(escape(parts[2])).append("</div>");
+            out.append("</li>");
+        }
+        if(!group.isEmpty())out.append("</ol>");
+        listSection(out,"النتيجة المطلوبة",details.expected());
+        section(out,"إزاي تقرأ النتيجة؟","الشرح ده بيقول التجربة المفروض تتعمل إزاي. النجاح أو الفشل بيتحدد من الخطوات اللي اتنفذت فعلًا والأرقام اللي ظهرت في التقرير.");
+        if(cost)section(out,"دقة مقارنة التكلفة","بنقارن الكمية والتكلفة بالأرقام المطلوبة في كل حالة، من غير تجاهل أي فرق. بعد الحفظ بننتظر تحديث الرصيد لمدة محددة؛ لو الفرق مستمر، الحالة بتفشل.");
+        if(!cost)section(out,"مراجعة الأرقام","الأرقام المطلوبة موضحة في الحالة. كميات الأصناف لازم تطابق المطلوب. المبالغ الكسرية تُراجع حسب طريقة التقريب المحددة في الاختبار؛ ظهور الشرح لا يعني نجاح المقارنة.");
         return out.append("</div>").toString();
+    }
+
+    private static void listSection(StringBuilder out,String title,String text){
+        out.append("<h3 style=\"margin-top:28px\">").append(escape(title)).append("</h3><ul>");
+        for(String line:text.split("[؛;]"))if(!line.isBlank())
+            out.append("<li style=\"margin-bottom:12px\">").append(escape(line.trim())).append("</li>");
+        out.append("</ul>");
+    }
+
+    /** Presentation only: scope an explanation to this invocation, never mark it executed. */
+    public static String scopedCostHtml(String className,String method,java.util.Set<Integer> ids){
+        var original=CASES.get(className+"#"+method);
+        if(original==null)throw new IllegalArgumentException("Missing scenario explanation");
+        java.util.function.Predicate<String> selected=text->ids.stream().anyMatch(id->
+                text.startsWith("الحالة "+id+" —")||text.startsWith("الحالة "+id+":"));
+        var steps=original.steps().stream().filter(selected).toList();
+        if(steps.isEmpty())throw new IllegalArgumentException("No explanation for selected scenario cases");
+        String data=java.util.Arrays.stream(original.data().split("؛ (?=الحالة [0-9]+ —)"))
+                .filter(selected).collect(java.util.stream.Collectors.joining("؛ "));
+        String expected=java.util.Arrays.stream(original.expected().split("؛ (?=الحالة [0-9]+:)"))
+                .filter(selected).collect(java.util.stream.Collectors.joining("؛ "));
+        return explanationHtml(new CaseDetails("رحلة الشراء والتكلفة","مراجعة الشراء والتعديلات المطلوبة للإعدادات الموضحة في هذا التشغيل فقط.",
+                original.preconditions(),data,steps,expected),true);
     }
 
     public static int size() {
@@ -86,14 +120,12 @@ public final class ScenarioCaseDescriptions {
 
     private static Map<String, CaseDetails> load() {
         Map<String, CaseDetails> result = new LinkedHashMap<>();
-        for (String name :
-                new String[] {
-                    "allure-case-descriptions-master.json",
-                    "allure-case-descriptions-transactions.json",
-                    "allure-case-descriptions-remaining.json",
-                    "allure-case-descriptions-business.json",
-                    "allure-case-descriptions-supplement.json"
-                }) {
+        var resources=new java.util.ArrayList<>(List.of(
+                "allure-case-descriptions-master.json","allure-case-descriptions-transactions.json",
+                "allure-case-descriptions-remaining.json","allure-case-descriptions-business.json",
+                "allure-case-descriptions-supplement.json"));
+        if(Boolean.getBoolean("costv2.localOnly"))resources.add("allure-case-descriptions-cost-v2.json");
+        for(String name:resources){
             try (var stream =
                     ScenarioCaseDescriptions.class.getClassLoader().getResourceAsStream(name)) {
                 if (stream == null) throw invalid(name, "resource is missing from the classpath");

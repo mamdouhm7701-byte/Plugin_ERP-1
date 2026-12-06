@@ -10,7 +10,8 @@ import org.testng.Assert;
 import org.testng.annotations.*;
 
 /** Independent indirect-purchase chains; no damaged journal is loaded or repaired. */
-public final class CostV2IndirectChainGapsTest {
+public final class CostV2IndirectChainGapsTest extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     @DataProvider public Object[][] missing()throws Exception{
         var rows=new ArrayList<Object[]>();
         for(String id:List.of("CV2-180","CV2-229"))
@@ -20,7 +21,7 @@ public final class CostV2IndirectChainGapsTest {
     }
     @Test(dataProvider="missing",groups={"cost-v2","indirect-purchase-chain-gaps"})
     public void receiptSaleAndFollowingMovementPreserveSourceQuantity(String policy,String id)throws Exception{
-        CostV2OwnedCase.runIndirectPurchases(policy,"indirect-chain-"+id,c->{
+        CostV2OwnedCase.runIndirectPurchases(this,policy,"indirect-chain-"+id,c->{
             c.result.put("caseIds",List.of(id));var item=c.item("indirect-chain",0,0);
             var source=new CostV2PurchaseGaps(c).create(item,"10","20",LocalDate.now(ZoneId.of("Africa/Cairo")));
             var original=c.data.read(source);c.result.put("indirectPurchase",original);

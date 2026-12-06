@@ -12,13 +12,14 @@ import org.testng.annotations.*;
 
 /** Tax-policy transition uses the existing reviewed configuration workflow and exact owned identity.
  * Historical repricing is observed, never adopted as an approved oracle. Shared tax rates stay read-only. */
-public final class CostV2TaxPolicyStudyTest {
+public final class CostV2TaxPolicyStudyTest extends PurchaseScenarioTest {
+    @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     @DataProvider public Object[][] missing()throws Exception{
         return CostV2ExecutionIndex.pending(Path.of("CostCalculationV2/evidence"),"owned-tax-policy-history","owned-tax-policy-observed");
     }
     @Test(dataProvider="missing",groups={"cost-v2","owned-tax-policy-history-study"})
     public void observeNativeTaxPolicyChangeAfterTaxablePurchaseThroughVerifiedTransition(String policy)throws Exception{
-        CostV2OwnedCase.run(policy,"owned-tax-policy-history",c->{
+        CostV2OwnedCase.run(this,policy,"owned-tax-policy-history",c->{
             String id="CV2-177";c.result.put("caseIds",List.of(id));var values=c.data.itemValues();values.put("isTaxable",true);values.put("itemTax",15);
             values.put("stores",List.of(CostV2OwnedCase.stock(c.data.store(1),0,0)));var item=c.data.fixture("tax-policy-history","Items",values);
             var supplier=new PurchaseFixtureDefinitions(c.data).supplier(true);var source=taxPurchase(c,item,supplier,"10");
@@ -41,21 +42,38 @@ public final class CostV2TaxPolicyStudyTest {
                     .put("before","NetBased").put("requested","PriceIncluded").put("status","NATIVE_TRANSITION_PENDING")
                     .put("originalOwnerProfilePreserved",true);
             Files.writeString(c.output.resolve("branch-setting-intent.json"),intent.toString(2));
+            var originalData=c.data;var originalStore=originalData.store(1);var originalAgent=originalData.agent();
             BranchConfigurationWorkflow.apply(new BranchConfigurationPlan(before,target),page);
-            intent.put("status","NATIVE_SAVED_TARGET_AND_UNRELATED_FIELDS_VERIFIED");Files.writeString(c.output.resolve("branch-setting-intent.json"),intent.toString(2));
-            // Keep the original owner registry/profile intact for recovery. Transition evidence is separate.
-            c.result.put("taxPolicyTransition",Map.of("before",before.fields(),"verifiedTarget",target.expected().fields()));
-            c.result.put("historicalPurchaseAfterPolicyChange",c.data.read(source));c.result.put("stockAfterTaxPolicyChange",c.readStock(item,1));
-            target.verify(BranchProfileReader.capture(c.driver,Duration.ofSeconds(30)));
-            var following=taxPurchase(c,item,supplier,"5");c.result.put("followingTaxablePurchase",c.data.read(following));
-            c.snapshot(item,1,"tax-policy-following-quantity","15",null,id);
-            c.result.put("postTransitionStock",c.readStock(item,1));
+            try(var scope=BranchProfileScope.bind(target)){
+                c.data=new PurchaseTestData(c.driver);
+                try{
+                    intent.put("status","NATIVE_SAVED_TARGET_AND_UNRELATED_FIELDS_VERIFIED");
+                    Files.writeString(c.output.resolve("branch-setting-intent.json"),intent.toString(2));
+                    c.result.put("taxPolicyTransition",Map.of("before",before.fields(),"verifiedTarget",target.expected().fields()));
+                    c.result.put("historicalPurchaseAfterPolicyChange",c.data.read(source));
+                    target.verify(BranchProfileReader.capture(c.driver,Duration.ofSeconds(30)));
+                    var following=taxPurchase(c,item,supplier,"5",originalStore,originalAgent);
+                    c.result.put("followingTaxablePurchase",c.data.read(following));
+                    var itemAfter=c.data.read(item);c.result.put("postTransitionStock",itemAfter);
+                    var stock=((List<?>)itemAfter.get("stores")).stream().map(v->(Map<?,?>)v)
+                            .filter(v->originalStore.id().equals(v.get("storeId"))).findFirst().orElseThrow();
+                    Assert.assertEquals(CostV2OwnedCase.number(stock.get("currentBalance")),new java.math.BigDecimal("15"));
+                }finally{c.data.close();}
+                var after=BranchProfileReader.capture(c.driver,Duration.ofSeconds(30));
+                BranchConfigurationWorkflow.apply(new BranchConfigurationPlan(after,new BranchProfile(target.name(),before)),
+                        new BranchSettingsPage(c.driver,after));
+            }finally{c.data=originalData;}
             observed(c,id,"Native tax-policy transition and future taxable purchase observed. Historical reversal/repricing versus future-only application requires an independent rule; actual inventory cost is not an expected value.");
         });
     }
     @SuppressWarnings("unchecked")
     private static PurchaseTestData.Record taxPurchase(CostV2OwnedCase c,PurchaseTestData.Record item,PurchaseTestData.Record supplier,String quantity)throws Exception{
-        var store=c.data.store(1);var agent=c.data.agent();String marker="COST_V2_TEST-policy-tax-"+UUID.randomUUID().toString().substring(0,12);
+        return taxPurchase(c,item,supplier,quantity,c.data.store(1),c.data.agent());
+    }
+    @SuppressWarnings("unchecked")
+    private static PurchaseTestData.Record taxPurchase(CostV2OwnedCase c,PurchaseTestData.Record item,
+            PurchaseTestData.Record supplier,String quantity,PurchaseTestData.Record store,PurchaseTestData.Record agent)throws Exception{
+        String marker="QA-PU-policy-tax-"+UUID.randomUUID().toString().substring(0,12);
         var page=new PurchaseModulePage(c.driver);page.puOpen("purch-invoice/new");page.puFormReady();
         var profile=TestSupport.SalesTaxProfile.capture(c.driver);
         if(profile.rates().size()!=1||profile.rates().getFirst().compareTo(new BigDecimal("15"))!=0)

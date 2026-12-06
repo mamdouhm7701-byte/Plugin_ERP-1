@@ -1,0 +1,46 @@
+{
+  "costPolicy": "LastPrice",
+  "fixtureLifecycle": "PurchaseScenarioTest",
+  "discountLevel": "TRANSACTION",
+  "transferAcceptanceRequired": false,
+  "codeFingerprintEvidence": "target/cost-v2-workspace/runs/650f6070-0843-4fcc-ac2e-86f8d9b90aa3/code-fingerprint.json",
+  "differences": [],
+  "ownedBranchProfile": "business-36fd4734b0873f28",
+  "steps": [{
+    "phase": "middle-deleted",
+    "derivedInventoryValue": 600,
+    "itemId": "b2796b0a63642339",
+    "actualUnitCost": 30,
+    "numericalStatus": "Matched",
+    "expectedUnitCost": "30",
+    "actualQuantity": 20,
+    "expectedQuantity": "20",
+    "caseIds": ["CV2-053"],
+    "warehouse": 1
+  }],
+  "taxPolicy": "NetBased",
+  "executionTarget": {
+    "mode": "preparation",
+    "authorization": "User instruction on 2026-12-03: continue isolated cost execution at http://test.plugin-erp.com:2346/#/login after reported cost deployment; preserve isolation, no integration.",
+    "v2Qualified": false,
+    "verificationTarget": "http://test.plugin-erp.com:2346",
+    "origin": "http://test.plugin-erp.com:2346",
+    "deploymentQualification": "User reports expected deployment; runtime behavior and engine/version confirmation remain separate evidence",
+    "deploymentContext": "user-reported-cost-deployment-20261203-port2346",
+    "integrationAuthorized": false
+  },
+  "scenario": "middle-purchase-delete",
+  "cleanup": "Original purchase class cleanup owns journaled records",
+  "ownedBranchId": "283b399c1a245f71",
+  "directPurchases": true,
+  "orderedPurchaseIds": [
+    "85db40a552a7457f",
+    "24837467cd5583f1",
+    "0d13c2f3e9a6d1a7"
+  ],
+  "caseIds": ["CV2-053"],
+  "runEvidence": "target/cost-v2-workspace/runs/650f6070-0843-4fcc-ac2e-86f8d9b90aa3",
+  "directSales": true,
+  "purchaseCostsEnabled": false,
+  "status": "Scoped numerical checks matched"
+}

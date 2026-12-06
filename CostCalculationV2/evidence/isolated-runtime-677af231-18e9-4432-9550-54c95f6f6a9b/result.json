@@ -1,0 +1,28 @@
+{
+  "request": {
+    "method": "invoiceDiscountDoesNotReduceEitherItemInventoryCost",
+    "variant": "",
+    "testClass": "Purches.CostV2PurchaseDiscountTest",
+    "policy": "LastPrice"
+  },
+  "runtimeRoot": "G:\\مشاريعى\\Plugin_ERP\\target\\cost-v2-isolated-runtime\\677af231-18e9-4432-9550-54c95f6f6a9b",
+  "origin": "http://test.plugin-erp.com:2346",
+  "continuationPolicy": {
+    "authorization": "User explicitly instructed on 2026-12-03 to continue cost execution despite the reported cleanup error.",
+    "origin": "http://test.plugin-erp.com:2346",
+    "continuePastRetainedCleanup": true,
+    "limits": "Fresh isolated serial runs only; preserve every failed result and journal; no forced cleanup, recovery, assertion weakening, replay of completed selections or integration."
+  },
+  "completed": true,
+  "failed": 0,
+  "integrationAuthorized": false,
+  "hasFailure": false,
+  "skipped": 1,
+  "mode": "preparation",
+  "testngStatus": 2,
+  "hasSkip": true,
+  "historicalRecoveryAccess": false,
+  "passed": 0,
+  "cleanupIncomplete": false,
+  "status": "BLOCKED"
+}

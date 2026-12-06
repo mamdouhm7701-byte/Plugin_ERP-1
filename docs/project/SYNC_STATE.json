@@ -7033,5 +7033,38 @@
       "target/merge-repair-node-final.log",
       "target/merge-repair-package-final.log"
     ]
+  },
+  "cost_github_purchases_20261206": {
+    "head": "917a433d2aef848d1f9266b1c3b344bc58dd26a1",
+    "branch": "codex/verified-migration-20261203",
+    "baseline_advanced": false,
+    "selection": "CostCalculationV2/suites/01-purchases-testng.xml",
+    "target": "Configured Cloud/Cost; port2346",
+    "display_name": "Mamdouh QA Studio",
+    "xml_contexts": 37,
+    "method_families": 38,
+    "status": "Exact task-only branch verified; publication and dispatch authorized",
+    "scope": "Exact-file GitHub support, cost profile compilation, explicit named Cost secrets without generic fallback, configured-target validation, run-scoped completion suppression, Studio/Allure display name",
+    "preserved": "Unrelated local changes, historical outcomes, malformed-evidence refusal, partial exclusions, original module lifecycles and ownership/cleanup",
+    "verification": {
+      "cost_contracts": 100,
+      "ordinary_ci_contracts": 1660,
+      "python_contracts": 34,
+      "node_contracts": 31,
+      "ui_build": "TypeScript/Vite passed",
+      "packaging_and_spotless": "Passed in isolated verification checkout with identical source changes",
+      "source_checkout": "C:/Users/pcx/.codex/worktrees/cost-github-check/Plugin_ERP",
+      "logs": [
+        "target/cost-publication-exact-ci-20261206.log",
+        "target/cost-publication-exact-cost-20261206.log"
+      ],
+      "first_root_ci": "Interrupted during historical-journal read-only scan; original log and thread evidence retained",
+      "github_linux_live_qualification": false,
+      "source_scope": "Only task changes; unrelated copied sales/performance changes excluded before final gate"
+    },
+    "publication_secret_update_dispatch_live_execution": false,
+    "publication_branch": "codex/cost-github-purchases",
+    "secrets_configured": true,
+    "publication_progress": "Cost secrets configured; commit/push/dispatch pending"
   }
 }

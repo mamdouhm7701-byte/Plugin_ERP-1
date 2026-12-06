@@ -52,7 +52,7 @@ public class AllureEnvironment {
             putSafe(props, "OS Version", System.getProperty("os.version"));
             putSafe(props, "OS Architecture", System.getProperty("os.arch"));
             putSafe(props, "User", System.getProperty("user.name"));
-            putSafe(props, "Project", System.getProperty("project.name", "Plugin_ERP"));
+            putSafe(props, "Project", System.getProperty("project.name", "Mamdouh QA Studio"));
 
             // Browser (prefer real from capabilities; fallback to properties)
             String bName =

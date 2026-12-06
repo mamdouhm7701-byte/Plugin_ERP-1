@@ -44,6 +44,7 @@ record DesktopGitHubRequest(
     }
 
     static boolean supported(String path) {
+        if (costPurchases(path)) return true;
         if (StudioHrRun.isHr(path))
             return StudioHrRun.entries(java.nio.file.Path.of("")).stream()
                     .anyMatch(entry -> entry.path().equals(path));
@@ -59,6 +60,10 @@ record DesktopGitHubRequest(
                         && !path.contains("..")
                         && !path.contains("|")
                         && !path.contains("\\");
+    }
+
+    static boolean costPurchases(String path) {
+        return "CostCalculationV2/suites/01-purchases-testng.xml".equals(path);
     }
 
     static boolean validRepository(String value) {

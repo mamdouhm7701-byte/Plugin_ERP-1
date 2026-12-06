@@ -67,6 +67,32 @@ public final class GitHubBusinessRunTest {
     }
 
     @Test
+    public void costPurchasesRequireTheirExactConfiguredTarget() {
+        String path = "CostCalculationV2/suites/01-purchases-testng.xml";
+        Assert.assertTrue(DesktopGitHubRequest.supported(path));
+        Assert.assertFalse(
+                DesktopGitHubRequest.supported("CostCalculationV2/suites/02-opening-testng.xml"));
+        var env = settings();
+        var options = new JSONObject(env.get("ERP_RUN_OPTIONS"));
+        options.put("suite", "Custom XML").put("xml_path", path).put("tenant", "Cost");
+        env.put("ERP_RUN_OPTIONS", options.toString());
+        env.put("ERP_URL", Plugin_ERP.Util.PropertyReader.getProperty("Cost"));
+        var choice = GitHubBusinessRun.selection(env);
+        try {
+            Assert.assertEquals(choice.level(), "XML:" + path);
+            Assert.assertEquals(choice.target().description().get("tenant"), "Cost");
+        } finally {
+            choice.target().clearSecrets();
+        }
+        env.put("ERP_URL", "https://example.invalid/");
+        Assert.expectThrows(IllegalArgumentException.class, () -> GitHubBusinessRun.selection(env));
+        env.put("ERP_URL", Plugin_ERP.Util.PropertyReader.getProperty("Cost"));
+        options.put("tenant", "Demo");
+        env.put("ERP_RUN_OPTIONS", options.toString());
+        Assert.expectThrows(IllegalArgumentException.class, () -> GitHubBusinessRun.selection(env));
+    }
+
+    @Test
     public void preservesAllBusinessOptionsAndKeepsCredentialsOutOfDescriptions() {
         var choice = GitHubBusinessRun.selection(settings());
         try {

@@ -8,6 +8,26 @@ import org.testng.annotations.Test;
 
 /** Offline launch/selection tests; no browser or business test is invoked. */
 public final class CostStudioRuntimeTest {
+    @Test public void githubPurchasePlanKeepsTheWholeFileAndSerialExecution()throws Exception{
+        String path="CostCalculationV2/suites/01-purchases-testng.xml";
+        var options=new JSONObject().put("suite","Custom XML").put("xml_path",path)
+                .put("environment","Cloud").put("tenant","Cost").put("activity","PUBLIC")
+                .put("tax","NET_BASED").put("discount","TRANSACTION")
+                .put("stocktaking","PERIODIC").put("additional_tax",false).put("browsers",3);
+        var choice=GitHubBusinessRun.selection(Map.of("ERP_RUN_OPTIONS",options.toString(),
+                "ERP_URL",Plugin_ERP.Util.PropertyReader.getProperty("Cost"),
+                "ERP_USERNAME","offline-fixture","ERP_PASSWORD","offline-fixture"));
+        try{
+            var expected=BusinessRegressionMatrix.methods(XmlSuiteCatalog.plan(Path.of(""),path,1,Files.createTempDirectory("cost-direct-plan-")));
+            var actual=StudioHrRun.planRun(Path.of(""),choice,Files.createTempDirectory("cost-github-plan-"),true);
+            Assert.assertEquals(BusinessRegressionMatrix.methods(actual),expected);
+            Assert.assertEquals(expected.size(),38);
+            for(var suite:actual){
+                Assert.assertEquals(suite.getParallel(),org.testng.xml.XmlSuite.ParallelMode.NONE);
+                Assert.assertEquals(suite.getDataProviderThreadCount(),1);
+            }
+        }finally{choice.target().clearSecrets();}
+    }
     @Test public void splitFilesPreserveEveryCanonicalContextExactlyOnce()throws Exception{
         var expected=new LinkedHashMap<String,String>();
         for(var suite:XmlSuiteCatalog.plan(Path.of(""),"suites/features/cost-stock-v2-testng.xml",1,Path.of("target/unused-cost-plan")))

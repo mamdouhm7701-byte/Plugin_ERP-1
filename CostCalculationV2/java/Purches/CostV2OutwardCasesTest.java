@@ -71,7 +71,10 @@ public final class CostV2OutwardCasesTest extends PurchaseScenarioTest {
             var flow=new CostV2WarehouseFlow(c.driver,ref(item),ref(c.data.store(1)),ref(c.data.customer()),
                     damage?CostV2WarehouseFlow.Mode.DAMAGE:CostV2WarehouseFlow.Mode.EXCHANGE);
             c.dependencies.add(flow);var document=flow.create("4",id.equals("CV2-135")?today.minusDays(2):today);
-            if(edit)document=flow.edit("6");
+            if(edit){
+                try{document=flow.edit("6");}
+                finally{c.result.put("movementEditEvidence",flow.editEvidence());c.persist();}
+            }
             String stockCost=cost;
             c.snapshot(item,1,"outward-stock",purchases?"16":edit?"94":"96",stockCost,id);
             CostV2GapCasesTest.saleCost(c,document,edit?"6":"4",cost,id);

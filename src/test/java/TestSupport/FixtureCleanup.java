@@ -16,6 +16,7 @@ public final class FixtureCleanup {
             Consumer<R> remove,
             Runnable persist) {
         List<String> failures = new ArrayList<>();
+        List<Throwable> causes = new ArrayList<>();
         List<R> pending = new ArrayList<>();
         for (R record : ordered) {
             if (pending.stream()
@@ -40,6 +41,7 @@ public final class FixtureCleanup {
                 FixtureCleanupTiming.measure("journal", persist);
                 removed = true;
             } catch (RuntimeException | AssertionError failure) {
+                causes.add(failure);
                 pending.add(record);
                 failures.add(
                         record.name()
@@ -56,7 +58,13 @@ public final class FixtureCleanup {
         boolean changed = records.removeIf(record -> !pending.contains(record));
         changed |= fixtures.entrySet().removeIf(entry -> !pending.contains(entry.getValue()));
         if (changed || ordered.isEmpty() || !failures.isEmpty()) persist.run();
-        if (!failures.isEmpty())
-            throw new AssertionError("Fixture cleanup failed: " + String.join("; ", failures));
+        if (!failures.isEmpty()) {
+            var failure =
+                    new AssertionError(
+                            "Fixture cleanup failed: " + String.join("; ", failures),
+                            causes.getFirst());
+            causes.stream().skip(1).forEach(failure::addSuppressed);
+            throw failure;
+        }
     }
 }

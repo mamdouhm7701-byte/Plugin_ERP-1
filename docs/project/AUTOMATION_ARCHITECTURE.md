@@ -98,3 +98,8 @@ Before starting another purchase case, capture and settle the preceding case bef
 ## Cost sales/returns GitHub preparation — 2026-12-07
 
 Owner selected `CostCalculationV2/suites/02-sales-returns-testng.xml`, then authorized local preparation only and explicitly reserved commit/push for themselves. GitHub support now admits exactly the first purchases suite and this second suite. Both require Cloud/Cost with the configured Cost URL; their workflow uses named Cost secrets without generic fallback, compiles the isolated Cost Maven profile and retains run-scoped Cost evidence/reporting. Cost Studio uses the same two-suite allowlist. Other Cost suites remain local-only. User-selected business policies continue through the existing request; module scenarios and their conditional applicability are unchanged. No dispatch, live session, recovery, commit or push was performed. Local validation and hashes are recorded in SYNC_STATE.json; Linux/GitHub execution remains unverified. Historical baseline is unchanged.
+
+
+## Cost GitHub sales/returns failure evidence — 2026-12-07
+
+FixtureCleanup retains the first original cause and subsequent independent causes in the thrown aggregate while preserving dependent records, ownership, journal persistence and deletion order. Safe authentication-environment markers now survive Allure metadata classification without changing status, credentials or retries. Cost-only outward edits retain before/sent/after evidence. See [focused triage](../testing/COST_SALES_RETURNS_GITHUB_TRIAGE_20261207.md); original run47832315656 failed and final cleanup remains unconfirmed. These changes are local repairs, not live qualification.

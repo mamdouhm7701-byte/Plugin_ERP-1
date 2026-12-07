@@ -119,4 +119,46 @@ public final class ApiLoginRequestTest {
                             return null;
                         });
     }
+
+    @org.testng.annotations.DataProvider(name = "authenticationOutcomes")
+    public Object[][] authenticationOutcomes() {
+        return new Object[][] {
+            {"REJECTED", 0, true},
+            {"REJECTED", 429, true},
+            {"REJECTED", 503, true},
+            {"REQUEST_TIMEOUT", 0, true},
+            {"REJECTED", 401, false},
+            {"REJECTED", 403, false},
+            {"REJECTED", 400, false},
+            {"REQUEST_NOT_OBSERVED", 0, false},
+            {"INVALID_RESPONSE", 0, false}
+        };
+    }
+
+    @Test(dataProvider = "authenticationOutcomes")
+    public void persistedAuthenticationClassificationMatchesSafeStartupEvidence(
+            String status, int http, boolean environment) {
+        var failure =
+                Assert.expectThrows(
+                        ApiLoginFailure.class,
+                        () -> ApiLoginRequest.verify(Map.of("status", status, "httpStatus", http)));
+        var expected = environment ? "ENVIRONMENT" : "NEEDS_REVIEW";
+        Assert.assertEquals(failure.safeDetails().get("outcome"), expected);
+        Assert.assertEquals(
+                Plugin_ERP.Util.Allur.OutcomeClassification.classify(
+                                "broken", failure.getMessage(), "", "")
+                        .kind()
+                        .name(),
+                expected);
+        var test =
+                new io.qameta.allure.model.TestResult()
+                        .setStatus(io.qameta.allure.model.Status.BROKEN)
+                        .setStatusDetails(
+                                new io.qameta.allure.model.StatusDetails()
+                                        .setMessage(failure.getMessage())
+                                        .setTrace(""));
+        new Plugin_ERP.Util.Allur.ReportResultMetadata().beforeTestWrite(test);
+        Assert.assertTrue(test.getStatusDetails().getMessage().contains("OUTCOME:" + expected));
+        Assert.assertEquals(test.getStatus(), io.qameta.allure.model.Status.BROKEN);
+    }
 }

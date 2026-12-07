@@ -122,4 +122,40 @@ public final class FixtureCleanupTest {
         Assert.assertEquals(records.size(), 2);
         Assert.assertEquals(fixtures.size(), 2);
     }
+
+    @Test
+    public void retainsNestedDeleteEvidenceAndIndependentFailuresWithoutRemovingParents() {
+        var parent = new Row("Stores", "parent", "QA-parent", Map.of());
+        var first = new Row("Sales", "first", "QA-first", Map.of("storeId", "parent"));
+        var second = new Row("Sales", "second", "QA-second", Map.of("storeId", "parent"));
+        var records = new ArrayList<>(List.of(parent, first, second));
+        var fixtures =
+                new LinkedHashMap<>(Map.of("parent", parent, "first", first, "second", second));
+        var network = new IllegalStateException("Network Error during readback");
+        var uncertain = new AssertionError("Delete outcome unknown; no second DELETE", network);
+        var server = new IllegalStateException("HTTP 500");
+        var removed = new ArrayList<Object>();
+        var persisted = new int[1];
+        var failure =
+                Assert.expectThrows(
+                        AssertionError.class,
+                        () ->
+                                FixtureCleanup.run(
+                                        records,
+                                        fixtures,
+                                        List.of(first, second, parent),
+                                        row -> {
+                                            removed.add(row.id());
+                                            if (row.equals(first)) throw uncertain;
+                                            throw server;
+                                        },
+                                        () -> persisted[0]++));
+        Assert.assertSame(failure.getCause(), uncertain);
+        Assert.assertSame(failure.getCause().getCause(), network);
+        Assert.assertEquals(failure.getSuppressed(), new Throwable[] {server});
+        Assert.assertEquals(removed, List.of("first", "second"));
+        Assert.assertEquals(records, List.of(parent, first, second));
+        Assert.assertEquals(fixtures.size(), 3);
+        Assert.assertTrue(persisted[0] > 0);
+    }
 }

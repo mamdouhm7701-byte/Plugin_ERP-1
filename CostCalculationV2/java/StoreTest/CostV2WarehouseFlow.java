@@ -21,6 +21,8 @@ public final class CostV2WarehouseFlow implements AutoCloseable {
     private String marker;
     private StoreTestData.Record document;
     private Map<String,Object> linkedSaleSourceEvidence;
+    private final Map<String,Object> editEvidence=new LinkedHashMap<>();
+    public Map<String,Object> editEvidence(){return Collections.unmodifiableMap(editEvidence);}
     public Map<String,Object> linkedSaleSourceEvidence(){return Objects.requireNonNull(linkedSaleSourceEvidence);}
     public CostV2WarehouseFlow(WebDriver driver,WorkflowEntity item,WorkflowEntity store,WorkflowEntity customer,Mode mode){
         this.driver=driver;this.item=item;this.store=store;this.customer=customer;
@@ -103,10 +105,23 @@ public final class CostV2WarehouseFlow implements AutoCloseable {
         evidence.put("rejected",page.smSaves().isEmpty()&&Boolean.TRUE.equals(evidence.get("explicitRejectionObserved")));return evidence;
     }
     public Map<String,Object> edit(String quantity){
-        Assert.assertNotNull(document);page.smEdit(kind.route,document.id(),marker,item.name());
+        Assert.assertNotNull(document);
+        editEvidence.clear();editEvidence.put("before",read());
+        page.smEdit(kind.route,document.id(),marker,item.name());
         if(page.smSaveDisabled())throw new org.testng.SkipException("Native outward edit is disabled");
         page.smCapture(marker,store.id(),item.id());page.smQuantity(item.name(),quantity);
-        Object id=document.id();save(quantity);Assert.assertEquals(document.id(),id);return read();
+        Object id=document.id();
+        try {
+            save(quantity);Assert.assertEquals(document.id(),id);
+            var after=read();editEvidence.put("after",after);return after;
+        } finally {
+            try {
+                editEvidence.put("sentAttempts",page.smAttempts());
+                editEvidence.put("capturedSaves",page.smSaves());
+            } catch(RuntimeException|AssertionError evidenceFailure) {
+                editEvidence.put("captureError",evidenceFailure.getClass().getSimpleName());
+            }
+        }
     }
     public Map<String,Object> editDate(LocalDate date){
         Assert.assertNotNull(document);var before=read();

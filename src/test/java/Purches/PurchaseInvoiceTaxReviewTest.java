@@ -1,7 +1,7 @@
 /* شرح الملف: يراجع إضافة وتعديل وحذف وطباعة فاتورة مشتريات بصنف معروف، ويقارن الضريبة والصافي بأرقام مستقلة حسب سياسة الفرع. */
 package Purches;
 
-import Plugin_ERP.BranchProfiles.BranchProfiles;
+import Plugin_ERP.BranchProfiles.BranchProfileScope;
 import TestSupport.*;
 import java.math.BigDecimal;
 import java.util.List;
@@ -28,7 +28,7 @@ public final class PurchaseInvoiceTaxReviewTest extends PurchaseScenarioTest {
     @DataProvider
     public Object[][] actions() {
         return InvoiceReviewRecipe.actions(
-                BranchProfiles.selected().orElseThrow().expected().taxPolicy(),
+                BranchProfileScope.currentOrSelected().orElseThrow().expected().taxPolicy(),
                 java.util.List.of("إضافة", "تعديل", "حذف", "طباعة"),
                 false);
     }
@@ -37,7 +37,7 @@ public final class PurchaseInvoiceTaxReviewTest extends PurchaseScenarioTest {
     @io.qameta.allure.Description(
             "صنف بسعر100 قبل الضريبة أو115 شاملها. الضريبة15 والصافي115. المعفى تحت سياسة الأصناف ضريبته صفر وصافيه100. التعديل يضاعف الكمية ثم يراجع الأرقام؛ الحذف يعيد المخزون.")
     public void reviewPurchaseInvoice(String action, boolean requestExemption) {
-        var policy = BranchProfiles.selected().orElseThrow().expected().taxPolicy();
+        var policy = BranchProfileScope.currentOrSelected().orElseThrow().expected().taxPolicy();
         boolean exempt = InvoiceReviewRecipe.exempt(policy, requestExemption);
         String price = InvoiceReviewRecipe.price(policy);
         reviewItem =

@@ -17,7 +17,7 @@ public class BusinessLevelSuitePolicy implements IAlterSuiteListener {
     }
 
     Optional<BusinessRunRequest> selectedBusiness() {
-        return BranchProfiles.selected()
+        return BranchProfileScope.currentOrSelected()
                 .map(
                         profile -> {
                             var expected = profile.expected();
@@ -35,7 +35,10 @@ public class BusinessLevelSuitePolicy implements IAlterSuiteListener {
                                     expected.discountLevel(),
                                     expected.taxPolicy(),
                                     expected.stocktakingMethod(),
-                                    Boolean.parseBoolean(additional));
+                                    Boolean.parseBoolean(additional),
+                                    StockEffectSelection.sales(),
+                                    StockEffectSelection.purchases(),
+                                    CostPolicySelection.selected());
                         });
     }
 

@@ -69,6 +69,8 @@ final class BusinessRunSuites {
             SanityScope.filter(result, System.getProperty("sanity.scope", "All"));
         var applicability = BusinessActivityApplicability.apply(request.activity(), result);
         applicability.addAll(SuiteOrganization.apply(request, result));
+        if (RunCodeFingerprint.isCostV2Level(level))
+            applicability.addAll(CostRunApplicability.apply(request, result));
         if (!SuiteOrganization.hasCases(result))
             throw new IllegalArgumentException(
                     "لا توجد حالات مناسبة للنشاط والضريبة والإضافية المختارة؛ راجع وصف ملف الشاشة"

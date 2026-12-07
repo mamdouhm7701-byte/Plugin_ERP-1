@@ -100,7 +100,6 @@ public final class BrowserSessionHealth {
                                 || original instanceof WebDriver.Navigation
                                 || (original instanceof WebDriver.TargetLocator
                                         && Set.of(
-                                                        "window",
                                                         "newWindow",
                                                         "frame",
                                                         "parentFrame",
@@ -109,6 +108,9 @@ public final class BrowserSessionHealth {
                                 || (original instanceof org.openqa.selenium.WebElement
                                         && Set.of("click", "sendKeys").contains(method.getName()))
                                 || method.getName().equals("perform")) {
+                            // Switching to a report tab must return to its caller's readiness
+                            // check before running ERP-specific JavaScript there. A native
+                            // action still checks for a tour before it is delivered.
                             try {
                                 FeatureTourDismissal.installWatcher(session.raw());
                             } catch (WebDriverException failure) {
@@ -145,7 +147,8 @@ public final class BrowserSessionHealth {
     public static void require(WebDriver driver) {
         if (!available(driver))
             throw new org.testng.SkipException(
-                    "BROWSER_SESSION_UNAVAILABLE: المتصفح توقف عن الاستجابة؛ لم تنفذ الحالة التالية. سجلات البيانات محفوظة للتنظيف.");
+                    "BROWSER_SESSION_UNAVAILABLE: المتصفح توقف عن الاستجابة؛ لم تنفذ الحالة"
+                            + " التالية. سجلات البيانات محفوظة للتنظيف.");
     }
 
     public static void release(WebDriver driver) {
@@ -158,7 +161,8 @@ public final class BrowserSessionHealth {
 
     private static WebDriverException unavailable() {
         return new WebDriverException(
-                "BROWSER_SESSION_UNAVAILABLE: المتصفح توقف عن الاستجابة؛ لن نكرر الأوامر عليه. سجلات البيانات محفوظة للاسترجاع.");
+                "BROWSER_SESSION_UNAVAILABLE: المتصفح توقف عن الاستجابة؛ لن نكرر الأوامر عليه."
+                        + " سجلات البيانات محفوظة للاسترجاع.");
     }
 
     public static boolean terminal(Throwable failure) {

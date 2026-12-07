@@ -41,6 +41,13 @@ public abstract class PurchaseScenarioTest extends BaseTest {
     @BeforeMethod(alwaysRun = true)
     public void beginPurchaseScenario() {
         requirePreparedSession();
+        if (data != null && page != null) {
+            // Do not overwrite the previous capture or recover by absence while its
+            // owned request can still commit. A failed barrier leaves that case intact.
+            capture();
+            page.puSettled();
+            capture();
+        }
         printContentAssertions = stored -> {};
         convertedKind = null;
         page = new PurchaseModulePage(driver);
@@ -270,7 +277,7 @@ public abstract class PurchaseScenarioTest extends BaseTest {
         var before = data.documentIdentities();
         if (!page.puSaveDisabled()) {
             page.puSave(false);
-            page.puWaitSaveOutcome();
+            awaitSaveOutcome();
             page.puSettled();
             var captured = capture();
             for (var record : captured)
@@ -291,6 +298,14 @@ public abstract class PurchaseScenarioTest extends BaseTest {
         assertStock("0");
     }
 
+    protected void awaitSaveOutcome() {
+        page.puWaitSaveOutcome(
+                () -> {
+                    if (marker.equals(page.puCaptureMarker()))
+                        data.rememberAttempts(page.puAttempts(), page.puSaves(), marker);
+                });
+    }
+
     @AfterMethod(alwaysRun = true)
     public void finishPurchaseCase(ITestResult result) {
         if (data == null || page == null) return;
@@ -302,6 +317,8 @@ public abstract class PurchaseScenarioTest extends BaseTest {
                         "Purchase diagnostics", "application/json", page.puDiagnostics(), ".json");
             } catch (RuntimeException ignored) {
             }
+        // Persist attempts before tab changes or a pending-response wait can fail.
+        capture();
         page.puCloseAuxiliaryWindows(mainWindow);
         page.puSettled();
         capture();
@@ -310,18 +327,28 @@ public abstract class PurchaseScenarioTest extends BaseTest {
     @AfterClass(alwaysRun = true)
     public void cleanPurchasePage() {
         if (data == null) return;
-        List<String> failures = new ArrayList<>();
+        boolean inactiveCapture = false;
+        AssertionError problem = null;
         try {
+            inactiveCapture =
+                    page != null && marker != null && !marker.equals(page.puCaptureMarker());
             finishPurchaseCase(null);
         } catch (RuntimeException | AssertionError failure) {
-            failures.add(failure.toString());
+            problem = new AssertionError("Purchase capture or settlement failed", failure);
         }
-        try {
-            data.close();
-            data = null;
-        } catch (RuntimeException | AssertionError failure) {
-            failures.add(failure.toString());
+        // A current owned write may still commit after an empty list read. If capture
+        // state is unreadable, retain data too. An unrelated/inactive capture may use
+        // the existing durable recovery path even after a UI-only failure.
+        if (problem == null || inactiveCapture) {
+            try {
+                data.close();
+                data = null;
+            } catch (RuntimeException | AssertionError failure) {
+                if (problem == null)
+                    problem = new AssertionError("Purchase cleanup failed", failure);
+                else problem.addSuppressed(failure);
+            }
         }
-        if (!failures.isEmpty()) throw new AssertionError(String.join("; ", failures));
+        if (problem != null) throw problem;
     }
 }

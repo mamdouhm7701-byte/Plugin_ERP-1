@@ -1,5 +1,58 @@
 # Decisions, risks and open questions
 
+## 2026-12-07 — Cost triage results and remaining native blockers
+
+Preserved confirmed CV2-051 saved-sale zero-cost defect and excluded it from replay. Also confirmed CV2-075 free purchase valuation defect against the owner's rule: opening100@10 + purchase10@0 saves net0 and produces stock110@10/value1100 instead of average9.090909/value1000. Reproduced in two fresh owned branches; independent native item-card stock row and model both show quantity110/cost10. Evidence and screenshot are in outputs/cost-triage-20261207; the failing assertion is retained. No application source was edited.
+
+Live-qualified repairs: CV2-100 uncertain return discovery respects the other workflow's persisted marker; blank/null notes retain full candidate verification (new negative contract). CV2-221 uses purch-invoice-list and now passes. Quotation omits payment type like the original SalesScenarioTest and now passes together with sales-order nonstock checks. CV2-212 replaces the original-unit-only saved line through native remove/re-add inside the same draft; same invoice ID, base quantity100/cost10/net1000 pass. CV2-062/192 saved-sale reads first returned20/25 respectively and passed; no transient-zero cause is claimed. CV2-140 average return valuation passed with16@20. CV2-205/220 pass the newly confirmed zero-quantity rule; negative/nonnumeric rejection remains. CV2-151 numeric checks now pass after bounded native component-field hydration; original manufacturing financial fields/cost stay fixed and new BOM has its own effect. Report final cleanup separately.
+
+Remaining blockers must not become green: saved-sale edit/delete and item replacement lack a native action; saved purchase warehouse selection is locked; existing used-unit factor is disabled by the published client. The exact unit Edit click is now targeted at its element rather than a stale pointer position; native editor identity is read-only verified before determining its disabled state. No forced assignment, deletion/re-add of a used master or service bypass was introduced. These blocked actions remain Skip. Direct-run incompatible indirect recipes are recorded as not applicable, not passed.
+
+Two non-cost failures reproduced and remain visible: CV2-101 permits editing a saved sales return above the original quantity; CV2-226 repeated delete returns an unqualified server failure. The original numeric/server assertions remain. The two earlier runs retained branches on cleanup failures; explicit owner/context/journal recovery completed and both branches were deleted. Third replay cleaned successfully. No competing live runs, commit/push, remote CI or report email.
+
+Validation: Windows local CI1673 passed before the final null-note recovery regression; its focused group15 passed. Optional Cost110 passed including fresh Studio child scope and canonical/split applicability. Full CI after the last regression is in target/cost-triage-final-ci-verified.log; Python and Node gates are in target/cost-triage-python-complete-20261207.log and target/cost-triage-node-complete-20261207.log. Baseline a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a remains unchanged; branch HEAD e9ad036601a6611afcc83ec9737c27b072059dd6. This local replay is not the historical GitHub report.
+
+
+## 2026-12-07 — Saved manufacturing and zero-line rules confirmed during replay
+
+Owner confirmed CV2-151: saved manufacturing cost/history stays fixed; BOM changes apply only to new manufacturing. Added independent old financial-field comparisons, unchanged raw/product checks after the definition edit, old cost20/new cost30 and final raw89/product5@22 under average. Owner confirmed CV2-205/220: zero quantity is permitted without effect, including a valid companion line; assert one saved invoice, exact saved lines/net, zero-line stock unchanged and companion12@11.666667. Rejection of negative/nonnumeric inputs remains. Manual source, RTL copy and Allure descriptions updated. Latest Cost offline contracts110/110 passed. New assertions await dedicated live replay after the active run completes; historical outcomes are preserved.
+
+Additional QA fixes now prepared: separate the native unit editor non-submit Edit from the master submit Edit; capture before either action. Saved purchase lines expose only their original unit in the published client, so CV2-212 replaces the line through native remove/re-add inside the same draft, then saves once and checks the same invoice ID/value/stock. Native draft-only changes must not affect persisted stock. Manufacturing readback/cleanup now proves borrowed purchase references through the durable original journal, exact context, live parent names, movement ID/store/item/unit; generic prefix rules remain unchanged. Explicit --cost-v2 recovery selects the existing Cost journal prefix rather than auto-detecting it. New negative ownership contracts passed and the retained first replay journals/branch were recovered/deleted successfully with original copies preserved.
+
+The first replay finished13 business invocations:5 pass,6 fail,2 skip;109 configuration pass,2 fail,1 skip. Its branch was retained on original cleanup failure and subsequently deleted by guarded recovery. A second replay is running the prepared corrections and previously history-filtered affected cases. It excludes the already-qualified smoke/CV2-100/CV2-140, locked warehouse/saved-sale replacement and confirmed CV2-051; CV2-101 is selected by its exact provider invocation. No commit/push/remote CI.
+
+
+## 2026-12-07 — Authorized local replay: confirmed QA causes
+
+The user authorized affected first-purchase-file replay on Cost, NET_BASED / PricesAverage / TRANSACTION, direct sales/purchases, an owned temporary branch and owner-journal cleanup; CV2-051 and GitHub execution are excluded. Live replay evidence is currently in the attached resolve-cost-pr81 checkout under target/cost-triage-live-20261207-01. This entry records diagnosis, not completion or a green run.
+
+Verified QA causes and prepared corrections:
+- CV2-075 free purchase was explicitly rejected by the application because allowZeroItemPrice=false in the newly owned branch. Enable this existing setting only around the free purchase and restore its original persisted value in finally; retain numerical expectations.
+- CV2-221 unsaved edit navigated to bare purch-invoice, which is not the purchase list route. Use the verified existing PurchaseDocumentList route purch-invoice-list; no change to expected persistence/stock.
+- Non-stock quotation workflow wrongly required payment type, which the observed quotation form does not contain. Reuse SalesScenarioTest's existing QUOTATION exception while preserving invoice/order payment requirements.
+- Fresh Studio child runs now scope completion evidence to their own output, as GitHub already does. The existing offline child preflight checks the actual process scope. Historical failed/complete recipes must not silently disappear from a new authorized run; recovery exclusions are not bypassed.
+- Saved unit replacement still has an empty native option list for the requested base unit. Preserve failure and record owned item unit identities plus native input/options on any next timeout; no forced assignment or new selector assumption.
+
+The three original purchase/sale/return smoke invocations and CV2-100 excess-return rejection passed on replay. The source-confirmed saved-sales bug remains excluded. Native saved warehouse/sales edit locks remain unqualified. A transient branch-selection configuration timeout is separate from business-case status. Further cases and correction verification remain pending. No commit/push/remote CI was triggered.
+
+
+## 2026-12-07 — Cost purchase failure and applicability repairs (local only)
+
+Reviewed run 47698612957 (24 business passes, 14 failures, 9 skips) against HEAD e9ad0366. The historical analysis baseline a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a is unchanged. Only QA infrastructure and Cost expectations are edited; no application change, publication or new live execution is implied.
+
+- Preserve CV2-051 as the owner-confirmed product defect: saved sale unit cost must stay10 (COGS200), never be repriced to15 or reset to0 after source purchase edits.
+- Repair uncertain-return discovery: a persisted list row with a different explicit notes marker belongs to another attempt and is excluded. Full ownership guards and unknown/missing-marker handling remain strict; the regression retains the foreign record untouched.
+- Direct purchase selection omits three method families before progress planning, plus the incompatible CV2-144 provider row. This accounts for five old skipped invocations. Record them as not applicable, never passed; retain indirect execution with the corresponding branch selection.
+- Re-read the same owned sale for at most15 seconds for CV2-051/062/192, retaining first/final values and persistent-zero failures. No retrying saves or replacing expected values. The previously authorized CV2-062 recheck returned20; this does not establish the cause of its old zero reading.
+- Read-only sale checks retain quantity96/cost10 after selling4. Fixture cleanup is no longer treated as native invoice deletion; unsupported edit/delete remains explicitly blocked.
+- Purchase navigation dismisses existing modal messages before checking route controls; route-specific timeout context is retained. Live qualification remains pending.
+- Owner confirmed CV2-140: purchase returns use current average cost at return time. For10@10 +10@30, return4 removes80 and leaves16@20/value320. Commercial source price stays10. Numerical assertions replace the unresolved-rule blocker. This does not resolve CV2-144's separate unreceived-indirect stock-effect question.
+
+Unresolved from the old run: stock6 versus8 after a sales return; accepted zero/mixed-zero purchase quantities; zero-price purchase save without a captured save; sales/quotation warehouse selection; excess sales-return edit accepted; repeat-delete500; saved unit replacement selection; master unit-factor readback10 versus12; manufacturing ingredient choice. These remain failures or unqualified actions pending focused authorized observation, not confirmed additional cost bugs and not converted to passes. Native warehouse/sales edit locks also remain explicitly blocked.
+
+Validation: Windows local CI1673/1673 and optional Cost109/109 passed with report delivery disabled. New behavior has not been rerun against ERP or GitHub. Python/Node offline gates recorded separately when complete. Existing failure evidence and recovery journals are preserved.
+
+
 ## 2026-12-06 — Instrument measurement boundaries before attributing latency
 
 Preserved cleanup journals and guards: retained timings show only0.144s journal writes and negligible locks in the slower round. Dispatch across unrelated endpoints dominates cleanup. Raw process wall includes substantial unmeasured work beyond the lifecycle boundary; do not label the entire delta application runtime or optimization regression. The temporary post-engine full journal scan is a plausible unmeasured contributor, not a verified cause. Add explicit monotonic harness boundaries before subsequent live attribution; do not skip/cache recovery evidence on inference.
@@ -896,3 +949,34 @@ Merge origin/main0388b583 into the existing cost/settings branch atcd6e4c2d. Pre
 ## PR81 hosted Windows fixture roots — 2026-12-06
 
 Linux CI passed; hosted Windows exposed18 failures across6 Studio contracts because their already-created temporary roots were lexical absolute aliases rather than canonical filesystem paths. Resolve those test fixture roots with toRealPath, matching the strict production report/history path contract. Production symlink/traversal guards and all assertions remain unchanged. Revalidate all contracts and both hosted platforms before PR merge.
+
+## PR81 merged — 2026-12-06
+
+Resolved10 conflict files preserving the latest Cost/Studio settings, guards and historical evidence. Corrected hosted-Windows temporary fixture roots without changing production path guards. All1672 ordinary and105 Cost local contracts passed; both GitHub Windows/Linux checks passed on e9ad0366 (run47697854968). PR81 merged as59649f83, and the original checkout fast-forwarded fromcd6e4c2d toe9ad0366. Post-merge main CI47698375459 was running at confirmation; no green claim for that separate run. Historical analysis baseline unchanged; no live ERP execution/recovery.
+
+## NetBased/Average Cost purchases completed — 2026-12-07
+
+GitHub47698612957 on merged59649f83 completed24 business passes /14 failures /9 skips, with0 configuration failures, owned branch created and cleaned=true, exit1. Five skips require another purchase mode; four retain partial numerical observations with blocked native actions. Keep these separate from application failures and do not promote partial coverage. Standalone Allure copied from this run to outputs/Mamdouh-QA-Allure-47698612957.html; exact evidence under target/cost-github-results/47698612957/target/github-run/47698612957-1. Original failures/journals preserved; no rerun or historical recovery. Monitor removed after report delivery. Historical analysis baseline unchanged.
+
+## Saved sales cost remains fixed — owner correction 2026-12-07
+
+The owner confirmed that a sales invoice saved at unitcost10 remains at10 after a prior purchase is edited. CV2-051 (sale20) expects COGS200, superseding15/300. Correct its automation and Arabic manual/report descriptions and generation inputs; preserve the original actual0 and the old run evidence. Inventory/return/posting rules are not redefined. Existing historical opening/manufacturing sale-repricing assumptions require downstream review before being treated as current intended behavior. No new live execution or publication. Historical baseline unchanged.
+
+## Cost sale readback confirmation — 2026-12-07
+
+User could not reproduce the reported zero-cost sale. Fresh original owned Cost lifecycle3ef54630 replayed CV2-062: saved API unitcost20 before/after opening invoice; native invoice line totalcost80 for4 units; remaining16@20. Defect did not reproduce. Invoice-profit report contained no document rows, so its cost/profit remains unverified. Do not label absent rows as zero cost. Native selectedItem costPrice is line-total80 versus stored DTO per-unit20; do not interchange them. Original cleanup confirmedtrue/exit0; branch removed. Historical zero evidence retained, root cause unknown; no blanket failure reclassification, commit, push or application changes. CV2-052 middle-receipt edit is a separate manual recipe, not a confirmed current bug.
+
+
+## 2026-12-07 — Pending purchase saves are unresolved writes
+
+For general Studio run915bb4f2-7d12-45c2-b7b9-c07933be9456, captured pending1/no-response PurchaseOrders and ReturnPurchases writes must remain failed/uncertain. Do not extend waits blindly, resubmit Save, or infer rejection/absence. Branch-menu readiness is repaired with native state-driven interaction; report switching yields to caller readiness before ERP tour instrumentation. Renderer root cause and live repair qualification remain open. This decision changes no business rule or execution authorization. See [focused report](../testing/PURCHASE_STUDIO_TRIAGE_20261207.md).
+
+
+## 2026-12-07 — Studio choices remain authoritative
+
+Owner explicitly confirmed Studio-supplied branch policies as the run authority. Preserve direct-sales/direct-purchases/cost choices during request reconstruction; retain scope-aware tax expectations and existing policy mismatch guards. Do not adapt a used branch to a recipe. Unknown pending saves block dependency cleanup until settlement/capture is established. Purchase-order zero-quantity applicability remains an owner question; existing assertions and saved evidence remain. See [focused report](../testing/PURCHASE_STUDIO_TRIAGE_20261207.md).
+
+
+## Cost sales/returns GitHub preparation — 2026-12-07
+
+Owner selected `CostCalculationV2/suites/02-sales-returns-testng.xml`, then authorized local preparation only and explicitly reserved commit/push for themselves. GitHub support now admits exactly the first purchases suite and this second suite. Both require Cloud/Cost with the configured Cost URL; their workflow uses named Cost secrets without generic fallback, compiles the isolated Cost Maven profile and retains run-scoped Cost evidence/reporting. Cost Studio uses the same two-suite allowlist. Other Cost suites remain local-only. User-selected business policies continue through the existing request; module scenarios and their conditional applicability are unchanged. No dispatch, live session, recovery, commit or push was performed. Local validation and hashes are recorded in SYNC_STATE.json; Linux/GitHub execution remains unverified. Historical baseline is unchanged.

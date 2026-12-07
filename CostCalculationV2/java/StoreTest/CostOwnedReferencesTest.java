@@ -44,6 +44,24 @@ public final class CostOwnedReferencesTest {
         var refs=new CostOwnedReferences(root,SUFFIX,"http://owned","branch");bind(refs);
         Assert.expectThrows(AssertionError.class,()->refs.verified(r->Map.of("arabicName","foreign")));
     }
+    @Test public void purchasePrefixNeedsDurableProofAndExactManufacturingIdentity()throws Exception{
+        Path root=setup();Path owner=root.resolve("purchase-fixtures").resolve(OWNER);
+        Files.writeString(owner,new JSONArray(List.of(row("Items","item","QA-PU-item"),row("Stores","store","QA-PU-store"))).toString());
+        var refs=new CostOwnedReferences(root,SUFFIX,"http://owned","branch");
+        refs.bind(new WorkflowEntity("item","QA-PU-item"),new WorkflowEntity("store","QA-PU-store"),CostOwnedReferencesTest::live);
+        var values=Map.<String,Object>of("storeId","store","lines",List.of(Map.of("itemId","item","unitId","unit")));
+        var movement=new StoreTestData.Record("ManufacturingOrders","movement","COST_V2_TEST-movement",values);
+        var stored=new HashMap<>(values);stored.put("id","movement");stored.put("notes","");
+        Assert.assertTrue(refs.ownsManufacturing(movement,stored,CostOwnedReferencesTest::live));
+        stored.put("id","foreign");Assert.assertFalse(refs.ownsManufacturing(movement,stored,CostOwnedReferencesTest::live));
+        stored.put("id","movement");stored.put("lines",List.of(Map.of("itemId","item","unitId","wrong")));
+        Assert.assertFalse(refs.ownsManufacturing(movement,stored,CostOwnedReferencesTest::live));
+        stored.put("lines",values.get("lines"));stored.put("storeId","foreign");
+        Assert.assertFalse(refs.ownsManufacturing(movement,stored,CostOwnedReferencesTest::live));
+        stored.put("storeId","store");
+        Assert.expectThrows(AssertionError.class,()->refs.ownsManufacturing(movement,stored,r->Map.of("arabicName","renamed")));
+        Files.writeString(owner,"[]");Assert.expectThrows(AssertionError.class,()->refs.ownsManufacturing(movement,stored,CostOwnedReferencesTest::live));
+    }
     @Test public void removedOrChangedOriginalOwnerCannotAuthorizeRecovery() throws Exception {
         Path root=setup();var refs=new CostOwnedReferences(root,SUFFIX,"http://owned","branch");bind(refs);
         Files.writeString(root.resolve("purchase-fixtures").resolve(OWNER),"[]");

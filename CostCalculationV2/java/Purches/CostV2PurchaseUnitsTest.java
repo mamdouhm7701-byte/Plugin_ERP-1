@@ -26,19 +26,32 @@ public final class CostV2PurchaseUnitsTest extends PurchaseScenarioTest {
             var productPage=new Plugin_ERP.System_Modules.Login.Products.AddProductsPage(c.driver);
             productPage.prOpen(Plugin_ERP.Enums.Pages.ADDITEM);productPage.prSearch(item.name());productPage.prWaitRow(item.name());productPage.prEdit(item.name());
             productPage.prTab("وحدات الصنف");
+            productPage.prCapture(item.name());
             String row="//form//tr[.//td[contains(normalize-space(),'"+carton.name()+"')]]";
             c.result.put("nativeSubUnitsAfterExistingPurchase",c.data.read(item).get("subUnits"));c.persist();
             var edits=c.driver.findElements(org.openqa.selenium.By.xpath(row+"//*[local-name()='svg' and contains(@id,'-preview-icon')]"))
                     .stream().filter(org.openqa.selenium.WebElement::isDisplayed).toList();
             boolean nativeEdit=false;
             if(edits.size()==1){
-                new org.openqa.selenium.interactions.Actions(c.driver).scrollToElement(edits.getFirst()).click().perform();
+                new org.openqa.selenium.interactions.Actions(c.driver).scrollToElement(edits.getFirst()).click(edits.getFirst()).perform();
+                Object editor=new org.openqa.selenium.support.ui.WebDriverWait(c.driver,java.time.Duration.ofSeconds(15)).until(d->
+                        Plugin_ERP.Util.VueComponentAccess.execute(d,"""
+                        const vm=erpVue.root()?.$router?.currentRoute?.matched?.at(-1)?.instances?.default;
+                        if(vm?.isUnitUpdated!==true||vm?.unitItem?.unitId!==arguments[0])return null;
+                        return {unitId:vm.unitItem.unitId,conversionRate:vm.unitItem.conversionRate,isUnitUpdated:vm.isUnitUpdated};
+                        """,carton.id()));
+                c.result.put("nativeUnitEditorAfterTargetedClick",editor);c.persist();
                 var factors=c.driver.findElements(org.openqa.selenium.By.cssSelector("form [data-title='معامل التحويل'] input[type='number']"))
                         .stream().filter(org.openqa.selenium.WebElement::isDisplayed).toList();
                 if(factors.size()==1&&factors.getFirst().isEnabled()&&!Boolean.parseBoolean(factors.getFirst().getDomProperty("readOnly"))){
                     productPage.AddTransUnit("12");
                     String editLabel=Plugin_ERP.Util.VueComponentAccess.execute(c.driver,"return erpVue.root().$t('edit');").toString();
-                    productPage.prButton(editLabel);nativeEdit=true;c.result.put("unitFactorEditMode","Native existing-unit Edit and factor field");
+                    // The page also has a submit button with the same Edit label.
+                    // Commit only the unit editor's native non-submit button first.
+                    new Plugin_ERP.Util.FormInteractions(new org.openqa.selenium.support.ui.WebDriverWait(c.driver,java.time.Duration.ofSeconds(30)),
+                            e->new org.openqa.selenium.interactions.Actions(c.driver).scrollToElement(e).perform())
+                            .click(org.openqa.selenium.By.xpath("//form//button[@type='button' and normalize-space()='"+editLabel+"']"));
+                    nativeEdit=true;c.result.put("unitFactorEditMode","Native existing-unit editor commit; separate master Save follows");
                 }
             }
             var remove=c.driver.findElements(org.openqa.selenium.By.xpath(row+"//*[local-name()='svg' and contains(@class,'feather-trash')]"))
@@ -47,10 +60,9 @@ public final class CostV2PurchaseUnitsTest extends PurchaseScenarioTest {
                 if(!edits.isEmpty())throw new org.testng.SkipException("Existing-unit Edit locks its factor; published native contract hides Delete for isUsed units. No forced assignment or deletion/re-add while edit mode is active.");
                 if(remove.size()!=1)throw new org.testng.SkipException("Native unit-factor Edit/remove-readd path unavailable; preserved subunit metadata, no forced assignment");
                 var originalUnit=(Map<?,?>)((List<?>)c.data.read(item).get("subUnits")).getFirst();
-                new org.openqa.selenium.interactions.Actions(c.driver).scrollToElement(remove.getFirst()).click().perform();
+                new org.openqa.selenium.interactions.Actions(c.driver).scrollToElement(remove.getFirst()).click(remove.getFirst()).perform();
                 productPage.prSubunit(carton.name(),originalUnit.get("barcode").toString(),"12");c.result.put("unitFactorEditMode","Native remove/re-add in the item draft, without editing the old purchase");
             }
-            productPage.prCapture(item.name());
             try{productPage.prSave();new org.openqa.selenium.support.ui.WebDriverWait(c.driver,java.time.Duration.ofSeconds(35)).until(d->!productPage.prSaves().isEmpty());productPage.prSettled();}
             finally{
                 for(var saved:productPage.prSaves())c.data.track("Items",saved.get("id"),item.name(),(Map<String,Object>)saved.get("values"));
@@ -140,8 +152,14 @@ public final class CostV2PurchaseUnitsTest extends PurchaseScenarioTest {
                 c.steps.add(new LinkedHashMap<>(Map.of("phase","saved-unit-edit-unavailable","caseIds",List.of(id),"status","Blocked",
                         "reason","Native saved purchase editing unavailable; no forced unit update")));c.persist();return;
             }
-            page.puCapture(marker,c.data.store(1).id(),item.id(),"Purchases");chooseUnit(c,item,c.data.unit(1));
+            page.puCapture(marker,c.data.store(1).id(),item.id(),"Purchases");
+            // Saved purchase rows load only their original unit in the published client.
+            // Replace the line through the existing native draft controls to reload all item units.
+            page.puRemoveLine(item.name());Assert.assertEquals(page.puLineCount(item.name()),0);
+            page.puAddPicker(item.name());chooseUnit(c,item,c.data.unit(1));
+            c.result.put("unitReplacementMode","Native remove/re-add inside the same owned invoice draft; no intermediate Save or service assignment");
             page.puQuantity(item.name(),"100");page.puSetLine(item.name(),"سعر الشراء","10");
+            c.snapshot(item,1,"unit-replacement-draft-preserves-stock","100","10",id);
             var changed=save(c,page,marker);Assert.assertEquals(changed.id(),invoice.id());var after=c.data.read(changed);
             c.result.put("purchaseAfterUnitReplacement",after);c.result.put("unitReplacementScope","Explicitly enter100 pieces@10 after10 cartons@100; automatic UI conversion is observed separately and not asserted");
             var changedLines=(List<?>)after.get("lines");Assert.assertEquals(changedLines.size(),1);var changedLine=(Map<?,?>)changedLines.getFirst();
@@ -162,9 +180,20 @@ public final class CostV2PurchaseUnitsTest extends PurchaseScenarioTest {
             var controls=c.driver.findElements(unit).stream().filter(org.openqa.selenium.WebElement::isDisplayed).toList();
             if(controls.size()!=1||!controls.getFirst().isEnabled())
                 throw new org.testng.SkipException("Native purchase unit selector is missing or ambiguous; no forced unit mutation");
-            new Plugin_ERP.Util.FormInteractions(new org.openqa.selenium.support.ui.WebDriverWait(c.driver,java.time.Duration.ofSeconds(25)),
+            try{new Plugin_ERP.Util.FormInteractions(new org.openqa.selenium.support.ui.WebDriverWait(c.driver,java.time.Duration.ofSeconds(25)),
                     e->new org.openqa.selenium.interactions.Actions(c.driver).scrollToElement(e).perform())
                     .choose(unit,unitRecord.name(),Plugin_ERP.Util.FormInteractions.OptionMatch.EXACT);
+            }catch(org.openqa.selenium.TimeoutException failure){
+                var itemValues=c.data.read(item);var details=new LinkedHashMap<String,Object>();
+                details.put("expectedUnitId",unitRecord.id());details.put("expectedUnitName",unitRecord.name());
+                details.put("mainUnitId",itemValues.get("mainUnitId"));details.put("subUnits",itemValues.get("subUnits"));
+                details.put("nativeInputs",c.driver.findElements(unit).stream().map(e->e.getDomProperty("outerHTML")).toList());
+                details.put("visibleOptions",c.driver.findElements(org.openqa.selenium.By.cssSelector("ul[role='listbox'] li")).stream()
+                        .filter(org.openqa.selenium.WebElement::isDisplayed).map(org.openqa.selenium.WebElement::getText).toList());
+                c.result.put("unitSelectionFailure",details);
+                try{c.persist();}catch(Exception evidenceFailure){failure.addSuppressed(evidenceFailure);}
+                throw failure;
+            }
     }
     private static PurchaseTestData.Record unitItem(CostV2OwnedCase c,PurchaseTestData.Record carton,List<Map<String,Object>> stores,String label){
         var values=c.data.itemValues();values.put("isTaxable",false);values.put("itemTax",0);values.put("stores",stores);

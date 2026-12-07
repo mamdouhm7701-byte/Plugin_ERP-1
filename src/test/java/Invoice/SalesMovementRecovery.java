@@ -88,6 +88,11 @@ final class SalesMovementRecovery {
                                             r.endpoint().equals(endpoint)
                                                     && java.util.Objects.equals(
                                                             r.id(), row.get("id")))) continue;
+                    // A list row with a different persisted note cannot be this exact attempt.
+                    // Other workflow owners may legitimately use the same store and document type.
+                    if (row.get("notes") instanceof String note
+                            && !note.isBlank()
+                            && !Objects.equals(name, note)) continue;
                     if ((summaryOnly && endpoint.equals("Purchases"))
                             || name.equals(row.get("notes"))
                             || (java.util.Objects.equals(values.get("storeId"), row.get("storeId"))

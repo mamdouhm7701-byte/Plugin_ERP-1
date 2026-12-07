@@ -7,7 +7,7 @@ import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.*;
 
-/** Constant-price returns isolate quantity replacement/reversal from unresolved changed-cost rules. */
+/** Returns retain source prices; stock valuation uses the owner-confirmed current cost. */
 public final class CostV2PurchaseReturnGapsTest extends PurchaseScenarioTest {
     @Override protected PurchaseDocumentKind kind(){return PurchaseDocumentKind.INVOICE;}
     @DataProvider public Object[][] valuationStudy()throws Exception{
@@ -37,11 +37,17 @@ public final class CostV2PurchaseReturnGapsTest extends PurchaseScenarioTest {
             var sourceAfter=c.data.read(source);var changes=CostV2SourceDocument.differences(original,sourceAfter);
             c.result.put("purchaseSourceBeforeReturn",original);c.result.put("purchaseSourceAfterReturn",sourceAfter);c.result.put("sourceFinancialDifferences",changes);
             Assert.assertTrue(changes.isEmpty(),"Linked return changed original purchase financial fields: "+changes);
-            if(!indirect)c.snapshot(item,1,"changed-cost-return-quantity","16",null,id);
+            if(!indirect&&policy.equals("PricesAverage")){
+                c.result.put("returnValuationRule","OWNER-CONFIRMED-20261207: current cost at return time; source commercial price remains unchanged");
+                c.snapshot(item,1,"purchase-return-observed","16","20",id);
+            }
+            else if(!indirect)c.snapshot(item,1,"changed-cost-return-quantity","16",null,id);
             c.result.put("stockAfterReturnValuationStudy",c.readStock(item,1));
-            c.steps.add(new LinkedHashMap<>(Map.of("phase","purchase-return-observed","caseIds",List.of(id),"numericalStatus","Observed","status","Blocked",
-                    "reason",indirect?"Unreceived indirect purchase and source-linked return are persisted; whether inventory changes before a linked stock movement is observation, not an adopted stock-effect rule."
-                            :"Source purchase price10 and returned quantity4 are checked after later purchase30. Inventory valuation basis (original source versus current cost) is recorded, not inferred as approved financial behavior.")));c.persist();
+            if(indirect)c.steps.add(new LinkedHashMap<>(Map.of("phase","purchase-return-observed","caseIds",List.of(id),"numericalStatus","Observed","status","Blocked",
+                    "reason","Unreceived indirect purchase and source-linked return are persisted; whether inventory changes before a linked stock movement remains unconfirmed.")));
+            else if(!policy.equals("PricesAverage"))c.steps.add(new LinkedHashMap<>(Map.of("phase","purchase-return-observed","caseIds",List.of(id),"numericalStatus","Observed","status","Blocked",
+                    "reason","Owner confirmation covers current average valuation; the distinct LastPrice valuation rule is not inferred from it.")));
+            c.persist();
         };
         if(id.equals("CV2-144"))CostV2OwnedCase.runIndirectPurchases(this,policy,"purchase-return-study-"+id,scenario);
         else CostV2OwnedCase.run(this,policy,"purchase-return-study-"+id,scenario);

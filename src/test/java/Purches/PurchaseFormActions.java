@@ -125,7 +125,7 @@ public abstract class PurchaseFormActions extends PurchaseScenarioTest {
                         .toString(),
                 ".json");
         page.puSave(false);
-        page.puWaitSaveOutcome();
+        awaitSaveOutcome();
         page.puSettled();
         var captured = capture();
         if (captured.isEmpty()) {

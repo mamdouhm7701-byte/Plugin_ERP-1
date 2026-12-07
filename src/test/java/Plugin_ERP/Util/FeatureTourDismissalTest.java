@@ -191,6 +191,22 @@ public final class FeatureTourDismissalTest {
         }
     }
 
+    @Test
+    public void switchingToReportDoesNotInjectErpScriptBeforeCallerReadiness() {
+        var scripts = new ArrayList<String>();
+        var raw = scriptDriver(scripts, new ArrayDeque<>(List.of(false)));
+        var driver = BrowserSessionHealth.decorate(raw);
+        try {
+            driver.switchTo().window("report");
+            Assert.assertTrue(scripts.isEmpty());
+            Assert.assertTrue(BrowserSessionHealth.available(driver));
+            driver.get("https://offline.invalid");
+            Assert.assertEquals(scripts.size(), 1);
+        } finally {
+            BrowserSessionHealth.release(driver);
+        }
+    }
+
     private static WebDriver scriptDriver(List<String> scripts, Queue<Boolean> results) {
         return (WebDriver)
                 Proxy.newProxyInstance(
@@ -201,6 +217,8 @@ public final class FeatureTourDismissalTest {
                                 return objectMethod(p, method, args);
                             return switch (method.getName()) {
                                 case "get", "refresh", "quit" -> null;
+                                case "switchTo" ->
+                                        proxy(WebDriver.TargetLocator.class, (n, m, a) -> p);
                                 case "navigate" ->
                                         proxy(WebDriver.Navigation.class, (n, m, a) -> null);
                                 case "executeScript" -> {
@@ -261,7 +279,8 @@ public final class FeatureTourDismissalTest {
                                         yield List.of(close);
                                     Assert.assertEquals(
                                             selector,
-                                            "By.cssSelector: .introjs-nextbutton:not(.introjs-hidden):not(.introjs-disabled)");
+                                            "By.cssSelector:"
+                                                    + " .introjs-nextbutton:not(.introjs-hidden):not(.introjs-disabled)");
                                     yield step == 1 ? List.of(next) : List.of();
                                 }
                                 default -> throw new AssertionError(method.getName());
@@ -279,7 +298,8 @@ public final class FeatureTourDismissalTest {
                                 tourDuringClick = false;
                                 step = 1;
                                 throw new ElementClickInterceptedException(
-                                        "Other element would receive the click: <div class='introjs-overlay'>");
+                                        "Other element would receive the click: <div"
+                                                + " class='introjs-overlay'>");
                             }
                             Assert.assertEquals(
                                     step, 0, "Native action ran behind the feature tour");
@@ -300,7 +320,8 @@ public final class FeatureTourDismissalTest {
                                         case "findElements" -> {
                                             Assert.assertEquals(
                                                     args[0].toString(),
-                                                    "By.cssSelector: .introjs-tooltip.plugin-tour-tooltip");
+                                                    "By.cssSelector:"
+                                                            + " .introjs-tooltip.plugin-tour-tooltip");
                                             lookups++;
                                             yield step == 0 ? List.of() : List.of(tour);
                                         }

@@ -57,4 +57,11 @@ public final class CostProgressAndArabicTest {
         Assert.assertTrue(result.getDescriptionHtml().contains("الحالة"));
         Assert.assertEquals(result.getFullName(),"Purches.CostV2PurchaseSmoke.purchaseThenSaleHasExpectedCostAndBalance");
     }
+    @Test public void savedSaleCostExplanationDoesNotRepriceTheExistingInvoice(){
+        String html=ScenarioCaseDescriptions.scopedCostHtml("Purches.CostV2GapCasesTest","purchasePriceEditAfterSale",java.util.Set.of(51));
+        Assert.assertTrue(html.contains("تكلفة الوحدة المباعة 10"));
+        Assert.assertTrue(html.contains("تكلفة المبيعات 200"));
+        Assert.assertFalse(html.contains("تكلفة البيع 300"));
+        Assert.assertTrue(html.contains("عند حفظها"));
+    }
 }

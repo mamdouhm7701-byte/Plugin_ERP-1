@@ -74,6 +74,33 @@ final class CostOwnedReferences {
         }
     }
 
+    boolean ownsManufacturing(
+            StoreTestData.Record record,
+            Map<String, Object> stored,
+            Function<StoreTestData.Record, Map<String, Object>> read) {
+        var references = verified(read);
+        if (!record.endpoint().equals("ManufacturingOrders")
+                || !record.name().startsWith("COST_V2_TEST-")
+                || stored == null
+                || !Objects.equals(record.id(), stored.get("id"))
+                || !Objects.equals(record.values().get("storeId"), stored.get("storeId")))
+            return false;
+        var store = references.stream().filter(r -> r.endpoint().equals("Stores")).findFirst();
+        var item = references.stream().filter(r -> r.endpoint().equals("Items")).findFirst();
+        if (store.isEmpty() || item.isEmpty() || !store.get().id().equals(stored.get("storeId")))
+            return false;
+        if (!(stored.get("lines") instanceof List<?> lines)
+                || lines.size() != 1
+                || !(record.values().get("lines") instanceof List<?> expected)
+                || expected.size() != 1
+                || !(lines.getFirst() instanceof Map<?, ?> line)
+                || !(expected.getFirst() instanceof Map<?, ?> original)) return false;
+        return item.get().id().equals(line.get("itemId"))
+                && Objects.equals(original.get("itemId"), line.get("itemId"))
+                && original.get("unitId") != null
+                && Objects.equals(original.get("unitId"), line.get("unitId"));
+    }
+
     private List<StoreTestData.Record> verify(
             Map<String, Object> proof, Function<StoreTestData.Record, Map<String, Object>> read)
             throws java.io.IOException {

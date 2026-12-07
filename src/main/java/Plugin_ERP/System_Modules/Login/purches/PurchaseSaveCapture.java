@@ -68,22 +68,27 @@ final class PurchaseSaveCapture {
     }
 
     void puWaitSaveOutcome() {
+        puWaitSaveOutcome(() -> {});
+    }
+
+    void puWaitSaveOutcome(Runnable rememberAttempts) {
         owner.ready.until(
-                d ->
-                        !owner.puSaves().isEmpty()
-                                || Boolean.TRUE.equals(
-                                        owner.js(
-                                                "return (window.__purchaseQA?.errors||[]).length>0"))
-                                || !d.findElements(
-                                                By.cssSelector(
-                                                        "form [aria-invalid='true'],form input:invalid,form select:invalid,form textarea:invalid"))
-                                        .isEmpty()
-                                || d
-                                        .findElements(
-                                                By.cssSelector(
-                                                        ".text-danger,.invalid-feedback,.swal2-html-container,.swal2-title"))
-                                        .stream()
-                                        .anyMatch(e -> e.isDisplayed() && !e.getText().isBlank()));
+                d -> {
+                    rememberAttempts.run();
+                    return !owner.puSaves().isEmpty()
+                            || Boolean.TRUE.equals(
+                                    owner.js("return (window.__purchaseQA?.errors||[]).length>0"))
+                            || !d.findElements(
+                                            By.cssSelector(
+                                                    "form [aria-invalid='true'],form input:invalid,form select:invalid,form textarea:invalid"))
+                                    .isEmpty()
+                            || d
+                                    .findElements(
+                                            By.cssSelector(
+                                                    ".text-danger,.invalid-feedback,.swal2-html-container,.swal2-title"))
+                                    .stream()
+                                    .anyMatch(e -> e.isDisplayed() && !e.getText().isBlank());
+                });
     }
 
     String puCaptureMarker() {

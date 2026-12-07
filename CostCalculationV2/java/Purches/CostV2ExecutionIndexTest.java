@@ -70,4 +70,26 @@ public final class CostV2ExecutionIndexTest {
         Assert.assertEquals(CostV2ExecutionIndex.pending(evidence,"scope","final").length,2,
                 "Old-domain terminal phases must not count as execution on ordinary Test");
     }
+    @Test public void incompatibleIndirectCasesAreRecordedBeforeExecution()throws Exception{
+        String old=System.getProperty("business.directPurchases"),output=System.getProperty("erp.run.evidence.output");
+        Path evidence=Files.createTempDirectory("cost-mode-filter-");Path run=Files.createTempDirectory("cost-mode-output-");
+        try{
+            System.setProperty("business.directPurchases","true");System.setProperty("erp.run.evidence.output",run.toString());
+            for(String scenario:java.util.List.of("indirect-chain-CV2-180","indirect-chain-CV2-229","confirmed-receiving-limit","indirect-source-delete-guard","purchase-return-study-CV2-144")){
+                Assert.assertEquals(CostV2ExecutionIndex.pending(evidence,scenario,"final").length,0);
+                var omission=new JSONObject(Files.readString(run.resolve("not-applicable").resolve(scenario+".json")));
+                Assert.assertFalse(omission.getBoolean("requiredDirectPurchases"));Assert.assertTrue(omission.getString("outcome").contains("not passed"));
+            }
+            Assert.assertTrue(CostV2ExecutionIndex.pending(evidence,"purchase-return-study-CV2-140","final").length>0);
+            System.setProperty("business.directPurchases","false");Assert.assertTrue(CostV2ExecutionIndex.pending(evidence,"indirect-chain-CV2-180","final").length>0);
+        }finally{if(old==null)System.clearProperty("business.directPurchases");else System.setProperty("business.directPurchases",old);if(output==null)System.clearProperty("erp.run.evidence.output");else System.setProperty("erp.run.evidence.output",output);}
+    }
+    @Test public void savedCostReadbackWaitsButPreservesPersistentZeroAndIdentity(){
+        var reads=new java.util.concurrent.atomic.AtomicInteger();var observation=new java.util.LinkedHashMap<String,Object>();
+        java.util.function.Function<String,java.util.Map<String,Object>> document=cost->java.util.Map.of("id","same-owned-sale","lines",java.util.List.of(java.util.Map.of("quantity",4,"costPrice",cost)));
+        var settled=CostSavedSaleReadback.await(()->document.apply(reads.incrementAndGet()==1?"0":"20"),"4","20",java.time.Duration.ofSeconds(1),observation);
+        Assert.assertEquals(settled.get("id"),"same-owned-sale");Assert.assertEquals(observation.get("settledToExpected"),true);
+        var zero=CostSavedSaleReadback.await(()->document.apply("0"),"4","20",java.time.Duration.ofMillis(1),observation);
+        Assert.assertEquals(((java.util.Map<?,?>)((java.util.List<?>)zero.get("lines")).getFirst()).get("costPrice"),"0");Assert.assertEquals(observation.get("settledToExpected"),false);
+    }
 }

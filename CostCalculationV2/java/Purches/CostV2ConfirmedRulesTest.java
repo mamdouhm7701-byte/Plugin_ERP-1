@@ -88,7 +88,7 @@ public final class CostV2ConfirmedRulesTest extends PurchaseScenarioTest {
             Assert.assertEquals(CostV2OwnedCase.number(((Map<?,?>)((List<?>)b.get("lines")).getFirst()).get("price")).intValueExact(),30);
             String cost=policy.equals("LastPrice")?"30":id.equals("CV2-192")?"25":"20";
             var sales=CostV2GapCasesTest.flow(c,item);var sale=sales.sell("4");
-            CostV2GapCasesTest.saleCost(c,sales.readOwned(sale),"4",cost,id);
+            CostV2GapCasesTest.saleCost(c,CostV2GapCasesTest.settledSale(c,sales,sale,"4",cost),"4",cost,id);
             c.snapshot(item,1,"confirmed-order-final","16",cost,id);
         });
     }

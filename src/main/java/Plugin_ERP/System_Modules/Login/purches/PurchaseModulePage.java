@@ -235,6 +235,10 @@ public class PurchaseModulePage extends PurchaseListPage {
         saveCapture.puWaitSaveOutcome();
     }
 
+    public void puWaitSaveOutcome(Runnable rememberAttempts) {
+        saveCapture.puWaitSaveOutcome(rememberAttempts);
+    }
+
     public String puCaptureMarker() {
         return saveCapture.puCaptureMarker();
     }

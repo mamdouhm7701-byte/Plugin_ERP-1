@@ -7851,5 +7851,71 @@
       "src/test/java/SuiteSupport/ReactStudioServer.java": "d8557a40bbe004d262c947d65b18e1fd4b053e18b78a5f788cae39c7eb8bcd63"
     },
     "remaining": "Owner publication required before remote dispatch; live results and Linux compatibility remain unverified."
+  },
+  "cost_sales_returns_github_triage_20261207": {
+    "date": "2026-12-07",
+    "branch": "codex/verified-migration-20261203",
+    "old_head": "c17093374b4ff6d66cd2eea543ea822df003baae",
+    "current_head": "c17093374b4ff6d66cd2eea543ea822df003baae",
+    "baseline_advanced": false,
+    "historical_baseline": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+    "scope": "Local repairs after original GitHub run; no application source, live replay, recovery, commit or push",
+    "run_id": 47832315656,
+    "original_business_results": {
+      "passed": 5,
+      "failed": 3,
+      "skipped": 16
+    },
+    "original_config_failures": {
+      "setup": 10,
+      "cleanup": 2
+    },
+    "original_completion": {
+      "cleaned": false,
+      "exitCode": 2,
+      "branchCreated": true
+    },
+    "fixes": [
+      "Preserve first cleanup cause and additional suppressed failures without changing dependent retention or deletion",
+      "Persist safe authentication-environment classification without status changes or retries",
+      "Retain native outward-edit before/sent/after evidence; guard diagnostic read errors from replacing original failures"
+    ],
+    "verification": {
+      "focused_passed": 51,
+      "windows_ci_passed": 1696,
+      "cost_contracts_passed": 110,
+      "python_passed": 34,
+      "node_passed": 31,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "spotless": "passed",
+      "report_delivery": "disabled",
+      "linux_and_live_replay": "not performed",
+      "logs": [
+        "target/cost-sales-triage-focused.log",
+        "target/cost-sales-triage-ci.log",
+        "target/cost-sales-triage-python.log",
+        "target/cost-sales-triage-node.log",
+        "target/cost-sales-triage-cost-contracts-final.log"
+      ]
+    },
+    "outstanding": [
+      "CV2-137 saved damage unit cost3 versus expected10; sent original edit not retained so source is unresolved",
+      "CV2-091/105 native document deletion unavailable",
+      "CV2-105 uncertain return-delete readback retained; original nested cause was lost",
+      "Store deletion HTTP500 and remaining journals",
+      "Network outage/no HTTP login responses; backend/network root cause not proven"
+    ],
+    "report": "docs/testing/COST_SALES_RETURNS_GITHUB_TRIAGE_20261207.md",
+    "files_sha256": {
+      "src/test/java/TestSupport/FixtureCleanup.java": "c6df58e0b1ad03b8e3d4a1d861e47d6ddd67427e86fa507538bd55aa419d6ffb",
+      "src/test/java/TestSupport/FixtureCleanupTest.java": "93d0b9e0dcdcbcd4b0ad4bf83af7a8924c03ca9d63b4b7d4f3de5dd25703c4c2",
+      "src/main/java/Plugin_ERP/Util/ApiLoginFailure.java": "61b73dad28200ab404918a4e81a7e637a2bb6da171e4e9a1285d8a87a9c0663d",
+      "src/main/java/Plugin_ERP/Util/Allur/OutcomeClassification.java": "8a85cd2c0254cc5f367bdf60afec6bd6c5bbc8a5fdd253651aac63ebbc991c3e",
+      "src/test/java/Plugin_ERP/Util/ApiLoginRequestTest.java": "5760134ab824b19c88c42351e6198254275eb9c90baae938394f407057d87313",
+      "CostCalculationV2/java/StoreTest/CostV2WarehouseFlow.java": "358666f1903ad9d9c3202258b21b3ff2150dc93a4bb497a09e11c931e93c128f",
+      "CostCalculationV2/java/Purches/CostV2OutwardCasesTest.java": "22e157ad4cfd26f3b7f003c87c1df2867009e3fbe597868c840fd66260f71845"
+    }
   }
 }

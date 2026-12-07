@@ -63,6 +63,7 @@ public final class OutcomeClassification {
         if (contains(
                 text,
                 "network error",
+                "authentication_environment:",
                 "connection refused",
                 "connection reset",
                 "unknownhostexception",
@@ -150,6 +151,7 @@ public final class OutcomeClassification {
                 "err_name_not_resolved",
                 "err_connection_refused",
                 "network error",
+                "authentication_environment:",
                 "connection refused",
                 "connection reset",
                 "unknownhostexception",

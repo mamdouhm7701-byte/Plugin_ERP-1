@@ -980,3 +980,8 @@ Owner explicitly confirmed Studio-supplied branch policies as the run authority.
 ## Cost sales/returns GitHub preparation — 2026-12-07
 
 Owner selected `CostCalculationV2/suites/02-sales-returns-testng.xml`, then authorized local preparation only and explicitly reserved commit/push for themselves. GitHub support now admits exactly the first purchases suite and this second suite. Both require Cloud/Cost with the configured Cost URL; their workflow uses named Cost secrets without generic fallback, compiles the isolated Cost Maven profile and retains run-scoped Cost evidence/reporting. Cost Studio uses the same two-suite allowlist. Other Cost suites remain local-only. User-selected business policies continue through the existing request; module scenarios and their conditional applicability are unchanged. No dispatch, live session, recovery, commit or push was performed. Local validation and hashes are recorded in SYNC_STATE.json; Linux/GitHub execution remains unverified. Historical baseline is unchanged.
+
+
+## 2026-12-07 — preserve Cost sales/returns failure evidence
+
+Owner requested diagnosis and repairs after GitHub run47832315656, reserving commit/push. Preserve the CV2-137 cost discrepancy (saved3 versus expected10), blocked native document deletion, HTTP500 store deletion and network outage as unresolved original evidence. Repair proven QA defects only: dropped cleanup cause chains and missing authentication-environment classification. Capture native outward edit provenance without changing expected cost or replaying writes. No new live execution, external recovery, application source modification or publication. See [focused triage](../testing/COST_SALES_RETURNS_GITHUB_TRIAGE_20261207.md).

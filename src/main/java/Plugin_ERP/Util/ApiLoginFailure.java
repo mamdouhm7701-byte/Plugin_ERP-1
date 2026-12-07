@@ -9,7 +9,10 @@ public final class ApiLoginFailure extends IllegalStateException {
     private final int httpStatus;
 
     ApiLoginFailure(String status, int httpStatus, String reason) {
-        super(reason + "؛ لم يبدأ أي اختبار");
+        super(
+                (environment(status, httpStatus) ? "AUTHENTICATION_ENVIRONMENT: " : "")
+                        + reason
+                        + "؛ لم يبدأ أي اختبار");
         this.status =
                 Set.of(
                                         "ACCOUNT_FORMAT_REJECTED",
@@ -24,11 +27,16 @@ public final class ApiLoginFailure extends IllegalStateException {
         this.httpStatus = httpStatus >= 100 && httpStatus <= 599 ? httpStatus : 0;
     }
 
+    private static boolean environment(String status, int httpStatus) {
+        return "REQUEST_TIMEOUT".equals(status)
+                || "REJECTED".equals(status)
+                        && (httpStatus == 0
+                                || httpStatus == 429
+                                || httpStatus >= 500 && httpStatus <= 599);
+    }
+
     public Map<String, Object> safeDetails() {
-        boolean environment =
-                status.equals("REQUEST_TIMEOUT")
-                        || status.equals("REJECTED")
-                                && (httpStatus == 0 || httpStatus == 429 || httpStatus >= 500);
+        boolean environment = environment(status, httpStatus);
         return Map.of(
                 "phase",
                 "AUTHENTICATION",

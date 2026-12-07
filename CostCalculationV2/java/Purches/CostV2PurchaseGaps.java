@@ -53,7 +53,7 @@ final class CostV2PurchaseGaps {
         var invoice=create(item,"10","10",LocalDate.now(ZoneId.of("Africa/Cairo")));
         var original=c.data.read(invoice);var before=c.data.read(item).get("stores");
         if(open(invoice,item)){
-            page.puSetLine(item.name(),"سعر الشراء","20");page.puOpen("purch-invoice");
+            page.puSetLine(item.name(),"سعر الشراء","20");page.puOpen("purch-invoice-list");
             page.puEdit("purch-invoice",invoice.id(),invoice.name(),item.name());
             Assert.assertEquals(c.data.read(invoice),original,"Unsaved edit changed the persisted invoice");
             Assert.assertEquals(c.data.read(item).get("stores"),before,"Unsaved edit changed stock");

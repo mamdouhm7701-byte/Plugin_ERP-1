@@ -1,4 +1,101 @@
 {
+  "general_studio_purchase_followup_20261207": {
+    "date": "2026-12-07",
+    "head": "e9ad036601a6611afcc83ec9737c27b072059dd6",
+    "branch": "codex/verified-migration-20261203",
+    "baseline_advanced": false,
+    "owner_policy": "Studio-selected policies remain authoritative; never rewrite the used branch to fit a recipe",
+    "original_run": "915bb4f2-7d12-45c2-b7b9-c07933be9456",
+    "original_outcome": {
+      "passed": 63,
+      "failed": 8,
+      "skipped": 58,
+      "cleaned": false,
+      "exitCode": 2,
+      "method_families": 112
+    },
+    "changes": [
+      "Capture discount/rejection attempts during outcome polling and before teardown settlement",
+      "Retain all owned fixtures/journals when capture or settlement is unconfirmed",
+      "Preserve selected direct-sales/direct-purchases/cost policy when reconstructing the request",
+      "Use scoped/selected profile for purchase tax review",
+      "Settle and capture the preceding case before replacing its marker/page or preparing new fixtures"
+    ],
+    "verification": {
+      "focused_earlier_revision_passed": 29,
+      "current_full_windows_ci": {
+        "passed": 1685,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "spotless": "passed",
+        "log": "target/purchase-triage-transition-ci.log",
+        "report_delivery": "disabled"
+      },
+      "python_tests_passed": 34,
+      "node_tests_passed": 31,
+      "live_retest": "not performed",
+      "github_linux": "not executed",
+      "python_log": "target/purchase-triage-transition-python.log",
+      "node_log": "target/purchase-triage-followup-node.log",
+      "corrected_lifecycle_group_passed": 6,
+      "prior_corrected_full_passed": 1684
+    },
+    "unresolved": [
+      "No-response login/save transport failures",
+      "Renderer root cause",
+      "Store-delete500 and retained original recovery journals",
+      "Supplier balance timeout after payment; incomplete after-balance evidence",
+      "Empty-return persistence and zero-quantity order requirement decision"
+    ],
+    "report": "docs/testing/PURCHASE_STUDIO_TRIAGE_20261207.md",
+    "source_sha256": {
+      "src/main/java/Plugin_ERP/System_Modules/Login/purches/PurchaseSaveCapture.java": "32ca5f6a47e38f9478febc150d1a8397bf86092e45fdeaf0dc7bafa6faef3894",
+      "src/main/java/Plugin_ERP/System_Modules/Login/purches/PurchaseModulePage.java": "9f6bfa7aba6d9b1e94ac2ceac746a5570c9f01a8f5ac628776d4a62c23151979",
+      "src/test/java/Purches/PurchaseScenarioTest.java": "7426cbe3b9ac148becb5ed4de6104bb93b0402f957ad5fde6e01ee8e2154162e",
+      "src/test/java/Purches/PurchaseFormActions.java": "29efa09abb9371061972469bbf108acf965449d0d9c7981e6bc3c6a3d32ecf91",
+      "src/test/java/Purches/PurchaseInvoiceTaxReviewTest.java": "3258640342649174eb0edbfa20c7a2d07a4a3b43f5625131feca8a2d6c68537b",
+      "src/test/java/Purches/PurchaseSaveJournalTest.java": "9cbe1d475563f0ccd390ba16291090265a532cb11dd44ee5abedef37a4a0cdca",
+      "src/test/java/SuiteSupport/BusinessLevelSuitePolicy.java": "1072e6ce11025fcf3e331367b752b70a87984304c51a2f2728fbd6e37e21706a",
+      "src/test/java/SuiteSupport/StudioSelectedPolicyTest.java": "ed7557d55d09316cb6df8e4d4590a719f504ceb51f6743e2fea091c848843c5f"
+    },
+    "authorization": "Local preparation/verification only; no new ERP session, external recovery, publication or delivery",
+    "runtime_activation": "Reopen general Studio with its existing launcher to rebuild its runtime; original Studio was not restarted"
+  },
+  "general_studio_purchase_triage_20261207": {
+    "date": "2026-12-07",
+    "branch": "codex/verified-migration-20261203",
+    "head": "e9ad036601a6611afcc83ec9737c27b072059dd6",
+    "baseline_advanced": false,
+    "scope": "General Studio purchase run915bb4f2-7d12-45c2-b7b9-c07933be9456: fixed21skip/3businessfailure snapshot; local automation repairs only",
+    "report": "docs/testing/PURCHASE_STUDIO_TRIAGE_20261207.md",
+    "changes": [
+      "State-driven native branch menu with strict identity/ambiguity guards",
+      "Do not inject ERP tour watcher merely on TargetLocator.window"
+    ],
+    "unresolved": [
+      "Two outgoing save attempts remained pending without response; server/network cause unknown",
+      "Renderer root cause and live repair qualification unknown"
+    ],
+    "verification": {
+      "focused_passed": 30,
+      "python_tests_passed": 34,
+      "credential_violations": 0,
+      "maintainability_violations": 0,
+      "node_tests_passed": 31,
+      "full_windows_ci": {"passed": 1680, "failures": 0, "errors": 0, "skipped": 0, "spotless": "passed", "log": "target/purchase-triage-ci.log", "report_delivery": "disabled"},
+      "linux": "not run",
+      "github_ci": "not run",
+      "live_retest": "not run"
+    },
+    "source_sha256": {
+      "src/main/java/Plugin_ERP/BranchProfiles/BranchSessionSelector.java": "805ef2fac435f968029e6abf7c8e8172716bd77b43e22f24e748b653b554ee90",
+      "src/main/java/Plugin_ERP/Util/BrowserSessionHealth.java": "c142cba30a12abbe8feaaf6868b704db668c8c873e1c9630022fcd317c6d9cd2",
+      "src/test/java/Plugin_ERP/BranchProfiles/BranchSessionMenuTest.java": "402e4745295fbd2a68584899feb89b2ae56acbabdff73182f804c8b516fd0e4b",
+      "src/test/java/Plugin_ERP/Util/FeatureTourDismissalTest.java": "167c5278c32b498c61cb6307a96b4dda246c348540b2f2199b77370eb6bb9f95"
+    },
+    "publication": "No commit/push/CI/report delivery; original running Studio not restarted"
+  },
   "official_mcp_20261126": {
     "url": "https://mcp.plugin-soft.com/mcp",
     "scope": "plugin:read",
@@ -7419,23 +7516,340 @@
       "studio_build": "TypeScript/Vite passed",
       "credential_violations": 0,
       "maintainability_violations": 0,
-      "linux": "Pending GitHub checks",
+      "linux": "GitHub ubuntu-latest success on exact head e9ad0366",
       "logs": [
         "target/pr81-ci.log",
         "target/pr81-cost-contracts.log",
         "target/pr81-secrets.log",
         "target/pr81-node.log",
         "target/pr81-studio.log"
-      ]
+      ],
+      "windows_ci_contracts": 1672,
+      "github_windows": "GitHub windows-latest success on exact head e9ad0366",
+      "github_run": 47697854968
     },
-    "publication": "Resolution prepared for existing PR81; remote Windows/Linux checks required before merge",
+    "publication": {
+      "status": "PR81 merged",
+      "resolution_commit": "85209c458934a5607071c97546fcec8487b334e4",
+      "windows_fixture_fix_commit": "e9ad036601a6611afcc83ec9737c27b072059dd6",
+      "merge_commit": "59649f832ab15326e2a0f597d43ec086bc73a875",
+      "merged_at_utc": "2026-12-06T20:33:27Z",
+      "pull_request": "https://github.com/mamdouhm7701-byte/Plugin_ERP-1/pull/81",
+      "root_sync": "Fast-forwarded existing branch from cd6e4c2d to e9ad0366; no unrelated modifications or branch deletion",
+      "main_postmerge_run": 47698375459,
+      "main_postmerge_status": "in_progress at merge confirmation"
+    },
     "windows_ci_followup": {
       "run": 47696776113,
       "linux": "Passed",
       "windows": "18 failures in6 Studio test classes using temporary fixture paths; lexical absolute paths differed from canonical filesystem paths on hosted Windows",
       "fix": "Canonicalize already-created test temporary roots with toRealPath. Production traversal, symlink and archive guards unchanged. No skipped tests, coverage reduction or financial changes.",
-      "verification": "Local passed; hosted Windows/Linux rerun pending",
+      "verification": "Fixed and verified: complete local1672 contracts passed; both hosted Windows and Linux succeeded on run47697854968",
       "local_verification": "Complete Windows Maven CI verify passed:1672 tests,0 failures/errors/skips, packaging/Spotless passed;34 Python and31 Node gates passed; credential/maintainability violations0"
     }
+  },
+  "cost_net_average_run_20261206": {
+    "run_id": 47698612957,
+    "url": "https://github.com/mamdouhm7701-byte/Plugin_ERP-1/actions/runs/47698612957",
+    "commit": "59649f832ab15326e2a0f597d43ec086bc73a875",
+    "ref": "main",
+    "inputs": {
+      "suite": "Custom XML",
+      "xml_path": "CostCalculationV2/suites/01-purchases-testng.xml",
+      "environment": "Cloud",
+      "tenant": "Cost",
+      "activity": "PUBLIC",
+      "tax": "NET_BASED",
+      "discount": "TRANSACTION",
+      "stocktaking": "PERIODIC",
+      "additional_tax": false,
+      "browsers": "3",
+      "runner": "hosted",
+      "send_mail": false,
+      "record_video": false,
+      "cost_policy": "PricesAverage",
+      "direct_sales": true,
+      "direct_purchases": true
+    },
+    "status": "completed",
+    "monitoring": "Completion/report delivered; periodic monitor removed",
+    "no_recovery": true,
+    "conclusion": "failure",
+    "actual_result": {
+      "passed": 24,
+      "failed": 14,
+      "skipped": 9,
+      "cleaned": true,
+      "branch_created": true,
+      "exit_code": 1,
+      "configuration_failures": 0
+    },
+    "report": "outputs/Mamdouh-QA-Allure-47698612957.html",
+    "completed_at_utc": "2026-12-06T22:14:53Z",
+    "evidence": "target/cost-github-results/47698612957/target/github-run/47698612957-1",
+    "skip_classification": {
+      "incompatible_selected_purchase_mode": 5,
+      "native_actions_blocked_after_partial_checks": 4
+    },
+    "scope_limit": "Failed assertions and blocked native actions are evidence, not automatically confirmed application bugs. No rerun, external recovery or cleanup of historical branches.",
+    "manual_reproduction_example": {
+      "review_date": "2026-12-07",
+      "case": "CV2-101",
+      "scenario": "Edit an existing linked sales return from4 to11 when the original sale quantity is10",
+      "source_reviewed": "CostV2GapCasesTest.rejectReturnAboveOriginalAndRemaining and CostV2ReturnLimits.reject",
+      "evidence": "target/cost-github-results/47698612957/CostCalculationV2/evidence/remaining-return-limit-CV2-101-8f01f30e-81e2-4b5e-80ca-ef58f23a7384/result.json",
+      "observed": {
+        "opening_quantity": 100,
+        "opening_unit_cost": 10,
+        "sale_quantity": 10,
+        "original_return_quantity": 4,
+        "edited_return_quantity": 11,
+        "expected_quantity_after_rejection": 94,
+        "actual_quantity": 101,
+        "same_return_id_before_after": true,
+        "same_source_link_before_after": true,
+        "save_captured": true,
+        "readback_confirmed": true
+      },
+      "classification": "Strong saved-data evidence of an excess linked return accepted on edit; user will reproduce manually before confirming application defect. No new execution or application root-cause claim."
+    },
+    "cost_specific_manual_examples": {
+      "review_date": "2026-12-07",
+      "scope": "Retained evidence and matching source only; no new live run",
+      "examples": [
+        {
+          "case": "CV2-051",
+          "evidence": "remaining-purchase-price-after-sale-2184bf1f-c752-4c39-93e8-5bf4862ca1af/result.json",
+          "recipe": "Opening0; purchase100@10; sale20@100; edit the original purchase price to15 with quantity100 unchanged",
+          "sale_cost_before": 10,
+          "expected_sale_cost_after_per_test": 15,
+          "actual_saved_sale_cost_after": 0,
+          "expected_cogs_after_per_test": 300,
+          "actual_cogs_after": 0,
+          "remaining_stock": 80,
+          "actual_remaining_unit_cost": 15,
+          "actual_derived_remaining_value": 1200,
+          "verification": "Same sale document ID before/after; edited purchase readback confirms100@15; transactions saved and unposted. Saved line-cost discrepancy does not establish posted ledger/report values.",
+          "owner_corrected_expected_unit_cost": 10,
+          "owner_corrected_expected_cogs": 200,
+          "prior_test_expectation_superseded": "2026-12-07 owner confirmation; original run expectation retained as dated evidence"
+        },
+        {
+          "case": "CV2-062",
+          "evidence": "remaining-confirmed-order-CV2-062-65c3b64b-7104-4f0f-9241-ea9a28f87982/result.json",
+          "recipe": "Opening0; purchase10@10 then10@30 on the same document date; sell4",
+          "actual_inventory_average": 20,
+          "expected_saved_sale_unit_cost_per_test": 20,
+          "actual_saved_sale_unit_cost": 0,
+          "expected_cogs_per_test": 80,
+          "actual_cogs": 0,
+          "remaining_stock": 16,
+          "remaining_unit_cost": 20
+        }
+      ]
+    }
+  },
+  "saved_sale_cost_rule_20261207": {
+    "date": "2026-12-07",
+    "authority": "User explicitly corrected the example: a saved invoice cost10 remains10 even if the purchase invoice is edited",
+    "rule": "Saved sales unit cost and COGS remain fixed at save time; do not replace them with a later inventory cost",
+    "corrected_case": "CV2-051",
+    "before_edit": {
+      "unit_cost": 10,
+      "quantity": 20,
+      "cogs": 200
+    },
+    "after_purchase_price_edit_to15": {
+      "expected_saved_sale_unit_cost": 10,
+      "expected_saved_sale_cogs": 200
+    },
+    "superseded_test_expectation": {
+      "unit_cost": 15,
+      "cogs": 300
+    },
+    "historical_actual": {
+      "run": 47698612957,
+      "unit_cost": 0,
+      "cogs": 0,
+      "original_evidence_unchanged": true
+    },
+    "scope": "Correct CV2-051 automation, manual case/override/generator and Arabic report descriptions. No inventory valuation, posting, return-cost or new live-execution rule inferred.",
+    "downstream_review_required": [
+      "Historical opening-voucher sale repricing assumptions",
+      "Manufacturing-chain historical sale repricing assumptions"
+    ],
+    "verification": {
+      "cost_offline_contracts": 106,
+      "credential_violations": 0,
+      "maintainability_violations": 0,
+      "manual_case_and_html_hash": "matched",
+      "live_retest": "not performed",
+      "logs": "C:/Users/pcx/.codex/worktrees/resolve-cost-pr81/Plugin_ERP/target/saved-sale-cost-correction-contracts-20261207.log"
+    },
+    "publication": "Local only; no commit/push/live run",
+    "baseline_advanced": false,
+    "local_activation": "Correction applied to original QA source/manual/report generation files; no commit/push or live run"
+  },
+  "cost_sale_manual_recheck_20261207": {
+    "run": "3ef54630-0a5f-42a3-aa72-453e73da28c5",
+    "date": "2026-12-07",
+    "scope": "User-authorized focused fresh owned Cost retry of CV2-062: purchase10@10 then10@30 and sell4; original lifecycle and cleanup",
+    "evidence": "C:/Users/pcx/.codex/worktrees/resolve-cost-pr81/Plugin_ERP/CostCalculationV2/evidence/remaining-manual-cost-readback-c1c7f04a-3964-4e3c-b30a-6a7048caef75",
+    "observed": {
+      "api_saved_sale_unit_cost_before_view": 20,
+      "api_saved_sale_unit_cost_after_view": 20,
+      "native_invoice_line_cost_total": 80,
+      "sale_quantity": 4,
+      "remaining_quantity": 16,
+      "remaining_unit_cost": 20,
+      "invoice_profit_report": "No document rows; rendered headers/footer only. Not evidence of cost0 or a qualified profit calculation."
+    },
+    "conclusion": "CV2-062 zero-cost defect did not reproduce. User manual result agrees with current readback. Historical0 retained as dated evidence; cause of prior difference not established. Native invoice model costPrice80 is total line cost, unlike API DTO costPrice20 per unit.",
+    "cleanup": {
+      "branch_created": true,
+      "cleaned": true,
+      "exit_code": 0,
+      "completion_file": "target/cost-v2-workspace/runs/3ef54630-0a5f-42a3-aa72-453e73da28c5/completion.json"
+    },
+    "alternative_case": "CV2-220 historical evidence: a purchase with a zero-quantity line and valid2@20 line was saved; valid item100value opening/10 units became12 units@11.666667. This is missing validation if whole-document rejection is required; average itself is correct for an accepted valid line, not an arithmetic cost defect.",
+    "next_manual_cost_recipe": {
+      "case": "CV2-052",
+      "status": "Proposed manual verification; no current defect claim",
+      "steps": [
+        "Opening0; buy10@10, then10@20, then10@30",
+        "Average20 and quantity30",
+        "Edit middle purchase price20 to40; quantities unchanged"
+      ],
+      "expected": {
+        "quantity": 30,
+        "value": 800,
+        "average": "26.666667 at6decimals"
+      },
+      "limit": "No current live execution of this separate case in the focused readback replay"
+    }
+  },
+  "cost_purchase_triage_20261207": {
+    "head": "e9ad036601a6611afcc83ec9737c27b072059dd6",
+    "compared_run": "47698612957",
+    "baseline_advanced": false,
+    "status": "Local source repairs with focused live qualification; confirmed application failures and native blockers retained",
+    "modules": [
+      "SalesMovementRecovery",
+      "BusinessRunSuites",
+      "PurchaseNavigation",
+      "CostCalculationV2"
+    ],
+    "preserved_bug": "CV2-051: saved sale cost10 must remain10 after purchase-price edit; observed0",
+    "owner_rule": "CV2-140: current average at purchase-return time; stock16@20/value320",
+    "not_applicable": "Five direct-run incompatible invocations recorded; not executed or passed",
+    "verification": {
+      "windows_ci_passed": 1674,
+      "cost_contracts_passed": 110,
+      "live_after_repairs": "In progress; mixed revisions during owner clarifications; not green",
+      "github_after_repairs": false,
+      "latest_cost_contracts_passed": 110,
+      "node_passed": 31,
+      "python_tests_passed": 34
+    },
+    "unresolved": [
+      "Native saved-sale/warehouse edit locks",
+      "CV2-144 indirect return before receipt inventory rule",
+      "Old return/quantity/zero-price/native-selection/delete500/unit-factor failures need focused observation"
+    ],
+    "commit_push": false,
+    "live_authorization": "Owner-approved affected-case Cost replay with owned branch/journals; no confirmed CV2-051 or GitHub",
+    "live_replay": "target/cost-triage-live-20261207-01 in attached resolve-cost-pr81 worktree; in progress",
+    "additional_verified_qa_causes": [
+      "Free purchase requires allowZeroItemPrice=true with restoration",
+      "Unsaved edit must navigate purch-invoice-list",
+      "Quotation has no payment type field",
+      "Fresh Studio execution must scope completion evidence to its own run"
+    ],
+    "lastprice_return_rule": "Not inferred from average confirmation",
+    "owner_zero_rule": "CV2-205/220: zero-quantity lines permitted without stock/cost effects; valid companion has independent effect",
+    "owner_bom_rule": "CV2-151: old manufacturing fixed; new BOM applies only to new manufacturing",
+    "first_replay": {
+      "business": {
+        "passed": 5,
+        "failed": 6,
+        "skipped": 2
+      },
+      "initial_cleanup_failed": true,
+      "guarded_recovery_branch_deleted": true,
+      "evidence": "target/cost-triage-live-20261207-01/completion-reconciled.json in attached resolve-cost-pr81"
+    },
+    "second_replay": "target/cost-triage-live-20261207-02 in attached resolve-cost-pr81; in progress",
+    "free_price_zero_rule": "Confirmed CV2-075 defect: owner expects9.090909/value1000; fresh persisted purchase plus native card both show110@10/value1100",
+    "confirmed_cost_bugs": [
+      "CV2-051 saved sale resets0 after purchase edit; unchanged/excluded",
+      "CV2-075 free purchase keeps average10 instead of9.090909; reproduced native item card"
+    ],
+    "remaining_native_blockers": [
+      "Saved sale native edits/delete",
+      "Saved sale item replacement",
+      "Saved purchase warehouse replacement",
+      "Used-unit factor edit disabled"
+    ],
+    "preserved_non_cost_failures": [
+      "CV2-101 excess saved-return edit accepted",
+      "CV2-226 repeat delete server failure"
+    ],
+    "first_two_replay_branches_deleted": true,
+    "third_replay": {
+      "business": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 2
+      },
+      "cleaned": true
+    },
+    "final_bom_replay": "Numerical case passed; final branch-only recovery after renderer timeout pending",
+    "latest_per_history": {
+      "passed": 12,
+      "failed": 3,
+      "skipped": 4,
+      "unique_observed_invocations": 19,
+      "meaning": "Latest per Allure history across authorized focused replays, not a complete first-file or GitHub run"
+    },
+    "allure_report": "outputs/cost-triage-20261207/Mamdouh-QA-Cost-Triage-Allure.html",
+    "live_after_repairs": "Completed focused scenarios; branch4 final deletion recovery pending"
+  },
+  "cost_sales_returns_github_preparation_20261207": {
+    "date": "2026-12-07",
+    "branch": "codex/verified-migration-20261203",
+    "previous_head": "e9ad036601a6611afcc83ec9737c27b072059dd6",
+    "current_head": "e9ad036601a6611afcc83ec9737c27b072059dd6",
+    "analysis_baseline": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+    "baseline_advanced": false,
+    "scope": "Focused GitHub/Cost Studio two-suite allowlist, named Cost secrets, isolated compilation and existing target/runtime guards; unrelated working-tree changes preserved",
+    "selected_suite": "CostCalculationV2/suites/02-sales-returns-testng.xml",
+    "owner_boundary": "Prepare and verify locally; owner performs commit/push. No dispatch, live session, recovery or delivery.",
+    "verification": {
+      "windows_ci_passed": 1686,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "spotless": "passed",
+      "python_passed": 34,
+      "node_passed": 31,
+      "isolated_cost_contracts_passed": 110,
+      "workflow": "YAML parsed; exact two-suite secret/build paths checked; PowerShell compile-step syntax parsed",
+      "report_delivery": "disabled",
+      "linux_github_live": "not executed",
+      "logs": [
+        "target/cost-sales-github-ci.log",
+        "target/cost-sales-github-python.log",
+        "target/cost-sales-github-node.log",
+        "target/cost-sales-github-cost-contracts.log"
+      ]
+    },
+    "files_sha256": {
+      ".github/workflows/erp-live.yml": "a766bf695b7a589d1dc0b457d3b386efae1d3d338cbce66df5d4317fc303d0cd",
+      "src/test/java/SuiteSupport/DesktopGitHubRequest.java": "0818fa2f3b32d6d56f43fdca2328af093b2a927c2d4918faeb992962b84a0b2a",
+      "src/test/java/SuiteSupport/GitHubBusinessRun.java": "ab9d6a3835c13689ed634fb4c87f60034919545894c319d4c66942c29b88028d",
+      "src/test/java/SuiteSupport/GitHubBusinessRunTest.java": "b8d857c0247979704973c007d72f807627d546f5ae73d301a5c912b0c1a2e5a4",
+      "src/test/java/SuiteSupport/ReactStudioServer.java": "d8557a40bbe004d262c947d65b18e1fd4b053e18b78a5f788cae39c7eb8bcd63"
+    },
+    "remaining": "Owner publication required before remote dispatch; live results and Linux compatibility remain unverified."
   }
 }

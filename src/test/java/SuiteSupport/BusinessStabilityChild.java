@@ -31,7 +31,11 @@ public final class BusinessStabilityChild {
                     "erp.studio.stop.file", output.resolve(StudioStopControl.FILE).toString());
         var values = new JSONObject(Files.readString(request));
         boolean costV2 = RunCodeFingerprint.isCostV2Level(values.optString("level"));
-        if (costV2) System.setProperty("costv2.localOnly", "true");
+        if (costV2) {
+            System.setProperty("costv2.localOnly", "true");
+            System.setProperty(
+                    "costv2.execution.scope", RunCodeFingerprint.costExecutionScope(output));
+        }
         RunCodeFingerprint.verifyLaunch(Path.of("").toAbsolutePath(), output);
         if (costV2 && Boolean.getBoolean("costv2.preflightOnly")) {
             var planned =
@@ -48,6 +52,7 @@ public final class BusinessStabilityChild {
                                     planned.stream().mapToInt(s -> s.getTests().size()).sum())
                             .put("projectRoot", Path.of("").toAbsolutePath().toString())
                             .put("sharedOriginalRunner", true)
+                            .put("executionScope", System.getProperty("costv2.execution.scope"))
                             .put("erpAccessed", false)
                             .toString(2));
             System.out.println(

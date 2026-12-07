@@ -21,6 +21,15 @@ public final class RunCodeFingerprint {
         return level != null && level.startsWith("XML:") && isCostV2Path(level.substring(4));
     }
 
+    static String costExecutionScope(Path output) {
+        return Path.of("")
+                .toAbsolutePath()
+                .normalize()
+                .relativize(output.toAbsolutePath().normalize())
+                .toString()
+                .replace('\\', '/');
+    }
+
     private static final List<String> VERIFIED_CLASSES =
             List.of(
                     "SuiteSupport/BusinessStabilityChild.class",

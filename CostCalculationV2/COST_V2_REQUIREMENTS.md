@@ -1,3 +1,30 @@
+# Saved sales cost owner correction 2026-12-07
+
+## Free purchase average owner confirmation (2026-12-07)
+
+The owner confirmed that opening100@10 plus a free purchase10@0 leaves110 units/value1000 and average9.090909 at six displayed decimals. A preserved average10/value1100 is incorrect for this scenario. AllowZeroItemPrice must be enabled only for the owned free-purchase attempt and restored. The observed mismatch remains a candidate until the independent native item-card readback is captured; do not relax the numerical assertion. This confirmation is about average costing, not a new LastPrice rule. Displayed cost multiplied back by quantity may contain the documented six-decimal rounding residual; it must not create an extra inventory receipt value.
+
+
+## Zero quantity and saved manufacturing owner confirmation (2026-12-07)
+
+The owner confirmed that zero-quantity purchase lines may be saved without stock/cost effects. CV2-205 now requires one saved zero-net invoice and unchanged stock10/cost10. CV2-220 permits a zero line alongside2@20: invoice net40, zero-line item stays10@10, and the valid item becomes12 with average11.666667 at six displayed decimals. Negative quantity, negative price and nonnumeric input retain rejection assertions. This supersedes the previous whole-invoice rejection assumption for zero lines only.
+
+The owner confirmed that saved manufacturing keeps its original cost and a changed BOM applies only to new manufacturing. CV2-151 uses raw100@10, manufacture4 consuming2 each (raw92/product4@20/value80), then changes the BOM to3 without changing that history or inventory. New manufacture1 consumes3/raw89 and costs30; product becomes5 at average22/value110. The old financial fields and cost20 remain unchanged after both the master edit and the new manufacturing. LastPrice uses the existing receipt-policy oracle for the new stock; it does not reprice the old document.
+
+Both rules were confirmed during replay and are prepared in source/manual cases; they require their own updated live assertions. Previously recorded failures/skips remain dated evidence and are not retroactively changed to passes.
+
+
+## Purchase return current cost owner confirmation (2026-12-07)
+
+User confirmation: purchase returns are valued at average cost at the time of return. CV2-140 now checks stock16 and current average20/value320 after purchasing10@10 and10@30 then returning4 against the first source. Source commercial price10 remains unchanged. This confirmation covers average valuation. LastPrice return valuation remains observational pending a separate rule; it is not inferred from average costing. CV2-144 stock effects before indirect receipt remain unresolved. This requirement correction does not label prior observations or the updated case as freshly executed.
+
+
+The owner confirmed that a saved sales invoice retains its unit cost at save time, even if its source purchase is subsequently edited. For CV2-051: purchase100@10, save sale20 with cost10/COGS200, then edit the purchase to15; the existing sale must remain cost10/COGS200, not15/300. The current inventory checkpoint remains independently tested; this correction does not redefine inventory valuation, posting or sales-return valuation.
+
+CV2-051 automation, the revisioned manual override/case, its generation source and Arabic Allure explanation now use the fixed saved cost. Previous run47698612957 and its original Allure/evidence remain unchanged: actual stored sale cost was0, but the old expected15/COGS300 is superseded by expected10/COGS200. No corrected live execution is claimed. CV2-062 and CV2-192 sell after purchases/edits and retain the applicable cost at their own save time. Historical opening-voucher and manufacturing-chain sale-repricing assumptions require separate downstream review; their old expectations must not be presented as current owner-approved saved-sales behavior.
+
+Local correction only: no commit, push, workflow dispatch, live ERP mutation or recovery.
+
 # Selected branch cost policy — 2026-12-06
 
 The owner added an independent Average cost /Last purchase price choice to the ordinary and Cost run settings. It is applied and verified when the new owned branch is created, remains fixed throughout that run, and is preserved in local/GitHub request serialization, saved history and replay. Studio/legacy launchers and Arabic confirmation/report explanations show the selected policy. Existing callers and old request files default to PricesAverage; historical results are not rewritten.

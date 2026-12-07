@@ -297,8 +297,9 @@ final class StoreTestData implements AutoCloseable {
 
     boolean owns(Record record, Map<String, Object> stored) {
         var references = new ArrayList<Record>(created);
-        if (prefix.equals("COST_V2_TEST-") && record.endpoint().equals("ManufacturingOrders"))
-            references.addAll(costReferences.verified(this::read));
+        if (prefix.equals("COST_V2_TEST-")
+                && record.endpoint().equals("ManufacturingOrders")
+                && costReferences.ownsManufacturing(record, stored, this::read)) return true;
         return TestSupport.FixtureOwnership.owns(prefix, MOVEMENTS, record, stored, references);
     }
 

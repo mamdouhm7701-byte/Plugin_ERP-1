@@ -161,9 +161,9 @@ public final class ReactStudioServer {
         if (Boolean.getBoolean("costv2.localOnly")
                 && (!RunCodeFingerprint.isCostV2Path(input.optString("suite"))
                         || "github".equals(input.optString("mode"))
-                                && !DesktopGitHubRequest.costPurchases(input.optString("suite"))))
+                                && !DesktopGitHubRequest.costSuite(input.optString("suite"))))
             throw new IllegalArgumentException(
-                    "استوديو التكلفة يسمح بحزم التكلفة فقط؛ GitHub متاح لملف المشتريات والوحدات");
+                    "استوديو التكلفة يسمح بحزم التكلفة فقط؛ GitHub متاح لملفي المشتريات والبيع والمرتجعات");
         if (!Set.of("local", "github").contains(input.optString("mode", "local")))
             throw new IllegalArgumentException("اختار تشغيل محلي أو GitHub");
         if (cleanupOpen()) throw new IllegalStateException("اقفل نافذة التنضيف قبل بدء تشغيل جديد");

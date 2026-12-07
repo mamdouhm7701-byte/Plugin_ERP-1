@@ -34,7 +34,7 @@ public final class GitHubBusinessRun {
             String path = options.getString("xml_path");
             if (!path.startsWith("suites/modules/")
                     && !path.startsWith("suites/business/")
-                    && !DesktopGitHubRequest.costPurchases(path)
+                    && !DesktopGitHubRequest.costSuite(path)
                     && !(StudioHrRun.isHr(path) && DesktopGitHubRequest.supported(path)))
                 throw new IllegalArgumentException(
                         "Custom XML must select organized ERP screen/module paths");
@@ -59,7 +59,7 @@ public final class GitHubBusinessRun {
                         required(env, "ERP_URL"),
                         required(env, "ERP_USERNAME"),
                         required(env, "ERP_PASSWORD").toCharArray());
-        if (DesktopGitHubRequest.costPurchases(options.optString("xml_path"))
+        if (DesktopGitHubRequest.costSuite(options.optString("xml_path"))
                 && (!"Custom XML".equals(options.optString("suite"))
                         || !"Cloud".equals(options.optString("environment"))
                         || !"Cost".equals(options.optString("tenant"))
@@ -70,7 +70,7 @@ public final class GitHubBusinessRun {
                                                 required(env, "ERP_URL"))))) {
             target.clearSecrets();
             throw new IllegalArgumentException(
-                    "Cost purchases require Cloud/Cost and the configured Cost URL");
+                    "Cost suites require Cloud/Cost and the configured Cost URL");
         }
         return new BusinessRunDialog.Selection(request, level, "LocalHeadless", target, workers);
     }
@@ -97,7 +97,7 @@ public final class GitHubBusinessRun {
                         : UUID.randomUUID().toString();
         Path output = Path.of("target/github-run").resolve(runKey);
         var options = new JSONObject(required(System.getenv(), "ERP_RUN_OPTIONS"));
-        if (DesktopGitHubRequest.costPurchases(options.optString("xml_path"))) {
+        if (DesktopGitHubRequest.costSuite(options.optString("xml_path"))) {
             System.setProperty("costv2.localOnly", "true");
             System.setProperty("project.name", "Mamdouh QA Studio");
             System.setProperty("costv2.execution.scope", output.toString().replace('\\', '/'));

@@ -100,7 +100,7 @@ public final class SalesWorkflow implements AutoCloseable {
         page.slFormReady();
         beginCapture();
         page.slChoose("المخزن", store.name());
-        page.slChoose("نوع السداد", "آجل");
+        if (kind != SalesDocumentKind.QUOTATION) page.slChoose("نوع السداد", "آجل");
         page.slChoose("العميل", customer.name());
         page.slChoose("مندوب", agent.name());
         if (page.slHasChoice("قوائم الأسعار") && !page.slChoiceEmpty("قوائم الأسعار"))

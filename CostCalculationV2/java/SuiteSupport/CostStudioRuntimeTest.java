@@ -18,10 +18,13 @@ public final class CostStudioRuntimeTest {
                 "ERP_URL",Plugin_ERP.Util.PropertyReader.getProperty("Cost"),
                 "ERP_USERNAME","offline-fixture","ERP_PASSWORD","offline-fixture"));
         try{
-            var expected=BusinessRegressionMatrix.methods(XmlSuiteCatalog.plan(Path.of(""),path,1,Files.createTempDirectory("cost-direct-plan-")));
+            var unfiltered=XmlSuiteCatalog.plan(Path.of(""),path,1,Files.createTempDirectory("cost-direct-plan-"));
+            Assert.assertEquals(BusinessRegressionMatrix.methods(unfiltered).size(),38);
+            CostRunApplicability.apply(new Plugin_ERP.BranchProfiles.BusinessRunRequest(Plugin_ERP.BranchProfiles.BranchPolicies.ActivityType.PUBLIC,Plugin_ERP.BranchProfiles.BranchPolicies.DiscountLevel.TRANSACTION,Plugin_ERP.BranchProfiles.BranchPolicies.TaxPolicy.NET_BASED,Plugin_ERP.BranchProfiles.BranchPolicies.StocktakingMethod.PERIODIC,false,true,true,"PricesAverage"),unfiltered);
+            var expected=BusinessRegressionMatrix.methods(unfiltered);
             var actual=StudioHrRun.planRun(Path.of(""),choice,Files.createTempDirectory("cost-github-plan-"),true);
             Assert.assertEquals(BusinessRegressionMatrix.methods(actual),expected);
-            Assert.assertEquals(expected.size(),38);
+            Assert.assertEquals(expected.size(),35);
             for(var suite:actual){
                 Assert.assertEquals(suite.getParallel(),org.testng.xml.XmlSuite.ParallelMode.NONE);
                 Assert.assertEquals(suite.getDataProviderThreadCount(),1);
@@ -77,6 +80,22 @@ public final class CostStudioRuntimeTest {
         Assert.assertEquals(result.getString("selectedSuite"),part);
         Assert.assertEquals(Path.of(result.getString("projectRoot")).normalize(),project);
         Assert.assertTrue(result.getBoolean("sharedOriginalRunner"));Assert.assertFalse(result.getBoolean("erpAccessed"));
+        Assert.assertEquals(result.getString("executionScope"),project.relativize(output).toString().replace('\\','/'),
+                "A fresh Studio run must not disappear because a historical run completed the same recipe");
         Assert.assertFalse(Files.exists(output.resolve("runtime.json")));
+    }
+    @org.testng.annotations.Test public void directRunOmitsOnlyExplicitIndirectPrerequisites()throws Exception{
+        var request=new Plugin_ERP.BranchProfiles.BusinessRunRequest(Plugin_ERP.BranchProfiles.BranchPolicies.ActivityType.PUBLIC,Plugin_ERP.BranchProfiles.BranchPolicies.DiscountLevel.TRANSACTION,Plugin_ERP.BranchProfiles.BranchPolicies.TaxPolicy.NET_BASED,Plugin_ERP.BranchProfiles.BranchPolicies.StocktakingMethod.PERIODIC,false,true,true,"PricesAverage");
+        var output=java.nio.file.Files.createTempDirectory("cost-mode-plan-");
+        var suites=BusinessRunSuites.plan(java.nio.file.Path.of(""),request,"XML:CostCalculationV2/suites/01-purchases-testng.xml",1,output);
+        var methods=BusinessRegressionMatrix.methods(suites);
+        Assert.assertTrue(methods.contains("Purches.CostV2GapCasesTest#purchasePriceEditAfterSale"));
+        Assert.assertTrue(methods.contains("Purches.CostV2ConfirmedRulesTest#sameDatePurchaseOrderUsesCreationSequence"));
+        Assert.assertFalse(methods.contains("Purches.CostV2ConfirmedRulesTest#receivingCannotExceedRemainingPurchaseQuantity"));
+        var omissions=new org.json.JSONObject(java.nio.file.Files.readString(output.resolve("activity-applicability.json"))).getJSONArray("notApplicable");
+        Assert.assertEquals(omissions.length(),3);for(Object row:omissions)Assert.assertFalse(((org.json.JSONObject)row).getBoolean("countsAsPassed"));
+        var canonical=BusinessRunSuites.plan(java.nio.file.Path.of(""),request,"XML:suites/features/cost-stock-v2-testng.xml",1,java.nio.file.Files.createTempDirectory("cost-canonical-mode-plan-"));
+        Assert.assertFalse(BusinessRegressionMatrix.methods(canonical).contains("Purches.CostV2ConfirmedRulesTest#receivingCannotExceedRemainingPurchaseQuantity"),
+                "The canonical Cost plan must honor the same immutable branch prerequisites as split files");
     }
 }

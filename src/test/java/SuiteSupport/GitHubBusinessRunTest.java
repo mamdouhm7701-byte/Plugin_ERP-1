@@ -66,9 +66,16 @@ public final class GitHubBusinessRunTest {
                                 .toString()));
     }
 
-    @Test
-    public void costPurchasesRequireTheirExactConfiguredTarget() {
-        String path = "CostCalculationV2/suites/01-purchases-testng.xml";
+    @org.testng.annotations.DataProvider(name = "costSuites")
+    public Object[][] costSuites() {
+        return new Object[][] {
+            {"CostCalculationV2/suites/01-purchases-testng.xml"},
+            {"CostCalculationV2/suites/02-sales-returns-testng.xml"}
+        };
+    }
+
+    @Test(dataProvider = "costSuites")
+    public void costSuitesRequireTheirExactConfiguredTarget(String path) {
         Assert.assertTrue(DesktopGitHubRequest.supported(path));
         Assert.assertFalse(
                 DesktopGitHubRequest.supported("CostCalculationV2/suites/02-opening-testng.xml"));
@@ -84,6 +91,11 @@ public final class GitHubBusinessRunTest {
         } finally {
             choice.target().clearSecrets();
         }
+        options.put("environment", "Test");
+        env.put("ERP_RUN_OPTIONS", options.toString());
+        Assert.expectThrows(IllegalArgumentException.class, () -> GitHubBusinessRun.selection(env));
+        options.put("environment", "Cloud");
+        env.put("ERP_RUN_OPTIONS", options.toString());
         env.put("ERP_URL", "https://example.invalid/");
         Assert.expectThrows(IllegalArgumentException.class, () -> GitHubBusinessRun.selection(env));
         env.put("ERP_URL", Plugin_ERP.Util.PropertyReader.getProperty("Cost"));

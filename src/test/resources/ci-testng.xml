@@ -131,6 +131,9 @@
             <class name="TestSupport.ProfiledFixtureJournalsTest"/>
             <class name="Plugin_ERP.BranchProfiles.BranchProfileTest"/>
             <class name="Plugin_ERP.BranchProfiles.BranchProfileReaderTest"/>
+            <class name="Plugin_ERP.BranchProfiles.BranchSessionMenuTest"/>
+            <class name="Purches.PurchaseSaveJournalTest"/>
+            <class name="SuiteSupport.StudioSelectedPolicyTest"/>
             <class name="Plugin_ERP.Util.FailureVideoRecorderTest"/>
             <class name="Plugin_ERP.Util.VueComponentAccessTest"/>
             <class name="Plugin_ERP.Util.Allur.ReportingContractsTest"/>

@@ -110,7 +110,7 @@ public final class CostV2GapCasesTest extends PurchaseScenarioTest {
             var purchase=purchases.create(item,"100","10",LocalDate.now(ZoneId.of("Africa/Cairo")));
             var sales=flow(c,item);var sale=sales.sell("20");
             c.snapshot(item,1,"before-dependent-purchase-edit","80","10",id);
-            saleCost(c,sales.readOwned(sale),"20","10",id);
+            saleCost(c,settledSale(c,sales,sale,"20","10"),"20","10",id);
             if(!purchases.editPrice(purchase,item,"15")){
                 c.steps.add(new LinkedHashMap<>(Map.of("phase","dependent-purchase-edit-unavailable","caseIds",List.of(id),
                         "status","Blocked","reason","User r6 permits source edits despite later sale; native edit is unavailable. No forced write or passing lock assertion.")));
@@ -120,7 +120,9 @@ public final class CostV2GapCasesTest extends PurchaseScenarioTest {
             Assert.assertEquals(CostV2OwnedCase.number(line.get("price")).compareTo(new java.math.BigDecimal("15")),0);
             Assert.assertEquals(CostV2OwnedCase.number(line.get("quantity")).intValueExact(),100);
             c.result.put("editedPurchase",stored);c.result.put("dependentSaleAfterEdit",sales.readOwned(sale));
-            saleCost(c,sales.readOwned(sale),"20","15",id);
+            // Owner correction 2026-12-07: preserve the cost at sale save time, not the edited receipt cost.
+            c.result.put("savedSaleCostRule","Fixed at save: unit10, quantity20, COGS200; later purchase edits do not reprice this sale");
+            saleCost(c,settledSale(c,sales,sale,"20","10"),"20","10",id);
             c.snapshot(item,1,"purchase-edited-after-sale","80","15",id);
         });
     }
@@ -219,6 +221,11 @@ public final class CostV2GapCasesTest extends PurchaseScenarioTest {
     static SalesWorkflow flow(CostV2OwnedCase c,PurchaseTestData.Record item){
         var flow=new SalesWorkflow(c.driver,ref(item),ref(c.data.store(1)),ref(c.data.customer()),ref(c.data.agent(false)));
         c.dependencies.add(flow);return flow;
+    }
+    static Map<String,Object> settledSale(CostV2OwnedCase c,SalesWorkflow sales,SalesWorkflow.Document sale,String quantity,String unitCost){
+        var observation=new LinkedHashMap<String,Object>();
+        c.result.put("sale-readback-"+sale.id()+"-"+c.steps.size(),observation);
+        return CostSavedSaleReadback.await(()->sales.readOwned(sale),quantity,unitCost,java.time.Duration.ofSeconds(15),observation);
     }
     static void saleCost(CostV2OwnedCase c,Map<String,Object> saved,String quantity,String cost,String id)throws Exception{
         var lines=(List<?>)saved.get("lines");Assert.assertEquals(lines.size(),1);

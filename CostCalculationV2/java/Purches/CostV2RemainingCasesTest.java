@@ -39,9 +39,13 @@ public final class CostV2RemainingCasesTest extends PurchaseScenarioTest {
                 c.steps.add(new LinkedHashMap<>(Map.of("phase","native-invoice-readonly","caseIds",
                         List.of("CV2-038","CV2-039","CV2-040","CV2-089","CV2-090"),"status","Blocked",
                         "reason","Saved invoice form has no native Save action; quantity and price are read-only")));
-                c.persist();flow.close();c.dependencies.remove(flow);
-                c.result.put("deletionMode","Owned service deletion; native UI deletion not claimed");
-                c.snapshot(item,1,"sale-service-deleted","100","10","CV2-041");return;
+                // A fixture cleanup DELETE is not a supported native business deletion.
+                var persisted=flow.readOwned(sale);c.result.put("unchangedReadonlySale",persisted);
+                saleCost(c,persisted,"4","10","CV2-040");
+                c.snapshot(item,1,"readonly-sale-preserves-stock","96","10","CV2-040");
+                c.steps.add(new LinkedHashMap<>(Map.of("phase","native-sale-delete-unqualified","caseIds",List.of("CV2-041"),
+                        "status","Blocked","reason","No native invoice delete was qualified; original owner cleanup is separate and is not used as a business reversal test")));
+                c.result.put("deletionMode","Not executed as business action; original owned cleanup runs after case observation");c.persist();return;
             }
             c.result.put("quantityEditedSale",stored);c.snapshot(item,1,"sale-quantity-edit","94","10","CV2-040");
             saleCost(c,stored,"6","10","CV2-040");
@@ -104,6 +108,7 @@ public final class CostV2RemainingCasesTest extends PurchaseScenarioTest {
     public void fractionalAndFreePurchase(String policy)throws Exception {
         CostV2OwnedCase.run(this,policy,"fractional-free",c->{
             c.result.put("caseIds",List.of("CV2-075","CV2-208"));
+            c.result.put("freeAverageRule","OWNER-CONFIRMED-20261207: opening100@10 plus10@0 leaves110 units/value1000, average9.090909 at6decimals");
             var fraction=c.item("fractional",0,0);var free=c.item("free",100,10);
             var page=new Plugin_ERP.System_Modules.Login.purches.PurchaseModulePage(c.driver);
             String suffix=java.util.UUID.randomUUID().toString().substring(0,12);
@@ -111,13 +116,35 @@ public final class CostV2RemainingCasesTest extends PurchaseScenarioTest {
             var fractional=purchase.openingFollowUp(page,c.data,fraction,"QA-PU-fraction-"+suffix,c.output,"1.25","20");
             c.result.put("fractionalInvoice",c.data.read(fractional));
             c.snapshot(fraction,1,"fractional-inward","1.25","20","CV2-208");
-            var gift=purchase.openingFollowUp(page,c.data,free,"QA-PU-free-"+suffix,c.output,"10","0");
-            c.result.put("freeInvoice",c.data.read(gift));
+            var originalZeroPrice=CostScenarioSettings.apply(c.driver,c.data::call,Map.of("allowZeroItemPrice",true),c.output.resolve("free-price-enabled.json"));
+            try{
+                var gift=purchase.openingFollowUp(page,c.data,free,"QA-PU-free-"+suffix,c.output,"10","0");
+                c.result.put("freeInvoice",c.data.read(gift));
             String expected=CostCalculationV2.CostOracle.openingReference(policy.equals("LastPrice")
                     ?CostCalculationV2.CostOracle.Policy.LAST_PRICE:CostCalculationV2.CostOracle.Policy.AVERAGE,
                     new java.math.BigDecimal("100"),java.math.BigDecimal.TEN,new java.math.BigDecimal("10"),
                     java.math.BigDecimal.ZERO,java.math.BigDecimal.ZERO).displayedUnitCost().toPlainString();
             c.snapshot(free,1,"free-inward","110",expected,"CV2-075");
+            var card=new Plugin_ERP.System_Modules.Login.Products.AddProductsPage(c.driver);
+            card.prOpen(Plugin_ERP.Enums.Pages.ADDITEM);card.prSearch(free.name());card.prWaitRow(free.name());card.prEdit(free.name());
+            Object nativeCard=new org.openqa.selenium.support.ui.WebDriverWait(c.driver,Duration.ofSeconds(30)).until(d->
+                    Plugin_ERP.Util.VueComponentAccess.execute(d,"""
+                    const vm=erpVue.root()?.$router?.currentRoute?.matched?.at(-1)?.instances?.default;
+                    const item=vm?.selectedItem;if(item?.id!==arguments[0])return null;
+                    const stock=item.stores?.find(s=>s.storeId===arguments[1]);
+                    return stock?{itemId:item.id,storeId:stock.storeId,currentBalance:stock.currentBalance,
+                      openingBalance:stock.openingBalance,costPrice:stock.costPrice}:null;
+                    """,free.id(),c.data.store(1).id()));
+            c.result.put("freePurchaseNativeItemCard",nativeCard);
+            var stockRows=c.driver.findElements(org.openqa.selenium.By.xpath("//form//tr[.//td[contains(normalize-space(),'"+c.data.store(1).name()+"')]]"))
+                    .stream().filter(org.openqa.selenium.WebElement::isDisplayed).toList();
+            if(stockRows.size()==1){new org.openqa.selenium.interactions.Actions(c.driver).scrollToElement(stockRows.getFirst()).perform();
+                c.result.put("freePurchaseNativeStockRow",stockRows.getFirst().getText());}
+            Plugin_ERP.Util.ScreenShotsUtils.takeScreenShot(c.driver,"CV2-075-free-purchase-native-cost");
+            c.snapshot(free,1,"free-purchase-after-native-readback","110",expected,"CV2-075");c.persist();
+            }finally{
+                CostScenarioSettings.apply(c.driver,c.data::call,originalZeroPrice,c.output.resolve("free-price-restored.json"));
+            }
         });
     }
 

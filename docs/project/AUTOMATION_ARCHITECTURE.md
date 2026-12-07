@@ -79,3 +79,22 @@ Measured sales default (2026-11-18): FixtureSharingSettings resolves measured/ca
 ## Optional feature-tour handling — 2026-11-18
 
 The existing `BrowserSessionHealth` decorator checks `FeatureTourDismissal` on the owning raw driver before native element click/sendKeys/clear and `Interactive.perform`. The follow-up installs a per-document `MutationObserver` after navigation, refresh, tab/frame switching and native actions so delayed tours close even inside readiness waits or one blocked asynchronous WebDriver command. Only ERP's verified `.introjs-tooltip.plugin-tour-tooltip` is eligible. The watcher fires its Next/Close event handlers, allowing normal application cleanup even offscreen; it neither removes overlays directly nor changes preferences/storage. Idle absence has no timer; a visible stuck tour has a five-second bound. Drivers without JavaScript retain the native fallback. Only an explicitly tour-intercepted, undelivered native click can be retried once, preserving repeated/business errors. Raw-driver operations avoid decorator recursion; terminal-failure protection runs first. Preparation, test and cleanup browsers created by `WebDriverFactory` share this path. See [evidence and limits](../testing/DESKTOP_LAUNCHER.md#optional-erp-feature-tour--2026-11-18).
+
+
+## General Studio purchase triage — 2026-12-07
+
+BranchSessionSelector uses one bounded native-menu wait, reacquiring replaced controls and opening only a closed menu; branch identity/origin/profile guards remain. BrowserSessionHealth no longer eagerly installs the ERP tour watcher on TargetLocator.window; the next native action still checks it, and callers own report readiness. Pending purchase-save capture/journaling is unchanged. Offline-only repair evidence and unresolved renderer/server causes: [focused report](../testing/PURCHASE_STUDIO_TRIAGE_20261207.md).
+
+
+## Purchase pending-write and Studio selection follow-up — 2026-12-07
+
+Purchase outcome polling accepts an observer used by scenario-level durable attempt capture. Teardown captures before settlement/window changes; failed capture/settlement retains class fixtures instead of starting dependency deletion. BusinessLevelSuitePolicy reconstructs all selected modes and cost policy, preferring the active profile scope. Purchase tax review also uses the scoped/selected profile. This supersedes the earlier statement that save-capture ordering was unchanged. Existing ownership/recovery and branch policy guards remain. See [focused report](../testing/PURCHASE_STUDIO_TRIAGE_20261207.md).
+
+Retention applies to a current active or unreadable capture after capture/settlement failure. Explicitly inactive/unrelated captures preserve the existing known-fixture recovery/cleanup path even after a UI-only failure; original failure propagation remains. The unchanged lifecycle contracts verify this distinction.
+
+Before starting another purchase case, capture and settle the preceding case before replacing its marker/page or performing fixture recovery/preparation. A failed barrier preserves the previous capture and prevents new fixtures. Latest offline gate1685 passed; see the focused report for evidence and live limits.
+
+
+## Cost sales/returns GitHub preparation — 2026-12-07
+
+Owner selected `CostCalculationV2/suites/02-sales-returns-testng.xml`, then authorized local preparation only and explicitly reserved commit/push for themselves. GitHub support now admits exactly the first purchases suite and this second suite. Both require Cloud/Cost with the configured Cost URL; their workflow uses named Cost secrets without generic fallback, compiles the isolated Cost Maven profile and retains run-scoped Cost evidence/reporting. Cost Studio uses the same two-suite allowlist. Other Cost suites remain local-only. User-selected business policies continue through the existing request; module scenarios and their conditional applicability are unchanged. No dispatch, live session, recovery, commit or push was performed. Local validation and hashes are recorded in SYNC_STATE.json; Linux/GitHub execution remains unverified. Historical baseline is unchanged.

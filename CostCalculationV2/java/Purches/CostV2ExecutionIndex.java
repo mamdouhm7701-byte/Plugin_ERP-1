@@ -33,6 +33,7 @@ final class CostV2ExecutionIndex {
         return false;
     }
     static Object[][] pending(Path evidence,String scenario,String terminalPhase)throws Exception {
+        if(!CostV2CaseApplicability.applies(scenario))return new Object[0][];
         var rows=new ArrayList<Object[]>();
         for(String policy:Plugin_ERP.BranchProfiles.CostPolicySelection.policies())
             if(!completed(evidence,scenario,policy,terminalPhase)&&!excludedPartial(evidence,scenario,policy))rows.add(new Object[]{policy});

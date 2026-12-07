@@ -263,4 +263,40 @@ public class SalesRecovery2CleanupTest {
         data.close();
         Assert.assertTrue(api.records.isEmpty());
     }
+
+    @Test
+    public void rejectedReturnDoesNotClaimAnotherOwnersKnownPartialReturn() {
+        var api = new SalesFixtureApiStub();
+        var data = new SalesTestData(api.driver());
+        var item = data.item(1);
+        var common =
+                SalesTestData.fields(
+                        "transactionType",
+                        "ReturnSales",
+                        "storeId",
+                        data.store(1).id(),
+                        "lines",
+                        List.of(Map.of("itemId", item.id(), "unitId", data.unit(1).id())));
+        var foreign = new LinkedHashMap<String, Object>(common);
+        foreign.put("id", "other-workflow-return");
+        foreign.put("notes", "QA-SL-other-workflow");
+        api.records.put("other-workflow-return", foreign);
+        String marker = "QA-SL-rejected-current-return";
+        var attempt = new LinkedHashMap<String, Object>(common);
+        attempt.put("notes", marker);
+        var before = data.documentIdentities();
+        data.rememberAttempts(
+                List.of(
+                        SalesTestData.fields(
+                                "endpoint", "ItemTransactions-ReturnSales", "values", attempt)),
+                List.of(),
+                marker);
+        data.verifyNoNewDocuments(before);
+        Assert.assertTrue(api.records.containsKey("other-workflow-return"));
+        Assert.assertFalse(api.deletes.contains("other-workflow-return"));
+        // Only the in-memory foreign fixture is removed by its simulated owner.
+        api.records.remove("other-workflow-return");
+        data.close();
+        Assert.assertTrue(api.records.isEmpty());
+    }
 }

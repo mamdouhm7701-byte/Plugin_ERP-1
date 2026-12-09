@@ -7,6 +7,56 @@ import org.testng.annotations.Test;
 
 public final class OwnedBranchOptionsTest {
     @Test
+    public void opaqueNumericDefaultsCanBeRestoredButCannotBeRequestedAsNamedPolicies() {
+        var original = Map.of("negativeItemBalancePolicy", 0L);
+        var desired = Map.of("negativeItemBalancePolicy", "Error");
+        Assert.assertEquals(OwnedBranchOptions.restoration(desired, original, desired),
+                Map.of("negativeItemBalancePolicy", 0));
+        Assert.assertEquals(OwnedBranchOptions.restoration(original, original, desired),
+                Map.of("negativeItemBalancePolicy", 0));
+        Assert.expectThrows(IllegalArgumentException.class, () -> OwnedBranchOptions.validated(original));
+        Assert.expectThrows(IllegalArgumentException.class,
+                () -> OwnedBranchOptions.storedOptions(Map.of("negativeItemBalancePolicy", 2)));
+        Assert.expectThrows(IllegalArgumentException.class,
+                () -> OwnedBranchOptions.storedOptions(Map.of("allowBypassCreditLimit", 0)));
+    }
+    @Test
+    public void salesPoliciesRetainTheirTypesAndRejectUnsupportedOrMissingValues() {
+        var desired =
+                Map.<String, Object>of(
+                        "minSalesPricePolicy",
+                        "Error",
+                        "negativeItemBalancePolicy",
+                        "None",
+                        "allowBypassCreditLimit",
+                        false,
+                        "isItemTransactionLineDuplicate",
+                        true);
+        Assert.assertEquals(OwnedBranchOptions.validated(desired), desired);
+        for (var invalid :
+                List.of(
+                        Map.of("minSalesPricePolicy", true),
+                        Map.of("negativeItemBalancePolicy", "error"),
+                        Map.of("allowBypassCreditLimit", "false"),
+                        Map.of("sellingBelowCost", "Error")))
+            Assert.expectThrows(
+                    IllegalArgumentException.class, () -> OwnedBranchOptions.validated(invalid));
+        Assert.expectThrows(
+                IllegalStateException.class,
+                () ->
+                        OwnedBranchOptions.restoration(
+                                Map.of("minSalesPricePolicy", "Warning"),
+                                Map.of("minSalesPricePolicy", "None"),
+                                Map.of("minSalesPricePolicy", "Error")));
+        Assert.assertEquals(
+                OwnedBranchOptions.restoration(
+                        Map.of("minSalesPricePolicy", "Error"),
+                        Map.of("minSalesPricePolicy", "Warning"),
+                        Map.of("minSalesPricePolicy", "Error")),
+                Map.of("minSalesPricePolicy", "Warning"));
+    }
+
+    @Test
     public void acceptsOnlyExplicitSupportedFlagsAndKeepsAnImmutableSnapshot() {
         var input = new HashMap<>(Map.of("enableCostCenters", true));
         var snapshot = OwnedBranchOptions.validated(input);

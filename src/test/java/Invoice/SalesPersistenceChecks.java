@@ -20,6 +20,15 @@ final class SalesPersistenceChecks {
     }
 
     SalesTestData.Record save(boolean print) {
+        return save(print, owner.data.store(1).id());
+    }
+
+    SalesTestData.Record save(boolean print, Object expectedStoreId) {
+        if (!owner.data.store(1).id().equals(expectedStoreId))
+            Assert.assertEquals(
+                    expectedStoreId,
+                    owner.data.store(2).id(),
+                    "Saved document must use an owned scenario store");
         Map<String, Object> before = owner.page.slDocument();
         if (owner.paymentType.equals("Cash")
                 && owner.kind() != SalesDocumentKind.QUOTATION
@@ -58,7 +67,7 @@ final class SalesPersistenceChecks {
                 ".json");
         Assert.assertNotNull(stored);
         Assert.assertEquals(stored.get("notes"), record.name(), "مطابقة الملاحظات");
-        Assert.assertEquals(stored.get("storeId"), owner.data.store(1).id(), "مطابقة المخزن");
+        Assert.assertEquals(stored.get("storeId"), expectedStoreId, "مطابقة المخزن");
         Assert.assertEquals(stored.get("dealerId"), owner.customer.id(), "مطابقة العميل أو المورد");
         Assert.assertEquals(stored.get("agentId"), owner.agent.id(), "مطابقة المندوب");
         Assert.assertTrue(

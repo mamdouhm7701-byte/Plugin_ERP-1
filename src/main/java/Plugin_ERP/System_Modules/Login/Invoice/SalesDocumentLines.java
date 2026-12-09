@@ -138,16 +138,23 @@ final class SalesDocumentLines {
                 By.xpath(
                         "//form//tr[.//td[contains(normalize-space(),'"
                                 + name
-                                + "')]]//button[.//*[local-name()='svg' and contains(@class,'feather-trash')]]"));
+                                + "')]]//button[.//*[local-name()='svg' and"
+                                + " contains(@class,'feather-trash')]]"));
         ready.until(d -> page.slLineCount(name) == 0);
     }
 
     void slSetLine(String name, String column, String value) {
+        slSetLine(name, 0, column, value);
+    }
+
+    void slSetLine(String name, int occurrence, String column, String value) {
+        if (occurrence < 0) throw new IllegalArgumentException("Negative line occurrence");
         ready.until(
                 d -> {
                     WebElement row =
                             d.findElements(line(name)).stream()
                                     .filter(WebElement::isDisplayed)
+                                    .skip(occurrence)
                                     .findFirst()
                                     .orElse(null);
                     if (row == null) return false;
@@ -189,7 +196,8 @@ final class SalesDocumentLines {
             for (WebElement input :
                     driver.findElements(
                             By.xpath(
-                                    "//span[contains(@class,'font-weight-bolder') and normalize-space()='"
+                                    "//span[contains(@class,'font-weight-bolder') and"
+                                            + " normalize-space()='"
                                             + label
                                             + "']/parent::div/following-sibling::div[1]//input"))) {
                 if (input.isDisplayed()) {

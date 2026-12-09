@@ -1,4 +1,21 @@
 {
+  "sales_create_sheet_20261209": {
+  "date": "2026-12-09",
+  "head": "c841d7f4b1bf71de37c8159bda9f9651485a9b00",
+  "baseline_advanced": false,
+  "scope": "Sales create sheet:13 methods/45 invocations; original fixtures/sharing/runner retained; cost policies excluded, cost readback included",
+  "full_run": "d7eb7edd-7301-4c08-88ed-3745b811c964",
+  "replay": "6aecf5ea-7471-4a6f-abc5-5dba4280efff",
+  "latest_combined": {
+    "passed": 40,
+    "failed": 5,
+    "total": 45
+  },
+  "cleanup": "Both original completions cleaned=true, stopped=false",
+  "unresolved": "P04 major-unit500/501; M02 cumulative stock; R03 operator credit bypass; L01 owner requires full-save rejection after unauthorized increase, even if price resets",
+  "verification": "Maven1701 passed,0 failures/errors/skips; Python9 gates and Node31 passed; Markdown formatting normalized and verify rerun with unchanged tests skipped",
+  "coverage": "docs/testing/SALES_CREATE_SHEET_COVERAGE.md"
+},
   "general_studio_purchase_followup_20261207": {
     "date": "2026-12-07",
     "head": "e9ad036601a6611afcc83ec9737c27b072059dd6",
@@ -7917,5 +7934,30 @@
       "CostCalculationV2/java/StoreTest/CostV2WarehouseFlow.java": "358666f1903ad9d9c3202258b21b3ff2150dc93a4bb497a09e11c931e93c128f",
       "CostCalculationV2/java/Purches/CostV2OutwardCasesTest.java": "22e157ad4cfd26f3b7f003c87c1df2867009e3fbe597868c840fd66260f71845"
     }
-  }
+  },
+  "studio_stale_build_repair_20261208": {
+  "date": "2026-12-08",
+  "head": "c841d7f4b1bf71de37c8159bda9f9651485a9b00",
+  "baseline_advanced": false,
+  "cause": "Stale target/react-studio-build lacked Invoice.SalesCreateSourceTest; offline BusinessRunSuites.plan reproduced TestNG classpath failure while cataloguing the current sales-create review XML.",
+  "repair": "Rebuilt existing Studio test/classes from current working tree and restarted general Studio; no source changes or historical evidence deletion.",
+  "verification": "Maven test-compile/dependency classpath BUILD SUCCESS; offline same-policy sales suite planning PLANNED 2. No new code; CI gate not rerun.",
+  "authorization": "Owner explicitly requested fix and run; replay last general Studio sales invoice suite with same target/business/workers/headless and owned cleanup; sendMail=false.",
+  "run": "d8d040aa-91c1-4d9d-9b8b-2b2456b4fcc3",
+  "status": "Owner-stopped; completion stopped=true, cleaned=true, exitCode1.25 passed,1 failed,2 skipped. No live child remains. Cleanup bottleneck: retained per-class fixtures and delete request duration, not guard cost.",
+  "evidence": "target/studio-plan-after-rebuild.log; target/studio-run-repair-build-20261208.log; target/react-studio-runs/d8d040aa-91c1-4d9d-9b8b-2b2456b4fcc3",
+  "unresolved": "Generic launch-failure classification hides unrecognized causes; historical CDP warning not proven causal."
+},
+  "e2e_failure_review_20261208": {
+  "date": "2026-12-08",
+  "head": "c841d7f4b1bf71de37c8159bda9f9651485a9b00",
+  "baseline_advanced": false,
+  "run": "6c67e5ef-adc3-44f9-8f0d-aaf23b9177bc",
+  "scope": "Existing local evidence and matching source only; owner-run E2E Restaurant/Cloud Demo/3workers. No new run, stop command, recovery, source change or tests.",
+  "observed": "First10 invocations failed:5 sales stock deltas remain1000 versus997 or998.75;3 purchase supplier-delta timeouts;2 settlement customer debt failures (classes total:4 SalesEndToEnd,3 PurchaseEndToEnd,3 SalesSettlement).",
+  "verified_settings": "Restaurant/Periodic/NetBased/additionalTax=true; immediate sales and purchase balance flags=true verified in preparation readback.",
+  "saved_evidence": "Sales persisted Credit3@100/net345/isPosted=false; customer current/previous debit/credit remain0. Purchase persisted Credit3@100/net300/isPosted=false, stock check passed before supplier balance wait.",
+  "assessment": "Mismatch between persisted transactions and expected stock/dealer effects. Posting status is observed, not established cause; no blanket posting fix or weakened assertions. Generic E2E applicability/business timing needs qualification against application rules.",
+  "completion": "Stopped marker observed; final cleanup completion pending at inspection."
+}
 }

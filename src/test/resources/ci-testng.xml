@@ -46,6 +46,7 @@
             <class name="Plugin_ERP.Util.DecimalAmountComparisonTest"/>
             <class name="Plugin_ERP.System_Modules.Login.FinancialMovements.FinancialRecordListTest"/>
             <class name="Plugin_ERP.System_Modules.Login.Invoice.SalesActionsPageTest"/>
+            <class name="Plugin_ERP.System_Modules.Login.Invoice.SalesLineOccurrenceTest"/>
             <class name="Plugin_ERP.System_Modules.Login.FinancialMovements.FinancialChoiceControlsTest"/>
             <class name="Plugin_ERP.System_Modules.Login.FinancialMovements.FinancialTransferColumnsTest"/>
             <class name="SuiteSupport.LiveModuleIsolationTest"/>

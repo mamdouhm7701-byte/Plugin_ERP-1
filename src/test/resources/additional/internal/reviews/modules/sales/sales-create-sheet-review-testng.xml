@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Prepared only. Requires explicitly authorized live execution and the documented policy/user matrix.
+     Cost validation policies are excluded; cost readback is included by the owner's later clarification. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Sales create sheet - prepared policy and user" parallel="none" configfailurepolicy="continue">
+  <listeners><listener class-name="SuiteSupport.BranchIsolationListener"/></listeners>
+  <test name="Create sheet regressions" preserve-order="true">
+    <classes>
+      <class name="SuiteSupport.BusinessProfileVerificationTest"/>
+      <class name="Invoice.SalesCreatePricePolicyTest"/>
+      <class name="Invoice.SalesCreateBalanceTest"/>
+      <class name="Invoice.SalesCreateCreditLimitTest"/>
+      <class name="Invoice.SalesCreateSourceTest"/>
+      <class name="Invoice.SalesCreateWarehouseTest"/>
+      <class name="Invoice.SalesCreateCostReadbackTest"/>
+      <class name="Invoice.SalesCreateSheetTest"/>
+    </classes>
+  </test>
+</suite>

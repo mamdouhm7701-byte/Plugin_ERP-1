@@ -156,10 +156,6 @@ public class SalesModulePage extends AbstractForSales {
         return lines.slLineValues(name);
     }
 
-    private void radio(String value) {
-        itemSelection.radio(value);
-    }
-
     public void slWaitOwnedItemLookup(String name) {
         itemSelection.slWaitOwnedItemLookup(name);
     }
@@ -280,6 +276,10 @@ public class SalesModulePage extends AbstractForSales {
         lines.slSetLine(name, column, value);
     }
 
+    public void slSetLine(String name, int occurrence, String column, String value) {
+        lines.slSetLine(name, occurrence, column, value);
+    }
+
     public Map<String, String> slTotals() {
         return lines.slTotals();
     }
@@ -390,6 +390,6 @@ public class SalesModulePage extends AbstractForSales {
     }
 
     void selectPaymentMode(String value) {
-        radio(value);
+        itemSelection.radio(value);
     }
 }

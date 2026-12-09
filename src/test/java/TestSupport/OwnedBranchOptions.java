@@ -11,15 +11,21 @@ import org.openqa.selenium.WebDriver;
 
 public final class OwnedBranchOptions implements AutoCloseable {
     private static final Set<String> ALLOWED =
-            Set.of("enableCostCenters", "enableLoyaltyPointsSystem");
+            Set.of(
+                    "enableCostCenters",
+                    "enableLoyaltyPointsSystem",
+                    "allowBypassCreditLimit",
+                    "isItemTransactionLineDuplicate");
+    private static final Set<String> POLICIES =
+            Set.of("minSalesPricePolicy", "negativeItemBalancePolicy");
     private final WebDriver driver;
     private final BranchProfile profile;
     private final String owner;
     private final Path journal;
-    private final Map<String, Boolean> original, desired;
+    private final Map<String, Object> original, desired;
     private boolean closed;
 
-    public OwnedBranchOptions(WebDriver driver, Map<String, Boolean> options) throws Exception {
+    public OwnedBranchOptions(WebDriver driver, Map<String, ?> options) throws Exception {
         this.driver = driver;
         profile = BranchProfiles.selected().orElseThrow();
         desired = validated(options);
@@ -78,20 +84,14 @@ public final class OwnedBranchOptions implements AutoCloseable {
                 || !profile.expected().origin().equals(row.optString("origin"))
                 || !owner.equals(row.optString("owner")))
             throw new IllegalStateException("Branch options recovery identity mismatch");
-        original = booleanMap(row.getJSONObject("original"));
-        desired = booleanMap(row.getJSONObject("desired"));
+        original = optionMap(row.getJSONObject("original"));
+        desired = validated(row.getJSONObject("desired").toMap());
         restoration(original, original, desired);
         verifyRegistry();
     }
 
-    private static Map<String, Boolean> booleanMap(JSONObject object) {
-        var result = new LinkedHashMap<String, Boolean>();
-        for (String key : object.keySet()) {
-            if (!(object.get(key) instanceof Boolean value))
-                throw new IllegalArgumentException("Recovery option is not boolean: " + key);
-            result.put(key, value);
-        }
-        return validated(result);
+    private static Map<String, Object> optionMap(JSONObject object) {
+        return storedOptions(object.toMap());
     }
 
     public static void recover(WebDriver driver, Path journal) throws Exception {
@@ -115,23 +115,43 @@ public final class OwnedBranchOptions implements AutoCloseable {
             throw new IllegalStateException("Owned branch options registry mismatch");
     }
 
-    static Map<String, Boolean> validated(Map<String, Boolean> options) {
+    static Map<String, Object> validated(Map<String, ?> options) {
         if (options.isEmpty()
-                || !ALLOWED.containsAll(options.keySet())
-                || options.values().stream().anyMatch(Objects::isNull))
+                || options.entrySet().stream()
+                        .anyMatch(
+                                entry ->
+                                        !(ALLOWED.contains(entry.getKey())
+                                                        && entry.getValue() instanceof Boolean)
+                                                && !(POLICIES.contains(entry.getKey())
+                                                        && entry.getValue() instanceof String value
+                                                        && Set.of("None", "Warning", "Error")
+                                                                .contains(value))))
             throw new IllegalArgumentException(
-                    "Only explicit supported branch option flags are allowed");
+                    "Only explicit supported branch flags and sales policies are allowed");
         return Map.copyOf(options);
     }
 
-    private Map<String, Boolean> values(Map<String, Object> branch) {
-        var result = new LinkedHashMap<String, Boolean>();
+    /** Preserve the observed numeric default exactly; never interpret it as a requested policy. */
+    static Map<String, Object> storedOptions(Map<String, ?> options) {
+        var result = new LinkedHashMap<String, Object>();
+        var named = new LinkedHashMap<String, Object>();
+        options.forEach((key, value) -> {
+            if (POLICIES.contains(key) && value instanceof Number number
+                    && new java.math.BigDecimal(number.toString()).signum() == 0)
+                result.put(key, 0);
+            else { result.put(key, value); named.put(key, value); }
+        });
+        if (result.isEmpty()) throw new IllegalArgumentException("Missing stored branch options");
+        if (!named.isEmpty()) validated(named);
+        return Map.copyOf(result);
+    }
+
+    private Map<String, Object> values(Map<String, Object> branch) {
+        var result = new LinkedHashMap<String, Object>();
         for (String key : desired.keySet()) {
-            if (!(branch.get(key) instanceof Boolean value))
-                throw new IllegalStateException("Branch option is not a boolean: " + key);
-            result.put(key, value);
+            result.put(key, branch.get(key));
         }
-        return result;
+        return storedOptions(result);
     }
 
     @SuppressWarnings("unchecked")
@@ -163,7 +183,7 @@ public final class OwnedBranchOptions implements AutoCloseable {
     }
 
     @SuppressWarnings("unchecked")
-    private void update(Map<String, Boolean> next, Map<String, Boolean> expected) throws Exception {
+    private void update(Map<String, Object> next, Map<String, Object> expected) throws Exception {
         read();
         var result =
                 (Map<String, Object>)
@@ -193,7 +213,7 @@ public final class OwnedBranchOptions implements AutoCloseable {
                     "Owned branch option update refused: " + result.get("error"));
     }
 
-    private void verifyValues(Map<String, Boolean> expected) throws Exception {
+    private void verifyValues(Map<String, Object> expected) throws Exception {
         if (!values(read()).equals(expected))
             throw new AssertionError("Persisted owned branch options differ from expectation");
     }
@@ -203,21 +223,19 @@ public final class OwnedBranchOptions implements AutoCloseable {
         profile.verify(BranchProfileReader.capture(driver, Duration.ofSeconds(30)));
     }
 
-    static Map<String, Boolean> restoration(
-            Map<String, Boolean> current,
-            Map<String, Boolean> original,
-            Map<String, Boolean> desired) {
+    static Map<String, Object> restoration(
+            Map<String, ?> current, Map<String, ?> original, Map<String, ?> desired) {
         validated(desired);
-        validated(original);
-        validated(current);
+        var saved = storedOptions(original);
+        var observed = storedOptions(current);
         if (!original.keySet().equals(desired.keySet())
                 || !current.keySet().equals(desired.keySet()))
             throw new IllegalStateException("Branch option restoration keys differ");
         for (String key : desired.keySet())
-            if (!Objects.equals(current.get(key), desired.get(key))
-                    && !Objects.equals(current.get(key), original.get(key)))
+            if (!Objects.equals(observed.get(key), desired.get(key))
+                    && !Objects.equals(observed.get(key), saved.get(key)))
                 throw new IllegalStateException("Refusing changed branch option: " + key);
-        return Map.copyOf(original);
+        return saved;
     }
 
     @Override

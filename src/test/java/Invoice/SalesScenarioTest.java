@@ -151,7 +151,7 @@ public abstract class SalesScenarioTest extends BaseTest {
         else if (page.slHasChoice("قوائم الأسعار") && !page.slChoiceEmpty("قوائم الأسعار"))
             page.slClearChoice("قوائم الأسعار");
         page.slNotes(marker);
-        salesTax = TestSupport.SalesTaxProfile.capture(driver);
+        salesTax = TestSupport.SalesTaxProfile.capture(page.context().driver());
     }
 
     protected void add(SalesTestData.Record record, String mode) {

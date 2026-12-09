@@ -7,6 +7,47 @@
     </listeners>
     <test name="المبيعات — جميع الاختبارات" preserve-order="true">
         <classes>
+            <class name="Invoice.SalesCreateSheetTest">
+                <methods>
+                    <include name="distinctItemsSaveWithExactLinesAndBalances" />
+                    <include name="tenSufficientLinesSaveUnderErrorPolicy" />
+                    <include name="nonStockItemSavesWithoutWarehouseBalance" />
+                    <include name="discountedInvoiceReopensWithSavedFinancialValues" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesCreatePricePolicyTest">
+                <methods>
+                    <include name="priceRuleMatchesPreparedPolicyAndPermission" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesCreateBalanceTest">
+                <methods>
+                    <include name="convertedQuantityRespectsPreparedBalancePolicy" />
+                    <include name="repeatedItemLinesCannotTogetherExceedAvailableStock" />
+                    <include name="mixedBaseAndMajorUnitLinesDeductTheirCombinedBaseQuantity" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesCreateCostReadbackTest">
+                <methods>
+                    <include name="savedUnitCostAndNativeLineCostUseThePreSaleWarehouseCost" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesCreateCreditLimitTest">
+                <methods>
+                    <include name="creditBoundaryUsesAdminBranchFlagOrOperatorPermission" />
+                    <include name="collectionRestoresCreditHeadroomForThePreviouslyRejectedSale" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesCreateSourceTest">
+                <methods>
+                    <include name="partialThenFullSourceConsumptionLeavesNoQuantityForAnotherInvoice" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesCreateWarehouseTest">
+                <methods>
+                    <include name="selectedWarehouseUsesItsOwnBalanceAndLeavesTheOtherStoreUnchanged" />
+                </methods>
+            </class>
             <class name="Invoice.AccountingReportContentTest">
                 <methods>
                     <include name="ledgerIncludesPostedInvoiceAndExcludesUnpostedInvoiceOnSameAccount" />

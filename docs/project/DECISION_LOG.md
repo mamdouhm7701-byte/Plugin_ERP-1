@@ -985,3 +985,27 @@ Owner selected `CostCalculationV2/suites/02-sales-returns-testng.xml`, then auth
 ## 2026-12-07 — preserve Cost sales/returns failure evidence
 
 Owner requested diagnosis and repairs after GitHub run47832315656, reserving commit/push. Preserve the CV2-137 cost discrepancy (saved3 versus expected10), blocked native document deletion, HTTP500 store deletion and network outage as unresolved original evidence. Repair proven QA defects only: dropped cleanup cause chains and missing authentication-environment classification. Capture native outward edit provenance without changing expected cost or replaying writes. No new live execution, external recovery, application source modification or publication. See [focused triage](../testing/COST_SALES_RETURNS_GITHUB_TRIAGE_20261207.md).
+
+
+## 2026-12-08 — Restore current Studio classes
+
+Repair generated Studio build and restart before replaying the exact selected sales invoice suite. Do not alter assertions, business settings, concurrency allowlists or infer a Chrome/CDP root cause. Owner authorized replay with owned lifecycle cleanup; no report delivery. Generic unknown launch errors remain a diagnostic limitation.
+
+
+## 2026-12-08 — Owner stop completed and cleanup timing reviewed
+
+Run d8d040aa-91c1-4d9d-9b8b-2b2456b4fcc3 completed stopped=true/cleaned=true/exitCode1;25 passed,1 failed,2 skipped. All156 recorded fixture removals succeeded. Cumulative recorded guard cost6.301s versus delete dispatch794.194s, reads89.418s and journals0.736s; these overlap nested/parallel measurements and are not wall-time sums. Coverage class final cleanup lasted660.655s. The guard is not the dominant measured bottleneck. Keep ownership/dependency protection; no production changes, new execution or broad recovery. No source fix applied: this review establishes slow per-record deletion and deferred class cleanup, not an independently proven safe performance patch.
+
+
+## 2026-12-08 — E2E retained evidence triage
+
+Reviewed owner-run6c67e5ef-adc3-44f9-8f0d-aaf23b9177bc with Restaurant/Periodic/NetBased/immediate stock flags verified. First10 invocations fail before downstream journeys: unchanged sales stock, zero customer debt, and supplier-delta timeouts after purchase stock check. Documents persisted as unposted. This does not prove posting is the cause, nor establish10 independent application defects. Preserve assertions and evidence; application rule/affected readback qualification remains needed. No source edit, live replay, stop/recovery command or baseline advance.
+
+
+## 2026-12-09 — Sales create sheet and original fixture execution
+
+Added13 sales-create method families/45 business invocations, registered in the existing sales invoice/module/Regression suites, with Arabic case descriptions. Reused SalesScenarioTest/SalesTestData, bounded admin-owned operator fixtures, scoped/journaled policy restoration, FinancialWorkflow and native source routes. Original DesktopRunProcess and saved-run replay retain sharing selections; no worker/measured-data allowlist expansion. Documented these obligations in AGENTS.md and AUTOMATION_ARCHITECTURE.md.
+
+Full Demo round38/45 passed; saved-run replay19/24 passed,5 failed,0 broken/skipped. Latest combined40/45 passed; both completions cleaned=true. Retain failures for major-unit min-price500/501, duplicate aggregate stock, operator credit bypass, and unauthorized price-increase attempt saving after reset. Owner explicitly requires the last case to block the whole invoice. Cost-policy cases excluded; unit/native cost readback passed1/3/1.25. See docs/testing/SALES_CREATE_SHEET_COVERAGE.md for authority, evidence, repairs and limitations. Baseline not advanced; HEAD unchanged c841d7f4b1bf71de37c8159bda9f9651485a9b00. No commit/push/CI/report delivery.
+
+Verification: Maven1,701 local contracts passed with0 failure/error/skip; Python9 workflow checks and Node31 passed. Markdown formatting normalized after the test gate; verify rerun skips unchanged tests. Local Windows evidence only; no GitHub/Linux CI claim.

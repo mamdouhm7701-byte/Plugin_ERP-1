@@ -69,8 +69,7 @@ public final class SalesCreateCreditLimitTest extends SalesScenarioTest {
             } else {
                 rejectSave();
                 Assert.assertEquals(customerBalance(data.read(customer)), customerBalance(before));
-                Allure.addAttachment(
-                        "Credit rejection", page.slSaveErrors());
+                Allure.addAttachment("Credit rejection", page.slSaveErrors());
             }
         }
     }

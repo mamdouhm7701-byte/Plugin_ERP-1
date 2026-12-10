@@ -98,16 +98,17 @@ public final class SalesCreatePricePolicyTest extends SalesScenarioTest {
             try {
                 rejectSave();
             } catch (AssertionError failure) {
-                Allure.addAttachment("Unexpected persisted price evidence",
-                        new org.json.JSONArray(capture().stream().map(data::read).toList()).toString());
+                Allure.addAttachment(
+                        "Unexpected persisted price evidence",
+                        new org.json.JSONArray(capture().stream().map(data::read).toList())
+                                .toString());
                 throw failure;
             }
             Assert.assertEquals(
                     customerBalance(data.read(customer)),
                     customerBalance(beforeCustomer),
                     "Rejected sale must not change customer debt");
-            Allure.addAttachment(
-                    "Actual rejection", page.slSaveErrors());
+            Allure.addAttachment("Actual rejection", page.slSaveErrors());
         }
     }
 

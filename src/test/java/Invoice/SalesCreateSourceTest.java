@@ -64,7 +64,9 @@ public final class SalesCreateSourceTest extends SalesScenarioTest {
         var draft = page.slDocument();
         Assert.assertEquals(firstLine(draft).get("itemId"), item.id());
         sameNumber(firstLine(draft).get("quantity"), remaining);
-        Assert.assertEquals(draft.get("paymentType"), paymentType,
+        Assert.assertEquals(
+                draft.get("paymentType"),
+                paymentType,
                 "Retain the source conversion's native payment type rather than editing a locked field");
         page.slQuantity(item.name(), quantity);
         page.slWaitNet(salesNet(number(quantity).multiply(number("100")).toPlainString()));

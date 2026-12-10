@@ -1,4 +1,48 @@
 {
+  "cost_github_automation_repair_20261210": {
+    "date": "2026-12-10",
+    "branch": "codex/verified-migration-20261203",
+    "old_head": "c17093374b4ff6d66cd2eea543ea822df003baae",
+    "current_head": "8bfe9a8b0675e790aa01be793cdd4f74340f18d8",
+    "baseline_advanced": false,
+    "scope": "Automation only; retained GitHub Cost evidence and source; preserve unrelated local report/doc changes",
+    "repair": "Preserve original scenario/cleanup failure when Cost result persistence also fails; retain subsequent failures as suppressed and continue finalization",
+    "existing_repairs_verified": ["Cleanup nested causes", "Authentication environment classification", "Outward edit provenance", "Free-price setting restoration", "Correct purchase list route", "Quotation payment exception", "Fresh-run execution scope"],
+    "application_defects_unchanged": ["CV2-051", "CV2-075", "CV2-137 discrepancy with unresolved origin"],
+    "verification": {
+      "cost_contracts_passed": 113,
+      "python_tests_passed": 34,
+      "node_tests_passed": 31,
+      "credential_violations": 0,
+      "maintainability_violations": 0,
+      "windows_ci_tests_passed": 1701,
+      "windows_ci_failures_errors_skips": 0,
+      "windows_ci": "1701 tests passed; final verify BUILD SUCCESS after formatting-only repairs, using completed tests with skipTests; Spotless passed",
+      "formatting_only": "Four Markdown files had CRLF normalized; existing formatter adjusted six Java files in Invoice sales-create and TestSupport OwnedBranchOptions; no behavior changes",
+      "report_delivery": "disabled",
+      "linux_remote_ci_live": "Not performed"
+    },
+    "source_sha256": {
+      "CostCalculationV2/java/Purches/CostV2OwnedCase.java": "bd33be3e6414fb3230d5051aa3c4dc58eab65e14898012c0b14cf981cf8c3b22",
+      "CostCalculationV2/java/Purches/CostV2FailureEvidenceTest.java": "8772aa6ab3e91bbdb3ed7a20493a674cb50831da312ba3e015c7f6d6a3724a68",
+      "CostCalculationV2/local-contracts-testng.xml": "1aa908394174e1f8929fc7a6718f8517b6626d7d90861379093594efaecb2db4"
+    },
+    "report": "docs/testing/COST_SALES_RETURNS_GITHUB_TRIAGE_20261207.md",
+    "unresolved": "Native action absence, network availability, hosted DELETE/readback failures and original retained journals; no external recovery",
+    "commit_push_ci_dispatch": false
+  },
+  "non_cost_application_report_20261210": {
+    "date": "2026-12-10",
+    "head": "8bfe9a8b0675e790aa01be793cdd4f74340f18d8",
+    "scope": "Focused retained-evidence report; ERP only; cost and cost-center issues excluded",
+    "report": "docs/testing/APPLICATION_BUG_REPORT_NON_COST_AR_2026_12_10.html",
+    "issue_groups": 44,
+    "recent_reproduced_groups": 4,
+    "historical_groups": 40,
+    "live_execution": false,
+    "baseline_advanced": false,
+    "limitations": "Historical confirmation only; current persistence of older defects not reverified; not a full repository source synchronization"
+  },
   "sales_create_sheet_20261209": {
   "date": "2026-12-09",
   "head": "c841d7f4b1bf71de37c8159bda9f9651485a9b00",

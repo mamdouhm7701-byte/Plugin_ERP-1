@@ -1,5 +1,9 @@
 # Project knowledge changelog
 
+## 2026-12-10 — Cost GitHub automation failure preservation
+
+Reviewed existing GitHub Cost repairs and added failure-safe CostV2OwnedCase evidence/finalization handling. Result-file failures no longer replace original scenario/cleanup causes; subsequent failures remain suppressed and finalization continues. Added three offline regression contracts to the existing Cost local suite. Application discrepancies and retained journals are unchanged. Current HEAD 8bfe9a8b, historical baseline unchanged; verification results are in SYNC_STATE.json. No live execution or publication.
+
 ## 2026-12-07 — Cost triage results and remaining native blockers
 
 Preserved confirmed CV2-051 saved-sale zero-cost defect and excluded it from replay. Also confirmed CV2-075 free purchase valuation defect against the owner's rule: opening100@10 + purchase10@0 saves net0 and produces stock110@10/value1100 instead of average9.090909/value1000. Reproduced in two fresh owned branches; independent native item-card stock row and model both show quantity110/cost10. Evidence and screenshot are in outputs/cost-triage-20261207; the failing assertion is retained. No application source was edited.
@@ -1404,3 +1408,8 @@ Added13 sales-create method families/45 business invocations, registered in the 
 Full Demo round38/45 passed; saved-run replay19/24 passed,5 failed,0 broken/skipped. Latest combined40/45 passed; both completions cleaned=true. Retain failures for major-unit min-price500/501, duplicate aggregate stock, operator credit bypass, and unauthorized price-increase attempt saving after reset. Owner explicitly requires the last case to block the whole invoice. Cost-policy cases excluded; unit/native cost readback passed1/3/1.25. See docs/testing/SALES_CREATE_SHEET_COVERAGE.md for authority, evidence, repairs and limitations. Baseline not advanced; HEAD unchanged c841d7f4b1bf71de37c8159bda9f9651485a9b00. No commit/push/CI/report delivery.
 
 Verification: Maven1,701 local contracts passed with0 failure/error/skip; Python9 workflow checks and Node31 passed. Markdown formatting normalized after the test gate; verify rerun skips unchanged tests. Local Windows evidence only; no GitHub/Linux CI claim.
+
+
+## 2026-12-10 — Non-cost ERP defect evidence report
+
+Created a filtered RTL presentation from the existing application report and the 2026-12-09 sales replay evidence: 44 issue groups (4 recent, 40 historical). Excluded cost/cost-center findings, cost-dependent comparisons, HR and unresolved purchase/transport outcomes. No live session, tests, source change or baseline advancement. Current application status remains unverified beyond retained evidence.

@@ -1,5 +1,17 @@
 # Cost sales/returns GitHub failure triage — 2026-12-07
 
+## Automation-only follow-up — 2026-12-10
+
+Owner clarified that this task repairs QA automation only. Application defects CV2-051, CV2-075 and the unresolved CV2-137 discrepancy retain their original expectations and historical evidence. No new live run or recovery is authorized by this clarification.
+
+Compared the original sales/returns run source c1709337 with current HEAD 8bfe9a8b on codex/verified-migration-20261203. The prior cleanup-cause, authentication classification and outward-edit provenance repairs are already present. Existing unrelated local documentation/report changes are preserved; the repository-wide historical manifest/baseline is unchanged.
+
+Additional source defect: CostV2OwnedCase directly persisted evidence inside its catch/finally blocks. A failed result-file write could replace the original numerical/setup failure or the cleanup exception. The Cost-local completion helper now preserves the first failure and attaches subsequent evidence/cleanup failures as suppressed exceptions while continuing finalization. Journal ownership, cleanup order, native actions, financial assertions and launcher paths are unchanged. Three new offline contracts cover combined failures, cleanup-first failure, evidence-only failure, native blockers and self-suppression safety. The existing Cost local suite includes them.
+
+Current verification logs: target/cost-automation-repair-20261210.log, target/cost-automation-ci-20261210.log, target/cost-automation-python-20261210.log and target/cost-automation-node-20261210.log. Final results are recorded in SYNC_STATE.json after completion. No remote CI/Linux/live pass is implied. Network availability, native action absence and server DELETE failures remain external blockers, not repaired application behavior.
+
+Verification: 113 Cost contracts, 1701 complete Windows CI tests, 34 Python tests and 31 Node tests passed with zero test failures/errors/skips. Initial Maven verify stopped on formatting: normalized CRLF in AUTOMATION_ARCHITECTURE.md, CHANGELOG.md, DECISION_LOG.md and SALES_CREATE_SHEET_COVERAGE.md. The existing formatter also repaired six pre-existing Java formatting violations in SalesCreateCreditLimitTest, SalesCreatePricePolicyTest, SalesCreateSourceTest, SalesCreateUserSession, OwnedBranchOptions and OwnedBranchOptionsTest. Reviewed these as formatting-only changes. Final Maven verify BUILD SUCCESS, including Spotless, reuses the completed tests with skipTests; log target/cost-automation-final-gate-20261210.log. Mail disabled throughout. No test was weakened or removed.
+
 ## Scope and provenance
 
 Run [47832315656](https://github.com/mamdouhm7701-byte/Plugin_ERP-1/actions/runs/47832315656), attempt1, completed with failure at committed source `c17093374b4ff6d66cd2eea543ea822df003baae` on `codex/verified-migration-20261203`. Selected suite: `CostCalculationV2/suites/02-sales-returns-testng.xml`, Cloud/Cost, PUBLIC, NET_BASED, TRANSACTION, PERIODIC, PricesAverage, direct sales/purchases. Mail/video disabled. The exact source was clean at launch. Final business invocations:5 passed,3 failed,16 skipped. There were also10 failed setup configurations and2 failed class-cleanup configurations; these are separate from business invocation counts. Completion records `cleaned:false`, `exitCode:2`, `branchCreated:true`.

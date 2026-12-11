@@ -10,16 +10,22 @@ public final class OwnedBranchOptionsTest {
     public void opaqueNumericDefaultsCanBeRestoredButCannotBeRequestedAsNamedPolicies() {
         var original = Map.of("negativeItemBalancePolicy", 0L);
         var desired = Map.of("negativeItemBalancePolicy", "Error");
-        Assert.assertEquals(OwnedBranchOptions.restoration(desired, original, desired),
+        Assert.assertEquals(
+                OwnedBranchOptions.restoration(desired, original, desired),
                 Map.of("negativeItemBalancePolicy", 0));
-        Assert.assertEquals(OwnedBranchOptions.restoration(original, original, desired),
+        Assert.assertEquals(
+                OwnedBranchOptions.restoration(original, original, desired),
                 Map.of("negativeItemBalancePolicy", 0));
-        Assert.expectThrows(IllegalArgumentException.class, () -> OwnedBranchOptions.validated(original));
-        Assert.expectThrows(IllegalArgumentException.class,
+        Assert.expectThrows(
+                IllegalArgumentException.class, () -> OwnedBranchOptions.validated(original));
+        Assert.expectThrows(
+                IllegalArgumentException.class,
                 () -> OwnedBranchOptions.storedOptions(Map.of("negativeItemBalancePolicy", 2)));
-        Assert.expectThrows(IllegalArgumentException.class,
+        Assert.expectThrows(
+                IllegalArgumentException.class,
                 () -> OwnedBranchOptions.storedOptions(Map.of("allowBypassCreditLimit", 0)));
     }
+
     @Test
     public void salesPoliciesRetainTheirTypesAndRejectUnsupportedOrMissingValues() {
         var desired =

@@ -1,5 +1,9 @@
 # Decisions, risks and open questions
 
+## 2026-12-10 — Cost GitHub automation-only repair
+
+Owner explicitly scoped repair to QA automation and retained application bugs. Preserve CV2-051/CV2-075 and unresolved CV2-137 expectations; do not bypass native unavailable actions, retry uncertain writes or recover hosted-run journals. CostV2OwnedCase finalization now retains primary failures when evidence writing also fails. Prior cleanup/authentication/outward provenance repairs already exist at HEAD 8bfe9a8b. Offline verification only; no application code, live execution, commit, push or CI dispatch. See COST_SALES_RETURNS_GITHUB_TRIAGE_20261207.md and SYNC_STATE.json for final verification.
+
 ## 2026-12-07 — Cost triage results and remaining native blockers
 
 Preserved confirmed CV2-051 saved-sale zero-cost defect and excluded it from replay. Also confirmed CV2-075 free purchase valuation defect against the owner's rule: opening100@10 + purchase10@0 saves net0 and produces stock110@10/value1100 instead of average9.090909/value1000. Reproduced in two fresh owned branches; independent native item-card stock row and model both show quantity110/cost10. Evidence and screenshot are in outputs/cost-triage-20261207; the failing assertion is retained. No application source was edited.

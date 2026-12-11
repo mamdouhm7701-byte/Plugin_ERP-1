@@ -23,6 +23,7 @@
       <class name="StoreTest.CostV2AuditPagesTest"/>
       <class name="StoreTest.CostOwnedReferencesTest"/>
       <class name="Purches.CostV2SourceDocumentTest"/>
+      <class name="Purches.CostV2FailureEvidenceTest"/>
     </classes>
   </test>
 </suite>

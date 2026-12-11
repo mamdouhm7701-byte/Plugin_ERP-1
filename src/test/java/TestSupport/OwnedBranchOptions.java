@@ -135,12 +135,17 @@ public final class OwnedBranchOptions implements AutoCloseable {
     static Map<String, Object> storedOptions(Map<String, ?> options) {
         var result = new LinkedHashMap<String, Object>();
         var named = new LinkedHashMap<String, Object>();
-        options.forEach((key, value) -> {
-            if (POLICIES.contains(key) && value instanceof Number number
-                    && new java.math.BigDecimal(number.toString()).signum() == 0)
-                result.put(key, 0);
-            else { result.put(key, value); named.put(key, value); }
-        });
+        options.forEach(
+                (key, value) -> {
+                    if (POLICIES.contains(key)
+                            && value instanceof Number number
+                            && new java.math.BigDecimal(number.toString()).signum() == 0)
+                        result.put(key, 0);
+                    else {
+                        result.put(key, value);
+                        named.put(key, value);
+                    }
+                });
         if (result.isEmpty()) throw new IllegalArgumentException("Missing stored branch options");
         if (!named.isEmpty()) validated(named);
         return Map.copyOf(result);

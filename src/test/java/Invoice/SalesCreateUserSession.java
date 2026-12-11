@@ -89,10 +89,14 @@ final class SalesCreateUserSession implements AutoCloseable {
                                 ""));
         var stored = users.read(user);
         Assert.assertEquals(stored.get("isAdmin"), false);
-        var savedPermissions = ((List<?>) stored.get("permissions")).stream()
-                .map(value -> ((java.util.Map<?, ?>) value).get("permissionId"))
-                .collect(java.util.stream.Collectors.toSet());
-        Assert.assertEquals(savedPermissions, Set.copyOf(permissions),
+        var savedPermissions =
+                ((List<?>) stored.get("permissions"))
+                        .stream()
+                                .map(value -> ((java.util.Map<?, ?>) value).get("permissionId"))
+                                .collect(java.util.stream.Collectors.toSet());
+        Assert.assertEquals(
+                savedPermissions,
+                Set.copyOf(permissions),
                 "The persisted operator must have exactly the requested bounded permissions");
         operator = Plugin_ERP.Util.BrowserSessionHealth.decorate(new Chrome().createDriver());
         try {
@@ -105,8 +109,11 @@ final class SalesCreateUserSession implements AutoCloseable {
             owner.page = new SalesModulePage(operator);
             owner.mainWindow = operator.getWindowHandle();
         } catch (RuntimeException | AssertionError failure) {
-            try { operator.quit(); }
-            catch (RuntimeException cleanup) { failure.addSuppressed(cleanup); }
+            try {
+                operator.quit();
+            } catch (RuntimeException cleanup) {
+                failure.addSuppressed(cleanup);
+            }
             operator = null;
             throw failure;
         }
@@ -119,8 +126,9 @@ final class SalesCreateUserSession implements AutoCloseable {
             owner.page.slSettled();
             owner.capture();
         } finally {
-            try { operator.quit(); }
-            finally {
+            try {
+                operator.quit();
+            } finally {
                 operator = null;
                 owner.page = originalPage;
                 owner.mainWindow = originalWindow;

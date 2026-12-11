@@ -122,15 +122,25 @@ final class CostV2OwnedCase implements AutoCloseable {
             c.result.put("errorType",failure.getClass().getSimpleName());
             if(failure instanceof org.testng.SkipException)
                 c.result.put("nativePreparationBlocker",failure.getMessage());
-            c.persist();
+            problem=completeStep(problem,c::persist);
         } finally {
-            try {c.close();}catch(Throwable cleanup){if(problem==null)problem=cleanup;else problem.addSuppressed(cleanup);}
-            c.persist();
+            problem=completeStep(problem,c::close);
+            problem=completeStep(problem,c::persist);
         }
         if(problem instanceof org.testng.SkipException blocked)throw blocked;
         if(problem!=null)throw new AssertionError("Isolated cost case failed: "+name+"; inspect "+c.output.getFileName(),problem);
         if(c.steps.stream().anyMatch(row->"Blocked".equals(row.get("status"))))
             throw new org.testng.SkipException("Scoped numerical checks completed; native actions remain blocked; inspect "+c.output.getFileName());
+    }
+
+    /** Evidence failures must not replace the scenario or cleanup failure. */
+    static Throwable completeStep(Throwable original,AutoCloseable action){
+        try{action.close();}
+        catch(Throwable failure){
+            if(original==null)return failure;
+            if(original!=failure)original.addSuppressed(failure);
+        }
+        return original;
     }
 
     private void open() throws Exception {

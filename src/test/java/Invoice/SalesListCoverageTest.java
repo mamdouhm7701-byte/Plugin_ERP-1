@@ -81,7 +81,8 @@ public final class SalesListCoverageTest extends SalesListActions {
                             return document != null && order.name().equals(document.get("notes"));
                         });
         Assert.assertEquals(page.slDocument().get("dealerId"), data.customer().id());
-        Assert.assertTrue(page.slHasDocumentSaveAction());
+        await().withMessage("Owned order did not expose its save action")
+                .until(d -> page.slHasDocumentSaveAction());
     }
 
     @Test

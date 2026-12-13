@@ -26,6 +26,32 @@ final class ProductRecordList {
         return owner.recordNameInputs();
     }
 
+    void confirmDelete(boolean confirm) {
+        By action = By.cssSelector(confirm ? "button.swal2-confirm" : "button.swal2-cancel");
+        ready.until(
+                browser -> {
+                    var button = ExpectedConditions.elementToBeClickable(action).apply(browser);
+                    if (button == null) return false;
+                    return Boolean.TRUE.equals(
+                            ((JavascriptExecutor) browser)
+                                    .executeScript(
+                                            """
+                            const button = arguments[0];
+                            for (let node = button; node; node = node.parentElement) {
+                                if (node.getAnimations().some(a => a.playState === 'running'
+                                    && Number.isFinite(a.effect?.getComputedTiming().endTime))) return false;
+                                if (node.classList.contains('swal2-container')) break;
+                            }
+                            return true;
+                            """,
+                                            button));
+                });
+        prClick(action);
+        ready.until(
+                ExpectedConditions.invisibilityOfElementLocated(
+                        By.cssSelector(".swal2-container")));
+    }
+
     void prSearch(String name) {
         By locator =
                 By.xpath(

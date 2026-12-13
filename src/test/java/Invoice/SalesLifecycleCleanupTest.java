@@ -8,6 +8,29 @@ import org.testng.annotations.Test;
 
 public class SalesLifecycleCleanupTest {
     @Test
+    public void branchTimeoutDefersOnlyCurrentCleanupPass() {
+        var checks = new java.util.concurrent.atomic.AtomicInteger();
+        var api =
+                new SalesFixtureApi(
+                        new SalesFixtureApiStub().driver(),
+                        "offline",
+                        "branch-test",
+                        () -> {
+                            checks.incrementAndGet();
+                            throw new org.openqa.selenium.TimeoutException("branch unavailable");
+                        });
+        Runnable read = () -> api.call("get", "Customers", java.util.Map.of());
+        api.cleanup(
+                () -> {
+                    Assert.expectThrows(AssertionError.class, read::run);
+                    Assert.expectThrows(AssertionError.class, read::run);
+                });
+        Assert.assertEquals(checks.get(), 1);
+        Assert.expectThrows(org.openqa.selenium.TimeoutException.class, read::run);
+        Assert.assertEquals(checks.get(), 2);
+    }
+
+    @Test
     @Story("مشاركة بيانات الصفحة الثابتة مع عزل الأصناف والعملاء والأرصدة بين الحالات")
     public void pageFixturesAreSharedButCaseBalancesStayIsolated() {
         SalesFixtureApiStub api = new SalesFixtureApiStub();

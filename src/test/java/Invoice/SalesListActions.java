@@ -149,16 +149,22 @@ public abstract class SalesListActions extends SalesScenarioTest {
         verifyDisplayed(a, "0");
         verifyDisplayed(b, "0");
         var list = new InvoicListPage(driver);
-        list.sortInvoiceColumn("الكود", true);
-        Assert.assertTrue(list.isInvoiceColumnSorted("الكود", true));
-        page.slWaitListIds(Set.of(a.id(), b.id()));
-        verifyDisplayed(a, "0");
-        verifyDisplayed(b, "0");
-        list.sortInvoiceColumn("الكود", false);
-        Assert.assertTrue(list.isInvoiceColumnSorted("الكود", false));
-        page.slWaitListIds(Set.of(a.id(), b.id()));
-        verifyDisplayed(a, "0");
-        verifyDisplayed(b, "0");
+        for (boolean ascending : new boolean[] {true, false}) {
+            list.sortInvoiceColumn("الكود", ascending);
+            page.slWaitListIds(Set.of(a.id(), b.id()));
+            new org.openqa.selenium.support.ui.WebDriverWait(
+                            driver, java.time.Duration.ofSeconds(30))
+                    .ignoring(org.openqa.selenium.StaleElementReferenceException.class)
+                    .withMessage(
+                            "Sales codes did not settle in requested order, ascending=" + ascending)
+                    .until(
+                            d ->
+                                    list.getInvoiceColumnValues("الكود").size() == 2
+                                            && list.isInvoiceColumnSorted("الكود", ascending));
+            page.slWaitListIds(Set.of(a.id(), b.id()));
+            verifyDisplayed(a, "0");
+            verifyDisplayed(b, "0");
+        }
     }
 
     protected void clearingCodeRestoresOwnCustomerScope() {

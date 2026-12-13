@@ -41,10 +41,10 @@ export function RunList({ runs, actions }: { runs: RunState[]; actions?: History
               <small>{new Date(entry.recordedAt).toLocaleString("ar-EG")}</small>
             )}
             {actions && entry.countsAvailable && (
-              <small>{entry.passed} ناجح · {entry.failed} فشل · {entry.skipped} متخطّى</small>
+              <small>إجمالي النتائج {(entry.passed ?? 0) + (entry.failed ?? 0) + (entry.skipped ?? 0)} · {entry.passed} ناجح · {entry.failed} فشل · {entry.skipped} متخطّى</small>
             )}
             {actions && entry.totalCases !== undefined && (
-              <small>{entry.totalCases} إجمالي الحالات · {entry.remainingCases ?? "—"} متبقي</small>
+              <small>{entry.totalCases} اختبار مخطط · {entry.remainingCases ?? "—"} بلا نتيجة</small>
             )}
             {entry.problem && <small>{entry.problem}</small>}
           </div>

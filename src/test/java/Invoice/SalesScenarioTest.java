@@ -82,6 +82,10 @@ public abstract class SalesScenarioTest extends BaseTest {
         return ownItem(1);
     }
 
+    BigDecimal stockBalance(Map<String, Object> stored, int index) {
+        return number(TestSupport.FixtureStockBalance.read(stored, () -> data.store(index).id()));
+    }
+
     protected List<Integer> initialBalanceStores() {
         return List.of(1, 2);
     }
@@ -140,7 +144,11 @@ public abstract class SalesScenarioTest extends BaseTest {
             awaitOwnedStock(
                     beforeFunding.subtract(new BigDecimal("3")), "Funding invoice stock effect");
         }
-        for (int i : initialBalanceStores()) initialBalances.put(i, number(data.balance(item, i)));
+        var stores = initialBalanceStores();
+        if (!stores.isEmpty()) {
+            var stored = data.read(item);
+            for (int i : stores) initialBalances.put(i, stockBalance(stored, i));
+        }
         page.slCapture(marker, data.store(1).id(), item.id(), kind().endpoint);
         page.slChoose("المخزن", data.store(1).name());
         if (kind() != SalesDocumentKind.QUOTATION)
@@ -289,38 +297,12 @@ public abstract class SalesScenarioTest extends BaseTest {
         if (kind() == SalesDocumentKind.INVOICE) expected = expected.subtract(qty);
         else if (kind() == SalesDocumentKind.RETURN) expected = expected.add(qty);
         final BigDecimal balance = expected;
-        awaitOwnedStock(balance, "Sales document stock effect");
-        sameNumber(data.balance(item, 2), initialBalances.get(2).toPlainString());
+        var stored = awaitOwnedStock(balance, "Sales document stock effect");
+        sameNumber(stockBalance(stored, 2), initialBalances.get(2).toPlainString());
     }
 
-    protected void awaitOwnedStock(BigDecimal expected, String reason) {
-        var actual = new java.util.concurrent.atomic.AtomicReference<BigDecimal>();
-        try {
-            new WebDriverWait(driver, Duration.ofSeconds(30))
-                    .until(
-                            d -> {
-                                actual.set(number(data.balance(item, 1)));
-                                return actual.get().compareTo(expected) == 0;
-                            });
-        } catch (TimeoutException failure) {
-            Allure.addAttachment(
-                    "Owned stock evidence",
-                    "application/json",
-                    new org.json.JSONObject(
-                                    SalesTestData.fields(
-                                            "reason",
-                                            reason,
-                                            "expected",
-                                            expected,
-                                            "actual",
-                                            actual.get(),
-                                            "document",
-                                            page.slDocument()))
-                            .toString(),
-                    ".json");
-            throw new AssertionError(
-                    reason + ": expected " + expected + ", actual " + actual.get(), failure);
-        }
+    protected Map<String, Object> awaitOwnedStock(BigDecimal expected, String reason) {
+        return new SalesPersistenceChecks(this).awaitStock(expected, reason);
     }
 
     @AfterMethod(alwaysRun = true)

@@ -28,7 +28,7 @@ public final class SalesCreatePricePolicyTest extends SalesScenarioTest {
             boolean minimum) {
         @Override
         public String toString() {
-            return id + "-" + price;
+            return id + "-" + price + (id.equals("P-01") && permission ? "-permitted" : "");
         }
     }
 
@@ -83,6 +83,11 @@ public final class SalesCreatePricePolicyTest extends SalesScenarioTest {
         page.slQuantity(item.name(), "1");
         page.slSetLine(item.name(), "السعر", recipe.price());
         page.slWaitNet(salesNet(recipe.price()));
+        var draft = firstLine(page.slDocument());
+        Assert.assertEquals(draft.get("itemId"), item.id());
+        Assert.assertEquals(draft.get("unitId"), data.unit(majorUnit ? 2 : 1).id());
+        sameNumber(draft.get("quantity"), "1");
+        sameNumber(draft.get("price"), recipe.price());
         Allure.label("sheetCase", recipe.id());
         Allure.addAttachment("Price expectation", recipe + "; accepted=" + recipe.accepted());
         if (recipe.accepted()) {

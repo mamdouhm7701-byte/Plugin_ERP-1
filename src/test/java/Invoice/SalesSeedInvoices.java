@@ -17,7 +17,27 @@ final class SalesSeedInvoices {
 
     Record create(
             int index, String type, String date, String quantity, String paid, Record salesAgent) {
-        Record item = data.item(1), customer = data.customer();
+        return create(index, type, date, quantity, paid, salesAgent, data.item(1));
+    }
+
+    Record forList(int index, String type, String date, String quantity, String paid) {
+        return forList(index, type, date, quantity, paid, data.agent());
+    }
+
+    Record forList(
+            int index, String type, String date, String quantity, String paid, Record salesAgent) {
+        return create(index, type, date, quantity, paid, salesAgent, data.itemInPrimaryStore());
+    }
+
+    private Record create(
+            int index,
+            String type,
+            String date,
+            String quantity,
+            String paid,
+            Record salesAgent,
+            Record item) {
+        Record customer = data.customer();
         java.math.BigDecimal qty = new java.math.BigDecimal(quantity),
                 total = qty.multiply(new java.math.BigDecimal("100")),
                 amount = new java.math.BigDecimal(paid);

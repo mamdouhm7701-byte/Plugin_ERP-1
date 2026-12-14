@@ -23,8 +23,8 @@ public final class MainLedgerReportSuiteSelectionTest {
                             .map(org.testng.xml.XmlInclude::getName)
                             .toList(),
                     List.of(
-                            "detailedMainLedgerShowsPostedChildAndIndependentBalance",
-                            "totalMainLedgerShowsPostedChildAndIndependentBalance"));
+                            "detailedMainLedgerShowsOnlyPostedTotals",
+                            "totalMainLedgerShowsOnlyPostedTotals"));
         }
     }
 

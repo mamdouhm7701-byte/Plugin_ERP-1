@@ -92,36 +92,15 @@ public final class FinancialStatementReportContentTest extends SalesScenarioTest
     }
 
     @Test
-    public void incomeStatementRevenueParentEqualsOnlyItsOwnPostedChild() throws Exception {
+    public void incomeStatementShowsPostedRevenueLeafWithoutParent() throws Exception {
         var cells = read("incomeStatementReport", "تقرير قائمة الدخل", "استعراض", false);
         account(cells, statement.revenue, statement.expected.amount("revenue"));
-        Assert.assertTrue(
+        Assert.assertFalse(
                 StatementReportAssertions.containsAccount(cells, statement.revenueParent.name()),
-                "قائمة الدخل لا تعرض حساب الإيراد الرئيسي المحفوظ رغم ظهور ابنه المرحل وإظهار"
-                        + " الأرصدة الصفرية؛ الكود "
-                        + statement.revenueParent.code());
-        Allure.step(
-                "مراجعة الحساب الرئيسي "
-                        + statement.revenueParent.name()
-                        + " كوده "
-                        + statement.revenueParent.code()
-                        + "؛ المتوقع "
-                        + statement.expected.amount("revenue"));
-        String actual =
-                StatementReportAssertions.accountValue(
-                        cells, statement.revenueParent.name(), statement.revenueParent.code());
-        try {
-            TestSupport.DecimalAmountAssertions.amount(
-                    actual, statement.expected.amount("revenue").toPlainString());
-        } catch (AssertionError mismatch) {
-            throw new AssertionError(
-                    "إجمالي حساب إيراد المبيعات الرئيسي في قائمة الدخل لا يساوي إيراد ابنه المرحل"
-                            + " قبل الضريبة؛ المتوقع "
-                            + statement.expected.amount("revenue")
-                            + "، الفعلي "
-                            + actual,
-                    mismatch);
-        }
+                "لا تعرض قائمة الدخل صف حساب الإيراد الرئيسي");
+        Assert.assertFalse(
+                StatementReportAssertions.containsAccount(cells, statement.revenueParent.code()),
+                "لا تعرض قائمة الدخل كود حساب الإيراد الرئيسي");
     }
 
     @DataProvider

@@ -1,5 +1,7 @@
 # Business rules and expectation register
 
+**2026-12-14** Owner confirmed both accountStatementMain buttons show totals only. Verify posted debit, credit and balance without child account rows. The standard ledger retains its child check. Income statements show leaf accounts only.
+
 Revision 1, 2026-11-01. SRC describes the automation client, TEST describes existing expectations, DOC records prior documentation. No LIVE verification occurred. These are existing contracts/evidence, not newly approved feature requirements or jurisdiction-wide accounting/tax guidance.
 
 | ID | Existing rule/expectation | Provenance and limits |

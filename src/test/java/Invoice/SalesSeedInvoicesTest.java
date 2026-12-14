@@ -8,6 +8,23 @@ import org.testng.annotations.Test;
 
 public final class SalesSeedInvoicesTest {
     @Test
+    public void listDocumentsUseOnlyPrimaryStoreAndCleanUp() {
+        var api = new SalesFixtureApiStub();
+        try (SalesTestData data = new SalesTestData(api.driver())) {
+            data.beginScenario();
+            var factory = new SalesSeedInvoices(data);
+            var first = factory.forList(1, "Sales", "2026-01-01", "1", "0");
+            var second = factory.forList(2, "SalesOrder", "2026-01-01", "1", "0");
+            Assert.assertNotEquals(first.id(), second.id());
+            Assert.assertEquals(
+                    api.records.keySet().stream().filter(k -> k.startsWith("Stores-")).count(), 1L);
+            Assert.assertEquals(
+                    ((List<?>) data.itemInPrimaryStore().values().get("stores")).size(), 1);
+        }
+        Assert.assertTrue(api.records.isEmpty());
+    }
+
+    @Test
     public void preparesIndependentCreditAndPaidDocumentsWithExactFixtureValues() {
         SalesFixtureApiStub api = new SalesFixtureApiStub();
         try (SalesTestData data = new SalesTestData(api.driver())) {

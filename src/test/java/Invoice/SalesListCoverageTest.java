@@ -54,7 +54,7 @@ public final class SalesListCoverageTest extends SalesListActions {
     @Story("إلغاء حذف أمر البيع من الاستعراض يبقي الصف والمستند")
     public void cancellingOrderDeletionFromListKeepsTheOrder() {
         var invoice = seed(1);
-        var order = data.seedInvoice(2, "SalesOrder", seedDate, "1", "0");
+        var order = new SalesSeedInvoices(data).forList(2, "SalesOrder", seedDate, "1", "0");
         selectOwnedRow(order);
         clickRowAction(order, "button[data-action-type='delete']");
         await().until(ExpectedConditions.elementToBeClickable(By.cssSelector(".swal2-cancel")))
@@ -71,7 +71,7 @@ public final class SalesListCoverageTest extends SalesListActions {
     @Story("فتح أمر البيع من صفه يعرض نفس الأمر القابل للتعديل")
     public void editActionOpensTheSelectedOwnedOrder() {
         seed(1);
-        var order = data.seedInvoice(2, "SalesOrder", seedDate, "1", "0");
+        var order = new SalesSeedInvoices(data).forList(2, "SalesOrder", seedDate, "1", "0");
         selectOwnedRow(order);
         clickRowAction(order, "button[data-action-type='edit']:has(svg.feather-edit)");
         await().until(ExpectedConditions.urlContains("/edit/" + order.id()));
@@ -89,7 +89,7 @@ public final class SalesListCoverageTest extends SalesListActions {
     @Story("تأكيد حذف أمر البيع يزيل الأمر المحدد فقط من الاستعراض")
     public void confirmingOrderDeletionFromListRemovesOnlyTheOrder() {
         var invoice = seed(1);
-        var order = data.seedInvoice(2, "SalesOrder", seedDate, "1", "0");
+        var order = new SalesSeedInvoices(data).forList(2, "SalesOrder", seedDate, "1", "0");
         selectOwnedRow(order);
         clickRowAction(order, "button[data-action-type='delete']");
         await().until(ExpectedConditions.elementToBeClickable(By.cssSelector(".swal2-confirm")))
@@ -131,7 +131,9 @@ public final class SalesListCoverageTest extends SalesListActions {
         String customerName = data.customer().name();
         clickRowAction(invoice, "button:has(svg.feather-printer)");
         page.slVerifyPrintedReport(
-                main, data.item(1).name(), () -> page.AssertTextInReport(customerName));
+                main,
+                data.itemInPrimaryStore().name(),
+                () -> page.AssertTextInReport(customerName));
         page.slWaitListIds(Set.of(invoice.id()));
     }
 

@@ -8,6 +8,47 @@ import org.testng.annotations.Test;
 
 public class SalesLifecycleCleanupTest {
     @Test
+    public void onlySettledBusinessRejectionsEndTheSaveWaitEarly() {
+        var response = new org.json.JSONObject().put("pending", 0).put("saved", 0);
+        var errors = new org.json.JSONArray();
+        response.put("errors", errors);
+        Assert.assertFalse(SalesPersistenceChecks.rejected(response, 0));
+        errors.put("unavailable");
+        Assert.assertFalse(SalesPersistenceChecks.rejected(response, 0));
+        errors.put("{errors:[{code:'CustomerCreditLimitExceeded'}]}");
+        Assert.assertTrue(SalesPersistenceChecks.rejected(response, 0));
+        Assert.assertFalse(SalesPersistenceChecks.rejected(response.put("pending", 1), 0));
+        Assert.assertFalse(
+                SalesPersistenceChecks.rejected(response.put("pending", 0).put("saved", 1), 0));
+    }
+
+    @Test
+    public void pricePolicyRowsKeepDistinctReportNames() {
+        var rows = new SalesCreatePricePolicyTest().prices();
+        var names = new java.util.HashSet<String>();
+        for (var row : rows) Assert.assertTrue(names.add(row[0].toString()), row[0].toString());
+        Assert.assertEquals(names.size(), 16);
+    }
+
+    @Test
+    public void stockCheckUsesOneFreshItemResponseForBothStores() {
+        var api = new SalesFixtureApiStub();
+        try (SalesTestData data = new SalesTestData(api.driver())) {
+            var harness = new SalesScenarioTest() {};
+            harness.data = data;
+            harness.item = data.item(1);
+            harness.initialBalances.put(1, new java.math.BigDecimal("1000"));
+            harness.initialBalances.put(2, java.math.BigDecimal.ZERO);
+            int before = api.itemReads;
+            harness.assertStock("0");
+            Assert.assertEquals(api.itemReads - before, 1);
+            harness.initialBalances.put(2, java.math.BigDecimal.ONE);
+            Assert.expectThrows(AssertionError.class, () -> harness.assertStock("0"));
+            Assert.assertEquals(api.itemReads - before, 2);
+        }
+    }
+
+    @Test
     public void branchTimeoutDefersOnlyCurrentCleanupPass() {
         var checks = new java.util.concurrent.atomic.AtomicInteger();
         var api =

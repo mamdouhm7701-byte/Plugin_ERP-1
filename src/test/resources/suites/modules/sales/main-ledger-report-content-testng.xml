@@ -9,8 +9,8 @@
         <classes>
             <class name="Invoice.MainLedgerReportContentTest">
                 <methods>
-                    <include name="detailedMainLedgerShowsPostedChildAndIndependentBalance" />
-                    <include name="totalMainLedgerShowsPostedChildAndIndependentBalance" />
+                    <include name="detailedMainLedgerShowsOnlyPostedTotals" />
+                    <include name="totalMainLedgerShowsOnlyPostedTotals" />
                 </methods>
             </class>
         </classes>

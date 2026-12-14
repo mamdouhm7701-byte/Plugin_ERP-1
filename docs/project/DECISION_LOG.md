@@ -1,5 +1,11 @@
 # Decisions, risks and open questions
 
+**2026-12-14** Retire ACC-LEDGER-001/002 and ACC-REPORT-002 from active classification. Historical ACC-REPORT-001 also assumes a visible income parent and is superseded. Missing totals remain failures.
+
+## 2026-12-13 — Sales verification and fixture performance
+
+Use the existing primary-store fixture only for list and read-only report data that never use a control store. Preserve ordinary two-store sales, exact worker eligibility, ownership and recovery. Read both store balances from a single fresh item response at each checkpoint. Keep the sales-card assertion in its dedicated case so unrelated cards can be evaluated independently. Check item exemption specifically under ITEM_BASED, retaining independent tax and total expectations. Do not classify a saved price of 100 as an unauthorized sale at 101. Do not grant broader permissions, change report semantics or infer that missing baseline rows prove filter defects.
+
 ## 2026-12-10 — Cost GitHub automation-only repair
 
 Owner explicitly scoped repair to QA automation and retained application bugs. Preserve CV2-051/CV2-075 and unresolved CV2-137 expectations; do not bypass native unavailable actions, retry uncertain writes or recover hosted-run journals. CostV2OwnedCase finalization now retains primary failures when evidence writing also fails. Prior cleanup/authentication/outward provenance repairs already exist at HEAD 8bfe9a8b. Offline verification only; no application code, live execution, commit, push or CI dispatch. See COST_SALES_RETURNS_GITHUB_TRIAGE_20261207.md and SYNC_STATE.json for final verification.

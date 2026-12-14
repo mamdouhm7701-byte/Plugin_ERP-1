@@ -236,6 +236,10 @@ public class SalesModulePage extends AbstractForSales {
         saveCapture.slSettled();
     }
 
+    public String slSaveFeedback() {
+        return saveCapture.saveFeedback();
+    }
+
     public String slSaveErrors() {
         return saveCapture.slSaveErrors();
     }

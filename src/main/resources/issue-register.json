@@ -729,13 +729,13 @@
       "إجمالي حساب إيراد المبيعات الرئيسي في قائمة الدخل لا يساوي إيراد ابنه المرحل قبل الضريبة"
     ],
     "rule": "الحساب الرئيسي للإيراد يجمع رصيد ابنه الخاص بالإيراد، ولا يستبدله بصافي الربح بعد تكلفة تتبع حسابًا رئيسيًا آخر.",
-    "state": "OPEN",
+    "state": "RETIRED",
     "ticket": "",
     "fixedIn": "",
     "verifiedIn": "",
-    "notes": "مؤكد في Public/NetBased/Continuous بكمية3 وسعر100 وتكلفة80: الفرعي -300، الرئيسي -60، وصافي الربح -60. أكواد الحسابات وطبيعتها وتأثيرها تحقق منها بعد الحفظ، والقراءة تحافظ على النص المنسق. الدليل docs/testing/evidence/statement-account-validation-continuous-native-2026-11-02.json. لم تختبر كل التركيبات بعد.",
+    "notes": "Retired by owner clarification 2026-12-14. Historical evidence only. مؤكد في Public/NetBased/Continuous بكمية3 وسعر100 وتكلفة80: الفرعي -300، الرئيسي -60، وصافي الربح -60. أكواد الحسابات وطبيعتها وتأثيرها تحقق منها بعد الحفظ، والقراءة تحافظ على النص المنسق. الدليل docs/testing/evidence/statement-account-validation-continuous-native-2026-11-02.json. لم تختبر كل التركيبات بعد.",
     "kind": "APPLICATION_DEFECT",
-    "confirmed": true
+    "confirmed": false
   },
   {
     "id": "ACC-REPORT-002",
@@ -744,13 +744,13 @@
       "قائمة الدخل لا تعرض حساب الإيراد الرئيسي المحفوظ رغم ظهور ابنه المرحل وإظهار الأرصدة الصفرية"
     ],
     "rule": "عند إظهار الأرصدة الصفرية تعرض قائمة الدخل حساب الإيراد الرئيسي المحفوظ بتأثير قائمة الدخل مع حسابه الفرعي المرحل.",
-    "state": "OPEN",
+    "state": "RETIRED",
     "ticket": "",
     "fixedIn": "",
     "verifiedIn": "",
-    "notes": "تكرر غياب الرئيسي في فروع مستقلة مع نجاح صف ابنه. فحص DOM وصورة صفحة التقرير أثبتا غياب الاسم والكود عن التقرير المرسوم، وليس فقد النص المنسق في القارئ. تحقق نوع وطبيعة وتأثير الحساب والأبوة بعد الحفظ. الدليل statement-parent-rendering-native-2026-11-02.json. لا يصنف غياب صف عام أو خطأ محدد آخر تلقائيًا.",
+    "notes": "Retired by owner clarification 2026-12-14. Historical evidence only. تكرر غياب الرئيسي في فروع مستقلة مع نجاح صف ابنه. فحص DOM وصورة صفحة التقرير أثبتا غياب الاسم والكود عن التقرير المرسوم، وليس فقد النص المنسق في القارئ. تحقق نوع وطبيعة وتأثير الحساب والأبوة بعد الحفظ. الدليل statement-parent-rendering-native-2026-11-02.json. لا يصنف غياب صف عام أو خطأ محدد آخر تلقائيًا.",
     "kind": "APPLICATION_DEFECT",
-    "confirmed": true
+    "confirmed": false
   },
   {
     "id": "POS-CREDIT-001",
@@ -821,14 +821,14 @@
       "MAIN_LEDGER_POSTED_CHILD_MISSING:"
     ],
     "rule": "Main-account ledger must include its posted child account with independent debit/credit/balance; unposted documents excluded.",
-    "state": "OPEN",
+    "state": "RETIRED",
     "ticket": "",
     "fixedIn": "",
     "verifiedIn": "",
-    "notes": "Public/NetBased/Continuous native2Nov: same child account appears in standard ledger with debit345 credit0 balance345. Main ledger detail and total both omit it despite selected parent code verified in outgoing report filters. Posted3unit invoice and unposted1unit invoice same customer. Two failed view acceptance cases share MAIN_LEDGER_CHILD_FILTER cause group; no claim of2distinct root causes. Original raw failures preserved; guarded classification replay pending.",
+    "notes": "Retired by owner clarification 2026-12-14. Historical evidence only. Public/NetBased/Continuous native2Nov: same child account appears in standard ledger with debit345 credit0 balance345. Main ledger detail and total both omit it despite selected parent code verified in outgoing report filters. Posted3unit invoice and unposted1unit invoice same customer. Two failed view acceptance cases share MAIN_LEDGER_CHILD_FILTER cause group; no claim of2distinct root causes. Original raw failures preserved; guarded classification replay pending.",
     "causeGroup": "MAIN_LEDGER_CHILD_FILTER",
     "kind": "APPLICATION_DEFECT",
-    "confirmed": true
+    "confirmed": false
   },
   {
     "id": "ACC-LEDGER-002",
@@ -837,14 +837,14 @@
       "MAIN_LEDGER_POSTED_CHILD_MISSING:"
     ],
     "rule": "Main-account ledger must include its posted child account with independent debit/credit/balance; unposted documents excluded.",
-    "state": "OPEN",
+    "state": "RETIRED",
     "ticket": "",
     "fixedIn": "",
     "verifiedIn": "",
-    "notes": "Public/NetBased/Continuous native2Nov: same child account appears in standard ledger with debit345 credit0 balance345. Main ledger detail and total both omit it despite selected parent code verified in outgoing report filters. Posted3unit invoice and unposted1unit invoice same customer. Two failed view acceptance cases share MAIN_LEDGER_CHILD_FILTER cause group; no claim of2distinct root causes. Original raw failures preserved; guarded classification replay pending.",
+    "notes": "Retired by owner clarification 2026-12-14. Historical evidence only. Public/NetBased/Continuous native2Nov: same child account appears in standard ledger with debit345 credit0 balance345. Main ledger detail and total both omit it despite selected parent code verified in outgoing report filters. Posted3unit invoice and unposted1unit invoice same customer. Two failed view acceptance cases share MAIN_LEDGER_CHILD_FILTER cause group; no claim of2distinct root causes. Original raw failures preserved; guarded classification replay pending.",
     "causeGroup": "MAIN_LEDGER_CHILD_FILTER",
     "kind": "APPLICATION_DEFECT",
-    "confirmed": true
+    "confirmed": false
   },
   {
     "id": "STORE-REPORT-001",

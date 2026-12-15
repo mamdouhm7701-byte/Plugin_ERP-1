@@ -139,6 +139,84 @@ public final class GitHubBusinessRunTest {
     }
 
     @Test
+    public void githubResolvesSalesReturnsOnBothEnvironments() {
+        String path = "suites/modules/sales/sales-return-testng.xml";
+        for (String environment : List.of("Cloud", "Test")) {
+            for (String input :
+                    List.of(
+                            path,
+                            "sales-return-testng.xml",
+                            "src/test/resources/" + path,
+                            ".\\src\\test\\resources\\" + path.replace('/', '\\'),
+                            "suites/modules/sales/linked-sales-return-testng.xml")) {
+                var env = settings();
+                var options = new JSONObject(env.get("ERP_RUN_OPTIONS"));
+                options.put("environment", environment)
+                        .put("suite", "Custom XML")
+                        .put("xml_path", input);
+                env.put("ERP_RUN_OPTIONS", options.toString());
+                var choice = GitHubBusinessRun.selection(env);
+                try {
+                    Assert.assertEquals(choice.level(), "XML:" + path);
+                    Assert.assertEquals(
+                            choice.target().description().get("environment"), environment);
+                } finally {
+                    choice.target().clearSecrets();
+                }
+            }
+        }
+    }
+
+    @Test
+    public void githubRejectsAmbiguousUnsafeAndIsolatedNames() {
+        for (String input :
+                List.of(
+                        "",
+                        "all-testng.xml",
+                        "missing-testng.xml",
+                        "../sales-return-testng.xml",
+                        "suites/modules/sales/../sales/sales-return-testng.xml",
+                        "ci-testng.xml",
+                        "01-purchases-testng.xml",
+                        "src/test/resources/CostCalculationV2/suites/01-purchases-testng.xml",
+                        "sales-return-testng.xml|smoke-testng.xml",
+                        "sales-return-testng.xml|",
+                        "sales-return-testng.xml|hr-regression-testng.xml"))
+            Assert.expectThrows(
+                    IllegalArgumentException.class, () -> GitHubBusinessRun.suitePath(input));
+        Assert.assertEquals(
+                GitHubBusinessRun.suitePath("suites/modules/sales/all-testng.xml"),
+                "suites/modules/sales/all-testng.xml");
+        Assert.assertEquals(
+                GitHubBusinessRun.suitePath("smoke-testng.xml"), "suites/levels/smoke-testng.xml");
+    }
+
+    @Test
+    public void githubKeepsCombinedErpScreensAndDropsDuplicateSelections() {
+        String sales = "suites/modules/sales/sales-return-testng.xml";
+        String bank = "suites/modules/basic-data/bank-testng.xml";
+        Assert.assertEquals(
+                GitHubBusinessRun.suitePath(
+                        "sales-return-testng.xml | src/test/resources/" + bank + "|" + sales),
+                sales + "|" + bank);
+    }
+
+    @Test
+    public void githubReportsOnlySafeAuthenticationCauses() throws Exception {
+        var constructor =
+                Plugin_ERP.Util.ApiLoginFailure.class.getDeclaredConstructor(
+                        String.class, int.class, String.class);
+        constructor.setAccessible(true);
+        var login = constructor.newInstance("REJECTED", 0, "No HTTP response");
+        Assert.assertEquals(
+                GitHubBusinessRun.failureReason(new IllegalStateException("private", login)),
+                login.getMessage());
+        Assert.assertFalse(
+                GitHubBusinessRun.failureReason(new IllegalStateException("private"))
+                        .contains("private"));
+    }
+
+    @Test
     public void customSelectionAcceptsOnlyOrganizedErpScreenScope() {
         var env = settings();
         var options = new JSONObject(env.get("ERP_RUN_OPTIONS"));

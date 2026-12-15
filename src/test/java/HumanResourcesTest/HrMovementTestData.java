@@ -94,7 +94,7 @@ final class HrMovementTestData implements AutoCloseable {
         return create(
                 HrMovementRecords.Kind.ADVANCE,
                 employee,
-                Map.ofEntries(
+                Map.<String, Object>ofEntries(
                         Map.entry("departmentId", employee.values().get("departmentId")),
                         Map.entry("transactionDate", "2026-01-01"),
                         Map.entry("fromMonth", "1"),
@@ -121,7 +121,7 @@ final class HrMovementTestData implements AutoCloseable {
         return create(
                 HrMovementRecords.Kind.ADJUSTMENT,
                 employee,
-                Map.ofEntries(
+                Map.<String, Object>ofEntries(
                         Map.entry("salaryItemId", item.id()),
                         Map.entry("itemType", type),
                         Map.entry("nature", nature),

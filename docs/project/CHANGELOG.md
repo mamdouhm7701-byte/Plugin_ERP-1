@@ -1,5 +1,7 @@
 # Project knowledge changelog
 
+**2026-12-15** Reviewed five December 14 runs. Test 49306820490 and 49307284394 rejected XML inputs, 49309093432 failed Java type inference and 49310322724 stopped at authentication without a recorded HTTP status. Cloud 49234711155 completed cleanup with 279 passed, 24 failed and one skipped. Updated GitHub selection, HR map typing and safe nested login reporting. No live rerun.
+
 ## 2026-12-10 — Cost GitHub automation failure preservation
 
 Reviewed existing GitHub Cost repairs and added failure-safe CostV2OwnedCase evidence/finalization handling. Result-file failures no longer replace original scenario/cleanup causes; subsequent failures remain suppressed and finalization continues. Added three offline regression contracts to the existing Cost local suite. Application discrepancies and retained journals are unchanged. Current HEAD 8bfe9a8b, historical baseline unchanged; verification results are in SYNC_STATE.json. No live execution or publication.

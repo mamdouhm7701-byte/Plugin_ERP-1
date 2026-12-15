@@ -1,5 +1,7 @@
 # Decisions, risks and open questions
 
+**2026-12-15** Resolve GitHub XML names only against published catalogue entries and approved HR suites. Require paths for ambiguous names, preserve combined ERP screens, keep exact isolated Cost routing and do not expose arbitrary exception messages. No change to business assertions or cleanup.
+
 ## 2026-12-10 — Cost GitHub automation-only repair
 
 Owner explicitly scoped repair to QA automation and retained application bugs. Preserve CV2-051/CV2-075 and unresolved CV2-137 expectations; do not bypass native unavailable actions, retry uncertain writes or recover hosted-run journals. CostV2OwnedCase finalization now retains primary failures when evidence writing also fails. Prior cleanup/authentication/outward provenance repairs already exist at HEAD 8bfe9a8b. Offline verification only; no application code, live execution, commit, push or CI dispatch. See COST_SALES_RETURNS_GITHUB_TRIAGE_20261207.md and SYNC_STATE.json for final verification.

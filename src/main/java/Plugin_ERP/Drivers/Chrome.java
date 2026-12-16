@@ -15,6 +15,26 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.remote.RemoteWebDriver;
 
 public class Chrome extends AbstractDriver {
+    static String testApiRule(
+            Map<String, String> env, String environment, String tenant, String url) {
+        String ip = env.getOrDefault("ERP_TESTURL_API_IPV4", "");
+        if (ip.isBlank()
+                || !"true".equals(env.get("GITHUB_ACTIONS"))
+                || !"github-hosted".equals(env.get("RUNNER_ENVIRONMENT"))
+                || !"Test".equals(environment)
+                || !"TestURL".equals(tenant)) return "";
+        var host = java.net.URI.create(url).getHost();
+        if (host == null
+                || !host.matches("[a-zA-Z0-9.-]+")
+                || !ip.matches("[0-9]{1,3}(\\.[0-9]{1,3}){3}"))
+            throw new IllegalArgumentException("Invalid Test API host mapping");
+        for (String octet : ip.split("\\.")) {
+            if (Integer.parseInt(octet) > 255 || (octet.length() > 1 && octet.startsWith("0")))
+                throw new IllegalArgumentException("Invalid Test API address");
+        }
+        return "--host-resolver-rules=MAP api." + host + " " + ip;
+    }
+
     private ChromeOptions getOptions() { // options
 
         ChromeOptions options = new ChromeOptions();
@@ -43,6 +63,18 @@ public class Chrome extends AbstractDriver {
         String executionType = PropertyReader.getProperty("ExecutionType");
         if ("LocalHeadless".equalsIgnoreCase(executionType)) {
             options.addArguments("--headless=new");
+            if (!System.getenv().getOrDefault("ERP_TESTURL_API_IPV4", "").isBlank()) {
+                String rule =
+                        testApiRule(
+                                System.getenv(),
+                                PropertyReader.getProperty("Environment"),
+                                PropertyReader.getProperty("Tenant"),
+                                PropertyReader.getApplicationUrl());
+                if (!rule.isEmpty()) {
+                    options.addArguments(rule);
+                    LogUtils.info("Hosted Test API mapping enabled for this Chrome session");
+                }
+            }
             options.addArguments("--window-size=1920,1080");
         }
         options.setAcceptInsecureCerts(true);

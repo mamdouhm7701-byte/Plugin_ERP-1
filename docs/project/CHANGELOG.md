@@ -1,5 +1,9 @@
 # Project knowledge changelog
 
+**2026-12-16** Hosted 49762033198 reached the login page but Chrome reported NAME_NOT_RESOLVED for the authentication service. Verified the service name against a successful local request. Added an optional exact Chrome mapping for the hosted Test target.
+
+**2026-12-16** Hosted Test run 49630190232 attempts 1–3 stopped before branch creation. The same environment accepted a local login. Added fixed browser error categories and request timing status for hosted authentication failures. Omit the login screenshot on GitHub.
+
 **2026-12-15** Reviewed five December 14 runs. Test 49306820490 and 49307284394 rejected XML inputs, 49309093432 failed Java type inference and 49310322724 stopped at authentication without a recorded HTTP status. Cloud 49234711155 completed cleanup with 279 passed, 24 failed and one skipped. Updated GitHub selection, HR map typing and safe nested login reporting. No live rerun.
 
 ## 2026-12-10 — Cost GitHub automation failure preservation

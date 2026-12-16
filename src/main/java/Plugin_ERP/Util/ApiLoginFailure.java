@@ -35,6 +35,12 @@ public final class ApiLoginFailure extends IllegalStateException {
                                 || httpStatus >= 500 && httpStatus <= 599);
     }
 
+    public void writeDetails(java.nio.file.Path output) throws java.io.IOException {
+        java.nio.file.Files.writeString(
+                output.resolve("authentication-failure.json"),
+                new org.openqa.selenium.json.Json().toJson(safeDetails()));
+    }
+
     public Map<String, Object> safeDetails() {
         boolean environment = environment(status, httpStatus);
         return Map.of(

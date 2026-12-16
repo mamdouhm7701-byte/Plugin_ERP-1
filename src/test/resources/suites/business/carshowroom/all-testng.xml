@@ -34,6 +34,20 @@
                     <include name="missingNameSearchReturnsNoRecords" />
                 </methods>
             </class>
+            <class name="CoverageTest.CarShowroomCatalogueTest">
+                <methods>
+                    <include name="carColorsEndpointIsReadableAndBlockedMastersAreNotMarkedPassed" />
+                    <include name="concreteCarsMasterMountsOnShowroomWithoutChassisSaleColumns" />
+                    <include name="salesReportsIncludeCarSalesMovementFilters" />
+                    <include name="showroomMenuShowsColorsAndRecordsBlockedMasterLinks" />
+                </methods>
+            </class>
+            <class name="CoverageTest.CarShowroomDocumentColumnsTest">
+                <methods>
+                    <include name="documentShowsChassisColumnsOnlyWhenTheScreenUsesVehicleIdentity" />
+                    <include name="masterFormsOpenWithoutSaving" />
+                </methods>
+            </class>
             <class name="CoverageTest.CarTypesCoverageTest">
                 <methods>
                     <include name="abandoningFormDoesNotSave" />
@@ -76,6 +90,12 @@
                     <include name="exactNameSearchShowsOnlySelectedRecord" />
                     <include name="listMatchesBothOwnedNamesAndCodes" />
                     <include name="missingNameSearchReturnsNoRecords" />
+                </methods>
+            </class>
+            <class name="Invoice.CarShowroomReportContentTest">
+                <methods>
+                    <include name="ownedChassisPurchaseReportMatchesSerialColorDateInvoiceAndPrice" />
+                    <include name="ownedUnsoldChassisBalanceReportMatchesSerialColorAndNewStatus" />
                 </methods>
             </class>
             <class name="Invoice.CarShowroomSalesTest">

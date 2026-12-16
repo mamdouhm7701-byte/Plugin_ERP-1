@@ -22,15 +22,15 @@ public final class BasicDataFixtures implements AutoCloseable {
     }
 
     public static final java.util.Set<String> ALLOWED = BasicDataFixtureEndpoints.ALLOWED;
-    private final java.util.Set<String> reservedNames = new java.util.HashSet<>();
+    final java.util.Set<String> reservedNames = new java.util.HashSet<>();
     private final WebDriver driver;
     private final BasicDataFixturesApi api;
     final TestSupport.FixtureAccountPool accounts = new TestSupport.FixtureAccountPool();
     private final BasicDataFixturesDefinitions definitions = new BasicDataFixturesDefinitions(this);
     private final String suffix;
-    private final TestSupport.FixtureSession session;
-    private final TestSupport.PendingFixtureWrites pendingWrites;
-    private final List<Record> created = new ArrayList<>();
+    final TestSupport.FixtureSession session;
+    final TestSupport.PendingFixtureWrites pendingWrites;
+    final List<Record> created = new ArrayList<>();
     private final Map<String, Record> fixtures = new LinkedHashMap<>();
     private final ReadOnlyMasterFixtures readOnlyMasters = new ReadOnlyMasterFixtures(this);
 
@@ -42,7 +42,7 @@ public final class BasicDataFixtures implements AutoCloseable {
         this(driver, UUID.randomUUID().toString().substring(0, 12));
     }
 
-    private BasicDataFixtures(WebDriver driver, String suffix) {
+    BasicDataFixtures(WebDriver driver, String suffix) {
         this.suffix = suffix;
         this.driver = driver;
         this.session = new TestSupport.FixtureSession(driver);
@@ -119,44 +119,9 @@ public final class BasicDataFixtures implements AutoCloseable {
         return key.startsWith("account-main-pool-") ? key : scenarioScope + key;
     }
 
-    @SuppressWarnings("unchecked")
     public static BasicDataFixtures resume(WebDriver driver, String suffix)
             throws java.io.IOException {
-        if (!suffix.matches("[a-f0-9]{8}-[a-f0-9]{3}"))
-            throw new IllegalArgumentException("Invalid fixture journal ID");
-        var data = new BasicDataFixtures(driver, suffix);
-        var path = java.nio.file.Path.of("target", "basic-data-fixtures", suffix + ".json");
-        if (java.nio.file.Files.exists(path))
-            for (Object value :
-                    new org.json.JSONArray(TestSupport.FixtureJournals.read(path)).toList()) {
-                var row = (Map<String, Object>) value;
-                data.session.verify(row);
-                String endpoint = (String) row.get("endpoint"), name = (String) row.get("name");
-                if (name == null
-                        || (!name.startsWith("QA-BD-") || !name.endsWith("-" + suffix))
-                        || !ALLOWED.contains(endpoint)
-                        || row.get("id") == null
-                        || !(row.get("values") instanceof Map<?, ?>))
-                    throw new AssertionError("Invalid owned fixture journal record");
-                data.reservedNames.add(name);
-                data.created.add(
-                        new Record(
-                                endpoint,
-                                row.get("id"),
-                                name,
-                                (Map<String, Object>) row.get("values")));
-            }
-        var attempts = java.nio.file.Path.of("target", "basic-data-attempts", suffix + ".json");
-        if (java.nio.file.Files.exists(attempts))
-            for (Object value :
-                    new org.json.JSONArray(TestSupport.FixtureJournals.read(attempts)).toList()) {
-                if (!(value instanceof Map<?, ?> row)
-                        || !(row.get("name") instanceof String name)
-                        || !name.endsWith("-" + suffix))
-                    throw new AssertionError("Pending name belongs to another fixture run");
-            }
-        data.pendingWrites.resume(ALLOWED, "QA-BD-");
-        return data;
+        return BasicDataFixtureResume.resume(driver, suffix);
     }
 
     public static Map<String, Object> fields(Object... pairs) {

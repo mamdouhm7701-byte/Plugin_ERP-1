@@ -1,0 +1,1486 @@
+{
+  "updatedAt": "2026-12-16",
+  "head": "9cc0ad07239538086520e1f1885582ecf5f8eb39",
+  "catalogueErpMethods": 1519,
+  "screens": [
+    {
+      "route": "/expense-type",
+      "label": "أنواع المصروفات",
+      "documentedTestClasses": [
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest",
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest",
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.ExpensesTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 17,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/income-type",
+      "label": "أنواع الإيرادات",
+      "documentedTestClasses": [
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest",
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest",
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.RevenuesTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 17,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/banks",
+      "label": "البنوك",
+      "documentedTestClasses": [
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.BankListFilterValuesTest",
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.BankTest",
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 18,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/safes",
+      "label": "الخزن",
+      "documentedTestClasses": [
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest",
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest",
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.CashTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 35,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/areas",
+      "label": "المناطق",
+      "documentedTestClasses": [
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.AreaTest",
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest",
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 25,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/agent-itineraries-status",
+      "label": "حالة خط السير",
+      "documentedTestClasses": [
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest",
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest",
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.RoutLineTest",
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.RouteStatusListValuesTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 17,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/car-colors",
+      "label": "الوان السيارات",
+      "documentedTestClasses": [
+        "CoverageTest.ActivityMasterLifecycleTest",
+        "CoverageTest.ActivitySpecificScreenAccessTest",
+        "CoverageTest.CarColorsBusinessTest",
+        "CoverageTest.CarColorsCoverageTest",
+        "CoverageTest.CarColorsListValuesTest",
+        "CoverageTest.CarShowroomCatalogueTest",
+        "CoverageTest.CarShowroomDocumentColumnsTest",
+        "CoverageTest.PermissionsCoverageTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 15,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/tables",
+      "label": "الطاولات",
+      "documentedTestClasses": [
+        "CoverageTest.TablesCoverageTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 7,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/cars",
+      "label": "السيارات",
+      "documentedTestClasses": [
+        "CoverageTest.ActivityMasterLifecycleTest",
+        "CoverageTest.ConcreteCarsCoverageTest",
+        "CoverageTest.ConcreteCarsListValuesTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 15,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/drivers",
+      "label": "السائقين",
+      "documentedTestClasses": [
+        "CoverageTest.ActivityMasterLifecycleTest",
+        "CoverageTest.ConcreteDriverNatureTest",
+        "CoverageTest.ConcreteDriversCoverageTest",
+        "CoverageTest.ConcreteDriversListValuesTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 18,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/cars-types",
+      "label": "انواع السيارات",
+      "documentedTestClasses": [
+        "CoverageTest.ActivitySpecificScreenAccessTest",
+        "CoverageTest.CarShowroomCatalogueTest",
+        "CoverageTest.CarShowroomDocumentColumnsTest",
+        "CoverageTest.CarTypesCoverageTest",
+        "CoverageTest.CarTypesListValuesTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 14,
+      "functionalCoverage": "BLOCKED_ENDPOINT_IN_CAR_SHOWROOM",
+      "qualificationStatus": "BLOCKED_ENDPOINT_IN_CAR_SHOWROOM",
+      "remainingReview": "Endpoint availability and native expanded-menu access require investigation. Retain recovery journals. No full CRUD/list qualification."
+    },
+    {
+      "route": "/discount-types",
+      "label": "انوع الخصومات",
+      "documentedTestClasses": [
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.DiscountTypeListValuesTest",
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.TaypeOfDiscountTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 7,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/payment-methods",
+      "label": "طرق الدفع",
+      "documentedTestClasses": [
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest",
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest",
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.PaymentTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 18,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/projects",
+      "label": "المشاريع",
+      "documentedTestClasses": [
+        "CoverageTest.ActivityMasterLifecycleTest",
+        "CoverageTest.ConcreteProjectsCoverageTest",
+        "CoverageTest.ConcreteProjectsListValuesTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 15,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/accountGroups",
+      "label": "مجموعات الحسابات",
+      "documentedTestClasses": [
+        "CoverageTest.AccountGroupFilterValuesTest",
+        "CoverageTest.AccountGroupListValuesTest",
+        "CoverageTest.AccountGroupsCoverageTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 12,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/safe-transaction",
+      "label": "إستلام الخزينة",
+      "documentedTestClasses": [
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.TreasuryHandoverTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 3,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/exchange-destinations",
+      "label": "جهات الصرف",
+      "documentedTestClasses": [
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest",
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest",
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.DisEntTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 17,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/customer-discount",
+      "label": "اشعار خصم عميل",
+      "documentedTestClasses": [
+        "FinancialMovementsTest.CustomerDiscountNoticeTest",
+        "FinancialMovementsTest.OtherFinancialListValuesTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 21,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/supplier-discount",
+      "label": "اشعار خصم مورد",
+      "documentedTestClasses": [
+        "FinancialMovementsTest.OtherFinancialListValuesTest",
+        "FinancialMovementsTest.SupplierDiscountNoticeTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 21,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/collection-transactions",
+      "label": "سند قبض عميل",
+      "documentedTestClasses": [
+        "FinancialMovementsTest.CustomerReceiptTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 20,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/payment-transactions",
+      "label": "سند صرف مورد",
+      "documentedTestClasses": [
+        "FinancialMovementsTest.SupplierBillOfExchangeTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 20,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/income-transactions",
+      "label": "حركة الايرادات ",
+      "documentedTestClasses": [
+        "FinancialMovementsTest.FinancialTypedListValuesTest",
+        "FinancialMovementsTest.OtherRevenueMovementTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 19,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/expense-transactions",
+      "label": " حركة المصروفات",
+      "documentedTestClasses": [
+        "FinancialMovementsTest.ExpenseMovementTest",
+        "FinancialMovementsTest.FinancialTypedListValuesTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 21,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/transfers-and-settlements",
+      "label": "تحويلات وتسويات",
+      "documentedTestClasses": [
+        "FinancialMovementsTest.OtherFinancialListValuesTest",
+        "FinancialMovementsTest.TransfersAndSettlementsTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 35,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/shortage-adjustment",
+      "label": "تسوية العجز",
+      "documentedTestClasses": [
+        "StoreTest.ShortageAdjustmentCoverageTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 3,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/orders",
+      "label": " استعراض الأذونات",
+      "documentedTestClasses": [
+        "StoreTest.AdditionOrderTest",
+        "StoreTest.ExchangeOrderTest",
+        "StoreTest.StoreCodeFilterValuesTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 81,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/storage-transfer",
+      "label": "التحويل بين المخازن",
+      "documentedTestClasses": [
+        "StoreTest.StoreCodeFilterValuesTest",
+        "StoreTest.TransBetweenStoreTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 49,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/storage-transfer-acceptance",
+      "label": "نظام الموافقات ",
+      "documentedTestClasses": [
+        "StoreTest.TransferAcceptanceCoverageTest",
+        "StoreTest.TransferAcceptanceDecisionTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 9,
+      "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
+      "qualificationStatus": "PARTIAL_LIVE_QUALIFICATION",
+      "remainingReview": "Accept/reject transitions, status/store/date filters, sorting, export, print and permission boundaries are not qualified by these read-only cases."
+    },
+    {
+      "route": "/damage-adjustment",
+      "label": "تسوية التوالف",
+      "documentedTestClasses": [
+        "StoreTest.DamageAdjustmentTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 23,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/overflow-adjustment",
+      "label": "تسوية الفائض",
+      "documentedTestClasses": [
+        "StoreTest.OverflowAdjustmentCoverageTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 3,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/underReview",
+      "label": "تحت الأجراء",
+      "documentedTestClasses": [
+        "Invoice.UnderReviewCoverageTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 4,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/concrete-under-review",
+      "label": "فاتورة تحت الإجراء خرسانة",
+      "documentedTestClasses": [
+        "Invoice.UnderReviewCoverageTest",
+        "Invoice.ConcreteBlockSystemTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 10,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/sales-order",
+      "label": "امر بيع",
+      "documentedTestClasses": [
+        "Invoice.SalesOrderTest",
+        "Invoice.SalesPlanningListValuesTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 28,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/reservations",
+      "label": "الحجوزات",
+      "documentedTestClasses": [
+        "Invoice.ConcreteStockJourneyTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 3,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/contracts",
+      "label": "إنشاء العقود",
+      "documentedTestClasses": [
+        "Invoice.ConstructionContractConversionTest",
+        "Invoice.ConstructionContractLifecycleTest",
+        "Invoice.ConstructionContractTest",
+        "Invoice.ConstructionContractContentTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 10,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/restaurant-menu",
+      "label": "فاتورة المطعم",
+      "documentedTestClasses": [
+        "SpecialSalesTest.RestaurantAdditionalTaxBoundaryTest",
+        "SpecialSalesTest.RestaurantAdditionalTaxOrderTest",
+        "SpecialSalesTest.RestaurantInvoiceTest",
+        "SpecialSalesTest.RestaurantMinimumAdditionalTaxTest",
+        "SpecialSalesTest.SelectedRestaurantPolicyTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 19,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/point-of-sale",
+      "label": "فاتورة نقاط بيع",
+      "documentedTestClasses": [
+        "SpecialSalesTest.PointOfSaleTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 15,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/point-of-sale-v2",
+      "label": "/point-of-sale-v2",
+      "documentedTestClasses": [],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 0,
+      "functionalCoverage": "REDIRECT_REQUIRES_REVIEW",
+      "qualificationStatus": "REDIRECT_REQUIRES_REVIEW",
+      "remainingReview": "Observed redirect to /point-of-sale; verify whether this is a supported alias before counting it separately."
+    },
+    {
+      "route": "/sales-dashboard",
+      "label": "إحصائيات المبيعات",
+      "documentedTestClasses": [
+        "Invoice.SalesDashboardContentTest",
+        "Invoice.SalesDashboardReturnContentTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 4,
+      "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
+      "qualificationStatus": "PARTIAL_LIVE_QUALIFICATION",
+      "remainingReview": "Other screen functions and policies remain open."
+    },
+    {
+      "route": "/invoice-list",
+      "label": "فاتورة مبيعات",
+      "documentedTestClasses": [
+        "Invoice.SalesListCoverageTest",
+        "Invoice.ConstructionContractContentTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 27,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/invoice",
+      "label": "فاتورة مبيعات",
+      "documentedTestClasses": [
+        "Invoice.CarShowroomSalesTest",
+        "Invoice.SalesInvoiceCoverageTest",
+        "Invoice.SelectedBranchSalesPolicyTest",
+        "Invoice.SalesCreateSheetTest",
+        "Invoice.SalesCreatePricePolicyTest",
+        "Invoice.SalesCreateBalanceTest",
+        "Invoice.SalesCreateCostReadbackTest",
+        "Invoice.SalesCreateCreditLimitTest",
+        "Invoice.SalesCreateSourceTest",
+        "Invoice.SalesCreateWarehouseTest",
+        "Invoice.ConstructionContractContentTest",
+        "Invoice.ConstructionContractGuaranteeDiscountTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 50,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/concrete-sales-invoice",
+      "label": "فاتورة مبيعات خرسانة",
+      "documentedTestClasses": [
+        "Invoice.ConcreteStockJourneyTest",
+        "Invoice.ConcreteBlockSystemTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 9,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/quotation",
+      "label": "عرض سعر",
+      "documentedTestClasses": [
+        "Invoice.QuotationTest",
+        "Invoice.SalesPlanningListValuesTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 26,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/exchange-order",
+      "label": "إذن صرف جديد",
+      "documentedTestClasses": [
+        "StoreTest.ExchangeOrderTest",
+        "Invoice.ConcreteBlockSystemTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 33,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/concrete-exchange-order",
+      "label": "إنشاء تسليم خرسانة",
+      "documentedTestClasses": [
+        "Invoice.ConcreteStockJourneyTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 3,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/return-sales",
+      "label": "مرتجع بيع جديد",
+      "documentedTestClasses": [
+        "Invoice.CarShowroomSalesTest",
+        "Invoice.LinkedSalesReturnTest",
+        "Invoice.SalesReturnTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 31,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/purch-invoice-list",
+      "label": "المشتريات",
+      "documentedTestClasses": [
+        "Purches.PurchaseListCoverageTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 10,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/purch-invoice",
+      "label": "فاتورة مشتريات",
+      "documentedTestClasses": [
+        "Purches.PurchaseDocumentListValuesTest",
+        "Purches.PurchaseInvoiceCoverageTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 22,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/purchase-dashboard",
+      "label": "إحصائيات المشتريات",
+      "documentedTestClasses": [
+        "Purches.PurchaseDashboardContentTest",
+        "Purches.PurchaseDashboardReturnContentTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 4,
+      "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
+      "qualificationStatus": "PARTIAL_LIVE_QUALIFICATION",
+      "remainingReview": "Other screen functions and policies remain open."
+    },
+    {
+      "route": "/purchOrder",
+      "label": "امر شراء",
+      "documentedTestClasses": [
+        "Purches.PurchaseDocumentListValuesTest",
+        "Purches.PurchaseOrderCoverageTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 22,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/return-purch",
+      "label": "مرتجع مشتريات جديد",
+      "documentedTestClasses": [
+        "Purches.PurchaseDocumentListValuesTest",
+        "Purches.PurchaseLinkedCoverageTest",
+        "Purches.PurchaseReturnCoverageTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 25,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/",
+      "label": "الصفحة الرئيسية",
+      "documentedTestClasses": [
+        "Invoice.HomeDashboardContentTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 2,
+      "functionalCoverage": "APPLICATION_FINANCIAL_DISCREPANCY_CONFIRMED",
+      "qualificationStatus": "APPLICATION_FINANCIAL_DISCREPANCY_CONFIRMED",
+      "remainingReview": "Application financial discrepancy unresolved. Original run remains failed/broken with cleaned:false; exact later cleanup succeeded. Other Home cards and charts/period/permission variants remain unqualified."
+    },
+    {
+      "route": "/restaurant-dashboard",
+      "label": "إحصائيات المطاعم",
+      "documentedTestClasses": [
+        "SpecialSalesTest.RestaurantDashboardContentTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 2,
+      "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
+      "qualificationStatus": "PARTIAL_LIVE_QUALIFICATION",
+      "remainingReview": "Average sales definition, chart series, other order types, hour/date boundaries, additional-tax/discount/permission variants and exports remain open."
+    },
+    {
+      "route": "/branches-dashboard",
+      "label": "إحصائيات الفروع",
+      "documentedTestClasses": [
+        "Invoice.BranchesDashboardContentTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 3,
+      "functionalCoverage": "FUNCTIONAL_COVERAGE_OPEN",
+      "qualificationStatus": "FUNCTIONAL_COVERAGE_OPEN",
+      "remainingReview": "Owned branch filter, clearing/switching, independent item and agent amounts, cross-branch chart/category alignment, empty data and permissions require native qualification."
+    },
+    {
+      "route": "/usersAndAgents-dashboard",
+      "label": "إحصائيات المستخدمين",
+      "documentedTestClasses": [
+        "CoverageTest.UsersAndAgentsDashboardContentTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 4,
+      "functionalCoverage": "FUNCTIONAL_COVERAGE_OPEN",
+      "qualificationStatus": "FUNCTIONAL_COVERAGE_OPEN",
+      "remainingReview": "Owned invoice/agent controls, selected identity/type request filters, date exclusion/restoration, independent KPI/series values and permissions remain open."
+    },
+    {
+      "route": "/concrete-dashboard",
+      "label": "إحصائيات الخرسانه",
+      "documentedTestClasses": [
+        "Invoice.ConcreteDashboardContentTest",
+        "Invoice.ConcreteDashboardQuantityTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 8,
+      "functionalCoverage": "FUNCTIONAL_COVERAGE_OPEN",
+      "qualificationStatus": "FUNCTIONAL_COVERAGE_OPEN",
+      "remainingReview": "Use existing owned Concrete reservation/casting lifecycle under a verified Concrete branch; verify production, driver, project and stock quantities plus filter/empty/restoration behavior. Do not infer qualification from Public-profile observations."
+    },
+    {
+      "route": "/agentItinerary",
+      "label": "خط السير",
+      "documentedTestClasses": [
+        "DealerModelTest.RoutLineTest",
+        "DealerModelTest.RouteReportContentTest",
+        "DealerModelTest.RouteVisitListValuesTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 10,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/cementTypes",
+      "label": "نوع الأسمنت",
+      "documentedTestClasses": [
+        "CoverageTest.ActivityMasterLifecycleTest",
+        "CoverageTest.CementTypesCoverageTest",
+        "CoverageTest.CementTypesListValuesTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 15,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/castingTypes",
+      "label": "نوع الصبة",
+      "documentedTestClasses": [
+        "CoverageTest.ActivityMasterLifecycleTest",
+        "CoverageTest.CastingTypesCoverageTest",
+        "CoverageTest.CastingTypesListValuesTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 15,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/maxTemperature",
+      "label": "اقصي درجة حرارة",
+      "documentedTestClasses": [
+        "CoverageTest.ActivityMasterLifecycleTest",
+        "CoverageTest.MaxTemperaturesCoverageTest",
+        "CoverageTest.MaxTemperaturesListValuesTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 15,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/subscription-data",
+      "label": "بيانات الإشتراك",
+      "documentedTestClasses": [
+        "CoverageTest.SubscriptionDataReadbackTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 3,
+      "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
+      "qualificationStatus": "PARTIAL_LIVE_QUALIFICATION",
+      "remainingReview": "Alternate new subscription layout, other quotas, permissions and business boundaries remain unqualified."
+    },
+    {
+      "route": "/posConfigurations",
+      "label": " الربط مع هيئة الزكاة",
+      "documentedTestClasses": [
+        "CoverageTest.ZatcaConfigurationCoverageTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 1,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/snaPos-payment-methods",
+      "label": "طرق دفع سناب بوز",
+      "documentedTestClasses": [
+        "CoverageTest.SnaPosConfigurationReadbackTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 3,
+      "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
+      "qualificationStatus": "PARTIAL_LIVE_QUALIFICATION",
+      "remainingReview": "Configured integration/mapping rows and external synchronization require suitable owned integration setup; no credentials invented or global setup changed."
+    },
+    {
+      "route": "/actions",
+      "label": "الاجراءات",
+      "documentedTestClasses": [
+        "Invoice.ActionsCoverageTest",
+        "Invoice.ActionsSearchCoverageTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 3,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/agents",
+      "label": "المناديب",
+      "documentedTestClasses": [
+        "DealerModelTest.AgentTest",
+        "DealerModelTest.DealerListValuesTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 18,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/warehouses",
+      "label": "قائمة المخازن",
+      "documentedTestClasses": [
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterFilterValuesTest",
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.BasicMasterListValuesTest",
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.StoreTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 14,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/items-category",
+      "label": "فئات الأصناف",
+      "documentedTestClasses": [
+        "ProductsTest.ProductCategoriesTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 14,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/units",
+      "label": "الوحدات",
+      "documentedTestClasses": [
+        "ProductsTest.UnitListFilterValuesTest",
+        "ProductsTest.UnitTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 16,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/taxs",
+      "label": "الضرائب",
+      "documentedTestClasses": [
+        "CoverageTest.ActivitySpecificScreenAccessTest",
+        "CoverageTest.CarShowroomCatalogueTest",
+        "CoverageTest.CarShowroomDocumentColumnsTest",
+        "CoverageTest.TaxTypesCoverageTest",
+        "CoverageTest.TaxTypesListValuesTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 14,
+      "functionalCoverage": "BLOCKED_ENDPOINT_IN_CAR_SHOWROOM",
+      "qualificationStatus": "BLOCKED_ENDPOINT_IN_CAR_SHOWROOM",
+      "remainingReview": "Endpoint availability and native expanded-menu access require investigation. Retain recovery journals. No full CRUD/list qualification."
+    },
+    {
+      "route": "/users",
+      "label": "المستخدمين",
+      "documentedTestClasses": [
+        "CoverageTest.UsersCoverageTest",
+        "CoverageTest.UsersListValuesTest",
+        "CoverageTest.PermissionsCoverageTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 17,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/customers",
+      "label": "العملاء",
+      "documentedTestClasses": [
+        "DealerModelTest.CustomersTest",
+        "DealerModelTest.DealerListValuesTest",
+        "CoverageTest.PermissionsCoverageTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 31,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/dealersClassification",
+      "label": "تصنيف المتعاملين",
+      "documentedTestClasses": [
+        "DealerModelTest.CustomerClassificationTest",
+        "DealerModelTest.DealerListValuesTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 15,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/mediatorSystem",
+      "label": "نظام الوسيط",
+      "documentedTestClasses": [
+        "CoverageTest.MediatorSystemCoverageTest",
+        "CoverageTest.MediatorSystemListValuesTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 13,
+      "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
+      "qualificationStatus": "PARTIAL_LIVE_QUALIFICATION",
+      "remainingReview": "Linked-dealer restrictions, permission variants and other business boundaries remain open. Earlier malformed owned record remains retained; final valid-fixture run cleaned successfully."
+    },
+    {
+      "route": "/mainDealer",
+      "label": "المتعامل الرئيسي",
+      "documentedTestClasses": [
+        "DealerModelTest.DealerListValuesTest",
+        "DealerModelTest.MainDealerTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 14,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/company",
+      "label": "اعدادات الشركة",
+      "documentedTestClasses": [
+        "CoverageTest.CompanySettingsReadbackTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 2,
+      "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
+      "qualificationStatus": "PARTIAL_LIVE_QUALIFICATION",
+      "remainingReview": "Save validation, logo, fiscal-year and other control behavior remain unqualified."
+    },
+    {
+      "route": "/loyalty-points",
+      "label": "إعدادات نقاط ولاء",
+      "documentedTestClasses": [
+        "CoverageTest.LoyaltySettingsReadbackTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 2,
+      "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
+      "qualificationStatus": "PARTIAL_LIVE_QUALIFICATION",
+      "remainingReview": "Actual save, validation and financial redemption effects remain unqualified."
+    },
+    {
+      "route": "/support-tickets",
+      "label": "تذاكر الدعم",
+      "documentedTestClasses": [
+        "CoverageTest.SupportTicketDraftCoverageTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 4,
+      "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
+      "qualificationStatus": "PARTIAL_LIVE_QUALIFICATION",
+      "remainingReview": "Actual support messaging requires explicit authorization; no send or upload executed. Ticket lifecycle and permissions remain open."
+    },
+    {
+      "route": "/restaurant-orders",
+      "label": "طلبات المطبخ",
+      "documentedTestClasses": [
+        "SpecialSalesTest.KitchenOrdersCoverageTest",
+        "SpecialSalesTest.KitchenOrdersBoardTest",
+        "SpecialSalesTest.KitchenOrdersBoardIdentityTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 11,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/branches",
+      "label": "الفروع",
+      "documentedTestClasses": [
+        "CoverageTest.BranchSettingsReadbackTest",
+        "Invoice.ConcreteBlockSystemTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 9,
+      "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
+      "qualificationStatus": "PARTIAL_LIVE_QUALIFICATION",
+      "remainingReview": "Branch list, create validation and further form controls require review."
+    },
+    {
+      "route": "/suppliers",
+      "label": "الموردين",
+      "documentedTestClasses": [
+        "DealerModelTest.DealerListValuesTest",
+        "DealerModelTest.SupplierTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 14,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/price-list",
+      "label": "قوائم الأسعار",
+      "documentedTestClasses": [
+        "ProductsTest.ProductListTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 15,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/Items",
+      "label": "الأصناف",
+      "documentedTestClasses": [
+        "ProductsTest.AddProductsTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 45,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/chart-of-account",
+      "label": "دليل الحسابات",
+      "documentedTestClasses": [
+        "CoverageTest.AccountTableValuesTest",
+        "CoverageTest.AccountTreeValuesTest",
+        "CoverageTest.ChartOfAccountsCoverageTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 17,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/cost-center",
+      "label": "مراكز التكلفة",
+      "documentedTestClasses": [
+        "CoverageTest.AccountTableValuesTest",
+        "CoverageTest.AccountTreeValuesTest",
+        "CoverageTest.CostCentersCoverageTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 17,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/post-vouchers",
+      "label": "الترحيل الي الحسابات",
+      "documentedTestClasses": [
+        "Invoice.PostingCoverageTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 1,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/bulk-invoices",
+      "label": "الفواتير المجمعه",
+      "documentedTestClasses": [
+        "SpecialSalesTest.BulkInvoicePreviewContentTest",
+        "SpecialSalesTest.RestaurantBulkInvoicePreviewContentTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 6,
+      "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
+      "qualificationStatus": "PARTIAL_LIVE_QUALIFICATION",
+      "remainingReview": "Other restaurant order types, discounts, additional tax, date/permission boundaries and posting remain unqualified. Preview cases expose no bulk-post action."
+    },
+    {
+      "route": "/sendInvoiceToZatca",
+      "label": "ترحيل الفواتير للهيئة",
+      "documentedTestClasses": [
+        "CoverageTest.ZatcaSendDraftCoverageTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 4,
+      "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
+      "qualificationStatus": "PARTIAL_LIVE_QUALIFICATION",
+      "remainingReview": "Actual send, validation, permissions and authority responses remain open. No submission occurred."
+    },
+    {
+      "route": "/vouchers",
+      "label": "قيود اليومية",
+      "documentedTestClasses": [
+        "GenralAccountantTest.VoucherContentTest",
+        "GenralAccountantTest.VouchersTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 35,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/vouchers/closedVoucher",
+      "label": "قيد اغلاق السنة المالية",
+      "documentedTestClasses": [
+        "GenralAccountantTest.ClosedVoucherPreviewTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 3,
+      "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
+      "qualificationStatus": "PARTIAL_LIVE_QUALIFICATION",
+      "remainingReview": "Actual closing save, edit/delete, posting, reports/print, permissions and other business boundaries remain open."
+    },
+    {
+      "route": "/addition-order",
+      "label": "اذن استلام",
+      "documentedTestClasses": [
+        "StoreTest.AdditionOrderTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 30,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/manufacturing-order",
+      "label": "انشاء إذن تصنيع",
+      "documentedTestClasses": [
+        "StoreTest.ManufacturingTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 23,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/inventory",
+      "label": "محضر الجرد",
+      "documentedTestClasses": [
+        "StoreTest.StocktakingCoverageTest",
+        "StoreTest.StocktakingDraftListValuesTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 8,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/accounts-reports",
+      "label": "تقارير الحسابات",
+      "documentedTestClasses": [
+        "CoverageTest.ReportNavigationCoverageTest",
+        "FinancialMovementsTest.FinancialReportContentTest",
+        "GenralAccountantTest.VoucherReportContentTest",
+        "Invoice.AccountingReportContentTest",
+        "Invoice.CostCenterReportContentTest",
+        "Invoice.FinancialStatementReportContentTest",
+        "Invoice.MainLedgerReportContentTest",
+        "Invoice.SalesTaxReportContentTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 14,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/sales-reports",
+      "label": "تقارير المبيعات",
+      "documentedTestClasses": [
+        "CoverageTest.ReportNavigationCoverageTest",
+        "Invoice.AdvanceConsumptionReportContentTest",
+        "Invoice.PlanningProgressReportContentTest",
+        "Invoice.ReservationProgressReportContentTest",
+        "Invoice.SalesRelatedReportContentTest",
+        "Invoice.SalesReportContentTest",
+        "SpecialSalesTest.RestaurantDiscountReportContentTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 27,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/purchase-reports",
+      "label": "تقارير المشتريات",
+      "documentedTestClasses": [
+        "CoverageTest.ReportNavigationCoverageTest",
+        "Purches.PurchaseReportContentTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 2,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/customers-and-suppliers",
+      "label": "تقارير العملاء والموردين",
+      "documentedTestClasses": [
+        "CoverageTest.ReportNavigationCoverageTest",
+        "DealerModelTest.RouteReportContentTest",
+        "FinancialMovementsTest.AllocationReportContentTest",
+        "FinancialMovementsTest.DealerDebtAgeBoundaryTest",
+        "FinancialMovementsTest.DealerDebtGroupFilterTest",
+        "FinancialMovementsTest.DealerDebtMultipleInvoicePaymentTest",
+        "FinancialMovementsTest.DealerDebtPartialPaymentTest",
+        "FinancialMovementsTest.DealerDebtReportContentTest",
+        "FinancialMovementsTest.DealerStatementAgentFilterTest",
+        "FinancialMovementsTest.DealerStatementDateFilterTest",
+        "FinancialMovementsTest.DealerStatementGroupingFilterTest",
+        "FinancialMovementsTest.DealerStatementReportContentTest",
+        "FinancialMovementsTest.FinancialReportContentTest",
+        "Invoice.CreditLimitReportContentTest",
+        "Invoice.CustomerMonthlySalesContentTest",
+        "Invoice.SalesRelatedReportContentTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 37,
+      "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
+      "qualificationStatus": "PARTIAL_LIVE_QUALIFICATION",
+      "remainingReview": "Other report functions and policies remain open. Previous monthly false-positive classification withdrawn; corrected six-case replay passed."
+    },
+    {
+      "route": "/concrete-reports",
+      "label": "تقارير الخرسانة ",
+      "documentedTestClasses": [
+        "CoverageTest.ConcreteReportRequestTest",
+        "Invoice.ConcreteOperationalReportTest",
+        "Invoice.ConcreteReservationReportTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 3,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/items-reports",
+      "label": "تقارير الأصناف",
+      "documentedTestClasses": [
+        "CoverageTest.ReportNavigationCoverageTest",
+        "Invoice.ItemBarcodeReportContentTest",
+        "Invoice.ItemStagnationReportContentTest",
+        "Invoice.ItemThresholdReportContentTest",
+        "Invoice.StockMovementReportContentTest",
+        "Invoice.StockReportContentTest",
+        "StoreTest.ExchangeTransferReportContentTest",
+        "StoreTest.InventoryReportContentTest",
+        "StoreTest.WarehouseReportContentTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 61,
+      "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
+      "qualificationStatus": "PARTIAL_LIVE_QUALIFICATION",
+      "remainingReview": "Other item report functions, transaction kinds and policies remain open."
+    },
+    {
+      "route": "/analytical-reports",
+      "label": "analytical-reports",
+      "documentedTestClasses": [],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 0,
+      "functionalCoverage": "REDIRECT_REQUIRES_REVIEW",
+      "qualificationStatus": "REDIRECT_REQUIRES_REVIEW",
+      "remainingReview": "Observed redirect to home; inspect individual analytical reports separately."
+    },
+    {
+      "route": "/analytical-items-reports",
+      "label": "تقارير الأصناف",
+      "documentedTestClasses": [
+        "Invoice.AnalyticalStockMovementReportContentTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 2,
+      "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
+      "qualificationStatus": "PARTIAL_LIVE_QUALIFICATION",
+      "remainingReview": "Other screen functions and policies remain open."
+    },
+    {
+      "route": "/analytical-customers-and-suppliers",
+      "label": "تقارير العملاء والموردين",
+      "documentedTestClasses": [
+        "FinancialMovementsTest.AnalyticalCustomerReportSelectionTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 2,
+      "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
+      "qualificationStatus": "PARTIAL_LIVE_QUALIFICATION",
+      "remainingReview": "Other reports, date boundaries, permissions and policy variants remain open."
+    },
+    {
+      "route": "/analytical-concrete-reports",
+      "label": "تقارير الخرسانة ",
+      "documentedTestClasses": [],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 0,
+      "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
+      "qualificationStatus": null,
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+    },
+    {
+      "route": "/analytical-accounts-reports",
+      "label": "تقارير الحسابات",
+      "documentedTestClasses": [
+        "GenralAccountantTest.AnalyticalAccountReportSelectionTest"
+      ],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 2,
+      "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
+      "qualificationStatus": "PARTIAL_LIVE_QUALIFICATION",
+      "remainingReview": "Other reports, date boundaries, permissions and policy variants remain open."
+    },
+    {
+      "route": "/logs",
+      "label": "الملف التاريخي",
+      "documentedTestClasses": [],
+      "missingDocumentedClasses": [],
+      "selectedMethodFamilies": 0,
+      "functionalCoverage": "HISTORICALLY_REMOVED_REDIRECT_OBSERVED",
+      "qualificationStatus": "HISTORICALLY_REMOVED_REDIRECT_OBSERVED",
+      "remainingReview": "User previously confirmed removal. Current navigation redirects home; do not add dummy coverage."
+    }
+  ],
+  "screensWithDocumentedClasses": 100,
+  "missingDocumentedClasses": [],
+  "openFunctionalCoverage": [
+    "/expense-type",
+    "/income-type",
+    "/banks",
+    "/safes",
+    "/areas",
+    "/agent-itineraries-status",
+    "/car-colors",
+    "/tables",
+    "/cars",
+    "/drivers",
+    "/cars-types",
+    "/discount-types",
+    "/payment-methods",
+    "/projects",
+    "/accountGroups",
+    "/safe-transaction",
+    "/exchange-destinations",
+    "/customer-discount",
+    "/supplier-discount",
+    "/collection-transactions",
+    "/payment-transactions",
+    "/income-transactions",
+    "/expense-transactions",
+    "/transfers-and-settlements",
+    "/shortage-adjustment",
+    "/orders",
+    "/storage-transfer",
+    "/damage-adjustment",
+    "/overflow-adjustment",
+    "/underReview",
+    "/concrete-under-review",
+    "/sales-order",
+    "/reservations",
+    "/contracts",
+    "/restaurant-menu",
+    "/point-of-sale",
+    "/invoice-list",
+    "/invoice",
+    "/concrete-sales-invoice",
+    "/quotation",
+    "/exchange-order",
+    "/concrete-exchange-order",
+    "/return-sales",
+    "/purch-invoice-list",
+    "/purch-invoice",
+    "/purchOrder",
+    "/return-purch",
+    "/branches-dashboard",
+    "/usersAndAgents-dashboard",
+    "/concrete-dashboard",
+    "/agentItinerary",
+    "/cementTypes",
+    "/castingTypes",
+    "/maxTemperature",
+    "/posConfigurations",
+    "/actions",
+    "/agents",
+    "/warehouses",
+    "/items-category",
+    "/units",
+    "/taxs",
+    "/users",
+    "/customers",
+    "/dealersClassification",
+    "/mainDealer",
+    "/restaurant-orders",
+    "/suppliers",
+    "/price-list",
+    "/Items",
+    "/chart-of-account",
+    "/cost-center",
+    "/post-vouchers",
+    "/vouchers",
+    "/addition-order",
+    "/manufacturing-order",
+    "/inventory",
+    "/accounts-reports",
+    "/sales-reports",
+    "/purchase-reports",
+    "/concrete-reports",
+    "/analytical-concrete-reports"
+  ]
+}

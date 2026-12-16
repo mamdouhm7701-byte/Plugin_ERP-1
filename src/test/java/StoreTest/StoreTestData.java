@@ -221,18 +221,7 @@ final class StoreTestData implements AutoCloseable {
     }
 
     void recoverAttemptedItems(List<Map<String, Object>> attempts) {
-        TestSupport.PartialItemRecovery.recover(
-                attempts,
-                new TestSupport.PartialItemRecovery.Access<Record>(
-                        prefix,
-                        created,
-                        (url, query) -> call("get", url, query),
-                        Record::new,
-                        this::read,
-                        record -> {
-                            created.add(record);
-                            journal();
-                        }));
+        StoreFixtureAccess.recoverAttemptedItems(this, attempts);
     }
 
     @SuppressWarnings("unchecked")
@@ -263,36 +252,33 @@ final class StoreTestData implements AutoCloseable {
         state.persistRecords();
     }
 
+    List<Record> createdRecords() {
+        return created;
+    }
+
+    Map<String, Record> fixtureIndex() {
+        return fixtures;
+    }
+
+    WebDriver driver() {
+        return driver;
+    }
+
+    String origin() {
+        return origin;
+    }
+
+    Object sessionBranchId() {
+        return sessionBranchId;
+    }
+
+    String journalSuffix() {
+        return suffix;
+    }
+
     /** Closed stocktaking and its generated adjustments retain their owned references for audit. */
     void preserveInventoryAuditHistory() {
-        var current = new TestSupport.FixtureSession(driver);
-        if (!origin.equals(current.origin)
-                || !java.util.Objects.equals(sessionBranchId, current.branchId))
-            throw new AssertionError("Inventory audit belongs to another tenant or branch");
-        recoverUncertainDocuments();
-        var rows =
-                created.stream()
-                        .map(
-                                r ->
-                                        fields(
-                                                "origin",
-                                                origin,
-                                                "branchId",
-                                                sessionBranchId,
-                                                "endpoint",
-                                                r.endpoint(),
-                                                "id",
-                                                r.id(),
-                                                "name",
-                                                r.name(),
-                                                "values",
-                                                r.values()))
-                        .toList();
-        TestSupport.FixtureJournals.write(
-                java.nio.file.Path.of("target", "inventory-audit-masters", suffix + ".json"), rows);
-        created.clear();
-        fixtures.clear();
-        journal();
+        StoreFixtureAccess.preserveInventoryAuditHistory(this);
     }
 
     boolean owns(Record record, Map<String, Object> stored) {
@@ -352,7 +338,7 @@ final class StoreTestData implements AutoCloseable {
         journalAttempts();
     }
 
-    private void recoverUncertainDocuments() {
+    void recoverUncertainDocuments() {
         var movements =
                 new StoreMovementRecovery(this, created, (url, values) -> call("get", url, values));
         for (var attempt : new ArrayList<>(uncertainDocuments)) {

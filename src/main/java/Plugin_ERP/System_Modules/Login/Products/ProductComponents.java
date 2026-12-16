@@ -28,22 +28,26 @@ final class ProductComponents {
     private By ComponetNotest = By.xpath("//input[@id='textarea']");
 
     void ClickCompletedProduct() {
-        owner.ready.until(
-                browser -> {
-                    var radio = browser.findElement(completedProduct);
-                    if (radio.isSelected()) return true;
-                    var label =
-                            (WebElement)
-                                    ((JavascriptExecutor) browser)
-                                            .executeScript(
-                                                    "return arguments[0].labels?.[0] ?? null",
-                                                    radio);
-                    var target = label == null ? radio : label;
-                    if (!target.isDisplayed() || !radio.isEnabled()) return false;
-                    target.click();
-                    return true;
-                });
-        owner.ready.until(ExpectedConditions.elementToBeSelected(completedProduct));
+        owner.ready.until(browser -> completedProductReady(browser, true));
+        owner.ready.until(browser -> completedProductReady(browser, false));
+    }
+
+    private boolean completedProductReady(WebDriver browser, boolean click) {
+        for (var radio : browser.findElements(completedProduct)) {
+            var label =
+                    (WebElement)
+                            ((JavascriptExecutor) browser)
+                                    .executeScript(
+                                            "return Array.from(arguments[0].labels || []).find(label => label.getClientRects().length && getComputedStyle(label).visibility === 'visible') || null",
+                                            radio);
+            var target = label == null ? radio : label;
+            if (!target.isDisplayed()) continue;
+            if (radio.isSelected()) return true;
+            if (!click || !radio.isEnabled()) return false;
+            target.click();
+            return true;
+        }
+        return false;
     }
 
     void ClickComponentTab() {

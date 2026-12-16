@@ -23,6 +23,10 @@
             <class name="TestSupport.ReportTableAssertionsTest"/>
             <class name="Plugin_ERP.Util.ReportPageFooterTest"/>
             <class name="Plugin_ERP.System_Modules.Login.Coverage.ScreenSuccessDismissalTest"/>
+            <class name="Plugin_ERP.System_Modules.Login.Coverage.KitchenOrderCompletionOwnershipTest"/>
+            <class name="Plugin_ERP.System_Modules.Login.Coverage.KitchenOrdersBoardContractTest"/>
+            <class name="Plugin_ERP.System_Modules.Login.Coverage.ConcreteDashboardRowsTest"/>
+            <class name="Invoice.ConstructionContractGuaranteeDiscountContractTest"/>
             <class name="TestSupport.DiscountTypeFixtureValuesTest"/>
             <class name="FinancialMovementsTest.FinancialListAssertionsTest"/>
             <class name="FinancialMovementsTest.FinancialScenarioSelectionTest"/>
@@ -289,6 +293,8 @@
       <class name="SuiteSupport.PointCustomerReportSuiteSelectionTest"/>
       <class name="SuiteSupport.RestaurantDiscountReferenceSuiteSelectionTest"/>
       <class name="SuiteSupport.CarSalesReportSuiteSelectionTest"/>
+      <class name="SuiteSupport.CarShowroomReportSuiteSelectionTest"/>
+      <class name="SuiteSupport.RestaurantAdditionalTaxReportSuiteSelectionTest"/>
       <class name="SuiteSupport.TableQrReportSuiteSelectionTest"/>
       <class name="SuiteSupport.ItemStagnationReportSuiteSelectionTest"/>
       <class name="SuiteSupport.CostCenterReportSuiteSelectionTest"/>

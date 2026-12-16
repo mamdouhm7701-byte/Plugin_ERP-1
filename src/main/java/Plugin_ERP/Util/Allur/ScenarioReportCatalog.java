@@ -27,7 +27,9 @@ public final class ScenarioReportCatalog {
             case "Invoice.SalesReportContentTest" -> new Entry("المبيعات", "تقارير المبيعات");
             default ->
                     ScenarioScreenRegistry.SCREENS.getOrDefault(
-                            className, CostScenarioScreenRegistry.SCREENS.get(className));
+                            className,
+                            ScenarioScreenRegistryCoverage.SCREENS.getOrDefault(
+                                    className, CostScenarioScreenRegistry.SCREENS.get(className)));
         };
     }
 

@@ -20,7 +20,7 @@ public final class ActivitySpecificScreenAccessTest extends BaseTest {
         List<String> routes =
                 switch (activity) {
                     case CONSTRUCTION -> List.of("contracts/new");
-                    case CAR_SHOWROOM -> List.of("car-colors");
+                    case CAR_SHOWROOM -> List.of("car-colors", "cars-types", "taxs");
                     case CONCRETE ->
                             List.of(
                                     "cars/",

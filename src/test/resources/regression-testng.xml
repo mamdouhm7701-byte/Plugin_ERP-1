@@ -8,47 +8,6 @@
     </listeners>
     <test name="Regression - All ERP functional cases" preserve-order="true">
         <classes>
-            <class name="Invoice.SalesCreateSheetTest">
-                <methods>
-                    <include name="distinctItemsSaveWithExactLinesAndBalances" />
-                    <include name="tenSufficientLinesSaveUnderErrorPolicy" />
-                    <include name="nonStockItemSavesWithoutWarehouseBalance" />
-                    <include name="discountedInvoiceReopensWithSavedFinancialValues" />
-                </methods>
-            </class>
-            <class name="Invoice.SalesCreatePricePolicyTest">
-                <methods>
-                    <include name="priceRuleMatchesPreparedPolicyAndPermission" />
-                </methods>
-            </class>
-            <class name="Invoice.SalesCreateBalanceTest">
-                <methods>
-                    <include name="convertedQuantityRespectsPreparedBalancePolicy" />
-                    <include name="repeatedItemLinesCannotTogetherExceedAvailableStock" />
-                    <include name="mixedBaseAndMajorUnitLinesDeductTheirCombinedBaseQuantity" />
-                </methods>
-            </class>
-            <class name="Invoice.SalesCreateCostReadbackTest">
-                <methods>
-                    <include name="savedUnitCostAndNativeLineCostUseThePreSaleWarehouseCost" />
-                </methods>
-            </class>
-            <class name="Invoice.SalesCreateCreditLimitTest">
-                <methods>
-                    <include name="creditBoundaryUsesAdminBranchFlagOrOperatorPermission" />
-                    <include name="collectionRestoresCreditHeadroomForThePreviouslyRejectedSale" />
-                </methods>
-            </class>
-            <class name="Invoice.SalesCreateSourceTest">
-                <methods>
-                    <include name="partialThenFullSourceConsumptionLeavesNoQuantityForAnotherInvoice" />
-                </methods>
-            </class>
-            <class name="Invoice.SalesCreateWarehouseTest">
-                <methods>
-                    <include name="selectedWarehouseUsesItsOwnBalanceAndLeavesTheOtherStoreUnchanged" />
-                </methods>
-            </class>
             <class name="CoverageTest.AccountGroupFilterValuesTest">
                 <methods>
                     <include name="clearingFilterRestoresBothOwnedGroups" />
@@ -133,6 +92,20 @@
                     <include name="exactNameSearchShowsOnlySelectedRecord" />
                     <include name="listMatchesBothOwnedNamesAndCodes" />
                     <include name="missingNameSearchReturnsNoRecords" />
+                </methods>
+            </class>
+            <class name="CoverageTest.CarShowroomCatalogueTest">
+                <methods>
+                    <include name="carColorsEndpointIsReadableAndBlockedMastersAreNotMarkedPassed" />
+                    <include name="concreteCarsMasterMountsOnShowroomWithoutChassisSaleColumns" />
+                    <include name="salesReportsIncludeCarSalesMovementFilters" />
+                    <include name="showroomMenuShowsColorsAndRecordsBlockedMasterLinks" />
+                </methods>
+            </class>
+            <class name="CoverageTest.CarShowroomDocumentColumnsTest">
+                <methods>
+                    <include name="documentShowsChassisColumnsOnlyWhenTheScreenUsesVehicleIdentity" />
+                    <include name="masterFormsOpenWithoutSaving" />
                 </methods>
             </class>
             <class name="CoverageTest.CarTypesCoverageTest">
@@ -371,7 +344,12 @@
             </class>
             <class name="CoverageTest.PermissionsCoverageTest">
                 <methods>
+                    <include name="restrictedUserCannotOpenBranchesDashboardOrReadApi" />
+                    <include name="restrictedUserCannotOpenCarColorsOrReadApi" />
+                    <include name="restrictedUserCannotOpenCustomersOrReadApi" />
                     <include name="restrictedUserCannotOpenProtectedRouteOrReadApi" />
+                    <include name="restrictedUserCannotOpenUsersDashboardOrReadApi" />
+                    <include name="unauthenticatedCustomersRouteRequiresLogin" />
                     <include name="unauthenticatedDirectRouteRequiresLogin" />
                 </methods>
             </class>
@@ -433,6 +411,14 @@
                     <include name="exactNameSearchShowsOnlySelectedRecord" />
                     <include name="listMatchesBothOwnedNamesAndCodes" />
                     <include name="missingNameSearchReturnsNoRecords" />
+                </methods>
+            </class>
+            <class name="CoverageTest.UsersAndAgentsDashboardContentTest">
+                <methods>
+                    <include name="agentsTypeShowsReceiptsCardAndKeepsInvoiceValue" />
+                    <include name="savedInvoiceAverageMatchesIndependentQuantityAndValue" />
+                    <include name="savedInvoiceIncreasesUserInvoiceQuantityAndValue" />
+                    <include name="yesterdayRangeExcludesTodaysInvoiceThenCurrentYearRestoresIt" />
                 </methods>
             </class>
             <class name="CoverageTest.UsersCoverageTest">
@@ -953,6 +939,19 @@
                     <include name="stockMovementReportMatchesSavedSaleAndKnownRemainingBalance" />
                 </methods>
             </class>
+            <class name="Invoice.BranchesDashboardContentTest">
+                <methods>
+                    <include name="currentBranchFilterKeepsOwnedItemSales" />
+                    <include name="ownedAgentAppearsWithIndependentSalesNet" />
+                    <include name="ownedItemAppearsWithIndependentSalesValue" />
+                </methods>
+            </class>
+            <class name="Invoice.CarShowroomReportContentTest">
+                <methods>
+                    <include name="ownedChassisPurchaseReportMatchesSerialColorDateInvoiceAndPrice" />
+                    <include name="ownedUnsoldChassisBalanceReportMatchesSerialColorAndNewStatus" />
+                </methods>
+            </class>
             <class name="Invoice.CarShowroomSalesTest">
                 <methods>
                     <include name="chassisInvoiceMatchesOwnedSalesListFilters" />
@@ -960,6 +959,32 @@
                     <include name="linkedReturnRestoresExactSoldChassisColorAndStock" />
                     <include name="ownedChassisSalesReportMatchesSerialColorDateInvoicePriceAndTotals" />
                     <include name="sellsOwnedChassisAndPreservesItsColorAndStockIdentity" />
+                </methods>
+            </class>
+            <class name="Invoice.ConcreteBlockSystemTest">
+                <methods>
+                    <include name="concreteBranchFormShowsUncheckedBlockSystemFlag" />
+                    <include name="defaultConcreteInvoiceUsesDeliveryOrders" />
+                    <include name="enabledBlockSystemRejectsExchangeSaveWithoutCustomer" />
+                    <include name="enabledBlockSystemShowsCustomerAndMixFieldsOnExchangeOrder" />
+                    <include name="enabledBlockSystemSwitchesInvoiceSourceToExchangeOrders" />
+                    <include name="restoredBlockSystemReturnsDeliveryOrderInvoiceSource" />
+                </methods>
+            </class>
+            <class name="Invoice.ConcreteDashboardContentTest">
+                <methods>
+                    <include name="dashboardShowsSourceTitlesAndDriverColumns" />
+                    <include name="ownedDeliveryIncreasesTodaysDailyProduction" />
+                </methods>
+            </class>
+            <class name="Invoice.ConcreteDashboardQuantityTest">
+                <methods>
+                    <include name="driverRangeOutsideDeliveryHidesOwnedDriverThenRestoredRangeShowsIt" />
+                    <include name="otherCustomerHidesOwnedProjectThenOwnedCustomerShowsIt" />
+                    <include name="ownedDeliveryIncreasesCurrentMonthProduction" />
+                    <include name="ownedDriverAppearsWithDeliveredMetersAndOnePermit" />
+                    <include name="ownedItemAppearsInCurrentMonthRawMaterialConsumption" />
+                    <include name="selectedCustomerShowsOwnedProjectReservedAndConsumedQuantities" />
                 </methods>
             </class>
             <class name="Invoice.ConcreteOperationalReportTest">
@@ -979,10 +1004,24 @@
                     <include name="reservationLeavesStockUnchangedAndAppearsInDeliveryPicker" />
                 </methods>
             </class>
+            <class name="Invoice.ConstructionContractContentTest">
+                <methods>
+                    <include name="additionalItemsTypeSavesOwnedContractWithoutStockImpact" />
+                    <include name="constructionInvoiceShowsGuaranteeDiscountAndHidesDisabledAdvanceDiscount" />
+                    <include name="contractFormShowsTypeOptionsWithoutPaymentChoice" />
+                    <include name="contractListFilterIsolatesOwnedContractFromSalesInvoice" />
+                    <include name="nativeListConversionOpensOwnedContractAsCreditInvoice" />
+                </methods>
+            </class>
             <class name="Invoice.ConstructionContractConversionTest">
                 <methods>
                     <include name="additionalTermsEditUnbilledContractAndCarryIntoItsInvoice" />
                     <include name="billsOwnedContractPartiallyOrInFullWithoutDuplicatingQuantities" />
+                </methods>
+            </class>
+            <class name="Invoice.ConstructionContractGuaranteeDiscountTest">
+                <methods>
+                    <include name="netBasedGuaranteeDiscountKeepsVatAndReducesIndependentNet" />
                 </methods>
             </class>
             <class name="Invoice.ConstructionContractLifecycleTest">
@@ -1143,10 +1182,57 @@
                     <include name="unexecutedReservationShowsOriginalTwoAndRemainingTwoWithZeroDelivered" />
                 </methods>
             </class>
+            <class name="Invoice.SalesCreateBalanceTest">
+                <methods>
+                    <include name="convertedQuantityRespectsPreparedBalancePolicy" />
+                    <include name="mixedBaseAndMajorUnitLinesDeductTheirCombinedBaseQuantity" />
+                    <include name="repeatedItemLinesCannotTogetherExceedAvailableStock" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesCreateCostReadbackTest">
+                <methods>
+                    <include name="savedUnitCostAndNativeLineCostUseThePreSaleWarehouseCost" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesCreateCreditLimitTest">
+                <methods>
+                    <include name="collectionRestoresCreditHeadroomForThePreviouslyRejectedSale" />
+                    <include name="creditBoundaryUsesAdminBranchFlagOrOperatorPermission" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesCreatePricePolicyTest">
+                <methods>
+                    <include name="priceRuleMatchesPreparedPolicyAndPermission" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesCreateSheetTest">
+                <methods>
+                    <include name="discountedInvoiceReopensWithSavedFinancialValues" />
+                    <include name="distinctItemsSaveWithExactLinesAndBalances" />
+                    <include name="nonStockItemSavesWithoutWarehouseBalance" />
+                    <include name="tenSufficientLinesSaveUnderErrorPolicy" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesCreateSourceTest">
+                <methods>
+                    <include name="partialThenFullSourceConsumptionLeavesNoQuantityForAnotherInvoice" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesCreateWarehouseTest">
+                <methods>
+                    <include name="selectedWarehouseUsesItsOwnBalanceAndLeavesTheOtherStoreUnchanged" />
+                </methods>
+            </class>
             <class name="Invoice.SalesDashboardContentTest">
                 <methods>
                     <include name="savedInvoiceContributesItsIndependentNetToSalesDashboard" />
                     <include name="savedInvoiceDoesNotInflateOtherSalesDocumentCards" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesDashboardReturnContentTest">
+                <methods>
+                    <include name="savedReturnContributesItsIndependentNetToReturnCard" />
+                    <include name="savedReturnDoesNotInflateSalesCard" />
                 </methods>
             </class>
             <class name="Invoice.SalesEndToEndTest">
@@ -1690,6 +1776,12 @@
                     <include name="savedInvoiceDoesNotInflateOtherPurchaseDocumentCards" />
                 </methods>
             </class>
+            <class name="Purches.PurchaseDashboardReturnContentTest">
+                <methods>
+                    <include name="savedReturnContributesItsIndependentNetToReturnCard" />
+                    <include name="savedReturnDoesNotInflatePurchaseCard" />
+                </methods>
+            </class>
             <class name="Purches.PurchaseDocumentListValuesTest">
                 <methods>
                     <include name="savedCreditDocumentMatchesItsVisibleRowStockAndSupplierEffect" />
@@ -1871,6 +1963,24 @@
                     <include name="inclusiveCodeRangeSumsBothOwnedInvoices" />
                 </methods>
             </class>
+            <class name="SpecialSalesTest.KitchenOrdersBoardIdentityTest">
+                <methods>
+                    <include name="completedSearchKeepsOwnedCodeAndHidesComparison" />
+                    <include name="ownedDeliveryOrderShowsDeliveryLabelWithoutTable" />
+                    <include name="ownedInternalCardShowsSavedNotes" />
+                </methods>
+            </class>
+            <class name="SpecialSalesTest.KitchenOrdersBoardTest">
+                <methods>
+                    <include name="closingOwnedOrderLeavesComparisonOrderOpen" />
+                    <include name="completedInvoicesShowClosedOwnedOrderForTodayOnly" />
+                    <include name="completedTableFilterKeepsOwnedInternalAndHidesExternal" />
+                    <include name="hidingCompletedLinesHidesOwnedCardAndKeepsComparison" />
+                    <include name="ownedCategoryFilterKeepsOwnedOrderAndHidesOtherCategory" />
+                    <include name="ownedInternalAndExternalOrdersStayOnSeparateCards" />
+                    <include name="reopeningOwnedClosedOrderReturnsItToTheBoard" />
+                </methods>
+            </class>
             <class name="SpecialSalesTest.KitchenOrdersCoverageTest">
                 <methods>
                     <include name="preparesDeliversAndClosesOnlyOwnedOrder" />
@@ -1915,6 +2025,11 @@
             <class name="SpecialSalesTest.RestaurantAdditionalTaxOrderTest">
                 <methods>
                     <include name="savedOrderPreservesAdditionalTaxAndDeductsStockOnce" />
+                </methods>
+            </class>
+            <class name="SpecialSalesTest.RestaurantAdditionalTaxReportContentTest">
+                <methods>
+                    <include name="ownedClosedInvoiceMatchesIndependentAdditionalTaxAmounts" />
                 </methods>
             </class>
             <class name="SpecialSalesTest.RestaurantAdditionalTaxReturnTest">
@@ -2277,6 +2392,15 @@
                     <include name="codeFilterShowsOnlyOwnedTransferWithCorrectStores" />
                     <include name="missingCodeRemovesPreviouslyVisibleTransfer" />
                     <include name="ownedPreviewMatchesSavedIdentityNotesAndStores" />
+                    <include name="sourceStoreFilterShowsOwnedTransfersFromThatStore" />
+                    <include name="unrelatedDestinationStoreFilterHidesOwnedTransfers" />
+                </methods>
+            </class>
+            <class name="StoreTest.TransferAcceptanceDecisionTest">
+                <methods>
+                    <include name="acceptingOwnedPendingTransferMovesStockToDestination" />
+                    <include name="pendingStatusFilterShowsOwnedTransferBeforeDecision" />
+                    <include name="rejectingOwnedPendingTransferKeepsOriginalStoreBalances" />
                 </methods>
             </class>
             <class name="StoreTest.WarehouseEndToEndTest">

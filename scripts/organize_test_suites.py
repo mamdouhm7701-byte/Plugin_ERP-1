@@ -38,7 +38,7 @@ def slug(value):
 
 def scope(name):
     short = name.split(".")[-1]
-    if "ConstructionContract" in short: return ["Construction"]
+    if short.startswith("Construction"): return ["Construction"]
     if short.startswith(("Concrete", "CastingTypes", "CementTypes", "MaxTemperatures")) or short == "ReservationProgressReportContentTest": return ["Concrete"]
     if short.startswith(("CarColors", "CarTypes", "TaxTypes", "CarShowroom")): return ["CarShowroom"]
     if short == "ActivityMasterLifecycleTest": return ["Concrete", "CarShowroom"]
@@ -115,6 +115,7 @@ for item in source:
     if short == "SalesDashboardContentTest": label = "إحصائيات المبيعات"
     if short == "PurchaseDashboardContentTest": label = "إحصائيات المشتريات"
     if short == "BranchSettingsReadbackTest": label = "الفروع — الإعدادات"
+    if short == "ConcreteBlockSystemTest": label = "تفعيل نظام بلوك"
     if short == "AnalyticalStockMovementReportContentTest":
         label = "تقارير الأصناف التحليلية"
         module, module_ar = "inventory", "المخازن"
@@ -131,6 +132,10 @@ for item in source:
         label = "استعراض المشتريات"
     if short == "RestaurantProfitReportTest":
         label = "تقرير أرباح المطاعم والضريبة الإضافية"
+    if short == "RestaurantAdditionalTaxReportContentTest":
+        label = "تقرير ضريبة التبغ"
+    if short == "CarShowroomReportContentTest":
+        label = "تقارير مشتريات وأرصدة السيارات"
     if short in ("PurchaseInvoiceCoverageTest","PurchaseInvoiceTaxReviewTest"):key_name="PurchaseInvoice";label="فاتورة المشتريات"
     if short in ("PointOfSaleTest","PosInvoiceTaxReviewTest"):key_name="PointOfSale";label="فاتورة نقاط البيع"
     if short in ("RestaurantInvoiceTest","RestaurantInvoiceTaxReviewTest"):key_name="RestaurantInvoice";label="فاتورة المطعم"
@@ -166,11 +171,13 @@ for item in source:
         rule.update(taxes=["NetBased"], discounts=["Transaction"])
     if short in ("RestaurantDiscountReferenceTest","RestaurantDiscountReportContentTest","TableQrReportContentTest"):
         rule.update(taxes=["NetBased"],additional=False)
-    if short in ("ConcreteOperationalReportTest","ConcreteReservationReportTest","ReservationProgressReportContentTest","ItemStagnationReportContentTest","CostCenterReportContentTest","AdvanceConsumptionReportContentTest"):
+    if short in ("ConcreteOperationalReportTest","ConcreteReservationReportTest","ReservationProgressReportContentTest","ItemStagnationReportContentTest","CostCenterReportContentTest","AdvanceConsumptionReportContentTest","ConstructionContractGuaranteeDiscountTest"):
         rule["taxes"]=["NetBased"]
     if "AdditionalTax" in short or short == "RestaurantProfitReportTest": rule["additional"]=True
     if short=="RestaurantItemBasedAdditionalTaxTest": rule["taxes"]=["ItemBased"]
     if short=="RestaurantAdditionalTaxSmokeTest": rule["taxes"]=["NetBased","PriceIncluded"]
+    if short=="RestaurantAdditionalTaxReportContentTest": rule["taxes"]=["NetBased","PriceIncluded"]
+    if short=="CarShowroomReportContentTest": rule["taxes"]=["NetBased"]
     if short in ("SelectedBranchSalesPolicyTest","SelectedRestaurantPolicyTest","BusinessProfileVerificationTest","ActivityMasterLifecycleTest","ActivitySpecificScreenAccessTest"): rule["profile"]=True
     rules[name]=rule
     (all_hr if item["hr"] else all_erp)[name]=methods

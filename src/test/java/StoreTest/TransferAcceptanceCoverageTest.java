@@ -115,6 +115,31 @@ public final class TransferAcceptanceCoverageTest extends BaseTest {
     }
 
     @Test
+    @Story("تصفية مخزن المصدر تعرض سندي التجربة دون تغيير الأرصدة")
+    public void sourceStoreFilterShowsOwnedTransfersFromThatStore() {
+        var page = prepared();
+        page.openList();
+        page.filterBySourceStore(data.store(1).name());
+        new Plugin_ERP.System_Modules.Login.StoreModel.WarehouseCodeSearchPage(
+                        driver, "ItemTransactions-StorageTransfer/storage-transfer-acceptance")
+                .waitForOwnedCodes(Set.of(code(target), code(control)));
+        visibleTarget();
+        unchanged();
+    }
+
+    @Test
+    @Story("تصفية مخزن آخر غير وجهة التحويل تخفي سندي التجربة دون تغيير الأرصدة")
+    public void unrelatedDestinationStoreFilterHidesOwnedTransfers() {
+        var page = prepared();
+        page.openList();
+        page.filterByDestinationStore(data.store(1).name());
+        new Plugin_ERP.System_Modules.Login.StoreModel.WarehouseCodeSearchPage(
+                        driver, "ItemTransactions-StorageTransfer/storage-transfer-acceptance")
+                .waitForCodes(Set.of());
+        unchanged();
+    }
+
+    @Test
     @Story("معاينة سند التحويل تعرض كوده للقراءة وملاحظاته ومخزنيه دون تغيير بياناته")
     public void ownedPreviewMatchesSavedIdentityNotesAndStores() {
         var page = prepared();

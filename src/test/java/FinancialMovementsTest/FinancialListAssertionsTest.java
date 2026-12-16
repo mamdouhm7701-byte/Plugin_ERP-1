@@ -7,6 +7,17 @@ import org.testng.annotations.Test;
 
 public final class FinancialListAssertionsTest {
     @Test
+    public void receiptRequiresTheEquivalentUmmAlQuraDayAndIgnoresPrintTimestamp() {
+        var date = java.time.LocalDate.of(2026, 12, 10);
+        var report = "RECEIPT VOUCHER\n01-07-1448\n2\n2026-12-10 03:37:05";
+        Assert.assertTrue(FinancialPersistenceChecks.hasHijriReceiptDate(report, date));
+        Assert.assertFalse(
+                FinancialPersistenceChecks.hasHijriReceiptDate(report, date.plusDays(1)));
+        Assert.assertFalse(
+                FinancialPersistenceChecks.hasHijriReceiptDate("01-07-1448 03:37:05", date));
+    }
+
+    @Test
     public void incomeUsesItsOwnTypeHeadingAndKeepsDirectAccountSeparate() {
         FinancialListAssertions.typedMovement(
                 Map.of("أنواع الإيرادات", "إيراد التجربة", "اسم الحساب", "", "طريقة الدفع", "آخرى"),

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: تقارير مشتريات وأرصدة السيارات؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="تقارير مشتريات وأرصدة السيارات" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+    </listeners>
+    <test name="تقارير مشتريات وأرصدة السيارات" preserve-order="true">
+        <classes>
+            <class name="Invoice.CarShowroomReportContentTest">
+                <methods>
+                    <include name="ownedChassisPurchaseReportMatchesSerialColorDateInvoiceAndPrice" />
+                    <include name="ownedUnsoldChassisBalanceReportMatchesSerialColorAndNewStatus" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

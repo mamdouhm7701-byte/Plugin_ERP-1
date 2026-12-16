@@ -38,7 +38,10 @@ final class SalesCleanupOrder {
                         ordered.stream()
                                 .filter(
                                         record ->
-                                                record.endpoint().equals("ConcreteDelivery")
+                                                (record.endpoint().equals("ConcreteDelivery")
+                                                                || record.endpoint()
+                                                                        .equals(
+                                                                                "ItemTransactions-ExchangeOrder"))
                                                         && record.id().equals(id))
                                 .findFirst();
                 delivery.ifPresent(record -> moveBefore(ordered, record, invoice));

@@ -176,6 +176,9 @@ public final class BusinessActivityPlanTest {
                         .map(XmlClass::getName)
                         .toList();
         Assert.assertTrue(names.contains("Invoice.ConcreteStockJourneyTest"));
+        Assert.assertTrue(names.contains("Invoice.ConcreteDashboardContentTest"));
+        Assert.assertTrue(names.contains("Invoice.ConcreteDashboardQuantityTest"));
+        Assert.assertTrue(names.contains("Invoice.ConcreteBlockSystemTest"));
         Assert.assertTrue(names.contains("CoverageTest.ConcreteReportRequestTest"));
         Assert.assertTrue(names.contains("Invoice.ConcreteReservationReportTest"));
     }
@@ -205,6 +208,12 @@ public final class BusinessActivityPlanTest {
             Assert.assertEquals(
                     names.contains("Invoice.ConstructionContractTest"),
                     activity == ActivityType.CONSTRUCTION);
+            Assert.assertEquals(
+                    names.contains("Invoice.ConstructionContractContentTest"),
+                    activity == ActivityType.CONSTRUCTION);
+            Assert.assertEquals(
+                    names.contains("Invoice.ConstructionContractGuaranteeDiscountTest"),
+                    activity == ActivityType.CONSTRUCTION);
         }
     }
 
@@ -233,6 +242,18 @@ public final class BusinessActivityPlanTest {
             Assert.assertEquals(
                     classes.contains("Invoice.CarShowroomSalesTest"),
                     activity == ActivityType.CAR_SHOWROOM);
+            Assert.assertEquals(
+                    classes.contains("CoverageTest.CarShowroomDocumentColumnsTest"),
+                    activity == ActivityType.CAR_SHOWROOM);
+            Assert.assertEquals(
+                    classes.contains("CoverageTest.CarShowroomCatalogueTest"),
+                    activity == ActivityType.CAR_SHOWROOM);
+            Assert.assertEquals(
+                    classes.contains("Invoice.CarShowroomReportContentTest"),
+                    activity == ActivityType.CAR_SHOWROOM);
+            Assert.assertEquals(
+                    classes.contains("SpecialSalesTest.RestaurantAdditionalTaxReportContentTest"),
+                    activity == ActivityType.RESTAURANT);
             var scope =
                     new org.json.JSONObject(
                             Files.readString(output.resolve("coverage-scope.json")));
@@ -243,11 +264,29 @@ public final class BusinessActivityPlanTest {
                     classes.contains("Invoice.ConstructionContractConversionTest"),
                     activity == ActivityType.CONSTRUCTION);
             Assert.assertEquals(
+                    classes.contains("Invoice.ConstructionContractContentTest"),
+                    activity == ActivityType.CONSTRUCTION);
+            Assert.assertEquals(
+                    classes.contains("Invoice.ConstructionContractGuaranteeDiscountTest"),
+                    activity == ActivityType.CONSTRUCTION && request.tax() == TaxPolicy.NET_BASED);
+            Assert.assertEquals(
                     classes.contains("SpecialSalesTest.RestaurantMinimumAdditionalTaxTest"),
                     activity == ActivityType.RESTAURANT);
             Assert.assertEquals(
                     classes.contains("SpecialSalesTest.KitchenOrdersCoverageTest"),
                     activity == ActivityType.RESTAURANT);
+            Assert.assertEquals(
+                    classes.contains("SpecialSalesTest.KitchenOrdersBoardTest"),
+                    activity == ActivityType.RESTAURANT);
+            Assert.assertEquals(
+                    classes.contains("SpecialSalesTest.KitchenOrdersBoardIdentityTest"),
+                    activity == ActivityType.RESTAURANT);
+            Assert.assertEquals(
+                    classes.contains("Invoice.ConcreteDashboardQuantityTest"),
+                    activity == ActivityType.CONCRETE);
+            Assert.assertEquals(
+                    classes.contains("Invoice.ConcreteBlockSystemTest"),
+                    activity == ActivityType.CONCRETE);
             Assert.assertEquals(
                     classes.contains("CoverageTest.TablesCoverageTest"),
                     activity == ActivityType.RESTAURANT);

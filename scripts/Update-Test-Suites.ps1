@@ -10,7 +10,7 @@ if(-not $JdkHome){
 if(-not $JdkHome){throw 'Provide -JdkHome with the Java 21 installation directory.'}
 $taskJava=Join-Path $JdkHome 'bin/java.exe'
 $taskJavac=Join-Path $JdkHome 'bin/javac.exe'
-$taskBuild=Join-Path $taskProject 'target/suite-catalog-build'
+$taskBuild='target/suite-catalog-build'
 Push-Location $taskProject
 try {
  & mvn --batch-mode --no-transfer-progress "-Derp.build.directory=$taskBuild" -DskipTests test-compile

@@ -48,7 +48,16 @@ public final class PurchaseReportContentTest extends PurchaseScenarioTest {
         var stored = data.read(invoice);
         Assert.assertEquals(
                 data.read(supplier).get("isTaxable"), false, "مورد الحالة غير خاضع للضريبة");
-        Assert.assertEquals(data.read(item).get("isTaxable"), false, "صنف الحالة غير خاضع للضريبة");
+        var itemTaxable = data.read(item).get("isTaxable");
+        Assert.assertTrue(itemTaxable instanceof Boolean, "حالة ضريبة الصنف المحفوظة");
+        var policy =
+                Plugin_ERP.BranchProfiles.BranchProfileScope.currentOrSelected()
+                        .orElseThrow()
+                        .expected()
+                        .taxPolicy();
+        if (policy == Plugin_ERP.BranchProfiles.BranchPolicies.TaxPolicy.ITEM_BASED)
+            Assert.assertEquals(itemTaxable, false, "صنف الحالة معفى في سياسة ضريبة الأصناف");
+        Allure.step("سياسة الضريبة " + policy + "، حالة خضوع الصنف المحفوظة " + itemTaxable);
         DecimalAmountAssertions.amount(stored.get("net"), "300");
         DecimalAmountAssertions.amount(stored.get("totalTaxes"), "0");
         String code = stored.get("code").toString(), partyName = supplier.name();
@@ -131,7 +140,7 @@ public final class PurchaseReportContentTest extends PurchaseScenarioTest {
                                                     "supplierTaxable",
                                                     false,
                                                     "itemTaxable",
-                                                    false))
+                                                    itemTaxable))
                                     .toString(),
                             ".json");
                     if (new java.math.BigDecimal(tax.replace(",", "")).signum() != 0
@@ -140,7 +149,7 @@ public final class PurchaseReportContentTest extends PurchaseScenarioTest {
                                     != 0)
                         throw new AssertionError(
                                 "تقرير مشتريات الأصناف أعاد ضريبة أو صافيًا يخالف فاتورة محفوظة"
-                                        + " بضريبة صفر لمورد وصنف غير ضريبيين؛ الكود "
+                                        + " بضريبة صفر لمورد غير خاضع للضريبة؛ الكود "
                                         + code
                                         + "، ضريبة التقرير "
                                         + tax

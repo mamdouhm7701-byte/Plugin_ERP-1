@@ -29,12 +29,27 @@ public final class BusinessStabilityLauncherTest {
         var evidence =
                 new org.json.JSONObject(
                         Files.readString(output.resolve("selection-manifest.json")));
-        Assert.assertEquals(evidence.getJSONArray("expectedMethods").length(), 38);
+        Assert.assertEquals(evidence.getJSONArray("expectedMethods").length(), 48);
         Assert.assertTrue(
                 evidence.getJSONArray("expectedMethods")
                         .toList()
                         .contains(
                                 "SpecialSalesTest.RestaurantDiscountReferenceTest.closedPaidRestaurantInvoicePreservesSelectedDiscountType"));
+        Assert.assertTrue(
+                evidence.getJSONArray("expectedMethods")
+                        .toList()
+                        .contains(
+                                "SpecialSalesTest.KitchenOrdersBoardTest.ownedInternalAndExternalOrdersStayOnSeparateCards"));
+        Assert.assertTrue(
+                evidence.getJSONArray("expectedMethods")
+                        .toList()
+                        .contains(
+                                "SpecialSalesTest.KitchenOrdersBoardTest.reopeningOwnedClosedOrderReturnsItToTheBoard"));
+        Assert.assertTrue(
+                evidence.getJSONArray("expectedMethods")
+                        .toList()
+                        .contains(
+                                "SpecialSalesTest.KitchenOrdersBoardIdentityTest.completedSearchKeepsOwnedCodeAndHidesComparison"));
         Assert.assertEquals(evidence.getJSONArray("explicitlyExcludedMethods").length(), 0);
         Assert.assertTrue(
                 evidence.getJSONArray("expectedMethods")

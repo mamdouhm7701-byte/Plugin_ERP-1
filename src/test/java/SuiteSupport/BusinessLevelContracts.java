@@ -70,7 +70,18 @@ final class BusinessLevelContracts {
                                     "SpecialSalesTest.TableQrReportContentTest",
                                     "Invoice.ItemStagnationReportContentTest",
                                     "Invoice.CostCenterReportContentTest",
-                                    "Invoice.AdvanceConsumptionReportContentTest")
+                                    "Invoice.AdvanceConsumptionReportContentTest",
+                                    "SpecialSalesTest.KitchenOrdersBoardTest",
+                                    "SpecialSalesTest.KitchenOrdersBoardIdentityTest",
+                                    "Invoice.ConcreteDashboardContentTest",
+                                    "Invoice.ConcreteDashboardQuantityTest",
+                                    "Invoice.ConcreteBlockSystemTest",
+                                    "CoverageTest.CarShowroomDocumentColumnsTest",
+                                    "CoverageTest.CarShowroomCatalogueTest",
+                                    "Invoice.CarShowroomReportContentTest",
+                                    "SpecialSalesTest.RestaurantAdditionalTaxReportContentTest",
+                                    "Invoice.ConstructionContractContentTest",
+                                    "Invoice.ConstructionContractGuaranteeDiscountTest")
                             .contains(contract.getName())) continue;
             var desired = new LinkedHashSet<>(methods(contract));
             if (level.equals("Smoke")) {

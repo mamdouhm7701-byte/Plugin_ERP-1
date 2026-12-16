@@ -169,6 +169,13 @@ public class ReportResultMetadataTest {
                                 + " لمورد وصنف غير ضريبيين؛ الكود 7");
         Assert.assertNotNull(issue);
         Assert.assertEquals(issue.getString("id"), "PURCH-REPORT-001");
+        Assert.assertEquals(
+                ReportResultMetadata.knownIssue(
+                                method,
+                                "تقرير مشتريات الأصناف أعاد ضريبة أو صافيًا يخالف فاتورة محفوظة"
+                                        + " بضريبة صفر لمورد غير خاضع للضريبة")
+                        .getString("id"),
+                "PURCH-REPORT-001");
         Assert.assertNull(
                 ReportResultMetadata.knownIssue(
                         method, "المبلغ غير مطابق: المتوقع 300، الفعلي 345"));
@@ -335,6 +342,35 @@ public class ReportResultMetadataTest {
                 test.getLabels().stream().anyMatch(l -> l.getValue().equals("يحتاج مراجعة")));
         Assert.assertEquals(test.getStatusDetails().getTrace(), "original trace");
         Assert.assertFalse(test.getStatusDetails().getMessage().contains("KNOWN_BUG"));
+    }
+
+    @Test
+    public void silentDiscountedPurchaseReturnMatchesOnlyItsAssertion() {
+        String prefix =
+                "تم إرسال نموذج مرتجع المشتريات بعد الخصم دون طلب حفظ أو رسالة رفض ودون أثر على"
+                        + " المخزون أو المورد";
+        var ids = new LinkedHashSet<String>();
+        for (String method :
+                List.of(
+                        "Purches.PurchaseReturnCoverageTest.fixedDiscountRecalculates",
+                        "Purches.PurchaseReturnCoverageTest.percentageDiscountRecalculates",
+                        "Purches.ReturnOrderTest.AddReturnOrderTestWithDiscount")) {
+            var issue = ReportResultMetadata.knownIssue(method, prefix + "؛ الصافي 285");
+            Assert.assertNotNull(issue);
+            Assert.assertEquals(
+                    ReportResultMetadata.knownIssue(method, prefix + "؛ الصافي 270")
+                            .getString("id"),
+                    issue.getString("id"));
+            Assert.assertEquals(
+                    issue.getString("causeGroup"), "PURCHASE_RETURN_DISCOUNT_SILENT_SUBMIT");
+            ids.add(issue.getString("id"));
+            Assert.assertNull(
+                    ReportResultMetadata.knownIssue(method, "Expected condition failed: timeout"));
+        }
+        Assert.assertEquals(ids.size(), 3);
+        Assert.assertNull(
+                ReportResultMetadata.knownIssue(
+                        "Purches.PurchaseInvoiceCoverageTest.fixedDiscountRecalculates", prefix));
     }
 
     @Test

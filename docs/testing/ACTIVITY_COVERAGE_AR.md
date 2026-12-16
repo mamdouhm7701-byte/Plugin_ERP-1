@@ -30,7 +30,7 @@ ACTIVITY_SCREEN_COVERAGE.csv يحتوي 90 مسارًا × 5 أنشطة =450 خ�
 
 - Restaurant: الطاولات، فاتورة المطعم، طلبات المطبخ. إعادة الفتح الثلاثية نجحت على Demo في native-business-restaurant-net-live.log.
 - Construction: contracts/new. فتحها ثم حفظ العقد جربا على فرع المقاولات المخصص.
-- CarShowroom: car-colors. فتحها ثم رحلة السجل بالكود التلقائي نجحا.
+- CarShowroom: car-colors. فتحها ثم رحلة السجل بالكود التلقائي نجحا. مراجعة 2026-12-16 للقراءة فقط أكدت فتح cars-types وtaxs بالمسار المباشر مع بقاء نقطتيهما 404، وظهور أعمدة الشاسيه في مستندات البيع والشراء وغيابها من أمر البيع. هذه الملاحظة ليست تأهيلًا حيًا للحالات الجديدة.
 - Concrete: cars، drivers، castingTypes، cementTypes، maxTemperature، projects، reservations/new، concrete-exchange-order/new، concrete-sales-invoice/new، concrete-under-review/new، concrete-reports. الفتح11 حالة ناجحة، والرحلات المؤهلة تشمل ست بيانات أساسية والحجز والإذن والفاتورة. الحزمة الأصلية نجحت21/21 في target/final-business-concrete-live.log. الداشبورد مستبعد.
 
 كل حصر القائمة الحالي من Demo وبنفس الحساب. لا نعمم القائمة على صلاحيات مستخدم آخر. الخرسانة لا تعرض بعض روابط المبيعات العامة في هذه اللقطة؛ لا نفسر غياب الرابط وحده كمنع مباشر.

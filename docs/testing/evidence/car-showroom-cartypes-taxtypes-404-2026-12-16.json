@@ -1,0 +1,42 @@
+{
+  "recordedAt": "2026-12-16",
+  "head": "9cc0ad07239538086520e1f1885582ecf5f8eb39",
+  "scope": "Cloud/Demo CarShowroom endpoint evidence. A 2026-12-16 read-only session reconfirmed the same statuses. No save, cleanup, or recovery.",
+  "activity": "CarShowroom",
+  "retainedProbe": "target/demo-screen-coverage-20261127/car-activity-endpoint-probe.json",
+  "nativeRequest": "target/demo-screen-coverage-20261127/car-native-request-paths.json",
+  "findings": [
+    {
+      "endpoint": "CarTypes",
+      "status": 404,
+      "pagedStatus": 404
+    },
+    {
+      "endpoint": "TaxTypes",
+      "status": 404,
+      "pagedStatus": 404
+    },
+    {
+      "endpoint": "CarColors",
+      "status": 200,
+      "note": "Same retained session returned a page object for CarColors."
+    },
+    {
+      "path": "/CarTypes",
+      "status": 404
+    }
+  ],
+  "permissionsFromLiveInventory": {
+    "/cars-types": "viewCarTypes",
+    "/taxs": "viewTaxTypes"
+  },
+  "existingTestsRemainEnabled": [
+    "CoverageTest.CarTypesCoverageTest",
+    "CoverageTest.CarTypesListValuesTest",
+    "CoverageTest.TaxTypesCoverageTest",
+    "CoverageTest.TaxTypesListValuesTest"
+  ],
+  "qualification": "BLOCKED_ENDPOINT_IN_CAR_SHOWROOM",
+  "remaining": "CarTypes and TaxTypes remain unqualified after the 2026-12-16 read-only reconfirm. Existing tests stay enabled and are not marked passed.",
+  "liveReview": "docs/testing/evidence/car-showroom-live-screen-review-2026-12-16.json"
+}

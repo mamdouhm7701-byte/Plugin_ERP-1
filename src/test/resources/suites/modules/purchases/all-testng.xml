@@ -13,6 +13,12 @@
                     <include name="savedInvoiceDoesNotInflateOtherPurchaseDocumentCards" />
                 </methods>
             </class>
+            <class name="Purches.PurchaseDashboardReturnContentTest">
+                <methods>
+                    <include name="savedReturnContributesItsIndependentNetToReturnCard" />
+                    <include name="savedReturnDoesNotInflatePurchaseCard" />
+                </methods>
+            </class>
             <class name="Purches.PurchaseDocumentListValuesTest">
                 <methods>
                     <include name="savedCreditDocumentMatchesItsVisibleRowStockAndSupplierEffect" />

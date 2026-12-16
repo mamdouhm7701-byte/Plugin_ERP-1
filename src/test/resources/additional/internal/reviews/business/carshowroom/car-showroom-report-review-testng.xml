@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: يراجع استلام شاسيه مملوك في تقرير حركة مشتريات السيارات وتقرير أرصدة السيارات. معرض سيارات وضريبة الصافي فقط. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Car showroom purchase and balance reports" parallel="none" configfailurepolicy="continue"><test name="Owned chassis purchase and balance reports"><classes><class name="Invoice.CarShowroomReportContentTest"><methods><include name="ownedChassisPurchaseReportMatchesSerialColorDateInvoiceAndPrice"/><include name="ownedUnsoldChassisBalanceReportMatchesSerialColorAndNewStatus"/></methods></class></classes></test></suite>

@@ -85,6 +85,7 @@ abstract class ConstructionContractScenario extends SalesScenarioTest {
                         + contract.id()
                         + "&sourceTransactionType=Contract");
         page.slFormReady();
+        Allure.addAttachment("Owned contract conversion URL", driver.getCurrentUrl());
         new WebDriverWait(driver, Duration.ofSeconds(35))
                 .until(
                         d ->
@@ -184,20 +185,56 @@ abstract class ConstructionContractScenario extends SalesScenarioTest {
     }
 
     protected SalesTestData.Record createOwnedContract(String quantity) {
+        return createOwnedContract(quantity, "عقود");
+    }
+
+    protected SalesTestData.Record createOwnedContract(String quantity, String contractType) {
         Assert.assertEquals(
                 BranchProfiles.selected().orElseThrow().expected().activityType(),
                 ActivityType.CONSTRUCTION);
-        item =
-                data.fixture(
-                        "contract-lifecycle-item",
-                        "Items",
-                        TestSupport.PolicyItemRecipe.create(data.itemValues(), "100", false));
+        if (item == null) {
+            item =
+                    data.fixture(
+                            "contract-lifecycle-item",
+                            "Items",
+                            TestSupport.PolicyItemRecipe.create(data.itemValues(), "100", false));
+            allowedItems.add(item.id());
+        }
         customer = data.customer();
         agent = data.agent();
-        allowedItems.add(item.id());
         openContract();
+        page.slChoose("نوع العقد", contractType);
         add(item, "picker");
         page.slQuantity(item.name(), quantity);
         return saveOwned(expected(quantity));
+    }
+
+    protected SalesTestData.Record saveOwnedSalesInvoice(String quantity) {
+        marker = "QA-SL-SALE-" + UUID.randomUUID().toString().substring(0, 12);
+        endpoint = SALES;
+        var customerBefore = data.read(customer);
+        page.slOpen("invoice/new");
+        page.slFormReady();
+        page.slCapture(marker, data.store(1).id(), item.id(), endpoint);
+        page.slChoose("المخزن", data.store(1).name());
+        page.slChoose("نوع السداد", "آجل");
+        page.slChoose("العميل", customer.name());
+        page.slChoose("مندوب", agent.name());
+        page.slNotes(marker);
+        add(item, "picker");
+        page.slQuantity(item.name(), quantity);
+        var invoice = saveOwned(expected(quantity));
+        sameNumber(
+                data.balance(item, 1),
+                new BigDecimal("1000").subtract(new BigDecimal(quantity)).toPlainString());
+        var expectedNet = expected(quantity).getNet();
+        new WebDriverWait(driver, Duration.ofSeconds(30))
+                .until(
+                        d ->
+                                customerBalance(data.read(customer))
+                                                .subtract(customerBalance(customerBefore))
+                                                .compareTo(expectedNet)
+                                        == 0);
+        return invoice;
     }
 }

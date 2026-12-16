@@ -24,11 +24,11 @@ public final class CarColorsBusinessTest extends BasicDataScenarioTest {
         var page = new ScreenPage(driver);
         page.open("car-colors", "الوان السيارات");
         String marker = ownedName("CarColors", "color-lifecycle");
-        String code =
-                Integer.toString(
-                        java.util.concurrent.ThreadLocalRandom.current().nextInt(7000000, 9999999));
         page.click("جديد");
-        page.field("code", code);
+        Assert.assertTrue(
+                page.visibleElement(By.cssSelector("input[name='code']")).getAttribute("readonly")
+                        != null,
+                "Car color code is assigned by the screen");
         page.field("arabicName", marker);
         page.field("englishName", "English " + marker);
         page.notes(marker);
@@ -37,7 +37,8 @@ public final class CarColorsBusinessTest extends BasicDataScenarioTest {
         var stored = basicData().read(record);
         Assert.assertEquals(stored.get("arabicName"), marker);
         Assert.assertEquals(stored.get("englishName"), "English " + marker);
-        Assert.assertEquals(stored.get("code").toString(), code);
+        String code = stored.get("code").toString();
+        Assert.assertFalse(code.isBlank(), "Server-assigned car color code is missing");
         page.dismissSuccess();
         page.rowAction(marker, "edit");
         var wait = new WebDriverWait(driver, Duration.ofSeconds(25));

@@ -1,5 +1,4 @@
-/* شرح الملف: اختبارات الصلاحيات: منع مستخدم بلا صلاحية من الطاولات؛ حماية رابط المستخدمين دون جلسة.
- */
+/* شرح الملف: اختبارات الصلاحيات: منع مستخدم بلا صلاحية من الطاولات والعملاء وإحصائيات المستخدمين والفروع وألوان السيارات؛ حماية الروابط المحمية دون جلسة. */
 package CoverageTest;
 
 import static TestSupport.BasicDataFixtures.fields;
@@ -21,6 +20,50 @@ public final class PermissionsCoverageTest extends BasicDataScenarioTest {
     @Test
     @Story("المستخدم بلا صلاحية لا يصل لرابط الطاولات أو بياناته من الخادم")
     public void restrictedUserCannotOpenProtectedRouteOrReadApi() {
+        denyRouteAndApi("/tables", "Tables", "viewTables");
+    }
+
+    @Test
+    @Story("المستخدم بلا صلاحية لا يصل لرابط العملاء أو بياناتهم من الخادم")
+    public void restrictedUserCannotOpenCustomersOrReadApi() {
+        denyRouteAndApi("/customers", "Customers", "viewCustomers");
+    }
+
+    @Test
+    @Story("المستخدم بلا صلاحية لا يصل لإحصائيات المستخدمين أو بياناتها من الخادم")
+    public void restrictedUserCannotOpenUsersDashboardOrReadApi() {
+        denyRouteAndApi(
+                "/usersAndAgents-dashboard",
+                "Aggregates/UsersDashBoardData",
+                "viewUsersAndAgentsDashboard");
+    }
+
+    @Test
+    @Story("المستخدم بلا صلاحية لا يصل لإحصائيات الفروع أو بياناتها من الخادم")
+    public void restrictedUserCannotOpenBranchesDashboardOrReadApi() {
+        denyRouteAndApi(
+                "/branches-dashboard", "Aggregates/BranchesDashboard", "viewBranchesDashboard");
+    }
+
+    @Test
+    @Story("المستخدم بلا صلاحية لا يصل لألوان السيارات أو بياناتها من الخادم")
+    public void restrictedUserCannotOpenCarColorsOrReadApi() {
+        denyRouteAndApi("/car-colors", "CarColors", "viewColor");
+    }
+
+    @Test
+    @Story("رابط محمي دون جلسة يعيد المستخدم إلى الدخول")
+    public void unauthenticatedDirectRouteRequiresLogin() {
+        requireLogin("/users");
+    }
+
+    @Test
+    @Story("رابط العملاء دون جلسة يعيد المستخدم إلى الدخول")
+    public void unauthenticatedCustomersRouteRequiresLogin() {
+        requireLogin("/customers");
+    }
+
+    private void denyRouteAndApi(String route, String endpoint, String permission) {
         String username = "qa_denied_" + UUID.randomUUID().toString().replace("-", ""),
                 password = UUID.randomUUID() + "Aa1!";
         var restricted =
@@ -67,7 +110,7 @@ public final class PermissionsCoverageTest extends BasicDataScenarioTest {
                             PropertyReader.getValidUsername(), username),
                     password);
             login.assertAuthenticatedBranch(new FixtureSession(driver).branchId, restricted.id());
-            limited.get(PropertyReader.getApplicationUrl() + "/#/tables");
+            limited.get(PropertyReader.getApplicationUrl() + "/#" + route);
             new WebDriverWait(limited, Duration.ofSeconds(20))
                     .until(d -> d.getCurrentUrl().contains("error-404"));
             Assert.assertTrue(
@@ -78,12 +121,16 @@ public final class PermissionsCoverageTest extends BasicDataScenarioTest {
                             limited,
                             """
                 const done=arguments[arguments.length-1];
-                erpVue.root().$store.dispatch('app/get',{url:'Tables'})
+                erpVue.root().$store.dispatch('app/get',{url:arguments[0]})
                   .then(()=>done(200)).catch(e=>done(e?.response?.status||e?.status||e?.data?.status||0));
-                """);
+                """,
+                            endpoint);
             Assert.assertTrue(
                     Set.of("401", "403").contains(String.valueOf(status)),
-                    "Backend must deny a user without viewTables; actual HTTP outcome=" + status);
+                    "Backend must deny a user without "
+                            + permission
+                            + "; actual HTTP outcome="
+                            + status);
         } catch (RuntimeException | AssertionError failure) {
             captureSessionFailure(limited, "المستخدم المحدود", failure);
             throw failure;
@@ -92,12 +139,10 @@ public final class PermissionsCoverageTest extends BasicDataScenarioTest {
         }
     }
 
-    @Test
-    @Story("رابط محمي دون جلسة يعيد المستخدم إلى الدخول")
-    public void unauthenticatedDirectRouteRequiresLogin() {
+    private void requireLogin(String route) {
         WebDriver isolated = new Chrome().createDriver();
         try {
-            isolated.get(PropertyReader.getApplicationUrl() + "/#/users");
+            isolated.get(PropertyReader.getApplicationUrl() + "/#" + route);
             new LoginPage(isolated).assertRedirectedToLogin();
         } catch (RuntimeException | AssertionError failure) {
             captureSessionFailure(isolated, "المتصفح دون جلسة", failure);

@@ -146,7 +146,10 @@
         <class name="CoverageTest.UsersCoverageTest"><methods>
             <include name="createsLimitedUserAndReadsBack"/><include name="mismatchedPasswordsCannotSave"/>
         </methods></class>
-        <class name="CoverageTest.PermissionsCoverageTest"/>
+        <class name="CoverageTest.PermissionsCoverageTest"><methods>
+            <include name="restrictedUserCannotOpenProtectedRouteOrReadApi"/>
+            <include name="unauthenticatedDirectRouteRequiresLogin"/>
+        </methods></class>
         <class name="CoverageTest.ZatcaConfigurationCoverageTest"/>
     </classes></test>
     <test name="Sanity Treasury cash ledger and closing" preserve-order="true"><classes>

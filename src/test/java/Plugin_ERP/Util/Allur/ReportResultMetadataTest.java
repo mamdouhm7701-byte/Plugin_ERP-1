@@ -83,7 +83,7 @@ public class ReportResultMetadataTest {
     }
 
     @Test
-    public void mainLedgerIssuesRequireGuardedChildMissingSignatureAndExactView() {
+    public void mainLedgerViewsDoNotRequireChildRows() {
         var views =
                 Map.of(
                         "detailedMainLedgerShowsPostedChildAndIndependentBalance",
@@ -96,8 +96,7 @@ public class ReportResultMetadataTest {
                     ReportResultMetadata.knownIssue(
                             method,
                             "MAIN_LEDGER_POSTED_CHILD_MISSING: standard ledger345 main missing");
-            Assert.assertNotNull(issue);
-            Assert.assertEquals(issue.getString("id"), view.getValue());
+            Assert.assertNull(issue, view.getValue());
             Assert.assertNull(
                     ReportResultMetadata.knownIssue(method, "يجب أن يظهر صف بيانات واحد"));
         }
@@ -339,52 +338,19 @@ public class ReportResultMetadataTest {
     }
 
     @Test
-    public void incomeParentIssueRequiresVerifiedAggregationSignatureAndItsOwnMethod() {
-        String method =
-                "Invoice.FinancialStatementReportContentTest.incomeStatementRevenueParentEqualsOnlyItsOwnPostedChild";
-        String message =
-                "إجمالي حساب إيراد المبيعات الرئيسي في قائمة الدخل لا يساوي إيراد ابنه المرحل قبل"
-                        + " الضريبة؛ المتوقع -300، الفعلي -60";
-        Assert.assertEquals(
-                ReportResultMetadata.knownIssue(method, message).getString("id"), "ACC-REPORT-001");
-        Assert.assertNull(
-                ReportResultMetadata.knownIssue(
-                        method, "يجب أن تظهر خلية واحدة للقيمة لكن الصف لم يظهر"));
-        Assert.assertNull(ReportResultMetadata.knownIssue("other.method", message));
-        var test =
-                result("NetBased")
-                        .setFullName(method)
-                        .setStatus(Status.FAILED)
-                        .setStatusDetails(new StatusDetails().setMessage(message));
-        new ReportResultMetadata().beforeTestWrite(test);
-        Assert.assertTrue(
-                test.getStatusDetails().getMessage().contains("KNOWN_BUG:ACC-REPORT-001"));
-        Assert.assertTrue(
-                test.getStatusDetails().getMessage().contains("OUTCOME:APPLICATION_DEFECT"));
-        Assert.assertEquals(test.getStatus(), Status.FAILED);
-    }
-
-    @Test
-    public void absentIncomeParentRequiresItsOwnVerifiedSignatureAndKeepsFailure() {
-        String method =
-                "Invoice.FinancialStatementReportContentTest.incomeStatementRevenueParentEqualsOnlyItsOwnPostedChild";
-        String message =
-                "قائمة الدخل لا تعرض حساب الإيراد الرئيسي المحفوظ رغم ظهور ابنه المرحل وإظهار"
-                        + " الأرصدة الصفرية؛ الكود 71785357";
-        Assert.assertEquals(
-                ReportResultMetadata.knownIssue(method, message).getString("id"), "ACC-REPORT-002");
-        Assert.assertNull(ReportResultMetadata.knownIssue("other.method", message));
-        Assert.assertNull(ReportResultMetadata.knownIssue(method, "لم يظهر صف الحساب"));
-        var test =
-                result("NetBased")
-                        .setFullName(method)
-                        .setStatus(Status.FAILED)
-                        .setStatusDetails(new StatusDetails().setMessage(message));
-        new ReportResultMetadata().beforeTestWrite(test);
-        Assert.assertTrue(
-                test.getStatusDetails().getMessage().contains("KNOWN_BUG:ACC-REPORT-002"));
-        Assert.assertTrue(
-                test.getStatusDetails().getMessage().contains("OUTCOME:APPLICATION_DEFECT"));
-        Assert.assertEquals(test.getStatus(), Status.FAILED);
+    public void incomeParentIsNotRequiredByTheLeafOnlyReport() {
+        for (String method :
+                java.util.List.of(
+                        "Invoice.FinancialStatementReportContentTest.incomeStatementRevenueParentEqualsOnlyItsOwnPostedChild",
+                        "Invoice.FinancialStatementReportContentTest.incomeStatementShowsPostedRevenueLeafWithoutParent")) {
+            Assert.assertNull(
+                    ReportResultMetadata.knownIssue(
+                            method,
+                            "قائمة الدخل لا تعرض حساب الإيراد الرئيسي المحفوظ رغم ظهور ابنه المرحل وإظهار الأرصدة الصفرية"));
+            Assert.assertNull(
+                    ReportResultMetadata.knownIssue(
+                            method,
+                            "إجمالي حساب إيراد المبيعات الرئيسي في قائمة الدخل لا يساوي إيراد ابنه المرحل قبل الضريبة؛ المتوقع -300، الفعلي -60"));
+        }
     }
 }

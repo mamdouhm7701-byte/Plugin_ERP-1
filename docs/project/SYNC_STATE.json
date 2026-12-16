@@ -1,5 +1,28 @@
 {
   "github_dispatch_20261215": {"head": "a9775dfc", "compared_main": "a9775dfc", "baseline_advanced": false, "scope": "GitHub XML selection, HR compilation and safe authentication diagnostics", "offline": "164 selections per environment and 26 sales return methods planned per environment", "open": "Hosted Test authentication and Cloud sales failures unverified after changes. No live rerun."},
+  "ledger_owner_20261214": {"head":"c6c33f91","baseline_advanced":false,"scope":"Main ledger totals and income leaf accounts, owner clarification","live_validation":"pending"},
+  "sales_review_20261213": {
+    "date": "2026-12-13",
+    "branch": "codex/verified-migration-20261203",
+    "previous_checkpoint": "aad49d8c331574c576c2e1cb33801a2b1e1d9aab",
+    "current_head": "c6c33f910833a217c7e33a614a3e04ff43ecac94",
+    "baseline_advanced": false,
+    "scope": "Sales QA and report analysis only. No production edits or new live execution.",
+    "github_run": "49078104849",
+    "historical_results": {
+      "passed": 278,
+      "failed": 25,
+      "skipped": 1,
+      "cleaned": true,
+      "allure_distinct": 303
+    },
+    "offline_verification": {"maven_ci_passed": 1706, "python_passed": 34, "node_passed": 31, "delivery": false},
+    "offline_history_probe": {
+      "old": 15,
+      "new": 16
+    },
+    "pending": "Live requalification of local edits, timing and ambiguous business outcomes."
+  },
   "cost_github_automation_repair_20261210": {
     "date": "2026-12-10",
     "branch": "codex/verified-migration-20261203",

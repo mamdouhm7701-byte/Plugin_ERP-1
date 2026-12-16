@@ -15,7 +15,7 @@
   <class name="Invoice.SalesTaxReportContentTest"><methods><include name="invoiceCodeFilterMatchesIndependentTaxMagnitudesAndTotals"/></methods></class>
   <class name="Invoice.CustomerMonthlySalesContentTest"><methods><include name="customerMonthMatchesIndependentNetAndOtherMonthsAreZero"/><include name="matchingAgentKeepsOwnCustomerAndAllMonthlyTotals"/><include name="conflictingAgentRemovesPreviouslyVisibleCustomer"/><include name="earlierEndDateRemovesPreviouslyVisibleMonthlySale"/></methods></class>
   <class name="Invoice.AccountingReportContentTest"/>
-  <class name="Invoice.MainLedgerReportContentTest"><methods><include name="detailedMainLedgerShowsPostedChildAndIndependentBalance"/><include name="totalMainLedgerShowsPostedChildAndIndependentBalance"/></methods></class>
+  <class name="Invoice.MainLedgerReportContentTest"><methods><include name="detailedMainLedgerShowsOnlyPostedTotals"/><include name="totalMainLedgerShowsOnlyPostedTotals"/></methods></class>
   <class name="Invoice.FinancialStatementReportContentTest"/>
 
 

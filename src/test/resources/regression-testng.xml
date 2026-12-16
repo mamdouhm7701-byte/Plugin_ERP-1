@@ -1024,7 +1024,7 @@
                 <methods>
                     <include name="balanceSheetAccountRowsAndBothSidesMatchIndependentRecipe" />
                     <include name="incomeStatementLeafRowsAndProfitMatchIndependentPostingRecipe" />
-                    <include name="incomeStatementRevenueParentEqualsOnlyItsOwnPostedChild" />
+                    <include name="incomeStatementShowsPostedRevenueLeafWithoutParent" />
                 </methods>
             </class>
             <class name="Invoice.HomeDashboardContentTest">
@@ -1093,8 +1093,8 @@
             </class>
             <class name="Invoice.MainLedgerReportContentTest">
                 <methods>
-                    <include name="detailedMainLedgerShowsPostedChildAndIndependentBalance" />
-                    <include name="totalMainLedgerShowsPostedChildAndIndependentBalance" />
+                    <include name="detailedMainLedgerShowsOnlyPostedTotals" />
+                    <include name="totalMainLedgerShowsOnlyPostedTotals" />
                 </methods>
             </class>
             <class name="Invoice.PlanningProgressReportContentTest">

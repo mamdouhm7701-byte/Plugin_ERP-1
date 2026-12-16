@@ -307,10 +307,7 @@ public class ProductsModulePage extends Abstract {
 
     @Step("تأكيد الإجراء أو إلغاؤه: {confirm}")
     public void prConfirm(boolean confirm) {
-        prClick(By.cssSelector(confirm ? "button.swal2-confirm" : "button.swal2-cancel"));
-        ready.until(
-                ExpectedConditions.invisibilityOfElementLocated(
-                        By.cssSelector(".swal2-container")));
+        records.confirmDelete(confirm);
     }
 
     @Step("تصدير القائمة بصيغة {format}")

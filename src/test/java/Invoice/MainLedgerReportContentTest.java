@@ -1,4 +1,4 @@
-/* شرح الملف: حالتان مستقلتان لكشف الأستاذ بالحساب الرئيسي، تفصيلي وإجمالي. يجهز فاتورتين لنفس حساب العميل، يرحل الأولى فقط، ويطابق الحساب الفرعي ومدينه ودائنه ورصيده دون الفاتورة غير المرحلة. يلغي الترحيل ويرجع الربط قبل تنظيف البيانات. */
+/* شرح الملف: حالتان مستقلتان لكشف الأستاذ بالحساب الرئيسي، تفصيلي وإجمالي. يجهز فاتورتين لنفس حساب العميل، يرحل الأولى فقط، ويطابق إجماليات الرئيسي دون عرض الحساب الفرعي دون الفاتورة غير المرحلة. يلغي الترحيل ويرجع الربط قبل تنظيف البيانات. */
 package Invoice;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ReportCataloguePage;
@@ -53,12 +53,12 @@ public final class MainLedgerReportContentTest extends SalesScenarioTest {
     }
 
     @Test
-    public void detailedMainLedgerShowsPostedChildAndIndependentBalance() throws Exception {
+    public void detailedMainLedgerShowsOnlyPostedTotals() throws Exception {
         review("استعراض تفصيلي");
     }
 
     @Test
-    public void totalMainLedgerShowsPostedChildAndIndependentBalance() throws Exception {
+    public void totalMainLedgerShowsOnlyPostedTotals() throws Exception {
         review("استعراض اجمالي");
     }
 
@@ -106,18 +106,11 @@ public final class MainLedgerReportContentTest extends SalesScenarioTest {
                                     .toList()),
                     ".json");
             ReportTableAssertions.excludes(cells, unposted.name());
-            if (cells.stream().noneMatch(c -> c.text().equals(account.name())))
-                throw new AssertionError(
-                        "MAIN_LEDGER_POSTED_CHILD_MISSING: كشف الأستاذ بالرئيسي "
-                                + button
-                                + " لا يعرض الحساب رغم ظهوره في كشف الأستاذ العادي بمدين ورصيد "
-                                + net
-                                + "، مع مطابقة كود الرئيسي واستبعاد الفاتورة غير المرحلة");
-            var row = ReportTableAssertions.row(cells, account.name(), "اسم الحساب");
-            ReportTableAssertions.text(cells, row, "رقم الحساب", accountCode);
-            ReportTableAssertions.amount(cells, row, "الرصيد السابق", "0");
+            ReportTableAssertions.excludes(cells, account.name());
+            Assert.assertFalse(
+                    cells.stream().anyMatch(c -> accountCode.equals(c.text().trim())),
+                    "يجب ألا يظهر كود الحساب الفرعي في كشف الأستاذ بالرئيسي");
             for (var column : Map.of("مدين", net, "دائن", "0", "الرصيد", net).entrySet()) {
-                ReportTableAssertions.amount(cells, row, column.getKey(), column.getValue());
                 ReportTableAssertions.total(cells, "الاجمالي", column.getKey(), column.getValue());
             }
         }

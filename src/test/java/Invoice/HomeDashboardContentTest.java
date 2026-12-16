@@ -35,6 +35,10 @@ public final class HomeDashboardContentTest extends SalesScenarioTest {
             expectedNet = before.add(new BigDecimal(salesNet("300"))).toPlainString();
         }
         home.open();
+        return home;
+    }
+
+    private void verifySalesCard(HomeDashboardPage home) {
         try {
             home.await("sales", expectedNet);
         } catch (org.openqa.selenium.TimeoutException failure) {
@@ -72,13 +76,13 @@ public final class HomeDashboardContentTest extends SalesScenarioTest {
             }
             throw failure;
         }
-        return home;
     }
 
     @Test
     @Story("الصفحة الرئيسية تزيد صافي المبيعات بقيمة فاتورة آجلة محفوظة ومحسوبة مستقلًا")
     public void nativeCreditInvoiceContributesIndependentNetToHomeSalesCard() {
         var home = openHome();
+        verifySalesCard(home);
         Assert.assertEquals(
                 new BigDecimal(home.amount("sales")).compareTo(new BigDecimal(expectedNet)), 0);
         Assert.assertEquals(data.read(invoice), stored, "Home must not modify source invoice");

@@ -111,3 +111,7 @@ Owner selected `CostCalculationV2/suites/02-sales-returns-testng.xml`, then auth
 ## Cost GitHub sales/returns failure evidence — 2026-12-07
 
 FixtureCleanup retains the first original cause and subsequent independent causes in the thrown aggregate while preserving dependent records, ownership, journal persistence and deletion order. Safe authentication-environment markers now survive Allure metadata classification without changing status, credentials or retries. Cost-only outward edits retain before/sent/after evidence. See [focused triage](../testing/COST_SALES_RETURNS_GITHUB_TRIAGE_20261207.md); original run47832315656 failed and final cleanup remains unconfirmed. These changes are local repairs, not live qualification.
+
+### Sales verification boundaries (2026-12-13)
+
+SalesSeedInvoices.forList uses the existing owner and primary-store item in the two invoice list classes and selected read-only sales reports. Ordinary seedInvoice retains its control store. SalesPersistenceChecks waits for a fresh matching primary balance and checks the control store in that same response. A settled, coded rejection with no new save can end a positive save wait early. Uncertain responses still wait and retain recovery state. The P-01 permission variant has a distinct TestNG parameter representation to prevent Allure history collisions.

@@ -2,6 +2,12 @@
 
 **2026-12-15** Reviewed five December 14 runs. Test 49306820490 and 49307284394 rejected XML inputs, 49309093432 failed Java type inference and 49310322724 stopped at authentication without a recorded HTTP status. Cloud 49234711155 completed cleanup with 279 passed, 24 failed and one skipped. Updated GitHub selection, HR map typing and safe nested login reporting. No live rerun.
 
+**2026-12-14** Updated three accounting report expectations, suite selectors and descriptions following owner clarification. No historical run was reclassified as passing.
+
+## 2026-12-13 — Sales verification and fixture performance
+
+Reviewed GitHub run 49078104849 on c6c33f91 (previous local checkpoint aad49d8c). TestNG recorded 278 passes, 25 failures and one skip with clean completion. Twelve failures were already tagged as application defects. Of thirteen others, stock overcommit, barcode lookup, stagnation end date and cash order balance have direct evidence. The last repeats SALES-CASH-ORDER-001. The other nine include two test preconditions, dashboard posting scope, price and authorization questions, partial code matching and debt report inclusion. No changes to historical results. Local edits cover sales reporting, store setup, stock reads, save observations and price-row identity. Hosted timing has not been remeasured.
+
 ## 2026-12-10 — Cost GitHub automation failure preservation
 
 Reviewed existing GitHub Cost repairs and added failure-safe CostV2OwnedCase evidence/finalization handling. Result-file failures no longer replace original scenario/cleanup causes; subsequent failures remain suppressed and finalization continues. Added three offline regression contracts to the existing Cost local suite. Application discrepancies and retained journals are unchanged. Current HEAD 8bfe9a8b, historical baseline unchanged; verification results are in SYNC_STATE.json. No live execution or publication.

@@ -85,6 +85,7 @@ public final class SalesCreateSheetTest extends SalesScenarioTest {
         var stored = data.read(record);
         TestSupport.DecimalAmountAssertions.amount(stored.get("net"), salesNet(beforeTax));
         page.slEdit(kind().route, record.id(), record.name(), item.name());
+        page.slWaitNet(number(stored.get("net")).toPlainString());
         var reopened = page.slDocument();
         Assert.assertEquals(reopened.get("id"), record.id());
         for (String key : List.of("discountValue", "netBeforeTaxes", "net", "totalTaxes")) {

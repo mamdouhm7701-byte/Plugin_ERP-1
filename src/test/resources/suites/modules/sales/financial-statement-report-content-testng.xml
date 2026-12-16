@@ -11,7 +11,7 @@
                 <methods>
                     <include name="balanceSheetAccountRowsAndBothSidesMatchIndependentRecipe" />
                     <include name="incomeStatementLeafRowsAndProfitMatchIndependentPostingRecipe" />
-                    <include name="incomeStatementRevenueParentEqualsOnlyItsOwnPostedChild" />
+                    <include name="incomeStatementShowsPostedRevenueLeafWithoutParent" />
                 </methods>
             </class>
         </classes>

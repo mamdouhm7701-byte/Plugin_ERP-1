@@ -19,6 +19,55 @@ final class SalesPersistenceChecks {
         this.owner = owner;
     }
 
+    Map<String, Object> awaitStock(BigDecimal expected, String reason) {
+        var actual = new java.util.concurrent.atomic.AtomicReference<BigDecimal>();
+        try {
+            return new WebDriverWait(owner.caseDriver(), Duration.ofSeconds(30))
+                    .until(
+                            d -> {
+                                var stored = owner.data.read(owner.item);
+                                actual.set(owner.stockBalance(stored, 1));
+                                return actual.get().compareTo(expected) == 0 ? stored : null;
+                            });
+        } catch (TimeoutException failure) {
+            Allure.addAttachment(
+                    "Owned stock evidence",
+                    "application/json",
+                    new org.json.JSONObject(
+                                    SalesTestData.fields(
+                                            "reason",
+                                            reason,
+                                            "expected",
+                                            expected,
+                                            "actual",
+                                            actual.get(),
+                                            "document",
+                                            owner.page.slDocument()))
+                            .toString(),
+                    ".json");
+            throw new AssertionError(
+                    reason + ": expected " + expected + ", actual " + actual.get(), failure);
+        }
+    }
+
+    static boolean rejected(org.json.JSONObject state, int priorSaves) {
+        var errors = state.optJSONArray("errors");
+        if (state.optInt("pending", -1) != 0
+                || state.optInt("saved", -1) != priorSaves
+                || errors == null
+                || errors.isEmpty()) return false;
+        var last = errors.optString(errors.length() - 1);
+        try {
+            var reasons = new org.json.JSONObject(last).optJSONArray("errors");
+            return reasons != null
+                    && !reasons.isEmpty()
+                    && reasons.optJSONObject(0) != null
+                    && !reasons.getJSONObject(0).optString("code").isBlank();
+        } catch (org.json.JSONException unknownResponse) {
+            return false;
+        }
+    }
+
     SalesTestData.Record save(boolean print) {
         return save(print, owner.data.store(1).id());
     }
@@ -35,20 +84,35 @@ final class SalesPersistenceChecks {
                 && ((List<?>) before.get("payments")).isEmpty())
             owner.page.slAddOtherPayment(owner.payment.name(), owner.page.slTotals().get("الصافي"));
         int count = owner.page.slSaves().size();
+        var previousErrors = owner.page.slSaveErrors();
         owner.page.slSave(print);
+        var feedback = new java.util.concurrent.atomic.AtomicReference<String>();
         try {
             new WebDriverWait(owner.caseDriver(), Duration.ofSeconds(45))
                     .until(
                             d -> {
-                                owner.data.rememberAttempts(
-                                        owner.page.slAttempts(),
-                                        owner.page.slSaves(),
-                                        owner.marker);
-                                return owner.page.slSaves().size() > count;
+                                var attempts = owner.page.slAttempts();
+                                var saves = owner.page.slSaves();
+                                owner.data.rememberAttempts(attempts, saves, owner.marker);
+                                if (saves.size() > count) return true;
+                                String status = owner.page.slSaveFeedback();
+                                var state = new org.json.JSONObject(status);
+                                if (!state.getJSONArray("messages").isEmpty()) feedback.set(status);
+                                if (previousErrors.equals("[]")
+                                        && !attempts.isEmpty()
+                                        && rejected(state, count)) {
+                                    throw new AssertionError(
+                                            "Owned sales save rejected: " + status);
+                                }
+                                return false;
                             });
         } catch (TimeoutException e) {
             throw new AssertionError(
-                    "Sales document was not saved: " + owner.page.slSaveErrors(), e);
+                    "Sales document was not saved: "
+                            + (feedback.get() == null
+                                    ? owner.page.slSaveFeedback()
+                                    : feedback.get()),
+                    e);
         }
         owner.page.slSettled();
         var records = owner.capture();

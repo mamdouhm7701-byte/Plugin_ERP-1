@@ -18,7 +18,7 @@ final class ProductComponents {
         this.utilites = owner.context().elements();
     }
 
-    private By CompletedProduct = By.xpath("//input[@value='PerfectlyMade']");
+    private final By completedProduct = By.cssSelector("input[value='PerfectlyMade']");
     private By Component = By.xpath("//a[@role='tab' and text()='المكونات']");
     private By AddComponent = By.xpath("//button[contains(text(),'اضافة مكونات')]");
     private By SerchComponent = By.xpath("//input[@id='arabicName']");
@@ -28,7 +28,22 @@ final class ProductComponents {
     private By ComponetNotest = By.xpath("//input[@id='textarea']");
 
     void ClickCompletedProduct() {
-        utilites.ClickElement(CompletedProduct);
+        owner.ready.until(
+                browser -> {
+                    var radio = browser.findElement(completedProduct);
+                    if (radio.isSelected()) return true;
+                    var label =
+                            (WebElement)
+                                    ((JavascriptExecutor) browser)
+                                            .executeScript(
+                                                    "return arguments[0].labels?.[0] ?? null",
+                                                    radio);
+                    var target = label == null ? radio : label;
+                    if (!target.isDisplayed() || !radio.isEnabled()) return false;
+                    target.click();
+                    return true;
+                });
+        owner.ready.until(ExpectedConditions.elementToBeSelected(completedProduct));
     }
 
     void ClickComponentTab() {

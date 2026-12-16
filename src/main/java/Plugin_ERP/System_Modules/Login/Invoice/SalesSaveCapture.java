@@ -56,6 +56,19 @@ final class SalesSaveCapture {
                 d -> !Boolean.TRUE.equals(owner.js("return (window.__salesQA?.pending||0)>0")));
     }
 
+    String saveFeedback() {
+        return (String)
+                js(
+                        """
+                const cap=window.__salesQA;
+                const messages=[...document.querySelectorAll(
+                    'small.text-danger,.invalid-feedback,.swal2-title,.swal2-html-container,.b-toast-danger .toast-body,.v-toast__item--error .v-toast__text'
+                )].filter(e=>e.getClientRects().length).map(e=>e.innerText.trim()).filter(Boolean);
+                return JSON.stringify({attempts:cap?.attempts.length, saved:cap?.saves.length, pending:cap?.pending,
+                    messages:[...new Set(messages)],errors:cap?.errors});
+                """);
+    }
+
     String slSaveErrors() {
         return String.valueOf(owner.js("return window.__salesQA?.errors||[]"));
     }

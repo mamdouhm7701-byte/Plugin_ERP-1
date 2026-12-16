@@ -276,9 +276,10 @@ public class InvoiceListTestCases extends SalesListActions {
     public void PaymentStatusFilterShowsOnlySelectedStatus(String status, String testCaseId) {
         var unpaid = seed(1);
         var paid =
-                data.seedInvoice(
-                        2, "Sales", seedDate, "1", data.read(unpaid).get("net").toString());
-        var partial = data.seedInvoice(3, "Sales", seedDate, "1", "40");
+                new SalesSeedInvoices(data)
+                        .forList(
+                                2, "Sales", seedDate, "1", data.read(unpaid).get("net").toString());
+        var partial = new SalesSeedInvoices(data).forList(3, "Sales", seedDate, "1", "40");
         scoped(unpaid, paid, partial);
         String value = status.equals("مدفوع") ? "2" : status.equals("غير مدفوع") ? "0" : "1";
         page.slListRadio("status", value);

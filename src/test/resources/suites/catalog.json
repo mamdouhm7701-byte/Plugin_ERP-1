@@ -578,7 +578,7 @@
         "Invoice.CustomerMonthlySalesContentTest#matchingAgentKeepsOwnCustomerAndAllMonthlyTotals",
         "Invoice.FinancialStatementReportContentTest#balanceSheetAccountRowsAndBothSidesMatchIndependentRecipe",
         "Invoice.FinancialStatementReportContentTest#incomeStatementLeafRowsAndProfitMatchIndependentPostingRecipe",
-        "Invoice.FinancialStatementReportContentTest#incomeStatementRevenueParentEqualsOnlyItsOwnPostedChild",
+        "Invoice.FinancialStatementReportContentTest#incomeStatementShowsPostedRevenueLeafWithoutParent",
         "Invoice.HomeDashboardContentTest#creditInvoiceDoesNotInflateUnrelatedHomeFinancialCards",
         "Invoice.HomeDashboardContentTest#nativeCreditInvoiceContributesIndependentNetToHomeSalesCard",
         "Invoice.InvoiceListTestCases#BroadValidInvoiceDateRangeKeepsTheInvoiceListAvailable",
@@ -619,8 +619,8 @@
         "Invoice.LinkedSalesReturnTest#fullLinkedReturnRestoresSoldQuantity",
         "Invoice.LinkedSalesReturnTest#linkedReturnCannotExceedOriginalQuantity",
         "Invoice.LinkedSalesReturnTest#partialLinkedReturnRestoresOnlyReturnedQuantity",
-        "Invoice.MainLedgerReportContentTest#detailedMainLedgerShowsPostedChildAndIndependentBalance",
-        "Invoice.MainLedgerReportContentTest#totalMainLedgerShowsPostedChildAndIndependentBalance",
+        "Invoice.MainLedgerReportContentTest#detailedMainLedgerShowsOnlyPostedTotals",
+        "Invoice.MainLedgerReportContentTest#totalMainLedgerShowsOnlyPostedTotals",
         "Invoice.PlanningProgressReportContentTest#quotationFromDateExcludesEarlierSource",
         "Invoice.PlanningProgressReportContentTest#salesOrderToDateExcludesLaterSource",
         "Invoice.PlanningProgressReportContentTest#unconvertedQuotationShowsOriginalAndRemainingWithZeroSold",
@@ -5003,7 +5003,7 @@
       "methods": [
         "Invoice.FinancialStatementReportContentTest#balanceSheetAccountRowsAndBothSidesMatchIndependentRecipe",
         "Invoice.FinancialStatementReportContentTest#incomeStatementLeafRowsAndProfitMatchIndependentPostingRecipe",
-        "Invoice.FinancialStatementReportContentTest#incomeStatementRevenueParentEqualsOnlyItsOwnPostedChild"
+        "Invoice.FinancialStatementReportContentTest#incomeStatementShowsPostedRevenueLeafWithoutParent"
       ],
       "examples": [
         "الميزانية تطابق أرصدة الحسابات وتوازن جانبيها بالطولي والعرضي",
@@ -5091,8 +5091,8 @@
       "activities": [],
       "count": 2,
       "methods": [
-        "Invoice.MainLedgerReportContentTest#detailedMainLedgerShowsPostedChildAndIndependentBalance",
-        "Invoice.MainLedgerReportContentTest#totalMainLedgerShowsPostedChildAndIndependentBalance"
+        "Invoice.MainLedgerReportContentTest#detailedMainLedgerShowsOnlyPostedTotals",
+        "Invoice.MainLedgerReportContentTest#totalMainLedgerShowsOnlyPostedTotals"
       ],
       "examples": [
         "كشف الأستاذ بالرئيسي التفصيلي يعرض رصيد الحساب من الفاتورة المرحلة فقط",
@@ -7247,7 +7247,7 @@
         "Invoice.CustomerMonthlySalesContentTest#matchingAgentKeepsOwnCustomerAndAllMonthlyTotals",
         "Invoice.FinancialStatementReportContentTest#balanceSheetAccountRowsAndBothSidesMatchIndependentRecipe",
         "Invoice.FinancialStatementReportContentTest#incomeStatementLeafRowsAndProfitMatchIndependentPostingRecipe",
-        "Invoice.FinancialStatementReportContentTest#incomeStatementRevenueParentEqualsOnlyItsOwnPostedChild",
+        "Invoice.FinancialStatementReportContentTest#incomeStatementShowsPostedRevenueLeafWithoutParent",
         "Invoice.HomeDashboardContentTest#creditInvoiceDoesNotInflateUnrelatedHomeFinancialCards",
         "Invoice.HomeDashboardContentTest#nativeCreditInvoiceContributesIndependentNetToHomeSalesCard",
         "Invoice.InvoiceListTestCases#BroadValidInvoiceDateRangeKeepsTheInvoiceListAvailable",
@@ -7288,8 +7288,8 @@
         "Invoice.LinkedSalesReturnTest#fullLinkedReturnRestoresSoldQuantity",
         "Invoice.LinkedSalesReturnTest#linkedReturnCannotExceedOriginalQuantity",
         "Invoice.LinkedSalesReturnTest#partialLinkedReturnRestoresOnlyReturnedQuantity",
-        "Invoice.MainLedgerReportContentTest#detailedMainLedgerShowsPostedChildAndIndependentBalance",
-        "Invoice.MainLedgerReportContentTest#totalMainLedgerShowsPostedChildAndIndependentBalance",
+        "Invoice.MainLedgerReportContentTest#detailedMainLedgerShowsOnlyPostedTotals",
+        "Invoice.MainLedgerReportContentTest#totalMainLedgerShowsOnlyPostedTotals",
         "Invoice.PlanningProgressReportContentTest#quotationFromDateExcludesEarlierSource",
         "Invoice.PlanningProgressReportContentTest#salesOrderToDateExcludesLaterSource",
         "Invoice.PlanningProgressReportContentTest#unconvertedQuotationShowsOriginalAndRemainingWithZeroSold",

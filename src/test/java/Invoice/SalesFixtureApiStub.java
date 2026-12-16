@@ -14,6 +14,7 @@ import org.openqa.selenium.WebDriver;
 final class SalesFixtureApiStub {
     boolean timeoutInvoiceAfterCommit;
     int invoiceCreates;
+    int itemReads;
     String origin = "offline", activeBranch = "branch-test";
     int branchUnavailableReads;
     boolean usedAccountTree;
@@ -219,6 +220,7 @@ final class SalesFixtureApiStub {
         }
         String id = values.get("id").toString();
         if (action.equals("get")) {
+            if (endpoint.equals("Items")) itemReads++;
             if (endpoint.equals("Customers")
                     && (customerGetAlways500
                             || (customerGet500WhenMissing && !records.containsKey(id))))

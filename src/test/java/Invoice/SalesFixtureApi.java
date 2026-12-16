@@ -13,6 +13,36 @@ final class SalesFixtureApi {
     private final String origin;
     private final Object sessionBranchId;
     private final Runnable contextGuard;
+    private boolean cleaning;
+    private org.openqa.selenium.TimeoutException unavailable;
+
+    void cleanup(Runnable work) {
+        cleaning = true;
+        try {
+            work.run();
+        } finally {
+            unavailable = null;
+            cleaning = false;
+        }
+    }
+
+    private void verifyContext() {
+        if (unavailable != null)
+            throw new AssertionError(
+                    "Sales cleanup deferred until branch verification recovers", unavailable);
+        try {
+            Plugin_ERP.BranchProfiles.VerificationSnapshot.verify(
+                    driver,
+                    () -> {
+                        profileGuard.verify(driver);
+                        contextGuard.run();
+                    });
+        } catch (org.openqa.selenium.TimeoutException failure) {
+            if (!cleaning) throw failure;
+            unavailable = failure;
+            throw new AssertionError("Sales cleanup branch verification timed out", failure);
+        }
+    }
 
     SalesFixtureApi(
             WebDriver driver, String origin, Object sessionBranchId, Runnable contextGuard) {
@@ -37,16 +67,7 @@ final class SalesFixtureApi {
 
     private Map<String, Object> callOnce(
             String action, String endpoint, Map<String, Object> values) {
-        TestSupport.FixtureCleanupTiming.measure(
-                "guard",
-                () -> {
-                    Plugin_ERP.BranchProfiles.VerificationSnapshot.verify(
-                            driver,
-                            () -> {
-                                profileGuard.verify(driver);
-                                contextGuard.run();
-                            });
-                });
+        TestSupport.FixtureCleanupTiming.measure("guard", this::verifyContext);
         Plugin_ERP.Util.RunEnvironmentGate.beforeCreate(action);
         TestSupport.FixtureCleanupTiming.measure(
                 "timeoutConfiguration",

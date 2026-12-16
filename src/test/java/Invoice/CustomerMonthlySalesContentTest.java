@@ -36,11 +36,12 @@ public final class CustomerMonthlySalesContentTest extends SalesScenarioTest {
     private void prepareReports() {
         if (otherCustomer != null) return;
         date = page.slListFixtureDate();
-        data.seedInvoice(1, "Sales", date, "3", "0");
+        new SalesSeedInvoices(data).forList(1, "Sales", date, "3", "0");
         customerName = data.customer().name();
         customerCode = data.read(data.customer()).get("code").toString();
         agentName = data.agent().name();
-        boolean itemTaxExempt = !Boolean.TRUE.equals(data.item(1).values().get("isTaxable"));
+        boolean itemTaxExempt =
+                !Boolean.TRUE.equals(data.itemInPrimaryStore().values().get("isTaxable"));
         var policy = BranchProfileReader.capture(driver, Duration.ofSeconds(30)).taxPolicy();
         var expected =
                 BranchInvoiceCalculator.calculate(
@@ -57,7 +58,7 @@ public final class CustomerMonthlySalesContentTest extends SalesScenarioTest {
                         BranchInvoiceCalculator.TaxRounding.INVOICE);
         expectedNet = expected.getNet();
         data.beginScenario();
-        data.seedInvoice(2, "Sales", date, "2", "0");
+        new SalesSeedInvoices(data).forList(2, "Sales", date, "2", "0");
         otherCustomer = data.customer().name();
         otherAgent = data.agent().name();
         controlAgentId = data.agent().id();

@@ -107,10 +107,10 @@ public final class SalesReportContentTest extends SalesScenarioTest {
     public void filteredReportMatchesOwnedInvoiceAndIndependentTotals(Report kind) {
         Allure.parameter("التقرير", kind.toString());
         String date = page.slListFixtureDate();
-        var invoice = data.seedInvoice(1, "Sales", date, "1", "0");
+        var invoice = new SalesSeedInvoices(data).forList(1, "Sales", date, "1", "0");
         String code = data.read(invoice).get("code").toString();
-        String partyName = data.customer().name(), itemName = data.item(1).name();
-        String barcode = data.item(1).values().get("mainUnitBarcode").toString();
+        String partyName = data.customer().name(), itemName = data.itemInPrimaryStore().name();
+        String barcode = data.itemInPrimaryStore().values().get("mainUnitBarcode").toString();
         var policy = BranchProfileReader.capture(driver, Duration.ofSeconds(30)).taxPolicy();
         var expected =
                 BranchInvoiceCalculator.calculate(
@@ -126,9 +126,9 @@ public final class SalesReportContentTest extends SalesScenarioTest {
                         2,
                         BranchInvoiceCalculator.TaxRounding.INVOICE);
         data.beginScenario();
-        data.seedInvoice(2, "Sales", date, "2", "0");
+        new SalesSeedInvoices(data).forList(2, "Sales", date, "2", "0");
         String excludedParty = data.customer().name();
-        String excludedItem = data.item(1).name();
+        String excludedItem = data.itemInPrimaryStore().name();
         Allure.step(
                 "تجهيز فاتورة بكمية 1 وسعر 100 وتكلفة 80 وعميل مستقل، وفاتورة مقارنة بكمية 2 لعميل"
                         + " آخر");

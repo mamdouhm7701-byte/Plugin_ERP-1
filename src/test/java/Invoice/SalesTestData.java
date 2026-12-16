@@ -287,7 +287,7 @@ final class SalesTestData implements AutoCloseable {
     }
 
     void deleteOwned(Record record) {
-        deleteRecord(record);
+        new SalesRecordDeletion(this, branchStores()).remove(record);
     }
 
     java.util.Set<String> documentIdentities() {
@@ -377,22 +377,22 @@ final class SalesTestData implements AutoCloseable {
         recovery().recoverUncertainDocuments();
     }
 
-    private void deleteRecord(Record record) {
-        new SalesRecordDeletion(this, branchStores()).remove(record);
-    }
-
     private SalesPendingRecovery recovery() {
         return new SalesPendingRecovery(this, driver, created, uncertainDocuments, sessionBranchId);
     }
 
     @Override
     public void close() {
+        api.cleanup(this::cleanupRecords);
+    }
+
+    private void cleanupRecords() {
         recoverUncertainDocuments();
         TestSupport.FixtureCleanup.run(
                 created,
                 fixtures,
                 SalesCleanupOrder.records(created),
-                this::deleteRecord,
+                this::deleteOwned,
                 this::journal);
     }
 }

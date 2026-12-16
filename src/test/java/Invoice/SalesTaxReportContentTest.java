@@ -21,7 +21,7 @@ public final class SalesTaxReportContentTest extends SalesScenarioTest {
     @Test
     public void invoiceCodeFilterMatchesIndependentTaxMagnitudesAndTotals() {
         String date = page.slListFixtureDate();
-        var invoice = data.seedInvoice(1, "Sales", date, "3", "0");
+        var invoice = new SalesSeedInvoices(data).forList(1, "Sales", date, "3", "0");
         var stored = data.read(invoice);
         String code = stored.get("code").toString();
         String party = data.customer().name();
@@ -29,12 +29,14 @@ public final class SalesTaxReportContentTest extends SalesScenarioTest {
                 data.read(data.customer()).get("isTaxable"),
                 Boolean.TRUE,
                 "عميل التجربة محفوظ كعميل ضريبي");
-        Assert.assertEquals(
-                data.read(data.item(1)).get("isTaxable"),
-                Boolean.FALSE,
-                "صنف التجربة محفوظ كصنف معفى من ضريبة الأصناف");
-        boolean itemTaxExempt = !Boolean.TRUE.equals(data.item(1).values().get("isTaxable"));
         var policy = BranchProfileReader.capture(driver, Duration.ofSeconds(30)).taxPolicy();
+        var product = data.itemInPrimaryStore();
+        boolean itemTaxExempt = Boolean.FALSE.equals(product.values().get("isTaxable"));
+        if (policy == TaxPolicy.ITEM_BASED)
+            Assert.assertEquals(
+                    data.read(product).get("isTaxable"),
+                    Boolean.FALSE,
+                    "صنف التجربة محفوظ كصنف معفى من ضريبة الأصناف");
         var expected =
                 BranchInvoiceCalculator.calculate(
                         List.of(
@@ -51,7 +53,7 @@ public final class SalesTaxReportContentTest extends SalesScenarioTest {
         DecimalAmountAssertions.matchesExpected(stored.get("net"), expected.getNet());
         DecimalAmountAssertions.matchesExpected(stored.get("totalTaxes"), expected.getTax());
         data.beginScenario();
-        data.seedInvoice(2, "Sales", date, "2", "0");
+        new SalesSeedInvoices(data).forList(2, "Sales", date, "2", "0");
         String controlParty = data.customer().name();
         try (var report = new ReportCataloguePage(driver)) {
             report.open("accounts-reports", "تقارير الحسابات", "تقرير الضرائب", "taxesReport");

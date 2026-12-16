@@ -108,8 +108,9 @@ export function RunMonitor({
           )}
           <section className="stats studio-case-counts" aria-label="عداد الحالات" aria-live="polite">
             {[
-              [run.totalCases, "إجمالي الحالات", "neutral"],
-              [run.remainingCases, "المتبقي", "neutral"],
+              [run.totalCases, "الاختبارات المخططة", "neutral"],
+              [run.remainingCases, "بلا نتيجة حتى الآن", "neutral"],
+              [passed + failed + skipped, "إجمالي النتائج", "neutral"],
               [passed, "نجحت", "success"],
               [failed, "فشلت", "failure"],
               [skipped, "لم تنفّذ", "neutral"],
@@ -120,7 +121,7 @@ export function RunMonitor({
               </div>
             ))}
           </section>
-          {run.totalCases !== undefined && <p className="hint">الإجمالي والمتبقي لحالات الملف وتوليفاته التي لم تسجل نتيجة بعد؛ النجاح والفشل لنتائج التنفيذ. الحالة قد تسجل أكثر من نتيجة لو لها عدة صفوف بيانات.</p>}
+          {run.totalCases !== undefined && <p className="hint">لكل صف بيانات نتيجة مستقلة. يخرج الاختبار من عدّاد «بلا نتيجة» عند تسجيل أول نتيجة له.</p>}
         </>
       )}
       {run.mailStatus && <p className="inline-note" role="status">{mailMessages[run.mailStatus]}</p>}

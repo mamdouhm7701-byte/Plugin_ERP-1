@@ -149,16 +149,22 @@ public abstract class SalesListActions extends SalesScenarioTest {
         verifyDisplayed(a, "0");
         verifyDisplayed(b, "0");
         var list = new InvoicListPage(driver);
-        list.sortInvoiceColumn("الكود", true);
-        Assert.assertTrue(list.isInvoiceColumnSorted("الكود", true));
-        page.slWaitListIds(Set.of(a.id(), b.id()));
-        verifyDisplayed(a, "0");
-        verifyDisplayed(b, "0");
-        list.sortInvoiceColumn("الكود", false);
-        Assert.assertTrue(list.isInvoiceColumnSorted("الكود", false));
-        page.slWaitListIds(Set.of(a.id(), b.id()));
-        verifyDisplayed(a, "0");
-        verifyDisplayed(b, "0");
+        for (boolean ascending : new boolean[] {true, false}) {
+            list.sortInvoiceColumn("الكود", ascending);
+            page.slWaitListIds(Set.of(a.id(), b.id()));
+            new org.openqa.selenium.support.ui.WebDriverWait(
+                            driver, java.time.Duration.ofSeconds(30))
+                    .ignoring(org.openqa.selenium.StaleElementReferenceException.class)
+                    .withMessage(
+                            "Sales codes did not settle in requested order, ascending=" + ascending)
+                    .until(
+                            d ->
+                                    list.getInvoiceColumnValues("الكود").size() == 2
+                                            && list.isInvoiceColumnSorted("الكود", ascending));
+            page.slWaitListIds(Set.of(a.id(), b.id()));
+            verifyDisplayed(a, "0");
+            verifyDisplayed(b, "0");
+        }
     }
 
     protected void clearingCodeRestoresOwnCustomerScope() {
@@ -186,7 +192,9 @@ public abstract class SalesListActions extends SalesScenarioTest {
 
     protected void ownedAgentFilterKeepsOnlyOwnDocuments() {
         var a = seed(1);
-        var b = data.seedInvoice(2, "Sales", seedDate, "1", "0", data.otherSalesAgent());
+        var b =
+                new SalesSeedInvoices(data)
+                        .forList(2, "Sales", seedDate, "1", "0", data.otherSalesAgent());
         page.slListScope(data.customer().name());
         page.slWaitListIds(Set.of(a.id(), b.id()));
         verifyDisplayed(a, "0");
@@ -199,8 +207,8 @@ public abstract class SalesListActions extends SalesScenarioTest {
     protected void paymentStatusesMatchOwnedAmounts() {
         var unpaid = seed(1);
         String fullAmount = data.read(unpaid).get("net").toString();
-        var paid = data.seedInvoice(2, "Sales", seedDate, "1", fullAmount);
-        var partial = data.seedInvoice(3, "Sales", seedDate, "1", "40");
+        var paid = new SalesSeedInvoices(data).forList(2, "Sales", seedDate, "1", fullAmount);
+        var partial = new SalesSeedInvoices(data).forList(3, "Sales", seedDate, "1", "40");
         var unpaidStored = data.read(unpaid);
         var paidStored = data.read(paid);
         var partialStored = data.read(partial);
@@ -247,7 +255,7 @@ public abstract class SalesListActions extends SalesScenarioTest {
 
     protected void documentTypeFilterSeparatesOwnedSalesDocuments() {
         var invoice = seed(1);
-        var order = data.seedInvoice(2, "SalesOrder", seedDate, "1", "0");
+        var order = new SalesSeedInvoices(data).forList(2, "SalesOrder", seedDate, "1", "0");
         page.slListScope(data.customer().name());
         var all = Set.of(invoice.id(), order.id());
         page.slWaitListIds(all);
@@ -325,6 +333,6 @@ public abstract class SalesListActions extends SalesScenarioTest {
 
     protected SalesTestData.Record seed(int index) {
         if (seedDate == null) seedDate = page.slListFixtureDate();
-        return data.seedInvoice(index, "Sales", seedDate, "1", "0");
+        return new SalesSeedInvoices(data).forList(index, "Sales", seedDate, "1", "0");
     }
 }

@@ -29,13 +29,13 @@ public final class SalesRelatedReportContentTest extends SalesScenarioTest {
     private void prepareReports() {
         if (prepared) return;
         date = page.slListFixtureDate();
-        var invoice = data.seedInvoice(1, "Sales", date, "3", "0");
+        var invoice = new SalesSeedInvoices(data).forList(1, "Sales", date, "3", "0");
         code = data.read(invoice).get("code").toString();
         notes = invoice.name();
         dealerName = data.customer().name();
         dealerCode = data.read(data.customer()).get("code").toString();
-        itemName = data.item(1).name();
-        barcode = data.item(1).values().get("mainUnitBarcode").toString();
+        itemName = data.itemInPrimaryStore().name();
+        barcode = data.itemInPrimaryStore().values().get("mainUnitBarcode").toString();
         unitName = data.unit(1).name();
         agentName = data.agent().name();
         var expected =
@@ -48,7 +48,9 @@ public final class SalesRelatedReportContentTest extends SalesScenarioTest {
                                         BigDecimal.ZERO,
                                         DiscountType.VALUE,
                                         !Boolean.TRUE.equals(
-                                                data.item(1).values().get("isTaxable")))),
+                                                data.itemInPrimaryStore()
+                                                        .values()
+                                                        .get("isTaxable")))),
                         BranchProfileReader.capture(driver, Duration.ofSeconds(30)).taxPolicy(),
                         2,
                         BranchInvoiceCalculator.TaxRounding.INVOICE);
@@ -56,9 +58,9 @@ public final class SalesRelatedReportContentTest extends SalesScenarioTest {
         tax = expected.getTax().toPlainString();
         beforeTax = expected.getBeforeTax().toPlainString();
         data.beginScenario();
-        otherNotes = data.seedInvoice(2, "Sales", date, "2", "0").name();
+        otherNotes = new SalesSeedInvoices(data).forList(2, "Sales", date, "2", "0").name();
         otherDealer = data.customer().name();
-        otherItem = data.item(1).name();
+        otherItem = data.itemInPrimaryStore().name();
         otherAgent = data.agent().name();
         otherNet =
                 new BigDecimal(net)

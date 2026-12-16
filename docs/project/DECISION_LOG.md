@@ -1,5 +1,7 @@
 # Decisions, risks and open questions
 
+**2026-12-16** Use only the approved tenant-scoped Test API IPv4 secret and the derived API hostname for GitHub-hosted Chrome. No host OS edits, wildcard routing, Cloud fallback or login retry.
+
 **2026-12-16** Preserve failed authentication and cleanup behavior. No automatic retries, extra login requests, raw network logs, URLs or credentials in the new diagnostics.
 
 **2026-12-15** Resolve GitHub XML names only against published catalogue entries and approved HR suites. Require paths for ambiguous names, preserve combined ERP screens, keep exact isolated Cost routing and do not expose arbitrary exception messages. No change to business assertions or cleanup.

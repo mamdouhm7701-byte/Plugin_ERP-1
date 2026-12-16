@@ -1,5 +1,5 @@
 {
-  "github_auth_20261216": {"head":"c526d376","baseline_advanced":false,"scope":"Hosted authentication diagnostics","evidence":"49630190232 attempts 1-3 blocked before tests, local login passed","open":"Hosted cause pending diagnostic run"},
+  "github_auth_20261216": {"head":"c526d376","baseline_advanced":false,"scope":"Hosted authentication diagnostics","evidence":"49630190232 attempts 1-3 blocked before tests, local login passed","open":"49762033198 confirmed API DNS failure. Hosted Chrome mapping prepared on bd3e84cb, live verification pending"},
   "github_dispatch_20261215": {"head": "a9775dfc", "compared_main": "a9775dfc", "baseline_advanced": false, "scope": "GitHub XML selection, HR compilation and safe authentication diagnostics", "offline": "164 selections per environment and 26 sales return methods planned per environment", "open": "Hosted Test authentication and Cloud sales failures unverified after changes. No live rerun."},
   "cost_github_automation_repair_20261210": {
     "date": "2026-12-10",

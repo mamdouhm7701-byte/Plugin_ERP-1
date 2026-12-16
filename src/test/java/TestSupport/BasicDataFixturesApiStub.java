@@ -89,6 +89,15 @@ final class BasicDataFixturesApiStub {
         String action = (String) args[0], endpoint = (String) args[1];
         Map<String, Object> values = (Map<String, Object>) args[2];
         if (action.equals("create")) {
+            if (endpoint.equals("DiscountTypes")
+                    && Boolean.TRUE.equals(values.get("hangingTimeApplied"))
+                    && records.values().stream()
+                            .anyMatch(row -> Boolean.TRUE.equals(row.get("hangingTimeApplied"))))
+                return Map.of(
+                        "status",
+                        400,
+                        "error",
+                        "A DiscountType with HangingTimeApplied already exists.");
             String id = endpoint + "-" + (records.size() + 1);
             Map<String, Object> saved = new LinkedHashMap<>(values);
             saved.put("id", id);

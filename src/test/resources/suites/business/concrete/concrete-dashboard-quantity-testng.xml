@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: ConcreteDashboardQuantityTest؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="ConcreteDashboardQuantityTest" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+    </listeners>
+    <test name="ConcreteDashboardQuantityTest" preserve-order="true">
+        <classes>
+            <class name="Invoice.ConcreteDashboardQuantityTest">
+                <methods>
+                    <include name="driverRangeOutsideDeliveryHidesOwnedDriverThenRestoredRangeShowsIt" />
+                    <include name="otherCustomerHidesOwnedProjectThenOwnedCustomerShowsIt" />
+                    <include name="ownedDeliveryIncreasesCurrentMonthProduction" />
+                    <include name="ownedDriverAppearsWithDeliveredMetersAndOnePermit" />
+                    <include name="ownedItemAppearsInCurrentMonthRawMaterialConsumption" />
+                    <include name="selectedCustomerShowsOwnedProjectReservedAndConsumedQuantities" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

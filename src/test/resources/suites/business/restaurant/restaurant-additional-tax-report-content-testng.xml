@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: تقرير ضريبة التبغ؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="تقرير ضريبة التبغ" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+    </listeners>
+    <test name="تقرير ضريبة التبغ" preserve-order="true">
+        <classes>
+            <class name="SpecialSalesTest.RestaurantAdditionalTaxReportContentTest">
+                <methods>
+                    <include name="ownedClosedInvoiceMatchesIndependentAdditionalTaxAmounts" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

@@ -61,10 +61,42 @@ final class PurchaseSaveCapture {
         return String.valueOf(owner.js("return window.__purchaseQA?.errors||[]"));
     }
 
+    void observeDiscountSave() {
+        js(
+                """
+            const cap = window.__purchaseQA;
+            const save = Array.from(document.querySelectorAll('button[data-action-type="save"]'))
+                .find(b => b.textContent.trim()==='حفظ' && b.getClientRects().length);
+            if (!save || !cap) return;
+            const events = cap.discountEvents = {clicks:0, submits:0, invalid:[], messages:[]};
+            const form = save.closest("form");
+            const requests = new PerformanceObserver(list => {
+                for (const row of list.getEntries()) {
+                    if (['fetch','xmlhttprequest'].includes(row.initiatorType)) events.network.push(row.responseStatus ?? 0);
+                }
+            });
+            events.network=[];
+            requests.observe({entryTypes:['resource']});
+            save.addEventListener("click", () => events.clicks++, {capture:true,once:true});
+            form?.addEventListener("submit", () => events.submits++, {capture:true,once:true});
+            form?.addEventListener("invalid", e => events.invalid.push(e.target.name), true);
+            const observer = new MutationObserver(() => {
+                for (const el of document.querySelectorAll('.toast-body,.v-toast__text,.swal2-title,.swal2-html-container,.invalid-feedback,.text-danger,[role="alert"]')) {
+                    const text=el.innerText?.trim();
+                    if (text && el.getClientRects().length && events.messages.length < 8 &&
+                        !events.messages.includes(text)) events.messages.push(text.slice(0,250));
+                }
+            });
+            observer.observe(document.body, {childList:true, subtree:true, characterData:true});
+            cap.stopObserving = () => {observer.disconnect();requests.disconnect();};
+            setTimeout(cap.stopObserving,40000);
+            """);
+    }
+
     String puDiagnostics() {
         return String.valueOf(
                 owner.js(
-                        "return JSON.stringify({lookups:window.__purchaseQA?.lookups||[],errors:window.__purchaseQA?.uiErrors||[],saveErrors:window.__purchaseQA?.errors||[],pending:window.__purchaseQA?.pending,attempts:window.__purchaseQA?.attempts,saves:window.__purchaseQA?.saves})"));
+                        "return JSON.stringify({discountEvents:window.__purchaseQA?.discountEvents,lookups:window.__purchaseQA?.lookups||[],errors:window.__purchaseQA?.uiErrors||[],saveErrors:window.__purchaseQA?.errors||[],pending:window.__purchaseQA?.pending,attempts:window.__purchaseQA?.attempts,saves:window.__purchaseQA?.saves})"));
     }
 
     void puWaitSaveOutcome() {
@@ -85,7 +117,7 @@ final class PurchaseSaveCapture {
                             || d
                                     .findElements(
                                             By.cssSelector(
-                                                    ".text-danger,.invalid-feedback,.swal2-html-container,.swal2-title"))
+                                                    ".text-danger,.invalid-feedback,.swal2-html-container,.swal2-title,.b-toast-danger .toast-body,.v-toast__item--error .v-toast__text"))
                                     .stream()
                                     .anyMatch(e -> e.isDisplayed() && !e.getText().isBlank());
                 });

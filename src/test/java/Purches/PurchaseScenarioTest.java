@@ -273,6 +273,30 @@ public abstract class PurchaseScenarioTest extends BaseTest {
         sameNumber(data.balance(item, 2), initialBalances.get(2).toPlainString());
     }
 
+    static String invalidPersistence(
+            PurchaseDocumentKind kind, Map<String, Object> sent, Map<String, Object> stored) {
+        if (stored.get("id") == null
+                || !kind.type.equalsIgnoreCase(String.valueOf(stored.get("transactionType")))
+                || !(sent.get("lines") instanceof List<?> lines)) return null;
+        if (kind == PurchaseDocumentKind.RETURN
+                && lines.isEmpty()
+                && (stored.get("lines") == null
+                        || stored.get("lines") instanceof List<?> rows && rows.isEmpty())
+                && "0".equals(String.valueOf(stored.get("net"))))
+            return "حفظ التطبيق مرتجع مشتريات أُرسل بدون أصناف بصافي صفر";
+        if (kind != PurchaseDocumentKind.RETURN
+                && zeroLine(lines)
+                && stored.get("lines") instanceof List<?> saved
+                && zeroLine(saved)) return "حفظ التطبيق بند مشتريات بكمية صفر في " + kind.type;
+        return null;
+    }
+
+    private static boolean zeroLine(List<?> lines) {
+        return lines.size() == 1
+                && lines.getFirst() instanceof Map<?, ?> row
+                && "0".equals(String.valueOf(row.get("quantity")));
+    }
+
     protected void rejectSave() {
         var before = data.documentIdentities();
         if (!page.puSaveDisabled()) {
@@ -280,18 +304,19 @@ public abstract class PurchaseScenarioTest extends BaseTest {
             awaitSaveOutcome();
             page.puSettled();
             var captured = capture();
-            for (var record : captured)
+            for (var record : captured) {
+                var stored = data.read(record);
                 Allure.addAttachment(
                         "Unexpected saved purchase",
                         "application/json",
                         new org.json.JSONObject(
                                         PurchaseTestData.fields(
-                                                "sent",
-                                                record.values(),
-                                                "stored",
-                                                data.read(record)))
+                                                "sent", record.values(), "stored", stored))
                                 .toString(),
                         ".json");
+                var reason = invalidPersistence(documentKind(), record.values(), stored);
+                if (reason != null) throw new AssertionError(reason);
+            }
             Assert.assertTrue(page.puSaves().isEmpty(), "Invalid purchase was saved");
         }
         data.verifyNoNewDocuments(before);

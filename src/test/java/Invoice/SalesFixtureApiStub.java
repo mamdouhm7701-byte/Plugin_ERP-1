@@ -167,7 +167,8 @@ final class SalesFixtureApiStub {
         if (action.equals("get")
                 && (endpoint.startsWith("SalesTransactions?")
                         || endpoint.startsWith("ConcreteDelivery?")
-                        || endpoint.startsWith("PurchaseLists?"))) {
+                        || endpoint.startsWith("PurchaseLists?")
+                        || endpoint.startsWith("InventoryTransactions?"))) {
             if (failMovementLookup) return Map.of("error", "Lookup unavailable", "status", 503);
             String dealer =
                     endpoint.contains("dealerId=")

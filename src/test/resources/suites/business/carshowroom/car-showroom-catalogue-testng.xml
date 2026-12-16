@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: CarShowroomCatalogueTest؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="CarShowroomCatalogueTest" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+    </listeners>
+    <test name="CarShowroomCatalogueTest" preserve-order="true">
+        <classes>
+            <class name="CoverageTest.CarShowroomCatalogueTest">
+                <methods>
+                    <include name="carColorsEndpointIsReadableAndBlockedMastersAreNotMarkedPassed" />
+                    <include name="concreteCarsMasterMountsOnShowroomWithoutChassisSaleColumns" />
+                    <include name="salesReportsIncludeCarSalesMovementFilters" />
+                    <include name="showroomMenuShowsColorsAndRecordsBlockedMasterLinks" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

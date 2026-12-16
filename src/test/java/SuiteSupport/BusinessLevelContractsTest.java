@@ -43,6 +43,10 @@ public final class BusinessLevelContractsTest {
                                                         || c.startsWith(
                                                                 "SpecialSalesTest.KitchenOrdersCoverageTest#")
                                                         || c.startsWith(
+                                                                "SpecialSalesTest.KitchenOrdersBoardTest#")
+                                                        || c.startsWith(
+                                                                "SpecialSalesTest.KitchenOrdersBoardIdentityTest#")
+                                                        || c.startsWith(
                                                                 "CoverageTest.TablesCoverageTest#")),
                         "Restaurant work leaked into smoke: " + activity + "/" + workers);
             }

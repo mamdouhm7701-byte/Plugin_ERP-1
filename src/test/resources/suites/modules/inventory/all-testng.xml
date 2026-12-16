@@ -286,6 +286,15 @@
                     <include name="codeFilterShowsOnlyOwnedTransferWithCorrectStores" />
                     <include name="missingCodeRemovesPreviouslyVisibleTransfer" />
                     <include name="ownedPreviewMatchesSavedIdentityNotesAndStores" />
+                    <include name="sourceStoreFilterShowsOwnedTransfersFromThatStore" />
+                    <include name="unrelatedDestinationStoreFilterHidesOwnedTransfers" />
+                </methods>
+            </class>
+            <class name="StoreTest.TransferAcceptanceDecisionTest">
+                <methods>
+                    <include name="acceptingOwnedPendingTransferMovesStockToDestination" />
+                    <include name="pendingStatusFilterShowsOwnedTransferBeforeDecision" />
+                    <include name="rejectingOwnedPendingTransferKeepsOriginalStoreBalances" />
                 </methods>
             </class>
             <class name="StoreTest.WarehouseEndToEndTest">

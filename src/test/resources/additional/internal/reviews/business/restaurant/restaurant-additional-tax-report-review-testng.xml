@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: يراجع فاتورة مطعم مقفولة عليها ضريبة تبغ في العرض التفصيلي والإجمالي لتقرير الضريبة الإضافية. مطاعم مع تفعيل الإضافية فقط. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Restaurant additional tax report content" parallel="none" configfailurepolicy="continue"><test name="Owned closed invoice additional tax report"><classes><class name="SpecialSalesTest.RestaurantAdditionalTaxReportContentTest"><methods><include name="ownedClosedInvoiceMatchesIndependentAdditionalTaxAmounts"/></methods></class></classes></test></suite>

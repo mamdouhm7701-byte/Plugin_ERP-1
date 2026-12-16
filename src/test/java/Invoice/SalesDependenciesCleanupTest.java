@@ -108,6 +108,48 @@ public class SalesDependenciesCleanupTest {
     }
 
     @Test
+    public void concreteExchangeIsRemovedBeforeItsLinkedInvoice() {
+        var api = new SalesFixtureApiStub();
+        api.rejectConcreteInvoiceWhileDeliveryExists = true;
+        var data = new SalesTestData(api.driver());
+        var item = data.item(1);
+        var exchange =
+                SalesTestData.fields(
+                        "notes",
+                        "QA-SL-owned-exchange",
+                        "storeId",
+                        data.store(1).id(),
+                        "lines",
+                        List.of(Map.of("itemId", item.id())));
+        var invoice =
+                SalesTestData.fields(
+                        "notes",
+                        "QA-SL-owned-block-invoice",
+                        "storeId",
+                        data.store(1).id(),
+                        "concreteDeliveryOrderIdsList",
+                        List.of("owned-exchange"),
+                        "lines",
+                        List.of(Map.of("itemId", item.id())));
+        api.records.put("owned-exchange", exchange);
+        data.track(
+                "ItemTransactions-ExchangeOrder",
+                "owned-exchange",
+                "QA-SL-owned-exchange",
+                exchange);
+        api.records.put("owned-block-invoice", invoice);
+        data.track(
+                "ItemTransactions-ConcreteSales",
+                "owned-block-invoice",
+                "QA-SL-owned-block-invoice",
+                invoice);
+        data.close();
+        Assert.assertTrue(
+                api.deletes.indexOf("owned-exchange") < api.deletes.indexOf("owned-block-invoice"));
+        Assert.assertTrue(api.records.isEmpty());
+    }
+
+    @Test
     @io.qameta.allure.Description(
             "العميل المستخدم في البيانات دائم وخاضع للضريبة ويسمح بالبيع الآجل؛ صلاحية البيع النقدي لا تجعله عميلاً نقدياً.")
     public void normalCustomerIsTaxableAndKeepsItsOwnAccount() {

@@ -64,6 +64,12 @@ public final class OwnedBranchOptionsTest {
 
     @Test
     public void acceptsOnlyExplicitSupportedFlagsAndKeepsAnImmutableSnapshot() {
+        Assert.assertEquals(
+                OwnedBranchOptions.validated(Map.of("enableStorageTransferAcceptance", true)),
+                Map.of("enableStorageTransferAcceptance", true));
+        Assert.assertEquals(
+                OwnedBranchOptions.validated(Map.of("enableBlockSystem", true)),
+                Map.of("enableBlockSystem", true));
         var input = new HashMap<>(Map.of("enableCostCenters", true));
         var snapshot = OwnedBranchOptions.validated(input);
         input.put("enableCostCenters", false);

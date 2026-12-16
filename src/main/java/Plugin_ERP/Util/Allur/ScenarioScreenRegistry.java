@@ -3,7 +3,6 @@ package Plugin_ERP.Util.Allur;
 import Plugin_ERP.Util.Allur.ScenarioReportCatalog.Entry;
 import java.util.Map;
 
-/** Stable class-to-screen mapping used by report presentation. */
 final class ScenarioScreenRegistry {
     private ScenarioScreenRegistry() {}
 
@@ -111,6 +110,15 @@ final class ScenarioScreenRegistry {
                     Map.entry(
                             "Invoice.ConstructionContractConversionTest",
                             new Entry("اختبارات النشاط", "العقود")),
+                    Map.entry(
+                            "Invoice.ConstructionContractLifecycleTest",
+                            new Entry("اختبارات النشاط", "العقود")),
+                    Map.entry(
+                            "Invoice.ConstructionContractContentTest",
+                            new Entry("اختبارات النشاط", "العقود")),
+                    Map.entry(
+                            "Invoice.ConstructionContractGuaranteeDiscountTest",
+                            new Entry("اختبارات النشاط", "فاتورة المبيعات")),
                     Map.entry(
                             "Invoice.ConcreteStockJourneyTest",
                             new Entry("اختبارات النشاط", "الخرسانة")),
@@ -301,6 +309,12 @@ final class ScenarioScreenRegistry {
                             new Entry("المشتريات", "رحلة سلسلة الإمداد بين شاشات متعددة")),
                     Map.entry(
                             "SpecialSalesTest.KitchenOrdersCoverageTest",
+                            new Entry("نقاط البيع والمطعم", "طلبات المطبخ")),
+                    Map.entry(
+                            "SpecialSalesTest.KitchenOrdersBoardTest",
+                            new Entry("نقاط البيع والمطعم", "طلبات المطبخ")),
+                    Map.entry(
+                            "SpecialSalesTest.KitchenOrdersBoardIdentityTest",
                             new Entry("نقاط البيع والمطعم", "طلبات المطبخ")),
                     Map.entry(
                             "SpecialSalesTest.PointOfSaleTest",

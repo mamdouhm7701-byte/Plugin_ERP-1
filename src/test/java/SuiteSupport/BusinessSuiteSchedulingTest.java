@@ -14,9 +14,21 @@ public final class BusinessSuiteSchedulingTest {
                 List.of(
                         "Invoice.SalesDashboardContentTest",
                         "Purches.PurchaseDashboardContentTest",
+                        "Invoice.SalesDashboardReturnContentTest",
+                        "Purches.PurchaseDashboardReturnContentTest",
+                        "CoverageTest.UsersAndAgentsDashboardContentTest",
+                        "Invoice.BranchesDashboardContentTest",
+                        "Invoice.ConcreteDashboardContentTest",
+                        "Invoice.ConcreteDashboardQuantityTest",
+                        "Invoice.ConcreteBlockSystemTest",
+                        "SpecialSalesTest.KitchenOrdersBoardTest",
+                        "SpecialSalesTest.KitchenOrdersBoardIdentityTest",
+                        "StoreTest.TransferAcceptanceDecisionTest",
                         "CoverageTest.BranchSettingsReadbackTest",
                         "CoverageTest.CompanySettingsReadbackTest",
-                        "CoverageTest.LoyaltySettingsReadbackTest");
+                        "CoverageTest.LoyaltySettingsReadbackTest",
+                        "CoverageTest.CarShowroomDocumentColumnsTest",
+                        "CoverageTest.CarShowroomCatalogueTest");
         var input = new XmlSuite();
         input.setName("Aggregate and settings isolation");
         new XmlTest(input).setXmlClasses(classes.stream().map(XmlClass::new).toList());

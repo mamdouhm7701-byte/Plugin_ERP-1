@@ -67,7 +67,7 @@ public final class SupplyChainEndToEndTest extends PurchaseFormActions {
     private TransferWorkflow transfer(String quantity) {
         var flow = new TransferWorkflow(driver, ref(item));
         transfers.add(flow);
-        flow.transfer(ref(data.store(1)), ref(data.store(2)), quantity);
+        flow.transferByName(ref(data.store(1)), ref(data.store(2)), quantity);
         return flow;
     }
 

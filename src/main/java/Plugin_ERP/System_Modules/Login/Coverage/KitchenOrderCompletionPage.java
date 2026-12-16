@@ -147,6 +147,54 @@ public final class KitchenOrderCompletionPage {
                         + "//tr[.//td[contains(normalize-space(.),"
                         + ScreenPage.literal(itemName)
                         + ")]]";
+        completeLines(card, row, source, verifiedDetails, persistedFlag);
+        requireOwner(verifiedDetails);
+        screen.click(
+                By.xpath(
+                        card
+                                + "//button[normalize-space(.)="
+                                + ScreenPage.literal(label("done"))
+                                + "]"));
+    }
+
+    public void completeLines(
+            Object id,
+            String code,
+            String marker,
+            Object itemId,
+            String itemName,
+            java.util.function.BooleanSupplier verifiedDetails,
+            java.util.function.Predicate<String> persistedFlag) {
+        guard.verify(driver);
+        screen.open("restaurant-orders", label("restaurantOrders"));
+        var source = ready.until(d -> order(id));
+        if (!ownedMetadata(source, id, code, marker, itemId, verifiedDetails.getAsBoolean()))
+            throw new IllegalStateException("Kitchen order ownership identity does not match");
+        String card = ownedCard(code, itemName);
+        ready.until(
+                d -> {
+                    var visible =
+                            d.findElements(By.xpath(card)).stream()
+                                    .filter(e -> e.isDisplayed())
+                                    .toList();
+                    if (visible.size() > 1)
+                        throw new IllegalStateException("Ambiguous owned kitchen card");
+                    return visible.size() == 1;
+                });
+        String row =
+                card
+                        + "//tr[.//td[contains(normalize-space(.),"
+                        + ScreenPage.literal(itemName)
+                        + ")]]";
+        completeLines(card, row, source, verifiedDetails, persistedFlag);
+    }
+
+    private void completeLines(
+            String card,
+            String row,
+            Map<String, Object> source,
+            java.util.function.BooleanSupplier verifiedDetails,
+            java.util.function.Predicate<String> persistedFlag) {
         String mechanism = String.valueOf(source.get("mechanism"));
         if (!List.of("PrepareAndDelivery", "DirectDelivery").contains(mechanism))
             throw new IllegalStateException("Unknown kitchen delivery mechanism");
@@ -158,12 +206,17 @@ public final class KitchenOrderCompletionPage {
             checkbox(row);
         }
         awaitFlag(persistedFlag, "isDelivered");
-        requireOwner(verifiedDetails);
-        screen.click(
-                By.xpath(
-                        card
-                                + "//button[normalize-space(.)="
-                                + ScreenPage.literal(label("done"))
-                                + "]"));
+    }
+
+    private static String ownedCard(String code, String itemName) {
+        return "//*[self::article or self::div][contains(concat(' ',normalize-space(@class),' '),'"
+                + " card ') or contains(concat(' ',normalize-space(@class),' '),'"
+                + " orders-modern__card ')][.//*[contains(@class,'badge-warning') or"
+                + " contains(@class,'orders-modern__badge--warning')][normalize-space(.)="
+                + ScreenPage.literal("# " + code)
+                + "]]"
+                + "[.//tr[.//td[contains(normalize-space(.),"
+                + ScreenPage.literal(itemName)
+                + ")]]]";
     }
 }

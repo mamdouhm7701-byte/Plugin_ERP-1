@@ -7,47 +7,6 @@
     </listeners>
     <test name="المبيعات — جميع الاختبارات" preserve-order="true">
         <classes>
-            <class name="Invoice.SalesCreateSheetTest">
-                <methods>
-                    <include name="distinctItemsSaveWithExactLinesAndBalances" />
-                    <include name="tenSufficientLinesSaveUnderErrorPolicy" />
-                    <include name="nonStockItemSavesWithoutWarehouseBalance" />
-                    <include name="discountedInvoiceReopensWithSavedFinancialValues" />
-                </methods>
-            </class>
-            <class name="Invoice.SalesCreatePricePolicyTest">
-                <methods>
-                    <include name="priceRuleMatchesPreparedPolicyAndPermission" />
-                </methods>
-            </class>
-            <class name="Invoice.SalesCreateBalanceTest">
-                <methods>
-                    <include name="convertedQuantityRespectsPreparedBalancePolicy" />
-                    <include name="repeatedItemLinesCannotTogetherExceedAvailableStock" />
-                    <include name="mixedBaseAndMajorUnitLinesDeductTheirCombinedBaseQuantity" />
-                </methods>
-            </class>
-            <class name="Invoice.SalesCreateCostReadbackTest">
-                <methods>
-                    <include name="savedUnitCostAndNativeLineCostUseThePreSaleWarehouseCost" />
-                </methods>
-            </class>
-            <class name="Invoice.SalesCreateCreditLimitTest">
-                <methods>
-                    <include name="creditBoundaryUsesAdminBranchFlagOrOperatorPermission" />
-                    <include name="collectionRestoresCreditHeadroomForThePreviouslyRejectedSale" />
-                </methods>
-            </class>
-            <class name="Invoice.SalesCreateSourceTest">
-                <methods>
-                    <include name="partialThenFullSourceConsumptionLeavesNoQuantityForAnotherInvoice" />
-                </methods>
-            </class>
-            <class name="Invoice.SalesCreateWarehouseTest">
-                <methods>
-                    <include name="selectedWarehouseUsesItsOwnBalanceAndLeavesTheOtherStoreUnchanged" />
-                </methods>
-            </class>
             <class name="Invoice.AccountingReportContentTest">
                 <methods>
                     <include name="ledgerIncludesPostedInvoiceAndExcludesUnpostedInvoiceOnSameAccount" />
@@ -70,6 +29,13 @@
                     <include name="conflictingCustomerExcludesPreviouslyVisibleCashOrder" />
                     <include name="earlierEndDateExcludesPreviouslyVisibleCashOrder" />
                     <include name="laterStartDateExcludesPreviouslyVisibleCashOrder" />
+                </methods>
+            </class>
+            <class name="Invoice.BranchesDashboardContentTest">
+                <methods>
+                    <include name="currentBranchFilterKeepsOwnedItemSales" />
+                    <include name="ownedAgentAppearsWithIndependentSalesNet" />
+                    <include name="ownedItemAppearsWithIndependentSalesValue" />
                 </methods>
             </class>
             <class name="Invoice.CostCenterReportContentTest">
@@ -219,10 +185,57 @@
                     <include name="unexecutedReservationShowsOriginalTwoAndRemainingTwoWithZeroDelivered" />
                 </methods>
             </class>
+            <class name="Invoice.SalesCreateBalanceTest">
+                <methods>
+                    <include name="convertedQuantityRespectsPreparedBalancePolicy" />
+                    <include name="mixedBaseAndMajorUnitLinesDeductTheirCombinedBaseQuantity" />
+                    <include name="repeatedItemLinesCannotTogetherExceedAvailableStock" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesCreateCostReadbackTest">
+                <methods>
+                    <include name="savedUnitCostAndNativeLineCostUseThePreSaleWarehouseCost" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesCreateCreditLimitTest">
+                <methods>
+                    <include name="collectionRestoresCreditHeadroomForThePreviouslyRejectedSale" />
+                    <include name="creditBoundaryUsesAdminBranchFlagOrOperatorPermission" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesCreatePricePolicyTest">
+                <methods>
+                    <include name="priceRuleMatchesPreparedPolicyAndPermission" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesCreateSheetTest">
+                <methods>
+                    <include name="discountedInvoiceReopensWithSavedFinancialValues" />
+                    <include name="distinctItemsSaveWithExactLinesAndBalances" />
+                    <include name="nonStockItemSavesWithoutWarehouseBalance" />
+                    <include name="tenSufficientLinesSaveUnderErrorPolicy" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesCreateSourceTest">
+                <methods>
+                    <include name="partialThenFullSourceConsumptionLeavesNoQuantityForAnotherInvoice" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesCreateWarehouseTest">
+                <methods>
+                    <include name="selectedWarehouseUsesItsOwnBalanceAndLeavesTheOtherStoreUnchanged" />
+                </methods>
+            </class>
             <class name="Invoice.SalesDashboardContentTest">
                 <methods>
                     <include name="savedInvoiceContributesItsIndependentNetToSalesDashboard" />
                     <include name="savedInvoiceDoesNotInflateOtherSalesDocumentCards" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesDashboardReturnContentTest">
+                <methods>
+                    <include name="savedReturnContributesItsIndependentNetToReturnCard" />
+                    <include name="savedReturnDoesNotInflateSalesCard" />
                 </methods>
             </class>
             <class name="Invoice.SalesEndToEndTest">

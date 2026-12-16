@@ -165,6 +165,8 @@ final class BusinessRunSuites {
                                         new XmlInclude("confirmDeletionRemovesOwnedRecord"))));
                 classes.add(tables);
                 classes.add(new XmlClass("SpecialSalesTest.KitchenOrdersCoverageTest"));
+                classes.add(new XmlClass("SpecialSalesTest.KitchenOrdersBoardTest"));
+                classes.add(new XmlClass("SpecialSalesTest.KitchenOrdersBoardIdentityTest"));
                 if (request.additionalTax()) classes.addAll(additionalTaxContracts(request));
             }
             case PUBLIC -> {
@@ -185,12 +187,18 @@ final class BusinessRunSuites {
                 classes.add(new XmlClass("Invoice.ConstructionContractTest"));
                 classes.add(new XmlClass("Invoice.ConstructionContractConversionTest"));
                 classes.add(new XmlClass("Invoice.ConstructionContractLifecycleTest"));
+                classes.add(new XmlClass("Invoice.ConstructionContractContentTest"));
+                classes.add(new XmlClass("Invoice.ConstructionContractGuaranteeDiscountTest"));
             }
             case CAR_SHOWROOM -> {
                 classes.add(new XmlClass("CoverageTest.CarColorsCoverageTest"));
                 classes.add(new XmlClass("CoverageTest.CarColorsListValuesTest"));
                 classes.add(new XmlClass("CoverageTest.ActivitySpecificScreenAccessTest"));
                 classes.add(new XmlClass("CoverageTest.ActivityMasterLifecycleTest"));
+                classes.add(new XmlClass("CoverageTest.CarShowroomDocumentColumnsTest"));
+                classes.add(new XmlClass("CoverageTest.CarShowroomCatalogueTest"));
+                if (request.tax() == TaxPolicy.NET_BASED)
+                    classes.add(new XmlClass("Invoice.CarShowroomReportContentTest"));
                 var showroom = new XmlClass("Invoice.CarShowroomSalesTest");
                 if (request.tax() != TaxPolicy.NET_BASED)
                     showroom.setIncludedMethods(
@@ -222,6 +230,9 @@ final class BusinessRunSuites {
                 classes.add(new XmlClass("CoverageTest.ActivitySpecificScreenAccessTest"));
                 classes.add(new XmlClass("CoverageTest.ActivityMasterLifecycleTest"));
                 classes.add(new XmlClass("Invoice.ConcreteStockJourneyTest"));
+                classes.add(new XmlClass("Invoice.ConcreteDashboardContentTest"));
+                classes.add(new XmlClass("Invoice.ConcreteDashboardQuantityTest"));
+                classes.add(new XmlClass("Invoice.ConcreteBlockSystemTest"));
                 classes.add(new XmlClass("CoverageTest.ConcreteReportRequestTest"));
                 if (request.tax() == TaxPolicy.NET_BASED) {
                     classes.add(new XmlClass("Invoice.ConcreteReservationReportTest"));
@@ -257,6 +268,9 @@ final class BusinessRunSuites {
                         .getIncludedMethods()
                         .add(new XmlInclude("discountPrecedesAdditionalTax"));
             classes.add(additional);
+            if (request.tax() == TaxPolicy.NET_BASED || request.tax() == TaxPolicy.PRICE_INCLUDED)
+                classes.add(
+                        new XmlClass("SpecialSalesTest.RestaurantAdditionalTaxReportContentTest"));
         }
 
         return classes;

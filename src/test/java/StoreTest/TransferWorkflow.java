@@ -65,6 +65,21 @@ public final class TransferWorkflow implements AutoCloseable {
             String quantity,
             String unitName,
             java.time.LocalDate date) {
+        transfer(from, to, quantity, unitName, date, false);
+    }
+
+    public void transferByName(WorkflowEntity from, WorkflowEntity to, String quantity) {
+        transfer(from, to, quantity, null, null, true);
+    }
+
+    @SuppressWarnings("unchecked")
+    private void transfer(
+            WorkflowEntity from,
+            WorkflowEntity to,
+            String quantity,
+            String unitName,
+            java.time.LocalDate date,
+            boolean byName) {
         costNativeFailure = null;
         capture();
         page.smOpen("storage-transfer/new");
@@ -73,7 +88,8 @@ public final class TransferWorkflow implements AutoCloseable {
         page.smChoose("من مخزن", from.name());
         page.smChoose("الي مخزن", to.name());
         page.smNotes(marker);
-        page.smAddPicker(item.name());
+        if (byName) page.smAddName(item.name());
+        else page.smAddPicker(item.name());
         if (unitName != null)
             new Plugin_ERP.System_Modules.Login.StoreModel.AdditionOrderPage(driver)
                     .unit(item.name(), unitName);
@@ -168,7 +184,9 @@ public final class TransferWorkflow implements AutoCloseable {
     }
 
     private void chooseCurrentCostApprover() {
-        if (!prefix.equals("COST_V2_TEST-")) return;
+        boolean cost = prefix.equals("COST_V2_TEST-");
+        boolean warehouse = prefix.equals("QA-ST-");
+        if (!cost && !warehouse) return;
         boolean required =
                 Boolean.TRUE.equals(
                         Plugin_ERP.Util.VueComponentAccess.execute(
@@ -185,14 +203,18 @@ public final class TransferWorkflow implements AutoCloseable {
                                                     d,
                                                     """
                 const root=erpVue.root(),branch=root.$store.getters['app/currentBranch'];
-                if(!String(branch.arabicName||'').startsWith('COST_V2_TEST-'))throw new Error('Refuse approval selection outside an owned cost branch');
+                const owned=arguments[0]
+                  ? String(branch.arabicName||'').startsWith('COST_V2_TEST-')
+                  : String(branch.arabicName||'').startsWith('QA-BUS-');
+                if(!owned)throw new Error('Refuse approval selection outside an owned branch');
                 const id=root.$store.state.auth.profile?.userId;
                 const vm=root.$router.currentRoute.matched.at(-1)?.instances?.default;
                 if(id==null||!Array.isArray(vm?.users))return null;
                 const rows=vm.users.filter(u=>String(u.id)===String(id));
                 if(rows.length!==1||typeof rows[0].userName!=='string'||!rows[0].userName.trim())return null;
                 return vm.users.filter(u=>u.userName===rows[0].userName).length===1?rows[0].userName:null;
-                """));
+                """,
+                                                    cost));
         } catch (org.openqa.selenium.TimeoutException unavailable) {
             throw new org.testng.SkipException(
                     "Authenticated test principal is unavailable or ambiguous in native approval choices; no other recipient selected");

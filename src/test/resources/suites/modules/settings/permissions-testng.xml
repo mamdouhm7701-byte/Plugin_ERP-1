@@ -9,7 +9,12 @@
         <classes>
             <class name="CoverageTest.PermissionsCoverageTest">
                 <methods>
+                    <include name="restrictedUserCannotOpenBranchesDashboardOrReadApi" />
+                    <include name="restrictedUserCannotOpenCarColorsOrReadApi" />
+                    <include name="restrictedUserCannotOpenCustomersOrReadApi" />
                     <include name="restrictedUserCannotOpenProtectedRouteOrReadApi" />
+                    <include name="restrictedUserCannotOpenUsersDashboardOrReadApi" />
+                    <include name="unauthenticatedCustomersRouteRequiresLogin" />
                     <include name="unauthenticatedDirectRouteRequiresLogin" />
                 </methods>
             </class>

@@ -257,6 +257,8 @@ public final class TreasuryLedgerCoverageTest extends BaseTest {
             boolean other) {
         var page = new FinancialMovementPage(operator);
         page.openList(kind.route);
+        // The secondary operator uses a raw driver, outside BrowserSessionHealth.
+        Plugin_ERP.Util.FeatureTourDismissal.dismissIfPresent(operator);
         page.openNew();
         String marker = "QA-FM-treasury-" + UUID.randomUUID().toString().substring(0, 12);
         page.captureSaves(marker);

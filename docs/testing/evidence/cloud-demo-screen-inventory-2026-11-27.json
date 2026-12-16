@@ -927,7 +927,9 @@
       "historicalQualification": "بحث الاسم والنتيجة الخالية ومسح البحث ناجحة؛ تطابق الكود والاسم ورقم الحساب أو نوع المستند حيث يظهر؛ باقي البيزنس والفلاتر مفتوحة; دليل: evidence/basic-master-six-search-two-list-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/income-type",
@@ -1263,7 +1265,9 @@
       "historicalQualification": "بحث الاسم والنتيجة الخالية ومسح البحث ناجحة؛ تطابق الكود والاسم ورقم الحساب أو نوع المستند حيث يظهر؛ باقي البيزنس والفلاتر مفتوحة; دليل: evidence/basic-master-six-search-two-list-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/banks",
@@ -1840,7 +1844,9 @@
       "historicalQualification": "مطابقة الكود والاسم ورقم الحساب؛ بحث الاسم والنتيجة الخالية ومسح البحث ناجحة؛ بقية البيزنس مفتوحة; دليل: evidence/bank-filter-values-native-2026-11-01.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/safes",
@@ -2194,7 +2200,9 @@
       "historicalQualification": "بحث الاسم والنتيجة الخالية ومسح البحث ناجحة؛ تطابق الكود والاسم ورقم الحساب أو نوع المستند حيث يظهر؛ باقي البيزنس والفلاتر مفتوحة; دليل: evidence/basic-master-six-search-two-list-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/areas",
@@ -2475,7 +2483,9 @@
       "historicalQualification": "بحث الاسم والنتيجة الخالية ومسح البحث ناجحة؛ تطابق الكود والاسم ورقم الحساب أو نوع المستند حيث يظهر؛ باقي البيزنس والفلاتر مفتوحة; دليل: evidence/basic-master-six-search-two-list-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/agent-itineraries-status",
@@ -2752,7 +2762,9 @@
       "historicalQualification": "بحث الاسم والنتيجة الخالية ومسح البحث ناجحة؛ تطابق الكود والاسم ورقم الحساب أو نوع المستند حيث يظهر؛ باقي البيزنس والفلاتر مفتوحة; دليل: evidence/basic-master-six-search-two-list-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/car-colors",
@@ -3019,7 +3031,9 @@
       "historicalQualification": "سبع حالات مستقلة ناجحة: إضافة وقراءة، ملاحظات بعد إعادة الفتح، تعديل نفس السجل، الحقل المطلوب، الإغلاق دون حفظ، إلغاء الحذف، حذف سجل مع بقاء المقارنة؛ أربع حالات اللون والكود والبحث ومسحه ناجحة في car-color-list-values-qualified-native-2026-11-03.json؛ الترتيب والصفحات والارتباطات خارج الدليل; دليل: evidence/car-colors-depth-qualified-native-2026-11-03.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/tables",
@@ -3275,7 +3289,9 @@
       "historicalQualification": "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/cars",
@@ -3545,7 +3561,9 @@
       "historicalQualification": "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/drivers",
@@ -3819,7 +3837,9 @@
       "historicalQualification": "خمس طبائع مستقلة نجحت من الشاشة مع مطابقة الهوية والطبيعة وإعادة فتح الاختيار؛ دورة البيانات مؤهلة في concrete-extended-master-date-reader-first-round-native-2026-11-03.json، وإلغاء التعديل في concrete-master-corrections-cancel-qualified-native-2026-11-03.json؛ بيانات القائمة مطابقة لكن البحث ما زال يفشل وقيد المراجعة; دليل: evidence/concrete-driver-natures-qualified-native-2026-11-03.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/cars-types",
@@ -4141,7 +4161,7 @@
         "suites/business/carshowroom/car-types-testng.xml",
         "suites/levels/regression-testng.xml"
       ],
-      "historicalStatus": "NO_HISTORICAL_MAPPING",
+      "historicalStatus": "دليل مصدر حالي",
       "historicalQualification": "",
       "functionalCoverage": "BLOCKED_ENDPOINT_IN_CAR_SHOWROOM",
       "qualification": {
@@ -4161,7 +4181,9 @@
         "notExecuted": 12,
         "cleaned": false
       },
-      "remainingReview": "Endpoint availability and native expanded-menu access require investigation. Retain recovery journals. No full CRUD/list qualification."
+      "remainingReview": "Endpoint availability and native expanded-menu access require investigation. Retain recovery journals. No full CRUD/list qualification.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/discount-types",
@@ -4484,7 +4506,9 @@
       "historicalQualification": "أربع حالات استعراض تطابق الاسم والكود والتفعيل وتأثير الفواتير المعلقة؛ صلاحيات وتطبيق الخصم المالي وباقي البيزنس منفصلة; دليل: evidence/discount-fixtures-list-native-2026-11-01.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/payment-methods",
@@ -4878,7 +4902,9 @@
       "historicalQualification": "بحث الاسم والنتيجة الخالية ومسح البحث ناجحة؛ تطابق الكود والاسم ورقم الحساب أو نوع المستند حيث يظهر؛ باقي البيزنس والفلاتر مفتوحة; دليل: evidence/basic-master-six-search-two-list-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/projects",
@@ -5145,7 +5171,9 @@
       "historicalQualification": "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/accountGroups",
@@ -5406,7 +5434,9 @@
       "historicalQualification": "مطابقة الاسم والكود ودورة البيانات ذات7 حالات مؤهلة حيًا؛ نجحت فلاتر الاسم والكود والبحث غير الموجود ومسح البحث. لا يعني ذلك اكتمال كل احتمالات الشاشة; دليل: evidence/account-group-filters-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/safe-transaction",
@@ -5685,7 +5715,9 @@
       "historicalQualification": "نجحت3حالات:استلام1000 ومنع التكرار ومراجعة الإغلاق والطباعة بمبالغ مستقلة؛الفرع والتاريخ والمراجع محتفظ بها بموافقة المستخدم؛باقي الحركات والفلاتر مفتوحة; دليل: evidence/authorized-closed-audit-nine-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/exchange-destinations",
@@ -5970,7 +6002,9 @@
       "historicalQualification": "مطابقة صفين بالكود والاسم ورقم الحساب حيث يظهر؛ النسخة الحالية لا تعرض خانة بحث، فلا تفترض حالات بحث غير موجودة؛ باقي البيزنس مفتوحة; دليل: evidence/basic-master-six-search-two-list-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/customer-discount",
@@ -6248,7 +6282,9 @@
       "historicalQualification": "نجحت6 حالات لإشعاري الخصم وطرفي التحويل؛الكود والتاريخ والقيمة والمتعامل أو المصدر والوجهة صحيحة؛فحوص المندوب والملاحظات والروابط المحفوظة باقية؛أُصلح توقع عمود ملاحظات غير موجود وقارئ الأعمدة المتكررة؛باقي الحالات والفلاتر مفتوحة; دليل: evidence/financial-transfer-discount-corrections-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/supplier-discount",
@@ -6526,7 +6562,9 @@
       "historicalQualification": "نجحت6 حالات لإشعاري الخصم وطرفي التحويل؛الكود والتاريخ والقيمة والمتعامل أو المصدر والوجهة صحيحة؛فحوص المندوب والملاحظات والروابط المحفوظة باقية؛أُصلح توقع عمود ملاحظات غير موجود وقارئ الأعمدة المتكررة؛باقي الحالات والفلاتر مفتوحة; دليل: evidence/financial-transfer-discount-corrections-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/collection-transactions",
@@ -6849,7 +6887,9 @@
       "historicalQualification": "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/payment-transactions",
@@ -7170,7 +7210,9 @@
       "historicalQualification": "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/income-transactions",
@@ -7483,7 +7525,9 @@
       "historicalQualification": "مطابقة الكود والتاريخ والقيمة وطريقة الدفع واسم النوع أو الحساب، وفراغ العمود غير المستخدم؛6 حالات نجحت:4 للنوع والحساب وحالتا علامة ضريبة المصروف صح و× مع100+15=115؛ الحالة والترحيل وباقي البيزنس مفتوحة، ولم يظهر بحث في استعراض المصروفات المرصود; دليل: evidence/typed-financial-list-tax-six-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/expense-transactions",
@@ -7801,7 +7845,9 @@
       "historicalQualification": "مطابقة الكود والتاريخ والقيمة وطريقة الدفع واسم النوع أو الحساب، وفراغ العمود غير المستخدم؛6 حالات نجحت:4 للنوع والحساب وحالتا علامة ضريبة المصروف صح و× مع100+15=115؛ الحالة والترحيل وباقي البيزنس مفتوحة، ولم يظهر بحث في استعراض المصروفات المرصود; دليل: evidence/typed-financial-list-tax-six-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/transfers-and-settlements",
@@ -8117,7 +8163,9 @@
       "historicalQualification": "نجحت6 حالات لإشعاري الخصم وطرفي التحويل؛الكود والتاريخ والقيمة والمتعامل أو المصدر والوجهة صحيحة؛فحوص المندوب والملاحظات والروابط المحفوظة باقية؛أُصلح توقع عمود ملاحظات غير موجود وقارئ الأعمدة المتكررة؛باقي الحالات والفلاتر مفتوحة; دليل: evidence/financial-transfer-discount-corrections-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/shortage-adjustment",
@@ -8351,7 +8399,9 @@
       "historicalQualification": "نجحت3حالات للتسوية الناتجة عن محضر مملوك بكمية1.25 وأثرها، ومنع إنشاء وحذف مستقلين، وعدم تكرار الأثر عند إعادة الفتح؛الفرع والتاريخ والمراجع محتفظ بها بموافقة المستخدم؛باقي البيزنس مفتوحة; دليل: evidence/authorized-closed-audit-nine-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/orders",
@@ -8794,7 +8844,9 @@
       "historicalQualification": "مطابقة كود وتاريخ ونوع وكمية السند ونوع المتعامل واسمه حيث يظهر؛ التصنيع بلا متعامل؛ المصدر والوجهة وحالة حركة جديدة للتحويل؛ المخزن والتوقيت للتالف مع بقاء فشل ملاحظاته المعروف STORE-LIST-001؛ باقي الفلاتر والبيزنس مفتوحة; دليل: evidence/warehouse-list-values-five-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/storage-transfer",
@@ -9100,7 +9152,9 @@
       "historicalQualification": "مطابقة كود وتاريخ ونوع وكمية السند ونوع المتعامل واسمه حيث يظهر؛ التصنيع بلا متعامل؛ المصدر والوجهة وحالة حركة جديدة للتحويل؛ المخزن والتوقيت للتالف مع بقاء فشل ملاحظاته المعروف STORE-LIST-001؛ باقي الفلاتر والبيزنس مفتوحة; دليل: evidence/warehouse-list-values-five-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/storage-transfer-acceptance",
@@ -9393,21 +9447,27 @@
         ]
       },
       "documentedTestClasses": [
-        "StoreTest.TransferAcceptanceCoverageTest"
+        "StoreTest.TransferAcceptanceCoverageTest",
+        "StoreTest.TransferAcceptanceDecisionTest"
       ],
       "candidateTestClassesRequiringReview": [],
       "selectedMethodFamilies": [
         "StoreTest.TransferAcceptanceCoverageTest#clearingCodeRestoresBothOwnedTransfers",
         "StoreTest.TransferAcceptanceCoverageTest#codeFilterShowsOnlyOwnedTransferWithCorrectStores",
         "StoreTest.TransferAcceptanceCoverageTest#missingCodeRemovesPreviouslyVisibleTransfer",
-        "StoreTest.TransferAcceptanceCoverageTest#ownedPreviewMatchesSavedIdentityNotesAndStores"
+        "StoreTest.TransferAcceptanceCoverageTest#ownedPreviewMatchesSavedIdentityNotesAndStores",
+        "StoreTest.TransferAcceptanceCoverageTest#sourceStoreFilterShowsOwnedTransfersFromThatStore",
+        "StoreTest.TransferAcceptanceCoverageTest#unrelatedDestinationStoreFilterHidesOwnedTransfers",
+        "StoreTest.TransferAcceptanceDecisionTest#acceptingOwnedPendingTransferMovesStockToDestination",
+        "StoreTest.TransferAcceptanceDecisionTest#pendingStatusFilterShowsOwnedTransferBeforeDecision",
+        "StoreTest.TransferAcceptanceDecisionTest#rejectingOwnedPendingTransferKeepsOriginalStoreBalances"
       ],
       "suitePaths": [
         "suites/levels/regression-testng.xml",
         "suites/modules/inventory/all-testng.xml",
         "suites/modules/inventory/transfer-acceptance-testng.xml"
       ],
-      "historicalStatus": "NO_HISTORICAL_MAPPING",
+      "historicalStatus": "دليل مصدر حالي",
       "historicalQualification": "",
       "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
       "qualification": {
@@ -9422,7 +9482,9 @@
         "cleaned": true,
         "fixtureStatus": "Both same-branch transfers were automatically Accepted; approval transitions were not executed."
       },
-      "remainingReview": "Accept/reject transitions, status/store/date filters, sorting, export, print and permission boundaries are not qualified by these read-only cases."
+      "remainingReview": "Accept/reject transitions, status/store/date filters, sorting, export, print and permission boundaries are not qualified by these read-only cases.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/damage-adjustment",
@@ -9688,7 +9750,9 @@
       "historicalQualification": "مطابقة كود وتاريخ ونوع وكمية السند ونوع المتعامل واسمه حيث يظهر؛ التصنيع بلا متعامل؛ المصدر والوجهة وحالة حركة جديدة للتحويل؛ المخزن والتوقيت للتالف مع بقاء فشل ملاحظاته المعروف STORE-LIST-001؛ باقي الفلاتر والبيزنس مفتوحة; دليل: evidence/warehouse-list-values-five-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/overflow-adjustment",
@@ -9922,7 +9986,9 @@
       "historicalQualification": "نجحت3حالات للتسوية الناتجة عن محضر مملوك بكمية1.25 وأثرها، ومنع إنشاء وحذف مستقلين، وعدم تكرار الأثر عند إعادة الفتح؛الفرع والتاريخ والمراجع محتفظ بها بموافقة المستخدم؛باقي البيزنس مفتوحة; دليل: evidence/authorized-closed-audit-nine-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/underReview",
@@ -10360,7 +10426,9 @@
       "historicalQualification": "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/concrete-under-review",
@@ -10841,14 +10909,21 @@
         ]
       },
       "documentedTestClasses": [
-        "Invoice.UnderReviewCoverageTest"
+        "Invoice.UnderReviewCoverageTest",
+        "Invoice.ConcreteBlockSystemTest"
       ],
       "candidateTestClassesRequiringReview": [],
       "selectedMethodFamilies": [
         "Invoice.UnderReviewCoverageTest#leavingNewFormDoesNotCreateDocument",
         "Invoice.UnderReviewCoverageTest#reopensSavedDocumentByCapturedId",
         "Invoice.UnderReviewCoverageTest#savesUnderReviewWithoutPostingInventory",
-        "Invoice.UnderReviewCoverageTest#zeroQuantityCannotPersist"
+        "Invoice.UnderReviewCoverageTest#zeroQuantityCannotPersist",
+        "Invoice.ConcreteBlockSystemTest#concreteBranchFormShowsUncheckedBlockSystemFlag",
+        "Invoice.ConcreteBlockSystemTest#defaultConcreteInvoiceUsesDeliveryOrders",
+        "Invoice.ConcreteBlockSystemTest#enabledBlockSystemRejectsExchangeSaveWithoutCustomer",
+        "Invoice.ConcreteBlockSystemTest#enabledBlockSystemShowsCustomerAndMixFieldsOnExchangeOrder",
+        "Invoice.ConcreteBlockSystemTest#enabledBlockSystemSwitchesInvoiceSourceToExchangeOrders",
+        "Invoice.ConcreteBlockSystemTest#restoredBlockSystemReturnsDeliveryOrderInvoiceSource"
       ],
       "suitePaths": [
         "suites/levels/regression-testng.xml",
@@ -10861,7 +10936,9 @@
       "historicalQualification": "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/sales-order",
@@ -11294,7 +11371,9 @@
       "historicalQualification": "نجحت مطابقة استعراض عرض السعر وأمر البيع الآجل:النوع والتاريخ والعميل والصافي والحالة وخانات السداد المناسبة، مع ثبات المخزون ورصيد العميل؛باقي التحويل والسداد والفلاتر منفصلة; دليل: evidence/sales-planning-purchase-list-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/reservations",
@@ -11833,7 +11912,9 @@
       "historicalQualification": "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/contracts",
@@ -12202,7 +12283,8 @@
       "documentedTestClasses": [
         "Invoice.ConstructionContractConversionTest",
         "Invoice.ConstructionContractLifecycleTest",
-        "Invoice.ConstructionContractTest"
+        "Invoice.ConstructionContractTest",
+        "Invoice.ConstructionContractContentTest"
       ],
       "candidateTestClassesRequiringReview": [],
       "selectedMethodFamilies": [
@@ -12210,7 +12292,12 @@
         "Invoice.ConstructionContractConversionTest#billsOwnedContractPartiallyOrInFullWithoutDuplicatingQuantities",
         "Invoice.ConstructionContractLifecycleTest#deletesOnlyOwnedUnlinkedContract",
         "Invoice.ConstructionContractLifecycleTest#editsLinkedContractWithoutRewritingItsInvoice",
-        "Invoice.ConstructionContractTest#savesOwnedContractAndReadsBackExactRecipe"
+        "Invoice.ConstructionContractTest#savesOwnedContractAndReadsBackExactRecipe",
+        "Invoice.ConstructionContractContentTest#additionalItemsTypeSavesOwnedContractWithoutStockImpact",
+        "Invoice.ConstructionContractContentTest#constructionInvoiceShowsGuaranteeDiscountAndHidesDisabledAdvanceDiscount",
+        "Invoice.ConstructionContractContentTest#contractFormShowsTypeOptionsWithoutPaymentChoice",
+        "Invoice.ConstructionContractContentTest#contractListFilterIsolatesOwnedContractFromSalesInvoice",
+        "Invoice.ConstructionContractContentTest#nativeListConversionOpensOwnedContractAsCreditInvoice"
       ],
       "suitePaths": [
         "suites/business/construction/all-testng.xml",
@@ -12221,7 +12308,9 @@
       "historicalQualification": "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/restaurant-menu",
@@ -12569,7 +12658,9 @@
       "historicalQualification": "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/point-of-sale",
@@ -13171,7 +13262,9 @@
       "historicalQualification": "نجح إدخال الصنف بالباركود؛البيع الآجل حفظ العميل المسجل ونوعCredit والصافي115 دون دفعات وخصم المخزون إلى999، لكن المديونية بقيت0 وسجلPOS-CREDIT-001؛باقي السياسات والعمليات مفتوحة؛نُظفت البيانات والفرع; دليل: evidence/warehouse-filters-pos-credit-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/point-of-sale-v2",
@@ -13213,7 +13306,9 @@
         "status": "REDIRECT_REQUIRES_REVIEW",
         "remaining": "Observed redirect to /point-of-sale; verify whether this is a supported alias before counting it separately."
       },
-      "remainingReview": "Observed redirect to /point-of-sale; verify whether this is a supported alias before counting it separately."
+      "remainingReview": "Observed redirect to /point-of-sale; verify whether this is a supported alias before counting it separately.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/sales-dashboard",
@@ -13611,12 +13706,15 @@
         ]
       },
       "documentedTestClasses": [
-        "Invoice.SalesDashboardContentTest"
+        "Invoice.SalesDashboardContentTest",
+        "Invoice.SalesDashboardReturnContentTest"
       ],
       "candidateTestClassesRequiringReview": [],
       "selectedMethodFamilies": [
         "Invoice.SalesDashboardContentTest#savedInvoiceContributesItsIndependentNetToSalesDashboard",
-        "Invoice.SalesDashboardContentTest#savedInvoiceDoesNotInflateOtherSalesDocumentCards"
+        "Invoice.SalesDashboardContentTest#savedInvoiceDoesNotInflateOtherSalesDocumentCards",
+        "Invoice.SalesDashboardReturnContentTest#savedReturnContributesItsIndependentNetToReturnCard",
+        "Invoice.SalesDashboardReturnContentTest#savedReturnDoesNotInflateSalesCard"
       ],
       "suitePaths": [
         "suites/levels/regression-testng.xml",
@@ -13636,7 +13734,9 @@
         "scope": "Owned sale: baseline plus independently calculated net; unrelated cards unchanged.",
         "remaining": "Other screen functions and policies remain open."
       },
-      "remainingReview": "Other screen functions and policies remain open."
+      "remainingReview": "Other screen functions and policies remain open.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/invoice-list",
@@ -13904,7 +14004,8 @@
         ]
       },
       "documentedTestClasses": [
-        "Invoice.SalesListCoverageTest"
+        "Invoice.SalesListCoverageTest",
+        "Invoice.ConstructionContractContentTest"
       ],
       "candidateTestClassesRequiringReview": [
         "Invoice.ActionsCoverageTest",
@@ -13933,7 +14034,12 @@
         "Invoice.SalesListCoverageTest#returnActionKeepsTheSelectedInvoiceAsSource",
         "Invoice.SalesListCoverageTest#singleDayDateRangeKeepsOwnDocuments",
         "Invoice.SalesListCoverageTest#sortingCodeKeepsOwnedRecords",
-        "Invoice.SalesListCoverageTest#unmatchedCodeShowsNoOwnDocuments"
+        "Invoice.SalesListCoverageTest#unmatchedCodeShowsNoOwnDocuments",
+        "Invoice.ConstructionContractContentTest#additionalItemsTypeSavesOwnedContractWithoutStockImpact",
+        "Invoice.ConstructionContractContentTest#constructionInvoiceShowsGuaranteeDiscountAndHidesDisabledAdvanceDiscount",
+        "Invoice.ConstructionContractContentTest#contractFormShowsTypeOptionsWithoutPaymentChoice",
+        "Invoice.ConstructionContractContentTest#contractListFilterIsolatesOwnedContractFromSalesInvoice",
+        "Invoice.ConstructionContractContentTest#nativeListConversionOpensOwnedContractAsCreditInvoice"
       ],
       "suitePaths": [
         "suites/levels/regression-testng.xml",
@@ -13944,7 +14050,9 @@
       "historicalQualification": "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/invoice",
@@ -14429,7 +14537,16 @@
       "documentedTestClasses": [
         "Invoice.CarShowroomSalesTest",
         "Invoice.SalesInvoiceCoverageTest",
-        "Invoice.SelectedBranchSalesPolicyTest"
+        "Invoice.SelectedBranchSalesPolicyTest",
+        "Invoice.SalesCreateSheetTest",
+        "Invoice.SalesCreatePricePolicyTest",
+        "Invoice.SalesCreateBalanceTest",
+        "Invoice.SalesCreateCostReadbackTest",
+        "Invoice.SalesCreateCreditLimitTest",
+        "Invoice.SalesCreateSourceTest",
+        "Invoice.SalesCreateWarehouseTest",
+        "Invoice.ConstructionContractContentTest",
+        "Invoice.ConstructionContractGuaranteeDiscountTest"
       ],
       "candidateTestClassesRequiringReview": [
         "Invoice.ConcreteStockJourneyTest",
@@ -14469,7 +14586,26 @@
         "Invoice.SalesInvoiceCoverageTest#unicodeNotesPersist",
         "Invoice.SalesInvoiceCoverageTest#zeroQuantityCannotSave",
         "Invoice.SelectedBranchSalesPolicyTest#selectedDiscountLevelReducesTaxableBaseBeforeVat",
-        "Invoice.SelectedBranchSalesPolicyTest#taxableItemsAndSupportedExemptionsSaveUsingSelectedTaxPolicy"
+        "Invoice.SelectedBranchSalesPolicyTest#taxableItemsAndSupportedExemptionsSaveUsingSelectedTaxPolicy",
+        "Invoice.SalesCreateSheetTest#discountedInvoiceReopensWithSavedFinancialValues",
+        "Invoice.SalesCreateSheetTest#distinctItemsSaveWithExactLinesAndBalances",
+        "Invoice.SalesCreateSheetTest#nonStockItemSavesWithoutWarehouseBalance",
+        "Invoice.SalesCreateSheetTest#tenSufficientLinesSaveUnderErrorPolicy",
+        "Invoice.SalesCreatePricePolicyTest#priceRuleMatchesPreparedPolicyAndPermission",
+        "Invoice.SalesCreateBalanceTest#convertedQuantityRespectsPreparedBalancePolicy",
+        "Invoice.SalesCreateBalanceTest#mixedBaseAndMajorUnitLinesDeductTheirCombinedBaseQuantity",
+        "Invoice.SalesCreateBalanceTest#repeatedItemLinesCannotTogetherExceedAvailableStock",
+        "Invoice.SalesCreateCostReadbackTest#savedUnitCostAndNativeLineCostUseThePreSaleWarehouseCost",
+        "Invoice.SalesCreateCreditLimitTest#collectionRestoresCreditHeadroomForThePreviouslyRejectedSale",
+        "Invoice.SalesCreateCreditLimitTest#creditBoundaryUsesAdminBranchFlagOrOperatorPermission",
+        "Invoice.SalesCreateSourceTest#partialThenFullSourceConsumptionLeavesNoQuantityForAnotherInvoice",
+        "Invoice.SalesCreateWarehouseTest#selectedWarehouseUsesItsOwnBalanceAndLeavesTheOtherStoreUnchanged",
+        "Invoice.ConstructionContractContentTest#additionalItemsTypeSavesOwnedContractWithoutStockImpact",
+        "Invoice.ConstructionContractContentTest#constructionInvoiceShowsGuaranteeDiscountAndHidesDisabledAdvanceDiscount",
+        "Invoice.ConstructionContractContentTest#contractFormShowsTypeOptionsWithoutPaymentChoice",
+        "Invoice.ConstructionContractContentTest#contractListFilterIsolatesOwnedContractFromSalesInvoice",
+        "Invoice.ConstructionContractContentTest#nativeListConversionOpensOwnedContractAsCreditInvoice",
+        "Invoice.ConstructionContractGuaranteeDiscountTest#netBasedGuaranteeDiscountKeepsVatAndReducesIndependentNet"
       ],
       "suitePaths": [
         "suites/business/carshowroom/all-testng.xml",
@@ -14484,7 +14620,9 @@
       "historicalQualification": "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/concrete-sales-invoice",
@@ -14979,13 +15117,20 @@
         ]
       },
       "documentedTestClasses": [
-        "Invoice.ConcreteStockJourneyTest"
+        "Invoice.ConcreteStockJourneyTest",
+        "Invoice.ConcreteBlockSystemTest"
       ],
       "candidateTestClassesRequiringReview": [],
       "selectedMethodFamilies": [
         "Invoice.ConcreteStockJourneyTest#deliveryConsumesOwnedStockWhenSaved",
         "Invoice.ConcreteStockJourneyTest#directConcreteInvoiceDoesNotConsumeStock",
-        "Invoice.ConcreteStockJourneyTest#reservationLeavesStockUnchangedAndAppearsInDeliveryPicker"
+        "Invoice.ConcreteStockJourneyTest#reservationLeavesStockUnchangedAndAppearsInDeliveryPicker",
+        "Invoice.ConcreteBlockSystemTest#concreteBranchFormShowsUncheckedBlockSystemFlag",
+        "Invoice.ConcreteBlockSystemTest#defaultConcreteInvoiceUsesDeliveryOrders",
+        "Invoice.ConcreteBlockSystemTest#enabledBlockSystemRejectsExchangeSaveWithoutCustomer",
+        "Invoice.ConcreteBlockSystemTest#enabledBlockSystemShowsCustomerAndMixFieldsOnExchangeOrder",
+        "Invoice.ConcreteBlockSystemTest#enabledBlockSystemSwitchesInvoiceSourceToExchangeOrders",
+        "Invoice.ConcreteBlockSystemTest#restoredBlockSystemReturnsDeliveryOrderInvoiceSource"
       ],
       "suitePaths": [
         "suites/business/concrete/all-testng.xml",
@@ -14996,7 +15141,9 @@
       "historicalQualification": "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/quotation",
@@ -15422,7 +15569,9 @@
       "historicalQualification": "نجحت مطابقة استعراض عرض السعر وأمر البيع الآجل:النوع والتاريخ والعميل والصافي والحالة وخانات السداد المناسبة، مع ثبات المخزون ورصيد العميل؛باقي التحويل والسداد والفلاتر منفصلة; دليل: evidence/sales-planning-purchase-list-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/exchange-order",
@@ -15710,7 +15859,8 @@
         ]
       },
       "documentedTestClasses": [
-        "StoreTest.ExchangeOrderTest"
+        "StoreTest.ExchangeOrderTest",
+        "Invoice.ConcreteBlockSystemTest"
       ],
       "candidateTestClassesRequiringReview": [],
       "selectedMethodFamilies": [
@@ -15740,7 +15890,13 @@
         "StoreTest.ExchangeOrderTest#SM_RequiredStore",
         "StoreTest.ExchangeOrderTest#SM_SearchAndReset",
         "StoreTest.ExchangeOrderTest#SM_StockBalanceBoundary",
-        "StoreTest.ExchangeOrderTest#SM_ZeroQuantity"
+        "StoreTest.ExchangeOrderTest#SM_ZeroQuantity",
+        "Invoice.ConcreteBlockSystemTest#concreteBranchFormShowsUncheckedBlockSystemFlag",
+        "Invoice.ConcreteBlockSystemTest#defaultConcreteInvoiceUsesDeliveryOrders",
+        "Invoice.ConcreteBlockSystemTest#enabledBlockSystemRejectsExchangeSaveWithoutCustomer",
+        "Invoice.ConcreteBlockSystemTest#enabledBlockSystemShowsCustomerAndMixFieldsOnExchangeOrder",
+        "Invoice.ConcreteBlockSystemTest#enabledBlockSystemSwitchesInvoiceSourceToExchangeOrders",
+        "Invoice.ConcreteBlockSystemTest#restoredBlockSystemReturnsDeliveryOrderInvoiceSource"
       ],
       "suitePaths": [
         "suites/levels/regression-testng.xml",
@@ -15751,7 +15907,9 @@
       "historicalQualification": "مطابقة كود وتاريخ ونوع وكمية السند ونوع المتعامل واسمه حيث يظهر؛ التصنيع بلا متعامل؛ المصدر والوجهة وحالة حركة جديدة للتحويل؛ المخزن والتوقيت للتالف مع بقاء فشل ملاحظاته المعروف STORE-LIST-001؛ باقي الفلاتر والبيزنس مفتوحة; دليل: evidence/warehouse-list-values-five-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/concrete-exchange-order",
@@ -16018,7 +16176,9 @@
       "historicalQualification": "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/return-sales",
@@ -16499,7 +16659,9 @@
       "historicalQualification": "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/purch-invoice-list",
@@ -16760,7 +16922,9 @@
       "historicalQualification": "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/purch-invoice",
@@ -17262,7 +17426,9 @@
       "historicalQualification": "نجحت3 حالات لحفظ فاتورة المشتريات والأمر والمرتجع الآجل، مع المخزون ورصيد المورد والمورد والكود والتاريخ والصافي300 والمدفوع0 والباقي300؛مطابقة النوع والسداد والحالة نجحت أيضًا في الجولة الموسعة؛باقي السياسات والفلاتر مفتوحة; دليل: evidence/financial-transfer-discount-corrections-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/purchase-dashboard",
@@ -17660,12 +17826,15 @@
         ]
       },
       "documentedTestClasses": [
-        "Purches.PurchaseDashboardContentTest"
+        "Purches.PurchaseDashboardContentTest",
+        "Purches.PurchaseDashboardReturnContentTest"
       ],
       "candidateTestClassesRequiringReview": [],
       "selectedMethodFamilies": [
         "Purches.PurchaseDashboardContentTest#savedInvoiceContributesItsIndependentNetToPurchaseDashboard",
-        "Purches.PurchaseDashboardContentTest#savedInvoiceDoesNotInflateOtherPurchaseDocumentCards"
+        "Purches.PurchaseDashboardContentTest#savedInvoiceDoesNotInflateOtherPurchaseDocumentCards",
+        "Purches.PurchaseDashboardReturnContentTest#savedReturnContributesItsIndependentNetToReturnCard",
+        "Purches.PurchaseDashboardReturnContentTest#savedReturnDoesNotInflatePurchaseCard"
       ],
       "suitePaths": [
         "suites/levels/regression-testng.xml",
@@ -17685,7 +17854,9 @@
         "scope": "Owned purchase: baseline plus 300 net; unrelated cards unchanged.",
         "remaining": "Other screen functions and policies remain open."
       },
-      "remainingReview": "Other screen functions and policies remain open."
+      "remainingReview": "Other screen functions and policies remain open.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/purchOrder",
@@ -18166,7 +18337,9 @@
       "historicalQualification": "نجحت3 حالات لحفظ فاتورة المشتريات والأمر والمرتجع الآجل، مع المخزون ورصيد المورد والمورد والكود والتاريخ والصافي300 والمدفوع0 والباقي300؛مطابقة النوع والسداد والحالة نجحت أيضًا في الجولة الموسعة؛باقي السياسات والفلاتر مفتوحة; دليل: evidence/financial-transfer-discount-corrections-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/return-purch",
@@ -18656,7 +18829,9 @@
       "historicalQualification": "نجحت3 حالات لحفظ فاتورة المشتريات والأمر والمرتجع الآجل، مع المخزون ورصيد المورد والمورد والكود والتاريخ والصافي300 والمدفوع0 والباقي300؛مطابقة النوع والسداد والحالة نجحت أيضًا في الجولة الموسعة؛باقي السياسات والفلاتر مفتوحة; دليل: evidence/financial-transfer-discount-corrections-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/",
@@ -19060,7 +19235,9 @@
         "cleanupEvidence": "target/cleanup/17e8a99a-8e4c-4bc3-83ed-c36f8db39a05/summary.json",
         "assessedAt": "2026-11-30"
       },
-      "remainingReview": "Application financial discrepancy unresolved. Original run remains failed/broken with cleaned:false; exact later cleanup succeeded. Other Home cards and charts/period/permission variants remain unqualified."
+      "remainingReview": "Application financial discrepancy unresolved. Original run remains failed/broken with cleaned:false; exact later cleanup succeeded. Other Home cards and charts/period/permission variants remain unqualified.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/restaurant-dashboard",
@@ -19307,7 +19484,9 @@
           "finding": "Owned External kitchen card displayed NaN:NaN timer. Expected-delivery/timer semantics remain unverified; dashboard cases do not qualify timer behavior."
         }
       },
-      "remainingReview": "Average sales definition, chart series, other order types, hour/date boundaries, additional-tax/discount/permission variants and exports remain open."
+      "remainingReview": "Average sales definition, chart series, other order types, hour/date boundaries, additional-tax/discount/permission variants and exports remain open.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/branches-dashboard",
@@ -19484,9 +19663,15 @@
           }
         ]
       },
-      "documentedTestClasses": [],
+      "documentedTestClasses": [
+        "Invoice.BranchesDashboardContentTest"
+      ],
       "candidateTestClassesRequiringReview": [],
-      "selectedMethodFamilies": [],
+      "selectedMethodFamilies": [
+        "Invoice.BranchesDashboardContentTest#currentBranchFilterKeepsOwnedItemSales",
+        "Invoice.BranchesDashboardContentTest#ownedAgentAppearsWithIndependentSalesNet",
+        "Invoice.BranchesDashboardContentTest#ownedItemAppearsWithIndependentSalesValue"
+      ],
       "suitePaths": [],
       "historicalStatus": "خارج النطاق السابق",
       "historicalQualification": "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس",
@@ -19501,7 +19686,9 @@
         },
         "remaining": "Owned branch filter, clearing/switching, independent item and agent amounts, cross-branch chart/category alignment, empty data and permissions require native qualification."
       },
-      "remainingReview": "Owned branch filter, clearing/switching, independent item and agent amounts, cross-branch chart/category alignment, empty data and permissions require native qualification."
+      "remainingReview": "Owned branch filter, clearing/switching, independent item and agent amounts, cross-branch chart/category alignment, empty data and permissions require native qualification.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/usersAndAgents-dashboard",
@@ -19735,9 +19922,16 @@
           }
         ]
       },
-      "documentedTestClasses": [],
+      "documentedTestClasses": [
+        "CoverageTest.UsersAndAgentsDashboardContentTest"
+      ],
       "candidateTestClassesRequiringReview": [],
-      "selectedMethodFamilies": [],
+      "selectedMethodFamilies": [
+        "CoverageTest.UsersAndAgentsDashboardContentTest#agentsTypeShowsReceiptsCardAndKeepsInvoiceValue",
+        "CoverageTest.UsersAndAgentsDashboardContentTest#savedInvoiceAverageMatchesIndependentQuantityAndValue",
+        "CoverageTest.UsersAndAgentsDashboardContentTest#savedInvoiceIncreasesUserInvoiceQuantityAndValue",
+        "CoverageTest.UsersAndAgentsDashboardContentTest#yesterdayRangeExcludesTodaysInvoiceThenCurrentYearRestoresIt"
+      ],
       "suitePaths": [],
       "historicalStatus": "خارج النطاق السابق",
       "historicalQualification": "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس",
@@ -19752,7 +19946,9 @@
         },
         "remaining": "Owned invoice/agent controls, selected identity/type request filters, date exclusion/restoration, independent KPI/series values and permissions remain open."
       },
-      "remainingReview": "Owned invoice/agent controls, selected identity/type request filters, date exclusion/restoration, independent KPI/series values and permissions remain open."
+      "remainingReview": "Owned invoice/agent controls, selected identity/type request filters, date exclusion/restoration, independent KPI/series values and permissions remain open.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/concrete-dashboard",
@@ -20002,9 +20198,21 @@
           }
         ]
       },
-      "documentedTestClasses": [],
+      "documentedTestClasses": [
+        "Invoice.ConcreteDashboardContentTest",
+        "Invoice.ConcreteDashboardQuantityTest"
+      ],
       "candidateTestClassesRequiringReview": [],
-      "selectedMethodFamilies": [],
+      "selectedMethodFamilies": [
+        "Invoice.ConcreteDashboardContentTest#dashboardShowsSourceTitlesAndDriverColumns",
+        "Invoice.ConcreteDashboardContentTest#ownedDeliveryIncreasesTodaysDailyProduction",
+        "Invoice.ConcreteDashboardQuantityTest#driverRangeOutsideDeliveryHidesOwnedDriverThenRestoredRangeShowsIt",
+        "Invoice.ConcreteDashboardQuantityTest#otherCustomerHidesOwnedProjectThenOwnedCustomerShowsIt",
+        "Invoice.ConcreteDashboardQuantityTest#ownedDeliveryIncreasesCurrentMonthProduction",
+        "Invoice.ConcreteDashboardQuantityTest#ownedDriverAppearsWithDeliveredMetersAndOnePermit",
+        "Invoice.ConcreteDashboardQuantityTest#ownedItemAppearsInCurrentMonthRawMaterialConsumption",
+        "Invoice.ConcreteDashboardQuantityTest#selectedCustomerShowsOwnedProjectReservedAndConsumedQuantities"
+      ],
       "suitePaths": [],
       "historicalStatus": "خارج النطاق السابق",
       "historicalQualification": "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس",
@@ -20019,7 +20227,9 @@
         },
         "remaining": "Use existing owned Concrete reservation/casting lifecycle under a verified Concrete branch; verify production, driver, project and stock quantities plus filter/empty/restoration behavior. Do not infer qualification from Public-profile observations."
       },
-      "remainingReview": "Use existing owned Concrete reservation/casting lifecycle under a verified Concrete branch; verify production, driver, project and stock quantities plus filter/empty/restoration behavior. Do not infer qualification from Public-profile observations."
+      "remainingReview": "Use existing owned Concrete reservation/casting lifecycle under a verified Concrete branch; verify production, driver, project and stock quantities plus filter/empty/restoration behavior. Do not infer qualification from Public-profile observations.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/agentItinerary",
@@ -20394,7 +20604,9 @@
       "historicalQualification": "نجحت بيانات الخط وزيارتين بالكود والعميل والمندوب والحالة والتاريخ، وبحث العنوان وفلاتر المراجع؛دليل تعارض الفلاتر منفصل في route-conflicting-filters-qualified-native-2026-11-02.json ودليل التقرير في route-report-content-qualified-native-2026-11-02.json؛باقي دورة الجدولة والحركات المرتبطة غير مكتملة؛البيانات والفروع نُظفت; دليل: evidence/route-two-visit-values-qualified-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/cementTypes",
@@ -20660,7 +20872,9 @@
       "historicalQualification": "سبع حالات دورة بيانات ناجحة لكل شاشة؛ وأربع حالات اسم وكود السجلين والبحث والبحث غير المطابق ومسحه ناجحة في concrete-master-list-values-qualified-native-2026-11-03.json؛ الارتباطات والترتيب والصفحات خارج الدليل; دليل: evidence/concrete-masters-depth-qualified-native-2026-11-03.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/castingTypes",
@@ -20926,7 +21140,9 @@
       "historicalQualification": "سبع حالات دورة بيانات ناجحة لكل شاشة؛ وأربع حالات اسم وكود السجلين والبحث والبحث غير المطابق ومسحه ناجحة في concrete-master-list-values-qualified-native-2026-11-03.json؛ الارتباطات والترتيب والصفحات خارج الدليل; دليل: evidence/concrete-masters-depth-qualified-native-2026-11-03.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/maxTemperature",
@@ -21192,7 +21408,9 @@
       "historicalQualification": "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/subscription-data",
@@ -21387,7 +21605,9 @@
         },
         "assessedAt": "2026-11-30"
       },
-      "remainingReview": "Alternate new subscription layout, other quotas, permissions and business boundaries remain unqualified."
+      "remainingReview": "Alternate new subscription layout, other quotas, permissions and business boundaries remain unqualified.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/posConfigurations",
@@ -21649,7 +21869,9 @@
       "historicalQualification": "نجح عرض حالة الربط الحالية وضوابطها دون تسجيل جهاز أو إرسال فواتير؛لا يثبت التكامل الخارجي أو كل حالات الإعداد; دليل: evidence/stocktaking-draft-reader-and-zatca-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/snaPos-payment-methods",
@@ -21875,7 +22097,7 @@
         "suites/modules/settings/all-testng.xml",
         "suites/modules/settings/sna-pos-configuration-readback-testng.xml"
       ],
-      "historicalStatus": "NO_HISTORICAL_MAPPING",
+      "historicalStatus": "دليل مصدر حالي",
       "historicalQualification": "",
       "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
       "qualification": {
@@ -21890,7 +22112,9 @@
         "remaining": "Configured integration/mapping rows and external synchronization require suitable owned integration setup; no credentials invented or global setup changed.",
         "assessedAt": "2026-11-30"
       },
-      "remainingReview": "Configured integration/mapping rows and external synchronization require suitable owned integration setup; no credentials invented or global setup changed."
+      "remainingReview": "Configured integration/mapping rows and external synchronization require suitable owned integration setup; no credentials invented or global setup changed.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/actions",
@@ -22106,7 +22330,9 @@
       "historicalQualification": "3 حالات نجحت:كود الفاتورة ونوعها وتاريخها وسدادها، اختفاء النتيجة القديمة عند البحث المختلف، ونسخة غير محفوظة بعميل وصنف ووحدة ومخزن وكمية وسعر وصافي صحيح دون تغيير الأصل والمخزون؛ باقي عمليات وأنواع الإجراءات مفتوحة; دليل: evidence/sales-actions-search-copy-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/agents",
@@ -23142,7 +23368,9 @@
       "historicalQualification": "استعراض الاسم والكود؛ جوال العميل والمورد ورقم ضريبة العميل وحده الائتماني حيث ينطبق؛ باقي الفلاتر والبيزنس مفتوحة; دليل: evidence/financial-dealer-followup-2026-11-01.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/warehouses",
@@ -24168,7 +24396,9 @@
       "historicalQualification": "مطابقة صفين بالكود والاسم ورقم الحساب حيث يظهر؛ النسخة الحالية لا تعرض خانة بحث، فلا تفترض حالات بحث غير موجودة؛ باقي البيزنس مفتوحة; دليل: evidence/basic-master-six-search-two-list-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/items-category",
@@ -25199,7 +25429,9 @@
       "historicalQualification": "مطابقة كود واسم سجل التجربة في نفس صف الاستعراض نجحت؛ دليل التنفيذ محفوظ سابقًا وتم ربطه بالمسار الصحيح الآن؛ باقي البيزنس والفلاتر مفتوحة; دليل: evidence/sales-report-product-native-2026-11-01.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/units",
@@ -26237,7 +26469,9 @@
       "historicalQualification": "مطابقة كود واسم سجل التجربة في نفس صف الاستعراض نجحت؛ دليل التنفيذ محفوظ سابقًا وتم ربطه بالمسار الصحيح الآن؛ باقي البيزنس والفلاتر مفتوحة; دليل: evidence/sales-report-product-native-2026-11-01.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/taxs",
@@ -26562,7 +26796,7 @@
         "suites/business/carshowroom/tax-types-testng.xml",
         "suites/levels/regression-testng.xml"
       ],
-      "historicalStatus": "NO_HISTORICAL_MAPPING",
+      "historicalStatus": "دليل مصدر حالي",
       "historicalQualification": "",
       "functionalCoverage": "BLOCKED_ENDPOINT_IN_CAR_SHOWROOM",
       "qualification": {
@@ -26575,7 +26809,9 @@
         "confirmedRequirement": "User confirmed in the current chat that the screens require CarShowroom.",
         "execution": "Full TaxTypes suite has not started."
       },
-      "remainingReview": "Endpoint availability and native expanded-menu access require investigation. Retain recovery journals. No full CRUD/list qualification."
+      "remainingReview": "Endpoint availability and native expanded-menu access require investigation. Retain recovery journals. No full CRUD/list qualification.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/users",
@@ -26940,7 +27176,8 @@
       },
       "documentedTestClasses": [
         "CoverageTest.UsersCoverageTest",
-        "CoverageTest.UsersListValuesTest"
+        "CoverageTest.UsersListValuesTest",
+        "CoverageTest.PermissionsCoverageTest"
       ],
       "candidateTestClassesRequiringReview": [
         "CoverageTest.PermissionsCoverageTest",
@@ -26960,7 +27197,14 @@
         "CoverageTest.UsersListValuesTest#codeSearchShowsOnlyTheRequestedUserAndCorrectColumns",
         "CoverageTest.UsersListValuesTest#fullNameSearchShowsExactOwnedUserIdentityRoleAndStatus",
         "CoverageTest.UsersListValuesTest#loginNameSearchExcludesTheOtherOwnedUser",
-        "CoverageTest.UsersListValuesTest#missingSearchRemovesThePreviouslyDisplayedOwnedUser"
+        "CoverageTest.UsersListValuesTest#missingSearchRemovesThePreviouslyDisplayedOwnedUser",
+        "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenBranchesDashboardOrReadApi",
+        "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenCarColorsOrReadApi",
+        "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenCustomersOrReadApi",
+        "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenProtectedRouteOrReadApi",
+        "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenUsersDashboardOrReadApi",
+        "CoverageTest.PermissionsCoverageTest#unauthenticatedCustomersRouteRequiresLogin",
+        "CoverageTest.PermissionsCoverageTest#unauthenticatedDirectRouteRequiresLogin"
       ],
       "suitePaths": [
         "suites/levels/regression-testng.xml",
@@ -26972,7 +27216,9 @@
       "historicalQualification": "نجحت5 حالات للنموذج سابقًا و3 حالات جديدة للكود والبحث غير الموجود ومسح البحث، مع مطابقة الكود والاسم واسم الدخول والوظيفة والحالة؛فشل البحث بالاسم واسم الدخولUSERS-SEARCH-001/002 بسبب ربط الحقول، وحُفظ الفشل؛كل مستخدمي التجربة والفرع حُذفوا; دليل: evidence/journal-print-user-search-qualified-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/customers",
@@ -27282,7 +27528,8 @@
       },
       "documentedTestClasses": [
         "DealerModelTest.CustomersTest",
-        "DealerModelTest.DealerListValuesTest"
+        "DealerModelTest.DealerListValuesTest",
+        "CoverageTest.PermissionsCoverageTest"
       ],
       "candidateTestClassesRequiringReview": [
         "FinancialMovementsTest.FinancialFixtureTest"
@@ -27311,7 +27558,14 @@
         "DealerModelTest.CustomersTest#ExportCustomersToExcel",
         "DealerModelTest.CustomersTest#ExportCustomersToPdf",
         "DealerModelTest.CustomersTest#SaveWithOutArabicName",
-        "DealerModelTest.DealerListValuesTest#ownedDealerNameAndCodeAppearUnderTheirColumns"
+        "DealerModelTest.DealerListValuesTest#ownedDealerNameAndCodeAppearUnderTheirColumns",
+        "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenBranchesDashboardOrReadApi",
+        "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenCarColorsOrReadApi",
+        "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenCustomersOrReadApi",
+        "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenProtectedRouteOrReadApi",
+        "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenUsersDashboardOrReadApi",
+        "CoverageTest.PermissionsCoverageTest#unauthenticatedCustomersRouteRequiresLogin",
+        "CoverageTest.PermissionsCoverageTest#unauthenticatedDirectRouteRequiresLogin"
       ],
       "suitePaths": [
         "suites/levels/regression-testng.xml",
@@ -27328,7 +27582,9 @@
       "historicalQualification": "استعراض الاسم والكود؛ جوال العميل والمورد ورقم ضريبة العميل وحده الائتماني حيث ينطبق؛ باقي الفلاتر والبيزنس مفتوحة; دليل: evidence/financial-dealer-followup-2026-11-01.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/dealersClassification",
@@ -27597,7 +27853,9 @@
       "historicalQualification": "استعراض الاسم والكود؛ جوال العميل والمورد ورقم ضريبة العميل وحده الائتماني حيث ينطبق؛ باقي الفلاتر والبيزنس مفتوحة; دليل: evidence/financial-dealer-followup-2026-11-01.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/mediatorSystem",
@@ -27921,7 +28179,7 @@
         "suites/modules/dealers/all-testng.xml",
         "suites/modules/dealers/mediator-system-testng.xml"
       ],
-      "historicalStatus": "NO_HISTORICAL_MAPPING",
+      "historicalStatus": "دليل مصدر حالي",
       "historicalQualification": "",
       "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
       "qualification": {
@@ -27954,7 +28212,9 @@
         "skipped": 0,
         "cleaned": true
       },
-      "remainingReview": "Linked-dealer restrictions, permission variants and other business boundaries remain open. Earlier malformed owned record remains retained; final valid-fixture run cleaned successfully."
+      "remainingReview": "Linked-dealer restrictions, permission variants and other business boundaries remain open. Earlier malformed owned record remains retained; final valid-fixture run cleaned successfully.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/mainDealer",
@@ -28207,7 +28467,9 @@
       "historicalQualification": "استعراض الاسم والكود؛ جوال العميل والمورد ورقم ضريبة العميل وحده الائتماني حيث ينطبق؛ باقي الفلاتر والبيزنس مفتوحة; دليل: evidence/financial-dealer-followup-2026-11-01.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/company",
@@ -28877,7 +29139,9 @@
         "cleaned": true,
         "cleanupConfirmation": "ALREADY_ABSENT: exact ID and owned name absent from complete branch pagination. No repeat DELETE issued."
       },
-      "remainingReview": "Save validation, logo, fiscal-year and other control behavior remain unqualified."
+      "remainingReview": "Save validation, logo, fiscal-year and other control behavior remain unqualified.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/loyalty-points",
@@ -29117,7 +29381,7 @@
         "suites/modules/settings/all-testng.xml",
         "suites/modules/settings/loyalty-settings-readback-testng.xml"
       ],
-      "historicalStatus": "NO_HISTORICAL_MAPPING",
+      "historicalStatus": "دليل مصدر حالي",
       "historicalQualification": "",
       "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
       "qualification": {
@@ -29130,7 +29394,9 @@
         "scope": "Four conversion field readbacks and four unsaved-edit/reload cases. Current source also supports the unconfigured state.",
         "remaining": "Actual save, validation and financial redemption effects remain unqualified."
       },
-      "remainingReview": "Actual save, validation and financial redemption effects remain unqualified."
+      "remainingReview": "Actual save, validation and financial redemption effects remain unqualified.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/support-tickets",
@@ -29395,7 +29661,7 @@
         "suites/modules/settings/all-testng.xml",
         "suites/modules/settings/support-ticket-draft-testng.xml"
       ],
-      "historicalStatus": "NO_HISTORICAL_MAPPING",
+      "historicalStatus": "دليل مصدر حالي",
       "historicalQualification": "",
       "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
       "qualification": {
@@ -29409,7 +29675,9 @@
         "skipped": 0,
         "cleaned": true
       },
-      "remainingReview": "Actual support messaging requires explicit authorization; no send or upload executed. Ticket lifecycle and permissions remain open."
+      "remainingReview": "Actual support messaging requires explicit authorization; no send or upload executed. Ticket lifecycle and permissions remain open.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/restaurant-orders",
@@ -29610,13 +29878,25 @@
         ]
       },
       "documentedTestClasses": [
-        "SpecialSalesTest.KitchenOrdersCoverageTest"
+        "SpecialSalesTest.KitchenOrdersCoverageTest",
+        "SpecialSalesTest.KitchenOrdersBoardTest",
+        "SpecialSalesTest.KitchenOrdersBoardIdentityTest"
       ],
       "candidateTestClassesRequiringReview": [
         "SpecialSalesTest.RestaurantScreenAccessTest"
       ],
       "selectedMethodFamilies": [
-        "SpecialSalesTest.KitchenOrdersCoverageTest#preparesDeliversAndClosesOnlyOwnedOrder"
+        "SpecialSalesTest.KitchenOrdersCoverageTest#preparesDeliversAndClosesOnlyOwnedOrder",
+        "SpecialSalesTest.KitchenOrdersBoardTest#closingOwnedOrderLeavesComparisonOrderOpen",
+        "SpecialSalesTest.KitchenOrdersBoardTest#completedInvoicesShowClosedOwnedOrderForTodayOnly",
+        "SpecialSalesTest.KitchenOrdersBoardTest#completedTableFilterKeepsOwnedInternalAndHidesExternal",
+        "SpecialSalesTest.KitchenOrdersBoardTest#hidingCompletedLinesHidesOwnedCardAndKeepsComparison",
+        "SpecialSalesTest.KitchenOrdersBoardTest#ownedCategoryFilterKeepsOwnedOrderAndHidesOtherCategory",
+        "SpecialSalesTest.KitchenOrdersBoardTest#ownedInternalAndExternalOrdersStayOnSeparateCards",
+        "SpecialSalesTest.KitchenOrdersBoardTest#reopeningOwnedClosedOrderReturnsItToTheBoard",
+        "SpecialSalesTest.KitchenOrdersBoardIdentityTest#completedSearchKeepsOwnedCodeAndHidesComparison",
+        "SpecialSalesTest.KitchenOrdersBoardIdentityTest#ownedDeliveryOrderShowsDeliveryLabelWithoutTable",
+        "SpecialSalesTest.KitchenOrdersBoardIdentityTest#ownedInternalCardShowsSavedNotes"
       ],
       "suitePaths": [
         "suites/business/restaurant/all-testng.xml",
@@ -29629,7 +29909,9 @@
       "historicalQualification": "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/branches",
@@ -30300,7 +30582,8 @@
         ]
       },
       "documentedTestClasses": [
-        "CoverageTest.BranchSettingsReadbackTest"
+        "CoverageTest.BranchSettingsReadbackTest",
+        "Invoice.ConcreteBlockSystemTest"
       ],
       "candidateTestClassesRequiringReview": [
         "CoverageTest.PermissionsCoverageTest",
@@ -30310,7 +30593,13 @@
       "selectedMethodFamilies": [
         "CoverageTest.BranchSettingsReadbackTest#nameFieldMatchesOwnedBranchIdentity",
         "CoverageTest.BranchSettingsReadbackTest#reloadDiscardsUnsavedBranchNameAndKeepsPolicies",
-        "CoverageTest.BranchSettingsReadbackTest#visiblePolicyMatchesRequestedBranchConfiguration"
+        "CoverageTest.BranchSettingsReadbackTest#visiblePolicyMatchesRequestedBranchConfiguration",
+        "Invoice.ConcreteBlockSystemTest#concreteBranchFormShowsUncheckedBlockSystemFlag",
+        "Invoice.ConcreteBlockSystemTest#defaultConcreteInvoiceUsesDeliveryOrders",
+        "Invoice.ConcreteBlockSystemTest#enabledBlockSystemRejectsExchangeSaveWithoutCustomer",
+        "Invoice.ConcreteBlockSystemTest#enabledBlockSystemShowsCustomerAndMixFieldsOnExchangeOrder",
+        "Invoice.ConcreteBlockSystemTest#enabledBlockSystemSwitchesInvoiceSourceToExchangeOrders",
+        "Invoice.ConcreteBlockSystemTest#restoredBlockSystemReturnsDeliveryOrderInvoiceSource"
       ],
       "suitePaths": [
         "suites/levels/regression-testng.xml",
@@ -30330,7 +30619,9 @@
         "scope": "Arabic/English owned names; four visible policy selections; unsaved name edit/reload.",
         "remaining": "Branch list, create validation and further form controls require review."
       },
-      "remainingReview": "Branch list, create validation and further form controls require review."
+      "remainingReview": "Branch list, create validation and further form controls require review.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/suppliers",
@@ -30616,7 +30907,9 @@
       "historicalQualification": "استعراض الاسم والكود؛ جوال العميل والمورد ورقم ضريبة العميل وحده الائتماني حيث ينطبق؛ باقي الفلاتر والبيزنس مفتوحة; دليل: evidence/financial-dealer-followup-2026-11-01.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/price-list",
@@ -30881,7 +31174,9 @@
       "historicalQualification": "مطابقة كود واسم سجل التجربة في نفس صف الاستعراض نجحت؛ دليل التنفيذ محفوظ سابقًا وتم ربطه بالمسار الصحيح الآن؛ باقي البيزنس والفلاتر مفتوحة; دليل: evidence/sales-report-product-native-2026-11-01.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/Items",
@@ -31274,7 +31569,9 @@
       "historicalQualification": "استعراض اسم الصنف وباركوده وسعره وفئته ورصيده فقط؛ باقي الفلاتر والبيزنس مفتوحة; دليل: evidence/sales-report-product-native-2026-11-01.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/chart-of-account",
@@ -31757,7 +32054,9 @@
       "historicalQualification": "ست حالات دورة بيانات ناجحة؛ الملاحظات ACC-MASTER-002. تفاصيل سجلين والكود والأسماء وأربعة أرصدة صفرية وبحث تمييز الاسم والكود ومسحه مؤهلة في account-tree-values-native-2026-11-02.json؛ خمس مراجعات مستقلة للجدول وأعمدته وفلاتره مؤهلة في account-table-values-native-2026-11-02.json؛ الأرصدة غير الصفرية وباقي البيزنس مفتوحة; دليل: evidence/account-notes-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/cost-center",
@@ -32177,7 +32476,9 @@
       "historicalQualification": "ست حالات دورة بيانات ناجحة؛ الملاحظات ACC-MASTER-001. تفاصيل سجلين والكود والأسماء وأربعة أرصدة صفرية وبحث تمييز الاسم والكود ومسحه مؤهلة في account-tree-values-native-2026-11-02.json؛ خمس مراجعات مستقلة للجدول وأعمدته وفلاتره مؤهلة في account-table-values-native-2026-11-02.json؛ الأرصدة غير الصفرية وباقي البيزنس مفتوحة; دليل: evidence/cost-center-notes-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/post-vouchers",
@@ -32650,7 +32951,9 @@
       "historicalQualification": "ترحيل كود فاتورة واحد دون المقارنة ثم إلغاءه وتنظيف قيده الملغى؛ اختبار الترحيل القديم نجح بعد تجهيز الربط المحاسبي المملوك; دليل: evidence/basic-nine-posting-first-round-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/bulk-invoices",
@@ -33122,7 +33425,9 @@
         },
         "assessedAt": "2026-11-30"
       },
-      "remainingReview": "Other restaurant order types, discounts, additional tax, date/permission boundaries and posting remain unqualified. Preview cases expose no bulk-post action."
+      "remainingReview": "Other restaurant order types, discounts, additional tax, date/permission boundaries and posting remain unqualified. Preview cases expose no bulk-post action.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/sendInvoiceToZatca",
@@ -33182,7 +33487,9 @@
         "skipped": 0,
         "cleaned": true
       },
-      "remainingReview": "Actual send, validation, permissions and authority responses remain open. No submission occurred."
+      "remainingReview": "Actual send, validation, permissions and authority responses remain open. No submission occurred.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/vouchers",
@@ -33507,7 +33814,9 @@
       "historicalQualification": "نجحت5 حالات مستقلة:الكود والتاريخ والقيمة125.50 والملاحظات والمرجع في الاستعراض، إعادة فتح الحسابين وملاحظاتهما، تعديل نفس القيد إلى150.75، وحذف قيد مع بقاء قيد مقارنة40؛كل القيود والحسابات والفروع نُظفت؛نجحت مطابقة رقم القيد والتاريخ والحسابين وأكوادهم وملاحظات البنود والمدين والدائن125.50 وإجمالي الطباعة؛باقي الترحيل والفلاتر قيد الاستكمال; دليل: evidence/journal-print-user-search-qualified-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/vouchers/closedVoucher",
@@ -33845,7 +34154,7 @@
         "suites/modules/accounting/all-testng.xml",
         "suites/modules/accounting/closed-voucher-preview-testng.xml"
       ],
-      "historicalStatus": "NO_HISTORICAL_MAPPING",
+      "historicalStatus": "دليل مصدر حالي",
       "historicalQualification": "",
       "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
       "qualification": {
@@ -33864,7 +34173,9 @@
         "skipped": 0,
         "cleaned": true
       },
-      "remainingReview": "Actual closing save, edit/delete, posting, reports/print, permissions and other business boundaries remain open."
+      "remainingReview": "Actual closing save, edit/delete, posting, reports/print, permissions and other business boundaries remain open.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/addition-order",
@@ -34204,7 +34515,9 @@
       "historicalQualification": "مطابقة كود وتاريخ ونوع وكمية السند ونوع المتعامل واسمه حيث يظهر؛ التصنيع بلا متعامل؛ المصدر والوجهة وحالة حركة جديدة للتحويل؛ المخزن والتوقيت للتالف مع بقاء فشل ملاحظاته المعروف STORE-LIST-001؛ باقي الفلاتر والبيزنس مفتوحة; دليل: evidence/warehouse-list-values-five-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/manufacturing-order",
@@ -34495,7 +34808,9 @@
       "historicalQualification": "مطابقة كود وتاريخ ونوع وكمية السند ونوع المتعامل واسمه حيث يظهر؛ التصنيع بلا متعامل؛ المصدر والوجهة وحالة حركة جديدة للتحويل؛ المخزن والتوقيت للتالف مع بقاء فشل ملاحظاته المعروف STORE-LIST-001؛ باقي الفلاتر والبيزنس مفتوحة; دليل: evidence/warehouse-list-values-five-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/inventory",
@@ -34746,7 +35061,9 @@
       "historicalQualification": "نجحت حالة صف المسودة بالكود والتاريخ والمخزن وحالة جديد، وحالة إعادة فتحها بالكمية1.25 والملاحظات مع ثبات المخزون؛نجح الحفظ القديم أيضًا؛كل المسودات والفروع نُظفت؛الإقفال والتسويات والفلاتر الأخرى منفصلة; دليل: evidence/stocktaking-draft-reader-and-zatca-native-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/accounts-reports",
@@ -35025,9 +35342,9 @@
         "Invoice.CostCenterReportContentTest#totalCenterGroupingIncludesSavedAllocation",
         "Invoice.FinancialStatementReportContentTest#balanceSheetAccountRowsAndBothSidesMatchIndependentRecipe",
         "Invoice.FinancialStatementReportContentTest#incomeStatementLeafRowsAndProfitMatchIndependentPostingRecipe",
-        "Invoice.FinancialStatementReportContentTest#incomeStatementRevenueParentEqualsOnlyItsOwnPostedChild",
-        "Invoice.MainLedgerReportContentTest#detailedMainLedgerShowsPostedChildAndIndependentBalance",
-        "Invoice.MainLedgerReportContentTest#totalMainLedgerShowsPostedChildAndIndependentBalance",
+        "Invoice.FinancialStatementReportContentTest#incomeStatementShowsPostedRevenueLeafWithoutParent",
+        "Invoice.MainLedgerReportContentTest#detailedMainLedgerShowsOnlyPostedTotals",
+        "Invoice.MainLedgerReportContentTest#totalMainLedgerShowsOnlyPostedTotals",
         "Invoice.SalesTaxReportContentTest#invoiceCodeFilterMatchesIndependentTaxMagnitudesAndTotals"
       ],
       "suitePaths": [
@@ -35049,7 +35366,9 @@
       "historicalQualification": "كشف الأستاذ التفصيلي والإجمالي للمستند المرحل مع استبعاد غير المرحل لنفس الحساب مؤهلان؛ ميزان المراجعة وصفه وإجمالياته مؤهل دوري345 ومستمر585؛ باقي التقارير والفلاتر مفتوحة; دليل: evidence/accounting-reports-qualified-recipes-2026-11-02.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/sales-reports",
@@ -35488,7 +35807,9 @@
       "historicalQualification": "ست حالات محتوى بيع وأرباح فقط؛ إجمالي المبيعات وباقي الفلاتر والتركيبات مفتوحة; دليل: evidence/sales-report-product-native-2026-11-01.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/purchase-reports",
@@ -35873,7 +36194,9 @@
       "historicalQualification": "أربع حالات محتوى ناجحة؛ مشتريات الأصناف تفشل بالعيب PURCH-REPORT-001; دليل: evidence/purchase-dealer-native-2026-11-01.json; نشاط عام/على الصافي فقط",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/customers-and-suppliers",
@@ -36298,7 +36621,9 @@
           "scope": "Agent and customer rows; inclusive period boundaries and same-day selection; outgoing date verification."
         }
       },
-      "remainingReview": "Other report functions and policies remain open. Previous monthly false-positive classification withdrawn; corrected six-case replay passed."
+      "remainingReview": "Other report functions and policies remain open. Previous monthly false-positive classification withdrawn; corrected six-case replay passed.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/concrete-reports",
@@ -36583,7 +36908,9 @@
       "historicalQualification": "الحصر الساكن لا يثبت النجاح الحي أو اكتمال البيزنس",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/items-reports",
@@ -36909,7 +37236,9 @@
         },
         "remaining": "Other item report functions, transaction kinds and policies remain open."
       },
-      "remainingReview": "Other item report functions, transaction kinds and policies remain open."
+      "remainingReview": "Other item report functions, transaction kinds and policies remain open.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/analytical-reports",
@@ -36951,7 +37280,9 @@
         "status": "REDIRECT_REQUIRES_REVIEW",
         "remaining": "Observed redirect to home; inspect individual analytical reports separately."
       },
-      "remainingReview": "Observed redirect to home; inspect individual analytical reports separately."
+      "remainingReview": "Observed redirect to home; inspect individual analytical reports separately.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/analytical-items-reports",
@@ -37235,7 +37566,7 @@
         "suites/modules/inventory/all-testng.xml",
         "suites/modules/inventory/analytical-stock-movement-report-content-testng.xml"
       ],
-      "historicalStatus": "NO_HISTORICAL_MAPPING",
+      "historicalStatus": "دليل مصدر حالي",
       "historicalQualification": "",
       "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
       "qualification": {
@@ -37248,7 +37579,9 @@
         "scope": "Twelve independent stock KPI values and empty-store switch; owned stock balances unchanged.",
         "remaining": "Other screen functions and policies remain open."
       },
-      "remainingReview": "Other screen functions and policies remain open."
+      "remainingReview": "Other screen functions and policies remain open.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/analytical-customers-and-suppliers",
@@ -37563,7 +37896,7 @@
         "suites/modules/dealers/all-testng.xml",
         "suites/modules/dealers/analytical-customer-report-selection-testng.xml"
       ],
-      "historicalStatus": "NO_HISTORICAL_MAPPING",
+      "historicalStatus": "دليل مصدر حالي",
       "historicalQualification": "",
       "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
       "qualification": {
@@ -37576,7 +37909,9 @@
         "scope": "Ten independently calculated KPI values, selected customer/branch request filters, all-page identity inclusion/exclusion, customer switch and unchanged native source receipts.",
         "remaining": "Other reports, date boundaries, permissions and policy variants remain open."
       },
-      "remainingReview": "Other reports, date boundaries, permissions and policy variants remain open."
+      "remainingReview": "Other reports, date boundaries, permissions and policy variants remain open.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/analytical-concrete-reports",
@@ -37737,7 +38072,9 @@
       "historicalQualification": "",
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
-      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
+      "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/analytical-accounts-reports",
@@ -38022,7 +38359,7 @@
         "suites/modules/accounting/all-testng.xml",
         "suites/modules/accounting/analytical-account-report-selection-testng.xml"
       ],
-      "historicalStatus": "NO_HISTORICAL_MAPPING",
+      "historicalStatus": "دليل مصدر حالي",
       "historicalQualification": "",
       "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
       "qualification": {
@@ -38035,7 +38372,9 @@
         "scope": "Twelve independently calculated KPI values, selected account/branch request filters, all-page identity inclusion/exclusion, account switch and unchanged native source journals.",
         "remaining": "Other reports, date boundaries, permissions and policy variants remain open."
       },
-      "remainingReview": "Other reports, date boundaries, permissions and policy variants remain open."
+      "remainingReview": "Other reports, date boundaries, permissions and policy variants remain open.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
       "route": "/logs",
@@ -38077,7 +38416,11 @@
         "status": "HISTORICALLY_REMOVED_REDIRECT_OBSERVED",
         "remaining": "User previously confirmed removal. Current navigation redirects home; do not add dummy coverage."
       },
-      "remainingReview": "User previously confirmed removal. Current navigation redirects home; do not add dummy coverage."
+      "remainingReview": "User previously confirmed removal. Current navigation redirects home; do not add dummy coverage.",
+      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     }
-  ]
+  ],
+  "sourceMappingUpdatedAt": "2026-12-16",
+  "sourceMappingScope": "Documented classes and catalogue methods refreshed from current source. Live results, remaining review and blocked endpoints were not rewritten."
 }

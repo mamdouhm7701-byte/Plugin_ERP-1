@@ -23,7 +23,62 @@ final class ApiLoginRequest {
         }
         if (!(result instanceof Map<?, ?> response))
             throw new IllegalStateException("تعذر قراءة نتيجة طلب الدخول؛ لم يبدأ أي اختبار");
-        verify(response);
+        try {
+            verify(response);
+        } catch (ApiLoginFailure failure) {
+            if ("true".equals(System.getenv("GITHUB_ACTIONS"))) {
+                System.err.println("Login diagnostic: " + safeSignal(response));
+                try {
+                    for (var entry : driver.manage().logs().get("browser")) {
+                        String category = browserSignal(entry.getMessage());
+                        if (!category.isEmpty()) System.err.println("Login browser: " + category);
+                    }
+                } catch (RuntimeException unavailable) {
+                    System.err.println("Login browser: unavailable");
+                }
+            }
+            throw failure;
+        }
+    }
+
+    static String safeSignal(Map<?, ?> response) {
+        String stage = Boolean.TRUE.equals(response.get("observed")) ? "dispatch" : "no-dispatch";
+        if (!Boolean.TRUE.equals(response.get("resource"))) return stage + " no-resource-timing";
+        int status = response.get("resourceStatus") instanceof Number n ? n.intValue() : 0;
+        return stage
+                + (Boolean.TRUE.equals(response.get("sameOrigin"))
+                        ? " same-origin"
+                        : " cross-origin")
+                + " response="
+                + (status >= 100 && status <= 599 ? status : 0);
+    }
+
+    static String browserSignal(String message) {
+        if (message == null || !message.toLowerCase(java.util.Locale.ROOT).contains("/users/auth"))
+            return "";
+        if (message.contains("CORS policy")) return "CORS";
+        if (message.contains("Mixed Content")) return "mixed-content";
+        if (message.contains("Content Security Policy")) return "content-security-policy";
+        for (String error :
+                java.util.List.of(
+                        "NAME_NOT_RESOLVED",
+                        "CONNECTION_REFUSED",
+                        "CONNECTION_RESET",
+                        "CONNECTION_TIMED_OUT",
+                        "TIMED_OUT",
+                        "ADDRESS_UNREACHABLE",
+                        "CERT_AUTHORITY_INVALID",
+                        "CERT_DATE_INVALID",
+                        "SSL_PROTOCOL_ERROR",
+                        "EMPTY_RESPONSE",
+                        "BLOCKED_BY_CLIENT",
+                        "FAILED")) {
+            if (message.contains("net::ERR_" + error)) return error;
+        }
+        var status =
+                java.util.regex.Pattern.compile("responded with a status of ([45][0-9]{2})\\b")
+                        .matcher(message);
+        return status.find() ? "HTTP " + status.group(1) : "unclassified";
     }
 
     static String script() {
@@ -35,10 +90,24 @@ final class ApiLoginRequest {
                 if(typeof loginForm.updatedUserName!=='string'||!loginForm.updatedUserName.trim())
                   return done({status:'ACCOUNT_FORMAT_REJECTED'});
                 const store=erpVue.root().$store,original=store.dispatch;
+                const started=performance.now();
                 let finished=false,observed=false;
                 const finish=result=>{
                   if(finished)return;finished=true;clearTimeout(timer);
                   if(store.dispatch===watch)store.dispatch=original;
+                  if(result.status!=='ACCEPTED'){
+                    result.observed=observed;
+                    try{
+                      const last=performance.getEntriesByType('resource').filter(r=>
+                        r.startTime>=started&&['fetch','xmlhttprequest'].includes(r.initiatorType)&&
+                        new URL(r.name).pathname.toLowerCase().replace(/[/]+$/,'').endsWith('/users/auth')).pop();
+                      if(last){
+                        result.resource=true;
+                        result.sameOrigin=new URL(last.name).origin===location.origin;
+                        result.resourceStatus=Number(last.responseStatus||0);
+                      }
+                    }catch(ignored){}
+                  }
                   done(result);
                 };
                 const rejected=error=>finish({status:'REJECTED',httpStatus:Number(error?.response?.status||error?.status||0)});

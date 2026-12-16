@@ -9,6 +9,40 @@ import org.testng.Assert;
 import org.testng.annotations.*;
 
 public final class ApiLoginRequestTest {
+    @Test
+    public void loginSignalsKeepOnlyFixedCategoriesAndStatusCodes() {
+        String path = "https://example.invalid/Users/auth?private-account";
+        Assert.assertEquals(
+                ApiLoginRequest.browserSignal(path + " net::ERR_CONNECTION_RESET"),
+                "CONNECTION_RESET");
+        Assert.assertEquals(
+                ApiLoginRequest.browserSignal(path + " CORS policy private-token"), "CORS");
+        Assert.assertEquals(
+                ApiLoginRequest.browserSignal(
+                        path + " server responded with a status of 403 (private)"),
+                "HTTP 403");
+        Assert.assertEquals(
+                ApiLoginRequest.browserSignal(path + " private-password"), "unclassified");
+        Assert.assertEquals(ApiLoginRequest.browserSignal("other net::ERR_FAILED"), "");
+        Assert.assertEquals(
+                ApiLoginRequest.safeSignal(
+                        Map.of(
+                                "observed",
+                                true,
+                                "resource",
+                                true,
+                                "resourceStatus",
+                                401,
+                                "url",
+                                path)),
+                "dispatch cross-origin response=401");
+        Assert.assertEquals(
+                ApiLoginRequest.safeSignal(
+                        Map.of("resource", true, "sameOrigin", true, "resourceStatus", 9000)),
+                "no-dispatch same-origin response=0");
+        Assert.assertEquals(ApiLoginRequest.safeSignal(Map.of()), "no-dispatch no-resource-timing");
+    }
+
     @DataProvider
     public Object[][] failures() {
         return new Object[][] {

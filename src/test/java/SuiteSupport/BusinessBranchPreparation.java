@@ -150,11 +150,11 @@ public final class BusinessBranchPreparation {
             return selected;
         } catch (Exception | AssertionError failure) {
             try {
-                if (failure instanceof Plugin_ERP.Util.ApiLoginFailure loginFailure)
-                    Files.writeString(
-                            output.resolve("authentication-failure.json"),
-                            new org.json.JSONObject(loginFailure.safeDetails()).toString(2));
-                if (driver instanceof TakesScreenshot camera)
+                if (failure instanceof ApiLoginFailure loginFailure)
+                    loginFailure.writeDetails(output);
+                if (!(failure instanceof ApiLoginFailure
+                                && "true".equals(System.getenv("GITHUB_ACTIONS")))
+                        && driver instanceof TakesScreenshot camera)
                     Files.write(
                             output.resolve("failure.png"),
                             camera.getScreenshotAs(OutputType.BYTES));

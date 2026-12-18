@@ -11,6 +11,45 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public final class PurchaseCalculationTest {
+    @Test
+    public void discountTimeoutNeedsOneSubmitAndNoOtherActivity() {
+        var proof =
+                new org.json.JSONObject(
+                        """
+            {"discountEvents":{"clicks":1,"submits":1,"invalid":[],"messages":[],"network":[]},
+             "attempts":[],"saves":[],"pending":0,"errors":[],"saveErrors":[]}
+            """);
+        Assert.assertTrue(PurchaseFormActions.silentSubmission(proof));
+        var events = proof.getJSONObject("discountEvents");
+        events.put("submits", 0);
+        Assert.assertFalse(PurchaseFormActions.silentSubmission(proof));
+        events.put("submits", 1).getJSONArray("network").put(400);
+        Assert.assertFalse(PurchaseFormActions.silentSubmission(proof));
+        events.getJSONArray("network").put(0);
+        Assert.assertFalse(PurchaseFormActions.silentSubmission(proof));
+        var network = events.getJSONArray("network");
+        while (network.length() > 0) network.remove(0);
+        proof.put("pending", 1);
+        Assert.assertFalse(PurchaseFormActions.silentSubmission(proof));
+    }
+
+    @Test
+    public void invalidQuantityNeedsPersistedEvidence() {
+        var sent =
+                java.util.Map.<String, Object>of(
+                        "lines", List.of(java.util.Map.of("quantity", "0")));
+        var saved = new java.util.HashMap<>(sent);
+        saved.put("transactionType", "Purch");
+        Assert.assertNull(
+                PurchaseScenarioTest.invalidPersistence(PurchaseDocumentKind.INVOICE, sent, saved));
+        saved.put("id", "invoice");
+        Assert.assertNotNull(
+                PurchaseScenarioTest.invalidPersistence(PurchaseDocumentKind.INVOICE, sent, saved));
+        saved.put("lines", List.of(java.util.Map.of("quantity", 1)));
+        Assert.assertNull(
+                PurchaseScenarioTest.invalidPersistence(PurchaseDocumentKind.INVOICE, sent, saved));
+    }
+
     private static List<InvoiceRow> row(String quantity, String price) {
         return List.of(
                 new InvoiceRow("QA-PU-item", new BigDecimal(quantity), new BigDecimal(price)));

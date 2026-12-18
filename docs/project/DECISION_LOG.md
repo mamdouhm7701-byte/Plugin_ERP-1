@@ -1,5 +1,29 @@
 # Decisions, risks and open questions
 
+**2026-12-17** Studio report history shows the existing suite label and result counts. Do not surface raw run ids, suite XML paths, millisecond durations, missing-metadata placeholders or local CI report rows in that list. Keep those details in the generated report files.
+
+**2026-12-17** Keep HTML bug reports derived from preserved Allure results. Do not confirm an application bug from timeout, missing element or assertion mismatch alone. Manual Studio classification keeps the original automated class and history. HTML deletion removes only derived report files and keeps Allure results, TestNG evidence and recovery journals. Targeted rerun stays method-level through the existing Studio replay path; DataProvider rows of the same method may all run. A passing retest does not close an application bug. Do not treat missing planned/remaining preview counts as zero completion.
+
+**2026-12-16** Keep new CarShowroom column, catalogue and car-color permission cases exclusive and out of Sanity. Do not mark CarTypes/TaxTypes passed while the verified endpoints return 404. Keep existing types/tax CRUD and list tests enabled so the 404 stays a failure. Do not treat `/cars` as chassis sales. Do not recover leftover CarShowroom branch `7285a9ea022db877`. Live execution of the new cases still needs a named environment, selections and cleanup limits.
+
+**2026-12-16** Keep Concrete block-system cases exclusive and out of Sanity, Smoke and E2E. Restore the owned branch flag after the class; do not leave `enableBlockSystem` on, because existing Concrete journeys assume delivery orders. Treat published Vue behavior as source evidence, not a live pass: locators, menu hiding, backend validation, billed-exchange stock and SweetAlert timing remain OPEN until an authorized Concrete session. Do not change shared/reference branch settings.
+
+**2026-12-16** Keep kitchen board, kitchen identity and concrete dashboard quantity cases exclusive. Do not add them to Sanity, E2E or coverage-expansion. Do not use the kitchen close-all control. Do not write analytical-concrete tests from Public-profile observations with no tables. Do not invent reservation/delivery/invoice list locators from empty Public parent observations or missing operational chunks. Project-position quantity 2 / consumed 1, driver/item dashboard quantities, kitchen delivery labels, saved notes and completed-invoice code search are source-field expectations pending live qualification. Live Restaurant/Concrete execution still needs a named environment, selections and cleanup limits.
+
+**2026-12-16** Keep new dashboard, transfer-decision and permission cases exclusive and out of worker-store/browse-sharing allowlists until live qualification. Keep Sanity at the original focused permission pair so quick checks do not grow with every denial case. Do not mark open dashboards or transfer decisions as live-qualified from source mapping alone. Do not requalify CarTypes/TaxTypes without a new authorized CarShowroom session. Do not recover branch 9fbb97d1d1c8fb71 or weaken open purchase/finance/sales assertions. Live execution of the new cases still needs a named environment, selections and cleanup limits.
+
+**2026-12-16** Leave branch 9fbb97d1d1c8fb71 from interrupted run d90fab42 untouched. Its two purchase journal suffixes are empty and none of 52,004 recovery-journal files name the branch, but registry business-8efa3ffea6ad3e59 is still VERIFIED and retained. Studio cleanup stopped at the 330-second heartbeat without branch-cleanup.json. Empty journals do not prove the remote branch was deleted. No external recovery was authorized.
+
+The three silent discounted purchase-return rows are one observed behavior, PURCHASE_RETURN_DISCOUNT_SILENT_SUBMIT, matched only by the exact assertion prefix. A generic timeout, an invoice discount method, and any captured network status including 0 stay unclassified. Discount observers now disconnect when the save click fails. Unrelated fetch or XHR traffic still blocks silent classification. The discount permission assertion is unchanged, and a save is not retried.
+
+**2026-12-15** Resolve GitHub XML names only against published catalogue entries and approved HR suites. Require paths for ambiguous names, preserve combined ERP screens, keep exact isolated Cost routing and do not expose arbitrary exception messages. No change to business assertions or cleanup.
+
+**2026-12-14** Local live replay supersedes pending verification below. Pending discount uniqueness failed from the first pending row on a newly prepared branch. Existing ownership and scope are unknown. Do not change pre-existing discounts or classify the untested list as defective. FIN-REPORT-001 again showed one selected customer, null dealerId and two customers in output.
+
+**2026-12-14** Studio 74a8776b: two receipt date checks expected Gregorian output, the treasury operator was obstructed by onboarding, and customer day 59 timed out during lookup before any bucket assertion. Keep the exact dealer ID and aging totals checks. FIN-REPORT-001 remains an application defect: selected customer visible, dealerId null in the request and control customer present in output. Live retest pending.
+
+**2026-12-14** Studio 374ff rejected both pending discount fixtures before list assertions, including the first pending row. Per-row cleanup prevents a new collision within the matrix but cannot resolve a pre-existing server conflict. Preserve unrelated discounts and all four cases. Studio 3296 and 8d38 product timeouts predate the current controls. Keep saved component and cancel-retention assertions. No application defect established by these five failures.
+
 **2026-12-14** Retire ACC-LEDGER-001/002 and ACC-REPORT-002 from active classification. Historical ACC-REPORT-001 also assumes a visible income parent and is superseded. Missing totals remain failures.
 
 ## 2026-12-13 — Sales verification and fixture performance
@@ -1019,3 +1043,25 @@ Added13 sales-create method families/45 business invocations, registered in the 
 Full Demo round38/45 passed; saved-run replay19/24 passed,5 failed,0 broken/skipped. Latest combined40/45 passed; both completions cleaned=true. Retain failures for major-unit min-price500/501, duplicate aggregate stock, operator credit bypass, and unauthorized price-increase attempt saving after reset. Owner explicitly requires the last case to block the whole invoice. Cost-policy cases excluded; unit/native cost readback passed1/3/1.25. See docs/testing/SALES_CREATE_SHEET_COVERAGE.md for authority, evidence, repairs and limitations. Baseline not advanced; HEAD unchanged c841d7f4b1bf71de37c8159bda9f9651485a9b00. No commit/push/CI/report delivery.
 
 Verification: Maven1,701 local contracts passed with0 failure/error/skip; Python9 workflow checks and Node31 passed. Markdown formatting normalized after the test gate; verify rerun skips unchanged tests. Local Windows evidence only; no GitHub/Linux CI claim.
+
+
+## 2026-12-18 Sales UI scan
+
+Locator uniqueness is per DOM snapshot. Keep manual expectations separate from observed UI states and unexecuted financial scenarios.
+
+## 2026-12-18 Sales verification
+
+Only visible non-positional controls with matching unique signatures in both sessions qualify for the candidate list. Preserve ambiguous matches and failed tests separately.
+
+## 2026-12-18 Sales module review
+
+Retain interrupted runs separately from completed TestNG results. Require owned recovery evidence before resuming. A skipped invocation cannot supersede an earlier execution.
+
+
+Sales gap v1 counts one scenario per screen, not TestNG methods or invocations. Owner approval required before automation. No recovery or live inspection authorized.
+
+
+2026-12-19 | Sales v2 remains proposed. Count screen scenarios, not Java methods. No saved-data-only screens inferred. No approval for test execution or implementation.
+
+
+2026-12-19 | Sales v2 approved for implementation only. No tests may be run until the owner instructs otherwise. Preserve the manual revision hash and keep the new bulk preview methods outside restaurant inheritance.

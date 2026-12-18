@@ -28,6 +28,7 @@ final class PurchaseTestData implements AutoCloseable {
     private final List<Record> created = new ArrayList<>();
     private final Map<String, Record> fixtures = new LinkedHashMap<>();
     private static final String BRANCH_STORE_LINK = "PurchaseBranchStoreMembership";
+    private final PurchaseFixtureAccess access = new PurchaseFixtureAccess(this);
     private final List<Map<String, Object>> uncertainDocuments = new ArrayList<>();
     private final TestSupport.OwnedFixtureState<Record> state;
     private int scenarioSequence;
@@ -291,37 +292,31 @@ final class PurchaseTestData implements AutoCloseable {
     }
 
     java.util.Set<String> documentIdentities() {
-        return created.stream()
-                .filter(r -> MOVEMENTS.contains(r.endpoint()))
-                .map(r -> r.endpoint() + "/" + r.id())
-                .collect(java.util.stream.Collectors.toSet());
+        return access.documentIdentities();
     }
 
     void verifyNoNewDocuments(java.util.Set<String> before) {
-        recoverUncertainDocuments();
-        var added = new java.util.HashSet<>(documentIdentities());
-        added.removeAll(before);
-        if (!added.isEmpty())
-            throw new AssertionError("Invalid sales document committed: " + added);
+        access.verifyNoNewDocuments(before);
     }
 
-    @SuppressWarnings("unchecked")
     Map<String, Object> lookup(String endpoint) {
-        return (Map<String, Object>) call("get", endpoint, fields()).get("entity");
+        return access.lookup(endpoint);
     }
 
     void recoverAttemptedItems(List<Map<String, Object>> attempts) {
         recovery().recoverAttemptedItems(attempts);
     }
 
-    @SuppressWarnings("unchecked")
     Map<String, Object> read(Record record) {
-        if (record.endpoint().equals(BRANCH_STORE_LINK))
-            return branchStores().readMembership(record);
-        return new TestSupport.FixtureRecordReader(
-                        (url, query) -> call("get", url, query),
-                        java.util.Set.of("Customers", "Suppliers"))
-                .read(record);
+        return access.read(record);
+    }
+
+    List<Record> createdRecords() {
+        return created;
+    }
+
+    String branchStoreLink() {
+        return BRANCH_STORE_LINK;
     }
 
     Record fixture(String key, String endpoint, Map<String, Object> values) {

@@ -179,11 +179,11 @@ final class DesktopRunProcess {
                             Objects.requireNonNull(
                                     StudioFailedReplay.sharingSettings(original),
                                     "Saved effective sharing settings are required for replay"));
-                    saved.put(
-                            "rerunContexts",
+                    var contexts =
                             StudioFailedReplay.contexts(
                                     Path.of("").toAbsolutePath(),
-                                    folder.getParent().resolve(options.rerunSource())));
+                                    folder.getParent().resolve(options.rerunSource()));
+                    saved.put("rerunContexts", filterRerun(contexts, options.rerunMethods()));
                 }
             }
             Files.writeString(folder.resolve("request.json"), saved.toString(2));
@@ -226,5 +226,26 @@ final class DesktopRunProcess {
             credentials.clear();
             choice.target().clearSecrets();
         }
+    }
+
+    static java.util.List<org.json.JSONObject> filterRerun(
+            java.util.List<org.json.JSONObject> contexts, String selected) {
+        if (selected == null || selected.isBlank()) return contexts;
+        var wanted = new org.json.JSONArray(selected);
+        var allowed = new java.util.HashSet<String>();
+        for (int i = 0; i < wanted.length(); i++) allowed.add(wanted.getString(i));
+        var filtered = new java.util.ArrayList<org.json.JSONObject>();
+        for (var context : contexts) {
+            var methods = new org.json.JSONArray();
+            var original = context.getJSONArray("failedMethods");
+            for (int i = 0; i < original.length(); i++)
+                if (allowed.contains(original.getString(i))) methods.put(original.getString(i));
+            if (!methods.isEmpty())
+                filtered.add(
+                        new org.json.JSONObject(context.toString()).put("failedMethods", methods));
+        }
+        if (filtered.isEmpty())
+            throw new IllegalArgumentException("الحالات المحددة ليست ضمن فشل التشغيل الأصلي");
+        return filtered;
     }
 }

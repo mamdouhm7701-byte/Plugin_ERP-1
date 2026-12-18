@@ -23,6 +23,10 @@
             <class name="TestSupport.ReportTableAssertionsTest"/>
             <class name="Plugin_ERP.Util.ReportPageFooterTest"/>
             <class name="Plugin_ERP.System_Modules.Login.Coverage.ScreenSuccessDismissalTest"/>
+            <class name="Plugin_ERP.System_Modules.Login.Coverage.KitchenOrderCompletionOwnershipTest"/>
+            <class name="Plugin_ERP.System_Modules.Login.Coverage.KitchenOrdersBoardContractTest"/>
+            <class name="Plugin_ERP.System_Modules.Login.Coverage.ConcreteDashboardRowsTest"/>
+            <class name="Invoice.ConstructionContractGuaranteeDiscountContractTest"/>
             <class name="TestSupport.DiscountTypeFixtureValuesTest"/>
             <class name="FinancialMovementsTest.FinancialListAssertionsTest"/>
             <class name="FinancialMovementsTest.FinancialScenarioSelectionTest"/>
@@ -191,6 +195,8 @@
             <class name="Plugin_ERP.Util.Allur.ScenarioCaseDescriptionTest"/>
             <class name="Plugin_ERP.Util.Allur.SimpleReportingTest"/>
             <class name="Plugin_ERP.Util.Allur.FailureReviewTest"/>
+            <class name="Plugin_ERP.Util.Allur.BugReportGeneratorTest"/>
+            <class name="SuiteSupport.StudioBugReportTest"/>
             <class name="Plugin_ERP.Util.Allur.OutcomeClassificationTest"/>
             <class name="Plugin_ERP.Util.Allur.ScenarioFailureReportTest"/>
             <class name="Plugin_ERP.Util.Allur.ReportResultMetadataTest"/>
@@ -288,6 +294,8 @@
       <class name="SuiteSupport.PointCustomerReportSuiteSelectionTest"/>
       <class name="SuiteSupport.RestaurantDiscountReferenceSuiteSelectionTest"/>
       <class name="SuiteSupport.CarSalesReportSuiteSelectionTest"/>
+      <class name="SuiteSupport.CarShowroomReportSuiteSelectionTest"/>
+      <class name="SuiteSupport.RestaurantAdditionalTaxReportSuiteSelectionTest"/>
       <class name="SuiteSupport.TableQrReportSuiteSelectionTest"/>
       <class name="SuiteSupport.ItemStagnationReportSuiteSelectionTest"/>
       <class name="SuiteSupport.CostCenterReportSuiteSelectionTest"/>

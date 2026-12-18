@@ -23,12 +23,18 @@ public final class DiscountTypeListValuesTest extends BasicDataScenarioTest {
         String effect = pending ? "يطبق" : "لا يطبق";
         Allure.parameter("حالة نوع الخصم", state);
         Allure.parameter("التأثير في الفواتير المعلقة", effect);
-        var record =
-                basicData()
-                        .fixture(
-                                "list-discount",
-                                "DiscountTypes",
-                                DiscountTypeFixtureValues.values(10, active, pending));
+        try (var data = basicData()) {
+            var record = DiscountTypeFixtureValues.createForList(data, active, pending);
+            verifyRow(record, active, pending, state, effect);
+        }
+    }
+
+    private void verifyRow(
+            TestSupport.BasicDataFixtures.Record record,
+            boolean active,
+            boolean pending,
+            String state,
+            String effect) {
         var stored = basicData().read(record);
         Assert.assertEquals(stored.get("arabicName"), record.name(), "اسم نوع الخصم محفوظ");
         Assert.assertEquals(stored.get("isActive"), active, "حالة التفعيل محفوظة");

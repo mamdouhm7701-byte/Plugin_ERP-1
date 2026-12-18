@@ -37,6 +37,7 @@ export const initial = {
   purchaseFilterScope: "case",
   parallelActivityMasters: false,
   rerunSource: "",
+  rerunMethods: [] as string[],
 };
 export type Selection = typeof initial;
 export const mailMessages: Record<string, string> = {
@@ -107,6 +108,13 @@ export type RunState = {
   skipped?: number;
   reportReady?: boolean;
   allureRunId?: string;
+  bugReportAvailable?: boolean;
+  bugReportGeneratedAt?: string;
+  bugReportEvidence?: boolean;
+  bugReportStatus?: string;
+  confirmedBugs?: number;
+  suspectedBugs?: number;
+  automationIssues?: number;
   recordedAt?: string;
   canRetry?: boolean;
   canMail?: boolean;

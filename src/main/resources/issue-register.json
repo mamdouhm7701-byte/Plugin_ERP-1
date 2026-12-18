@@ -1,5 +1,113 @@
 [
   {
+    "id": "PURCH-SAVE-001",
+    "method": "Purches.PurchaseInvoiceCoverageTest.zeroQuantityCannotSave",
+    "failureContains": [
+      "حفظ التطبيق بند مشتريات بكمية صفر في Purch"
+    ],
+    "rule": "رفض حفظ مستند مشتريات بكمية صفر.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "Local replay 481e6848, 2026-12-14. Verified request and stored document.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "PURCH-SAVE-002",
+    "method": "Purches.PurchaseOrderCoverageTest.zeroQuantityCannotSave",
+    "failureContains": [
+      "حفظ التطبيق بند مشتريات بكمية صفر في PurchOrder"
+    ],
+    "rule": "رفض حفظ مستند مشتريات بكمية صفر.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "Local replay 481e6848, 2026-12-14. Verified request and stored document.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "PURCH-SAVE-003",
+    "method": "Purches.PurchaseReturnCoverageTest.emptyDocumentCannotSave",
+    "failureContains": [
+      "حفظ التطبيق مرتجع مشتريات أُرسل بدون أصناف بصافي صفر"
+    ],
+    "rule": "رفض حفظ مرتجع مشتريات بدون أصناف.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "Local replay 481e6848, 2026-12-14. Verified request and stored document.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "PURCH-SAVE-004",
+    "method": "Purches.ReturnOrderTest.AddWithOutProduct",
+    "failureContains": [
+      "حفظ التطبيق مرتجع مشتريات أُرسل بدون أصناف بصافي صفر"
+    ],
+    "rule": "رفض حفظ مرتجع مشتريات بدون أصناف.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "Local replay 481e6848, 2026-12-14. Verified request and stored document. Same empty return behavior as PURCH-SAVE-003.",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "PURCH-SAVE-005",
+    "method": "Purches.PurchaseReturnCoverageTest.fixedDiscountRecalculates",
+    "failureContains": [
+      "تم إرسال نموذج مرتجع المشتريات بعد الخصم دون طلب حفظ أو رسالة رفض ودون أثر على المخزون أو المورد"
+    ],
+    "rule": "مرتجع المشتريات الآجل بعد الخصم إما يُحفظ بالصافي المتوقع أو يُرفض صراحة بسبب حد الخصم، دون أثر صامت على المخزون أو المورد.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "Local run d90fab42, 2026-12-14. Fixed discount 15 on 300, expected draft net 285. One click, one submit, no fetch/XHR, invalid field, captured write, rejection, stock change or supplier change. Same observed silent submission as PURCH-SAVE-006 and PURCH-SAVE-007. Backend cause unknown. The prefix matches only this assertion. A generic timeout does not.",
+    "causeGroup": "PURCHASE_RETURN_DISCOUNT_SILENT_SUBMIT",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "PURCH-SAVE-006",
+    "method": "Purches.PurchaseReturnCoverageTest.percentageDiscountRecalculates",
+    "failureContains": [
+      "تم إرسال نموذج مرتجع المشتريات بعد الخصم دون طلب حفظ أو رسالة رفض ودون أثر على المخزون أو المورد"
+    ],
+    "rule": "مرتجع المشتريات الآجل بعد الخصم إما يُحفظ بالصافي المتوقع أو يُرفض صراحة بسبب حد الخصم، دون أثر صامت على المخزون أو المورد.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "Local run d90fab42, 2026-12-14. Discount 10 percent on 300, expected draft net 270. Same observed silent submission as PURCH-SAVE-005. Not a separate root cause. A generic timeout does not match.",
+    "causeGroup": "PURCHASE_RETURN_DISCOUNT_SILENT_SUBMIT",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
+    "id": "PURCH-SAVE-007",
+    "method": "Purches.ReturnOrderTest.AddReturnOrderTestWithDiscount",
+    "failureContains": [
+      "تم إرسال نموذج مرتجع المشتريات بعد الخصم دون طلب حفظ أو رسالة رفض ودون أثر على المخزون أو المورد"
+    ],
+    "rule": "مرتجع المشتريات الآجل بعد الخصم إما يُحفظ بالصافي المتوقع أو يُرفض صراحة بسبب حد الخصم، دون أثر صامت على المخزون أو المورد.",
+    "state": "OPEN",
+    "ticket": "",
+    "fixedIn": "",
+    "verifiedIn": "",
+    "notes": "Local run d90fab42, 2026-12-14. Fixed discount on the return order. Same observed silent submission as PURCH-SAVE-005. Not a separate root cause. A generic timeout does not match.",
+    "causeGroup": "PURCHASE_RETURN_DISCOUNT_SILENT_SUBMIT",
+    "kind": "APPLICATION_DEFECT",
+    "confirmed": true
+  },
+  {
     "id": "REST-ROUNDING-001",
     "method": "SpecialSalesTest.RestaurantAdditionalTaxBoundaryTest.savedBoundaryAndFractionalTotalsMatchIndependentRecipe",
     "failureContains": [
@@ -666,9 +774,10 @@
     "id": "PURCH-REPORT-001",
     "method": "Purches.PurchaseReportContentTest.filteredReportMatchesSavedUntaxablePurchaseAndExcludesOtherSupplier",
     "failureContains": [
-      "تقرير مشتريات الأصناف أعاد ضريبة أو صافيًا يخالف فاتورة محفوظة بضريبة صفر لمورد وصنف غير ضريبيين"
+      "تقرير مشتريات الأصناف أعاد ضريبة أو صافيًا يخالف فاتورة محفوظة بضريبة صفر لمورد وصنف غير ضريبيين",
+      "تقرير مشتريات الأصناف أعاد ضريبة أو صافيًا يخالف فاتورة محفوظة بضريبة صفر لمورد غير خاضع للضريبة"
     ],
-    "rule": "تقرير مشتريات الأصناف يطابق ضرائب وصافي الفاتورة المحفوظة، ولا يضيف ضريبة على مستند مورد وصنف غير ضريبيين.",
+    "rule": "تقرير مشتريات الأصناف يطابق ضرائب وصافي الفاتورة المحفوظة، ولا يضيف ضريبة على فاتورة محفوظة بضريبة صفر لمورد غير خاضع للضريبة.",
     "state": "OPEN",
     "ticket": "",
     "fixedIn": "",

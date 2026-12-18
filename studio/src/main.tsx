@@ -7,6 +7,7 @@ import { GuidedSetup } from "./GuidedSetup";
 import { initial, type Options, type RunState, type Selection, phases } from "./studioModel";
 import { RunMonitor } from "./RunMonitor";
 import { RunList, StudioOverview } from "./StudioOverview";
+import { BugReportHistory } from "./BugReportHistory";
 import { SuitePicker } from "./SuitePicker";
 
 const tabs = [
@@ -205,6 +206,56 @@ function App() {
     } finally {
       actionInFlight.current = false;
       setRunAction(null);
+    }
+  }
+  async function bugAction(path: string, entry: RunState, extra: object = {}) {
+    if (!entry.localId) {
+      setError("تقرير الأعطال متاح للتشغيل المحلي أو بعد استيراد نتائج GitHub.");
+      return;
+    }
+    setHistoryAction(true);
+    setError("");
+    try {
+      await api(path, { localId: entry.localId, ...extra });
+      setHistoryRevision((value) => value + 1);
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setHistoryAction(false);
+    }
+  }
+  async function openBugReport(entry = run) {
+    await bugAction("bug-report/open", entry.localId ? entry : { ...entry, localId: entry.allureRunId });
+  }
+  async function deleteBugReport(entry: RunState) {
+    if (!window.confirm("حذف تقرير الأعطال فقط؟ نتائج Allure والأدلة الأصلية وسجلات التنظيف هتفضل محفوظة.")) return;
+    await bugAction("bug-report/delete", entry);
+  }
+  async function rerunBugCases(entry: RunState, extra: object = {}) {
+    if (!entry.localId) return;
+    setHistoryAction(true);
+    setError("");
+    try {
+      const saved = await api<Partial<Selection> & { limitation?: string }>("bug-report/rerun", { localId: entry.localId, ...extra });
+      if (saved.limitation) window.alert(saved.limitation);
+      setChecked("");
+      setForm((old) => ({ ...old, ...saved }));
+      setTab("setup");
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setHistoryAction(false);
+    }
+  }
+  async function compareBugReports(current: string, previous: string) {
+    setHistoryAction(true);
+    try {
+      const result = await api<{ resolved: string[]; stillFailing: string[]; newFailures: string[]; notRetested?: string[]; note: string }>("bug-report/compare", { localId: current, previousId: previous });
+      window.alert(`اتحلت: ${result.resolved.length}\nلسه فاشلة: ${result.stillFailing.length}\nفشل جديد: ${result.newFailures.length}\nلم تُعد: ${result.notRetested?.length ?? 0}\n${result.note}`);
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setHistoryAction(false);
     }
   }
   async function openAllure(entry = run) {
@@ -431,12 +482,27 @@ function App() {
               )}
               {historyNotice && <p className="inline-note" role="status">{historyNotice}</p>}
               {!options?.mail?.ready && <p className="inline-note">إعدادات Gmail المحلية مطلوبة للإرسال من السجل. جهّز حساب الإرسال والمستلمين باستخدام Set-ReportMail.ps1.</p>}
+              <BugReportHistory
+                runs={labeledRuns}
+                busy={lock || offline || historyAction}
+                onOpen={openBugReport}
+                onRegenerate={(entry) => void bugAction("bug-report/regenerate", entry)}
+                onDelete={deleteBugReport}
+                onRerun={rerunBugCases}
+                onCompare={compareBugReports}
+                onAllure={openAllure}
+                api={api}
+              />
               <section className="card">
                 <RunList runs={labeledRuns} actions={{
                   busy: lock || Boolean(run.savedGitHubActive) || offline || historyAction,
                   openingAllure,
                   onRetry: prepareRetry,
                   onAllure: openAllure,
+                  onBugReport: openBugReport,
+                  onBugDelete: deleteBugReport,
+                  onBugRegenerate: (entry) => void bugAction("bug-report/regenerate", entry),
+                  onBugFolder: (entry) => void bugAction("bug-report/folder", entry),
                   onWatch: watch,
                   onDelete: deleteHistory,
                   onIssues: (entry) => prepareRetry(entry.localId || "", true, entry.runId),
@@ -498,15 +564,33 @@ function App() {
               />
             </motion.div>
           ) : (
-            <RunMonitor
-              run={{ ...run, suiteName }}
-              reportsOnly={tab === "reports"}
-              offline={offline}
-              onReport={openReport}
-              onAllure={() => void openAllure()}
-              openingAllure={openingAllure}
-              onSetup={() => setTab("setup")}
-            />
+            <>
+              <RunMonitor
+                run={{ ...run, suiteName }}
+                reportsOnly={tab === "reports"}
+                offline={offline}
+                onReport={openReport}
+                onAllure={() => void openAllure()}
+                openingAllure={openingAllure}
+                onBugReport={() => void openBugReport()}
+                onSetup={() => setTab("setup")}
+              />
+              {tab === "reports" && (
+                <div className="content">
+                  <BugReportHistory
+                    runs={labeledRuns}
+                    busy={lock || offline || historyAction}
+                    onOpen={openBugReport}
+                    onRegenerate={(entry) => void bugAction("bug-report/regenerate", entry)}
+                    onDelete={deleteBugReport}
+                    onRerun={rerunBugCases}
+                    onCompare={compareBugReports}
+                    onAllure={openAllure}
+                    api={api}
+                  />
+                </div>
+              )}
+            </>
           )}
         </main>
       </div>

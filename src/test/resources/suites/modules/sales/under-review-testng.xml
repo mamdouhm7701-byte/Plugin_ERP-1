@@ -13,6 +13,12 @@
                     <include name="reopensSavedDocumentByCapturedId" />
                     <include name="savesUnderReviewWithoutPostingInventory" />
                     <include name="zeroQuantityCannotPersist" />
+                    <include name="barcodeIgnoresPendingNameSuggestion" />
+                    <include name="cancelAttachmentKeepsDraft" />
+                    <include name="closingPickerKeepsUnsavedLine" />
+                    <include name="combinedPickerNamesRequireSameItem" />
+                    <include name="selectedOnlyPreservesPickerQuantity" />
+                    <include name="switchingPaymentRestoresSafe" />
                 </methods>
             </class>
         </classes>

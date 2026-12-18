@@ -17,6 +17,7 @@ export function RunMonitor({
   onReport,
   onAllure,
   openingAllure,
+  onBugReport,
   onSetup,
 }: {
   run: RunState;
@@ -25,6 +26,7 @@ export function RunMonitor({
   onReport: () => void;
   onAllure: () => void;
   openingAllure: boolean;
+  onBugReport: () => void;
   onSetup: () => void;
 }) {
   const github = run.mode === "github";
@@ -173,6 +175,22 @@ export function RunMonitor({
           onClick={onAllure}
         >
           {openingAllure ? "بيجهّز التقرير…" : github ? "نزّل تقرير Allure" : "افتح تقرير Allure"}
+        </button>
+      </section>
+      <section className="card report">
+        <div>
+          <h2>تقرير الأعطال</h2>
+          <p>
+            {run.bugReportAvailable
+              ? "تقرير الأعطال جاهز. التصنيف يعتمد على الأدلة ولا يؤكد عيب تطبيق تلقائيًا."
+              : run.bugReportEvidence
+                ? "التقرير غير موجود ويمكن إعادة توليده من نتائج التشغيل المحفوظة."
+                : "تقرير الأعطال هيظهر بعد تسجيل نتائج التشغيل."}
+          </p>
+          {run.bugReportGeneratedAt && <p className="hint">آخر توليد: {new Date(run.bugReportGeneratedAt).toLocaleString("ar-EG")}</p>}
+        </div>
+        <button className="primary" disabled={offline || (!run.bugReportAvailable && !run.bugReportEvidence && !run.allureRunId && !run.localId)} onClick={onBugReport}>
+          فتح تقرير الأعطال
         </button>
       </section>
       {!reportsOnly && <BrowserPreviews run={run} />}

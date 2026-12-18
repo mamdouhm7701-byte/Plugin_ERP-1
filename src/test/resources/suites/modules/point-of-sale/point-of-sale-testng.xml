@@ -26,6 +26,12 @@
                     <include name="savesCreditAndDeductsStock" />
                 </methods>
             </class>
+            <class name="SpecialSalesTest.PosDraftTest">
+                <methods>
+                    <include name="closingInvoiceBrowserKeepsUnsavedBasket" />
+                    <include name="creditCustomerSelectorPreservesBasket" />
+                </methods>
+            </class>
             <class name="SpecialSalesTest.PosInvoiceTaxReviewTest">
                 <methods>
                     <include name="reviewSpecialInvoice" />

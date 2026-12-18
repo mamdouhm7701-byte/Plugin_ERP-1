@@ -28,7 +28,12 @@
             </class>
             <class name="CoverageTest.PermissionsCoverageTest">
                 <methods>
+                    <include name="restrictedUserCannotOpenBranchesDashboardOrReadApi" />
+                    <include name="restrictedUserCannotOpenCarColorsOrReadApi" />
+                    <include name="restrictedUserCannotOpenCustomersOrReadApi" />
                     <include name="restrictedUserCannotOpenProtectedRouteOrReadApi" />
+                    <include name="restrictedUserCannotOpenUsersDashboardOrReadApi" />
+                    <include name="unauthenticatedCustomersRouteRequiresLogin" />
                     <include name="unauthenticatedDirectRouteRequiresLogin" />
                 </methods>
             </class>
@@ -57,6 +62,14 @@
                     <include name="draftFieldsRetainTypedContactTitleAndMessage" />
                     <include name="eachAvailableTicketTypeUpdatesOnlyUnsentDraft" />
                     <include name="newTicketOpensEmptyUnsentDraft" />
+                </methods>
+            </class>
+            <class name="CoverageTest.UsersAndAgentsDashboardContentTest">
+                <methods>
+                    <include name="agentsTypeShowsReceiptsCardAndKeepsInvoiceValue" />
+                    <include name="savedInvoiceAverageMatchesIndependentQuantityAndValue" />
+                    <include name="savedInvoiceIncreasesUserInvoiceQuantityAndValue" />
+                    <include name="yesterdayRangeExcludesTodaysInvoiceThenCurrentYearRestoresIt" />
                 </methods>
             </class>
             <class name="CoverageTest.UsersCoverageTest">

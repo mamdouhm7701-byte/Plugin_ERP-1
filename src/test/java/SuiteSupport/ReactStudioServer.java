@@ -24,6 +24,7 @@ public final class ReactStudioServer {
     private final StudioAllureReport allure = new StudioAllureReport(runs);
     private final StudioRunHistory history = new StudioRunHistory(project, allure);
     private final StudioLocalRunner local = new StudioLocalRunner(project, runs, history, allure);
+    private final StudioBugReport bugs = new StudioBugReport(project, runs);
     private Process cleanupWindow;
     private final Set<Long> previousActiveGitHub =
             java.util.concurrent.ConcurrentHashMap.newKeySet();
@@ -103,6 +104,23 @@ public final class ReactStudioServer {
                         json(exchange, 202, start(body(exchange)));
                     }
                     case "POST /api/allure" -> json(exchange, 200, openAllure(body(exchange)));
+                    case "GET /api/bug-report/history" -> json(exchange, 200, bugs.history());
+                    case "POST /api/bug-report/open" ->
+                            json(exchange, 200, bugs.open(body(exchange)));
+                    case "POST /api/bug-report/folder" ->
+                            json(exchange, 200, bugs.folder(body(exchange)));
+                    case "POST /api/bug-report/delete" ->
+                            json(exchange, 200, bugs.delete(body(exchange)));
+                    case "POST /api/bug-report/regenerate" ->
+                            json(exchange, 200, bugs.regenerate(body(exchange)));
+                    case "POST /api/bug-report/details" ->
+                            json(exchange, 200, bugs.details(body(exchange)));
+                    case "POST /api/bug-report/classify" ->
+                            json(exchange, 200, bugs.classify(body(exchange)));
+                    case "POST /api/bug-report/compare" ->
+                            json(exchange, 200, bugs.compare(body(exchange)));
+                    case "POST /api/bug-report/rerun" ->
+                            json(exchange, 200, bugs.rerun(body(exchange)));
                     case "POST /api/report" -> {
                         if (remote) Desktop.getDesktop().browse(URI.create(github.url()));
                         else Desktop.getDesktop().open(report().toFile());
@@ -126,8 +144,8 @@ public final class ReactStudioServer {
     }
 
     private static JSONObject body(HttpExchange exchange) throws IOException {
-        byte[] bytes = exchange.getRequestBody().readNBytes(8193);
-        if (bytes.length > 8192) throw new IllegalArgumentException("طلب التشغيل أكبر من المسموح");
+        byte[] bytes = exchange.getRequestBody().readNBytes(65537);
+        if (bytes.length > 65536) throw new IllegalArgumentException("طلب التشغيل أكبر من المسموح");
         return new JSONObject(new String(bytes, StandardCharsets.UTF_8));
     }
 
@@ -235,8 +253,9 @@ public final class ReactStudioServer {
     private JSONObject history() throws IOException {
         var current = run;
         String activeId = current != null && current.active() ? current.id() : "";
-        return new JSONObject()
-                .put("runs", history.list(activeId, DesktopWorkspaceStatus.active(project)));
+        var runs = history.list(activeId, DesktopWorkspaceStatus.active(project));
+        for (int i = 0; i < runs.length(); i++) bugs.enrich(runs.getJSONObject(i));
+        return new JSONObject().put("runs", runs);
     }
 
     private synchronized JSONObject retry(String id, boolean issues) throws IOException {

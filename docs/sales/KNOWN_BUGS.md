@@ -46,3 +46,11 @@ Saved normal sales invoices cannot be edited or deleted. Their read-only fields 
 The selected latest results cover all 169 declared invocations: 165 passed and four failed, with no broken or unexecuted cases. The four failures reproduce the two application defects above: two normal-invoice barcode contracts and two cash-order balance contracts. Search by name/barcode in quotation, order and return passed. All 18 list invocations, including actual PDF and Excel exports, passed.
 
 All fixture/attempt journals are empty, final page cleanup hooks passed, the original 66 method names are preserved, Store sources match their pre-sales hash baseline and whole-project test compilation passed. Detailed evidence is in VALIDATION.md and target/sales-latest-allure.
+
+## 2026-12-18 Sales verification
+
+Demo Public invoice-133452 reproduced ERP-0816. One barcode result returned for the new uncached item but no invoice row appeared before timeout. The ordinary cached barcode case passed. No new root cause established.
+
+## Public sales verification 2026-12-18
+
+M-02: With stock 10 and the Error policy, two lines for the same owned item at 6 each committed an invoice. Expected rejection. The cleanup journal confirms removal. See module-143017 and repeatedItemLinesCannotTogetherExceedAvailableStock. Treat as high priority. Do not disable the rejection assertion.

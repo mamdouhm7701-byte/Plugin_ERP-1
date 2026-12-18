@@ -79,6 +79,24 @@ public final class DealerDebtAgeBoundaryTest extends FinancialScenarioTest {
         return input;
     }
 
+    private void selectDealer(ReportCataloguePage report, boolean supplier, String name) {
+        for (int attempt = 0; attempt < 2; attempt++) {
+            report.open(
+                    "customers-and-suppliers",
+                    "تقارير العملاء والموردين",
+                    supplier ? "تقرير أعمار ديون الموردين" : "تقرير أعمار ديون العملاء",
+                    supplier ? "supplierDebtAgingReport" : "customerDebtAgingReport");
+            try {
+                report.choose(supplier ? "المورد" : "العميل", name);
+                return;
+            } catch (org.openqa.selenium.TimeoutException timeout) {
+                if (attempt != 0) throw timeout;
+                Allure.step(
+                        "انتهت مهلة اختيار المتعامل. إعادة فتح التقرير واختيار نفس المتعامل مرة واحدة قبل الاستعراض");
+            }
+        }
+    }
+
     @DataProvider
     public Object[][] ageEdges() {
         var rows = new ArrayList<Object[]>();
@@ -107,12 +125,7 @@ public final class DealerDebtAgeBoundaryTest extends FinancialScenarioTest {
         Allure.parameter("إلى تاريخ", asOf.toString());
         Allure.parameter("الفئة المطلوبة", bucket);
         try (var report = new ReportCataloguePage(driver)) {
-            report.open(
-                    "customers-and-suppliers",
-                    "تقارير العملاء والموردين",
-                    supplier ? "تقرير أعمار ديون الموردين" : "تقرير أعمار ديون العملاء",
-                    supplier ? "supplierDebtAgingReport" : "customerDebtAgingReport");
-            report.choose(supplier ? "المورد" : "العميل", input.party().name());
+            selectDealer(report, supplier, input.party().name());
             boolean period = report.asOfDate(input.date().toString(), asOf.toString());
             report.show("استعراض");
             var filters = (Map<?, ?>) report.requestedFilters().get("filters");

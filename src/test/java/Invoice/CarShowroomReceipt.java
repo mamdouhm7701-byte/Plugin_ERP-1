@@ -12,9 +12,18 @@ final class CarShowroomReceipt {
             SalesTestData.Record car,
             SalesTestData.Record color,
             String serial) {
+        return create(data, car, color, serial, "showroom-receipt");
+    }
+
+    static SalesTestData.Record create(
+            SalesTestData data,
+            SalesTestData.Record car,
+            SalesTestData.Record color,
+            String serial,
+            String key) {
         var supplier = data.supplier();
         return data.fixture(
-                "showroom-receipt",
+                key,
                 "Purchases",
                 SalesTestData.fields(
                         "transactionType",

@@ -1,11 +1,11 @@
 /* شرح الملف: يتحقق أن العقد غير المرتبط يحذف وحده، وأن تعديل عقد مفوتر جزئيًا أو كليًا لا يغير الفاتورة السابقة ولا أثرها، ويحدث المتبقي الصحيح. */
 package Invoice;
 
+import Plugin_ERP.System_Modules.Login.Coverage.ConstructionContractPage;
 import io.qameta.allure.*;
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.util.*;
-import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
 import org.testng.Assert;
 import org.testng.annotations.*;
@@ -19,32 +19,15 @@ public final class ConstructionContractLifecycleTest extends ConstructionContrac
         var controlBefore = data.read(control);
         var balanceBefore = customerBalance(data.read(customer));
         var stockBefore = data.balance(item, 1);
-        marker = target.name();
-        endpoint = CONTRACT;
-        page.slOpen("contracts/edit/" + target.id());
-        page.slFormReady();
-        new WebDriverWait(driver, Duration.ofSeconds(30))
-                .until(d -> target.id().equals(page.slDocument().get("id")));
-        Assert.assertTrue(page.slHasDocumentDeleteAction(), "العقد غير المرتبط يجب أن يتيح الحذف");
-        var button =
-                new WebDriverWait(driver, Duration.ofSeconds(15))
-                        .until(
-                                d ->
-                                        d
-                                                .findElements(
-                                                        By.xpath(
-                                                                "//button[not(ancestor::tbody) and (@data-action-type='delete' or normalize-space()='حذف' or @title='حذف')] | //a[@role='menuitem' and normalize-space()='حذف']"))
-                                                .stream()
-                                                .filter(WebElement::isDisplayed)
-                                                .filter(WebElement::isEnabled)
-                                                .findFirst()
-                                                .orElse(null));
-        button.click();
-        new WebDriverWait(driver, Duration.ofSeconds(15))
-                .until(
-                        ExpectedConditions.elementToBeClickable(
-                                By.cssSelector("button.swal2-confirm")))
-                .click();
+        var screen = new ConstructionContractPage(driver);
+        page.slListScope(customer.name());
+        page.slListRadio("type", "contract");
+        page.slListText("filteredCode", data.read(target).get("code").toString());
+        page.slWaitListIds(Set.of(target.id()));
+        Assert.assertTrue(
+                screen.ownedContractDeleteEnabled(target.id()),
+                "العقد غير المرتبط يجب أن يتيح الحذف");
+        screen.deleteOwnedContract(target.id());
         new WebDriverWait(driver, Duration.ofSeconds(30))
                 .withMessage("العقد غير المرتبط ما زال محفوظًا بعد الحذف")
                 .until(d -> data.read(target) == null);

@@ -2554,5 +2554,65 @@
       "تحقق من ظهور المندوب الجديد في القائمة باسمه."
     ],
     "expected": "يظهر المندوب الجديد في القائمة؛ خيار منع الإصدار خارج الموقع وحالة التفعيل محددان أثناء الإدخال."
+  },
+  "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenCustomersOrReadApi": {
+    "title": "الصلاحيات — منع مستخدم بلا صلاحية من العملاء",
+    "objective": "منع الوصول إلى العملاء",
+    "preconditions": "مستخدم نشط غير مدير بلا viewCustomers.",
+    "data": "مستخدم محدود وفرع واحد",
+    "steps": [
+      "ادخل بمستخدم بلا صلاحيات.",
+      "افتح رابط العملاء.",
+      "اطلب قراءة بيانات العملاء."
+    ],
+    "expected": "تظهر صفحة عدم الإتاحة ويُرفض طلب القراءة برمز 401 أو 403."
+  },
+  "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenUsersDashboardOrReadApi": {
+    "title": "الصلاحيات — منع إحصائيات المستخدمين",
+    "objective": "منع إحصائيات المستخدمين",
+    "preconditions": "مستخدم نشط غير مدير بلا viewUsersAndAgentsDashboard.",
+    "data": "مستخدم محدود وفرع واحد",
+    "steps": [
+      "ادخل بمستخدم بلا صلاحيات.",
+      "افتح إحصائيات المستخدمين.",
+      "اطلب بيانات اللوحة."
+    ],
+    "expected": "تظهر صفحة عدم الإتاحة ويُرفض طلب القراءة برمز 401 أو 403."
+  },
+  "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenBranchesDashboardOrReadApi": {
+    "title": "الصلاحيات — منع إحصائيات الفروع",
+    "objective": "منع إحصائيات الفروع",
+    "preconditions": "مستخدم نشط غير مدير بلا viewBranchesDashboard.",
+    "data": "مستخدم محدود وفرع واحد",
+    "steps": [
+      "ادخل بمستخدم بلا صلاحيات.",
+      "افتح إحصائيات الفروع.",
+      "اطلب بيانات اللوحة."
+    ],
+    "expected": "تظهر صفحة عدم الإتاحة ويُرفض طلب القراءة برمز 401 أو 403."
+  },
+  "CoverageTest.PermissionsCoverageTest#unauthenticatedCustomersRouteRequiresLogin": {
+    "title": "الصلاحيات — حماية رابط العملاء دون جلسة",
+    "objective": "حماية رابط العملاء",
+    "preconditions": "جلسة غير مسجلة.",
+    "data": "نافذة خاصة جديدة",
+    "steps": [
+      "افتح جلسة خاصة دون دخول.",
+      "افتح رابط العملاء.",
+      "راقب التحويل إلى الدخول."
+    ],
+    "expected": "يتحول الرابط إلى صفحة الدخول ولا تظهر بيانات العملاء."
+  },
+  "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenCarColorsOrReadApi": {
+    "title": "الصلاحيات — منع ألوان السيارات",
+    "objective": "منع ألوان السيارات",
+    "preconditions": "مستخدم نشط غير مدير بلا صلاحية عرض ألوان السيارات.",
+    "data": "مستخدم محدود وفرع واحد",
+    "steps": [
+      "ادخل بمستخدم بلا صلاحيات.",
+      "افتح ألوان السيارات.",
+      "اطلب بيانات الألوان."
+    ],
+    "expected": "تظهر صفحة عدم الإتاحة ويُرفض طلب القراءة برمز 401 أو 403."
   }
 }

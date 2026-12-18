@@ -10,7 +10,7 @@ on:
         options: [Smoke, Sanity, E2E, Regression, Business checks, Custom XML]
         default: Smoke
       xml_path:
-        description: 'Custom XML فقط: مسار شاشة ERP أو حزمة شؤون الموظفين من دليل التشغيل'
+        description: 'Custom XML فقط: اسم فريد مثل sales-return-testng.xml أو مسار من الدليل مثل suites/modules/sales/all-testng.xml'
         type: string
         default: ''
       environment:
@@ -149,6 +149,7 @@ jobs:
           path: |
             target/github-live-preview/
             target/github-run/${{ github.run_id }}-${{ github.run_attempt }}/
+            target/github-run/${{ github.run_id }}-${{ github.run_attempt }}/qa-reports/
             CostCalculationV2/evidence/
             target/validation/
             target/*fixtures*/

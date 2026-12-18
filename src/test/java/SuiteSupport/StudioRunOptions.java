@@ -11,7 +11,8 @@ record StudioRunOptions(
         boolean customLoginUrl,
         String masterBrowseScope,
         String purchaseFilterScope,
-        boolean parallelActivityMasters) {
+        boolean parallelActivityMasters,
+        String rerunMethods) {
     static final StudioRunOptions DEFAULT =
             new StudioRunOptions(false, false, "", "case", true, false);
 
@@ -31,7 +32,8 @@ record StudioRunOptions(
                 customLoginUrl,
                 "class",
                 "case",
-                false);
+                false,
+                "");
     }
 
     StudioRunOptions {
@@ -56,7 +58,11 @@ record StudioRunOptions(
                 !input.optString("loginUrl").isBlank(),
                 input.optString("masterBrowseScope", "class"),
                 input.optString("purchaseFilterScope", "case"),
-                input.optBoolean("parallelActivityMasters"));
+                input.optBoolean("parallelActivityMasters"),
+                input.optJSONArray("rerunMethods") == null
+                                || input.getJSONArray("rerunMethods").isEmpty()
+                        ? ""
+                        : input.getJSONArray("rerunMethods").toString());
     }
 
     java.util.Map<String, Object> sharingSettings() {
@@ -79,6 +85,11 @@ record StudioRunOptions(
                 .put("customLoginUrl", customLoginUrl)
                 .put("masterBrowseScope", masterBrowseScope)
                 .put("purchaseFilterScope", purchaseFilterScope)
-                .put("parallelActivityMasters", parallelActivityMasters);
+                .put("parallelActivityMasters", parallelActivityMasters)
+                .put(
+                        "rerunMethods",
+                        rerunMethods.isBlank()
+                                ? new org.json.JSONArray()
+                                : new org.json.JSONArray(rerunMethods));
     }
 }

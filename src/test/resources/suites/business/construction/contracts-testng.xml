@@ -7,10 +7,24 @@
     </listeners>
     <test name="العقود وتحويلها إلى فواتير" preserve-order="true">
         <classes>
+            <class name="Invoice.ConstructionContractContentTest">
+                <methods>
+                    <include name="additionalItemsTypeSavesOwnedContractWithoutStockImpact" />
+                    <include name="constructionInvoiceShowsGuaranteeDiscountAndHidesDisabledAdvanceDiscount" />
+                    <include name="contractFormShowsTypeOptionsWithoutPaymentChoice" />
+                    <include name="contractListFilterIsolatesOwnedContractFromSalesInvoice" />
+                    <include name="nativeListConversionOpensOwnedContractAsCreditInvoice" />
+                </methods>
+            </class>
             <class name="Invoice.ConstructionContractConversionTest">
                 <methods>
                     <include name="additionalTermsEditUnbilledContractAndCarryIntoItsInvoice" />
                     <include name="billsOwnedContractPartiallyOrInFullWithoutDuplicatingQuantities" />
+                </methods>
+            </class>
+            <class name="Invoice.ConstructionContractGuaranteeDiscountTest">
+                <methods>
+                    <include name="netBasedGuaranteeDiscountKeepsVatAndReducesIndependentNet" />
                 </methods>
             </class>
             <class name="Invoice.ConstructionContractLifecycleTest">

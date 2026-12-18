@@ -114,6 +114,14 @@ final class StudioRunHistory {
                 // A missing or incomplete run must not prevent other entries being shown.
             }
         }
+        items.addAll(githubEntries());
+        items.sort(
+                Comparator.comparing((JSONObject item) -> item.optString("recordedAt")).reversed());
+        return items;
+    }
+
+    private List<JSONObject> githubEntries() throws IOException {
+        var items = new ArrayList<JSONObject>();
         for (var file : recent(github)) {
             if (!file.getFileName().toString().matches("[1-9][0-9]*\\.json")) continue;
             try {
@@ -135,14 +143,12 @@ final class StudioRunHistory {
                 // A damaged history file is not a confirmed GitHub run.
             }
         }
-        items.sort(
-                Comparator.comparing((JSONObject item) -> item.optString("recordedAt")).reversed());
         return items;
     }
 
     Set<Long> activeGitHubRuns() throws IOException {
         var result = new HashSet<Long>();
-        for (var entry : entries("", false)) {
+        for (var entry : githubEntries()) {
             if ("github".equals(entry.optString("mode")) && entry.optBoolean("active"))
                 result.add(entry.getLong("runId"));
         }

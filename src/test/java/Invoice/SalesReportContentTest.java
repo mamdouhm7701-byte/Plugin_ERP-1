@@ -187,4 +187,121 @@ public final class SalesReportContentTest extends SalesScenarioTest {
             }
         }
     }
+
+    private ReportCataloguePage salesView() {
+        var view = new ReportCataloguePage(driver);
+        view.open("sales-reports", "تقارير المبيعات", Report.DETAIL.title, Report.DETAIL.key);
+        view.choose("العميل", data.customer().name());
+        return view;
+    }
+
+    private void detailItem(
+            java.util.List<Plugin_ERP.Util.PrintedInvoiceAssertions.Cell> cells,
+            int index,
+            String quantity,
+            String net) {
+        var row =
+                ReportTableAssertions.row(
+                        cells, data.itemInPrimaryStore(index).name(), "اسم الصنف");
+        ReportTableAssertions.amount(cells, row, "الكمية", quantity);
+        ReportTableAssertions.amount(cells, row, "الصافي", net);
+    }
+
+    @org.testng.annotations.Test
+    @io.qameta.allure.Story("استعادة نتائج المبيعات بعد إعادة اختيار نوع الحركة")
+    @io.qameta.allure.Description(
+            "SL-GAP-10 | يظهر اختيار واحد للمبيعات، وتطابق الصفوف والإجمالي العرض الأول دون تكرار"
+                    + " أو ظهور الفاتورة الثانية.")
+    public void reselectSalesTypePreservesFilteredDetail() {
+
+        String date = page.slListFixtureDate();
+        var seeds = new SalesSeedInvoices(data);
+        var first = seeds.reportItem(1, date, "1");
+        seeds.reportItem(2, date, "2");
+        String code = data.read(first).get("code").toString();
+        try (var view = salesView()) {
+            var screen = new Plugin_ERP.System_Modules.Login.Coverage.ScreenPage(driver);
+            var remove = org.openqa.selenium.By.cssSelector("button[aria-label='Deselect مبيعات']");
+            for (int round = 0; round < 2; round++) {
+                if (round == 1) {
+                    screen.click(remove);
+                    new org.openqa.selenium.support.ui.WebDriverWait(driver, Duration.ofSeconds(20))
+                            .until(d -> !screen.visible(remove));
+                    screen.choose("نوع الحركة", "مبيعات");
+                }
+                screen.visibleElement(remove);
+                org.testng.Assert.assertEquals(
+                        driver.findElements(remove).stream()
+                                .filter(org.openqa.selenium.WebElement::isDisplayed)
+                                .count(),
+                        1L);
+                view.code(code);
+                view.show(Report.DETAIL.button);
+                var cells = view.cells();
+                detailItem(cells, 1, "1", "100");
+                ReportTableAssertions.excludes(cells, data.itemInPrimaryStore(2).name());
+                ReportTableAssertions.total(cells, "الاجمالي العام :", "الصافي", "100");
+                view.close();
+            }
+        }
+    }
+
+    @org.testng.annotations.Test
+    @io.qameta.allure.Story("تغيير الفترة المختصرة من ٣٠ يومًا إلى ٧ أيام ثم استعادتها")
+    @io.qameta.allure.Description(
+            "SL-GAP-28 | تظهر الفاتورتان أولًا، ثم تظهر الأحدث فقط، ثم تعود الفاتورتان دون تكرار.")
+    public void periodShortcutsRestoreSalesReport() {
+
+        var seeds = new SalesSeedInvoices(data);
+        var today = java.time.LocalDate.now();
+        seeds.reportItem(1, today.minusDays(2).toString(), "1");
+        seeds.reportItem(2, today.minusDays(15).toString(), "2");
+        try (var view = salesView()) {
+            for (int days : new int[] {30, 7, 30}) {
+                Plugin_ERP.System_Modules.Login.Coverage.SalesPeriodShortcut.choose(driver, days);
+                view.show(Report.DETAIL.button);
+                var cells = view.cells();
+                detailItem(cells, 1, "1", "100");
+                if (days == 7)
+                    ReportTableAssertions.excludes(cells, data.itemInPrimaryStore(2).name());
+                else detailItem(cells, 2, "2", "200");
+                ReportTableAssertions.total(
+                        cells, "الاجمالي العام :", "الصافي", days == 7 ? "100" : "300");
+                view.close();
+            }
+        }
+    }
+
+    @org.testng.annotations.Test
+    @io.qameta.allure.Story("تطابق صافي المبيعات بين العرض التفصيلي والإجمالي")
+    @io.qameta.allure.Description(
+            "SL-GAP-30 | يساوي الصافي في كل عرض مجموع صافي الفاتورتين بعد الخصم، ولا يحتسب الخصم"
+                    + " مرتين.")
+    public void summaryAndDetailAgreeAfterDiscount() {
+
+        data.customer(10);
+        prepare("Credit");
+        fill("picker");
+        page.slDiscount("15", false);
+        page.slWaitNet(salesNet("285"));
+        var discounted = save(false);
+        var saved = data.read(discounted);
+        TestSupport.DecimalAmountAssertions.amount(saved.get("net"), salesNet("285"));
+        String date = saved.get("transactionDate").toString().substring(0, 10);
+        var other = new SalesSeedInvoices(data).reportItem(2, date, "2");
+        TestSupport.DecimalAmountAssertions.amount(data.read(other).get("net"), "200");
+        String expected =
+                new BigDecimal(salesNet("285")).add(new BigDecimal("200")).toPlainString();
+        try (var view = salesView()) {
+            view.period(date, date);
+            view.show(Report.DETAIL.button);
+            var cells = view.cells();
+            detailItem(cells, 1, "3", salesNet("285"));
+            detailItem(cells, 2, "2", "200");
+            ReportTableAssertions.total(cells, "الاجمالي العام :", "الصافي", expected);
+            view.close();
+            view.show("استعراض اجمالي");
+            ReportTableAssertions.total(view.cells(), "الاجمالي العام :", "الصافي", expected);
+        }
+    }
 }

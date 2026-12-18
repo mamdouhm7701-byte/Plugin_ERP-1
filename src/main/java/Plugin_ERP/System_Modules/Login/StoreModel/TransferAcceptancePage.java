@@ -1,3 +1,4 @@
+/* شرح الملف: يفتح قائمة موافقات التحويل ومعاينة السند المملوك، ويطبّق فلاتر المصدر والوجهة والحالة ويضغط قرار القبول أو الرفض الظاهر. */
 package Plugin_ERP.System_Modules.Login.StoreModel;
 
 import Plugin_ERP.BranchProfiles.BranchProfileGuard;
@@ -46,6 +47,35 @@ public final class TransferAcceptancePage {
 
     public boolean storeSelected(String label, String name) {
         return new StoreModulePage(driver).smChoiceSelected(label, name);
+    }
+
+    public void filterBySourceStore(String storeName) {
+        chooseFilter("storeFrom", storeName);
+    }
+
+    public void filterByDestinationStore(String storeName) {
+        chooseFilter("storeTo", storeName);
+    }
+
+    public void filterByStatus(String statusKey) {
+        chooseFilter("storageTransferStatus", translated(statusKey));
+    }
+
+    private void chooseFilter(String labelKey, String value) {
+        guard.verify(driver);
+        if (!screen.visible(By.cssSelector("input[name='filtrationCode']")))
+            screen.click("عرض التصفية");
+        screen.choose(translated(labelKey), value);
+        screen.settled();
+    }
+
+    private String translated(String key) {
+        Object value =
+                Plugin_ERP.Util.VueComponentAccess.execute(
+                        driver, "return erpVue.root().$t(arguments[0]);", key);
+        if (!(value instanceof String label) || label.isBlank())
+            throw new IllegalStateException("Missing native filter label: " + key);
+        return label;
     }
 
     public boolean tryDisplayedQuantity(String item, String value) {

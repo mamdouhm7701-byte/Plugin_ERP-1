@@ -164,6 +164,32 @@
                     <include name="missingNameSearchReturnsNoRecords" />
                 </methods>
             </class>
+            <class name="Invoice.ConcreteBlockSystemTest">
+                <methods>
+                    <include name="concreteBranchFormShowsUncheckedBlockSystemFlag" />
+                    <include name="defaultConcreteInvoiceUsesDeliveryOrders" />
+                    <include name="enabledBlockSystemRejectsExchangeSaveWithoutCustomer" />
+                    <include name="enabledBlockSystemShowsCustomerAndMixFieldsOnExchangeOrder" />
+                    <include name="enabledBlockSystemSwitchesInvoiceSourceToExchangeOrders" />
+                    <include name="restoredBlockSystemReturnsDeliveryOrderInvoiceSource" />
+                </methods>
+            </class>
+            <class name="Invoice.ConcreteDashboardContentTest">
+                <methods>
+                    <include name="dashboardShowsSourceTitlesAndDriverColumns" />
+                    <include name="ownedDeliveryIncreasesTodaysDailyProduction" />
+                </methods>
+            </class>
+            <class name="Invoice.ConcreteDashboardQuantityTest">
+                <methods>
+                    <include name="driverRangeOutsideDeliveryHidesOwnedDriverThenRestoredRangeShowsIt" />
+                    <include name="otherCustomerHidesOwnedProjectThenOwnedCustomerShowsIt" />
+                    <include name="ownedDeliveryIncreasesCurrentMonthProduction" />
+                    <include name="ownedDriverAppearsWithDeliveredMetersAndOnePermit" />
+                    <include name="ownedItemAppearsInCurrentMonthRawMaterialConsumption" />
+                    <include name="selectedCustomerShowsOwnedProjectReservedAndConsumedQuantities" />
+                </methods>
+            </class>
             <class name="Invoice.ConcreteOperationalReportTest">
                 <methods>
                     <include name="ownedDeliveryReportsKeepQuantityIdentityAndCountsAfterBilling" />

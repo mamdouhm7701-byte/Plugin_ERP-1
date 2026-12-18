@@ -33,6 +33,7 @@ public final class RunFailureOverview {
                             + failure.getClass().getSimpleName()
                             + "); original results retained.");
         }
+        BugReportGenerator.generateSafely();
     }
 
     private static JSONArray registry() throws java.io.IOException {

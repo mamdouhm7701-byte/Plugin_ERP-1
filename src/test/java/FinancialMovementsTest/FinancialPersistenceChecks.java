@@ -13,6 +13,13 @@ import org.testng.Assert;
 import org.testng.annotations.*;
 
 final class FinancialPersistenceChecks {
+    static boolean hasHijriReceiptDate(String text, java.time.LocalDate date) {
+        var expected =
+                java.time.format.DateTimeFormatter.ofPattern("dd-MM-yyyy", Locale.ROOT)
+                        .format(java.time.chrono.HijrahDate.from(date));
+        return text.lines().map(String::strip).anyMatch(expected::equals);
+    }
+
     private final FinancialScenarioTest owner;
 
     FinancialPersistenceChecks(FinancialScenarioTest owner) {
@@ -99,12 +106,19 @@ final class FinancialPersistenceChecks {
                 owner.page.awaitReport();
                 owner.page.AssertTextInReport(owner.marker);
                 owner.page.AssertNumberInReport(amount);
-                owner.page.AssertDateInReport(
+                var date =
                         java.time.LocalDate.parse(
-                                        stored.get("transactionDate").toString().substring(0, 10))
-                                .format(
-                                        java.time.format.DateTimeFormatter.ofPattern(
-                                                "dd/MM/yyyy")));
+                                stored.get("transactionDate").toString().substring(0, 10));
+                if (owner.kind() == FinancialMovementKind.RECEIPT
+                        && hasHijriReceiptDate(
+                                owner.caseDriver().findElement(By.tagName("body")).getText(),
+                                date)) {
+                    Allure.step("مطابقة التاريخ الهجري المطبوع مع تاريخ سند القبض المحفوظ " + date);
+                } else {
+                    owner.page.AssertDateInReport(
+                            date.format(
+                                    java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+                }
                 if (owner.party != null) owner.page.AssertTextInReport(owner.party.name());
                 if (owner.kind() == FinancialMovementKind.TRANSFER) {
                     owner.page.AssertTextInReport(owner.data.party(owner.fromType, 1).name());

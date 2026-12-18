@@ -60,19 +60,25 @@ final class PurchaseDocumentTransitions {
                             return rows.get(0);
                         });
         Object sourceId = source.get("id");
+        String listUrl = driver.getCurrentUrl();
         String icon = toInvoice ? "repeat" : "refresh-cw";
         owner.puClick(
                 By.cssSelector(
                         "tbody tr[data-pk='"
                                 + sourceId
-                                + "'] button:has([class*='"
+                                + "'] button [class*='"
                                 + icon
-                                + "']),tbody tr[id$='__row_"
+                                + "'],tbody tr[id$='__row_"
                                 + sourceId
-                                + "'] button:has([class*='"
+                                + "'] button [class*='"
                                 + icon
-                                + "'])"));
-        ready.until(d -> d.getCurrentUrl().contains(toInvoice ? "purch-invoice" : "return-purch"));
+                                + "']"));
+        ready.until(
+                d ->
+                        !d.getCurrentUrl().equals(listUrl)
+                                && !d.getCurrentUrl().contains("purch-invoice-list")
+                                && d.getCurrentUrl()
+                                        .contains(toInvoice ? "purch-invoice" : "return-purch"));
         owner.puFormReady();
         ready.until(
                 d ->

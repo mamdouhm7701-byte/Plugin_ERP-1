@@ -1,5 +1,27 @@
 # Project knowledge changelog
 
+**2026-12-17** Studio bug-report history now shows the suite name, result counts and time. Raw run ids, suite XML paths, millisecond durations, repeated `غير مسجل` placeholders, zero classification counts and local CI rows are no longer listed in that Studio view. The reports themselves are unchanged. Studio click-through of the cleaned list was not executed in this note.
+
+**2026-12-17** HTML bug reporting at 9cc0ad07. Added automatic offline bug reports from existing Allure/failure-review evidence, Studio history open/delete/regenerate/classify/compare/rerun, and GitHub artifact path for `qa-reports`. Confirmed application bugs still require a confirmed issue-register match. Historical purchase runs d90fab42, 1b5b024d and 481e6848 regenerated: counters matched raw Allure results. Isolated local CI profile passed 1,741 tests with report delivery disabled. Python 34 and Node 31 passed. Studio click-through, live targeted rerun and hosted GitHub Actions were not executed. Baseline unchanged. No commit, push, recovery or GitHub action.
+
+**2026-12-16** CarShowroom screen expansion at 9cc0ad07. Reviewed Cloud/Demo CarShowroom screens read-only: colors, types, taxes, plate-number cars master, chassis document columns, sales-order without chassis, menu links and the car-sales report. Added exclusive document-column, menu/report/endpoint and car-color permission cases. Color lifecycle now uses the screen-assigned readonly code. CarTypes/TaxTypes remain 404 and are not marked passed. Sanity stays 57. Catalogue on this working tree is 1,519 ERP + 154 HR methods in 182 entries; these are source counts. Isolated local CI profile passed 1,730 tests with report delivery disabled. Python 34 and Node 31 passed. New cases were not live-executed as a suite. Baseline unchanged. No commit, push, recovery or GitHub action.
+
+**2026-12-16** Concrete block-system source coverage at 9cc0ad07. Read published Cloud/Test Vue for Concrete branch flag `enableBlockSystem` («تفعيل نظام بلوك»). Added six exclusive `Invoice.ConcreteBlockSystemTest` cases for the default unchecked flag, delivery-order invoice source while off, exchange-order source and customer/mix fields while on, customer-required exchange save rejection, and restoration of the owned flag. Sales fixture ownership now tracks `ItemTransactions-ExchangeOrder`. Sanity stays 57. Current working-tree catalogue is 1,519 ERP + 154 HR methods in 182 entries, including other already-uncommitted coverage on this tree. New block-system cases were not live-executed. Isolated local CI profile passed 1,730 tests with report delivery disabled. Python 34 and Node 31 passed. Baseline unchanged. No commit, push, recovery or GitHub action.
+
+**2026-12-16** Kitchen and concrete source coverage at 9cc0ad07. Audited restaurant-orders and the concrete screens/models from retained application source. Added exclusive kitchen board cases for separate owned cards, table/type labels, saved notes, delivery label, close isolation, hide-completed restoration, category filter, completed-invoice date/table filters, owned reopen and completed-invoice code search. Added concrete dashboard quantity cases for current-month production, owned driver meters/permits, raw-material month filter, customer project position, customer switch and driver date exclusion/restoration. Analytical concrete reports stay unwritten. Reservation/delivery/invoice parent lists stay unverified because retained Public observations have empty parents and operational form chunks were not retained. Sanity remains 57. Catalogue is now 1,519 ERP + 154 HR methods in 182 entries; these are source counts. Isolated local CI passed 1,730 tests with report delivery disabled. New cases were not live-executed. Baseline unchanged. No commit, push, recovery or GitHub action.
+
+**2026-12-16** Local ERP expansion preparation at 9cc0ad07. Refreshed the 104-family screen inventory from current source and catalogue without rewriting live qualification. Split fixture owners so no `src` Java file exceeds 400 lines. Added source-backed exclusive cases for sales/purchase return dashboards, users/branches/concrete dashboards, transfer store filters and accept/reject, plus four permission denials. Sanity stays 57 by keeping the original two permission methods. Catalogue is now 1,481 ERP + 154 HR methods in 174 entries; these are source counts. CarTypes/TaxTypes remain 404 from retained CarShowroom evidence. Interrupted purchase cleanup d90fab42 and open application failures were left classified, not recovered or reclassified. Local CI profile passed 1,715 tests with report delivery disabled. Python 34 and Node 31 passed. New live cases were not executed. Baseline unchanged. No commit, push, recovery or GitHub action.
+
+**2026-12-16** Purchase classification at 9cc0ad07. Run d90fab42 finished its three discounted-return failures and stopped during branch cleanup: registry business-8efa3ffea6ad3e59 stays VERIFIED and retained, with no branch-cleanup.json, no round-completion.json, a free workspace lock, and no recovery journal naming branch 9fbb97d1d1c8fb71. Its two owned purchase journals are empty. Remote branch deletion is unconfirmed and was not retried. Eight remaining purchase rows stay in four observed behaviors. Silent discounted returns are one group, PURCH-SAVE-005/006/007. PURCH-SAVE-001 through 004 and PURCH-REPORT-001 remain open. Local CI profile passed 1715 tests with report delivery disabled, then a format-only wrap was rechecked. Python 34 and Node 31 passed. No live rerun, recovery, or GitHub action.
+
+**2026-12-15** Reviewed five December 14 runs. Test 49306820490 and 49307284394 rejected XML inputs, 49309093432 failed Java type inference and 49310322724 stopped at authentication without a recorded HTTP status. Cloud 49234711155 completed cleanup with 279 passed, 24 failed and one skipped. Updated GitHub selection, HR map typing and safe nested login reporting. No live rerun.
+
+**2026-12-14** Local Studio failed-method replay on working tree 9cc0ad07: b3f78cd8 Basic Data 2 passed and 2 blocked at creation, 626f220c Products 3 passed, 5015b859 Finance 40 passed and FIN-REPORT-001 reproduced. All cleanup completed. Of ten targeted failures, seven passed. No remote workflow action.
+
+**2026-12-14** Financial Movements QA at 9cc0ad07. Match receipt print dates against the saved day in Gregorian or Umm al-Qura format. Apply the existing tour watcher to the secondary treasury operator and retry debt-aging dealer selection once before display. No changes to accounting, report filters, performance settings or live execution.
+
+**2026-12-14** Basic Data and Products QA at 9cc0ad07. Discount list rows now release owned fixtures per invocation. The exact pending-discount HTTP 400 remains a setup failure with its original cause. Product selection checks a displayed label or input and rechecks selection after rendering. Delete actions wait for an unobstructed button and dismissal of the clicked dialog. Offline checks passed for 35 focused cases, 1,707 local CI tests, simulated interaction paths, Python workflow checks and 31 Node cases. Live verification pending.
+
 **2026-12-14** Updated three accounting report expectations, suite selectors and descriptions following owner clarification. No historical run was reclassified as passing.
 
 ## 2026-12-13 — Sales verification and fixture performance
@@ -1419,3 +1441,25 @@ Verification: Maven1,701 local contracts passed with0 failure/error/skip; Python
 ## 2026-12-10 — Non-cost ERP defect evidence report
 
 Created a filtered RTL presentation from the existing application report and the 2026-12-09 sales replay evidence: 44 issue groups (4 recent, 40 historical). Excluded cost/cost-center findings, cost-dependent comparisons, HR and unresolved purchase/transport outcomes. No live session, tests, source change or baseline advancement. Current application status remains unverified beyond retained evidence.
+
+
+## 2026-12-18 Sales UI scan
+
+Added isolated Selenium UI snapshots, local JSON/HTML renderer and invoice guide observations.
+
+## 2026-12-18 Sales verification
+
+Compared independent Selenium sessions across ten routes and ran the original sales invoice XML on isolated Demo Public. 35 passed, 1 failed (ERP-0816), 0 skipped. Cleanup confirmed. Review workbook is a separate copy.
+
+## 2026-12-18 Sales module review
+
+Added a three-session scanner audit, 72 Arabic manual mappings and evidence reconciliation for sales, POS and bulk invoice preview. Fixed report data references after per-method reset and added a bounded wait for branch chart series.
+
+
+Sales manual gap review v1 at 9cc0ad07. Six comparable captures across ten routes, 61 route/CSS pairs and eight unique action matches. 267 existing methods matched, ten proposed manual cases. Dashboard and conditional/post-save evidence incomplete.
+
+
+2026-12-19 | Owner authorized recovery only for module-220609 and non-saving Demo Public sales inspection. Five pending records cleaned, branch deletion confirmed by target/cleanup/eb662548-2267-4d2a-95ac-7bcac9b9c5f0/summary.json and DELETED state. No tests executed. At 9cc0ad07, docs/sales/sales-gaps-v2.json and .html cover ten sampled routes, 569 descriptive selectors (558 repeated across sessions), 981 context-sensitive expressions and 38 proposals including the initial ten. Incomplete POS sample excluded. Baseline unchanged.
+
+
+2026-12-19 | Sales SL-GAP-01 through SL-GAP-38 implemented, owner-approved v2. 34 sales, 2 POS and 2 POS bulk previews under accounting. 38 unique methods added to regression, ERP catalogue 1557, HR unchanged at 154. Compiled offline with Java 21 and -DskipTests. Source, XML, catalogue, manual and Allure mapping verified statically. No tests executed. Live selector behavior, date fixtures, report layouts and cleanup remain unverified.

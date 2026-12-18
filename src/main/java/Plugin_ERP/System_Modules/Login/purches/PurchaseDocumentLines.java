@@ -205,7 +205,7 @@ final class PurchaseDocumentLines {
             for (WebElement input :
                     driver.findElements(
                             By.xpath(
-                                    "//span[contains(@class,'font-weight-bolder') and normalize-space()='"
+                                    "//*[self::span or self::label][contains(@class,'font-weight-bolder') and normalize-space()='"
                                             + label
                                             + "']/parent::div/following-sibling::div[1]//input"))) {
                 if (input.isDisplayed()) {

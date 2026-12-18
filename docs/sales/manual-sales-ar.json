@@ -1,0 +1,552 @@
+{
+  "Invoice.BranchesDashboardContentTest.currentBranchFilterKeepsOwnedItemSales": {
+    "id": "SALES-EXT-001",
+    "steps": "اختر الفرع الحالي في لوحة الفروع بعد بيع صنف مميز",
+    "expected": "تظل مبيعات الصنف ظاهرة للفرع المختار."
+  },
+  "Invoice.BranchesDashboardContentTest.ownedAgentAppearsWithIndependentSalesNet": {
+    "id": "SALES-EXT-002",
+    "steps": "أنشئ فاتورة بمندوب معلوم وافتح إحصائيات الفروع",
+    "expected": "يظهر المندوب بصافي المبيعات المحسوب من البنود."
+  },
+  "Invoice.BranchesDashboardContentTest.ownedItemAppearsWithIndependentSalesValue": {
+    "id": "SALES-EXT-003",
+    "steps": "بع صنفًا بسعر وكمية معلومين وراجع لوحة الفروع",
+    "expected": "تطابق قيمة الصنف ناتج حساب الفاتورة المستقل."
+  },
+  "Invoice.CustomerMonthlySalesContentTest.invoiceDayIsIncludedAtBothDateBoundaries": {
+    "id": "SALES-EXT-004",
+    "steps": "اجعل يوم الفاتورة بداية الفترة ثم نهايتها في تقرير العميل الشهري",
+    "expected": "تظهر المبيعات في الحالتين ضمن شهر الفاتورة."
+  },
+  "Invoice.CustomerMonthlySalesContentTest.laterStartDateRemovesPreviouslyVisibleMonthlySale": {
+    "id": "SALES-EXT-005",
+    "steps": "حرّك بداية الفترة إلى اليوم التالي للبيع في التقرير الشهري",
+    "expected": "تختفي المبيعات المستبعدة ولا تبقى القيمة السابقة."
+  },
+  "Invoice.FinancialStatementReportContentTest.incomeStatementShowsPostedRevenueLeafWithoutParent": {
+    "id": "SALES-EXT-006",
+    "steps": "رحّل فاتورة الاختبار واعرض قائمة الدخل دون الحساب الأب",
+    "expected": "يظهر حساب الإيراد الفرعي بالقيمة المرحلة دون تكرارها."
+  },
+  "Invoice.HomeDashboardContentTest.creditInvoiceDoesNotInflateUnrelatedHomeFinancialCards": {
+    "id": "SALES-EXT-007",
+    "steps": "سجّل بطاقات الصفحة الرئيسية ثم احفظ بيعًا آجلًا",
+    "expected": "لا ترتفع البطاقات المالية غير المتأثرة بالبيع الآجل."
+  },
+  "Invoice.HomeDashboardContentTest.nativeCreditInvoiceContributesIndependentNetToHomeSalesCard": {
+    "id": "SALES-EXT-008",
+    "steps": "احفظ بيعًا آجلًا من الشاشة وراجع بطاقة المبيعات الرئيسية",
+    "expected": "تزيد البطاقة بصافي الفاتورة المحسوب مستقلًا."
+  },
+  "Invoice.InvoiceListTestCases.BroadValidInvoiceDateRangeKeepsTheInvoiceListAvailable": {
+    "id": "SALES-EXT-009",
+    "steps": "اختر فترة واسعة صحيحة تشمل فاتورة الاختبار",
+    "expected": "تظل قائمة الفواتير متاحة وتعرض نتائج الفترة."
+  },
+  "Invoice.InvoiceListTestCases.BrowseInvoiceListShowsDefaultRows": {
+    "id": "SALES-EXT-010",
+    "steps": "افتح استعراض المبيعات دون مرشحات بعد تجهيز فواتير",
+    "expected": "تظهر الصفوف الافتراضية دون خطأ."
+  },
+  "Invoice.InvoiceListTestCases.ChangingAppliedFilterRefreshesResults": {
+    "id": "SALES-EXT-011",
+    "steps": "طبّق مرشحًا ثم غيّر قيمته إلى قيمة لها نتائج مختلفة",
+    "expected": "تتجدد الصفوف وفق القيمة الأخيرة."
+  },
+  "Invoice.InvoiceListTestCases.CombinedCodeAndDateFilterReturnsOnlyMatchingCode": {
+    "id": "SALES-EXT-012",
+    "steps": "اجمع كود فاتورة محددة مع فترة تشمل تاريخها",
+    "expected": "تظهر الفاتورة المطابقة للكود والفترة فقط."
+  },
+  "Invoice.InvoiceListTestCases.CombinedInvoiceFiltersAndSortingKeepBothConditions": {
+    "id": "SALES-EXT-013",
+    "steps": "اجمع مرشحين ثم رتّب النتائج",
+    "expected": "يُحافظ على الشرطين بعد الترتيب."
+  },
+  "Invoice.InvoiceListTestCases.ConflictingInvoiceFiltersShowNoResults": {
+    "id": "SALES-EXT-014",
+    "steps": "اختر كود فاتورة وفترة تستبعد تاريخها",
+    "expected": "تظهر حالة عدم وجود نتائج."
+  },
+  "Invoice.InvoiceListTestCases.DateRangeWithoutRecordsShowsNoStaleRows": {
+    "id": "SALES-EXT-015",
+    "steps": "انتقل من فترة لها نتائج إلى فترة خالية",
+    "expected": "تختفي صفوف الفترة السابقة."
+  },
+  "Invoice.InvoiceListTestCases.EmptyFiltersAndRefreshKeepInvoiceListHealthy": {
+    "id": "SALES-EXT-016",
+    "steps": "امسح المرشحات وحدّث الاستعراض",
+    "expected": "تُعرض القائمة دون خطأ أو مرشحات متبقية."
+  },
+  "Invoice.InvoiceListTestCases.ExportInvoiceListToExcel": {
+    "id": "SALES-EXT-017",
+    "steps": "صدّر القائمة الحالية إلى ملف إكسل وافتح الناتج",
+    "expected": "يتاح ملف إكسل قابل للقراءة."
+  },
+  "Invoice.InvoiceListTestCases.ExportInvoiceListToPdf": {
+    "id": "SALES-EXT-018",
+    "steps": "صدّر القائمة الحالية إلى ملف PDF وافتح الناتج",
+    "expected": "يتاح ملف PDF قابل للقراءة."
+  },
+  "Invoice.InvoiceListTestCases.InvalidInvoiceDateRangeDoesNotReturnMisleadingRows": {
+    "id": "SALES-EXT-019",
+    "steps": "أدخل تاريخ بداية بعد تاريخ النهاية",
+    "expected": "لا تظهر نتائج مضللة للفترة غير الصحيحة."
+  },
+  "Invoice.InvoiceListTestCases.InvoiceDropdownFilterCanSelectAnExistingOption": {
+    "id": "SALES-EXT-020",
+    "steps": "افتح قائمة مرشح واختر خيارًا متاحًا",
+    "expected": "يثبت الخيار المختار في الحقل وتستجيب القائمة."
+  },
+  "Invoice.InvoiceListTestCases.InvoiceListTableShowsColumnsAndAlignedRows": {
+    "id": "SALES-EXT-021",
+    "steps": "قارن عناوين أعمدة الاستعراض بخلايا أول صف ظاهر",
+    "expected": "تتوافق الخلايا مع ترتيب الأعمدة."
+  },
+  "Invoice.InvoiceListTestCases.InvoiceMovementTypeCanBeFilteredAndResetToAll": {
+    "id": "SALES-EXT-022",
+    "steps": "رشّح بنوع حركة واحد ثم اختر الكل",
+    "expected": "تقتصر الصفوف على النوع ثم يُرفع القيد."
+  },
+  "Invoice.InvoiceListTestCases.NotFoundInvoiceTextFiltersShowEmptyState": {
+    "id": "SALES-EXT-023",
+    "steps": "ابحث بقيمة نصية غير موجودة",
+    "expected": "تظهر حالة خالية دون صفوف سابقة."
+  },
+  "Invoice.InvoiceListTestCases.PartialCodeFilterReturnsOnlyMatchingRows": {
+    "id": "SALES-EXT-024",
+    "steps": "ابحث بجزء مميز من كود فاتورة",
+    "expected": "تحتوي الأكواد المعروضة على الجزء المطلوب."
+  },
+  "Invoice.InvoiceListTestCases.PaymentStatusAllRestoresUnrestrictedResults": {
+    "id": "SALES-EXT-025",
+    "steps": "رشّح بحالة دفع ثم أعدها إلى الكل",
+    "expected": "تعود النتائج دون تقييد حالة الدفع."
+  },
+  "Invoice.InvoiceListTestCases.PaymentStatusFilterShowsOnlySelectedStatus": {
+    "id": "SALES-EXT-026",
+    "steps": "اختر حالة سداد لها فواتير معروفة",
+    "expected": "تتطابق حالات السداد الظاهرة مع الاختيار."
+  },
+  "Invoice.InvoiceListTestCases.PreviousIsDisabledOnFirstInvoicePage": {
+    "id": "SALES-EXT-027",
+    "steps": "انتقل إلى أول صفحة وافحص زر السابق",
+    "expected": "لا يسمح الزر بالانتقال إلى صفحة أسبق."
+  },
+  "Invoice.InvoiceListTestCases.RefreshAfterApplyingFilterKeepsAConsistentState": {
+    "id": "SALES-EXT-028",
+    "steps": "طبّق مرشحًا ثم استخدم تحديث القائمة",
+    "expected": "تتوافق الصفوف مع حالة المرشحات المعروضة."
+  },
+  "Invoice.InvoiceListTestCases.ResetInvoiceFiltersReturnsToDefaultResults": {
+    "id": "SALES-EXT-029",
+    "steps": "طبّق مرشحين ثم أعد ضبطهما",
+    "expected": "تعود القيم والنتائج الافتراضية."
+  },
+  "Invoice.InvoiceListTestCases.SortingByDateColumn": {
+    "id": "SALES-EXT-030",
+    "steps": "رتّب عمود التاريخ وراجع التواريخ المتتالية",
+    "expected": "تتبع الصفوف اتجاه الترتيب المختار."
+  },
+  "Invoice.InvoiceListTestCases.SortingInvoiceCodeAscendingAndDescending": {
+    "id": "SALES-EXT-031",
+    "steps": "رتّب الأكواد تصاعديًا ثم تنازليًا",
+    "expected": "يتوافق تسلسل الأكواد مع الاتجاهين."
+  },
+  "Invoice.InvoiceListTestCases.ValidAndSingleDayInvoiceDateRangesAreAccepted": {
+    "id": "SALES-EXT-032",
+    "steps": "اختر فترة صحيحة ثم اجعل الطرفين يوم الفاتورة",
+    "expected": "يُقبل النطاقان ويشمل النطاق الثاني يوم الفاتورة."
+  },
+  "Invoice.MainLedgerReportContentTest.detailedMainLedgerShowsOnlyPostedTotals": {
+    "id": "SALES-EXT-033",
+    "steps": "اعرض الأستاذ الرئيسي التفصيلي لحساب به حركة مرحلة وأخرى غير مرحلة",
+    "expected": "يقتصر الإجمالي على الحركات المرحلة."
+  },
+  "Invoice.MainLedgerReportContentTest.totalMainLedgerShowsOnlyPostedTotals": {
+    "id": "SALES-EXT-034",
+    "steps": "اعرض الأستاذ الرئيسي الإجمالي لنفس نوع الحساب والحركات",
+    "expected": "لا تدخل الحركة غير المرحلة في الإجمالي."
+  },
+  "Invoice.SalesCreateBalanceTest.convertedQuantityRespectsPreparedBalancePolicy": {
+    "id": "SALES-EXT-035",
+    "steps": "جهّز رصيدًا ١٠ وجرّب ٩ و١٠ و١١ مع منع التجاوز ثم جرّب ١١ دون المنع وكرر بوحدة كبرى",
+    "expected": "تُقارن الكمية بعد التحويل بالرصيد ويُمنع التجاوز فقط عند تفعيل المنع."
+  },
+  "Invoice.SalesCreateBalanceTest.mixedBaseAndMajorUnitLinesDeductTheirCombinedBaseQuantity": {
+    "id": "SALES-EXT-036",
+    "steps": "أضف الصنف بوحدته الأساسية وبوحدة كبرى ثم احفظ",
+    "expected": "ينقص الرصيد بمجموع الكميتين بعد التحويل للوحدة الأساسية."
+  },
+  "Invoice.SalesCreateBalanceTest.repeatedItemLinesCannotTogetherExceedAvailableStock": {
+    "id": "SALES-EXT-037",
+    "steps": "كرّر الصنف في بندين يتجاوز مجموعهما الرصيد مع تفعيل منع التجاوز",
+    "expected": "يُرفض الحفظ دون خصم جزئي."
+  },
+  "Invoice.SalesCreateCostReadbackTest.savedUnitCostAndNativeLineCostUseThePreSaleWarehouseCost": {
+    "id": "SALES-EXT-038",
+    "steps": "سجّل تكلفة المخزن قبل البيع ثم احفظ وافتح تفاصيل التكلفة",
+    "expected": "تطابق تكلفة الوحدة والبند التكلفة السابقة للبيع مع مراعاة الكمية."
+  },
+  "Invoice.SalesCreateCreditLimitTest.collectionRestoresCreditHeadroomForThePreviouslyRejectedSale": {
+    "id": "SALES-EXT-039",
+    "steps": "حاول بيعًا آجلًا يتجاوز الائتمان ثم حصّل مبلغًا كافيًا وأعد المحاولة",
+    "expected": "يُرفض البيع أولًا ثم ينجح بعد عودة الحد المتاح."
+  },
+  "Invoice.SalesCreateCreditLimitTest.creditBoundaryUsesAdminBranchFlagOrOperatorPermission": {
+    "id": "SALES-EXT-040",
+    "steps": "اختبر حد الائتمان عند الحد وفوقه بحساب إداري ثم مستخدم مقيّد",
+    "expected": "يتوافق قرار السماح مع إعداد الفرع للإداري وصلاحية المستخدم المقيّد."
+  },
+  "Invoice.SalesCreatePricePolicyTest.priceRuleMatchesPreparedPolicyAndPermission": {
+    "id": "SALES-EXT-041",
+    "steps": "جرّب سعرًا مخالفًا للسياسة بحساب مسموح وآخر مقيّد",
+    "expected": "يتوافق قبول السعر أو رفضه مع سياسة الفرع والصلاحية."
+  },
+  "Invoice.SalesCreateSheetTest.discountedInvoiceReopensWithSavedFinancialValues": {
+    "id": "SALES-EXT-042",
+    "steps": "سجّل إجمالي ٣٠٠ وخصم ١٠٪ ثم في فاتورة مستقلة خصم ١٥ مبلغًا وأعد الفتح",
+    "expected": "يكون صافي أساس الخصم ٢٧٠ و٢٨٥ على الترتيب قبل أثر الضريبة."
+  },
+  "Invoice.SalesCreateSheetTest.distinctItemsSaveWithExactLinesAndBalances": {
+    "id": "SALES-EXT-043",
+    "steps": "احفظ خمس سلع مستقلة ثم عشر سلع في فاتورة أخرى",
+    "expected": "تتطابق البنود والكميات والأرصدة مع كل فاتورة."
+  },
+  "Invoice.SalesCreateSheetTest.nonStockItemSavesWithoutWarehouseBalance": {
+    "id": "SALES-EXT-044",
+    "steps": "أضف صنفًا غير مخزني دون رصيد واحفظ",
+    "expected": "ينجح الحفظ دون اشتراط رصيد مخزني للصنف."
+  },
+  "Invoice.SalesCreateSheetTest.tenSufficientLinesSaveUnderErrorPolicy": {
+    "id": "SALES-EXT-045",
+    "steps": "فعّل منع التجاوز واحفظ عشرة بنود كافية الرصيد",
+    "expected": "تُحفظ البنود العشرة دون رفض غير مبرر."
+  },
+  "Invoice.SalesCreateSourceTest.partialThenFullSourceConsumptionLeavesNoQuantityForAnotherInvoice": {
+    "id": "SALES-EXT-046",
+    "steps": "استهلك جزءًا من مستند المصدر ثم أكمل الباقي وحاول استخدامه مرة أخرى",
+    "expected": "لا تتاح كمية إضافية بعد استهلاك المصدر كاملًا."
+  },
+  "Invoice.SalesCreateWarehouseTest.selectedWarehouseUsesItsOwnBalanceAndLeavesTheOtherStoreUnchanged": {
+    "id": "SALES-EXT-047",
+    "steps": "جهّز رصيدين مختلفين ثم بع من مخزن واحد",
+    "expected": "يتغير رصيد المخزن المختار وحده."
+  },
+  "Invoice.SalesDashboardContentTest.savedInvoiceContributesItsIndependentNetToSalesDashboard": {
+    "id": "SALES-EXT-048",
+    "steps": "احفظ بيعًا وراجع بطاقة المبيعات في لوحة الإحصائيات",
+    "expected": "تزيد البطاقة بصافي الفاتورة المحسوب من البنود."
+  },
+  "Invoice.SalesDashboardContentTest.savedInvoiceDoesNotInflateOtherSalesDocumentCards": {
+    "id": "SALES-EXT-049",
+    "steps": "قارن بطاقات المستندات الأخرى قبل البيع وبعده",
+    "expected": "لا تزيد بطاقات المستندات غير المنشأة."
+  },
+  "Invoice.SalesDashboardReturnContentTest.savedReturnContributesItsIndependentNetToReturnCard": {
+    "id": "SALES-EXT-050",
+    "steps": "احفظ مرتجعًا معلوم القيمة وراجع بطاقة المرتجعات",
+    "expected": "تعكس البطاقة صافي المرتجع المحسوب مستقلًا."
+  },
+  "Invoice.SalesDashboardReturnContentTest.savedReturnDoesNotInflateSalesCard": {
+    "id": "SALES-EXT-051",
+    "steps": "قارن بطاقة المبيعات قبل تسجيل المرتجع وبعده",
+    "expected": "لا يُحتسب المرتجع كبيع إضافي."
+  },
+  "Invoice.SalesFinalRoundingTest.savedInvoiceRoundsFinalNetWithoutRoundingEveryInput": {
+    "id": "SALES-EXT-052",
+    "steps": "أدخل قيمًا كسرية تُظهر فرق التقريب ثم احفظ",
+    "expected": "يطابق الصافي تقريب الناتج النهائي دون تقريب مبكر لكل مدخل."
+  },
+  "Invoice.SalesListCoverageTest.cancellingOrderDeletionFromListKeepsTheOrder": {
+    "id": "SALES-EXT-053",
+    "steps": "ابدأ حذف أمر بيع مملوك من القائمة ثم ألغِ التأكيد",
+    "expected": "يبقى الأمر ظاهرًا وقابلًا للفتح."
+  },
+  "Invoice.SalesListCoverageTest.clearingNotesRestoresBothOwnedInvoices": {
+    "id": "SALES-EXT-054",
+    "steps": "رشّح فاتورتين مختلفتي الملاحظات ثم امسح الملاحظات",
+    "expected": "تعود الفاتورتان إلى القائمة."
+  },
+  "Invoice.SalesListCoverageTest.confirmingOrderDeletionFromListRemovesOnlyTheOrder": {
+    "id": "SALES-EXT-055",
+    "steps": "أكد حذف أمر بيع مملوك مع وجود أمر آخر",
+    "expected": "يختفي الأمر المحدد وحده."
+  },
+  "Invoice.SalesListCoverageTest.conflictingCodeAndNotesRecoverWhenBothMatch": {
+    "id": "SALES-EXT-056",
+    "steps": "اجمع كود فاتورة وملاحظات أخرى ثم صحح الملاحظات",
+    "expected": "تظهر حالة خالية ثم يعود الصف المطابق."
+  },
+  "Invoice.SalesListCoverageTest.editActionOpensTheSelectedOwnedOrder": {
+    "id": "SALES-EXT-057",
+    "steps": "اختر تعديل أمر بيع من صفه",
+    "expected": "يُفتح الأمر الصحيح بالقيم المحفوظة."
+  },
+  "Invoice.SalesListCoverageTest.invoiceWithoutAttachmentShowsEmptyFolder": {
+    "id": "SALES-EXT-058",
+    "steps": "افتح مجلد مرفقات فاتورة دون مرفقات",
+    "expected": "يظهر المجلد فارغًا دون مرفقات مستند آخر."
+  },
+  "Invoice.SalesListCoverageTest.previewOpensTheSelectedOwnedInvoice": {
+    "id": "SALES-EXT-059",
+    "steps": "افتح معاينة الفاتورة من صف محدد",
+    "expected": "يوافق الكود والبيانات الفاتورة المختارة."
+  },
+  "Invoice.SalesListCoverageTest.printActionShowsTheSelectedOwnedInvoice": {
+    "id": "SALES-EXT-060",
+    "steps": "افتح الطباعة لصف مميز دون إرسال لطابعة",
+    "expected": "تخص المعاينة الفاتورة المختارة."
+  },
+  "Invoice.SalesListCoverageTest.returnActionKeepsTheSelectedInvoiceAsSource": {
+    "id": "SALES-EXT-061",
+    "steps": "ابدأ مرتجعًا من صف الفاتورة",
+    "expected": "تظل الفاتورة المختارة مصدر المرتجع."
+  },
+  "Invoice.SalesPlanningListValuesTest.orderConversionOpensLinkedInvoiceDraftFromList": {
+    "id": "SALES-EXT-062",
+    "steps": "حوّل أمر بيع من الاستعراض إلى مسودة فاتورة",
+    "expected": "ترتبط المسودة بأمر البيع المحدد."
+  },
+  "Invoice.SalesPlanningListValuesTest.quotationConversionOpensLinkedInvoiceDraftFromList": {
+    "id": "SALES-EXT-063",
+    "steps": "حوّل عرض سعر من الاستعراض إلى مسودة فاتورة",
+    "expected": "ترتبط المسودة بعرض السعر المحدد."
+  },
+  "Invoice.SalesPlanningListValuesTest.quotationEditOpensOwnedDocumentFromList": {
+    "id": "SALES-EXT-064",
+    "steps": "اختر تعديل عرض السعر من الاستعراض",
+    "expected": "يفتح العرض المحدد بالقيم المحفوظة."
+  },
+  "Invoice.SalesReportContentTest.profitReportRetainsSaleTimeCostAfterCurrentCostChanges": {
+    "id": "SALES-EXT-065",
+    "steps": "احفظ بيعًا ثم غيّر التكلفة الحالية لصنف الاختبار وافتح تقرير الربح",
+    "expected": "يحتسب الربح بتكلفة وقت البيع."
+  },
+  "Invoice.SalesSettlementEndToEndTest.collectionChangesInvoiceListStatusAndAmounts": {
+    "id": "SALES-EXT-066",
+    "steps": "حصّل مبلغًا لفاتورة آجلة ثم أعد فتح الاستعراض",
+    "expected": "يتحدث المدفوع والمتبقي وحالة السداد وفق التحصيل."
+  },
+  "Invoice.SelectedBranchSalesPolicyTest.selectedDiscountLevelReducesTaxableBaseBeforeVat": {
+    "id": "SALES-EXT-067",
+    "steps": "طبّق الخصم على المستوى المحدد للفرع واحسب الوعاء",
+    "expected": "يخفض الخصم الوعاء قبل احتساب ضريبة القيمة المضافة."
+  },
+  "Invoice.SelectedBranchSalesPolicyTest.taxableItemsAndSupportedExemptionsSaveUsingSelectedTaxPolicy": {
+    "id": "SALES-EXT-068",
+    "steps": "احفظ أصنافًا خاضعة وأخرى معفاة حيث تدعم السياسة الإعفاء",
+    "expected": "تطابق ضريبة كل بند السياسة المطبقة والإعفاء المدعوم."
+  },
+  "Invoice.StockMovementReportContentTest.changingStoreExcludesPreviouslyVisibleSaleWithoutChangingBalances": {
+    "id": "SALES-EXT-069",
+    "steps": "اعرض حركة الصنف ثم اختر مخزنًا آخر بلا مبيعات",
+    "expected": "تختفي حركة المخزن الأول دون تغيير الرصيد."
+  },
+  "SpecialSalesTest.BulkInvoicePreviewContentTest.emptyRangeClearsPreviousTotalsAndRestoredRangeRecalculates": {
+    "id": "SALES-EXT-070",
+    "steps": "اختر نطاقًا له إجمالي ثم نطاقًا فارغًا وأعد النطاق الأول",
+    "expected": "تُمسح الإجماليات ثم تُحسب مجددًا دون ترحيل."
+  },
+  "SpecialSalesTest.BulkInvoicePreviewContentTest.exactCodeIncludesOnlySelectedOwnedInvoice": {
+    "id": "SALES-EXT-071",
+    "steps": "حدّد كود فاتورة واحدًا في معاينة الفواتير المجمعة",
+    "expected": "تظهر الفاتورة المحددة وحدها."
+  },
+  "SpecialSalesTest.BulkInvoicePreviewContentTest.inclusiveCodeRangeSumsBothOwnedInvoices": {
+    "id": "SALES-EXT-072",
+    "steps": "حدّد نطاقًا يشمل كودي فاتورتين في طرفيه",
+    "expected": "تساوي المعاينة مجموع الفاتورتين شاملًا الطرفين دون ترحيل."
+  },
+  "Invoice.SalesInvoiceCoverageTest.closingPickerKeepsUnsavedLine": {
+    "id": "SL-GAP-01",
+    "steps": "1. افتح «إضافة أصناف» وتحقق من ظهور حقل الباركود داخل النافذة.\n2. اضغط Escape دون اختيار أي سجل، ثم قارن السطر والإجمالي بالقيم المسجلة.\n3. أعد فتح النافذة وأغلقها بزر الإغلاق ثم كرر المقارنة.",
+    "expected": "تختفي النافذة في المرتين وتعود إمكانية التعامل مع المستند نفسه. يبقى سطر واحد للصنف بكمية وحدتين وبالسعر والإجمالي السابقين دون تكرار أو فقد."
+  },
+  "Invoice.QuotationTest.closingPickerKeepsUnsavedLine": {
+    "id": "SL-GAP-02",
+    "steps": "1. افتح «إضافة أصناف» وتحقق من ظهور حقل الباركود داخل النافذة.\n2. اضغط Escape دون اختيار أي سجل، ثم قارن السطر والإجمالي بالقيم المسجلة.\n3. أعد فتح النافذة وأغلقها بزر الإغلاق ثم كرر المقارنة.",
+    "expected": "تختفي النافذة في المرتين وتعود إمكانية التعامل مع المستند نفسه. يبقى سطر واحد للصنف بكمية وحدتين وبالسعر والإجمالي السابقين دون تكرار أو فقد."
+  },
+  "Invoice.SalesOrderTest.closingPickerKeepsUnsavedLine": {
+    "id": "SL-GAP-03",
+    "steps": "1. افتح «إضافة أصناف» وتحقق من ظهور حقل الباركود داخل النافذة.\n2. اضغط Escape دون اختيار أي سجل، ثم قارن السطر والإجمالي بالقيم المسجلة.\n3. أعد فتح النافذة وأغلقها بزر الإغلاق ثم كرر المقارنة.",
+    "expected": "تختفي النافذة في المرتين وتعود إمكانية التعامل مع المستند نفسه. يبقى سطر واحد للصنف بكمية وحدتين وبالسعر والإجمالي السابقين دون تكرار أو فقد."
+  },
+  "Invoice.SalesReturnTest.closingPickerKeepsUnsavedLine": {
+    "id": "SL-GAP-04",
+    "steps": "1. افتح «إضافة أصناف» وتحقق من ظهور حقل الباركود داخل النافذة.\n2. اضغط Escape دون اختيار أي سجل، ثم قارن السطر والإجمالي بالقيم المسجلة.\n3. أعد فتح النافذة وأغلقها بزر الإغلاق ثم كرر المقارنة.",
+    "expected": "تختفي النافذة في المرتين وتعود إمكانية التعامل مع المستند نفسه. يبقى سطر واحد للصنف بكمية وحدتين وبالسعر والإجمالي السابقين دون تكرار أو فقد."
+  },
+  "Invoice.UnderReviewCoverageTest.closingPickerKeepsUnsavedLine": {
+    "id": "SL-GAP-05",
+    "steps": "1. افتح «إضافة أصناف» وتحقق من ظهور حقل الباركود داخل النافذة.\n2. اضغط Escape دون اختيار أي سجل، ثم قارن السطر والإجمالي بالقيم المسجلة.\n3. أعد فتح النافذة وأغلقها بزر الإغلاق ثم كرر المقارنة.",
+    "expected": "تختفي النافذة في المرتين وتعود إمكانية التعامل مع المستند نفسه. يبقى سطر واحد للصنف بكمية وحدتين وبالسعر والإجمالي السابقين دون تكرار أو فقد."
+  },
+  "SpecialSalesTest.PosDraftTest.closingInvoiceBrowserKeepsUnsavedBasket": {
+    "id": "SL-GAP-06",
+    "steps": "1. افتح «الفواتير» وتحقق من ظهور حقل كود الفاتورة داخل النافذة.\n2. اضغط Escape دون اختيار أي سجل، ثم قارن السطر والإجمالي بالقيم المسجلة.\n3. أعد فتح النافذة وأغلقها بزر الإغلاق ثم كرر المقارنة.",
+    "expected": "تختفي النافذة في المرتين وتعود إمكانية التعامل مع المستند نفسه. يبقى سطر واحد للصنف بكمية وحدتين وبالسعر والإجمالي السابقين دون تكرار أو فقد."
+  },
+  "Invoice.SalesListCoverageTest.orderNumberAndCodeRecoverAfterConflict": {
+    "id": "SL-GAP-07",
+    "steps": "1. افتح «عرض التصفية» وأدخل كود الفاتورة الأولى وتحقق من ظهورها وحدها.\n2. أدخل في حقل «رقم الطلب» قيمة الفاتورة الثانية مع إبقاء الكود.\n3. استبدلها بقيمة الفاتورة الأولى ثم امسح هذا الحقل وحده.",
+    "expected": "تخلو القائمة عند التعارض، ثم تظهر الفاتورة الأولى وحدها عند التطابق وتظل وحدها بعد مسح الحقل لأن الكود ما زال مطبقًا."
+  },
+  "Invoice.SalesListCoverageTest.phoneAndCodeRecoverAfterConflict": {
+    "id": "SL-GAP-08",
+    "steps": "1. افتح «عرض التصفية» وأدخل كود الفاتورة الأولى وتحقق من ظهورها وحدها.\n2. أدخل في حقل «رقم الجوال» قيمة الفاتورة الثانية مع إبقاء الكود.\n3. استبدلها بقيمة الفاتورة الأولى ثم امسح هذا الحقل وحده.",
+    "expected": "تخلو القائمة عند التعارض، ثم تظهر الفاتورة الأولى وحدها عند التطابق وتظل وحدها بعد مسح الحقل لأن الكود ما زال مطبقًا."
+  },
+  "SpecialSalesTest.BulkInvoiceRangeTest.changingOnlyLowerCodeExcludesFirstInvoice": {
+    "id": "SL-GAP-09",
+    "steps": "1. عاين النطاق من أ إلى ب وسجّل العدد والمبالغ.\n2. غيّر النهاية إلى ج وأعد الحساب.\n3. غيّر البداية فقط إلى ب وأعد الحساب دون إصدار فاتورة مجمعة.",
+    "expected": "يتغير العدد من ٢ إلى ٣ ثم ٢. تساوي المبيعات والخصومات والضرائب في كل خطوة مجموع القيم المناظرة للفواتير أ وب، ثم أ وب وج، ثم ب وج فقط."
+  },
+  "Invoice.SalesReportContentTest.reselectSalesTypePreservesFilteredDetail": {
+    "id": "SL-GAP-10",
+    "steps": "1. أدخل كود الفاتورة الأولى واعرض التقرير وسجّل صفوفها وإجماليها.\n2. أزل اختيار «مبيعات» من زر الإزالة وتحقق من اختفاء الاختيار.\n3. أعد اختيار «مبيعات» مرة واحدة واضبط الكود والفترة كما كانا ثم اعرض التقرير مجددًا.",
+    "expected": "يظهر اختيار واحد للمبيعات، وتطابق الصفوف والإجمالي العرض الأول دون تكرار أو ظهور الفاتورة الثانية."
+  },
+  "Invoice.SalesInvoiceCoverageTest.switchingPaymentRestoresSafe": {
+    "id": "SL-GAP-11",
+    "steps": "1. اختر «آخرى» بدلًا من «خزينة» دون اختيار طريقة دفع.\n2. افحص حقلي طريقة الدفع واسم البنك ثم أعد اختيار «خزينة».\n3. قارن السطر والصافي بالقيم المسجلة.",
+    "expected": "يظهر اختيار طريقة الدفع ويظل اسم البنك معطّلًا قبل اختيار الطريقة. عند العودة يظهر حقل الخزينة وتختفي حقول الطريقة البديلة. لا تتغير الكمية أو الصافي."
+  },
+  "Invoice.UnderReviewCoverageTest.switchingPaymentRestoresSafe": {
+    "id": "SL-GAP-12",
+    "steps": "1. اختر «آخرى» بدلًا من «خزينة» دون اختيار طريقة دفع.\n2. افحص حقلي طريقة الدفع واسم البنك ثم أعد اختيار «خزينة».\n3. قارن السطر والصافي بالقيم المسجلة.",
+    "expected": "يظهر اختيار طريقة الدفع ويظل اسم البنك معطّلًا قبل اختيار الطريقة. عند العودة يظهر حقل الخزينة وتختفي حقول الطريقة البديلة. لا تتغير الكمية أو الصافي."
+  },
+  "Invoice.SalesReturnTest.switchingPaymentRestoresSafe": {
+    "id": "SL-GAP-13",
+    "steps": "1. اختر «آخرى» بدلًا من «خزينة» دون اختيار طريقة دفع.\n2. افحص حقلي طريقة الدفع واسم البنك ثم أعد اختيار «خزينة».\n3. قارن السطر والصافي بالقيم المسجلة.",
+    "expected": "يظهر اختيار طريقة الدفع ويظل اسم البنك معطّلًا قبل اختيار الطريقة. عند العودة يظهر حقل الخزينة وتختفي حقول الطريقة البديلة. لا تتغير الكمية أو الصافي."
+  },
+  "Invoice.SalesInvoiceCoverageTest.cancelAttachmentKeepsDraft": {
+    "id": "SL-GAP-14",
+    "steps": "1. افتح «إرفاق مستند» وتحقق من ظهور حقل اختيار الملف.\n2. اضغط «إلغاء» دون تحديد أي ملف.\n3. راجع الملاحظة والصافي ثم أعد فتح النافذة.",
+    "expected": "تغلق النافذة دون إضافة مرفق أو فقد الملاحظة أو تغيير الصافي. لا يظهر ملف مختار عند إعادة الفتح."
+  },
+  "Invoice.UnderReviewCoverageTest.cancelAttachmentKeepsDraft": {
+    "id": "SL-GAP-15",
+    "steps": "1. افتح «إرفاق مستند» وتحقق من ظهور حقل اختيار الملف.\n2. اضغط «إلغاء» دون تحديد أي ملف.\n3. راجع الملاحظة والصافي ثم أعد فتح النافذة.",
+    "expected": "تغلق النافذة دون إضافة مرفق أو فقد الملاحظة أو تغيير الصافي. لا يظهر ملف مختار عند إعادة الفتح."
+  },
+  "Invoice.SalesReturnTest.cancelAttachmentKeepsDraft": {
+    "id": "SL-GAP-16",
+    "steps": "1. افتح «إرفاق مستند» وتحقق من ظهور حقل اختيار الملف.\n2. اضغط «إلغاء» دون تحديد أي ملف.\n3. راجع الملاحظة والصافي ثم أعد فتح النافذة.",
+    "expected": "تغلق النافذة دون إضافة مرفق أو فقد الملاحظة أو تغيير الصافي. لا يظهر ملف مختار عند إعادة الفتح."
+  },
+  "Invoice.SalesInvoiceCoverageTest.combinedPickerNamesRequireSameItem": {
+    "id": "SL-GAP-17",
+    "steps": "1. ابحث بالاسم العربي للصنف الأول وتحقق من هويته بالباركود.\n2. أبقِ الاسم العربي وأدخل الاسم الإنجليزي للصنف الثاني.\n3. استبدل الاسم الإنجليزي باسم الصنف الأول.",
+    "expected": "يظهر الصنف الأول وحده في البداية، وتخلو النتائج عند التعارض، ثم يعود الصنف الأول وحده عند التطابق. لا يضاف سطر بمجرد البحث."
+  },
+  "Invoice.QuotationTest.combinedPickerNamesRequireSameItem": {
+    "id": "SL-GAP-18",
+    "steps": "1. ابحث بالاسم العربي للصنف الأول وتحقق من هويته بالباركود.\n2. أبقِ الاسم العربي وأدخل الاسم الإنجليزي للصنف الثاني.\n3. استبدل الاسم الإنجليزي باسم الصنف الأول.",
+    "expected": "يظهر الصنف الأول وحده في البداية، وتخلو النتائج عند التعارض، ثم يعود الصنف الأول وحده عند التطابق. لا يضاف سطر بمجرد البحث."
+  },
+  "Invoice.SalesOrderTest.combinedPickerNamesRequireSameItem": {
+    "id": "SL-GAP-19",
+    "steps": "1. ابحث بالاسم العربي للصنف الأول وتحقق من هويته بالباركود.\n2. أبقِ الاسم العربي وأدخل الاسم الإنجليزي للصنف الثاني.\n3. استبدل الاسم الإنجليزي باسم الصنف الأول.",
+    "expected": "يظهر الصنف الأول وحده في البداية، وتخلو النتائج عند التعارض، ثم يعود الصنف الأول وحده عند التطابق. لا يضاف سطر بمجرد البحث."
+  },
+  "Invoice.SalesReturnTest.combinedPickerNamesRequireSameItem": {
+    "id": "SL-GAP-20",
+    "steps": "1. ابحث بالاسم العربي للصنف الأول وتحقق من هويته بالباركود.\n2. أبقِ الاسم العربي وأدخل الاسم الإنجليزي للصنف الثاني.\n3. استبدل الاسم الإنجليزي باسم الصنف الأول.",
+    "expected": "يظهر الصنف الأول وحده في البداية، وتخلو النتائج عند التعارض، ثم يعود الصنف الأول وحده عند التطابق. لا يضاف سطر بمجرد البحث."
+  },
+  "Invoice.UnderReviewCoverageTest.combinedPickerNamesRequireSameItem": {
+    "id": "SL-GAP-21",
+    "steps": "1. ابحث بالاسم العربي للصنف الأول وتحقق من هويته بالباركود.\n2. أبقِ الاسم العربي وأدخل الاسم الإنجليزي للصنف الثاني.\n3. استبدل الاسم الإنجليزي باسم الصنف الأول.",
+    "expected": "يظهر الصنف الأول وحده في البداية، وتخلو النتائج عند التعارض، ثم يعود الصنف الأول وحده عند التطابق. لا يضاف سطر بمجرد البحث."
+  },
+  "Invoice.SalesInvoiceCoverageTest.selectedOnlyPreservesPickerQuantity": {
+    "id": "SL-GAP-22",
+    "steps": "1. حدّد صنفًا واحدًا وأدخل كمية ٢ داخل النافذة دون تأكيد الإضافة.\n2. فعّل «عرض الأصناف المختارة» وراجع النتائج.\n3. أوقف الخيار ثم فعّله مرة أخرى.",
+    "expected": "يقتصر العرض المفلتر على الصنف المحدد بكمية ٢. يعود الصنف الآخر عند إلغاء التصفية، وتظل الكمية والهوية دون تكرار عند إعادة تفعيلها."
+  },
+  "Invoice.QuotationTest.selectedOnlyPreservesPickerQuantity": {
+    "id": "SL-GAP-23",
+    "steps": "1. حدّد صنفًا واحدًا وأدخل كمية ٢ داخل النافذة دون تأكيد الإضافة.\n2. فعّل «عرض الأصناف المختارة» وراجع النتائج.\n3. أوقف الخيار ثم فعّله مرة أخرى.",
+    "expected": "يقتصر العرض المفلتر على الصنف المحدد بكمية ٢. يعود الصنف الآخر عند إلغاء التصفية، وتظل الكمية والهوية دون تكرار عند إعادة تفعيلها."
+  },
+  "Invoice.SalesOrderTest.selectedOnlyPreservesPickerQuantity": {
+    "id": "SL-GAP-24",
+    "steps": "1. حدّد صنفًا واحدًا وأدخل كمية ٢ داخل النافذة دون تأكيد الإضافة.\n2. فعّل «عرض الأصناف المختارة» وراجع النتائج.\n3. أوقف الخيار ثم فعّله مرة أخرى.",
+    "expected": "يقتصر العرض المفلتر على الصنف المحدد بكمية ٢. يعود الصنف الآخر عند إلغاء التصفية، وتظل الكمية والهوية دون تكرار عند إعادة تفعيلها."
+  },
+  "Invoice.SalesReturnTest.selectedOnlyPreservesPickerQuantity": {
+    "id": "SL-GAP-25",
+    "steps": "1. حدّد صنفًا واحدًا وأدخل كمية ٢ داخل النافذة دون تأكيد الإضافة.\n2. فعّل «عرض الأصناف المختارة» وراجع النتائج.\n3. أوقف الخيار ثم فعّله مرة أخرى.",
+    "expected": "يقتصر العرض المفلتر على الصنف المحدد بكمية ٢. يعود الصنف الآخر عند إلغاء التصفية، وتظل الكمية والهوية دون تكرار عند إعادة تفعيلها."
+  },
+  "Invoice.UnderReviewCoverageTest.selectedOnlyPreservesPickerQuantity": {
+    "id": "SL-GAP-26",
+    "steps": "1. حدّد صنفًا واحدًا وأدخل كمية ٢ داخل النافذة دون تأكيد الإضافة.\n2. فعّل «عرض الأصناف المختارة» وراجع النتائج.\n3. أوقف الخيار ثم فعّله مرة أخرى.",
+    "expected": "يقتصر العرض المفلتر على الصنف المحدد بكمية ٢. يعود الصنف الآخر عند إلغاء التصفية، وتظل الكمية والهوية دون تكرار عند إعادة تفعيلها."
+  },
+  "Invoice.SalesListCoverageTest.periodShortcutsRestoreListInvoices": {
+    "id": "SL-GAP-27",
+    "steps": "1. افتح اختيار الفترة واختر «آخر 30 يوم» ثم اعرض قائمة الفواتير.\n2. اختر «آخر 7 أيام» وأعد العرض.\n3. أعد اختيار «آخر 30 يوم» ثم كرر العرض.",
+    "expected": "تظهر الفاتورتان أولًا، ثم تظهر الأحدث فقط، ثم تعود الفاتورتان دون تكرار."
+  },
+  "Invoice.SalesReportContentTest.periodShortcutsRestoreSalesReport": {
+    "id": "SL-GAP-28",
+    "steps": "1. افتح اختيار الفترة واختر «آخر 30 يوم» ثم اعرض التقرير التفصيلي.\n2. اختر «آخر 7 أيام» وأعد العرض.\n3. أعد اختيار «آخر 30 يوم» ثم كرر العرض.",
+    "expected": "تظهر الفاتورتان أولًا، ثم تظهر الأحدث فقط، ثم تعود الفاتورتان دون تكرار."
+  },
+  "SpecialSalesTest.BulkInvoiceRangeTest.periodShortcutsRestorePreviewTotals": {
+    "id": "SL-GAP-29",
+    "steps": "1. افتح اختيار الفترة واختر «آخر 30 يوم» ثم عاين التجميع دون ترحيل.\n2. اختر «آخر 7 أيام» وأعد العرض.\n3. أعد اختيار «آخر 30 يوم» ثم كرر العرض.",
+    "expected": "يتغير عدد الفواتير من ٢ إلى ١ ثم ٢ وتساوي مبالغ المعاينة مجموع الفواتير الداخلة في كل فترة."
+  },
+  "Invoice.SalesReportContentTest.summaryAndDetailAgreeAfterDiscount": {
+    "id": "SL-GAP-30",
+    "steps": "1. اعرض التقرير باستخدام «استعراض تفصيلي» واجمع صافي الفاتورتين دون تكرار الأسطر.\n2. احتفظ بنفس شروط البحث واختر «استعراض اجمالي».\n3. قارن القيمتين بالمجموع المستقل.",
+    "expected": "يساوي الصافي في كل عرض مجموع صافي الفاتورتين بعد الخصم، ولا يحتسب الخصم مرتين."
+  },
+  "Invoice.SalesDashboardContentTest.sortNetKeepsDashboardRowsIntact": {
+    "id": "SL-GAP-31",
+    "steps": "1. سجّل هوية كل صف وصافيه.\n2. اضغط عنوان «الصافي» وراجع الترتيب التصاعدي.\n3. اضغط العنوان مرة ثانية وراجع الترتيب التنازلي.",
+    "expected": "يتغير الترتيب عدديًا في الاتجاهين مع ثبات عدد الصفوف وارتباط كل قيمة بصفها."
+  },
+  "Invoice.SalesDashboardContentTest.refreshKeepsSingleSalesChartAndValues": {
+    "id": "SL-GAP-32",
+    "steps": "1. حدّد الرسم الظاهر وسجّل تسميات السلاسل والقيم المتاحة.\n2. أعد تحميل الشاشة وانتظر اكتمال البيانات.\n3. قارن عدد الرسوم والسلاسل والقيم بالعرض الأول.",
+    "expected": "يظهر رسم واحد بمحتوى مرئي في الموضع نفسه، ولا تختفي السلاسل أو تتكرر أو تتغير القيم عند ثبات البيانات."
+  },
+  "SpecialSalesTest.PosDraftTest.creditCustomerSelectorPreservesBasket": {
+    "id": "SL-GAP-33",
+    "steps": "1. اختر «اجل» وتحقق من ظهور حقل العميل.\n2. افتح قائمة العملاء ثم أغلقها دون اختيار عميل.\n3. عد إلى «نقدي» وقارن السلة والصافي بما سبق.",
+    "expected": "يظهر حقل العميل في وضع الآجل، ثم يعود العرض النقدي دون فقد الصنف أو مضاعفة كميته أو تغيير الصافي لنفس الأسعار."
+  },
+  "Invoice.SalesInvoiceCoverageTest.barcodeIgnoresPendingNameSuggestion": {
+    "id": "SL-GAP-34",
+    "steps": "1. اختر «الاسم» واكتب جزءًا من اسم أ حتى تظهر الاقتراحات دون اختيار أي منها.\n2. انتقل إلى «الباركود» وأدخل باركود ب مرة واحدة ثم اضغط مفتاح الإدخال.\n3. عد إلى «الاسم» وراجع السطور.",
+    "expected": "لا ينتج عن التبديل وحده أي سطر. يظهر ب فقط بكمية واحدة، ولا يضاف أ أو يتكرر ب عند إعادة التبديل."
+  },
+  "Invoice.QuotationTest.barcodeIgnoresPendingNameSuggestion": {
+    "id": "SL-GAP-35",
+    "steps": "1. اختر «الاسم» واكتب جزءًا من اسم أ حتى تظهر الاقتراحات دون اختيار أي منها.\n2. انتقل إلى «الباركود» وأدخل باركود ب مرة واحدة ثم اضغط مفتاح الإدخال.\n3. عد إلى «الاسم» وراجع السطور.",
+    "expected": "لا ينتج عن التبديل وحده أي سطر. يظهر ب فقط بكمية واحدة، ولا يضاف أ أو يتكرر ب عند إعادة التبديل."
+  },
+  "Invoice.SalesOrderTest.barcodeIgnoresPendingNameSuggestion": {
+    "id": "SL-GAP-36",
+    "steps": "1. اختر «الاسم» واكتب جزءًا من اسم أ حتى تظهر الاقتراحات دون اختيار أي منها.\n2. انتقل إلى «الباركود» وأدخل باركود ب مرة واحدة ثم اضغط مفتاح الإدخال.\n3. عد إلى «الاسم» وراجع السطور.",
+    "expected": "لا ينتج عن التبديل وحده أي سطر. يظهر ب فقط بكمية واحدة، ولا يضاف أ أو يتكرر ب عند إعادة التبديل."
+  },
+  "Invoice.SalesReturnTest.barcodeIgnoresPendingNameSuggestion": {
+    "id": "SL-GAP-37",
+    "steps": "1. اختر «الاسم» واكتب جزءًا من اسم أ حتى تظهر الاقتراحات دون اختيار أي منها.\n2. انتقل إلى «الباركود» وأدخل باركود ب مرة واحدة ثم اضغط مفتاح الإدخال.\n3. عد إلى «الاسم» وراجع السطور.",
+    "expected": "لا ينتج عن التبديل وحده أي سطر. يظهر ب فقط بكمية واحدة، ولا يضاف أ أو يتكرر ب عند إعادة التبديل."
+  },
+  "Invoice.UnderReviewCoverageTest.barcodeIgnoresPendingNameSuggestion": {
+    "id": "SL-GAP-38",
+    "steps": "1. اختر «الاسم» واكتب جزءًا من اسم أ حتى تظهر الاقتراحات دون اختيار أي منها.\n2. انتقل إلى «الباركود» وأدخل باركود ب مرة واحدة ثم اضغط مفتاح الإدخال.\n3. عد إلى «الاسم» وراجع السطور.",
+    "expected": "لا ينتج عن التبديل وحده أي سطر. يظهر ب فقط بكمية واحدة، ولا يضاف أ أو يتكرر ب عند إعادة التبديل."
+  }
+}

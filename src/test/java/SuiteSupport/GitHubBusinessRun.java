@@ -27,18 +27,70 @@ public final class GitHubBusinessRun {
         return created && !cleaned || blocked ? 2 : result;
     }
 
+    static String suitePath(String input) {
+        // Cost routing selects secrets and a Maven profile before Java starts.
+        if (DesktopGitHubRequest.costSuite(input)) return input;
+        Path project = Path.of("");
+        var paths = new LinkedHashSet<>(SuiteOrganization.entries(project).keySet());
+        StudioHrRun.entries(project).forEach(entry -> paths.add(entry.path()));
+        var selected = new LinkedHashSet<String>();
+        for (String part : input.split("\\|", -1)) {
+            String resolved = resolvePath(project, paths, part);
+            if (input.contains("|")
+                    && !resolved.startsWith("suites/modules/")
+                    && !resolved.startsWith("suites/business/"))
+                throw new IllegalArgumentException("اجمع ملفات الشاشات والموديولات فقط.");
+            selected.add(resolved);
+        }
+        return String.join("|", selected);
+    }
+
+    private static String resolvePath(Path project, Set<String> paths, String input) {
+        String path = input.strip().replace('\\', '/');
+        if (path.startsWith("./")) path = path.substring(2);
+        if (path.startsWith("src/test/resources/"))
+            path = path.substring("src/test/resources/".length());
+        if (path.isBlank() || path.contains("..") || path.startsWith("/"))
+            throw new IllegalArgumentException("اختار ملف XML واحد من دليل التشغيل");
+        String selected =
+                path.contains("/") ? SuiteOrganization.canonicalPath(project, path) : path;
+        var matches =
+                paths.stream()
+                        .filter(
+                                candidate ->
+                                        candidate.equals(selected)
+                                                || (!selected.contains("/")
+                                                        && candidate.endsWith("/" + selected)))
+                        .filter(candidate -> !DesktopGitHubRequest.costSuite(candidate))
+                        .filter(DesktopGitHubRequest::supported)
+                        .filter(
+                                candidate ->
+                                        Files.isRegularFile(
+                                                project.resolve("src/test/resources")
+                                                        .resolve(candidate)))
+                        .toList();
+        if (matches.size() > 1)
+            throw new IllegalArgumentException(
+                    "الاسم مكرر، اكتب المسار الكامل مثل suites/modules/sales/all-testng.xml");
+        if (matches.isEmpty())
+            throw new IllegalArgumentException(
+                    "الملف مش موجود في دليل GitHub للفرع ده، راجع مسار XML");
+        return matches.getFirst();
+    }
+
+    static String failureReason(Throwable failure) {
+        Throwable cause = failure;
+        for (int depth = 0; cause != null && depth < 16; depth++, cause = cause.getCause()) {
+            if (cause instanceof Plugin_ERP.Util.ApiLoginFailure login) return login.getMessage();
+        }
+        return "توقف تجهيز أو تنفيذ التشغيل: " + failure.getClass().getSimpleName();
+    }
+
     static BusinessRunDialog.Selection selection(Map<String, String> env) {
         var options = new JSONObject(required(env, "ERP_RUN_OPTIONS"));
         String level = options.getString("suite");
         if (level.equals("Custom XML")) {
-            String path = options.getString("xml_path");
-            if (!path.startsWith("suites/modules/")
-                    && !path.startsWith("suites/business/")
-                    && !DesktopGitHubRequest.costSuite(path)
-                    && !(StudioHrRun.isHr(path) && DesktopGitHubRequest.supported(path)))
-                throw new IllegalArgumentException(
-                        "Custom XML must select organized ERP screen/module paths");
-            level = "XML:" + path;
+            level = "XML:" + suitePath(options.getString("xml_path"));
         } else if (!Set.of("Smoke", "Sanity", "E2E", "Regression", "Business checks")
                 .contains(level)) throw new IllegalArgumentException("Unsupported suite");
         int workers = requestedWorkers(options.getInt("browsers"));
@@ -108,6 +160,7 @@ public final class GitHubBusinessRun {
         System.setProperty("report.mail.enabled", "false");
         System.setProperty("allure.results.directory", output.resolve("allure-results").toString());
         System.setProperty("allure.report.directory", output.resolve("allure-report").toString());
+        System.setProperty("allure.run.id", runKey);
         if (options.optBoolean("send_mail")
                 && !StudioReportMail.configuration().optBoolean("ready"))
             throw new IllegalStateException(
@@ -179,10 +232,7 @@ public final class GitHubBusinessRun {
             engine.run();
             exit = engine.getStatus() == 0 ? 0 : 1;
         } catch (Exception | AssertionError failure) {
-            String reason =
-                    failure instanceof Plugin_ERP.Util.ApiLoginFailure
-                            ? failure.getMessage()
-                            : "توقف تجهيز أو تنفيذ التشغيل: " + failure.getClass().getSimpleName();
+            String reason = failureReason(failure);
             progress.problem(reason);
             System.err.println(reason);
             System.err.println(
@@ -206,6 +256,7 @@ public final class GitHubBusinessRun {
                 exit = 2;
                 System.err.println("Portable report generation failed; preserve raw results.");
             }
+            Plugin_ERP.Util.Allur.BugReportGenerator.generateSafely();
             Plugin_ERP.Util.RunPerformance.complete(output);
             choice.target().clearSecrets();
             exit =

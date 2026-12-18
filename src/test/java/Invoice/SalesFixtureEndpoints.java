@@ -10,6 +10,7 @@ final class SalesFixtureEndpoints {
                     "ItemTransactions-Sales",
                     "ItemTransactions-Contract",
                     "ConcreteDelivery",
+                    "ItemTransactions-ExchangeOrder",
                     "ItemTransactions-ConcreteSales",
                     "ItemTransactions-Reservations",
                     "Purchases",

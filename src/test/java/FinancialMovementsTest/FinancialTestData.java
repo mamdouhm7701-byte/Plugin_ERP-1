@@ -21,16 +21,16 @@ final class FinancialTestData implements AutoCloseable {
     final TestSupport.FixtureAccountPool accounts = new TestSupport.FixtureAccountPool();
     private final FinancialFixtureDefinitions definitions = new FinancialFixtureDefinitions(this);
     private final String suffix;
-    private final TestSupport.FixtureSession session;
-    private final TestSupport.PendingFixtureWrites pendingWrites;
-    private final List<Record> created = new ArrayList<>();
+    final TestSupport.FixtureSession session;
+    final TestSupport.PendingFixtureWrites pendingWrites;
+    final List<Record> created = new ArrayList<>();
     private final Map<String, Record> fixtures = new LinkedHashMap<>();
 
     FinancialTestData(WebDriver driver) {
         this(driver, UUID.randomUUID().toString().substring(0, 12));
     }
 
-    private FinancialTestData(WebDriver driver, String suffix) {
+    FinancialTestData(WebDriver driver, String suffix) {
         this.suffix = suffix;
         this.driver = driver;
         this.session = new TestSupport.FixtureSession(driver);
@@ -67,82 +67,8 @@ final class FinancialTestData implements AutoCloseable {
                 : scenarioScope + key;
     }
 
-    @SuppressWarnings("unchecked")
     static FinancialTestData resume(WebDriver driver, String suffix) throws java.io.IOException {
-        if (!suffix.matches("[a-f0-9]{8}-[a-f0-9]{3}"))
-            throw new IllegalArgumentException("Invalid fixture journal ID");
-        var data = new FinancialTestData(driver, suffix);
-        var path = java.nio.file.Path.of("target", "financial-fixtures", suffix + ".json");
-        if (java.nio.file.Files.exists(path))
-            for (Object value :
-                    new org.json.JSONArray(TestSupport.FixtureJournals.read(path)).toList()) {
-                var row = (Map<String, Object>) value;
-                data.session.verify(row);
-                String endpoint = (String) row.get("endpoint"), name = (String) row.get("name");
-                if (name == null
-                        || !name.startsWith("QA-FM-")
-                        || !java.util.Set.of(
-                                        "Accounts",
-                                        "Customers",
-                                        "Suppliers",
-                                        "Banks",
-                                        "Safes",
-                                        "PaymentMethods",
-                                        "Expenses",
-                                        "Incomes",
-                                        "DiscountTypes",
-                                        "Agents",
-                                        "Stores",
-                                        "Units",
-                                        "ItemCategories",
-                                        "Items",
-                                        "Purchases",
-                                        "ItemTransactions-Sales",
-                                        "Collections",
-                                        "Payments",
-                                        "IncomeTransactions",
-                                        "ExpenseTransactions",
-                                        "CustomerDiscountTransactions",
-                                        "SupplierDiscountTransactions",
-                                        "TransfersAndSettlements")
-                                .contains(endpoint)
-                        || row.get("id") == null
-                        || !(row.get("values") instanceof Map<?, ?>))
-                    throw new AssertionError("Invalid owned fixture journal record");
-                data.created.add(
-                        new Record(
-                                endpoint,
-                                row.get("id"),
-                                name,
-                                (Map<String, Object>) row.get("values")));
-            }
-        data.pendingWrites.resume(
-                java.util.Set.of(
-                        "Accounts",
-                        "Customers",
-                        "Suppliers",
-                        "Banks",
-                        "Safes",
-                        "PaymentMethods",
-                        "Expenses",
-                        "Incomes",
-                        "DiscountTypes",
-                        "Agents",
-                        "Stores",
-                        "Units",
-                        "ItemCategories",
-                        "Items",
-                        "Purchases",
-                        "ItemTransactions-Sales",
-                        "Collections",
-                        "Payments",
-                        "IncomeTransactions",
-                        "ExpenseTransactions",
-                        "CustomerDiscountTransactions",
-                        "SupplierDiscountTransactions",
-                        "TransfersAndSettlements"),
-                "QA-FM-");
-        return data;
+        return FinancialFixtureResume.resume(driver, suffix);
     }
 
     static Map<String, Object> fields(Object... pairs) {

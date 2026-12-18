@@ -7,7 +7,7 @@
       "module": "ملفات التشغيل الرئيسية",
       "kind": "مستوى تشغيل",
       "activities": [],
-      "count": 1459,
+      "count": 1557,
       "methods": [
         "CoverageTest.AccountGroupFilterValuesTest#clearingFilterRestoresBothOwnedGroups",
         "CoverageTest.AccountGroupFilterValuesTest#codeFilterReturnsOnlyMatchingGroup",
@@ -51,6 +51,12 @@
         "CoverageTest.CarColorsListValuesTest#exactNameSearchShowsOnlySelectedRecord",
         "CoverageTest.CarColorsListValuesTest#listMatchesBothOwnedNamesAndCodes",
         "CoverageTest.CarColorsListValuesTest#missingNameSearchReturnsNoRecords",
+        "CoverageTest.CarShowroomCatalogueTest#carColorsEndpointIsReadableAndBlockedMastersAreNotMarkedPassed",
+        "CoverageTest.CarShowroomCatalogueTest#concreteCarsMasterMountsOnShowroomWithoutChassisSaleColumns",
+        "CoverageTest.CarShowroomCatalogueTest#salesReportsIncludeCarSalesMovementFilters",
+        "CoverageTest.CarShowroomCatalogueTest#showroomMenuShowsColorsAndRecordsBlockedMasterLinks",
+        "CoverageTest.CarShowroomDocumentColumnsTest#documentShowsChassisColumnsOnlyWhenTheScreenUsesVehicleIdentity",
+        "CoverageTest.CarShowroomDocumentColumnsTest#masterFormsOpenWithoutSaving",
         "CoverageTest.CarTypesCoverageTest#abandoningFormDoesNotSave",
         "CoverageTest.CarTypesCoverageTest#cancelDeletionKeepsOwnedRecord",
         "CoverageTest.CarTypesCoverageTest#cancelEditingKeepsOriginalNamesAndStoredDetails",
@@ -189,7 +195,12 @@
         "CoverageTest.MediatorSystemListValuesTest#exactNameSearchShowsOnlySelectedRecord",
         "CoverageTest.MediatorSystemListValuesTest#listMatchesBothOwnedNamesAndCodes",
         "CoverageTest.MediatorSystemListValuesTest#missingNameSearchReturnsNoRecords",
+        "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenBranchesDashboardOrReadApi",
+        "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenCarColorsOrReadApi",
+        "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenCustomersOrReadApi",
         "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenProtectedRouteOrReadApi",
+        "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenUsersDashboardOrReadApi",
+        "CoverageTest.PermissionsCoverageTest#unauthenticatedCustomersRouteRequiresLogin",
         "CoverageTest.PermissionsCoverageTest#unauthenticatedDirectRouteRequiresLogin",
         "CoverageTest.ReportNavigationCoverageTest#reportCatalogueHasVisibleDestinations",
         "CoverageTest.SnaPosConfigurationReadbackTest#fetchAndSaveAvailabilityMatchesSelectedIntegrationAndMappings",
@@ -223,6 +234,10 @@
         "CoverageTest.TaxTypesListValuesTest#exactNameSearchShowsOnlySelectedRecord",
         "CoverageTest.TaxTypesListValuesTest#listMatchesBothOwnedNamesAndCodes",
         "CoverageTest.TaxTypesListValuesTest#missingNameSearchReturnsNoRecords",
+        "CoverageTest.UsersAndAgentsDashboardContentTest#agentsTypeShowsReceiptsCardAndKeepsInvoiceValue",
+        "CoverageTest.UsersAndAgentsDashboardContentTest#savedInvoiceAverageMatchesIndependentQuantityAndValue",
+        "CoverageTest.UsersAndAgentsDashboardContentTest#savedInvoiceIncreasesUserInvoiceQuantityAndValue",
+        "CoverageTest.UsersAndAgentsDashboardContentTest#yesterdayRangeExcludesTodaysInvoiceThenCurrentYearRestoresIt",
         "CoverageTest.UsersCoverageTest#createsLimitedUserAndReadsBack",
         "CoverageTest.UsersCoverageTest#invalidUserNameCannotSave",
         "CoverageTest.UsersCoverageTest#leavingFormDoesNotCreateAccount",
@@ -549,18 +564,43 @@
         "Invoice.AdvanceConsumptionReportContentTest#laterStartDateExcludesPreviouslyVisibleCashOrder",
         "Invoice.AnalyticalStockMovementReportContentTest#changingStoreExcludesPreviouslyVisibleSaleWithoutChangingBalances",
         "Invoice.AnalyticalStockMovementReportContentTest#stockMovementReportMatchesSavedSaleAndKnownRemainingBalance",
+        "Invoice.BranchesDashboardContentTest#currentBranchFilterKeepsOwnedItemSales",
+        "Invoice.BranchesDashboardContentTest#ownedAgentAppearsWithIndependentSalesNet",
+        "Invoice.BranchesDashboardContentTest#ownedItemAppearsWithIndependentSalesValue",
+        "Invoice.CarShowroomReportContentTest#ownedChassisPurchaseReportMatchesSerialColorDateInvoiceAndPrice",
+        "Invoice.CarShowroomReportContentTest#ownedUnsoldChassisBalanceReportMatchesSerialColorAndNewStatus",
         "Invoice.CarShowroomSalesTest#chassisInvoiceMatchesOwnedSalesListFilters",
         "Invoice.CarShowroomSalesTest#chassisSaleCollectionEditDeleteAndFinalPaymentPreserveCarStock",
         "Invoice.CarShowroomSalesTest#linkedReturnRestoresExactSoldChassisColorAndStock",
         "Invoice.CarShowroomSalesTest#ownedChassisSalesReportMatchesSerialColorDateInvoicePriceAndTotals",
         "Invoice.CarShowroomSalesTest#sellsOwnedChassisAndPreservesItsColorAndStockIdentity",
+        "Invoice.ConcreteBlockSystemTest#concreteBranchFormShowsUncheckedBlockSystemFlag",
+        "Invoice.ConcreteBlockSystemTest#defaultConcreteInvoiceUsesDeliveryOrders",
+        "Invoice.ConcreteBlockSystemTest#enabledBlockSystemRejectsExchangeSaveWithoutCustomer",
+        "Invoice.ConcreteBlockSystemTest#enabledBlockSystemShowsCustomerAndMixFieldsOnExchangeOrder",
+        "Invoice.ConcreteBlockSystemTest#enabledBlockSystemSwitchesInvoiceSourceToExchangeOrders",
+        "Invoice.ConcreteBlockSystemTest#restoredBlockSystemReturnsDeliveryOrderInvoiceSource",
+        "Invoice.ConcreteDashboardContentTest#dashboardShowsSourceTitlesAndDriverColumns",
+        "Invoice.ConcreteDashboardContentTest#ownedDeliveryIncreasesTodaysDailyProduction",
+        "Invoice.ConcreteDashboardQuantityTest#driverRangeOutsideDeliveryHidesOwnedDriverThenRestoredRangeShowsIt",
+        "Invoice.ConcreteDashboardQuantityTest#otherCustomerHidesOwnedProjectThenOwnedCustomerShowsIt",
+        "Invoice.ConcreteDashboardQuantityTest#ownedDeliveryIncreasesCurrentMonthProduction",
+        "Invoice.ConcreteDashboardQuantityTest#ownedDriverAppearsWithDeliveredMetersAndOnePermit",
+        "Invoice.ConcreteDashboardQuantityTest#ownedItemAppearsInCurrentMonthRawMaterialConsumption",
+        "Invoice.ConcreteDashboardQuantityTest#selectedCustomerShowsOwnedProjectReservedAndConsumedQuantities",
         "Invoice.ConcreteOperationalReportTest#ownedDeliveryReportsKeepQuantityIdentityAndCountsAfterBilling",
         "Invoice.ConcreteReservationReportTest#renderedReservationMatchesOwnedQuantityAndValue",
         "Invoice.ConcreteStockJourneyTest#deliveryConsumesOwnedStockWhenSaved",
         "Invoice.ConcreteStockJourneyTest#directConcreteInvoiceDoesNotConsumeStock",
         "Invoice.ConcreteStockJourneyTest#reservationLeavesStockUnchangedAndAppearsInDeliveryPicker",
+        "Invoice.ConstructionContractContentTest#additionalItemsTypeSavesOwnedContractWithoutStockImpact",
+        "Invoice.ConstructionContractContentTest#constructionInvoiceShowsGuaranteeDiscountAndHidesDisabledAdvanceDiscount",
+        "Invoice.ConstructionContractContentTest#contractFormShowsTypeOptionsWithoutPaymentChoice",
+        "Invoice.ConstructionContractContentTest#contractListFilterIsolatesOwnedContractFromSalesInvoice",
+        "Invoice.ConstructionContractContentTest#nativeListConversionOpensOwnedContractAsCreditInvoice",
         "Invoice.ConstructionContractConversionTest#additionalTermsEditUnbilledContractAndCarryIntoItsInvoice",
         "Invoice.ConstructionContractConversionTest#billsOwnedContractPartiallyOrInFullWithoutDuplicatingQuantities",
+        "Invoice.ConstructionContractGuaranteeDiscountTest#netBasedGuaranteeDiscountKeepsVatAndReducesIndependentNet",
         "Invoice.ConstructionContractLifecycleTest#deletesOnlyOwnedUnlinkedContract",
         "Invoice.ConstructionContractLifecycleTest#editsLinkedContractWithoutRewritingItsInvoice",
         "Invoice.ConstructionContractTest#savesOwnedContractAndReadsBackExactRecipe",
@@ -626,7 +666,10 @@
         "Invoice.PlanningProgressReportContentTest#unconvertedQuotationShowsOriginalAndRemainingWithZeroSold",
         "Invoice.PlanningProgressReportContentTest#unexecutedSalesOrderShowsOriginalAndRemainingWithZeroSold",
         "Invoice.PostingCoverageTest#postsAndUnpostsOnlyCapturedOwnedInvoice",
+        "Invoice.QuotationTest#barcodeIgnoresPendingNameSuggestion",
         "Invoice.QuotationTest#cashDocumentUsesOwnedPayment",
+        "Invoice.QuotationTest#closingPickerKeepsUnsavedLine",
+        "Invoice.QuotationTest#combinedPickerNamesRequireSameItem",
         "Invoice.QuotationTest#emptyDocumentCannotSave",
         "Invoice.QuotationTest#fixedDiscountRecalculates",
         "Invoice.QuotationTest#fractionalQuantityPersists",
@@ -645,6 +688,7 @@
         "Invoice.QuotationTest#savesOwnedItemByBarcode",
         "Invoice.QuotationTest#savesOwnedItemByName",
         "Invoice.QuotationTest#savesOwnedItemFromPicker",
+        "Invoice.QuotationTest#selectedOnlyPreservesPickerQuantity",
         "Invoice.QuotationTest#twoOwnedItemsPersist",
         "Invoice.QuotationTest#unicodeNotesPersist",
         "Invoice.QuotationTest#zeroQuantityCannotSave",
@@ -664,8 +708,12 @@
         "Invoice.SalesCreateSheetTest#tenSufficientLinesSaveUnderErrorPolicy",
         "Invoice.SalesCreateSourceTest#partialThenFullSourceConsumptionLeavesNoQuantityForAnotherInvoice",
         "Invoice.SalesCreateWarehouseTest#selectedWarehouseUsesItsOwnBalanceAndLeavesTheOtherStoreUnchanged",
+        "Invoice.SalesDashboardContentTest#refreshKeepsSingleSalesChartAndValues",
         "Invoice.SalesDashboardContentTest#savedInvoiceContributesItsIndependentNetToSalesDashboard",
         "Invoice.SalesDashboardContentTest#savedInvoiceDoesNotInflateOtherSalesDocumentCards",
+        "Invoice.SalesDashboardContentTest#sortNetKeepsDashboardRowsIntact",
+        "Invoice.SalesDashboardReturnContentTest#savedReturnContributesItsIndependentNetToReturnCard",
+        "Invoice.SalesDashboardReturnContentTest#savedReturnDoesNotInflateSalesCard",
         "Invoice.SalesEndToEndTest#cancelledReturnDoesNotPostBeforeTheConfirmedReturn",
         "Invoice.SalesEndToEndTest#fractionalSaleThenReturnRestoresExactBalances",
         "Invoice.SalesEndToEndTest#invoiceThenLinkedReturnRestoresStockAndCustomerBalance",
@@ -673,7 +721,11 @@
         "Invoice.SalesEndToEndTest#saleThenTwoPartialReturnsRestoreOriginalBalances",
         "Invoice.SalesFinalRoundingTest#savedInvoiceRoundsFinalNetWithoutRoundingEveryInput",
         "Invoice.SalesInvoiceCoverageTest#barcodeApiFallbackAddsOwnedItemAbsentFromCache",
+        "Invoice.SalesInvoiceCoverageTest#barcodeIgnoresPendingNameSuggestion",
+        "Invoice.SalesInvoiceCoverageTest#cancelAttachmentKeepsDraft",
         "Invoice.SalesInvoiceCoverageTest#cashDocumentUsesOwnedPayment",
+        "Invoice.SalesInvoiceCoverageTest#closingPickerKeepsUnsavedLine",
+        "Invoice.SalesInvoiceCoverageTest#combinedPickerNamesRequireSameItem",
         "Invoice.SalesInvoiceCoverageTest#emptyDocumentCannotSave",
         "Invoice.SalesInvoiceCoverageTest#fixedDiscountRecalculates",
         "Invoice.SalesInvoiceCoverageTest#fractionalQuantityPersists",
@@ -693,6 +745,8 @@
         "Invoice.SalesInvoiceCoverageTest#savesOwnedItemByBarcode",
         "Invoice.SalesInvoiceCoverageTest#savesOwnedItemByName",
         "Invoice.SalesInvoiceCoverageTest#savesOwnedItemFromPicker",
+        "Invoice.SalesInvoiceCoverageTest#selectedOnlyPreservesPickerQuantity",
+        "Invoice.SalesInvoiceCoverageTest#switchingPaymentRestoresSafe",
         "Invoice.SalesInvoiceCoverageTest#twoOwnedItemsPersist",
         "Invoice.SalesInvoiceCoverageTest#unicodeNotesPersist",
         "Invoice.SalesInvoiceCoverageTest#zeroQuantityCannotSave",
@@ -710,9 +764,12 @@
         "Invoice.SalesListCoverageTest#exportsOwnFilteredListToPdf",
         "Invoice.SalesListCoverageTest#invoiceWithoutAttachmentShowsEmptyFolder",
         "Invoice.SalesListCoverageTest#notesFilterFindsOwnedDocument",
+        "Invoice.SalesListCoverageTest#orderNumberAndCodeRecoverAfterConflict",
         "Invoice.SalesListCoverageTest#ownCustomerFilterReturnsOnlyOwnDocuments",
         "Invoice.SalesListCoverageTest#ownedAgentFilterKeepsOnlyOwnDocuments",
         "Invoice.SalesListCoverageTest#paymentStatusesMatchOwnedAmounts",
+        "Invoice.SalesListCoverageTest#periodShortcutsRestoreListInvoices",
+        "Invoice.SalesListCoverageTest#phoneAndCodeRecoverAfterConflict",
         "Invoice.SalesListCoverageTest#previewOpensTheSelectedOwnedInvoice",
         "Invoice.SalesListCoverageTest#printActionShowsTheSelectedOwnedInvoice",
         "Invoice.SalesListCoverageTest#returnActionKeepsTheSelectedInvoiceAsSource",
@@ -720,8 +777,11 @@
         "Invoice.SalesListCoverageTest#sortingCodeKeepsOwnedRecords",
         "Invoice.SalesListCoverageTest#unmatchedCodeShowsNoOwnDocuments",
         "Invoice.SalesNetBasedDraftTest#movementDiscountAndVatMatchIndependentRecipe",
+        "Invoice.SalesOrderTest#barcodeIgnoresPendingNameSuggestion",
         "Invoice.SalesOrderTest#cashDocumentUsesOwnedPayment",
         "Invoice.SalesOrderTest#cashOrderRecordsCustomerAdvanceWithoutStockMovement",
+        "Invoice.SalesOrderTest#closingPickerKeepsUnsavedLine",
+        "Invoice.SalesOrderTest#combinedPickerNamesRequireSameItem",
         "Invoice.SalesOrderTest#creditOrderDoesNotChangeCustomerBalance",
         "Invoice.SalesOrderTest#emptyDocumentCannotSave",
         "Invoice.SalesOrderTest#fixedDiscountRecalculates",
@@ -741,6 +801,7 @@
         "Invoice.SalesOrderTest#savesOwnedItemByBarcode",
         "Invoice.SalesOrderTest#savesOwnedItemByName",
         "Invoice.SalesOrderTest#savesOwnedItemFromPicker",
+        "Invoice.SalesOrderTest#selectedOnlyPreservesPickerQuantity",
         "Invoice.SalesOrderTest#twoOwnedItemsPersist",
         "Invoice.SalesOrderTest#unicodeNotesPersist",
         "Invoice.SalesOrderTest#zeroQuantityCannotSave",
@@ -758,8 +819,15 @@
         "Invoice.SalesRelatedReportContentTest#invoiceDebtReportMatchesCustomerAgentDatesAndUnpaidAmounts",
         "Invoice.SalesRelatedReportContentTest#itemSalesReportMatchesInvoiceIdentityQuantityTaxAndNet",
         "Invoice.SalesReportContentTest#filteredReportMatchesOwnedInvoiceAndIndependentTotals",
+        "Invoice.SalesReportContentTest#periodShortcutsRestoreSalesReport",
         "Invoice.SalesReportContentTest#profitReportRetainsSaleTimeCostAfterCurrentCostChanges",
+        "Invoice.SalesReportContentTest#reselectSalesTypePreservesFilteredDetail",
+        "Invoice.SalesReportContentTest#summaryAndDetailAgreeAfterDiscount",
+        "Invoice.SalesReturnTest#barcodeIgnoresPendingNameSuggestion",
+        "Invoice.SalesReturnTest#cancelAttachmentKeepsDraft",
         "Invoice.SalesReturnTest#cashDocumentUsesOwnedPayment",
+        "Invoice.SalesReturnTest#closingPickerKeepsUnsavedLine",
+        "Invoice.SalesReturnTest#combinedPickerNamesRequireSameItem",
         "Invoice.SalesReturnTest#emptyDocumentCannotSave",
         "Invoice.SalesReturnTest#fixedDiscountRecalculates",
         "Invoice.SalesReturnTest#fractionalQuantityPersists",
@@ -778,6 +846,8 @@
         "Invoice.SalesReturnTest#savesOwnedItemByBarcode",
         "Invoice.SalesReturnTest#savesOwnedItemByName",
         "Invoice.SalesReturnTest#savesOwnedItemFromPicker",
+        "Invoice.SalesReturnTest#selectedOnlyPreservesPickerQuantity",
+        "Invoice.SalesReturnTest#switchingPaymentRestoresSafe",
         "Invoice.SalesReturnTest#twoOwnedItemsPersist",
         "Invoice.SalesReturnTest#unicodeNotesPersist",
         "Invoice.SalesReturnTest#zeroQuantityCannotSave",
@@ -793,9 +863,15 @@
         "Invoice.StockReportContentTest#changingStoreReplacesPrimaryItemWithOtherStoresKnownBalance",
         "Invoice.StockReportContentTest#stockReportMatchesKnownBalanceAndValuationAndExcludesOtherStore",
         "Invoice.StocktakingAccountingTest#postedSaleMatchesIndependentPeriodicOrContinuousJournal",
+        "Invoice.UnderReviewCoverageTest#barcodeIgnoresPendingNameSuggestion",
+        "Invoice.UnderReviewCoverageTest#cancelAttachmentKeepsDraft",
+        "Invoice.UnderReviewCoverageTest#closingPickerKeepsUnsavedLine",
+        "Invoice.UnderReviewCoverageTest#combinedPickerNamesRequireSameItem",
         "Invoice.UnderReviewCoverageTest#leavingNewFormDoesNotCreateDocument",
         "Invoice.UnderReviewCoverageTest#reopensSavedDocumentByCapturedId",
         "Invoice.UnderReviewCoverageTest#savesUnderReviewWithoutPostingInventory",
+        "Invoice.UnderReviewCoverageTest#selectedOnlyPreservesPickerQuantity",
+        "Invoice.UnderReviewCoverageTest#switchingPaymentRestoresSafe",
         "Invoice.UnderReviewCoverageTest#zeroQuantityCannotPersist",
         "Plugin_ERP.Tests.LoginTest.BasicDataTest.AreaTest#AR_001_AreaListStructureIsDisplayed",
         "Plugin_ERP.Tests.LoginTest.BasicDataTest.AreaTest#AR_002_AreaCreationFormControlsAreDisplayed",
@@ -1043,6 +1119,8 @@
         "ProductsTest.UnitTest#PR_SearchAndReset",
         "Purches.PurchaseDashboardContentTest#savedInvoiceContributesItsIndependentNetToPurchaseDashboard",
         "Purches.PurchaseDashboardContentTest#savedInvoiceDoesNotInflateOtherPurchaseDocumentCards",
+        "Purches.PurchaseDashboardReturnContentTest#savedReturnContributesItsIndependentNetToReturnCard",
+        "Purches.PurchaseDashboardReturnContentTest#savedReturnDoesNotInflatePurchaseCard",
         "Purches.PurchaseDocumentListValuesTest#savedCreditDocumentMatchesItsVisibleRowStockAndSupplierEffect",
         "Purches.PurchaseEndToEndTest#editedInvoiceThenReturnUsesUpdatedQuantityAndValue",
         "Purches.PurchaseEndToEndTest#fractionalPurchaseThenLinkedReturnRestoresBalances",
@@ -1156,6 +1234,18 @@
         "SpecialSalesTest.BulkInvoicePreviewContentTest#emptyRangeClearsPreviousTotalsAndRestoredRangeRecalculates",
         "SpecialSalesTest.BulkInvoicePreviewContentTest#exactCodeIncludesOnlySelectedOwnedInvoice",
         "SpecialSalesTest.BulkInvoicePreviewContentTest#inclusiveCodeRangeSumsBothOwnedInvoices",
+        "SpecialSalesTest.BulkInvoiceRangeTest#changingOnlyLowerCodeExcludesFirstInvoice",
+        "SpecialSalesTest.BulkInvoiceRangeTest#periodShortcutsRestorePreviewTotals",
+        "SpecialSalesTest.KitchenOrdersBoardIdentityTest#completedSearchKeepsOwnedCodeAndHidesComparison",
+        "SpecialSalesTest.KitchenOrdersBoardIdentityTest#ownedDeliveryOrderShowsDeliveryLabelWithoutTable",
+        "SpecialSalesTest.KitchenOrdersBoardIdentityTest#ownedInternalCardShowsSavedNotes",
+        "SpecialSalesTest.KitchenOrdersBoardTest#closingOwnedOrderLeavesComparisonOrderOpen",
+        "SpecialSalesTest.KitchenOrdersBoardTest#completedInvoicesShowClosedOwnedOrderForTodayOnly",
+        "SpecialSalesTest.KitchenOrdersBoardTest#completedTableFilterKeepsOwnedInternalAndHidesExternal",
+        "SpecialSalesTest.KitchenOrdersBoardTest#hidingCompletedLinesHidesOwnedCardAndKeepsComparison",
+        "SpecialSalesTest.KitchenOrdersBoardTest#ownedCategoryFilterKeepsOwnedOrderAndHidesOtherCategory",
+        "SpecialSalesTest.KitchenOrdersBoardTest#ownedInternalAndExternalOrdersStayOnSeparateCards",
+        "SpecialSalesTest.KitchenOrdersBoardTest#reopeningOwnedClosedOrderReturnsItToTheBoard",
         "SpecialSalesTest.KitchenOrdersCoverageTest#preparesDeliversAndClosesOnlyOwnedOrder",
         "SpecialSalesTest.PointCustomerReportContentTest#codeAndPhoneMatchContactIdentityDateNotesAndInvoiceAmounts",
         "SpecialSalesTest.PointCustomerReportContentTest#conflictingPhoneAndInvoiceCodeExcludeBothContactRows",
@@ -1175,9 +1265,12 @@
         "SpecialSalesTest.PointOfSaleTest#savesAndPrintsOneInvoice",
         "SpecialSalesTest.PointOfSaleTest#savesCashWithOwnedPayment",
         "SpecialSalesTest.PointOfSaleTest#savesCreditAndDeductsStock",
+        "SpecialSalesTest.PosDraftTest#closingInvoiceBrowserKeepsUnsavedBasket",
+        "SpecialSalesTest.PosDraftTest#creditCustomerSelectorPreservesBasket",
         "SpecialSalesTest.PosInvoiceTaxReviewTest#reviewSpecialInvoice",
         "SpecialSalesTest.RestaurantAdditionalTaxBoundaryTest#savedBoundaryAndFractionalTotalsMatchIndependentRecipe",
         "SpecialSalesTest.RestaurantAdditionalTaxOrderTest#savedOrderPreservesAdditionalTaxAndDeductsStockOnce",
+        "SpecialSalesTest.RestaurantAdditionalTaxReportContentTest#ownedClosedInvoiceMatchesIndependentAdditionalTaxAmounts",
         "SpecialSalesTest.RestaurantAdditionalTaxReturnTest#linkedReturnRefundsOriginalAdditionalTaxAndVat",
         "SpecialSalesTest.RestaurantAdditionalTaxSmokeTest#discountPrecedesAdditionalTax",
         "SpecialSalesTest.RestaurantAdditionalTaxSmokeTest#mixedItemsExcludeNonSubjectItemFromAdditionalTax",
@@ -1428,6 +1521,11 @@
         "StoreTest.TransferAcceptanceCoverageTest#codeFilterShowsOnlyOwnedTransferWithCorrectStores",
         "StoreTest.TransferAcceptanceCoverageTest#missingCodeRemovesPreviouslyVisibleTransfer",
         "StoreTest.TransferAcceptanceCoverageTest#ownedPreviewMatchesSavedIdentityNotesAndStores",
+        "StoreTest.TransferAcceptanceCoverageTest#sourceStoreFilterShowsOwnedTransfersFromThatStore",
+        "StoreTest.TransferAcceptanceCoverageTest#unrelatedDestinationStoreFilterHidesOwnedTransfers",
+        "StoreTest.TransferAcceptanceDecisionTest#acceptingOwnedPendingTransferMovesStockToDestination",
+        "StoreTest.TransferAcceptanceDecisionTest#pendingStatusFilterShowsOwnedTransferBeforeDecision",
+        "StoreTest.TransferAcceptanceDecisionTest#rejectingOwnedPendingTransferKeepsOriginalStoreBalances",
         "StoreTest.WarehouseEndToEndTest#SM_CancelCreation",
         "StoreTest.WarehouseEndToEndTest#SM_CancelDelete",
         "StoreTest.WarehouseEndToEndTest#SM_CancelEdit",
@@ -1470,7 +1568,7 @@
         "SuiteSupport.BusinessProfileVerificationTest#selectedBranchRetainsRequestedPolicies"
       ],
       "intentionalNotExecutedCount": 1,
-      "defaultRunnableMethodCount": 1445
+      "defaultRunnableMethodCount": 1556
     },
     {
       "path": "suites/levels/e2e-testng.xml",
@@ -1649,6 +1747,64 @@
       ]
     },
     {
+      "path": "suites/business/carshowroom/car-showroom-catalogue-testng.xml",
+      "label": "CarShowroomCatalogueTest",
+      "module": "بيزنس معرض السيارات",
+      "kind": "شاشة",
+      "activities": [
+        "CarShowroom"
+      ],
+      "count": 4,
+      "methods": [
+        "CoverageTest.CarShowroomCatalogueTest#carColorsEndpointIsReadableAndBlockedMastersAreNotMarkedPassed",
+        "CoverageTest.CarShowroomCatalogueTest#concreteCarsMasterMountsOnShowroomWithoutChassisSaleColumns",
+        "CoverageTest.CarShowroomCatalogueTest#salesReportsIncludeCarSalesMovementFilters",
+        "CoverageTest.CarShowroomCatalogueTest#showroomMenuShowsColorsAndRecordsBlockedMasterLinks"
+      ],
+      "examples": [
+        "معرض السيارات — نقاط الألوان والأنواع والضرائب",
+        "معرض السيارات — شاشة السيارات ذات رقم اللوحة",
+        "معرض السيارات — تقرير حركة مبيعات السيارات",
+        "معرض السيارات — قائمة البيانات الأساسية"
+      ]
+    },
+    {
+      "path": "suites/business/carshowroom/car-showroom-document-columns-testng.xml",
+      "label": "CarShowroomDocumentColumnsTest",
+      "module": "بيزنس معرض السيارات",
+      "kind": "شاشة",
+      "activities": [
+        "CarShowroom"
+      ],
+      "count": 2,
+      "methods": [
+        "CoverageTest.CarShowroomDocumentColumnsTest#documentShowsChassisColumnsOnlyWhenTheScreenUsesVehicleIdentity",
+        "CoverageTest.CarShowroomDocumentColumnsTest#masterFormsOpenWithoutSaving"
+      ],
+      "examples": [
+        "مستندات المعرض — أعمدة الشاسيه",
+        "معرض السيارات — فتح نماذج البيانات دون حفظ"
+      ]
+    },
+    {
+      "path": "suites/business/carshowroom/car-showroom-report-content-testng.xml",
+      "label": "تقارير مشتريات وأرصدة السيارات",
+      "module": "بيزنس معرض السيارات",
+      "kind": "شاشة",
+      "activities": [
+        "CarShowroom"
+      ],
+      "count": 2,
+      "methods": [
+        "Invoice.CarShowroomReportContentTest#ownedChassisPurchaseReportMatchesSerialColorDateInvoiceAndPrice",
+        "Invoice.CarShowroomReportContentTest#ownedUnsoldChassisBalanceReportMatchesSerialColorAndNewStatus"
+      ],
+      "examples": [
+        "تقرير مشتريات السيارات يطابق الشاسيه المستلم وسعر الشراء",
+        "تقرير أرصدة السيارات يطابق الشاسيه غير المباع ولونه"
+      ]
+    },
+    {
       "path": "suites/business/carshowroom/car-showroom-sales-testng.xml",
       "label": "فاتورة مبيعات السيارات",
       "module": "بيزنس معرض السيارات",
@@ -1817,6 +1973,32 @@
       ]
     },
     {
+      "path": "suites/business/concrete/concrete-block-system-testng.xml",
+      "label": "تفعيل نظام بلوك",
+      "module": "بيزنس الخرسانة",
+      "kind": "شاشة",
+      "activities": [
+        "Concrete"
+      ],
+      "count": 6,
+      "methods": [
+        "Invoice.ConcreteBlockSystemTest#concreteBranchFormShowsUncheckedBlockSystemFlag",
+        "Invoice.ConcreteBlockSystemTest#defaultConcreteInvoiceUsesDeliveryOrders",
+        "Invoice.ConcreteBlockSystemTest#enabledBlockSystemRejectsExchangeSaveWithoutCustomer",
+        "Invoice.ConcreteBlockSystemTest#enabledBlockSystemShowsCustomerAndMixFieldsOnExchangeOrder",
+        "Invoice.ConcreteBlockSystemTest#enabledBlockSystemSwitchesInvoiceSourceToExchangeOrders",
+        "Invoice.ConcreteBlockSystemTest#restoredBlockSystemReturnsDeliveryOrderInvoiceSource"
+      ],
+      "examples": [
+        "نظام البلوك — ظهور العلم غير مفعّل على فرع الخرسانة",
+        "نظام البلوك — فاتورة الخرسانة تستخدم أذونات التسليم افتراضيًا",
+        "نظام البلوك — رفض إذن الصرف بدون عميل",
+        "نظام البلوك — إذن الصرف يظهر العميل وحقول الخلطة",
+        "نظام البلوك — تفعيل العلم يحوّل المصدر إلى أذونات الصرف",
+        "نظام البلوك — إعادة الإيقاف تعيد أذونات التسليم"
+      ]
+    },
+    {
       "path": "suites/business/concrete/concrete-cars-testng.xml",
       "label": "سيارات الخرسانة",
       "module": "بيزنس الخرسانة",
@@ -1853,6 +2035,50 @@
         "السيارات: إلغاء التعديل يحتفظ بالبيانات الأصلية",
         "السيارات: حذف سجل لا يؤثر على سجل آخر",
         "السيارات: إضافة سجل جديد ومطابقة بياناته"
+      ]
+    },
+    {
+      "path": "suites/business/concrete/concrete-dashboard-content-testng.xml",
+      "label": "ConcreteDashboardContentTest",
+      "module": "بيزنس الخرسانة",
+      "kind": "شاشة",
+      "activities": [
+        "Concrete"
+      ],
+      "count": 2,
+      "methods": [
+        "Invoice.ConcreteDashboardContentTest#dashboardShowsSourceTitlesAndDriverColumns",
+        "Invoice.ConcreteDashboardContentTest#ownedDeliveryIncreasesTodaysDailyProduction"
+      ],
+      "examples": [
+        "إحصائيات الخرسانة — عناوين المصدر وأعمدة السائقين",
+        "إحصائيات الخرسانة — إذن التسليم يزيد إنتاج اليوم"
+      ]
+    },
+    {
+      "path": "suites/business/concrete/concrete-dashboard-quantity-testng.xml",
+      "label": "ConcreteDashboardQuantityTest",
+      "module": "بيزنس الخرسانة",
+      "kind": "شاشة",
+      "activities": [
+        "Concrete"
+      ],
+      "count": 6,
+      "methods": [
+        "Invoice.ConcreteDashboardQuantityTest#driverRangeOutsideDeliveryHidesOwnedDriverThenRestoredRangeShowsIt",
+        "Invoice.ConcreteDashboardQuantityTest#otherCustomerHidesOwnedProjectThenOwnedCustomerShowsIt",
+        "Invoice.ConcreteDashboardQuantityTest#ownedDeliveryIncreasesCurrentMonthProduction",
+        "Invoice.ConcreteDashboardQuantityTest#ownedDriverAppearsWithDeliveredMetersAndOnePermit",
+        "Invoice.ConcreteDashboardQuantityTest#ownedItemAppearsInCurrentMonthRawMaterialConsumption",
+        "Invoice.ConcreteDashboardQuantityTest#selectedCustomerShowsOwnedProjectReservedAndConsumedQuantities"
+      ],
+      "examples": [
+        "إحصائيات الخرسانة — فترة السائقين",
+        "إحصائيات الخرسانة — تبديل عميل موقف المشاريع",
+        "إحصائيات الخرسانة — إذن التسليم يزيد إنتاج الشهر",
+        "إحصائيات الخرسانة — السائق المملوك بعد التسليم",
+        "إحصائيات الخرسانة — استهلاك الخامة للشهر الحالي",
+        "إحصائيات الخرسانة — موقف مشروع العميل"
       ]
     },
     {
@@ -2044,20 +2270,77 @@
       "activities": [
         "Construction"
       ],
-      "count": 5,
+      "count": 11,
       "methods": [
+        "Invoice.ConstructionContractContentTest#additionalItemsTypeSavesOwnedContractWithoutStockImpact",
+        "Invoice.ConstructionContractContentTest#constructionInvoiceShowsGuaranteeDiscountAndHidesDisabledAdvanceDiscount",
+        "Invoice.ConstructionContractContentTest#contractFormShowsTypeOptionsWithoutPaymentChoice",
+        "Invoice.ConstructionContractContentTest#contractListFilterIsolatesOwnedContractFromSalesInvoice",
+        "Invoice.ConstructionContractContentTest#nativeListConversionOpensOwnedContractAsCreditInvoice",
         "Invoice.ConstructionContractConversionTest#additionalTermsEditUnbilledContractAndCarryIntoItsInvoice",
         "Invoice.ConstructionContractConversionTest#billsOwnedContractPartiallyOrInFullWithoutDuplicatingQuantities",
+        "Invoice.ConstructionContractGuaranteeDiscountTest#netBasedGuaranteeDiscountKeepsVatAndReducesIndependentNet",
         "Invoice.ConstructionContractLifecycleTest#deletesOnlyOwnedUnlinkedContract",
         "Invoice.ConstructionContractLifecycleTest#editsLinkedContractWithoutRewritingItsInvoice",
         "Invoice.ConstructionContractTest#savesOwnedContractAndReadsBackExactRecipe"
       ],
       "examples": [
+        "حفظ عقد بنود إضافية لا يخصم المخزون ولا يغير رصيد العميل",
+        "فاتورة المقاولات تعرض خصم ضمان الأعمال",
+        "شاشة العقد تعرض نوع العقد دون نوع سداد",
+        "فلتر العقود يعزل العقد عن فاتورة المبيعات",
+        "تحويل العقد من الاستعراض يفتح فاتورة آجلة مربوطة به",
         "البنود الإضافية تظهر عند تحويل العقد إلى فاتورة",
         "تحويل العقد لفاتورة يعرض الكمية المتبقية الصحيحة",
-        "حذف العقد غير المرتبط دون المساس بعقد آخر",
-        "تعديل عقد بعد فوترة جزء منه أو كله",
-        "حفظ العقد لا يخصم المخزون ولا يغير رصيد العميل"
+        "خصم ضمان الأعمال يبقي الضريبة ويخفض الصافي"
+      ]
+    },
+    {
+      "path": "suites/business/restaurant/kitchen-orders-board-identity-testng.xml",
+      "label": "KitchenOrdersBoardIdentityTest",
+      "module": "بيزنس المطاعم",
+      "kind": "شاشة",
+      "activities": [
+        "Restaurant"
+      ],
+      "count": 3,
+      "methods": [
+        "SpecialSalesTest.KitchenOrdersBoardIdentityTest#completedSearchKeepsOwnedCodeAndHidesComparison",
+        "SpecialSalesTest.KitchenOrdersBoardIdentityTest#ownedDeliveryOrderShowsDeliveryLabelWithoutTable",
+        "SpecialSalesTest.KitchenOrdersBoardIdentityTest#ownedInternalCardShowsSavedNotes"
+      ],
+      "examples": [
+        "طلبات المطبخ — بحث الفواتير المكتملة",
+        "طلبات المطبخ — بطاقة طلب التوصيل",
+        "طلبات المطبخ — ملاحظات البطاقة المملوكة"
+      ]
+    },
+    {
+      "path": "suites/business/restaurant/kitchen-orders-board-testng.xml",
+      "label": "KitchenOrdersBoardTest",
+      "module": "بيزنس المطاعم",
+      "kind": "شاشة",
+      "activities": [
+        "Restaurant"
+      ],
+      "count": 7,
+      "methods": [
+        "SpecialSalesTest.KitchenOrdersBoardTest#closingOwnedOrderLeavesComparisonOrderOpen",
+        "SpecialSalesTest.KitchenOrdersBoardTest#completedInvoicesShowClosedOwnedOrderForTodayOnly",
+        "SpecialSalesTest.KitchenOrdersBoardTest#completedTableFilterKeepsOwnedInternalAndHidesExternal",
+        "SpecialSalesTest.KitchenOrdersBoardTest#hidingCompletedLinesHidesOwnedCardAndKeepsComparison",
+        "SpecialSalesTest.KitchenOrdersBoardTest#ownedCategoryFilterKeepsOwnedOrderAndHidesOtherCategory",
+        "SpecialSalesTest.KitchenOrdersBoardTest#ownedInternalAndExternalOrdersStayOnSeparateCards",
+        "SpecialSalesTest.KitchenOrdersBoardTest#reopeningOwnedClosedOrderReturnsItToTheBoard"
+      ],
+      "examples": [
+        "طلبات المطبخ — إغلاق الطلب المملوك يترك طلب المقارنة",
+        "طلبات المطبخ — الفواتير المكتملة لليوم",
+        "طلبات المطبخ — فلتر الطاولة في الفواتير المكتملة",
+        "طلبات المطبخ — إخفاء الطلبات المكتملة",
+        "طلبات المطبخ — تصفية تصنيف الطلب",
+        "طلبات المطبخ — بطاقتان منفصلتان للطلبين المملوكين",
+        "طلبات المطبخ — إعادة فتح الفاتورة المكتملة"
       ]
     },
     {
@@ -2090,6 +2373,22 @@
       ],
       "examples": [
         "طلبات داخلي وخارجي وتوصيل تحفظ الضريبة وتخصم المخزون مرة واحدة"
+      ]
+    },
+    {
+      "path": "suites/business/restaurant/restaurant-additional-tax-report-content-testng.xml",
+      "label": "تقرير ضريبة التبغ",
+      "module": "بيزنس المطاعم",
+      "kind": "شاشة",
+      "activities": [
+        "Restaurant"
+      ],
+      "count": 1,
+      "methods": [
+        "SpecialSalesTest.RestaurantAdditionalTaxReportContentTest#ownedClosedInvoiceMatchesIndependentAdditionalTaxAmounts"
+      ],
+      "examples": [
+        "تقرير ضريبة التبغ يطابق فاتورة المطعم المقفولة"
       ]
     },
     {
@@ -2652,11 +2951,13 @@
       "module": "الحسابات العامة",
       "kind": "شاشة",
       "activities": [],
-      "count": 3,
+      "count": 5,
       "methods": [
         "SpecialSalesTest.BulkInvoicePreviewContentTest#emptyRangeClearsPreviousTotalsAndRestoredRangeRecalculates",
         "SpecialSalesTest.BulkInvoicePreviewContentTest#exactCodeIncludesOnlySelectedOwnedInvoice",
-        "SpecialSalesTest.BulkInvoicePreviewContentTest#inclusiveCodeRangeSumsBothOwnedInvoices"
+        "SpecialSalesTest.BulkInvoicePreviewContentTest#inclusiveCodeRangeSumsBothOwnedInvoices",
+        "SpecialSalesTest.BulkInvoiceRangeTest#changingOnlyLowerCodeExcludesFirstInvoice",
+        "SpecialSalesTest.BulkInvoiceRangeTest#periodShortcutsRestorePreviewTotals"
       ],
       "examples": [
         "تجميع الفواتير — مسح النتيجة الفارغة واستعادة النطاق",
@@ -4390,23 +4691,45 @@
       ]
     },
     {
+      "path": "suites/modules/inventory/transfer-acceptance-decision-testng.xml",
+      "label": "TransferAcceptanceDecisionTest",
+      "module": "المخازن",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 3,
+      "methods": [
+        "StoreTest.TransferAcceptanceDecisionTest#acceptingOwnedPendingTransferMovesStockToDestination",
+        "StoreTest.TransferAcceptanceDecisionTest#pendingStatusFilterShowsOwnedTransferBeforeDecision",
+        "StoreTest.TransferAcceptanceDecisionTest#rejectingOwnedPendingTransferKeepsOriginalStoreBalances"
+      ],
+      "examples": [
+        "موافقات التحويلات — قبول سند معلق",
+        "موافقات التحويلات — تصفية الحالة قيد الانتظار",
+        "موافقات التحويلات — رفض سند معلق"
+      ]
+    },
+    {
       "path": "suites/modules/inventory/transfer-acceptance-testng.xml",
       "label": "موافقات التحويلات المخزنية",
       "module": "المخازن",
       "kind": "شاشة",
       "activities": [],
-      "count": 4,
+      "count": 6,
       "methods": [
         "StoreTest.TransferAcceptanceCoverageTest#clearingCodeRestoresBothOwnedTransfers",
         "StoreTest.TransferAcceptanceCoverageTest#codeFilterShowsOnlyOwnedTransferWithCorrectStores",
         "StoreTest.TransferAcceptanceCoverageTest#missingCodeRemovesPreviouslyVisibleTransfer",
-        "StoreTest.TransferAcceptanceCoverageTest#ownedPreviewMatchesSavedIdentityNotesAndStores"
+        "StoreTest.TransferAcceptanceCoverageTest#ownedPreviewMatchesSavedIdentityNotesAndStores",
+        "StoreTest.TransferAcceptanceCoverageTest#sourceStoreFilterShowsOwnedTransfersFromThatStore",
+        "StoreTest.TransferAcceptanceCoverageTest#unrelatedDestinationStoreFilterHidesOwnedTransfers"
       ],
       "examples": [
         "موافقات التحويلات — مسح تصفية كود التحويل",
         "موافقات التحويلات — البحث بكود التحويل",
         "موافقات التحويلات — البحث بكود غير موجود",
-        "موافقات التحويلات — معاينة بيانات التحويل"
+        "موافقات التحويلات — معاينة بيانات التحويل",
+        "موافقات التحويلات — تصفية مخزن المصدر",
+        "موافقات التحويلات — مخزن وجهة غير مطابق يخفي السندين"
       ]
     },
     {
@@ -4472,7 +4795,7 @@
       "module": "نقاط البيع",
       "kind": "شاشة",
       "activities": [],
-      "count": 16,
+      "count": 18,
       "methods": [
         "SpecialSalesTest.PointOfSaleTest#barcodeAddsItem",
         "SpecialSalesTest.PointOfSaleTest#cancellingDeleteKeepsInvoice",
@@ -4489,6 +4812,8 @@
         "SpecialSalesTest.PointOfSaleTest#savesAndPrintsOneInvoice",
         "SpecialSalesTest.PointOfSaleTest#savesCashWithOwnedPayment",
         "SpecialSalesTest.PointOfSaleTest#savesCreditAndDeductsStock",
+        "SpecialSalesTest.PosDraftTest#closingInvoiceBrowserKeepsUnsavedBasket",
+        "SpecialSalesTest.PosDraftTest#creditCustomerSelectorPreservesBasket",
         "SpecialSalesTest.PosInvoiceTaxReviewTest#reviewSpecialInvoice"
       ],
       "examples": [
@@ -4686,6 +5011,22 @@
       "examples": [
         "إحصائيات المشتريات — أثر الفاتورة الجديدة على الصافي",
         "إحصائيات المشتريات — عدم زيادة المرتجعات وأوامر الشراء"
+      ]
+    },
+    {
+      "path": "suites/modules/purchases/purchase-dashboard-return-content-testng.xml",
+      "label": "PurchaseDashboardReturnContentTest",
+      "module": "المشتريات",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 2,
+      "methods": [
+        "Purches.PurchaseDashboardReturnContentTest#savedReturnContributesItsIndependentNetToReturnCard",
+        "Purches.PurchaseDashboardReturnContentTest#savedReturnDoesNotInflatePurchaseCard"
+      ],
+      "examples": [
+        "إحصائيات المشتريات — أثر مرتجع محفوظ على بطاقة المرتجعات",
+        "إحصائيات المشتريات — المرتجع لا يزيد بطاقة المشتريات"
       ]
     },
     {
@@ -4934,6 +5275,24 @@
       ]
     },
     {
+      "path": "suites/modules/sales/branches-dashboard-content-testng.xml",
+      "label": "BranchesDashboardContentTest",
+      "module": "المبيعات",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 3,
+      "methods": [
+        "Invoice.BranchesDashboardContentTest#currentBranchFilterKeepsOwnedItemSales",
+        "Invoice.BranchesDashboardContentTest#ownedAgentAppearsWithIndependentSalesNet",
+        "Invoice.BranchesDashboardContentTest#ownedItemAppearsWithIndependentSalesValue"
+      ],
+      "examples": [
+        "إحصائيات الفروع — تصفية الفرع الحالي",
+        "إحصائيات الفروع — مندوب التجربة بصافي مستقل",
+        "إحصائيات الفروع — صنف التجربة بقيمة مستقلة"
+      ]
+    },
+    {
       "path": "suites/modules/sales/cost-center-report-content-testng.xml",
       "label": "تقرير مراكز التكلفة",
       "module": "المبيعات",
@@ -5008,7 +5367,7 @@
       "examples": [
         "الميزانية تطابق أرصدة الحسابات وتوازن جانبيها بالطولي والعرضي",
         "قائمة الدخل تطابق الإيراد والتكلفة والربح دون إدخال الضريبة",
-        "إجمالي حساب إيراد المبيعات الرئيسي يساوي حسابه الفرعي وحده"
+        "قائمة الدخل تعرض حساب الإيراد الفرعي دون الرئيسي"
       ]
     },
     {
@@ -5095,8 +5454,8 @@
         "Invoice.MainLedgerReportContentTest#totalMainLedgerShowsOnlyPostedTotals"
       ],
       "examples": [
-        "كشف الأستاذ بالرئيسي التفصيلي يعرض رصيد الحساب من الفاتورة المرحلة فقط",
-        "كشف الأستاذ بالرئيسي الإجمالي يعرض رصيد الحساب من الفاتورة المرحلة فقط"
+        "كشف الأستاذ بالرئيسي يعرض الإجماليات فقط عند اختيار استعراض تفصيلي",
+        "كشف الأستاذ بالرئيسي يعرض الإجماليات فقط عند اختيار استعراض اجمالي"
       ]
     },
     {
@@ -5139,9 +5498,12 @@
       "module": "المبيعات",
       "kind": "شاشة",
       "activities": [],
-      "count": 25,
+      "count": 29,
       "methods": [
+        "Invoice.QuotationTest#barcodeIgnoresPendingNameSuggestion",
         "Invoice.QuotationTest#cashDocumentUsesOwnedPayment",
+        "Invoice.QuotationTest#closingPickerKeepsUnsavedLine",
+        "Invoice.QuotationTest#combinedPickerNamesRequireSameItem",
         "Invoice.QuotationTest#emptyDocumentCannotSave",
         "Invoice.QuotationTest#fixedDiscountRecalculates",
         "Invoice.QuotationTest#fractionalQuantityPersists",
@@ -5160,6 +5522,7 @@
         "Invoice.QuotationTest#savesOwnedItemByBarcode",
         "Invoice.QuotationTest#savesOwnedItemByName",
         "Invoice.QuotationTest#savesOwnedItemFromPicker",
+        "Invoice.QuotationTest#selectedOnlyPreservesPickerQuantity",
         "Invoice.QuotationTest#twoOwnedItemsPersist",
         "Invoice.QuotationTest#unicodeNotesPersist",
         "Invoice.QuotationTest#zeroQuantityCannotSave",
@@ -5199,19 +5562,147 @@
       ]
     },
     {
-      "path": "suites/modules/sales/sales-dashboard-content-testng.xml",
-      "label": "إحصائيات المبيعات",
+      "path": "suites/modules/sales/sales-create-balance-testng.xml",
+      "label": "SalesCreateBalanceTest",
+      "module": "المبيعات",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 3,
+      "methods": [
+        "Invoice.SalesCreateBalanceTest#convertedQuantityRespectsPreparedBalancePolicy",
+        "Invoice.SalesCreateBalanceTest#mixedBaseAndMajorUnitLinesDeductTheirCombinedBaseQuantity",
+        "Invoice.SalesCreateBalanceTest#repeatedItemLinesCannotTogetherExceedAvailableStock"
+      ],
+      "examples": [
+        "B-01…B-04 — الرصيد وتحويل الوحدة الكبرى",
+        "M-04 — وحدات مختلطة للصنف نفسه",
+        "M-02 — تجميع كميات الصنف المتكرر"
+      ]
+    },
+    {
+      "path": "suites/modules/sales/sales-create-cost-readback-testng.xml",
+      "label": "SalesCreateCostReadbackTest",
+      "module": "المبيعات",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 1,
+      "methods": [
+        "Invoice.SalesCreateCostReadbackTest#savedUnitCostAndNativeLineCostUseThePreSaleWarehouseCost"
+      ],
+      "examples": [
+        "مراجعة تكلفة فاتورة البيع — دون سياسات البيع تحت التكلفة"
+      ]
+    },
+    {
+      "path": "suites/modules/sales/sales-create-credit-limit-testng.xml",
+      "label": "SalesCreateCreditLimitTest",
       "module": "المبيعات",
       "kind": "شاشة",
       "activities": [],
       "count": 2,
       "methods": [
+        "Invoice.SalesCreateCreditLimitTest#collectionRestoresCreditHeadroomForThePreviouslyRejectedSale",
+        "Invoice.SalesCreateCreditLimitTest#creditBoundaryUsesAdminBranchFlagOrOperatorPermission"
+      ],
+      "examples": [
+        "R-03 — إعادة البيع بعد التحصيل",
+        "R-03 — حد الائتمان وصلاحية التجاوز"
+      ]
+    },
+    {
+      "path": "suites/modules/sales/sales-create-price-policy-testng.xml",
+      "label": "SalesCreatePricePolicyTest",
+      "module": "المبيعات",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 1,
+      "methods": [
+        "Invoice.SalesCreatePricePolicyTest#priceRuleMatchesPreparedPolicyAndPermission"
+      ],
+      "examples": [
+        "P-01…P-08 / L-01…L-04 — سياسات الأسعار والصلاحيات"
+      ]
+    },
+    {
+      "path": "suites/modules/sales/sales-create-sheet-testng.xml",
+      "label": "SalesCreateSheetTest",
+      "module": "المبيعات",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 4,
+      "methods": [
+        "Invoice.SalesCreateSheetTest#discountedInvoiceReopensWithSavedFinancialValues",
+        "Invoice.SalesCreateSheetTest#distinctItemsSaveWithExactLinesAndBalances",
+        "Invoice.SalesCreateSheetTest#nonStockItemSavesWithoutWarehouseBalance",
+        "Invoice.SalesCreateSheetTest#tenSufficientLinesSaveUnderErrorPolicy"
+      ],
+      "examples": [
+        "R-02 — إعادة فتح فاتورة بها خصم",
+        "M-01 — حفظ فاتورة متعددة الأصناف",
+        "B-05 — بيع صنف غير مخزني دون رصيد",
+        "B-06 — عشرة أصناف مع منع الرصيد السالب"
+      ]
+    },
+    {
+      "path": "suites/modules/sales/sales-create-source-testng.xml",
+      "label": "SalesCreateSourceTest",
+      "module": "المبيعات",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 1,
+      "methods": [
+        "Invoice.SalesCreateSourceTest#partialThenFullSourceConsumptionLeavesNoQuantityForAnotherInvoice"
+      ],
+      "examples": [
+        "R-04 — استهلاك أمر البيع وعرض السعر"
+      ]
+    },
+    {
+      "path": "suites/modules/sales/sales-create-warehouse-testng.xml",
+      "label": "SalesCreateWarehouseTest",
+      "module": "المبيعات",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 1,
+      "methods": [
+        "Invoice.SalesCreateWarehouseTest#selectedWarehouseUsesItsOwnBalanceAndLeavesTheOtherStoreUnchanged"
+      ],
+      "examples": [
+        "M-03 — رصيد الصنف حسب مخزن الفاتورة"
+      ]
+    },
+    {
+      "path": "suites/modules/sales/sales-dashboard-content-testng.xml",
+      "label": "إحصائيات المبيعات",
+      "module": "المبيعات",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 4,
+      "methods": [
+        "Invoice.SalesDashboardContentTest#refreshKeepsSingleSalesChartAndValues",
         "Invoice.SalesDashboardContentTest#savedInvoiceContributesItsIndependentNetToSalesDashboard",
-        "Invoice.SalesDashboardContentTest#savedInvoiceDoesNotInflateOtherSalesDocumentCards"
+        "Invoice.SalesDashboardContentTest#savedInvoiceDoesNotInflateOtherSalesDocumentCards",
+        "Invoice.SalesDashboardContentTest#sortNetKeepsDashboardRowsIntact"
       ],
       "examples": [
         "إحصائيات المبيعات — أثر الفاتورة الجديدة على الصافي",
         "إحصائيات المبيعات — عدم زيادة بطاقات الأنواع الأخرى"
+      ]
+    },
+    {
+      "path": "suites/modules/sales/sales-dashboard-return-content-testng.xml",
+      "label": "SalesDashboardReturnContentTest",
+      "module": "المبيعات",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 2,
+      "methods": [
+        "Invoice.SalesDashboardReturnContentTest#savedReturnContributesItsIndependentNetToReturnCard",
+        "Invoice.SalesDashboardReturnContentTest#savedReturnDoesNotInflateSalesCard"
+      ],
+      "examples": [
+        "إحصائيات المبيعات — أثر مرتجع محفوظ على بطاقة المرتجعات",
+        "إحصائيات المبيعات — المرتجع لا يزيد بطاقة المبيعات"
       ]
     },
     {
@@ -5220,24 +5711,15 @@
       "module": "المبيعات",
       "kind": "شاشة",
       "activities": [],
-      "count": 42,
+      "count": 35,
       "methods": [
-        "Invoice.SalesCreateBalanceTest#convertedQuantityRespectsPreparedBalancePolicy",
-        "Invoice.SalesCreateBalanceTest#mixedBaseAndMajorUnitLinesDeductTheirCombinedBaseQuantity",
-        "Invoice.SalesCreateBalanceTest#repeatedItemLinesCannotTogetherExceedAvailableStock",
-        "Invoice.SalesCreateCostReadbackTest#savedUnitCostAndNativeLineCostUseThePreSaleWarehouseCost",
-        "Invoice.SalesCreateCreditLimitTest#collectionRestoresCreditHeadroomForThePreviouslyRejectedSale",
-        "Invoice.SalesCreateCreditLimitTest#creditBoundaryUsesAdminBranchFlagOrOperatorPermission",
-        "Invoice.SalesCreatePricePolicyTest#priceRuleMatchesPreparedPolicyAndPermission",
-        "Invoice.SalesCreateSheetTest#discountedInvoiceReopensWithSavedFinancialValues",
-        "Invoice.SalesCreateSheetTest#distinctItemsSaveWithExactLinesAndBalances",
-        "Invoice.SalesCreateSheetTest#nonStockItemSavesWithoutWarehouseBalance",
-        "Invoice.SalesCreateSheetTest#tenSufficientLinesSaveUnderErrorPolicy",
-        "Invoice.SalesCreateSourceTest#partialThenFullSourceConsumptionLeavesNoQuantityForAnotherInvoice",
-        "Invoice.SalesCreateWarehouseTest#selectedWarehouseUsesItsOwnBalanceAndLeavesTheOtherStoreUnchanged",
         "Invoice.SalesFinalRoundingTest#savedInvoiceRoundsFinalNetWithoutRoundingEveryInput",
         "Invoice.SalesInvoiceCoverageTest#barcodeApiFallbackAddsOwnedItemAbsentFromCache",
+        "Invoice.SalesInvoiceCoverageTest#barcodeIgnoresPendingNameSuggestion",
+        "Invoice.SalesInvoiceCoverageTest#cancelAttachmentKeepsDraft",
         "Invoice.SalesInvoiceCoverageTest#cashDocumentUsesOwnedPayment",
+        "Invoice.SalesInvoiceCoverageTest#closingPickerKeepsUnsavedLine",
+        "Invoice.SalesInvoiceCoverageTest#combinedPickerNamesRequireSameItem",
         "Invoice.SalesInvoiceCoverageTest#emptyDocumentCannotSave",
         "Invoice.SalesInvoiceCoverageTest#fixedDiscountRecalculates",
         "Invoice.SalesInvoiceCoverageTest#fractionalQuantityPersists",
@@ -5257,6 +5739,8 @@
         "Invoice.SalesInvoiceCoverageTest#savesOwnedItemByBarcode",
         "Invoice.SalesInvoiceCoverageTest#savesOwnedItemByName",
         "Invoice.SalesInvoiceCoverageTest#savesOwnedItemFromPicker",
+        "Invoice.SalesInvoiceCoverageTest#selectedOnlyPreservesPickerQuantity",
+        "Invoice.SalesInvoiceCoverageTest#switchingPaymentRestoresSafe",
         "Invoice.SalesInvoiceCoverageTest#twoOwnedItemsPersist",
         "Invoice.SalesInvoiceCoverageTest#unicodeNotesPersist",
         "Invoice.SalesInvoiceCoverageTest#zeroQuantityCannotSave",
@@ -5282,7 +5766,7 @@
       "module": "المبيعات",
       "kind": "شاشة",
       "activities": [],
-      "count": 46,
+      "count": 49,
       "methods": [
         "Invoice.InvoiceListTestCases#BroadValidInvoiceDateRangeKeepsTheInvoiceListAvailable",
         "Invoice.InvoiceListTestCases#BrowseInvoiceListShowsDefaultRows",
@@ -5321,9 +5805,12 @@
         "Invoice.SalesListCoverageTest#exportsOwnFilteredListToPdf",
         "Invoice.SalesListCoverageTest#invoiceWithoutAttachmentShowsEmptyFolder",
         "Invoice.SalesListCoverageTest#notesFilterFindsOwnedDocument",
+        "Invoice.SalesListCoverageTest#orderNumberAndCodeRecoverAfterConflict",
         "Invoice.SalesListCoverageTest#ownCustomerFilterReturnsOnlyOwnDocuments",
         "Invoice.SalesListCoverageTest#ownedAgentFilterKeepsOnlyOwnDocuments",
         "Invoice.SalesListCoverageTest#paymentStatusesMatchOwnedAmounts",
+        "Invoice.SalesListCoverageTest#periodShortcutsRestoreListInvoices",
+        "Invoice.SalesListCoverageTest#phoneAndCodeRecoverAfterConflict",
         "Invoice.SalesListCoverageTest#previewOpensTheSelectedOwnedInvoice",
         "Invoice.SalesListCoverageTest#printActionShowsTheSelectedOwnedInvoice",
         "Invoice.SalesListCoverageTest#returnActionKeepsTheSelectedInvoiceAsSource",
@@ -5342,7 +5829,7 @@
         "مسح فلاتر النص وإعادة فتح القائمة يحافظان على النتائج"
       ],
       "intentionalNotExecutedCount": 1,
-      "defaultRunnableMethodCount": 45
+      "defaultRunnableMethodCount": 48
     },
     {
       "path": "suites/modules/sales/sales-order-testng.xml",
@@ -5350,10 +5837,13 @@
       "module": "المبيعات",
       "kind": "شاشة",
       "activities": [],
-      "count": 26,
+      "count": 30,
       "methods": [
+        "Invoice.SalesOrderTest#barcodeIgnoresPendingNameSuggestion",
         "Invoice.SalesOrderTest#cashDocumentUsesOwnedPayment",
         "Invoice.SalesOrderTest#cashOrderRecordsCustomerAdvanceWithoutStockMovement",
+        "Invoice.SalesOrderTest#closingPickerKeepsUnsavedLine",
+        "Invoice.SalesOrderTest#combinedPickerNamesRequireSameItem",
         "Invoice.SalesOrderTest#creditOrderDoesNotChangeCustomerBalance",
         "Invoice.SalesOrderTest#emptyDocumentCannotSave",
         "Invoice.SalesOrderTest#fixedDiscountRecalculates",
@@ -5373,6 +5863,7 @@
         "Invoice.SalesOrderTest#savesOwnedItemByBarcode",
         "Invoice.SalesOrderTest#savesOwnedItemByName",
         "Invoice.SalesOrderTest#savesOwnedItemFromPicker",
+        "Invoice.SalesOrderTest#selectedOnlyPreservesPickerQuantity",
         "Invoice.SalesOrderTest#twoOwnedItemsPersist",
         "Invoice.SalesOrderTest#unicodeNotesPersist",
         "Invoice.SalesOrderTest#zeroQuantityCannotSave",
@@ -5425,10 +5916,13 @@
       "module": "المبيعات",
       "kind": "شاشة",
       "activities": [],
-      "count": 2,
+      "count": 5,
       "methods": [
         "Invoice.SalesReportContentTest#filteredReportMatchesOwnedInvoiceAndIndependentTotals",
-        "Invoice.SalesReportContentTest#profitReportRetainsSaleTimeCostAfterCurrentCostChanges"
+        "Invoice.SalesReportContentTest#periodShortcutsRestoreSalesReport",
+        "Invoice.SalesReportContentTest#profitReportRetainsSaleTimeCostAfterCurrentCostChanges",
+        "Invoice.SalesReportContentTest#reselectSalesTypePreservesFilteredDetail",
+        "Invoice.SalesReportContentTest#summaryAndDetailAgreeAfterDiscount"
       ],
       "examples": [
         "مطابقة بيانات تقرير المبيعات وأرقامه واستبعاد عميل آخر",
@@ -5441,13 +5935,17 @@
       "module": "المبيعات",
       "kind": "شاشة",
       "activities": [],
-      "count": 26,
+      "count": 32,
       "methods": [
         "Invoice.LinkedSalesReturnTest#cumulativeLinkedReturnsCannotExceedSoldQuantity",
         "Invoice.LinkedSalesReturnTest#fullLinkedReturnRestoresSoldQuantity",
         "Invoice.LinkedSalesReturnTest#linkedReturnCannotExceedOriginalQuantity",
         "Invoice.LinkedSalesReturnTest#partialLinkedReturnRestoresOnlyReturnedQuantity",
+        "Invoice.SalesReturnTest#barcodeIgnoresPendingNameSuggestion",
+        "Invoice.SalesReturnTest#cancelAttachmentKeepsDraft",
         "Invoice.SalesReturnTest#cashDocumentUsesOwnedPayment",
+        "Invoice.SalesReturnTest#closingPickerKeepsUnsavedLine",
+        "Invoice.SalesReturnTest#combinedPickerNamesRequireSameItem",
         "Invoice.SalesReturnTest#emptyDocumentCannotSave",
         "Invoice.SalesReturnTest#fixedDiscountRecalculates",
         "Invoice.SalesReturnTest#fractionalQuantityPersists",
@@ -5466,6 +5964,8 @@
         "Invoice.SalesReturnTest#savesOwnedItemByBarcode",
         "Invoice.SalesReturnTest#savesOwnedItemByName",
         "Invoice.SalesReturnTest#savesOwnedItemFromPicker",
+        "Invoice.SalesReturnTest#selectedOnlyPreservesPickerQuantity",
+        "Invoice.SalesReturnTest#switchingPaymentRestoresSafe",
         "Invoice.SalesReturnTest#twoOwnedItemsPersist",
         "Invoice.SalesReturnTest#unicodeNotesPersist",
         "Invoice.SalesReturnTest#zeroQuantityCannotSave"
@@ -5533,11 +6033,17 @@
       "module": "المبيعات",
       "kind": "شاشة",
       "activities": [],
-      "count": 4,
+      "count": 10,
       "methods": [
+        "Invoice.UnderReviewCoverageTest#barcodeIgnoresPendingNameSuggestion",
+        "Invoice.UnderReviewCoverageTest#cancelAttachmentKeepsDraft",
+        "Invoice.UnderReviewCoverageTest#closingPickerKeepsUnsavedLine",
+        "Invoice.UnderReviewCoverageTest#combinedPickerNamesRequireSameItem",
         "Invoice.UnderReviewCoverageTest#leavingNewFormDoesNotCreateDocument",
         "Invoice.UnderReviewCoverageTest#reopensSavedDocumentByCapturedId",
         "Invoice.UnderReviewCoverageTest#savesUnderReviewWithoutPostingInventory",
+        "Invoice.UnderReviewCoverageTest#selectedOnlyPreservesPickerQuantity",
+        "Invoice.UnderReviewCoverageTest#switchingPaymentRestoresSafe",
         "Invoice.UnderReviewCoverageTest#zeroQuantityCannotPersist"
       ],
       "examples": [
@@ -5603,13 +6109,23 @@
       "module": "الإعدادات والصلاحيات",
       "kind": "شاشة",
       "activities": [],
-      "count": 2,
+      "count": 7,
       "methods": [
+        "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenBranchesDashboardOrReadApi",
+        "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenCarColorsOrReadApi",
+        "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenCustomersOrReadApi",
         "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenProtectedRouteOrReadApi",
+        "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenUsersDashboardOrReadApi",
+        "CoverageTest.PermissionsCoverageTest#unauthenticatedCustomersRouteRequiresLogin",
         "CoverageTest.PermissionsCoverageTest#unauthenticatedDirectRouteRequiresLogin"
       ],
       "examples": [
+        "الصلاحيات — منع إحصائيات الفروع",
+        "الصلاحيات — منع ألوان السيارات",
+        "الصلاحيات — منع مستخدم بلا صلاحية من العملاء",
         "الصلاحيات — منع مستخدم بلا صلاحية من الطاولات",
+        "الصلاحيات — منع إحصائيات المستخدمين",
+        "الصلاحيات — حماية رابط العملاء دون جلسة",
         "الصلاحيات — حماية رابط المستخدمين دون جلسة"
       ]
     },
@@ -5684,6 +6200,26 @@
       ]
     },
     {
+      "path": "suites/modules/settings/users-and-agents-dashboard-content-testng.xml",
+      "label": "UsersAndAgentsDashboardContentTest",
+      "module": "الإعدادات والصلاحيات",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 4,
+      "methods": [
+        "CoverageTest.UsersAndAgentsDashboardContentTest#agentsTypeShowsReceiptsCardAndKeepsInvoiceValue",
+        "CoverageTest.UsersAndAgentsDashboardContentTest#savedInvoiceAverageMatchesIndependentQuantityAndValue",
+        "CoverageTest.UsersAndAgentsDashboardContentTest#savedInvoiceIncreasesUserInvoiceQuantityAndValue",
+        "CoverageTest.UsersAndAgentsDashboardContentTest#yesterdayRangeExcludesTodaysInvoiceThenCurrentYearRestoresIt"
+      ],
+      "examples": [
+        "إحصائيات المستخدمين — نوع المناديب يظهر بطاقة التحصيل",
+        "إحصائيات المستخدمين — متوسط المبيعات بعد الفاتورة",
+        "إحصائيات المستخدمين — أثر فاتورة محفوظة على العدد والقيمة",
+        "إحصائيات المستخدمين — فترة أمس تستبعد فاتورة اليوم"
+      ]
+    },
+    {
       "path": "suites/modules/settings/users-testng.xml",
       "label": "المستخدمون",
       "module": "الإعدادات والصلاحيات",
@@ -5735,7 +6271,7 @@
       "activities": [
         "CarShowroom"
       ],
-      "count": 48,
+      "count": 56,
       "methods": [
         "CoverageTest.CarColorsBusinessTest#createReopenEditAndDeleteOwnedColor",
         "CoverageTest.CarColorsCoverageTest#abandoningFormDoesNotSave",
@@ -5752,6 +6288,12 @@
         "CoverageTest.CarColorsListValuesTest#exactNameSearchShowsOnlySelectedRecord",
         "CoverageTest.CarColorsListValuesTest#listMatchesBothOwnedNamesAndCodes",
         "CoverageTest.CarColorsListValuesTest#missingNameSearchReturnsNoRecords",
+        "CoverageTest.CarShowroomCatalogueTest#carColorsEndpointIsReadableAndBlockedMastersAreNotMarkedPassed",
+        "CoverageTest.CarShowroomCatalogueTest#concreteCarsMasterMountsOnShowroomWithoutChassisSaleColumns",
+        "CoverageTest.CarShowroomCatalogueTest#salesReportsIncludeCarSalesMovementFilters",
+        "CoverageTest.CarShowroomCatalogueTest#showroomMenuShowsColorsAndRecordsBlockedMasterLinks",
+        "CoverageTest.CarShowroomDocumentColumnsTest#documentShowsChassisColumnsOnlyWhenTheScreenUsesVehicleIdentity",
+        "CoverageTest.CarShowroomDocumentColumnsTest#masterFormsOpenWithoutSaving",
         "CoverageTest.CarTypesCoverageTest#abandoningFormDoesNotSave",
         "CoverageTest.CarTypesCoverageTest#cancelDeletionKeepsOwnedRecord",
         "CoverageTest.CarTypesCoverageTest#cancelEditingKeepsOriginalNamesAndStoredDetails",
@@ -5780,6 +6322,8 @@
         "CoverageTest.TaxTypesListValuesTest#exactNameSearchShowsOnlySelectedRecord",
         "CoverageTest.TaxTypesListValuesTest#listMatchesBothOwnedNamesAndCodes",
         "CoverageTest.TaxTypesListValuesTest#missingNameSearchReturnsNoRecords",
+        "Invoice.CarShowroomReportContentTest#ownedChassisPurchaseReportMatchesSerialColorDateInvoiceAndPrice",
+        "Invoice.CarShowroomReportContentTest#ownedUnsoldChassisBalanceReportMatchesSerialColorAndNewStatus",
         "Invoice.CarShowroomSalesTest#chassisInvoiceMatchesOwnedSalesListFilters",
         "Invoice.CarShowroomSalesTest#chassisSaleCollectionEditDeleteAndFinalPaymentPreserveCarStock",
         "Invoice.CarShowroomSalesTest#linkedReturnRestoresExactSoldChassisColorAndStock",
@@ -5795,7 +6339,7 @@
       "activities": [
         "Concrete"
       ],
-      "count": 98,
+      "count": 112,
       "methods": [
         "CoverageTest.CastingTypesCoverageTest#abandoningFormDoesNotSave",
         "CoverageTest.CastingTypesCoverageTest#cancelDeletionKeepsOwnedRecord",
@@ -5890,6 +6434,20 @@
         "CoverageTest.MaxTemperaturesListValuesTest#exactNameSearchShowsOnlySelectedRecord",
         "CoverageTest.MaxTemperaturesListValuesTest#listMatchesBothOwnedNamesAndCodes",
         "CoverageTest.MaxTemperaturesListValuesTest#missingNameSearchReturnsNoRecords",
+        "Invoice.ConcreteBlockSystemTest#concreteBranchFormShowsUncheckedBlockSystemFlag",
+        "Invoice.ConcreteBlockSystemTest#defaultConcreteInvoiceUsesDeliveryOrders",
+        "Invoice.ConcreteBlockSystemTest#enabledBlockSystemRejectsExchangeSaveWithoutCustomer",
+        "Invoice.ConcreteBlockSystemTest#enabledBlockSystemShowsCustomerAndMixFieldsOnExchangeOrder",
+        "Invoice.ConcreteBlockSystemTest#enabledBlockSystemSwitchesInvoiceSourceToExchangeOrders",
+        "Invoice.ConcreteBlockSystemTest#restoredBlockSystemReturnsDeliveryOrderInvoiceSource",
+        "Invoice.ConcreteDashboardContentTest#dashboardShowsSourceTitlesAndDriverColumns",
+        "Invoice.ConcreteDashboardContentTest#ownedDeliveryIncreasesTodaysDailyProduction",
+        "Invoice.ConcreteDashboardQuantityTest#driverRangeOutsideDeliveryHidesOwnedDriverThenRestoredRangeShowsIt",
+        "Invoice.ConcreteDashboardQuantityTest#otherCustomerHidesOwnedProjectThenOwnedCustomerShowsIt",
+        "Invoice.ConcreteDashboardQuantityTest#ownedDeliveryIncreasesCurrentMonthProduction",
+        "Invoice.ConcreteDashboardQuantityTest#ownedDriverAppearsWithDeliveredMetersAndOnePermit",
+        "Invoice.ConcreteDashboardQuantityTest#ownedItemAppearsInCurrentMonthRawMaterialConsumption",
+        "Invoice.ConcreteDashboardQuantityTest#selectedCustomerShowsOwnedProjectReservedAndConsumedQuantities",
         "Invoice.ConcreteOperationalReportTest#ownedDeliveryReportsKeepQuantityIdentityAndCountsAfterBilling",
         "Invoice.ConcreteReservationReportTest#renderedReservationMatchesOwnedQuantityAndValue",
         "Invoice.ConcreteStockJourneyTest#deliveryConsumesOwnedStockWhenSaved",
@@ -5905,10 +6463,16 @@
       "activities": [
         "Construction"
       ],
-      "count": 5,
+      "count": 11,
       "methods": [
+        "Invoice.ConstructionContractContentTest#additionalItemsTypeSavesOwnedContractWithoutStockImpact",
+        "Invoice.ConstructionContractContentTest#constructionInvoiceShowsGuaranteeDiscountAndHidesDisabledAdvanceDiscount",
+        "Invoice.ConstructionContractContentTest#contractFormShowsTypeOptionsWithoutPaymentChoice",
+        "Invoice.ConstructionContractContentTest#contractListFilterIsolatesOwnedContractFromSalesInvoice",
+        "Invoice.ConstructionContractContentTest#nativeListConversionOpensOwnedContractAsCreditInvoice",
         "Invoice.ConstructionContractConversionTest#additionalTermsEditUnbilledContractAndCarryIntoItsInvoice",
         "Invoice.ConstructionContractConversionTest#billsOwnedContractPartiallyOrInFullWithoutDuplicatingQuantities",
+        "Invoice.ConstructionContractGuaranteeDiscountTest#netBasedGuaranteeDiscountKeepsVatAndReducesIndependentNet",
         "Invoice.ConstructionContractLifecycleTest#deletesOnlyOwnedUnlinkedContract",
         "Invoice.ConstructionContractLifecycleTest#editsLinkedContractWithoutRewritingItsInvoice",
         "Invoice.ConstructionContractTest#savesOwnedContractAndReadsBackExactRecipe"
@@ -5922,7 +6486,7 @@
       "activities": [
         "Restaurant"
       ],
-      "count": 46,
+      "count": 57,
       "methods": [
         "CoverageTest.TablesCoverageTest#abandoningFormDoesNotSave",
         "CoverageTest.TablesCoverageTest#cancelDeletionKeepsOwnedRecord",
@@ -5931,9 +6495,20 @@
         "CoverageTest.TablesCoverageTest#editsOwnedRecordWithoutCreatingAnother",
         "CoverageTest.TablesCoverageTest#missingRequiredFieldCannotPersist",
         "CoverageTest.TablesCoverageTest#savedNotesSurviveReopening",
+        "SpecialSalesTest.KitchenOrdersBoardIdentityTest#completedSearchKeepsOwnedCodeAndHidesComparison",
+        "SpecialSalesTest.KitchenOrdersBoardIdentityTest#ownedDeliveryOrderShowsDeliveryLabelWithoutTable",
+        "SpecialSalesTest.KitchenOrdersBoardIdentityTest#ownedInternalCardShowsSavedNotes",
+        "SpecialSalesTest.KitchenOrdersBoardTest#closingOwnedOrderLeavesComparisonOrderOpen",
+        "SpecialSalesTest.KitchenOrdersBoardTest#completedInvoicesShowClosedOwnedOrderForTodayOnly",
+        "SpecialSalesTest.KitchenOrdersBoardTest#completedTableFilterKeepsOwnedInternalAndHidesExternal",
+        "SpecialSalesTest.KitchenOrdersBoardTest#hidingCompletedLinesHidesOwnedCardAndKeepsComparison",
+        "SpecialSalesTest.KitchenOrdersBoardTest#ownedCategoryFilterKeepsOwnedOrderAndHidesOtherCategory",
+        "SpecialSalesTest.KitchenOrdersBoardTest#ownedInternalAndExternalOrdersStayOnSeparateCards",
+        "SpecialSalesTest.KitchenOrdersBoardTest#reopeningOwnedClosedOrderReturnsItToTheBoard",
         "SpecialSalesTest.KitchenOrdersCoverageTest#preparesDeliversAndClosesOnlyOwnedOrder",
         "SpecialSalesTest.RestaurantAdditionalTaxBoundaryTest#savedBoundaryAndFractionalTotalsMatchIndependentRecipe",
         "SpecialSalesTest.RestaurantAdditionalTaxOrderTest#savedOrderPreservesAdditionalTaxAndDeductsStockOnce",
+        "SpecialSalesTest.RestaurantAdditionalTaxReportContentTest#ownedClosedInvoiceMatchesIndependentAdditionalTaxAmounts",
         "SpecialSalesTest.RestaurantAdditionalTaxReturnTest#linkedReturnRefundsOriginalAdditionalTaxAndVat",
         "SpecialSalesTest.RestaurantAdditionalTaxSmokeTest#discountPrecedesAdditionalTax",
         "SpecialSalesTest.RestaurantAdditionalTaxSmokeTest#mixedItemsExcludeNonSubjectItemFromAdditionalTax",
@@ -6155,7 +6730,7 @@
       "module": "الحسابات العامة",
       "kind": "موديول كامل",
       "activities": [],
-      "count": 72,
+      "count": 74,
       "methods": [
         "CoverageTest.AccountTableValuesTest#clearingFilterRestoresOriginalVisibleTablePage",
         "CoverageTest.AccountTableValuesTest#codeFilterReturnsOnlyMatchingRootAndItsValues",
@@ -6228,7 +6803,9 @@
         "GenralAccountantTest.VouchersTest#ZeroAmountsKeepZeroDraftTotalsTest",
         "SpecialSalesTest.BulkInvoicePreviewContentTest#emptyRangeClearsPreviousTotalsAndRestoredRangeRecalculates",
         "SpecialSalesTest.BulkInvoicePreviewContentTest#exactCodeIncludesOnlySelectedOwnedInvoice",
-        "SpecialSalesTest.BulkInvoicePreviewContentTest#inclusiveCodeRangeSumsBothOwnedInvoices"
+        "SpecialSalesTest.BulkInvoicePreviewContentTest#inclusiveCodeRangeSumsBothOwnedInvoices",
+        "SpecialSalesTest.BulkInvoiceRangeTest#changingOnlyLowerCodeExcludesFirstInvoice",
+        "SpecialSalesTest.BulkInvoiceRangeTest#periodShortcutsRestorePreviewTotals"
       ]
     },
     {
@@ -6706,7 +7283,7 @@
       "module": "المخازن",
       "kind": "موديول كامل",
       "activities": [],
-      "count": 256,
+      "count": 261,
       "methods": [
         "Invoice.AnalyticalStockMovementReportContentTest#changingStoreExcludesPreviouslyVisibleSaleWithoutChangingBalances",
         "Invoice.AnalyticalStockMovementReportContentTest#stockMovementReportMatchesSavedSaleAndKnownRemainingBalance",
@@ -6925,6 +7502,11 @@
         "StoreTest.TransferAcceptanceCoverageTest#codeFilterShowsOnlyOwnedTransferWithCorrectStores",
         "StoreTest.TransferAcceptanceCoverageTest#missingCodeRemovesPreviouslyVisibleTransfer",
         "StoreTest.TransferAcceptanceCoverageTest#ownedPreviewMatchesSavedIdentityNotesAndStores",
+        "StoreTest.TransferAcceptanceCoverageTest#sourceStoreFilterShowsOwnedTransfersFromThatStore",
+        "StoreTest.TransferAcceptanceCoverageTest#unrelatedDestinationStoreFilterHidesOwnedTransfers",
+        "StoreTest.TransferAcceptanceDecisionTest#acceptingOwnedPendingTransferMovesStockToDestination",
+        "StoreTest.TransferAcceptanceDecisionTest#pendingStatusFilterShowsOwnedTransferBeforeDecision",
+        "StoreTest.TransferAcceptanceDecisionTest#rejectingOwnedPendingTransferKeepsOriginalStoreBalances",
         "StoreTest.WarehouseEndToEndTest#SM_CancelCreation",
         "StoreTest.WarehouseEndToEndTest#SM_CancelDelete",
         "StoreTest.WarehouseEndToEndTest#SM_CancelEdit",
@@ -6972,7 +7554,7 @@
       "module": "نقاط البيع",
       "kind": "موديول كامل",
       "activities": [],
-      "count": 19,
+      "count": 21,
       "methods": [
         "SpecialSalesTest.PointCustomerReportContentTest#codeAndPhoneMatchContactIdentityDateNotesAndInvoiceAmounts",
         "SpecialSalesTest.PointCustomerReportContentTest#conflictingPhoneAndInvoiceCodeExcludeBothContactRows",
@@ -6992,6 +7574,8 @@
         "SpecialSalesTest.PointOfSaleTest#savesAndPrintsOneInvoice",
         "SpecialSalesTest.PointOfSaleTest#savesCashWithOwnedPayment",
         "SpecialSalesTest.PointOfSaleTest#savesCreditAndDeductsStock",
+        "SpecialSalesTest.PosDraftTest#closingInvoiceBrowserKeepsUnsavedBasket",
+        "SpecialSalesTest.PosDraftTest#creditCustomerSelectorPreservesBasket",
         "SpecialSalesTest.PosInvoiceTaxReviewTest#reviewSpecialInvoice"
       ]
     },
@@ -7101,10 +7685,12 @@
       "module": "المشتريات",
       "kind": "موديول كامل",
       "activities": [],
-      "count": 112,
+      "count": 114,
       "methods": [
         "Purches.PurchaseDashboardContentTest#savedInvoiceContributesItsIndependentNetToPurchaseDashboard",
         "Purches.PurchaseDashboardContentTest#savedInvoiceDoesNotInflateOtherPurchaseDocumentCards",
+        "Purches.PurchaseDashboardReturnContentTest#savedReturnContributesItsIndependentNetToReturnCard",
+        "Purches.PurchaseDashboardReturnContentTest#savedReturnDoesNotInflatePurchaseCard",
         "Purches.PurchaseDocumentListValuesTest#savedCreditDocumentMatchesItsVisibleRowStockAndSupplierEffect",
         "Purches.PurchaseEndToEndTest#editedInvoiceThenReturnUsesUpdatedQuantityAndValue",
         "Purches.PurchaseEndToEndTest#fractionalPurchaseThenLinkedReturnRestoresBalances",
@@ -7223,7 +7809,7 @@
       "module": "المبيعات",
       "kind": "موديول كامل",
       "activities": [],
-      "count": 240,
+      "count": 279,
       "methods": [
         "Invoice.AccountingReportContentTest#ledgerIncludesPostedInvoiceAndExcludesUnpostedInvoiceOnSameAccount",
         "Invoice.ActionsCoverageTest#copiesOwnedInvoiceIntoUnsavedFormWithoutChangingSource",
@@ -7233,6 +7819,9 @@
         "Invoice.AdvanceConsumptionReportContentTest#conflictingCustomerExcludesPreviouslyVisibleCashOrder",
         "Invoice.AdvanceConsumptionReportContentTest#earlierEndDateExcludesPreviouslyVisibleCashOrder",
         "Invoice.AdvanceConsumptionReportContentTest#laterStartDateExcludesPreviouslyVisibleCashOrder",
+        "Invoice.BranchesDashboardContentTest#currentBranchFilterKeepsOwnedItemSales",
+        "Invoice.BranchesDashboardContentTest#ownedAgentAppearsWithIndependentSalesNet",
+        "Invoice.BranchesDashboardContentTest#ownedItemAppearsWithIndependentSalesValue",
         "Invoice.CostCenterReportContentTest#detailedAccountGroupingIncludesSavedAllocation",
         "Invoice.CostCenterReportContentTest#detailedCenterGroupingIncludesSavedAllocation",
         "Invoice.CostCenterReportContentTest#totalAccountGroupingIncludesSavedAllocation",
@@ -7295,7 +7884,10 @@
         "Invoice.PlanningProgressReportContentTest#unconvertedQuotationShowsOriginalAndRemainingWithZeroSold",
         "Invoice.PlanningProgressReportContentTest#unexecutedSalesOrderShowsOriginalAndRemainingWithZeroSold",
         "Invoice.PostingCoverageTest#postsAndUnpostsOnlyCapturedOwnedInvoice",
+        "Invoice.QuotationTest#barcodeIgnoresPendingNameSuggestion",
         "Invoice.QuotationTest#cashDocumentUsesOwnedPayment",
+        "Invoice.QuotationTest#closingPickerKeepsUnsavedLine",
+        "Invoice.QuotationTest#combinedPickerNamesRequireSameItem",
         "Invoice.QuotationTest#emptyDocumentCannotSave",
         "Invoice.QuotationTest#fixedDiscountRecalculates",
         "Invoice.QuotationTest#fractionalQuantityPersists",
@@ -7314,6 +7906,7 @@
         "Invoice.QuotationTest#savesOwnedItemByBarcode",
         "Invoice.QuotationTest#savesOwnedItemByName",
         "Invoice.QuotationTest#savesOwnedItemFromPicker",
+        "Invoice.QuotationTest#selectedOnlyPreservesPickerQuantity",
         "Invoice.QuotationTest#twoOwnedItemsPersist",
         "Invoice.QuotationTest#unicodeNotesPersist",
         "Invoice.QuotationTest#zeroQuantityCannotSave",
@@ -7333,8 +7926,12 @@
         "Invoice.SalesCreateSheetTest#tenSufficientLinesSaveUnderErrorPolicy",
         "Invoice.SalesCreateSourceTest#partialThenFullSourceConsumptionLeavesNoQuantityForAnotherInvoice",
         "Invoice.SalesCreateWarehouseTest#selectedWarehouseUsesItsOwnBalanceAndLeavesTheOtherStoreUnchanged",
+        "Invoice.SalesDashboardContentTest#refreshKeepsSingleSalesChartAndValues",
         "Invoice.SalesDashboardContentTest#savedInvoiceContributesItsIndependentNetToSalesDashboard",
         "Invoice.SalesDashboardContentTest#savedInvoiceDoesNotInflateOtherSalesDocumentCards",
+        "Invoice.SalesDashboardContentTest#sortNetKeepsDashboardRowsIntact",
+        "Invoice.SalesDashboardReturnContentTest#savedReturnContributesItsIndependentNetToReturnCard",
+        "Invoice.SalesDashboardReturnContentTest#savedReturnDoesNotInflateSalesCard",
         "Invoice.SalesEndToEndTest#cancelledReturnDoesNotPostBeforeTheConfirmedReturn",
         "Invoice.SalesEndToEndTest#fractionalSaleThenReturnRestoresExactBalances",
         "Invoice.SalesEndToEndTest#invoiceThenLinkedReturnRestoresStockAndCustomerBalance",
@@ -7342,7 +7939,11 @@
         "Invoice.SalesEndToEndTest#saleThenTwoPartialReturnsRestoreOriginalBalances",
         "Invoice.SalesFinalRoundingTest#savedInvoiceRoundsFinalNetWithoutRoundingEveryInput",
         "Invoice.SalesInvoiceCoverageTest#barcodeApiFallbackAddsOwnedItemAbsentFromCache",
+        "Invoice.SalesInvoiceCoverageTest#barcodeIgnoresPendingNameSuggestion",
+        "Invoice.SalesInvoiceCoverageTest#cancelAttachmentKeepsDraft",
         "Invoice.SalesInvoiceCoverageTest#cashDocumentUsesOwnedPayment",
+        "Invoice.SalesInvoiceCoverageTest#closingPickerKeepsUnsavedLine",
+        "Invoice.SalesInvoiceCoverageTest#combinedPickerNamesRequireSameItem",
         "Invoice.SalesInvoiceCoverageTest#emptyDocumentCannotSave",
         "Invoice.SalesInvoiceCoverageTest#fixedDiscountRecalculates",
         "Invoice.SalesInvoiceCoverageTest#fractionalQuantityPersists",
@@ -7362,6 +7963,8 @@
         "Invoice.SalesInvoiceCoverageTest#savesOwnedItemByBarcode",
         "Invoice.SalesInvoiceCoverageTest#savesOwnedItemByName",
         "Invoice.SalesInvoiceCoverageTest#savesOwnedItemFromPicker",
+        "Invoice.SalesInvoiceCoverageTest#selectedOnlyPreservesPickerQuantity",
+        "Invoice.SalesInvoiceCoverageTest#switchingPaymentRestoresSafe",
         "Invoice.SalesInvoiceCoverageTest#twoOwnedItemsPersist",
         "Invoice.SalesInvoiceCoverageTest#unicodeNotesPersist",
         "Invoice.SalesInvoiceCoverageTest#zeroQuantityCannotSave",
@@ -7379,9 +7982,12 @@
         "Invoice.SalesListCoverageTest#exportsOwnFilteredListToPdf",
         "Invoice.SalesListCoverageTest#invoiceWithoutAttachmentShowsEmptyFolder",
         "Invoice.SalesListCoverageTest#notesFilterFindsOwnedDocument",
+        "Invoice.SalesListCoverageTest#orderNumberAndCodeRecoverAfterConflict",
         "Invoice.SalesListCoverageTest#ownCustomerFilterReturnsOnlyOwnDocuments",
         "Invoice.SalesListCoverageTest#ownedAgentFilterKeepsOnlyOwnDocuments",
         "Invoice.SalesListCoverageTest#paymentStatusesMatchOwnedAmounts",
+        "Invoice.SalesListCoverageTest#periodShortcutsRestoreListInvoices",
+        "Invoice.SalesListCoverageTest#phoneAndCodeRecoverAfterConflict",
         "Invoice.SalesListCoverageTest#previewOpensTheSelectedOwnedInvoice",
         "Invoice.SalesListCoverageTest#printActionShowsTheSelectedOwnedInvoice",
         "Invoice.SalesListCoverageTest#returnActionKeepsTheSelectedInvoiceAsSource",
@@ -7389,8 +7995,11 @@
         "Invoice.SalesListCoverageTest#sortingCodeKeepsOwnedRecords",
         "Invoice.SalesListCoverageTest#unmatchedCodeShowsNoOwnDocuments",
         "Invoice.SalesNetBasedDraftTest#movementDiscountAndVatMatchIndependentRecipe",
+        "Invoice.SalesOrderTest#barcodeIgnoresPendingNameSuggestion",
         "Invoice.SalesOrderTest#cashDocumentUsesOwnedPayment",
         "Invoice.SalesOrderTest#cashOrderRecordsCustomerAdvanceWithoutStockMovement",
+        "Invoice.SalesOrderTest#closingPickerKeepsUnsavedLine",
+        "Invoice.SalesOrderTest#combinedPickerNamesRequireSameItem",
         "Invoice.SalesOrderTest#creditOrderDoesNotChangeCustomerBalance",
         "Invoice.SalesOrderTest#emptyDocumentCannotSave",
         "Invoice.SalesOrderTest#fixedDiscountRecalculates",
@@ -7410,6 +8019,7 @@
         "Invoice.SalesOrderTest#savesOwnedItemByBarcode",
         "Invoice.SalesOrderTest#savesOwnedItemByName",
         "Invoice.SalesOrderTest#savesOwnedItemFromPicker",
+        "Invoice.SalesOrderTest#selectedOnlyPreservesPickerQuantity",
         "Invoice.SalesOrderTest#twoOwnedItemsPersist",
         "Invoice.SalesOrderTest#unicodeNotesPersist",
         "Invoice.SalesOrderTest#zeroQuantityCannotSave",
@@ -7427,8 +8037,15 @@
         "Invoice.SalesRelatedReportContentTest#invoiceDebtReportMatchesCustomerAgentDatesAndUnpaidAmounts",
         "Invoice.SalesRelatedReportContentTest#itemSalesReportMatchesInvoiceIdentityQuantityTaxAndNet",
         "Invoice.SalesReportContentTest#filteredReportMatchesOwnedInvoiceAndIndependentTotals",
+        "Invoice.SalesReportContentTest#periodShortcutsRestoreSalesReport",
         "Invoice.SalesReportContentTest#profitReportRetainsSaleTimeCostAfterCurrentCostChanges",
+        "Invoice.SalesReportContentTest#reselectSalesTypePreservesFilteredDetail",
+        "Invoice.SalesReportContentTest#summaryAndDetailAgreeAfterDiscount",
+        "Invoice.SalesReturnTest#barcodeIgnoresPendingNameSuggestion",
+        "Invoice.SalesReturnTest#cancelAttachmentKeepsDraft",
         "Invoice.SalesReturnTest#cashDocumentUsesOwnedPayment",
+        "Invoice.SalesReturnTest#closingPickerKeepsUnsavedLine",
+        "Invoice.SalesReturnTest#combinedPickerNamesRequireSameItem",
         "Invoice.SalesReturnTest#emptyDocumentCannotSave",
         "Invoice.SalesReturnTest#fixedDiscountRecalculates",
         "Invoice.SalesReturnTest#fractionalQuantityPersists",
@@ -7447,6 +8064,8 @@
         "Invoice.SalesReturnTest#savesOwnedItemByBarcode",
         "Invoice.SalesReturnTest#savesOwnedItemByName",
         "Invoice.SalesReturnTest#savesOwnedItemFromPicker",
+        "Invoice.SalesReturnTest#selectedOnlyPreservesPickerQuantity",
+        "Invoice.SalesReturnTest#switchingPaymentRestoresSafe",
         "Invoice.SalesReturnTest#twoOwnedItemsPersist",
         "Invoice.SalesReturnTest#unicodeNotesPersist",
         "Invoice.SalesReturnTest#zeroQuantityCannotSave",
@@ -7461,13 +8080,19 @@
         "Invoice.StockMovementReportContentTest#stockMovementReportMatchesSavedSaleAndKnownRemainingBalance",
         "Invoice.StockReportContentTest#changingStoreReplacesPrimaryItemWithOtherStoresKnownBalance",
         "Invoice.StockReportContentTest#stockReportMatchesKnownBalanceAndValuationAndExcludesOtherStore",
+        "Invoice.UnderReviewCoverageTest#barcodeIgnoresPendingNameSuggestion",
+        "Invoice.UnderReviewCoverageTest#cancelAttachmentKeepsDraft",
+        "Invoice.UnderReviewCoverageTest#closingPickerKeepsUnsavedLine",
+        "Invoice.UnderReviewCoverageTest#combinedPickerNamesRequireSameItem",
         "Invoice.UnderReviewCoverageTest#leavingNewFormDoesNotCreateDocument",
         "Invoice.UnderReviewCoverageTest#reopensSavedDocumentByCapturedId",
         "Invoice.UnderReviewCoverageTest#savesUnderReviewWithoutPostingInventory",
+        "Invoice.UnderReviewCoverageTest#selectedOnlyPreservesPickerQuantity",
+        "Invoice.UnderReviewCoverageTest#switchingPaymentRestoresSafe",
         "Invoice.UnderReviewCoverageTest#zeroQuantityCannotPersist"
       ],
       "intentionalNotExecutedCount": 1,
-      "defaultRunnableMethodCount": 226
+      "defaultRunnableMethodCount": 278
     },
     {
       "path": "suites/modules/settings/all-testng.xml",
@@ -7475,7 +8100,7 @@
       "module": "الإعدادات والصلاحيات",
       "kind": "موديول كامل",
       "activities": [],
-      "count": 31,
+      "count": 40,
       "methods": [
         "CoverageTest.BranchSettingsReadbackTest#nameFieldMatchesOwnedBranchIdentity",
         "CoverageTest.BranchSettingsReadbackTest#reloadDiscardsUnsavedBranchNameAndKeepsPolicies",
@@ -7484,7 +8109,12 @@
         "CoverageTest.CompanySettingsReadbackTest#reloadingUnsavedCompanyNamePreservesStoredIdentity",
         "CoverageTest.LoyaltySettingsReadbackTest#conversionFieldMatchesItsSavedValue",
         "CoverageTest.LoyaltySettingsReadbackTest#reloadDiscardsUnsavedConversionChange",
+        "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenBranchesDashboardOrReadApi",
+        "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenCarColorsOrReadApi",
+        "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenCustomersOrReadApi",
         "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenProtectedRouteOrReadApi",
+        "CoverageTest.PermissionsCoverageTest#restrictedUserCannotOpenUsersDashboardOrReadApi",
+        "CoverageTest.PermissionsCoverageTest#unauthenticatedCustomersRouteRequiresLogin",
         "CoverageTest.PermissionsCoverageTest#unauthenticatedDirectRouteRequiresLogin",
         "CoverageTest.ReportNavigationCoverageTest#reportCatalogueHasVisibleDestinations",
         "CoverageTest.SnaPosConfigurationReadbackTest#fetchAndSaveAvailabilityMatchesSelectedIntegrationAndMappings",
@@ -7497,6 +8127,10 @@
         "CoverageTest.SupportTicketDraftCoverageTest#draftFieldsRetainTypedContactTitleAndMessage",
         "CoverageTest.SupportTicketDraftCoverageTest#eachAvailableTicketTypeUpdatesOnlyUnsentDraft",
         "CoverageTest.SupportTicketDraftCoverageTest#newTicketOpensEmptyUnsentDraft",
+        "CoverageTest.UsersAndAgentsDashboardContentTest#agentsTypeShowsReceiptsCardAndKeepsInvoiceValue",
+        "CoverageTest.UsersAndAgentsDashboardContentTest#savedInvoiceAverageMatchesIndependentQuantityAndValue",
+        "CoverageTest.UsersAndAgentsDashboardContentTest#savedInvoiceIncreasesUserInvoiceQuantityAndValue",
+        "CoverageTest.UsersAndAgentsDashboardContentTest#yesterdayRangeExcludesTodaysInvoiceThenCurrentYearRestoresIt",
         "CoverageTest.UsersCoverageTest#createsLimitedUserAndReadsBack",
         "CoverageTest.UsersCoverageTest#invalidUserNameCannotSave",
         "CoverageTest.UsersCoverageTest#leavingFormDoesNotCreateAccount",
@@ -7561,6 +8195,18 @@
       "activities": [
         "CarShowroom"
       ]
+    },
+    "CoverageTest.CarShowroomCatalogueTest": {
+      "activities": [
+        "CarShowroom"
+      ],
+      "profile": true
+    },
+    "CoverageTest.CarShowroomDocumentColumnsTest": {
+      "activities": [
+        "CarShowroom"
+      ],
+      "profile": true
     },
     "CoverageTest.CarTypesCoverageTest": {
       "activities": [
@@ -7699,6 +8345,9 @@
       "activities": [
         "CarShowroom"
       ]
+    },
+    "CoverageTest.UsersAndAgentsDashboardContentTest": {
+      "activities": []
     },
     "CoverageTest.UsersCoverageTest": {
       "activities": []
@@ -7964,9 +8613,39 @@
     "Invoice.AnalyticalStockMovementReportContentTest": {
       "activities": []
     },
+    "Invoice.BranchesDashboardContentTest": {
+      "activities": []
+    },
+    "Invoice.CarShowroomReportContentTest": {
+      "activities": [
+        "CarShowroom"
+      ],
+      "profile": true,
+      "taxes": [
+        "NetBased"
+      ]
+    },
     "Invoice.CarShowroomSalesTest": {
       "activities": [
         "CarShowroom"
+      ],
+      "profile": true
+    },
+    "Invoice.ConcreteBlockSystemTest": {
+      "activities": [
+        "Concrete"
+      ],
+      "profile": true
+    },
+    "Invoice.ConcreteDashboardContentTest": {
+      "activities": [
+        "Concrete"
+      ],
+      "profile": true
+    },
+    "Invoice.ConcreteDashboardQuantityTest": {
+      "activities": [
+        "Concrete"
       ],
       "profile": true
     },
@@ -7994,11 +8673,26 @@
       ],
       "profile": true
     },
+    "Invoice.ConstructionContractContentTest": {
+      "activities": [
+        "Construction"
+      ],
+      "profile": true
+    },
     "Invoice.ConstructionContractConversionTest": {
       "activities": [
         "Construction"
       ],
       "profile": true
+    },
+    "Invoice.ConstructionContractGuaranteeDiscountTest": {
+      "activities": [
+        "Construction"
+      ],
+      "profile": true,
+      "taxes": [
+        "NetBased"
+      ]
     },
     "Invoice.ConstructionContractLifecycleTest": {
       "activities": [
@@ -8068,9 +8762,33 @@
         "NetBased"
       ]
     },
+    "Invoice.SalesCreateBalanceTest": {
+      "activities": []
+    },
+    "Invoice.SalesCreateCostReadbackTest": {
+      "activities": []
+    },
+    "Invoice.SalesCreateCreditLimitTest": {
+      "activities": []
+    },
+    "Invoice.SalesCreatePricePolicyTest": {
+      "activities": []
+    },
+    "Invoice.SalesCreateSheetTest": {
+      "activities": []
+    },
+    "Invoice.SalesCreateSourceTest": {
+      "activities": []
+    },
+    "Invoice.SalesCreateWarehouseTest": {
+      "activities": []
+    },
     "Invoice.SalesDashboardContentTest": {
       "activities": [],
       "profile": true
+    },
+    "Invoice.SalesDashboardReturnContentTest": {
+      "activities": []
     },
     "Invoice.SalesEndToEndTest": {
       "activities": []
@@ -8206,6 +8924,9 @@
       "activities": [],
       "profile": true
     },
+    "Purches.PurchaseDashboardReturnContentTest": {
+      "activities": []
+    },
     "Purches.PurchaseDocumentListValuesTest": {
       "activities": []
     },
@@ -8264,6 +8985,16 @@
     "SpecialSalesTest.BulkInvoicePreviewContentTest": {
       "activities": []
     },
+    "SpecialSalesTest.KitchenOrdersBoardIdentityTest": {
+      "activities": [
+        "Restaurant"
+      ]
+    },
+    "SpecialSalesTest.KitchenOrdersBoardTest": {
+      "activities": [
+        "Restaurant"
+      ]
+    },
     "SpecialSalesTest.KitchenOrdersCoverageTest": {
       "activities": [
         "Restaurant"
@@ -8292,6 +9023,16 @@
       ],
       "profile": true,
       "additional": true
+    },
+    "SpecialSalesTest.RestaurantAdditionalTaxReportContentTest": {
+      "activities": [
+        "Restaurant"
+      ],
+      "additional": true,
+      "taxes": [
+        "NetBased",
+        "PriceIncluded"
+      ]
     },
     "SpecialSalesTest.RestaurantAdditionalTaxReturnTest": {
       "activities": [
@@ -8432,6 +9173,9 @@
     "StoreTest.TransferAcceptanceCoverageTest": {
       "activities": []
     },
+    "StoreTest.TransferAcceptanceDecisionTest": {
+      "activities": []
+    },
     "StoreTest.WarehouseEndToEndTest": {
       "activities": []
     },
@@ -8441,6 +9185,12 @@
     "SuiteSupport.BusinessProfileVerificationTest": {
       "activities": [],
       "profile": true
+    },
+    "SpecialSalesTest.PosDraftTest": {
+      "activities": []
+    },
+    "SpecialSalesTest.BulkInvoiceRangeTest": {
+      "activities": []
     }
   },
   "excluded": [
@@ -8455,12 +9205,12 @@
     },
     {
       "methods": [
-        "AddPurchesBillsByBarcodTest",
-        "AddPurchesBillsWithSaveBuutonTest",
-        "AddInvoice",
         "AddPurchesBillsByNameTest",
+        "AddInvoice",
         "AddInvoiceCash",
-        "AddWithOutProduct"
+        "AddWithOutProduct",
+        "AddPurchesBillsByBarcodTest",
+        "AddPurchesBillsWithSaveBuutonTest"
       ],
       "alias": false,
       "hr": false,
@@ -8469,30 +9219,30 @@
     },
     {
       "methods": [
+        "TC_SI_011_AddItemByBarcode",
+        "AddPurchesBillsByNameTest",
+        "AddInvoice",
+        "AddInvoiceCash",
+        "AddWithOutProduct",
         "AddPurchesBillsByBarcodTest",
         "TC_SI_012_AddItemByArabicName",
-        "TC_SI_014_FilterItemsByCategory",
         "TC_SI_026_InvoiceWithFixedDiscount",
         "TC_SI_028_EnterInvoiceComment",
-        "TC_SI_021_ToggleInvoiceFullscreen",
-        "TC_SI_020_CreateCreditSalesInvoice",
+        "TC_SI_014_FilterItemsByCategory",
         "TC_SI_004_DefaultPaymentTypeIsCash",
         "TC_SI_013_AddItemsFromDialog",
         "AddPurchesBillsWithSaveBuutonTest",
-        "AddInvoice",
-        "AddPurchesBillsByNameTest",
-        "TC_SI_011_AddItemByBarcode",
-        "AddInvoiceCash",
-        "AddWithOutProduct",
-        "TC_SI_016_SearchByArabicNameInAddItemsDialog",
-        "TC_SI_025_InvoiceWithPercentageDiscount",
+        "TC_SI_021_ToggleInvoiceFullscreen",
+        "TC_SI_020_CreateCreditSalesInvoice",
         "TC_SI_010_PriceListOptionsAreAvailable",
-        "TC_SI_015_SearchByBarcodeInAddItemsDialog",
         "TC_SI_008_SalesAgentOptionsAreAvailable",
+        "TC_SI_005_WarehouseOptionsAreAvailable",
+        "TC_SI_025_InvoiceWithPercentageDiscount",
+        "TC_SI_029_NewInvoiceResetsCurrentInvoice",
         "TC_SI_001_CreateCompleteSalesInvoice",
         "TC_SI_007_CustomerOptionsAreAvailable",
-        "TC_SI_005_WarehouseOptionsAreAvailable",
-        "TC_SI_029_NewInvoiceResetsCurrentInvoice"
+        "TC_SI_015_SearchByBarcodeInAddItemsDialog",
+        "TC_SI_016_SearchByArabicNameInAddItemsDialog"
       ],
       "alias": false,
       "hr": false,
@@ -8519,16 +9269,16 @@
     },
     {
       "methods": [
+        "AddPurchesBillsByNameTest",
+        "TransToReturnPurchesOrder",
         "DeleteAll",
+        "AddWithOutSupplier",
+        "AddWithOutProduct",
+        "PurchaseBillsTest",
         "AddPurchesBillsByBarcodTest",
         "AddPurchesBillsWithSaveBuutonTest",
-        "TransToReturnPurchesOrder",
-        "AddPurchesBillsByNameTest",
-        "AddWithOutSupplier",
-        "PurchaseBillsTest",
-        "AddWithOutProduct",
-        "AddPurchesBillsByPriceWithCashPayTest",
-        "AddPurchesBillsByPriceWithOtherPayTest"
+        "AddPurchesBillsByPriceWithOtherPayTest",
+        "AddPurchesBillsByPriceWithCashPayTest"
       ],
       "alias": false,
       "hr": false,
@@ -8548,9 +9298,9 @@
       "reason": "محجوب: عيب رجوع نقاط الولاء يمنع التنظيف الآمن؛ الدليل محفوظ ولا يُحوّل إلى نجاح."
     }
   ],
-  "erpMethods": 1459,
+  "erpMethods": 1557,
   "hrMethods": 154,
-  "sourceMethods": 1660,
+  "sourceMethods": 1758,
   "legacyCompatibility": "Former root review paths resolve through path-aliases.json; review XML lives under its module. Advanced mode exposes review tools.",
   "intentionalNotExecuted": [
     {

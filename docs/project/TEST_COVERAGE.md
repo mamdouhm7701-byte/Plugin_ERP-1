@@ -1,5 +1,11 @@
 # Test coverage and evidence
 
+2026-12-17 working-tree note: Studio bug-report history display was simplified to suite name, counts and time. The Studio TypeScript build passed. Studio click-through of that list was not executed.
+
+2026-12-17 working-tree note: HTML bug-report contracts were added to the local CI suite. Historical purchase reports were regenerated from preserved Allure results and matched raw passed/failed/skipped counts. Studio UI click-through, live failed-case replay and hosted GitHub artifact upload were not executed in this change.
+
+2026-12-16 working-tree note: catalogue source counts are 1,519 ERP + 154 HR methods in 182 entries. Inventory live statuses were not rewritten. Added exclusive source-backed cases for open dashboards, transfer filters/decisions, extra permission denials, kitchen board isolation/filters, kitchen notes/delivery/completed-search identity, concrete dashboard quantities/customer switch, Concrete block-system flag/source/customer checks, and CarShowroom document columns, menu/report/endpoint review and car-color permission denial; none of those new cases has a live suite pass. Analytical concrete reports remain unmapped because retained Public observation has no tables. Reservation/delivery/invoice parent lists remain unverified. CarTypes/TaxTypes remain blocked on 404 evidence reconfirmed on 2026-12-16. Historical sections below keep their original dates.
+
 Current review package (2026-11-04): [SALES-IMPORT-001 manual tests r2](../features/SALES-IMPORT-001/MANUAL_TEST_CASES.md) contains 10 practical scenario families supporting the short Story and one-screen design. All remain Designed / Not implemented / Not executed. The earlier 31-family/72-combination r1 matrix is archived developer reference, not a mandatory user-review or execution count. [Traceability r2](../features/SALES-IMPORT-001/TRACEABILITY_MATRIX.md) maps 8 requirements and 8 acceptance criteria.
 
 Revision 1, 2026-11-01. This is a static inventory and coverage map, not a test result. All current scenarios remain **NOT EXECUTED DURING ONBOARDING**. Baseline details and raw-file fingerprints: [SOURCE_BASELINE.json](SOURCE_BASELINE.json).
@@ -311,3 +317,6 @@ Purchase list continuation in the same increment extends two existing independen
 ## 2026-11-27 — Product component precondition correction
 
 The retained AddComponent failure was at the hidden components tab with RawMaterial selected. The page now selects PerfectlyMade through its existing native UI action before opening components; the case additionally checks persisted item type. Compilation and six focused local product contracts passed. Live case outcome remains unverified after this correction. Evidence: target/react-studio-runs/276396ff-2094-41b4-bfe2-851888167f92 and target/component-fix-20261127/surefire-reports.
+
+
+2026-12-19 | Sales SL-GAP-01 through SL-GAP-38 implemented, owner-approved v2. 34 sales, 2 POS and 2 POS bulk previews under accounting. 38 unique methods added to regression, ERP catalogue 1557, HR unchanged at 154. Compiled offline with Java 21 and -DskipTests. Source, XML, catalogue, manual and Allure mapping verified statically. No tests executed. Live selector behavior, date fixtures, report layouts and cleanup remain unverified.

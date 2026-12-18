@@ -7,6 +7,39 @@ import org.testng.annotations.Test;
 
 public final class DiscountTypeFixtureValuesTest {
     @Test
+    public void pendingRowsReleaseTheirOwnedDiscountBeforeTheNextScenario() {
+        var api = new BasicDataFixturesApiStub();
+        var data = new BasicDataFixtures(api.driver());
+        for (boolean active : List.of(false, true)) {
+            data.beginScenario();
+            try (data) {
+                var row = DiscountTypeFixtureValues.createForList(data, active, true);
+                Assert.assertEquals(data.read(row).get("isActive"), active);
+            }
+            Assert.assertTrue(api.records.isEmpty());
+        }
+    }
+
+    @Test
+    public void existingPendingDiscountBlocksSetupAndSurvivesCleanup() {
+        var api = new BasicDataFixturesApiStub();
+        api.records.put(
+                "existing",
+                Map.of("id", "existing", "arabicName", "existing", "hangingTimeApplied", true));
+        try (var data = new BasicDataFixtures(api.driver())) {
+            data.beginScenario();
+            var error =
+                    Assert.expectThrows(
+                            AssertionError.class,
+                            () -> DiscountTypeFixtureValues.createForList(data, true, true));
+            Assert.assertTrue(error.getMessage().contains("setup blocked"));
+            Assert.assertTrue(error.getCause() instanceof FixtureApiFailure);
+        }
+        Assert.assertEquals(api.records.keySet(), Set.of("existing"));
+        Assert.assertTrue(api.deletes.isEmpty());
+    }
+
+    @Test
     public void defaultsSatisfyRequiredServerFieldsWithoutAddingAnInvoiceDiscountOrAccount() {
         var values = DiscountTypeFixtureValues.defaults();
         Assert.assertFalse(values.get("secretCode").toString().isBlank());

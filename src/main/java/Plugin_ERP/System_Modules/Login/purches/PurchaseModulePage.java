@@ -227,6 +227,14 @@ public class PurchaseModulePage extends PurchaseListPage {
         return saveCapture.puSaveErrors();
     }
 
+    public void puStopDiscountObservation() {
+        js("window.__purchaseQA?.stopObserving?.()");
+    }
+
+    public void puObserveDiscountSave() {
+        saveCapture.observeDiscountSave();
+    }
+
     public String puDiagnostics() {
         return saveCapture.puDiagnostics();
     }

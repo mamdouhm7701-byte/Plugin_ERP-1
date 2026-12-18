@@ -144,6 +144,9 @@ final class XmlFocusedReviewDescriptions {
                     "بيع شاسيه مملوك ومراجعة اسمه ولونه وحالته وتاريخه وكود الفاتورة وسعر١٠٠"
                             + " وإجماليين١٠٠، مع تنظيف البيع قبل استلامه. معرض سيارات وضريبة الصافي"
                             + " فقط.";
+            case "additional/internal/reviews/business/carshowroom/car-showroom-report-review-testng.xml" ->
+                    "استلام شاسيه مملوك ومراجعة تقرير حركة مشتريات السيارات وتقرير أرصدة السيارات"
+                            + " بهوية السيارة واستبعاد سيارة المقارنة. معرض سيارات وضريبة الصافي فقط.";
             case "additional/internal/reviews/business/restaurant/table-qr-report-review-testng.xml" ->
                     "اختيار طاولة مملوكة ومطابقة رقمها ورفض خطأ عرض عنصرQR، ثم حذفها. فك الرمز"
                             + " بالماسح خارج التأهيل الحالي.";
@@ -159,6 +162,10 @@ final class XmlFocusedReviewDescriptions {
                     "أربع حالات لتقرير خصومات المطاعم: فاتورة١٠٠ وخصم١٠ وضريبة١٣٫٥ وصافي١٠٣٫٥، مع"
                             + " فلاتر العميل ونوع الخصم ونهاية الفترة. يشترط ظهور البيع قبل فحص"
                             + " استبعاده.";
+            case "additional/internal/reviews/business/restaurant/restaurant-additional-tax-report-review-testng.xml" ->
+                    "فاتورة مطعم مقفولة بإضافية١٠٠٪ ومراجعة تقرير ضريبة التبغ بالكود في العرض"
+                            + " التفصيلي والإجمالي، مع مبالغ الإضافية والضريبة والصافي المستقلة."
+                            + " مطاعم مع تفعيل الإضافية فقط.";
             case "additional/internal/reviews/modules/sales/advance-consumption-report-review-testng.xml" ->
                     "أربع حالات لتقرير الدفعة المقدمة: أمر بيع نقدي مدفوع٣٤٥ دون استهلاك أو صرف"
                             + " مخزون، وفلاتر العميل وبداية ونهاية الفترة؛ إثبات ظهور الأمر شرط قبل"

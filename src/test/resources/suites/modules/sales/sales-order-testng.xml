@@ -35,6 +35,10 @@
                     <include name="twoOwnedItemsPersist" />
                     <include name="unicodeNotesPersist" />
                     <include name="zeroQuantityCannotSave" />
+                    <include name="barcodeIgnoresPendingNameSuggestion" />
+                    <include name="closingPickerKeepsUnsavedLine" />
+                    <include name="combinedPickerNamesRequireSameItem" />
+                    <include name="selectedOnlyPreservesPickerQuantity" />
                 </methods>
             </class>
             <class name="Invoice.SalesPlanningListValuesTest">

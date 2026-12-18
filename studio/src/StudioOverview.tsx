@@ -19,6 +19,10 @@ type HistoryActions = {
   openingAllure: boolean;
   onRetry: (localId: string) => void;
   onAllure: (entry: RunState) => void;
+  onBugReport: (entry: RunState) => void;
+  onBugDelete: (entry: RunState) => void;
+  onBugRegenerate: (entry: RunState) => void;
+  onBugFolder: (entry: RunState) => void;
   onWatch: (url: string) => void;
   onDelete: (entry: RunState) => void;
   onIssues: (entry: RunState) => void;
@@ -59,6 +63,28 @@ export function RunList({ runs, actions }: { runs: RunState[]; actions?: History
               {entry.allureRunId && (
                 <button className="secondary" disabled={actions.openingAllure}
                   onClick={() => actions.onAllure(entry)}>تقرير Allure</button>
+              )}
+              {entry.localId && (entry.bugReportAvailable || entry.bugReportEvidence || entry.allureRunId) && (
+                <button className="secondary" onClick={() => actions.onBugReport(entry)}>تقرير الأعطال</button>
+              )}
+              {entry.localId && entry.bugReportEvidence && (
+                <button className="secondary" onClick={() => actions.onBugRegenerate(entry)}>إعادة توليد التقرير</button>
+              )}
+              {entry.localId && entry.bugReportAvailable && (
+                <>
+                  <button className="secondary" onClick={() => actions.onBugFolder(entry)}>مجلد التقرير</button>
+                  <button className="secondary stop-run" onClick={() => actions.onBugDelete(entry)}>حذف تقرير الأعطال</button>
+                </>
+              )}
+              {entry.localId && entry.countsAvailable && ((entry.confirmedBugs ?? 0) > 0 || (entry.suspectedBugs ?? 0) > 0 || (entry.automationIssues ?? 0) > 0) && (
+                <small>{[
+                  (entry.confirmedBugs ?? 0) > 0 ? "مؤكد " + entry.confirmedBugs : "",
+                  (entry.suspectedBugs ?? 0) > 0 ? "مشتبه " + entry.suspectedBugs : "",
+                  (entry.automationIssues ?? 0) > 0 ? "أتمتة " + entry.automationIssues : "",
+                ].filter(Boolean).join(" · ")}</small>
+              )}
+              {entry.localId && entry.countsAvailable && entry.bugReportAvailable === false && (
+                <small>{entry.bugReportStatus || "التقرير غير مولّد"}</small>
               )}
               {entry.localId && entry.canRetry && (
                 <button className="secondary" disabled={actions.busy}

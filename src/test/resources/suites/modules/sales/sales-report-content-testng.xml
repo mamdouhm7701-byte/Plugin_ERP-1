@@ -11,6 +11,9 @@
                 <methods>
                     <include name="filteredReportMatchesOwnedInvoiceAndIndependentTotals" />
                     <include name="profitReportRetainsSaleTimeCostAfterCurrentCostChanges" />
+                    <include name="periodShortcutsRestoreSalesReport" />
+                    <include name="reselectSalesTypePreservesFilteredDetail" />
+                    <include name="summaryAndDetailAgreeAfterDiscount" />
                 </methods>
             </class>
         </classes>

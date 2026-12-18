@@ -99,6 +99,21 @@ public abstract class PurchaseFormActions extends PurchaseScenarioTest {
         assertStock("1.25");
     }
 
+    static boolean silentSubmission(org.json.JSONObject evidence) {
+        var events = evidence.optJSONObject("discountEvents");
+        return events != null
+                && events.optInt("clicks") == 1
+                && events.optInt("submits") == 1
+                && events.getJSONArray("messages").isEmpty()
+                && events.getJSONArray("invalid").isEmpty()
+                && events.getJSONArray("network").isEmpty()
+                && evidence.optInt("pending", -1) == 0
+                && evidence.getJSONArray("attempts").isEmpty()
+                && evidence.getJSONArray("saves").isEmpty()
+                && evidence.getJSONArray("errors").isEmpty()
+                && evidence.getJSONArray("saveErrors").isEmpty();
+    }
+
     protected void discount(boolean percent) {
         prepare("Credit");
         var balanceBefore = data.read(supplier);
@@ -124,8 +139,37 @@ public abstract class PurchaseFormActions extends PurchaseScenarioTest {
                                         net))
                         .toString(),
                 ".json");
-        page.puSave(false);
-        awaitSaveOutcome();
+        try {
+            page.puObserveDiscountSave();
+            page.puSave(false);
+            try {
+                awaitSaveOutcome();
+            } catch (org.openqa.selenium.TimeoutException timeout) {
+                var evidence = new org.json.JSONObject(page.puDiagnostics());
+                io.qameta.allure.Allure.addAttachment(
+                        "Discount save diagnostics",
+                        "application/json",
+                        evidence.toString(),
+                        ".json");
+                if (documentKind() != PurchaseDocumentKind.RETURN || !silentSubmission(evidence))
+                    throw timeout;
+                page.puStopDiscountObservation();
+                var draft = page.puDocument();
+                Assert.assertEquals(draft.get("notes"), marker, "المرتجع المعروض يخص الحالة");
+                Assert.assertEquals(firstLine(draft).get("itemId"), item.id());
+                page.puWaitNet(net);
+                data.verifyNoNewDocuments(before);
+                assertStock("0");
+                assertSupplierDelta(balanceBefore, "0");
+                if (!silentSubmission(new org.json.JSONObject(page.puDiagnostics()))) throw timeout;
+                throw new AssertionError(
+                        "تم إرسال نموذج مرتجع المشتريات بعد الخصم دون طلب حفظ أو رسالة رفض ودون أثر على المخزون أو المورد؛ الصافي "
+                                + net,
+                        timeout);
+            }
+        } finally {
+            page.puStopDiscountObservation();
+        }
         page.puSettled();
         var captured = capture();
         if (captured.isEmpty()) {

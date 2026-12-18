@@ -11,6 +11,8 @@
                 <methods>
                     <include name="savedInvoiceContributesItsIndependentNetToSalesDashboard" />
                     <include name="savedInvoiceDoesNotInflateOtherSalesDocumentCards" />
+                    <include name="refreshKeepsSingleSalesChartAndValues" />
+                    <include name="sortNetKeepsDashboardRowsIntact" />
                 </methods>
             </class>
         </classes>

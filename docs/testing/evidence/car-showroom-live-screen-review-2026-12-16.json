@@ -1,0 +1,110 @@
+{
+  "recordedAt": "2026-12-16",
+  "head": "9cc0ad07239538086520e1f1885582ecf5f8eb39",
+  "environment": "Cloud/Demo",
+  "scope": "Read-only CarShowroom screen review. No save, cleanup, recovery, commit, or push.",
+  "activity": "CarShowroom",
+  "policiesObservedEarlier": {
+    "discount": "TRANSACTION",
+    "tax": "NET_BASED",
+    "stocktaking": "PERIODIC"
+  },
+  "menuLinks": {
+    "carColors": true,
+    "carTypes": false,
+    "taxTypes": false
+  },
+  "screens": [
+    {
+      "route": "/car-colors",
+      "title": "الوان السيارات",
+      "headers": ["الكود", "اللون"],
+      "form": {
+        "codeReadonly": true,
+        "labels": ["الكود", "الاسم العربي", "الاسم الإنجليزي", "الملاحظات"]
+      }
+    },
+    {
+      "route": "/cars-types",
+      "title": "انواع السيارات",
+      "headers": ["الكود", "السيارة"],
+      "paginationWhileEmpty": true,
+      "form": {
+        "codeReadonly": true,
+        "labels": ["الكود", "الاسم العربي", "الاسم الإنجليزي", "الملاحظات"]
+      }
+    },
+    {
+      "route": "/taxs",
+      "title": "الضرائب",
+      "headers": ["الكود", "اسم الضريبة", "القيمة"],
+      "paginationWhileEmpty": true,
+      "form": {
+        "codeReadonly": false,
+        "rateField": "value",
+        "rateDefault": "0",
+        "labels": ["الكود", "الاسم العربي", "الاسم الإنجليزي", "النسبة", "الملاحظات"]
+      }
+    },
+    {
+      "route": "/cars",
+      "title": "السيارات",
+      "headers": ["الكود", "الاسم", "رقم السيارة"],
+      "note": "Concrete plate-number master, not chassis sales."
+    },
+    {
+      "route": "/invoice/new",
+      "title": "فاتورة مبيعات",
+      "chassisColumns": true
+    },
+    {
+      "route": "/purch-invoice/new",
+      "title": "فاتورة مشتريات",
+      "chassisColumns": true
+    },
+    {
+      "route": "/return-sales/new",
+      "title": "مرتجع بيع جديد",
+      "chassisColumns": true
+    },
+    {
+      "route": "/return-purch/new",
+      "title": "مرتجع مشتريات جديد",
+      "chassisColumns": true
+    },
+    {
+      "route": "/quotation/new",
+      "title": "عرض سعر",
+      "chassisColumns": true
+    },
+    {
+      "route": "/underReview/new",
+      "title": "تحت الأجراء",
+      "chassisColumns": true
+    },
+    {
+      "route": "/sales-order/new",
+      "title": "امر بيع",
+      "chassisColumns": false,
+      "headers": ["الباركود", "الاسم", "الوحدة", "الكمية", "السعر", "الاجمالى"]
+    },
+    {
+      "route": "/sales-reports",
+      "title": "تقارير المبيعات",
+      "carSalesReport": "تقرير حركة مبيعات السيارات",
+      "filters": ["الفترة", "المخزن", "الفئة"],
+      "actions": ["اضافة صنف", "استعراض"]
+    }
+  ],
+  "endpoints": {
+    "CarColors": 200,
+    "CarTypes": 404,
+    "TaxTypes": 404,
+    "Cars": 200
+  },
+  "qualification": {
+    "CarTypes": "BLOCKED_ENDPOINT_IN_CAR_SHOWROOM",
+    "TaxTypes": "BLOCKED_ENDPOINT_IN_CAR_SHOWROOM"
+  },
+  "newAutomationLiveExecuted": false
+}

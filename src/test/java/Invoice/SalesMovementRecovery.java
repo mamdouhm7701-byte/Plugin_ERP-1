@@ -49,7 +49,11 @@ final class SalesMovementRecovery {
             String list =
                     endpoint.equals("ConcreteDelivery")
                             ? "ConcreteDelivery"
-                            : endpoint.equals("Purchases") ? "PurchaseLists" : "SalesTransactions";
+                            : endpoint.equals("Purchases")
+                                    ? "PurchaseLists"
+                                    : endpoint.equals("ItemTransactions-ExchangeOrder")
+                                            ? "InventoryTransactions"
+                                            : "SalesTransactions";
             String type =
                     endpoint.equals("ConcreteDelivery")
                             ? "ConcreteDelivery"
@@ -57,7 +61,10 @@ final class SalesMovementRecovery {
                                     ? "Purch"
                                     : endpoint.equals("ItemTransactions-ConcreteSales")
                                             ? "Sales"
-                                            : endpoint.substring("ItemTransactions-".length());
+                                            : endpoint.equals("ItemTransactions-ExchangeOrder")
+                                                    ? "ExchangeOrder"
+                                                    : endpoint.substring(
+                                                            "ItemTransactions-".length());
             java.util.Set<Object> seen = new java.util.HashSet<>();
             for (int page = 1; ; page++) {
                 String query = list + "?pageNumber=" + page + "&pageSize=500";

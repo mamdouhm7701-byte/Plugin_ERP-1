@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: تفعيل نظام بلوك؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="تفعيل نظام بلوك" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+    </listeners>
+    <test name="تفعيل نظام بلوك" preserve-order="true">
+        <classes>
+            <class name="Invoice.ConcreteBlockSystemTest">
+                <methods>
+                    <include name="concreteBranchFormShowsUncheckedBlockSystemFlag" />
+                    <include name="defaultConcreteInvoiceUsesDeliveryOrders" />
+                    <include name="enabledBlockSystemRejectsExchangeSaveWithoutCustomer" />
+                    <include name="enabledBlockSystemShowsCustomerAndMixFieldsOnExchangeOrder" />
+                    <include name="enabledBlockSystemSwitchesInvoiceSourceToExchangeOrders" />
+                    <include name="restoredBlockSystemReturnsDeliveryOrderInvoiceSource" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

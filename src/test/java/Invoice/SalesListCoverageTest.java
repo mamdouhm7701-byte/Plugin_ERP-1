@@ -110,7 +110,8 @@ public final class SalesListCoverageTest extends SalesListActions {
     @Test
     @Story("صف فاتورة من غير مرفق يعرض علامة المجلد الفارغ")
     @Description(
-            "جهّز فاتورة من غير ملف مرفق. افتح الاستعراض وحددها بالكود، ثم تأكد من ظهور علامة عدم وجود مرفق في صفها.")
+            "جهّز فاتورة من غير ملف مرفق. افتح الاستعراض وحددها بالكود، ثم تأكد من ظهور علامة عدم"
+                    + " وجود مرفق في صفها.")
     public void invoiceWithoutAttachmentShowsEmptyFolder() {
         var invoice = seed(1);
         Assert.assertNull(data.read(invoice).get("attachmentUrl"), "الفاتورة التجريبية بلا مرفق");
@@ -154,7 +155,8 @@ public final class SalesListCoverageTest extends SalesListActions {
     @Test
     @Story("مسح فلتر الملاحظات يعيد فواتير العميل بعد نتيجة خالية")
     @Description(
-            "جهّز فاتورتين لنفس العميل. ابحث بملاحظات الأولى ثم بملاحظات غير موجودة. امسح البحث وراجع القيم في الصفين بعد رجوعهما.")
+            "جهّز فاتورتين لنفس العميل. ابحث بملاحظات الأولى ثم بملاحظات غير موجودة. امسح البحث"
+                    + " وراجع القيم في الصفين بعد رجوعهما.")
     public void clearingNotesRestoresBothOwnedInvoices() {
         withReadOnlyInvoicePair(
                 () -> {
@@ -176,7 +178,8 @@ public final class SalesListCoverageTest extends SalesListActions {
     @Test
     @Story("الجمع بين الكود والملاحظات يستبعد المستندات المتعارضة")
     @Description(
-            "جهّز فاتورتين لنفس العميل. اختر كود الأولى وملاحظات الثانية وتأكد من خلو النتائج، ثم استبدل الملاحظات بملاحظات الأولى وطابق بياناتها.")
+            "جهّز فاتورتين لنفس العميل. اختر كود الأولى وملاحظات الثانية وتأكد من خلو النتائج، ثم"
+                    + " استبدل الملاحظات بملاحظات الأولى وطابق بياناتها.")
     public void conflictingCodeAndNotesRecoverWhenBothMatch() {
         withReadOnlyInvoicePair(
                 () -> {
@@ -288,5 +291,64 @@ public final class SalesListCoverageTest extends SalesListActions {
     @Override
     public void dateRangeWithoutOwnRecordsClearsStaleRows() {
         super.dateRangeWithoutOwnRecordsClearsStaleRows();
+    }
+
+    private void combineIdentity(String filter, String storedKey, String first, String second) {
+        String day = page.slListFixtureDate();
+        var seeds = new SalesSeedInvoices(data);
+        var a = seeds.filtered(1, day, storedKey, first);
+        var b = seeds.filtered(2, day, storedKey, second);
+        var saved = data.read(a);
+        org.testng.Assert.assertEquals(String.valueOf(saved.get(storedKey)), first);
+        org.testng.Assert.assertEquals(String.valueOf(data.read(b).get(storedKey)), second);
+        page.slListScope(data.customer().name());
+        page.slWaitListIds(java.util.Set.of(a.id(), b.id()));
+        page.slListText("filteredCode", saved.get("code").toString());
+        page.slWaitListIds(java.util.Set.of(a.id()));
+        page.slListText(filter, second);
+        page.slWaitListIds(java.util.Set.of());
+        page.slListText(filter, first);
+        page.slWaitListIds(java.util.Set.of(a.id()));
+        page.slListText(filter, "");
+        page.slWaitListIds(java.util.Set.of(a.id()));
+    }
+
+    @org.testng.annotations.Test
+    @io.qameta.allure.Story("الجمع بين كود الفاتورة ورقم الطلب")
+    @io.qameta.allure.Description(
+            "SL-GAP-07 | تخلو القائمة عند التعارض، ثم تظهر الفاتورة الأولى وحدها عند التطابق وتظل"
+                    + " وحدها بعد مسح الحقل لأن الكود ما زال مطبقًا.")
+    public void orderNumberAndCodeRecoverAfterConflict() {
+        combineIdentity("orderNumber", "orderNumber", "73101", "73102");
+    }
+
+    @org.testng.annotations.Test
+    @io.qameta.allure.Story("الجمع بين كود الفاتورة ورقم الجوال")
+    @io.qameta.allure.Description(
+            "SL-GAP-08 | تخلو القائمة عند التعارض، ثم تظهر الفاتورة الأولى وحدها عند التطابق وتظل"
+                    + " وحدها بعد مسح الحقل لأن الكود ما زال مطبقًا.")
+    public void phoneAndCodeRecoverAfterConflict() {
+        combineIdentity("phone", "dealerPhone", "0507100001", "0507100002");
+    }
+
+    @org.testng.annotations.Test
+    @io.qameta.allure.Story("تغيير الفترة المختصرة من ٣٠ يومًا إلى ٧ أيام ثم استعادتها")
+    @io.qameta.allure.Description(
+            "SL-GAP-27 | تظهر الفاتورتان أولًا، ثم تظهر الأحدث فقط، ثم تعود الفاتورتان دون تكرار.")
+    public void periodShortcutsRestoreListInvoices() {
+
+        var today = java.time.LocalDate.now();
+        var seeds = new SalesSeedInvoices(data);
+        var recent = seeds.forList(1, "Sales", today.minusDays(2).toString(), "1", "0");
+        var older = seeds.forList(2, "Sales", today.minusDays(15).toString(), "2", "0");
+        page.slListScope(data.customer().name());
+        for (int days : new int[] {30, 7, 30}) {
+            Plugin_ERP.System_Modules.Login.Coverage.SalesPeriodShortcut.choose(driver, days);
+            page.slApplyListFilters();
+            page.slWaitListIds(
+                    days == 7
+                            ? java.util.Set.of(recent.id())
+                            : java.util.Set.of(recent.id(), older.id()));
+        }
     }
 }

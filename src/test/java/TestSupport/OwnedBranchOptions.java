@@ -1,4 +1,4 @@
-/* شرح الملف: يفعّل مراكز التكلفة أو نقاط الولاء داخل فرع التجربة المملوك فقط، ويحفظ الإعداد السابق قبل التغيير ويعيده بعد الانتهاء. لو تغيّر الفرع أو عدّل شخص آخر الإعداد، يوقف العمل ويحفظ سجل الاسترجاع. */
+/* شرح الملف: يفعّل إعدادات محددة داخل فرع التجربة المملوك فقط، ويحفظ الإعداد السابق قبل التغيير ويعيده بعد الانتهاء. لو تغيّر الفرع أو عدّل شخص آخر الإعداد، يوقف العمل ويحفظ سجل الاسترجاع. */
 package TestSupport;
 
 import Plugin_ERP.BranchProfiles.*;
@@ -15,7 +15,9 @@ public final class OwnedBranchOptions implements AutoCloseable {
                     "enableCostCenters",
                     "enableLoyaltyPointsSystem",
                     "allowBypassCreditLimit",
-                    "isItemTransactionLineDuplicate");
+                    "isItemTransactionLineDuplicate",
+                    "enableStorageTransferAcceptance",
+                    "enableBlockSystem");
     private static final Set<String> POLICIES =
             Set.of("minSalesPricePolicy", "negativeItemBalancePolicy");
     private final WebDriver driver;

@@ -18,6 +18,24 @@
                     <include name="savedNotesSurviveReopening" />
                 </methods>
             </class>
+            <class name="SpecialSalesTest.KitchenOrdersBoardIdentityTest">
+                <methods>
+                    <include name="completedSearchKeepsOwnedCodeAndHidesComparison" />
+                    <include name="ownedDeliveryOrderShowsDeliveryLabelWithoutTable" />
+                    <include name="ownedInternalCardShowsSavedNotes" />
+                </methods>
+            </class>
+            <class name="SpecialSalesTest.KitchenOrdersBoardTest">
+                <methods>
+                    <include name="closingOwnedOrderLeavesComparisonOrderOpen" />
+                    <include name="completedInvoicesShowClosedOwnedOrderForTodayOnly" />
+                    <include name="completedTableFilterKeepsOwnedInternalAndHidesExternal" />
+                    <include name="hidingCompletedLinesHidesOwnedCardAndKeepsComparison" />
+                    <include name="ownedCategoryFilterKeepsOwnedOrderAndHidesOtherCategory" />
+                    <include name="ownedInternalAndExternalOrdersStayOnSeparateCards" />
+                    <include name="reopeningOwnedClosedOrderReturnsItToTheBoard" />
+                </methods>
+            </class>
             <class name="SpecialSalesTest.KitchenOrdersCoverageTest">
                 <methods>
                     <include name="preparesDeliversAndClosesOnlyOwnedOrder" />
@@ -31,6 +49,11 @@
             <class name="SpecialSalesTest.RestaurantAdditionalTaxOrderTest">
                 <methods>
                     <include name="savedOrderPreservesAdditionalTaxAndDeductsStockOnce" />
+                </methods>
+            </class>
+            <class name="SpecialSalesTest.RestaurantAdditionalTaxReportContentTest">
+                <methods>
+                    <include name="ownedClosedInvoiceMatchesIndependentAdditionalTaxAmounts" />
                 </methods>
             </class>
             <class name="SpecialSalesTest.RestaurantAdditionalTaxReturnTest">

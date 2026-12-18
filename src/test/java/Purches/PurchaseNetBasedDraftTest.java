@@ -80,6 +80,7 @@ public final class PurchaseNetBasedDraftTest extends PurchaseScenarioTest {
                 BranchInvoiceCalculator.calculateMovementDiscount(
                         inputs, new BigDecimal("10"), DiscountType.VALUE, TaxPolicy.NET_BASED, 2);
         page.puWaitNet(expected.getNet().toPlainString());
+        page.puWaitNet(expected.getNet().toPlainString());
         var actual = page.puTotals();
         Map<String, BigDecimal> amounts =
                 Map.of(

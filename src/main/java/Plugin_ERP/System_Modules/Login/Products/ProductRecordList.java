@@ -28,28 +28,34 @@ final class ProductRecordList {
 
     void confirmDelete(boolean confirm) {
         By action = By.cssSelector(confirm ? "button.swal2-confirm" : "button.swal2-cancel");
-        ready.until(
-                browser -> {
-                    var button = ExpectedConditions.elementToBeClickable(action).apply(browser);
-                    if (button == null) return false;
-                    return Boolean.TRUE.equals(
-                            ((JavascriptExecutor) browser)
-                                    .executeScript(
-                                            """
-                            const button = arguments[0];
-                            for (let node = button; node; node = node.parentElement) {
-                                if (node.getAnimations().some(a => a.playState === 'running'
-                                    && Number.isFinite(a.effect?.getComputedTiming().endTime))) return false;
-                                if (node.classList.contains('swal2-container')) break;
+        WebElement dialog =
+                ready.until(
+                        browser -> {
+                            for (var button : browser.findElements(action)) {
+                                if (!button.isDisplayed() || !button.isEnabled()) continue;
+                                var container =
+                                        (WebElement)
+                                                ((JavascriptExecutor) browser)
+                                                        .executeScript(
+                                                                """
+                    const button = arguments[0], dialog = button.closest('.swal2-container');
+                    if (!dialog) return null;
+                    for (let node = button; node; node = node.parentElement) {
+                        if (node.getAnimations().some(a => a.playState === 'running'
+                            && Number.isFinite(a.effect?.getComputedTiming().endTime))) return null;
+                        if (node === dialog) break;
+                    }
+                    const r = button.getBoundingClientRect();
+                    return button.contains(document.elementFromPoint(r.left+r.width/2, r.top+r.height/2)) ? dialog : null;
+                    """,
+                                                                button);
+                                if (container == null) continue;
+                                button.click();
+                                return container;
                             }
-                            return true;
-                            """,
-                                            button));
-                });
-        prClick(action);
-        ready.until(
-                ExpectedConditions.invisibilityOfElementLocated(
-                        By.cssSelector(".swal2-container")));
+                            return null;
+                        });
+        ready.until(ExpectedConditions.invisibilityOf(dialog));
     }
 
     void prSearch(String name) {

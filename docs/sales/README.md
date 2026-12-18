@@ -29,3 +29,33 @@ The core sales menu has four document types and the sales list. POS, e-invoice s
 Execution evidence and remaining failures are recorded separately in `target/sales-validation-summary.md`. A written case is not a passing execution.
 
 Latest verified execution snapshot: [VALIDATION.md](VALIDATION.md). The snapshot aggregates the latest result for each declared invocation; historical attempts remain separate.
+
+## Read-only sales inventory
+
+Run SuiteSupport.UiScanCommand twice with the Maven test classpath, Cloud Demo,
+-DExecutionType=LocalHeadless and -Dbranch.profile=demo-public-reference.
+The reference checks the origin. Each session pins the current PUBLIC branch
+and uses the existing ERP lock. Use the same branch and permissions for both runs.
+The scanner opens ten sales routes, available search lists, item pickers, list
+filters, POS invoices and the bulk date picker. It sends Escape without selecting
+records. No suite registration or save operation is involved.
+
+Run python scripts/render_ui_scan.py with optional older and newer session
+folder names under target/ui/sales. The default selects the last two complete
+directories. Keep outputs/ui-sales local. sales.json and sales.html cover the
+comparison. verified-controls.json narrows candidates to visible controls with
+a non-positional CSS selector and an independently unique matching signature.
+Do not equate matching positions with stable identity. Dynamic option snapshots
+only include visible expansion controls, listboxes and options. Recheck after
+permission, data, layout or release changes.
+
+UiScanner.capture(driver) reads the current document. SVG descendants, frame
+contents and shadow trees are excluded. CSS visibility is not hit testing.
+Samples are timed. The dashboard heading does not establish chart accuracy.
+Financial and cleanup evidence comes from the separate invoice suite.
+
+
+Current review: [Sales manual and locator review v2](sales-gaps-v2.html) and [canonical data](sales-gaps-v2.json). The 38 proposals are not implemented or executed.
+
+
+[Implemented cases and method mapping](automation-v2.html) · [Approval](APPROVAL.md). 2026-12-19 | Sales SL-GAP-01 through SL-GAP-38 implemented, owner-approved v2. 34 sales, 2 POS and 2 POS bulk previews under accounting. 38 unique methods added to regression, ERP catalogue 1557, HR unchanged at 154. Compiled offline with Java 21 and -DskipTests. Source, XML, catalogue, manual and Allure mapping verified statically. No tests executed. Live selector behavior, date fixtures, report layouts and cleanup remain unverified.

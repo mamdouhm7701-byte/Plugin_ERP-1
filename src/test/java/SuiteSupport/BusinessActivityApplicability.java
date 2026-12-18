@@ -42,7 +42,8 @@ final class BusinessActivityApplicability {
     }
 
     private static boolean genericInvoiceJourney(XmlClass type) {
-        if (type.getName().equals("Invoice.CarShowroomSalesTest")) return false;
+        if (type.getName().equals("Invoice.CarShowroomSalesTest")
+                || type.getName().equals("Invoice.CarShowroomReportContentTest")) return false;
         try {
             Class<?> test = Class.forName(type.getName());
             return Invoice.SalesScenarioTest.class.isAssignableFrom(test)

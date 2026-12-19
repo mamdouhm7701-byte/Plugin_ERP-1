@@ -94,10 +94,15 @@
       "documentedTestClasses": [
         "CoverageTest.ActivityMasterLifecycleTest",
         "CoverageTest.CarColorsCoverageTest",
-        "CoverageTest.CarColorsListValuesTest"
+        "CoverageTest.CarColorsListValuesTest",
+        "CoverageTest.ActivitySpecificScreenAccessTest",
+        "CoverageTest.CarColorsBusinessTest",
+        "CoverageTest.CarShowroomCatalogueTest",
+        "CoverageTest.CarShowroomDocumentColumnsTest",
+        "CoverageTest.PermissionsCoverageTest"
       ],
       "missingDocumentedClasses": [],
-      "selectedMethodFamilies": 15,
+      "selectedMethodFamilies": 30,
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualificationStatus": null,
       "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
@@ -147,11 +152,14 @@
       "route": "/cars-types",
       "label": "انواع السيارات",
       "documentedTestClasses": [
+        "CoverageTest.ActivitySpecificScreenAccessTest",
+        "CoverageTest.CarShowroomCatalogueTest",
+        "CoverageTest.CarShowroomDocumentColumnsTest",
         "CoverageTest.CarTypesCoverageTest",
         "CoverageTest.CarTypesListValuesTest"
       ],
       "missingDocumentedClasses": [],
-      "selectedMethodFamilies": 14,
+      "selectedMethodFamilies": 21,
       "functionalCoverage": "BLOCKED_ENDPOINT_IN_CAR_SHOWROOM",
       "qualificationStatus": "BLOCKED_ENDPOINT_IN_CAR_SHOWROOM",
       "remainingReview": "Endpoint availability and native expanded-menu access require investigation. Retain recovery journals. No full CRUD/list qualification."
@@ -422,7 +430,7 @@
         "Invoice.ConcreteBlockSystemTest"
       ],
       "missingDocumentedClasses": [],
-      "selectedMethodFamilies": 10,
+      "selectedMethodFamilies": 16,
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualificationStatus": null,
       "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
@@ -907,11 +915,14 @@
       "route": "/taxs",
       "label": "الضرائب",
       "documentedTestClasses": [
+        "CoverageTest.ActivitySpecificScreenAccessTest",
+        "CoverageTest.CarShowroomCatalogueTest",
+        "CoverageTest.CarShowroomDocumentColumnsTest",
         "CoverageTest.TaxTypesCoverageTest",
         "CoverageTest.TaxTypesListValuesTest"
       ],
       "missingDocumentedClasses": [],
-      "selectedMethodFamilies": 14,
+      "selectedMethodFamilies": 21,
       "functionalCoverage": "BLOCKED_ENDPOINT_IN_CAR_SHOWROOM",
       "qualificationStatus": "BLOCKED_ENDPOINT_IN_CAR_SHOWROOM",
       "remainingReview": "Endpoint availability and native expanded-menu access require investigation. Retain recovery journals. No full CRUD/list qualification."

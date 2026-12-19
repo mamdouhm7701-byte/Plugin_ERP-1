@@ -16,6 +16,12 @@
 
 **2026-12-17** Keep HTML bug reports derived from preserved Allure results. Do not confirm an application bug from timeout, missing element or assertion mismatch alone. Manual Studio classification keeps the original automated class and history. HTML deletion removes only derived report files and keeps Allure results, TestNG evidence and recovery journals. Targeted rerun stays method-level through the existing Studio replay path; DataProvider rows of the same method may all run. A passing retest does not close an application bug. Do not treat missing planned/remaining preview counts as zero completion.
 
+**2026-12-16** Use only the approved tenant-scoped Test API IPv4 secret and the derived API hostname for GitHub-hosted Chrome. No host OS edits, wildcard routing, Cloud fallback or login retry.
+
+**2026-12-16** Preserve failed authentication and cleanup behavior. No automatic retries, extra login requests, raw network logs, URLs or credentials in the new diagnostics.
+
+**2026-12-15** Resolve GitHub XML names only against published catalogue entries and approved HR suites. Require paths for ambiguous names, preserve combined ERP screens, keep exact isolated Cost routing and do not expose arbitrary exception messages. No change to business assertions or cleanup.
+
 **2026-12-16** Keep new CarShowroom column, catalogue and car-color permission cases exclusive and out of Sanity. Do not mark CarTypes/TaxTypes passed while the verified endpoints return 404. Keep existing types/tax CRUD and list tests enabled so the 404 stays a failure. Do not treat `/cars` as chassis sales. Do not recover leftover CarShowroom branch `7285a9ea022db877`. Live execution of the new cases still needs a named environment, selections and cleanup limits.
 
 **2026-12-16** Keep Concrete block-system cases exclusive and out of Sanity, Smoke and E2E. Restore the owned branch flag after the class; do not leave `enableBlockSystem` on, because existing Concrete journeys assume delivery orders. Treat published Vue behavior as source evidence, not a live pass: locators, menu hiding, backend validation, billed-exchange stock and SweetAlert timing remain OPEN until an authorized Concrete session. Do not change shared/reference branch settings.
@@ -27,8 +33,6 @@
 **2026-12-16** Leave branch 9fbb97d1d1c8fb71 from interrupted run d90fab42 untouched. Its two purchase journal suffixes are empty and none of 52,004 recovery-journal files name the branch, but registry business-8efa3ffea6ad3e59 is still VERIFIED and retained. Studio cleanup stopped at the 330-second heartbeat without branch-cleanup.json. Empty journals do not prove the remote branch was deleted. No external recovery was authorized.
 
 The three silent discounted purchase-return rows are one observed behavior, PURCHASE_RETURN_DISCOUNT_SILENT_SUBMIT, matched only by the exact assertion prefix. A generic timeout, an invoice discount method, and any captured network status including 0 stay unclassified. Discount observers now disconnect when the save click fails. Unrelated fetch or XHR traffic still blocks silent classification. The discount permission assertion is unchanged, and a save is not retried.
-
-**2026-12-15** Resolve GitHub XML names only against published catalogue entries and approved HR suites. Require paths for ambiguous names, preserve combined ERP screens, keep exact isolated Cost routing and do not expose arbitrary exception messages. No change to business assertions or cleanup.
 
 **2026-12-14** Local live replay supersedes pending verification below. Pending discount uniqueness failed from the first pending row on a newly prepared branch. Existing ownership and scope are unknown. Do not change pre-existing discounts or classify the untested list as defective. FIN-REPORT-001 again showed one selected customer, null dealerId and two customers in output.
 

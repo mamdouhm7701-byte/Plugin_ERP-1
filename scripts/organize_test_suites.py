@@ -29,6 +29,14 @@ excluded = {
     "Plugin_ERP.BranchProfiles.BranchSessionSelectionLiveTest": "أداة تحقق من جلسة الفرع، وليست حالة شاشة للتشغيل الشامل.",
     "CoverageTest.SelectedFixtureRecoveryTest": "تنظيف واسترجاع صريح لبيانات قديمة؛ يُشغل من أدوات الصيانة.",
     "Purches.PurchaseDiscoveryTest": "أداة استكشاف للشاشات؛ ليست اختبار قبول وظيفي.",
+    "Purches.PurchaseInteractionTest": "مراجعة مشتريات داخلية حصرية؛ خارج الريجريشن حتى تأهيل التشغيل.",
+    "Purches.PurchasePickerCoverageTest": "مراجعة مشتريات داخلية حصرية؛ خارج الريجريشن حتى تأهيل التشغيل.",
+    "Purches.PurchasePaymentIsolationTest": "مراجعة مشتريات داخلية حصرية؛ خارج الريجريشن حتى تأهيل التشغيل.",
+    "Purches.PurchaseAttachmentIsolationTest": "مراجعة مشتريات داخلية حصرية؛ خارج الريجريشن حتى تأهيل التشغيل.",
+    "Purches.PurchaseCostEntryTest": "مراجعة مشتريات داخلية حصرية؛ خارج الريجريشن حتى تأهيل التشغيل.",
+    "Purches.PurchaseReconciliationTest": "مراجعة مشتريات داخلية حصرية؛ خارج الريجريشن حتى تأهيل التشغيل.",
+    "Purches.PurchaseReportCoverageTest": "مراجعة مشتريات داخلية حصرية؛ خارج الريجريشن حتى تأهيل التشغيل.",
+    "Purches.PurchaseDashboardCoverageTest": "مراجعة مشتريات داخلية حصرية؛ خارج الريجريشن حتى تأهيل التشغيل.",
     "SpecialSalesTest.LoyaltyReportContentTest": "محجوب: عيب رجوع نقاط الولاء يمنع التنظيف الآمن؛ الدليل محفوظ ولا يُحوّل إلى نجاح.",
 }
 matrix = set()

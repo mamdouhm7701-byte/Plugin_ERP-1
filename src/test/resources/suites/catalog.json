@@ -9296,11 +9296,112 @@
       "hr": false,
       "class": "SpecialSalesTest.LoyaltyReportContentTest",
       "reason": "محجوب: عيب رجوع نقاط الولاء يمنع التنظيف الآمن؛ الدليل محفوظ ولا يُحوّل إلى نجاح."
+    },
+    {
+      "methods": [
+        "pickerSearchSeparatesItems",
+        "pickerSelectedAcrossSearch",
+        "discardPickerPreservesExistingLine",
+        "pickerQuantityAndRepeatedSelection",
+        "changePaymentBeforeSave",
+        "splitPaymentDraft",
+        "cancelAttachment",
+        "suspensionEligibility"
+      ],
+      "alias": false,
+      "hr": false,
+      "class": "Purches.PurchaseInteractionTest",
+      "reason": "مراجعة مشتريات داخلية حصرية؛ خارج الريجريشن حتى تأهيل التشغيل."
+    },
+    {
+      "methods": [
+        "pickerCategoryAndConflict",
+        "pickerSelectedViewUnselectsOne",
+        "pickerSelectionAcrossPages",
+        "pickerTransfersChosenUnitQuantityAndPrice"
+      ],
+      "alias": false,
+      "hr": false,
+      "class": "Purches.PurchasePickerCoverageTest",
+      "reason": "مراجعة مشتريات داخلية حصرية؛ خارج الريجريشن حتى تأهيل التشغيل."
+    },
+    {
+      "methods": [
+        "returnToTreasuryExcludesOtherMethod",
+        "replacePaymentMethodBeforeSave"
+      ],
+      "alias": false,
+      "hr": false,
+      "class": "Purches.PurchasePaymentIsolationTest",
+      "reason": "مراجعة مشتريات داخلية حصرية؛ خارج الريجريشن حتى تأهيل التشغيل."
+    },
+    {
+      "methods": [
+        "attachmentStaysOnOwningDocument"
+      ],
+      "alias": false,
+      "hr": false,
+      "class": "Purches.PurchaseAttachmentIsolationTest",
+      "reason": "مراجعة مشتريات داخلية حصرية؛ خارج الريجريشن حتى تأهيل التشغيل."
+    },
+    {
+      "methods": [
+        "discardUnaddedCost",
+        "addSingleFreightExpense",
+        "sumDistinctExpenseEntries",
+        "independentExpenseTaxFlags",
+        "observePendingCostLimits"
+      ],
+      "alias": false,
+      "hr": false,
+      "class": "Purches.PurchaseCostEntryTest",
+      "reason": "مراجعة مشتريات داخلية حصرية؛ خارج الريجريشن حتى تأهيل التشغيل."
+    },
+    {
+      "methods": [
+        "intersectListFilters",
+        "postingFilterRoundTrip",
+        "reversedDateRecovery",
+        "duplicateReferencePreservesSource",
+        "paymentTransition",
+        "reportTotalsReconcile",
+        "reportDimensionFilters",
+        "groupingDoesNotChangeTotal",
+        "dashboardSupplierNet",
+        "dashboardConvertedOrder",
+        "conflictingStoreExcludesPreviousRows",
+        "dashboardAgentAttribution",
+        "dashboardSupplierSort"
+      ],
+      "alias": false,
+      "hr": false,
+      "class": "Purches.PurchaseReconciliationTest",
+      "reason": "مراجعة مشتريات داخلية حصرية؛ خارج الريجريشن حتى تأهيل التشغيل."
+    },
+    {
+      "methods": [
+        "reportLineFiltersIsolateFirstInvoice",
+        "reportMovementTypesStaySeparate"
+      ],
+      "alias": false,
+      "hr": false,
+      "class": "Purches.PurchaseReportCoverageTest",
+      "reason": "مراجعة مشتريات داخلية حصرية؛ خارج الريجريشن حتى تأهيل التشغيل."
+    },
+    {
+      "methods": [
+        "dashboardRegionAttribution",
+        "dashboardSupplierPageSizeKeepsRows"
+      ],
+      "alias": false,
+      "hr": false,
+      "class": "Purches.PurchaseDashboardCoverageTest",
+      "reason": "مراجعة مشتريات داخلية حصرية؛ خارج الريجريشن حتى تأهيل التشغيل."
     }
   ],
   "erpMethods": 1557,
   "hrMethods": 154,
-  "sourceMethods": 1758,
+  "sourceMethods": 1795,
   "legacyCompatibility": "Former root review paths resolve through path-aliases.json; review XML lives under its module. Advanced mode exposes review tools.",
   "intentionalNotExecuted": [
     {

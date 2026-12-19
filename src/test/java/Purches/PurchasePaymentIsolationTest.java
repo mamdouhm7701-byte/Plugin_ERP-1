@@ -48,8 +48,7 @@ public final class PurchasePaymentIsolationTest extends PurchaseFormActions {
         page.puAddOtherPayment(other.name(), "300");
         controls.treasury();
         Allure.addAttachment(
-                "Draft payments after treasury",
-                String.valueOf(page.puDocument().get("payments")));
+                "Draft payments after treasury", String.valueOf(page.puDocument().get("payments")));
         var saved = saveWithoutInjectedPayment();
         var stored = data.read(saved);
         Assert.assertEquals(stored.get("paymentType"), "Cash");
@@ -86,7 +85,8 @@ public final class PurchasePaymentIsolationTest extends PurchaseFormActions {
         page.puAddOtherPayment(second.name(), "300");
         var draft = (List<?>) page.puDocument().get("payments");
         Assert.assertEquals(draft.size(), 1);
-        Assert.assertEquals(((Map<?, ?>) draft.getFirst()).get("otherPaymentMethodId"), second.id());
+        Assert.assertEquals(
+                ((Map<?, ?>) draft.getFirst()).get("otherPaymentMethodId"), second.id());
         var saved = saveWithoutInjectedPayment();
         var payments = (List<?>) data.read(saved).get("payments");
         Assert.assertEquals(payments.size(), 1);

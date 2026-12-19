@@ -49,16 +49,14 @@ public final class PurchasePickerCoverageTest extends PurchaseFormActions {
         controls.pickerOnly(other.name());
         page.puClosePicker();
         page.puPickerCategory(firstCategory.name(), item.name());
-        Assert.assertTrue(page.puPickerRows().stream().noneMatch(row -> row.contains(other.name())));
+        Assert.assertTrue(
+                page.puPickerRows().stream().noneMatch(row -> row.contains(other.name())));
         page.puType(
                 org.openqa.selenium.By.cssSelector(".modal.show input[label-text='arabicName']"),
                 other.name());
         Assert.assertTrue(
                 page.puPickerRows().stream()
-                        .noneMatch(
-                                row ->
-                                        row.contains(item.name())
-                                                || row.contains(other.name())));
+                        .noneMatch(row -> row.contains(item.name()) || row.contains(other.name())));
         page.puClosePicker();
         Assert.assertEquals(page.puLineCount(item.name()), 0);
         Assert.assertTrue(page.puSaves().isEmpty());
@@ -75,11 +73,13 @@ public final class PurchasePickerCoverageTest extends PurchaseFormActions {
         controls.pickerSelect(third.name());
         controls.label("عرض الأصناف المختارة");
         awaitSelected(item.name(), third.name());
-        Assert.assertTrue(page.puPickerRows().stream().noneMatch(row -> row.contains(second.name())));
+        Assert.assertTrue(
+                page.puPickerRows().stream().noneMatch(row -> row.contains(second.name())));
         controls.pickerUnselect(item.name());
         awaitSelected(third.name());
         Assert.assertTrue(page.puPickerRows().stream().noneMatch(row -> row.contains(item.name())));
-        Assert.assertTrue(page.puPickerRows().stream().noneMatch(row -> row.contains(second.name())));
+        Assert.assertTrue(
+                page.puPickerRows().stream().noneMatch(row -> row.contains(second.name())));
         controls.close("إغلاق");
         Assert.assertTrue(page.puSaves().isEmpty());
     }
@@ -126,14 +126,14 @@ public final class PurchasePickerCoverageTest extends PurchaseFormActions {
                 org.openqa.selenium.By.cssSelector(".modal.show input[label-text='arabicName']"),
                 first);
         page.puType(
-                org.openqa.selenium.By.cssSelector(".modal.show input[label-text='arabicName']"), "");
+                org.openqa.selenium.By.cssSelector(".modal.show input[label-text='arabicName']"),
+                "");
         controls.label("عرض الأصناف المختارة");
         var selected = stablePickerRows();
         Allure.addAttachment("Selected after paging", selected.toString());
         controls.close("حفظ");
         var lines = (List<?>) page.puDocument().get("lines");
-        var imported =
-                lines.stream().map(v -> ((Map<?, ?>) v).get("itemId")).toList();
+        var imported = lines.stream().map(v -> ((Map<?, ?>) v).get("itemId")).toList();
         Assert.assertEquals(imported.size(), new HashSet<>(imported).size());
         for (var record : owned) {
             boolean shown = selected.stream().anyMatch(row -> row.contains(record.name()));
@@ -168,8 +168,7 @@ public final class PurchasePickerCoverageTest extends PurchaseFormActions {
         assertStock("0");
     }
 
-    private PurchaseTestData.Record categorizedItem(
-            String key, PurchaseTestData.Record category) {
+    private PurchaseTestData.Record categorizedItem(String key, PurchaseTestData.Record category) {
         var values = stockedValues();
         values.put("categoryId", category.id());
         return data.fixture(key, "Items", values);
@@ -252,8 +251,7 @@ public final class PurchasePickerCoverageTest extends PurchaseFormActions {
                         });
     }
 
-    private List<String> awaitOwnedPickerRows(
-            List<PurchaseTestData.Record> owned, int pageSize) {
+    private List<String> awaitOwnedPickerRows(List<PurchaseTestData.Record> owned, int pageSize) {
         return new org.openqa.selenium.support.ui.WebDriverWait(
                         driver, java.time.Duration.ofSeconds(12))
                 .until(
@@ -268,12 +266,11 @@ public final class PurchasePickerCoverageTest extends PurchaseFormActions {
                                                                 rows.stream()
                                                                         .anyMatch(
                                                                                 row ->
-                                                                                        row.contains(
-                                                                                                name)))
+                                                                                        row
+                                                                                                .contains(
+                                                                                                        name)))
                                                 .count();
-                                return rows.isEmpty()
-                                                || rows.size() > pageSize
-                                                || visibleOwned == 0
+                                return rows.isEmpty() || rows.size() > pageSize || visibleOwned == 0
                                         ? null
                                         : rows;
                             } catch (org.openqa.selenium.StaleElementReferenceException stale) {

@@ -160,8 +160,7 @@ public final class PurchaseCostEntryTest extends PurchaseScenarioTest {
                                         .orElseThrow());
     }
 
-    private Boolean taxFlag(
-            List<Map<String, Object>> expenses, BasicDataFixtures.Record expense) {
+    private Boolean taxFlag(List<Map<String, Object>> expenses, BasicDataFixtures.Record expense) {
         return expenses.stream()
                 .filter(
                         row ->
@@ -171,9 +170,7 @@ public final class PurchaseCostEntryTest extends PurchaseScenarioTest {
                         row ->
                                 row.get("isTaxApplied") instanceof Boolean flag
                                         ? flag
-                                        : row.get("taxable") instanceof Boolean flag
-                                                ? flag
-                                                : null)
+                                        : row.get("taxable") instanceof Boolean flag ? flag : null)
                 .findFirst()
                 .orElseThrow();
     }

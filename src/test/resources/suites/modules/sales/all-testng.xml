@@ -244,12 +244,6 @@
                     <include name="savedReturnDoesNotInflateSalesCard" />
                 </methods>
             </class>
-            <class name="Invoice.SalesDashboardReturnContentTest">
-                <methods>
-                    <include name="savedReturnContributesItsIndependentNetToReturnCard" />
-                    <include name="savedReturnDoesNotInflateSalesCard" />
-                </methods>
-            </class>
             <class name="Invoice.SalesEndToEndTest">
                 <methods>
                     <include name="cancelledReturnDoesNotPostBeforeTheConfirmedReturn" />

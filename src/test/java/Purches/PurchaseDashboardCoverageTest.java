@@ -40,10 +40,14 @@ public final class PurchaseDashboardCoverageTest extends PurchaseScenarioTest {
         data.seedPurchase(2, "Purchases", day, "1.7", "0", agentB);
         Assert.assertEquals(data.read(supplierB).get("areaId"), areaB.id());
         dashboard();
-        DisplayedRowAssertions.amount(ui.dashboardRow("اسم المنطقة", areaA.name()), "100", "المشتريات");
-        DisplayedRowAssertions.amount(ui.dashboardRow("اسم المنطقة", areaB.name()), "170", "المشتريات");
-        DisplayedRowAssertions.amount(ui.dashboardRow("المندوب", agentA.name()), "100", "المشتريات");
-        DisplayedRowAssertions.amount(ui.dashboardRow("المندوب", agentB.name()), "170", "المشتريات");
+        DisplayedRowAssertions.amount(
+                ui.dashboardRow("اسم المنطقة", areaA.name()), "100", "المشتريات");
+        DisplayedRowAssertions.amount(
+                ui.dashboardRow("اسم المنطقة", areaB.name()), "170", "المشتريات");
+        DisplayedRowAssertions.amount(
+                ui.dashboardRow("المندوب", agentA.name()), "100", "المشتريات");
+        DisplayedRowAssertions.amount(
+                ui.dashboardRow("المندوب", agentB.name()), "170", "المشتريات");
     }
 
     @Test
@@ -130,7 +134,8 @@ public final class PurchaseDashboardCoverageTest extends PurchaseScenarioTest {
 
     private boolean openSupplierPage(int pageNo) {
         var tables =
-                driver.findElements(
+                driver
+                        .findElements(
                                 org.openqa.selenium.By.xpath(
                                         "//table[.//thead//th[contains(normalize-space(.),'المرتجعات')]]"))
                         .stream()
@@ -138,7 +143,8 @@ public final class PurchaseDashboardCoverageTest extends PurchaseScenarioTest {
                         .toList();
         if (tables.size() != 1) return false;
         var buttons =
-                tables.getFirst()
+                tables
+                        .getFirst()
                         .findElement(org.openqa.selenium.By.xpath("ancestor::*[.//select][1]"))
                         .findElements(
                                 org.openqa.selenium.By.cssSelector(

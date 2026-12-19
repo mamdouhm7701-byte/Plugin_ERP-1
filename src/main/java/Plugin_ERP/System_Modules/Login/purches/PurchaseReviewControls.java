@@ -126,7 +126,8 @@ public final class PurchaseReviewControls {
             return false;
         }
         var buttons =
-                rows.getFirst()
+                rows
+                        .getFirst()
                         .findElements(
                                 By.xpath(
                                         ".//button[.//*[local-name()='svg' and contains(@class,'feather-plus')]]"))
@@ -315,7 +316,8 @@ public final class PurchaseReviewControls {
         return wait.until(
                 d -> {
                     var tables =
-                            d.findElements(
+                            d
+                                    .findElements(
                                             By.xpath(
                                                     "//table[.//thead//th[contains(normalize-space(.),'"
                                                             + header

@@ -29,6 +29,14 @@ excluded = {
     "Plugin_ERP.BranchProfiles.BranchSessionSelectionLiveTest": "أداة تحقق من جلسة الفرع، وليست حالة شاشة للتشغيل الشامل.",
     "CoverageTest.SelectedFixtureRecoveryTest": "تنظيف واسترجاع صريح لبيانات قديمة؛ يُشغل من أدوات الصيانة.",
     "Purches.PurchaseDiscoveryTest": "أداة استكشاف للشاشات؛ ليست اختبار قبول وظيفي.",
+    "Purches.PurchaseInteractionTest": "مراجعة مشتريات داخلية حصرية؛ خارج الريجريشن حتى تأهيل التشغيل.",
+    "Purches.PurchasePickerCoverageTest": "مراجعة مشتريات داخلية حصرية؛ خارج الريجريشن حتى تأهيل التشغيل.",
+    "Purches.PurchasePaymentIsolationTest": "مراجعة مشتريات داخلية حصرية؛ خارج الريجريشن حتى تأهيل التشغيل.",
+    "Purches.PurchaseAttachmentIsolationTest": "مراجعة مشتريات داخلية حصرية؛ خارج الريجريشن حتى تأهيل التشغيل.",
+    "Purches.PurchaseCostEntryTest": "مراجعة مشتريات داخلية حصرية؛ خارج الريجريشن حتى تأهيل التشغيل.",
+    "Purches.PurchaseReconciliationTest": "مراجعة مشتريات داخلية حصرية؛ خارج الريجريشن حتى تأهيل التشغيل.",
+    "Purches.PurchaseReportCoverageTest": "مراجعة مشتريات داخلية حصرية؛ خارج الريجريشن حتى تأهيل التشغيل.",
+    "Purches.PurchaseDashboardCoverageTest": "مراجعة مشتريات داخلية حصرية؛ خارج الريجريشن حتى تأهيل التشغيل.",
     "SpecialSalesTest.LoyaltyReportContentTest": "محجوب: عيب رجوع نقاط الولاء يمنع التنظيف الآمن؛ الدليل محفوظ ولا يُحوّل إلى نجاح.",
 }
 matrix = set()
@@ -89,7 +97,7 @@ for item in source:
     if short.startswith("MediatorSystem"): module,module_ar="dealers","المتعاملون"
     if short == "AnalyticalCustomerReportSelectionTest": module,module_ar="dealers","المتعاملون"
     if short == "ZatcaSendDraftCoverageTest": module,module_ar="accounting","الحسابات العامة"
-    if short in ("BulkInvoicePreviewContentTest", "RestaurantBulkInvoicePreviewContentTest"): module,module_ar="accounting","الحسابات العامة"
+    if short in ("BulkInvoicePreviewContentTest", "BulkInvoiceRangeTest", "RestaurantBulkInvoicePreviewContentTest"): module,module_ar="accounting","الحسابات العامة"
     data = metadata.get(name, {})
     label = data.get("screen", short)
     if item["hr"]: label = short.removeprefix("Hr").removesuffix("Test")
@@ -107,7 +115,7 @@ for item in source:
     if key_name == "SupportTicketDraft": label = "تذاكر الدعم — المسودة"
     if short == "SubscriptionDataReadbackTest": label = "بيانات الاشتراك — العرض والحصص"
     if short == "SnaPosConfigurationReadbackTest": label = "إعداد سناب بوز — قراءة الإعدادات"
-    if short == "BulkInvoicePreviewContentTest": label = "تجميع الفواتير — معاينة الحساب"
+    if short in ("BulkInvoicePreviewContentTest", "BulkInvoiceRangeTest"): key_name="BulkInvoicePreviewContent"; label = "تجميع الفواتير — معاينة الحساب"
     if short == "RestaurantBulkInvoicePreviewContentTest": label = "تجميع فواتير المطعم — معاينة الحساب"
     if short == "RestaurantDashboardContentTest": label = "إحصائيات المطعم — القيم والفترة"
     if short == "HomeDashboardContentTest": label = "الصفحة الرئيسية — البطاقات المالية"
@@ -137,7 +145,7 @@ for item in source:
     if short == "CarShowroomReportContentTest":
         label = "تقارير مشتريات وأرصدة السيارات"
     if short in ("PurchaseInvoiceCoverageTest","PurchaseInvoiceTaxReviewTest"):key_name="PurchaseInvoice";label="فاتورة المشتريات"
-    if short in ("PointOfSaleTest","PosInvoiceTaxReviewTest"):key_name="PointOfSale";label="فاتورة نقاط البيع"
+    if short in ("PointOfSaleTest","PosInvoiceTaxReviewTest","PosDraftTest"):key_name="PointOfSale";label="فاتورة نقاط البيع"
     if short in ("RestaurantInvoiceTest","RestaurantInvoiceTaxReviewTest"):key_name="RestaurantInvoice";label="فاتورة المطعم"
     if short=="purchOrderTest":key_name="PurchaseOrder";label="أمر الشراء"
     if short=="ReturnOrderTest":key_name="PurchaseReturn";label="مرتجع المشتريات"

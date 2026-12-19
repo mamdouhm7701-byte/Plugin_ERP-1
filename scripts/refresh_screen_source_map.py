@@ -15,6 +15,8 @@ OUTPUT = ROOT / "docs/testing/evidence/screen-source-map-2026-12-16.json"
 
 # Current source owners verified from catalogue class names and existing pages.
 ROUTE_CLASSES = {
+    "/point-of-sale": ["SpecialSalesTest.PosDraftTest"],
+    "/bulk-invoices": ["SpecialSalesTest.BulkInvoiceRangeTest"],
     "/": ["Invoice.HomeDashboardContentTest"],
     "/invoice": [
         "Invoice.SalesInvoiceCoverageTest",
@@ -103,9 +105,16 @@ def catalogue_methods(catalogue: dict) -> dict[str, list[str]]:
 
 
 def main() -> None:
+    inventory_date = "2026-12-19"
     inventory = json.loads(INVENTORY.read_text(encoding="utf-8"))
     catalogue = json.loads(CATALOG.read_text(encoding="utf-8"))
     methods = catalogue_methods(catalogue)
+    # The approved draft scenarios navigate to underReview/new, not the Concrete screen.
+    sales_drafts = {
+        entry["method"] for entry in json.loads(
+            (ROOT / "docs/sales/automation-v2.json").read_text(encoding="utf-8")
+        )["cases"] if entry["method"].startswith("Invoice.UnderReviewCoverageTest#")
+    }
     screens = []
     missing_classes = []
     for screen in inventory["screens"]:
@@ -120,9 +129,12 @@ def main() -> None:
         selected = []
         for name in present:
             selected.extend(f"{name}#{method}" for method in methods.get(name, []))
+        if route == "/concrete-under-review":
+            selected = [entry for entry in selected if entry not in sales_drafts]
+        changed = screen.get("selectedMethodFamilies") != selected
         screen["documentedTestClasses"] = present
         screen["selectedMethodFamilies"] = selected
-        screen["sourceMappingUpdatedAt"] = "2026-12-16"
+        screen["sourceMappingUpdatedAt"] = inventory_date if changed else screen.get("sourceMappingUpdatedAt", inventory_date)
         screen["sourceMappingNote"] = (
             "Current catalogue/source mapping only; live qualification is unchanged."
         )
@@ -140,14 +152,14 @@ def main() -> None:
                 "remainingReview": screen.get("remainingReview"),
             }
         )
-    inventory["sourceMappingUpdatedAt"] = "2026-12-16"
+    inventory["sourceMappingUpdatedAt"] = inventory_date
     inventory["sourceMappingScope"] = (
         "Documented classes and catalogue methods refreshed from current source. "
         "Live results, remaining review and blocked endpoints were not rewritten."
     )
     INVENTORY.write_text(json.dumps(inventory, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     summary = {
-        "updatedAt": "2026-12-16",
+        "updatedAt": inventory_date,
         "head": "9cc0ad07239538086520e1f1885582ecf5f8eb39",
         "catalogueErpMethods": catalogue.get("erpMethods"),
         "screens": len(screens),

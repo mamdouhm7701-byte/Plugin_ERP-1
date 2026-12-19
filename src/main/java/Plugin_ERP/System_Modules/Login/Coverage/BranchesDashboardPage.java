@@ -32,14 +32,25 @@ public final class BranchesDashboardPage {
         awaitLookups();
     }
 
-    @SuppressWarnings("unchecked")
     public List<Map<String, Object>> itemSales() {
-        return (List<Map<String, Object>>) lookups().get("itemsTotalSales");
+        return series("itemsTotalSales");
+    }
+
+    public List<Map<String, Object>> agentSales() {
+        return series("agentsTotalSalesAndReciepts");
     }
 
     @SuppressWarnings("unchecked")
-    public List<Map<String, Object>> agentSales() {
-        return (List<Map<String, Object>>) lookups().get("agentsTotalSalesAndReciepts");
+    private List<Map<String, Object>> series(String key) {
+        return new WebDriverWait(driver, Duration.ofSeconds(30))
+                .withMessage("Branches dashboard response missing " + key)
+                .until(
+                        d -> {
+                            Object rows = lookups().get(key);
+                            return rows instanceof List<?>
+                                    ? (List<Map<String, Object>>) rows
+                                    : null;
+                        });
     }
 
     public boolean emptyItemsVisible() {

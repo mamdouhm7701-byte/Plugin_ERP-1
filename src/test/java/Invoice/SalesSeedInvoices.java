@@ -37,6 +37,37 @@ final class SalesSeedInvoices {
             String paid,
             Record salesAgent,
             Record item) {
+        return create(index, type, date, quantity, paid, salesAgent, item, Map.of());
+    }
+
+    Record filtered(int index, String date, String key, String value) {
+        if (!Set.of("dealerPhone", "orderNumber").contains(key))
+            throw new IllegalArgumentException(key);
+        return create(
+                index,
+                "Sales",
+                date,
+                "1",
+                "0",
+                data.agent(),
+                data.itemInPrimaryStore(),
+                Map.of(key, value));
+    }
+
+    Record reportItem(int index, String date, String quantity) {
+        return create(
+                index, "Sales", date, quantity, "0", data.agent(), data.itemInPrimaryStore(index));
+    }
+
+    private Record create(
+            int index,
+            String type,
+            String date,
+            String quantity,
+            String paid,
+            Record salesAgent,
+            Record item,
+            Map<String, Object> filters) {
         Record customer = data.customer();
         java.math.BigDecimal qty = new java.math.BigDecimal(quantity),
                 total = qty.multiply(new java.math.BigDecimal("100")),
@@ -92,9 +123,7 @@ final class SalesSeedInvoices {
                                         amount,
                                         "cashPaid",
                                         0));
-        return data.fixture(
-                "seed-" + index,
-                "ItemTransactions-" + type,
+        var payload =
                 fields(
                         "transactionType",
                         type,
@@ -153,6 +182,8 @@ final class SalesSeedInvoices {
                         "costCenters",
                         List.of(),
                         "extraProperties",
-                        List.of()));
+                        List.of());
+        payload.putAll(filters);
+        return data.fixture("seed-" + index, "ItemTransactions-" + type, payload);
     }
 }

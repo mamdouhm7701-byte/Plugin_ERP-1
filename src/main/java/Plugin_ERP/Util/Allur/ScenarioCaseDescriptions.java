@@ -141,6 +141,27 @@ public final class ScenarioCaseDescriptions {
         return details == null ? null : details.title();
     }
 
+    public record Explanation(
+            String title,
+            String objective,
+            String preconditions,
+            String data,
+            java.util.List<String> steps,
+            String expected) {}
+
+    public static Explanation explanation(String className, String method) {
+        CaseDetails details = CASES.get(className + "#" + method);
+        return details == null
+                ? null
+                : new Explanation(
+                        details.title(),
+                        details.objective(),
+                        details.preconditions(),
+                        details.data(),
+                        details.steps(),
+                        details.expected());
+    }
+
     private static void section(StringBuilder out, String name, String text) {
         if (!text.isBlank())
             out.append("<h3>").append(name).append("</h3><p>").append(escape(text)).append("</p>");

@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-19",
   "head": "9cc0ad07239538086520e1f1885582ecf5f8eb39",
-  "catalogueErpMethods": 1519,
+  "catalogueErpMethods": 1557,
   "screens": [
     {
       "route": "/expense-type",
@@ -93,16 +93,16 @@
       "label": "الوان السيارات",
       "documentedTestClasses": [
         "CoverageTest.ActivityMasterLifecycleTest",
-        "CoverageTest.ActivitySpecificScreenAccessTest",
-        "CoverageTest.CarColorsBusinessTest",
         "CoverageTest.CarColorsCoverageTest",
         "CoverageTest.CarColorsListValuesTest",
+        "CoverageTest.ActivitySpecificScreenAccessTest",
+        "CoverageTest.CarColorsBusinessTest",
         "CoverageTest.CarShowroomCatalogueTest",
         "CoverageTest.CarShowroomDocumentColumnsTest",
         "CoverageTest.PermissionsCoverageTest"
       ],
       "missingDocumentedClasses": [],
-      "selectedMethodFamilies": 15,
+      "selectedMethodFamilies": 30,
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualificationStatus": null,
       "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
@@ -159,7 +159,7 @@
         "CoverageTest.CarTypesListValuesTest"
       ],
       "missingDocumentedClasses": [],
-      "selectedMethodFamilies": 14,
+      "selectedMethodFamilies": 21,
       "functionalCoverage": "BLOCKED_ENDPOINT_IN_CAR_SHOWROOM",
       "qualificationStatus": "BLOCKED_ENDPOINT_IN_CAR_SHOWROOM",
       "remainingReview": "Endpoint availability and native expanded-menu access require investigation. Retain recovery journals. No full CRUD/list qualification."
@@ -417,7 +417,7 @@
         "Invoice.UnderReviewCoverageTest"
       ],
       "missingDocumentedClasses": [],
-      "selectedMethodFamilies": 4,
+      "selectedMethodFamilies": 10,
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualificationStatus": null,
       "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
@@ -430,7 +430,7 @@
         "Invoice.ConcreteBlockSystemTest"
       ],
       "missingDocumentedClasses": [],
-      "selectedMethodFamilies": 10,
+      "selectedMethodFamilies": 16,
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualificationStatus": null,
       "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
@@ -443,7 +443,7 @@
         "Invoice.SalesPlanningListValuesTest"
       ],
       "missingDocumentedClasses": [],
-      "selectedMethodFamilies": 28,
+      "selectedMethodFamilies": 32,
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualificationStatus": null,
       "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
@@ -495,10 +495,11 @@
       "route": "/point-of-sale",
       "label": "فاتورة نقاط بيع",
       "documentedTestClasses": [
-        "SpecialSalesTest.PointOfSaleTest"
+        "SpecialSalesTest.PointOfSaleTest",
+        "SpecialSalesTest.PosDraftTest"
       ],
       "missingDocumentedClasses": [],
-      "selectedMethodFamilies": 15,
+      "selectedMethodFamilies": 17,
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualificationStatus": null,
       "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
@@ -521,7 +522,7 @@
         "Invoice.SalesDashboardReturnContentTest"
       ],
       "missingDocumentedClasses": [],
-      "selectedMethodFamilies": 4,
+      "selectedMethodFamilies": 6,
       "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
       "qualificationStatus": "PARTIAL_LIVE_QUALIFICATION",
       "remainingReview": "Other screen functions and policies remain open."
@@ -534,7 +535,7 @@
         "Invoice.ConstructionContractContentTest"
       ],
       "missingDocumentedClasses": [],
-      "selectedMethodFamilies": 27,
+      "selectedMethodFamilies": 30,
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualificationStatus": null,
       "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
@@ -557,7 +558,7 @@
         "Invoice.ConstructionContractGuaranteeDiscountTest"
       ],
       "missingDocumentedClasses": [],
-      "selectedMethodFamilies": 50,
+      "selectedMethodFamilies": 56,
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualificationStatus": null,
       "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
@@ -583,7 +584,7 @@
         "Invoice.SalesPlanningListValuesTest"
       ],
       "missingDocumentedClasses": [],
-      "selectedMethodFamilies": 26,
+      "selectedMethodFamilies": 30,
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualificationStatus": null,
       "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
@@ -622,7 +623,7 @@
         "Invoice.SalesReturnTest"
       ],
       "missingDocumentedClasses": [],
-      "selectedMethodFamilies": 31,
+      "selectedMethodFamilies": 37,
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualificationStatus": null,
       "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."
@@ -921,7 +922,7 @@
         "CoverageTest.TaxTypesListValuesTest"
       ],
       "missingDocumentedClasses": [],
-      "selectedMethodFamilies": 14,
+      "selectedMethodFamilies": 21,
       "functionalCoverage": "BLOCKED_ENDPOINT_IN_CAR_SHOWROOM",
       "qualificationStatus": "BLOCKED_ENDPOINT_IN_CAR_SHOWROOM",
       "remainingReview": "Endpoint availability and native expanded-menu access require investigation. Retain recovery journals. No full CRUD/list qualification."
@@ -1138,10 +1139,11 @@
       "label": "الفواتير المجمعه",
       "documentedTestClasses": [
         "SpecialSalesTest.BulkInvoicePreviewContentTest",
-        "SpecialSalesTest.RestaurantBulkInvoicePreviewContentTest"
+        "SpecialSalesTest.RestaurantBulkInvoicePreviewContentTest",
+        "SpecialSalesTest.BulkInvoiceRangeTest"
       ],
       "missingDocumentedClasses": [],
-      "selectedMethodFamilies": 6,
+      "selectedMethodFamilies": 8,
       "functionalCoverage": "PARTIAL_LIVE_QUALIFICATION",
       "qualificationStatus": "PARTIAL_LIVE_QUALIFICATION",
       "remainingReview": "Other restaurant order types, discounts, additional tax, date/permission boundaries and posting remain unqualified. Preview cases expose no bulk-post action."
@@ -1252,7 +1254,7 @@
         "SpecialSalesTest.RestaurantDiscountReportContentTest"
       ],
       "missingDocumentedClasses": [],
-      "selectedMethodFamilies": 27,
+      "selectedMethodFamilies": 30,
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualificationStatus": null,
       "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity."

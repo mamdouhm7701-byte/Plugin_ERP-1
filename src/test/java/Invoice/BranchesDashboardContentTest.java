@@ -11,10 +11,11 @@ import org.testng.annotations.Test;
 
 public final class BranchesDashboardContentTest extends SalesScenarioTest {
     private String expectedNet;
-    private boolean prepared;
+    private String preparedItemName;
+    private String preparedAgentName;
 
     private BranchesDashboardPage openDashboard() {
-        if (!prepared) {
+        if (preparedItemName == null) {
             var profile =
                     Plugin_ERP.BranchProfiles.BranchProfileScope.currentOrSelected().orElseThrow();
             Assert.assertTrue(
@@ -22,7 +23,9 @@ public final class BranchesDashboardContentTest extends SalesScenarioTest {
                     "Branches dashboard checks require a fresh Business run branch");
             create("picker", "Credit", false);
             expectedNet = salesNet("300");
-            prepared = true;
+            // SalesScenarioTest clears method-scoped records before each report check.
+            preparedAgentName = agent.name();
+            preparedItemName = item.name();
         }
         var dashboard = new BranchesDashboardPage(driver);
         dashboard.open();
@@ -33,14 +36,14 @@ public final class BranchesDashboardContentTest extends SalesScenarioTest {
     @Story("إحصائيات الفروع تعرض صنف التجربة بقيمة المبيعات المحسوبة مستقلًا")
     public void ownedItemAppearsWithIndependentSalesValue() {
         var dashboard = openDashboard();
-        DecimalAmountAssertions.amount(itemSales(dashboard, item.name()), expectedNet);
+        DecimalAmountAssertions.amount(itemSales(dashboard, preparedItemName), expectedNet);
     }
 
     @Test
     @Story("إحصائيات الفروع تعرض مندوب التجربة بصافي المبيعات المحسوب مستقلًا")
     public void ownedAgentAppearsWithIndependentSalesNet() {
         var dashboard = openDashboard();
-        DecimalAmountAssertions.amount(agentSales(dashboard, agent.name()), expectedNet);
+        DecimalAmountAssertions.amount(agentSales(dashboard, preparedAgentName), expectedNet);
     }
 
     @Test
@@ -53,7 +56,7 @@ public final class BranchesDashboardContentTest extends SalesScenarioTest {
                                 driver,
                                 "return erpVue.root().$store.getters['app/currentBranch'].arabicName");
         dashboard.filterCurrentBranch(branch);
-        DecimalAmountAssertions.amount(itemSales(dashboard, item.name()), expectedNet);
+        DecimalAmountAssertions.amount(itemSales(dashboard, preparedItemName), expectedNet);
     }
 
     @SuppressWarnings("unchecked")

@@ -1,5 +1,17 @@
 # Test coverage and evidence
 
+2026-12-19 working-tree note: After automation fixes, ERP-1699 passed cross-page picker selection and ERP-1709 passed store, agent, category, unit and combined report filters. ERP-1710 purchase filter isolated the invoice; the return filter still showed the purchase invoice, which is now a confirmed application observation. Earlier confirmed defects remain ERP-1695, ERP-1697 barcode isolation, ERP-1706 and the absent cost button. Follow-up runs cleaned and deleted their branches. Old purchase cases were not rerun.
+
+2026-12-19 working-tree note: Rechecked new purchase live evidence. Passed: ERP-1696 on invoice/order/return, ERP-1698, ERP-1701, ERP-1716 and ERP-1717. Confirmed application observations: ERP-1695, ERP-1697 barcode isolation, ERP-1706, and absent cost button for ERP-1702..ERP-1704. ERP-1710 purchase filter isolated the invoice; missing purchase-order type is not a confirmed defect for that case, and the return half was not executed. ERP-1699 and unfinished ERP-1709 filters remain unverified. Old purchase cases were not rerun.
+
+2026-12-19 working-tree note: Newly added purchase cases were live-run on Cloud/Demo Public only. Passed: ERP-1696 on invoice/order/return, ERP-1698, ERP-1701, ERP-1716 and ERP-1717. Failed application observations stay open for ERP-1695, ERP-1697 barcode isolation, ERP-1706, ERP-1702..ERP-1704 and ERP-1710 order type. ERP-1699 and unfinished ERP-1709 filters remain unverified. Old purchase cases were not rerun. Cleanup completed on all four focused runs.
+
+2026-12-19 working-tree note: Purchase manual cases ERP-1692..ERP-1717 now have exclusive review automation where controls and fixture ownership were already verified. ERP-1692 remains unposted-only, ERP-1715 remains manual, and V01–V14 remain observations. The internal suite was compiled and not live-executed. Status stays not-run until an authorized live qualification.
+
+2026-12-17 working-tree note: Studio bug-report history display was simplified to suite name, counts and time. The Studio TypeScript build passed. Studio click-through of that list was not executed.
+
+2026-12-17 working-tree note: HTML bug-report contracts were added to the local CI suite. Historical purchase reports were regenerated from preserved Allure results and matched raw passed/failed/skipped counts. Studio UI click-through, live failed-case replay and hosted GitHub artifact upload were not executed in this change.
+
 2026-12-16 working-tree note: catalogue source counts are 1,519 ERP + 154 HR methods in 182 entries. Inventory live statuses were not rewritten. Added exclusive source-backed cases for open dashboards, transfer filters/decisions, extra permission denials, kitchen board isolation/filters, kitchen notes/delivery/completed-search identity, concrete dashboard quantities/customer switch, Concrete block-system flag/source/customer checks, and CarShowroom document columns, menu/report/endpoint review and car-color permission denial; none of those new cases has a live suite pass. Analytical concrete reports remain unmapped because retained Public observation has no tables. Reservation/delivery/invoice parent lists remain unverified. CarTypes/TaxTypes remain blocked on 404 evidence reconfirmed on 2026-12-16. Historical sections below keep their original dates.
 
 Current review package (2026-11-04): [SALES-IMPORT-001 manual tests r2](../features/SALES-IMPORT-001/MANUAL_TEST_CASES.md) contains 10 practical scenario families supporting the short Story and one-screen design. All remain Designed / Not implemented / Not executed. The earlier 31-family/72-combination r1 matrix is archived developer reference, not a mandatory user-review or execution count. [Traceability r2](../features/SALES-IMPORT-001/TRACEABILITY_MATRIX.md) maps 8 requirements and 8 acceptance criteria.
@@ -313,3 +325,8 @@ Purchase list continuation in the same increment extends two existing independen
 ## 2026-11-27 — Product component precondition correction
 
 The retained AddComponent failure was at the hidden components tab with RawMaterial selected. The page now selects PerfectlyMade through its existing native UI action before opening components; the case additionally checks persisted item type. Compilation and six focused local product contracts passed. Live case outcome remains unverified after this correction. Evidence: target/react-studio-runs/276396ff-2094-41b4-bfe2-851888167f92 and target/component-fix-20261127/surefire-reports.
+
+
+2026-12-19 | Sales SL-GAP-01 through SL-GAP-38 implemented, owner-approved v2. 34 sales, 2 POS and 2 POS bulk previews under accounting. 38 unique methods added to regression, ERP catalogue 1557, HR unchanged at 154. Compiled offline with Java 21 and -DskipTests. Source, XML, catalogue, manual and Allure mapping verified statically. No tests executed. Live selector behavior, date fixtures, report layouts and cleanup remain unverified.
+
+2026-12-19 | Demo Public focused sales retest at 090ac5b9 plus local fixes. 13 unique methods, then 6 and 2 targeted retries. Latest 9 passed, 4 failed, none broken. SL-GAP-14/15/16 cancel disabled without file; 08 saved dealerPhone matched UI but zero rows, filter source unresolved. All three branches cleaned and deleted. See target/ui/gap13-1345/review.html.

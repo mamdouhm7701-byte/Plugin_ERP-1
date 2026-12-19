@@ -1,0 +1,349 @@
+{
+  "approvedRevision": 2,
+  "sha256": "4209bd886d56d65bd658fbd49dbbd89ff28d8f8a50101dc4ea8a04797739116d",
+  "status": "Implemented, not executed. Owner prohibits running any tests until further instruction.",
+  "cases": [
+    {
+      "id": "SL-GAP-01",
+      "method": "Invoice.SalesInvoiceCoverageTest#closingPickerKeepsUnsavedLine",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/sales-invoice-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-02",
+      "method": "Invoice.QuotationTest#closingPickerKeepsUnsavedLine",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/quotation-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-03",
+      "method": "Invoice.SalesOrderTest#closingPickerKeepsUnsavedLine",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/sales-order-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-04",
+      "method": "Invoice.SalesReturnTest#closingPickerKeepsUnsavedLine",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/sales-return-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-05",
+      "method": "Invoice.UnderReviewCoverageTest#closingPickerKeepsUnsavedLine",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/under-review-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-06",
+      "method": "SpecialSalesTest.PosDraftTest#closingInvoiceBrowserKeepsUnsavedBasket",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/point-of-sale/point-of-sale-testng.xml",
+        "suites/modules/point-of-sale/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-07",
+      "method": "Invoice.SalesListCoverageTest#orderNumberAndCodeRecoverAfterConflict",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/sales-list-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-08",
+      "method": "Invoice.SalesListCoverageTest#phoneAndCodeRecoverAfterConflict",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/sales-list-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-09",
+      "method": "SpecialSalesTest.BulkInvoiceRangeTest#changingOnlyLowerCodeExcludesFirstInvoice",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/accounting/bulk-invoice-preview-content-testng.xml",
+        "suites/modules/accounting/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-10",
+      "method": "Invoice.SalesReportContentTest#reselectSalesTypePreservesFilteredDetail",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/sales-report-content-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-11",
+      "method": "Invoice.SalesInvoiceCoverageTest#switchingPaymentRestoresSafe",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/sales-invoice-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-12",
+      "method": "Invoice.UnderReviewCoverageTest#switchingPaymentRestoresSafe",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/under-review-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-13",
+      "method": "Invoice.SalesReturnTest#switchingPaymentRestoresSafe",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/sales-return-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-14",
+      "method": "Invoice.SalesInvoiceCoverageTest#cancelAttachmentKeepsDraft",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/sales-invoice-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-15",
+      "method": "Invoice.UnderReviewCoverageTest#cancelAttachmentKeepsDraft",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/under-review-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-16",
+      "method": "Invoice.SalesReturnTest#cancelAttachmentKeepsDraft",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/sales-return-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-17",
+      "method": "Invoice.SalesInvoiceCoverageTest#combinedPickerNamesRequireSameItem",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/sales-invoice-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-18",
+      "method": "Invoice.QuotationTest#combinedPickerNamesRequireSameItem",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/quotation-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-19",
+      "method": "Invoice.SalesOrderTest#combinedPickerNamesRequireSameItem",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/sales-order-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-20",
+      "method": "Invoice.SalesReturnTest#combinedPickerNamesRequireSameItem",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/sales-return-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-21",
+      "method": "Invoice.UnderReviewCoverageTest#combinedPickerNamesRequireSameItem",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/under-review-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-22",
+      "method": "Invoice.SalesInvoiceCoverageTest#selectedOnlyPreservesPickerQuantity",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/sales-invoice-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-23",
+      "method": "Invoice.QuotationTest#selectedOnlyPreservesPickerQuantity",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/quotation-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-24",
+      "method": "Invoice.SalesOrderTest#selectedOnlyPreservesPickerQuantity",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/sales-order-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-25",
+      "method": "Invoice.SalesReturnTest#selectedOnlyPreservesPickerQuantity",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/sales-return-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-26",
+      "method": "Invoice.UnderReviewCoverageTest#selectedOnlyPreservesPickerQuantity",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/under-review-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-27",
+      "method": "Invoice.SalesListCoverageTest#periodShortcutsRestoreListInvoices",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/sales-list-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-28",
+      "method": "Invoice.SalesReportContentTest#periodShortcutsRestoreSalesReport",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/sales-report-content-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-29",
+      "method": "SpecialSalesTest.BulkInvoiceRangeTest#periodShortcutsRestorePreviewTotals",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/accounting/bulk-invoice-preview-content-testng.xml",
+        "suites/modules/accounting/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-30",
+      "method": "Invoice.SalesReportContentTest#summaryAndDetailAgreeAfterDiscount",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/sales-report-content-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-31",
+      "method": "Invoice.SalesDashboardContentTest#sortNetKeepsDashboardRowsIntact",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/sales-dashboard-content-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-32",
+      "method": "Invoice.SalesDashboardContentTest#refreshKeepsSingleSalesChartAndValues",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/sales-dashboard-content-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-33",
+      "method": "SpecialSalesTest.PosDraftTest#creditCustomerSelectorPreservesBasket",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/point-of-sale/point-of-sale-testng.xml",
+        "suites/modules/point-of-sale/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-34",
+      "method": "Invoice.SalesInvoiceCoverageTest#barcodeIgnoresPendingNameSuggestion",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/sales-invoice-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-35",
+      "method": "Invoice.QuotationTest#barcodeIgnoresPendingNameSuggestion",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/quotation-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-36",
+      "method": "Invoice.SalesOrderTest#barcodeIgnoresPendingNameSuggestion",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/sales-order-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-37",
+      "method": "Invoice.SalesReturnTest#barcodeIgnoresPendingNameSuggestion",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/sales-return-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    },
+    {
+      "id": "SL-GAP-38",
+      "method": "Invoice.UnderReviewCoverageTest#barcodeIgnoresPendingNameSuggestion",
+      "suites": [
+        "suites/levels/regression-testng.xml",
+        "suites/modules/sales/under-review-testng.xml",
+        "suites/modules/sales/all-testng.xml"
+      ]
+    }
+  ]
+}

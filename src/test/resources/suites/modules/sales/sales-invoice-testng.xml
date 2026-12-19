@@ -38,6 +38,12 @@
                     <include name="twoOwnedItemsPersist" />
                     <include name="unicodeNotesPersist" />
                     <include name="zeroQuantityCannotSave" />
+                    <include name="barcodeIgnoresPendingNameSuggestion" />
+                    <include name="cancelAttachmentKeepsDraft" />
+                    <include name="closingPickerKeepsUnsavedLine" />
+                    <include name="combinedPickerNamesRequireSameItem" />
+                    <include name="selectedOnlyPreservesPickerQuantity" />
+                    <include name="switchingPaymentRestoresSafe" />
                 </methods>
             </class>
             <class name="Invoice.SalesInvoiceTaxReviewTest">

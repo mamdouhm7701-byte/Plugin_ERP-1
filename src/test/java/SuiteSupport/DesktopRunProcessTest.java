@@ -4,6 +4,7 @@ package SuiteSupport;
 import Plugin_ERP.BranchProfiles.*;
 import Plugin_ERP.BranchProfiles.BranchPolicies.*;
 import java.nio.file.Path;
+import org.json.JSONObject;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -95,6 +96,31 @@ public class DesktopRunProcessTest {
         } finally {
             if (process.isAlive()) process.destroyForcibly();
         }
+    }
+
+    @Test
+    public void selectedReplayKeepsOnlyRequestedFailedMethods() {
+        var contexts =
+                java.util.List.of(
+                        new JSONObject()
+                                .put(
+                                        "failedMethods",
+                                        new org.json.JSONArray()
+                                                .put("Invoice.Sales#first")
+                                                .put("Invoice.Sales#second")));
+        var filtered =
+                DesktopRunProcess.filterRerun(
+                        contexts, new org.json.JSONArray().put("Invoice.Sales#first").toString());
+        Assert.assertEquals(filtered.size(), 1);
+        Assert.assertEquals(filtered.get(0).getJSONArray("failedMethods").length(), 1);
+        Assert.assertEquals(
+                filtered.get(0).getJSONArray("failedMethods").getString(0), "Invoice.Sales#first");
+        Assert.expectThrows(
+                IllegalArgumentException.class,
+                () ->
+                        DesktopRunProcess.filterRerun(
+                                contexts,
+                                new org.json.JSONArray().put("Invoice.Sales#missing").toString()));
     }
 
     public static final class PathProbe {

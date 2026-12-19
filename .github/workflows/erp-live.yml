@@ -150,6 +150,7 @@ jobs:
           path: |
             target/github-live-preview/
             target/github-run/${{ github.run_id }}-${{ github.run_attempt }}/
+            target/github-run/${{ github.run_id }}-${{ github.run_attempt }}/qa-reports/
             CostCalculationV2/evidence/
             target/validation/
             target/*fixtures*/

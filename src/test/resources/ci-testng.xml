@@ -196,6 +196,8 @@
             <class name="Plugin_ERP.Util.Allur.ScenarioCaseDescriptionTest"/>
             <class name="Plugin_ERP.Util.Allur.SimpleReportingTest"/>
             <class name="Plugin_ERP.Util.Allur.FailureReviewTest"/>
+            <class name="Plugin_ERP.Util.Allur.BugReportGeneratorTest"/>
+            <class name="SuiteSupport.StudioBugReportTest"/>
             <class name="Plugin_ERP.Util.Allur.OutcomeClassificationTest"/>
             <class name="Plugin_ERP.Util.Allur.ScenarioFailureReportTest"/>
             <class name="Plugin_ERP.Util.Allur.ReportResultMetadataTest"/>

@@ -59,6 +59,9 @@
                     <include name="singleDayDateRangeKeepsOwnDocuments" />
                     <include name="sortingCodeKeepsOwnedRecords" />
                     <include name="unmatchedCodeShowsNoOwnDocuments" />
+                    <include name="orderNumberAndCodeRecoverAfterConflict" />
+                    <include name="periodShortcutsRestoreListInvoices" />
+                    <include name="phoneAndCodeRecoverAfterConflict" />
                 </methods>
             </class>
         </classes>

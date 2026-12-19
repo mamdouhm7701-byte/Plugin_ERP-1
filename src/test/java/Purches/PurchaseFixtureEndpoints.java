@@ -22,5 +22,6 @@ final class PurchaseFixtureEndpoints {
                     "Safes",
                     "PaymentMethods",
                     "PriceLists",
-                    "DiscountTypes");
+                    "DiscountTypes",
+                    "Areas");
 }

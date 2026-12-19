@@ -1,5 +1,21 @@
 # Decisions, risks and open questions
 
+**2026-12-19** Keep ERP-1710 return-filter mixing visible: choosing `مرتجع مشتريات` still showed purchase invoice code 3. Do not weaken that isolation assertion. ERP-1699 and the ERP-1709 store/agent/category/unit filters passed after the automation fixes. The purchase report still has no independent item filter.
+
+**2026-12-19** Recheck: keep ERP-1695, ERP-1697 barcode isolation, ERP-1706 and the missing cost button visible. Do not treat ERP-1710 as a confirmed application defect merely because purchase orders are absent from نوع الحركة; the manual case asks for two types the list already shows. ERP-1699, unfinished ERP-1709 filters and the unexecuted ERP-1710 return half stay unverified. Do not weaken assertions to force a pass.
+
+**2026-12-19** Keep the newly observed purchase application failures visible. Do not weaken treasury, barcode, attachment, cost-button or report movement-type assertions to make the new cases pass. ERP-1699 and unfinished ERP-1709 filters stay unverified until a later authorized rerun. Do not treat a short document code substring as report isolation evidence.
+
+**2026-12-19** Purchase manual automation may cover only recorded controls and owned fixtures. Do not invent a purchase posting path for ERP-1692, a discount source for ERP-1715, or an item filter that the purchase report scan did not record. Keep new review classes exclusive and unqualified.
+
+**2026-12-19** Do not infer readiness from a visible table header alone. The Purchases list button count changed after readiness in one session. The report filter screen did not match the generic condition during sampling. No test changes.
+
+**2026-12-19** Purchases scanning covers the current Public profile only. Alternate settings, saved document states and inactive options remain unverified. Keep positional matches separate from verified controls. Invoice attachments and item picker were retried independently after the cost popup intercepted clicks.
+
+**2026-12-17** Studio report history shows the existing suite label and result counts. Do not surface raw run ids, suite XML paths, millisecond durations, missing-metadata placeholders or local CI report rows in that list. Keep those details in the generated report files.
+
+**2026-12-17** Keep HTML bug reports derived from preserved Allure results. Do not confirm an application bug from timeout, missing element or assertion mismatch alone. Manual Studio classification keeps the original automated class and history. HTML deletion removes only derived report files and keeps Allure results, TestNG evidence and recovery journals. Targeted rerun stays method-level through the existing Studio replay path; DataProvider rows of the same method may all run. A passing retest does not close an application bug. Do not treat missing planned/remaining preview counts as zero completion.
+
 **2026-12-16** Use only the approved tenant-scoped Test API IPv4 secret and the derived API hostname for GitHub-hosted Chrome. No host OS edits, wildcard routing, Cloud fallback or login retry.
 
 **2026-12-16** Preserve failed authentication and cleanup behavior. No automatic retries, extra login requests, raw network logs, URLs or credentials in the new diagnostics.
@@ -1043,3 +1059,25 @@ Added13 sales-create method families/45 business invocations, registered in the 
 Full Demo round38/45 passed; saved-run replay19/24 passed,5 failed,0 broken/skipped. Latest combined40/45 passed; both completions cleaned=true. Retain failures for major-unit min-price500/501, duplicate aggregate stock, operator credit bypass, and unauthorized price-increase attempt saving after reset. Owner explicitly requires the last case to block the whole invoice. Cost-policy cases excluded; unit/native cost readback passed1/3/1.25. See docs/testing/SALES_CREATE_SHEET_COVERAGE.md for authority, evidence, repairs and limitations. Baseline not advanced; HEAD unchanged c841d7f4b1bf71de37c8159bda9f9651485a9b00. No commit/push/CI/report delivery.
 
 Verification: Maven1,701 local contracts passed with0 failure/error/skip; Python9 workflow checks and Node31 passed. Markdown formatting normalized after the test gate; verify rerun skips unchanged tests. Local Windows evidence only; no GitHub/Linux CI claim.
+
+
+## 2026-12-18 Sales UI scan
+
+Locator uniqueness is per DOM snapshot. Keep manual expectations separate from observed UI states and unexecuted financial scenarios.
+
+## 2026-12-18 Sales verification
+
+Only visible non-positional controls with matching unique signatures in both sessions qualify for the candidate list. Preserve ambiguous matches and failed tests separately.
+
+## 2026-12-18 Sales module review
+
+Retain interrupted runs separately from completed TestNG results. Require owned recovery evidence before resuming. A skipped invocation cannot supersede an earlier execution.
+
+
+Sales gap v1 counts one scenario per screen, not TestNG methods or invocations. Owner approval required before automation. No recovery or live inspection authorized.
+
+
+2026-12-19 | Sales v2 remains proposed. Count screen scenarios, not Java methods. No saved-data-only screens inferred. No approval for test execution or implementation.
+
+
+2026-12-19 | Sales v2 approved for implementation only. No tests may be run until the owner instructs otherwise. Preserve the manual revision hash and keep the new bulk preview methods outside restaurant inheritance.

@@ -52,6 +52,10 @@ final class ReviewJson {
             values.remove(name);
         }
 
+        boolean has(String name) {
+            return values.containsKey(name);
+        }
+
         String optString(String name) {
             return optString(name, "");
         }
@@ -73,6 +77,11 @@ final class ReviewJson {
 
         int getInt(String name) {
             return optInt(name);
+        }
+
+        double optDouble(String name) {
+            Object value = values.get(name);
+            return value instanceof Number number ? number.doubleValue() : 0;
         }
 
         boolean optBoolean(String name) {

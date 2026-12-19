@@ -49,7 +49,8 @@ public final class UnderReviewCoverageTest extends BaseTest {
                                 .equals(
                                         Plugin_ERP.Util.VueComponentAccess.execute(
                                                 driver,
-                                                "return erpVue.root().$store.getters['app/currentBranch']?.activityType"))
+                                                "return"
+                                                        + " erpVue.root().$store.getters['app/currentBranch']?.activityType"))
                         ? "concrete-under-review"
                         : "underReview";
         page.slOpen(documentRoute + "/new");
@@ -125,10 +126,10 @@ public final class UnderReviewCoverageTest extends BaseTest {
                     Plugin_ERP.Util.VueComponentAccess.execute(
                             driver,
                             """
-                const r=erpVue.root()?.$router?.currentRoute,vm=r?.matched?.at(-1)?.instances?.default;
-                return {path:r?.path,params:r?.params,componentId:vm?.id,selectedItem:vm?.selectedItem,
-                  loaded:vm?._isMounted,bodyText:vm?.$el?.innerText};
-                """);
+                            const r=erpVue.root()?.$router?.currentRoute,vm=r?.matched?.at(-1)?.instances?.default;
+                            return {path:r?.path,params:r?.params,componentId:vm?.id,selectedItem:vm?.selectedItem,
+                              loaded:vm?._isMounted,bodyText:vm?.$el?.innerText};
+                            """);
             io.qameta.allure.Allure.addAttachment(
                     "Under-review native reopen diagnostics",
                     "application/json",
@@ -182,5 +183,75 @@ public final class UnderReviewCoverageTest extends BaseTest {
         if (documents != null) documents.close();
         // A failed child cleanup deliberately prevents deletion of its references.
         if (refs != null) refs.close();
+    }
+
+    private SalesDraftChecks reviewDraft(boolean cash, boolean pair) {
+        item = refs.itemInPrimaryStore();
+        var other = pair ? refs.itemInPrimaryStore(2) : null;
+        customer = refs.customer();
+        marker = documents.reserveName("UnderReviews", "under-review");
+        page.slOpen("underReview/new");
+        page.slFormReady();
+        documents.installCapture();
+        page.slChoose("المخزن", refs.store(1).name());
+        page.slChoose("نوع السداد", cash ? "نقدي" : "آجل");
+        page.slChoose("العميل", customer.name());
+        page.slNotes(marker);
+        return new SalesDraftChecks(driver, page, item, other);
+    }
+
+    @org.testng.annotations.Test
+    @io.qameta.allure.Story("إغلاق نافذة «إضافة أصناف» مع الاحتفاظ بالسطر غير المحفوظ")
+    @io.qameta.allure.Description(
+            "SL-GAP-05 | تختفي النافذة في المرتين وتعود إمكانية التعامل مع المستند نفسه. يبقى سطر"
+                    + " واحد للصنف بكمية وحدتين وبالسعر والإجمالي السابقين دون تكرار أو فقد.")
+    public void closingPickerKeepsUnsavedLine() {
+        reviewDraft(false, false).cancelPicker();
+    }
+
+    @org.testng.annotations.Test
+    @io.qameta.allure.Story("مطابقة الاسم العربي والإنجليزي في نافذة الأصناف")
+    @io.qameta.allure.Description(
+            "SL-GAP-21 | يظهر الصنف الأول وحده في البداية، وتخلو النتائج عند التعارض، ثم يعود الصنف"
+                    + " الأول وحده عند التطابق. لا يضاف سطر بمجرد البحث.")
+    public void combinedPickerNamesRequireSameItem() {
+        reviewDraft(false, true).bilingual();
+    }
+
+    @org.testng.annotations.Test
+    @io.qameta.allure.Story("الاحتفاظ بالصنف المحدد عند تبديل عرض الأصناف المختارة")
+    @io.qameta.allure.Description(
+            "SL-GAP-26 | يقتصر العرض المفلتر على الصنف المحدد بكمية ٢. يعود الصنف الآخر عند إلغاء"
+                    + " التصفية، وتظل الكمية والهوية دون تكرار عند إعادة تفعيلها.")
+    public void selectedOnlyPreservesPickerQuantity() {
+        reviewDraft(false, true).selected();
+    }
+
+    @org.testng.annotations.Test
+    @io.qameta.allure.Story("تبديل البحث بين الاسم والباركود دون إضافة اقتراح غير مختار")
+    @io.qameta.allure.Description(
+            "SL-GAP-38 | لا ينتج عن التبديل وحده أي سطر. يظهر ب فقط بكمية واحدة، ولا يضاف أ أو"
+                    + " يتكرر ب عند إعادة التبديل.")
+    public void barcodeIgnoresPendingNameSuggestion() {
+        reviewDraft(false, true).switchSearch();
+    }
+
+    @org.testng.annotations.Test
+    @io.qameta.allure.Story("التبديل من الخزينة إلى طريقة دفع أخرى والعودة")
+    @io.qameta.allure.Description(
+            "SL-GAP-12 | يظهر اختيار طريقة الدفع ويظل اسم البنك معطّلًا قبل اختيار الطريقة. عند"
+                    + " العودة يظهر حقل الخزينة وتختفي حقول الطريقة البديلة. لا تتغير الكمية أو"
+                    + " الصافي.")
+    public void switchingPaymentRestoresSafe() {
+        reviewDraft(true, false).payment();
+    }
+
+    @org.testng.annotations.Test
+    @io.qameta.allure.Story("إلغاء إرفاق مستند دون فقد البيانات")
+    @io.qameta.allure.Description(
+            "SL-GAP-15 | تغلق النافذة دون إضافة مرفق أو فقد الملاحظة أو تغيير الصافي. لا يظهر ملف"
+                    + " مختار عند إعادة الفتح.")
+    public void cancelAttachmentKeepsDraft() {
+        reviewDraft(false, false).attachment();
     }
 }

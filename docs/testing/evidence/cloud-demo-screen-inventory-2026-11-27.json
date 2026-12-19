@@ -10410,9 +10410,15 @@
       ],
       "candidateTestClassesRequiringReview": [],
       "selectedMethodFamilies": [
+        "Invoice.UnderReviewCoverageTest#barcodeIgnoresPendingNameSuggestion",
+        "Invoice.UnderReviewCoverageTest#cancelAttachmentKeepsDraft",
+        "Invoice.UnderReviewCoverageTest#closingPickerKeepsUnsavedLine",
+        "Invoice.UnderReviewCoverageTest#combinedPickerNamesRequireSameItem",
         "Invoice.UnderReviewCoverageTest#leavingNewFormDoesNotCreateDocument",
         "Invoice.UnderReviewCoverageTest#reopensSavedDocumentByCapturedId",
         "Invoice.UnderReviewCoverageTest#savesUnderReviewWithoutPostingInventory",
+        "Invoice.UnderReviewCoverageTest#selectedOnlyPreservesPickerQuantity",
+        "Invoice.UnderReviewCoverageTest#switchingPaymentRestoresSafe",
         "Invoice.UnderReviewCoverageTest#zeroQuantityCannotPersist"
       ],
       "suitePaths": [
@@ -10427,7 +10433,7 @@
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
       "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
-      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingUpdatedAt": "2026-12-19",
       "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
@@ -10937,7 +10943,7 @@
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
       "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
-      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingUpdatedAt": "2026-12-19",
       "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
@@ -11332,8 +11338,11 @@
         "Invoice.SalesNetBasedDraftTest"
       ],
       "selectedMethodFamilies": [
+        "Invoice.SalesOrderTest#barcodeIgnoresPendingNameSuggestion",
         "Invoice.SalesOrderTest#cashDocumentUsesOwnedPayment",
         "Invoice.SalesOrderTest#cashOrderRecordsCustomerAdvanceWithoutStockMovement",
+        "Invoice.SalesOrderTest#closingPickerKeepsUnsavedLine",
+        "Invoice.SalesOrderTest#combinedPickerNamesRequireSameItem",
         "Invoice.SalesOrderTest#creditOrderDoesNotChangeCustomerBalance",
         "Invoice.SalesOrderTest#emptyDocumentCannotSave",
         "Invoice.SalesOrderTest#fixedDiscountRecalculates",
@@ -11353,6 +11362,7 @@
         "Invoice.SalesOrderTest#savesOwnedItemByBarcode",
         "Invoice.SalesOrderTest#savesOwnedItemByName",
         "Invoice.SalesOrderTest#savesOwnedItemFromPicker",
+        "Invoice.SalesOrderTest#selectedOnlyPreservesPickerQuantity",
         "Invoice.SalesOrderTest#twoOwnedItemsPersist",
         "Invoice.SalesOrderTest#unicodeNotesPersist",
         "Invoice.SalesOrderTest#zeroQuantityCannotSave",
@@ -11372,7 +11382,7 @@
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
       "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
-      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingUpdatedAt": "2026-12-19",
       "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
@@ -13230,7 +13240,8 @@
         ]
       },
       "documentedTestClasses": [
-        "SpecialSalesTest.PointOfSaleTest"
+        "SpecialSalesTest.PointOfSaleTest",
+        "SpecialSalesTest.PosDraftTest"
       ],
       "candidateTestClassesRequiringReview": [],
       "selectedMethodFamilies": [
@@ -13248,7 +13259,9 @@
         "SpecialSalesTest.PointOfSaleTest#removeCartLine",
         "SpecialSalesTest.PointOfSaleTest#savesAndPrintsOneInvoice",
         "SpecialSalesTest.PointOfSaleTest#savesCashWithOwnedPayment",
-        "SpecialSalesTest.PointOfSaleTest#savesCreditAndDeductsStock"
+        "SpecialSalesTest.PointOfSaleTest#savesCreditAndDeductsStock",
+        "SpecialSalesTest.PosDraftTest#closingInvoiceBrowserKeepsUnsavedBasket",
+        "SpecialSalesTest.PosDraftTest#creditCustomerSelectorPreservesBasket"
       ],
       "suitePaths": [
         "suites/levels/e2e-testng.xml",
@@ -13263,7 +13276,7 @@
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
       "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
-      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingUpdatedAt": "2026-12-19",
       "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
@@ -13711,8 +13724,10 @@
       ],
       "candidateTestClassesRequiringReview": [],
       "selectedMethodFamilies": [
+        "Invoice.SalesDashboardContentTest#refreshKeepsSingleSalesChartAndValues",
         "Invoice.SalesDashboardContentTest#savedInvoiceContributesItsIndependentNetToSalesDashboard",
         "Invoice.SalesDashboardContentTest#savedInvoiceDoesNotInflateOtherSalesDocumentCards",
+        "Invoice.SalesDashboardContentTest#sortNetKeepsDashboardRowsIntact",
         "Invoice.SalesDashboardReturnContentTest#savedReturnContributesItsIndependentNetToReturnCard",
         "Invoice.SalesDashboardReturnContentTest#savedReturnDoesNotInflateSalesCard"
       ],
@@ -13735,7 +13750,7 @@
         "remaining": "Other screen functions and policies remain open."
       },
       "remainingReview": "Other screen functions and policies remain open.",
-      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingUpdatedAt": "2026-12-19",
       "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
@@ -14026,9 +14041,12 @@
         "Invoice.SalesListCoverageTest#exportsOwnFilteredListToPdf",
         "Invoice.SalesListCoverageTest#invoiceWithoutAttachmentShowsEmptyFolder",
         "Invoice.SalesListCoverageTest#notesFilterFindsOwnedDocument",
+        "Invoice.SalesListCoverageTest#orderNumberAndCodeRecoverAfterConflict",
         "Invoice.SalesListCoverageTest#ownCustomerFilterReturnsOnlyOwnDocuments",
         "Invoice.SalesListCoverageTest#ownedAgentFilterKeepsOnlyOwnDocuments",
         "Invoice.SalesListCoverageTest#paymentStatusesMatchOwnedAmounts",
+        "Invoice.SalesListCoverageTest#periodShortcutsRestoreListInvoices",
+        "Invoice.SalesListCoverageTest#phoneAndCodeRecoverAfterConflict",
         "Invoice.SalesListCoverageTest#previewOpensTheSelectedOwnedInvoice",
         "Invoice.SalesListCoverageTest#printActionShowsTheSelectedOwnedInvoice",
         "Invoice.SalesListCoverageTest#returnActionKeepsTheSelectedInvoiceAsSource",
@@ -14051,7 +14069,7 @@
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
       "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
-      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingUpdatedAt": "2026-12-19",
       "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
@@ -14562,7 +14580,11 @@
         "Invoice.CarShowroomSalesTest#ownedChassisSalesReportMatchesSerialColorDateInvoicePriceAndTotals",
         "Invoice.CarShowroomSalesTest#sellsOwnedChassisAndPreservesItsColorAndStockIdentity",
         "Invoice.SalesInvoiceCoverageTest#barcodeApiFallbackAddsOwnedItemAbsentFromCache",
+        "Invoice.SalesInvoiceCoverageTest#barcodeIgnoresPendingNameSuggestion",
+        "Invoice.SalesInvoiceCoverageTest#cancelAttachmentKeepsDraft",
         "Invoice.SalesInvoiceCoverageTest#cashDocumentUsesOwnedPayment",
+        "Invoice.SalesInvoiceCoverageTest#closingPickerKeepsUnsavedLine",
+        "Invoice.SalesInvoiceCoverageTest#combinedPickerNamesRequireSameItem",
         "Invoice.SalesInvoiceCoverageTest#emptyDocumentCannotSave",
         "Invoice.SalesInvoiceCoverageTest#fixedDiscountRecalculates",
         "Invoice.SalesInvoiceCoverageTest#fractionalQuantityPersists",
@@ -14582,6 +14604,8 @@
         "Invoice.SalesInvoiceCoverageTest#savesOwnedItemByBarcode",
         "Invoice.SalesInvoiceCoverageTest#savesOwnedItemByName",
         "Invoice.SalesInvoiceCoverageTest#savesOwnedItemFromPicker",
+        "Invoice.SalesInvoiceCoverageTest#selectedOnlyPreservesPickerQuantity",
+        "Invoice.SalesInvoiceCoverageTest#switchingPaymentRestoresSafe",
         "Invoice.SalesInvoiceCoverageTest#twoOwnedItemsPersist",
         "Invoice.SalesInvoiceCoverageTest#unicodeNotesPersist",
         "Invoice.SalesInvoiceCoverageTest#zeroQuantityCannotSave",
@@ -14621,7 +14645,7 @@
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
       "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
-      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingUpdatedAt": "2026-12-19",
       "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
@@ -15532,7 +15556,10 @@
         "Invoice.SalesNetBasedDraftTest"
       ],
       "selectedMethodFamilies": [
+        "Invoice.QuotationTest#barcodeIgnoresPendingNameSuggestion",
         "Invoice.QuotationTest#cashDocumentUsesOwnedPayment",
+        "Invoice.QuotationTest#closingPickerKeepsUnsavedLine",
+        "Invoice.QuotationTest#combinedPickerNamesRequireSameItem",
         "Invoice.QuotationTest#emptyDocumentCannotSave",
         "Invoice.QuotationTest#fixedDiscountRecalculates",
         "Invoice.QuotationTest#fractionalQuantityPersists",
@@ -15551,6 +15578,7 @@
         "Invoice.QuotationTest#savesOwnedItemByBarcode",
         "Invoice.QuotationTest#savesOwnedItemByName",
         "Invoice.QuotationTest#savesOwnedItemFromPicker",
+        "Invoice.QuotationTest#selectedOnlyPreservesPickerQuantity",
         "Invoice.QuotationTest#twoOwnedItemsPersist",
         "Invoice.QuotationTest#unicodeNotesPersist",
         "Invoice.QuotationTest#zeroQuantityCannotSave",
@@ -15570,7 +15598,7 @@
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
       "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
-      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingUpdatedAt": "2026-12-19",
       "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
@@ -16625,7 +16653,11 @@
         "Invoice.LinkedSalesReturnTest#fullLinkedReturnRestoresSoldQuantity",
         "Invoice.LinkedSalesReturnTest#linkedReturnCannotExceedOriginalQuantity",
         "Invoice.LinkedSalesReturnTest#partialLinkedReturnRestoresOnlyReturnedQuantity",
+        "Invoice.SalesReturnTest#barcodeIgnoresPendingNameSuggestion",
+        "Invoice.SalesReturnTest#cancelAttachmentKeepsDraft",
         "Invoice.SalesReturnTest#cashDocumentUsesOwnedPayment",
+        "Invoice.SalesReturnTest#closingPickerKeepsUnsavedLine",
+        "Invoice.SalesReturnTest#combinedPickerNamesRequireSameItem",
         "Invoice.SalesReturnTest#emptyDocumentCannotSave",
         "Invoice.SalesReturnTest#fixedDiscountRecalculates",
         "Invoice.SalesReturnTest#fractionalQuantityPersists",
@@ -16644,6 +16676,8 @@
         "Invoice.SalesReturnTest#savesOwnedItemByBarcode",
         "Invoice.SalesReturnTest#savesOwnedItemByName",
         "Invoice.SalesReturnTest#savesOwnedItemFromPicker",
+        "Invoice.SalesReturnTest#selectedOnlyPreservesPickerQuantity",
+        "Invoice.SalesReturnTest#switchingPaymentRestoresSafe",
         "Invoice.SalesReturnTest#twoOwnedItemsPersist",
         "Invoice.SalesReturnTest#unicodeNotesPersist",
         "Invoice.SalesReturnTest#zeroQuantityCannotSave"
@@ -16660,7 +16694,7 @@
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
       "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
-      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingUpdatedAt": "2026-12-19",
       "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
@@ -33317,7 +33351,8 @@
       },
       "documentedTestClasses": [
         "SpecialSalesTest.BulkInvoicePreviewContentTest",
-        "SpecialSalesTest.RestaurantBulkInvoicePreviewContentTest"
+        "SpecialSalesTest.RestaurantBulkInvoicePreviewContentTest",
+        "SpecialSalesTest.BulkInvoiceRangeTest"
       ],
       "candidateTestClassesRequiringReview": [],
       "selectedMethodFamilies": [
@@ -33326,7 +33361,9 @@
         "SpecialSalesTest.BulkInvoicePreviewContentTest#inclusiveCodeRangeSumsBothOwnedInvoices",
         "SpecialSalesTest.RestaurantBulkInvoicePreviewContentTest#emptyRangeClearsPreviousTotalsAndRestoredRangeRecalculates",
         "SpecialSalesTest.RestaurantBulkInvoicePreviewContentTest#exactCodeIncludesOnlySelectedOwnedInvoice",
-        "SpecialSalesTest.RestaurantBulkInvoicePreviewContentTest#inclusiveCodeRangeSumsBothOwnedInvoices"
+        "SpecialSalesTest.RestaurantBulkInvoicePreviewContentTest#inclusiveCodeRangeSumsBothOwnedInvoices",
+        "SpecialSalesTest.BulkInvoiceRangeTest#changingOnlyLowerCodeExcludesFirstInvoice",
+        "SpecialSalesTest.BulkInvoiceRangeTest#periodShortcutsRestorePreviewTotals"
       ],
       "suitePaths": [
         "suites/business/restaurant/all-testng.xml",
@@ -33426,7 +33463,7 @@
         "assessedAt": "2026-11-30"
       },
       "remainingReview": "Other restaurant order types, discounts, additional tax, date/permission boundaries and posting remain unqualified. Preview cases expose no bulk-post action.",
-      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingUpdatedAt": "2026-12-19",
       "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
@@ -35784,7 +35821,10 @@
         "Invoice.SalesRelatedReportContentTest#invoiceDebtReportMatchesCustomerAgentDatesAndUnpaidAmounts",
         "Invoice.SalesRelatedReportContentTest#itemSalesReportMatchesInvoiceIdentityQuantityTaxAndNet",
         "Invoice.SalesReportContentTest#filteredReportMatchesOwnedInvoiceAndIndependentTotals",
+        "Invoice.SalesReportContentTest#periodShortcutsRestoreSalesReport",
         "Invoice.SalesReportContentTest#profitReportRetainsSaleTimeCostAfterCurrentCostChanges",
+        "Invoice.SalesReportContentTest#reselectSalesTypePreservesFilteredDetail",
+        "Invoice.SalesReportContentTest#summaryAndDetailAgreeAfterDiscount",
         "SpecialSalesTest.RestaurantDiscountReportContentTest#conflictingCustomerRemovesPreviouslyVisibleDiscountInvoice",
         "SpecialSalesTest.RestaurantDiscountReportContentTest#earlierEndDateRemovesPreviouslyVisibleDiscountInvoice",
         "SpecialSalesTest.RestaurantDiscountReportContentTest#selectedCustomerShowsClosedDiscountInvoiceAmountsAndTotals",
@@ -35808,7 +35848,7 @@
       "functionalCoverage": "REQUIRES_FUNCTIONAL_REVIEW",
       "qualification": {},
       "remainingReview": "Confirm rendered functions, map their cases and verify live outcomes on the selected activity.",
-      "sourceMappingUpdatedAt": "2026-12-16",
+      "sourceMappingUpdatedAt": "2026-12-19",
       "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     },
     {
@@ -38421,6 +38461,6 @@
       "sourceMappingNote": "Current catalogue/source mapping only; live qualification is unchanged."
     }
   ],
-  "sourceMappingUpdatedAt": "2026-12-16",
+  "sourceMappingUpdatedAt": "2026-12-19",
   "sourceMappingScope": "Documented classes and catalogue methods refreshed from current source. Live results, remaining review and blocked endpoints were not rewritten."
 }

@@ -130,6 +130,14 @@ final class StudioRemoteReports {
                         .put("cleaned", completion.optBoolean("cleaned"))
                         .put("exitCode", completion.optInt("exitCode", 2))
                         .toString());
+        if (Files.isDirectory(imported.resolve("allure-results"))
+                && BugReportStore.html(imported) == null)
+            try {
+                BugReportStore.regenerate(imported.resolve("allure-results"), importedId);
+            } catch (Exception unavailable) {
+                System.err.println(
+                        "Imported bug report could not be generated; raw evidence retained.");
+            }
         return importedId;
     }
 }

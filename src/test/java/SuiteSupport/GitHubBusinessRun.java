@@ -160,6 +160,7 @@ public final class GitHubBusinessRun {
         System.setProperty("report.mail.enabled", "false");
         System.setProperty("allure.results.directory", output.resolve("allure-results").toString());
         System.setProperty("allure.report.directory", output.resolve("allure-report").toString());
+        System.setProperty("allure.run.id", runKey);
         if (options.optBoolean("send_mail")
                 && !StudioReportMail.configuration().optBoolean("ready"))
             throw new IllegalStateException(
@@ -255,6 +256,7 @@ public final class GitHubBusinessRun {
                 exit = 2;
                 System.err.println("Portable report generation failed; preserve raw results.");
             }
+            Plugin_ERP.Util.Allur.BugReportGenerator.generateSafely();
             Plugin_ERP.Util.RunPerformance.complete(output);
             choice.target().clearSecrets();
             exit =

@@ -1,0 +1,21 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Purchase newly added automation fixes" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+    </listeners>
+    <test name="Purchase newly added automation fixes" preserve-order="true">
+        <classes>
+            <class name="Purches.PurchasePickerCoverageTest">
+                <methods>
+                    <include name="pickerSelectionAcrossPages" />
+                </methods>
+            </class>
+            <class name="Purches.PurchaseReportCoverageTest">
+                <methods>
+                    <include name="reportLineFiltersIsolateFirstInvoice" />
+                    <include name="reportMovementTypesStaySeparate" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

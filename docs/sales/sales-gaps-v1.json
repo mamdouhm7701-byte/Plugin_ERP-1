@@ -1,0 +1,840 @@
+{
+  "revision": 1,
+  "status": "proposed, not executed, automation pending approval",
+  "head": "9cc0ad07239538086520e1f1885582ecf5f8eb39",
+  "sessions": [
+    "910b48e8-7cc7-4dc6-9dc8-928a3b2ac22f",
+    "75fdfe02-ad67-44c0-a55a-7c522268c3fd",
+    "90374ffd-5fd9-4d23-a792-bba368f030ab",
+    "1ac2de8b-c89e-4083-995a-549e459debc2",
+    "17d1d9e0-82ff-4083-9cd0-f79454cc967a",
+    "8f3eea5a-5abb-4602-8a56-866b9ff4df17"
+  ],
+  "excludedEarlierSessions": [
+    "b392ba1b-f6f8-44a9-b73e-01b269b36c95",
+    "455444cb-5b9e-4ae6-bd2f-94efa8144b37"
+  ],
+  "audit": {
+    "bulk-invoices": {
+      "ambiguous": 2717,
+      "positional": 119,
+      "notAlwaysVisible": 122,
+      "verified": 9,
+      "other": 18
+    },
+    "invoice-list": {
+      "ambiguous": 3165,
+      "positional": 87,
+      "notAlwaysVisible": 152,
+      "verified": 13,
+      "other": 36
+    },
+    "invoice/new": {
+      "ambiguous": 4237,
+      "positional": 114,
+      "notAlwaysVisible": 115,
+      "verified": 22,
+      "other": 43
+    },
+    "point-of-sale": {
+      "ambiguous": 3739,
+      "notAlwaysVisible": 122,
+      "positional": 50,
+      "verified": 8,
+      "other": 4
+    },
+    "quotation/new": {
+      "ambiguous": 3387,
+      "positional": 75,
+      "notAlwaysVisible": 169,
+      "other": 32,
+      "verified": 19
+    },
+    "return-sales/new": {
+      "ambiguous": 3647,
+      "positional": 95,
+      "notAlwaysVisible": 178,
+      "other": 35,
+      "verified": 19
+    },
+    "sales-dashboard": {
+      "absent": 1467,
+      "ambiguous": 1318,
+      "notAlwaysVisible": 40,
+      "positional": 14,
+      "changed": 2
+    },
+    "sales-order/new": {
+      "ambiguous": 3760,
+      "positional": 74,
+      "notAlwaysVisible": 202,
+      "other": 35,
+      "verified": 16
+    },
+    "sales-reports": {
+      "ambiguous": 1697,
+      "positional": 10,
+      "notAlwaysVisible": 61,
+      "verified": 2,
+      "other": 21
+    },
+    "underReview/new": {
+      "ambiguous": 4196,
+      "positional": 111,
+      "notAlwaysVisible": 115,
+      "verified": 22,
+      "other": 43
+    }
+  },
+  "selectors": {
+    "bulk-invoices": {
+      "button[aria-label=Go\\ to\\ page\\ 1]": [
+        "afterEscape",
+        "dialog",
+        "settled"
+      ],
+      "input[name=fromCode]": [
+        "afterEscape",
+        "dialog",
+        "settled"
+      ],
+      "input[name=toCode]": [
+        "afterEscape",
+        "dialog",
+        "settled"
+      ],
+      "//button[normalize-space(.)='اختر الفترة']": [
+        "settled"
+      ]
+    },
+    "invoice-list": {
+      "#notes": [
+        "afterEscape",
+        "dialog"
+      ],
+      "#onTheFlyDealerName": [
+        "afterEscape",
+        "dialog"
+      ],
+      "#phone": [
+        "afterEscape",
+        "dialog"
+      ],
+      "button[aria-label=Go\\ to\\ page\\ 1]": [
+        "afterEscape",
+        "dialog",
+        "settled"
+      ],
+      "input[name=filteredCode]": [
+        "afterEscape",
+        "dialog"
+      ],
+      "input[name=orderNumber]": [
+        "afterEscape",
+        "dialog"
+      ],
+      "//button[normalize-space(.)='عرض التصفية']": [
+        "settled"
+      ]
+    },
+    "invoice/new": {
+      "#orderNumber": [
+        "afterEscape",
+        "dialog",
+        "settled"
+      ],
+      "input[name=Net]": [
+        "afterEscape",
+        "dialog",
+        "settled"
+      ],
+      "input[name=discountValue]": [
+        "afterEscape",
+        "dialog",
+        "settled"
+      ],
+      "input[name=safe]": [
+        "afterEscape",
+        "dialog",
+        "settled"
+      ],
+      "input[name=transactionTime]": [
+        "afterEscape",
+        "dialog",
+        "settled"
+      ],
+      "input[placeholder=النسبة]": [
+        "afterEscape",
+        "dialog",
+        "settled"
+      ],
+      "#barcode": [
+        "dialog"
+      ],
+      "button[aria-label=Close]": [
+        "dialog"
+      ],
+      "button[aria-label=Go\\ to\\ page\\ 1]": [
+        "dialog"
+      ],
+      "input[placeholder=الكمية]": [
+        "dialog"
+      ],
+      "//button[normalize-space(.)='إضافة أصناف']": [
+        "settled"
+      ]
+    },
+    "point-of-sale": {
+      "#autosuggest__input": [
+        "afterEscape",
+        "dialog",
+        "settled"
+      ],
+      "input[placeholder=الباركود]": [
+        "afterEscape",
+        "dialog",
+        "settled"
+      ],
+      "button[aria-label=Close]": [
+        "dialog"
+      ],
+      "input[name=code]": [
+        "dialog"
+      ],
+      "//button[normalize-space(.)='الفواتير']": [
+        "settled"
+      ]
+    },
+    "quotation/new": {
+      "input[name=Net]": [
+        "afterEscape",
+        "dialog",
+        "settled"
+      ],
+      "input[name=discountValue]": [
+        "afterEscape",
+        "dialog",
+        "settled"
+      ],
+      "input[name=transactionTime]": [
+        "afterEscape",
+        "dialog",
+        "settled"
+      ],
+      "input[placeholder=النسبة]": [
+        "afterEscape",
+        "dialog",
+        "settled"
+      ],
+      "input[placeholder=بحث\\ \\.\\.\\.\\.]": [
+        "afterEscape",
+        "dialog",
+        "settled"
+      ],
+      "#barcode": [
+        "dialog"
+      ],
+      "button[aria-label=Close]": [
+        "dialog"
+      ],
+      "button[aria-label=Go\\ to\\ page\\ 1]": [
+        "dialog"
+      ],
+      "input[placeholder=الكمية]": [
+        "dialog"
+      ],
+      "//button[normalize-space(.)='إضافة أصناف']": [
+        "settled"
+      ]
+    },
+    "return-sales/new": {
+      "input[name=Net]": [
+        "afterEscape",
+        "dialog",
+        "settled"
+      ],
+      "input[name=discountValue]": [
+        "afterEscape",
+        "dialog",
+        "settled"
+      ],
+      "input[name=safe]": [
+        "afterEscape",
+        "dialog",
+        "settled"
+      ],
+      "input[name=transactionTime]": [
+        "afterEscape",
+        "dialog",
+        "settled"
+      ],
+      "input[placeholder=النسبة]": [
+        "afterEscape",
+        "dialog",
+        "settled"
+      ],
+      "#barcode": [
+        "dialog"
+      ],
+      "button[aria-label=Close]": [
+        "dialog"
+      ],
+      "button[aria-label=Go\\ to\\ page\\ 1]": [
+        "dialog"
+      ],
+      "input[placeholder=الكمية]": [
+        "dialog"
+      ],
+      "//button[normalize-space(.)='إضافة أصناف']": [
+        "settled"
+      ]
+    },
+    "sales-dashboard": {},
+    "sales-order/new": {
+      "input[name=Net]": [
+        "afterEscape",
+        "dialog",
+        "settled"
+      ],
+      "input[name=discountValue]": [
+        "afterEscape",
+        "dialog",
+        "settled"
+      ],
+      "input[name=transactionTime]": [
+        "afterEscape",
+        "dialog",
+        "settled"
+      ],
+      "input[placeholder=النسبة]": [
+        "afterEscape",
+        "dialog",
+        "settled"
+      ],
+      "#barcode": [
+        "dialog"
+      ],
+      "button[aria-label=Close]": [
+        "dialog"
+      ],
+      "button[aria-label=Go\\ to\\ page\\ 1]": [
+        "dialog"
+      ],
+      "input[placeholder=الكمية]": [
+        "dialog"
+      ],
+      "//button[normalize-space(.)='إضافة أصناف']": [
+        "settled"
+      ]
+    },
+    "sales-reports": {
+      "#code": [
+        "settled"
+      ],
+      "button[aria-label=Deselect\\ مبيعات]": [
+        "settled"
+      ]
+    },
+    "underReview/new": {
+      "#orderNumber": [
+        "afterEscape",
+        "dialog",
+        "settled"
+      ],
+      "input[name=Net]": [
+        "afterEscape",
+        "dialog",
+        "settled"
+      ],
+      "input[name=discountValue]": [
+        "afterEscape",
+        "dialog",
+        "settled"
+      ],
+      "input[name=safe]": [
+        "afterEscape",
+        "dialog",
+        "settled"
+      ],
+      "input[name=transactionTime]": [
+        "afterEscape",
+        "dialog",
+        "settled"
+      ],
+      "input[placeholder=النسبة]": [
+        "afterEscape",
+        "dialog",
+        "settled"
+      ],
+      "#barcode": [
+        "dialog"
+      ],
+      "button[aria-label=Close]": [
+        "dialog"
+      ],
+      "button[aria-label=Go\\ to\\ page\\ 1]": [
+        "dialog"
+      ],
+      "input[placeholder=الكمية]": [
+        "dialog"
+      ],
+      "//button[normalize-space(.)='إضافة أصناف']": [
+        "settled"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "SL-GAP-01",
+      "route": "invoice/new",
+      "title": "إغلاق نافذة «إضافة أصناف» مع الاحتفاظ بالسطر غير المحفوظ",
+      "precondition": "افتح شاشة فاتورة المبيعات بصلاحية الإنشاء وأضف وحدتين من صنف متاح دون حفظ. سجّل اسم الصنف والكمية والسعر والإجمالي الظاهر.",
+      "steps": [
+        "افتح «إضافة أصناف» وتحقق من ظهور حقل الباركود داخل النافذة.",
+        "اضغط Escape دون اختيار أي سجل، ثم قارن السطر والإجمالي بالقيم المسجلة.",
+        "أعد فتح النافذة وأغلقها بزر الإغلاق ثم كرر المقارنة."
+      ],
+      "expected": "تختفي النافذة في المرتين وتعود إمكانية التعامل مع المستند نفسه. يبقى سطر واحد للصنف بكمية وحدتين وبالسعر والإجمالي السابقين دون تكرار أو فقد.",
+      "comparison": "إضافة صنف بالباركود أو مسح السطور ببدء مستند جديد لا يتحقق من بقاء السطر عند إغلاق النافذة.",
+      "selectors": [
+        "//button[normalize-space(.)='إضافة أصناف']",
+        "#barcode",
+        "button[aria-label=Close]",
+        "input[name=Net]"
+      ]
+    },
+    {
+      "id": "SL-GAP-02",
+      "route": "quotation/new",
+      "title": "إغلاق نافذة «إضافة أصناف» مع الاحتفاظ بالسطر غير المحفوظ",
+      "precondition": "افتح شاشة عرض السعر بصلاحية الإنشاء وأضف وحدتين من صنف متاح دون حفظ. سجّل اسم الصنف والكمية والسعر والإجمالي الظاهر.",
+      "steps": [
+        "افتح «إضافة أصناف» وتحقق من ظهور حقل الباركود داخل النافذة.",
+        "اضغط Escape دون اختيار أي سجل، ثم قارن السطر والإجمالي بالقيم المسجلة.",
+        "أعد فتح النافذة وأغلقها بزر الإغلاق ثم كرر المقارنة."
+      ],
+      "expected": "تختفي النافذة في المرتين وتعود إمكانية التعامل مع المستند نفسه. يبقى سطر واحد للصنف بكمية وحدتين وبالسعر والإجمالي السابقين دون تكرار أو فقد.",
+      "comparison": "إضافة صنف بالباركود أو مسح السطور ببدء مستند جديد لا يتحقق من بقاء السطر عند إغلاق النافذة.",
+      "selectors": [
+        "//button[normalize-space(.)='إضافة أصناف']",
+        "#barcode",
+        "button[aria-label=Close]",
+        "input[name=Net]"
+      ]
+    },
+    {
+      "id": "SL-GAP-03",
+      "route": "sales-order/new",
+      "title": "إغلاق نافذة «إضافة أصناف» مع الاحتفاظ بالسطر غير المحفوظ",
+      "precondition": "افتح شاشة أمر البيع بصلاحية الإنشاء وأضف وحدتين من صنف متاح دون حفظ. سجّل اسم الصنف والكمية والسعر والإجمالي الظاهر.",
+      "steps": [
+        "افتح «إضافة أصناف» وتحقق من ظهور حقل الباركود داخل النافذة.",
+        "اضغط Escape دون اختيار أي سجل، ثم قارن السطر والإجمالي بالقيم المسجلة.",
+        "أعد فتح النافذة وأغلقها بزر الإغلاق ثم كرر المقارنة."
+      ],
+      "expected": "تختفي النافذة في المرتين وتعود إمكانية التعامل مع المستند نفسه. يبقى سطر واحد للصنف بكمية وحدتين وبالسعر والإجمالي السابقين دون تكرار أو فقد.",
+      "comparison": "إضافة صنف بالباركود أو مسح السطور ببدء مستند جديد لا يتحقق من بقاء السطر عند إغلاق النافذة.",
+      "selectors": [
+        "//button[normalize-space(.)='إضافة أصناف']",
+        "#barcode",
+        "button[aria-label=Close]",
+        "input[name=Net]"
+      ]
+    },
+    {
+      "id": "SL-GAP-04",
+      "route": "return-sales/new",
+      "title": "إغلاق نافذة «إضافة أصناف» مع الاحتفاظ بالسطر غير المحفوظ",
+      "precondition": "افتح شاشة مرتجع المبيعات الحر بصلاحية الإنشاء وأضف وحدتين من صنف متاح دون حفظ. سجّل اسم الصنف والكمية والسعر والإجمالي الظاهر.",
+      "steps": [
+        "افتح «إضافة أصناف» وتحقق من ظهور حقل الباركود داخل النافذة.",
+        "اضغط Escape دون اختيار أي سجل، ثم قارن السطر والإجمالي بالقيم المسجلة.",
+        "أعد فتح النافذة وأغلقها بزر الإغلاق ثم كرر المقارنة."
+      ],
+      "expected": "تختفي النافذة في المرتين وتعود إمكانية التعامل مع المستند نفسه. يبقى سطر واحد للصنف بكمية وحدتين وبالسعر والإجمالي السابقين دون تكرار أو فقد.",
+      "comparison": "إضافة صنف بالباركود أو مسح السطور ببدء مستند جديد لا يتحقق من بقاء السطر عند إغلاق النافذة.",
+      "selectors": [
+        "//button[normalize-space(.)='إضافة أصناف']",
+        "#barcode",
+        "button[aria-label=Close]",
+        "input[name=Net]"
+      ]
+    },
+    {
+      "id": "SL-GAP-05",
+      "route": "underReview/new",
+      "title": "إغلاق نافذة «إضافة أصناف» مع الاحتفاظ بالسطر غير المحفوظ",
+      "precondition": "افتح شاشة فاتورة تحت المراجعة بصلاحية الإنشاء وأضف وحدتين من صنف متاح دون حفظ. سجّل اسم الصنف والكمية والسعر والإجمالي الظاهر.",
+      "steps": [
+        "افتح «إضافة أصناف» وتحقق من ظهور حقل الباركود داخل النافذة.",
+        "اضغط Escape دون اختيار أي سجل، ثم قارن السطر والإجمالي بالقيم المسجلة.",
+        "أعد فتح النافذة وأغلقها بزر الإغلاق ثم كرر المقارنة."
+      ],
+      "expected": "تختفي النافذة في المرتين وتعود إمكانية التعامل مع المستند نفسه. يبقى سطر واحد للصنف بكمية وحدتين وبالسعر والإجمالي السابقين دون تكرار أو فقد.",
+      "comparison": "مغادرة النموذج دون حفظ لا يتحقق من بقاء السطر عند إغلاق النافذة.",
+      "selectors": [
+        "//button[normalize-space(.)='إضافة أصناف']",
+        "#barcode",
+        "button[aria-label=Close]",
+        "input[name=Net]"
+      ]
+    },
+    {
+      "id": "SL-GAP-06",
+      "route": "point-of-sale",
+      "title": "إغلاق نافذة «الفواتير» مع الاحتفاظ بالسطر غير المحفوظ",
+      "precondition": "افتح شاشة نقطة البيع بصلاحية الإنشاء وأضف وحدتين من صنف متاح دون حفظ. سجّل اسم الصنف والكمية والسعر والإجمالي الظاهر.",
+      "steps": [
+        "افتح «الفواتير» وتحقق من ظهور حقل كود الفاتورة داخل النافذة.",
+        "اضغط Escape دون اختيار أي سجل، ثم قارن السطر والإجمالي بالقيم المسجلة.",
+        "أعد فتح النافذة وأغلقها بزر الإغلاق ثم كرر المقارنة."
+      ],
+      "expected": "تختفي النافذة في المرتين وتعود إمكانية التعامل مع المستند نفسه. يبقى سطر واحد للصنف بكمية وحدتين وبالسعر والإجمالي السابقين دون تكرار أو فقد.",
+      "comparison": "إلغاء حذف فاتورة محفوظة لا يتحقق من بقاء السطر عند إغلاق النافذة.",
+      "selectors": [
+        "//button[normalize-space(.)='الفواتير']",
+        "input[name=code]",
+        "button[aria-label=Close]"
+      ]
+    },
+    {
+      "id": "SL-GAP-07",
+      "route": "invoice-list",
+      "title": "الجمع بين كود الفاتورة ورقم الطلب",
+      "precondition": "استخدم فاتورتين ظاهرتين في الفرع والفترة نفسيهما بقيمتين مختلفتين ومعلومتين لحقل رقم الطلب، وسجّل كود كل منهما.",
+      "steps": [
+        "افتح «عرض التصفية» وأدخل كود الفاتورة الأولى وتحقق من ظهورها وحدها.",
+        "أدخل في حقل «رقم الطلب» قيمة الفاتورة الثانية مع إبقاء الكود.",
+        "استبدلها بقيمة الفاتورة الأولى ثم امسح هذا الحقل وحده."
+      ],
+      "expected": "تخلو القائمة عند التعارض، ثم تظهر الفاتورة الأولى وحدها عند التطابق وتظل وحدها بعد مسح الحقل لأن الكود ما زال مطبقًا.",
+      "comparison": "اختبار القيمة غير الموجودة لا يستخدم قيمة صحيحة تخص فاتورة أخرى. اختبار الكود والملاحظات يخص حقلًا مختلفًا.",
+      "selectors": [
+        "//button[normalize-space(.)='عرض التصفية']",
+        "input[name=filteredCode]",
+        "input[name=orderNumber]"
+      ]
+    },
+    {
+      "id": "SL-GAP-08",
+      "route": "invoice-list",
+      "title": "الجمع بين كود الفاتورة ورقم الجوال",
+      "precondition": "استخدم فاتورتين ظاهرتين في الفرع والفترة نفسيهما بقيمتين مختلفتين ومعلومتين لحقل رقم الجوال، وسجّل كود كل منهما.",
+      "steps": [
+        "افتح «عرض التصفية» وأدخل كود الفاتورة الأولى وتحقق من ظهورها وحدها.",
+        "أدخل في حقل «رقم الجوال» قيمة الفاتورة الثانية مع إبقاء الكود.",
+        "استبدلها بقيمة الفاتورة الأولى ثم امسح هذا الحقل وحده."
+      ],
+      "expected": "تخلو القائمة عند التعارض، ثم تظهر الفاتورة الأولى وحدها عند التطابق وتظل وحدها بعد مسح الحقل لأن الكود ما زال مطبقًا.",
+      "comparison": "اختبار القيمة غير الموجودة لا يستخدم قيمة صحيحة تخص فاتورة أخرى. اختبار الكود والملاحظات يخص حقلًا مختلفًا.",
+      "selectors": [
+        "//button[normalize-space(.)='عرض التصفية']",
+        "input[name=filteredCode]",
+        "#phone"
+      ]
+    },
+    {
+      "id": "SL-GAP-09",
+      "route": "bulk-invoices",
+      "title": "تغيير بداية نطاق الأكواد مع تثبيت نهايته",
+      "precondition": "اختر ثلاث فواتير مبيعات متتالية أ، ب، ج في الفترة نفسها دون مستندات أخرى بالنطاق. سجّل المبيعات والخصم والضريبة لكل منها.",
+      "steps": [
+        "عاين النطاق من أ إلى ب وسجّل العدد والمبالغ.",
+        "غيّر النهاية إلى ج وأعد الحساب.",
+        "غيّر البداية فقط إلى ب وأعد الحساب دون إصدار فاتورة مجمعة."
+      ],
+      "expected": "يتغير العدد من ٢ إلى ٣ ثم ٢. تساوي المبيعات والخصومات والضرائب في كل خطوة مجموع القيم المناظرة للفواتير أ وب، ثم أ وب وج، ثم ب وج فقط.",
+      "comparison": "المعاينة الحالية تغطي نطاقًا شاملًا ونطاقًا فارغًا. هنا يتبدل محتوى نطاق غير فارغ مع عودة العدد نفسه.",
+      "selectors": [
+        "input[name=fromCode]",
+        "input[name=toCode]"
+      ]
+    },
+    {
+      "id": "SL-GAP-10",
+      "route": "sales-reports",
+      "title": "استعادة نتائج المبيعات بعد إعادة اختيار نوع الحركة",
+      "precondition": "استخدم فترة تحتوي فاتورتين معلومتين وتحقق من ظهور نوع الحركة «مبيعات» محددًا.",
+      "steps": [
+        "أدخل كود الفاتورة الأولى واعرض التقرير وسجّل صفوفها وإجماليها.",
+        "أزل اختيار «مبيعات» من زر الإزالة وتحقق من اختفاء الاختيار.",
+        "أعد اختيار «مبيعات» مرة واحدة واضبط الكود والفترة كما كانا ثم اعرض التقرير مجددًا."
+      ],
+      "expected": "يظهر اختيار واحد للمبيعات، وتطابق الصفوف والإجمالي العرض الأول دون تكرار أو ظهور الفاتورة الثانية.",
+      "comparison": "التحقق من إجماليات التقرير المصفّى لا يغطي إزالة نوع الحركة وإعادة اختياره.",
+      "selectors": [
+        "#code",
+        "button[aria-label=Deselect\\ مبيعات]"
+      ]
+    }
+  ],
+  "existingMethods": {
+    "Invoice.AccountingReportContentTest.ledgerIncludesPostedInvoiceAndExcludesUnpostedInvoiceOnSameAccount": "ERP-0779",
+    "Invoice.ActionsCoverageTest.copiesOwnedInvoiceIntoUnsavedFormWithoutChangingSource": "ERP-0780",
+    "Invoice.ActionsSearchCoverageTest.codeSearchReturnsOnlyOwnedInvoiceWithCorrectTypeDateAndPayment": "ERP-0781",
+    "Invoice.ActionsSearchCoverageTest.missingCodeClearsThePreviouslyDisplayedInvoice": "ERP-0782",
+    "Invoice.AdvanceConsumptionReportContentTest.cashOrderShowsPaidAdvanceAndFullUnconsumedBalance": "ERP-1331",
+    "Invoice.AdvanceConsumptionReportContentTest.conflictingCustomerExcludesPreviouslyVisibleCashOrder": "ERP-1332",
+    "Invoice.AdvanceConsumptionReportContentTest.earlierEndDateExcludesPreviouslyVisibleCashOrder": "ERP-1333",
+    "Invoice.AdvanceConsumptionReportContentTest.laterStartDateExcludesPreviouslyVisibleCashOrder": "ERP-1334",
+    "Invoice.BranchesDashboardContentTest.currentBranchFilterKeepsOwnedItemSales": "SALES-EXT-001",
+    "Invoice.BranchesDashboardContentTest.ownedAgentAppearsWithIndependentSalesNet": "SALES-EXT-002",
+    "Invoice.BranchesDashboardContentTest.ownedItemAppearsWithIndependentSalesValue": "SALES-EXT-003",
+    "Invoice.CostCenterReportContentTest.detailedAccountGroupingIncludesSavedAllocation": "ERP-1336",
+    "Invoice.CostCenterReportContentTest.detailedCenterGroupingIncludesSavedAllocation": "ERP-1337",
+    "Invoice.CostCenterReportContentTest.totalAccountGroupingIncludesSavedAllocation": "ERP-1338",
+    "Invoice.CostCenterReportContentTest.totalCenterGroupingIncludesSavedAllocation": "ERP-1339",
+    "Invoice.CreditLimitReportContentTest.agentFilterShowsLinkedExceededCustomerAndExcludesOtherAgent": "ERP-1214",
+    "Invoice.CreditLimitReportContentTest.globalReportShowsExceededCustomersAndExcludesBelowLimitCustomer": "ERP-1215",
+    "Invoice.CustomerMonthlySalesContentTest.conflictingAgentRemovesPreviouslyVisibleCustomer": "ERP-1340",
+    "Invoice.CustomerMonthlySalesContentTest.customerMonthMatchesIndependentNetAndOtherMonthsAreZero": "ERP-0791",
+    "Invoice.CustomerMonthlySalesContentTest.earlierEndDateRemovesPreviouslyVisibleMonthlySale": "ERP-1341",
+    "Invoice.CustomerMonthlySalesContentTest.invoiceDayIsIncludedAtBothDateBoundaries": "SALES-EXT-004",
+    "Invoice.CustomerMonthlySalesContentTest.laterStartDateRemovesPreviouslyVisibleMonthlySale": "SALES-EXT-005",
+    "Invoice.CustomerMonthlySalesContentTest.matchingAgentKeepsOwnCustomerAndAllMonthlyTotals": "ERP-1342",
+    "Invoice.FinancialStatementReportContentTest.balanceSheetAccountRowsAndBothSidesMatchIndependentRecipe": "ERP-0792",
+    "Invoice.FinancialStatementReportContentTest.incomeStatementLeafRowsAndProfitMatchIndependentPostingRecipe": "ERP-0793",
+    "Invoice.FinancialStatementReportContentTest.incomeStatementShowsPostedRevenueLeafWithoutParent": "SALES-EXT-006",
+    "Invoice.HomeDashboardContentTest.creditInvoiceDoesNotInflateUnrelatedHomeFinancialCards": "SALES-EXT-007",
+    "Invoice.HomeDashboardContentTest.nativeCreditInvoiceContributesIndependentNetToHomeSalesCard": "SALES-EXT-008",
+    "Invoice.InvoiceListTestCases.BroadValidInvoiceDateRangeKeepsTheInvoiceListAvailable": "SALES-EXT-009",
+    "Invoice.InvoiceListTestCases.BrowseInvoiceListShowsDefaultRows": "SALES-EXT-010",
+    "Invoice.InvoiceListTestCases.ChangingAppliedFilterRefreshesResults": "SALES-EXT-011",
+    "Invoice.InvoiceListTestCases.CombinedCodeAndDateFilterReturnsOnlyMatchingCode": "SALES-EXT-012",
+    "Invoice.InvoiceListTestCases.CombinedInvoiceFiltersAndSortingKeepBothConditions": "SALES-EXT-013",
+    "Invoice.InvoiceListTestCases.ConflictingInvoiceFiltersShowNoResults": "SALES-EXT-014",
+    "Invoice.InvoiceListTestCases.DateRangeWithoutRecordsShowsNoStaleRows": "SALES-EXT-015",
+    "Invoice.InvoiceListTestCases.EmptyFiltersAndRefreshKeepInvoiceListHealthy": "SALES-EXT-016",
+    "Invoice.InvoiceListTestCases.ExportInvoiceListToExcel": "SALES-EXT-017",
+    "Invoice.InvoiceListTestCases.ExportInvoiceListToPdf": "SALES-EXT-018",
+    "Invoice.InvoiceListTestCases.InvalidInvoiceDateRangeDoesNotReturnMisleadingRows": "SALES-EXT-019",
+    "Invoice.InvoiceListTestCases.InvoiceDropdownFilterCanSelectAnExistingOption": "SALES-EXT-020",
+    "Invoice.InvoiceListTestCases.InvoiceListTableShowsColumnsAndAlignedRows": "SALES-EXT-021",
+    "Invoice.InvoiceListTestCases.InvoiceMovementTypeCanBeFilteredAndResetToAll": "SALES-EXT-022",
+    "Invoice.InvoiceListTestCases.NotFoundInvoiceTextFiltersShowEmptyState": "SALES-EXT-023",
+    "Invoice.InvoiceListTestCases.PartialCodeFilterReturnsOnlyMatchingRows": "SALES-EXT-024",
+    "Invoice.InvoiceListTestCases.PaymentStatusAllRestoresUnrestrictedResults": "SALES-EXT-025",
+    "Invoice.InvoiceListTestCases.PaymentStatusFilterShowsOnlySelectedStatus": "SALES-EXT-026",
+    "Invoice.InvoiceListTestCases.PreviousIsDisabledOnFirstInvoicePage": "SALES-EXT-027",
+    "Invoice.InvoiceListTestCases.RefreshAfterApplyingFilterKeepsAConsistentState": "SALES-EXT-028",
+    "Invoice.InvoiceListTestCases.ResetInvoiceFiltersReturnsToDefaultResults": "SALES-EXT-029",
+    "Invoice.InvoiceListTestCases.SortingByDateColumn": "SALES-EXT-030",
+    "Invoice.InvoiceListTestCases.SortingInvoiceCodeAscendingAndDescending": "SALES-EXT-031",
+    "Invoice.InvoiceListTestCases.ValidAndSingleDayInvoiceDateRangesAreAccepted": "SALES-EXT-032",
+    "Invoice.ItemBarcodeReportContentTest.selectedItemLabelMatchesNameUnitAndPriceAndExcludesOtherItem": "ERP-1218",
+    "Invoice.ItemStagnationReportContentTest.conflictingAgentAndSelectedItemExcludeBothSales": "ERP-1343",
+    "Invoice.ItemStagnationReportContentTest.conflictingCustomerRemovesPreviouslyVisibleSelectedItem": "ERP-1344",
+    "Invoice.ItemStagnationReportContentTest.customerFilterKeepsOwnSaleAndExcludesOtherCustomersItem": "ERP-1345",
+    "Invoice.ItemStagnationReportContentTest.earlierEndDateRemovesPreviouslyVisibleSale": "ERP-1346",
+    "Invoice.ItemStagnationReportContentTest.sameDayEndDateIncludesPreviouslyVisibleSale": "ERP-1347",
+    "Invoice.ItemStagnationReportContentTest.selectedItemMatchesLastSaleIdentityQuantityValueDateAndOneStagnantDay": "ERP-1348",
+    "Invoice.ItemThresholdReportContentTest.itemCatalogueMatchesBothBarcodesNamesCategoriesAndUnits": "ERP-0795",
+    "Invoice.ItemThresholdReportContentTest.minimumReportMatchesBothKnownBalancesAndMinimumLimits": "ERP-0796",
+    "Invoice.ItemThresholdReportContentTest.shortageReportShowsOnlyBelowMinimumAndIndependentDifference": "ERP-0797",
+    "Invoice.LinkedSalesReturnTest.cumulativeLinkedReturnsCannotExceedSoldQuantity": "ERP-0206",
+    "Invoice.LinkedSalesReturnTest.fullLinkedReturnRestoresSoldQuantity": "ERP-0204",
+    "Invoice.LinkedSalesReturnTest.linkedReturnCannotExceedOriginalQuantity": "ERP-0205",
+    "Invoice.LinkedSalesReturnTest.partialLinkedReturnRestoresOnlyReturnedQuantity": "ERP-0203",
+    "Invoice.MainLedgerReportContentTest.detailedMainLedgerShowsOnlyPostedTotals": "SALES-EXT-033",
+    "Invoice.MainLedgerReportContentTest.totalMainLedgerShowsOnlyPostedTotals": "SALES-EXT-034",
+    "Invoice.PlanningProgressReportContentTest.quotationFromDateExcludesEarlierSource": "ERP-1216",
+    "Invoice.PlanningProgressReportContentTest.salesOrderToDateExcludesLaterSource": "ERP-1217",
+    "Invoice.PlanningProgressReportContentTest.unconvertedQuotationShowsOriginalAndRemainingWithZeroSold": "ERP-1212",
+    "Invoice.PlanningProgressReportContentTest.unexecutedSalesOrderShowsOriginalAndRemainingWithZeroSold": "ERP-1213",
+    "Invoice.PostingCoverageTest.postsAndUnpostsOnlyCapturedOwnedInvoice": "ERP-0365",
+    "Invoice.QuotationTest.cashDocumentUsesOwnedPayment": "ERP-0181",
+    "Invoice.QuotationTest.emptyDocumentCannotSave": "ERP-0182",
+    "Invoice.QuotationTest.fixedDiscountRecalculates": "ERP-0798",
+    "Invoice.QuotationTest.fractionalQuantityPersists": "ERP-0179",
+    "Invoice.QuotationTest.missingCustomerCannotSave": "ERP-0799",
+    "Invoice.QuotationTest.missingStoreCannotSave": "ERP-0800",
+    "Invoice.QuotationTest.negativePriceCannotSave": "ERP-0801",
+    "Invoice.QuotationTest.negativeQuantityCannotSave": "ERP-0184",
+    "Invoice.QuotationTest.newClearsUnsavedLines": "ERP-0802",
+    "Invoice.QuotationTest.notesRespectMaximumLength": "ERP-0803",
+    "Invoice.QuotationTest.ownedPriceListIsApplied": "ERP-0804",
+    "Invoice.QuotationTest.percentageDiscountRecalculates": "ERP-0805",
+    "Invoice.QuotationTest.removedItemIsNotSaved": "ERP-0180",
+    "Invoice.QuotationTest.savedDocumentDeletePolicy": "ERP-0806",
+    "Invoice.QuotationTest.savedDocumentEditPolicy": "ERP-0807",
+    "Invoice.QuotationTest.savedDocumentReopensWithOwnedValues": "ERP-0808",
+    "Invoice.QuotationTest.savesOwnedItemByBarcode": "ERP-0177",
+    "Invoice.QuotationTest.savesOwnedItemByName": "ERP-0178",
+    "Invoice.QuotationTest.savesOwnedItemFromPicker": "ERP-0176",
+    "Invoice.QuotationTest.twoOwnedItemsPersist": "ERP-0809",
+    "Invoice.QuotationTest.unicodeNotesPersist": "ERP-0810",
+    "Invoice.QuotationTest.zeroQuantityCannotSave": "ERP-0183",
+    "Invoice.ReservationProgressReportContentTest.fullyDeliveredReservationShowsTwoDeliveredAndZeroRemaining": "ERP-1222",
+    "Invoice.ReservationProgressReportContentTest.partiallyDeliveredReservationShowsOneDeliveredAndOneRemaining": "ERP-1223",
+    "Invoice.ReservationProgressReportContentTest.unexecutedReservationShowsOriginalTwoAndRemainingTwoWithZeroDelivered": "ERP-1224",
+    "Invoice.SalesCreateBalanceTest.convertedQuantityRespectsPreparedBalancePolicy": "SALES-EXT-035",
+    "Invoice.SalesCreateBalanceTest.mixedBaseAndMajorUnitLinesDeductTheirCombinedBaseQuantity": "SALES-EXT-036",
+    "Invoice.SalesCreateBalanceTest.repeatedItemLinesCannotTogetherExceedAvailableStock": "SALES-EXT-037",
+    "Invoice.SalesCreateCostReadbackTest.savedUnitCostAndNativeLineCostUseThePreSaleWarehouseCost": "SALES-EXT-038",
+    "Invoice.SalesCreateCreditLimitTest.collectionRestoresCreditHeadroomForThePreviouslyRejectedSale": "SALES-EXT-039",
+    "Invoice.SalesCreateCreditLimitTest.creditBoundaryUsesAdminBranchFlagOrOperatorPermission": "SALES-EXT-040",
+    "Invoice.SalesCreatePricePolicyTest.priceRuleMatchesPreparedPolicyAndPermission": "SALES-EXT-041",
+    "Invoice.SalesCreateSheetTest.discountedInvoiceReopensWithSavedFinancialValues": "SALES-EXT-042",
+    "Invoice.SalesCreateSheetTest.distinctItemsSaveWithExactLinesAndBalances": "SALES-EXT-043",
+    "Invoice.SalesCreateSheetTest.nonStockItemSavesWithoutWarehouseBalance": "SALES-EXT-044",
+    "Invoice.SalesCreateSheetTest.tenSufficientLinesSaveUnderErrorPolicy": "SALES-EXT-045",
+    "Invoice.SalesCreateSourceTest.partialThenFullSourceConsumptionLeavesNoQuantityForAnotherInvoice": "SALES-EXT-046",
+    "Invoice.SalesCreateWarehouseTest.selectedWarehouseUsesItsOwnBalanceAndLeavesTheOtherStoreUnchanged": "SALES-EXT-047",
+    "Invoice.SalesDashboardContentTest.savedInvoiceContributesItsIndependentNetToSalesDashboard": "SALES-EXT-048",
+    "Invoice.SalesDashboardContentTest.savedInvoiceDoesNotInflateOtherSalesDocumentCards": "SALES-EXT-049",
+    "Invoice.SalesDashboardReturnContentTest.savedReturnContributesItsIndependentNetToReturnCard": "SALES-EXT-050",
+    "Invoice.SalesDashboardReturnContentTest.savedReturnDoesNotInflateSalesCard": "SALES-EXT-051",
+    "Invoice.SalesEndToEndTest.cancelledReturnDoesNotPostBeforeTheConfirmedReturn": "ERP-0811",
+    "Invoice.SalesEndToEndTest.fractionalSaleThenReturnRestoresExactBalances": "ERP-0812",
+    "Invoice.SalesEndToEndTest.invoiceThenLinkedReturnRestoresStockAndCustomerBalance": "ERP-0813",
+    "Invoice.SalesEndToEndTest.partialReturnThenOverReturnIsRejectedWithoutSideEffects": "ERP-0814",
+    "Invoice.SalesEndToEndTest.saleThenTwoPartialReturnsRestoreOriginalBalances": "ERP-0815",
+    "Invoice.SalesFinalRoundingTest.savedInvoiceRoundsFinalNetWithoutRoundingEveryInput": "SALES-EXT-052",
+    "Invoice.SalesInvoiceCoverageTest.barcodeApiFallbackAddsOwnedItemAbsentFromCache": "ERP-0816",
+    "Invoice.SalesInvoiceCoverageTest.cashDocumentUsesOwnedPayment": "ERP-0190",
+    "Invoice.SalesInvoiceCoverageTest.emptyDocumentCannotSave": "ERP-0191",
+    "Invoice.SalesInvoiceCoverageTest.fixedDiscountRecalculates": "ERP-0817",
+    "Invoice.SalesInvoiceCoverageTest.fractionalQuantityPersists": "ERP-0188",
+    "Invoice.SalesInvoiceCoverageTest.missingCustomerCannotSave": "ERP-0818",
+    "Invoice.SalesInvoiceCoverageTest.missingStoreCannotSave": "ERP-0819",
+    "Invoice.SalesInvoiceCoverageTest.negativePriceCannotSave": "ERP-0820",
+    "Invoice.SalesInvoiceCoverageTest.negativeQuantityCannotSave": "ERP-0193",
+    "Invoice.SalesInvoiceCoverageTest.newClearsUnsavedLines": "ERP-0821",
+    "Invoice.SalesInvoiceCoverageTest.notesRespectMaximumLength": "ERP-0822",
+    "Invoice.SalesInvoiceCoverageTest.ownedPriceListIsApplied": "ERP-0823",
+    "Invoice.SalesInvoiceCoverageTest.percentageDiscountRecalculates": "ERP-0824",
+    "Invoice.SalesInvoiceCoverageTest.removedItemIsNotSaved": "ERP-0189",
+    "Invoice.SalesInvoiceCoverageTest.savedDocumentDeletePolicy": "ERP-0825",
+    "Invoice.SalesInvoiceCoverageTest.savedDocumentEditPolicy": "ERP-0826",
+    "Invoice.SalesInvoiceCoverageTest.savedDocumentReopensWithOwnedValues": "ERP-0827",
+    "Invoice.SalesInvoiceCoverageTest.savesAndPrintsOwnedInvoice": "ERP-0828",
+    "Invoice.SalesInvoiceCoverageTest.savesOwnedItemByBarcode": "ERP-0186",
+    "Invoice.SalesInvoiceCoverageTest.savesOwnedItemByName": "ERP-0187",
+    "Invoice.SalesInvoiceCoverageTest.savesOwnedItemFromPicker": "ERP-0185",
+    "Invoice.SalesInvoiceCoverageTest.twoOwnedItemsPersist": "ERP-0829",
+    "Invoice.SalesInvoiceCoverageTest.unicodeNotesPersist": "ERP-0830",
+    "Invoice.SalesInvoiceCoverageTest.zeroQuantityCannotSave": "ERP-0192",
+    "Invoice.SalesInvoiceTaxReviewTest.reviewSalesInvoice": "ERP-0831",
+    "Invoice.SalesListCoverageTest.cancellingOrderDeletionFromListKeepsTheOrder": "SALES-EXT-053",
+    "Invoice.SalesListCoverageTest.clearingCodeRestoresOwnCustomerScope": "ERP-0832",
+    "Invoice.SalesListCoverageTest.clearingNotesRestoresBothOwnedInvoices": "SALES-EXT-054",
+    "Invoice.SalesListCoverageTest.confirmingOrderDeletionFromListRemovesOnlyTheOrder": "SALES-EXT-055",
+    "Invoice.SalesListCoverageTest.conflictingCodeAndNotesRecoverWhenBothMatch": "SALES-EXT-056",
+    "Invoice.SalesListCoverageTest.dateRangeWithoutOwnRecordsClearsStaleRows": "ERP-0833",
+    "Invoice.SalesListCoverageTest.documentTypeFilterSeparatesOwnedSalesDocuments": "ERP-0834",
+    "Invoice.SalesListCoverageTest.editActionOpensTheSelectedOwnedOrder": "SALES-EXT-057",
+    "Invoice.SalesListCoverageTest.exactCodeFilterFindsOwnedDocument": "ERP-0835",
+    "Invoice.SalesListCoverageTest.exportsOwnFilteredListToExcel": "ERP-0836",
+    "Invoice.SalesListCoverageTest.exportsOwnFilteredListToPdf": "ERP-0837",
+    "Invoice.SalesListCoverageTest.invoiceWithoutAttachmentShowsEmptyFolder": "SALES-EXT-058",
+    "Invoice.SalesListCoverageTest.notesFilterFindsOwnedDocument": "ERP-0838",
+    "Invoice.SalesListCoverageTest.ownCustomerFilterReturnsOnlyOwnDocuments": "ERP-0839",
+    "Invoice.SalesListCoverageTest.ownedAgentFilterKeepsOnlyOwnDocuments": "ERP-0840",
+    "Invoice.SalesListCoverageTest.paymentStatusesMatchOwnedAmounts": "ERP-0843",
+    "Invoice.SalesListCoverageTest.previewOpensTheSelectedOwnedInvoice": "SALES-EXT-059",
+    "Invoice.SalesListCoverageTest.printActionShowsTheSelectedOwnedInvoice": "SALES-EXT-060",
+    "Invoice.SalesListCoverageTest.returnActionKeepsTheSelectedInvoiceAsSource": "SALES-EXT-061",
+    "Invoice.SalesListCoverageTest.singleDayDateRangeKeepsOwnDocuments": "ERP-0844",
+    "Invoice.SalesListCoverageTest.sortingCodeKeepsOwnedRecords": "ERP-0845",
+    "Invoice.SalesListCoverageTest.unmatchedCodeShowsNoOwnDocuments": "ERP-0846",
+    "Invoice.SalesNetBasedDraftTest.movementDiscountAndVatMatchIndependentRecipe": "ERP-0847",
+    "Invoice.SalesOrderTest.cashDocumentUsesOwnedPayment": "ERP-0168",
+    "Invoice.SalesOrderTest.cashOrderRecordsCustomerAdvanceWithoutStockMovement": "ERP-0173",
+    "Invoice.SalesOrderTest.creditOrderDoesNotChangeCustomerBalance": "ERP-0172",
+    "Invoice.SalesOrderTest.emptyDocumentCannotSave": "ERP-0169",
+    "Invoice.SalesOrderTest.fixedDiscountRecalculates": "ERP-0848",
+    "Invoice.SalesOrderTest.fractionalQuantityPersists": "ERP-0166",
+    "Invoice.SalesOrderTest.missingCustomerCannotSave": "ERP-0849",
+    "Invoice.SalesOrderTest.missingStoreCannotSave": "ERP-0850",
+    "Invoice.SalesOrderTest.negativePriceCannotSave": "ERP-0851",
+    "Invoice.SalesOrderTest.negativeQuantityCannotSave": "ERP-0171",
+    "Invoice.SalesOrderTest.newClearsUnsavedLines": "ERP-0852",
+    "Invoice.SalesOrderTest.notesRespectMaximumLength": "ERP-0853",
+    "Invoice.SalesOrderTest.ownedPriceListIsApplied": "ERP-0854",
+    "Invoice.SalesOrderTest.percentageDiscountRecalculates": "ERP-0855",
+    "Invoice.SalesOrderTest.removedItemIsNotSaved": "ERP-0167",
+    "Invoice.SalesOrderTest.savedDocumentDeletePolicy": "ERP-0856",
+    "Invoice.SalesOrderTest.savedDocumentEditPolicy": "ERP-0857",
+    "Invoice.SalesOrderTest.savedDocumentReopensWithOwnedValues": "ERP-0858",
+    "Invoice.SalesOrderTest.savesOwnedItemByBarcode": "ERP-0164",
+    "Invoice.SalesOrderTest.savesOwnedItemByName": "ERP-0165",
+    "Invoice.SalesOrderTest.savesOwnedItemFromPicker": "ERP-0163",
+    "Invoice.SalesOrderTest.twoOwnedItemsPersist": "ERP-0859",
+    "Invoice.SalesOrderTest.unicodeNotesPersist": "ERP-0860",
+    "Invoice.SalesOrderTest.zeroQuantityCannotSave": "ERP-0170",
+    "Invoice.SalesPlanningListValuesTest.orderConversionOpensLinkedInvoiceDraftFromList": "SALES-EXT-062",
+    "Invoice.SalesPlanningListValuesTest.quotationConversionOpensLinkedInvoiceDraftFromList": "SALES-EXT-063",
+    "Invoice.SalesPlanningListValuesTest.quotationEditOpensOwnedDocumentFromList": "SALES-EXT-064",
+    "Invoice.SalesPlanningListValuesTest.savedPlanningDocumentMatchesItsVisibleRowWithoutStockOrCustomerDebt": "ERP-0861",
+    "Invoice.SalesRelatedReportContentTest.agentCollectionSummaryMatchesQuantityBaseSalesAndZeroCollection": "ERP-1200",
+    "Invoice.SalesRelatedReportContentTest.agentReportKeepsBothAgentsIndependentCreditSalesAndZeroReturns": "ERP-1201",
+    "Invoice.SalesRelatedReportContentTest.authorityStatusReportReadsUnsentInvoiceValueWithoutSubmittingIt": "ERP-1202",
+    "Invoice.SalesRelatedReportContentTest.creditPaymentDetailMatchesInvoiceAndUnpaidBalance": "ERP-1195",
+    "Invoice.SalesRelatedReportContentTest.creditPaymentTotalMatchesCreditGroupWithoutCashCollections": "ERP-1196",
+    "Invoice.SalesRelatedReportContentTest.customerItemStatementMatchesInvoiceLineAndFinancialTotals": "ERP-1197",
+    "Invoice.SalesRelatedReportContentTest.customerStagnationMatchesLatestInvoiceIdentityDateAndBaseValue": "ERP-1203",
+    "Invoice.SalesRelatedReportContentTest.invoiceDebtReportMatchesCustomerAgentDatesAndUnpaidAmounts": "ERP-1198",
+    "Invoice.SalesRelatedReportContentTest.itemSalesReportMatchesInvoiceIdentityQuantityTaxAndNet": "ERP-1199",
+    "Invoice.SalesReportContentTest.filteredReportMatchesOwnedInvoiceAndIndependentTotals": "ERP-0862",
+    "Invoice.SalesReportContentTest.profitReportRetainsSaleTimeCostAfterCurrentCostChanges": "SALES-EXT-065",
+    "Invoice.SalesReturnTest.cashDocumentUsesOwnedPayment": "ERP-0199",
+    "Invoice.SalesReturnTest.emptyDocumentCannotSave": "ERP-0200",
+    "Invoice.SalesReturnTest.fixedDiscountRecalculates": "ERP-0863",
+    "Invoice.SalesReturnTest.fractionalQuantityPersists": "ERP-0197",
+    "Invoice.SalesReturnTest.freeReturnAcceptsEnteredUnitPrice": "ERP-0864",
+    "Invoice.SalesReturnTest.missingCustomerCannotSave": "ERP-0865",
+    "Invoice.SalesReturnTest.missingStoreCannotSave": "ERP-0866",
+    "Invoice.SalesReturnTest.negativePriceCannotSave": "ERP-0867",
+    "Invoice.SalesReturnTest.negativeQuantityCannotSave": "ERP-0202",
+    "Invoice.SalesReturnTest.newClearsUnsavedLines": "ERP-0868",
+    "Invoice.SalesReturnTest.notesRespectMaximumLength": "ERP-0869",
+    "Invoice.SalesReturnTest.percentageDiscountRecalculates": "ERP-0870",
+    "Invoice.SalesReturnTest.removedItemIsNotSaved": "ERP-0198",
+    "Invoice.SalesReturnTest.savedDocumentDeletePolicy": "ERP-0871",
+    "Invoice.SalesReturnTest.savedDocumentEditPolicy": "ERP-0872",
+    "Invoice.SalesReturnTest.savedDocumentReopensWithOwnedValues": "ERP-0873",
+    "Invoice.SalesReturnTest.savesOwnedItemByBarcode": "ERP-0195",
+    "Invoice.SalesReturnTest.savesOwnedItemByName": "ERP-0196",
+    "Invoice.SalesReturnTest.savesOwnedItemFromPicker": "ERP-0194",
+    "Invoice.SalesReturnTest.twoOwnedItemsPersist": "ERP-0874",
+    "Invoice.SalesReturnTest.unicodeNotesPersist": "ERP-0875",
+    "Invoice.SalesReturnTest.zeroQuantityCannotSave": "ERP-0201",
+    "Invoice.SalesSettlementEndToEndTest.collectionChangesInvoiceListStatusAndAmounts": "SALES-EXT-066",
+    "Invoice.SalesSettlementEndToEndTest.collectionEditAndDeleteRecalculateCustomerDebt": "ERP-0876",
+    "Invoice.SalesSettlementEndToEndTest.creditSaleThenPartialAndFinalCollection": "ERP-0358",
+    "Invoice.SalesSettlementEndToEndTest.fullCollectionThenDeletionRestoresOutstandingDebt": "ERP-0877",
+    "Invoice.SalesTaxReportContentTest.invoiceCodeFilterMatchesIndependentTaxMagnitudesAndTotals": "ERP-0878",
+    "Invoice.SelectedBranchSalesPolicyTest.selectedDiscountLevelReducesTaxableBaseBeforeVat": "SALES-EXT-067",
+    "Invoice.SelectedBranchSalesPolicyTest.taxableItemsAndSupportedExemptionsSaveUsingSelectedTaxPolicy": "SALES-EXT-068",
+    "Invoice.StockMovementReportContentTest.changingStoreExcludesPreviouslyVisibleSaleWithoutChangingBalances": "SALES-EXT-069",
+    "Invoice.StockMovementReportContentTest.stockMovementReportMatchesSavedSaleAndKnownRemainingBalance": "ERP-0879",
+    "Invoice.StockReportContentTest.changingStoreReplacesPrimaryItemWithOtherStoresKnownBalance": "ERP-1349",
+    "Invoice.StockReportContentTest.stockReportMatchesKnownBalanceAndValuationAndExcludesOtherStore": "ERP-0880",
+    "Invoice.UnderReviewCoverageTest.leavingNewFormDoesNotCreateDocument": "ERP-0881",
+    "Invoice.UnderReviewCoverageTest.reopensSavedDocumentByCapturedId": "ERP-0882",
+    "Invoice.UnderReviewCoverageTest.savesUnderReviewWithoutPostingInventory": "ERP-0883",
+    "Invoice.UnderReviewCoverageTest.zeroQuantityCannotPersist": "ERP-0884",
+    "SpecialSalesTest.BulkInvoicePreviewContentTest.emptyRangeClearsPreviousTotalsAndRestoredRangeRecalculates": "SALES-EXT-070",
+    "SpecialSalesTest.BulkInvoicePreviewContentTest.exactCodeIncludesOnlySelectedOwnedInvoice": "SALES-EXT-071",
+    "SpecialSalesTest.BulkInvoicePreviewContentTest.inclusiveCodeRangeSumsBothOwnedInvoices": "SALES-EXT-072",
+    "SpecialSalesTest.PointCustomerReportContentTest.codeAndPhoneMatchContactIdentityDateNotesAndInvoiceAmounts": "ERP-1354",
+    "SpecialSalesTest.PointCustomerReportContentTest.conflictingPhoneAndInvoiceCodeExcludeBothContactRows": "ERP-1355",
+    "SpecialSalesTest.PointCustomerReportContentTest.matchingPhoneKeepsOwnInvoiceAndExcludesOtherContact": "ERP-1356",
+    "SpecialSalesTest.PointOfSaleTest.barcodeAddsItem": "ERP-0291",
+    "SpecialSalesTest.PointOfSaleTest.cancellingDeleteKeepsInvoice": "ERP-1065",
+    "SpecialSalesTest.PointOfSaleTest.deletingSavedInvoiceRestoresStock": "ERP-1066",
+    "SpecialSalesTest.PointOfSaleTest.editingSavedQuantityAppliesOnlyDifference": "ERP-0366",
+    "SpecialSalesTest.PointOfSaleTest.fractionalQuantity": "ERP-0293",
+    "SpecialSalesTest.PointOfSaleTest.localHoldDoesNotDeductStock": "ERP-0297",
+    "SpecialSalesTest.PointOfSaleTest.multipleItems": "ERP-1067",
+    "SpecialSalesTest.PointOfSaleTest.ownedDefaultsAndChannel": "ERP-0290",
+    "SpecialSalesTest.PointOfSaleTest.paymentTypeSwitch": "ERP-1068",
+    "SpecialSalesTest.PointOfSaleTest.printsSavedReceiptWithoutPostingAgain": "ERP-1069",
+    "SpecialSalesTest.PointOfSaleTest.quantityButtons": "ERP-0292",
+    "SpecialSalesTest.PointOfSaleTest.removeCartLine": "ERP-0294",
+    "SpecialSalesTest.PointOfSaleTest.savesAndPrintsOneInvoice": "ERP-1070",
+    "SpecialSalesTest.PointOfSaleTest.savesCashWithOwnedPayment": "ERP-0295",
+    "SpecialSalesTest.PointOfSaleTest.savesCreditAndDeductsStock": "ERP-0296",
+    "SpecialSalesTest.PosInvoiceTaxReviewTest.reviewSpecialInvoice": "ERP-1071"
+  }
+}

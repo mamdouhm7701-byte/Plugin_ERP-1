@@ -317,6 +317,12 @@ final class ScenarioScreenRegistry {
                             "SpecialSalesTest.KitchenOrdersBoardIdentityTest",
                             new Entry("نقاط البيع والمطعم", "طلبات المطبخ")),
                     Map.entry(
+                            "SpecialSalesTest.PosDraftTest",
+                            new Entry("نقاط البيع والمطعم", "فاتورة نقاط بيع")),
+                    Map.entry(
+                            "SpecialSalesTest.BulkInvoiceRangeTest",
+                            new Entry("الحسابات العامة", "تجميع الفواتير")),
+                    Map.entry(
                             "SpecialSalesTest.PointOfSaleTest",
                             new Entry("نقاط البيع والمطعم", "فاتورة نقاط بيع")),
                     Map.entry(

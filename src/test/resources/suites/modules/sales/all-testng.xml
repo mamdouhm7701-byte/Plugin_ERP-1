@@ -176,6 +176,10 @@
                     <include name="twoOwnedItemsPersist" />
                     <include name="unicodeNotesPersist" />
                     <include name="zeroQuantityCannotSave" />
+                    <include name="barcodeIgnoresPendingNameSuggestion" />
+                    <include name="closingPickerKeepsUnsavedLine" />
+                    <include name="combinedPickerNamesRequireSameItem" />
+                    <include name="selectedOnlyPreservesPickerQuantity" />
                 </methods>
             </class>
             <class name="Invoice.ReservationProgressReportContentTest">
@@ -230,6 +234,8 @@
                 <methods>
                     <include name="savedInvoiceContributesItsIndependentNetToSalesDashboard" />
                     <include name="savedInvoiceDoesNotInflateOtherSalesDocumentCards" />
+                    <include name="refreshKeepsSingleSalesChartAndValues" />
+                    <include name="sortNetKeepsDashboardRowsIntact" />
                 </methods>
             </class>
             <class name="Invoice.SalesDashboardReturnContentTest">
@@ -278,6 +284,12 @@
                     <include name="twoOwnedItemsPersist" />
                     <include name="unicodeNotesPersist" />
                     <include name="zeroQuantityCannotSave" />
+                    <include name="barcodeIgnoresPendingNameSuggestion" />
+                    <include name="cancelAttachmentKeepsDraft" />
+                    <include name="closingPickerKeepsUnsavedLine" />
+                    <include name="combinedPickerNamesRequireSameItem" />
+                    <include name="selectedOnlyPreservesPickerQuantity" />
+                    <include name="switchingPaymentRestoresSafe" />
                 </methods>
             </class>
             <class name="Invoice.SalesInvoiceTaxReviewTest">
@@ -309,6 +321,9 @@
                     <include name="singleDayDateRangeKeepsOwnDocuments" />
                     <include name="sortingCodeKeepsOwnedRecords" />
                     <include name="unmatchedCodeShowsNoOwnDocuments" />
+                    <include name="orderNumberAndCodeRecoverAfterConflict" />
+                    <include name="periodShortcutsRestoreListInvoices" />
+                    <include name="phoneAndCodeRecoverAfterConflict" />
                 </methods>
             </class>
             <class name="Invoice.SalesNetBasedDraftTest">
@@ -342,6 +357,10 @@
                     <include name="twoOwnedItemsPersist" />
                     <include name="unicodeNotesPersist" />
                     <include name="zeroQuantityCannotSave" />
+                    <include name="barcodeIgnoresPendingNameSuggestion" />
+                    <include name="closingPickerKeepsUnsavedLine" />
+                    <include name="combinedPickerNamesRequireSameItem" />
+                    <include name="selectedOnlyPreservesPickerQuantity" />
                 </methods>
             </class>
             <class name="Invoice.SalesPlanningListValuesTest">
@@ -369,6 +388,9 @@
                 <methods>
                     <include name="filteredReportMatchesOwnedInvoiceAndIndependentTotals" />
                     <include name="profitReportRetainsSaleTimeCostAfterCurrentCostChanges" />
+                    <include name="periodShortcutsRestoreSalesReport" />
+                    <include name="reselectSalesTypePreservesFilteredDetail" />
+                    <include name="summaryAndDetailAgreeAfterDiscount" />
                 </methods>
             </class>
             <class name="Invoice.SalesReturnTest">
@@ -395,6 +417,12 @@
                     <include name="twoOwnedItemsPersist" />
                     <include name="unicodeNotesPersist" />
                     <include name="zeroQuantityCannotSave" />
+                    <include name="barcodeIgnoresPendingNameSuggestion" />
+                    <include name="cancelAttachmentKeepsDraft" />
+                    <include name="closingPickerKeepsUnsavedLine" />
+                    <include name="combinedPickerNamesRequireSameItem" />
+                    <include name="selectedOnlyPreservesPickerQuantity" />
+                    <include name="switchingPaymentRestoresSafe" />
                 </methods>
             </class>
             <class name="Invoice.SalesSettlementEndToEndTest">
@@ -434,6 +462,12 @@
                     <include name="reopensSavedDocumentByCapturedId" />
                     <include name="savesUnderReviewWithoutPostingInventory" />
                     <include name="zeroQuantityCannotPersist" />
+                    <include name="barcodeIgnoresPendingNameSuggestion" />
+                    <include name="cancelAttachmentKeepsDraft" />
+                    <include name="closingPickerKeepsUnsavedLine" />
+                    <include name="combinedPickerNamesRequireSameItem" />
+                    <include name="selectedOnlyPreservesPickerQuantity" />
+                    <include name="switchingPaymentRestoresSafe" />
                 </methods>
             </class>
         </classes>

@@ -13,6 +13,8 @@
 
 ## Architecture and authorization
 
+- For GitHub Actions results, use the repository remote and the requested run ID, even when the checkout branch differs. Start with `gh run view <id> --json status,conclusion,url,jobs`. While active, report the running step and link to the job for live output. A log archive can return 404 before completion. For requested final results, follow with `gh run watch <id> --interval 30 --compact` while active, then recheck status. List files with `gh api 'repos/{owner}/{repo}/actions/runs/<id>/artifacts'` before downloading an unexpired artifact for the requested attempt. ERP live uploads after tests and cleanup. Check the upload step if missing. Investigate persistent 404s after completion or on run metadata separately (repository, ID, access and retention).
+
 - Choose tools and plugins proactively for each task. Use built-in or connected capabilities when they cover the need. If a missing plugin materially helps, find it and install or enable it through supported tooling when available. If the platform requires the user's installation, sign-in or consent, identify the specific plugin and why it is needed. This preference does not expand existing access or execution scope.
 
 - This is a Java 21 / Maven / Selenium / TestNG automation repository, not the ERP application source. Respect its existing Page Objects, components, scenario bases, fixtures and reporting. Reuse verified components; verify names, methods and selectors in source before using them.

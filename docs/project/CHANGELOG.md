@@ -1,5 +1,17 @@
 # Project knowledge changelog
 
+**2026-12-19** After automation fixes, ERP-1699 passed by selecting item-1 on page 1 and item-16 on page 2, and ERP-1709 passed store, agent, category, unit and combined filters with invoice code 1 and net 120. ERP-1710 purchase filter isolated the invoice; choosing purchase returns still showed the purchase invoice, so that return-half observation is now a confirmed application defect. Confirmed earlier defects remain ERP-1695, ERP-1697 barcode isolation, ERP-1706 and the absent cost button. All follow-up runs cleaned and deleted their branches. Baseline unchanged. No commit, push or GitHub action.
+
+**2026-12-19** Rechecked the new purchase live evidence. Confirmed application observations remain ERP-1695, ERP-1697 barcode isolation, ERP-1706 and the absent cost button for ERP-1702..ERP-1704. ERP-1710 is no longer classed as an application defect: the movement list offers purchases and returns, choosing purchases showed the invoice alone, and the test failed because it required a purchase-order type. ERP-1699, the remaining ERP-1709 filters and the ERP-1710 return half stay unverified. Baseline unchanged. No commit, push or GitHub action.
+
+**2026-12-19** Live-qualified only the newly added purchase review cases on Cloud/Demo Public. Passed ERP-1696, ERP-1698, ERP-1701, ERP-1716 and ERP-1717. Confirmed application observations remain failing: treasury return still saves the excluded other payment, picker barcode search does not isolate the matching item, saved attachments are not retained on reopen, the purchase cost button recorded by the same-day scan is absent on the current invoice, and the purchase report movement list offers purchases and returns without purchase orders. ERP-1699 and the remaining ERP-1709 filters stay unverified. All four focused runs cleaned their branches. Baseline unchanged. No commit, push or GitHub action.
+
+**2026-12-19** Added exclusive purchase manual-coverage methods for remaining automatable ERP-1695..1717 gaps, including picker pagination, treasury/method isolation, attachment ownership, split cost entries, report line filters and dashboard region/page-size checks. New classes stay outside worker-store sharing, the independent allowlist and regression suites. Purchase masters now include Areas for owned region cleanup. Cases were compiled only; none were live-executed.
+
+**2026-12-19** Purchases follow-up retained 89 states and added paired selector checks (168/274 stable, 14 unmapped separately), payment dependencies and timing samples. No saved fixtures or settings changes.
+
+**2026-12-19** Reused UiScanner locally for six Purchases routes and 89 paired states. All 39,723 observations per side were unique within their snapshots. 33 distinct visible non-positional route/CSS candidates. Evidence in outputs/ui-purchases. No saved data or settings changes.
+
 **2026-12-17** Studio bug-report history now shows the suite name, result counts and time. Raw run ids, suite XML paths, millisecond durations, repeated `غير مسجل` placeholders, zero classification counts and local CI rows are no longer listed in that Studio view. The reports themselves are unchanged. Studio click-through of the cleaned list was not executed in this note.
 
 **2026-12-17** HTML bug reporting at 9cc0ad07. Added automatic offline bug reports from existing Allure/failure-review evidence, Studio history open/delete/regenerate/classify/compare/rerun, and GitHub artifact path for `qa-reports`. Confirmed application bugs still require a confirmed issue-register match. Historical purchase runs d90fab42, 1b5b024d and 481e6848 regenerated: counters matched raw Allure results. Isolated local CI profile passed 1,741 tests with report delivery disabled. Python 34 and Node 31 passed. Studio click-through, live targeted rerun and hosted GitHub Actions were not executed. Baseline unchanged. No commit, push, recovery or GitHub action.
@@ -1463,3 +1475,8 @@ Sales manual gap review v1 at 9cc0ad07. Six comparable captures across ten route
 
 
 2026-12-19 | Sales SL-GAP-01 through SL-GAP-38 implemented, owner-approved v2. 34 sales, 2 POS and 2 POS bulk previews under accounting. 38 unique methods added to regression, ERP catalogue 1557, HR unchanged at 154. Compiled offline with Java 21 and -DskipTests. Source, XML, catalogue, manual and Allure mapping verified statically. No tests executed. Live selector behavior, date fixtures, report layouts and cleanup remain unverified.
+
+
+2026-12-19 | Owner authorized Demo Public SL-GAP-01 through 38 only, including cleanup. At 090ac5b9, update interrupted after 14 completed results, recovered 32 records and deleted branch. Remaining 24 completed on fresh branch, cleaned and deleted. 25 passed, 5 failed, 8 broken. See target/ui/sales38-1219-1256/results.html. No additional runs authorized.
+
+2026-12-19 | Demo Public focused sales retest at 090ac5b9 plus local fixes. 13 unique methods, then 6 and 2 targeted retries. Latest 9 passed, 4 failed, none broken. SL-GAP-14/15/16 cancel disabled without file; 08 saved dealerPhone matched UI but zero rows, filter source unresolved. All three branches cleaned and deleted. See target/ui/gap13-1345/review.html.

@@ -7,7 +7,6 @@ import TestSupport.DecimalAmountAssertions;
 import java.time.Duration;
 import java.util.*;
 import org.openqa.selenium.*;
-import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
@@ -69,10 +68,23 @@ final class SalesDraftChecks {
         var before = prepareLine();
         for (boolean escape : List.of(true, false)) {
             page.slButton("إضافة أصناف");
-            screen.visibleElement(BARCODE);
-            if (escape) new Actions(driver).sendKeys(Keys.ESCAPE).perform();
-            else page.slClosePicker();
-            absent(By.cssSelector(".modal.show"));
+            var input = screen.visibleElement(BARCODE);
+            String action = escape ? "Escape" : "close button";
+            io.qameta.allure.Allure.step("Picker close: " + action);
+            if (escape) {
+                wait.withMessage("Picker input still covered before Escape")
+                        .until(
+                                d ->
+                                        Boolean.TRUE.equals(
+                                                ((JavascriptExecutor) d)
+                                                        .executeScript(
+                                                                "const e=arguments[0],b=e.getBoundingClientRect();return document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)===e",
+                                                                input)));
+                input.click();
+                input.sendKeys(Keys.ESCAPE);
+            } else page.slClosePicker();
+            wait.withMessage("Picker still visible after " + action)
+                    .until(d -> !screen.visible(BARCODE));
             Assert.assertEquals(line(), before);
         }
     }
@@ -97,9 +109,11 @@ final class SalesDraftChecks {
         for (int turn = 0; turn < 2; turn++) {
             page.slButton("إرفاق مستند");
             Assert.assertEquals(screen.visibleElement(FILE).getDomProperty("value"), "");
-            screen.click(
-                    By.xpath(
-                            "//div[contains(@class,'modal-content')]//button[normalize-space(.)='إلغاء']"));
+            var cancel = screen.visibleElement(screen.button("إلغاء"));
+            io.qameta.allure.Allure.step(
+                    "Attachment cancel " + turn + " enabled=" + cancel.isEnabled());
+            Assert.assertTrue(cancel.isEnabled(), "Attachment cancel disabled without a file");
+            screen.click(screen.button("إلغاء"));
             absent(FILE);
             Assert.assertEquals(page.slNotesValue(), note);
             Assert.assertEquals(net(), before);
@@ -187,6 +201,9 @@ final class SalesDraftChecks {
                                 + first.name()
                                 + "')]"));
         screen.click(label("الباركود"));
+        absent(By.id("autosuggest__input"));
+        io.qameta.allure.Allure.step(
+                "Second item cached before barcode: " + page.slOwnedItemCached(second.name()));
         Assert.assertEquals(page.slLineCount(first.name()), 0);
         page.slAddBarcode(second.values().get("mainUnitBarcode").toString(), second.name());
         screen.click(label("الاسم"));

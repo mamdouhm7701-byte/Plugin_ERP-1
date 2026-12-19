@@ -308,7 +308,30 @@ public final class SalesListCoverageTest extends SalesListActions {
         page.slListText(filter, second);
         page.slWaitListIds(java.util.Set.of());
         page.slListText(filter, first);
-        page.slWaitListIds(java.util.Set.of(a.id()));
+        Assert.assertEquals(
+                new Plugin_ERP.System_Modules.Login.Coverage.ScreenPage(driver)
+                        .value(By.cssSelector("input[name=" + filter + "]")),
+                first);
+        try {
+            page.slWaitListIds(java.util.Set.of(a.id()));
+        } catch (org.openqa.selenium.TimeoutException ex) {
+            throw new AssertionError(
+                    "Stored "
+                            + storedKey
+                            + " and UI "
+                            + filter
+                            + " match; rows="
+                            + page.slListRows().size()
+                            + ", code retained="
+                            + saved.get("code")
+                                    .toString()
+                                    .equals(
+                                            driver.findElement(
+                                                            By.cssSelector(
+                                                                    "input[name=filteredCode]"))
+                                                    .getDomProperty("value")),
+                    ex);
+        }
         page.slListText(filter, "");
         page.slWaitListIds(java.util.Set.of(a.id()));
     }

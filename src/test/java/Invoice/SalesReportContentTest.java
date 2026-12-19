@@ -188,6 +188,44 @@ public final class SalesReportContentTest extends SalesScenarioTest {
         }
     }
 
+    private TaxPolicy reportPolicy;
+
+    private String reportNet(int units) {
+        return BranchInvoiceCalculator.calculate(
+                        List.of(
+                                new PolicyInvoiceLine(
+                                        "owned-report-line",
+                                        BigDecimal.valueOf(units),
+                                        new BigDecimal("100"),
+                                        BigDecimal.ZERO,
+                                        DiscountType.VALUE,
+                                        true)),
+                        reportPolicy,
+                        2,
+                        BranchInvoiceCalculator.TaxRounding.INVOICE)
+                .getNet()
+                .toPlainString();
+    }
+
+    private SalesTestData.Record reportSeed(
+            SalesSeedInvoices seeds, int index, String date, String qty) {
+        reportPolicy = BranchProfileReader.capture(driver, Duration.ofSeconds(30)).taxPolicy();
+        var doc = seeds.reportItem(index, date, qty);
+        var stored = data.read(doc);
+        Allure.step(
+                "Fixture "
+                        + index
+                        + " net="
+                        + stored.get("net")
+                        + " tax="
+                        + stored.get("totalTaxes")
+                        + " line net="
+                        + firstLine(stored).get("net")
+                        + " expected="
+                        + reportNet(Integer.parseInt(qty)));
+        return doc;
+    }
+
     private ReportCataloguePage salesView() {
         var view = new ReportCataloguePage(driver);
         view.open("sales-reports", "تقارير المبيعات", Report.DETAIL.title, Report.DETAIL.key);
@@ -216,8 +254,8 @@ public final class SalesReportContentTest extends SalesScenarioTest {
 
         String date = page.slListFixtureDate();
         var seeds = new SalesSeedInvoices(data);
-        var first = seeds.reportItem(1, date, "1");
-        seeds.reportItem(2, date, "2");
+        var first = reportSeed(seeds, 1, date, "1");
+        reportSeed(seeds, 2, date, "2");
         String code = data.read(first).get("code").toString();
         try (var view = salesView()) {
             var screen = new Plugin_ERP.System_Modules.Login.Coverage.ScreenPage(driver);
@@ -227,7 +265,19 @@ public final class SalesReportContentTest extends SalesScenarioTest {
                     screen.click(remove);
                     new org.openqa.selenium.support.ui.WebDriverWait(driver, Duration.ofSeconds(20))
                             .until(d -> !screen.visible(remove));
-                    screen.choose("نوع الحركة", "مبيعات");
+                    var movementInput =
+                            screen.visibleElement(
+                                    org.openqa.selenium.By.xpath(
+                                            "//fieldset[.//legend[normalize-space(.)='نوع الحركة']]//input[@type='search']"));
+                    movementInput.click();
+                    screen.click(
+                            org.openqa.selenium.By.xpath(
+                                    "//ul[@id="
+                                            + Plugin_ERP.System_Modules.Login.Coverage.ScreenPage
+                                                    .literal(
+                                                            movementInput.getDomAttribute(
+                                                                    "aria-controls"))
+                                            + "]//li[normalize-space(.)='مبيعات' and not(@aria-disabled='true')]"));
                 }
                 screen.visibleElement(remove);
                 org.testng.Assert.assertEquals(
@@ -238,9 +288,9 @@ public final class SalesReportContentTest extends SalesScenarioTest {
                 view.code(code);
                 view.show(Report.DETAIL.button);
                 var cells = view.cells();
-                detailItem(cells, 1, "1", "100");
+                detailItem(cells, 1, "1", reportNet(1));
                 ReportTableAssertions.excludes(cells, data.itemInPrimaryStore(2).name());
-                ReportTableAssertions.total(cells, "الاجمالي العام :", "الصافي", "100");
+                ReportTableAssertions.total(cells, "الاجمالي العام :", "الصافي", reportNet(1));
                 view.close();
             }
         }
@@ -254,19 +304,19 @@ public final class SalesReportContentTest extends SalesScenarioTest {
 
         var seeds = new SalesSeedInvoices(data);
         var today = java.time.LocalDate.now();
-        seeds.reportItem(1, today.minusDays(2).toString(), "1");
-        seeds.reportItem(2, today.minusDays(15).toString(), "2");
+        reportSeed(seeds, 1, today.minusDays(2).toString(), "1");
+        reportSeed(seeds, 2, today.minusDays(15).toString(), "2");
         try (var view = salesView()) {
             for (int days : new int[] {30, 7, 30}) {
                 Plugin_ERP.System_Modules.Login.Coverage.SalesPeriodShortcut.choose(driver, days);
                 view.show(Report.DETAIL.button);
                 var cells = view.cells();
-                detailItem(cells, 1, "1", "100");
+                detailItem(cells, 1, "1", reportNet(1));
                 if (days == 7)
                     ReportTableAssertions.excludes(cells, data.itemInPrimaryStore(2).name());
-                else detailItem(cells, 2, "2", "200");
+                else detailItem(cells, 2, "2", reportNet(2));
                 ReportTableAssertions.total(
-                        cells, "الاجمالي العام :", "الصافي", days == 7 ? "100" : "300");
+                        cells, "الاجمالي العام :", "الصافي", reportNet(days == 7 ? 1 : 3));
                 view.close();
             }
         }
@@ -281,27 +331,48 @@ public final class SalesReportContentTest extends SalesScenarioTest {
 
         data.customer(10);
         prepare("Credit");
-        fill("picker");
+        add(item, "picker");
+        page.slQuantity(item.name(), "3");
+        page.slDiscount("0", true);
+        page.slWaitNet(salesNet("300"));
         page.slDiscount("15", false);
         page.slWaitNet(salesNet("285"));
         var discounted = save(false);
         var saved = data.read(discounted);
         TestSupport.DecimalAmountAssertions.amount(saved.get("net"), salesNet("285"));
         String date = saved.get("transactionDate").toString().substring(0, 10);
-        var other = new SalesSeedInvoices(data).reportItem(2, date, "2");
-        TestSupport.DecimalAmountAssertions.amount(data.read(other).get("net"), "200");
+        reportSeed(new SalesSeedInvoices(data), 2, date, "2");
+
         String expected =
-                new BigDecimal(salesNet("285")).add(new BigDecimal("200")).toPlainString();
+                new BigDecimal(salesNet("285")).add(new BigDecimal(reportNet(2))).toPlainString();
         try (var view = salesView()) {
             view.period(date, date);
             view.show(Report.DETAIL.button);
             var cells = view.cells();
-            detailItem(cells, 1, "3", salesNet("285"));
-            detailItem(cells, 2, "2", "200");
+            detailItem(cells, 1, "3", reportNet(3));
+            var movement =
+                    cells.stream().filter(c -> c.text().trim().equals("اجمالي الحركة :")).toList();
+            org.testng.Assert.assertEquals(movement.size(), 2);
+            var discountedRow =
+                    movement.stream()
+                            .filter(
+                                    c ->
+                                            new BigDecimal(
+                                                                    ReportTableAssertions.column(
+                                                                                    cells, c,
+                                                                                    "الخصم")
+                                                                            .replace(",", ""))
+                                                            .compareTo(new BigDecimal("15"))
+                                                    == 0)
+                            .findFirst()
+                            .orElseThrow(
+                                    () -> new AssertionError("Missing movement with discount 15"));
+            ReportTableAssertions.amount(cells, discountedRow, "الصافي", salesNet("285"));
+            detailItem(cells, 2, "2", reportNet(2));
             ReportTableAssertions.total(cells, "الاجمالي العام :", "الصافي", expected);
             view.close();
             view.show("استعراض اجمالي");
-            ReportTableAssertions.total(view.cells(), "الاجمالي العام :", "الصافي", expected);
+            ReportTableAssertions.total(view.cells(), "الاجمالي العام:", "الصافي", expected);
         }
     }
 }

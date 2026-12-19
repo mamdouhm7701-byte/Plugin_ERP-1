@@ -1,0 +1,48 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Purchase newly added cases" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+    </listeners>
+    <test name="Purchase newly added cases" preserve-order="true">
+        <classes>
+            <class name="Purches.PurchasePickerCoverageTest">
+                <methods>
+                    <include name="pickerCategoryAndConflict" />
+                    <include name="pickerSelectedViewUnselectsOne" />
+                    <include name="pickerSelectionAcrossPages" />
+                    <include name="pickerTransfersChosenUnitQuantityAndPrice" />
+                </methods>
+            </class>
+            <class name="Purches.PurchasePaymentIsolationTest">
+                <methods>
+                    <include name="returnToTreasuryExcludesOtherMethod" />
+                    <include name="replacePaymentMethodBeforeSave" />
+                </methods>
+            </class>
+            <class name="Purches.PurchaseAttachmentIsolationTest">
+                <methods>
+                    <include name="attachmentStaysOnOwningDocument" />
+                </methods>
+            </class>
+            <class name="Purches.PurchaseCostEntryTest">
+                <methods>
+                    <include name="addSingleFreightExpense" />
+                    <include name="sumDistinctExpenseEntries" />
+                    <include name="independentExpenseTaxFlags" />
+                </methods>
+            </class>
+            <class name="Purches.PurchaseReportCoverageTest">
+                <methods>
+                    <include name="reportLineFiltersIsolateFirstInvoice" />
+                    <include name="reportMovementTypesStaySeparate" />
+                </methods>
+            </class>
+            <class name="Purches.PurchaseDashboardCoverageTest">
+                <methods>
+                    <include name="dashboardRegionAttribution" />
+                    <include name="dashboardSupplierPageSizeKeepsRows" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

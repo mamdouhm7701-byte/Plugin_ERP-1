@@ -15,3 +15,16 @@ An editable linked-return quantity alone is not treated as proof of a persisted 
 After the user's discount configuration change, all four fresh discount invocations passed with actual persistence: invoice and return net 285 for a fixed discount of 15, and net 270 for a 10% discount on 300. Stock and supplier balance checks also passed. Earlier discount-permission failures are superseded by these results.
 
 These failures remain visible in the suite. This repository contains automation; no ERP application validation was patched or simulated to make the failed contracts pass.
+
+## 2026-12-19 newly added purchase cases
+
+Live Cloud/Demo Public evidence is under `target/ui/purchase-work/new-cases-1219*` . Assertions were not weakened.
+
+| Observation | Expected contract | Execution evidence |
+|---|---|---|
+| Returning a cash purchase document to treasury still saves the excluded other payment | After choosing another method, returning to treasury and saving, only treasury remains and the excluded method has no payment row | ERP-1695 failed on invoice, order and return. The saved cash payload kept `paymentMethod=Other` with the excluded method id. |
+| Picker barcode search does not isolate the matching item | Full barcode search shows only the matching item | ERP-1697 filled `#barcode` and the picker still listed the other owned items. |
+| Saved purchase attachment is not retained on reopen | The owning invoice or return shows the attached file after save | ERP-1706 sent attachment content with an empty filename; stored `attachmentUrl` was null and reopen showed no file. |
+| Purchase cost distribution button is absent on the current new invoice | The recorded `توزيع تكاليف المشتريات` control opens the cost list | Same-day scan recorded the visible button. The live invoice button list and screenshot did not show it, so ERP-1702..ERP-1704 could not open the cost window. |
+| Purchase report movement list offers purchases and purchase returns only | ERP-1710 asks for two movement types that the report list actually shows. Absence of a purchase-order type is not by itself a confirmed defect for that case | ERP-1710 listed only `مشتريات` and `مرتجع مشتريات`. Choosing purchases showed invoice code 3 alone. The automation then required an order type that the list does not offer, so the return-type half was not executed. |
+| Choosing purchase returns still shows the purchase invoice | Each selected movement type shows only its own movements | After seeding a purchase of quantity 2 and a return of quantity 1, choosing `مشتريات` showed invoice code 3 alone. Choosing `مرتجع مشتريات` kept the return code 1 and still showed purchase code 3 with type `مشتريات آجل`. The visible filter was `مرتجع مشتريات`. |

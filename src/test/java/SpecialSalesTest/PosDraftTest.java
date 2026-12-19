@@ -36,14 +36,16 @@ public final class PosDraftTest extends SpecialSalesScenario {
         for (boolean escape : new boolean[] {true, false}) {
             pos.invoices();
             var code = org.openqa.selenium.By.cssSelector("input[name=code]");
-            screen.visibleElement(code);
-            if (escape)
-                new org.openqa.selenium.interactions.Actions(driver)
-                        .sendKeys(org.openqa.selenium.Keys.ESCAPE)
-                        .perform();
-            else screen.click(org.openqa.selenium.By.cssSelector("button[aria-label=Close]"));
+            var input = screen.visibleElement(code);
+            String action = escape ? "Escape" : "close button";
+            io.qameta.allure.Allure.step("Invoice browser close: " + action);
+            if (escape) {
+                input.click();
+                input.sendKeys(org.openqa.selenium.Keys.ESCAPE);
+            } else screen.click(org.openqa.selenium.By.cssSelector("button[aria-label=Close]"));
             new org.openqa.selenium.support.ui.WebDriverWait(
                             driver, java.time.Duration.ofSeconds(25))
+                    .withMessage("Invoice browser still visible after " + action)
                     .until(d -> !screen.visible(code));
             assertBasket(net, "2");
         }

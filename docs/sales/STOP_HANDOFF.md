@@ -24,3 +24,10 @@ Offline review resumed only. See sales-gaps-v1.html and sales-gaps-v1.json. Reco
 
 
 2026-12-19 | Sales SL-GAP-01 through SL-GAP-38 implemented, owner-approved v2. 34 sales, 2 POS and 2 POS bulk previews under accounting. 38 unique methods added to regression, ERP catalogue 1557, HR unchanged at 154. Compiled offline with Java 21 and -DskipTests. Source, XML, catalogue, manual and Allure mapping verified statically. No tests executed. Live selector behavior, date fixtures, report layouts and cleanup remain unverified. Supersedes the pending implementation approval only.
+
+
+2026-12-19 | Owner authorized Demo Public SL-GAP-01 through 38 only, including cleanup. At 090ac5b9, update interrupted after 14 completed results, recovered 32 records and deleted branch. Remaining 24 completed on fresh branch, cleaned and deleted. 25 passed, 5 failed, 8 broken. See target/ui/sales38-1219-1256/results.html. No additional runs authorized.
+
+Evidence review at 090ac5b9, no rerun. SL-GAP-10/28 printed item tax zero vs movement tax 15/30, net includes tax. Compare persisted line and header before assigning cause. SL-GAP-03..06 do not record the close iteration. See target/ui/sales38-1219-1256/review.html.
+
+2026-12-19 | Demo Public focused sales retest at 090ac5b9 plus local fixes. 13 unique methods, then 6 and 2 targeted retries. Latest 9 passed, 4 failed, none broken. SL-GAP-14/15/16 cancel disabled without file; 08 saved dealerPhone matched UI but zero rows, filter source unresolved. All three branches cleaned and deleted. See target/ui/gap13-1345/review.html.

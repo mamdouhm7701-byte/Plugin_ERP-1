@@ -105,8 +105,9 @@ public final class SalesInvoiceCoverageTest extends SalesFormTest {
             "SL-GAP-34 | لا ينتج عن التبديل وحده أي سطر. يظهر ب فقط بكمية واحدة، ولا يضاف أ أو"
                     + " يتكرر ب عند إعادة التبديل.")
     public void barcodeIgnoresPendingNameSuggestion() {
+        var second = ownItem(2);
         prepare("Credit");
-        new SalesDraftChecks(driver, page, item, ownItem(2)).switchSearch();
+        new SalesDraftChecks(driver, page, item, second).switchSearch();
     }
 
     @org.testng.annotations.Test

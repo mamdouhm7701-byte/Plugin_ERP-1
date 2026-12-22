@@ -9543,9 +9543,9 @@
       "reason": "مراجعة مشتريات داخلية حصرية؛ خارج الريجريشن حتى تأهيل التشغيل."
     }
   ],
-  "erpMethods": 1559,
+  "erpMethods": 1562,
   "hrMethods": 154,
-  "sourceMethods": 1797,
+  "sourceMethods": 1849,
   "legacyCompatibility": "Former root review paths resolve through path-aliases.json; review XML lives under its module. Advanced mode exposes review tools.",
   "intentionalNotExecuted": [
     {

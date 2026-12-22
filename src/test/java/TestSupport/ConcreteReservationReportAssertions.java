@@ -25,16 +25,40 @@ public final class ConcreteReservationReportAssertions {
                 unique(
                         cells.stream().filter(c -> c.text().equals("الاجمالي العام")).toList(),
                         "grand total");
-        BigDecimal value = quantity.multiply(price);
-        for (Cell target : List.of(row, total)) {
-            assertValue(cells, target, "اصل الحجز", "كمية", quantity);
-            assertValue(cells, target, "اصل الحجز", "قيمة", value);
-            assertValue(cells, target, "المنصرف", "كمية", consumed);
-            assertValue(cells, target, "المنصرف", "قيمة", consumed.multiply(price));
-            assertValue(cells, target, "المتبقي", "كمية", quantity.subtract(consumed));
-            assertValue(
-                    cells, target, "المتبقي", "قيمة", quantity.subtract(consumed).multiply(price));
+        for (Cell target : List.of(row, total))
+            verifyAmounts(cells, target, quantity, price, consumed);
+    }
+
+    public static void verifyPair(List<Cell> cells, String first, String second) {
+        var labels = List.of(first, second, "الاجمالي العام");
+        int[] reserved = {2, 3, 5};
+        int[] consumed = {1, 0, 1};
+        for (int i = 0; i < labels.size(); i++) {
+            var label = labels.get(i);
+            var target = unique(cells.stream().filter(c -> c.text().equals(label)).toList(), label);
+            verifyAmounts(
+                    cells,
+                    target,
+                    BigDecimal.valueOf(reserved[i]),
+                    BigDecimal.valueOf(100),
+                    BigDecimal.valueOf(consumed[i]));
         }
+    }
+
+    private static void verifyAmounts(
+            List<Cell> cells,
+            Cell target,
+            BigDecimal quantity,
+            BigDecimal price,
+            BigDecimal consumed) {
+        BigDecimal value = quantity.multiply(price);
+
+        assertValue(cells, target, "اصل الحجز", "كمية", quantity);
+        assertValue(cells, target, "اصل الحجز", "قيمة", value);
+        assertValue(cells, target, "المنصرف", "كمية", consumed);
+        assertValue(cells, target, "المنصرف", "قيمة", consumed.multiply(price));
+        assertValue(cells, target, "المتبقي", "كمية", quantity.subtract(consumed));
+        assertValue(cells, target, "المتبقي", "قيمة", quantity.subtract(consumed).multiply(price));
     }
 
     private static void assertValue(

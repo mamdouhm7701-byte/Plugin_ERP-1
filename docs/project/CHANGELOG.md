@@ -1,5 +1,33 @@
 # Project knowledge changelog
 
+2026-12-22 Documented 52 Allure scenarios. Preserved all 1,562 Regression selections and isolated 26 concrete review methods from 23 inherited methods already covered by their source suites. Extracted DOM capture and reused the manufacturing ingredient builder.
+
+2026-12-22 Consolidation from b8159189 and upstream main da682bfb covers concrete and block manuals, posting automation, scanner updates, manufacturing cost checks and reporting. Offline verification only.
+
+2026-12-20 Updated the 1,415-case manual catalog with 33 concrete cases across 30 screens. Verified HTML filters and preserved Excel execution fields by ID.
+
+2026-12-20 b8159189 Cloud Demo concrete UI scan. Six completed sessions covered 30 distinct screens and four operational report tabs. All four temporary branches including the interrupted attempt were deleted. Chrome verified activity, section and report selection.
+
+2026-12-20 b8159189 Test/Public b1c45a74: ERP-1754 passed. ERP-1753 failed on saved unit cost zero for both barcode and picker. Cleanup and branch deletion confirmed. Added Arabic reporting details, separated source preparation and improved cost failure diagnostics.
+
+2026-12-20 b8159189 Prepared two ERP-1753 input modes and conditional ERP-1754 through the existing document provider. Added inventory readbacks and ERP-1749 valuation prerequisite. Static review only. No compilation, execution or manual status changes.
+
+2026-12-20 b8159189 Reconciled 35 posting rows against automation and expanded ERP-1745..1749 with warehouse values. Added ERP-1753 manufacturing valuation and ERP-1754 rejection integrity. XLSX and HTML verified, 1415 IDs, 1413 existing execution rows preserved.
+
+2026-12-20 b8159189 Isolated Test/Public manufacturing scanner bypasses sales documents and checks the saved line cost before submission. Three runs blocked at zero unit cost. Raw stock 1000 to 994 at 80, output 0 to 3 at zero in the final experiment. All three branches deleted. See outputs/manufacturing-scan-20261220/readbacks.json.
+
+2026-12-20 b8159189 Test/Public continuous posting scan a307e2f2 verified ERP-1745 through ERP-1748. ERP-1749 rejected before posting. Cleanup confirmed, branch DELETED.
+
+2026-12-19 · b8159189 · Updated the Arabic manual Excel/HTML catalogue with 35 posting cases in General Accounts. Verified all 1,378 prior rows unchanged, 71 accounting rows and 1,413 total. The previous Test recovery completed with branch deletion confirmed. No new live execution.
+
+2026-12-19 · Posting screen stop point: Demo recovery confirmed, Test continuous 12 reversals and 60 snapshots. Transfer required separate cleanup. No new run or final offline gate after stop.
+
+2026-12-19 · df0ff407 · Added GitHub Actions result lookup guidance to AGENTS.md. Active run 50518747328 returned log HTTP 404 with zero artifacts. Completed run 50171171966 had accessible logs and an artifact.
+
+2026-12-19 · df0ff407 · Added optional Selenium checkpoints and offline comparisons.
+Four isolated Demo sales posting/reversal runs passed with cleanup. See docs/sales/README.md.
+No manual or test case changes. Repository-wide baseline remains a033c5c8.
+
 **2026-12-19** After automation fixes, ERP-1699 passed by selecting item-1 on page 1 and item-16 on page 2, and ERP-1709 passed store, agent, category, unit and combined filters with invoice code 1 and net 120. ERP-1710 purchase filter isolated the invoice; choosing purchase returns still showed the purchase invoice, so that return-half observation is now a confirmed application defect. Confirmed earlier defects remain ERP-1695, ERP-1697 barcode isolation, ERP-1706 and the absent cost button. All follow-up runs cleaned and deleted their branches. Baseline unchanged. No commit, push or GitHub action.
 
 **2026-12-19** Rechecked the new purchase live evidence. Confirmed application observations remain ERP-1695, ERP-1697 barcode isolation, ERP-1706 and the absent cost button for ERP-1702..ERP-1704. ERP-1710 is no longer classed as an application defect: the movement list offers purchases and returns, choosing purchases showed the invoice alone, and the test failed because it required a purchase-order type. ERP-1699, the remaining ERP-1709 filters and the ERP-1710 return half stay unverified. Baseline unchanged. No commit, push or GitHub action.
@@ -1484,3 +1512,31 @@ Sales manual gap review v1 at 9cc0ad07. Six comparable captures across ten route
 2026-12-19 | Owner authorized Demo Public SL-GAP-01 through 38 only, including cleanup. At 090ac5b9, update interrupted after 14 completed results, recovered 32 records and deleted branch. Remaining 24 completed on fresh branch, cleaned and deleted. 25 passed, 5 failed, 8 broken. See target/ui/sales38-1219-1256/results.html. No additional runs authorized.
 
 2026-12-19 | Demo Public focused sales retest at 090ac5b9 plus local fixes. 13 unique methods, then 6 and 2 targeted retries. Latest 9 passed, 4 failed, none broken. SL-GAP-14/15/16 cancel disabled without file; 08 saved dealerPhone matched UI but zero rows, filter source unresolved. All three branches cleaned and deleted. See target/ui/gap13-1345/review.html.
+
+## 2026-12-19 - Posting automation preparation
+
+Mapped ERP-1718 through ERP-1752 in docs/testing/posting-manual-automation.md. Extended the sales check and added profile-driven document and control checks to accounting and regression. No build or execution requested.
+
+## 2026-12-20 - Account posting verification
+
+Test/Public account posting executed across both inventory profiles. 34 of 35 unique cases passed after repairs and retries. All seven branches deleted, including two guarded recoveries. ERP-1749 still rejected. See docs/testing/posting-manual-automation.md.
+
+
+### 2026-12-20 Concrete review
+
+Cloud Demo concrete review at b8159189. First run 15/26 new methods passed. Targeted retries reached 23/26 and both extended adjustment methods passed. ERP-1763 and ERP-1766 blocked by blank disabled cement selection. ERP-1779 component codes absent despite correct stock effects. Evidence target/concrete-eval/live1..live5. First two branches retained with journals, last three deleted.
+
+
+### 2026-12-20 Shared scanner review
+
+Shared UiScanner captures field, column, dialog, visible proxy, table and date context. Wait for busy indicators and combobox transitions. Reports distinguish repeated identity from enabled controls. JDK 21 isolated compilation and local replay passed for reservations, quotation, invoice list, sales dashboard, under-review, orders (two states) and transfer. Simulated transitions only. No live execution or changes to existing cases.
+
+
+### 2026-12-21 Concrete block UI scan
+
+Cloud Demo owned Concrete block scan at b8159189. Rechecked stored flag and branch checkbox after interruption. Two full sessions plus two focused sessions covered 39 screens, 59 report tabs and the exchange order picker. Restored setting and verified deletion. POS search had no popup for the sample query.
+
+
+### 2026-12-22 Block manual coverage
+
+Added ten block cases under a separate activity filter. Reused five reserved IDs and allocated ERP-1788 through ERP-1792. Previous 1448 entries unchanged. HTML and Excel verified. No manual execution.

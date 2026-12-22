@@ -7,7 +7,7 @@ import sys
 
 def fingerprint(e):
     fields = ("tag", "role", "type", "name", "placeholder", "label",
-              "controlLabel", "testId", "ariaLabel")
+              "controlLabel", "testId", "ariaLabel", "field", "column", "widget", "scope", "dialog", "periodOption")
     return tuple(e.get(k) for k in fields)
 
 
@@ -37,7 +37,8 @@ def index_session(folder):
                 if key in items or not e["unique"] or e["count"] != 1:
                     raise ValueError(f"Invalid locator at {route} {state}")
                 sig = fingerprint(e)
-                items[key] = (sig, descriptions[sig], e["visible"], e["strategy"])
+                items[key] = (sig, descriptions[sig], e["visible"], e["strategy"],
+                              not e.get("disabled") and not e.get("readonly"))
     if len(events) != 10:
         raise ValueError("Incomplete sales scan")
     return items, events
@@ -62,10 +63,12 @@ def compare(folders):
             status = "absent"
         elif len({r[0] for r in rows}) > 1:
             status = "changed"
-        elif not any(rows[0][0][3:]) or any(r[1] != 1 for r in rows):
+        elif not any(rows[0][0][3:11]) or any(r[1] != 1 for r in rows):
             status = "ambiguous"
         elif not all(r[2] for r in rows):
             status = "notAlwaysVisible"
+        elif not all(r[4] for r in rows):
+            status = "disabledOrReadonly"
         elif any(r[3] == "position" for r in rows):
             status = "positional"
         elif rows[0][0][0] not in ("input", "textarea", "button", "select", "a"):

@@ -17,6 +17,25 @@ final class OwnedBranchAccountingBindings implements AutoCloseable {
     private final Map<String, Object> original;
     private final Map<String, Object> owned;
 
+    OwnedBranchAccountingBindings(WebDriver driver, Path journal) throws Exception {
+        this.driver = driver;
+        this.journal = journal;
+        profile = BranchProfiles.selected().orElseThrow();
+        if (!profile.name().matches("business-[a-f0-9]{16}"))
+            throw new IllegalStateException("Expected owned Business branch");
+        owner = "QA-BUS-" + profile.name().substring("business-".length());
+        var rows = new org.json.JSONArray(FixtureJournals.read(journal));
+        var row = rows.getJSONObject(0);
+        if (rows.length() != 1
+                || !"OWNED_BRANCH_ACCOUNT_BINDINGS".equals(row.getString("kind"))
+                || !profile.expected().origin().equals(row.getString("origin"))
+                || !profile.expected().branchId().equals(row.getString("branchId"))
+                || !owner.equals(row.getString("owner")))
+            throw new IllegalStateException("Accounting recovery identity mismatch");
+        original = row.getJSONObject("original").toMap();
+        owned = row.getJSONObject("owned").toMap();
+    }
+
     OwnedBranchAccountingBindings(WebDriver driver, Map<String, Object> links) throws Exception {
         this.driver = driver;
         profile = BranchProfiles.selected().orElseThrow();

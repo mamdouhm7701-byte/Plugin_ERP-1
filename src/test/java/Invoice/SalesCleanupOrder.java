@@ -47,6 +47,19 @@ final class SalesCleanupOrder {
                 delivery.ifPresent(record -> moveBefore(ordered, record, invoice));
             }
         }
+        // Reopening a reservation can refresh its tracking position after its delivery.
+        // Keep the existing delivery/billing order and remove all owned deliveries before parents.
+        var parent =
+                ordered.stream()
+                        .filter(record -> record.endpoint().equals("ItemTransactions-Reservations"))
+                        .findFirst();
+        parent.ifPresent(
+                reservation -> {
+                    for (var record : List.copyOf(ordered))
+                        if (record.endpoint().equals("ConcreteDelivery")
+                                || record.endpoint().equals("ItemTransactions-ConcreteSales"))
+                            moveBefore(ordered, record, reservation);
+                });
         return ordered;
     }
 

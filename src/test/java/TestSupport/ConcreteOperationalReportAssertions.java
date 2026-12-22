@@ -68,6 +68,27 @@ public final class ConcreteOperationalReportAssertions {
         }
     }
 
+    public static void verifyProjectGroups(List<Cell> cells, List<Expected> sources) {
+        for (var source : sources) {
+            var row =
+                    unique(
+                            cells.stream().filter(c -> c.text().equals(source.item())).toList(),
+                            "project item");
+            var heading = group(cells, row, "المشروع", source.project());
+            amount(cells, row, "الكمية", source.quantity());
+            amount(cells, row, "عدد الاذونات", source.deliveryCount());
+            var groupRows =
+                    sources.stream().filter(s -> s.project().equals(source.project())).toList();
+            var sum =
+                    groupRows.stream()
+                            .map(Expected::quantity)
+                            .reduce(BigDecimal.ZERO, BigDecimal::add);
+            var total = groupTotal(cells, row, heading, "الاجمالي");
+            amount(cells, total, "الكمية", sum);
+            amount(cells, total, "عدد الاذونات", BigDecimal.valueOf(groupRows.size()));
+        }
+    }
+
     private static Cell group(List<Cell> cells, Cell row, String title, String expected) {
         Cell heading =
                 cells.stream()

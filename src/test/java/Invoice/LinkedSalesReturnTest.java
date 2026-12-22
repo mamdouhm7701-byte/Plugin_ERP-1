@@ -7,15 +7,15 @@ import io.qameta.allure.Story;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-public final class LinkedSalesReturnTest extends SalesScenarioTest {
-    private SalesTestData.Record source;
+public class LinkedSalesReturnTest extends SalesScenarioTest {
+    protected SalesTestData.Record source;
 
     @Override
     protected SalesDocumentKind kind() {
         return SalesDocumentKind.RETURN;
     }
 
-    private void linked() {
+    protected void linked() {
         // The return customer picker lists customers with source invoices. Seed the source
         // before opening its linked return instead of searching for an unfunded new customer.
         prepare("Credit", false, false, false);

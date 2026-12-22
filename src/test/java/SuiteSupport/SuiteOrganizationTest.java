@@ -77,6 +77,43 @@ public final class SuiteOrganizationTest {
     }
 
     @Test
+    public void concreteReviewKeepsExplicitCasesSeparateFromInheritedScenarios() throws Exception {
+        var review =
+                selected(
+                        "additional/internal/reviews/business/concrete/concrete-manual-review-testng.xml");
+        var regression = selected("regression-testng.xml");
+        int direct = 0;
+        int inherited = 0;
+        for (Object item : SuiteOrganization.catalog(ROOT).getJSONArray("excluded")) {
+            JSONObject entry = (JSONObject) item;
+            String name = entry.getString("class");
+            if (!name.endsWith("ReviewTest") || !name.contains(".Concrete")) continue;
+            Class<?> type = Class.forName(name, false, getClass().getClassLoader());
+            var actual = new TreeSet<String>();
+            for (Method method : type.getMethods()) {
+                Test test = method.getAnnotation(Test.class);
+                if (test == null || !test.enabled()) continue;
+                actual.add(method.getName());
+                String key = name + "#" + method.getName();
+                Assert.assertFalse(regression.contains(key), key);
+                boolean declared = method.getDeclaringClass() == type;
+                Assert.assertEquals(review.contains(key), declared, key);
+                if (declared) direct++;
+                else inherited++;
+            }
+            Assert.assertEquals(
+                    actual,
+                    new TreeSet<>(
+                            entry.getJSONArray("methods").toList().stream()
+                                    .map(Object::toString)
+                                    .toList()),
+                    name);
+        }
+        Assert.assertEquals(direct, 26);
+        Assert.assertEquals(inherited, 23);
+    }
+
+    @Test
     public void regressionSelectsEveryEnabledFunctionalSourceMethodExceptDocumentedEntries()
             throws Exception {
         var config = SuiteOrganization.catalog(ROOT);

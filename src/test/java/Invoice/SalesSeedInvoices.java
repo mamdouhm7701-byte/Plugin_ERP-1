@@ -29,7 +29,7 @@ final class SalesSeedInvoices {
         return create(index, type, date, quantity, paid, salesAgent, data.itemInPrimaryStore());
     }
 
-    private Record create(
+    Record create(
             int index,
             String type,
             String date,

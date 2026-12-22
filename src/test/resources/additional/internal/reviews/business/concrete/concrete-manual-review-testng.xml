@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Concrete manual review" parallel="none" configfailurepolicy="continue">
+  <!-- ERP-1762 BulkInvoiceRangeTest.periodShortcutsRestorePreviewTotals,
+       ERP-1768 ConcreteOperationalReportTest CARS and ERP-1775 CastingTypesCoverageTest
+       remain in their existing suites. -->
+  <test name="Concrete sales, reports and stores" preserve-order="true">
+    <classes>
+      <class name="Invoice.ConcreteSalesReviewTest">
+        <methods>
+          <include name="dashboardDayChangeExcludesThePreviousDay"/> <!-- ERP-1760 -->
+          <include name="ordinaryAndConcreteInvoiceHaveDifferentSources"/> <!-- ERP-1755 -->
+          <include name="stoppedReservationFilterAndReset"/> <!-- ERP-1756 -->
+          <include name="quotationKeepsEachListedCementAfterQuantityChange"/> <!-- ERP-1757, ERP-1774 -->
+          <include name="ordinaryExchangeDoesNotImportReservationLines"/> <!-- ERP-1777 -->
+          <include name="warehouseFilterSeparatesDeliveryFromOrdinaryIssue"/> <!-- ERP-1782 -->
+          <include name="reservationDatesRemainStableAcrossFreshPageContexts"/> <!-- ERP-1765 -->
+          <include name="partialDeliveryKeepsOriginalAndConsumedQuantitiesSeparate"/> <!-- ERP-1766 -->
+          <include name="invoiceTakesOneLineFromSelectedDelivery"/> <!-- ERP-1763 -->
+          <include name="cancellingUnderReviewPickerDoesNotRetainFirstDelivery"/> <!-- ERP-1764 -->
+          <include name="analyticalRouteDoesNotRetainOperationalReport"/> <!-- ERP-1772 -->
+        </methods>
+      </class>
+      <class name="Invoice.ConcreteReturnReviewTest">
+        <methods>
+          <include name="abandoningOneUnitReturnLeavesAllThreeSourceUnits"/> <!-- ERP-1758 -->
+        </methods>
+      </class>
+      <class name="SpecialSalesTest.ConcreteReceiptReviewTest">
+        <methods>
+          <include name="selectingFirstReceiptDoesNotLoadLastSavedQuantity"/> <!-- ERP-1759 -->
+        </methods>
+      </class>
+      <class name="Invoice.ConcreteOperationsReviewTest">
+        <methods>
+          <include name="twoPermitsContributeFiveMetersToOneDriverToday"/> <!-- ERP-1767 -->
+          <include name="eachDriverOwnsOnlyTheirDeliveredMeters"/> <!-- ERP-1769 -->
+          <include name="projectTotalsMatchBothDetailsAndExcludeSiblingProject"/> <!-- ERP-1770 -->
+          <include name="concreteBillingAppearsOnceForSelectedCustomer"/> <!-- ERP-1761 -->
+          <include name="deliveryUsesSecondVehiclePlate"/> <!-- ERP-1780 -->
+        </methods>
+      </class>
+      <class name="Invoice.ConcreteReservationReviewTest">
+        <methods>
+          <include name="onlyFirstReservationShowsConsumptionForSameCustomer"/> <!-- ERP-1771 -->
+        </methods>
+      </class>
+      <class name="CoverageTest.ConcreteMasterReviewTest">
+        <methods>
+          <include name="sharedProjectSearchRetainsBothIdentities"/> <!-- ERP-1773 -->
+          <include name="temperatureCodeSurvivesLeavingAndReopeningList"/> <!-- ERP-1776 -->
+          <include name="mixerAndPumpDoNotShareReopenedNature"/> <!-- ERP-1781 -->
+        </methods>
+      </class>
+      <class name="StoreTest.ConcreteWarehouseReviewTest">
+        <methods>
+          <include name="receiptEditsOnlyTheSelectedQuantity"/> <!-- ERP-1778 -->
+          <include name="manufacturedItemUsesOnlyItsTwoOwnedIngredients"/> <!-- ERP-1779 -->
+          <include name="reversingTransferFiltersReversesVisibleDocument"/> <!-- ERP-1783 -->
+          <include name="damageDetailKeepsStoreDateAndQuantity"/> <!-- ERP-1784 -->
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="ERP-1785 to ERP-1787 posted inventory audit" preserve-order="true">
+    <parameter name="concreteInventoryReview" value="true"/>
+    <classes>
+      <class name="StoreTest.ShortageAdjustmentCoverageTest">
+        <methods><include name="generatedFractionalAdjustmentMatchesOwnedItemAndStock"/></methods>
+      </class>
+      <class name="StoreTest.OverflowAdjustmentCoverageTest">
+        <methods><include name="generatedFractionalAdjustmentMatchesOwnedItemAndStock"/></methods>
+      </class>
+    </classes>
+  </test>
+</suite>

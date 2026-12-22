@@ -129,6 +129,17 @@
                     <include name="periodShortcutsRestorePreviewTotals" />
                 </methods>
             </class>
+            <class name="Invoice.AccountPostingTest">
+                <methods>
+                    <include name="postAndReverseOwnedDocument" />
+                    <include name="toggleOnlyWithoutPosting" />
+                </methods>
+            </class>
+            <class name="Invoice.StocktakingAccountingTest">
+                <methods>
+                    <include name="postedSaleMatchesIndependentPeriodicOrContinuousJournal" />
+                </methods>
+            </class>
         </classes>
     </test>
 </suite>

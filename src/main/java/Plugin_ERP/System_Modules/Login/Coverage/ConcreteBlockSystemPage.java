@@ -6,6 +6,7 @@ import Plugin_ERP.BranchProfiles.BranchProfileReader;
 import Plugin_ERP.BranchProfiles.BranchProfiles;
 import Plugin_ERP.BranchProfiles.BranchSettingsPage;
 import Plugin_ERP.System_Modules.Login.Invoice.SalesModulePage;
+import Plugin_ERP.Util.DisplayedTableRow;
 import Plugin_ERP.Util.VueComponentAccess;
 import java.time.Duration;
 import java.util.List;
@@ -67,6 +68,76 @@ public final class ConcreteBlockSystemPage {
         if (boxes.stream().filter(WebElement::isDisplayed).anyMatch(WebElement::isSelected))
             return true;
         return Boolean.TRUE.equals(branchForm().get("enableBlockSystem"));
+    }
+
+    /** Only read another visible QA branch. Never switch the active fixture session. */
+    public String disabledConcretePeer(String requiredId) {
+        guard.verify(driver);
+        Object result =
+                VueComponentAccess.executeAsync(
+                        driver,
+                        """
+                const [required,done]=arguments, store=erpVue.root().$store;
+                const active=store.getters['app/currentBranch'].id;
+                const peers=Object.values(store.getters['app/branches'] ?? {}).filter(b=>
+                  b?.id && b.id!==active && (!required || b.id===required)
+                  && /^QA-BUS-[a-f0-9]{16}$/.test(b.arabicName) && b.englishName===b.arabicName);
+                (async()=>{
+                  for(const peer of peers){
+                    const raw=await store.dispatch('app/get',{url:'Branches',id:peer.id});
+                    const b=raw?.data||raw;
+                    if(b?.id!==peer.id || b.arabicName!==peer.arabicName ||
+                       b.englishName!==peer.englishName) throw Error();
+                    if(!b.isMaster && b.activityType==='Concrete' && b.enableBlockSystem===false)
+                      return done(b.id);
+                  }
+                  done(null);
+                })().catch(()=>done(false));
+                """,
+                        requiredId);
+        guard.verify(driver);
+        if (Boolean.FALSE.equals(result)) throw new AssertionError("Cannot verify QA branch");
+        return (String) result;
+    }
+
+    public void openExchangePicker(boolean underReview) {
+        documents.slButton(EXCHANGE_BUTTON);
+        String heading = underReview ? "اسم الصنف" : "اسم المشروع";
+        ready.until(
+                d ->
+                        d.findElements(By.cssSelector(".modal.show thead th")).stream()
+                                .filter(WebElement::isDisplayed)
+                                .map(WebElement::getText)
+                                .map(DisplayedTableRow::title)
+                                .anyMatch(heading::equals));
+    }
+
+    public void waitPickerClosed() {
+        ready.until(d -> !displayed(By.cssSelector(".modal.show")));
+    }
+
+    public WebElement exchangeRow(String code) {
+        return ready.until(
+                d -> {
+                    var matches =
+                            d.findElements(By.cssSelector(".modal.show tbody tr")).stream()
+                                    .filter(WebElement::isDisplayed)
+                                    .filter(
+                                            row ->
+                                                    !row.findElements(
+                                                                    By.cssSelector(
+                                                                            "input[type=checkbox]"))
+                                                            .isEmpty())
+                                    .filter(
+                                            row ->
+                                                    code.equals(
+                                                            DisplayedTableRow.values(row)
+                                                                    .get("الكود")))
+                                    .toList();
+                    if (matches.size() > 1)
+                        throw new AssertionError("Duplicate exchange code " + code);
+                    return matches.isEmpty() ? null : matches.getFirst();
+                });
     }
 
     public void openInvoice() {

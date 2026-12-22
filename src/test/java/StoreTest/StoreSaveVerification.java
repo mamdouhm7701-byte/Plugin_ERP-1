@@ -42,6 +42,14 @@ final class StoreSaveVerification {
     }
 
     StoreTestData.Record save(boolean print) {
+        return save(print, 1, 2);
+    }
+
+    StoreTestData.Record save(boolean print, int source, int destination) {
+        if (source != 1
+                && owner.kind() != StoreMovementKind.DAMAGE
+                && owner.kind() != StoreMovementKind.TRANSFER)
+            throw new IllegalArgumentException("Unexpected source store");
         int before = owner.page.smSaves().size();
         owner.page.smSave(print);
         try {
@@ -71,7 +79,7 @@ final class StoreSaveVerification {
         Assert.assertNotNull(stored);
         if (owner.kind() != StoreMovementKind.MANUFACTURING)
             Assert.assertEquals(stored.get("notes"), record.name(), "مطابقة الملاحظات");
-        Assert.assertEquals(stored.get("storeId"), owner.data.store(1).id(), "مطابقة المخزن");
+        Assert.assertEquals(stored.get("storeId"), owner.data.store(source).id(), "مطابقة المخزن");
         Assert.assertEquals(
                 stored.get("transactionType").toString().toLowerCase(Locale.ROOT),
                 owner.kind().type.toLowerCase(Locale.ROOT),
@@ -85,7 +93,8 @@ final class StoreSaveVerification {
                 lines.stream().allMatch(l -> l.get("unitId").equals(owner.data.unit(1).id())),
                 "Unexpected unit in owned document");
         if (owner.kind() == StoreMovementKind.TRANSFER)
-            Assert.assertEquals(stored.get("destinationStoreId"), owner.data.store(2).id());
+            Assert.assertEquals(
+                    stored.get("destinationStoreId"), owner.data.store(destination).id());
         if (owner.kind().party()) {
             Assert.assertEquals(stored.get("selectedDestinationId"), owner.selectedParty.id());
             Assert.assertEquals(

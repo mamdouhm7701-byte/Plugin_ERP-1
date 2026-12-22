@@ -7,7 +7,7 @@
       "module": "ملفات التشغيل الرئيسية",
       "kind": "مستوى تشغيل",
       "activities": [],
-      "count": 1557,
+      "count": 1562,
       "methods": [
         "CoverageTest.AccountGroupFilterValuesTest#clearingFilterRestoresBothOwnedGroups",
         "CoverageTest.AccountGroupFilterValuesTest#codeFilterReturnsOnlyMatchingGroup",
@@ -554,6 +554,8 @@
         "GenralAccountantTest.VouchersTest#VoucherDateFormatTest",
         "GenralAccountantTest.VouchersTest#VoucherDateIsPrepopulatedTest",
         "GenralAccountantTest.VouchersTest#ZeroAmountsKeepZeroDraftTotalsTest",
+        "Invoice.AccountPostingTest#postAndReverseOwnedDocument",
+        "Invoice.AccountPostingTest#toggleOnlyWithoutPosting",
         "Invoice.AccountingReportContentTest#ledgerIncludesPostedInvoiceAndExcludesUnpostedInvoiceOnSameAccount",
         "Invoice.ActionsCoverageTest#copiesOwnedInvoiceIntoUnsavedFormWithoutChangingSource",
         "Invoice.ActionsSearchCoverageTest#codeSearchReturnsOnlyOwnedInvoiceWithCorrectTypeDateAndPayment",
@@ -574,6 +576,9 @@
         "Invoice.CarShowroomSalesTest#linkedReturnRestoresExactSoldChassisColorAndStock",
         "Invoice.CarShowroomSalesTest#ownedChassisSalesReportMatchesSerialColorDateInvoicePriceAndTotals",
         "Invoice.CarShowroomSalesTest#sellsOwnedChassisAndPreservesItsColorAndStockIdentity",
+        "Invoice.ConcreteBlockSystemTest#blockFlagIsIsolatedBetweenConcreteBranches",
+        "Invoice.ConcreteBlockSystemTest#blockInvoiceSelectsOnlySecondProjectOrder",
+        "Invoice.ConcreteBlockSystemTest#blockReviewSelectsOnlyFirstItemOrder",
         "Invoice.ConcreteBlockSystemTest#concreteBranchFormShowsUncheckedBlockSystemFlag",
         "Invoice.ConcreteBlockSystemTest#defaultConcreteInvoiceUsesDeliveryOrders",
         "Invoice.ConcreteBlockSystemTest#enabledBlockSystemRejectsExchangeSaveWithoutCustomer",
@@ -1980,8 +1985,11 @@
       "activities": [
         "Concrete"
       ],
-      "count": 6,
+      "count": 9,
       "methods": [
+        "Invoice.ConcreteBlockSystemTest#blockFlagIsIsolatedBetweenConcreteBranches",
+        "Invoice.ConcreteBlockSystemTest#blockInvoiceSelectsOnlySecondProjectOrder",
+        "Invoice.ConcreteBlockSystemTest#blockReviewSelectsOnlyFirstItemOrder",
         "Invoice.ConcreteBlockSystemTest#concreteBranchFormShowsUncheckedBlockSystemFlag",
         "Invoice.ConcreteBlockSystemTest#defaultConcreteInvoiceUsesDeliveryOrders",
         "Invoice.ConcreteBlockSystemTest#enabledBlockSystemRejectsExchangeSaveWithoutCustomer",
@@ -2927,6 +2935,25 @@
         "رفض إجازة تتجاوز الرصيد",
         "تعديل نهاية إجازة",
         "أثر إجازة يومين على الرصيد"
+      ]
+    },
+    {
+      "path": "suites/modules/accounting/account-posting-testng.xml",
+      "label": "الترحيل إلى الحسابات وإلغاء الترحيل",
+      "module": "الحسابات العامة",
+      "kind": "شاشة",
+      "activities": [
+        "Public"
+      ],
+      "count": 3,
+      "methods": [
+        "Invoice.AccountPostingTest#postAndReverseOwnedDocument",
+        "Invoice.AccountPostingTest#toggleOnlyWithoutPosting",
+        "Invoice.StocktakingAccountingTest#postedSaleMatchesIndependentPeriodicOrContinuousJournal"
+      ],
+      "examples": [
+        "مراجعة القيود وإلغائها حسب نوع المستند والجرد",
+        "فحص خيارات العجز والفائض والرواتب دون ترحيل"
       ]
     },
     {
@@ -6339,7 +6366,7 @@
       "activities": [
         "Concrete"
       ],
-      "count": 112,
+      "count": 115,
       "methods": [
         "CoverageTest.CastingTypesCoverageTest#abandoningFormDoesNotSave",
         "CoverageTest.CastingTypesCoverageTest#cancelDeletionKeepsOwnedRecord",
@@ -6434,6 +6461,9 @@
         "CoverageTest.MaxTemperaturesListValuesTest#exactNameSearchShowsOnlySelectedRecord",
         "CoverageTest.MaxTemperaturesListValuesTest#listMatchesBothOwnedNamesAndCodes",
         "CoverageTest.MaxTemperaturesListValuesTest#missingNameSearchReturnsNoRecords",
+        "Invoice.ConcreteBlockSystemTest#blockFlagIsIsolatedBetweenConcreteBranches",
+        "Invoice.ConcreteBlockSystemTest#blockInvoiceSelectsOnlySecondProjectOrder",
+        "Invoice.ConcreteBlockSystemTest#blockReviewSelectsOnlyFirstItemOrder",
         "Invoice.ConcreteBlockSystemTest#concreteBranchFormShowsUncheckedBlockSystemFlag",
         "Invoice.ConcreteBlockSystemTest#defaultConcreteInvoiceUsesDeliveryOrders",
         "Invoice.ConcreteBlockSystemTest#enabledBlockSystemRejectsExchangeSaveWithoutCustomer",
@@ -6730,7 +6760,7 @@
       "module": "الحسابات العامة",
       "kind": "موديول كامل",
       "activities": [],
-      "count": 74,
+      "count": 77,
       "methods": [
         "CoverageTest.AccountTableValuesTest#clearingFilterRestoresOriginalVisibleTablePage",
         "CoverageTest.AccountTableValuesTest#codeFilterReturnsOnlyMatchingRootAndItsValues",
@@ -6801,6 +6831,9 @@
         "GenralAccountantTest.VouchersTest#VoucherDateFormatTest",
         "GenralAccountantTest.VouchersTest#VoucherDateIsPrepopulatedTest",
         "GenralAccountantTest.VouchersTest#ZeroAmountsKeepZeroDraftTotalsTest",
+        "Invoice.AccountPostingTest#postAndReverseOwnedDocument",
+        "Invoice.AccountPostingTest#toggleOnlyWithoutPosting",
+        "Invoice.StocktakingAccountingTest#postedSaleMatchesIndependentPeriodicOrContinuousJournal",
         "SpecialSalesTest.BulkInvoicePreviewContentTest#emptyRangeClearsPreviousTotalsAndRestoredRangeRecalculates",
         "SpecialSalesTest.BulkInvoicePreviewContentTest#exactCodeIncludesOnlySelectedOwnedInvoice",
         "SpecialSalesTest.BulkInvoicePreviewContentTest#inclusiveCodeRangeSumsBothOwnedInvoices",
@@ -8848,7 +8881,7 @@
       "activities": []
     },
     "Invoice.StocktakingAccountingTest": {
-      "activities": [],
+      "activities": ["Public"],
       "profile": true
     },
     "Invoice.UnderReviewCoverageTest": {
@@ -9191,9 +9224,120 @@
     },
     "SpecialSalesTest.BulkInvoiceRangeTest": {
       "activities": []
+    },
+    "Invoice.AccountPostingTest": {
+      "activities": [
+        "Public"
+      ],
+      "profile": true
     }
   },
   "excluded": [
+      {
+        "methods": [
+          "mixerAndPumpDoNotShareReopenedNature",
+          "sharedProjectSearchRetainsBothIdentities",
+          "temperatureCodeSurvivesLeavingAndReopeningList"
+        ],
+        "alias": false,
+        "hr": false,
+        "class": "CoverageTest.ConcreteMasterReviewTest",
+        "reason": "مراجعة خرسانة داخلية بفرع مملوك وضريبة على الصافي. تُختار الطرق المحددة فقط في concrete-manual-review-testng.xml دون إعادة تشغيل الطرق الموروثة."
+      },
+      {
+        "methods": [
+          "concreteBillingAppearsOnceForSelectedCustomer",
+          "deliveryUsesSecondVehiclePlate",
+          "eachDriverOwnsOnlyTheirDeliveredMeters",
+          "ownedDeliveryReportsKeepQuantityIdentityAndCountsAfterBilling",
+          "projectTotalsMatchBothDetailsAndExcludeSiblingProject",
+          "twoPermitsContributeFiveMetersToOneDriverToday"
+        ],
+        "alias": false,
+        "hr": false,
+        "class": "Invoice.ConcreteOperationsReviewTest",
+        "reason": "مراجعة خرسانة داخلية بفرع مملوك وضريبة على الصافي. تُختار الطرق المحددة فقط في concrete-manual-review-testng.xml دون إعادة تشغيل الطرق الموروثة."
+      },
+      {
+        "methods": [
+          "onlyFirstReservationShowsConsumptionForSameCustomer",
+          "renderedReservationMatchesOwnedQuantityAndValue"
+        ],
+        "alias": false,
+        "hr": false,
+        "class": "Invoice.ConcreteReservationReviewTest",
+        "reason": "مراجعة خرسانة داخلية بفرع مملوك وضريبة على الصافي. تُختار الطرق المحددة فقط في concrete-manual-review-testng.xml دون إعادة تشغيل الطرق الموروثة."
+      },
+      {
+        "methods": [
+          "abandoningOneUnitReturnLeavesAllThreeSourceUnits",
+          "cumulativeLinkedReturnsCannotExceedSoldQuantity",
+          "fullLinkedReturnRestoresSoldQuantity",
+          "linkedReturnCannotExceedOriginalQuantity",
+          "partialLinkedReturnRestoresOnlyReturnedQuantity"
+        ],
+        "alias": false,
+        "hr": false,
+        "class": "Invoice.ConcreteReturnReviewTest",
+        "reason": "مراجعة خرسانة داخلية بفرع مملوك وضريبة على الصافي. تُختار الطرق المحددة فقط في concrete-manual-review-testng.xml دون إعادة تشغيل الطرق الموروثة."
+      },
+      {
+        "methods": [
+          "analyticalRouteDoesNotRetainOperationalReport",
+          "cancellingUnderReviewPickerDoesNotRetainFirstDelivery",
+          "dashboardDayChangeExcludesThePreviousDay",
+          "invoiceTakesOneLineFromSelectedDelivery",
+          "ordinaryAndConcreteInvoiceHaveDifferentSources",
+          "ordinaryExchangeDoesNotImportReservationLines",
+          "partialDeliveryKeepsOriginalAndConsumedQuantitiesSeparate",
+          "quotationKeepsEachListedCementAfterQuantityChange",
+          "reservationDatesRemainStableAcrossFreshPageContexts",
+          "stoppedReservationFilterAndReset",
+          "warehouseFilterSeparatesDeliveryFromOrdinaryIssue"
+        ],
+        "alias": false,
+        "hr": false,
+        "class": "Invoice.ConcreteSalesReviewTest",
+        "reason": "مراجعة خرسانة داخلية بفرع مملوك وضريبة على الصافي. تُختار الطرق المحددة فقط في concrete-manual-review-testng.xml دون إعادة تشغيل الطرق الموروثة."
+      },
+      {
+        "methods": [
+          "changingOnlyLowerCodeExcludesFirstInvoice",
+          "periodShortcutsRestorePreviewTotals",
+          "selectingFirstReceiptDoesNotLoadLastSavedQuantity"
+        ],
+        "alias": false,
+        "hr": false,
+        "class": "SpecialSalesTest.ConcreteReceiptReviewTest",
+        "reason": "مراجعة خرسانة داخلية بفرع مملوك وضريبة على الصافي. تُختار الطرق المحددة فقط في concrete-manual-review-testng.xml دون إعادة تشغيل الطرق الموروثة."
+      },
+      {
+        "methods": [
+          "SM_CancelCreation",
+          "SM_CancelDelete",
+          "SM_CancelEdit",
+          "SM_DecimalQuantity",
+          "SM_DuplicateItem",
+          "SM_ExportExcel",
+          "SM_ExportPdf",
+          "SM_LineCalculations",
+          "SM_ListStructure",
+          "SM_NegativeQuantity",
+          "SM_RemoveItem",
+          "SM_RequiredStore",
+          "SM_SearchAndReset",
+          "SM_StockBalanceBoundary",
+          "SM_ZeroQuantity",
+          "damageDetailKeepsStoreDateAndQuantity",
+          "manufacturedItemUsesOnlyItsTwoOwnedIngredients",
+          "receiptEditsOnlyTheSelectedQuantity",
+          "reversingTransferFiltersReversesVisibleDocument"
+        ],
+        "alias": false,
+        "hr": false,
+        "class": "StoreTest.ConcreteWarehouseReviewTest",
+        "reason": "مراجعة خرسانة داخلية بفرع مملوك وضريبة على الصافي. تُختار الطرق المحددة فقط في concrete-manual-review-testng.xml دون إعادة تشغيل الطرق الموروثة."
+      },
     {
       "methods": [
         "recoverChosenDocumentsBeforeTheirParents"
@@ -9399,9 +9543,9 @@
       "reason": "مراجعة مشتريات داخلية حصرية؛ خارج الريجريشن حتى تأهيل التشغيل."
     }
   ],
-  "erpMethods": 1557,
+  "erpMethods": 1559,
   "hrMethods": 154,
-  "sourceMethods": 1795,
+  "sourceMethods": 1797,
   "legacyCompatibility": "Former root review paths resolve through path-aliases.json; review XML lives under its module. Advanced mode exposes review tools.",
   "intentionalNotExecuted": [
     {

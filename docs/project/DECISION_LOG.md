@@ -1,5 +1,34 @@
 # Decisions, risks and open questions
 
+2026-12-22 Concrete review runs only the 26 methods explicitly selected in concrete-manual-review-testng.xml across seven review classes. Their 23 inherited methods remain covered by the original Regression classes. No live suite selection changes.
+
+2026-12-22 Preserve detached A/B benchmark workspaces and local recovery evidence separately. Keep the newer integrated Cost sources and do not publish private test artifacts.
+
+2026-12-20 Keep activity and scanner section separate from the original workbook groups. Unverified activity remains unspecified. UI observations do not count as manual execution.
+
+2026-12-20 Compare scanner sessions within the same activity and scope. Keep the latest paired evidence per route. Treat missing menu links as observations only. Untagged legacy sales captures came from the PUBLIC-only command.
+
+2026-12-20 Keep ERP-1753 failed at zero vs 160. ERP-1754 confirms rejection integrity only, not the reason for rejection. Diagnostics updated after live run.
+
+2026-12-20 The subsequent automation request supersedes the manual-only scope for ERP-1753/1754. Keep zero cost visible as a valuation failure. The separate rejection case is conditional on the observed business response and checks journal movements. No product rule inferred from the response.
+
+2026-12-20 Keep ERP-1753 and ERP-1754 manual. Rejection is conditional, not an approved zero-cost rejection rule. Scan evidence does not update manual execution status.
+
+2026-12-20 ERP-1749 remains open. Picker and zero opening output did not restore valuation. Restored original barcode and opening fixture. Last scan verified component, unit, store and requirement 2. Zero persisted cost precedes posting. Causality for the earlier HTTP 400 remains unproven.
+
+2026-12-20 Keep ERP-1749 open. Test/Public scan a307e2f2 reproduced HTTP 400 (no transactions to post). The sales wrapper pass does not qualify manufacturing. Root cause unconfirmed.
+
+2026-12-19 · Use ERP-0365 for the sales isolation control and separate ledger reviews by inventory method. ERP-1718..ERP-1752 are manual-only. Payroll, shortage and overflow are control inspection only. Preserve manual-only records from cases.json when rebuilding from automation inventory.
+
+2026-12-19 · User switched posting to Test and requested stop after current work. No HR or closed inventory. Do not resume live runs without a new request.
+
+2026-12-19 · Use Actions job metadata for progress and check artifact availability separately. Archive availability alone cannot establish run existence or outcome.
+
+2026-12-19 · Reuse archived snapshots by default. Only explicit refresh launches
+the existing owned posting suite or a supplied linked-route plan. Separate
+positional CSS from anchored identity matches. Role/version labels are optional
+operator metadata. No permission or release equivalence inferred.
+
 **2026-12-19** Keep ERP-1710 return-filter mixing visible: choosing `مرتجع مشتريات` still showed purchase invoice code 3. Do not weaken that isolation assertion. ERP-1699 and the ERP-1709 store/agent/category/unit filters passed after the automation fixes. The purchase report still has no independent item filter.
 
 **2026-12-19** Recheck: keep ERP-1695, ERP-1697 barcode isolation, ERP-1706 and the missing cost button visible. Do not treat ERP-1710 as a confirmed application defect merely because purchase orders are absent from نوع الحركة; the manual case asks for two types the list already shows. ERP-1699, unfinished ERP-1709 filters and the unexecuted ERP-1710 return half stay unverified. Do not weaken assertions to force a pass.
@@ -1081,3 +1110,31 @@ Sales gap v1 counts one scenario per screen, not TestNG methods or invocations. 
 
 
 2026-12-19 | Sales v2 approved for implementation only. No tests may be run until the owner instructs otherwise. Preserve the manual revision hash and keep the new bulk preview methods outside restaurant inheritance.
+
+## 2026-12-19 - Posting automation preparation
+
+Keep ERP-0365 separate. Reuse the independent sales journal test for two cases and existing fixture owners for 27 other cycles. Six inspection cases block submission. No HR or inventory close. Preserve recovery evidence on failed reversal.
+
+## 2026-12-20 - Account posting verification
+
+For three warehouse detail responses without isPosted require source-linked voucher status. After transfer reversal remove its owned source before its canceled voucher, retaining the full cleanup journal. Do not infer a manufacturing pass from HTTP 400.
+
+
+### 2026-12-20 Concrete review
+
+Measure first execution separately from targeted retries and configuration failures. ERP-1756 verifies status and filtering by code. ERP-1780 resolves the displayed vehicle name and checks the linked plate by ID. Preserve posted inventory history and outstanding journals.
+
+
+### 2026-12-20 Shared scanner review
+
+Owner classified ERP-1763, ERP-1766 and ERP-1779 as confirmed application defects. Keep assertions intact. Scanner review covers ERP-1756, 1757, 1760, 1764, 1765, 1780, 1782 and 1783. Fixture order, tax calculations and linked vehicle identity remain outside DOM scanning.
+
+
+### 2026-12-21 Concrete block UI scan
+
+Keep the raw CONCRETE activity and confirmed block flag together. Group block captures separately by route set, then merge the latest compared pairs into the CONCRETE_BLOCK report filter. Exclude interrupted captures.
+
+
+### 2026-12-22 Block manual coverage
+
+Added ten block cases under a separate activity filter. Reused five reserved IDs and allocated ERP-1788 through ERP-1792. Previous 1448 entries unchanged. HTML and Excel verified. No manual execution.

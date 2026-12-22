@@ -5,10 +5,12 @@ package Invoice;
 
 import Plugin_ERP.BranchProfiles.*;
 import Plugin_ERP.System_Modules.Login.Coverage.ScreenPage;
+import Plugin_ERP.Util.PrintedInvoiceAssertions.Cell;
 import Plugin_ERP.Util.VueComponentAccess;
 import TestSupport.BasicDataFixtures;
 import TestSupport.ConcreteOperationalReportAssertions;
 import TestSupport.ConcreteOperationalReportAssertions.Kind;
+import TestSupport.ConcreteReviewScope;
 import TestSupport.FixtureSession;
 import io.qameta.allure.Allure;
 import java.math.BigDecimal;
@@ -19,10 +21,10 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.*;
 
-public final class ConcreteOperationalReportTest extends ConcreteOwnedReportScenario {
-    private BasicDataFixtures masters;
+public class ConcreteOperationalReportTest extends ConcreteOwnedReportScenario {
+    protected BasicDataFixtures masters;
     private final List<BasicDataFixtures> ownedMasters = new ArrayList<>();
-    private BasicDataFixtures.Record project, mixer, car;
+    protected BasicDataFixtures.Record project, mixer, car;
 
     @DataProvider
     public Object[][] operationalReports() {
@@ -49,34 +51,8 @@ public final class ConcreteOperationalReportTest extends ConcreteOwnedReportScen
         Assert.assertTrue(
                 profile.name().matches("business-[a-f0-9]{16}"),
                 "Aggregate report checks require a fresh Business run branch");
-        masters = new BasicDataFixtures(driver);
-        ownedMasters.add(masters);
-        project = masters.fixture("operational-project", "Projects", Map.of());
-        String serial = Long.toString(System.nanoTime());
-        car =
-                masters.fixture(
-                        "operational-mixer",
-                        "Cars",
-                        Map.of(
-                                "carType",
-                                "Mixer",
-                                "plateNumber",
-                                "7" + serial.substring(7, 13),
-                                "formExpireDate",
-                                LocalDate.now().plusYears(1).toString(),
-                                "insuranceExpireDate",
-                                LocalDate.now().plusYears(1).toString()));
-        mixer =
-                masters.fixture(
-                        "operational-driver",
-                        "Drivers",
-                        Map.of(
-                                "identityNumber",
-                                "2" + serial.substring(4, 13),
-                                "type",
-                                "MixerDriver",
-                                "carId",
-                                car.id()));
+        startReferences();
+        driverPair("");
         var reservation = saveOwnedReservation();
         Assert.assertEquals(data.read(reservation).get("projectId"), project.id());
         sameNumber(data.balance(item, 1), "1000");
@@ -131,16 +107,20 @@ public final class ConcreteOperationalReportTest extends ConcreteOwnedReportScen
         var linked = data.read(customer);
         Assert.assertEquals(linked.get("id"), customer.id());
         Assert.assertEquals(linked.get("arabicName"), customer.name());
+        if (!projects.contains(project)) projects.add(project);
         linked.put(
                 "projects",
-                List.of(
-                        Map.of(
-                                "projectId",
-                                project.id(),
-                                "arabicName",
-                                project.name(),
-                                "englishName",
-                                project.name())));
+                projects.stream()
+                        .map(
+                                p ->
+                                        Map.of(
+                                                "projectId",
+                                                p.id(),
+                                                "arabicName",
+                                                p.name(),
+                                                "englishName",
+                                                p.name()))
+                        .toList());
         var session = new FixtureSession(driver);
         new SalesFixtureApi(driver, session.origin, session.branchId, session::verify)
                 .call("update", "Customers", linked);
@@ -162,7 +142,8 @@ public final class ConcreteOperationalReportTest extends ConcreteOwnedReportScen
                 .trim();
     }
 
-    private void saveInvoice(SalesTestData.Record delivery) {
+    protected SalesTestData.Record saveInvoice(SalesTestData.Record delivery) {
+        nextConcreteDocument();
         captureEndpoint = "ItemTransactions-ConcreteSales";
         page.slOpen("concrete-sales-invoice/new");
         driver.navigate().refresh();
@@ -192,9 +173,17 @@ public final class ConcreteOperationalReportTest extends ConcreteOwnedReportScen
         TestSupport.DecimalAmountAssertions.amount(stored.get("net"), "115");
         sameNumber(data.balance(item, 1), "999");
         page.slDismiss();
+        return invoice;
     }
 
     private void verifyPreview(Kind kind, ConcreteOperationalReportAssertions.Expected expected) {
+        preview(kind, cells -> ConcreteOperationalReportAssertions.verify(kind, cells, expected));
+        Allure.addAttachment(
+                "Operational report accepted " + kind,
+                "Owned identity, quantity and totals reconciled");
+    }
+
+    protected void preview(Kind kind, java.util.function.Consumer<List<Cell>> inspect) {
         String report =
                 switch (kind) {
                     case CARS -> "carsTransactionReport";
@@ -235,12 +224,7 @@ public final class ConcreteOperationalReportTest extends ConcreteOwnedReportScen
                                                     By.cssSelector(".e-reportviewer-paragrap"))
                                             .stream()
                                             .anyMatch(e -> e.getText().contains(item.name())));
-            var cells = renderedCells();
-            ConcreteOperationalReportAssertions.verify(kind, cells, expected);
-            Allure.addAttachment(
-                    "Operational report accepted " + kind,
-                    "Owned row, delivered quantity1 and applicable totals/counts reconciled"
-                            + " independently.");
+            inspect.accept(renderedCells());
         } finally {
             for (String window : new HashSet<>(driver.getWindowHandles()))
                 if (!handles.contains(window)) {
@@ -251,9 +235,49 @@ public final class ConcreteOperationalReportTest extends ConcreteOwnedReportScen
         }
     }
 
+    protected void startReferences() {
+        ConcreteReviewScope.require(driver);
+        projects.clear();
+        masters = new BasicDataFixtures(driver);
+        masters.beginScenario();
+        ownedMasters.add(masters);
+        project = masters.fixture("operational-project", "Projects", Map.of());
+    }
+
+    protected void driverPair(String key) {
+        String serial = Long.toString(System.nanoTime());
+        car =
+                masters.fixture(
+                        "operational-mixer" + key,
+                        "Cars",
+                        Map.of(
+                                "carType",
+                                "Mixer",
+                                "plateNumber",
+                                "7" + serial.substring(7, 13),
+                                "formExpireDate",
+                                LocalDate.now().plusYears(1).toString(),
+                                "insuranceExpireDate",
+                                LocalDate.now().plusYears(1).toString()));
+        mixer =
+                masters.fixture(
+                        "operational-driver" + key,
+                        "Drivers",
+                        Map.of(
+                                "identityNumber",
+                                "2" + serial.substring(4, 13),
+                                "type",
+                                "MixerDriver",
+                                "carId",
+                                car.id()));
+    }
+
+    private final List<BasicDataFixtures.Record> projects = new ArrayList<>();
+
+    @Override
     @AfterClass(alwaysRun = true)
-    public void cleanupOperationalMasters() {
-        if (data != null) data.close();
+    public void retrySalesCleanup() {
+        super.retrySalesCleanup();
         var failures = new ArrayList<Throwable>();
         for (var context : new ArrayList<>(ownedMasters).reversed())
             try {

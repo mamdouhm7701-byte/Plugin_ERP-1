@@ -238,6 +238,14 @@ final class StoreFixtureDefinitions {
     }
 
     Record manufactured(int index) {
+        return manufactured(index, false);
+    }
+
+    Record manufactured(int index, boolean valuedOutput) {
+        return manufactured(index, valuedOutput, false);
+    }
+
+    Record manufactured(int index, boolean valuedOutput, boolean twoComponents) {
         Record component = item(2);
         Map<String, Object> values = itemValues();
         values.put("isManufacturingItem", true);
@@ -250,15 +258,15 @@ final class StoreFixtureDefinitions {
                                 "itemPlace",
                                 "QA",
                                 "openingBalance",
-                                0,
+                                valuedOutput ? 10 : 0,
                                 "currentBalance",
-                                0,
+                                valuedOutput ? 10 : 0,
                                 "minimumLimit",
                                 0,
                                 "reorderLimit",
                                 0,
                                 "costPrice",
-                                80,
+                                valuedOutput ? 160 : 80,
                                 "isActive",
                                 true),
                         fields(
@@ -279,17 +287,21 @@ final class StoreFixtureDefinitions {
                                 "isActive",
                                 true)));
         values.put("componentsStoreId", data.store(1).id());
-        values.put(
-                "components",
-                List.of(
-                        fields(
-                                "componentId",
-                                component.id(),
-                                "unitId",
-                                unit(1).id(),
-                                "requiredQuantity",
-                                2)));
+        var ingredients = new java.util.ArrayList<Map<String, Object>>();
+        ingredients.add(ingredient(component, 2));
+        if (twoComponents) ingredients.add(ingredient(item(3), 1));
+        values.put("components", ingredients);
         return data.fixture("manufactured-" + index, "Items", values);
+    }
+
+    private Map<String, Object> ingredient(Record component, int quantity) {
+        return fields(
+                "componentId",
+                component.id(),
+                "unitId",
+                unit(1).id(),
+                "requiredQuantity",
+                quantity);
     }
 
     Record agent() {

@@ -244,7 +244,6 @@ public class AllureBinaryManger {
     /** On Windows, prefer allure.bat for ProcessBuilder. On Linux/Mac, "allure" works. */
     private static Optional<Path> findPreferredAllureExecutableUnder(Path root) throws IOException {
         if (!Files.exists(root)) return Optional.empty();
-
         boolean isWindows = System.getProperty("os.name").toLowerCase().contains("win");
 
         if (isWindows) {
@@ -261,10 +260,11 @@ public class AllureBinaryManger {
                 .filter(
                         p -> {
                             String name = p.getFileName().toString().toLowerCase();
-                            return name.equals("allure")
-                                    || name.equals("allure.bat")
-                                    || name.equals("allure.cmd")
-                                    || name.equals("allure.exe");
+                            return isWindows
+                                    ? name.equals("allure.bat")
+                                            || name.equals("allure.cmd")
+                                            || name.equals("allure.exe")
+                                    : name.equals("allure");
                         })
                 .findFirst();
     }

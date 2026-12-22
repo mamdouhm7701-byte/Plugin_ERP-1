@@ -12,6 +12,14 @@ public final class PostingCoverageTest extends SalesScenarioTest {
     @Test
     @Story("ترحيل فاتورة مملوكة ثم إلغاء ترحيلها مع بقاء فاتورة المقارنة دون تغيير")
     public void postsAndUnpostsOnlyCapturedOwnedInvoice() throws Exception {
+        if (System.getenv("ERP_UI_SCAN") != null
+                && "full".equals(System.getenv("ERP_POSTING_SCOPE"))
+                && "ManufacturingOrder".equals(System.getenv("ERP_POSTING_KINDS"))) {
+            try (var bindings = OwnedReportPosting.documentBindings(driver, data)) {
+                new PostingScreenScan(driver, data).run();
+            }
+            return;
+        }
         prepare("Credit");
         fill("picker");
         var target = save(false);

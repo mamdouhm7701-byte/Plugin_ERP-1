@@ -41,7 +41,8 @@ final class FinancialTestData implements AutoCloseable {
                         d ->
                                 Plugin_ERP.Util.VueComponentAccess.execute(
                                         d,
-                                        "return Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)"));
+                                        "return"
+                                                + " Boolean(erpVue.root()?.$store?.getters['app/currentBranch']?.id)"));
     }
 
     private int scenarioSequence;
@@ -296,6 +297,15 @@ final class FinancialTestData implements AutoCloseable {
         created.clear();
         fixtures.clear();
         journal();
+    }
+
+    void removeReversedTransfer(Record record) {
+        if (!"TransfersAndSettlements".equals(record.endpoint())
+                || !created.contains(record)
+                || !Boolean.FALSE.equals(read(record).get("isPosted")))
+            throw new IllegalStateException("Expected owned unposted transfer");
+        // Keep all dependencies journaled until close. Bulk cleanup consumes the entire owner.
+        deleteRecord(record);
     }
 
     private void deleteRecord(Record record) {

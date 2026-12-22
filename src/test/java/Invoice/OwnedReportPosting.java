@@ -54,6 +54,42 @@ final class OwnedReportPosting implements AutoCloseable {
         code = data.read(source).get("code").toString();
         var session = new FixtureSession(driver);
         journal = Path.of("target/posting-recovery/report-" + source.id() + ".json");
+        var setup = prepareBindings(driver, data, account, financialStatements);
+        binding = setup.binding();
+        revenueAccount = setup.revenue();
+        costAccount = setup.cost();
+        FixtureJournals.write(
+                journal,
+                List.of(
+                        SalesTestData.fields(
+                                "origin",
+                                session.origin,
+                                "branchId",
+                                session.branchId,
+                                "sourceId",
+                                source.id(),
+                                "code",
+                                code,
+                                "notes",
+                                source.name())));
+    }
+
+    private record Setup(
+            OwnedBranchAccountingBindings binding,
+            SalesTestData.Record revenue,
+            SalesTestData.Record cost) {}
+
+    static OwnedBranchAccountingBindings documentBindings(WebDriver driver, SalesTestData data)
+            throws Exception {
+        return prepareBindings(driver, data, data.account("customer"), false).binding();
+    }
+
+    private static Setup prepareBindings(
+            WebDriver driver,
+            SalesTestData data,
+            SalesTestData.Record account,
+            boolean financialStatements)
+            throws Exception {
         var unused = data.account("report-unused");
         var links = new LinkedHashMap<String, Object>();
         for (String key :
@@ -85,11 +121,11 @@ final class OwnedReportPosting implements AutoCloseable {
             links.put("overflowAdjustmentAccountId", unused.id());
             links.put("shortageAdjustmentAccountId", unused.id());
         }
-        revenueAccount =
+        var revenueAccount =
                 financialStatements
                         ? data.account("report-revenue", "Credit", "IncomeList")
                         : data.account("report-revenue");
-        costAccount =
+        var costAccount =
                 financialStatements ? data.account("report-cost", "Debit", "IncomeList") : unused;
         links.put("salesAccountId", revenueAccount.id());
         if (financialStatements) {
@@ -112,21 +148,8 @@ final class OwnedReportPosting implements AutoCloseable {
             links.put("mainIncomesAccountId", revenueAccount.values().get("parentId"));
             links.put("mainExpensesAccountId", costAccount.values().get("parentId"));
         }
-        binding = new OwnedBranchAccountingBindings(driver, links);
-        FixtureJournals.write(
-                journal,
-                List.of(
-                        SalesTestData.fields(
-                                "origin",
-                                session.origin,
-                                "branchId",
-                                session.branchId,
-                                "sourceId",
-                                source.id(),
-                                "code",
-                                code,
-                                "notes",
-                                source.name())));
+        return new Setup(
+                new OwnedBranchAccountingBindings(driver, links), revenueAccount, costAccount);
     }
 
     SalesTestData.Record revenueAccount() {
@@ -138,33 +161,52 @@ final class OwnedReportPosting implements AutoCloseable {
     }
 
     private ScreenPage open() {
+        return open("includeSales", "المبيعات", code);
+    }
+
+    ScreenPage open(String flag, String label, String code) {
+        return guardedOpen(driver, flag, label, code);
+    }
+
+    static ScreenPage guardedOpen(WebDriver driver, String flag, String label, String code) {
         var screen = new ScreenPage(driver);
         screen.open("post-vouchers", "الترحيل الي الحسابات");
         screen.type(By.cssSelector("input[label-text='fromCode']"), code);
         screen.type(By.cssSelector("input[label-text='toCode']"), code);
-        screen.check("المبيعات", true);
+        screen.check(label, true);
         VueComponentAccess.execute(
                 driver,
                 """
                     window.__releaseReportPosting?.();
                 const store=erpVue.root().$store,previous=store.dispatch,base=previous.bind(store),code=String(arguments[0]);
+                    const flag=arguments[1];
                     window.__reportPosting={operations:[]};
                     const guarded=store.dispatch=function(action,payload,...rest){
                       if(action!=='app/create'||!['Posting/post','Posting/unPost'].includes(payload?.url))return base(action,payload,...rest);
                       const d=payload.data,op={url:payload.url,state:'guard'};window.__reportPosting.operations.push(op);
-                      if(String(d?.fromCode)!==code||String(d?.toCode)!==code||d?.includeSales!==true||
-                        Object.entries(d||{}).some(([k,v])=>k.startsWith('include')&&k!=='includeSales'&&v===true))
-                          throw Error('Refusing posting outside exact owned sales code');
+                      if(String(d?.fromCode)!==code||String(d?.toCode)!==code||d?.[flag]!==true||
+                        Object.entries(d||{}).some(([k,v])=>k.startsWith('include')&&k!==flag&&v))
+                          throw Error('Refusing posting outside exact owned type and code');
                       op.state='pending';return Promise.resolve(base(action,payload,...rest)).then(result=>{
                         op.state='done';op.postedCount=result?.postedCount??null;op.failedCount=result?.failedCount??null;return result;
-                      },error=>{op.state='rejected';op.status=error?.status??error?.response?.status??null;throw error;});
+                      },error=>{op.state='rejected';op.status=error?.status??error?.response?.status??null;
+                        const detail=error?.detail??error?.response?.data?.detail??error?.data?.detail
+                          ??JSON.stringify(error?.errors??error?.data??error?.response?.data??error);
+                        if(typeof detail==='string')op.detail=detail.replace(/[^ء-ي ٠-٩]/g,' ').slice(0,240);
+                        throw error;});
                     };
+                    window.__releaseReportPosting=()=>{if(store.dispatch===guarded)store.dispatch=previous;};
                 """,
-                code);
+                code,
+                flag);
         return screen;
     }
 
-    private void await(String url) {
+    void await(String url) {
+        await(driver, url);
+    }
+
+    static void await(WebDriver driver, String url) {
         new WebDriverWait(driver, Duration.ofSeconds(120))
                 .withMessage("لم تنته نتيجة طلب الترحيل المحدد: " + url)
                 .until(
@@ -191,11 +233,13 @@ final class OwnedReportPosting implements AutoCloseable {
         io.qameta.allure.Allure.step(
                 "ترحيل كود الفاتورة " + code + " وحده والتحقق من القيد الناتج");
         var screen = open();
+        SuiteSupport.UiScanner.checkpoint(driver, "posting", "before-post");
         submitted = true;
         screen.click("ترحيل");
         await("Posting/post");
         new WebDriverWait(driver, Duration.ofSeconds(30))
                 .until(d -> Boolean.TRUE.equals(data.read(source).get("isPosted")));
+        SuiteSupport.UiScanner.checkpoint(driver, "posting", "post-success");
         screen.dismissSuccess();
         var matches = ownedVouchers();
         Assert.assertEquals(matches.size(), 1, "قيد واحد للفاتورة المحددة");
@@ -235,9 +279,11 @@ final class OwnedReportPosting implements AutoCloseable {
                                     + " !!window.__reportPosting?.operations.some(op=>op.state==='pending')");
             if (Boolean.TRUE.equals(pending)) await("Posting/post");
             var screen = open();
+            SuiteSupport.UiScanner.checkpoint(driver, "posting", "before-unpost");
             unpostAttempted = true;
             try {
                 screen.click("الغاء الترحيل");
+                SuiteSupport.UiScanner.checkpoint(driver, "posting", "confirm-unpost");
                 screen.confirm(true);
                 await("Posting/unPost");
             } catch (Exception | AssertionError failure) {
@@ -257,6 +303,7 @@ final class OwnedReportPosting implements AutoCloseable {
             }
             new WebDriverWait(driver, Duration.ofSeconds(30))
                     .until(d -> Boolean.FALSE.equals(data.read(source).get("isPosted")));
+            SuiteSupport.UiScanner.checkpoint(driver, "posting", "unpost-success");
             screen.dismissSuccess();
             var matches = ownedVouchers();
             if (voucherId != null)
@@ -273,7 +320,15 @@ final class OwnedReportPosting implements AutoCloseable {
             }
             Assert.assertTrue(ownedVouchers().isEmpty(), "قيد التجربة الملغى لم يحذف");
         }
-        binding.close();
+        try {
+            if (voucherId != null
+                    && "full".equals(System.getenv("ERP_POSTING_SCOPE"))
+                    && System.getenv("ERP_UI_SCAN") != null) {
+                new PostingScreenScan(driver, data).run();
+            }
+        } finally {
+            binding.close();
+        }
         VueComponentAccess.execute(driver, "window.__releaseReportPosting?.();");
         FixtureJournals.write(journal, List.of());
         restored = true;

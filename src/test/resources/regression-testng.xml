@@ -963,6 +963,9 @@
             </class>
             <class name="Invoice.ConcreteBlockSystemTest">
                 <methods>
+                    <include name="blockFlagIsIsolatedBetweenConcreteBranches" />
+                    <include name="blockInvoiceSelectsOnlySecondProjectOrder" />
+                    <include name="blockReviewSelectsOnlyFirstItemOrder" />
                     <include name="concreteBranchFormShowsUncheckedBlockSystemFlag" />
                     <include name="defaultConcreteInvoiceUsesDeliveryOrders" />
                     <include name="enabledBlockSystemRejectsExchangeSaveWithoutCustomer" />
@@ -2499,6 +2502,12 @@
             <class name="SuiteSupport.BusinessProfileVerificationTest">
                 <methods>
                     <include name="selectedBranchRetainsRequestedPolicies" />
+                </methods>
+            </class>
+            <class name="Invoice.AccountPostingTest">
+                <methods>
+                    <include name="postAndReverseOwnedDocument" />
+                    <include name="toggleOnlyWithoutPosting" />
                 </methods>
             </class>
         </classes>

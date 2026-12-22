@@ -17,7 +17,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.*;
 
-public final class ConcreteReservationReportTest extends ConcreteOwnedReportScenario {
+public class ConcreteReservationReportTest extends ConcreteOwnedReportScenario {
 
     @DataProvider
     public Object[][] previews() {
@@ -39,11 +39,16 @@ public final class ConcreteReservationReportTest extends ConcreteOwnedReportScen
 
     private void verifyPreview(
             SalesTestData.Record reservation, String previewButton, int consumed) {
+        preview(previewButton, cells -> verifySingle(reservation, previewButton, consumed, cells));
+    }
+
+    protected void preview(String previewButton, java.util.function.Consumer<List<Cell>> verify) {
         var screen = new ScreenPage(driver);
         screen.open("concrete-reports", "تقارير الخرسانة");
         screen.click(
                 By.xpath(
-                        "//li[contains(@class,'nav-item-report')][.//span[normalize-space(.)='تقرير الحجوزات']]"));
+                        "//li[contains(@class,'nav-item-report')][.//span[normalize-space(.)='تقرير"
+                                + " الحجوزات']]"));
         screen.choose("العميل", customer.name());
         Set<String> previous = new HashSet<>(driver.getWindowHandles());
         String original = driver.getWindowHandle();
@@ -67,40 +72,7 @@ public final class ConcreteReservationReportTest extends ConcreteOwnedReportScen
                                             .stream()
                                             .anyMatch(e -> e.getText().contains(item.name())));
             List<Cell> cells = renderedCells();
-            Allure.addAttachment(
-                    "Owned concrete reservation report expectation",
-                    "application/json",
-                    new org.json.JSONObject(
-                                    Map.of(
-                                            "reservationId",
-                                            reservation.id(),
-                                            "item",
-                                            item.name(),
-                                            "customer",
-                                            customer.name(),
-                                            "quantity",
-                                            2,
-                                            "price",
-                                            100,
-                                            "valueBeforeVat",
-                                            200,
-                                            "consumedQuantity",
-                                            consumed,
-                                            "remainingQuantity",
-                                            2 - consumed,
-                                            "preview",
-                                            previewButton))
-                            .toString(2),
-                    ".json");
-            Assert.assertTrue(
-                    cells.stream().anyMatch(c -> c.text().equals(customer.name())),
-                    "Rendered report must retain the selected owned customer");
-            ConcreteReservationReportAssertions.verify(
-                    cells,
-                    item.name(),
-                    new BigDecimal("2"),
-                    new BigDecimal("100"),
-                    BigDecimal.valueOf(consumed));
+            verify.accept(cells);
         } finally {
             for (String window : new HashSet<>(driver.getWindowHandles())) {
                 if (!previous.contains(window)) {
@@ -110,5 +82,46 @@ public final class ConcreteReservationReportTest extends ConcreteOwnedReportScen
             }
             driver.switchTo().window(original);
         }
+    }
+
+    private void verifySingle(
+            SalesTestData.Record reservation,
+            String previewButton,
+            int consumed,
+            List<Cell> cells) {
+        Allure.addAttachment(
+                "Owned concrete reservation report expectation",
+                "application/json",
+                new org.json.JSONObject(
+                                Map.of(
+                                        "reservationId",
+                                        reservation.id(),
+                                        "item",
+                                        item.name(),
+                                        "customer",
+                                        customer.name(),
+                                        "quantity",
+                                        2,
+                                        "price",
+                                        100,
+                                        "valueBeforeVat",
+                                        200,
+                                        "consumedQuantity",
+                                        consumed,
+                                        "remainingQuantity",
+                                        2 - consumed,
+                                        "preview",
+                                        previewButton))
+                        .toString(2),
+                ".json");
+        Assert.assertTrue(
+                cells.stream().anyMatch(c -> c.text().equals(customer.name())),
+                "Rendered report must retain the selected owned customer");
+        ConcreteReservationReportAssertions.verify(
+                cells,
+                item.name(),
+                new BigDecimal("2"),
+                new BigDecimal("100"),
+                BigDecimal.valueOf(consumed));
     }
 }

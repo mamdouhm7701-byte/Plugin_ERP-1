@@ -34,6 +34,33 @@ public final class StocktakingDraftPage extends ScreenPage {
     }
 
     public void confirmClosing() {
+        var picker = visibleElement(By.cssSelector(".modal.show .app-date-picker"));
+        var today = java.time.LocalDate.now();
+        picker.findElement(By.cssSelector(".app-date-picker__trigger")).click();
+        ready.until(
+                        d ->
+                                picker
+                                        .findElements(
+                                                By.cssSelector(
+                                                        ".app-date-picker__day:not(.is-outside)"))
+                                        .stream()
+                                        .filter(org.openqa.selenium.WebElement::isDisplayed)
+                                        .filter(org.openqa.selenium.WebElement::isEnabled)
+                                        .filter(
+                                                e ->
+                                                        Integer.toString(today.getDayOfMonth())
+                                                                .equals(e.getText().trim()))
+                                        .findFirst()
+                                        .orElse(null))
+                .click();
+        ready.until(
+                d ->
+                        today.toString()
+                                .equals(
+                                        picker.findElement(
+                                                        By.cssSelector(".app-date-picker__value"))
+                                                .getText()
+                                                .trim()));
         click(By.cssSelector(".modal.show button[data-action-type='save']"));
         confirm(true);
     }

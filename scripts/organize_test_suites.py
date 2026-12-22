@@ -23,6 +23,13 @@ modules = {"Plugin_ERP": ("basic-data", "البيانات الأساسية"), "P
            "HumanResourcesTest": ("hr", "شؤون الموظفين"), "SuiteSupport": ("policies", "قواعد البيزنس")}
 activities = {"Restaurant": "المطاعم", "Construction": "المقاولات", "Concrete": "الخرسانة", "CarShowroom": "معرض السيارات"}
 excluded = {
+    "CoverageTest.ConcreteMasterReviewTest": "مراجعة خرسانة داخلية بفرع مملوك وضريبة على الصافي. تُختار الطرق المحددة فقط في concrete-manual-review-testng.xml دون إعادة تشغيل الطرق الموروثة.",
+    "Invoice.ConcreteOperationsReviewTest": "مراجعة خرسانة داخلية بفرع مملوك وضريبة على الصافي. تُختار الطرق المحددة فقط في concrete-manual-review-testng.xml دون إعادة تشغيل الطرق الموروثة.",
+    "Invoice.ConcreteReservationReviewTest": "مراجعة خرسانة داخلية بفرع مملوك وضريبة على الصافي. تُختار الطرق المحددة فقط في concrete-manual-review-testng.xml دون إعادة تشغيل الطرق الموروثة.",
+    "Invoice.ConcreteReturnReviewTest": "مراجعة خرسانة داخلية بفرع مملوك وضريبة على الصافي. تُختار الطرق المحددة فقط في concrete-manual-review-testng.xml دون إعادة تشغيل الطرق الموروثة.",
+    "Invoice.ConcreteSalesReviewTest": "مراجعة خرسانة داخلية بفرع مملوك وضريبة على الصافي. تُختار الطرق المحددة فقط في concrete-manual-review-testng.xml دون إعادة تشغيل الطرق الموروثة.",
+    "SpecialSalesTest.ConcreteReceiptReviewTest": "مراجعة خرسانة داخلية بفرع مملوك وضريبة على الصافي. تُختار الطرق المحددة فقط في concrete-manual-review-testng.xml دون إعادة تشغيل الطرق الموروثة.",
+    "StoreTest.ConcreteWarehouseReviewTest": "مراجعة خرسانة داخلية بفرع مملوك وضريبة على الصافي. تُختار الطرق المحددة فقط في concrete-manual-review-testng.xml دون إعادة تشغيل الطرق الموروثة.",
     "Invoice.InvoiceTest": "مدخل توافق قديم؛ الحالات الأساسية موجودة في SalesInvoiceCoverageTest.",
     "Invoice.SalesInvoiceTestCases": "مدخل توافق قديم؛ الحالات الأساسية موجودة في SalesInvoiceCoverageTest.",
     "Purches.PurchesBillsTest": "مدخل توافق قديم؛ الحالات الأساسية موجودة في PurchaseInvoiceCoverageTest.",
@@ -92,6 +99,8 @@ for item in source:
     short = name.split(".")[-1]
     module, module_ar = modules.get(name.split(".")[0], ("settings", "الإعدادات والصلاحيات"))
     acts = scope(name)
+    if short == "AccountPostingTest":
+        module, module_ar = "accounting", "الحسابات العامة"
     if short in ("AccountGroupsCoverageTest", "AccountGroupListValuesTest", "AccountGroupFilterValuesTest"): module,module_ar="basic-data","البيانات الأساسية"
     if short in ("ChartOfAccountsCoverageTest", "AccountTableValuesTest", "AccountTreeValuesTest", "CostCentersCoverageTest"): module,module_ar="accounting","الحسابات العامة"
     if short.startswith("MediatorSystem"): module,module_ar="dealers","المتعاملون"
@@ -187,6 +196,8 @@ for item in source:
     if short=="RestaurantAdditionalTaxReportContentTest": rule["taxes"]=["NetBased","PriceIncluded"]
     if short=="CarShowroomReportContentTest": rule["taxes"]=["NetBased"]
     if short in ("SelectedBranchSalesPolicyTest","SelectedRestaurantPolicyTest","BusinessProfileVerificationTest","ActivityMasterLifecycleTest","ActivitySpecificScreenAccessTest"): rule["profile"]=True
+    if short in ("AccountPostingTest", "StocktakingAccountingTest"):
+        rule.update(activities=["Public"], profile=True)
     rules[name]=rule
     (all_hr if item["hr"] else all_erp)[name]=methods
 
@@ -357,6 +368,12 @@ screen_labels = {
 for key, label in screen_labels.items():
     if key in groups:
         groups[key]["label"] = label
+
+posting = groups.get("modules/accounting/account-posting-testng.xml")
+if posting:
+    posting["label"] = "الترحيل إلى الحسابات وإلغاء الترحيل"
+    posting["activities"] = ["Public"]
+    posting["classes"]["Invoice.StocktakingAccountingTest"] = all_erp["Invoice.StocktakingAccountingTest"]
 
 aggregates=defaultdict(dict)
 for key,g in sorted(groups.items()):

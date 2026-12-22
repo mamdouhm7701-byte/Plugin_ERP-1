@@ -9,6 +9,9 @@
         <classes>
             <class name="Invoice.ConcreteBlockSystemTest">
                 <methods>
+                    <include name="blockFlagIsIsolatedBetweenConcreteBranches" />
+                    <include name="blockInvoiceSelectsOnlySecondProjectOrder" />
+                    <include name="blockReviewSelectsOnlyFirstItemOrder" />
                     <include name="concreteBranchFormShowsUncheckedBlockSystemFlag" />
                     <include name="defaultConcreteInvoiceUsesDeliveryOrders" />
                     <include name="enabledBlockSystemRejectsExchangeSaveWithoutCustomer" />

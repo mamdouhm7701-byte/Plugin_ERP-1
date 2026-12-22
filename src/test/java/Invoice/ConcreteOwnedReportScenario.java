@@ -18,9 +18,17 @@ abstract class ConcreteOwnedReportScenario extends SalesScenarioTest {
     protected static final String ENDPOINT = "ItemTransactions-Reservations";
     protected String captureEndpoint = ENDPOINT;
 
+    protected void nextConcreteDocument() {
+        marker = "QA-SL-" + UUID.randomUUID().toString().substring(0, 12);
+    }
+
     protected void prepareReservationReferences() {}
 
     protected void selectReservationReferences() {}
+
+    protected void configureReservationItem(Map<String, Object> values) {}
+
+    protected void configureReservationLine() {}
 
     protected void selectDeliveryReferences() {}
 
@@ -30,6 +38,29 @@ abstract class ConcreteOwnedReportScenario extends SalesScenarioTest {
 
     protected void saveOwnedDelivery(SalesTestData.Record reservation, String quantity) {
         BigDecimal stockBefore = number(data.balance(item, 1));
+        prepareOwnedDelivery(reservation, quantity);
+        var ready = new WebDriverWait(driver, Duration.ofSeconds(35));
+        page.slSave(false);
+        ready.until(
+                d -> {
+                    data.rememberAttempts(page.slAttempts(), page.slSaves(), marker);
+                    return !page.slSaves().isEmpty();
+                });
+        page.slSettled();
+        var stored = data.read(capture().getLast());
+        Assert.assertEquals(stored.get("sourceTransactionId"), reservation.id());
+        Assert.assertEquals(firstLine(stored).get("itemId"), item.id());
+        sameNumber(firstLine(stored).get("quantity"), quantity);
+        ready.until(
+                d ->
+                        number(data.balance(item, 1))
+                                        .compareTo(stockBefore.subtract(new BigDecimal(quantity)))
+                                == 0);
+        page.slDismiss();
+    }
+
+    protected void prepareOwnedDelivery(SalesTestData.Record reservation, String quantity) {
+        nextConcreteDocument();
         captureEndpoint = "ConcreteDelivery";
         page.slOpen("concrete-exchange-order/new");
         driver.navigate().refresh();
@@ -73,32 +104,19 @@ abstract class ConcreteOwnedReportScenario extends SalesScenarioTest {
                 .sendKeys(Keys.chord(Keys.CONTROL, "a"), quantity, Keys.TAB);
         selectDeliveryReferences();
         page.slNotes(marker);
-        page.slSave(false);
-        ready.until(
-                d -> {
-                    data.rememberAttempts(page.slAttempts(), page.slSaves(), marker);
-                    return !page.slSaves().isEmpty();
-                });
-        page.slSettled();
-        var stored = data.read(capture().getLast());
-        Assert.assertEquals(stored.get("sourceTransactionId"), reservation.id());
-        Assert.assertEquals(firstLine(stored).get("itemId"), item.id());
-        sameNumber(firstLine(stored).get("quantity"), quantity);
-        ready.until(
-                d ->
-                        number(data.balance(item, 1))
-                                        .compareTo(stockBefore.subtract(new BigDecimal(quantity)))
-                                == 0);
-        page.slDismiss();
     }
 
     protected SalesTestData.Record saveOwnedReservation() {
+        return saveOwnedReservation("concrete-report-item", "2");
+    }
+
+    protected SalesTestData.Record saveOwnedReservation(String itemKey, String quantity) {
+        var base = new BigDecimal(quantity).multiply(new BigDecimal("100")).toPlainString();
+        nextConcreteDocument();
         captureEndpoint = ENDPOINT;
-        item =
-                data.fixture(
-                        "concrete-report-item",
-                        "Items",
-                        TestSupport.PolicyItemRecipe.create(data.itemValues(), "100", false));
+        var values = TestSupport.PolicyItemRecipe.create(data.itemValues(), "100", false);
+        configureReservationItem(values);
+        item = data.fixture(itemKey, "Items", values);
         customer = data.customer();
         agent = data.agent();
         prepareReservationReferences();
@@ -117,8 +135,10 @@ abstract class ConcreteOwnedReportScenario extends SalesScenarioTest {
         selectReservationReferences();
         page.slNotes(marker);
         add(item, "picker");
-        page.slQuantity(item.name(), "2");
-        page.slWaitNet("230");
+        configureReservationLine();
+        page.slQuantity(item.name(), quantity);
+        var net = TestSupport.SalesTaxProfile.capture(driver).net(base, false);
+        page.slWaitNet(net);
         page.slSave(false);
         new WebDriverWait(driver, Duration.ofSeconds(45))
                 .until(
@@ -131,8 +151,8 @@ abstract class ConcreteOwnedReportScenario extends SalesScenarioTest {
         var stored = data.read(saved);
         Assert.assertEquals(stored.get("dealerId"), customer.id());
         Assert.assertEquals(firstLine(stored).get("itemId"), item.id());
-        sameNumber(firstLine(stored).get("quantity"), "2");
-        TestSupport.DecimalAmountAssertions.amount(stored.get("net"), "230");
+        sameNumber(firstLine(stored).get("quantity"), quantity);
+        TestSupport.DecimalAmountAssertions.amount(stored.get("net"), net);
         page.slDismiss();
         return saved;
     }

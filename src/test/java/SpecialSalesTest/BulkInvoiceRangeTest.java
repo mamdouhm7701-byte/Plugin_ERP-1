@@ -10,15 +10,15 @@ import java.time.*;
 import java.util.*;
 import org.testng.Assert;
 
-public final class BulkInvoiceRangeTest extends SpecialSalesScenario {
+public class BulkInvoiceRangeTest extends SpecialSalesScenario {
     @Override
     protected SpecialSalesPage createPage() {
         return new PointOfSalePage(driver);
     }
 
-    private record Source(String code, BigDecimal sales, BigDecimal tax) {}
+    protected record Source(Object id, String code, BigDecimal sales, BigDecimal tax) {}
 
-    private Source source(int quantity, LocalDate day) {
+    protected Source source(int quantity, LocalDate day) {
         var payment = data.payment();
         restartPage();
         add();
@@ -57,7 +57,8 @@ public final class BulkInvoiceRangeTest extends SpecialSalesScenario {
                 saved.get("transactionDate").toString().substring(0, 10), day.toString());
         number(saved.get("net"), net);
         number(saved.get("totalTaxes"), expected.getTax().toPlainString());
-        return new Source(saved.get("code").toString(), expected.getNet(), expected.getTax());
+        return new Source(
+                source.id(), saved.get("code").toString(), expected.getNet(), expected.getTax());
     }
 
     private void check(BulkInvoicePreviewPage report, Source... sources) {

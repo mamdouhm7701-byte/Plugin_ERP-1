@@ -23,6 +23,11 @@ public final class StocktakingAccountingTest extends SalesScenarioTest {
     @Test
     public void postedSaleMatchesIndependentPeriodicOrContinuousJournal() throws Exception {
         var profile = BranchProfiles.selected().orElseThrow();
+        String manualId =
+                profile.expected().stocktakingMethod() == BranchPolicies.StocktakingMethod.PERIODIC
+                        ? "ERP-1718"
+                        : "ERP-1733";
+        Allure.parameter("Manual case", manualId);
         Assert.assertEquals(profile.expected().activityType(), BranchPolicies.ActivityType.PUBLIC);
         prepare("Credit");
         String price =
@@ -157,13 +162,24 @@ public final class StocktakingAccountingTest extends SalesScenarioTest {
                                     false),
                             profile.expected().stocktakingMethod(),
                             accounts);
-            reconcilePostedSource(source, stored.get("code").toString(), expected);
+            var comparison =
+                    data.seedInvoice(2, "Sales", java.time.LocalDate.now().toString(), "1", "0");
+            var other = data.read(comparison);
+            Assert.assertEquals(other.get("isPosted"), false);
+            Assert.assertNotEquals(other.get("code"), stored.get("code"));
+            Assert.assertEquals(stored.get("isPosted"), false);
+            reconcilePostedSource(source, comparison, stored.get("code").toString(), expected);
+            Assert.assertEquals(data.read(source).get("isPosted"), false);
+            Assert.assertEquals(data.read(comparison).get("isPosted"), false);
             sameNumber(data.balance(item, 1), "998");
         }
     }
 
     private void reconcilePostedSource(
-            SalesTestData.Record source, String code, Map<String, BigDecimal> expected)
+            SalesTestData.Record source,
+            SalesTestData.Record comparison,
+            String code,
+            Map<String, BigDecimal> expected)
             throws Exception {
         var screen = new ScreenPage(driver);
         screen.open("post-vouchers", "الترحيل الي الحسابات");
@@ -173,23 +189,24 @@ public final class StocktakingAccountingTest extends SalesScenarioTest {
         VueComponentAccess.execute(
                 driver,
                 """
-            const store=erpVue.root().$store,dispatch=store.dispatch.bind(store),code=String(arguments[0]);
-            window.__ownedPostingEvidence=[];
-            store.dispatch=function(action,payload,...rest){
-              const posting=action==='app/create'&&['Posting/post','Posting/unPost'].includes(payload?.url);
-              if(posting){
-                const d=payload.data;
-                if(String(d.fromCode)!==code||String(d.toCode)!==code||d.includeSales!==true||
-                  Object.entries(d).some(([k,v])=>k.startsWith('include')&&k!=='includeSales'&&v===true))
-                  throw Error('Refusing posting outside the exact owned sales code');
-              }
-              if(!posting)return dispatch(action,payload,...rest);
-              const record={url:payload.url,request:JSON.parse(JSON.stringify(payload.data))};
-              window.__ownedPostingEvidence.push(record);
-              return dispatch(action,payload,...rest).then(result=>{record.result=result?.data??result;return result})
-                .catch(error=>{record.error=error?.response?.data||error?.data||String(error);throw error});
-            };
-            """,
+                const store=erpVue.root().$store,previous=store.dispatch,dispatch=previous.bind(store),code=String(arguments[0]);
+                window.__ownedPostingEvidence=[];
+                const guard=store.dispatch=function(action,payload,...rest){
+                  const posting=action==='app/create'&&['Posting/post','Posting/unPost'].includes(payload?.url);
+                  if(posting){
+                    const d=payload.data;
+                    if(String(d.fromCode)!==code||String(d.toCode)!==code||d.includeSales!==true||
+                      Object.entries(d).some(([k,v])=>k.startsWith('include')&&k!=='includeSales'&&v===true))
+                      throw Error('Refusing posting outside the exact owned sales code');
+                  }
+                  if(!posting)return dispatch(action,payload,...rest);
+                  const record={url:payload.url,request:JSON.parse(JSON.stringify(payload.data))};
+                  window.__ownedPostingEvidence.push(record);
+                  return dispatch(action,payload,...rest).then(result=>{record.result=result?.data??result;return result})
+                    .catch(error=>{record.error=error?.response?.data||error?.data||String(error);throw error});
+                };
+                window.__releaseSaleJournal=()=>{if(store.dispatch===guard)store.dispatch=previous;};
+                """,
                 code);
         var session = new FixtureSession(driver);
         Path journal = Path.of("target/posting-recovery", "source-" + source.id() + ".json");
@@ -226,13 +243,15 @@ public final class StocktakingAccountingTest extends SalesScenarioTest {
                 var candidate = (Map<?, ?>) row;
                 if (!"Sales".equals(candidate.get("sourceTransactionType"))) continue;
                 var detail = data.lookup("Vouchers/" + candidate.get("id"));
+                Assert.assertNotEquals(detail.get("sourceTransactionId"), comparison.id());
                 if (source.id().equals(detail.get("sourceTransactionId")))
                     ownedVouchers.add(detail);
             }
             Assert.assertEquals(
                     ownedVouchers.size(),
                     1,
-                    "Expected one persisted voucher for the exact owned source; recovery journal retained");
+                    "Expected one persisted voucher for the exact owned source; recovery journal"
+                            + " retained");
             FixtureJournals.write(
                     journal,
                     ownedVouchers.stream()
@@ -278,6 +297,7 @@ public final class StocktakingAccountingTest extends SalesScenarioTest {
                                                             number(v.get("debit")),
                                                             number(v.get("credit"))))
                                     .toList();
+            Assert.assertEquals(data.read(comparison).get("isPosted"), false);
             OwnedPostingReconciliation.verify(source.id().toString(), expected, entries);
         } finally {
             Allure.addAttachment(
@@ -327,6 +347,7 @@ public final class StocktakingAccountingTest extends SalesScenarioTest {
                 }
                 FixtureJournals.write(journal, List.of());
             }
+            VueComponentAccess.execute(driver, "window.__releaseSaleJournal?.();");
         }
     }
 
@@ -339,9 +360,9 @@ public final class StocktakingAccountingTest extends SalesScenarioTest {
                                     VueComponentAccess.execute(
                                             d,
                                             """
-                        const e=(window.__ownedPostingEvidence||[]).at(-1);
-                        return e?.url===arguments[0]?(e.error??null):null;
-                        """,
+                                            const e=(window.__ownedPostingEvidence||[]).at(-1);
+                                            return e?.url===arguments[0]?(e.error??null):null;
+                                            """,
                                             expected ? "Posting/post" : "Posting/unPost");
                             if (error != null)
                                 throw new AssertionError(

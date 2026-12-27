@@ -36,6 +36,7 @@ export const initial = {
   masterBrowseScope: "class",
   purchaseFilterScope: "case",
   parallelActivityMasters: false,
+  cleanUpTestData: true,
   rerunSource: "",
   rerunMethods: [] as string[],
 };
@@ -128,6 +129,9 @@ export type RunState = {
   historyWarning?: string;
   cleanupOpen?: boolean;
   branchLifecycle?: { status?: string; label?: string; hold?: boolean };
+  cleanupEnabled?: boolean;
+  retainedByUser?: boolean;
+  cleanupMillis?: number;
   savedGitHubActive?: boolean;
   savedSnapshot?: boolean;
   seconds?: number;
@@ -162,3 +166,7 @@ export const phaseHelp: Record<Phase, string> = {
   blocked:
     "التشغيل توقف قبل تأكيد اكتمال التنضيف. راجع سجل الخطوات والتقرير لو متاح، وبقايا البيانات من أداة التنضيف الحالية.",
 };
+
+export function supportsRetention(suite: string) {
+  return /^(?:suites\/(?:business|modules|hr)\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+|(?:suites\/levels\/)?(?:smoke|sanity|e2e|regression))-testng\.xml$/.test(suite);
+}

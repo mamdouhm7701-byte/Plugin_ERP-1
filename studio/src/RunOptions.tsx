@@ -1,3 +1,4 @@
+import { supportsRetention } from "./studioModel";
 /* شرح الملف: يشرح إعدادات الحساب والضريبة والخصم والجرد والمتصفحات ويعرض الاختيارات المناسبة للتشغيل. */
 import type { Selection, Options } from "./studioModel";
 import { activities, taxes, discounts, inventory } from "./studioModel";
@@ -255,6 +256,14 @@ export function RunOptions({
               hint="يسمح للمشغّل يقلل عدد المتصفحات لو موارد الجهاز مش كفاية."
               checked={form.resourceProtection}
               onChange={(value) => update("resourceProtection", value)}
+            />
+          )}
+          {supportsRetention(form.suite) && (
+            <Switch
+              label="Clean up test data"
+              hint="مفعّل افتراضيًا. لو قفلته، الاختبارات هتنشئ البيانات وتنفّذ التحقق وتسيب البيانات والفرع من غير حذف تلقائي."
+              checked={form.cleanUpTestData}
+              onChange={(value) => update("cleanUpTestData", value)}
             />
           )}
           {!remote && (

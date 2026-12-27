@@ -13,7 +13,19 @@ record DesktopGitHubRequest(
         String suitePath,
         DesktopRunDraft draft,
         boolean sendMail,
-        boolean recordVideo) {
+        boolean recordVideo,
+        boolean retainTestData) {
+    DesktopGitHubRequest(
+            String repository,
+            String branch,
+            String runner,
+            String suitePath,
+            DesktopRunDraft draft,
+            boolean sendMail,
+            boolean recordVideo) {
+        this(repository, branch, runner, suitePath, draft, sendMail, recordVideo, false);
+    }
+
     DesktopGitHubRequest(
             String repository,
             String branch,
@@ -99,6 +111,7 @@ record DesktopGitHubRequest(
                         .put("browsers", Integer.toString(draft.workers()))
                         .put("runner", runner);
         if (sendMail) inputs.put("send_mail", true);
+        if (retainTestData) inputs.put("retain_test_data", true);
         if (recordVideo) inputs.put("record_video", true);
         return new JSONObject().put("ref", branch).put("inputs", inputs);
     }

@@ -167,6 +167,7 @@ public final class GitHubBusinessRun {
                     "GitHub mail requires REPORT_MAIL_USERNAME, REPORT_MAIL_PASSWORD and"
                             + " REPORT_MAIL_TO secrets");
         var choice = selection(System.getenv());
+        boolean retain = options.optBoolean("retain_test_data", false);
         Plugin_ERP.Util.FixtureSharingSettings.sharedSalesBrowse();
         System.setProperty("erp.run.evidence.output", output.toAbsolutePath().toString());
         var timing =
@@ -177,9 +178,14 @@ public final class GitHubBusinessRun {
         Files.createDirectories(output);
         var saved =
                 DesktopRunProcess.request(choice)
+                        .put("cleanUpTestData", !retain)
                         .put("sendMail", options.optBoolean("send_mail"))
                         .put("recordVideo", options.optBoolean("record_video"));
         Files.writeString(output.resolve("request.json"), saved.toString(2));
+        TestSupport.RunCleanupPolicy.install(saved);
+        if (retain && !TestSupport.RunCleanupPolicy.retainOwnedFixtures())
+            throw new IllegalArgumentException("Retention unsupported for this suite");
+        var retained = new java.util.concurrent.atomic.AtomicBoolean();
         var created = new java.util.concurrent.atomic.AtomicBoolean();
         var cleaned = new java.util.concurrent.atomic.AtomicBoolean();
         var progress = new GitHubRunProgress();
@@ -205,6 +211,14 @@ public final class GitHubBusinessRun {
                     void confirmedBranchCreated(BranchProfile profile) {
                         created.set(true);
                         super.confirmedBranchCreated(profile);
+                    }
+
+                    @Override
+                    void retainOwnedBranch(BranchProfile profile, Path folder) throws Exception {
+                        progress.phase("تسجيل الاحتفاظ بفرع التجربة وبياناته");
+                        super.retainOwnedBranch(profile, folder);
+                        retained.set(true);
+                        progress.phase("تم الاحتفاظ بالفرع والبيانات");
                     }
 
                     @Override
@@ -240,7 +254,8 @@ public final class GitHubBusinessRun {
                             + failure.getClass().getSimpleName()
                             + "; preserve reports and recovery journals.");
         } finally {
-            progress.phase("إنهاء التشغيل والتحقق من التنظيف");
+            progress.phase(
+                    retain ? "إنهاء التشغيل وتسجيل الاحتفاظ" : "إنهاء التشغيل والتحقق من التنظيف");
             try {
                 listener.onExecutionFinish();
             } catch (Exception | AssertionError failure) {
@@ -263,7 +278,7 @@ public final class GitHubBusinessRun {
                     completionExit(
                             exit,
                             created.get(),
-                            cleaned.get(),
+                            cleaned.get() || retained.get(),
                             Plugin_ERP.Util.RunEnvironmentGate.current().block().isPresent());
             Files.writeString(
                     output.resolve("completion.json"),
@@ -275,6 +290,8 @@ public final class GitHubBusinessRun {
                                             exit == 0,
                                             "branchCreated",
                                             created.get(),
+                                            "retainedByUser",
+                                            retained.get(),
                                             "cleaned",
                                             cleaned.get()))
                             .toString(2));

@@ -311,6 +311,12 @@ final class HrTestData implements AutoCloseable {
                 }
         }
         persist();
+        if (TestSupport.RunCleanupPolicy.retainOwnedFixtures()) {
+            // Keep the same owners so later scenarios append to the same class journals.
+            if (payrolls != null) payrolls.close();
+            if (movements != null) movements.close();
+            return;
+        }
         if (payrolls != null) {
             payrolls.close();
             payrolls = null;

@@ -1,6 +1,4 @@
-/* شرح الملف: تنفيذ جولة واحدة من فحص الثبات بفرع جديد يحمل نفس اختيارات النشاط والتننت.
- * فائدته: ينظف الفرع بالمسار المعتاد ويسجل عدد المتصفحات الفعلي دون خلط الجولات.
- */
+/* شرح الملف: تنفيذ جولة ثبات بفرع جديد، مع تنظيف الفرع بالمسار المعتاد وتسجيل المتصفحات دون خلط الجولات. */
 package SuiteSupport;
 
 import Plugin_ERP.BranchProfiles.*;
@@ -30,6 +28,7 @@ public final class BusinessStabilityChild {
             System.setProperty(
                     "erp.studio.stop.file", output.resolve(StudioStopControl.FILE).toString());
         var values = new JSONObject(Files.readString(request));
+        TestSupport.RunCleanupPolicy.install(values);
         boolean costV2 = RunCodeFingerprint.isCostV2Level(values.optString("level"));
         if (costV2) {
             System.setProperty("costv2.localOnly", "true");
@@ -315,7 +314,11 @@ public final class BusinessStabilityChild {
                                     .reporting()) {
                 Plugin_ERP.Util.Allur.RunFailureOverview.generate();
             }
-            if (!StudioStopControl.stopOnly()) System.out.println("[Studio] cleanup");
+            if (!StudioStopControl.stopOnly())
+                System.out.println(
+                        TestSupport.RunCleanupPolicy.retainOwnedFixtures()
+                                ? "[Studio] retain"
+                                : "[Studio] cleanup");
         }
     }
 

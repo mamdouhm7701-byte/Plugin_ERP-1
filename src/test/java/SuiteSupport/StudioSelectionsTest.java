@@ -9,6 +9,32 @@ import org.testng.annotations.Test;
 
 public final class StudioSelectionsTest {
     @org.testng.annotations.Test
+    public void everyLocalCatalogSuiteSupportsExplicitRetention() {
+        var catalog = StudioSelections.catalog(java.nio.file.Path.of(""));
+        org.testng.Assert.assertTrue(catalog.length() > 0);
+        String level = System.getProperty(TestSupport.RunCleanupPolicy.LEVEL);
+        String enabled = System.getProperty(TestSupport.RunCleanupPolicy.ENABLED);
+        try {
+            for (int i = 0; i < catalog.length(); i++) {
+                String path = catalog.getJSONObject(i).getString("path");
+                var request = new org.json.JSONObject().put("level", "XML:" + path);
+                TestSupport.RunCleanupPolicy.install(request);
+                org.testng.Assert.assertTrue(TestSupport.RunCleanupPolicy.cleanupEnabled(), path);
+                TestSupport.RunCleanupPolicy.install(request.put("cleanUpTestData", false));
+                org.testng.Assert.assertTrue(
+                        TestSupport.RunCleanupPolicy.retainOwnedFixtures(), path);
+                TestSupport.RunCleanupPolicy.install(request.put("cleanUpTestData", true));
+                org.testng.Assert.assertTrue(TestSupport.RunCleanupPolicy.cleanupEnabled(), path);
+            }
+        } finally {
+            if (level == null) System.clearProperty(TestSupport.RunCleanupPolicy.LEVEL);
+            else System.setProperty(TestSupport.RunCleanupPolicy.LEVEL, level);
+            if (enabled == null) System.clearProperty(TestSupport.RunCleanupPolicy.ENABLED);
+            else System.setProperty(TestSupport.RunCleanupPolicy.ENABLED, enabled);
+        }
+    }
+
+    @org.testng.annotations.Test
     public void formerRootSelectionsResolveToExistingOrganizedFiles() throws Exception {
         var project = java.nio.file.Path.of("");
         var aliases =

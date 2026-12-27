@@ -31,6 +31,7 @@ export function RunMonitor({
 }) {
   const github = run.mode === "github";
   const allureReady = github ? Boolean(run.runId && !run.active) : Boolean(run.allureRunId);
+  const retaining = run.cleanupEnabled === false && run.phase !== "stopped-only";
   const hasCounts = run.phase !== "idle" && (run.mode !== "github" || run.countsAvailable);
   const passed = run.passed ?? 0;
   const failed = run.failed ?? 0;
@@ -59,12 +60,26 @@ export function RunMonitor({
           <h1>{reportsOnly ? "تقارير التشغيل" : "المراقبة المباشرة"}</h1>
           <p>{run.mode === "github" ? "متابعة GitHub Actions" : "متابعة التشغيل على جهازك"}</p>
         </div>
-        <span className="badge">{phases[run.phase]}</span>
+        <span className="badge">{retaining && run.phase === "cleanup" ? "حفظ البيانات" : phases[run.phase]}</span>
       </section>
       {run.branchLifecycle?.label && (
         <div className="phase-help" role="status">
           <p>{run.branchLifecycle.label}
             {run.branchLifecycle.hold ? " — الفرع محجوز لحين حل البيانات المعلقة." : ""}
+          </p>
+        </div>
+      )}
+      {run.cleanupEnabled !== undefined && (
+        <div className="phase-help" role="status">
+          <p>
+            تنضيف بيانات التجربة: {run.cleanupEnabled ? "مفعّل" : "مقفول"}
+            {run.retainedByUser ? " — البيانات محفوظة عمدًا وليست فشل اختبار" : ""}
+            {run.cleanupMillis !== undefined && run.cleanupMillis >= 0
+              ? ` — مدة خطوة ${retaining ? "الاحتفاظ" : "التنضيف"} ${run.cleanupMillis} مللي ثانية`
+              : ""}
+            {run.branchLifecycle?.status === "RECOVERY_REQUIRED"
+              ? " — فيه فشل تنضيف حقيقي يحتاج مراجعة"
+              : ""}
           </p>
         </div>
       )}
@@ -86,7 +101,7 @@ export function RunMonitor({
                   : run.active
                     ? "المتابعة بتتحدث تلقائيًا. افتح تشغيل GitHub لمراجعة اللوج الكامل والتقارير والملفات."
                     : "GitHub أنهى التشغيل. افتح رابط الرن لمراجعة النتيجة والملفات."
-                : run.problem || phaseHelp[run.phase]}
+                : run.problem || (retaining && run.phase === "cleanup" ? "جاري تسجيل الاحتفاظ بالفرع والبيانات من غير حذف." : run.retainedByUser ? "تم الاحتفاظ بالفرع والبيانات." : phaseHelp[run.phase])}
             </p>
             {run.phase === "idle" && (
               <button className="secondary" onClick={onSetup}>
@@ -96,7 +111,7 @@ export function RunMonitor({
           </div>
           {run.mode !== "github" && (
             <ol className="timeline" aria-label="مراحل التشغيل">
-              {["التجهيز", "الاختبارات", "التنضيف", "النهاية"].map((name, i) => (
+              {["التجهيز", "الاختبارات", retaining ? "حفظ البيانات" : "التنضيف", "النهاية"].map((name, i) => (
                 <li
                   key={name}
                   className={i === stage ? "current" : i < stage ? "done" : ""}
@@ -135,7 +150,7 @@ export function RunMonitor({
               ? "التقرير وملفات التشغيل موجودين داخل صفحة الرن بعد رفعهم. تقدر تفتح الصفحة أثناء التنفيذ."
               : run.reportReady
                 ? run.phase === "cleanup"
-                  ? "التقرير جاهز، والتنضيف لسه شغال."
+                  ? retaining ? "التقرير جاهز، وجاري تسجيل الاحتفاظ بالبيانات." : "التقرير جاهز، والتنضيف لسه شغال."
                   : run.active
                     ? "التقرير جاهز بالنتائج المسجلة لحد دلوقتي؛ التشغيل لسه ما انتهيش."
                     : "ملخص الحالات والفروقات المسجلة جاهز."
@@ -164,8 +179,8 @@ export function RunMonitor({
                 ? "تقرير آخر تشغيل محلي مكتمل ومحفوظ على جهازك."
                 : run.active
                   ? run.allureRunId
-                    ? "تقدر تفتحه دلوقتي. دي نسخة من النتائج المسجلة وقت الفتح؛ افتحه تاني بعد انتهاء التنضيف لمراجعة التقرير النهائي."
-                    : "تقرير Allure هيتاح مع أول نتيجة مسجلة، من غير انتظار انتهاء التنضيف."
+                    ? "تقدر تفتحه دلوقتي. دي نسخة من النتائج المسجلة وقت الفتح؛ افتحه تاني بعد انتهاء التشغيل لمراجعة التقرير النهائي."
+                    : "تقرير Allure هيتاح مع أول نتيجة مسجلة، من غير انتظار انتهاء التشغيل."
                   : "افتح تقرير Allure بتفاصيل الاختبارات والمرفقات."}
           </p>
         </div>

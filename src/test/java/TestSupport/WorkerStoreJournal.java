@@ -191,7 +191,8 @@ public final class WorkerStoreJournal {
                 Path file = path(project, dependency.module() + "-" + kind, dependency.suffix());
                 if (!Files.exists(file)) continue;
                 try {
-                    if (!new JSONArray(FixtureJournals.read(file)).isEmpty())
+                    if (!new JSONArray(FixtureJournals.read(file)).isEmpty()
+                            && !RunCleanupPolicy.retainOwnedFixtures())
                         throw new IllegalStateException(
                                 "Worker store retained: pending "
                                         + dependency.module()

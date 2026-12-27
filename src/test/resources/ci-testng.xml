@@ -97,6 +97,7 @@
             <class name="TestSupport.FixtureRecoveryJournalTest"/>
             <class name="TestSupport.FixtureAttemptCaptureTest"/>
             <class name="TestSupport.FixtureCleanupTest"/>
+            <class name="TestSupport.RunCleanupPolicyTest"/>
             <class name="TestSupport.FixtureCleanupTimingTest"/>
             <class name="TestSupport.FixtureAccountPoolTest"/>
             <class name="Invoice.SalesAccountReuseTest"/>
@@ -124,6 +125,7 @@
             <class name="Invoice.ConcreteInvoiceSelectionTest"/>
             <class name="Plugin_ERP.BranchProfiles.BusinessRunRequestTest"/>
             <class name="SuiteSupport.BusinessRunListenerTest"/>
+            <class name="SuiteSupport.RunOwnedFixtureRetentionTest"/>
             <class name="SuiteSupport.BusinessActivityPlanTest"/>
             <class name="SuiteSupport.BusinessLevelContractsTest"/>
             <class name="SuiteSupport.BusinessRunTargetTest"/>

@@ -89,6 +89,7 @@ final class HrPayrollTestData implements AutoCloseable {
                 throw new AssertionError("طلب راتب API غير محسوم؛ نحتفظ بسجله");
             entry.put("salaryIds", salaries.stream().map(r -> r.get("id")).toList());
             FixtureJournals.write(journal, entries);
+            if (TestSupport.RunCleanupPolicy.retainOwnedFixtures()) continue;
             for (var salary : salaries) {
                 if (Boolean.TRUE.equals(salary.get("isPosted")))
                     throw new AssertionError("راتب التجربة مرحل؛ لن نحذفه تلقائيًا");
@@ -116,6 +117,6 @@ final class HrPayrollTestData implements AutoCloseable {
             entry.put("status", "DELETED");
             FixtureJournals.write(journal, entries);
         }
-        Files.deleteIfExists(journal);
+        if (TestSupport.RunCleanupPolicy.cleanupEnabled()) Files.deleteIfExists(journal);
     }
 }

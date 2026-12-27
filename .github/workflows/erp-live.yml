@@ -69,6 +69,10 @@ on:
         type: choice
         options: [hosted, self-hosted]
         default: hosted
+      retain_test_data:
+        description: 'عدم التنضيف — احتفظ بفرع التجربة وبياناته بعد التشغيل (لا يشمل Cost V2)'
+        type: boolean
+        default: false
       send_mail:
         description: 'إرسال التقرير على Gmail بعد التشغيل للمستلمين المضبوطين في الأسرار'
         type: boolean

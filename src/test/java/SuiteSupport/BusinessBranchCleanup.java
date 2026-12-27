@@ -35,6 +35,11 @@ final class BusinessBranchCleanup {
     }
 
     static List<String> pendingRecoveryFiles(Path project, String branchId) throws Exception {
+        return journalFilesSince(project, branchId, Long.MIN_VALUE);
+    }
+
+    static List<String> journalFilesSince(Path project, String branchId, long since)
+            throws Exception {
         var pending = new ArrayList<String>();
         Path target = project.resolve("target");
         if (!Files.isDirectory(target)) return pending;
@@ -60,8 +65,16 @@ final class BusinessBranchCleanup {
                                                                     "inventory-audit-masters")
                                                             .contains(p.getFileName().toString()))
                             .toList()) {
-                try (var files = Files.list(directory)) {
-                    for (var file : files.filter(p -> p.toString().endsWith(".json")).toList()) {
+                try (var files =
+                        Files.find(
+                                directory,
+                                1,
+                                (p, attributes) ->
+                                        p.toString().endsWith(".json")
+                                                && (attributes.isSymbolicLink()
+                                                        || attributes.lastModifiedTime().toMillis()
+                                                                >= since))) {
+                    for (var file : files.toList()) {
                         String text = Files.readString(file);
                         var rows = new JSONArray(text);
                         if (!rows.isEmpty() && text.contains(branchId))

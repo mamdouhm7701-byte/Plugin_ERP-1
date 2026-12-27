@@ -66,13 +66,18 @@ final class StudioSmokeRun {
         stopRequested = true;
         pauseRequested = false;
         if (phase.equals("cleanup")) {
-            current = "تم طلب الإيقاف؛ بنكمّل التنضيف ومش هنبدأ جولات جديدة";
+            current =
+                    options.cleanUpTestData()
+                            ? "تم طلب الإيقاف؛ بنكمّل التنضيف ومش هنبدأ جولات جديدة"
+                            : "جاري تسجيل الاحتفاظ بالبيانات وإيقاف الجولات التالية";
         } else {
             phase = "stopping";
             current =
                     stopOnly
                             ? "تم طلب الإيقاف فقط. بنستنى الخطوات الجارية تخلص"
-                            : "تم طلب الإيقاف؛ بنستنى الحالة الجارية وبعدها ننضف بيانات التجربة";
+                            : options.cleanUpTestData()
+                                    ? "تم طلب الإيقاف؛ بنستنى الحالة الجارية وبعدها ننضف بيانات التجربة"
+                                    : "تم طلب الإيقاف مع الاحتفاظ بالبيانات";
         }
     }
 
@@ -106,13 +111,22 @@ final class StudioSmokeRun {
                 };
         current =
                 switch (code) {
-                    case 0 -> "الاختبارات والتنضيف خلصوا";
-                    case 1 -> "التنضيف خلص وفيه حالات محتاجة مراجعة";
+                    case 0 ->
+                            retained()
+                                    ? "الاختبارات خلصت والبيانات اتسابت"
+                                    : "الاختبارات والتنضيف خلصوا";
+                    case 1 ->
+                            retained()
+                                    ? "البيانات اتسابت وفيه حالات محتاجة مراجعة"
+                                    : "التنضيف خلص وفيه حالات محتاجة مراجعة";
                     default -> StudioRunFailure.message(output);
                 };
         if (stopRequested && code < 2) {
             phase = "stopped";
-            current = "تم إيقاف التشغيل وتنضيف بيانات التجربة";
+            current =
+                    retained()
+                            ? "تم إيقاف التشغيل والاحتفاظ بالبيانات"
+                            : "تم إيقاف التشغيل وتنضيف بيانات التجربة";
         }
         if (stopRequested) {
             try {
@@ -129,7 +143,7 @@ final class StudioSmokeRun {
     }
 
     synchronized void progress(String line) {
-        if (stopRequested && !line.equals("[Studio] cleanup")) {
+        if (stopRequested && !line.equals("[Studio] cleanup") && !line.equals("[Studio] retain")) {
             if (line.startsWith("[نجحت]")) passed++;
             else if (line.startsWith("[فشلت")) failed++;
             else if (line.startsWith("[لم تنفذ]")) skipped++;
@@ -140,9 +154,12 @@ final class StudioSmokeRun {
             current = line.equals("[Studio] setup") ? "تجهيز تركيبة الضريبة والخصم التالية" : line;
             return;
         }
-        if (line.equals("[Studio] cleanup")) {
+        if (line.equals("[Studio] cleanup") || line.equals("[Studio] retain")) {
             phase = "cleanup";
-            current = "تنضيف فرع وبيانات التجربة";
+            current =
+                    line.equals("[Studio] retain")
+                            ? "الاحتفاظ ببيانات التجربة حسب الاختيار"
+                            : "تنضيف فرع وبيانات التجربة";
             return;
         }
         if (line.startsWith("[بدأت الحالة")) {
@@ -162,6 +179,32 @@ final class StudioSmokeRun {
         }
         events.addFirst(line);
         while (events.size() > 12) events.removeLast();
+    }
+
+    private boolean retained() {
+        return "RETAINED_BY_USER"
+                .equals(
+                        BranchLifecycleView.read(Path.of("").toAbsolutePath(), output)
+                                .optString("status"));
+    }
+
+    private long cleanupMillis() {
+        try {
+            Path project = Path.of("").toAbsolutePath();
+            var source = output.resolve("branch-lifecycle-source.json");
+            if (!Files.isRegularFile(source)) return -1;
+            Path cleanupFolder =
+                    project.resolve(
+                                    new JSONObject(Files.readString(source))
+                                            .getString("cleanupFolder"))
+                            .normalize();
+            Path policy = cleanupFolder.resolve("cleanup-policy.json");
+            return Files.isRegularFile(policy)
+                    ? new JSONObject(Files.readString(policy)).optLong("cleanupMillis", -1)
+                    : -1;
+        } catch (Exception unavailable) {
+            return -1;
+        }
     }
 
     private void refreshPreview() {
@@ -216,6 +259,9 @@ final class StudioSmokeRun {
                 .put("previewUpdatedAt", preview.optString("updatedAt"))
                 .put("activeCases", activeCases == null ? new JSONArray() : activeCases)
                 .put("frames", frames)
+                .put("cleanupEnabled", options.cleanUpTestData())
+                .put("retainedByUser", retained())
+                .put("cleanupMillis", cleanupMillis())
                 .put("reportReady", Files.isRegularFile(report()))
                 .put(
                         "seconds",

@@ -12,7 +12,8 @@ record StudioRunOptions(
         String masterBrowseScope,
         String purchaseFilterScope,
         boolean parallelActivityMasters,
-        String rerunMethods) {
+        String rerunMethods,
+        boolean cleanUpTestData) {
     static final StudioRunOptions DEFAULT =
             new StudioRunOptions(false, false, "", "case", true, false);
 
@@ -33,7 +34,8 @@ record StudioRunOptions(
                 "class",
                 "case",
                 false,
-                "");
+                "",
+                true);
     }
 
     StudioRunOptions {
@@ -62,7 +64,8 @@ record StudioRunOptions(
                 input.optJSONArray("rerunMethods") == null
                                 || input.getJSONArray("rerunMethods").isEmpty()
                         ? ""
-                        : input.getJSONArray("rerunMethods").toString());
+                        : input.getJSONArray("rerunMethods").toString(),
+                input.optBoolean("cleanUpTestData", true));
     }
 
     java.util.Map<String, Object> sharingSettings() {
@@ -86,6 +89,7 @@ record StudioRunOptions(
                 .put("masterBrowseScope", masterBrowseScope)
                 .put("purchaseFilterScope", purchaseFilterScope)
                 .put("parallelActivityMasters", parallelActivityMasters)
+                .put("cleanUpTestData", cleanUpTestData)
                 .put(
                         "rerunMethods",
                         rerunMethods.isBlank()

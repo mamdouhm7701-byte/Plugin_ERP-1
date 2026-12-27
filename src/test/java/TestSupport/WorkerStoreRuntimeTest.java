@@ -191,6 +191,55 @@ public final class WorkerStoreRuntimeTest {
     }
 
     @Test
+    public void smokeRetentionLetsTheNextClassOpenAFreshStoreAndKeepsThePreviousOne()
+            throws Exception {
+        String previousScope = System.getProperty("fixture.stores.scope");
+        String previousLevel = System.getProperty(RunCleanupPolicy.LEVEL);
+        String previousEnabled = System.getProperty(RunCleanupPolicy.ENABLED);
+        var profile = profile();
+        var project = project(profile);
+        var access = new WorkerStoreTestData.Access();
+        System.setProperty("fixture.stores.scope", "worker");
+        RunCleanupPolicy.install(
+                new JSONObject().put("level", "Smoke").put("cleanUpTestData", false));
+        try (var ignored = BranchProfileScope.bind(profile)) {
+            WorkerStoreRuntime.startRun("retain-run", profile, project, project.resolve("output"));
+            Object firstId;
+            var first = driver();
+            try (var lease = WorkerStoreRuntime.open(first, TYPE, d -> access)) {
+                WorkerStoreRuntime.register(project.resolve("target"), "sales", "12345678-abc");
+                Path journal = WorkerStoreJournal.path(project, "sales-fixtures", "12345678-abc");
+                Files.createDirectories(journal.getParent());
+                FixtureJournals.write(
+                        journal, List.of(Map.of("endpoint", "Sales", "id", "owned-sale")));
+                firstId = WorkerStoreRuntime.borrow(first, 1).id();
+            }
+            var second = driver();
+            Object secondId;
+            try (var lease =
+                    WorkerStoreRuntime.open(
+                            second, "Purches.PurchaseInvoiceCoverageTest", d -> access)) {
+                secondId = WorkerStoreRuntime.borrow(second, 1).id();
+            }
+            Assert.assertNotEquals(secondId, firstId);
+            WorkerStoreRuntime.preserveRunForRecovery();
+            Assert.assertEquals(access.creates, 2);
+            Assert.assertTrue(access.deletes.isEmpty());
+            Assert.assertFalse(WorkerStoreRuntime.active());
+        } finally {
+            WorkerStoreRuntime.finishRun(
+                    pools -> {
+                        throw new IllegalStateException("Unexpected unfinished retain scope");
+                    });
+            restore(previousScope);
+            if (previousLevel == null) System.clearProperty(RunCleanupPolicy.LEVEL);
+            else System.setProperty(RunCleanupPolicy.LEVEL, previousLevel);
+            if (previousEnabled == null) System.clearProperty(RunCleanupPolicy.ENABLED);
+            else System.setProperty(RunCleanupPolicy.ENABLED, previousEnabled);
+        }
+    }
+
+    @Test
     public void diagnosticWriteFailureCannotMaskCleanupOutcome() throws Exception {
         String previous = System.getProperty("fixture.stores.scope");
         var profile = profile();

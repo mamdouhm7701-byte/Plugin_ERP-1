@@ -106,6 +106,34 @@ public final class WorkerStorePoolTest {
         Assert.assertEquals(data.access.deletes.size(), 1);
     }
 
+    @Test
+    public void smokeRetentionReleasesTheBorrowerWithoutDeletingPendingFixtures() throws Exception {
+        String previousLevel = System.getProperty(RunCleanupPolicy.LEVEL);
+        String previousEnabled = System.getProperty(RunCleanupPolicy.ENABLED);
+        try {
+            RunCleanupPolicy.install(
+                    new org.json.JSONObject().put("level", "Smoke").put("cleanUpTestData", false));
+            var data = new WorkerStoreTestData();
+            String token = data.pool.begin("stocktaking");
+            data.pool.register(token, "store", "12345678-abc");
+            data.pool.borrow(token, 1, data.access);
+            data.pending("store", "12345678-abc");
+            data.pool.release(token, data.access);
+            String next = data.pool.begin("next-class");
+            data.pool.release(next, data.access);
+            Assert.assertTrue(data.access.deletes.isEmpty());
+            Assert.assertEquals(data.access.stores.size(), 1);
+        } finally {
+            restore(RunCleanupPolicy.LEVEL, previousLevel);
+            restore(RunCleanupPolicy.ENABLED, previousEnabled);
+        }
+    }
+
+    private static void restore(String key, String value) {
+        if (value == null) System.clearProperty(key);
+        else System.setProperty(key, value);
+    }
+
     @Test(description = "PERF-STORE-001-M12: محاولة حفظ غير محسومة تمنع تنظيف مخزنها")
     public void pendingWriteBlocksEvenWhenTheCommittedRecordJournalIsEmpty() throws Exception {
         var data = new WorkerStoreTestData();

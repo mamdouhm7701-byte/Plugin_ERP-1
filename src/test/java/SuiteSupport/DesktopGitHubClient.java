@@ -7,11 +7,12 @@ import org.json.*;
 class DesktopGitHubClient implements AutoCloseable {
     static final String WORKFLOW = "erp-live.yml";
 
-    record Connection(String user, String defaultBranch, String commit, boolean runOptions) {
-        Connection(String user, String defaultBranch, String commit) {
-            this(user, defaultBranch, commit, false);
-        }
-    }
+    record Connection(
+            String user,
+            String defaultBranch,
+            String commit,
+            boolean runOptions,
+            boolean retention) {}
 
     record Receipt(String repository, long id, String url) {}
 
@@ -301,7 +302,8 @@ class DesktopGitHubClient implements AutoCloseable {
                 user.getString("login"),
                 repo.getString("default_branch"),
                 content.optString("sha"),
-                yaml.contains("send_mail:") && yaml.contains("record_video:"));
+                yaml.contains("send_mail:") && yaml.contains("record_video:"),
+                yaml.contains("retain_test_data:"));
     }
 
     Receipt dispatch(DesktopGitHubRequest request) throws Exception {

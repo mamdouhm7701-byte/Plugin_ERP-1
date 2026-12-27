@@ -15,6 +15,10 @@ public final class FixtureCleanup {
             List<R> ordered,
             Consumer<R> remove,
             Runnable persist) {
+        if (RunCleanupPolicy.retainOwnedFixtures()) {
+            persist.run();
+            return;
+        }
         List<String> failures = new ArrayList<>();
         List<Throwable> causes = new ArrayList<>();
         List<R> pending = new ArrayList<>();

@@ -65,24 +65,31 @@ public final class BranchLifecycleView {
     static JSONObject calculate(
             JSONObject registry, JSONObject cleanup, JSONObject completion, boolean pending) {
         boolean recovery = cleanup.optString("status").equals("RECOVERY_REQUIRED");
+        boolean retained = cleanup.optString("status").equals("RETAINED_BY_USER");
         boolean confirmedClean =
                 !pending
                         && (registry.optString("status").equals("DELETED")
                                 || completion.optBoolean("cleaned"));
         boolean hold =
-                pending
-                        || recovery
-                        || (completion.has("cleaned") && !completion.optBoolean("cleaned"));
+                !retained
+                        && (pending
+                                || recovery
+                                || (completion.has("cleaned")
+                                        && !completion.optBoolean("cleaned")));
         String status =
                 recovery
                         ? "RECOVERY_REQUIRED"
-                        : confirmedClean ? "READY_CLEANED" : "VERIFIED_CLEANUP_PENDING";
+                        : retained
+                                ? "RETAINED_BY_USER"
+                                : confirmedClean ? "READY_CLEANED" : "VERIFIED_CLEANUP_PENDING";
         String label =
                 recovery
                         ? "الفرع محتفظ ببيانات تحتاج استرجاعًا"
-                        : confirmedClean
-                                ? "اكتمل تنظيف بيانات الفرع"
-                                : "الفرع مجهّز والتنظيف لم يتأكد";
+                        : retained
+                                ? "بيانات التجربة محفوظة عمدًا حسب اختيار التشغيل"
+                                : confirmedClean
+                                        ? "اكتمل تنظيف بيانات الفرع"
+                                        : "الفرع مجهّز والتنظيف لم يتأكد";
         return new JSONObject()
                 .put("status", status)
                 .put("hold", hold)
@@ -111,7 +118,9 @@ public final class BranchLifecycleView {
                         + "</p><p>"
                         + (state.optBoolean("hold")
                                 ? "الفرع محجوز حتى حل البيانات المعلقة"
-                                : "اكتمل التحقق من التنظيف")
+                                : state.optString("status").equals("RETAINED_BY_USER")
+                                        ? "البيانات محفوظة عمدًا وليست فشل تنضيف"
+                                        : "اكتمل التحقق من التنظيف")
                         + "</p></section>";
         Files.writeString(
                 run.resolve("branch-lifecycle.html"),

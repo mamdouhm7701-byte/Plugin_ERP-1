@@ -71,17 +71,18 @@ public final class HrWorkspace {
         wait.until(
                 d -> {
                     requireOrigin(d);
-                    WebElement link = uniqueDisplayed(d, option);
-                    if (link == null) return false;
-                    new org.openqa.selenium.interactions.Actions(d)
-                            .scrollToElement(link)
-                            .moveToElement(link)
-                            .click()
-                            .perform();
-                    return true;
+                    return clickBranchOption(d, option);
                 });
         return wait.withMessage("HR did not activate the prepared branch")
                 .until(d -> activeRunBranchId(name));
+    }
+
+    static boolean clickBranchOption(WebDriver driver, By option) {
+        WebElement link = uniqueDisplayed(driver, option);
+        if (link == null || !link.isEnabled()) return false;
+        // Let WebDriver scroll the menu and click without a separate viewport pointer move.
+        link.click();
+        return true;
     }
 
     private String activeRunBranchId(String name) {

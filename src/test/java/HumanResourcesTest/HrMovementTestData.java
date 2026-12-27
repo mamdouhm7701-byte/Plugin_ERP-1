@@ -167,6 +167,7 @@ final class HrMovementTestData implements AutoCloseable {
             persist();
             if (ids.isEmpty() && "CREATE_REQUESTED".equals(entry.get("status")))
                 throw new AssertionError("نتيجة إنشاء حركة API غير مؤكدة؛ سجلها وموظفها محفوظان");
+            if (TestSupport.RunCleanupPolicy.retainOwnedFixtures()) continue;
             var reader =
                     new FixtureRecordReader(
                             (endpoint, values) -> api.call("get", endpoint, values), Set.of());
@@ -196,6 +197,6 @@ final class HrMovementTestData implements AutoCloseable {
             entry.put("status", "DELETED");
             persist();
         }
-        Files.deleteIfExists(journal);
+        if (TestSupport.RunCleanupPolicy.cleanupEnabled()) Files.deleteIfExists(journal);
     }
 }

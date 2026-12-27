@@ -37,6 +37,7 @@ public final class WorkerStoreRuntime {
         final int cleanupWorkers;
         boolean additionPilot;
         final Map<Long, WorkerStorePool> pools = new ConcurrentHashMap<>();
+        final List<WorkerStorePool> scopes = Collections.synchronizedList(new ArrayList<>());
 
         Run(String id, BranchProfile profile, Path project, Path output, int cleanupWorkers) {
             this.id = id;
@@ -147,9 +148,7 @@ public final class WorkerStoreRuntime {
                         run.profile.fingerprint(),
                         worker);
         verifyContext(driver, scope);
-        var pool =
-                run.pools.computeIfAbsent(
-                        worker, ignored -> new WorkerStorePool(run.project, scope));
+        var pool = poolFor(run, worker, scope);
         String token = pool.begin(type);
         var lease = new Lease(driver, pool, token, accessFactory.apply(driver));
         try {
@@ -159,6 +158,18 @@ public final class WorkerStoreRuntime {
         } catch (RuntimeException | AssertionError failure) {
             ACTIVE.remove();
             throw failure;
+        }
+    }
+
+    private static WorkerStorePool poolFor(Run run, long worker, WorkerStoreJournal.Scope scope) {
+        synchronized (run) {
+            var pool = run.pools.get(worker);
+            if (pool == null || pool.retainForNextClass()) {
+                pool = new WorkerStorePool(run.project, scope);
+                run.pools.put(worker, pool);
+                run.scopes.add(pool);
+            }
+            return pool;
         }
     }
 
@@ -262,7 +273,7 @@ public final class WorkerStoreRuntime {
         }
         if (run == null) return;
         var pools =
-                run.pools.values().stream()
+                run.scopes.stream()
                         .sorted(Comparator.comparingLong(p -> p.scope().worker()))
                         .toList();
         Throwable original = null;

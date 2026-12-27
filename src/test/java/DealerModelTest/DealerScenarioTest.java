@@ -250,6 +250,10 @@ public class DealerScenarioTest extends BaseTest {
     }
 
     private void deletePageRecords() {
+        if (TestSupport.RunCleanupPolicy.retainOwnedFixtures()) {
+            journalOwnedRecords();
+            return;
+        }
         List<String> failures = new ArrayList<>();
         List<OwnedRecord> pendingRecords = new ArrayList<>();
         DealerTestData cleanupContext =

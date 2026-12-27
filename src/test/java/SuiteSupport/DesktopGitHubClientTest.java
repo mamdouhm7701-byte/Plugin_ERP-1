@@ -31,6 +31,30 @@ public class DesktopGitHubClientTest {
     }
 
     @Test
+    public void retentionRequiresExplicitDispatchAndMatchesWorkflow() throws Exception {
+        var base = request();
+        Assert.assertFalse(base.payload().getJSONObject("inputs").has("retain_test_data"));
+        var retained =
+                new DesktopGitHubRequest(
+                        base.repository(),
+                        base.branch(),
+                        base.runner(),
+                        "suites/modules/inventory/exchange-order-testng.xml",
+                        base.draft(),
+                        false,
+                        false,
+                        true);
+        var inputs = retained.payload().getJSONObject("inputs");
+        Assert.assertTrue(inputs.getBoolean("retain_test_data"));
+        Assert.assertEquals(inputs.getString("xml_path"), retained.suitePath());
+        String workflow =
+                java.nio.file.Files.readString(
+                        java.nio.file.Path.of(".github/workflows/erp-live.yml"));
+        Assert.assertTrue(workflow.contains("retain_test_data:"));
+        Assert.assertTrue(workflow.contains("toJSON(inputs)"));
+    }
+
+    @Test
     public void mapsEveryBusinessPolicyToTheExistingWorkflowWithoutErpCredentials() {
         int count = 0;
         for (var activity : ActivityType.values())

@@ -1,3 +1,4 @@
+import { supportsRetention } from "./studioModel";
 /* شرح الملف: يرشد المستخدم لاختيار الحزمة ومكان تشغيلها وقواعدها، ويراجعها معه قبل البداية. */
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { motion } from "motion/react";
@@ -100,6 +101,9 @@ export function GuidedSetup({
     ["إرسال Gmail", form.sendMail ? "نعم، بعد التشغيل" : "لا"],
     ...(form.sendMail ? [["المستلمون", remote ? "المضبوطون في أسرار GitHub" : options?.mail?.recipients || "إعدادات Gmail ناقصة"]] : []),
     ["فيديو المشاكل", form.recordVideo ? "تسجيل والاحتفاظ بالفاشل فقط" : "بدون فيديو"],
+    ...(supportsRetention(form.suite)
+      ? [["Clean up test data", form.cleanUpTestData ? "مفعّل" : "مقفول؛ البيانات هتتساب"]]
+      : []),
     ["المتصفحات المطلوبة", String(form.workers)],
     ["ظهور المتصفحات", remote || form.headless ? "في الخلفية" : "ظاهرة قدامك"],
     [

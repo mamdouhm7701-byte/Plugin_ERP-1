@@ -1,5 +1,7 @@
 # Decisions, risks and open questions
 
+2026-12-27 Keep cleanup enabled by default. Explicit retention preserves owned records and branch journals. Only the summary for a newly created branch filters older files. Recovery and deletion guards still inspect all journals.
+
 2026-12-22 Concrete review runs only the 26 methods explicitly selected in concrete-manual-review-testng.xml across seven review classes. Their 23 inherited methods remain covered by the original Regression classes. No live suite selection changes.
 
 2026-12-22 Preserve detached A/B benchmark workspaces and local recovery evidence separately. Keep the newer integrated Cost sources and do not publish private test artifacts.

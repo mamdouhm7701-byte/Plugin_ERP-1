@@ -152,4 +152,25 @@ public final class StudioSmokeRunTest {
         Assert.assertEquals(run.snapshot().getString("phase"), "running");
         Assert.assertEquals(run.snapshot().getInt("passed"), 1);
     }
+
+    @Test
+    public void snapshotShowsCleanupChoiceWithoutTreatingMissingEvidenceAsRetention()
+            throws Exception {
+        var defaults = new StudioSmokeRun(Files.createTempDirectory("studio-cleanup-default-"));
+        Assert.assertTrue(defaults.snapshot().getBoolean("cleanupEnabled"));
+        Assert.assertFalse(defaults.snapshot().getBoolean("retainedByUser"));
+        Assert.assertEquals(defaults.snapshot().getLong("cleanupMillis"), -1);
+        var retainedChoice =
+                new StudioSmokeRun(
+                        Files.createTempDirectory("studio-cleanup-off-"),
+                        "suites/levels/smoke-testng.xml",
+                        StudioRunOptions.from(new JSONObject().put("cleanUpTestData", false)));
+        Assert.assertFalse(retainedChoice.snapshot().getBoolean("cleanupEnabled"));
+        Assert.assertFalse(retainedChoice.snapshot().getBoolean("retainedByUser"));
+        retainedChoice.progress("[Studio] retain");
+        Assert.assertEquals(retainedChoice.snapshot().getString("phase"), "cleanup");
+        Assert.assertEquals(
+                retainedChoice.snapshot().getString("current"),
+                "الاحتفاظ ببيانات التجربة حسب الاختيار");
+    }
 }

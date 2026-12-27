@@ -205,6 +205,11 @@ public final class WorkerStorePool {
         }
     }
 
+    synchronized boolean retainForNextClass() {
+        return RunCleanupPolicy.retainOwnedFixtures()
+                && journal.borrowers.values().stream().anyMatch(borrower -> borrower.released);
+    }
+
     public String suffix() {
         return journal.suffix;
     }

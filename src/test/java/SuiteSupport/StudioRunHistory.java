@@ -356,6 +356,7 @@ final class StudioRunHistory {
                 .put("purchaseFilterScope", request.optString("purchaseFilterScope", "case"))
                 .put("parallelActivityMasters", request.optBoolean("parallelActivityMasters"))
                 .put("shareSalesBrowseData", request.optBoolean("shareSalesBrowseData"))
+                .put("cleanUpTestData", request.optBoolean("cleanUpTestData", true))
                 .put("sharingSettingsVersion", request.optInt("sharingSettingsVersion", 1))
                 .put("sharingSettings", StudioFailedReplay.sharingSettings(folder))
                 .put("originalUrl", request.getString("url"));

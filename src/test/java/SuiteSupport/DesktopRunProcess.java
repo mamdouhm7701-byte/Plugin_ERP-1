@@ -144,6 +144,7 @@ final class DesktopRunProcess {
                         "-Dsuite.activityMasters.parallel=" + options.parallelActivityMasters(),
                         "-Dfixture.sales.browse.scope="
                                 + (options.shareSalesBrowseData() ? "measured" : "case"),
+                        "-Dfixture.cleanup.enabled=" + options.cleanUpTestData(),
                         "-Dvideo.folder=" + folder.resolve("video").toAbsolutePath(),
                         "-Derp.rerun.store=" + folder.resolve("rerun-context").toAbsolutePath(),
                         "-Dreport.mail.enabled=" + false));

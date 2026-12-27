@@ -15,6 +15,8 @@
             <class name="Plugin_ERP.System_Modules.Login.Products.ProductNewFormTest"/>
             <class name="Invoice.FixtureReferenceReuseTest"/>
             <class name="TestSupport.BasicDataFixturesTest"/>
+            <class name="TestSupport.RunCleanupPolicyTest"/>
+            <class name="SuiteSupport.RunOwnedFixtureRetentionTest"/>
             <class name="TestSupport.TreasuryAmountsTest"/>
             <class name="DealerModelTest.DealerMarkerCleanupTest"/>
             <class name="Invoice.SalesCleanupTest"/>

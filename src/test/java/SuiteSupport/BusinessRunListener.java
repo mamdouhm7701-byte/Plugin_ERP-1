@@ -35,8 +35,18 @@ public class BusinessRunListener extends NativeInteractiveSuiteListener {
         return selection;
     }
 
+    // Only the retention summary for a fresh branch can skip older files.
+    private final long journalStartMillis = System.currentTimeMillis() - 5000;
+
     void confirmedBranchCreated(BranchProfile profile) {
         ownedProfile = profile;
+    }
+
+    void retainOwnedBranch(BranchProfile profile, Path output) throws Exception {
+        long started = System.nanoTime();
+        TestSupport.WorkerStoreRuntime.preserveRunForRecovery();
+        RunOwnedFixtureRetention.complete(
+                Path.of("").toAbsolutePath(), profile, output, started, journalStartMillis);
     }
 
     void cleanupOwnedBranch(BranchProfile profile, Path output) throws Exception {
@@ -255,13 +265,32 @@ public class BusinessRunListener extends NativeInteractiveSuiteListener {
                         cleanupDeferred = true;
                         completion = "CLEANUP_DEFERRED";
                         TestSupport.WorkerStoreRuntime.preserveRunForRecovery();
+                    } else if (TestSupport.RunCleanupPolicy.retainOwnedFixtures()
+                            && profile.name().matches("business-[a-f0-9]{16}")) {
+                        retainOwnedBranch(profile, runOutput);
+                        completion =
+                                preparationFailed
+                                        ? "SETUP_FAILED_RETAINED_BY_USER"
+                                        : "RETAINED_BY_USER";
                     } else {
                         TestSupport.WorkerStoreRuntime.finishRun();
+                        long cleanupStarted = System.nanoTime();
                         cleanupOwnedBranch(profile, runOutput);
                         completion =
                                 preparationFailed
                                         ? "SETUP_FAILED_" + cleanedStatus()
                                         : cleanedStatus();
+                        if (runOutput != null)
+                            Files.writeString(
+                                    runOutput.resolve("cleanup-policy.json"),
+                                    new org.json.JSONObject()
+                                            .put("cleanupEnabled", true)
+                                            .put("status", completion)
+                                            .put(
+                                                    "cleanupMillis",
+                                                    (System.nanoTime() - cleanupStarted)
+                                                            / 1_000_000)
+                                            .toString(2));
                     }
                 } catch (Exception | AssertionError failure) {
                     completion = "RECOVERY_REQUIRED";

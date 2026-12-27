@@ -13,7 +13,7 @@ public final class StudioRunOptionsTest {
                 new DesktopGitHubClient() {
                     @Override
                     Connection check(String repository, String branch) {
-                        return new Connection("tester", "main", "commit");
+                        return new Connection("tester", "main", "commit", false, false);
                     }
 
                     @Override
@@ -43,7 +43,11 @@ public final class StudioRunOptionsTest {
             run.check(input);
             Assert.expectThrows(IllegalArgumentException.class, () -> run.start(input));
             Assert.assertFalse(run.active());
-            input.put("sendMail", false).put("rerunSource", "f4dfd7a4-44ae-467e-8dd0-bd0d0614f2a6");
+            input.put("sendMail", false).put("cleanUpTestData", false);
+            Assert.expectThrows(IllegalArgumentException.class, () -> run.start(input));
+            Assert.assertFalse(run.active());
+            input.put("cleanUpTestData", true)
+                    .put("rerunSource", "f4dfd7a4-44ae-467e-8dd0-bd0d0614f2a6");
             Assert.expectThrows(IllegalArgumentException.class, () -> run.start(input));
             Assert.assertFalse(run.active());
         } finally {
@@ -56,6 +60,10 @@ public final class StudioRunOptionsTest {
         var defaults = StudioRunOptions.from(new JSONObject());
         Assert.assertFalse(defaults.sendMail());
         Assert.assertFalse(defaults.recordVideo());
+        Assert.assertTrue(defaults.cleanUpTestData());
+        Assert.assertFalse(
+                StudioRunOptions.from(new JSONObject().put("cleanUpTestData", false))
+                        .cleanUpTestData());
         var yes =
                 StudioRunOptions.from(
                         new JSONObject()
@@ -77,6 +85,14 @@ public final class StudioRunOptionsTest {
                 DesktopRunProcess.studioCommand(folder, "fake-classpath", defaults)
                         .contains("-Dfixture.sales.browse.scope=measured"));
         Assert.assertTrue(enabled.contains("-Dvideo.enabled=true"));
+        Assert.assertTrue(enabled.contains("-Dfixture.cleanup.enabled=true"));
+        Assert.assertTrue(
+                DesktopRunProcess.studioCommand(
+                                folder,
+                                "fake-classpath",
+                                StudioRunOptions.from(
+                                        new JSONObject().put("cleanUpTestData", false)))
+                        .contains("-Dfixture.cleanup." + "enabled=" + Boolean.FALSE));
         Assert.assertTrue(enabled.contains("-Dfixture.pagination.scope=class"));
         Assert.assertTrue(disabled.contains("-Dfixture.pagination.scope=case"));
         Assert.assertTrue(enabled.contains("-Dfixture.sales.browse.scope=measured"));

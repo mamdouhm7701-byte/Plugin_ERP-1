@@ -1,3 +1,4 @@
+import { supportsRetention } from "./studioModel";
 /* شرح الملف: شاشة الاستوديو لتشغيل حزم المشروع محليًا أو على GitHub ومتابعة نتائجها. */
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
@@ -154,6 +155,10 @@ function App() {
         masterBrowseScope: form.mode === "local" ? form.masterBrowseScope : undefined,
         purchaseFilterScope: form.mode === "local" ? form.purchaseFilterScope : undefined,
         parallelActivityMasters: form.mode === "local" ? form.parallelActivityMasters : undefined,
+        cleanUpTestData:
+          supportsRetention(form.suite)
+            ? form.cleanUpTestData
+            : true,
       }));
       setTab("monitor");
     } catch (e) {
@@ -398,7 +403,9 @@ function App() {
                   </button>
                   <button className="secondary stop-run" disabled={offline || Boolean(runAction) || run.stopRequested}
                     onClick={() => controlRun("stop")}>
-                    {runAction === "stop" ? "جاري طلب الإيقاف والتنضيف…" : "■ إيقاف وتنضيف"}
+                    {run.cleanupEnabled === false
+                      ? runAction === "stop" ? "جاري طلب الإيقاف…" : "■ إيقاف واحتفاظ بالبيانات"
+                      : runAction === "stop" ? "جاري طلب الإيقاف والتنضيف…" : "■ إيقاف وتنضيف"}
                   </button>
                 </>
               )}

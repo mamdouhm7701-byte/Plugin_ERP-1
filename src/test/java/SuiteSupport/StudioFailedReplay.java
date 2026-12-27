@@ -149,6 +149,10 @@ final class StudioFailedReplay {
                 != StudioRunOptions.from(saved).shareSalesBrowseData())
             throw new IllegalArgumentException(
                     "إعادة المشاكل بتستخدم إعداد مشاركة بيانات المبيعات الأصلي");
+        if (StudioRunOptions.from(input).cleanUpTestData()
+                != StudioRunOptions.from(saved).cleanUpTestData())
+            throw new IllegalArgumentException(
+                    "إعادة المشاكل بتستخدم إعداد تنضيف بيانات التجربة الأصلي");
         if (!input.optString("paginationScope", "case")
                 .equals(saved.optString("paginationScope", "case")))
             throw new IllegalArgumentException("إعادة المشاكل بتستخدم نطاق Pagination الأصلي");

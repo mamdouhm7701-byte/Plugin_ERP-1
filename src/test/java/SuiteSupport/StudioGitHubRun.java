@@ -20,8 +20,9 @@ final class StudioGitHubRun {
     private String checkedRepository = "", checkedBranch = "";
     private String phase = "idle", current = "", error = "", url = "", updatedAt = "";
     private boolean active, uncertain;
-    private boolean supportsRunOptions;
+    private boolean supportsRunOptions, supportsRetention;
     private String suitePath = "";
+    private Boolean cleanupEnabled;
     private DesktopGitHubClient.Receipt receipt;
     private JSONObject preview = new JSONObject();
     private JSONArray frames = new JSONArray();
@@ -52,6 +53,7 @@ final class StudioGitHubRun {
             checkedRepository = repository;
             checkedBranch = branch;
             supportsRunOptions = connection.runOptions();
+            supportsRetention = connection.retention();
         }
         return new JSONObject()
                 .put("user", connection.user())
@@ -87,7 +89,12 @@ final class StudioGitHubRun {
                         suite,
                         StudioSelections.draft(input),
                         input.optBoolean("sendMail"),
-                        input.optBoolean("recordVideo"));
+                        input.optBoolean("recordVideo"),
+                        !input.optBoolean("cleanUpTestData", true));
+        if (request.retainTestData()
+                && (!supportsRetention || DesktopGitHubRequest.costSuite(suite)))
+            throw new IllegalArgumentException(
+                    "الفرع أو الحزمة لا يدعم عدم التنضيف. راجع إعدادات GitHub.");
         if (!request.repository().equals(checkedRepository)
                 || !request.branch().equals(checkedBranch))
             throw new IllegalArgumentException("تحقق من المستودع والفرع قبل البداية");
@@ -99,6 +106,7 @@ final class StudioGitHubRun {
         uncertain = false;
         receipt = null;
         suitePath = suite;
+        cleanupEnabled = !request.retainTestData();
         phase = "setup";
         current = "بنرسل الطلب إلى GitHub. استنى تأكيد رقم التشغيل.";
         error = "";
@@ -158,7 +166,10 @@ final class StudioGitHubRun {
             progress = client.progress(selected);
         }
         synchronized (this) {
-            if (!selected.equals(receipt)) suitePath = "";
+            if (!selected.equals(receipt)) {
+                suitePath = "";
+                cleanupEnabled = null;
+            }
             receipt = selected;
             url = selected.url();
             uncertain = false;
@@ -266,6 +277,7 @@ final class StudioGitHubRun {
                 new JSONObject()
                         .put("mode", "github")
                         .put("suitePath", suitePath)
+                        .put("cleanupEnabled", cleanupEnabled)
                         .put("phase", phase)
                         .put("active", active)
                         .put("uncertain", uncertain)

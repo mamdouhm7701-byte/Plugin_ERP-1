@@ -70,7 +70,7 @@ on:
         options: [hosted, self-hosted]
         default: hosted
       retain_test_data:
-        description: 'عدم التنضيف — احتفظ بفرع التجربة وبياناته بعد التشغيل (لا يشمل Cost V2)'
+        description: 'عدم التنضيف — احتفظ بفرع التجربة وبياناته بعد التشغيل (يشمل حزم Cost V2 المدعومة)'
         type: boolean
         default: false
       send_mail:

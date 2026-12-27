@@ -18,6 +18,9 @@ public final class CostBranchIsolationSteps {
             }
         }
     }
+    public static void retain(Path project,BranchProfile profile,Path output,long since)throws Exception {
+        RunOwnedFixtureRetention.complete(project,profile,output,System.nanoTime(),since);
+    }
     public static void clean(WebDriver driver,Path project,BranchProfile profile,Path output)throws Exception {
         BusinessBranchCleanup.remove(project,profile,output,driver);
     }

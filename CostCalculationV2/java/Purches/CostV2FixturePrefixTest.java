@@ -4,6 +4,32 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public final class CostV2FixturePrefixTest {
+    @Test public void retentionKeepsInvoiceAndMastersForExplicitRecovery() throws Exception {
+        String level=System.getProperty(TestSupport.RunCleanupPolicy.LEVEL);
+        String enabled=System.getProperty(TestSupport.RunCleanupPolicy.ENABLED);
+        var api=new PurchaseFixtureApiStub();
+        var driver=api.driver();
+        String suffix=java.util.UUID.randomUUID().toString().substring(0,12);
+        try{
+            var request=new org.json.JSONObject().put("level","XML:CostCalculationV2/suites/01-purchases-testng.xml");
+            TestSupport.RunCleanupPolicy.install(request.put("cleanUpTestData",false));
+            var data=new PurchaseTestData(driver,suffix,"COST_V2_TEST-");
+            var invoice=data.seedPurchase(1,"Purchases","2026-12-02","1","0");
+            var unit=data.unit(1);
+            data.close();
+            Assert.assertNotNull(data.read(invoice));
+            Assert.assertNotNull(data.read(unit));
+            Assert.assertTrue(api.deletes.isEmpty());
+            TestSupport.RunCleanupPolicy.install(request.put("cleanUpTestData",true));
+            PurchaseTestData.resume(driver,suffix,"COST_V2_TEST-").close();
+            Assert.assertTrue(api.records.isEmpty());
+        }finally{
+            if(level==null)System.clearProperty(TestSupport.RunCleanupPolicy.LEVEL);
+            else System.setProperty(TestSupport.RunCleanupPolicy.LEVEL,level);
+            if(enabled==null)System.clearProperty(TestSupport.RunCleanupPolicy.ENABLED);
+            else System.setProperty(TestSupport.RunCleanupPolicy.ENABLED,enabled);
+        }
+    }
     @Test public void movementCleanupRetainsOwnedMastersAndResumableJournal()throws Exception{
         var api=new PurchaseFixtureApiStub();var driver=api.driver();
         var data=new PurchaseTestData(driver,"c05c05c0-127","COST_V2_TEST-");

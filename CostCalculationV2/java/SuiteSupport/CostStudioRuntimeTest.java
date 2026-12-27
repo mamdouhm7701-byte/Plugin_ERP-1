@@ -8,6 +8,60 @@ import org.testng.annotations.Test;
 
 /** Offline launch/selection tests; no browser or business test is invoked. */
 public final class CostStudioRuntimeTest {
+    @Test public void costCatalogHonorsExplicitRetentionWithoutExpandingRemoteScope() throws Exception {
+        var entries=new JSONObject(Files.readString(Path.of("CostCalculationV2/catalog.json"))).getJSONArray("entries");
+        Assert.assertTrue(entries.length()>0);
+        for(int i=0;i<entries.length();i++){
+            String path=entries.getJSONObject(i).getString("path");
+            Assert.assertTrue(RunCodeFingerprint.isCostV2Path(path),path);
+            var request=new JSONObject().put("level","XML:"+path);
+            String level=System.getProperty(TestSupport.RunCleanupPolicy.LEVEL);
+            String enabled=System.getProperty(TestSupport.RunCleanupPolicy.ENABLED);
+            try{
+                TestSupport.RunCleanupPolicy.install(request);
+                Assert.assertTrue(TestSupport.RunCleanupPolicy.cleanupEnabled(),path);
+                TestSupport.RunCleanupPolicy.install(request.put("cleanUpTestData",false));
+                Assert.assertTrue(TestSupport.RunCleanupPolicy.retainOwnedFixtures(),path);
+                TestSupport.RunCleanupPolicy.install(request.put("cleanUpTestData",true));
+                Assert.assertTrue(TestSupport.RunCleanupPolicy.cleanupEnabled(),path);
+            }finally{
+                if(level==null)System.clearProperty(TestSupport.RunCleanupPolicy.LEVEL);
+                else System.setProperty(TestSupport.RunCleanupPolicy.LEVEL,level);
+                if(enabled==null)System.clearProperty(TestSupport.RunCleanupPolicy.ENABLED);
+                else System.setProperty(TestSupport.RunCleanupPolicy.ENABLED,enabled);
+            }
+        }
+    }
+    @Test public void studioDispatchKeepsCostRetentionForBothSupportedSuites() throws Exception {
+        for(String path:List.of("CostCalculationV2/suites/01-purchases-testng.xml",
+                "CostCalculationV2/suites/02-sales-returns-testng.xml")){
+            var sent=new java.util.concurrent.CompletableFuture<JSONObject>();
+            var client=new DesktopGitHubClient(){
+                @Override Connection check(String repo,String branch){
+                    return new Connection("tester","main","offline",true,true);
+                }
+                @Override Receipt dispatch(DesktopGitHubRequest request){
+                    sent.complete(request.payload().getJSONObject("inputs"));
+                    return new Receipt("example/erp",0,"https://example.invalid");
+                }
+            };
+            var run=new StudioGitHubRun(client);
+            try{
+                var input=new JSONObject().put("repository","example/erp").put("branch","main")
+                        .put("runner","hosted").put("suite",path).put("environment","Cloud")
+                        .put("tenant","Cost").put("activity","PUBLIC").put("discount","TRANSACTION")
+                        .put("tax","NET_BASED").put("stocktaking","PERIODIC").put("additionalTax",false)
+                        .put("workers",3).put("headless",true).put("resourceProtection",true)
+                        .put("cleanUpTestData",false);
+                run.check(input);
+                run.start(input);
+                var options=sent.get(5,java.util.concurrent.TimeUnit.SECONDS);
+                Assert.assertTrue(options.getBoolean("retain_test_data"));
+                Assert.assertEquals(options.getString("xml_path"),path);
+                Assert.assertEquals(options.getString("tenant"),"Cost");
+            }finally{run.close();}
+        }
+    }
     @Test public void githubPurchasePlanKeepsTheWholeFileAndSerialExecution()throws Exception{
         String path="CostCalculationV2/suites/01-purchases-testng.xml";
         var options=new JSONObject().put("suite","Custom XML").put("xml_path",path)

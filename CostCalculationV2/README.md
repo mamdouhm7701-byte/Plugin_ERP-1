@@ -1,3 +1,7 @@
+# Optional retention in Cost Studio
+
+Cleanup defaults to enabled. Clear `Clean up test data` in the isolated Cost Studio or check `retain_test_data` in ERP live Actions to keep run-owned fixtures and branches. GitHub supports purchases and sales/returns only. A retained second branch has its own retention summary under `second-owned-branch`. Scenario-required deletion, setting restoration, uncertain-write guards and serial execution remain active.
+
 # Selected branch cost policy — 2026-12-06
 
 The owner added an independent Average cost /Last purchase price choice to the ordinary and Cost run settings. It is applied and verified when the new owned branch is created, remains fixed throughout that run, and is preserved in local/GitHub request serialization, saved history and replay. Studio/legacy launchers and Arabic confirmation/report explanations show the selected policy. Existing callers and old request files default to PricesAverage; historical results are not rewritten.

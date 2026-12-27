@@ -91,8 +91,7 @@ final class StudioGitHubRun {
                         input.optBoolean("sendMail"),
                         input.optBoolean("recordVideo"),
                         !input.optBoolean("cleanUpTestData", true));
-        if (request.retainTestData()
-                && (!supportsRetention || DesktopGitHubRequest.costSuite(suite)))
+        if (request.retainTestData() && !supportsRetention)
             throw new IllegalArgumentException(
                     "الفرع أو الحزمة لا يدعم عدم التنضيف. راجع إعدادات GitHub.");
         if (!request.repository().equals(checkedRepository)

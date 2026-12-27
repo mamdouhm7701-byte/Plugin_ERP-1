@@ -1,5 +1,7 @@
 # Project knowledge changelog
 
+2026-12-27 Enabled optional retention for the isolated Cost V2 catalog and supported GitHub suites, including secondary branch isolation.
+
 2026-12-27 Added optional owned fixture retention in Studio and GitHub Actions. Improved HR branch selection, worker-store isolation and retention reporting. The exchange-order read-only comparison matched the two original journals in about five seconds.
 
 2026-12-22 Documented 52 Allure scenarios. Preserved all 1,562 Regression selections and isolated 26 concrete review methods from 23 inherited methods already covered by their source suites. Extracted DOM capture and reused the manufacturing ingredient builder.

@@ -25,7 +25,9 @@ public final class RunCleanupPolicy {
                 || "Regression".equals(level)) return true;
         if (level == null) return false;
         String path = level.startsWith("XML:") ? level.substring(4) : level;
-        return path.matches(
+        return path.equals("suites/features/cost-stock-v2-testng.xml")
+                || path.matches("CostCalculationV2/suites/[a-z0-9-]+-testng[.]xml")
+                || path.matches(
                         "additional/internal/reviews/hr/hr-(regression|review|e2e)-testng[.]xml")
                 || path.matches(
                         "suites/(business|modules|hr)/([a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+-testng[.]xml")

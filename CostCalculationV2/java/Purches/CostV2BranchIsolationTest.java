@@ -64,6 +64,7 @@ public final class CostV2BranchIsolationTest extends PurchaseScenarioTest {
     }
     private static final class SecondBranch implements AutoCloseable{
         final CostV2OwnedCase c;final BranchProfile first;final Path project=Path.of("").toAbsolutePath();final Path output;
+        final long journalStartMillis=System.currentTimeMillis()-5000;
         BranchProfile second;PurchaseTestData data;String secondPolicy;BranchProfileScope selectedScope;
         SecondBranch(CostV2OwnedCase c){this.c=c;first=c.ownedProfile();output=c.output.resolve("second-owned-branch");}
         void prepare()throws Exception{
@@ -90,6 +91,11 @@ public final class CostV2BranchIsolationTest extends PurchaseScenarioTest {
             try{
                 if(second==null){
                     if(Files.exists(output.resolve("create-intent.json")))throw new IllegalStateException("Uncertain second branch creation; retain its original registry/response, no inferred deletion");
+                }else if(TestSupport.RunCleanupPolicy.retainOwnedFixtures()){
+                    selectB();
+                    if(data!=null)data.close();
+                    SuiteSupport.CostBranchIsolationSteps.retain(project,second,output,journalStartMillis);
+                    c.result.put("secondBranchCleanup","RETAINED_BY_USER");
                 }else{
                 c.result.put("secondBranchCleanup","Pending dependency-order cleanup");
                 selectB();if(data!=null)data.deleteOwnedMovements();

@@ -1,4 +1,5 @@
 {
+  "costRetention_20261227":{"head":"c11a67ff","baseline_advanced":false,"liveRun":false,"localCatalogEntries":10,"supportedGitHubSuites":2,"cleanupDefault":true},
   "retentionDispatch_20261227":{"head":"0eca8988","baseline_advanced":false,"liveRegression":false,"workflowOption":"retain_test_data","default":false,"exchangeOrderJournalMatch":2},
   "concreteScope_20261222":{"manualReviewMethods":26,"inheritedAlreadyCovered":23,"allureDescriptions":52,"regressionMethods":1562,"baseline_advanced":false,"liveRun":false},
   "sourceSync_20261222":{"localHead":"b8159189","upstreamMain":"da682bfb","baseline_advanced":false,"liveRun":false},

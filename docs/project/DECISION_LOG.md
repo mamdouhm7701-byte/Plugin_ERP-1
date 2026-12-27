@@ -1,5 +1,7 @@
 # Decisions, risks and open questions
 
+2026-12-27 Cost V2 keeps serial execution and the existing GitHub suite allowlist. Explicit retention skips technical deletion on both owned branches without skipping context restoration or business assertions.
+
 2026-12-27 Keep cleanup enabled by default. Explicit retention preserves owned records and branch journals. Only the summary for a newly created branch filters older files. Recovery and deletion guards still inspect all journals.
 
 2026-12-22 Concrete review runs only the 26 methods explicitly selected in concrete-manual-review-testng.xml across seven review classes. Their 23 inherited methods remain covered by the original Regression classes. No live suite selection changes.

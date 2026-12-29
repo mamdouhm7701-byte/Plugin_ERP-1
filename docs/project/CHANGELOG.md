@@ -1,5 +1,7 @@
 # Project knowledge changelog
 
+2026-12-29 — Fixed combined ERP screen retention after GitHub run 52526129538 rejected three kitchen XML paths before dispatching tests. Studio accepts the same pipe-separated paths for local and GitHub runs. Added offline regression coverage for planning, cleanup defaults, retention, duplicate paths and invalid combinations.
+
 2026-12-27 Enabled optional retention for the isolated Cost V2 catalog and supported GitHub suites, including secondary branch isolation.
 
 2026-12-27 Added optional owned fixture retention in Studio and GitHub Actions. Improved HR branch selection, worker-store isolation and retention reporting. The exchange-order read-only comparison matched the two original journals in about five seconds.

@@ -1,5 +1,7 @@
 # Decisions, risks and open questions
 
+2026-12-29 — Validate each member of a combined XML selection before honoring explicit retention. Preserve default cleanup, the catalog checks and the existing owned-branch lifecycle. Authorization covers this fix on main and automatic checks only. No live replay or recovery.
+
 2026-12-27 Cost V2 keeps serial execution and the existing GitHub suite allowlist. Explicit retention skips technical deletion on both owned branches without skipping context restoration or business assertions.
 
 2026-12-27 Keep cleanup enabled by default. Explicit retention preserves owned records and branch journals. Only the summary for a newly created branch filters older files. Recovery and deletion guards still inspect all journals.

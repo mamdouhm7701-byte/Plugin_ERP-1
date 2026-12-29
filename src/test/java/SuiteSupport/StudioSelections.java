@@ -53,14 +53,20 @@ final class StudioSelections {
     }
 
     static String suite(JSONObject input) {
-        String path =
-                SuiteOrganization.canonicalPath(
-                        Path.of(""), input.optString("suite", "suites/levels/smoke-testng.xml"));
-        if (catalog(Path.of("")).toList().stream()
-                .map(value -> (java.util.Map<?, ?>) value)
-                .noneMatch(value -> path.equals(value.get("path"))))
-            throw new IllegalArgumentException("اختار حزمة من دليل المشروع");
-        return path;
+        String selection = input.optString("suite", "suites/levels/smoke-testng.xml");
+        var project = Path.of("");
+        var available = new java.util.HashSet<String>();
+        for (Object entry : catalog(project)) available.add(((JSONObject) entry).getString("path"));
+        var selected = new java.util.LinkedHashSet<String>();
+        for (String part : selection.split("\\|", -1)) {
+            String path = SuiteOrganization.canonicalPath(project, part.strip());
+            if (!available.contains(path))
+                throw new IllegalArgumentException("اختار حزمة من دليل المشروع");
+            if (selection.contains("|") && !TestSupport.RunCleanupPolicy.combinableScreen(path))
+                throw new IllegalArgumentException("اجمع ملفات الشاشات والموديولات فقط.");
+            selected.add(path);
+        }
+        return String.join("|", selected);
     }
 
     static BusinessRunDialog.Selection selection(JSONObject input) {

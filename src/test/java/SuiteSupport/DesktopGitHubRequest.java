@@ -56,6 +56,15 @@ record DesktopGitHubRequest(
     }
 
     static boolean supported(String path) {
+        if (path.contains("|")) {
+            var catalog = SuiteOrganization.entries(java.nio.file.Path.of(""));
+            return Arrays.stream(path.split("\\|", -1))
+                    .allMatch(
+                            part ->
+                                    TestSupport.RunCleanupPolicy.combinableScreen(part)
+                                            && catalog.containsKey(part)
+                                            && !catalog.get(part).optBoolean("studioHidden"));
+        }
         if (costSuite(path)) return true;
         if (StudioHrRun.isHr(path))
             return StudioHrRun.entries(java.nio.file.Path.of("")).stream()

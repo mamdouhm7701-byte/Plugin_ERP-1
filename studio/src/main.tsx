@@ -1,4 +1,4 @@
-import { supportsRetention } from "./studioModel";
+import { resolveSuite, supportsRetention } from "./studioModel";
 /* شرح الملف: شاشة الاستوديو لتشغيل حزم المشروع محليًا أو على GitHub ومتابعة نتائجها. */
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
@@ -74,7 +74,7 @@ function App() {
   const revision = useRef(0);
   const actionInFlight = useRef(false);
   const suiteLabel = (entry: RunState) =>
-    options?.suites.find((suite) => suite.path === entry.suitePath)?.label;
+    options && resolveSuite(options.suites, entry.suitePath || "")?.label;
   const suiteName = suiteLabel(run);
   const labeledRuns = runs.map((entry) => ({ ...entry, suiteName: suiteLabel(entry) }));
   const currentRunId = runIdentity(run);
@@ -107,8 +107,7 @@ function App() {
         const environment = data.environment === "Test" ? "Test" : "Cloud";
         setForm((old) => ({
           ...old,
-          suite: data.suites.some((suite) => suite.path === old.suite)
-            ? old.suite : data.suites[0]?.path || "",
+          suite: resolveSuite(data.suites, old.suite)?.path ?? data.suites[0]?.path ?? "",
           repository: data.repository || "",
           environment,
           tenant: data[environment].includes(data.tenant)

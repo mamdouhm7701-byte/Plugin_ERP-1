@@ -1,4 +1,4 @@
-import { supportsRetention } from "./studioModel";
+import { resolveSuite, supportsRetention } from "./studioModel";
 /* شرح الملف: يرشد المستخدم لاختيار الحزمة ومكان تشغيلها وقواعدها، ويراجعها معه قبل البداية. */
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { motion } from "motion/react";
@@ -64,7 +64,7 @@ export function GuidedSetup({
     else heading.current?.focus();
   }, [step]);
   const remote = form.mode === "github";
-  const suite = options?.suites.find((entry) => entry.path === form.suite);
+  const suite = options && resolveSuite(options.suites, form.suite);
   const invoiceReview = form.suite === "additional/internal/reviews/modules/sales/sales-invoice-policy-review-testng.xml";
   const identity = form.repository.trim() + "\n" + form.branch.trim();
   const cannotContinue =

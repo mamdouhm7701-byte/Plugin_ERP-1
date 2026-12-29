@@ -14,6 +14,10 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.Test;
 
 public final class RunOwnedFixtureRetentionTest {
+    private static final String KITCHEN =
+            "suites/business/restaurant/kitchen-orders-testng.xml"
+                    + "|suites/business/restaurant/kitchen-orders-board-testng.xml"
+                    + "|suites/business/restaurant/kitchen-orders-board-identity-testng.xml";
     private final String previousLevel = System.getProperty(TestSupport.RunCleanupPolicy.LEVEL);
     private final String previousEnabled = System.getProperty(TestSupport.RunCleanupPolicy.ENABLED);
 
@@ -21,6 +25,83 @@ public final class RunOwnedFixtureRetentionTest {
     public void restore() {
         restore(TestSupport.RunCleanupPolicy.LEVEL, previousLevel);
         restore(TestSupport.RunCleanupPolicy.ENABLED, previousEnabled);
+    }
+
+    @Test
+    public void combinedKitchenScreensRespectCleanupAndReachThePlanner() throws Exception {
+        var request = new JSONObject().put("level", "XML:" + GitHubBusinessRun.suitePath(KITCHEN));
+        TestSupport.RunCleanupPolicy.install(request);
+        Assert.assertTrue(TestSupport.RunCleanupPolicy.cleanupEnabled());
+        TestSupport.RunCleanupPolicy.install(request.put("cleanUpTestData", false));
+        Assert.assertTrue(TestSupport.RunCleanupPolicy.retainOwnedFixtures());
+        Path output = Files.createTempDirectory("kitchen-selection-");
+        var business = StudioSelections.draft(StudioSelectionsTest.input()).business();
+        var plan =
+                BusinessRunSuites.plan(
+                        Path.of(""), business, request.getString("level"), 3, output);
+        Assert.assertFalse(plan.isEmpty());
+        var selection = new JSONObject(Files.readString(output.resolve("xml-selection.json")));
+        Assert.assertEquals(
+                selection.getJSONArray("selectedFiles").toList(),
+                java.util.List.of(KITCHEN.split("\\|")));
+        TestSupport.RunCleanupPolicy.install(request.put("cleanUpTestData", true));
+        Assert.assertTrue(TestSupport.RunCleanupPolicy.cleanupEnabled());
+    }
+
+    @Test
+    public void studioKeepsCombinedScreensForLocalAndGitHubRequests() {
+        var input =
+                StudioSelectionsTest.input()
+                        .put("environment", "Test")
+                        .put("tenant", "TestURL")
+                        .put(
+                                "suite",
+                                KITCHEN + "|suites/business/restaurant/kitchen-orders-testng.xml")
+                        .put("cleanUpTestData", false);
+        var choice = StudioSelections.selection(input);
+        try {
+            Assert.assertEquals(choice.level(), "XML:" + KITCHEN);
+            var options = StudioRunOptions.from(input);
+            TestSupport.RunCleanupPolicy.install(options.json().put("level", choice.level()));
+            Assert.assertTrue(TestSupport.RunCleanupPolicy.retainOwnedFixtures());
+            var remote =
+                    new DesktopGitHubRequest(
+                            "owner/repo",
+                            "main",
+                            "hosted",
+                            StudioSelections.suite(input),
+                            StudioSelections.draft(input),
+                            false,
+                            false,
+                            !options.cleanUpTestData());
+            var inputs = remote.payload().getJSONObject("inputs");
+            Assert.assertEquals(inputs.getString("suite"), "Custom XML");
+            Assert.assertEquals(inputs.getString("xml_path"), KITCHEN);
+            Assert.assertTrue(inputs.getBoolean("retain_test_data"));
+        } finally {
+            choice.target().clearSecrets();
+        }
+    }
+
+    @Test
+    public void invalidScreenCombinationsCannotDisableCleanup() {
+        for (String extra :
+                java.util.List.of(
+                        "",
+                        "suites/levels/smoke-testng.xml",
+                        "suites/hr/hr-testng.xml",
+                        "suites/modules/reviews/check-testng.xml",
+                        "suites/modules/../sales/sales-return-testng.xml",
+                        "CostCalculationV2/suites/01-purchases-testng.xml")) {
+            String invalid = KITCHEN + "|" + extra;
+            TestSupport.RunCleanupPolicy.install(
+                    new JSONObject().put("level", "XML:" + invalid).put("cleanUpTestData", false));
+            Assert.assertTrue(TestSupport.RunCleanupPolicy.cleanupEnabled(), invalid);
+            Assert.assertFalse(DesktopGitHubRequest.supported(invalid), invalid);
+            Assert.expectThrows(
+                    IllegalArgumentException.class,
+                    () -> StudioSelections.suite(new JSONObject().put("suite", invalid)));
+        }
     }
 
     @Test

@@ -167,7 +167,33 @@ export const phaseHelp: Record<Phase, string> = {
     "التشغيل توقف قبل تأكيد اكتمال التنضيف. راجع سجل الخطوات والتقرير لو متاح، وبقايا البيانات من أداة التنضيف الحالية.",
 };
 
+function combinableScreen(path: string) {
+  return /^suites\/(?:business|modules)\/(?:[\w-]+\/)*[\w-]+-testng\.xml$/.test(path)
+    && !path.includes("/reviews/");
+}
+
+export function resolveSuite(suites: Suite[], selection: string): Suite | undefined {
+  if (!selection.includes("|")) return suites.find((suite) => suite.path === selection);
+  const paths = [...new Set(selection.split("|").map((path) => path.trim()))];
+  const byPath = new Map(suites.map((suite) => [suite.path, suite]));
+  const screens: Suite[] = [];
+  for (const path of paths) {
+    const screen = byPath.get(path);
+    if (!screen || !combinableScreen(path)) return undefined;
+    screens.push(screen);
+  }
+  if (screens.length === 1) return screens[0];
+  return {
+    path: paths.join("|"),
+    label: screens.map((screen) => screen.label).join("، "),
+    module: "اختيار مجمّع",
+    description: "تشغيل " + screens.length + " ملفات مع بعض من غير تكرار الحالات المشتركة.",
+    remote: screens.every((screen) => screen.remote),
+  };
+}
+
 export function supportsRetention(suite: string) {
+  if (suite.includes("|")) return suite.split("|").every(combinableScreen);
   if (suite === "suites/features/cost-stock-v2-testng.xml" ||
       /^CostCalculationV2\/suites\/[a-z0-9-]+-testng\.xml$/.test(suite)) return true;
   return /^(?:suites\/(?:business|modules|hr)\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+|(?:suites\/levels\/)?(?:smoke|sanity|e2e|regression))-testng\.xml$/.test(suite);

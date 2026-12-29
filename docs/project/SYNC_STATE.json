@@ -1,4 +1,9 @@
 {
+  "combinedScreenRetention_20261229": {
+    "branch": "main", "head": "4a5970c8", "baseline_advanced": false,
+    "scope": "Combined ERP XML selection, Studio and GitHub cleanup policy",
+    "failedRun": "52526129538", "liveReplay": false
+  },
   "costRetention_20261227":{"head":"c11a67ff","baseline_advanced":false,"liveRun":false,"localCatalogEntries":10,"supportedGitHubSuites":2,"cleanupDefault":true},
   "retentionDispatch_20261227":{"head":"0eca8988","baseline_advanced":false,"liveRegression":false,"workflowOption":"retain_test_data","default":false,"exchangeOrderJournalMatch":2},
   "concreteScope_20261222":{"manualReviewMethods":26,"inheritedAlreadyCovered":23,"allureDescriptions":52,"regressionMethods":1562,"baseline_advanced":false,"liveRun":false},

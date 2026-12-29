@@ -1,4 +1,4 @@
-/* شرح الملف: سياسة تنضيف بيانات التجربة على مستوى التشغيل. الافتراضي هو التنضيف، ويمكن تعطيله لحزم الاستوديو المحلية. */
+/* شرح الملف: سياسة تنضيف بيانات التجربة محليًا وعلى GitHub. الافتراضي هو التنضيف. */
 package TestSupport;
 
 import org.json.JSONObject;
@@ -18,13 +18,16 @@ public final class RunCleanupPolicy {
     }
 
     private static boolean allowsRetention(String level) {
+        if (level == null) return false;
+        String path = level.startsWith("XML:") ? level.substring(4) : level;
+        if (path.contains("|"))
+            return java.util.Arrays.stream(path.split("\\|", -1))
+                    .allMatch(RunCleanupPolicy::combinableScreen);
         if (smoke(level)
                 || "Sanity".equals(level)
                 || "E2E".equals(level)
                 || "Business checks".equals(level)
                 || "Regression".equals(level)) return true;
-        if (level == null) return false;
-        String path = level.startsWith("XML:") ? level.substring(4) : level;
         return path.equals("suites/features/cost-stock-v2-testng.xml")
                 || path.matches("CostCalculationV2/suites/[a-z0-9-]+-testng[.]xml")
                 || path.matches(
@@ -39,8 +42,14 @@ public final class RunCleanupPolicy {
                 || path.equals("e2e-testng.xml");
     }
 
+    public static boolean combinableScreen(String path) {
+        return !path.contains("/reviews/")
+                && path.matches(
+                        "suites/(business|modules)/([a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+-testng[.]xml");
+    }
+
     public static boolean smoke(String level) {
-        if (level == null || level.isBlank()) return false;
+        if (level == null || level.isBlank() || level.contains("|")) return false;
         if ("Smoke".equals(level)) return true;
         String path = level.startsWith("XML:") ? level.substring(4) : level;
         return path.equals("suites/levels/smoke-testng.xml")

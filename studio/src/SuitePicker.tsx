@@ -1,5 +1,6 @@
 /* شرح الملف: اختيار حزمة جاهزة أو البحث عن شاشة، مع شرح الموجود بداخلها ومكان تشغيلها. */
 import { useState } from "react";
+import { resolveSuite } from "./studioModel";
 export type Suite = {
   path: string;
   label: string;
@@ -9,6 +10,7 @@ export type Suite = {
 };
 export function suiteBrief(suite?: Suite) {
   if (!suite) return "اختار حزمة عشان يظهر شرحها هنا.";
+  if (suite.path.includes("|")) return suite.description;
   const descriptions: Record<string, string> = {
     "suites/levels/smoke-testng.xml":
       "الأساسيات السريعة المناسبة للنشاط المختار.",
@@ -42,8 +44,10 @@ export function SuitePicker({
 }) {
   const [search, setSearch] = useState("");
   const [module, setModule] = useState("");
-  const chosen = suites.find((suite) => suite.path === value);
-  const filtered = suites.filter(
+  const chosen = resolveSuite(suites, value);
+  const combined = search.includes("|");
+  const match = combined ? resolveSuite(suites, search) : undefined;
+  const filtered = combined ? (match ? [match] : []) : suites.filter(
     (suite) =>
       (!module || suite.module === module) &&
       (suite.label + " " + suite.description + " " + suite.path)
@@ -103,13 +107,15 @@ export function SuitePicker({
             <input
               type="search"
               value={search}
+              dir={combined ? "ltr" : "auto"}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="مثال: المبيعات، الضرائب، المخازن…"
+              placeholder="اسم الشاشة أو مسارات XML مفصولة بعلامة |"
             />
           </label>
           <label className="field">
             <span>القسم</span>
             <select
+              disabled={combined}
               value={module}
               onChange={(event) => setModule(event.target.value)}
             >
@@ -143,7 +149,9 @@ export function SuitePicker({
         </div>
         {!filtered.length && (
           <p className="inline-note">
-            مفيش نتائج. جرّب اسم أبسط أو اختار كل الأقسام.
+            {combined
+              ? "راجع كل مسار. اجمع ملفات الشاشات والموديولات بس، وافصل بينهم بعلامة |."
+              : "مفيش نتائج. جرّب اسم أبسط أو اختار كل الأقسام."}
           </p>
         )}
       </details>

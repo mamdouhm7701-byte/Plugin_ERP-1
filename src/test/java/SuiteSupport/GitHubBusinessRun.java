@@ -36,9 +36,7 @@ public final class GitHubBusinessRun {
         var selected = new LinkedHashSet<String>();
         for (String part : input.split("\\|", -1)) {
             String resolved = resolvePath(project, paths, part);
-            if (input.contains("|")
-                    && !resolved.startsWith("suites/modules/")
-                    && !resolved.startsWith("suites/business/"))
+            if (input.contains("|") && !TestSupport.RunCleanupPolicy.combinableScreen(resolved))
                 throw new IllegalArgumentException("اجمع ملفات الشاشات والموديولات فقط.");
             selected.add(resolved);
         }

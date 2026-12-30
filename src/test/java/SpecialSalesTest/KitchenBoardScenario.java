@@ -27,10 +27,14 @@ abstract class KitchenBoardScenario extends SpecialSalesScenario {
         var restaurant = (RestaurantInvoicePage) page;
         restaurant.type("داخلية");
         restaurant.selectTable(data.read(table).get("code").toString());
+        var storeId = data.store(1).id();
+        restaurant.awaitKitchenTable(storeId, table.id());
         prepareLine(subject, data.category().name());
         if (itemNote != null) restaurant.itemNotes(subject.name(), itemNote);
+        restaurant.awaitKitchenLine(storeId, table.id(), subject.id());
         prepareSave();
         restaurant.hold();
+        restaurant.awaitKitchenHoldResult();
         return openOrder("Internal", true);
     }
 

@@ -6,6 +6,8 @@ import java.lang.reflect.Proxy;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Function;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -14,6 +16,94 @@ import org.testng.annotations.Test;
 
 /** Exercise the real kitchen preparation and restaurant controls without an ERP session. */
 public final class KitchenBoardOrderContractTest {
+    @Test
+    public void internalHoldWaitsForTheOwnedStoreOnBothHeaderAndLine() {
+        var reads = new AtomicInteger();
+        var page =
+                restaurant(
+                        script -> {
+                            Assert.assertTrue(script.contains("JSON.stringify(vm.selectedItem)"));
+                            var line =
+                                    Map.of(
+                                            "itemId",
+                                            "item",
+                                            "storeId",
+                                            "store",
+                                            "notes",
+                                            "بدون بصل");
+                            return switch (reads.incrementAndGet()) {
+                                case 1 -> Map.of("tableId", "table", "lines", List.of());
+                                case 2 ->
+                                        Map.of(
+                                                "tableId", "table", "storeId", "store", "lines",
+                                                List.of());
+                                case 3 ->
+                                        Map.of(
+                                                "tableId",
+                                                "table",
+                                                "storeId",
+                                                "store",
+                                                "lines",
+                                                List.of(
+                                                        Map.of(
+                                                                "itemId",
+                                                                "item",
+                                                                "notes",
+                                                                "بدون بصل")));
+                                case 4 ->
+                                        Map.of(
+                                                "tableId",
+                                                "table",
+                                                "storeId",
+                                                "other",
+                                                "lines",
+                                                List.of(line));
+                                case 5 ->
+                                        Map.of(
+                                                "tableId",
+                                                "table",
+                                                "storeId",
+                                                "store",
+                                                "lines",
+                                                List.of(line));
+                                default ->
+                                        throw new AssertionError(
+                                                "Unexpected additional draft read");
+                            };
+                        });
+        page.awaitKitchenTable("store", "table");
+        Assert.assertEquals(reads.get(), 2);
+        page.awaitKitchenLine("store", "table", "item");
+        Assert.assertEquals(reads.get(), 5);
+    }
+
+    @Test
+    public void rejectedKitchenHoldReportsStatusWithoutReplayingTheSave() {
+        var reads = new AtomicInteger();
+        var page =
+                restaurant(
+                        script -> {
+                            Assert.assertTrue(script.contains("c.errors"));
+                            Assert.assertEquals(reads.incrementAndGet(), 1);
+                            return "HTTP 500";
+                        });
+        var failure = Assert.expectThrows(AssertionError.class, page::awaitKitchenHoldResult);
+        Assert.assertTrue(failure.getMessage().contains("HTTP 500"));
+        restaurant(script -> "saved").awaitKitchenHoldResult();
+    }
+
+    private RestaurantInvoicePage restaurant(Function<String, Object> result) {
+        return new RestaurantInvoicePage(
+                (WebDriver)
+                        Proxy.newProxyInstance(
+                                getClass().getClassLoader(),
+                                new Class<?>[] {WebDriver.class, JavascriptExecutor.class},
+                                (proxy, method, args) -> {
+                                    Assert.assertEquals(method.getName(), "executeScript");
+                                    return result.apply(args[0].toString());
+                                }));
+    }
+
     @Test
     public void externalAndDeliveryPayOnceEvenWhenTheCatalogResetsTheCategory() {
         for (String type : List.of("External", "Delivery")) {

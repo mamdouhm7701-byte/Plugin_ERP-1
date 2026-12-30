@@ -1,13 +1,14 @@
 package Plugin_ERP.System_Modules.Login.Coverage;
 
 import Plugin_ERP.BranchProfiles.BranchProfileGuard;
-import Plugin_ERP.Util.NativeCheckbox;
 import Plugin_ERP.Util.VueComponentAccess;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 /** Completes only one identity-checked owned kitchen order; exposes no close-all action. */
@@ -54,29 +55,53 @@ public final class KitchenOrderCompletionPage {
                         id);
     }
 
-    private void checkbox(String row) {
-        var input =
-                ready.until(
-                        d ->
-                                d.findElements(By.xpath(row + "//input[@type='checkbox']")).stream()
-                                        .filter(
-                                                e ->
-                                                        Boolean.TRUE.equals(
-                                                                VueComponentAccess.execute(
-                                                                        d,
-                                                                        """
-                                                                        return arguments[0].parentElement.getClientRects().length>0 &&
-                                                                          getComputedStyle(arguments[0].parentElement.parentElement).display!=='none';
-                                                                        """,
-                                                                        e)))
-                                        .findFirst()
-                                        .orElse(null));
-        NativeCheckbox.set(driver, input, true);
+    static WebElement lineCheckbox(WebDriver driver, String card, String itemName) {
+        var owned = KitchenOrdersBoardPage.visibleCard(driver, card);
+        if (owned == null) return null;
+        // Bootstrap hides the native input with opacity. The inactive preparation/delivery
+        // group, in contrast, has no layout box at all.
+        var inputs =
+                owned
+                        .findElements(
+                                By.xpath(
+                                        "."
+                                                + KitchenOrdersBoardPage.itemRow(itemName)
+                                                + "//input[@type='checkbox']"))
+                        .stream()
+                        .filter(
+                                e ->
+                                        Boolean.TRUE.equals(
+                                                VueComponentAccess.execute(
+                                                        driver,
+                                                        "return arguments[0].getClientRects().length>0;",
+                                                        e)))
+                        .toList();
+        if (inputs.size() > 1)
+            throw new IllegalStateException("Ambiguous checkbox on the owned kitchen line");
+        return inputs.isEmpty() || !inputs.getFirst().isEnabled() ? null : inputs.getFirst();
     }
 
-    private void awaitFlag(java.util.function.Predicate<String> persistedFlag, String flag) {
-        // Checkbox models update optimistically; wait for independent owned service readback.
-        ready.until(d -> persistedFlag.test(flag));
+    static void selectLine(WebElement input) {
+        // Horizontal scrolling and board refreshes can move another card under a pointer.
+        // Target the native checkbox itself. Never replay the key after an uncertain outcome.
+        if (!input.isSelected()) input.sendKeys(Keys.SPACE);
+    }
+
+    private void markLine(
+            String card,
+            String itemName,
+            String flag,
+            java.util.function.BooleanSupplier verifiedDetails,
+            java.util.function.Predicate<String> persistedFlag) {
+        requireOwner(verifiedDetails);
+        if (persistedFlag.test(flag)) return;
+        var input =
+                ready.withMessage("Missing enabled kitchen checkbox for " + flag)
+                        .until(d -> lineCheckbox(d, card, itemName));
+        selectLine(input);
+        // Vue updates optimistically and may replace the input on a phase change.
+        ready.withMessage("Owned kitchen line did not persist " + flag)
+                .until(d -> persistedFlag.test(flag));
     }
 
     static boolean ownedMetadata(
@@ -125,8 +150,7 @@ public final class KitchenOrderCompletionPage {
             throw new IllegalStateException("Kitchen order ownership identity does not match");
         String card = KitchenOrdersBoardPage.cardXpath(code, itemName);
         ready.until(d -> KitchenOrdersBoardPage.visibleCard(d, card));
-        String row = card + KitchenOrdersBoardPage.itemRow(itemName);
-        completeLines(card, row, source, verifiedDetails, persistedFlag);
+        completeLines(card, itemName, source, verifiedDetails, persistedFlag);
         requireOwner(verifiedDetails);
         screen.click(
                 By.xpath(
@@ -151,26 +175,20 @@ public final class KitchenOrderCompletionPage {
             throw new IllegalStateException("Kitchen order ownership identity does not match");
         String card = KitchenOrdersBoardPage.cardXpath(code, itemName);
         ready.until(d -> KitchenOrdersBoardPage.visibleCard(d, card));
-        String row = card + KitchenOrdersBoardPage.itemRow(itemName);
-        completeLines(card, row, source, verifiedDetails, persistedFlag);
+        completeLines(card, itemName, source, verifiedDetails, persistedFlag);
     }
 
     private void completeLines(
             String card,
-            String row,
+            String itemName,
             Map<String, Object> source,
             java.util.function.BooleanSupplier verifiedDetails,
             java.util.function.Predicate<String> persistedFlag) {
         String mechanism = String.valueOf(source.get("mechanism"));
         if (!List.of("PrepareAndDelivery", "DirectDelivery").contains(mechanism))
             throw new IllegalStateException("Unknown kitchen delivery mechanism");
-        requireOwner(verifiedDetails);
-        checkbox(row);
-        if (mechanism.equals("PrepareAndDelivery")) {
-            awaitFlag(persistedFlag, "isComplete");
-            requireOwner(verifiedDetails);
-            checkbox(row);
-        }
-        awaitFlag(persistedFlag, "isDelivered");
+        if (mechanism.equals("PrepareAndDelivery"))
+            markLine(card, itemName, "isComplete", verifiedDetails, persistedFlag);
+        markLine(card, itemName, "isDelivered", verifiedDetails, persistedFlag);
     }
 }

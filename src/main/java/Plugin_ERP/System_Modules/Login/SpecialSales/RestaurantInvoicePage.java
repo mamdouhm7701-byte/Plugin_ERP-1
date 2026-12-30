@@ -5,6 +5,8 @@ package Plugin_ERP.System_Modules.Login.SpecialSales;
 
 import Plugin_ERP.System_Modules.Login.Coverage.ScreenPage;
 import io.qameta.allure.Step;
+import java.util.List;
+import java.util.Map;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.pagefactory.ByChained;
 
@@ -191,6 +193,61 @@ public final class RestaurantInvoicePage extends SpecialSalesPage {
     @Step("تعليق الفاتورة الحالية")
     public void hold() {
         button("تعليق");
+    }
+
+    @Step("التحقق من تحميل مخزن الطلب الداخلي وطاولته قبل إضافة الصنف")
+    public void awaitKitchenTable(Object storeId, Object tableId) {
+        ready.withMessage("The new kitchen table draft did not load its owned store")
+                .until(
+                        d -> {
+                            var draft = document();
+                            return storeId.equals(draft.get("storeId"))
+                                    && tableId.equals(draft.get("tableId"))
+                                    && draft.get("id") == null
+                                    && draft.get("lines") instanceof List<?> lines
+                                    && lines.isEmpty();
+                        });
+    }
+
+    @Step("التحقق من مخزن الفاتورة وسطر الصنف قبل تعليق الطلب")
+    public void awaitKitchenLine(Object storeId, Object tableId, Object itemId) {
+        // Hold copies the draft store onto each line before it refreshes the header defaults.
+        ready.withMessage("The owned kitchen line and invoice must use the same fixture store")
+                .until(
+                        d -> {
+                            var draft = document();
+                            return storeId.equals(draft.get("storeId"))
+                                    && tableId.equals(draft.get("tableId"))
+                                    && draft.get("id") == null
+                                    && draft.get("lines") instanceof List<?> lines
+                                    && lines.size() == 1
+                                    && lines.getFirst() instanceof Map<?, ?> line
+                                    && itemId.equals(line.get("itemId"))
+                                    && storeId.equals(line.get("storeId"));
+                        });
+    }
+
+    public void awaitKitchenHoldResult() {
+        String result =
+                ready.withMessage("No response to the owned kitchen hold")
+                        .until(
+                                d ->
+                                        (String)
+                                                js(
+                                                        """
+                        const c=window.__specialSalesQA;
+                        if(!c || c.pending) return null;
+                        if(c.errors.length) {
+                          try {
+                            const status=JSON.parse(c.errors[0])?.status;
+                            if(Number.isInteger(status)) return 'HTTP '+status;
+                          } catch (_) {}
+                          return 'request failed';
+                        }
+                        return c.saves.length ? 'saved' : null;
+                        """));
+        if (!"saved".equals(result))
+            throw new AssertionError("Restaurant rejected the owned kitchen hold (" + result + ")");
     }
 
     @Step("اختيار الطاولة: {code}")

@@ -24,13 +24,39 @@ abstract class KitchenBoardScenario extends SpecialSalesScenario {
         return holdInternal(subject, table, null);
     }
 
-    protected Record holdInternal(Record subject, Record table, String itemNote) {
+    private RestaurantInvoicePage openTable(String code) {
         restartPage();
         var restaurant = (RestaurantInvoicePage) page;
         restaurant.type("داخلية");
-        restaurant.selectTable(data.read(table).get("code").toString());
+        restaurant.selectTable(code);
+        return restaurant;
+    }
+
+    RestaurantInvoicePage prepareKitchenTable(Object tableId, String code, Object storeId) {
+        var restaurant = openTable(code);
+        if (restaurant.missingKitchenDefaults(tableId, defaults.id())) {
+            // A menu opened before the branch defaults arrived can keep a blank draft forever.
+            // Re-read the owned branch and reopen once, before any line, journal or save.
+            var branch = data.branchFor(defaults);
+            if (!defaults.id().equals(branch.get("id"))
+                    || !storeId.equals(branch.get("defaultStoreId"))
+                    || !customer.id().equals(branch.get("defaultCustomerId")))
+                throw new IllegalStateException(
+                        "Kitchen branch defaults changed before adding the item");
+            data.syncBranch(branch);
+            restaurant = openTable(code);
+            if (restaurant.missingKitchenDefaults(tableId, defaults.id()))
+                throw new IllegalStateException(
+                        "Kitchen draft still has no store or customer after reopening");
+        }
+        restaurant.awaitKitchenTable(storeId, tableId);
+        return restaurant;
+    }
+
+    protected Record holdInternal(Record subject, Record table, String itemNote) {
         var storeId = data.store(1).id();
-        restaurant.awaitKitchenTable(storeId, table.id());
+        var restaurant =
+                prepareKitchenTable(table.id(), data.read(table).get("code").toString(), storeId);
         prepareLine(subject, data.category().name());
         if (itemNote != null) restaurant.itemNotes(subject.name(), itemNote);
         restaurant.awaitKitchenLine(storeId, table.id(), subject.id());

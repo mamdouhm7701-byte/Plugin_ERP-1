@@ -16,6 +16,103 @@ import org.testng.annotations.Test;
 
 /** Exercise the real kitchen preparation and restaurant controls without an ERP session. */
 public final class KitchenBoardOrderContractTest {
+    private static Map<String, Object> blankKitchenTable() {
+        return Map.of(
+                "tableId",
+                "table",
+                "restaurantInvoiceType",
+                "Internal",
+                "transactionChannel",
+                "Resturant",
+                "notes",
+                "QA-SP-marker",
+                "lines",
+                List.of(),
+                "payments",
+                List.of());
+    }
+
+    @Test
+    public void missingRestaurantDefaultsReopenOnlyAnEmptyOwnedTableOnce() {
+        var api = new SpecialSalesFixtureApiStub();
+        api.branch.put("defaultCustomerId", "customer");
+        try (var fixtures = new SpecialSalesTestData(api.driver())) {
+            fixtures.beginScenario();
+            var controls = new Controls("");
+            var scenario =
+                    new KitchenBoardScenario() {
+                        @Override
+                        protected void restartPage() {
+                            controls.actions.add("open");
+                            page = new RestaurantInvoicePage(controls.driver());
+                            controls.draft =
+                                    controls.actions.size() == 1
+                                            ? blankKitchenTable()
+                                            : Map.of(
+                                                    "storeId",
+                                                    "existing-store",
+                                                    "dealerId",
+                                                    "customer",
+                                                    "tableId",
+                                                    "table",
+                                                    "lines",
+                                                    List.of());
+                        }
+                    };
+            scenario.data = fixtures;
+            scenario.customer = new Record("Customers", "customer", "customer", Map.of());
+            scenario.defaults =
+                    new Record(
+                            "SpecialSalesBranchDefaults",
+                            api.activeBranch,
+                            "defaults",
+                            Map.of("branchId", api.activeBranch));
+            scenario.prepareKitchenTable("table", "6", "existing-store");
+            Assert.assertEquals(
+                    controls.actions,
+                    List.of("open", "Internal", "table", "open", "Internal", "table"));
+            controls.actions.clear();
+            api.branch.put("defaultCustomerId", "changed");
+            Assert.expectThrows(
+                    IllegalStateException.class,
+                    () -> scenario.prepareKitchenTable("table", "6", "existing-store"));
+            Assert.assertEquals(controls.actions, List.of("open", "Internal", "table"));
+            Assert.assertEquals(api.branch.get("defaultCustomerId"), "changed");
+        }
+    }
+
+    @Test
+    public void aBusyOrPopulatedKitchenTableCannotBeReopened() {
+        var draft = new java.util.HashMap<>(blankKitchenTable());
+        var page =
+                restaurant(
+                        script -> {
+                            if (script.contains("JSON.stringify(vm.selectedItem)")) return draft;
+                            Assert.assertTrue(script.contains("c.attempts.length"));
+                            return false;
+                        });
+        Assert.assertFalse(page.missingKitchenDefaults("table", "branch"));
+        for (var value : List.of("id", "storeId", "dealerId", "lines", "payments", "isOnHold")) {
+            draft.put(
+                    value,
+                    switch (value) {
+                        case "lines", "payments" -> List.of("existing");
+                        case "isOnHold" -> true;
+                        default -> "existing";
+                    });
+            Assert.assertFalse(
+                    restaurant(
+                                    script -> {
+                                        Assert.assertTrue(
+                                                script.contains("JSON.stringify(vm.selectedItem)"));
+                                        return draft;
+                                    })
+                            .missingKitchenDefaults("table", "branch"));
+            draft.clear();
+            draft.putAll(blankKitchenTable());
+        }
+    }
+
     @Test
     public void internalDraftCanInheritItsStoreWhenTheOrderIsHeld() {
         var reads = new AtomicInteger();
@@ -190,6 +287,7 @@ public final class KitchenBoardOrderContractTest {
     private static final class Controls {
         private final String payment;
         private final List<String> actions = new ArrayList<>();
+        private Map<String, Object> draft;
         private int selections;
         private boolean paid, saved;
 
@@ -220,6 +318,8 @@ public final class KitchenBoardOrderContractTest {
         }
 
         private Object script(String script) {
+            if (draft != null && script.contains("JSON.stringify(vm.selectedItem)")) return draft;
+            if (draft != null && script.contains("c.attempts.length")) return true;
             if (script.contains("?.marker")) return "QA-SP-marker";
             if (script.contains("?.saves"))
                 return saved ? List.of(Map.of("id", "order")) : List.of();
@@ -256,6 +356,9 @@ public final class KitchenBoardOrderContractTest {
                                             yield null;
                                         }
                                         case "click" -> {
+                                            if (by.contains("داخلية")) actions.add("Internal");
+                                            if (by.contains("normalize-space()='6'"))
+                                                actions.add("table");
                                             if (by.contains("خارجية")) actions.add("External");
                                             if (by.contains("توصيل")) actions.add("Delivery");
                                             if (by.contains("QA-SP-category")) {

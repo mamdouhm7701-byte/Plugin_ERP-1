@@ -195,6 +195,37 @@ public final class RestaurantInvoicePage extends SpecialSalesPage {
         button("تعليق");
     }
 
+    /** Only a new, empty table draft with an untouched capture can be reopened safely. */
+    public boolean missingKitchenDefaults(Object tableId, Object branchId) {
+        var draft =
+                ready.withMessage("The owned kitchen table was not selected")
+                        .until(
+                                d -> {
+                                    var current = document();
+                                    return tableId.equals(current.get("tableId")) ? current : null;
+                                });
+        if (draft.get("storeId") != null || draft.get("dealerId") != null) return false;
+        if (draft.get("id") != null
+                || Boolean.TRUE.equals(draft.get("isOnHold"))
+                || !"Internal".equals(draft.get("restaurantInvoiceType"))
+                || !channel().equals(draft.get("transactionChannel"))
+                || !(draft.get("lines") instanceof List<?> lines)
+                || !lines.isEmpty()
+                || !(draft.get("payments") instanceof List<?> payments)
+                || !payments.isEmpty()) return false;
+        return Boolean.TRUE.equals(
+                js(
+                        """
+                const c=window.__specialSalesQA;
+                return erpVue.root().$store.getters['app/currentBranch']?.id===arguments[0]
+                  && c?.endpoint===arguments[1] && !!c.marker && c.marker===arguments[2]
+                  && c.pending===0 && !c.attempts.length && !c.saves.length && !c.errors.length;
+                """,
+                        branchId,
+                        endpoint(),
+                        draft.get("notes")));
+    }
+
     @Step("التحقق من تحميل مخزن الطلب الداخلي وطاولته قبل إضافة الصنف")
     public void awaitKitchenTable(Object storeId, Object tableId) {
         ready.withMessage("The new kitchen table draft did not load its owned store")

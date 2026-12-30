@@ -1,10 +1,8 @@
-/* شرح الملف: يراجع ملاحظات البطاقة وطلب التوصيل وبحث الفواتير المكتملة لطلبات مطبخ مملوكة، دون إغلاق جماعي. */
+/* شرح الملف: يراجع ملاحظات الصنف وطلب التوصيل وبحث الفواتير المكتملة لطلبات مطبخ مملوكة، دون إغلاق جماعي. */
 package SpecialSalesTest;
 
 import Plugin_ERP.System_Modules.Login.Coverage.KitchenOrderCompletionPage;
 import Plugin_ERP.System_Modules.Login.Coverage.KitchenOrdersBoardPage;
-import Plugin_ERP.System_Modules.Login.SpecialSales.RestaurantInvoicePage;
-import Plugin_ERP.System_Modules.Login.SpecialSales.SpecialSalesPage;
 import io.qameta.allure.Story;
 import java.time.Duration;
 import java.util.List;
@@ -13,25 +11,41 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-public final class KitchenOrdersBoardIdentityTest extends SpecialSalesScenario {
-    protected SpecialSalesPage createPage() {
-        return new RestaurantInvoicePage(driver);
-    }
-
-    protected boolean requiresRestaurantProfile() {
-        return true;
-    }
-
+public final class KitchenOrdersBoardIdentityTest extends KitchenBoardScenario {
     @Test
-    @Story("بطاقة الطلب الداخلي تعرض ملاحظات الحفظ المملوكة")
+    @Story("تظهر ملاحظة الصنف تحت اسمه في بطاقة طلب المطبخ")
     public void ownedInternalCardShowsSavedNotes() {
         var table = data.table();
-        var owned = holdInternal(item, table);
+        String itemNote = "بدون بصل";
+        var owned = holdInternal(item, table, itemNote);
+        Assert.assertTrue(
+                ((List<?>) owned.values().get("lines"))
+                        .stream()
+                                .anyMatch(
+                                        v ->
+                                                v instanceof Map<?, ?> line
+                                                        && item.id().equals(line.get("itemId"))
+                                                        && itemNote.equals(line.get("notes"))),
+                "Missing item note in the submitted order line");
         var board = openBoard();
         String code = data.read(owned).get("code").toString();
         board.requireCard(code, item.name());
-        board.requireNotes(code, item.name(), owned.name());
-        Assert.assertEquals(board.listed(owned.id()).get("notes"), owned.name());
+        board.requireNotes(code, item.name(), itemNote);
+        var listed = board.listed(owned.id());
+        Assert.assertNotNull(listed, "Owned order missing from the kitchen board");
+        Assert.assertTrue(
+                ((List<?>) listed.get("lines"))
+                        .stream()
+                                .anyMatch(
+                                        v ->
+                                                v instanceof Map<?, ?> line
+                                                        && item.name()
+                                                                .equals(line.get("itemArabicName"))
+                                                        && (line.get("itemId") == null
+                                                                || item.id()
+                                                                        .equals(line.get("itemId")))
+                                                        && itemNote.equals(line.get("notes"))),
+                "Missing item note on the owned kitchen line");
         finish(owned, item, item.id(), item.name());
     }
 
@@ -41,8 +55,8 @@ public final class KitchenOrdersBoardIdentityTest extends SpecialSalesScenario {
         var table = data.table();
         var ownedItem = item;
         var otherItem = data.item(2);
-        var owned = holdDelivery(ownedItem);
-        var other = holdExternal(otherItem);
+        var owned = saveDelivery(ownedItem);
+        var other = saveExternal(otherItem, data.category().name());
         number(data.balance(ownedItem, 1), "999");
         number(data.balance(otherItem, 1), "999");
         var board = openBoard();
@@ -67,7 +81,7 @@ public final class KitchenOrdersBoardIdentityTest extends SpecialSalesScenario {
         var ownedItem = item;
         var otherItem = data.item(2);
         var owned = holdInternal(ownedItem, table);
-        var other = holdExternal(otherItem);
+        var other = saveExternal(otherItem, data.category().name());
         complete(owned, ownedItem, ownedItem.id(), ownedItem.name());
         complete(other, otherItem, otherItem.id(), otherItem.name());
         String ownedCode = data.read(owned).get("code").toString();
@@ -89,47 +103,6 @@ public final class KitchenOrdersBoardIdentityTest extends SpecialSalesScenario {
         var board = new KitchenOrdersBoardPage(driver);
         board.open();
         return board;
-    }
-
-    private SpecialSalesTestData.Record holdInternal(
-            SpecialSalesTestData.Record ownedItem, SpecialSalesTestData.Record table) {
-        item = ownedItem;
-        restartPage();
-        var restaurant = (RestaurantInvoicePage) page;
-        restaurant.type("داخلية");
-        restaurant.selectTable(data.read(table).get("code").toString());
-        add();
-        page.waitTotal("100");
-        prepareSave();
-        restaurant.hold();
-        return saved();
-    }
-
-    private SpecialSalesTestData.Record holdExternal(SpecialSalesTestData.Record otherItem) {
-        item = otherItem;
-        restartPage();
-        var restaurant = (RestaurantInvoicePage) page;
-        restaurant.type("خارجية");
-        page.addItem(
-                otherItem.name(),
-                String.valueOf(otherItem.values().get("mainUnitBarcode")),
-                data.category().name());
-        page.waitTotal("100");
-        prepareSave();
-        restaurant.hold();
-        return saved();
-    }
-
-    private SpecialSalesTestData.Record holdDelivery(SpecialSalesTestData.Record ownedItem) {
-        item = ownedItem;
-        restartPage();
-        var restaurant = (RestaurantInvoicePage) page;
-        restaurant.type("توصيل");
-        add();
-        page.waitTotal("100");
-        prepareSave();
-        restaurant.hold();
-        return saved();
     }
 
     private void finish(

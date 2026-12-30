@@ -21,6 +21,7 @@ public final class KitchenOrderCompletionPage {
         this.driver = driver;
         screen = new ScreenPage(driver);
         ready = new WebDriverWait(driver, Duration.ofSeconds(30));
+        ready.ignoring(org.openqa.selenium.StaleElementReferenceException.class);
     }
 
     private String label(String key) {
@@ -122,31 +123,9 @@ public final class KitchenOrderCompletionPage {
         // any identity fields it does expose must still agree with that independently read record.
         if (!ownedMetadata(source, id, code, marker, itemId, verifiedDetails.getAsBoolean()))
             throw new IllegalStateException("Kitchen order ownership identity does not match");
-        String card =
-                "//*[self::article or self::div][contains(concat(' ',normalize-space(@class),' '),'"
-                        + " card ') or contains(concat(' ',normalize-space(@class),' '),'"
-                        + " orders-modern__card ')][.//*[contains(@class,'badge-warning') or"
-                        + " contains(@class,'orders-modern__badge--warning')][normalize-space(.)="
-                        + ScreenPage.literal("# " + code)
-                        + "]]"
-                        + "[.//tr[.//td[contains(normalize-space(.),"
-                        + ScreenPage.literal(itemName)
-                        + ")]]]";
-        ready.until(
-                d -> {
-                    var visible =
-                            d.findElements(By.xpath(card)).stream()
-                                    .filter(e -> e.isDisplayed())
-                                    .toList();
-                    if (visible.size() > 1)
-                        throw new IllegalStateException("Ambiguous owned kitchen card");
-                    return visible.size() == 1;
-                });
-        String row =
-                card
-                        + "//tr[.//td[contains(normalize-space(.),"
-                        + ScreenPage.literal(itemName)
-                        + ")]]";
+        String card = KitchenOrdersBoardPage.cardXpath(code, itemName);
+        ready.until(d -> KitchenOrdersBoardPage.visibleCard(d, card));
+        String row = card + KitchenOrdersBoardPage.itemRow(itemName);
         completeLines(card, row, source, verifiedDetails, persistedFlag);
         requireOwner(verifiedDetails);
         screen.click(
@@ -170,22 +149,9 @@ public final class KitchenOrderCompletionPage {
         var source = ready.until(d -> order(id));
         if (!ownedMetadata(source, id, code, marker, itemId, verifiedDetails.getAsBoolean()))
             throw new IllegalStateException("Kitchen order ownership identity does not match");
-        String card = ownedCard(code, itemName);
-        ready.until(
-                d -> {
-                    var visible =
-                            d.findElements(By.xpath(card)).stream()
-                                    .filter(e -> e.isDisplayed())
-                                    .toList();
-                    if (visible.size() > 1)
-                        throw new IllegalStateException("Ambiguous owned kitchen card");
-                    return visible.size() == 1;
-                });
-        String row =
-                card
-                        + "//tr[.//td[contains(normalize-space(.),"
-                        + ScreenPage.literal(itemName)
-                        + ")]]";
+        String card = KitchenOrdersBoardPage.cardXpath(code, itemName);
+        ready.until(d -> KitchenOrdersBoardPage.visibleCard(d, card));
+        String row = card + KitchenOrdersBoardPage.itemRow(itemName);
         completeLines(card, row, source, verifiedDetails, persistedFlag);
     }
 
@@ -206,17 +172,5 @@ public final class KitchenOrderCompletionPage {
             checkbox(row);
         }
         awaitFlag(persistedFlag, "isDelivered");
-    }
-
-    private static String ownedCard(String code, String itemName) {
-        return "//*[self::article or self::div][contains(concat(' ',normalize-space(@class),' '),'"
-                + " card ') or contains(concat(' ',normalize-space(@class),' '),'"
-                + " orders-modern__card ')][.//*[contains(@class,'badge-warning') or"
-                + " contains(@class,'orders-modern__badge--warning')][normalize-space(.)="
-                + ScreenPage.literal("# " + code)
-                + "]]"
-                + "[.//tr[.//td[contains(normalize-space(.),"
-                + ScreenPage.literal(itemName)
-                + ")]]]";
     }
 }

@@ -1,5 +1,9 @@
 # Project knowledge changelog
 
+2026-12-30 — Corrected the kitchen notes case after the owner identified the item note in the screenshot. Enter a distinct line note, check the submitted line and kitchen data, and match the displayed note below that item in both layouts. Retained the test method ID and updated its Allure steps.
+
+2026-12-30 — Kitchen board automation after GitHub run 52535203497. Internal orders use table hold. External and delivery orders use the owned payment method with open-order readback. Restaurant catalog selection handles a lost category before adding the item. Board checks and completion reveal horizontally clipped cards. Completed invoice lookup and reopening match the exact code column. Updated the four affected Allure instructions and added offline regression checks.
+
 2026-12-29 — Fixed combined ERP screen retention after GitHub run 52526129538 rejected three kitchen XML paths before dispatching tests. Studio accepts the same pipe-separated paths for local and GitHub runs. Added offline regression coverage for planning, cleanup defaults, retention, duplicate paths and invalid combinations.
 
 2026-12-27 Enabled optional retention for the isolated Cost V2 catalog and supported GitHub suites, including secondary branch isolation.

@@ -7,7 +7,9 @@ import Plugin_ERP.Util.VueComponentAccess;
 import java.time.Duration;
 import java.util.Map;
 import org.openqa.selenium.By;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 /**
@@ -23,6 +25,7 @@ public final class KitchenOrdersBoardPage {
         this.driver = driver;
         screen = new ScreenPage(driver);
         ready = new WebDriverWait(driver, Duration.ofSeconds(30));
+        ready.ignoring(StaleElementReferenceException.class);
     }
 
     public void open() {
@@ -34,8 +37,22 @@ public final class KitchenOrdersBoardPage {
 
     public boolean cardVisible(String code, String itemName) {
         guard.verify(driver);
-        return driver.findElements(By.xpath(card(code, itemName))).stream()
-                .anyMatch(e -> e.isDisplayed());
+        return visibleCard(driver, card(code, itemName)) != null;
+    }
+
+    static WebElement visibleCard(WebDriver driver, String xpath) {
+        // The classic RTL board puts every order in one horizontal overflow container.
+        WebElement match = null;
+        for (var candidate : driver.findElements(By.xpath(xpath))) {
+            VueComponentAccess.execute(
+                    driver,
+                    "arguments[0].scrollIntoView({block:'nearest',inline:'center',behavior:'instant'})",
+                    candidate);
+            if (!candidate.isDisplayed()) continue;
+            if (match != null) throw new IllegalStateException("Ambiguous owned kitchen card");
+            match = candidate;
+        }
+        return match;
     }
 
     public void requireCard(String code, String itemName) {
@@ -49,9 +66,11 @@ public final class KitchenOrdersBoardPage {
     }
 
     public boolean cardShowsTable(String code, String itemName, String tableCode) {
-        guard.verify(driver);
-        return driver.findElements(By.xpath(card(code, itemName) + tableBadge(tableCode))).stream()
-                .anyMatch(e -> e.isDisplayed());
+        return cardVisible(code, itemName)
+                && driver
+                        .findElements(By.xpath(card(code, itemName) + tableBadge(tableCode)))
+                        .stream()
+                        .anyMatch(WebElement::isDisplayed);
     }
 
     public void requireTable(String code, String itemName, String tableCode) {
@@ -61,9 +80,8 @@ public final class KitchenOrdersBoardPage {
 
     public boolean cardShowsLabel(String code, String itemName, String key) {
         guard.verify(driver);
-        String label = label(key);
-        return driver.findElements(By.xpath(card(code, itemName))).stream()
-                .anyMatch(e -> e.isDisplayed() && e.getText().contains(label));
+        var match = visibleCard(driver, card(code, itemName));
+        return match != null && match.getText().contains(label(key));
     }
 
     public void requireLabel(String code, String itemName, String key) {
@@ -72,13 +90,15 @@ public final class KitchenOrdersBoardPage {
     }
 
     public boolean cardShowsNotes(String code, String itemName, String notes) {
-        guard.verify(driver);
-        return driver.findElements(By.xpath(card(code, itemName) + notesXpath(notes))).stream()
-                .anyMatch(e -> e.isDisplayed());
+        return cardVisible(code, itemName)
+                && driver
+                        .findElements(By.xpath(card(code, itemName) + notesXpath(itemName, notes)))
+                        .stream()
+                        .anyMatch(WebElement::isDisplayed);
     }
 
     public void requireNotes(String code, String itemName, String notes) {
-        ready.withMessage("Owned kitchen card is missing notes " + notes)
+        ready.withMessage("Kitchen card " + code + " does not show the note under the ordered item")
                 .until(d -> cardShowsNotes(code, itemName, notes));
     }
 
@@ -98,7 +118,7 @@ public final class KitchenOrdersBoardPage {
                           if(!row)return null;
                           return {id:row.id,code:row.code,notes:row.notes,tableCode:row.tableCode,
                             restaurantInvoiceType:row.restaurantInvoiceType,
-                            lines:(row.lines||[]).map(x=>({itemId:x.itemId,itemArabicName:x.itemArabicName,
+                            lines:(row.lines||[]).map(x=>({itemId:x.itemId,itemArabicName:x.itemArabicName,notes:x.notes,
                               isComplete:x.isComplete,isDelivered:x.isDelivered}))};
                         }return null;
                         """,
@@ -170,8 +190,17 @@ public final class KitchenOrdersBoardPage {
 
     public boolean completedShows(String code) {
         guard.verify(driver);
-        return driver.findElements(By.cssSelector(".modal.show")).stream()
-                .anyMatch(modal -> modal.isDisplayed() && modal.getText().contains(code));
+        return driver.findElements(By.xpath(completedRow(code))).stream()
+                .anyMatch(WebElement::isDisplayed);
+    }
+
+    static String completedRow(String code) {
+        // Only the first column is the invoice code. Table numbers and amounts can coincide.
+        return "//*[contains(concat(' ',normalize-space(@class),' '),' modal ') and "
+                + "contains(concat(' ',normalize-space(@class),' '),' show ')]"
+                + "//tbody/tr[td[1][normalize-space(.)="
+                + ScreenPage.literal(code)
+                + "]]";
     }
 
     public void setCompletedRange(String from, String to) {
@@ -238,10 +267,8 @@ public final class KitchenOrdersBoardPage {
                 driver
                         .findElements(
                                 By.xpath(
-                                        "//*[contains(@class,'modal') and contains(@class,'show')]"
-                                                + "//tr[td[contains(normalize-space(.),"
-                                                + ScreenPage.literal(code)
-                                                + ")]]//button[normalize-space(.)="
+                                        completedRow(code)
+                                                + "//button[normalize-space(.)="
                                                 + ScreenPage.literal(retrive)
                                                 + "]"))
                         .stream()
@@ -267,11 +294,13 @@ public final class KitchenOrdersBoardPage {
         return tableBadge(tableCode);
     }
 
-    static String notesXpath(String notes) {
-        return "//*[contains(@class,'orders-modern__card-notes') or contains(@class,'bg-light')]"
-                + "[contains(normalize-space(.),"
+    static String notesXpath(String itemName, String notes) {
+        return itemRow(itemName)
+                + "/td[1]/p[contains(concat(' ',normalize-space(@class),' '),' text-danger ')"
+                + " or contains(concat(' ',normalize-space(@class),' '),' orders-modern__item-notes ')]"
+                + "[starts-with(normalize-space(.),'-') and normalize-space(substring-after(.,'-'))="
                 + ScreenPage.literal(notes)
-                + ")]";
+                + "]";
     }
 
     private boolean ordersReady() {
@@ -315,13 +344,17 @@ public final class KitchenOrdersBoardPage {
                 + " contains(@class,'orders-modern__badge--warning')][normalize-space(.)="
                 + ScreenPage.literal("# " + code)
                 + "]]"
-                + "[.//tr[.//td[contains(normalize-space(.),"
-                + ScreenPage.literal(itemName)
-                + ")]]]";
+                + "[."
+                + itemRow(itemName)
+                + "]";
+    }
+
+    static String itemRow(String itemName) {
+        return "//tr[.//td[1]//p[1][normalize-space(.)=" + ScreenPage.literal(itemName) + "]]";
     }
 
     private static String tableBadge(String tableCode) {
-        return "//span[contains(@class,'badge-dark')][normalize-space(.)="
+        return "//*[contains(@class,'badge-dark') or contains(@class,'orders-modern__badge--dark')][normalize-space(.)="
                 + ScreenPage.literal("# " + tableCode)
                 + "]";
     }

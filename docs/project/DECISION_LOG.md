@@ -1,5 +1,9 @@
 # Decisions, risks and open questions
 
+2026-12-30 — The owner confirmed that the kitchen note below an item is the order line's note. Use the invoice marker for ownership and recovery only. Its absence from the card does not establish a product defect.
+
+2026-12-30 — Kitchen payment and kitchen completion are separate operations. Require an open owned order, verify payment for non-table orders and preserve the existing stock, identity and completion checks. The historical retained branch and its journals are outside this fix.
+
 2026-12-29 — Validate each member of a combined XML selection before honoring explicit retention. Preserve default cleanup, the catalog checks and the existing owned-branch lifecycle. Authorization covers this fix on main and automatic checks only. No live replay or recovery.
 
 2026-12-27 Cost V2 keeps serial execution and the existing GitHub suite allowlist. Explicit retention skips technical deletion on both owned branches without skipping context restoration or business assertions.

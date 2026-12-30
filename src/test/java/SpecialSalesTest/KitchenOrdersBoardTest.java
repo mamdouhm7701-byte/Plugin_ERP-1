@@ -3,8 +3,6 @@ package SpecialSalesTest;
 
 import Plugin_ERP.System_Modules.Login.Coverage.KitchenOrderCompletionPage;
 import Plugin_ERP.System_Modules.Login.Coverage.KitchenOrdersBoardPage;
-import Plugin_ERP.System_Modules.Login.SpecialSales.RestaurantInvoicePage;
-import Plugin_ERP.System_Modules.Login.SpecialSales.SpecialSalesPage;
 import io.qameta.allure.Story;
 import java.time.Duration;
 import java.time.LocalDate;
@@ -14,19 +12,11 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-public final class KitchenOrdersBoardTest extends SpecialSalesScenario {
-    protected SpecialSalesPage createPage() {
-        return new RestaurantInvoicePage(driver);
-    }
-
-    protected boolean requiresRestaurantProfile() {
-        return true;
-    }
-
+public final class KitchenOrdersBoardTest extends KitchenBoardScenario {
     @Test
     @Story("طلبان مملوكان يظهران على بطاقتين منفصلتين بصنفيهما")
     public void ownedInternalAndExternalOrdersStayOnSeparateCards() {
-        var orders = holdPair(false);
+        var orders = openPair(false);
         var board = openBoard();
         board.requireCard(orders.ownedCode, orders.ownedItemName);
         board.requireCard(orders.otherCode, orders.otherItemName);
@@ -47,7 +37,7 @@ public final class KitchenOrdersBoardTest extends SpecialSalesScenario {
     @Test
     @Story("إغلاق الطلب المملوك يترك طلب المقارنة مفتوحًا دون خصم مخزون إضافي")
     public void closingOwnedOrderLeavesComparisonOrderOpen() {
-        var orders = holdPair(false);
+        var orders = openPair(false);
         complete(orders.owned, orders.ownedItem, orders.ownedItemId, orders.ownedItemName);
         number(data.balance(orders.ownedItem, 1), "999");
         number(data.balance(orders.otherItem, 1), "999");
@@ -61,7 +51,7 @@ public final class KitchenOrdersBoardTest extends SpecialSalesScenario {
     @Test
     @Story("إخفاء الطلبات المكتملة يخفي البطاقة المكتملة ويبقي طلب المقارنة")
     public void hidingCompletedLinesHidesOwnedCardAndKeepsComparison() {
-        var orders = holdPair(false);
+        var orders = openPair(false);
         completeLines(orders.owned, orders.ownedItemId, orders.ownedItemName);
         var board = openBoard();
         board.requireCard(orders.ownedCode, orders.ownedItemName);
@@ -76,7 +66,7 @@ public final class KitchenOrdersBoardTest extends SpecialSalesScenario {
     @Test
     @Story("تصفية تصنيف الطلب المملوك تبقيه وتخفي طلب التصنيف الآخر")
     public void ownedCategoryFilterKeepsOwnedOrderAndHidesOtherCategory() {
-        var orders = holdPair(true);
+        var orders = openPair(true);
         var board = openBoard();
         board.requireCard(orders.ownedCode, orders.ownedItemName);
         board.requireCard(orders.otherCode, orders.otherItemName);
@@ -91,7 +81,7 @@ public final class KitchenOrdersBoardTest extends SpecialSalesScenario {
     @Test
     @Story("قائمة الفواتير المكتملة تعرض الطلب المغلق لليوم وتستبعده خارج الفترة")
     public void completedInvoicesShowClosedOwnedOrderForTodayOnly() {
-        var orders = holdPair(false);
+        var orders = openPair(false);
         complete(orders.owned, orders.ownedItem, orders.ownedItemId, orders.ownedItemName);
         var board = openBoard();
         board.openCompletedInvoices();
@@ -113,7 +103,7 @@ public final class KitchenOrdersBoardTest extends SpecialSalesScenario {
     @Test
     @Story("إعادة فتح الفاتورة المكتملة تعيد الطلب المملوك للوحة وتترك طلب المقارنة")
     public void reopeningOwnedClosedOrderReturnsItToTheBoard() {
-        var orders = holdPair(false);
+        var orders = openPair(false);
         complete(orders.owned, orders.ownedItem, orders.ownedItemId, orders.ownedItemName);
         var board = openBoard();
         board.openCompletedInvoices();
@@ -134,7 +124,7 @@ public final class KitchenOrdersBoardTest extends SpecialSalesScenario {
     @Test
     @Story("فلتر الطاولة في الفواتير المكتملة يبقي الطلب الداخلي ويخفي الطلب الخارجي")
     public void completedTableFilterKeepsOwnedInternalAndHidesExternal() {
-        var orders = holdPair(false);
+        var orders = openPair(false);
         complete(orders.owned, orders.ownedItem, orders.ownedItemId, orders.ownedItemName);
         complete(orders.other, orders.otherItem, orders.otherItemId, orders.otherItemName);
         var board = openBoard();
@@ -157,7 +147,7 @@ public final class KitchenOrdersBoardTest extends SpecialSalesScenario {
         finish(orders);
     }
 
-    private Pair holdPair(boolean separateCategory) {
+    private Pair openPair(boolean separateCategory) {
         var table = data.table();
         var ownedItem = item;
         SpecialSalesTestData.Record otherItem = data.item(2);
@@ -183,7 +173,7 @@ public final class KitchenOrdersBoardTest extends SpecialSalesScenario {
             otherCategory = category.name();
         }
         var owned = holdInternal(ownedItem, table);
-        var other = holdExternal(otherItem, otherCategory);
+        var other = saveExternal(otherItem, otherCategory);
         number(data.balance(ownedItem, 1), "999");
         number(data.balance(otherItem, 1), "999");
         return new Pair(
@@ -200,36 +190,6 @@ public final class KitchenOrdersBoardTest extends SpecialSalesScenario {
                 ownedCategory,
                 data.read(table).get("code").toString(),
                 table.id());
-    }
-
-    private SpecialSalesTestData.Record holdInternal(
-            SpecialSalesTestData.Record ownedItem, SpecialSalesTestData.Record table) {
-        item = ownedItem;
-        restartPage();
-        var restaurant = (RestaurantInvoicePage) page;
-        restaurant.type("داخلية");
-        restaurant.selectTable(data.read(table).get("code").toString());
-        add();
-        page.waitTotal("100");
-        prepareSave();
-        restaurant.hold();
-        return saved();
-    }
-
-    private SpecialSalesTestData.Record holdExternal(
-            SpecialSalesTestData.Record otherItem, String category) {
-        item = otherItem;
-        restartPage();
-        var restaurant = (RestaurantInvoicePage) page;
-        restaurant.type("خارجية");
-        page.addItem(
-                otherItem.name(),
-                String.valueOf(otherItem.values().get("mainUnitBarcode")),
-                category);
-        page.waitTotal("100");
-        prepareSave();
-        restaurant.hold();
-        return saved();
     }
 
     private KitchenOrdersBoardPage openBoard() {

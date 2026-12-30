@@ -1,4 +1,20 @@
 {
+  "kitchenBoard_20261230": {
+    "branch": "main", "head": "02f75f3e4415e0dc3a491234f17c206ef72e87b6",
+    "comparedWith": "TestCodeex@a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+    "baseline_advanced": false,
+    "scope": "Kitchen board preparation, restaurant item selection and owned kitchen card and completed invoice matching",
+    "run": "52535203497", "attempt": 1, "passed": 1, "failed": 10, "skipped": 0,
+    "retainedByUser": true, "liveReplay": false,
+    "offline": {
+      "focusedPassed": 17, "focusedFailed": 0, "focusedSkipped": 0,
+      "afterItemNoteCorrection": {"scope": "Only the two revised item note DOM checks", "passed": 2, "failed": 0, "skipped": 0},
+      "pythonChecksPassed": 9, "nodePassed": 31,
+      "fullVerify": "Incomplete. Stopped before repeating resolved cases at user request."
+    },
+    "notes": "Owner confirmed item notes under the item name. The original test supplied only the invoice marker. Corrected the line input and assertions, retaining ownership checks.",
+    "open": "No live replay of the kitchen changes."
+  },
   "combinedScreenRetention_20261229": {
     "branch": "main", "head": "4a5970c8", "baseline_advanced": false,
     "scope": "Combined ERP XML selection, Studio and GitHub cleanup policy",

@@ -3,8 +3,10 @@
  */
 package Plugin_ERP.System_Modules.Login.SpecialSales;
 
+import Plugin_ERP.System_Modules.Login.Coverage.ScreenPage;
 import io.qameta.allure.Step;
 import org.openqa.selenium.*;
+import org.openqa.selenium.support.pagefactory.ByChained;
 
 public final class RestaurantInvoicePage extends SpecialSalesPage {
     public RestaurantInvoicePage(WebDriver driver) {
@@ -78,16 +80,28 @@ public final class RestaurantInvoicePage extends SpecialSalesPage {
             }
             throw failure;
         }
-        click(
-                By.xpath(
-                        "//div[contains(@class,'catalog-tile')]//*[normalize-space(text())='"
-                                + category
-                                + "']"));
-        click(
-                By.xpath(
-                        "//div[contains(@class,'catalog-tile')]//*[normalize-space(text())='"
-                                + name
-                                + "']"));
+        By categoryTile = catalogTile(category);
+        By itemTile = catalogTile(name);
+        click(categoryTile);
+        // Late category hydration can select the first category again after the catalog loads.
+        // Restore only a lost selection. Never repeat the item click or a save.
+        By next =
+                ready.until(
+                        d -> {
+                            if (!d.findElements(itemTile).isEmpty()) return itemTile;
+                            var tiles = d.findElements(categoryTile);
+                            if (tiles.size() != 1
+                                    || tiles.getFirst()
+                                            .getDomAttribute("class")
+                                            .contains("bg-light-primary")
+                                    || d.findElements(
+                                                    By.cssSelector(
+                                                            ".catalog-tile.bg-light-primary"))
+                                            .isEmpty()) return null;
+                            return categoryTile;
+                        });
+        if (next.equals(categoryTile)) click(categoryTile);
+        click(itemTile);
         ready.until(
                 d ->
                         ((java.util.List<?>) document().get("lines"))
@@ -97,6 +111,28 @@ public final class RestaurantInvoicePage extends SpecialSalesPage {
                                                         ((java.util.Map<?, ?>) v)
                                                                 .containsValue(name)));
         awaitTotals();
+    }
+
+    private static By catalogTile(String value) {
+        return By.xpath(
+                "//div[contains(@class,'catalog-tile')][.//*[normalize-space(text())="
+                        + ScreenPage.literal(value)
+                        + "]]");
+    }
+
+    @Step("إدخال ملاحظة الصنف {name} في سطر الطلب")
+    public void itemNotes(String name, String value) {
+        text(new ByChained(line(name), By.cssSelector("input[name='notes']")), value);
+        ready.until(
+                d ->
+                        ((java.util.List<?>) document().get("lines"))
+                                .stream()
+                                        .anyMatch(
+                                                v ->
+                                                        v instanceof java.util.Map<?, ?> row
+                                                                && name.equals(
+                                                                        row.get("itemArabicName"))
+                                                                && value.equals(row.get("notes"))));
     }
 
     @Step("اختيار نوع خصم حركة المطعم: {name}")

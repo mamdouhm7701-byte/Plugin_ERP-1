@@ -25,6 +25,7 @@
             <class name="Plugin_ERP.System_Modules.Login.Coverage.ScreenSuccessDismissalTest"/>
             <class name="Plugin_ERP.System_Modules.Login.Coverage.KitchenOrderCompletionOwnershipTest"/>
             <class name="Plugin_ERP.System_Modules.Login.Coverage.KitchenOrdersBoardContractTest"/>
+            <class name="SpecialSalesTest.KitchenBoardOrderContractTest"/>
             <class name="Plugin_ERP.System_Modules.Login.Coverage.ConcreteDashboardRowsTest"/>
             <class name="Invoice.ConstructionContractGuaranteeDiscountContractTest"/>
             <class name="TestSupport.DiscountTypeFixtureValuesTest"/>

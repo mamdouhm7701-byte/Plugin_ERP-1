@@ -1,0 +1,76 @@
+package SpecialSalesTest;
+
+import Plugin_ERP.System_Modules.Login.SpecialSales.RestaurantInvoicePage;
+import Plugin_ERP.System_Modules.Login.SpecialSales.SpecialSalesPage;
+import SpecialSalesTest.SpecialSalesTestData.Record;
+import java.math.BigDecimal;
+import org.testng.Assert;
+
+/** Prepare open kitchen orders through the actions available for each restaurant order type. */
+abstract class KitchenBoardScenario extends SpecialSalesScenario {
+    @Override
+    protected SpecialSalesPage createPage() {
+        return new RestaurantInvoicePage(driver);
+    }
+
+    @Override
+    protected boolean requiresRestaurantProfile() {
+        return true;
+    }
+
+    protected Record holdInternal(Record subject, Record table) {
+        return holdInternal(subject, table, null);
+    }
+
+    protected Record holdInternal(Record subject, Record table, String itemNote) {
+        restartPage();
+        var restaurant = (RestaurantInvoicePage) page;
+        restaurant.type("داخلية");
+        restaurant.selectTable(data.read(table).get("code").toString());
+        prepareLine(subject, data.category().name());
+        if (itemNote != null) restaurant.itemNotes(subject.name(), itemNote);
+        prepareSave();
+        restaurant.hold();
+        return openOrder("Internal", true);
+    }
+
+    protected Record saveExternal(Record subject, String category) {
+        return payForKitchen(subject, category, "خارجية", "External");
+    }
+
+    protected Record saveDelivery(Record subject) {
+        return payForKitchen(subject, data.category().name(), "توصيل", "Delivery");
+    }
+
+    private void prepareLine(Record subject, String category) {
+        page.addItem(subject.name(), subject.values().get("mainUnitBarcode").toString(), category);
+        page.waitTotal("100");
+        page.notes(page.captureMarker());
+    }
+
+    private Record payForKitchen(Record subject, String category, String label, String type) {
+        var payment = data.payment();
+        restartPage();
+        var restaurant = (RestaurantInvoicePage) page;
+        restaurant.type(label);
+        prepareLine(subject, category);
+        var net = new BigDecimal(page.document().get("net").toString());
+        restaurant.openPayment();
+        page.addOtherPayment(payment.name(), net.toPlainString());
+        prepareSave();
+        restaurant.payAndClose();
+        var invoice = openOrder(type, false);
+        RestaurantTaxAssertions.payment(data.read(invoice), payment.id(), net);
+        return invoice;
+    }
+
+    private Record openOrder(String type, boolean held) {
+        var invoice = saved();
+        Assert.assertEquals(invoice.values().get("restaurantInvoiceType"), type);
+        var stored = data.read(invoice);
+        Assert.assertEquals(stored.get("notes"), invoice.name(), "Saved kitchen order marker");
+        Assert.assertEquals(stored.get("isOnHold"), held, "Unexpected restaurant hold state");
+        Assert.assertEquals(stored.get("isComplete"), false, "Order must be open in the kitchen");
+        return invoice;
+    }
+}

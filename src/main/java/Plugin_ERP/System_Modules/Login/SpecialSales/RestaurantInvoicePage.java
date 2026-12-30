@@ -209,10 +209,11 @@ public final class RestaurantInvoicePage extends SpecialSalesPage {
                         });
     }
 
-    @Step("التحقق من مخزن الفاتورة وسطر الصنف قبل تعليق الطلب")
+    @Step("التحقق من مخزن الفاتورة والطاولة والصنف قبل تعليق الطلب")
     public void awaitKitchenLine(Object storeId, Object tableId, Object itemId) {
-        // Hold copies the draft store onto each line before it refreshes the header defaults.
-        ready.withMessage("The owned kitchen line and invoice must use the same fixture store")
+        // A new line can inherit the header store during hold. Reject a conflicting selection
+        // here and check the actual submitted line once the save is recorded.
+        ready.withMessage("Kitchen draft did not match the owned store, table and item")
                 .until(
                         d -> {
                             var draft = document();
@@ -223,7 +224,8 @@ public final class RestaurantInvoicePage extends SpecialSalesPage {
                                     && lines.size() == 1
                                     && lines.getFirst() instanceof Map<?, ?> line
                                     && itemId.equals(line.get("itemId"))
-                                    && storeId.equals(line.get("storeId"));
+                                    && (line.get("storeId") == null
+                                            || storeId.equals(line.get("storeId")));
                         });
     }
 

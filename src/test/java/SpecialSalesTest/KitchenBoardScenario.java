@@ -4,6 +4,8 @@ import Plugin_ERP.System_Modules.Login.SpecialSales.RestaurantInvoicePage;
 import Plugin_ERP.System_Modules.Login.SpecialSales.SpecialSalesPage;
 import SpecialSalesTest.SpecialSalesTestData.Record;
 import java.math.BigDecimal;
+import java.util.List;
+import java.util.Map;
 import org.testng.Assert;
 
 /** Prepare open kitchen orders through the actions available for each restaurant order type. */
@@ -35,7 +37,20 @@ abstract class KitchenBoardScenario extends SpecialSalesScenario {
         prepareSave();
         restaurant.hold();
         restaurant.awaitKitchenHoldResult();
-        return openOrder("Internal", true);
+        var invoice = openOrder("Internal", true);
+        requireSubmittedStore(invoice.values(), storeId, subject.id());
+        return invoice;
+    }
+
+    static void requireSubmittedStore(Map<String, Object> values, Object storeId, Object itemId) {
+        Assert.assertEquals(values.get("storeId"), storeId, "Unexpected kitchen invoice store");
+        Assert.assertTrue(
+                values.get("lines") instanceof List<?> lines
+                        && lines.size() == 1
+                        && lines.getFirst() instanceof Map<?, ?> line
+                        && itemId.equals(line.get("itemId"))
+                        && storeId.equals(line.get("storeId")),
+                "Submitted kitchen line must contain the owned item and store");
     }
 
     protected Record saveExternal(Record subject, String category) {

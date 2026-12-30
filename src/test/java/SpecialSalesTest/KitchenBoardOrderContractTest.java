@@ -17,20 +17,13 @@ import org.testng.annotations.Test;
 /** Exercise the real kitchen preparation and restaurant controls without an ERP session. */
 public final class KitchenBoardOrderContractTest {
     @Test
-    public void internalHoldWaitsForTheOwnedStoreOnBothHeaderAndLine() {
+    public void internalDraftCanInheritItsStoreWhenTheOrderIsHeld() {
         var reads = new AtomicInteger();
         var page =
                 restaurant(
                         script -> {
                             Assert.assertTrue(script.contains("JSON.stringify(vm.selectedItem)"));
-                            var line =
-                                    Map.of(
-                                            "itemId",
-                                            "item",
-                                            "storeId",
-                                            "store",
-                                            "notes",
-                                            "بدون بصل");
+                            var line = Map.of("itemId", "item", "notes", "بدون بصل");
                             return switch (reads.incrementAndGet()) {
                                 case 1 -> Map.of("tableId", "table", "lines", List.of());
                                 case 2 ->
@@ -42,22 +35,20 @@ public final class KitchenBoardOrderContractTest {
                                                 "tableId",
                                                 "table",
                                                 "storeId",
-                                                "store",
+                                                "other",
                                                 "lines",
-                                                List.of(
-                                                        Map.of(
-                                                                "itemId",
-                                                                "item",
-                                                                "notes",
-                                                                "بدون بصل")));
+                                                List.of(line));
                                 case 4 ->
                                         Map.of(
                                                 "tableId",
                                                 "table",
                                                 "storeId",
-                                                "other",
+                                                "store",
                                                 "lines",
-                                                List.of(line));
+                                                List.of(
+                                                        Map.of(
+                                                                "itemId", "item", "storeId",
+                                                                "other")));
                                 case 5 ->
                                         Map.of(
                                                 "tableId",
@@ -68,13 +59,33 @@ public final class KitchenBoardOrderContractTest {
                                                 List.of(line));
                                 default ->
                                         throw new AssertionError(
-                                                "Unexpected additional draft read");
+                                                "The line store is assigned during hold, not before it");
                             };
                         });
         page.awaitKitchenTable("store", "table");
         Assert.assertEquals(reads.get(), 2);
         page.awaitKitchenLine("store", "table", "item");
         Assert.assertEquals(reads.get(), 5);
+    }
+
+    @Test
+    public void submittedKitchenLineMustCarryTheOwnedItemAndStore() {
+        var valid = Map.of("itemId", "item", "storeId", "store");
+        KitchenBoardScenario.requireSubmittedStore(
+                Map.of("storeId", "store", "lines", List.of(valid)), "store", "item");
+        for (var invalid :
+                List.of(
+                        Map.of("itemId", "item"),
+                        Map.of("itemId", "item", "storeId", "other"),
+                        Map.of("itemId", "other", "storeId", "store"))) {
+            Assert.expectThrows(
+                    AssertionError.class,
+                    () ->
+                            KitchenBoardScenario.requireSubmittedStore(
+                                    Map.of("storeId", "store", "lines", List.of(invalid)),
+                                    "store",
+                                    "item"));
+        }
     }
 
     @Test

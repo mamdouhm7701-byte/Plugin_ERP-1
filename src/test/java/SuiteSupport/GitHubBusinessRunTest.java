@@ -8,6 +8,36 @@ import org.testng.annotations.Test;
 
 public final class GitHubBusinessRunTest {
     @Test
+    public void trustedHrOriginIsOptionalAndScopedToTheSelectedTenant() throws Exception {
+        var env = settings();
+        var target = GitHubBusinessRun.selection(env).target();
+        var runtime = new Properties();
+        try {
+            GitHubBusinessRun.configureHrOrigin(target, env, runtime);
+            Assert.assertTrue(runtime.isEmpty());
+            env.put("ERP_HR_WORKSPACE_URL", "https://hr.example.invalid:8443/");
+            GitHubBusinessRun.configureHrOrigin(target, env, runtime);
+            Assert.assertEquals(
+                    runtime, Map.of("qa.HrWorkspaceUrl", "https://hr.example.invalid:8443"));
+            Assert.assertFalse(target.description().containsKey("qa.HrWorkspaceUrl"));
+            for (String suffix : List.of("/employees", "?query", "#fragment")) {
+                env.put("ERP_HR_WORKSPACE_URL", "https://hr.example.invalid" + suffix);
+                Assert.expectThrows(
+                        IllegalArgumentException.class,
+                        () -> GitHubBusinessRun.configureHrOrigin(target, env, runtime));
+            }
+            String workflow =
+                    java.nio.file.Files.readString(
+                            java.nio.file.Path.of(".github/workflows/erp-live.yml"));
+            Assert.assertTrue(
+                    workflow.contains(
+                            "ERP_HR_WORKSPACE_URL: ${{ secrets[format('ERP_{0}_HR_WORKSPACE_URL', inputs.tenant)]"));
+        } finally {
+            target.clearSecrets();
+        }
+    }
+
+    @Test
     public void githubKeepsThreeToSixWorkersWithoutChangingLocalResourceProtection() {
         var github = new GitHubBusinessRun.GitHubRunListener();
         var local = new BusinessRunListener();

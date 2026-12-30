@@ -53,7 +53,7 @@ public final class RestaurantAdditionalTaxBoundaryTest extends SpecialSalesScena
             lines.add(new RestaurantAdditionalTaxCalculator.Line(units, price, true));
         }
         var payment = data.payment();
-        restartPage();
+        openOwnedDraft();
         for (var owned : items) {
             page.addItem(
                     owned.name(),

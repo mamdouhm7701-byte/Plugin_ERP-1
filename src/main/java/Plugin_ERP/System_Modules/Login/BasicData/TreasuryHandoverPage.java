@@ -25,8 +25,7 @@ public class TreasuryHandoverPage extends AbstractForDealer {
     private By OpenTreasuryHandover = By.xpath("//span[normalize-space()='إستلام الخزينة']");
     private By OpenBalnce = By.xpath("//*[@data-title='الرصيد الإفتتاحي']//input[@type='number']");
     private By SaveAndPrintButton =
-            By.xpath(
-                    "//button[@data-action-type='save' and contains(normalize-space(),'حفظ و طباعة')]");
+            By.xpath("//button[translate(normalize-space(.),' ','')='حفظوطباعة']");
     private By TotalBalnce =
             By.cssSelector("#container_Textbox43 div[style*='white-space: pre-wrap']");
     private By CashBalnce =

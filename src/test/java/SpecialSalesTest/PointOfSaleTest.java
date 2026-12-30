@@ -19,7 +19,7 @@ public class PointOfSaleTest extends SpecialSalesScenario {
     @Step("إنشاء فاتورة وإضافة الصنف ثم سدادها وحفظها")
     private SpecialSalesTestData.Record paidInvoice() {
         var payment = data.payment();
-        restartPage();
+        openOwnedDraft();
         add();
         page.waitTotal("100");
         ((PointOfSalePage) page).openPayment();

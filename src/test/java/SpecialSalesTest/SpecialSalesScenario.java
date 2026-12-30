@@ -81,6 +81,53 @@ public abstract class SpecialSalesScenario extends BaseTest {
         page.notes(page.captureMarker());
     }
 
+    void openOwnedDraft() {
+        openOwnedDraft(() -> {});
+    }
+
+    void openOwnedDraft(Runnable selectOrder) {
+        Object store = data.store(1).id();
+        for (int attempt = 0; attempt < 2; attempt++) {
+            restartPage();
+            selectOrder.run();
+            var draft = page.document();
+            if (store.equals(draft.get("storeId")) && customer.id().equals(draft.get("dealerId")))
+                return;
+            // A draft initialized before the branch loaded can stay blank even after the
+            // session is ready. Only reopen an untouched draft, never a pending transaction.
+            if (attempt != 0
+                    || !canReopenDraft(page.diagnostics(), page.endpoint(), page.channel())) break;
+            var branch = data.branchFor(defaults);
+            if (!defaults.id().equals(branch.get("id"))
+                    || !store.equals(branch.get("defaultStoreId"))
+                    || !customer.id().equals(branch.get("defaultCustomerId")))
+                throw new IllegalStateException("Branch defaults changed before adding the item");
+            data.syncBranch(branch);
+        }
+        throw new IllegalStateException("Draft did not load the owned store and customer");
+    }
+
+    static boolean canReopenDraft(Map<String, Object> state, String endpoint, String channel) {
+        return state.get("document") instanceof Map<?, ?> draft
+                && state.get("capture") instanceof Map<?, ?> capture
+                && channel.equals(draft.get("transactionChannel"))
+                && endpoint.equals(capture.get("endpoint"))
+                && capture.get("marker") instanceof String marker
+                && marker.startsWith("QA-SP-")
+                && marker.equals(draft.get("notes"))
+                && draft.get("id") == null
+                && draft.get("storeId") == null
+                && draft.get("dealerId") == null
+                && !Boolean.TRUE.equals(draft.get("isOnHold"))
+                && List.of().equals(draft.get("lines"))
+                && List.of().equals(draft.get("payments"))
+                && capture.get("pending") instanceof Number pending
+                && pending.longValue() == 0
+                && List.of().equals(capture.get("attempts"))
+                && List.of().equals(capture.get("saves"))
+                && List.of().equals(capture.get("errors"));
+    }
+
     protected void prepareSave() {
         data.rememberAttempts(
                 List.of(

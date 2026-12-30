@@ -38,10 +38,13 @@ public final class RestaurantAdditionalTaxOrderTest extends SpecialSalesScenario
         var subject = data.fixture("order-additional-item", "Items", values);
         var payment = data.payment();
         var table = type.equals("Internal") ? data.table() : null;
-        restartPage();
         var restaurant = (RestaurantInvoicePage) page;
-        restaurant.type(label);
-        if (table != null) restaurant.selectTable(data.read(table).get("code").toString());
+        openOwnedDraft(
+                () -> {
+                    restaurant.type(label);
+                    if (table != null)
+                        restaurant.selectTable(data.read(table).get("code").toString());
+                });
         page.addItem(
                 subject.name(),
                 subject.values().get("mainUnitBarcode").toString(),

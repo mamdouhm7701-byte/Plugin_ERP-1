@@ -132,6 +132,18 @@ public final class GitHubBusinessRun {
         return value;
     }
 
+    // An HR handoff can end on a different port. Trust only the selected tenant's
+    // configured origin and keep it out of the saved request and replay settings.
+    static void configureHrOrigin(
+            BusinessRunTarget target, Map<String, String> env, Properties runtime) {
+        String value = env.get("ERP_HR_WORKSPACE_URL");
+        if (value == null || value.isBlank()) return;
+        String origin = BusinessRunTarget.normalizeUrl(value);
+        if (!java.net.URI.create(origin).getPath().isEmpty() || value.contains("#"))
+            throw new IllegalArgumentException("ERP_HR_WORKSPACE_URL must contain only an origin");
+        runtime.setProperty(target.description().get("tenant") + ".HrWorkspaceUrl", origin);
+    }
+
     public static void main(String[] args) throws Exception {
         System.setProperty("java.awt.headless", "true");
         System.setProperty("allure.report.open", "false");
@@ -165,6 +177,7 @@ public final class GitHubBusinessRun {
                     "GitHub mail requires REPORT_MAIL_USERNAME, REPORT_MAIL_PASSWORD and"
                             + " REPORT_MAIL_TO secrets");
         var choice = selection(System.getenv());
+        configureHrOrigin(choice.target(), System.getenv(), System.getProperties());
         boolean retain = options.optBoolean("retain_test_data", false);
         Plugin_ERP.Util.FixtureSharingSettings.sharedSalesBrowse();
         System.setProperty("erp.run.evidence.output", output.toAbsolutePath().toString());

@@ -61,7 +61,7 @@ public final class SelectedRestaurantPolicyTest extends SpecialSalesScenario {
                         Boolean.parseBoolean(System.getProperty("business.additionalTax")),
                         new BigDecimal("100"),
                         2);
-        restartPage();
+        openOwnedDraft();
         for (var record : List.of(taxable, exempt))
             page.addItem(
                     record.name(),
@@ -93,8 +93,9 @@ public final class SelectedRestaurantPolicyTest extends SpecialSalesScenario {
         restaurant.payAndClose();
         var invoice = saved();
         amounts(data.read(invoice), expected);
-        number(data.balance(taxable, 1), "999");
-        number(data.balance(exempt, 1), "999");
+        for (var record : List.of(taxable, exempt))
+            StockBalanceWait.await(
+                    () -> data.balance(record, 1), "999", java.time.Duration.ofSeconds(30));
     }
 
     private SpecialSalesTestData.Record taxItem(String key, String price, boolean exempt) {

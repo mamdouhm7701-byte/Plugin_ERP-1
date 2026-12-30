@@ -212,8 +212,11 @@ public final class SuiteDefinitionsTest {
         Assert.assertEquals(special.stream().filter(c -> c.startsWith(pos)).count(), 15L);
         Assert.assertEquals(special.stream().filter(c -> c.startsWith(restaurant)).count(), 15L);
         Assert.assertEquals(special.stream().filter(c -> c.startsWith(cleanup)).count(), 0L);
-        Assert.assertEquals(
-                selectedCases("ci").stream().filter(c -> c.startsWith(cleanup)).count(), 9L);
+        var cleanupCases = selectedCases("ci").stream().filter(c -> c.startsWith(cleanup)).toList();
+        Assert.assertEquals(cleanupCases.size(), 10);
+        Assert.assertTrue(
+                cleanupCases.contains(
+                        cleanup + "onlyAnUntouchedCounterDraftWithBothDefaultsMissingCanReopen"));
         Assert.assertTrue(
                 regression.containsAll(special),
                 "Regression must retain both complete screens and recovery contracts");

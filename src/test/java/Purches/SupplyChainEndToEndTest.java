@@ -67,7 +67,8 @@ public final class SupplyChainEndToEndTest extends PurchaseFormActions {
     private TransferWorkflow transfer(String quantity) {
         var flow = new TransferWorkflow(driver, ref(item));
         transfers.add(flow);
-        flow.transferByName(ref(data.store(1)), ref(data.store(2)), quantity);
+        // Each purchase creates a new item. The name autocomplete caches the first case's list.
+        flow.transfer(ref(data.store(1)), ref(data.store(2)), quantity);
         return flow;
     }
 

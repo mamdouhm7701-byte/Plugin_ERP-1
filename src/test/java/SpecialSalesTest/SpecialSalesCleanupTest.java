@@ -11,6 +11,68 @@ import org.testng.annotations.Test;
 @io.qameta.allure.Story("عزل البيانات والتنظيف الآمن")
 public class SpecialSalesCleanupTest {
     @Test
+    public void onlyAnUntouchedCounterDraftWithBothDefaultsMissingCanReopen() {
+        for (String channel : List.of("pos", "Resturant")) {
+            var draft =
+                    SpecialSalesTestData.fields(
+                            "transactionChannel",
+                            channel,
+                            "notes",
+                            "QA-SP-draft",
+                            "lines",
+                            List.of(),
+                            "payments",
+                            List.of());
+            var capture =
+                    SpecialSalesTestData.fields(
+                            "endpoint",
+                            "owned",
+                            "marker",
+                            "QA-SP-draft",
+                            "pending",
+                            0L,
+                            "attempts",
+                            List.of(),
+                            "saves",
+                            List.of(),
+                            "errors",
+                            List.of());
+            var state = Map.<String, Object>of("document", draft, "capture", capture);
+            Assert.assertTrue(SpecialSalesScenario.canReopenDraft(state, "owned", channel));
+            Assert.assertFalse(SpecialSalesScenario.canReopenDraft(state, "other", channel));
+            for (String field :
+                    List.of("storeId", "dealerId", "id", "lines", "payments", "isOnHold")) {
+                var changed = new LinkedHashMap<>(draft);
+                changed.put(
+                        field,
+                        switch (field) {
+                            case "isOnHold" -> true;
+                            case "lines", "payments" -> List.of("existing");
+                            default -> "existing";
+                        });
+                Assert.assertFalse(
+                        SpecialSalesScenario.canReopenDraft(
+                                Map.of("document", changed, "capture", capture), "owned", channel),
+                        field);
+            }
+            for (String field : List.of("pending", "attempts", "saves", "errors", "marker")) {
+                var changed = new LinkedHashMap<>(capture);
+                changed.put(
+                        field,
+                        switch (field) {
+                            case "pending" -> 1;
+                            case "marker" -> "QA-SP-other";
+                            default -> List.of("write");
+                        });
+                Assert.assertFalse(
+                        SpecialSalesScenario.canReopenDraft(
+                                Map.of("document", draft, "capture", changed), "owned", channel),
+                        field);
+            }
+        }
+    }
+
+    @Test
     public void refreshedRestaurantSourceIsDeletedAfterItsOwnedReturn() {
         var source =
                 new SpecialSalesTestData.Record(

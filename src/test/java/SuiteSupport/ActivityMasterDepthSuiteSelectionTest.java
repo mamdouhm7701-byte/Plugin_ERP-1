@@ -97,6 +97,7 @@ public final class ActivityMasterDepthSuiteSelectionTest {
                     List.of(
                             "CoverageTest.ConcreteCarsCoverageTest",
                             "CoverageTest.ConcreteCarDetailsTest",
+                            "CoverageTest.ConcreteCarMaintenanceTest",
                             "CoverageTest.ConcreteDriverEditDetailsTest",
                             "CoverageTest.ConcreteDriversCoverageTest",
                             "CoverageTest.ConcreteDriverNatureTest",
@@ -318,6 +319,30 @@ public final class ActivityMasterDepthSuiteSelectionTest {
                 2L);
         for (var entry : entries)
             Assert.assertFalse(BranchIsolationListener.independent(entry.getName()));
+    }
+
+    @Test
+    public void carMaintenanceReviewSelectsOnlyTheSixConcreteScenarios() throws Exception {
+        var review = classes("suites/business/concrete/reviews/car-maintenance-8633-testng.xml");
+        Assert.assertEquals(review.size(), 1);
+        var type = review.getFirst();
+        Assert.assertEquals(type.getName(), "CoverageTest.ConcreteCarMaintenanceTest");
+        Assert.assertFalse(BranchIsolationListener.independent(type.getName()));
+        var expected =
+                Set.of(
+                        "irregularDaysKeepTheirOwnTimesAndNotes",
+                        "completionAndReversalAffectOnlyTheChosenTime",
+                        "nextMonthAppearsBelowTheSavedPriorMonth",
+                        "missingDateCannotAppendAnIncompleteAppointment",
+                        "editingCompletedAppointmentKeepsStatusAndOtherCarUnchanged",
+                        "ordinaryCarEditorCanScheduleWithoutExtraPermission");
+        Assert.assertEquals(BusinessLevelContracts.methods(type), expected);
+        var cars =
+                classes("suites/business/concrete/concrete-cars-testng.xml").stream()
+                        .filter(c -> c.getName().equals(type.getName()))
+                        .toList();
+        Assert.assertEquals(cars.size(), 1);
+        Assert.assertEquals(BusinessLevelContracts.methods(cars.getFirst()), expected);
     }
 
     private List<org.testng.xml.XmlClass> classes(String file) throws Exception {

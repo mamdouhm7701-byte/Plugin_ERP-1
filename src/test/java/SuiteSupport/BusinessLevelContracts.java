@@ -49,6 +49,7 @@ final class BusinessLevelContracts {
                     && Set.of(
                                     "CoverageTest.ConcreteCarsCoverageTest",
                                     "CoverageTest.ConcreteCarDetailsTest",
+                                    "CoverageTest.ConcreteCarMaintenanceTest",
                                     "CoverageTest.ConcreteDriverEditDetailsTest",
                                     "CoverageTest.ConcreteDriversCoverageTest",
                                     "CoverageTest.ConcreteDriverNatureTest",
@@ -65,6 +66,7 @@ final class BusinessLevelContracts {
                                     "CoverageTest.CementTypesListValuesTest",
                                     "CoverageTest.CementTypesCoverageTest",
                                     "Invoice.ReservationProgressReportContentTest",
+                                    "Invoice.ConcreteReservationDeliveryTest",
                                     "SpecialSalesTest.RestaurantDiscountReferenceTest",
                                     "SpecialSalesTest.RestaurantDiscountReportContentTest",
                                     "SpecialSalesTest.TableQrReportContentTest",

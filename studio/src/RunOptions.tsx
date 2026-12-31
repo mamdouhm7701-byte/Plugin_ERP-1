@@ -1,4 +1,4 @@
-import { supportsRetention } from "./studioModel";
+import { supportsRetention, isHesba, productTenants } from "./studioModel";
 /* شرح الملف: يشرح إعدادات الحساب والضريبة والخصم والجرد والمتصفحات ويعرض الاختيارات المناسبة للتشغيل. */
 import type { Selection, Options } from "./studioModel";
 import { activities, taxes, discounts, inventory } from "./studioModel";
@@ -83,7 +83,8 @@ export function RunOptions({
   onChange: (value: Selection) => void;
 }) {
   const remote = form.mode === "github";
-  const savedTenants = options?.[form.environment] || [];
+  const hesba = isHesba(form, options);
+  const savedTenants = productTenants(options, form.environment, hesba);
   const localTenants = form.loginUrl && form.tenant && !savedTenants.includes(form.tenant)
     ? [...savedTenants, form.tenant]
     : savedTenants;
@@ -111,7 +112,7 @@ export function RunOptions({
                 onChange({
                   ...form,
                   environment,
-                  tenant: options?.[environment][0] || "",
+                  tenant: productTenants(options, environment, hesba)[0] || "",
                   loginUrl: "",
                 });
               }}
@@ -203,12 +204,12 @@ export function RunOptions({
             <Choice label="طريقة التكلفة" hint="متوسط التكلفة أو آخر سعر شراء. الاختيار ثابت طوال الرن."
               value={form.costPolicy} options={[["PricesAverage", "متوسط التكلفة"], ["LastPrice", "آخر سعر شراء"]]}
               onChange={(value) => update("costPolicy", value)} />
-            <Choice label="المبيعات" hint="المباشر يؤثر على المخزون من الفاتورة. الاختيار ثابت طوال الرن."
+            {!hesba && <><Choice label="المبيعات" hint="المباشر يؤثر على المخزون من الفاتورة. الاختيار ثابت طوال الرن."
               value={String(form.directSales)} options={[["true", "مباشر"], ["false", "غير مباشر"]]}
               onChange={(value) => update("directSales", value === "true")} />
             <Choice label="المشتريات" hint="المباشر يؤثر على المخزون من الفاتورة. غير المباشر يحتاج حركة استلام. الاختيار ثابت طوال الرن."
               value={String(form.directPurchases)} options={[["true", "مباشر"], ["false", "غير مباشر"]]}
-              onChange={(value) => update("directPurchases", value === "true")} />
+              onChange={(value) => update("directPurchases", value === "true")} /></>}
           </div>
           <div className="inline-note">
             <strong>اختياراتك هتتطبّق فعلًا.</strong> مشغّل المشروع هيجهّز فرع

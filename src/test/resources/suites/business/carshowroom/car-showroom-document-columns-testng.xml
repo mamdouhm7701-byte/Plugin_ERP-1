@@ -9,8 +9,12 @@
         <classes>
             <class name="CoverageTest.CarShowroomDocumentColumnsTest">
                 <methods>
+                    <include name="carsMasterFormOpensWithoutSaving" />
                     <include name="documentShowsChassisColumnsOnlyWhenTheScreenUsesVehicleIdentity" />
                     <include name="masterFormsOpenWithoutSaving" />
+                    <include name="pointOfSaleShowsBarcodeAndNameWithoutChassis" />
+                    <include name="purchaseOrderShowsUnitWithoutChassisColumns" />
+                    <include name="warehouseVouchersShowUnitWithoutChassisColumns" />
                 </methods>
             </class>
         </classes>

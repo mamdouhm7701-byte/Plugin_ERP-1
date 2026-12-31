@@ -7,7 +7,7 @@
       "module": "ملفات التشغيل الرئيسية",
       "kind": "مستوى تشغيل",
       "activities": [],
-      "count": 1562,
+      "count": 1599,
       "methods": [
         "CoverageTest.AccountGroupFilterValuesTest#clearingFilterRestoresBothOwnedGroups",
         "CoverageTest.AccountGroupFilterValuesTest#codeFilterReturnsOnlyMatchingGroup",
@@ -32,6 +32,14 @@
         "CoverageTest.AccountTreeValuesTest#selectingEachRecordShowsItsOwnCodeNamesAndZeroBalances",
         "CoverageTest.AccountTreeValuesTest#unmatchedSearchDoesNotHighlightEitherRoot",
         "CoverageTest.ActivityMasterLifecycleTest#ownedMasterCreateReopenUpdateAndDeletePreservesIdentity",
+        "CoverageTest.ActivityReportCatalogueTest#analyticalConcreteReportsRecordTabsAndPreviewButtons",
+        "CoverageTest.ActivityReportCatalogueTest#analyticalReportsRouteIsRecordedAfterOpen",
+        "CoverageTest.ActivityReportCatalogueTest#concreteReportMenuLinksAreRecordedByActivity",
+        "CoverageTest.ActivityReportCatalogueTest#currentActivityReportTabsAreRecordedWithoutPreview",
+        "CoverageTest.ActivityReportCatalogueTest#directConcreteReportsOutsideConcreteAreRecorded",
+        "CoverageTest.ActivityReportCatalogueTest#loyaltyStatementTabIsRecordedWithoutPreview",
+        "CoverageTest.ActivityReportCatalogueTest#restaurantDiscountAndTableQrTabsAreRecordedOutsideRestaurant",
+        "CoverageTest.ActivityReportCatalogueTest#tobaccoTaxTabIsRecordedWithAdditionalTaxSetting",
         "CoverageTest.ActivitySpecificScreenAccessTest#specificRouteMountsWithoutSubmitting",
         "CoverageTest.BranchSettingsReadbackTest#nameFieldMatchesOwnedBranchIdentity",
         "CoverageTest.BranchSettingsReadbackTest#reloadDiscardsUnsavedBranchNameAndKeepsPolicies",
@@ -53,10 +61,16 @@
         "CoverageTest.CarColorsListValuesTest#missingNameSearchReturnsNoRecords",
         "CoverageTest.CarShowroomCatalogueTest#carColorsEndpointIsReadableAndBlockedMastersAreNotMarkedPassed",
         "CoverageTest.CarShowroomCatalogueTest#concreteCarsMasterMountsOnShowroomWithoutChassisSaleColumns",
+        "CoverageTest.CarShowroomCatalogueTest#purchaseAndBalanceCarReportsAreRecordedWithoutPreview",
         "CoverageTest.CarShowroomCatalogueTest#salesReportsIncludeCarSalesMovementFilters",
+        "CoverageTest.CarShowroomCatalogueTest#showroomMenuRecordsCarsMasterLink",
         "CoverageTest.CarShowroomCatalogueTest#showroomMenuShowsColorsAndRecordsBlockedMasterLinks",
+        "CoverageTest.CarShowroomDocumentColumnsTest#carsMasterFormOpensWithoutSaving",
         "CoverageTest.CarShowroomDocumentColumnsTest#documentShowsChassisColumnsOnlyWhenTheScreenUsesVehicleIdentity",
         "CoverageTest.CarShowroomDocumentColumnsTest#masterFormsOpenWithoutSaving",
+        "CoverageTest.CarShowroomDocumentColumnsTest#pointOfSaleShowsBarcodeAndNameWithoutChassis",
+        "CoverageTest.CarShowroomDocumentColumnsTest#purchaseOrderShowsUnitWithoutChassisColumns",
+        "CoverageTest.CarShowroomDocumentColumnsTest#warehouseVouchersShowUnitWithoutChassisColumns",
         "CoverageTest.CarTypesCoverageTest#abandoningFormDoesNotSave",
         "CoverageTest.CarTypesCoverageTest#cancelDeletionKeepsOwnedRecord",
         "CoverageTest.CarTypesCoverageTest#cancelEditingKeepsOriginalNamesAndStoredDetails",
@@ -111,6 +125,12 @@
         "CoverageTest.ConcreteCarDetailsTest#abandoningPlateEditKeepsSavedPlateAndAllCarDetails",
         "CoverageTest.ConcreteCarDetailsTest#changingPlateUpdatesSameCarAndKeepsOtherDetails",
         "CoverageTest.ConcreteCarDetailsTest#reopeningShowsExactCarNamesTypeAndPlate",
+        "CoverageTest.ConcreteCarMaintenanceTest#completionAndReversalAffectOnlyTheChosenTime",
+        "CoverageTest.ConcreteCarMaintenanceTest#editingCompletedAppointmentKeepsStatusAndOtherCarUnchanged",
+        "CoverageTest.ConcreteCarMaintenanceTest#irregularDaysKeepTheirOwnTimesAndNotes",
+        "CoverageTest.ConcreteCarMaintenanceTest#missingDateCannotAppendAnIncompleteAppointment",
+        "CoverageTest.ConcreteCarMaintenanceTest#nextMonthAppearsBelowTheSavedPriorMonth",
+        "CoverageTest.ConcreteCarMaintenanceTest#ordinaryCarEditorCanScheduleWithoutExtraPermission",
         "CoverageTest.ConcreteCarsCoverageTest#abandoningFormDoesNotSave",
         "CoverageTest.ConcreteCarsCoverageTest#cancelDeletionKeepsOwnedRecord",
         "CoverageTest.ConcreteCarsCoverageTest#cancelEditingKeepsOriginalNamesAndStoredDetails",
@@ -248,6 +268,8 @@
         "CoverageTest.UsersListValuesTest#fullNameSearchShowsExactOwnedUserIdentityRoleAndStatus",
         "CoverageTest.UsersListValuesTest#loginNameSearchExcludesTheOtherOwnedUser",
         "CoverageTest.UsersListValuesTest#missingSearchRemovesThePreviouslyDisplayedOwnedUser",
+        "CoverageTest.VehicleDirectoryTest#ownedDriverAppearsInDriverList",
+        "CoverageTest.VehicleDirectoryTest#unlinkedCarAppearsInVehicleList",
         "CoverageTest.ZatcaConfigurationCoverageTest#rendersConfigurationStateWithoutExternalRegistration",
         "CoverageTest.ZatcaSendDraftCoverageTest#dateAndCodeRangeUpdatesDraftWithoutSending",
         "CoverageTest.ZatcaSendDraftCoverageTest#documentKindCheckboxControlsOnlyItsOwnRequestFlag",
@@ -594,6 +616,17 @@
         "Invoice.ConcreteDashboardQuantityTest#ownedItemAppearsInCurrentMonthRawMaterialConsumption",
         "Invoice.ConcreteDashboardQuantityTest#selectedCustomerShowsOwnedProjectReservedAndConsumedQuantities",
         "Invoice.ConcreteOperationalReportTest#ownedDeliveryReportsKeepQuantityIdentityAndCountsAfterBilling",
+        "Invoice.ConcreteReservationDeliveryTest#customerFilterSwitchesAndClearsWithoutOtherFilters",
+        "Invoice.ConcreteReservationDeliveryTest#datedReservationLinksPartialDelivery",
+        "Invoice.ConcreteReservationDeliveryTest#deliveryRangeExcludesSiblingReservation",
+        "Invoice.ConcreteReservationDeliveryTest#fullDeliveryAppearsOnceUnderReservationNumber",
+        "Invoice.ConcreteReservationDeliveryTest#missingReservationNumberClearsPreviousRowsAndRestoresMatch",
+        "Invoice.ConcreteReservationDeliveryTest#projectFilterIsolatesBookingsForTheSameCustomer",
+        "Invoice.ConcreteReservationDeliveryTest#reportMatchesPartialDeliveryWithAllFilters",
+        "Invoice.ConcreteReservationDeliveryTest#reservationKeepsDeliveryAndExpiryDatesIndependent",
+        "Invoice.ConcreteReservationDeliveryTest#reservationPeriodIsIndependentOfSharedDeliveryDay",
+        "Invoice.ConcreteReservationDeliveryTest#reservationPreservesItemCardCement",
+        "Invoice.ConcreteReservationDeliveryTest#unassignedItemAcceptsSelectedCement",
         "Invoice.ConcreteReservationReportTest#renderedReservationMatchesOwnedQuantityAndValue",
         "Invoice.ConcreteStockJourneyTest#deliveryConsumesOwnedStockWhenSaved",
         "Invoice.ConcreteStockJourneyTest#directConcreteInvoiceDoesNotConsumeStock",
@@ -1342,6 +1375,8 @@
         "StoreTest.AdditionOrderTest#SM_SearchAndReset",
         "StoreTest.AdditionOrderTest#SM_StockBalanceBoundary",
         "StoreTest.AdditionOrderTest#SM_ZeroQuantity",
+        "StoreTest.AdditionOrderTest#receiptReportMatchesSelectedVehicle",
+        "StoreTest.AdditionOrderTest#vehicleReceiptRetainsCarAndIncreasesStock",
         "StoreTest.DamageAdjustmentTest#AddDamageAdjustmentByBarcodeTest",
         "StoreTest.DamageAdjustmentTest#AddDamageAdjustmentByNameTest",
         "StoreTest.DamageAdjustmentTest#AddDamageAdjustmentTest",
@@ -1392,6 +1427,8 @@
         "StoreTest.ExchangeOrderTest#SM_SearchAndReset",
         "StoreTest.ExchangeOrderTest#SM_StockBalanceBoundary",
         "StoreTest.ExchangeOrderTest#SM_ZeroQuantity",
+        "StoreTest.ExchangeOrderTest#issueReportMatchesSelectedVehicle",
+        "StoreTest.ExchangeOrderTest#vehicleIssueRetainsCarAndReducesStock",
         "StoreTest.ExchangeTransferReportContentTest#SM_CancelCreation",
         "StoreTest.ExchangeTransferReportContentTest#SM_CancelDelete",
         "StoreTest.ExchangeTransferReportContentTest#SM_CancelEdit",
@@ -1573,7 +1610,7 @@
         "SuiteSupport.BusinessProfileVerificationTest#selectedBranchRetainsRequestedPolicies"
       ],
       "intentionalNotExecutedCount": 1,
-      "defaultRunnableMethodCount": 1556
+      "defaultRunnableMethodCount": 1598
     },
     {
       "path": "suites/levels/e2e-testng.xml",
@@ -1759,18 +1796,20 @@
       "activities": [
         "CarShowroom"
       ],
-      "count": 4,
+      "count": 6,
       "methods": [
         "CoverageTest.CarShowroomCatalogueTest#carColorsEndpointIsReadableAndBlockedMastersAreNotMarkedPassed",
         "CoverageTest.CarShowroomCatalogueTest#concreteCarsMasterMountsOnShowroomWithoutChassisSaleColumns",
+        "CoverageTest.CarShowroomCatalogueTest#purchaseAndBalanceCarReportsAreRecordedWithoutPreview",
         "CoverageTest.CarShowroomCatalogueTest#salesReportsIncludeCarSalesMovementFilters",
+        "CoverageTest.CarShowroomCatalogueTest#showroomMenuRecordsCarsMasterLink",
         "CoverageTest.CarShowroomCatalogueTest#showroomMenuShowsColorsAndRecordsBlockedMasterLinks"
       ],
       "examples": [
         "معرض السيارات — نقاط الألوان والأنواع والضرائب",
         "معرض السيارات — شاشة السيارات ذات رقم اللوحة",
-        "معرض السيارات — تقرير حركة مبيعات السيارات",
-        "معرض السيارات — قائمة البيانات الأساسية"
+        "معرض السيارات — تسجيل تقارير المشتريات والأرصدة",
+        "معرض السيارات — تقرير حركة مبيعات السيارات"
       ]
     },
     {
@@ -1781,14 +1820,20 @@
       "activities": [
         "CarShowroom"
       ],
-      "count": 2,
+      "count": 6,
       "methods": [
+        "CoverageTest.CarShowroomDocumentColumnsTest#carsMasterFormOpensWithoutSaving",
         "CoverageTest.CarShowroomDocumentColumnsTest#documentShowsChassisColumnsOnlyWhenTheScreenUsesVehicleIdentity",
-        "CoverageTest.CarShowroomDocumentColumnsTest#masterFormsOpenWithoutSaving"
+        "CoverageTest.CarShowroomDocumentColumnsTest#masterFormsOpenWithoutSaving",
+        "CoverageTest.CarShowroomDocumentColumnsTest#pointOfSaleShowsBarcodeAndNameWithoutChassis",
+        "CoverageTest.CarShowroomDocumentColumnsTest#purchaseOrderShowsUnitWithoutChassisColumns",
+        "CoverageTest.CarShowroomDocumentColumnsTest#warehouseVouchersShowUnitWithoutChassisColumns"
       ],
       "examples": [
+        "معرض السيارات — نموذج السيارة ذات رقم اللوحة",
         "مستندات المعرض — أعمدة الشاسيه",
-        "معرض السيارات — فتح نماذج البيانات دون حفظ"
+        "معرض السيارات — فتح نماذج البيانات دون حفظ",
+        "معرض السيارات — نقطة البيع بلا أعمدة شاسيه"
       ]
     },
     {
@@ -2014,11 +2059,17 @@
       "activities": [
         "Concrete"
       ],
-      "count": 17,
+      "count": 23,
       "methods": [
         "CoverageTest.ConcreteCarDetailsTest#abandoningPlateEditKeepsSavedPlateAndAllCarDetails",
         "CoverageTest.ConcreteCarDetailsTest#changingPlateUpdatesSameCarAndKeepsOtherDetails",
         "CoverageTest.ConcreteCarDetailsTest#reopeningShowsExactCarNamesTypeAndPlate",
+        "CoverageTest.ConcreteCarMaintenanceTest#completionAndReversalAffectOnlyTheChosenTime",
+        "CoverageTest.ConcreteCarMaintenanceTest#editingCompletedAppointmentKeepsStatusAndOtherCarUnchanged",
+        "CoverageTest.ConcreteCarMaintenanceTest#irregularDaysKeepTheirOwnTimesAndNotes",
+        "CoverageTest.ConcreteCarMaintenanceTest#missingDateCannotAppendAnIncompleteAppointment",
+        "CoverageTest.ConcreteCarMaintenanceTest#nextMonthAppearsBelowTheSavedPriorMonth",
+        "CoverageTest.ConcreteCarMaintenanceTest#ordinaryCarEditorCanScheduleWithoutExtraPermission",
         "CoverageTest.ConcreteCarsCoverageTest#abandoningFormDoesNotSave",
         "CoverageTest.ConcreteCarsCoverageTest#cancelDeletionKeepsOwnedRecord",
         "CoverageTest.ConcreteCarsCoverageTest#cancelEditingKeepsOriginalNamesAndStoredDetails",
@@ -2038,11 +2089,11 @@
         "إلغاء تعديل رقم السيارة يحتفظ بالرقم القديم",
         "تعديل رقم السيارة يحفظه على نفس السجل",
         "إعادة فتح السيارة يعرض اسمها ونوعها ورقمها الصحيح",
-        "السيارات: إغلاق نموذج الإضافة لا يحفظ السجل",
-        "السيارات: إلغاء الحذف يحتفظ بالسجل",
-        "السيارات: إلغاء التعديل يحتفظ بالبيانات الأصلية",
-        "السيارات: حذف سجل لا يؤثر على سجل آخر",
-        "السيارات: إضافة سجل جديد ومطابقة بياناته"
+        "تأكيد الصيانة ثم إلغاء التأكيد لموعد واحد في اليوم نفسه",
+        "تعديل موعد منفّذ دون تكراره أو التأثير في سيارة أخرى",
+        "حفظ مواعيد بأيام غير ثابتة وملاحظات مستقلة",
+        "رفض موعد بلا تاريخ ووقت ثم استكمال الإدخال",
+        "عرض مواعيد الشهر الجديد أسفل الشهر السابق"
       ]
     },
     {
@@ -2196,6 +2247,34 @@
       ],
       "examples": [
         "فتح معاينة تقرير الخرسانة للفرع الصحيح"
+      ]
+    },
+    {
+      "path": "suites/business/concrete/concrete-reservation-delivery-testng.xml",
+      "label": "حجوزات الخرسانة ومتابعة التسليم — 8630",
+      "module": "بيزنس الخرسانة",
+      "kind": "شاشة",
+      "activities": [
+        "Concrete"
+      ],
+      "count": 11,
+      "methods": [
+        "Invoice.ConcreteReservationDeliveryTest#customerFilterSwitchesAndClearsWithoutOtherFilters",
+        "Invoice.ConcreteReservationDeliveryTest#datedReservationLinksPartialDelivery",
+        "Invoice.ConcreteReservationDeliveryTest#deliveryRangeExcludesSiblingReservation",
+        "Invoice.ConcreteReservationDeliveryTest#fullDeliveryAppearsOnceUnderReservationNumber",
+        "Invoice.ConcreteReservationDeliveryTest#missingReservationNumberClearsPreviousRowsAndRestoresMatch",
+        "Invoice.ConcreteReservationDeliveryTest#projectFilterIsolatesBookingsForTheSameCustomer",
+        "Invoice.ConcreteReservationDeliveryTest#reportMatchesPartialDeliveryWithAllFilters",
+        "Invoice.ConcreteReservationDeliveryTest#reservationKeepsDeliveryAndExpiryDatesIndependent",
+        "Invoice.ConcreteReservationDeliveryTest#reservationPeriodIsIndependentOfSharedDeliveryDay",
+        "Invoice.ConcreteReservationDeliveryTest#reservationPreservesItemCardCement",
+        "Invoice.ConcreteReservationDeliveryTest#unassignedItemAcceptsSelectedCement"
+      ],
+      "examples": [
+        "حفظ نوع الأسمنت وتاريخ التسليم",
+        "ربط إذن التسليم بالحجز",
+        "مطابقة التقرير وفلاتر الحجز والتسليم"
       ]
     },
     {
@@ -4287,7 +4366,7 @@
       "module": "المخازن",
       "kind": "شاشة",
       "activities": [],
-      "count": 48,
+      "count": 50,
       "methods": [
         "StoreTest.AdditionOrderTest#AddAdditionByBarcode",
         "StoreTest.AdditionOrderTest#AddAdditionOrderTestByName",
@@ -4319,6 +4398,8 @@
         "StoreTest.AdditionOrderTest#SM_SearchAndReset",
         "StoreTest.AdditionOrderTest#SM_StockBalanceBoundary",
         "StoreTest.AdditionOrderTest#SM_ZeroQuantity",
+        "StoreTest.AdditionOrderTest#receiptReportMatchesSelectedVehicle",
+        "StoreTest.AdditionOrderTest#vehicleReceiptRetainsCarAndIncreasesStock",
         "StoreTest.StoreCodeFilterValuesTest#SM_CancelCreation",
         "StoreTest.StoreCodeFilterValuesTest#SM_CancelDelete",
         "StoreTest.StoreCodeFilterValuesTest#SM_CancelEdit",
@@ -4414,7 +4495,7 @@
       "module": "المخازن",
       "kind": "شاشة",
       "activities": [],
-      "count": 30,
+      "count": 32,
       "methods": [
         "StoreTest.ExchangeOrderTest#AddExchangeByBarcode",
         "StoreTest.ExchangeOrderTest#AddExchangeByName",
@@ -4443,6 +4524,8 @@
         "StoreTest.ExchangeOrderTest#SM_SearchAndReset",
         "StoreTest.ExchangeOrderTest#SM_StockBalanceBoundary",
         "StoreTest.ExchangeOrderTest#SM_ZeroQuantity",
+        "StoreTest.ExchangeOrderTest#issueReportMatchesSelectedVehicle",
+        "StoreTest.ExchangeOrderTest#vehicleIssueRetainsCarAndReducesStock",
         "StoreTest.StoreCodeFilterValuesTest#clearingExchangeCodeRestoresBothOwnedIssues",
         "StoreTest.StoreCodeFilterValuesTest#matchingExchangeCodeShowsOnlyOwnedIssueWithCorrectValues",
         "StoreTest.StoreCodeFilterValuesTest#missingExchangeCodeClearsPreviouslyDisplayedIssue"
@@ -4758,6 +4841,23 @@
         "موافقات التحويلات — تصفية مخزن المصدر",
         "موافقات التحويلات — مخزن وجهة غير مطابق يخفي السندين"
       ]
+    },
+    {
+      "path": "suites/modules/inventory/vehicle-orders-testng.xml",
+      "label": "السيارات والسائقون وأذون الصرف والاستلام — 8637",
+      "module": "المخازن",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 6,
+      "methods": [
+        "CoverageTest.VehicleDirectoryTest#ownedDriverAppearsInDriverList",
+        "CoverageTest.VehicleDirectoryTest#unlinkedCarAppearsInVehicleList",
+        "StoreTest.AdditionOrderTest#receiptReportMatchesSelectedVehicle",
+        "StoreTest.AdditionOrderTest#vehicleReceiptRetainsCarAndIncreasesStock",
+        "StoreTest.ExchangeOrderTest#issueReportMatchesSelectedVehicle",
+        "StoreTest.ExchangeOrderTest#vehicleIssueRetainsCarAndReducesStock"
+      ],
+      "examples": []
     },
     {
       "path": "suites/modules/inventory/warehouse-report-content-testng.xml",
@@ -6081,6 +6181,34 @@
       ]
     },
     {
+      "path": "suites/modules/settings/activity-report-catalogue-testng.xml",
+      "label": "كتالوج تقارير النشاط",
+      "module": "الإعدادات والصلاحيات",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 8,
+      "methods": [
+        "CoverageTest.ActivityReportCatalogueTest#analyticalConcreteReportsRecordTabsAndPreviewButtons",
+        "CoverageTest.ActivityReportCatalogueTest#analyticalReportsRouteIsRecordedAfterOpen",
+        "CoverageTest.ActivityReportCatalogueTest#concreteReportMenuLinksAreRecordedByActivity",
+        "CoverageTest.ActivityReportCatalogueTest#currentActivityReportTabsAreRecordedWithoutPreview",
+        "CoverageTest.ActivityReportCatalogueTest#directConcreteReportsOutsideConcreteAreRecorded",
+        "CoverageTest.ActivityReportCatalogueTest#loyaltyStatementTabIsRecordedWithoutPreview",
+        "CoverageTest.ActivityReportCatalogueTest#restaurantDiscountAndTableQrTabsAreRecordedOutsideRestaurant",
+        "CoverageTest.ActivityReportCatalogueTest#tobaccoTaxTabIsRecordedWithAdditionalTaxSetting"
+      ],
+      "examples": [
+        "ERP-1801 — تسجيل تبويبات تقارير النشاط الحالي",
+        "ERP-1802 — تسجيل روابط تقارير الخرسانة في القائمة",
+        "ERP-1803 — تسجيل فتح تقارير الخرسانة خارج نشاط الخرسانة",
+        "ERP-1804 — تسجيل مسار التقارير التحليلية العامة",
+        "ERP-1805 — تسجيل تبويب كشف نقاط الولاء",
+        "ERP-1806 — تسجيل تبويب ضريبة التبغ",
+        "ERP-1807 — تسجيل شاشة تقارير الخرسانة التحليلية",
+        "ERP-1808 — تسجيل تبويبي المطعم خارج نشاط المطاعم"
+      ]
+    },
+    {
       "path": "suites/modules/settings/branch-settings-readback-testng.xml",
       "label": "الفروع — الإعدادات",
       "module": "الإعدادات والصلاحيات",
@@ -6298,7 +6426,7 @@
       "activities": [
         "CarShowroom"
       ],
-      "count": 56,
+      "count": 62,
       "methods": [
         "CoverageTest.CarColorsBusinessTest#createReopenEditAndDeleteOwnedColor",
         "CoverageTest.CarColorsCoverageTest#abandoningFormDoesNotSave",
@@ -6317,10 +6445,16 @@
         "CoverageTest.CarColorsListValuesTest#missingNameSearchReturnsNoRecords",
         "CoverageTest.CarShowroomCatalogueTest#carColorsEndpointIsReadableAndBlockedMastersAreNotMarkedPassed",
         "CoverageTest.CarShowroomCatalogueTest#concreteCarsMasterMountsOnShowroomWithoutChassisSaleColumns",
+        "CoverageTest.CarShowroomCatalogueTest#purchaseAndBalanceCarReportsAreRecordedWithoutPreview",
         "CoverageTest.CarShowroomCatalogueTest#salesReportsIncludeCarSalesMovementFilters",
+        "CoverageTest.CarShowroomCatalogueTest#showroomMenuRecordsCarsMasterLink",
         "CoverageTest.CarShowroomCatalogueTest#showroomMenuShowsColorsAndRecordsBlockedMasterLinks",
+        "CoverageTest.CarShowroomDocumentColumnsTest#carsMasterFormOpensWithoutSaving",
         "CoverageTest.CarShowroomDocumentColumnsTest#documentShowsChassisColumnsOnlyWhenTheScreenUsesVehicleIdentity",
         "CoverageTest.CarShowroomDocumentColumnsTest#masterFormsOpenWithoutSaving",
+        "CoverageTest.CarShowroomDocumentColumnsTest#pointOfSaleShowsBarcodeAndNameWithoutChassis",
+        "CoverageTest.CarShowroomDocumentColumnsTest#purchaseOrderShowsUnitWithoutChassisColumns",
+        "CoverageTest.CarShowroomDocumentColumnsTest#warehouseVouchersShowUnitWithoutChassisColumns",
         "CoverageTest.CarTypesCoverageTest#abandoningFormDoesNotSave",
         "CoverageTest.CarTypesCoverageTest#cancelDeletionKeepsOwnedRecord",
         "CoverageTest.CarTypesCoverageTest#cancelEditingKeepsOriginalNamesAndStoredDetails",
@@ -6366,7 +6500,7 @@
       "activities": [
         "Concrete"
       ],
-      "count": 115,
+      "count": 132,
       "methods": [
         "CoverageTest.CastingTypesCoverageTest#abandoningFormDoesNotSave",
         "CoverageTest.CastingTypesCoverageTest#cancelDeletionKeepsOwnedRecord",
@@ -6399,6 +6533,12 @@
         "CoverageTest.ConcreteCarDetailsTest#abandoningPlateEditKeepsSavedPlateAndAllCarDetails",
         "CoverageTest.ConcreteCarDetailsTest#changingPlateUpdatesSameCarAndKeepsOtherDetails",
         "CoverageTest.ConcreteCarDetailsTest#reopeningShowsExactCarNamesTypeAndPlate",
+        "CoverageTest.ConcreteCarMaintenanceTest#completionAndReversalAffectOnlyTheChosenTime",
+        "CoverageTest.ConcreteCarMaintenanceTest#editingCompletedAppointmentKeepsStatusAndOtherCarUnchanged",
+        "CoverageTest.ConcreteCarMaintenanceTest#irregularDaysKeepTheirOwnTimesAndNotes",
+        "CoverageTest.ConcreteCarMaintenanceTest#missingDateCannotAppendAnIncompleteAppointment",
+        "CoverageTest.ConcreteCarMaintenanceTest#nextMonthAppearsBelowTheSavedPriorMonth",
+        "CoverageTest.ConcreteCarMaintenanceTest#ordinaryCarEditorCanScheduleWithoutExtraPermission",
         "CoverageTest.ConcreteCarsCoverageTest#abandoningFormDoesNotSave",
         "CoverageTest.ConcreteCarsCoverageTest#cancelDeletionKeepsOwnedRecord",
         "CoverageTest.ConcreteCarsCoverageTest#cancelEditingKeepsOriginalNamesAndStoredDetails",
@@ -6479,6 +6619,17 @@
         "Invoice.ConcreteDashboardQuantityTest#ownedItemAppearsInCurrentMonthRawMaterialConsumption",
         "Invoice.ConcreteDashboardQuantityTest#selectedCustomerShowsOwnedProjectReservedAndConsumedQuantities",
         "Invoice.ConcreteOperationalReportTest#ownedDeliveryReportsKeepQuantityIdentityAndCountsAfterBilling",
+        "Invoice.ConcreteReservationDeliveryTest#customerFilterSwitchesAndClearsWithoutOtherFilters",
+        "Invoice.ConcreteReservationDeliveryTest#datedReservationLinksPartialDelivery",
+        "Invoice.ConcreteReservationDeliveryTest#deliveryRangeExcludesSiblingReservation",
+        "Invoice.ConcreteReservationDeliveryTest#fullDeliveryAppearsOnceUnderReservationNumber",
+        "Invoice.ConcreteReservationDeliveryTest#missingReservationNumberClearsPreviousRowsAndRestoresMatch",
+        "Invoice.ConcreteReservationDeliveryTest#projectFilterIsolatesBookingsForTheSameCustomer",
+        "Invoice.ConcreteReservationDeliveryTest#reportMatchesPartialDeliveryWithAllFilters",
+        "Invoice.ConcreteReservationDeliveryTest#reservationKeepsDeliveryAndExpiryDatesIndependent",
+        "Invoice.ConcreteReservationDeliveryTest#reservationPeriodIsIndependentOfSharedDeliveryDay",
+        "Invoice.ConcreteReservationDeliveryTest#reservationPreservesItemCardCement",
+        "Invoice.ConcreteReservationDeliveryTest#unassignedItemAcceptsSelectedCement",
         "Invoice.ConcreteReservationReportTest#renderedReservationMatchesOwnedQuantityAndValue",
         "Invoice.ConcreteStockJourneyTest#deliveryConsumesOwnedStockWhenSaved",
         "Invoice.ConcreteStockJourneyTest#directConcreteInvoiceDoesNotConsumeStock",
@@ -7316,8 +7467,10 @@
       "module": "المخازن",
       "kind": "موديول كامل",
       "activities": [],
-      "count": 261,
+      "count": 267,
       "methods": [
+        "CoverageTest.VehicleDirectoryTest#ownedDriverAppearsInDriverList",
+        "CoverageTest.VehicleDirectoryTest#unlinkedCarAppearsInVehicleList",
         "Invoice.AnalyticalStockMovementReportContentTest#changingStoreExcludesPreviouslyVisibleSaleWithoutChangingBalances",
         "Invoice.AnalyticalStockMovementReportContentTest#stockMovementReportMatchesSavedSaleAndKnownRemainingBalance",
         "Invoice.StocktakingAccountingTest#postedSaleMatchesIndependentPeriodicOrContinuousJournal",
@@ -7351,6 +7504,8 @@
         "StoreTest.AdditionOrderTest#SM_SearchAndReset",
         "StoreTest.AdditionOrderTest#SM_StockBalanceBoundary",
         "StoreTest.AdditionOrderTest#SM_ZeroQuantity",
+        "StoreTest.AdditionOrderTest#receiptReportMatchesSelectedVehicle",
+        "StoreTest.AdditionOrderTest#vehicleReceiptRetainsCarAndIncreasesStock",
         "StoreTest.DamageAdjustmentTest#AddDamageAdjustmentByBarcodeTest",
         "StoreTest.DamageAdjustmentTest#AddDamageAdjustmentByNameTest",
         "StoreTest.DamageAdjustmentTest#AddDamageAdjustmentTest",
@@ -7401,6 +7556,8 @@
         "StoreTest.ExchangeOrderTest#SM_SearchAndReset",
         "StoreTest.ExchangeOrderTest#SM_StockBalanceBoundary",
         "StoreTest.ExchangeOrderTest#SM_ZeroQuantity",
+        "StoreTest.ExchangeOrderTest#issueReportMatchesSelectedVehicle",
+        "StoreTest.ExchangeOrderTest#vehicleIssueRetainsCarAndReducesStock",
         "StoreTest.ExchangeTransferReportContentTest#SM_CancelCreation",
         "StoreTest.ExchangeTransferReportContentTest#SM_CancelDelete",
         "StoreTest.ExchangeTransferReportContentTest#SM_CancelEdit",
@@ -8133,8 +8290,16 @@
       "module": "الإعدادات والصلاحيات",
       "kind": "موديول كامل",
       "activities": [],
-      "count": 40,
+      "count": 48,
       "methods": [
+        "CoverageTest.ActivityReportCatalogueTest#analyticalConcreteReportsRecordTabsAndPreviewButtons",
+        "CoverageTest.ActivityReportCatalogueTest#analyticalReportsRouteIsRecordedAfterOpen",
+        "CoverageTest.ActivityReportCatalogueTest#concreteReportMenuLinksAreRecordedByActivity",
+        "CoverageTest.ActivityReportCatalogueTest#currentActivityReportTabsAreRecordedWithoutPreview",
+        "CoverageTest.ActivityReportCatalogueTest#directConcreteReportsOutsideConcreteAreRecorded",
+        "CoverageTest.ActivityReportCatalogueTest#loyaltyStatementTabIsRecordedWithoutPreview",
+        "CoverageTest.ActivityReportCatalogueTest#restaurantDiscountAndTableQrTabsAreRecordedOutsideRestaurant",
+        "CoverageTest.ActivityReportCatalogueTest#tobaccoTaxTabIsRecordedWithAdditionalTaxSetting",
         "CoverageTest.BranchSettingsReadbackTest#nameFieldMatchesOwnedBranchIdentity",
         "CoverageTest.BranchSettingsReadbackTest#reloadDiscardsUnsavedBranchNameAndKeepsPolicies",
         "CoverageTest.BranchSettingsReadbackTest#visiblePolicyMatchesRequestedBranchConfiguration",
@@ -8176,6 +8341,95 @@
         "CoverageTest.UsersListValuesTest#missingSearchRemovesThePreviouslyDisplayedOwnedUser",
         "CoverageTest.ZatcaConfigurationCoverageTest#rendersConfigurationStateWithoutExternalRegistration"
       ]
+    },
+    {
+      "path": "reports-regression-testng.xml",
+      "label": "تقارير ريجريشن — كل التقارير",
+      "module": "التقارير",
+      "kind": "موديول كامل",
+      "activities": [],
+      "count": 6,
+      "methods": [
+        "ReportSmoke.SalesReportsSmokeTest#reportOpensAndReturnsData",
+        "ReportSmoke.PurchaseReportsSmokeTest#reportOpensAndReturnsData",
+        "ReportSmoke.ItemReportsSmokeTest#reportOpensAndReturnsData",
+        "ReportSmoke.CustomerReportsSmokeTest#reportOpensAndReturnsData",
+        "ReportSmoke.SupplierReportsSmokeTest#reportOpensAndReturnsData",
+        "ReportSmoke.AccountReportsSmokeTest#reportOpensAndReturnsData"
+      ],
+      "examples": []
+    },
+    {
+      "path": "suites/report-smoke/sales-testng.xml",
+      "label": "تقارير سموك — المبيعات",
+      "module": "التقارير",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 1,
+      "methods": [
+        "ReportSmoke.SalesReportsSmokeTest#reportOpensAndReturnsData"
+      ],
+      "examples": []
+    },
+    {
+      "path": "suites/report-smoke/purchase-testng.xml",
+      "label": "تقارير سموك — المشتريات",
+      "module": "التقارير",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 1,
+      "methods": [
+        "ReportSmoke.PurchaseReportsSmokeTest#reportOpensAndReturnsData"
+      ],
+      "examples": []
+    },
+    {
+      "path": "suites/report-smoke/item-testng.xml",
+      "label": "تقارير سموك — الأصناف",
+      "module": "التقارير",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 1,
+      "methods": [
+        "ReportSmoke.ItemReportsSmokeTest#reportOpensAndReturnsData"
+      ],
+      "examples": []
+    },
+    {
+      "path": "suites/report-smoke/customer-testng.xml",
+      "label": "تقارير سموك — العملاء",
+      "module": "التقارير",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 1,
+      "methods": [
+        "ReportSmoke.CustomerReportsSmokeTest#reportOpensAndReturnsData"
+      ],
+      "examples": []
+    },
+    {
+      "path": "suites/report-smoke/supplier-testng.xml",
+      "label": "تقارير سموك — الموردين",
+      "module": "التقارير",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 1,
+      "methods": [
+        "ReportSmoke.SupplierReportsSmokeTest#reportOpensAndReturnsData"
+      ],
+      "examples": []
+    },
+    {
+      "path": "suites/report-smoke/account-testng.xml",
+      "label": "تقارير سموك — الحسابات",
+      "module": "التقارير",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 1,
+      "methods": [
+        "ReportSmoke.AccountReportsSmokeTest#reportOpensAndReturnsData"
+      ],
+      "examples": []
     }
   ],
   "rules": {
@@ -8200,6 +8454,9 @@
         "CarShowroom"
       ],
       "profile": true
+    },
+    "CoverageTest.ActivityReportCatalogueTest": {
+      "activities": []
     },
     "CoverageTest.ActivitySpecificScreenAccessTest": {
       "activities": [
@@ -8278,6 +8535,11 @@
       "activities": []
     },
     "CoverageTest.ConcreteCarDetailsTest": {
+      "activities": [
+        "Concrete"
+      ]
+    },
+    "CoverageTest.ConcreteCarMaintenanceTest": {
       "activities": [
         "Concrete"
       ]
@@ -8691,6 +8953,15 @@
         "NetBased"
       ]
     },
+    "Invoice.ConcreteReservationDeliveryTest": {
+      "activities": [
+        "Concrete"
+      ],
+      "profile": true,
+      "taxes": [
+        "NetBased"
+      ]
+    },
     "Invoice.ConcreteReservationReportTest": {
       "activities": [
         "Concrete"
@@ -8881,7 +9152,9 @@
       "activities": []
     },
     "Invoice.StocktakingAccountingTest": {
-      "activities": ["Public"],
+      "activities": [
+        "Public"
+      ],
       "profile": true
     },
     "Invoice.UnderReviewCoverageTest": {
@@ -9230,114 +9503,240 @@
         "Public"
       ],
       "profile": true
+    },
+    "CoverageTest.VehicleDirectoryTest": {
+      "activities": []
     }
   },
   "excluded": [
-      {
-        "methods": [
-          "mixerAndPumpDoNotShareReopenedNature",
-          "sharedProjectSearchRetainsBothIdentities",
-          "temperatureCodeSurvivesLeavingAndReopeningList"
-        ],
-        "alias": false,
-        "hr": false,
-        "class": "CoverageTest.ConcreteMasterReviewTest",
-        "reason": "مراجعة خرسانة داخلية بفرع مملوك وضريبة على الصافي. تُختار الطرق المحددة فقط في concrete-manual-review-testng.xml دون إعادة تشغيل الطرق الموروثة."
-      },
-      {
-        "methods": [
-          "concreteBillingAppearsOnceForSelectedCustomer",
-          "deliveryUsesSecondVehiclePlate",
-          "eachDriverOwnsOnlyTheirDeliveredMeters",
-          "ownedDeliveryReportsKeepQuantityIdentityAndCountsAfterBilling",
-          "projectTotalsMatchBothDetailsAndExcludeSiblingProject",
-          "twoPermitsContributeFiveMetersToOneDriverToday"
-        ],
-        "alias": false,
-        "hr": false,
-        "class": "Invoice.ConcreteOperationsReviewTest",
-        "reason": "مراجعة خرسانة داخلية بفرع مملوك وضريبة على الصافي. تُختار الطرق المحددة فقط في concrete-manual-review-testng.xml دون إعادة تشغيل الطرق الموروثة."
-      },
-      {
-        "methods": [
-          "onlyFirstReservationShowsConsumptionForSameCustomer",
-          "renderedReservationMatchesOwnedQuantityAndValue"
-        ],
-        "alias": false,
-        "hr": false,
-        "class": "Invoice.ConcreteReservationReviewTest",
-        "reason": "مراجعة خرسانة داخلية بفرع مملوك وضريبة على الصافي. تُختار الطرق المحددة فقط في concrete-manual-review-testng.xml دون إعادة تشغيل الطرق الموروثة."
-      },
-      {
-        "methods": [
-          "abandoningOneUnitReturnLeavesAllThreeSourceUnits",
-          "cumulativeLinkedReturnsCannotExceedSoldQuantity",
-          "fullLinkedReturnRestoresSoldQuantity",
-          "linkedReturnCannotExceedOriginalQuantity",
-          "partialLinkedReturnRestoresOnlyReturnedQuantity"
-        ],
-        "alias": false,
-        "hr": false,
-        "class": "Invoice.ConcreteReturnReviewTest",
-        "reason": "مراجعة خرسانة داخلية بفرع مملوك وضريبة على الصافي. تُختار الطرق المحددة فقط في concrete-manual-review-testng.xml دون إعادة تشغيل الطرق الموروثة."
-      },
-      {
-        "methods": [
-          "analyticalRouteDoesNotRetainOperationalReport",
-          "cancellingUnderReviewPickerDoesNotRetainFirstDelivery",
-          "dashboardDayChangeExcludesThePreviousDay",
-          "invoiceTakesOneLineFromSelectedDelivery",
-          "ordinaryAndConcreteInvoiceHaveDifferentSources",
-          "ordinaryExchangeDoesNotImportReservationLines",
-          "partialDeliveryKeepsOriginalAndConsumedQuantitiesSeparate",
-          "quotationKeepsEachListedCementAfterQuantityChange",
-          "reservationDatesRemainStableAcrossFreshPageContexts",
-          "stoppedReservationFilterAndReset",
-          "warehouseFilterSeparatesDeliveryFromOrdinaryIssue"
-        ],
-        "alias": false,
-        "hr": false,
-        "class": "Invoice.ConcreteSalesReviewTest",
-        "reason": "مراجعة خرسانة داخلية بفرع مملوك وضريبة على الصافي. تُختار الطرق المحددة فقط في concrete-manual-review-testng.xml دون إعادة تشغيل الطرق الموروثة."
-      },
-      {
-        "methods": [
-          "changingOnlyLowerCodeExcludesFirstInvoice",
-          "periodShortcutsRestorePreviewTotals",
-          "selectingFirstReceiptDoesNotLoadLastSavedQuantity"
-        ],
-        "alias": false,
-        "hr": false,
-        "class": "SpecialSalesTest.ConcreteReceiptReviewTest",
-        "reason": "مراجعة خرسانة داخلية بفرع مملوك وضريبة على الصافي. تُختار الطرق المحددة فقط في concrete-manual-review-testng.xml دون إعادة تشغيل الطرق الموروثة."
-      },
-      {
-        "methods": [
-          "SM_CancelCreation",
-          "SM_CancelDelete",
-          "SM_CancelEdit",
-          "SM_DecimalQuantity",
-          "SM_DuplicateItem",
-          "SM_ExportExcel",
-          "SM_ExportPdf",
-          "SM_LineCalculations",
-          "SM_ListStructure",
-          "SM_NegativeQuantity",
-          "SM_RemoveItem",
-          "SM_RequiredStore",
-          "SM_SearchAndReset",
-          "SM_StockBalanceBoundary",
-          "SM_ZeroQuantity",
-          "damageDetailKeepsStoreDateAndQuantity",
-          "manufacturedItemUsesOnlyItsTwoOwnedIngredients",
-          "receiptEditsOnlyTheSelectedQuantity",
-          "reversingTransferFiltersReversesVisibleDocument"
-        ],
-        "alias": false,
-        "hr": false,
-        "class": "StoreTest.ConcreteWarehouseReviewTest",
-        "reason": "مراجعة خرسانة داخلية بفرع مملوك وضريبة على الصافي. تُختار الطرق المحددة فقط في concrete-manual-review-testng.xml دون إعادة تشغيل الطرق الموروثة."
-      },
+    {
+      "methods": [
+        "saveRespectsClosedPeriod"
+      ],
+      "alias": false,
+      "hr": false,
+      "class": "Invoice.SalesClosedPeriodTest",
+      "reason": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml."
+    },
+    {
+      "methods": [
+        "saveRespectsClosedPeriod"
+      ],
+      "alias": false,
+      "hr": false,
+      "class": "Purches.PurchaseClosedPeriodTest",
+      "reason": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml."
+    },
+    {
+      "methods": [
+        "saveRespectsClosedPeriod"
+      ],
+      "alias": false,
+      "hr": false,
+      "class": "FinancialMovementsTest.ReceiptClosedPeriodTest",
+      "reason": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml."
+    },
+    {
+      "methods": [
+        "saveRespectsClosedPeriod"
+      ],
+      "alias": false,
+      "hr": false,
+      "class": "GenralAccountantTest.VoucherClosedPeriodTest",
+      "reason": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml."
+    },
+    {
+      "methods": [
+        "saveRespectsClosedPeriod",
+        "SM_CancelCreation",
+        "SM_CancelDelete",
+        "SM_CancelEdit",
+        "SM_DecimalQuantity",
+        "SM_DuplicateItem",
+        "SM_ExportExcel",
+        "SM_ExportPdf",
+        "SM_LineCalculations",
+        "SM_ListStructure",
+        "SM_NegativeQuantity",
+        "SM_RemoveItem",
+        "SM_RequiredStore",
+        "SM_SearchAndReset",
+        "SM_StockBalanceBoundary",
+        "SM_ZeroQuantity"
+      ],
+      "alias": false,
+      "hr": false,
+      "class": "StoreTest.AdditionClosedPeriodTest",
+      "reason": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml."
+    },
+    {
+      "methods": [
+        "saveRespectsClosedPeriod"
+      ],
+      "alias": false,
+      "hr": false,
+      "class": "StoreTest.StocktakingClosedPeriodTest",
+      "reason": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml."
+    },
+    {
+      "methods": [
+        "reportOpensAndReturnsData"
+      ],
+      "alias": false,
+      "hr": false,
+      "class": "ReportSmoke.SalesReportsSmokeTest",
+      "reason": "smoke للقراءة فقط لتقارير الشاشة؛ له ريجريشن منفصل في reports-regression-testng.xml."
+    },
+    {
+      "methods": [
+        "reportOpensAndReturnsData"
+      ],
+      "alias": false,
+      "hr": false,
+      "class": "ReportSmoke.PurchaseReportsSmokeTest",
+      "reason": "smoke للقراءة فقط لتقارير الشاشة؛ له ريجريشن منفصل في reports-regression-testng.xml."
+    },
+    {
+      "methods": [
+        "reportOpensAndReturnsData"
+      ],
+      "alias": false,
+      "hr": false,
+      "class": "ReportSmoke.ItemReportsSmokeTest",
+      "reason": "smoke للقراءة فقط لتقارير الشاشة؛ له ريجريشن منفصل في reports-regression-testng.xml."
+    },
+    {
+      "methods": [
+        "reportOpensAndReturnsData"
+      ],
+      "alias": false,
+      "hr": false,
+      "class": "ReportSmoke.CustomerReportsSmokeTest",
+      "reason": "smoke للقراءة فقط لتقارير الشاشة؛ له ريجريشن منفصل في reports-regression-testng.xml."
+    },
+    {
+      "methods": [
+        "reportOpensAndReturnsData"
+      ],
+      "alias": false,
+      "hr": false,
+      "class": "ReportSmoke.SupplierReportsSmokeTest",
+      "reason": "smoke للقراءة فقط لتقارير الشاشة؛ له ريجريشن منفصل في reports-regression-testng.xml."
+    },
+    {
+      "methods": [
+        "reportOpensAndReturnsData"
+      ],
+      "alias": false,
+      "hr": false,
+      "class": "ReportSmoke.AccountReportsSmokeTest",
+      "reason": "smoke للقراءة فقط لتقارير الشاشة؛ له ريجريشن منفصل في reports-regression-testng.xml."
+    },
+    {
+      "methods": [
+        "mixerAndPumpDoNotShareReopenedNature",
+        "sharedProjectSearchRetainsBothIdentities",
+        "temperatureCodeSurvivesLeavingAndReopeningList"
+      ],
+      "alias": false,
+      "hr": false,
+      "class": "CoverageTest.ConcreteMasterReviewTest",
+      "reason": "مراجعة خرسانة داخلية بفرع مملوك وضريبة على الصافي. تُختار الطرق المحددة فقط في concrete-manual-review-testng.xml دون إعادة تشغيل الطرق الموروثة."
+    },
+    {
+      "methods": [
+        "concreteBillingAppearsOnceForSelectedCustomer",
+        "deliveryUsesSecondVehiclePlate",
+        "eachDriverOwnsOnlyTheirDeliveredMeters",
+        "ownedDeliveryReportsKeepQuantityIdentityAndCountsAfterBilling",
+        "projectTotalsMatchBothDetailsAndExcludeSiblingProject",
+        "twoPermitsContributeFiveMetersToOneDriverToday"
+      ],
+      "alias": false,
+      "hr": false,
+      "class": "Invoice.ConcreteOperationsReviewTest",
+      "reason": "مراجعة خرسانة داخلية بفرع مملوك وضريبة على الصافي. تُختار الطرق المحددة فقط في concrete-manual-review-testng.xml دون إعادة تشغيل الطرق الموروثة."
+    },
+    {
+      "methods": [
+        "onlyFirstReservationShowsConsumptionForSameCustomer",
+        "renderedReservationMatchesOwnedQuantityAndValue"
+      ],
+      "alias": false,
+      "hr": false,
+      "class": "Invoice.ConcreteReservationReviewTest",
+      "reason": "مراجعة خرسانة داخلية بفرع مملوك وضريبة على الصافي. تُختار الطرق المحددة فقط في concrete-manual-review-testng.xml دون إعادة تشغيل الطرق الموروثة."
+    },
+    {
+      "methods": [
+        "abandoningOneUnitReturnLeavesAllThreeSourceUnits",
+        "cumulativeLinkedReturnsCannotExceedSoldQuantity",
+        "fullLinkedReturnRestoresSoldQuantity",
+        "linkedReturnCannotExceedOriginalQuantity",
+        "partialLinkedReturnRestoresOnlyReturnedQuantity"
+      ],
+      "alias": false,
+      "hr": false,
+      "class": "Invoice.ConcreteReturnReviewTest",
+      "reason": "مراجعة خرسانة داخلية بفرع مملوك وضريبة على الصافي. تُختار الطرق المحددة فقط في concrete-manual-review-testng.xml دون إعادة تشغيل الطرق الموروثة."
+    },
+    {
+      "methods": [
+        "analyticalRouteDoesNotRetainOperationalReport",
+        "cancellingUnderReviewPickerDoesNotRetainFirstDelivery",
+        "dashboardDayChangeExcludesThePreviousDay",
+        "invoiceTakesOneLineFromSelectedDelivery",
+        "ordinaryAndConcreteInvoiceHaveDifferentSources",
+        "ordinaryExchangeDoesNotImportReservationLines",
+        "partialDeliveryKeepsOriginalAndConsumedQuantitiesSeparate",
+        "quotationKeepsEachListedCementAfterQuantityChange",
+        "reservationDatesRemainStableAcrossFreshPageContexts",
+        "stoppedReservationFilterAndReset",
+        "warehouseFilterSeparatesDeliveryFromOrdinaryIssue"
+      ],
+      "alias": false,
+      "hr": false,
+      "class": "Invoice.ConcreteSalesReviewTest",
+      "reason": "مراجعة خرسانة داخلية بفرع مملوك وضريبة على الصافي. تُختار الطرق المحددة فقط في concrete-manual-review-testng.xml دون إعادة تشغيل الطرق الموروثة."
+    },
+    {
+      "methods": [
+        "changingOnlyLowerCodeExcludesFirstInvoice",
+        "periodShortcutsRestorePreviewTotals",
+        "selectingFirstReceiptDoesNotLoadLastSavedQuantity"
+      ],
+      "alias": false,
+      "hr": false,
+      "class": "SpecialSalesTest.ConcreteReceiptReviewTest",
+      "reason": "مراجعة خرسانة داخلية بفرع مملوك وضريبة على الصافي. تُختار الطرق المحددة فقط في concrete-manual-review-testng.xml دون إعادة تشغيل الطرق الموروثة."
+    },
+    {
+      "methods": [
+        "SM_CancelCreation",
+        "SM_CancelDelete",
+        "SM_CancelEdit",
+        "SM_DecimalQuantity",
+        "SM_DuplicateItem",
+        "SM_ExportExcel",
+        "SM_ExportPdf",
+        "SM_LineCalculations",
+        "SM_ListStructure",
+        "SM_NegativeQuantity",
+        "SM_RemoveItem",
+        "SM_RequiredStore",
+        "SM_SearchAndReset",
+        "SM_StockBalanceBoundary",
+        "SM_ZeroQuantity",
+        "damageDetailKeepsStoreDateAndQuantity",
+        "manufacturedItemUsesOnlyItsTwoOwnedIngredients",
+        "receiptEditsOnlyTheSelectedQuantity",
+        "reversingTransferFiltersReversesVisibleDocument"
+      ],
+      "alias": false,
+      "hr": false,
+      "class": "StoreTest.ConcreteWarehouseReviewTest",
+      "reason": "مراجعة خرسانة داخلية بفرع مملوك وضريبة على الصافي. تُختار الطرق المحددة فقط في concrete-manual-review-testng.xml دون إعادة تشغيل الطرق الموروثة."
+    },
     {
       "methods": [
         "recoverChosenDocumentsBeforeTheirParents"
@@ -9541,11 +9940,27 @@
       "hr": false,
       "class": "Purches.PurchaseDashboardCoverageTest",
       "reason": "مراجعة مشتريات داخلية حصرية؛ خارج الريجريشن حتى تأهيل التشغيل."
+    },
+    {
+      "methods": [
+        "accessibleBranchDetailsAreComplete",
+        "additionalTaxMatchesRequest",
+        "costPolicyIsVisibleAfterReload",
+        "navigationRetainsSelectedActivity",
+        "ownedSettingRoundTrip",
+        "reportTabsAreSelectable",
+        "savedOptionsSurviveReload",
+        "stockEffectFlagsMatchRequest"
+      ],
+      "alias": false,
+      "hr": false,
+      "class": "CoverageTest.TestBranchPolicyReviewTest",
+      "reason": "مراجعة مستقلة على فروع اختبار مملوكة مع الاحتفاظ بالبيانات في test-branch-policies-testng.xml."
     }
   ],
-  "erpMethods": 1562,
+  "erpMethods": 1599,
   "hrMethods": 154,
-  "sourceMethods": 1849,
+  "sourceMethods": 1921,
   "legacyCompatibility": "Former root review paths resolve through path-aliases.json; review XML lives under its module. Advanced mode exposes review tools.",
   "intentionalNotExecuted": [
     {

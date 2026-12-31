@@ -1,4 +1,4 @@
-/* شرح الملف: يراجع قائمة معرض السيارات ودليل تقرير حركة مبيعات السيارات، ويسجّل حالة نقاط الألوان والأنواع والضرائب دون تحويل 404 إلى نجاح. */
+/* شرح الملف: يراجع قائمة معرض السيارات وتقارير السيارات، ويسجّل حالة نقاط الألوان والأنواع والضرائب دون تحويل 404 أو غياب التبويب إلى نجاح. */
 package CoverageTest;
 
 import Plugin_ERP.BranchProfiles.BranchPolicies.ActivityType;
@@ -48,6 +48,32 @@ public final class CarShowroomCatalogueTest extends BaseTest {
     }
 
     @Test
+    @Story("CS-MENU-002 يسجّل ظهور رابط السيارات في قائمة المعرض دون اعتبار الغياب منعًا")
+    public void showroomMenuRecordsCarsMasterLink() {
+        requirePreparedSession();
+        Assert.assertEquals(
+                BranchProfiles.selected().orElseThrow().expected().activityType(),
+                ActivityType.CAR_SHOWROOM);
+        var links =
+                driver.findElements(By.cssSelector("a[href]")).stream()
+                        .map(link -> link.getAttribute("href"))
+                        .filter(href -> href != null)
+                        .toList();
+        boolean cars =
+                links.stream()
+                        .map(
+                                href ->
+                                        href.substring(Math.max(href.indexOf("#/"), 0))
+                                                .replaceAll("/+$", ""))
+                        .anyMatch("#/cars"::equals);
+        io.qameta.allure.Allure.addAttachment(
+                "CarShowroom cars menu link",
+                "application/json",
+                new org.json.JSONObject(Map.of("cars", cars, "directRoute", "cars")).toString(2),
+                ".json");
+    }
+
+    @Test
     @Story("تقارير المبيعات تعرض تقرير حركة مبيعات السيارات وفلاتر المخزن والصنف")
     public void salesReportsIncludeCarSalesMovementFilters() {
         requirePreparedSession();
@@ -74,6 +100,59 @@ public final class CarShowroomCatalogueTest extends BaseTest {
             Assert.assertTrue(labels.contains("المخزن"), "Store filter missing: " + labels);
             Assert.assertTrue(labels.contains("الفترة"), "Period filter missing: " + labels);
             Assert.assertTrue(labels.contains("الفئة"), "Category filter missing: " + labels);
+        }
+    }
+
+    @Test
+    @Story("CS-RPT-002 يسجّل ظهور تقريري مشتريات وأرصدة السيارات دون استعراض المحتوى")
+    public void purchaseAndBalanceCarReportsAreRecordedWithoutPreview() {
+        requirePreparedSession();
+        Assert.assertEquals(
+                BranchProfiles.selected().orElseThrow().expected().activityType(),
+                ActivityType.CAR_SHOWROOM);
+        var page = new ScreenPage(driver);
+        boolean purchase =
+                recordReportTab(
+                        page,
+                        "purchase-reports",
+                        "تقارير المشتريات",
+                        "تقرير حركة مشتريات السيارات");
+        boolean balance =
+                recordReportTab(page, "items-reports", "تقارير الأصناف", "تقرير ارصدة السيارات");
+        io.qameta.allure.Allure.addAttachment(
+                "CarShowroom purchase and balance report tabs",
+                "application/json",
+                new org.json.JSONObject(
+                                Map.of(
+                                        "purchaseTab",
+                                        purchase,
+                                        "balanceTab",
+                                        balance,
+                                        "previewed",
+                                        false,
+                                        "contentQualified",
+                                        false))
+                        .toString(2),
+                ".json");
+        if (purchase) {
+            try (var report = new ReportCataloguePage(driver)) {
+                report.open(
+                        "purchase-reports",
+                        "تقارير المشتريات",
+                        "تقرير حركة مشتريات السيارات",
+                        "carsPurchTransactionsReport");
+                assertReportFilters(true);
+            }
+        }
+        if (balance) {
+            try (var report = new ReportCataloguePage(driver)) {
+                report.open(
+                        "items-reports",
+                        "تقارير الأصناف",
+                        "تقرير ارصدة السيارات",
+                        "carsBalancesReport");
+                assertReportFilters(false);
+            }
         }
     }
 
@@ -121,6 +200,36 @@ public final class CarShowroomCatalogueTest extends BaseTest {
         Assert.assertTrue(
                 headers.stream().noneMatch(text -> text.contains("رقم الشاسية")),
                 "Cars master is not the chassis sales document: " + headers);
+    }
+
+    private boolean recordReportTab(
+            ScreenPage page, String route, String title, String reportLabel) {
+        page.open(route, title);
+        return driver.findElements(By.cssSelector("li.nav-item-report")).stream()
+                .filter(tab -> tab.isDisplayed())
+                .map(tab -> tab.getText().replaceAll("\\s+", " ").trim())
+                .anyMatch(reportLabel::equals);
+    }
+
+    private void assertReportFilters(boolean purchase) {
+        var page = new ScreenPage(driver);
+        Assert.assertTrue(page.visible(page.button("استعراض")));
+        Assert.assertTrue(page.visible(page.button("اضافة صنف")));
+        var labels =
+                driver
+                        .findElements(By.cssSelector(".content-body label, .content-body legend"))
+                        .stream()
+                        .filter(label -> label.isDisplayed())
+                        .map(label -> label.getText().trim())
+                        .toList();
+        Assert.assertTrue(labels.contains("المخزن"), "Store filter missing: " + labels);
+        Assert.assertTrue(labels.contains("الفئة"), "Category filter missing: " + labels);
+        if (purchase) {
+            Assert.assertTrue(labels.contains("الفترة"), "Period filter missing: " + labels);
+        } else {
+            Assert.assertTrue(labels.contains("الحالة"), "Status filter missing: " + labels);
+            Assert.assertTrue(labels.contains("الوان السيارات"), "Color filter missing: " + labels);
+        }
     }
 
     private int endpointStatus(String url) {

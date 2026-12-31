@@ -24,15 +24,16 @@ public class RestaurantInvoiceTest extends SpecialSalesScenario {
     @Step("إنشاء طلب بصنف وتعليقه على الطاولة")
     private SpecialSalesTestData.Record holdOrder() {
         table = data.table();
-        restartPage();
-        restaurant().type("داخلية");
-        restaurant().selectTable(data.read(table).get("code").toString());
+        openOwnedTable(table);
         add();
         page.waitTotal("100");
         page.notes(page.captureMarker());
+        restaurant().awaitKitchenLine(data.store(1).id(), table.id(), item.id());
         prepareSave();
         restaurant().hold();
+        restaurant().awaitKitchenHoldResult();
         var invoice = saved();
+        KitchenBoardScenario.requireSubmittedStore(invoice.values(), data.store(1).id(), item.id());
         Assert.assertEquals(data.read(invoice).get("isOnHold"), true, "مطابقة حالة تعليق الفاتورة");
         number(data.balance(item, 1), "999");
         number(data.balance(item, 2), "1000");
@@ -231,7 +232,7 @@ public class RestaurantInvoiceTest extends SpecialSalesScenario {
             "حفظ طلب خارجي مدفوع بطريقة الدفع المحددة والتحقق من مرجع الدفع وخصم الصنف من المخزن.")
     public void savesPaidExternalOrder() {
         var payment = data.payment();
-        restartPage();
+        openOwnedDraft();
         add();
         page.waitTotal("100");
         page.notes(page.captureMarker());

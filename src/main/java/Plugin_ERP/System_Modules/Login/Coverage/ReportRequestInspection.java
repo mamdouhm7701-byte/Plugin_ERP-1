@@ -21,6 +21,8 @@ final class ReportRequestInspection {
                         const allowed=['branchId','branchIds','branchIdList','hideZeroBalances','dealerId','dealerIds','customerId','customerIds',
                           'supplierId','supplierIds','agentId','areaId','mainDealerId','expenseId','incomeId','paymentMethodId','storeId',
                           'itemId','accountId',...(reportName==='AccountStatementDetails-Analytical-ar'?['id']:[]),'code','fromCode','toCode','fromDate','toDate','dateFrom','dateTo',
+                          ...(reportName==='ConcreteReservationsReport-ar'?
+                            ['projectId','reservationFromDate','reservationToDate','deliveryFromDate','deliveryToDate']:[]),
                           'groupBy','isDetailed','isTotal'];
                         const shape=v=>({kind:v===null?'null':Array.isArray(v)?'array':typeof v,
                           keys:v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v):[],

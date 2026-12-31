@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: حجوزات الخرسانة ومتابعة التسليم — 8630، بفرع اختبار مملوك وضريبة على الصافي. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="حجوزات الخرسانة ومتابعة التسليم — 8630" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+    </listeners>
+    <test name="حجوزات الخرسانة ومتابعة التسليم — 8630" preserve-order="true">
+        <classes>
+            <class name="Invoice.ConcreteReservationDeliveryTest">
+                <methods>
+                    <include name="reservationKeepsDeliveryAndExpiryDatesIndependent" />
+                    <include name="unassignedItemAcceptsSelectedCement" />
+                    <include name="reservationPreservesItemCardCement" />
+                    <include name="datedReservationLinksPartialDelivery" />
+                    <include name="reportMatchesPartialDeliveryWithAllFilters" />
+                    <include name="deliveryRangeExcludesSiblingReservation" />
+                    <include name="fullDeliveryAppearsOnceUnderReservationNumber" />
+                    <include name="customerFilterSwitchesAndClearsWithoutOtherFilters" />
+                    <include name="projectFilterIsolatesBookingsForTheSameCustomer" />
+                    <include name="reservationPeriodIsIndependentOfSharedDeliveryDay" />
+                    <include name="missingReservationNumberClearsPreviousRowsAndRestoresMatch" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

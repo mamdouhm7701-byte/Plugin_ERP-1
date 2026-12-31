@@ -49,7 +49,7 @@ public final class UiScanner {
         return UiElementCapture.capture(driver);
     }
 
-    private static JSONArray settledCapture(WebDriver driver) {
+    static JSONArray settledCapture(WebDriver driver) {
         new org.openqa.selenium.support.ui.WebDriverWait(driver, Duration.ofSeconds(15))
                 .ignoring(StaleElementReferenceException.class)
                 .until(
@@ -63,7 +63,7 @@ public final class UiScanner {
         return capture(driver);
     }
 
-    private static JSONArray interactive(WebDriver driver) {
+    static JSONArray interactive(WebDriver driver) {
         var all = settledCapture(driver);
         var result = new JSONArray();
         for (Object value : all) {
@@ -76,7 +76,7 @@ public final class UiScanner {
         return result;
     }
 
-    private static void probeChoices(
+    static void probeChoices(
             WebDriver driver, WebElement input, JSONObject probe, boolean searchByName) {
         try {
             var box = input.findElement(By.xpath("ancestor::*[@role='combobox'][1]"));
@@ -159,7 +159,7 @@ public final class UiScanner {
         }
     }
 
-    private static void probeDialog(WebDriver driver, JSONObject report, String action)
+    static void probeDialog(WebDriver driver, JSONObject report, String action)
             throws InterruptedException {
         var buttons =
                 driver.findElements(By.xpath("//button[normalize-space(.)='" + action + "']"));
@@ -175,8 +175,7 @@ public final class UiScanner {
         report.put("afterEscape", settledCapture(driver));
     }
 
-    private static void captureReportTabs(WebDriver driver, JSONObject report)
-            throws InterruptedException {
+    static void captureReportTabs(WebDriver driver, JSONObject report) throws InterruptedException {
         var selector = By.cssSelector("li.nav-item-report");
         var tabs = new JSONArray();
         report.put("reportTabs", tabs);

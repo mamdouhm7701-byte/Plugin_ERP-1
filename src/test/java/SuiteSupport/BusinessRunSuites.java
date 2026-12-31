@@ -19,6 +19,18 @@ final class BusinessRunSuites {
     static List<XmlSuite> plan(
             Path project, BusinessRunRequest request, String level, int workers, Path output)
             throws Exception {
+        return plan(
+                project, request, level, workers, output, Plugin_ERP.Util.HesbaProduct.active());
+    }
+
+    static List<XmlSuite> plan(
+            Path project,
+            BusinessRunRequest request,
+            String level,
+            int workers,
+            Path output,
+            boolean hesba)
+            throws Exception {
         if (level.equals("XML:" + XmlSuiteCatalog.SALES_POLICY_REVIEW))
             throw new IllegalArgumentException(
                     "شغّل مراجعة الفواتير من ERP - XML review أو ملف مصفوفة الفواتير حتى تتنفذ التركيبات الست.");
@@ -30,7 +42,7 @@ final class BusinessRunSuites {
                     new ArrayList<>(
                             XmlSuiteCatalog.plan(project, level.substring(4), workers, output));
             initialApplicability.addAll(
-                    BusinessActivityApplicability.apply(request.activity(), result));
+                    BusinessActivityApplicability.apply(request.activity(), result, hesba));
             var policy =
                     new BusinessLevelSuitePolicy() {
                         @Override
@@ -38,7 +50,7 @@ final class BusinessRunSuites {
                             return Optional.of(request);
                         }
                     };
-            policy.alter(result);
+            policy.alter(result, hesba);
             initialApplicability.addAll(policy.omissions());
         } else if (!level.equals("Business checks")) {
             result =
@@ -67,7 +79,7 @@ final class BusinessRunSuites {
         }
         if (level.equals("Sanity"))
             SanityScope.filter(result, System.getProperty("sanity.scope", "All"));
-        var applicability = BusinessActivityApplicability.apply(request.activity(), result);
+        var applicability = BusinessActivityApplicability.apply(request.activity(), result, hesba);
         applicability.addAll(SuiteOrganization.apply(request, result));
         if (RunCodeFingerprint.isCostV2Level(level))
             applicability.addAll(CostRunApplicability.apply(request, result));
@@ -214,6 +226,7 @@ final class BusinessRunSuites {
             case CONCRETE -> {
                 classes.add(new XmlClass("CoverageTest.ConcreteCarsCoverageTest"));
                 classes.add(new XmlClass("CoverageTest.ConcreteCarDetailsTest"));
+                classes.add(new XmlClass("CoverageTest.ConcreteCarMaintenanceTest"));
                 classes.add(new XmlClass("CoverageTest.ConcreteDriverEditDetailsTest"));
                 classes.add(new XmlClass("CoverageTest.ConcreteDriversCoverageTest"));
                 classes.add(new XmlClass("CoverageTest.ConcreteDriverNatureTest"));
@@ -235,6 +248,7 @@ final class BusinessRunSuites {
                 classes.add(new XmlClass("Invoice.ConcreteBlockSystemTest"));
                 classes.add(new XmlClass("CoverageTest.ConcreteReportRequestTest"));
                 if (request.tax() == TaxPolicy.NET_BASED) {
+                    classes.add(new XmlClass("Invoice.ConcreteReservationDeliveryTest"));
                     classes.add(new XmlClass("Invoice.ConcreteReservationReportTest"));
                     classes.add(new XmlClass("Invoice.ConcreteOperationalReportTest"));
                     classes.add(new XmlClass("Invoice.ReservationProgressReportContentTest"));

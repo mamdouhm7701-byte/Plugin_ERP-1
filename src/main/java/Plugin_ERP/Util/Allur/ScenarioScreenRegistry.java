@@ -9,7 +9,28 @@ final class ScenarioScreenRegistry {
     static final Map<String, Entry> SCREENS =
             Map.ofEntries(
                     Map.entry(
+                            "Invoice.SalesClosedPeriodTest",
+                            new Entry("المبيعات", "فاتورة مبيعات")),
+                    Map.entry(
+                            "Purches.PurchaseClosedPeriodTest",
+                            new Entry("المشتريات", "فاتورة مشتريات")),
+                    Map.entry(
+                            "FinancialMovementsTest.ReceiptClosedPeriodTest",
+                            new Entry("الحركات المالية", "سند قبض عميل")),
+                    Map.entry(
+                            "GenralAccountantTest.VoucherClosedPeriodTest",
+                            new Entry("الحسابات العامة", "قيد يومية")),
+                    Map.entry(
+                            "StoreTest.AdditionClosedPeriodTest",
+                            new Entry("المخازن", "إذن استلام")),
+                    Map.entry(
+                            "StoreTest.StocktakingClosedPeriodTest",
+                            new Entry("الجرد", "محضر جرد")),
+                    Map.entry(
                             "CoverageTest.ConcreteCarDetailsTest",
+                            new Entry("اختبارات النشاط", "السيارات")),
+                    Map.entry(
+                            "CoverageTest.ConcreteCarMaintenanceTest",
                             new Entry("اختبارات النشاط", "السيارات")),
                     Map.entry(
                             "CoverageTest.ConcreteDriverEditDetailsTest",
@@ -122,6 +143,9 @@ final class ScenarioScreenRegistry {
                     Map.entry(
                             "Invoice.ConcreteStockJourneyTest",
                             new Entry("اختبارات النشاط", "الخرسانة")),
+                    Map.entry(
+                            "Invoice.ConcreteReservationDeliveryTest",
+                            new Entry("اختبارات النشاط", "حجوزات الخرسانة ومتابعة التسليم")),
                     Map.entry(
                             "Invoice.ConcreteReservationReportTest",
                             new Entry("اختبارات النشاط", "تقارير الخرسانة")),

@@ -61,13 +61,16 @@ public final class PointOfSalePage extends SpecialSalesPage {
 
     @Step("عرض تفاصيل الفاتورة")
     public void showInvoiceDetails() {
-        for (var input : driver.findElements(By.cssSelector("input[name='check-button']")))
-            if (!input.isSelected()) {
-                click(
+        for (var input :
+                driver.findElements(
                         By.cssSelector(
-                                "label[for='"
-                                        + input.getDomAttribute("id")
-                                        + "'] .switch-icon-right"));
+                                // Hesba names the same switch by its container, not the input.
+                                "input[name='check-button'], .pos-v2__details-toggle input")))
+            if (!input.isSelected()) {
+                // ERP's label has no size of its own, so its icon is clicked; Hesba draws none.
+                String label = "label[for='" + input.getDomAttribute("id") + "']";
+                By icon = By.cssSelector(label + " .switch-icon-right");
+                click(driver.findElements(icon).isEmpty() ? By.cssSelector(label) : icon);
                 break;
             }
     }

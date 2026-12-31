@@ -64,12 +64,12 @@ public final class KitchenOrdersBoardIdentityTest extends KitchenBoardScenario {
         String otherCode = data.read(other).get("code").toString();
         board.requireCard(ownedCode, ownedItem.name());
         board.requireCard(otherCode, otherItem.name());
+        assertListed(board, owned, ownedItem.id(), "delivery");
         board.requireLabel(ownedCode, ownedItem.name(), "delivery");
         Assert.assertFalse(board.cardShowsLabel(ownedCode, ownedItem.name(), "external"));
         Assert.assertFalse(
                 board.cardShowsTable(
                         ownedCode, ownedItem.name(), data.read(table).get("code").toString()));
-        assertListed(board, owned, ownedItem.id(), "delivery");
         finish(owned, ownedItem, ownedItem.id(), ownedItem.name());
         finish(other, otherItem, otherItem.id(), otherItem.name());
     }

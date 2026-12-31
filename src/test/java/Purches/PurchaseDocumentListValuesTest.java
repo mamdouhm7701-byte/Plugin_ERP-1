@@ -19,11 +19,16 @@ public final class PurchaseDocumentListValuesTest extends PurchaseScenarioTest {
 
     @DataProvider
     public Object[][] documentKinds() {
-        return new Object[][] {
-            {PurchaseDocumentKind.INVOICE},
-            {PurchaseDocumentKind.ORDER},
-            {PurchaseDocumentKind.RETURN}
-        };
+        Object[][] all =
+                new Object[][] {
+                    {PurchaseDocumentKind.INVOICE},
+                    {PurchaseDocumentKind.ORDER},
+                    {PurchaseDocumentKind.RETURN}
+                };
+        if (!Plugin_ERP.Util.HesbaProduct.active()) return all;
+        return java.util.Arrays.stream(all)
+                .filter(row -> row[0] != PurchaseDocumentKind.ORDER)
+                .toArray(Object[][]::new);
     }
 
     @Test(dataProvider = "documentKinds")

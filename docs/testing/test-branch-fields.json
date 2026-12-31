@@ -1,0 +1,207 @@
+[
+  {
+    "field": "agentItineraryNumberRequiredInTransactions",
+    "label": "إلزام رقم خط سير المندوب في الحركات",
+    "case": "ERP-1911"
+  },
+  {
+    "field": "allowBypassCreditLimit",
+    "label": "السماح بتجاوز الحد الائتماني",
+    "case": "ERP-1820"
+  },
+  {
+    "field": "allowZeroItemPrice",
+    "label": "السماح بسعر صنف صفري",
+    "case": "ERP-1912"
+  },
+  {
+    "field": "costPricePolicy",
+    "label": "سياسة التكلفة",
+    "case": "ERP-1811"
+  },
+  {
+    "field": "displayCustomerBalance",
+    "label": "عرض رصيد العميل",
+    "case": "ERP-1913"
+  },
+  {
+    "field": "distributionOfCostCentersIsMandatory",
+    "label": "إلزام توزيع مراكز التكلفة",
+    "case": "ERP-1914"
+  },
+  {
+    "field": "enableAdditionalTax",
+    "label": "تفعيل الضريبة الإضافية",
+    "case": "ERP-1813"
+  },
+  {
+    "field": "enableAdvancePayments",
+    "label": "الدفعات المقدمة",
+    "case": "ERP-1915"
+  },
+  {
+    "field": "enableAutomaticPosting",
+    "label": "الترحيل التلقائي",
+    "case": "ERP-1916"
+  },
+  {
+    "field": "enableBlockSystem",
+    "label": "نظام البلوك",
+    "case": "ERP-1823"
+  },
+  {
+    "field": "enableClosedPeriod",
+    "label": "الفترة المغلقة",
+    "case": "ERP-1917"
+  },
+  {
+    "field": "enableCostCenters",
+    "label": "مراكز التكلفة",
+    "case": "ERP-1818"
+  },
+  {
+    "field": "enableCustomerPhoneMandatory",
+    "label": "إلزام هاتف العميل",
+    "case": "ERP-1918"
+  },
+  {
+    "field": "enableDirectPrinting",
+    "label": "الطباعة المباشرة",
+    "case": "ERP-1919"
+  },
+  {
+    "field": "enableDirectWhatsAppAtInvoice",
+    "label": "الإرسال المباشر عبر واتساب عند الفوترة",
+    "case": "ERP-1920"
+  },
+  {
+    "field": "enableEditingTransactionDates",
+    "label": "تعديل تواريخ الحركات",
+    "case": "ERP-1921"
+  },
+  {
+    "field": "enableItemTransactionAttributes",
+    "label": "خصائص الصنف في الحركة",
+    "case": "ERP-1922"
+  },
+  {
+    "field": "enableLoyaltyPointsSystem",
+    "label": "نظام نقاط الولاء",
+    "case": "ERP-1819"
+  },
+  {
+    "field": "enablePriceLists",
+    "label": "قوائم الأسعار",
+    "case": "ERP-1814"
+  },
+  {
+    "field": "enablePurchaseCosts",
+    "label": "تكاليف المشتريات",
+    "case": "ERP-1923"
+  },
+  {
+    "field": "enableSeparateManualVoucherSerial",
+    "label": "تسلسل مستقل للسندات اليدوية",
+    "case": "ERP-1924"
+  },
+  {
+    "field": "enableSerialPerYear",
+    "label": "التسلسل حسب السنة",
+    "case": "ERP-1925"
+  },
+  {
+    "field": "enableStorageTransferAcceptance",
+    "label": "قبول التحويلات المخزنية",
+    "case": "ERP-1822"
+  },
+  {
+    "field": "enableTransactionExtraProperties",
+    "label": "الخصائص الإضافية للحركات",
+    "case": "ERP-1926"
+  },
+  {
+    "field": "immediatelyUpdateItemBalanceOnPurch",
+    "label": "تحديث رصيد الصنف مباشرة عند الشراء",
+    "case": "ERP-1812"
+  },
+  {
+    "field": "immediatelyUpdateItemBalanceOnSales",
+    "label": "تحديث رصيد الصنف مباشرة عند البيع",
+    "case": "ERP-1812"
+  },
+  {
+    "field": "includeOpeningBalanceInAccounts",
+    "label": "تضمين الرصيد الافتتاحي في الحسابات",
+    "case": "ERP-1927"
+  },
+  {
+    "field": "isActive",
+    "label": "حالة تنشيط الفرع",
+    "case": "ERP-1928"
+  },
+  {
+    "field": "isItemTransactionLineDuplicate",
+    "label": "تكرار الصنف في الحركة",
+    "case": "ERP-1821"
+  },
+  {
+    "field": "isItemTransactionLineDuplicateInExchange",
+    "label": "تكرار الصنف في إذن الصرف",
+    "case": "ERP-1929"
+  },
+  {
+    "field": "isItemTransactionLineDuplicateInPurchase",
+    "label": "تكرار الصنف في المشتريات",
+    "case": "ERP-1930"
+  },
+  {
+    "field": "isMaster",
+    "label": "صفة الفرع الرئيسي",
+    "case": "ERP-1931"
+  },
+  {
+    "field": "minSalesPricePolicy",
+    "label": "سياسة الحد الأدنى لسعر البيع",
+    "case": "ERP-1816"
+  },
+  {
+    "field": "negativeItemBalancePolicy",
+    "label": "سياسة الرصيد السالب",
+    "case": "ERP-1817"
+  },
+  {
+    "field": "preventKitchenOrders",
+    "label": "منع طلبات المطبخ",
+    "case": "ERP-1932"
+  },
+  {
+    "field": "showDurationInSalesInvoice",
+    "label": "عرض المدة في فاتورة المبيعات",
+    "case": "ERP-1933"
+  },
+  {
+    "field": "showPrintAdditionalDesignSales",
+    "label": "إظهار طباعة التصميم الإضافي للمبيعات",
+    "case": "ERP-1934"
+  },
+  {
+    "field": "skipKitchenInvoiceOnPayment",
+    "label": "تجاوز فاتورة المطبخ عند الدفع",
+    "case": "ERP-1935"
+  },
+  {
+    "field": "startWorkWithDueDate",
+    "label": "بدء العمل بتاريخ الاستحقاق",
+    "case": "ERP-1936"
+  },
+  {
+    "field": "taxPolicy",
+    "label": "سياسة الضريبة",
+    "case": "ERP-1365"
+  },
+  {
+    "field": "useMediatorSystem",
+    "label": "نظام الوسيط",
+    "case": "ERP-1937"
+  }
+]

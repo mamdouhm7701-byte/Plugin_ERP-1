@@ -12,7 +12,8 @@ class DesktopGitHubClient implements AutoCloseable {
             String defaultBranch,
             String commit,
             boolean runOptions,
-            boolean retention) {}
+            boolean retention,
+            boolean product) {}
 
     record Receipt(String repository, long id, String url) {}
 
@@ -292,10 +293,8 @@ class DesktopGitHubClient implements AutoCloseable {
                                         + DesktopGitHubRequest.encode(branch),
                                 "GET",
                                 null));
-        String yaml =
-                new String(
-                        Base64.getMimeDecoder().decode(content.getString("content")),
-                        java.nio.charset.StandardCharsets.UTF_8);
+        var bytes = Base64.getMimeDecoder().decode(content.getString("content"));
+        String yaml = new String(bytes, java.nio.charset.StandardCharsets.UTF_8);
         if (!yaml.contains("workflow_dispatch"))
             throw new IllegalStateException("الفرع المختار لا يدعم التشغيل اليدوي لملف ERP");
         return new Connection(
@@ -303,7 +302,8 @@ class DesktopGitHubClient implements AutoCloseable {
                 repo.getString("default_branch"),
                 content.optString("sha"),
                 yaml.contains("send_mail:") && yaml.contains("record_video:"),
-                yaml.contains("retain_test_data:"));
+                yaml.contains("retain_test_data:"),
+                yaml.contains("product:") && yaml.contains("Hesba"));
     }
 
     Receipt dispatch(DesktopGitHubRequest request) throws Exception {

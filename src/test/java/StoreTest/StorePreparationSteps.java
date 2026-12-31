@@ -38,6 +38,11 @@ final class StorePreparationSteps {
             case "Suppliers" -> owner.data.supplier();
             case "Agents" -> owner.data.agent(owner.kind() == StoreMovementKind.ADDITION);
             case "ExchangeDestinations" -> owner.data.destination();
+            case "Cars" ->
+                    owner.data.fixture(
+                            "car",
+                            "Cars",
+                            new LinkedHashMap<>(TestSupport.ConcreteMasterFixtureValues.car()));
             default -> throw new IllegalArgumentException(type);
         };
     }
@@ -48,6 +53,7 @@ final class StorePreparationSteps {
             case "Suppliers" -> "الموردين";
             case "Agents" -> "المندوبين";
             case "ExchangeDestinations" -> "جهات الصرف";
+            case "Cars" -> "السيارات";
             default -> throw new IllegalArgumentException(type);
         };
     }
@@ -86,8 +92,11 @@ final class StorePreparationSteps {
         }
         if (owner.kind().party() && !"type".equals(omitted)) {
             owner.page.smChoose("نوع البند", partyLabel(partyType));
-            if (!"party".equals(omitted))
-                owner.page.smChoose(partyLabel(partyType), owner.ownParty(partyType).name());
+            if (!"party".equals(omitted)) {
+                String field =
+                        partyType.equals("Cars") ? owner.page.smCarField() : partyLabel(partyType);
+                owner.page.smChoose(field, owner.selectedParty.name());
+            }
         }
         if (owner.kind().party() && !"store".equals(omitted)) {
             Plugin_ERP.Util.VueComponentAccess.executeAsync(

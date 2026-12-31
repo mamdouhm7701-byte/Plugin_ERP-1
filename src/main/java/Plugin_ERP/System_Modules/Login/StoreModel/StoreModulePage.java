@@ -92,6 +92,18 @@ public class StoreModulePage extends AbstractForStore {
         interactions.choose(by, name, FormInteractions.OptionMatch.NAME_AT_EDGE);
     }
 
+    public String smCarField() {
+        return ready.withMessage("لم يظهر اختيار السيارة بعد تحديد نوع البند")
+                .until(
+                        d ->
+                                d.findElements(By.cssSelector("form label, form legend")).stream()
+                                        .filter(WebElement::isDisplayed)
+                                        .map(e -> e.getText().strip())
+                                        .filter(t -> t.equals("السيارات") || t.equals("السيارة"))
+                                        .findFirst()
+                                        .orElse(null));
+    }
+
     @Step("مسح الاختيار من {label}")
     public void smClearChoice(String label) {
         ready.until(

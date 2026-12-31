@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حجوزات الخرسانة ومتابعة التسليم | 8630</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding:4.4rem}body{margin:0;background:#f3f6f6;color:#122e40;font:16px/1.85 Tahoma,Arial,sans-serif}header{background:#103246;color:white;border-bottom:5px solid #40b8aa;padding:2rem max(5%,(100% - 960px)/2)}header p{color:#d5e8ee}header a{color:#aceddd}h1{font-size:clamp(1.65rem,4vw,2.5rem);line-height:1.4;margin:.4rem 0}h2{margin:1.9rem 0 .4rem;font-size:1.35rem}h3{font-size:1.12rem;margin:.75rem 0}p{margin:.35rem 0}main,nav div{max-width:960px;margin:auto}main{padding:0 1rem 4rem}nav{position:sticky;top:0;background:#fff;box-shadow:0 2px 7px #10324614;z-index:2}nav div{display:flex;gap:.8rem;overflow:auto;white-space:nowrap;padding:.65rem 1rem}a{color:#08625c;text-decoration-thickness:1px;text-underline-offset:5px}article,aside{background:white;border:1px solid #d5e2e4;border-radius:12px;margin:.9rem 0;padding:1rem 1.4rem;break-inside:avoid}aside{border-right:5px solid #db8b3c}article:target{border-color:#117971}article p b{margin-left:.4rem}small{font-size:.88rem;color:#45606c}ol{margin:.45rem 0;padding-right:1.3rem}li::marker{font-weight:bold;color:#08625c}.expected{padding:.6rem .9rem;background:#eef8f6;border-radius:8px}.meta{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}bdi{direction:ltr;font-family:Consolas,monospace;overflow-wrap:anywhere}.tag{background:#e6f0f6;color:#124466;padding:.06rem .6rem;border-radius:5px;font-size:.85rem}.index{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}.index a{font-size:.92rem;padding:.35rem 0}footer{border-top:1px solid #bbcdd0;padding:1rem 0}details{padding-top:.6rem;font-size:.87rem}summary{cursor:pointer;color:#08625c}
+@media(max-width:720px){.index{grid-template-columns:1fr}article,aside{padding:.9rem}body{font-size:15px}}
+@media print{nav,.index,details,.toc{display:none}header{background:white;color:black;padding:.25rem}header p,header a{color:#143849}body{background:white;font-size:10pt}article{padding:.5rem}main{padding:0}h2,h3{break-after:avoid}}
+</style>
+<header><a href="https://dev.azure.com/maelmahdy86/PluginPlatform/_workitems/edit/8630">قصة المستخدم 8630</a>　·　الإصدار الرابع　·　30 ديسمبر 2026
+<h1>حجوزات الخرسانة ومتابعة التسليم</h1>
+<p>نجحت الحالات الآلية الإحدى عشرة على بيئة الاختبار في تشغيلين منفصلين، سبع حالات ثم أربع. لم تُنفّذ الحالات يدويًا.</p></header>
+<nav><div><a href="#result">نتيجة الأتمتة</a><a href="#review">مراجعة المتطلبات</a><a href="#booking">الحجز</a><a href="#link">إذن التسليم</a><a href="#report">التقرير</a><a href="#filters">الفلاتر المنفردة</a></div></nav>
+<main><section aria-labelledby="result"><h2 id="result">حالة التنفيذ على بيئة الاختبار</h2>
+<p><strong>نجحت الحالات الأربع الإضافية من <bdi>CR-8630-08</bdi> إلى <bdi>CR-8630-11</bdi> يوم 30 ديسمبر 2026.</strong> لم تفشل أي حالة ولم تُتخطَّ أي حالة من الحالات المختارة. احتُفظ بفرع الاختبار <bdi>QA-BUS-d69ff67c7c1e7a1e</bdi> وبياناته.</p>
+<ul>
+<li><b>العميل</b> ظهر الحجزان ١ و٢ معًا، ثم ظهر حجز كل عميل بمفرده. عاد الحجزان بعد مسح الاختيار.</li>
+<li><b>المشروع</b> عُرضت وحدتان مسلّمتان للحجز ٣ وصفر للحجز ٤. بقي الحجز ٤ وحده عند تصفية المشروع الثاني دون العميل.</li>
+<li><b>فترة الحجز</b> ظهر الحجز ٥ وحده من حجزي المقارنة عند الجمع بين الفترتين. ظهر الحجزان ٥ و٦ عند إعادة فتح التقرير وتحديد يوم التسليم المشترك وحده. لم يُختبر مسح فترة الحجز من النموذج نفسه.</li>
+<li><b>رقم غير موجود</b> أظهر الرقم ٧ الحجز الصحيح. لم يظهر أي حجز للرقم <bdi>900001</bdi>، وعاد الحجز الصحيح عند البحث بالرقم ٧ من جديد.</li>
+</ul>
+<p>تطابقت نتائج الحالات في <bdi>TestNG</bdi> و<bdi>Allure</bdi>. سُجّلت ١٤ رسالة خطأ عند تحديث تفاصيل الخطوات في <bdi>Allure</bdi>.</p>
+<p><a href="#filters">مراجعة الحالات الأربع</a> · <a href="../../src/test/resources/suites/business/concrete/reviews/reservation-filters-8630-testng.xml">ملف تشغيل الحالات الأربع</a></p>
+<h3>نتيجة التشغيل السابق للحالات من ٠١ إلى ٠٧</h3>
+<p><strong>نجحت الحالات السبع الأولى في 30 ديسمبر 2026، دون فشل أو تخطٍّ أو أخطاء إعداد.</strong> تحققت الحالة الأولى من حفظ تاريخ التسليم وتاريخ الانتهاء بقيمتين مختلفتين. جرى التنفيذ على فرع خرسانة مستقل بجرد مستمر وضريبة على الصافي.</p>
+<aside><b>نتيجة تاريخية قبل توضيح المتطلب · <bdi>CR-8630-01</bdi></b>
+<p>افتح «مبيعات» ثم «الحجوزات» لبدء حجز جديد. يظهر «تاريخ الانتهاء» في الصف الأول و«تاريخ التسليم» في الصف الثاني. اشترط الاختبار السابق إخفاء تاريخ الانتهاء، ولذلك فشل في الجولتين الأوليين. توقفت المحاولة الثالثة أثناء الإعداد قبل تنفيذ أي حالة. أكّد صاحب المتطلب الإبقاء على التاريخين. يختبر الإصدار الحالي حفظهما بصورة مستقلة.</p></aside>
+<p>نجح حفظ النوع المختار والنوع المعرّف على بطاقة الصنف، وكذلك ربط الإذن بالحجز. طابقت الأتمتة الصفوف التالية في التقرير الجديد بعد تصحيح تحديد الفترتين وقراءة العنوان الممتد على سطرين.</p>
+<div style="overflow:auto"><table style="width:100%;background:white;text-align:right;border-spacing:.8rem"><thead><tr><th>الحالة</th><th>رقم الحجز</th><th>التسليم المخطط</th><th>الكمية المسلّمة</th><th>ما ظهر في عمود الحالة</th></tr></thead>
+<tbody><tr><td><bdi>CR-8630-05</bdi></td><td>5</td><td><bdi>2026-12-31</bdi></td><td>2 من 5</td><td>تم الربط مع حركة اخرى</td></tr>
+<tr><td><bdi>CR-8630-06</bdi></td><td>7</td><td><bdi>2027-01-01</bdi></td><td>0 من 5</td><td>حركة جديدة</td></tr>
+<tr><td><bdi>CR-8630-07</bdi></td><td>8</td><td><bdi>2026-12-31</bdi></td><td>5 من 5</td><td>تم الصرف بشكل كامل تم الربط مع حركة اخرى</td></tr></tbody></table></div>
+<p>هذه الأرقام تخص فرع الحالات السبع الأولى <bdi>QA-BUS-3caf403d4110432d</bdi> فقط. لا توضح عبارة «تم الربط مع حركة اخرى» وحدها أن التسليم جزئي. لم تحدد القصة مسميات إلزامية للحالات.</p></section><h2 id="review">مراجعة المتطلبات</h2>
+<p>الهدف هو حفظ نوع الأسمنت وموعد التسليم مع الحجز، وربط الإذن بالحجز الصحيح، ومراجعة الكميات المسلّمة لكل حجز. يشمل الفحص «تقرير حجوزات الخرسانة» الجديد ضمن تقارير الخرسانة.</p>
+<aside><b>نقاط تحتاج إلى توضيح</b>
+<p>ينص الوصف المحدّث على إضافة تاريخ التسليم، بينما يذكر البند الثاني من معايير القبول الاستبدال. يستند هذا الإصدار إلى تأكيد صاحب المتطلب بقاء الحقلين معًا.</p>
+<p>تذكر القصة إحصائية في العنوان دون تحديد قيمتها أو موضعها. ينتقل الترقيم من المعيار ٣ إلى ٥. لا يوجد تعريف مستقل للمعيار ٤.</p>
+<p>لم تحدد القصة السماح بتغيير نوع الأسمنت المعرّف مسبقًا أو منع الربط عند غياب التاريخ. لا تُفترض هذه القيود في التقييم.</p></aside>
+<p><b>قبل البدء</b> استخدم فرعًا مستقلًا على بيئة الاختبار، بنشاط الخرسانة والضريبة على الصافي وصلاحيات الحجز والتسليم وعرض التقرير. جهّز عميلًا ومندوبًا ومخزنًا وصنفًا ببيانات تجريبية مميزة لكل حالة. سجّل التواريخ والأرقام الفعلية للمقارنة.</p>
+<p><b>بعد التنفيذ</b> أغلق المعاينة وألغِ التصفية واحتفظ بفرع الاختبار وبياناته. سجّل النتيجة الفعلية وأرفق دليل أي اختلاف دون بيانات دخول.</p>
+<h2 class="toc">دليل الحالات</h2>
+<div class="index"><a href="#c1"><bdi>01</bdi>　حفظ تاريخ التسليم وتاريخ الانتهاء بصورة مستقلة</a><a href="#c2"><bdi>02</bdi>　اختيار نوع الأسمنت لصنف لم يُحدَّد نوعه مسبقًا</a><a href="#c3"><bdi>03</bdi>　الاحتفاظ بنوع الأسمنت المعرّف في بطاقة الصنف</a><a href="#c4"><bdi>04</bdi>　ربط إذن تسليم جزئي بحجز مؤرخ</a><a href="#c5"><bdi>05</bdi>　مطابقة صف التسليم الجزئي بعد الجمع بين الفلاتر الخمسة</a><a href="#c6"><bdi>06</bdi>　عزل حجزين للعميل نفسه حسب يوم التسليم</a><a href="#c7"><bdi>07</bdi>　استعراض الحجز بعد تسليم كامل الكمية برقمه</a><a href="#c8"><bdi>08</bdi>　استقلال فلتر العميل عن بقية الفلاتر</a><a href="#c9"><bdi>09</bdi>　عزل مشروعات العميل الواحد</a><a href="#c10"><bdi>10</bdi>　استقلال فترة الحجز عن موعد التسليم</a><a href="#c11"><bdi>11</bdi>　عدم إبقاء نتائج سابقة عند البحث برقم حجز غير موجود</a></div>
+<h2 id="booking">تسجيل الحجز</h2>
+<article id="c1"><div class="meta"><bdi>CR-8630-01</bdi><span class="tag">مرتبطة بالأتمتة</span><small>معيار القبول ٢ وفق توضيح صاحب المتطلب · المهمة 8659 · أولوية عالية</small></div>
+<h3>حفظ تاريخ التسليم وتاريخ الانتهاء بصورة مستقلة</h3>
+<p><b>بيانات الاختبار</b>حجز بخمس وحدات من صنف له نوع أسمنت معرّف، وتاريخ تسليم في اليوم التالي للحجز، وتاريخ انتهاء بعده بيوم.</p><ol><li>افتح حجز خرسانة جديدًا وحدّد المخزن والعميل والمندوب. سجّل تاريخ الحجز الظاهر.</li><li>اختر تاريخ الانتهاء ثم تاريخ التسليم وتحقق من بقاء التاريخين بالقيم المختارة.</li><li>أضف الصنف والكمية واحفظ الحجز، ثم راجع التواريخ المسجلة للحجز نفسه.</li></ol>
+<p class="expected"><b>النتيجة المتوقعة</b>يظهر تاريخ التسليم إلى جانب تاريخ الانتهاء. يحتفظ كل حقل بقيمته المختارة بعد الحفظ ويظل تاريخ الحجز منفصلًا عنهما.</p><details><summary>مرجع الأتمتة</summary><bdi>Invoice.ConcreteReservationDeliveryTest#reservationKeepsDeliveryAndExpiryDatesIndependent</bdi></details></article>
+<article id="c2"><div class="meta"><bdi>CR-8630-02</bdi><span class="tag">مرتبطة بالأتمتة</span><small>معايير القبول ١، ٢ · المهمتان 8658 و8659 · أولوية عالية</small></div>
+<h3>اختيار نوع الأسمنت لصنف لم يُحدَّد نوعه مسبقًا</h3>
+<p><b>بيانات الاختبار</b>صنف بلا نوع أسمنت في بطاقته، ونوع أسمنت معرّف، وكمية 5 بسعر 100.</p><ol><li>أنشئ حجزًا للعميل وحدد المخزن والمندوب وتاريخ تسليم الغد.</li><li>أضف الصنف وافتح قائمة نوع الأسمنت. اختر النوع المعرّف وسجّل الكمية 5.</li><li>احفظ الحجز واقرأ النوع وتاريخ التسليم من الحجز المحفوظ وقارن رصيد المخزن بما قبل الحجز.</li></ol>
+<p class="expected"><b>النتيجة المتوقعة</b>تتيح القائمة اختيار النوع. يحتفظ بند الحجز بالنوع المختار وتاريخ التسليم المحدد دون خصم كمية الحجز من المخزون.</p><details><summary>مرجع الأتمتة</summary><bdi>Invoice.ConcreteReservationDeliveryTest#unassignedItemAcceptsSelectedCement</bdi></details></article>
+<article id="c3"><div class="meta"><bdi>CR-8630-03</bdi><span class="tag">مرتبطة بالأتمتة</span><small>معايير القبول ١، ٢ · المهمتان 8658 و8659 · أولوية عالية</small></div>
+<h3>الاحتفاظ بنوع الأسمنت المعرّف في بطاقة الصنف</h3>
+<p><b>بيانات الاختبار</b>صنف مرتبط بنوع أسمنت معلوم، وكمية 5 بسعر 100.</p><ol><li>سجّل نوع الأسمنت من بطاقة الصنف ثم أضف الصنف إلى حجز جديد للعميل.</li><li>راجع نوع الأسمنت قبل أي اختيار يدوي. حدّد تسليم الغد وغيّر الكمية إلى 5.</li><li>احفظ الحجز وقارن بيانات البند المحفوظ ببطاقة الصنف.</li></ol>
+<p class="expected"><b>النتيجة المتوقعة</b>يعرض البند النوع المعرّف في البطاقة ويحفظه مع تاريخ التسليم دون تغيير المخزون. لا تشترط هذه الحالة السماح بتجاوز النوع المعرّف.</p><details><summary>مرجع الأتمتة</summary><bdi>Invoice.ConcreteReservationDeliveryTest#reservationPreservesItemCardCement</bdi></details></article>
+<h2 id="link">الربط بإذن التسليم</h2>
+<article id="c4"><div class="meta"><bdi>CR-8630-04</bdi><span class="tag">مرتبطة بالأتمتة</span><small>معايير القبول ٣ · المهمة 8659 · أولوية عالية</small></div>
+<h3>ربط إذن تسليم جزئي بحجز مؤرخ</h3>
+<p><b>بيانات الاختبار</b>رصيد 1000، وحجز 5 وحدات بسعر 100 لتسليم الغد، وإذن بكمية 2.</p><ol><li>أنشئ الحجز وسجّل رقمه وتاريخ تسليمه. تحقق من بقاء الرصيد 1000.</li><li>افتح إذن تسليم للعميل والمخزن نفسيهما واختر الحجز برقمه ثم اختر بند الصنف.</li><li>سلّم وحدتين واحفظ الإذن. راجع مرجع الحجز والعميل والصنف والكمية والرصيد.</li></ol>
+<p class="expected"><b>النتيجة المتوقعة</b>يرتبط الإذن بالحجز المحدد للعميل والصنف نفسيهما. الكمية المسلّمة 2 والرصيد 998. يظل تاريخ التسليم المحدد على الحجز كما هو.</p><details><summary>مرجع الأتمتة</summary><bdi>Invoice.ConcreteReservationDeliveryTest#datedReservationLinksPartialDelivery</bdi></details></article>
+<h2 id="report">بيانات التقرير والكميات</h2>
+<article id="c5"><div class="meta"><bdi>CR-8630-05</bdi><span class="tag">مرتبطة بالأتمتة</span><small>معايير القبول ٥ والفلاتر · المهمة 8660 · أولوية عالية</small></div>
+<h3>مطابقة صف التسليم الجزئي بعد الجمع بين الفلاتر الخمسة</h3>
+<p><b>بيانات الاختبار</b>عميل مرتبط بمشروع، وحجز اليوم بكمية 5، وتاريخ التسليم غدًا، وإذن بكمية 2.</p><ol><li>احفظ الحجز باسم العميل والمشروع، وسجّل رقمه، ثم احفظ إذن التسليم المرتبط به.</li><li>افتح «تقرير حجوزات الخرسانة» من تقارير الخرسانة. أدخل رقم الحجز واختر العميل والمشروع.</li><li>اجعل بداية فترة الحجز ونهايتها اليوم، وبداية فترة التسليم ونهايتها غدًا، ثم اضغط «استعراض».</li><li>طابق رقم الحجز والعميل والمشروع وتاريخ الحجز وتاريخ التسليم والصنف والكمية المسلّمة والحالة في الصف نفسه.</li></ol>
+<p class="expected"><b>النتيجة المتوقعة</b>يظهر الحجز مرة واحدة بالبيانات المحددة. يعرض التقرير تاريخ التسليم المخطط ولو اختلف عن تاريخ الإذن، وكمية مسلّمة 2 من أصل 5 وحالة ظاهرة. يظل الرصيد 998.</p><details><summary>مرجع الأتمتة</summary><bdi>Invoice.ConcreteReservationDeliveryTest#reportMatchesPartialDeliveryWithAllFilters</bdi></details></article>
+<article id="c6"><div class="meta"><bdi>CR-8630-06</bdi><span class="tag">مرتبطة بالأتمتة</span><small>معايير القبول ٥ والفلاتر · المهمة 8660 · أولوية عالية</small></div>
+<h3>عزل حجزين للعميل نفسه حسب يوم التسليم</h3>
+<p><b>بيانات الاختبار</b>حجزان اليوم للعميل نفسه بصنفين مختلفين، كمية كل منهما 5، الأول لتسليم الغد والثاني لبعد الغد، دون أذون.</p><ol><li>احفظ الحجزين وسجّل رقميهما والصنف المميز لكل حجز.</li><li>افتح التقرير واختر العميل. اترك رقم الحجز والمشروع وفترة الحجز فارغة.</li><li>اختر بعد الغد بدايةً ونهايةً لفترة التسليم ثم استعرض التقرير وقارن الصفوف بالحجزين.</li></ol>
+<p class="expected"><b>النتيجة المتوقعة</b>يظهر الحجز الثاني وحده ببياناته وصنفه، وتكون الكمية المسلّمة صفرًا والحالة ظاهرة. يغيب صنف الحجز الأول.</p><details><summary>مرجع الأتمتة</summary><bdi>Invoice.ConcreteReservationDeliveryTest#deliveryRangeExcludesSiblingReservation</bdi></details></article>
+<article id="c7"><div class="meta"><bdi>CR-8630-07</bdi><span class="tag">مرتبطة بالأتمتة</span><small>معايير القبول ٣، ٥ والفلاتر · المهمة 8660 · أولوية عالية</small></div>
+<h3>استعراض الحجز بعد تسليم كامل الكمية برقمه</h3>
+<p><b>بيانات الاختبار</b>حجز 5 وحدات لتسليم الغد، وإذن مرتبط بكمية 5، ورصيد أولي 1000.</p><ol><li>أنشئ الحجز واحفظ إذنًا مرتبطًا بكامل الكمية.</li><li>افتح التقرير وأدخل رقم الحجز فقط ثم اضغط «استعراض».</li><li>راجع هوية الصف وكميته وحالته وافحص رصيد الصنف.</li></ol>
+<p class="expected"><b>النتيجة المتوقعة</b>يظهر الحجز المطلوب مرة واحدة برقم الحجز والعميل والصنف والتاريخين الصحيحين. الكمية المسلّمة 5 والحالة ظاهرة والرصيد 995.</p><details><summary>مرجع الأتمتة</summary><bdi>Invoice.ConcreteReservationDeliveryTest#fullDeliveryAppearsOnceUnderReservationNumber</bdi></details></article>
+<h2 id="filters">عزل الفلاتر واستعادة النتائج</h2>
+<article id="c8"><div class="meta"><bdi>CR-8630-08</bdi><span class="tag">نجحت آليًا</span><small>معيار القبول ٥ وفلاتر التقرير · أولوية عالية</small></div>
+<h3>استقلال فلتر العميل عن بقية الفلاتر</h3>
+<p><b>بيانات الاختبار</b>حجزان لعميلين مختلفين بتاريخ الحجز والتسليم نفسيهما، ولكل حجز صنف مميز.</p><ol><li>سجّل رقمي الحجزين وتحقق من وجودهما في التقرير قبل التصفية.</li><li>اختر العميل الأول فقط واستعرض النتائج، ثم استبدله بالعميل الثاني دون تغيير أي حقل آخر.</li><li>ألغِ اختيار العميل وأعد الاستعراض.</li></ol>
+<p class="expected"><b>النتيجة المتوقعة</b>تخص كل نتيجة العميل المختار وحده دون بقاء صفوف العميل السابق. يعود الحجزان عند إلغاء الاختيار.</p><details><summary>مرجع الأتمتة</summary><bdi>Invoice.ConcreteReservationDeliveryTest#customerFilterSwitchesAndClearsWithoutOtherFilters</bdi></details></article>
+<article id="c9"><div class="meta"><bdi>CR-8630-09</bdi><span class="tag">نجحت آليًا</span><small>معيار القبول ٥ وفلاتر التقرير · أولوية عالية</small></div>
+<h3>عزل مشروعات العميل الواحد</h3>
+<p><b>بيانات الاختبار</b>عميل مرتبط بمشروعين، وحجز مختلف لكل مشروع في اليوم نفسه.</p><ol><li>استعرض حجزي العميل وتحقق من اسم المشروع أمام كل حجز.</li><li>احتفظ باختيار العميل وحدد المشروع الأول وحده ثم الثاني وحده.</li><li>قارن أرقام الحجوزات والأصناف والكمية المسلّمة بالبيانات الأصلية في كل استعراض.</li></ol>
+<p class="expected"><b>النتيجة المتوقعة</b>تظهر حجوزات المشروع المحدد وحده، ولا تنتقل كميات أحد المشروعين إلى الآخر.</p><details><summary>مرجع الأتمتة</summary><bdi>Invoice.ConcreteReservationDeliveryTest#projectFilterIsolatesBookingsForTheSameCustomer</bdi></details></article>
+<article id="c10"><div class="meta"><bdi>CR-8630-10</bdi><span class="tag">نجحت آليًا</span><small>معيار القبول ٥ وفلاتر التقرير · أولوية عالية</small></div>
+<h3>استقلال فترة الحجز عن موعد التسليم</h3>
+<p><b>بيانات الاختبار</b>حجزان للعميل نفسه في يومين مختلفين داخل الفترة المفتوحة، بتاريخ تسليم واحد لاحق لكلا الحجزين.</p><ol><li>اختر يوم الحجز الأول وحده في فترة الحجز واترك فترة التسليم فارغة.</li><li>حدّد يوم التسليم المشترك في فترة التسليم دون تغيير فترة الحجز.</li><li>ألغِ فترة الحجز فقط وأعد الاستعراض.</li></ol>
+<p class="expected"><b>النتيجة المتوقعة</b>يظهر الحجز الأول فقط في أول استعراضين. يظهر الحجزان عند الاعتماد على يوم التسليم المشترك وحده.</p><p><b>نطاق الأتمتة</b> يلزم السماح بتعديل تاريخ الحركة وفتح يومي الحجز للتسجيل. يستعرض الاختبار فترة الحجز بمفردها، ثم الفترتين معًا. للتحقق من يوم التسليم وحده، يعيد فتح التقرير ويختار اليوم نفسه. تبقى خطوة إلغاء فترة الحجز مباشرة من النموذج بحاجة إلى تحقق يدوي.</p><details><summary>مرجع الأتمتة</summary><bdi>Invoice.ConcreteReservationDeliveryTest#reservationPeriodIsIndependentOfSharedDeliveryDay</bdi></details></article>
+<article id="c11"><div class="meta"><bdi>CR-8630-11</bdi><span class="tag">نجحت آليًا</span><small>معيار القبول ٥ وفلاتر التقرير · أولوية عالية</small></div>
+<h3>عدم إبقاء نتائج سابقة عند البحث برقم حجز غير موجود</h3>
+<p><b>بيانات الاختبار</b>حجز معلوم ورقم غير مستخدم في فرع الاختبار.</p><ol><li>استعرض الحجز المعلوم وتحقق من رقمه وصنفه.</li><li>استبدل الرقم برقم غير مستخدم واستعرض التقرير.</li><li>أعد إدخال الرقم الصحيح واستعرض التقرير مجددًا.</li></ol>
+<p class="expected"><b>النتيجة المتوقعة</b>لا يظهر الحجز السابق عند طلب رقم غير موجود. تعود بيانات الحجز الصحيح عند اختياره مجددًا، دون تعديل المستندات.</p><details><summary>مرجع الأتمتة</summary><bdi>Invoice.ConcreteReservationDeliveryTest#missingReservationNumberClearsPreviousRowsAndRestoresMatch</bdi></details></article>
+<footer>حالة التنفيذ اليدوي لجميع الحالات عند إعداد الدليل — لم يُنفّذ.</footer></main></html>

@@ -7,6 +7,8 @@ export type Suite = {
   module: string;
   description: string;
   remote: boolean;
+  hesbaHidden?: number;
+  total?: number;
 };
 export function suiteBrief(suite?: Suite) {
   if (!suite) return "اختار حزمة عشان يظهر شرحها هنا.";

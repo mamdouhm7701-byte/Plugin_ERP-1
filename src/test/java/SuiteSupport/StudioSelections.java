@@ -17,6 +17,7 @@ final class StudioSelections {
     static JSONArray catalog(Path project) {
         var result = new JSONArray();
         var organized = SuiteOrganization.entries(project);
+        var hidden = HesbaApplicability.hidden(project);
         for (var entry :
                 XmlSuiteCatalog.load(project).stream()
                         .filter(
@@ -32,7 +33,9 @@ final class StudioSelections {
                             .put("label", entry.label())
                             .put("module", entry.module())
                             .put("description", entry.description())
-                            .put("remote", DesktopGitHubRequest.supported(entry.path())));
+                            .put("remote", DesktopGitHubRequest.supported(entry.path()))
+                            .put("hesbaHidden", hiddenCount(hidden, organized.get(entry.path())))
+                            .put("total", methodCount(organized.get(entry.path()))));
         for (var entry :
                 StudioHrRun.entries(project).stream()
                         .filter(
@@ -50,6 +53,40 @@ final class StudioSelections {
                             .put("description", entry.description())
                             .put("remote", true));
         return result;
+    }
+
+    static JSONObject hesba(java.util.Properties properties) {
+        var result = new JSONObject();
+        for (String environment : java.util.List.of("Cloud", "Test"))
+            result.put(
+                    environment,
+                    BusinessRunTarget.tenants(properties, environment).stream()
+                            .filter(
+                                    key ->
+                                            Plugin_ERP.Util.HesbaProduct.isHesbaUrl(
+                                                    properties.getProperty(key)))
+                            .toList());
+        return result.put(
+                "screens",
+                HesbaApplicability.hidden(Path.of("")).values().stream().distinct().toList());
+    }
+
+    private static int methodCount(JSONObject entry) {
+        var methods = entry.optJSONArray("methods");
+        return methods == null ? 0 : methods.length();
+    }
+
+    private static long hiddenCount(java.util.Map<String, String> hidden, JSONObject entry) {
+        var methods = entry.optJSONArray("methods");
+        if (methods == null) return 0;
+        return methods.toList().stream()
+                .map(value -> value.toString().split("#", 2))
+                .filter(
+                        parts ->
+                                parts.length == 2
+                                        && HesbaApplicability.screen(hidden, parts[0], parts[1])
+                                                != null)
+                .count();
     }
 
     static String suite(JSONObject input) {

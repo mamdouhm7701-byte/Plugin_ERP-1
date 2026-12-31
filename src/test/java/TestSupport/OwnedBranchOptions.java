@@ -20,6 +20,8 @@ public final class OwnedBranchOptions implements AutoCloseable {
                     "enableBlockSystem");
     private static final Set<String> POLICIES =
             Set.of("minSalesPricePolicy", "negativeItemBalancePolicy");
+    private static final String FROM = "closedPeriodFromDate", TO = "closedPeriodToDate";
+    private static final Set<String> PERIOD = Set.of("enableClosedPeriod", FROM, TO);
     private final WebDriver driver;
     private final BranchProfile profile;
     private final String owner;
@@ -50,7 +52,7 @@ public final class OwnedBranchOptions implements AutoCloseable {
                                 "owner",
                                 owner,
                                 "original",
-                                original,
+                                journalValues(original),
                                 "desired",
                                 desired)));
         try {
@@ -118,6 +120,15 @@ public final class OwnedBranchOptions implements AutoCloseable {
     }
 
     static Map<String, Object> validated(Map<String, ?> options) {
+        if (options.keySet().equals(PERIOD)) {
+            var dates = periodValues(options);
+            if (!Boolean.TRUE.equals(dates.get("enableClosedPeriod"))
+                    || dates.get(FROM) == null
+                    || dates.get(TO) == null
+                    || dates.get(FROM).toString().compareTo(dates.get(TO).toString()) > 0)
+                throw new IllegalArgumentException("Expected an enabled, ordered closed period");
+            return dates;
+        }
         if (options.isEmpty()
                 || options.entrySet().stream()
                         .anyMatch(
@@ -135,6 +146,7 @@ public final class OwnedBranchOptions implements AutoCloseable {
 
     /** Preserve the observed numeric default exactly; never interpret it as a requested policy. */
     static Map<String, Object> storedOptions(Map<String, ?> options) {
+        if (options.keySet().equals(PERIOD)) return periodValues(options);
         var result = new LinkedHashMap<String, Object>();
         var named = new LinkedHashMap<String, Object>();
         options.forEach(
@@ -149,8 +161,32 @@ public final class OwnedBranchOptions implements AutoCloseable {
                     }
                 });
         if (result.isEmpty()) throw new IllegalArgumentException("Missing stored branch options");
-        if (!named.isEmpty()) validated(named);
+        if (!named.isEmpty()) {
+            if (!Collections.disjoint(PERIOD, named.keySet()))
+                throw new IllegalArgumentException("Closed period must be isolated");
+            validated(named);
+        }
         return Map.copyOf(result);
+    }
+
+    private static Map<String, Object> journalValues(Map<String, Object> values) {
+        var result = new LinkedHashMap<>(values);
+        result.replaceAll((k, v) -> v == null ? JSONObject.NULL : v);
+        return result;
+    }
+
+    private static Map<String, Object> periodValues(Map<String, ?> options) {
+        if (!(options.get("enableClosedPeriod") instanceof Boolean))
+            throw new IllegalArgumentException("Expected a closed period flag");
+        var copy = new LinkedHashMap<String, Object>(options);
+        for (var key : List.of(FROM, TO)) {
+            if (copy.get(key) == null) continue;
+            var value = copy.get(key).toString();
+            if (!value.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}(T00:00:00(\\.0+)?)?"))
+                throw new IllegalArgumentException("Expected a local day");
+            copy.put(key, java.time.LocalDate.parse(value.substring(0, 10)).toString());
+        }
+        return Collections.unmodifiableMap(copy);
     }
 
     private Map<String, Object> values(Map<String, Object> branch) {
@@ -204,10 +240,19 @@ public final class OwnedBranchOptions implements AutoCloseable {
                                   const b=raw?.data||raw;
                                   if(b?.id!==id||b.arabicName!==owner||b.englishName!==owner||b.isMaster===true)
                                     return done({error:'Branch ownership changed'});
-                                  if(Object.keys(expected).some(k=>b[k]!==expected[k]))
+                                  const actual=k=>['closedPeriodFromDate','closedPeriodToDate'].includes(k)
+                                    ? (b[k]==null?null:String(b[k]).replace(/T00:00:00(?:\\.0+)?$/,''))
+                                    : b[k];
+                                  if(Object.keys(expected).some(k=>actual(k)!==expected[k]))
                                     return done({error:'Concurrent branch option change'});
                                   try {await s.dispatch('app/update',{url:'Branches',data:{...b,...next}});done({ok:true});}
-                                  catch(e){done({error:String(e)});}
+                                  catch(e){
+                                    const data=e?.response?.data||e?.data||e,errors=data?.errors||{};
+                                    const fields=Object.keys(errors).filter(k=>/^[a-zA-Z.]+$/.test(k));
+                                    const codes=Array.isArray(errors)?errors.map(x=>x?.code).filter(c=>/^[a-zA-Z0-9_.-]+$/.test(c||'')):[];
+                                    done({error:'Branch update rejected: '+(e?.response?.status||e?.status||data?.status||'unknown')
+                                      +' fields='+fields.join(',')+' codes='+codes.join(',')});
+                                  }
                                 },e=>done({error:String(e)}));
                                 """,
                                 profile.expected().branchId(),
@@ -249,7 +294,8 @@ public final class OwnedBranchOptions implements AutoCloseable {
     public void close() throws Exception {
         if (closed) return;
         var current = values(read());
-        update(restoration(current, original, desired), current);
+        var prior = restoration(current, original, desired);
+        if (!current.equals(prior)) update(prior, current);
         verifyValues(original);
         reload();
         FixtureJournals.write(journal, List.of());

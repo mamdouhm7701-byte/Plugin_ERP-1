@@ -31,6 +31,16 @@ public final class ReportReadinessTest {
     }
 
     @Test
+    public void invoiceParagraphsCanRenderWithoutAnInlineWhitespaceStyle() {
+        var report = new Snapshot();
+        report.plainParagraph = true;
+        report.visible = false;
+        Assert.assertFalse(ReportReadiness.ready(report.driver()));
+        report.visible = true;
+        Assert.assertTrue(ReportReadiness.ready(report.driver()));
+    }
+
+    @Test
     public void aReplacedReportRetriesAndAnUnfinishedReportTimesOut() {
         var report = new Snapshot();
         report.stale = true;
@@ -44,7 +54,8 @@ public final class ReportReadinessTest {
 
     private static final class Snapshot {
         String state = "complete", text = "Invoice 115";
-        boolean loading, stale;
+        boolean loading, stale, plainParagraph;
+        boolean visible = true;
 
         WebDriver driver() {
             return (WebDriver)
@@ -61,7 +72,11 @@ public final class ReportReadinessTest {
                                     throw new StaleElementReferenceException("Report replaced");
                                 if (args[0].toString().contains("progressbar"))
                                     return List.of(element(false, ""), element(loading, ""));
-                                return List.of(element(true, text));
+                                if (plainParagraph
+                                        && !args[0].equals(
+                                                By.cssSelector(".e-reportviewer-paragrap")))
+                                    return List.of();
+                                return List.of(element(visible, text));
                             });
         }
 

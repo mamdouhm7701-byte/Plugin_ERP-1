@@ -41,6 +41,8 @@
                     <include name="SM_SearchAndReset" />
                     <include name="SM_StockBalanceBoundary" />
                     <include name="SM_ZeroQuantity" />
+                    <include name="receiptReportMatchesSelectedVehicle" />
+                    <include name="vehicleReceiptRetainsCarAndIncreasesStock" />
                 </methods>
             </class>
             <class name="StoreTest.StoreCodeFilterValuesTest">

@@ -47,7 +47,7 @@ public final class RestaurantAdditionalTaxReturnTest extends SpecialSalesScenari
         values.put("isAdditionalTaxable", true);
         var subject = data.fixture("return-additional-item", "Items", values);
         var payment = data.payment();
-        restartPage();
+        openOwnedDraft();
         page.addItem(
                 subject.name(),
                 subject.values().get("mainUnitBarcode").toString(),

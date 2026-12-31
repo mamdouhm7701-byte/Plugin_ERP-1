@@ -6,6 +6,7 @@ export type Options = {
   environment: string;
   tenant: string;
   suites: Suite[];
+  hesba?: { Cloud: string[]; Test: string[]; screens: string[] };
   repository: string;
   mail?: { ready: boolean; recipients: string };
 };
@@ -67,6 +68,15 @@ export const inventory = [
   ["PERIODIC", "دوري"],
   ["CONTINUOUS", "مستمر"],
 ];
+export function isHesba(form: { environment: "Cloud" | "Test"; tenant: string; loginUrl: string }, options?: Options) {
+  return Boolean(options?.hesba?.[form.environment].includes(form.tenant)) ||
+    /^https?:\/\/([^/:]+\.)?hesbaksa\.com([:/]|$)/i.test(form.loginUrl.trim());
+}
+export function productTenants(options: Options | undefined, environment: "Cloud" | "Test", hesba: boolean) {
+  return (options?.[environment] || []).filter(
+    (tenant) => Boolean(options?.hesba?.[environment].includes(tenant)) === hesba,
+  );
+}
 export function selected(options: string[][], value: string) {
   return options.find(([id]) => id === value)?.[1] || value;
 }
@@ -194,6 +204,8 @@ export function resolveSuite(suites: Suite[], selection: string): Suite | undefi
 
 export function supportsRetention(suite: string) {
   if (suite.includes("|")) return suite.split("|").every(combinableScreen);
+  if (suite === "reports-regression-testng.xml" ||
+      /^suites\/report-smoke\/[a-z]+-testng\.xml$/.test(suite)) return true;
   if (suite === "suites/features/cost-stock-v2-testng.xml" ||
       /^CostCalculationV2\/suites\/[a-z0-9-]+-testng\.xml$/.test(suite)) return true;
   return /^(?:suites\/(?:business|modules|hr)\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+|(?:suites\/levels\/)?(?:smoke|sanity|e2e|regression))-testng\.xml$/.test(suite);

@@ -1,0 +1,230 @@
+{
+  "ERP-1692": {
+    "method": "Purches.PurchaseReconciliationTest#postingFilterRoundTrip",
+    "suite": "purchase-manual-coverage-testng.xml"
+  },
+  "ERP-1693": {
+    "method": "Purches.PurchaseReconciliationTest#intersectListFilters",
+    "suite": "purchase-manual-coverage-testng.xml"
+  },
+  "ERP-1694": {
+    "method": "Purches.PurchaseReconciliationTest#paymentTransition",
+    "suite": "purchase-manual-coverage-testng.xml"
+  },
+  "ERP-1695": {
+    "method": "Purches.PurchasePaymentIsolationTest#returnToTreasuryExcludesOtherMethod",
+    "suite": "purchase-manual-coverage-testng.xml"
+  },
+  "ERP-1696": {
+    "method": "Purches.PurchasePaymentIsolationTest#replacePaymentMethodBeforeSave",
+    "suite": "purchase-manual-coverage-testng.xml"
+  },
+  "ERP-1697": {
+    "method": "Purches.PurchasePickerCoverageTest#pickerCategoryAndConflict",
+    "suite": "purchase-manual-coverage-testng.xml"
+  },
+  "ERP-1698": {
+    "method": "Purches.PurchasePickerCoverageTest#pickerSelectedViewUnselectsOne",
+    "suite": "purchase-manual-coverage-testng.xml"
+  },
+  "ERP-1699": {
+    "method": "Purches.PurchasePickerCoverageTest#pickerSelectionAcrossPages",
+    "suite": "purchase-manual-coverage-testng.xml"
+  },
+  "ERP-1700": {
+    "method": "Purches.PurchaseInteractionTest#discardPickerPreservesExistingLine",
+    "suite": "purchase-manual-coverage-testng.xml"
+  },
+  "ERP-1701": {
+    "method": "Purches.PurchasePickerCoverageTest#pickerTransfersChosenUnitQuantityAndPrice",
+    "suite": "purchase-manual-coverage-testng.xml"
+  },
+  "ERP-1702": {
+    "method": "Purches.PurchaseCostEntryTest#addSingleFreightExpense",
+    "suite": "purchase-manual-coverage-testng.xml"
+  },
+  "ERP-1703": {
+    "method": "Purches.PurchaseCostEntryTest#sumDistinctExpenseEntries",
+    "suite": "purchase-manual-coverage-testng.xml"
+  },
+  "ERP-1704": {
+    "method": "Purches.PurchaseCostEntryTest#independentExpenseTaxFlags",
+    "suite": "purchase-manual-coverage-testng.xml"
+  },
+  "ERP-1705": {
+    "method": "Purches.PurchaseCostEntryTest#discardUnaddedCost",
+    "suite": "purchase-manual-coverage-testng.xml"
+  },
+  "ERP-1706": {
+    "method": "Purches.PurchaseAttachmentIsolationTest#attachmentStaysOnOwningDocument",
+    "suite": "purchase-manual-coverage-testng.xml"
+  },
+  "ERP-1707": {
+    "method": "Purches.PurchaseInteractionTest#cancelAttachment",
+    "suite": "purchase-manual-coverage-testng.xml"
+  },
+  "ERP-1708": {
+    "method": "Purches.PurchaseReconciliationTest#reportTotalsReconcile",
+    "suite": "purchase-manual-coverage-testng.xml"
+  },
+  "ERP-1709": {
+    "method": "Purches.PurchaseReportCoverageTest#reportLineFiltersIsolateFirstInvoice",
+    "suite": "purchase-manual-coverage-testng.xml"
+  },
+  "ERP-1710": {
+    "method": "Purches.PurchaseReportCoverageTest#reportMovementTypesStaySeparate",
+    "suite": "purchase-manual-coverage-testng.xml"
+  },
+  "ERP-1711": {
+    "method": "Purches.PurchaseReconciliationTest#groupingDoesNotChangeTotal",
+    "suite": "purchase-manual-coverage-testng.xml"
+  },
+  "ERP-1712": {
+    "method": "Purches.PurchaseReconciliationTest#conflictingStoreExcludesPreviousRows",
+    "suite": "purchase-manual-coverage-testng.xml"
+  },
+  "ERP-1753": {
+    "method": "Invoice.AccountPostingTest#postAndReverseOwnedDocument",
+    "suite": "account-posting-testng.xml"
+  },
+  "ERP-1754": {
+    "method": "Invoice.AccountPostingTest#postAndReverseOwnedDocument",
+    "suite": "account-posting-testng.xml"
+  },
+  "ERP-1755": {
+    "method": "Invoice.ConcreteSalesReviewTest#ordinaryAndConcreteInvoiceHaveDifferentSources",
+    "suite": "concrete-manual-review-testng.xml"
+  },
+  "ERP-1756": {
+    "method": "Invoice.ConcreteSalesReviewTest#stoppedReservationFilterAndReset",
+    "suite": "concrete-manual-review-testng.xml"
+  },
+  "ERP-1757": {
+    "method": "Invoice.ConcreteSalesReviewTest#quotationKeepsEachListedCementAfterQuantityChange",
+    "suite": "concrete-manual-review-testng.xml"
+  },
+  "ERP-1758": {
+    "method": "Invoice.ConcreteReturnReviewTest#abandoningOneUnitReturnLeavesAllThreeSourceUnits",
+    "suite": "concrete-manual-review-testng.xml"
+  },
+  "ERP-1759": {
+    "method": "SpecialSalesTest.ConcreteReceiptReviewTest#selectingFirstReceiptDoesNotLoadLastSavedQuantity",
+    "suite": "concrete-manual-review-testng.xml"
+  },
+  "ERP-1761": {
+    "method": "Invoice.ConcreteOperationsReviewTest#concreteBillingAppearsOnceForSelectedCustomer",
+    "suite": "concrete-manual-review-testng.xml"
+  },
+  "ERP-1763": {
+    "method": "Invoice.ConcreteSalesReviewTest#invoiceTakesOneLineFromSelectedDelivery",
+    "suite": "concrete-manual-review-testng.xml"
+  },
+  "ERP-1764": {
+    "method": "Invoice.ConcreteSalesReviewTest#cancellingUnderReviewPickerDoesNotRetainFirstDelivery",
+    "suite": "concrete-manual-review-testng.xml"
+  },
+  "ERP-1765": {
+    "method": "Invoice.ConcreteSalesReviewTest#reservationDatesRemainStableAcrossFreshPageContexts",
+    "suite": "concrete-manual-review-testng.xml"
+  },
+  "ERP-1766": {
+    "method": "Invoice.ConcreteSalesReviewTest#partialDeliveryKeepsOriginalAndConsumedQuantitiesSeparate",
+    "suite": "concrete-manual-review-testng.xml"
+  },
+  "ERP-1767": {
+    "method": "Invoice.ConcreteOperationsReviewTest#twoPermitsContributeFiveMetersToOneDriverToday",
+    "suite": "concrete-manual-review-testng.xml"
+  },
+  "ERP-1768": {
+    "method": "Invoice.ConcreteOperationalReportTest#ownedDeliveryReportsKeepQuantityIdentityAndCountsAfterBilling",
+    "suite": "concrete-operational-report-testng.xml"
+  },
+  "ERP-1769": {
+    "method": "Invoice.ConcreteOperationsReviewTest#eachDriverOwnsOnlyTheirDeliveredMeters",
+    "suite": "concrete-manual-review-testng.xml"
+  },
+  "ERP-1770": {
+    "method": "Invoice.ConcreteOperationsReviewTest#projectTotalsMatchBothDetailsAndExcludeSiblingProject",
+    "suite": "concrete-manual-review-testng.xml"
+  },
+  "ERP-1771": {
+    "method": "Invoice.ConcreteReservationReviewTest#onlyFirstReservationShowsConsumptionForSameCustomer",
+    "suite": "concrete-manual-review-testng.xml"
+  },
+  "ERP-1772": {
+    "method": "Invoice.ConcreteSalesReviewTest#analyticalRouteDoesNotRetainOperationalReport",
+    "suite": "concrete-manual-review-testng.xml"
+  },
+  "ERP-1773": {
+    "method": "CoverageTest.ConcreteMasterReviewTest#sharedProjectSearchRetainsBothIdentities",
+    "suite": "concrete-manual-review-testng.xml"
+  },
+  "ERP-1774": {
+    "method": "Invoice.ConcreteSalesReviewTest#quotationKeepsEachListedCementAfterQuantityChange",
+    "suite": "concrete-manual-review-testng.xml"
+  },
+  "ERP-1775": {
+    "method": "CoverageTest.CastingTypesCoverageTest#cancelEditingKeepsOriginalNamesAndStoredDetails",
+    "suite": "casting-types-testng.xml"
+  },
+  "ERP-1776": {
+    "method": "CoverageTest.ConcreteMasterReviewTest#temperatureCodeSurvivesLeavingAndReopeningList",
+    "suite": "concrete-manual-review-testng.xml"
+  },
+  "ERP-1777": {
+    "method": "Invoice.ConcreteSalesReviewTest#ordinaryExchangeDoesNotImportReservationLines",
+    "suite": "concrete-manual-review-testng.xml"
+  },
+  "ERP-1778": {
+    "method": "StoreTest.ConcreteWarehouseReviewTest#receiptEditsOnlyTheSelectedQuantity",
+    "suite": "concrete-manual-review-testng.xml"
+  },
+  "ERP-1779": {
+    "method": "StoreTest.ConcreteWarehouseReviewTest#manufacturedItemUsesOnlyItsTwoOwnedIngredients",
+    "suite": "concrete-manual-review-testng.xml"
+  },
+  "ERP-1780": {
+    "method": "Invoice.ConcreteOperationsReviewTest#deliveryUsesSecondVehiclePlate",
+    "suite": "concrete-manual-review-testng.xml"
+  },
+  "ERP-1781": {
+    "method": "CoverageTest.ConcreteMasterReviewTest#mixerAndPumpDoNotShareReopenedNature",
+    "suite": "concrete-manual-review-testng.xml"
+  },
+  "ERP-1782": {
+    "method": "Invoice.ConcreteSalesReviewTest#warehouseFilterSeparatesDeliveryFromOrdinaryIssue",
+    "suite": "concrete-manual-review-testng.xml"
+  },
+  "ERP-1783": {
+    "method": "StoreTest.ConcreteWarehouseReviewTest#reversingTransferFiltersReversesVisibleDocument",
+    "suite": "concrete-manual-review-testng.xml"
+  },
+  "ERP-1784": {
+    "method": "StoreTest.ConcreteWarehouseReviewTest#damageDetailKeepsStoreDateAndQuantity",
+    "suite": "concrete-manual-review-testng.xml"
+  },
+  "ERP-1785": {
+    "method": "StoreTest.ShortageAdjustmentCoverageTest#generatedFractionalAdjustmentMatchesOwnedItemAndStock",
+    "suite": "concrete-manual-review-testng.xml"
+  },
+  "ERP-1786": {
+    "method": "StoreTest.ShortageAdjustmentCoverageTest#generatedFractionalAdjustmentMatchesOwnedItemAndStock",
+    "suite": "concrete-manual-review-testng.xml"
+  },
+  "ERP-1787": {
+    "method": "StoreTest.OverflowAdjustmentCoverageTest#generatedFractionalAdjustmentMatchesOwnedItemAndStock",
+    "suite": "concrete-manual-review-testng.xml"
+  },
+  "ERP-1788": {
+    "method": "Invoice.ConcreteBlockSystemTest#blockFlagIsIsolatedBetweenConcreteBranches",
+    "suite": "concrete-block-system-testng.xml"
+  },
+  "ERP-1790": {
+    "method": "Invoice.ConcreteBlockSystemTest#blockInvoiceSelectsOnlySecondProjectOrder",
+    "suite": "concrete-block-system-testng.xml"
+  },
+  "ERP-1791": {
+    "method": "Invoice.ConcreteBlockSystemTest#blockReviewSelectsOnlyFirstItemOrder",
+    "suite": "concrete-block-system-testng.xml"
+  }
+}

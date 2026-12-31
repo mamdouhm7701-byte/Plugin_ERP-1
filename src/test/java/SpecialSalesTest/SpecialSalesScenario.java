@@ -85,6 +85,17 @@ public abstract class SpecialSalesScenario extends BaseTest {
         openOwnedDraft(() -> {});
     }
 
+    void openOwnedTable(SpecialSalesTestData.Record table) {
+        var restaurant = (RestaurantInvoicePage) page;
+        String code = data.read(table).get("code").toString();
+        openOwnedDraft(
+                () -> {
+                    restaurant.type("داخلية");
+                    restaurant.selectTable(code);
+                });
+        restaurant.awaitKitchenTable(data.store(1).id(), table.id());
+    }
+
     void openOwnedDraft(Runnable selectOrder) {
         Object store = data.store(1).id();
         for (int attempt = 0; attempt < 2; attempt++) {

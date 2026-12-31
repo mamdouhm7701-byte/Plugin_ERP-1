@@ -81,7 +81,7 @@ public final class BranchSettingsPage implements BranchConfigurationWorkflow.Set
 
     public void requireEditable(Set<String> fields) {
         for (String field : fields) {
-            var input = control(field);
+            var input = control(field, false);
             if (!input.isEnabled())
                 throw new IllegalStateException(
                         "Branch setting '"
@@ -91,15 +91,25 @@ public final class BranchSettingsPage implements BranchConfigurationWorkflow.Set
         }
     }
 
-    private WebElement control(String field) {
+    private static String policySelector(String field, boolean readback) {
         if (!LABELS.containsKey(field))
             throw new IllegalArgumentException("Unsupported settings field");
-        String selector =
-                field.equals("activityType")
-                        ? "//fieldset[./legend[normalize-space()='"
-                                + LABELS.get(field)
-                                + "']]//input[@type='search']"
-                        : "//label[@for='" + field + "']/parent::div//input[@type='search']";
+        if (field.equals("activityType"))
+            return "//fieldset[./legend[normalize-space()='"
+                    + LABELS.get(field)
+                    + "']]//input[@type='search']";
+        if (!field.equals("costPricePolicy"))
+            return "//label[@for='" + field + "']/parent::div//input[@type='search']";
+        // A read-only cost selector can show its value without a visible search input.
+        return "//*[self::label or self::legend][@for='costPricePolicy' or"
+                + " normalize-space(.)='التكلفة']/parent::*"
+                + (readback
+                        ? "//*[contains(concat(' ',normalize-space(@class),' '),' vs__selected ')]"
+                        : "//input[@type='search']");
+    }
+
+    private WebElement control(String field, boolean readback) {
+        String selector = policySelector(field, readback);
         if (driver.findElements(By.xpath(selector)).stream().noneMatch(WebElement::isDisplayed)) {
             String tab = field.equals("activityType") ? "البيانات" : "عدادات الفرع";
             actions.click(
@@ -137,12 +147,7 @@ public final class BranchSettingsPage implements BranchConfigurationWorkflow.Set
                             "//*[self::a or self::button][contains(normalize-space(),'عدادات"
                                     + " الفرع')]"));
         String label = policyLabel(code);
-        String selector =
-                field.equals("activityType")
-                        ? "//fieldset[./legend[normalize-space()='"
-                                + LABELS.get(field)
-                                + "']]//input[@type='search']"
-                        : "//label[@for='" + field + "']/parent::div//input[@type='search']";
+        String selector = policySelector(field, false);
         var input =
                 ready.until(
                         d ->
@@ -182,8 +187,11 @@ public final class BranchSettingsPage implements BranchConfigurationWorkflow.Set
                 .until(
                         d -> {
                             identityBranch();
-                            var input = control(field);
+                            var input = control(field, true);
                             String expected = policyLabel(code);
+                            if (field.equals("costPricePolicy"))
+                                return code.equals(formValues().get(field))
+                                        && expected.equals(input.getText().trim());
                             var selected =
                                     input.findElement(
                                                     By.xpath(
@@ -208,7 +216,7 @@ public final class BranchSettingsPage implements BranchConfigurationWorkflow.Set
     public void awaitName(String field, String expected) {
         if (!Set.of("arabicName", "englishName").contains(field))
             throw new IllegalArgumentException("Unsupported branch name field");
-        control("activityType");
+        control("activityType", true);
         ready.withMessage("Branch name field differs from its owned identity: " + field)
                 .until(
                         d -> {
@@ -221,7 +229,7 @@ public final class BranchSettingsPage implements BranchConfigurationWorkflow.Set
 
     public void editEnglishNameWithoutSaving(String value) {
         identityBranch();
-        control("activityType");
+        control("activityType", true);
         actions.type(By.id("englishName"), value, true, FormInteractions.InputMode.CLICK_REPLACE);
     }
 

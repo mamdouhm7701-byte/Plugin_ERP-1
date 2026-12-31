@@ -7,6 +7,18 @@
     </listeners>
     <test name="الإعدادات والصلاحيات — جميع الاختبارات" preserve-order="true">
         <classes>
+            <class name="CoverageTest.ActivityReportCatalogueTest">
+                <methods>
+                    <include name="analyticalConcreteReportsRecordTabsAndPreviewButtons" />
+                    <include name="analyticalReportsRouteIsRecordedAfterOpen" />
+                    <include name="concreteReportMenuLinksAreRecordedByActivity" />
+                    <include name="currentActivityReportTabsAreRecordedWithoutPreview" />
+                    <include name="directConcreteReportsOutsideConcreteAreRecorded" />
+                    <include name="loyaltyStatementTabIsRecordedWithoutPreview" />
+                    <include name="restaurantDiscountAndTableQrTabsAreRecordedOutsideRestaurant" />
+                    <include name="tobaccoTaxTabIsRecordedWithAdditionalTaxSetting" />
+                </methods>
+            </class>
             <class name="CoverageTest.BranchSettingsReadbackTest">
                 <methods>
                     <include name="nameFieldMatchesOwnedBranchIdentity" />

@@ -12,6 +12,8 @@ import {
   discounts,
   inventory,
   selected,
+  isHesba,
+  productTenants,
 } from "./studioModel";
 import { RunOptions } from "./RunOptions";
 import { RunExtras } from "./RunExtras";
@@ -64,6 +66,27 @@ export function GuidedSetup({
     else heading.current?.focus();
   }, [step]);
   const remote = form.mode === "github";
+  const hesba = isHesba(form, options);
+  const suites = (options?.suites || []).filter(
+    (entry) => !hesba || !entry.total || (entry.hesbaHidden || 0) < entry.total,
+  );
+  function chooseProduct(next: boolean) {
+    if (next === hesba) return;
+    // Hesba starts on its test site; the cloud one is chosen explicitly.
+    const environment = next && options?.hesba?.Test.length ? "Test" : form.environment;
+    const tenants = productTenants(options, environment, next);
+    const current = options?.suites.find((entry) => entry.path === form.suite);
+    const emptied = next && current?.total && (current.hesbaHidden || 0) >= current.total;
+    onChange({
+      ...form,
+      environment,
+      tenant: ["Demo", "TestURL"].find((name) => tenants.includes(name)) || tenants[0] || "",
+      loginUrl: "",
+      directSales: next ? true : form.directSales,
+      directPurchases: next ? true : form.directPurchases,
+      suite: emptied ? "suites/levels/smoke-testng.xml" : form.suite,
+    });
+  }
   const suite = options && resolveSuite(options.suites, form.suite);
   const invoiceReview = form.suite === "additional/internal/reviews/modules/sales/sales-invoice-policy-review-testng.xml";
   const identity = form.repository.trim() + "\n" + form.branch.trim();
@@ -76,6 +99,7 @@ export function GuidedSetup({
   const cannotStart = cannotContinue || offline || (!remote && workspaceBusy) || (!remote && form.sendMail && !options?.mail?.ready);
   const activity = selected(activities, form.activity);
   const summary = [
+    ["النظام", hesba ? "حسبة" : "بلاجن"],
     ["مكان التشغيل", remote ? "GitHub" : "على جهازي"],
     ["حزمة الاختبارات", suite?.label || "—"],
     ...(remote
@@ -96,8 +120,12 @@ export function GuidedSetup({
     ["الخصم", invoiceReview ? "نوعا الخصم" : selected(discounts, form.discount)],
     ["الجرد", selected(inventory, form.stocktaking)],
     ["طريقة التكلفة", form.costPolicy === "LastPrice" ? "آخر سعر شراء" : "متوسط التكلفة"],
-    ["المبيعات", form.directSales ? "مباشر" : "غير مباشر"],
-    ["المشتريات", form.directPurchases ? "مباشر" : "غير مباشر"],
+    ...(hesba
+      ? []
+      : [
+          ["المبيعات", form.directSales ? "مباشر" : "غير مباشر"],
+          ["المشتريات", form.directPurchases ? "مباشر" : "غير مباشر"],
+        ]),
     ["إرسال Gmail", form.sendMail ? "نعم، بعد التشغيل" : "لا"],
     ...(form.sendMail ? [["المستلمون", remote ? "المضبوطون في أسرار GitHub" : options?.mail?.recipients || "إعدادات Gmail ناقصة"]] : []),
     ["فيديو المشاكل", form.recordVideo ? "تسجيل والاحتفاظ بالفاشل فقط" : "بدون فيديو"],
@@ -219,8 +247,24 @@ export function GuidedSetup({
                         <span>التشغيل على جهاز GitHub ومتابعته من هنا.</span>
                       </button>
                     </div>
+                    <div className="execution-modes" role="group" aria-label="النظام">
+                      <button type="button" aria-pressed={!hesba} onClick={() => chooseProduct(false)}>
+                        <strong>بلاجن</strong>
+                        <span>كل الشاشات والحالات.</span>
+                      </button>
+                      <button type="button" aria-pressed={hesba} onClick={() => chooseProduct(true)}>
+                        <strong>حسبة</strong>
+                        <span>من غير حالات الشاشات المخفية عن حسبة.</span>
+                      </button>
+                    </div>
+                    {hesba && (
+                      <div className="inline-note" role="status">
+                        حالات الشاشات دي مخفية ومش هتتنفذ: {options?.hesba?.screens.join("، ")}.
+                        {suite?.total ? ` الحزمة المختارة: ${suite.total - (suite.hesbaHidden || 0)} من ${suite.total} حالة قبل فلترة النشاط والإعدادات.` : ""}
+                      </div>
+                    )}
                     <SuitePicker
-                      suites={options?.suites || []}
+                      suites={suites}
                       value={form.suite}
                       remote={remote}
                       onChange={(suite) =>

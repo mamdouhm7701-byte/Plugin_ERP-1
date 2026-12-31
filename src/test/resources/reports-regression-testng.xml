@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: ريجريشن التقارير: يشمل smoke المبيعات والمشتريات والأصناف والعملاء والموردين والحسابات. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Reports regression" parallel="none" configfailurepolicy="continue">
+    <test name="Reports regression" preserve-order="true">
+        <classes>
+            <class name="ReportSmoke.SalesReportsSmokeTest"/>
+            <class name="ReportSmoke.PurchaseReportsSmokeTest"/>
+            <class name="ReportSmoke.ItemReportsSmokeTest"/>
+            <class name="ReportSmoke.CustomerReportsSmokeTest"/>
+            <class name="ReportSmoke.SupplierReportsSmokeTest"/>
+            <class name="ReportSmoke.AccountReportsSmokeTest"/>
+        </classes>
+    </test>
+</suite>

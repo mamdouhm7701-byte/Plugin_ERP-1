@@ -3,6 +3,8 @@ package SuiteSupport;
 
 import Plugin_ERP.BranchProfiles.*;
 import Plugin_ERP.BranchProfiles.BranchPolicies.*;
+import Plugin_ERP.Util.HesbaProduct;
+import Plugin_ERP.Util.PropertyReader;
 import java.nio.file.*;
 import java.util.*;
 import org.json.JSONObject;
@@ -102,22 +104,43 @@ public final class GitHubBusinessRun {
                         options.optBoolean("direct_sales", true),
                         options.optBoolean("direct_purchases", true),
                         options.optString("cost_policy", "PricesAverage"));
+        String environment = options.getString("environment");
+        String tenant = options.optString("tenant").strip();
+        String url = BusinessRunTarget.normalizeUrl(required(env, "ERP_URL"));
+        String product = options.optString("product", "Plugin");
+        if (product.equals("Hesba")) {
+            String expected = DesktopGitHubRequest.hesbaTarget(environment);
+            if (!tenant.isEmpty() && !expected.equalsIgnoreCase(tenant))
+                throw new IllegalArgumentException(
+                        "اترك اسم التننت فارغًا لحسبة أو اختر " + expected);
+            if (DesktopGitHubRequest.costSuite(options.optString("xml_path")))
+                throw new IllegalArgumentException("حزم Cost V2 تتطلب بلاجن وCloud/Cost.");
+            if (!HesbaProduct.isHesbaUrl(url)
+                    || !url.equals(
+                            BusinessRunTarget.normalizeUrl(PropertyReader.getProperty(expected))))
+                throw new IllegalArgumentException("راجع ERP_HESBA_URL لبيئة حسبة المختارة.");
+            if (!request.directSales() || !request.directPurchases())
+                throw new IllegalArgumentException(
+                        "فعّل المبيعات والمشتريات المباشرة لتشغيل حسبة.");
+            tenant = expected;
+        } else if (!product.equals("Plugin")
+                || DesktopGitHubRequest.hesbaTenant(tenant)
+                || HesbaProduct.isHesbaUrl(url)) {
+            throw new IllegalArgumentException("راجع اختيار النظام. لتشغيل حسبة اختر Hesba.");
+        }
         var target =
                 new BusinessRunTarget(
-                        options.getString("environment"),
-                        options.getString("tenant"),
-                        required(env, "ERP_URL"),
+                        environment,
+                        tenant,
+                        url,
                         required(env, "ERP_USERNAME"),
                         required(env, "ERP_PASSWORD").toCharArray());
         if (DesktopGitHubRequest.costSuite(options.optString("xml_path"))
                 && (!"Custom XML".equals(options.optString("suite"))
                         || !"Cloud".equals(options.optString("environment"))
                         || !"Cost".equals(options.optString("tenant"))
-                        || !BusinessRunTarget.normalizeUrl(
-                                        Plugin_ERP.Util.PropertyReader.getProperty("Cost"))
-                                .equals(
-                                        BusinessRunTarget.normalizeUrl(
-                                                required(env, "ERP_URL"))))) {
+                        || !BusinessRunTarget.normalizeUrl(PropertyReader.getProperty("Cost"))
+                                .equals(url))) {
             target.clearSecrets();
             throw new IllegalArgumentException(
                     "Cost suites require Cloud/Cost and the configured Cost URL");

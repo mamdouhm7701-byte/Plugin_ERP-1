@@ -94,15 +94,14 @@ public final class ConcreteBlockSystemTest extends SalesScenarioTest {
     }
 
     @Test
-    @Story("إذن الصرف مع نظام البلوك يظهر العميل وحقول الخلطة ويخفي نوع البند")
+    @Story("إذن صرف البلوك يعرض نوع البند ويحدد العملاء افتراضيًا مع حقول الخلطة")
     public void enabledBlockSystemShowsCustomerAndMixFieldsOnExchangeOrder() throws Exception {
         enableBlockSystem();
         var screen = screen();
         customer = data.customer();
+        var store = data.store(1); // Created before the form loads its warehouse list.
         screen.openExchange();
-        Assert.assertTrue(screen.fieldVisible("customer") || screen.fieldVisible("العميل"));
-        Assert.assertFalse(
-                screen.fieldVisible("exchangeMethods") || screen.fieldVisible("نوع البند"));
+        screen.awaitMixFields(); // ERP-1792, checked before the 8666 default
         Assert.assertTrue(screen.fieldVisible("slump"));
         Assert.assertTrue(
                 screen.fieldVisible("temperature") || screen.fieldVisible("درجة الحرارة"));
@@ -111,11 +110,17 @@ public final class ConcreteBlockSystemTest extends SalesScenarioTest {
         Assert.assertTrue(
                 screen.fieldVisible("maximumAggregateLimit")
                         || screen.fieldVisible("الحد الاعلي للركام"));
-        Assert.assertTrue(screen.fieldVisible("additionalData1"));
-        Assert.assertTrue(screen.fieldVisible("additionalData2")); // ERP-1792
-        page.slChoose("المخزن", data.store(1).name());
-        page.slChoose("العميل", customer.name());
-        Assert.assertEquals(page.slDocument().get("dealerId"), customer.id()); // ERP-1467
+        Assert.assertTrue(
+                screen.fieldVisible("additionalData1") || screen.fieldVisible("بيانات اضافية 1"));
+        Assert.assertTrue(
+                screen.fieldVisible("additionalData2") || screen.fieldVisible("بيانات اضافية 2"));
+        String customerField = screen.awaitDefaultCustomerField();
+        page.slChoose("المخزن", store.name());
+        page.slChoose(customerField, customer.name());
+        var selected = page.slDocument();
+        Assert.assertEquals(selected.get("selectedDestinationId"), customer.id()); // ERP-1467
+        if (selected.get("dealerId") != null)
+            Assert.assertEquals(selected.get("dealerId"), customer.id());
     }
 
     @Test
@@ -125,19 +130,23 @@ public final class ConcreteBlockSystemTest extends SalesScenarioTest {
         prepareOwnedItem();
         var screen = screen();
         screen.openExchange();
+        String customerField = screen.chooseCustomerDestination();
         page.slCapture(marker, data.store(1).id(), item.id(), "ItemTransactions-ExchangeOrder");
         page.slChoose("المخزن", data.store(1).name());
-        if (page.slDocument().get("dealerId") != null) page.slClearChoice("العميل");
+        if (page.slDocument().get("selectedDestinationId") != null)
+            page.slClearChoice(customerField);
+        Assert.assertNull(page.slDocument().get("selectedDestinationId"));
+        Assert.assertNull(page.slDocument().get("dealerId"));
         add(item, "picker");
         page.slQuantity(item.name(), "1");
         page.slNotes(marker);
         screen.saveExchange();
         String alert = screen.visibleAlert();
+        Assert.assertTrue(page.slSaves().isEmpty(), "Exchange order was saved without a customer");
+        sameNumber(data.balance(item, 1), "1000");
         Assert.assertTrue(
                 alert.contains(ConcreteBlockSystemPage.CUSTOMER_REQUIRED),
                 "Expected customer-required rejection, got: " + alert);
-        Assert.assertTrue(page.slSaves().isEmpty(), "Exchange order was saved without a customer");
-        sameNumber(data.balance(item, 1), "1000");
     }
 
     @Test

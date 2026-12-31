@@ -58,6 +58,16 @@
                     <include name="reopeningShowsExactCarNamesTypeAndPlate" />
                 </methods>
             </class>
+            <class name="CoverageTest.ConcreteCarMaintenanceTest">
+                <methods>
+                    <include name="completionAndReversalAffectOnlyTheChosenTime" />
+                    <include name="editingCompletedAppointmentKeepsStatusAndOtherCarUnchanged" />
+                    <include name="irregularDaysKeepTheirOwnTimesAndNotes" />
+                    <include name="missingDateCannotAppendAnIncompleteAppointment" />
+                    <include name="nextMonthAppearsBelowTheSavedPriorMonth" />
+                    <include name="ordinaryCarEditorCanScheduleWithoutExtraPermission" />
+                </methods>
+            </class>
             <class name="CoverageTest.ConcreteCarsCoverageTest">
                 <methods>
                     <include name="abandoningFormDoesNotSave" />
@@ -196,6 +206,21 @@
             <class name="Invoice.ConcreteOperationalReportTest">
                 <methods>
                     <include name="ownedDeliveryReportsKeepQuantityIdentityAndCountsAfterBilling" />
+                </methods>
+            </class>
+            <class name="Invoice.ConcreteReservationDeliveryTest">
+                <methods>
+                    <include name="reservationKeepsDeliveryAndExpiryDatesIndependent" />
+                    <include name="unassignedItemAcceptsSelectedCement" />
+                    <include name="reservationPreservesItemCardCement" />
+                    <include name="datedReservationLinksPartialDelivery" />
+                    <include name="reportMatchesPartialDeliveryWithAllFilters" />
+                    <include name="deliveryRangeExcludesSiblingReservation" />
+                    <include name="fullDeliveryAppearsOnceUnderReservationNumber" />
+                    <include name="customerFilterSwitchesAndClearsWithoutOtherFilters" />
+                    <include name="projectFilterIsolatesBookingsForTheSameCustomer" />
+                    <include name="reservationPeriodIsIndependentOfSharedDeliveryDay" />
+                    <include name="missingReservationNumberClearsPreviousRowsAndRestoresMatch" />
                 </methods>
             </class>
             <class name="Invoice.ConcreteReservationReportTest">

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Azure 8653. Isolated branch settings and restricted sessions on Test. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="إغلاق الفترة المالية 8653" parallel="none" configfailurepolicy="continue">
+    <listeners><listener class-name="SuiteSupport.BusinessLevelSuitePolicy"/></listeners>
+    <test name="صلاحيات الحفظ وحدود الفترة" preserve-order="true">
+        <classes>
+            <class name="Invoice.SalesClosedPeriodTest">
+                <methods><include name="saveRespectsClosedPeriod"/></methods>
+            </class>
+            <class name="Purches.PurchaseClosedPeriodTest">
+                <methods><include name="saveRespectsClosedPeriod"/></methods>
+            </class>
+            <class name="FinancialMovementsTest.ReceiptClosedPeriodTest">
+                <methods><include name="saveRespectsClosedPeriod"/></methods>
+            </class>
+            <class name="GenralAccountantTest.VoucherClosedPeriodTest">
+                <methods><include name="saveRespectsClosedPeriod"/></methods>
+            </class>
+            <class name="StoreTest.AdditionClosedPeriodTest">
+                <methods><include name="saveRespectsClosedPeriod"/></methods>
+            </class>
+            <class name="StoreTest.StocktakingClosedPeriodTest">
+                <methods><include name="saveRespectsClosedPeriod"/></methods>
+            </class>
+        </classes>
+    </test>
+</suite>

@@ -1,4 +1,156 @@
 {
+  "closedPeriod8653": {
+    "date": "2026-12-30",
+    "branch": "main",
+    "head": "dbfd7bfe90a58f0e36834e59c1c799883b16f5f9",
+    "comparedWith": "main@dbfd7bfe90a58f0e36834e59c1c799883b16f5f9",
+    "baseline_advanced": false,
+    "scope": "Six manual cases and a Test-only review of seven period and role combinations per module. Includes branch options, suite selection and catalogue mapping.",
+    "evidence": "docs/testing/evidence/closed-period-8653.json",
+    "localChecks": "Windows Java 21 offline Maven ci verify passed 1803 tests. The final wait and suite contract were covered by the subsequent focused build with 27 passing tests. Python and Node checks passed.",
+    "test": "Visit 4 completed all 42 rows with 18 passes and 24 failures. All six admin saves passed. Four branches retained. The revised capture and receipt checks passed 29 focused offline tests only.",
+    "open": "Paused by request after visit 4. Verify warehouse permissions and stocktaking save, then requalify the revised checks when authorized to resume. No pending run. Manual execution, Linux and remote CI not run."
+  },
+  "concreteReservationDelivery8630": {
+    "date": "2026-12-30",
+    "branch": "main",
+    "head": "dbfd7bfe90a58f0e36834e59c1c799883b16f5f9",
+    "comparedWith": "main@dbfd7bfe90a58f0e36834e59c1c799883b16f5f9",
+    "historicalBaseline": "TestCodeex@a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+    "baseline_advanced": false,
+    "scope": "Test only, owned Concrete / NetBased / Continuous branches, one worker, local Chrome, retain data and disable delivery. Other local work is outside this review.",
+    "suite": "suites/business/concrete/concrete-reservation-delivery-testng.xml",
+    "offline": {
+      "platform": "Windows, JDK 21, mail disabled. Full CI profile uses an isolated working-tree copy under target/story-8630 to exclude prior run history and recovery journals.",
+      "ciVerify": {"passed": 1809, "failed": 0, "errors": 0, "skipped": 0, "build": "SUCCESS", "log": "target/story-8630/filters-gate.log"},
+      "originalFocusedPassed": 127,
+      "revisedSelectionPassed": 4,
+      "filterSelectionAndContractsPassed": 8,
+      "archivedReportsCompared": 3,
+      "pythonPassed": 34,
+      "nodePassed": 31,
+      "secretFindings": 0,
+      "maintainabilityViolations": 0,
+      "workspaceSpotless": "Passed. Five inventory and settings suite XML files received only LF normalization. The isolated copy also picked up current whitespace in SpecialSalesCleanupTest and ClosedPeriod.",
+      "manualCatalog": "Rebuilt twice from each of two prior catalogues with 1994 entries, stable IDs, unchanged progress and no description gaps. The 11 reservation IDs each point to one automated method."
+    },
+    "manual": {"guide": "docs/testing/CONCRETE_RESERVATIONS_8630_AR.html", "designed": 11, "automated": 11, "manuallyExecuted": 0},
+    "filterReview": {
+      "suite": "suites/business/concrete/reviews/reservation-filters-8630-testng.xml",
+      "methods": 4,
+      "scope": "CR-8630-08 through CR-8630-11",
+      "execution": "Test visit-05 passed CR-8630-08 through CR-8630-11 after the user requested a new lock check. The workspace was free. TestNG and Allure agreed on 4 passes. All 11 IDs have passing evidence across visits 04 and 05.",
+      "prerequisite": "Editable transaction dates and two open days for CR-8630-10. Reopen for delivery-only filtering. In-place range clearing remains unverified.",
+      "snapshot": "target/story-8630/filters-source-hashes.json",
+      "platform": "Isolated Windows offline run on JDK 21. Two unrelated period files changed in the workspace during validation. Live visit-05 used the same scoped Java sources and focused XML. No remote CI launch."
+    },
+    "runs": [
+      {"path": "target/story-8630/visit-01", "passed": 3, "failed": 4, "skipped": 0, "configurationFailures": 0, "retention": "RETAINED_BY_USER", "deleted": false},
+      {"path": "target/story-8630/visit-02", "passed": 6, "failed": 1, "skipped": 0, "configurationFailures": 0, "retention": "RETAINED_BY_USER", "deleted": false},
+      {"path": "target/story-8630/visit-03", "status": "SETUP_FAILED", "executed": 0},
+      {"path": "target/story-8630/visit-04", "passed": 7, "failed": 0, "skipped": 0, "configurationFailures": 0, "exitCode": 0, "retention": "RETAINED_BY_USER", "deleted": false},
+      {"path": "target/story-8630/visit-05", "passed": 4, "failed": 0, "skipped": 0, "ignoredOutsideSelection": 7, "configurationFailures": 0, "exitCode": 0, "retention": "RETAINED_BY_USER", "deleted": false}
+    ],
+    "fixes": "Match each report period by its visible legend and the wrapped delivered-quantity heading by the item header row.",
+    "open": "CR-8630-01 passed under the owner-confirmed coexistence rule. Azure criterion 2 still uses replacement wording. Allure logged 14 step-update errors in each of visits 04 and 05. All selected case results were present. Standalone statistic unspecified. Linked Azure commits and PRs unreadable. No application repository edits, Linux run or remote actions."
+  },
+  "carMaintenance8633": {
+    "date": "2026-12-30",
+    "branch": "main",
+    "head": "dbfd7bfe90a58f0e36834e59c1c799883b16f5f9",
+    "comparedWith": "main@dbfd7bfe90a58f0e36834e59c1c799883b16f5f9",
+    "baseline_advanced": false,
+    "scope": "Concrete cars ERP-1979 through ERP-1984. Local Test/TestURL, fresh owned branch, retain fixtures.",
+    "manual": "NOT RUN",
+    "firstVisit": {
+      "passed": 3,
+      "failed": 3,
+      "skipped": 0,
+      "retention": "RETAINED_BY_USER",
+      "deleted": false
+    },
+    "evidence": "target/car-8633/visit-01",
+    "retry": "visit-02 stopped before cases with IllegalStateException.",
+    "visit03": {
+      "scope": "Test/TestURL, new owned Concrete branch, only the original failed cases",
+      "cases": [
+        "ERP-1980",
+        "ERP-1983",
+        "ERP-1984"
+      ],
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "configurationFailures": 0,
+      "exitCode": 0,
+      "retention": "RETAINED_BY_USER",
+      "deleted": false,
+      "evidence": "target/car-8633/visit-03/testng/testng-results.xml",
+      "retentionEvidence": "target/validation/business-3a374334-9eda-406b-9941-4d44abee7ef7/branch-cleanup.json"
+    },
+    "offline": {
+      "focusedPassed": 16,
+      "pythonChecksPassed": 9,
+      "nodePassed": 31,
+      "ci": "Interrupted on stop"
+    },
+    "open": "No Linux or GitHub run. Preserve parallel working-tree changes."
+  },
+  "restaurantE2eReplay_52806645532": {
+    "date": "2026-12-30",
+    "branch": "main",
+    "head": "dbfd7bfe90a58f0e36834e59c1c799883b16f5f9",
+    "comparedWith": "main@dbfd7bfe90a58f0e36834e59c1c799883b16f5f9",
+    "baseline_advanced": false,
+    "github": {"run": "52806645532", "attempt": 1, "passed": 45, "failed": 12, "skipped": 3},
+    "scope": "Local Windows Test replay using the original failed-method context and current working tree, including existing HR changes. All 51 methods matched in offline planning.",
+    "localReplay": {"selectedMethods": 13, "passed": 20, "failed": 0, "skipped": 0, "configurationFailures": 0, "matchedAffectedInvocations": 15, "additionalProviderRows": 5, "exitCode": 0},
+    "evidence": "target/e2e-52806645532/visit-affected-01",
+    "offline": {"scope": "GitHub base plus the 12 E2E files only, Windows Java 21, report mail disabled", "mavenCiPassed": 1777, "failed": 0, "skipped": 0, "build": "SUCCESS", "evidence": "target/e2e-52806645532/ci-gate-final.log"},
+    "workingTree": "Concurrent edits during the first build produced 23 failures. An intermediate snapshot exposed a stale CI cleanup test count and missing steps in unrelated closed-period work. Corrected the E2E cleanup count and test identity. The broader concurrent changes are outside the final isolated gate.",
+    "retention": "Both branch-cleanup.json records confirm RETAINED_BY_USER with deleted=false. The first matrix summary label CLEANED does not represent branch deletion.",
+    "open": "No full live replay or remote actions. GitHub Test needs the trusted tenant HR workspace origin secret for the observed redirect. GitHub and Linux verification pending."
+  },
+  "kitchenLiveVerification_20261230": {
+    "branch": "main", "head": "dbfd7bfe90a58f0e36834e59c1c799883b16f5f9",
+    "comparedWith": "main@ef21f80857218a5c6f0d6f016136914f44f8b22c",
+    "baseline_advanced": false,
+    "scope": "Local Test restaurant verification of the three selected failures from 52755347847 on a fresh branch with local diagnostic checks",
+    "selected": 3, "passed": 0, "failed": 3, "skipped": 0, "excluded": 7,
+    "retention": "RETAINED_BY_USER", "deleted": false,
+    "evidence": "target/kitchen-check-52755347847/visit-kitchen-01/kitchen-evidence.html",
+    "open": "Delivery and External strings reached the board but were not rendered. The search toolbar is hidden. Actual filtering is unverified."
+  },
+  "kitchenMissingDefaults_20261230": {
+    "branch": "main", "head": "ef21f80857218a5c6f0d6f016136914f44f8b22c",
+    "comparedWith": "main@39018257d14c92679d07cbe5893564d10435e163",
+    "baseline_advanced": false,
+    "scope": "Empty internal kitchen draft with no initial store or customer, completed search and delivery label",
+    "run": "52750514745", "attempt": 1, "passed": 7, "failed": 3, "skipped": 0,
+    "offline": {"focusedPassed": 2, "failed": 0, "skipped": 0, "captureGuardChecked": true, "frontendProposalLogicChecked": true},
+    "liveReplay": false, "open": "Guarded reopening remains unverified live. Search and delivery require integration in the current Vue application."
+  },
+  "kitchenDraftRegression_20261230": {
+    "branch": "main", "head": "39018257d14c92679d07cbe5893564d10435e163",
+    "comparedWith": "main@406ce08b75a73b271fa0bcdba359b2cbb2ec07a8",
+    "baseline_advanced": false,
+    "scope": "Restaurant invoice and kitchen internal hold only. Move the required line store check to the captured submission.",
+    "run": "52746434117", "attempt": 1, "passed": 0, "failed": 10, "skipped": 0,
+    "draftTimeouts": 9, "missingDeliveryLabel": 1, "liveReplay": false,
+    "offline": {"regressionReproduced": true, "targetedPassed": 2, "failed": 0, "skipped": 0, "archivedDraftsAccepted": 9, "priorInternalSubmissionsAccepted": 8, "missingSubmittedStoreDetected": true},
+    "open": "No live confirmation of the corrected draft wait, order completion or earlier HTTP 500. Prior application UI findings remain open."
+  },
+  "kitchenBoardFollowup_20261230": {
+    "branch": "main", "head": "406ce08b75a73b271fa0bcdba359b2cbb2ec07a8",
+    "priorKitchenReview": "02f75f3e4415e0dc3a491234f17c206ef72e87b6",
+    "comparedWith": "TestCodeex@a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+    "baseline_advanced": false,
+    "scope": "Five failed kitchen board cases only. Order completion, internal draft and hold, type headers and completed search.",
+    "run": "52738355434", "attempt": 1, "passed": 5, "failed": 5, "skipped": 0,
+    "retainedByUser": true, "liveReplay": false,
+    "offline": {"newContractsPassed": 5, "failed": 0, "skipped": 0, "fullVerify": "Not run to avoid repeating resolved cases."},
+    "open": "Current Vue source needed for two missing type labels and hidden search. HTTP 500 cause and live behavior after automation changes are unverified."
+  },
   "kitchenBoard_20261230": {
     "branch": "main", "head": "02f75f3e4415e0dc3a491234f17c206ef72e87b6",
     "comparedWith": "TestCodeex@a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
@@ -20,8 +172,78 @@
     "scope": "Combined ERP XML selection, Studio and GitHub cleanup policy",
     "failedRun": "52526129538", "liveReplay": false
   },
+  "ordinaryTestBranches_20261229": {
+    "branch": "main",
+    "head": "4a5970c8020d4e802202b9969ee0842c83c32dbb",
+    "comparedWith": "TestCodeex@a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+    "baseline_advanced": false,
+    "scope": "Focused ordinary Test ERP branch settings, policy selections, activity menus, report tabs and manual catalogue. Concurrent working-tree changes outside this scope were not globally analyzed.",
+    "evidence": "docs/testing/evidence/test-branch-review-20261229.json",
+    "live": {
+      "initialBranches": 1, "finalBranches": 10, "retainedOwned": 6,
+      "activities": 5, "selectedConfigurations": 6, "distinctTabs": 79,
+      "passed": 171, "failed": 2, "skipped": 0,
+      "separateCostReadbackRechecksPassed": 2, "driverShutdownTimeouts": 1,
+      "independentPreviews": {"passed": 45, "failed": 26}
+    },
+    "offline": {"windowsMavenPassed": 1777, "pythonChecksPassed": 9, "nodePassed": 31, "launcherConfigurations": 576},
+    "manual": {"erp": 1801, "hrSeparate": 155, "executionStatusesChanged": false}
+  },
+  "hrLiveNavigation_20261229": {
+    "head": "4a5970c8020d4e802202b9969ee0842c83c32dbb",
+    "branch": "main",
+    "baseline_advanced": false,
+    "environment": "Plugin Test / Public",
+    "suite": "suites/hr/screens/hr-home-navigation-testng.xml",
+    "runs": [
+      {"id": "ee8d6d75-88a3-415b-ac6a-12c3306a4b33", "startHrMs": 62949, "passed": 2},
+      {"id": "d458fe11-9a91-4c41-969d-4304faff2913", "startHrMs": 60626, "passed": 2},
+      {"id": "e623fbc4-1b7d-43b7-a37f-62724f6bd2a6", "startHrMs": 88221, "passed": 2}
+    ],
+    "outcome": "Three fresh sessions, six passes, no failures or skips. All three owned branches confirmed RETAINED_BY_USER. No employee or payroll fixtures.",
+    "limitation": "No HR reopen or entry timeout was logged. The intermittent stall and the recovery click were not reproduced live. Setup durations include login and branch selection.",
+    "excluded": "c84c9d92-c879-4150-b84a-e24387d1e72e stopped during launch with a concurrent workspace run. No HR setup or test executed.",
+    "evidence": "target/react-studio-runs/<id>/testng/testng-results.xml, run.log, round-completion.json and branch-lifecycle.html"
+  },
+  "hrHandoffRecovery_20261228": {
+    "head": "4a5970c8020d4e802202b9969ee0842c83c32dbb",
+    "branch": "main",
+    "compared_baseline": "a033c5c843bbc8f592fe04cf4bc7ef3768cc9b1a",
+    "baseline_advanced": false,
+    "scope": "HR workspace entry only, before fixture access. Retry a stalled link handoff once from the authenticated ERP window.",
+    "evidence": "Saved Studio setup traces on 2026-12-28 timed out after clicking the HR link, before a new window or a ready same-tab workspace was observed. Cache causation remains unverified.",
+    "offline": {
+      "hrEntryPassed": 16,
+      "hrWorkspaceContractsPassed": 3,
+      "pythonChecksPassed": 9,
+      "nodePassed": 31,
+      "windowsJava21": {"passed": 1776, "failed": 1, "skipped": 0},
+      "report": "target/hr-handoff-1228/offline-project/target/ci/surefire-reports/testng-results.xml",
+      "isolation": "Full local CI selection in a copy of current sources without historical run directories. Earlier local attempts interrupted during history scans.",
+      "baselineFailure": "ScenarioCaseDescriptionTest reported eight missing descriptions for CoverageTest.TestBranchPolicyReviewTest. Replacing both changed HR classes with their HEAD versions reproduced the identical failure.",
+      "format": "Scoped Spotless passed. Repository-wide Spotless reported formatting differences including CRLF in .github/workflows/erp-live.yml."
+    },
+    "liveRun": false
+  },
   "costRetention_20261227":{"head":"c11a67ff","baseline_advanced":false,"liveRun":false,"localCatalogEntries":10,"supportedGitHubSuites":2,"cleanupDefault":true},
   "retentionDispatch_20261227":{"head":"0eca8988","baseline_advanced":false,"liveRegression":false,"workflowOption":"retain_test_data","default":false,"exchangeOrderJournalMatch":2},
+  "localStudioRetention_20261227":{"head":"0eca8988","baseline_advanced":false,"visibleSuites":184,"cleanupDefault":true,"hrJournalsPreserved":true,"liveRun":false,"focusedPassed":32,"offlineCiPassed":1761,"nodePassed":31,"pythonChecks":9,"studioBuild":true},
+  "smokeOptionalCleanupFix_20261225":{"head":"0eca8988","baseline_advanced":false,"scope":"Smoke cleanup-off worker-store release and next-class isolation","liveRerun":false,"previousLiveRun":"84d8a059-8752-4c10-ad14-6fff968de580","previousLiveResult":{"passed":7,"failed":0,"skipped":6,"branchStatus":"RECOVERY_REQUIRED"},"offlineFocusedTests":34,"mavenCiTests":1759,"mavenCiFailures":0,"pythonChecks":true,"nodeTests":31,"spotless":true,"maintainability":0},
+  "smokeOptionalCleanup_20261225":{"head":"0eca8988","baseline_advanced":false,"scope":"Smoke optional technical cleanup","defaultCleanup":true,"liveRun":true,"liveRunId":"84d8a059-8752-4c10-ad14-6fff968de580","liveEnvironment":"Cloud Demo","cleanupEnabled":false,"livePassed":7,"liveFailed":0,"liveSkipped":6,"liveBranchStatus":"RECOVERY_REQUIRED","githubDispatch":false,"offlineFocusedTests":45,"mavenCiTests":1757,"mavenCiFailures":0,"studioBuild":true,"pythonChecks":true,"nodeTests":31,"spotless":true,"maintainability":0},
+  "publicActivityCatalogFollowup_20261225":{"head":"0eca8988","baseline_advanced":false,"catalog":1619,"restored":["ERP-1406","ERP-1408","ERP-1444","ERP-1445","ERP-1446","ERP-1447","ERP-1485","ERP-1486","ERP-1487","ERP-1490","ERP-1491","ERP-1492","ERP-1493","ERP-1494","ERP-1495","ERP-1496","ERP-1497","ERP-1498","ERP-1499","ERP-1500","ERP-1501","ERP-1502","ERP-1503","ERP-1504","ERP-1505","ERP-1506","ERP-1507","ERP-1508","ERP-1509","ERP-1510","ERP-1511","ERP-1512","ERP-1513","ERP-1514","ERP-1515","ERP-1516","ERP-1517","ERP-1518","ERP-1519","ERP-1520","ERP-1521","ERP-1522","ERP-1523","ERP-1524","ERP-1525","ERP-1526","ERP-1527","ERP-1528","ERP-1533","ERP-1534","ERP-1535","ERP-1536","ERP-1537","ERP-1538","ERP-1539","ERP-1540","ERP-1541","ERP-1542","ERP-1546","ERP-1550","ERP-1573","ERP-1574","ERP-1575","ERP-1653","ERP-1654","ERP-1655","ERP-1656","ERP-1657","ERP-1658","ERP-1659","ERP-1660","ERP-1661"],"added":["ERP-1809","ERP-1810"],"mappedExisting":["ERP-1760","ERP-1762","ERP-1713","ERP-1714","ERP-1716","ERP-1717"],"manualOnlyUnchanged":["ERP-1715"],"deferredUnchanged":["تقرير عمولات الاصناف للمندوبين","تقرير العمولات الإجمالي للمندوب"],"leftUnchanged":["ERP-1558..ERP-1572","ERP-1543..ERP-1545","ERP-1547..ERP-1549","ERP-1551"],"manualExecuted":false,"fullSuiteRebuild":false,"liveRun":false,"output":"outputs/erp-manual-20261102"},
+  "publicActivityAutomation_20261224":{"head":"0eca8988","baseline_advanced":false,"mappedExisting":["ERP-1363","ERP-1364","ERP-1365","ERP-1386","ERP-1387","ERP-1404","ERP-1407","ERP-1412","ERP-1413","ERP-1414","ERP-1433","ERP-1434","ERP-1435","ERP-1436","ERP-1450","ERP-1451","ERP-1452","ERP-1457","ERP-1458","ERP-1459","ERP-1488","ERP-1489","ERP-1529","ERP-1530","ERP-1531","ERP-1532"],"addedMethods":[],"duplicateCreated":false,"liveRun":false,"manualExecuted":false,"sharing":"existing exclusive classes; worker-store and independent allowlists unchanged"},
+  "publicActivityManual_20261224":{"head":"0eca8988","baseline_advanced":false,"catalog":1545,"restored":["ERP-1363","ERP-1364","ERP-1365","ERP-1386","ERP-1387","ERP-1404","ERP-1407","ERP-1412","ERP-1413","ERP-1414","ERP-1433","ERP-1434","ERP-1435","ERP-1436","ERP-1450","ERP-1451","ERP-1452","ERP-1457","ERP-1458","ERP-1459","ERP-1488","ERP-1489","ERP-1529","ERP-1530","ERP-1531","ERP-1532"],"unreservedUnchanged":["Invoice.SalesDashboardContentTest#sortNetKeepsDashboardRowsIntact","Invoice.SalesDashboardContentTest#refreshKeepsSingleSalesChartAndValues"],"deferredUnchanged":["تقرير عمولات الاصناف للمندوبين","تقرير العمولات الإجمالي للمندوب"],"manualExecuted":false,"fullSuiteRebuild":false,"output":"outputs/erp-manual-20261102"},
+  "publicRemainderUiScan_20261224":{"head":"0eca8988","baseline_advanced":false,"environment":"Cloud Demo","activity":"PUBLIC","branchId":"1566ec4cb8a6c488","sessions":["6e6d7975-db3e-422c-97c4-7b1893cebc4f","d0fada99-a3b0-4b7a-851b-27ec0c12d68a"],"scope":"remainder","screensOpened":57,"skippedAlreadyScanned":["invoice/new","invoice-list","quotation/new","sales-order/new","underReview/new","return-sales/new","point-of-sale","sales-dashboard","sales-reports","bulk-invoices","purch-invoice-list","purch-invoice/new","purchase-dashboard","purchase-reports","purchOrder/new","return-purch/new"],"publicScreensInSalesReport":67,"directRoutes":["analytical-reports"],"unresolved":["analytical-reports"],"uniqueLocators":true,"cleanup":"none","output":"outputs/ui-sales/sales.html","log":"target/ui/public-remainder-20261224.log"},
+  "activityReportLive_20261224":{"head":"0eca8988","baseline_advanced":false,"environment":"Cloud Demo","cleanup":"none","manualExecuted":false,"public":{"branch":"post-login Public","passed":["ERP-1801","ERP-1802","ERP-1803","ERP-1804","ERP-1805","ERP-1808"],"skipped":["ERP-1806","ERP-1807"]},"notRun":{"ERP-1806":"Restaurant reference and retained branches could not be selected; held branches were not recovered","ERP-1807":"Concrete reference could not be selected; retained Cloud branches remain BRANCH_HOLD","analyticalContent":["ERP-1442","ERP-1443","ERP-1448","ERP-1449","ERP-1455","ERP-1456"]},"observations":{"concreteMenu":false,"directConcreteReports":"#/concrete-reports with car, driver, project and reservation tabs","analyticalReports":"redirected to #"},"carShowroomSelect":"passed on preserved branch 6699cb08b58e1a2d","evidence":"target/activity-report-cases-20261224"},
+  "activityReportAutomation_20261224":{"head":"0eca8988","baseline_advanced":false,"class":"CoverageTest.ActivityReportCatalogueTest","added":["ERP-1801","ERP-1802","ERP-1803","ERP-1804","ERP-1805","ERP-1806","ERP-1807","ERP-1808"],"restoredAutomationUnchanged":["ERP-1442","ERP-1443","ERP-1448","ERP-1449","ERP-1455","ERP-1456"],"liveRun":false,"manualExecuted":false,"sharing":"existing exclusive class; worker-store and independent allowlists unchanged","limit":"ERP-1801 records the current activity only; five-activity comparison remains the scan or a later authorized per-activity run"},
+  "activityReportManual_20261224":{"head":"0eca8988","baseline_advanced":false,"catalog":1519,"added":["ERP-1801","ERP-1802","ERP-1803","ERP-1804","ERP-1805","ERP-1806","ERP-1807","ERP-1808"],"restored":["ERP-1442","ERP-1443","ERP-1448","ERP-1449","ERP-1455","ERP-1456"],"deferredUnchanged":["تقرير عمولات الاصناف للمندوبين","تقرير العمولات الإجمالي للمندوب"],"manualExecuted":false,"fullSuiteRebuild":false,"output":"outputs/erp-manual-20261102"},
+  "activityReportScan_20261224":{"head":"0eca8988","baseline_advanced":false,"environment":"Cloud Demo","scope":"reports","activities":["PUBLIC","RESTAURANT","CONSTRUCTION","CONCRETE","CAR_SHOWROOM"],"sessions":{"PUBLIC":["23ad9631-3e24-4adb-97e7-4efcd56772e6","278a4225-e569-41ee-aaed-08df35568c1b"],"RESTAURANT":["998fe76e-359f-4c79-a8e4-1485768b4caf","26153d8e-2187-40b0-8df7-2e994b0cfb51"],"CONSTRUCTION":["d5683c60-7f7b-4748-ad47-d74d5db51701","f39b3e20-9422-4072-922c-05d0f7706b69"],"CONCRETE":["e4673779-3840-41b4-ad6c-53000321757b","dc630261-c543-4e3d-99d1-194a75e7fd1f"],"CAR_SHOWROOM":["4bd7ef6a-a85b-4f03-b92b-31e6ddf8c828","d2178803-76df-4a90-a9bf-8c66b7abfa6c"]},"reportTabs":78,"sharedTitles":true,"menuDifference":"Concrete alone showed concrete-reports and analytical-concrete-reports menu links","analyticalConcrete":"page opened with no tabs or preview buttons","ownedCleanup":{"RESTAURANT":"DELETED","CONSTRUCTION":"DELETED","CONCRETE":"DELETED"},"carShowroomBranch":"6699cb08b58e1a2d","publicBranch":"1566ec4cb8a6c488","contentVerified":false,"output":"outputs/ui-reports/reports.html"},
+  "carShowroomNewCasesLive_20261224":{"head":"0eca8988","baseline_advanced":false,"environment":"Cloud Demo","profile":"business-883f9020de0b14a8","branchId":"6699cb08b58e1a2d","cleanup":"preserved","manualExecuted":false,"invocations":{"passed":8,"failed":1},"passed":["CS-DOC-003","CS-POS-001","CS-DOC-004 addition/exchange/manufacturing","CS-MENU-002 recorded cars link absent","CS-RPT-002 recorded purchase and balance tabs absent"],"failed":{"CS-CARS-002":"automation: input[name=code] not displayed immediately after جديد; failure screenshot shows the cars form and code field"},"teardown":"CarShowroomDocumentColumnsTest driver server shutdown timeout after the cases","evidence":"target/carshowroom-new-cases-20261224"},
+  "carShowroomAutomation_20261224":{"head":"0eca8988","baseline_advanced":false,"added":["CS-DOC-003","CS-CARS-002","CS-MENU-002","CS-RPT-002","CS-POS-001","CS-DOC-004"],"liveRun":false,"manualExecuted":false,"sharing":"existing exclusive classes; worker-store allowlist unchanged"},
+  "carShowroomManual_20261224":{"head":"0eca8988","baseline_advanced":false,"catalog":1505,"showroom":63,"added":["CS-DOC-003","CS-CARS-002","CS-MENU-002","CS-RPT-002","CS-POS-001","CS-DOC-004","ERP-1793..ERP-1800"],"restored":"ERP-1366..ERP-1463","manualExecuted":false,"output":"outputs/erp-manual-20261102"},
+  "carShowroomUiScan_20261224":{"head":"0eca8988","baseline_advanced":false,"environment":"Cloud Demo","activity":"CAR_SHOWROOM","profile":"business-883f9020de0b14a8","branchId":"6699cb08b58e1a2d","policies":{"discount":"Transaction","tax":"NetBased","stocktaking":"Periodic"},"sessions":["312f2c85-8185-4de6-81d0-085f7a9ab635","074afaf1-5ce5-47ef-b559-2742244c563a"],"screens":76,"directRoutes":["cars-types","taxs","cars"],"uniqueLocators":true,"cleanup":"preserved","output":"outputs/ui-sales/sales.html","evidence":"target/ui/car-showroom/a6fbb19c-dc15-4e9c-a538-4ea9fce650d0"},
+  "inventoryConversionFollowup_20261223":{"head":"0eca8988","baseline_advanced":false,"environment":"Cloud Demo","activity":"Public","branches":["INVCONV-1223-Y","INVCONV-1223-YC"],"comparedWith":["INVCONV-1223-S4","INVCONV-1223-C","INVCONV-1223-M"],"mainBranchUnchanged":"Periodic","report":"INVCONV_Conversion_Followup_Report_AR.html","matchedControlledBalances":true,"exchangePosting":"NoTransactionsToPost on Y and YC","fiscalYearClose":"not executed","cleanup":"preserved","untestedReports":"listed in the follow-up report"},
+  "inventoryConversionLive_20261223":{"head":"0eca8988","baseline_advanced":false,"environment":"Cloud Demo","activity":"Public","branches":["INVCONV-1223-S1","INVCONV-1223-S2","INVCONV-1223-S3","INVCONV-1223-S4","INVCONV-1223-S5"],"mainBranchUnchanged":"Periodic","report":"INVCONV_Inventory_Conversion_Report_AR.html","fiscalYearClose":"not executed","cleanup":"preserved"},
   "concreteScope_20261222":{"manualReviewMethods":26,"inheritedAlreadyCovered":23,"allureDescriptions":52,"regressionMethods":1562,"baseline_advanced":false,"liveRun":false},
   "sourceSync_20261222":{"localHead":"b8159189","upstreamMain":"da682bfb","baseline_advanced":false,"liveRun":false},
   "blockManual_20261222":{"head":"b8159189","baseline_advanced":false,"added":10,"catalog":1458,"manualExecuted":false},

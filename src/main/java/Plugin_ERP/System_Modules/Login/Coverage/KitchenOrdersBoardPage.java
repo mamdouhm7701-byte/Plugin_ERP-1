@@ -81,12 +81,28 @@ public final class KitchenOrdersBoardPage {
     public boolean cardShowsLabel(String code, String itemName, String key) {
         guard.verify(driver);
         var match = visibleCard(driver, card(code, itemName));
-        return match != null && match.getText().contains(label(key));
+        return match != null
+                && match.findElements(By.xpath(typeLabel(label(key)))).stream()
+                        .anyMatch(WebElement::isDisplayed);
+    }
+
+    static String typeLabel(String text) {
+        return ".//span[parent::p[contains(concat(' ',normalize-space(@class),' '),' card-header-title ')]"
+                + " or contains(concat(' ',normalize-space(@class),' '),' orders-modern__inv-type ')]"
+                + "[normalize-space(.)="
+                + ScreenPage.literal(text)
+                + "]";
     }
 
     public void requireLabel(String code, String itemName, String key) {
-        ready.withMessage("Owned kitchen card is missing " + key)
-                .until(d -> cardShowsLabel(code, itemName, key));
+        requireCard(code, itemName);
+        if (!cardShowsLabel(code, itemName, key))
+            throw new AssertionError(
+                    "بطاقة طلب المطبخ رقم "
+                            + code
+                            + " ظاهرة ولكن عنوانها لا يعرض نوع الطلب «"
+                            + label(key)
+                            + "»");
     }
 
     public boolean cardShowsNotes(String code, String itemName, String notes) {
@@ -225,14 +241,20 @@ public final class KitchenOrdersBoardPage {
 
     public void searchCompleted(String term) {
         guard.verify(driver);
-        String placeholder = label("search");
-        Plugin_ERP.Util.SearchInput.submit(
-                driver,
-                By.xpath(
-                        "//*[contains(@class,'modal') and contains(@class,'show')]//input[@placeholder="
-                                + ScreenPage.literal(placeholder)
-                                + "]"),
-                term == null ? "" : term);
+        var search = By.cssSelector(".modal.show input[placeholder='" + label("search") + "']");
+        var fields = driver.findElements(search);
+        if (!fields.isEmpty()
+                && fields.stream().noneMatch(WebElement::isDisplayed)
+                && fields.stream()
+                        .allMatch(
+                                field ->
+                                        !field.findElements(
+                                                        By.xpath(
+                                                                "./ancestor::*[contains(concat(' ',normalize-space(@class),' '),' d-none ')]"))
+                                                .isEmpty()))
+            throw new AssertionError(
+                    "حقل البحث موجود لكن شريط البحث مخفي في نافذة الفواتير المكتملة (d-none)");
+        Plugin_ERP.Util.SearchInput.submit(driver, search, term == null ? "" : term);
         screen.settled();
     }
 

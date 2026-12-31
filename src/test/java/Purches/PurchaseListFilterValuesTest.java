@@ -112,8 +112,13 @@ public final class PurchaseListFilterValuesTest extends PurchaseScenarioTest {
 
     @DataProvider
     public Object[][] typeFilters() {
-        return Arrays.stream(TypeFilter.values())
-                .map(value -> new Object[] {value})
+        Object[][] all =
+                Arrays.stream(TypeFilter.values())
+                        .map(value -> new Object[] {value})
+                        .toArray(Object[][]::new);
+        if (!Plugin_ERP.Util.HesbaProduct.active()) return all;
+        return java.util.Arrays.stream(all)
+                .filter(row -> row[0] != TypeFilter.ORDER)
                 .toArray(Object[][]::new);
     }
 

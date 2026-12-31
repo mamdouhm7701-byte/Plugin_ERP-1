@@ -13,6 +13,56 @@ import org.testng.annotations.Test;
 
 public final class KitchenOrdersBoardContractTest {
     @Test
+    public void onlyVisibleTypePositionsCanSupplyTheKitchenHeaderText() {
+        var cards =
+                Jsoup.parse(
+                        """
+                <div class="card"><p class="card-header-title m-auto"> </p>
+                  <p><span>خارجية</span></p><p class="text-danger">- توصيل</p>
+                </div>
+                <div class="card"><p class="card-header-title m-auto"><span> خارجية </span></p></div>
+                <article><span class="orders-modern__inv-type orders-modern__inv-type--delivery"> توصيل </span></article>
+                """);
+        var external = KitchenOrdersBoardPage.typeLabel("خارجية");
+        var delivery = KitchenOrdersBoardPage.typeLabel("توصيل");
+        var blank = cards.selectFirst(".card");
+        Assert.assertTrue(blank.selectXpath(external).isEmpty());
+        Assert.assertTrue(blank.selectXpath(delivery).isEmpty());
+        Assert.assertEquals(cards.select(".card").last().selectXpath(external).size(), 1);
+        Assert.assertEquals(cards.selectFirst("article").selectXpath(delivery).size(), 1);
+        Assert.assertTrue(cards.selectFirst("article").selectXpath(external).isEmpty());
+    }
+
+    @Test
+    public void hiddenCompletedSearchFailsWithoutTypingIntoTheHiddenInput() {
+        var field =
+                (WebElement)
+                        Proxy.newProxyInstance(
+                                getClass().getClassLoader(),
+                                new Class<?>[] {WebElement.class},
+                                (proxy, method, args) -> {
+                                    if (method.getName().equals("isDisplayed")) return false;
+                                    Assert.assertEquals(method.getName(), "findElements");
+                                    Assert.assertTrue(args[0].toString().contains("d-none"));
+                                    return List.of(proxy);
+                                });
+        var driver =
+                (WebDriver)
+                        Proxy.newProxyInstance(
+                                getClass().getClassLoader(),
+                                new Class<?>[] {WebDriver.class, JavascriptExecutor.class},
+                                (proxy, method, args) -> {
+                                    if (method.getName().equals("executeScript")) return "بحث ....";
+                                    Assert.assertEquals(method.getName(), "findElements");
+                                    Assert.assertTrue(args[0].toString().contains(".modal.show"));
+                                    return List.of(field);
+                                });
+        var board = new KitchenOrdersBoardPage(driver);
+        var failure = Assert.expectThrows(AssertionError.class, () -> board.searchCompleted("15"));
+        Assert.assertTrue(failure.getMessage().contains("d-none"));
+    }
+
+    @Test
     public void ownedCardRequiresBothInvoiceCodeAndItemName() {
         String xpath = KitchenOrdersBoardPage.cardXpath("15", "QA-SP-owned");
         Assert.assertTrue(xpath.contains("# 15"));

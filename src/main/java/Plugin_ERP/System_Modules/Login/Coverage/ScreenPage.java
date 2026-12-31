@@ -47,14 +47,13 @@ public class ScreenPage {
                 .equals(destination.replaceAll("/+$", ""))) {
             // Remount through a real SPA route. A full reload races application/branch hydration.
             boolean tables = route.replaceAll("^/+|/+$", "").equals("tables");
-            open(tables ? "accountGroups" : "tables", tables ? "مجموعات الحسابات" : "الطاولات");
+            // Hesba hides account groups, so it remounts through units instead.
+            if (tables && Plugin_ERP.Util.HesbaProduct.active()) open("units", "الوحدات");
+            else
+                open(tables ? "accountGroups" : "tables", tables ? "مجموعات الحسابات" : "الطاولات");
             driver.get(destination);
         } else driver.get(destination);
-        ready.until(
-                d ->
-                        d.findElements(By.cssSelector("h4.content-header-title")).stream()
-                                .anyMatch(
-                                        e -> e.isDisplayed() && e.getText().trim().equals(title)));
+        ready.until(d -> Plugin_ERP.Util.HesbaProduct.showsTitle(d, title));
         // The breadcrumb updates before the asynchronous route component is mounted.
         // Read router readiness so "New" cannot target the previous screen's button.
         new WebDriverWait(driver, Duration.ofSeconds(30))

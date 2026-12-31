@@ -20,7 +20,7 @@ final class StudioGitHubRun {
     private String checkedRepository = "", checkedBranch = "";
     private String phase = "idle", current = "", error = "", url = "", updatedAt = "";
     private boolean active, uncertain;
-    private boolean supportsRunOptions, supportsRetention;
+    private boolean supportsRunOptions, supportsRetention, supportsProduct;
     private String suitePath = "";
     private Boolean cleanupEnabled;
     private DesktopGitHubClient.Receipt receipt;
@@ -54,6 +54,7 @@ final class StudioGitHubRun {
             checkedBranch = branch;
             supportsRunOptions = connection.runOptions();
             supportsRetention = connection.retention();
+            supportsProduct = connection.product();
         }
         return new JSONObject()
                 .put("user", connection.user())
@@ -97,6 +98,9 @@ final class StudioGitHubRun {
         if (!request.repository().equals(checkedRepository)
                 || !request.branch().equals(checkedBranch))
             throw new IllegalArgumentException("تحقق من المستودع والفرع قبل البداية");
+        if (request.hesba() && !supportsProduct)
+            throw new IllegalArgumentException(
+                    "الفرع ده مش بيدعم حسبة. اختار فرع فيه اختيار النظام في erp-live.yml واتحقق تاني.");
         if ((request.sendMail() || request.recordVideo()) && !supportsRunOptions)
             throw new IllegalArgumentException(
                     "الفرع محتاج نسخة erp-live.yml الجديدة عشان البريد والفيديو. ارفع التعديل"

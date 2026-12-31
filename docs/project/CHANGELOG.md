@@ -1,14 +1,92 @@
 # Project knowledge changelog
 
+### 2026-12-30 — Azure 8637 block completion
+
+Test results: Public 6/6, Concrete 6/6, block 5/6 (18 executions, 17 passed). The block default-destination case (ERP-1467, task 8666) fails: the destination type stayed empty on a loaded form in 2 of 4 observations. Mix fields (ERP-1792) and missing-customer rejection (ERP-1466) pass. The rejection check now selects customers explicitly and expects the field message «العملاء مطلوب»; the earlier «يجب اختيار عميل» expectation did not match the screen. The default case creates its warehouse before opening the form. Evidence: docs/testing/evidence/block-default-8666-20261230.png. Nothing was written to Azure.
+
+### 2026-12-30 — Azure 8653
+
+Visit 4 completed on Test with 18 passes and 24 failures. Updated the receipt permission and rejection checks locally. All 29 focused offline tests passed. Paused before further live work at the owner's request.
+
+Added six manual cases, Arabic report descriptions, a scoped TestNG review and closed-period handling in the owned branch settings journal. Verified the sales roles and inclusive dates across two runs following an initial setup failure. Test connectivity interrupted qualification of the remaining five modules. See [test coverage](TEST_COVERAGE.md). The historical baseline is unchanged.
+
+### 2026-12-30 — Azure 8633 failed-case replay
+
+The free-lock check and the original failed-method selection limited Test/TestURL to ERP-1980, ERP-1983 and ERP-1984. All three passed on one fresh retained Concrete branch. The branch ownership record and branch-cleanup.json agree on retention. Updated the Arabic result badges while preserving the original outcomes. No test changes or baseline movement.
+
+### 2026-12-30 — Azure 8633
+
+Added six Arabic car maintenance cases and a Concrete-only Selenium suite, with date/time selection, checked-state persistence, month boundaries, editing, incomplete input, isolation and limited car access. Preserved the first live result (3 passed, 3 test failures, 0 skipped) and retained the branch and data. No successful second launch. Focused contracts passed 16/16. Python and Node workflow checks passed. Full local CI was interrupted on stop. See TEST_COVERAGE.md. No baseline movement.
+
+2026-12-30 — [Reservation filters 8630](TEST_COVERAGE.md#concrete-reservation-delivery-8630) adds automation for 08 through 11, including explicit request and report checks. The screen, Concrete All and Regression selections include all 11. The focused selection passed all four cases on Test in visit-05. The branch was retained. All eleven IDs now have passing evidence across visits 04 and 05.
+
+2026-12-30 — [Concrete delivery tracking 8630](TEST_COVERAGE.md#concrete-reservation-delivery-8630) adds 11 Arabic manual cases and 7 exclusive automated cases to the screen, Concrete and regression selections. After the owner confirmed that both dates belong on the form, CR-8630-01 now verifies independent expiry and delivery persistence. The manual ID survives the method rename. All seven cases passed on Test in visit-04 with the branch retained.
+
+2026-12-30 — Repaired E2E supply-chain item selection, POS and restaurant draft preparation, exact stock readback and treasury save-and-print matching. Added tenant-specific GitHub HR origin configuration and offline checks. All 20 selected invocations passed in the [local replay](TEST_COVERAGE.md#restaurant-e2e-replay-of-github-run-52806645532). No remote changes.
+
+2026-12-30 — Recorded the isolated Test restaurant verification on dbfd7bfe. Captured the exact type strings from the board, empty type headers, and the hidden completed search control. The [frontend handoff](../testing/KITCHEN_BOARD_FRONTEND.md) now distinguishes live evidence from the retained renderer.
+
+2026-12-30 — Reviewed Test kitchen run 52750514745 on ef21f808. Added one guarded reopen for a new empty table draft missing both defaults after confirming the branch store and customer. No retry is permitted after a save attempt. Two focused offline contracts passed. See the [frontend handoff](../testing/KITCHEN_BOARD_FRONTEND.md) for the hidden search and blank type header.
+
+2026-12-30 — Corrected the kitchen draft regression in 39018257 identified by [run 52746434117](TEST_COVERAGE.md#kitchen-draft-regression-on-2026-12-30). Internal orders can inherit the line store at hold time. Verify the actual submitted store after recording the save. Two focused offline checks passed.
+
+2026-12-30 — Reviewed the five kitchen failures from run 52738355434 on main@406ce08b. Scoped completion to the active checkbox on the identified card, checked draft and line stores before hold, and surfaced rejected holds without resubmission. Type assertions check the header. A hidden completed-search toolbar now produces a specific failure. Five new offline contracts passed. See [kitchen evidence](TEST_COVERAGE.md#kitchen-board-follow-up-on-2026-12-30) for application gaps.
+
 2026-12-30 — Corrected the kitchen notes case after the owner identified the item note in the screenshot. Enter a distinct line note, check the submitted line and kitchen data, and match the displayed note below that item in both layouts. Retained the test method ID and updated its Allure steps.
 
 2026-12-30 — Kitchen board automation after GitHub run 52535203497. Internal orders use table hold. External and delivery orders use the owned payment method with open-order readback. Restaurant catalog selection handles a lost category before adding the item. Board checks and completion reveal horizontally clipped cards. Completed invoice lookup and reopening match the exact code column. Updated the four affected Allure instructions and added offline regression checks.
 
 2026-12-29 — Fixed combined ERP screen retention after GitHub run 52526129538 rejected three kitchen XML paths before dispatching tests. Studio accepts the same pipe-separated paths for local and GitHub runs. Added offline regression coverage for planning, cleanup defaults, retention, duplicate paths and invalid combinations.
 
+2026-12-29 — Ordinary Test branch review. Extended the Arabic manual catalogue, added retained-only TestNG selections for the five ERP activities and a standalone Arabic review page. Matched the cost policy to the selected label and stored form code even when the field has no visible search input. Added case descriptions for the eight review methods. All 1,777 Maven CI tests and Spotless passed in a separate local Windows build. Nine Python checks and 31 Node tests passed. No hosted CI was triggered.
+
+2026-12-31 The ERP live GitHub workflow accepts a `product` input (Plugin or Hesba). Hesba reads `ERP_HESBA_URL`, `ERP_HESBA_USERNAME`, `ERP_HESBA_PASSWORD` and the optional `ERP_HESBA_HR_WORKSPACE_URL` from the selected `Test` or `Cloud` environment, derives the `HesbaTestURL`/`Hesba` target itself, and requires direct sales and purchases. Studio dispatches Hesba only to a branch whose workflow has this input. Offline contracts only; no Hesba run was triggered on GitHub.
+
+2026-12-29 Three independent Plugin Test / Public HR home navigation runs passed both cases each. The three owned branches were retained as requested. No live run reproduced the entry stall or exercised the recovery click. See hrLiveNavigation_20261229 in SYNC_STATE.json.
+
+2026-12-28 Extended HR startup recovery to cover a click that opens no window, a disappearing popup and a stalled same-tab handoff. Added offline browser simulations in HrWorkspaceEntryTest. Existing origin, branch and fixture checks remain in force.
+
+2026-12-28 Added Hesba product scope. A run whose URL is on hesbaksa.com omits the cases listed in `src/test/resources/suites/hesba-hidden.json` and records them as not applicable. Studio has a Plugin/Hesba choice and a `HesbaTestURL` test target. A live Smoke on the Hesba test host with cleanup disabled then exposed two Hesba UI differences, now handled: the home dashboard greets the user instead of carrying the home page title, and screens render no `content-header-title` (`ScreenPage.open` relies on route readiness there). The first full round stopped at the licensed store limit; after the limit was raised, and after the Hesba POS "invoice details" switch (no icon, different input markup) was handled, the Smoke finished with all 11 ERP cases passed. The 2 HR companion cases did not run because the Hesba test tenant is not subscribed to HR. Branches and data were retained.
+
 2026-12-27 Enabled optional retention for the isolated Cost V2 catalog and supported GitHub suites, including secondary branch isolation.
 
 2026-12-27 Added optional owned fixture retention in Studio and GitHub Actions. Improved HR branch selection, worker-store isolation and retention reporting. The exchange-order read-only comparison matched the two original journals in about five seconds.
+
+2026-12-27 Extended optional cleanup to all visible local Studio suites. Preserved HR records and journals when disabled. The catalog contract checks default, disabled and explicitly enabled cleanup without running any selected suite.
+
+2026-12-26 Removed the separate wheel and pointer actions from HR branch selection. Added offline coverage for hidden, unique and ambiguous branch options. The previous Demo run and its recovery records remain unchanged.
+
+2026-12-25 Fixed Smoke cleanup-off so retained worker-store journals no longer fail class release or block the next class. The next class opens a fresh store scope, leftover stores stay on the run branch, and end-of-run retention can finish as `RETAINED_BY_USER`. Cleanup-on reuse is unchanged. Focused offline tests passed 34/0; local Maven CI `-Pci verify` passed 1759 tests with 0 failures. The earlier Cloud/Demo live Smoke with cleanup off was not rerun. Baseline was not advanced.
+
+2026-12-25 Added optional Smoke-only cleanup. Studio local Smoke defaults `Clean up test data` on. Turning it off keeps owned fixtures, worker stores and the run branch, records `RETAINED_BY_USER`, and still closes browsers, releases locks and writes reports. Other levels ignore the setting. Offline contracts cover default cleanup, Smoke on/off, Sanity isolation, stop-only interruption and retained-branch hold rules. Local Maven CI `-Pci verify` passed 1757 tests with 0 failures; Spotless and maintainability checks passed. No live Smoke run. Baseline was not advanced.
+
+2026-12-25 Restored 72 reserved Public catalogue rows omitted from the 1,545 snapshot and added ERP-1809 and ERP-1810 for sales-dashboard sort and refresh. Mapped existing automation onto ERP-1760, ERP-1762, ERP-1713, ERP-1714, ERP-1716 and ERP-1717. ERP-1715 stays manual-only. Catalogue is 1,619 cases, all still not manually executed. A full suite rebuild was not used. No live suite was run. Baseline was not advanced.
+
+2026-12-24 Compared the 26 restored Public manual rows with existing automation. All 26 already have source methods, module suites, regression includes and catalog.json entries. No duplicate class or method was added, no suite sharing was changed, and no live suite was run. Manual cases remain unexecuted. Baseline was not advanced.
+
+2026-12-24 Compared the Public remainder UI scan with the Arabic manual catalogue. Existing cases were kept. Restored 26 reserved rows omitted from the 1,519 snapshot for home, branch/user/sales dashboards, company settings, subscription data, branch settings and closing-voucher preview. No new ID was added after ERP-1808. Catalogue is 1,545 cases, all still not manually executed. A full suite rebuild was not used. Scanner observations were not treated as execution. Baseline was not advanced.
+
+2026-12-24 Cloud Demo Public remainder UI scan on post-login branch 1566ec4cb8a6c488. Two read-only sessions opened 57 previously unscanned screens from home and basic data through warehouse, finance, accounts, settings and remaining report catalogues. The ten earlier Public sales screens and six purchase screens were skipped. `#/analytical-reports` had no menu link and redirected. Settled locators were unique; the Public report now has 67 screens. Existing data was not cleaned. Reports: outputs/ui-sales/sales.html. Baseline was not advanced.
+
+2026-12-24 Live Cloud Demo run of the eight activity-report recording methods, without creating or deleting branches or business data. On the post-login Public branch, ERP-1801, ERP-1802, ERP-1803, ERP-1804, ERP-1805 and ERP-1808 passed as recordings; ERP-1806 and ERP-1807 skipped because that branch is not Restaurant or Concrete. Public showed no concrete-report menu links. Direct `#/concrete-reports` stayed on that route and listed car, driver, customer-project and reservation tabs. `#/analytical-reports` redirected to `#` with an empty heading. Loyalty, restaurant-discount and table-QR tabs were present and were not previewed. Restaurant and Concrete reference branches, and the one clear retained Restaurant branch, could not be selected, so ERP-1806 and ERP-1807 were not run. The two retained Cloud Concrete branches remain held by pending recovery and were not reused. The preserved CarShowroom branch could still be selected and was left in place. The six analytical content methods were not run because they create owned documents. Manual cases remain unexecuted. Baseline was not advanced. Evidence: target/activity-report-cases-20261224.
+
+2026-12-24 Added offline automation for activity-report cases ERP-1801..ERP-1808 in exclusive `CoverageTest.ActivityReportCatalogueTest`. The six restored analytical rows keep their existing methods. Recording does not preview report content, and a single run does not compare five activities. No live suite was run and no manual case was marked executed. Baseline was not advanced.
+
+2026-12-24 Compared the activity report scan with the Arabic manual catalogue. Existing report cases were kept. Deferred commission reports were not added. Restored missing analytical catalogue rows ERP-1442, ERP-1443, ERP-1448, ERP-1449, ERP-1455 and ERP-1456, and added ERP-1801..ERP-1808 for scan gaps. Catalogue is 1,519 cases, all still not manually executed. A full suite rebuild was not used, so 279 currently selected methods that are absent from the 1,505 snapshot were left unchanged. Baseline was not advanced.
+
+2026-12-24 Cloud Demo activity report catalogue scan covered Public, Restaurant, Construction, Concrete and CarShowroom with two read-only sessions each. All five activities showed the same 78 report tabs. Concrete alone exposed concrete-report menu links. Direct opening still listed concrete operational tabs on the other activities. Analytical concrete reports opened with no tabs or preview buttons. Owned Restaurant, Construction and Concrete branches were deleted; the preserved CarShowroom branch was kept. Inventory: outputs/ui-reports/reports.html. Baseline was not advanced.
+
+2026-12-24 Live Cloud Demo run of only the six new CarShowroom methods on preserved branch 6699cb08b58e1a2d, without cleanup. Eight invocations passed. CS-CARS-002 failed because the code field was not detected immediately after جديد, while the failure screenshot shows that form and field. The cars menu link and the purchase/balance report tabs were recorded absent. Manual cases remain unexecuted. Baseline was not advanced. Evidence: target/carshowroom-new-cases-20261224.
+
+2026-12-24 Added offline CarShowroom automation for the six previously manual cases CS-DOC-003, CS-CARS-002, CS-MENU-002, CS-RPT-002, CS-POS-001 and CS-DOC-004. Existing showroom classes and exclusive scheduling were reused. No live suite was run and no case was marked executed. Baseline was not advanced.
+
+2026-12-24 Compared the CarShowroom UI scan with the Arabic manual package and catalogue. Existing CS cases were kept. Added CS-DOC-003, CS-CARS-002, CS-MENU-002, CS-RPT-002, CS-POS-001 and CS-DOC-004, restored reserved catalogue rows ERP-1366..ERP-1463, and added ERP-1793..ERP-1800. Catalogue is 1,505 cases, all still not manually executed. Baseline was not advanced.
+
+2026-12-24 Cloud Demo CarShowroom UI scan on isolated branch 6699cb08b58e1a2d. Two Selenium sessions covered 76 screens, including direct cars-types, taxs and cars. Settled locators were unique; 586 verified control candidates. Branch, data and settings were preserved. Reports: outputs/ui-sales/sales.html and sales.json. Baseline was not advanced.
+
+2026-12-23 Follow-up Cloud Demo conversion experiment booked matching inventory openings on INVCONV-1223-Y, unposted, converted, and reposted. Continuous journals and balances matched native continuous branch INVCONV-1223-YC for the compared documents. Exchange posting currently returned no transactions on both new branches. S4 stock difference was rechecked. Report: INVCONV_Conversion_Followup_Report_AR.html. Main branch stayed Periodic/Public. Baseline was not advanced.
+
+2026-12-23 Cloud Demo live experiment converted Public periodic branches to continuous inventory on new branches INVCONV-1223-S1 through S5 only. Main branch stayed Periodic/Public. Evidence and the Arabic client report are in INVCONV_Inventory_Conversion_Report_AR.html. Opening quantity did not create inventory GL. Conversion after posting did not rewrite historical journals. Unpost, convert, and repost rebuilt continuous journals on S4. Fiscal-year close was not executed. Analysis baseline was not advanced.
 
 2026-12-22 Documented 52 Allure scenarios. Preserved all 1,562 Regression selections and isolated 26 concrete review methods from 23 inherited methods already covered by their source suites. Extracted DOM capture and reused the manufacturing ingredient builder.
 

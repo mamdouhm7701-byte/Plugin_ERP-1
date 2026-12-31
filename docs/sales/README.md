@@ -1,5 +1,13 @@
 # Sales automation
 
+## Concrete reservations and delivery tracking (Azure 8630)
+
+Use the [eleven-case screen suite](../../src/test/resources/suites/business/concrete/concrete-reservation-delivery-testng.xml) or [only the four new filter cases](../../src/test/resources/suites/business/concrete/reviews/reservation-filters-8630-testng.xml) through the Business runner on Concrete / NetBased. The screen suite is exclusive and belongs to Concrete All and Regression. The [Arabic guide](../testing/CONCRETE_RESERVATIONS_8630_AR.html) maps the eleven IDs to automation. Cases 01 through 07 passed on Test in visit-04 and cases 08 through 11 passed separately in visit-05. Keep the requested Test setup to one worker, retained data and no mail. Other runs inherit their normal cleanup choice.
+
+Case 10 requires editable transaction dates and two open days. The captured date-range widget provides no clear action. After verifying the booking-only and combined requests, the automation reopens the form and sets the same delivery day alone. Direct in-place removal of the booking range remains a manual check.
+
+The Test client exposes `concreteReservationsReport` under `concrete-reports`. This is separate from `reservationReport` and the historical progress report. The checks use the native reservation and delivery forms, owned project and cement records, saved line and source identities, stock deltas and the displayed report row. See [coverage and limitations](../project/TEST_COVERAGE.md#concrete-reservation-delivery-8630).
+
 Run `mvn -DExecutionType=LocalHeadless -Dsurefire.suiteXmlFiles=src/test/resources/sales-testng.xml test`.
 
 The new suite covers invoice, quotation, sales order, free return, linked return, sales list, arithmetic and fixture cleanup. The original SalesInvoiceTestCases, InvoiceTest and InvoiceListTestCases entry points are also migrated to owned fixtures. Their names and data-provider signatures are retained. Equivalent compatibility cases stay outside the main suite to avoid duplicate runs; use additional/legacy/sales-compatibility-testng.xml to run them separately.
@@ -118,3 +126,23 @@ For separately authorized live work only, `SuiteSupport.UiScanCommand --owned-co
 ### 2026-12-21 Concrete block UI scan
 
 UiScanCommand --owned-concrete-block uses the existing Cloud Demo scanner lock and a temporary Concrete branch with OwnedBranchOptions. It requires explicit live authorization. The report separates Concrete with block enabled from ordinary Concrete. The exchange source picker appeared in both concrete billing forms. The exchange order showed customer and mix fields. The 83 navigation links were unchanged. No business documents were saved. A scan does not prove document behavior.
+
+For separately authorized CarShowroom work, `SuiteSupport.UiScanCommand --owned-carshowroom` creates an isolated Cloud Demo showroom branch, verifies it, runs two browser sessions under the existing lock and keeps the branch, data and settings. It opens the live menu routes plus car-colors, cars-types, taxs and cars, probes available filters, new-form dialogs, comboboxes and report tabs, then sends Escape without saving. Direct routes without a menu link are recorded. Branch identity without credentials is written under `target/ui/car-showroom`. Cleanup is not part of this command.
+
+### 2026-12-24 Public remainder UI scan
+
+`SuiteSupport.UiScanCommand --public-remainder` completes the Cloud Demo Public activity scan on the post-login Public branch. It reuses the live-menu capture used for CarShowroom, skips the ten earlier Public sales routes and the six purchase routes already scanned, and keeps existing data. Two read-only sessions cover home, basic data, warehouse, finance, accounts, settings and the remaining report catalogues. Direct `#/analytical-reports` is recorded when the menu link is absent. Rebuild `outputs/ui-sales/sales.html` with `python scripts/render_ui_scan.py`. A scan does not prove document or report-content behavior.
+
+Manual match 2026-12-24 kept existing cases and restored 26 reserved catalogue rows for Public screens that had no visible row in the 1,519 catalogue: home, branch/user/sales dashboards, company settings, subscription data, branch settings and closing-voucher preview. No new ID was added after ERP-1808. Catalogue is 1,545 cases, all still not manually executed. See [Public activity manual cases](../testing/PUBLIC_ACTIVITY_MANUAL_TEST_CASES_AR.md).
+
+Automation comparison 2026-12-24 found existing methods for all 26 restored rows in the current module suites, regression and catalog.json. No duplicate automation was added and the methods were not run.
+
+Catalogue follow-up 2026-12-25 restored 72 reserved rows omitted from the 1,545 snapshot for sales list, sales create, receipts/payments reopen, selected reports, bulk preview, transfer acceptance and customer permissions. ERP-1809 and ERP-1810 were added for sales-dashboard sort and refresh. Existing automation was mapped onto ERP-1760, ERP-1762, ERP-1713, ERP-1714, ERP-1716 and ERP-1717. ERP-1715 remains manual-only. Catalogue is 1,619 cases, all still not manually executed. No live suite was run.
+
+### 2026-12-24 Activity report catalogue scan
+
+`SuiteSupport.UiScanCommand --activity-reports` inventories report catalogues on Cloud Demo for Public, Restaurant, Construction, Concrete and CarShowroom. Public uses the post-login Public branch. CarShowroom reuses preserved branch `6699cb08b58e1a2d`. Restaurant, Construction and Concrete fall back to owned NetBased branches when the stored reference branch cannot be selected, then delete those owned branches. Each activity runs two read-only sessions. The scanner opens catalogue routes and report tabs, records filters and preview buttons, and does not click preview or save. Direct route access is recorded separately from menu presence. Rebuild `outputs/ui-reports/reports.json` and `reports.html` with `python scripts/render_activity_reports.py`. Catalogue presence does not qualify report content.
+
+Manual match 2026-12-24 kept existing report cases and added only scan gaps. Deferred commission reports were not added. Reserved analytical rows ERP-1442, ERP-1443, ERP-1448, ERP-1449, ERP-1455 and ERP-1456 were restored, and ERP-1801..ERP-1808 were added. Catalogue is 1,519 cases, all still not manually executed. See [activity report manual cases](../testing/ACTIVITY_REPORTS_MANUAL_TEST_CASES_AR.md).
+
+Offline automation 2026-12-24 maps ERP-1801..ERP-1808 to exclusive `CoverageTest.ActivityReportCatalogueTest`. The restored analytical rows keep their existing methods. The new class records the current branch only and does not preview report content. Live Cloud Demo recording on the post-login Public branch passed ERP-1801, ERP-1802, ERP-1803, ERP-1804, ERP-1805 and ERP-1808. ERP-1806 and ERP-1807 were not run because no selectable Restaurant or Concrete branch was available without creating or recovering data. Manual cases remain unexecuted.

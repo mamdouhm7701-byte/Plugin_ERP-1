@@ -21,6 +21,22 @@ public class ExchangeOrderTest extends StoreScenarioTest {
         return new ExchangeOrderPage(driver);
     }
 
+    @Test(groups = "stores", description = "ERP-1986")
+    @Story("حفظ إذن صرف للسيارة المختارة وإعادة فتحه والتحقق من الرصيد")
+    @org.testng.annotations.Parameters("vehicleBlockSystem")
+    public void vehicleIssueRetainsCarAndReducesStock(
+            @org.testng.annotations.Optional("false") boolean block) throws Exception {
+        VehicleOrderChecks.verify(this, block, false);
+    }
+
+    @Test(groups = "stores", description = "ERP-1988")
+    @Story("تقرير جهات الصرف يعرض السيارة وبند إذن الصرف")
+    @org.testng.annotations.Parameters("vehicleBlockSystem")
+    public void issueReportMatchesSelectedVehicle(
+            @org.testng.annotations.Optional("false") boolean block) throws Exception {
+        VehicleOrderChecks.verify(this, block, true);
+    }
+
     @Test(groups = "stores")
     @Story("إضافة إذن صرف باختيار الأصناف من القائمة")
     public void AddExchangeWithItemsList() {

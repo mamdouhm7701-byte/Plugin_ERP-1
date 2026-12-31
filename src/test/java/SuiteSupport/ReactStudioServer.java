@@ -157,6 +157,7 @@ public final class ReactStudioServer {
                 .put("mail", StudioReportMail.configuration())
                 .put("Cloud", BusinessRunTarget.tenants(properties, "Cloud"))
                 .put("Test", BusinessRunTarget.tenants(properties, "Test"))
+                .put("hesba", StudioSelections.hesba(properties))
                 .put(
                         "environment",
                         Objects.toString(PropertyReader.getProperty("Environment"), "Cloud"))

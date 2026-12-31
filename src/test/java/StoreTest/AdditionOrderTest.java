@@ -21,6 +21,22 @@ public class AdditionOrderTest extends StoreScenarioTest {
         return new AdditionOrderPage(driver);
     }
 
+    @Test(groups = "stores", description = "ERP-1987")
+    @Story("حفظ إذن استلام للسيارة المختارة وإعادة فتحه والتحقق من الرصيد")
+    @org.testng.annotations.Parameters("vehicleBlockSystem")
+    public void vehicleReceiptRetainsCarAndIncreasesStock(
+            @org.testng.annotations.Optional("false") boolean block) throws Exception {
+        VehicleOrderChecks.verify(this, block, false);
+    }
+
+    @Test(groups = "stores", description = "ERP-1989")
+    @Story("تقرير جهات الصرف يعرض السيارة وبند إذن الاستلام")
+    @org.testng.annotations.Parameters("vehicleBlockSystem")
+    public void receiptReportMatchesSelectedVehicle(
+            @org.testng.annotations.Optional("false") boolean block) throws Exception {
+        VehicleOrderChecks.verify(this, block, true);
+    }
+
     @Test(groups = "stores")
     @Story("إضافة إذن استلام باختيار الأصناف من القائمة")
     public void AdditionOrderTest() {

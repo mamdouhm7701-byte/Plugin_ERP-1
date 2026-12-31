@@ -9,6 +9,7 @@
     </listeners>
     <test name="Configuration, arithmetic and owned fixture recovery" preserve-order="true">
         <classes>
+            <class name="CoverageTest.BranchReviewInventoryContractTest"/>
             <class name="TestSupport.WorkerStorePoolTest"/>
             <class name="TestSupport.WorkerStoreCleanupTest"/>
             <class name="TestSupport.WorkerStoreHealthTest"/>
@@ -66,6 +67,7 @@
             <class name="SuiteSupport.XmlSuiteCatalogTest"/>
             <class name="SuiteSupport.SuiteOrganizationTest"/>
             <class name="SuiteSupport.GitHubBusinessRunTest"/>
+            <class name="SuiteSupport.HesbaApplicabilityTest"/>
             <class name="SuiteSupport.BusinessRegressionMatrixTest"/>
             <class name="SuiteSupport.WorkerResourcePolicyTest"/>
             <class name="SuiteSupport.BusinessMatrixSuiteListenerTest"/>
@@ -260,6 +262,7 @@
 <class name="StoreTest.StoreDependenciesCleanupTest"/>
 <class name="StoreTest.StoreLifecycleCleanupTest"/>
             <class name="StoreTest.StoreChoiceTest"/>
+            <class name="StoreTest.VehicleOrderContractTest"/>
             <class name="Plugin_ERP.System_Modules.Login.purches.PurchaseCalendarTest"/>
             <class name="Plugin_ERP.System_Modules.Login.purches.PurchaseDeletionTest"/>
             <class name="FinancialMovementsTest.FinancialCleanupTest"/>
@@ -295,6 +298,7 @@
       <class name="SuiteSupport.ItemBarcodeReportSuiteSelectionTest"/>
       <class name="SuiteSupport.InventoryReportSuiteSelectionTest"/>
       <class name="SuiteSupport.ReservationProgressReportSuiteSelectionTest"/>
+      <class name="Invoice.ConcreteReservationFilterContractTest"/>
       <class name="SuiteSupport.PointCustomerReportSuiteSelectionTest"/>
       <class name="SuiteSupport.RestaurantDiscountReferenceSuiteSelectionTest"/>
       <class name="SuiteSupport.CarSalesReportSuiteSelectionTest"/>

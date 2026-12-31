@@ -30,7 +30,11 @@ public final class PurchaseNetBasedDraftTest extends PurchaseScenarioTest {
 
     @DataProvider
     public Object[][] documents() {
-        return new Object[][] {{"purch-invoice"}, {"purchOrder"}, {"return-purch"}};
+        Object[][] all = new Object[][] {{"purch-invoice"}, {"purchOrder"}, {"return-purch"}};
+        if (!Plugin_ERP.Util.HesbaProduct.active()) return all;
+        return java.util.Arrays.stream(all)
+                .filter(row -> !"purchOrder".equals(row[0]))
+                .toArray(Object[][]::new);
     }
 
     @Test(dataProvider = "documents")

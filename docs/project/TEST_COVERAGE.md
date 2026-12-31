@@ -1,6 +1,124 @@
 # Test coverage and evidence
 
+### Financial period closure — Azure 8653, 2026-12-30
+
+[Six Arabic manual cases](../testing/CLOSED_PERIOD_8653_AR.html) and their [catalogue rows](../testing/manual-closed-period-8653.json) cover sales and purchase invoices, customer receipt, balanced journal voucher, addition order and stocktaking draft. Each method has seven rows. The [isolated review XML](../../src/test/resources/suites/modules/settings/reviews/closed-period-8653-testng.xml) includes only `saveRespectsClosedPeriod` and excludes inherited warehouse cases. Use the original business runner, Public activity on Test, one browser worker, retention selected, with report delivery disabled. The review is outside the default regression and Studio screen list. The manual cases have not been run by hand.
+
+Local Windows evidence is under `target/period-8653/visit-01` through `visit-03`. The first run stopped after seven sales setup errors. Sending local ISO dates resolved the rejected update. The second run passed four sales rows (interior, first day, after, administrator) and failed three before save because the branch ID was available before its settings. The revised wait checks for a loaded flag and asserts its value. In the third run the interior, fresh session, both endpoints and before passed. After and administrator were blocked at login and the branch read respectively. Five later browser setups timed out opening Test, leaving 35 rows NOT RUN. All seven sales rows have individual passing evidence across runs. No full green run or verification of other modules is claimed.
+
+The [run evidence](../testing/evidence/closed-period-8653.json) records each attempt and retention of all three branches. Local Windows Maven verification passed 1,803 offline tests. The focused build including the final wait and suite selection check passed 27 of 27. The Python and Node checks passed. No remote CI was started.
+
+Visit 4 used the original assertions and completed all 42 rows on Test. Sales passed 7/7. Purchase, receipt and voucher passed 3/7 each. Addition and stocktaking passed only the administrator row. All six administrators' saves succeeded. Of the 24 failures, 15 stopped at dispatch before verifying a rejection, one receipt permission was returned as `enableSaveCollectionWithoutAllocation`, two outside-period addition saves returned HTTP 403, and six stocktaking saves timed out clicking Save. These results do not establish a period enforcement defect. The revised code checks for specific feedback, completed rejection and no save. The 29 focused offline tests passed. No live run of that revision or additional permission review started. Paused by request with all four branches retained.
+
+### Concrete car maintenance — Azure 8633, 2026-12-30
+
+[ERP-1979–1984](../testing/CONCRETE_CAR_MAINTENANCE_8633_AR.html) map to [six native scenarios](../../src/test/java/CoverageTest/ConcreteCarMaintenanceTest.java) in the Concrete cars, Concrete module and Regression XML, plus [focused selection](../../src/test/resources/suites/business/concrete/reviews/car-maintenance-8633-testng.xml). Manual execution remains NOT RUN. Test/TestURL visit-01 used a fresh retained branch. ERP-1979, 1981 and 1982 passed. ERP-1980 and 1983 failed at the checkbox label. ERP-1984 reused the car fixture key for the operator. The revised tests use NativeCheckbox and distinct fixture keys. The next launch stopped before any test with IllegalStateException. The subsequent fresh-branch replay (visit-03) passed exactly ERP-1980, ERP-1983 and ERP-1984 with no failures, skips or configuration failures. The first three passes were excluded from replay. Both branches were retained. All six cases now have passing evidence across two executed rounds. See target/car-8633/visit-01/testng/testng-results.xml, visit-02/launch-failure.json and visit-03/testng/testng-results.xml.
+
+### Concrete reservation delivery 8630
+
+**Latest Test execution, 2026-12-30.** The [four-case selection](../../src/test/resources/suites/business/concrete/reviews/reservation-filters-8630-testng.xml) covers 08 through 11. The full screen suite now selects 11 methods. Visit-05 selected and passed 08 through 11, with zero failures, skips or configuration failures and child exit 0. TestNG lists the seven unselected methods as ignored. Visit-04 passed the other seven. Together the two runs cover 11 distinct IDs, with no single 11-case run.
+
+Local evidence in `target/story-8630/visit-05` includes the selection manifest, TestNG results and Allure attachments for 15 report previews. Reservations 1 and 2 returned after clearing the customer. Reservations 3 and 4 showed 2 and 0 delivered, respectively, and filtering by project alone returned 4. The combined dates isolated 5, and delivery alone returned 5 and 6. Looking up 7, 900001 and 7 showed the owned row, no row and the same owned row again. The registry and lifecycle record confirm retention with deletion off. All four Allure case results agree with TestNG, although 14 Allure step updates failed.
+
+| ID | New automated checks |
+| --- | --- |
+| CR-8630-08 | Compare both original bookings, select each customer alone, clear the choice and confirm both return. |
+| CR-8630-09 | Use two owned projects for one customer. Compare two delivered units against zero. Switch project, then verify the project alone after clearing the customer. |
+| CR-8630-10 | Two booking dates and a shared delivery day. Check booking alone, both ranges and delivery alone. The last query reopens the form. In-place clearing remains unverified. Requires an editable transaction date and two open days. |
+| CR-8630-11 | Find an unused number from all baseline pages, check known, missing and known again, then check the saved document and stock. |
+
+The checks compare all seven submitted filter values and read actual printed rows. Offline comparisons using three archived visit-04 reports accepted the original rows and rejected stale rows and altered quantities. These local comparisons do not establish live behavior of the new tests. The isolated Windows JDK 21 verify run passed 1,809 offline tests, with no skips, failures or errors. The earlier test totals below refer to the seven-case revision.
+
+**Earlier seven-case run, 2026-12-30.** After the owner confirmed both dates, visit-03 stopped during branch setup before executing any case. Visit-04 ran all seven methods on a fresh Concrete branch. TestNG and Allure recorded seven passes, zero failures, zero skips and no configuration failures. The child exited with code 0. The lifecycle record and branch registry confirm retention without deletion. The revised CR-8630-01 selected independent delivery and expiry dates, checked expiry after changing delivery and read both values from the stored booking. CR-8630-02 through 04 confirmed both cement paths and partial delivery. The report returned reservation 5 with 2 of 5 delivered, 7 with zero and 8 with all 5 delivered. Cases 08 through 11 were added and run separately after that revision.
+
+Local evidence is in `target/story-8630/visit-04/testng/testng-results.xml` and `visit-04/allure-results` under the same run root. Allure logged 14 step-update errors. Each of the seven cases has a passing result and a passing outer step. Detailed step updates may be incomplete. The supplementary descriptions and catalogue preserve the manual ID across the method rename. A separate build from the existing manual data retained progress and yielded 1,994 cases without description gaps. The Windows JDK 21 offline verify run passed 1,804 tests.
+
+2026-12-30, Windows Chrome on Test, Concrete / NetBased / Continuous / Transaction, one local worker with mail and cleanup off. [Story](https://dev.azure.com/maelmahdy86/PluginPlatform/_workitems/edit/8630) · [Arabic cases and results](../testing/CONCRETE_RESERVATIONS_8630_AR.html) · [screen suite](../../src/test/resources/suites/business/concrete/concrete-reservation-delivery-testng.xml) · [automation](../../src/test/java/Invoice/ConcreteReservationDeliveryTest.java).
+
+| Manual IDs | Historical evidence from the original test definition |
+| --- | --- |
+| CR-8630-01 | Failed in visits 01 and 02 under the original replacement rule. Sales → Reservations → New showed both dates. The owner subsequently confirmed this behavior. Screenshot in `target/story-8630/visit-02/allure-results/fa13095b-f765-4d22-91fd-c410bd61705f-attachment.png`. |
+| CR-8630-02/03 | Passed. An item without a fixed cement type accepts a selection. A configured item supplies its own type. Saved line IDs, delivery date and unchanged stock matched. |
+| CR-8630-04 | Passed. The delivery referenced the owned reservation, customer and item. Two units delivered reduced stock from 1000 to 998. |
+| CR-8630-05 | Passed. Five combined filters, matching saved customer/project, reservation date 2026-12-30, planned delivery 2026-12-31 and 2 of 5 delivered on the same row. Partial status describes a linked movement. |
+| CR-8630-06/07 | Passed. A single delivery day on 2027-01-01 isolated one of two bookings for the same customer, with 0 delivered. Code-only lookup returned the completed item with 5 delivered and stock 995. |
+| CR-8630-08–11 | Added after visit-04 and passed on Test in visit-05. No manual execution recorded. |
+
+Evidence under `target/story-8630/` is local. First run `visit-01` passed 3 and failed 4. Three test-side issues were corrected by identifying the two named ranges by rendered legend and the wrapped quantity heading by its header row. Second run `visit-02` passed 6 and failed 1. Both TestNG XML files show zero skips and no configuration failures. Both branch lifecycle records point to `RETAINED_BY_USER` with `deleted=false`. The round completion flag describes finalization only. No recovery or deletion was performed.
+
+The Test client bundles for reservations and concrete reports (8848 and 7458) bind expiry and delivery independently, keep the card type when present, and select `ConcreteReservationsReport-ar` for the new report. Azure displayed seven unreadable commit links and two unreadable PR links. Backend implementation and the undefined statistic remain unverified.
+
+### Vehicle destinations in warehouse orders — Azure 8637
+
+[Story with acceptance criteria and discussion](https://dev.azure.com/maelmahdy86/PluginPlatform/_workitems/edit/8637) · [Arabic case index](../testing/VEHICLE_ORDERS_8637_AR.html)
+
+| Scope | Manual IDs | Selection and limits |
+| --- | --- | --- |
+| Cars, vehicle issue and receipt, both detail report paths, drivers | ERP-1985 through ERP-1990 | `suites/modules/inventory/vehicle-orders-testng.xml` uses six methods across activities. Directory fixtures use the existing basic data owner. Orders use the warehouse owner and independent vehicles and items. |
+| Block mode | ERP-1467, ERP-1792, ERP-1466 and ERP-1986 through ERP-1989 | `suites/business/concrete/reviews/vehicle-block-orders-testng.xml` selects six methods on a fresh owned Concrete branch. The default customer and mix checks share one method. Restore the original setting after the review. |
+| Destination changes, summaries, other reports, posting, branch accounts, permissions and customer order selection | ERP-1991 through ERP-1999 | Manual checks only. Separate follow-up for the related 8685 invoice scope. Do not infer a posting result from saving an order. |
+
+### Restaurant E2E replay of GitHub run 52806645532
+
+2026-12-30 — Test, main at dbfd7bfe with local changes. GitHub attempt 1 had 45 passes, 12 failures and 3 HR skips after two failed class setups. The saved replay selected all 13 affected methods. Local Windows Chrome passed 20 invocations with zero failures, skips or configuration failures. Matching by method and data-provider arguments covered all 15 affected invocations plus five other rows of the same methods. The result covers five supply chains, three HR journeys, one POS edit, six tax boundaries, three restaurant order types, one selected tax policy and one treasury reconciliation including print.
+
+The full 51-method plan matched the GitHub selection offline. The full 60-invocation suite was not rerun. Local evidence is in `target/e2e-52806645532/visit-affected-01/testng/testng-results.xml`. Both branch records explicitly report `RETAINED_BY_USER` and `deleted=false` despite the first matrix round's generic `CLEANED` label. Hosted verification requires the trusted Test HR origin in the GitHub environment.
+
+Windows Java 21 Maven CI passed 1,777 tests with no failures or skips and completed Spotless verification on dbfd7bfe plus the 12 E2E files. See `target/e2e-52806645532/ci-gate-final.log`. The separate live replay used the local HR handoff implementation. Concurrent vehicle and closed-period edits were outside the final offline build.
+
+### Dedicated kitchen verification on dbfd7bfe
+
+2026-12-30 — Local Chrome on Test, one new retained restaurant branch, three methods selected from GitHub run 52755347847, seven excluded. All three reproduced the visible failures, none skipped. The board held string types `Delivery` (3) and `External` (4 and 6), but all three type headings were blank. The internal control card (5) displayed table 3. The completed dialog showed both invoices, yet its enabled search input was hidden by a `d-none` ancestor. Search filtering could not be exercised. Local evidence is in `target/kitchen-check-52755347847/visit-kitchen-01/kitchen-evidence.html`. The status of the owned branch was verified separately as retained.
+
+### Kitchen board on ef21f808
+
+[Test restaurant run 52750514745](https://github.com/mamdouhm7701-byte/Plugin_ERP-1/actions/runs/52750514745/job/163266020099) passed seven cases, including reopening and item notes. Three failed, none skipped. One internal draft had the owned table but no store, customer, lines, payments or save attempts. It never reached the external card assertion. The other failures were a hidden completed search field and a missing delivery label on card 15.
+
+Two focused offline contracts covered recovery of the empty draft and refusal to reset unsafe drafts. The archived capture satisfied the guard. Eight invalid capture variants were rejected. The [frontend proposal](../testing/KITCHEN_BOARD_FRONTEND.md) was checked as pure JavaScript against archived type values and search filter examples. No current application source, live replay or deployment was used.
+
+### Kitchen draft regression on 2026-12-30
+
+[ERP Test / RESTAURANT, attempt 1](https://github.com/mamdouhm7701-byte/Plugin_ERP-1/actions/runs/52746434117/job/163252236659) ran on `main@39018257`. All ten failed, none skipped. There were no configuration failures. Nine timed out in `RestaurantInvoicePage.awaitKitchenLine` before a save attempt, including the five that passed on `406ce08b`. Each draft matched the fixture table, invoice store and item and omitted the line store. The delivery-only failure still concerned the missing header label. The nine blocked cases did not reach later assertions.
+
+The revised offline contract reproduced the failure before the fix. Both targeted contracts passed after it. With no ERP traffic the corrected check accepted all nine archived drafts on the first read. The submitted-store check accepted eight saved internal orders from the prior run and rejected the payload missing its line store. These checks do not establish the cause of the earlier HTTP 500 or a successful live rerun.
+
+### Kitchen board follow-up on 2026-12-30
+
+[ERP Test / RESTAURANT, attempt 1](https://github.com/mamdouhm7701-byte/Plugin_ERP-1/actions/runs/52738355434/job/163225058538) ran on `main@406ce08b`. Five passed, five failed, none skipped. Close isolation, today's completed invoices, table filtering, hide completed and category filtering passed. The retained evidence was reviewed without executing live cases again.
+
+| Failing case | Verified evidence | Remaining verification |
+| --- | --- | --- |
+| `reopeningOwnedClosedOrderReturnsItToTheBoard` | Order 13 reopened and the balance check passed. While finishing order 14 the checkbox wait failed. Order 12 appeared checked and 14 remained unchecked. | Use one native keyboard action on the matching line and verify the persisted flag. The screenshot does not establish which event changed 12. |
+| `ownedInternalCardShowsSavedNotes` | The attempted hold included the item note and the invoice store, but omitted the line store. All 18 saved orders supplied the matching line store. One request returned HTTP 500 before a card could be checked. | Wait for the owned draft and line stores. If rejection persists, correlate the server exception with the request. The missing value is a hypothesis. |
+| `ownedInternalAndExternalOrdersStayOnSeparateCards` | Both cards were present. The external projection passed the type check. Card 12 had a blank title. | Require a visible localized external type in the header. |
+| `ownedDeliveryOrderShowsDeliveryLabelWithoutTable` | Delivery order 17 and external order 18 were saved. Both card titles were blank. | Check the listed delivery type separately and preserve the visible label and no-table requirements. |
+| `completedSearchKeepsOwnedCodeAndHidesComparison` | Both invoices appeared. The search input was inside a hidden `d-none` toolbar. | Keep export disabled. Verify that entering 15 hides 16 and clearing restores it under the same filters. |
+
+Application follow-up from retained November bundles, pending current source confirmation
+
+- In both restaurant board layouts, compare the actual list value of `restaurantInvoiceType` with the renderer. The retained templates accept lowercase text or numbers. The completed table formatter falls back to internal for unknown values. Normalize supported casing and numeric representations consistently in both places without inventing a type for unknown values.
+- The retained `g-table` hides the whole toolbar when both exports are disabled, even with `searchInput.visiable` enabled. Respect the existing search and visibility options independently of export access. The retained kitchen `refreshItems` also ignores the provider's search term. Verify the invoice code filter contract and forward and clear the term while preserving date, table and completion filters, pagination and permissions.
+- The retained hold path copies the draft store to the lines before refreshing the header store. Confirm that the current implementation resolves the branch store before assigning line stores and rejects an incomplete order before submission.
+
+Five new offline contracts passed on Java 21. These cover draft readiness, a rejected hold, scoped checkbox selection, header labels and a hidden search toolbar. No ERP retest or production change was made in this checkout.
+
 2026-12-30 — Kitchen only, Test / RESTAURANT. [Run 52535203497](https://github.com/mamdouhm7701-byte/Plugin_ERP-1/actions/runs/52535203497/job/162538608569) recorded 1 pass, 10 failures and 0 skips. Eight failures waited for a missing hold button (seven external and one delivery). One waited for an item after category selection and one for a card outside the initial viewport. The archived DOM matches a single card by saved item and code. The original request contained an invoice marker and no line note. The owner confirmed the visible note belongs to the item. The corrected case checks the submitted line, board line and visible note under the same item. The original run retained data by request. No live replay or cleanup was performed for this fix.
+
+2026-12-29 — Test-only presentation and reproduction
+
+The sanitized facts are in [the Test evidence file](../testing/evidence/test-branch-review-20261229.json). All ten accessible branches were read at the last inventory. Six belonged to this review. Their eight requested settings matched and the previously observed branch's recorded options were unchanged. Native runs produced 171 passes, two failed cost display checks and no skips. The concrete run also reported a driver shutdown timeout outside the 31 successful cases. Retention was confirmed for all six branches. After correcting the selector, separate read-only checks on the two initially affected branches passed before and after refresh. No original outcomes were overwritten.
+
+* `scripts/render_test_branch_review.py` takes the canonical `cases.json`, the HTML destination, `--manual-output` for the ERP-only JSON and `--evidence` for the sanitized run facts. The presentation copy adapts 104 legacy ERP environment preconditions. It preserves the original IDs, references and execution statuses. HR is outside the ERP export.
+* Six Test branch runs covered all five activity codes and every launcher field value, including both additional-tax settings on restaurants. This was a selection of six out of 576 valid configurations. The complete matrix was checked locally at the launcher boundary. The review does not establish document posting, valuation, permissions or report totals across all combinations.
+* The independent 71-case Test preview run recorded 45 passes and 26 failures, including 24 empty results, an item barcode timeout and a missing table selection for the QR report. Do not merge these totals with tab selection results. Tab selection reached 79 distinct references across the activity runs, including ERP-1806 in the restaurant with additional tax enabled. ERP-1849 appeared beyond car showrooms. Confirm intended availability before classifying that observation.
+
+2026-12-28 — The merged manual catalogue contains 1,956 unique cases (1,801 ERP and 155 HR). The new ordinary Test review adds ERP-1811–1826, ERP-1831–1908 and ERP-1911–1937. Reviewed references cover 1,576 selected regression methods, including partial links. Preserve historical references and manual execution state. ERP-1715 (supplier discount KPI), ERP-1825 and ERP-1826 (cross-branch sales and ledger reconciliation) still require manual verification. No HR run was requested.
+
+Use `scripts/validate_test_branch_review.py` on the manual output directory to verify references. `docs/testing/test-branch-fields.json` maps 41 settings. `docs/testing/report-tab-reference.json` lists 78 historical report destinations. Live visibility depends on activity and permissions. The 71 preview checks in ReportSmoke run separately. `CoverageTest.TestBranchPolicyReviewTest` uses guarded, retained branches in `suites/modules/settings/reviews/test-branch-policies*-testng.xml`. `BranchReviewInventoryContractTest` tests the offline inventory guards.
+
+2026-12-25 working-tree note: Public catalogue follow-up kept existing cases, restored 72 reserved rows omitted from the 1,545 snapshot, and added ERP-1809 and ERP-1810 for sales-dashboard sort and refresh. Existing automation was mapped onto ERP-1760, ERP-1762, ERP-1713, ERP-1714, ERP-1716 and ERP-1717. ERP-1715 remains manual-only. Catalogue is 1,619 cases, all not manually executed. No duplicate methods were added and no live suite was run. Scanner observations were not treated as execution. Baseline was not advanced.
+
+2026-12-24 working-tree note: Public remainder scan manual match kept existing catalogue cases and restored 26 reserved rows for uncovered Public screens. Catalogue is 1,545 cases, all not manually executed. The 26 rows already map to existing automation methods and suites; no duplicate methods were added and no live suite was run. Scanner observations were not treated as execution. Baseline was not advanced.
 
 2026-12-19 working-tree note: After automation fixes, ERP-1699 passed cross-page picker selection and ERP-1709 passed store, agent, category, unit and combined report filters. ERP-1710 purchase filter isolated the invoice; the return filter still showed the purchase invoice, which is now a confirmed application observation. Earlier confirmed defects remain ERP-1695, ERP-1697 barcode isolation, ERP-1706 and the absent cost button. Follow-up runs cleaned and deleted their branches. Old purchase cases were not rerun.
 

@@ -91,8 +91,12 @@ final class StudioHrRun {
         String level = choice.level();
         if (level.startsWith("XML:") && isHr(level.substring(4)))
             return plan(project, level.substring(4));
+        // GitHub validates the plan before the listener installs the target's runtime properties.
+        boolean hesba =
+                Plugin_ERP.Util.HesbaProduct.isHesbaUrl(choice.target().description().get("url"));
         var suites =
-                BusinessRunSuites.plan(project, choice.business(), level, choice.workers(), output);
+                BusinessRunSuites.plan(
+                        project, choice.business(), level, choice.workers(), output, hesba);
         if (!includeHr) return suites;
         var hr = companion(level);
         if (hr.isEmpty()) return suites;

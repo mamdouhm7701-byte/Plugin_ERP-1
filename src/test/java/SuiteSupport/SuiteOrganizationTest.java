@@ -16,6 +16,21 @@ public final class SuiteOrganizationTest {
     private static final Path ROOT = Path.of("");
 
     @Test
+    public void closedPeriodReviewSelectsOnlyTheSixManualCases() throws Exception {
+        var rows =
+                new JSONArray(
+                        Files.readString(
+                                ROOT.resolve("docs/testing/manual-closed-period-8653.json")));
+        var expected = new TreeSet<String>();
+        for (Object row : rows) expected.add(((JSONObject) row).getString("source"));
+        Assert.assertEquals(rows.length(), 6);
+        Assert.assertEquals(expected.size(), 6);
+        Assert.assertEquals(
+                selected("suites/modules/settings/reviews/closed-period-8653-testng.xml"),
+                expected);
+    }
+
+    @Test
     public void incompatibleSingleMethodDoesNotReenableTheWholeClassAndXmlKeepsOmissionEvidence()
             throws Exception {
         var request =
@@ -152,6 +167,13 @@ public final class SuiteOrganizationTest {
         for (var row : SuiteOrganization.entries(ROOT).values()) {
             String path = row.getString("path");
             if (path.startsWith("suites/levels/")) continue;
+            // Read-only report checks are listed in Studio but are not functional regression.
+            if (path.startsWith("suites/report-smoke/")
+                    || path.equals("reports-regression-testng.xml")) {
+                Assert.assertTrue(
+                        selected(path).stream().allMatch(c -> c.startsWith("ReportSmoke.")), path);
+                continue;
+            }
             var picks = selected(path);
             if (!path.startsWith("suites/hr/"))
                 Assert.assertTrue(regression.containsAll(picks), path);

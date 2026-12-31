@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: smoke تقارير الأصناف فقط. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Report smoke - item" parallel="none" configfailurepolicy="continue">
+    <test name="Report smoke - item" preserve-order="true">
+        <classes>
+            <class name="ReportSmoke.ItemReportsSmokeTest"/>
+        </classes>
+    </test>
+</suite>

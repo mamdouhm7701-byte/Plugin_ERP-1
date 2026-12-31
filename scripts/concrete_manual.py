@@ -4,6 +4,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
+CAR_MAINTENANCE = {
+    "CoverageTest.ConcreteCarMaintenanceTest#" + method: "ERP-" + str(number)
+    for number, method in {
+        1979: "irregularDaysKeepTheirOwnTimesAndNotes",
+        1980: "completionAndReversalAffectOnlyTheChosenTime",
+        1981: "nextMonthAppearsBelowTheSavedPriorMonth",
+        1982: "missingDateCannotAppendAnIncompleteAppointment",
+        1983: "editingCompletedAppointmentKeepsStatusAndOtherCarUnchanged",
+        1984: "ordinaryCarEditorCanScheduleWithoutExtraPermission",
+    }.items()
+}
+
 
 def merge_concrete(cases, ids):
     evidence = ROOT / "outputs/ui-sales/coverage.json"
@@ -16,6 +28,13 @@ def merge_concrete(cases, ids):
             case.update(activity="الخرسانة", section="الخرسانة")
             if "CarDetails" in cls:
                 case["screen"] = "السيارات"
+            if case["source"] in CAR_MAINTENANCE:
+                case.update(screen="السيارات", group="البيانات الأساسية",
+                            scope="تعريفات الخرسانة — جدولة صيانة السيارات 8633",
+                            cleanup="احتفظ بفرع التجربة وبياناته عند اختيار عدم التنظيف.")
+                case["suites"] = list(dict.fromkeys([
+                    *case["suites"], "concrete-cars-testng.xml", "car-maintenance-8633-testng.xml"
+                ]))
             if "DriverEdit" in cls:
                 case["screen"] = "السائقين"
             if "MaxTemperatures" in cls:

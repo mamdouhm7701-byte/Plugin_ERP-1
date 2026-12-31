@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="8637 — أذون السيارات في نظام البلوك" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy"/>
+    </listeners>
+    <test name="العملاء افتراضيًا والصرف والاستلام بالسيارة" preserve-order="true">
+        <parameter name="vehicleBlockSystem" value="true"/>
+        <classes>
+            <class name="Invoice.ConcreteBlockSystemTest">
+                <methods>
+                    <include name="enabledBlockSystemShowsCustomerAndMixFieldsOnExchangeOrder"/>
+                    <include name="enabledBlockSystemRejectsExchangeSaveWithoutCustomer"/>
+                </methods>
+            </class>
+            <class name="StoreTest.ExchangeOrderTest">
+                <methods>
+                    <include name="vehicleIssueRetainsCarAndReducesStock"/>
+                    <include name="issueReportMatchesSelectedVehicle"/>
+                </methods>
+            </class>
+            <class name="StoreTest.AdditionOrderTest">
+                <methods>
+                    <include name="vehicleReceiptRetainsCarAndIncreasesStock"/>
+                    <include name="receiptReportMatchesSelectedVehicle"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

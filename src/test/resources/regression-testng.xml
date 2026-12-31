@@ -55,6 +55,18 @@
                     <include name="ownedMasterCreateReopenUpdateAndDeletePreservesIdentity" />
                 </methods>
             </class>
+            <class name="CoverageTest.ActivityReportCatalogueTest">
+                <methods>
+                    <include name="analyticalConcreteReportsRecordTabsAndPreviewButtons" />
+                    <include name="analyticalReportsRouteIsRecordedAfterOpen" />
+                    <include name="concreteReportMenuLinksAreRecordedByActivity" />
+                    <include name="currentActivityReportTabsAreRecordedWithoutPreview" />
+                    <include name="directConcreteReportsOutsideConcreteAreRecorded" />
+                    <include name="loyaltyStatementTabIsRecordedWithoutPreview" />
+                    <include name="restaurantDiscountAndTableQrTabsAreRecordedOutsideRestaurant" />
+                    <include name="tobaccoTaxTabIsRecordedWithAdditionalTaxSetting" />
+                </methods>
+            </class>
             <class name="CoverageTest.ActivitySpecificScreenAccessTest">
                 <methods>
                     <include name="specificRouteMountsWithoutSubmitting" />
@@ -98,14 +110,20 @@
                 <methods>
                     <include name="carColorsEndpointIsReadableAndBlockedMastersAreNotMarkedPassed" />
                     <include name="concreteCarsMasterMountsOnShowroomWithoutChassisSaleColumns" />
+                    <include name="purchaseAndBalanceCarReportsAreRecordedWithoutPreview" />
                     <include name="salesReportsIncludeCarSalesMovementFilters" />
+                    <include name="showroomMenuRecordsCarsMasterLink" />
                     <include name="showroomMenuShowsColorsAndRecordsBlockedMasterLinks" />
                 </methods>
             </class>
             <class name="CoverageTest.CarShowroomDocumentColumnsTest">
                 <methods>
+                    <include name="carsMasterFormOpensWithoutSaving" />
                     <include name="documentShowsChassisColumnsOnlyWhenTheScreenUsesVehicleIdentity" />
                     <include name="masterFormsOpenWithoutSaving" />
+                    <include name="pointOfSaleShowsBarcodeAndNameWithoutChassis" />
+                    <include name="purchaseOrderShowsUnitWithoutChassisColumns" />
+                    <include name="warehouseVouchersShowUnitWithoutChassisColumns" />
                 </methods>
             </class>
             <class name="CoverageTest.CarTypesCoverageTest">
@@ -196,6 +214,16 @@
                     <include name="abandoningPlateEditKeepsSavedPlateAndAllCarDetails" />
                     <include name="changingPlateUpdatesSameCarAndKeepsOtherDetails" />
                     <include name="reopeningShowsExactCarNamesTypeAndPlate" />
+                </methods>
+            </class>
+            <class name="CoverageTest.ConcreteCarMaintenanceTest">
+                <methods>
+                    <include name="completionAndReversalAffectOnlyTheChosenTime" />
+                    <include name="editingCompletedAppointmentKeepsStatusAndOtherCarUnchanged" />
+                    <include name="irregularDaysKeepTheirOwnTimesAndNotes" />
+                    <include name="missingDateCannotAppendAnIncompleteAppointment" />
+                    <include name="nextMonthAppearsBelowTheSavedPriorMonth" />
+                    <include name="ordinaryCarEditorCanScheduleWithoutExtraPermission" />
                 </methods>
             </class>
             <class name="CoverageTest.ConcreteCarsCoverageTest">
@@ -450,6 +478,12 @@
                     <include name="documentKindCheckboxControlsOnlyItsOwnRequestFlag" />
                     <include name="initialDraftUsesTodayAndNeitherDocumentKindSelected" />
                     <include name="reloadDiscardsUnsubmittedRangeAndFlags" />
+                </methods>
+            </class>
+            <class name="CoverageTest.VehicleDirectoryTest">
+                <methods>
+                    <include name="ownedDriverAppearsInDriverList" />
+                    <include name="unlinkedCarAppearsInVehicleList" />
                 </methods>
             </class>
             <class name="DealerModelTest.AgentTest">
@@ -993,6 +1027,21 @@
             <class name="Invoice.ConcreteOperationalReportTest">
                 <methods>
                     <include name="ownedDeliveryReportsKeepQuantityIdentityAndCountsAfterBilling" />
+                </methods>
+            </class>
+            <class name="Invoice.ConcreteReservationDeliveryTest">
+                <methods>
+                    <include name="reservationKeepsDeliveryAndExpiryDatesIndependent" />
+                    <include name="unassignedItemAcceptsSelectedCement" />
+                    <include name="reservationPreservesItemCardCement" />
+                    <include name="datedReservationLinksPartialDelivery" />
+                    <include name="reportMatchesPartialDeliveryWithAllFilters" />
+                    <include name="deliveryRangeExcludesSiblingReservation" />
+                    <include name="fullDeliveryAppearsOnceUnderReservationNumber" />
+                    <include name="customerFilterSwitchesAndClearsWithoutOtherFilters" />
+                    <include name="projectFilterIsolatesBookingsForTheSameCustomer" />
+                    <include name="reservationPeriodIsIndependentOfSharedDeliveryDay" />
+                    <include name="missingReservationNumberClearsPreviousRowsAndRestoresMatch" />
                 </methods>
             </class>
             <class name="Invoice.ConcreteReservationReportTest">
@@ -2205,6 +2254,8 @@
                     <include name="SM_SearchAndReset" />
                     <include name="SM_StockBalanceBoundary" />
                     <include name="SM_ZeroQuantity" />
+                    <include name="receiptReportMatchesSelectedVehicle" />
+                    <include name="vehicleReceiptRetainsCarAndIncreasesStock" />
                 </methods>
             </class>
             <class name="StoreTest.DamageAdjustmentTest">
@@ -2263,6 +2314,8 @@
                     <include name="SM_SearchAndReset" />
                     <include name="SM_StockBalanceBoundary" />
                     <include name="SM_ZeroQuantity" />
+                    <include name="issueReportMatchesSelectedVehicle" />
+                    <include name="vehicleIssueRetainsCarAndReducesStock" />
                 </methods>
             </class>
             <class name="StoreTest.ExchangeTransferReportContentTest">

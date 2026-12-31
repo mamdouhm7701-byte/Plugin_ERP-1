@@ -28,7 +28,9 @@ public class LoginPage {
     private final By LOGIN_ERROR = By.cssSelector(".swal2-popup.swal2-show .swal2-html-container");
     private final By WELCOME_MESSAGE =
             By.xpath(
-                    "//h4[contains(@class,'content-header-title') and normalize-space(.)='الصفحة الرئيسية']\n");
+                    "//h4[contains(@class,'content-header-title') and normalize-space(.)='الصفحة الرئيسية']"
+                            // Hesba greets the user instead of titling the home dashboard.
+                            + " | //h1[contains(@class,'home-dashboard__hero-title')]");
 
     // Constructors
     public LoginPage(WebDriver driver) {

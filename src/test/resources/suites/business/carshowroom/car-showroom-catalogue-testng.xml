@@ -11,7 +11,9 @@
                 <methods>
                     <include name="carColorsEndpointIsReadableAndBlockedMastersAreNotMarkedPassed" />
                     <include name="concreteCarsMasterMountsOnShowroomWithoutChassisSaleColumns" />
+                    <include name="purchaseAndBalanceCarReportsAreRecordedWithoutPreview" />
                     <include name="salesReportsIncludeCarSalesMovementFilters" />
+                    <include name="showroomMenuRecordsCarsMasterLink" />
                     <include name="showroomMenuShowsColorsAndRecordsBlockedMasterLinks" />
                 </methods>
             </class>

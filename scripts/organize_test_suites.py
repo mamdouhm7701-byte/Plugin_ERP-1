@@ -23,6 +23,19 @@ modules = {"Plugin_ERP": ("basic-data", "البيانات الأساسية"), "P
            "HumanResourcesTest": ("hr", "شؤون الموظفين"), "SuiteSupport": ("policies", "قواعد البيزنس")}
 activities = {"Restaurant": "المطاعم", "Construction": "المقاولات", "Concrete": "الخرسانة", "CarShowroom": "معرض السيارات"}
 excluded = {
+    "Invoice.SalesClosedPeriodTest": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml.",
+    "Purches.PurchaseClosedPeriodTest": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml.",
+    "FinancialMovementsTest.ReceiptClosedPeriodTest": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml.",
+    "GenralAccountantTest.VoucherClosedPeriodTest": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml.",
+    "StoreTest.AdditionClosedPeriodTest": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml.",
+    "StoreTest.StocktakingClosedPeriodTest": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml.",
+    "CoverageTest.TestBranchPolicyReviewTest": "مراجعة مستقلة على فروع اختبار مملوكة مع الاحتفاظ بالبيانات في test-branch-policies-testng.xml.",
+    "ReportSmoke.SalesReportsSmokeTest": "smoke للقراءة فقط لتقارير الشاشة؛ له ريجريشن منفصل في reports-regression-testng.xml.",
+    "ReportSmoke.PurchaseReportsSmokeTest": "smoke للقراءة فقط لتقارير الشاشة؛ له ريجريشن منفصل في reports-regression-testng.xml.",
+    "ReportSmoke.ItemReportsSmokeTest": "smoke للقراءة فقط لتقارير الشاشة؛ له ريجريشن منفصل في reports-regression-testng.xml.",
+    "ReportSmoke.CustomerReportsSmokeTest": "smoke للقراءة فقط لتقارير الشاشة؛ له ريجريشن منفصل في reports-regression-testng.xml.",
+    "ReportSmoke.SupplierReportsSmokeTest": "smoke للقراءة فقط لتقارير الشاشة؛ له ريجريشن منفصل في reports-regression-testng.xml.",
+    "ReportSmoke.AccountReportsSmokeTest": "smoke للقراءة فقط لتقارير الشاشة؛ له ريجريشن منفصل في reports-regression-testng.xml.",
     "CoverageTest.ConcreteMasterReviewTest": "مراجعة خرسانة داخلية بفرع مملوك وضريبة على الصافي. تُختار الطرق المحددة فقط في concrete-manual-review-testng.xml دون إعادة تشغيل الطرق الموروثة.",
     "Invoice.ConcreteOperationsReviewTest": "مراجعة خرسانة داخلية بفرع مملوك وضريبة على الصافي. تُختار الطرق المحددة فقط في concrete-manual-review-testng.xml دون إعادة تشغيل الطرق الموروثة.",
     "Invoice.ConcreteReservationReviewTest": "مراجعة خرسانة داخلية بفرع مملوك وضريبة على الصافي. تُختار الطرق المحددة فقط في concrete-manual-review-testng.xml دون إعادة تشغيل الطرق الموروثة.",
@@ -133,6 +146,11 @@ for item in source:
     if short == "PurchaseDashboardContentTest": label = "إحصائيات المشتريات"
     if short == "BranchSettingsReadbackTest": label = "الفروع — الإعدادات"
     if short == "ConcreteBlockSystemTest": label = "تفعيل نظام بلوك"
+    if short == "ConcreteReservationDeliveryTest":
+        key_name, label = "ConcreteReservationDelivery", "حجوزات الخرسانة ومتابعة التسليم — 8630"
+    if short == "VehicleDirectoryTest":
+        module, module_ar = "inventory", "المخازن"
+        key_name, label = "VehicleOrders", "السيارات والسائقون وأذون الصرف والاستلام — 8637"
     if short == "AnalyticalStockMovementReportContentTest":
         label = "تقارير الأصناف التحليلية"
         module, module_ar = "inventory", "المخازن"
@@ -186,6 +204,8 @@ for item in source:
         rule["profile"]=True
     if short in ("SalesNetBasedDraftTest", "PurchaseNetBasedDraftTest"):
         rule.update(taxes=["NetBased"], discounts=["Transaction"])
+    if short == "ConcreteReservationDeliveryTest":
+        rule.update(profile=True, taxes=["NetBased"])
     if short in ("RestaurantDiscountReferenceTest","RestaurantDiscountReportContentTest","TableQrReportContentTest"):
         rule.update(taxes=["NetBased"],additional=False)
     if short in ("ConcreteOperationalReportTest","ConcreteReservationReportTest","ReservationProgressReportContentTest","ItemStagnationReportContentTest","CostCenterReportContentTest","AdvanceConsumptionReportContentTest","ConstructionContractGuaranteeDiscountTest"):
@@ -375,6 +395,16 @@ if posting:
     posting["activities"] = ["Public"]
     posting["classes"]["Invoice.StocktakingAccountingTest"] = all_erp["Invoice.StocktakingAccountingTest"]
 
+vehicle_group = groups.get("modules/inventory/vehicle-orders-testng.xml")
+if vehicle_group:
+    for cls, methods in {
+        "StoreTest.ExchangeOrderTest": ["vehicleIssueRetainsCarAndReducesStock", "issueReportMatchesSelectedVehicle"],
+        "StoreTest.AdditionOrderTest": ["vehicleReceiptRetainsCarAndIncreasesStock", "receiptReportMatchesSelectedVehicle"],
+    }.items():
+        if not set(methods).issubset(all_erp[cls]):
+            raise ValueError("Incomplete story 8637 selection in " + cls)
+        vehicle_group["classes"][cls] = methods
+
 aggregates=defaultdict(dict)
 for key,g in sorted(groups.items()):
     if not g["classes"]:continue
@@ -421,6 +451,17 @@ for entry in entries:
     if omitted_count:
         entry["intentionalNotExecutedCount"] = omitted_count
         entry["defaultRunnableMethodCount"] = entry["count"] - omitted_count
+# Read-only report checks stay out of the functional regression, yet Studio lists them.
+report_modules = [("sales", "Sales", "المبيعات"), ("purchase", "Purchase", "المشتريات"), ("item", "Item", "الأصناف"),
+                  ("customer", "Customer", "العملاء"), ("supplier", "Supplier", "الموردين"), ("account", "Account", "الحسابات")]
+report_case = "ReportSmoke.{}ReportsSmokeTest#reportOpensAndReturnsData".format
+report_entries = [("reports-regression-testng.xml", "تقارير ريجريشن — كل التقارير", "موديول كامل",
+                   [report_case(cls) for _, cls, _ in report_modules])]
+report_entries += [("suites/report-smoke/" + key + "-testng.xml", "تقارير سموك — " + arabic, "شاشة", [report_case(cls)])
+                   for key, cls, arabic in report_modules]
+for path, label, kind, methods in report_entries:
+    entries.append(dict(path=path, label=label, module="التقارير", kind=kind, activities=[],
+                        count=len(methods), methods=methods, examples=[]))
 alias_file = OUT / "path-aliases.json"
 aliases = json.loads(alias_file.read_text(encoding="utf8")) if alias_file.exists() else {}
 aliases.update({"suites/" + old: "suites/" + new for old, new in screen_merges.items()})

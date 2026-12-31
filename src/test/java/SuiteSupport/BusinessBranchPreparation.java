@@ -394,7 +394,7 @@ public final class BusinessBranchPreparation {
                                 id);
         RunPerformance.branchRequests(result.get("_performanceRequests"));
         if (!(result.get("value") instanceof Map<?, ?>))
-            throw new IllegalStateException("Cannot read selected branch " + id);
+            throw new IllegalStateException("Branch " + id + " unread: " + result.get("error"));
         return (Map<String, Object>) result.get("value");
     }
 }

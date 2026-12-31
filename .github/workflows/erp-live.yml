@@ -1,9 +1,14 @@
 name: ERP live tests
-run-name: ERP ${{ inputs.suite }} / ${{ inputs.activity }} / ${{ inputs.environment }} / ${{ inputs.tenant }}
+run-name: ERP ${{ inputs.product }} / ${{ inputs.suite }} / ${{ inputs.activity }} / ${{ inputs.environment }} / ${{ inputs.product == 'Hesba' && (inputs.environment == 'Test' && 'HesbaTestURL' || 'Hesba') || inputs.tenant }}
 
 on:
   workflow_dispatch:
     inputs:
+      product:
+        description: 'النظام المطلوب تشغيل الاختبارات عليه'
+        type: choice
+        options: [Plugin, Hesba]
+        default: Plugin
       suite:
         description: 'حزمة التشغيل'
         type: choice
@@ -19,9 +24,9 @@ on:
         options: [Cloud, Test]
         default: Cloud
       tenant:
-        description: 'اسم التننت؛ يجب أن يطابق أسرار البيئة المختارة'
+        description: 'اسم التننت مطلوب لبلاجن. لحسبة اتركه فارغًا وسيُحدّد حسب البيئة.'
         type: string
-        required: true
+        default: ''
       activity:
         description: 'النشاط'
         type: choice
@@ -48,11 +53,11 @@ on:
         options: [PricesAverage, LastPrice]
         default: PricesAverage
       direct_sales:
-        description: "المبيعات مباشر (إلغاء الاختيار = غير مباشر)"
+        description: "المبيعات مباشر (اتركه مفعّلًا لحسبة)"
         type: boolean
         default: true
       direct_purchases:
-        description: "المشتريات مباشر (إلغاء الاختيار = غير مباشر)"
+        description: "المشتريات مباشر (اتركه مفعّلًا لحسبة)"
         type: boolean
         default: true
       additional_tax:
@@ -86,7 +91,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: erp-live-${{ inputs.environment }}-${{ inputs.tenant }}
+  group: erp-live-${{ inputs.environment }}-${{ inputs.product == 'Hesba' && 'Hesba' || inputs.tenant }}
   cancel-in-progress: false
 
 jobs:
@@ -97,9 +102,9 @@ jobs:
     env:
       ERP_RUN_OPTIONS: ${{ toJSON(inputs) }}
       ERP_PRIVATE_REPOSITORY: ${{ github.event.repository.private }}
-      ERP_URL: ${{ contains(fromJSON('["CostCalculationV2/suites/01-purchases-testng.xml","CostCalculationV2/suites/02-sales-returns-testng.xml"]'), inputs.xml_path) && secrets.ERP_COST_URL || !contains(fromJSON('["CostCalculationV2/suites/01-purchases-testng.xml","CostCalculationV2/suites/02-sales-returns-testng.xml"]'), inputs.xml_path) && (secrets[format('ERP_{0}_URL', inputs.tenant)] || secrets.ERP_URL) || '' }}
-      ERP_USERNAME: ${{ contains(fromJSON('["CostCalculationV2/suites/01-purchases-testng.xml","CostCalculationV2/suites/02-sales-returns-testng.xml"]'), inputs.xml_path) && secrets.ERP_COST_USERNAME || !contains(fromJSON('["CostCalculationV2/suites/01-purchases-testng.xml","CostCalculationV2/suites/02-sales-returns-testng.xml"]'), inputs.xml_path) && (secrets[format('ERP_{0}_USERNAME', inputs.tenant)] || secrets.ERP_USERNAME) || '' }}
-      ERP_PASSWORD: ${{ contains(fromJSON('["CostCalculationV2/suites/01-purchases-testng.xml","CostCalculationV2/suites/02-sales-returns-testng.xml"]'), inputs.xml_path) && secrets.ERP_COST_PASSWORD || !contains(fromJSON('["CostCalculationV2/suites/01-purchases-testng.xml","CostCalculationV2/suites/02-sales-returns-testng.xml"]'), inputs.xml_path) && (secrets[format('ERP_{0}_PASSWORD', inputs.tenant)] || secrets.ERP_PASSWORD) || '' }}
+      ERP_URL: ${{ inputs.product == 'Hesba' && secrets.ERP_HESBA_URL || inputs.product == 'Plugin' && ( contains(fromJSON('["CostCalculationV2/suites/01-purchases-testng.xml","CostCalculationV2/suites/02-sales-returns-testng.xml"]'), inputs.xml_path) && secrets.ERP_COST_URL || !contains(fromJSON('["CostCalculationV2/suites/01-purchases-testng.xml","CostCalculationV2/suites/02-sales-returns-testng.xml"]'), inputs.xml_path) && (secrets[format('ERP_{0}_URL', inputs.tenant)] || secrets.ERP_URL)) || '' }}
+      ERP_USERNAME: ${{ inputs.product == 'Hesba' && secrets.ERP_HESBA_USERNAME || inputs.product == 'Plugin' && ( contains(fromJSON('["CostCalculationV2/suites/01-purchases-testng.xml","CostCalculationV2/suites/02-sales-returns-testng.xml"]'), inputs.xml_path) && secrets.ERP_COST_USERNAME || !contains(fromJSON('["CostCalculationV2/suites/01-purchases-testng.xml","CostCalculationV2/suites/02-sales-returns-testng.xml"]'), inputs.xml_path) && (secrets[format('ERP_{0}_USERNAME', inputs.tenant)] || secrets.ERP_USERNAME)) || '' }}
+      ERP_PASSWORD: ${{ inputs.product == 'Hesba' && secrets.ERP_HESBA_PASSWORD || inputs.product == 'Plugin' && ( contains(fromJSON('["CostCalculationV2/suites/01-purchases-testng.xml","CostCalculationV2/suites/02-sales-returns-testng.xml"]'), inputs.xml_path) && secrets.ERP_COST_PASSWORD || !contains(fromJSON('["CostCalculationV2/suites/01-purchases-testng.xml","CostCalculationV2/suites/02-sales-returns-testng.xml"]'), inputs.xml_path) && (secrets[format('ERP_{0}_PASSWORD', inputs.tenant)] || secrets.ERP_PASSWORD)) || '' }}
       REPORT_MAIL_ENABLED: 'false'
       REPORT_MAIL_USERNAME: ${{ inputs.send_mail && secrets.REPORT_MAIL_USERNAME || '' }}
       REPORT_MAIL_PASSWORD: ${{ inputs.send_mail && secrets.REPORT_MAIL_PASSWORD || '' }}
@@ -118,8 +123,15 @@ jobs:
       - name: Verify required secrets without displaying their values
         shell: pwsh
         run: |
+          $options = $env:ERP_RUN_OPTIONS | ConvertFrom-Json
+          if ($options.product -eq 'Plugin' -and [string]::IsNullOrWhiteSpace($options.tenant)) {
+            throw 'اكتب اسم التننت لتشغيل بلاجن.'
+          }
           foreach ($taskName in 'ERP_URL','ERP_USERNAME','ERP_PASSWORD') {
-            if (-not [Environment]::GetEnvironmentVariable($taskName)) { throw "Missing environment secret: $taskName" }
+            if ([string]::IsNullOrWhiteSpace([Environment]::GetEnvironmentVariable($taskName))) {
+              $key = if ($options.product -eq 'Hesba') { $taskName -replace '^ERP_', 'ERP_HESBA_' } else { $taskName }
+              throw "Missing environment secret: $key"
+            }
           }
           if (-not (Get-Command google-chrome,chrome,msedge -ErrorAction SilentlyContinue)) {
             Write-Host 'Chrome must be installed; Selenium will resolve its driver.'
@@ -139,8 +151,8 @@ jobs:
       - name: Run selected ERP tests and owned cleanup
         uses: ./.github/actions/erp-live-preview
         env:
-          ERP_HR_WORKSPACE_URL: ${{ secrets[format('ERP_{0}_HR_WORKSPACE_URL', inputs.tenant)] || '' }}
-          ERP_TESTURL_API_IPV4: ${{ inputs.environment == 'Test' && inputs.tenant == 'TestURL' && inputs.runner == 'hosted' && secrets.ERP_TESTURL_API_IPV4 || '' }}
+          ERP_HR_WORKSPACE_URL: ${{ secrets[format('ERP_{0}_HR_WORKSPACE_URL', inputs.product == 'Hesba' && 'HESBA' || inputs.tenant)] || '' }}
+          ERP_TESTURL_API_IPV4: ${{ inputs.product == 'Plugin' && inputs.environment == 'Test' && inputs.tenant == 'TestURL' && inputs.runner == 'hosted' && secrets.ERP_TESTURL_API_IPV4 || '' }}
           REPORT_DRIVE_CLIENT_ID: ${{ inputs.send_mail && secrets.REPORT_DRIVE_CLIENT_ID || '' }}
           REPORT_DRIVE_CLIENT_SECRET: ${{ inputs.send_mail && secrets.REPORT_DRIVE_CLIENT_SECRET || '' }}
           REPORT_DRIVE_REFRESH_TOKEN: ${{ inputs.send_mail && secrets.REPORT_DRIVE_REFRESH_TOKEN || '' }}

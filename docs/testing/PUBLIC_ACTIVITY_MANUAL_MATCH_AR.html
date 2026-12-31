@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>مطابقة مسح النشاط العام مع دليل المانويل</title>
+  <style>
+    :root{--ink:#163544;--muted:#5d727b;--accent:#0b7a74;--line:#d7e4e6;--bg:#f3f7f7;--paper:#fff}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Segoe UI",Tahoma,sans-serif}
+    header{background:#123c49;color:#fff;padding:28px 6vw}header p{color:#c9dee2;max-width:860px}
+    main{max-width:1100px;margin:auto;padding:24px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+    .stat,.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+    .stat strong{display:block;font-size:26px}
+    h2{margin:28px 0 10px}table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}
+    th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+    th{background:#eaf3f3} .note{background:#e8f4f3;border-right:4px solid var(--accent);padding:12px 16px;border-radius:10px}
+    .muted{color:var(--muted)} a{color:var(--accent)}
+    nav{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0}
+    nav a{color:#d7f3f0}
+    @media(max-width:800px){.stats{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div>ERP · MANUAL MATCH</div>
+    <h1>مطابقة مسح النشاط العام مع دليل المانويل</h1>
+    <p>فحص 2026-12-24 للقراءة فقط على فرع العام. استكمال الدليل 2026-12-25 لا ينفّذ الحالات ولا يؤهل محتوى اللوحات أو التقارير. الصفوف المعادة والمضافة تبدأ «لم يُنفذ».</p>
+    <nav>
+      <a href="#cover">ما غطاه الدليل</a>
+      <a href="#restored">ما أُعيد</a>
+      <a href="#follow">الاستكمال</a>
+      <a href="#mapped">ربط الأتمتة</a>
+      <a href="#left">ما لم يُضف</a>
+    </nav>
+  </header>
+  <main>
+    <section class="stats">
+      <div class="stat"><strong>67</strong><span>شاشة عامة في تقرير الفحص</span></div>
+      <div class="stat"><strong>1545</strong><span>حالة قبل الاستكمال</span></div>
+      <div class="stat"><strong>74</strong><span>صفًا أُعيد أو أُضيف</span></div>
+      <div class="stat"><strong>1619</strong><span>حالة بعد التحديث</span></div>
+    </section>
+    <p class="note">الحالات القائمة بقيت كما هي. في 2026-12-24 أُعيدت 26 صفًا محجوزًا. في 2026-12-25 أُعيدت 72 صفًا محجوزًا، وأُضيفت ERP-1809 وERP-1810، ورُبطت ست حالات يدوية بأتمتة قائمة. لم تُشغَّل أي حزمة.</p>
+
+    <h2 id="cover">ما غطاه الدليل القائم</h2>
+    <table>
+      <thead><tr><th>المجموعة</th><th>التغطية في الدليل</th></tr></thead>
+      <tbody>
+        <tr><td>البيانات الأساسية والأصناف والمتعاملون</td><td>حالات فتح وإضافة وقراءة وتعديل وحذف للقوائم الظاهرة في المسح.</td></tr>
+        <tr><td>المبيعات والمشتريات</td><td>الحالات القائمة بقيت. شاشات المبيعات العشر والمشتريات الست المفحوصة سابقًا لم تُكرَّر.</td></tr>
+        <tr><td>المخازن والحركات والحسابات</td><td>الأذونات والتحويل والجرد والتسويات والسندات والقيود والترحيل لها حالات قائمة. تسوية العجز والفائض بلا إنشاء مستقل.</td></tr>
+        <tr><td>التقارير</td><td>مطابقة 2026-12-24 قائمة، ومنها ERP-1804 لمسار analytical-reports الذي أعاد التوجيه.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="restored">ما أُعيد في 2026-12-24</h2>
+    <table>
+      <thead><tr><th>الرقم</th><th>الشاشة</th><th>سبب الإعادة</th></tr></thead>
+      <tbody>
+        <tr><td>ERP-1488 / ERP-1489</td><td>الصفحة الرئيسية</td><td>المسح فتح الرئيسية، والدليل السابق بلا صف ظاهر لبطاقاتها.</td></tr>
+        <tr><td>ERP-1457 حتى ERP-1459 وERP-1404</td><td>إحصائيات الفروع</td><td>الشاشة ظهرت بلا حالات محتوى أو منع صلاحية في الدليل السابق.</td></tr>
+        <tr><td>ERP-1433 حتى ERP-1436 وERP-1407</td><td>إحصائيات المستخدمين</td><td>الشاشة ظهرت بلا حالات محتوى أو منع صلاحية في الدليل السابق.</td></tr>
+        <tr><td>ERP-1529 حتى ERP-1532</td><td>إحصائيات المبيعات</td><td>الدليل السابق فيه ERP-1760 فقط لعزل الفترة.</td></tr>
+        <tr><td>ERP-1386 / ERP-1387</td><td>إعدادات الشركة</td><td>الشاشة ظهرت بلا صف ظاهر في الدليل السابق.</td></tr>
+        <tr><td>ERP-1412 حتى ERP-1414</td><td>بيانات الإشتراك</td><td>الشاشة ظهرت بلا صف ظاهر في الدليل السابق.</td></tr>
+        <tr><td>ERP-1363 حتى ERP-1365</td><td>الفروع</td><td>المسح فتح إنشاء الفرع، والدليل السابق يغطي البلوك فقط.</td></tr>
+        <tr><td>ERP-1450 حتى ERP-1452</td><td>مسودة قيد الإغلاق</td><td>شاشة القيود فُتحت، ولا توجد حالات إغلاق ظاهرة في الدليل السابق.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="follow">ما استُكمل في 2026-12-25</h2>
+    <table>
+      <thead><tr><th>الرقم</th><th>الشاشة</th><th>سبب الإضافة</th></tr></thead>
+      <tbody>
+        <tr><td>ERP-1490 حتى ERP-1513 وERP-1534 حتى ERP-1542</td><td>استعراض المبيعات</td><td>الأتمتة قائمة والأرقام محجوزة، والصفوف لم تكن ظاهرة في دليل الـ1,545.</td></tr>
+        <tr><td>ERP-1516 حتى ERP-1528 وERP-1533</td><td>فاتورة مبيعات</td><td>حالات الإنشاء والتقريب محجوزة وموصوفة وغير ظاهرة في الدليل السابق.</td></tr>
+        <tr><td>ERP-1573 حتى ERP-1575</td><td>الفواتير المجمعة</td><td>معاينة النطاق محجوزة وغير ظاهرة في الدليل السابق.</td></tr>
+        <tr><td>ERP-1444 حتى ERP-1447</td><td>سند قبض عميل وسند صرف مورد</td><td>إعادة فتح السند بعد الحفظ أو التعديل.</td></tr>
+        <tr><td>ERP-1485 حتى ERP-1487 وERP-1514 وERP-1515 وERP-1546 وERP-1550</td><td>تقارير المبيعات والحسابات والأصناف</td><td>صفوف محتوى محجوزة للشاشات التي رصدها المسح.</td></tr>
+        <tr><td>ERP-1653 حتى ERP-1661</td><td>التحويل بين المخازن</td><td>تصفية المعاينة والقبول والرفض محجوزة وغير ظاهرة.</td></tr>
+        <tr><td>ERP-1406 وERP-1408</td><td>الصلاحيات</td><td>منع العملاء وحماية رابط العملاء دون جلسة.</td></tr>
+        <tr><td>ERP-1809 وERP-1810</td><td>إحصائيات المبيعات</td><td>فرز الصافي وإعادة تحميل الرسم لهما وصف وتشغيل بلا رقم محجوز سابق.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="mapped">ربط الأتمتة القائمة</h2>
+    <table>
+      <thead><tr><th>الرقم</th><th>الأتمتة</th><th>الملاحظة</th></tr></thead>
+      <tbody>
+        <tr><td>ERP-1760</td><td>ConcreteSalesReviewTest</td><td>عزل يوم إحصائيات المبيعات. النشاط المسجل: الخرسانة.</td></tr>
+        <tr><td>ERP-1762</td><td>BulkInvoiceRangeTest</td><td>اختصارات الفترة تعيد إجمالي المعاينة.</td></tr>
+        <tr><td>ERP-1713 / ERP-1714</td><td>PurchaseReconciliationTest</td><td>صافي المورد وأمر الشراء المحوّل في إحصائيات المشتريات.</td></tr>
+        <tr><td>ERP-1716 / ERP-1717</td><td>PurchaseReconciliationTest وPurchaseDashboardCoverageTest</td><td>المندوب والمنطقة، والفرز وحجم الصفحة.</td></tr>
+        <tr><td>ERP-1715</td><td>يدوية فقط</td><td>مصدر جدول الخصم غير محسوم.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="left">ما لم يُضف</h2>
+    <ul>
+      <li>لا تكرار لحالات الشاشات المغطاة أصلًا.</li>
+      <li>لا إعادة بناء كامل من حصر التشغيل الحالي.</li>
+      <li>لا حالات تنفيذ لتقارير العمولات المؤجلة.</li>
+      <li>لا اعتبار لفحص الواجهة تنفيذًا يدويًا أو نجاح محتوى.</li>
+      <li>لا إعادة لصفوف المشتريات القديمة ERP-1558 حتى ERP-1572 دون قرار لاحق.</li>
+    </ul>
+    <p class="muted">المصدر المعتمد للحالات: docs/testing/PUBLIC_ACTIVITY_MANUAL_TEST_CASES_AR.md · دليل التنفيذ بعد التحديث: outputs/erp-manual-20261102/ERP_Manual_Test_Cases_AR.html</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Azure 8633. Use the standard Concrete branch lifecycle for these car cases only. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="جدولة صيانة السيارات 8633" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+    </listeners>
+    <test name="جدولة صيانة سيارات الخرسانة" preserve-order="true">
+        <classes>
+            <class name="CoverageTest.ConcreteCarMaintenanceTest" />
+        </classes>
+    </test>
+</suite>

@@ -53,6 +53,22 @@ record DesktopGitHubRequest(
         if (!supported(suitePath))
             throw new IllegalArgumentException(
                     "الحزمة دي متاحة محليًا فقط؛ اختار حزمة رئيسية أو شاشة من الأقسام لـGitHub");
+        if (hesbaTenant(draft.tenant())
+                && (!draft.tenant().equalsIgnoreCase(hesbaTarget(draft.environment()))
+                        || costSuite(suitePath)))
+            throw new IllegalArgumentException("راجع بيئة حسبة والحزمة المختارة قبل التشغيل.");
+    }
+
+    static String hesbaTarget(String environment) {
+        return "Test".equals(environment) ? "HesbaTestURL" : "Hesba";
+    }
+
+    static boolean hesbaTenant(String tenant) {
+        return "HesbaTestURL".equalsIgnoreCase(tenant) || "Hesba".equalsIgnoreCase(tenant);
+    }
+
+    boolean hesba() {
+        return hesbaTenant(draft.tenant());
     }
 
     static boolean supported(String path) {
@@ -119,6 +135,8 @@ record DesktopGitHubRequest(
                         .put("cost_policy", business.costPolicy())
                         .put("browsers", Integer.toString(draft.workers()))
                         .put("runner", runner);
+        // Plugin remains the default on branches that predate the product input.
+        if (hesba()) inputs.put("product", "Hesba");
         if (sendMail) inputs.put("send_mail", true);
         if (retainTestData) inputs.put("retain_test_data", true);
         if (recordVideo) inputs.put("record_video", true);

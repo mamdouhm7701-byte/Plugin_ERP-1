@@ -1,0 +1,87 @@
+{
+  "screens": [
+    {
+      "screen": "خط السير",
+      "tests": [
+        "DealerModelTest.RoutLineTest",
+        "DealerModelTest.RouteReportContentTest",
+        "DealerModelTest.RouteVisitListValuesTest",
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.RoutLineTest"
+      ]
+    },
+    {
+      "screen": "حالة خط السير",
+      "tests": [
+        "Plugin_ERP.Tests.LoginTest.BasicDataTest.RouteStatusListValuesTest"
+      ]
+    },
+    {
+      "screen": "تصنيف المتعاملين",
+      "tests": [
+        "DealerModelTest.CustomerClassificationTest"
+      ]
+    },
+    {
+      "screen": "أمر شراء",
+      "tests": [
+        "Purches.PurchaseOrderCoverageTest",
+        "Purches.purchOrderTest",
+        "CoverageTest.CarShowroomDocumentColumnsTest#purchaseOrderShowsUnitWithoutChassisColumns"
+      ]
+    },
+    {
+      "screen": "إذن تصنيع",
+      "tests": [
+        "StoreTest.ManufacturingTest",
+        "StoreTest.ManufacturingSalesEndToEndTest",
+        "StoreTest.ConcreteWarehouseReviewTest#manufacturedItemUsesOnlyItsTwoOwnedIngredients",
+        "StoreTest.StoreCodeFilterValuesTest#matchingManufacturingCodeShowsOnlyOwnedOrderWithCorrectValues",
+        "StoreTest.StoreCodeFilterValuesTest#missingManufacturingCodeClearsPreviouslyDisplayedOrder",
+        "StoreTest.StoreCodeFilterValuesTest#clearingManufacturingCodeRestoresBothOwnedOrders",
+        "StoreTest.WarehouseEndToEndTest#manufactureThenTransferThenIssueFinishedProduct"
+      ]
+    },
+    {
+      "screen": "مجموعات الحسابات",
+      "tests": [
+        "CoverageTest.AccountGroupFilterValuesTest",
+        "CoverageTest.AccountGroupListValuesTest",
+        "CoverageTest.AccountGroupsCoverageTest"
+      ]
+    },
+    {
+      "screen": "الفواتير المجمعة",
+      "tests": [
+        "SpecialSalesTest.BulkInvoicePreviewContentTest",
+        "SpecialSalesTest.BulkInvoiceRangeTest",
+        "SpecialSalesTest.RestaurantBulkInvoicePreviewContentTest"
+      ]
+    },
+    {
+      "screen": "نظام الوسيط",
+      "tests": [
+        "CoverageTest.MediatorSystemCoverageTest",
+        "CoverageTest.MediatorSystemListValuesTest"
+      ]
+    },
+    {
+      "screen": "المتعامل الرئيسي",
+      "tests": [
+        "DealerModelTest.MainDealerTest"
+      ]
+    },
+    {
+      "screen": "طرق دفع سناب بوز",
+      "tests": [
+        "CoverageTest.SnaPosConfigurationReadbackTest"
+      ]
+    },
+    {
+      "screen": "نظام الموافقات على التحويلات المخزنية",
+      "tests": [
+        "StoreTest.TransferAcceptanceCoverageTest",
+        "StoreTest.TransferAcceptanceDecisionTest"
+      ]
+    }
+  ]
+}

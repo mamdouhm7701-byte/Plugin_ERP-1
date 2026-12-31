@@ -29,6 +29,8 @@ public final class RunCleanupPolicy {
                 || "Business checks".equals(level)
                 || "Regression".equals(level)) return true;
         return path.equals("suites/features/cost-stock-v2-testng.xml")
+                || path.equals("reports-regression-testng.xml")
+                || path.matches("suites/report-smoke/[a-z]+-testng[.]xml")
                 || path.matches("CostCalculationV2/suites/[a-z0-9-]+-testng[.]xml")
                 || path.matches(
                         "additional/internal/reviews/hr/hr-(regression|review|e2e)-testng[.]xml")

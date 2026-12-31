@@ -1,6 +1,7 @@
 /* شرح الملف: يثبت أن تشغيل GitHub يقرأ الاختيارات كاملة والأسرار من البيئة فقط، ويرفض أي اختيار غير صالح قبل تجهيز الفرع. */
 package SuiteSupport;
 
+import Plugin_ERP.Util.PropertyReader;
 import java.util.*;
 import org.json.JSONObject;
 import org.testng.Assert;
@@ -31,7 +32,7 @@ public final class GitHubBusinessRunTest {
                             java.nio.file.Path.of(".github/workflows/erp-live.yml"));
             Assert.assertTrue(
                     workflow.contains(
-                            "ERP_HR_WORKSPACE_URL: ${{ secrets[format('ERP_{0}_HR_WORKSPACE_URL', inputs.tenant)]"));
+                            "ERP_HR_WORKSPACE_URL: ${{ secrets[format('ERP_{0}_HR_WORKSPACE_URL', inputs.product == 'Hesba' && 'HESBA' || inputs.tenant)]"));
         } finally {
             target.clearSecrets();
         }
@@ -94,6 +95,85 @@ public final class GitHubBusinessRunTest {
                                                 "browsers",
                                                 "3"))
                                 .toString()));
+    }
+
+    @Test
+    public void hesbaSelectionMatchesStudioAndRequiresTheExactEnvironment() {
+        for (String environment : List.of("Test", "Cloud")) {
+            String tenant = environment.equals("Test") ? "HesbaTestURL" : "Hesba";
+            var draft =
+                    StudioSelections.draft(
+                            StudioSelectionsTest.input()
+                                    .put("environment", environment)
+                                    .put("tenant", tenant));
+            var inputs =
+                    new DesktopGitHubRequest(
+                                    "example/erp",
+                                    "main",
+                                    "hosted",
+                                    "suites/levels/smoke-testng.xml",
+                                    draft)
+                            .payload()
+                            .getJSONObject("inputs");
+            Assert.assertEquals(inputs.getString("product"), "Hesba");
+            Assert.assertFalse(
+                    inputs.has("url") || inputs.has("username") || inputs.has("password"));
+            var env = settings();
+            env.put("ERP_URL", PropertyReader.getProperty(tenant));
+            for (String entered : List.of(tenant, "")) {
+                env.put("ERP_RUN_OPTIONS", inputs.put("tenant", entered).toString());
+                var choice = GitHubBusinessRun.selection(env);
+                try {
+                    Assert.assertEquals(choice.target().description().get("tenant"), tenant);
+                    Assert.assertEquals(
+                            choice.target().description().get("environment"), environment);
+                    Assert.assertTrue(
+                            choice.business().directSales() && choice.business().directPurchases());
+                } finally {
+                    choice.target().clearSecrets();
+                }
+            }
+            for (String url :
+                    List.of(
+                            "https://example.invalid",
+                            PropertyReader.getProperty(
+                                    environment.equals("Test") ? "Hesba" : "HesbaTestURL"))) {
+                env.put("ERP_URL", url);
+                Assert.expectThrows(
+                        IllegalArgumentException.class, () -> GitHubBusinessRun.selection(env));
+            }
+        }
+    }
+
+    @Test
+    public void hesbaRejectsMixedTargetsUnsupportedOptionsAndMissingSecrets() {
+        var env = settings();
+        env.put("ERP_URL", PropertyReader.getProperty("Hesba"));
+        var inputs =
+                new JSONObject(env.get("ERP_RUN_OPTIONS"))
+                        .put("tenant", "")
+                        .put("product", "Hesba");
+        for (var override :
+                List.of(
+                        Map.of("product", "Plugin", "tenant", "Demo"),
+                        Map.of("product", "unknown"),
+                        Map.of("tenant", "Demo"),
+                        Map.of("direct_sales", false),
+                        Map.of("direct_purchases", false),
+                        Map.of(
+                                "suite",
+                                "Custom XML",
+                                "xml_path",
+                                "CostCalculationV2/suites/01-purchases-testng.xml"))) {
+            var invalid = new JSONObject(inputs.toString());
+            override.forEach(invalid::put);
+            env.put("ERP_RUN_OPTIONS", invalid.toString());
+            Assert.expectThrows(
+                    IllegalArgumentException.class, () -> GitHubBusinessRun.selection(env));
+        }
+        env.put("ERP_RUN_OPTIONS", inputs.toString());
+        env.remove("ERP_PASSWORD");
+        Assert.expectThrows(IllegalArgumentException.class, () -> GitHubBusinessRun.selection(env));
     }
 
     @org.testng.annotations.DataProvider(name = "costSuites")

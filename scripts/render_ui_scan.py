@@ -9,12 +9,20 @@ out = Path("outputs/ui-sales")
 out.mkdir(parents=True, exist_ok=True)
 screens = []
 def section(route):
-    if route in {"items-reports","analytical-items-reports","customers-and-suppliers","sales-reports"}:
+    if route in {"items-reports","analytical-items-reports","customers-and-suppliers","sales-reports","purchase-reports","accounts-reports","analytical-reports","analytical-customers-and-suppliers","analytical-accounts-reports"}:
         return "التقارير"
-    if route in {"Items","items-category","price-list","exchange-destinations","warehouses"}:
+    if route in {"car-colors","cars-types","taxs","cars"}:
+        return "السيارات"
+    if route in {"Items","items-category","price-list","exchange-destinations","warehouses","units","customers","suppliers","agents","safes","banks","payment-methods","areas","agent-itineraries-status","income-type","expense-type","discount-types","safe-transaction","agentItinerary","dealersClassification","mainDealer"}:
         return "البيانات الأساسية"
-    if route == "post-vouchers":
+    if route in {"post-vouchers","chart-of-account","accountGroups","cost-center","vouchers"}:
         return "الحسابات"
+    if route.startswith("purch") or route in {"return-purch/new","purchOrder/new","purchase-dashboard"}:
+        return "المشتريات"
+    if route in {"collection-transactions","customer-discount","payment-transactions","supplier-discount","expense-transactions","income-transactions","transfers-and-settlements"}:
+        return "الحركات المالية"
+    if route in {"company","branches","users","actions","subscription-data","home","branches-dashboard","usersAndAgents-dashboard"}:
+        return "الإعدادات"
     if route in {"concrete-reports","analytical-concrete-reports"}:
         return "تقارير الخرسانة"
     if route in {"storage-transfer","damage-adjustment","inventory","shortage-adjustment","overflow-adjustment","orders","exchange-order/new","addition-order/new","manufacturing-order/new","concrete-exchange-order/new"}:
@@ -134,8 +142,10 @@ for (activity, scope, subset), pair in groups.items():
             if key.startswith("box-") and key.endswith("-opened"):
                 previous={e["css"]:{a:b for a,b in e.items() if a not in ("change","crossSession","enabledInBoth")} for e in screen["settled"] if e["visible"] and ("expanded" in e or e.get("role") in ("option","listbox"))}
             current = {e["css"]: e for e in screen[key]}
-            if len(current)!=len(screen[key]) or not all(e["unique"] for e in current.values()):
+            duplicates = [e["css"] for e in screen[key] if not e.get("unique")]
+            if len(current)!=len(screen[key]):
                 raise ValueError("Duplicate or invalid locator in "+key)
+            screen.setdefault("duplicateLocators", {})[key] = duplicates
             for css, item in current.items():
                 if previous and item != previous.get(css):
                     item["change"] = "changed" if css in previous else "added"
@@ -147,8 +157,8 @@ for (activity, scope, subset), pair in groups.items():
         screen["baselineHeadings"]=old.get("headings",[])
         screen["baselineUnique"]=all(x["unique"] for k in baseline for x in old[k])
         screen["baselineCount"]={k:len(old[k]) for k in baseline}
-        if not screen["baselineUnique"]:
-            raise ValueError("Non-unique baseline selectors")
+        screen["duplicateLocators"] = screen.get("duplicateLocators", {})
+        screen["duplicateCount"] = sum(len(v) for v in screen["duplicateLocators"].values())
         for probe in screen.get("probes",[]):
             prefix=f"box-{probe['index']}-"
             for phase in ("opened","escaped"):
@@ -203,7 +213,8 @@ function pick(){t.replaceChildren();for(let k of data[s.selectedIndex].states)t.
 const routeNames={'sales-order/new':'أمر بيع','underReview/new':'تحت الإجراء العادي','exchange-order/new':'إذن صرف','manufacturing-order/new':'إذن تصنيع','addition-order/new':'إذن استلام'};
 const labels={PUBLIC:'العام',CONCRETE:'الخرسانة',CONCRETE_BLOCK:'الخرسانة مع البلوك',CONSTRUCTION:'المقاولات',RESTAURANT:'المطاعم',CAR_SHOWROOM:'معارض السيارات'};
 for(const key of new Set(allScreens.map(d=>d.activity)))activityFilter.add(new Option(labels[key]||key,key));
-if(allScreens.some(d=>d.activity==='CONCRETE_BLOCK'))activityFilter.value='CONCRETE_BLOCK';
+if(allScreens.some(d=>d.activity==='CAR_SHOWROOM'))activityFilter.value='CAR_SHOWROOM';
+else if(allScreens.some(d=>d.activity==='CONCRETE_BLOCK'))activityFilter.value='CONCRETE_BLOCK';
 else if(allScreens.some(d=>d.activity==='CONCRETE'))activityFilter.value='CONCRETE';
 function changeActivity(){
  const sections=new Set(allScreens.filter(d=>d.activity===activityFilter.value).map(d=>d.section));

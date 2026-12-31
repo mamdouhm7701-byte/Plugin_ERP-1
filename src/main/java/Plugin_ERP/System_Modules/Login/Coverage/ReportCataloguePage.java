@@ -60,6 +60,15 @@ public final class ReportCataloguePage implements AutoCloseable {
         choices.put(label, value);
     }
 
+    @Step("إلغاء اختيار {label} من فلاتر التقرير")
+    public void clearChoice(String label) {
+        String selected = Objects.requireNonNull(choices.get(label), "No choice for " + label);
+        awaitChoice(label, selected);
+        screen.clearChoice(label);
+        awaitChoice(label, null);
+        choices.remove(label);
+    }
+
     private String awaitChoice(String label, String value) {
         return ready.ignoring(StaleElementReferenceException.class)
                 .withMessage("فلتر التقرير لم يحتفظ بالقيمة المختارة: " + label + " = " + value)
@@ -91,8 +100,9 @@ public final class ReportCataloguePage implements AutoCloseable {
                                                                     .stream())
                                             .filter(WebElement::isDisplayed)
                                             .map(WebElement::getText)
-                                            .filter(text -> text.contains(value))
+                                            .filter(text -> value == null || text.contains(value))
                                             .toList();
+                            if (value == null) return texts.isEmpty() ? "" : null;
                             if (texts.size() > 1)
                                 throw new AssertionError("فلتر التقرير ملتبس: " + label);
                             return texts.isEmpty() ? null : texts.getFirst();

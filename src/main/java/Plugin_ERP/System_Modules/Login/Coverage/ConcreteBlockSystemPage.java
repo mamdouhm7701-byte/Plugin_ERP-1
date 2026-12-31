@@ -6,6 +6,7 @@ import Plugin_ERP.BranchProfiles.BranchProfileReader;
 import Plugin_ERP.BranchProfiles.BranchProfiles;
 import Plugin_ERP.BranchProfiles.BranchSettingsPage;
 import Plugin_ERP.System_Modules.Login.Invoice.SalesModulePage;
+import Plugin_ERP.System_Modules.Login.StoreModel.StoreModulePage;
 import Plugin_ERP.Util.DisplayedTableRow;
 import Plugin_ERP.Util.VueComponentAccess;
 import java.time.Duration;
@@ -18,14 +19,14 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 /**
  * Source: branch form shows enableBlockSystem only for Concrete. Concrete invoices load delivery
- * orders unless the flag is on, then they load exchange orders. Exchange orders hide destination
- * and require a customer when Concrete and the flag are both on.
+ * orders unless the flag is on, then they load exchange orders. Story 8637 / task 8666 requires a
+ * visible destination type defaulting to customers for block exchange orders.
  */
 public final class ConcreteBlockSystemPage {
     public static final String FLAG_LABEL = "تفعيل نظام بلوك";
     public static final String DELIVERY_BUTTON = "اذونات تسليم الخرسانة";
     public static final String EXCHANGE_BUTTON = "اذونات الصرف";
-    public static final String CUSTOMER_REQUIRED = "يجب اختيار عميل";
+    public static final String CUSTOMER_REQUIRED = "العملاء مطلوب";
 
     private final WebDriver driver;
     private final SalesModulePage documents;
@@ -152,6 +153,34 @@ public final class ConcreteBlockSystemPage {
         openDocument("exchange-order/new");
     }
 
+    public void awaitMixFields() {
+        ready.withMessage("Block exchange order mix fields did not load")
+                .until(d -> fieldVisible("slump"));
+    }
+
+    public String awaitDefaultCustomerField() {
+        var order = new StoreModulePage(driver);
+        return ready.withMessage("8666: expected Customers as the default exchange destination")
+                .until(
+                        d -> {
+                            if (!fieldVisible("نوع البند")
+                                    || !order.smChoiceSelected("نوع البند", "العملاء")) return null;
+                            return customerFieldLabel();
+                        });
+    }
+
+    /** Selects the destination type explicitly, for checks that must not depend on the default. */
+    public String chooseCustomerDestination() {
+        new StoreModulePage(driver).smChoose("نوع البند", "العملاء");
+        return ready.withMessage("Customer field missing after selecting the destination type")
+                .until(d -> customerFieldLabel());
+    }
+
+    private String customerFieldLabel() {
+        if (fieldVisible("العملاء")) return "العملاء";
+        return fieldVisible("العميل") ? "العميل" : null;
+    }
+
     public SalesModulePage documents() {
         return documents;
     }
@@ -174,22 +203,7 @@ public final class ConcreteBlockSystemPage {
     }
 
     public String visibleAlert() {
-        ready.until(
-                d ->
-                        d
-                                        .findElements(
-                                                By.cssSelector(
-                                                        ".swal2-popup, .swal2-html-container, .swal2-title"))
-                                        .stream()
-                                        .anyMatch(WebElement::isDisplayed)
-                                || !documents.slSaves().isEmpty());
-        return driver
-                .findElements(By.cssSelector(".swal2-popup, .swal2-html-container, .swal2-title"))
-                .stream()
-                .filter(WebElement::isDisplayed)
-                .map(WebElement::getText)
-                .reduce("", (left, right) -> left + " " + right)
-                .trim();
+        return documents.slValidation();
     }
 
     private void openDocument(String route) {

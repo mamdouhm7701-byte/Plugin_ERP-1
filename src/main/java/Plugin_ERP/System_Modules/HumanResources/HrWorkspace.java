@@ -1,6 +1,7 @@
 /* شرح الملف: يدخل شئون الموظفين من الرابط الموجود بجانب المستخدم، ويتأكد أن التطبيق الصحيح فتح قبل التعامل مع أي بيانات. */
 package Plugin_ERP.System_Modules.HumanResources;
 
+import Plugin_ERP.Util.BrowserSessionHealth;
 import Plugin_ERP.Util.PropertyReader;
 import Plugin_ERP.Util.VueComponentAccess;
 import java.time.Duration;
@@ -14,19 +15,26 @@ public final class HrWorkspace {
 
     private static final ThreadLocal<Entry> ENTRY = new ThreadLocal<>();
     private final WebDriver driver;
+    private final Duration entryTimeout;
 
     public HrWorkspace(WebDriver driver) {
+        this(driver, Duration.ofSeconds(30));
+    }
+
+    HrWorkspace(WebDriver driver, Duration entryTimeout) {
         this.driver = driver;
+        this.entryTimeout = entryTimeout;
     }
 
     public void enter() {
-        enter(null);
+        enter(driver.getCurrentUrl(), false);
     }
 
     /** For a selected Studio target, take the HR origin from the authenticated ERP link. */
     public void enterFrom(String erpUrl) {
-        requireOrigin(driver.getCurrentUrl(), erpUrl);
-        enter(erpUrl);
+        String erpPage = driver.getCurrentUrl();
+        requireOrigin(erpPage, erpUrl);
+        enter(erpPage, true);
     }
 
     /** Select the generated branch by its exact name and return its workspace ID. */
@@ -110,27 +118,48 @@ public final class HrWorkspace {
         return matches.isEmpty() ? null : matches.getFirst();
     }
 
-    private void enter(String erpUrl) {
+    private void enter(String erpPage, boolean useLinkOrigin) {
         String erpWindow = driver.getWindowHandle();
-        String erpPage = driver.getCurrentUrl();
         var before = Set.copyOf(driver.getWindowHandles());
+        String alternate =
+                useLinkOrigin
+                        ? PropertyReader.getProperty(
+                                PropertyReader.getProperty("Tenant") + ".HrWorkspaceUrl")
+                        : null;
+        String expected = clickHrLink(erpPage, useLinkOrigin, before);
         try {
-            openWorkspace(erpUrl, before);
-        } catch (TimeoutException first) {
+            openWorkspace(expected, alternate, before);
+        } catch (TimeoutException | NoSuchWindowException first) {
+            if (!BrowserSessionHealth.available(driver) || BrowserSessionHealth.terminal(first))
+                throw first;
             try {
                 var handles = driver.getWindowHandles();
                 var opened = handles.stream().filter(handle -> !before.contains(handle)).toList();
-                if (!handles.contains(erpWindow) || opened.size() != 1) throw first;
+                if (!handles.containsAll(before) || opened.size() > 1) throw first;
+                // A late popup that was never selected cannot be identified as our HR tab.
+                if (!opened.isEmpty() && !opened.getFirst().equals(driver.getWindowHandle()))
+                    throw first;
                 driver.switchTo().window(erpWindow);
+                String current = driver.getCurrentUrl();
+                if (opened.isEmpty() && !current.equals(erpPage)) {
+                    if (!trustedEntryOrigin(current, expected, alternate))
+                        throw new IllegalStateException("تعذر الرجوع من صفحة غير معروفة إلى ERP");
+                    driver.navigate().back();
+                    if (!erpPage.equals(driver.getCurrentUrl()))
+                        throw new IllegalStateException("لم يرجع المتصفح لصفحة ERP الأصلية");
+                }
                 requireOrigin(driver.getCurrentUrl(), erpPage);
-                driver.switchTo().window(opened.getFirst());
-                driver.close();
+                if (!opened.isEmpty()) {
+                    driver.switchTo().window(opened.getFirst());
+                    driver.close();
+                    driver.switchTo().window(erpWindow);
+                }
                 release(driver);
-                driver.switchTo().window(erpWindow);
                 Plugin_ERP.Bots.LogUtils.warn(
-                        "HR dashboard timed out; reopening from the same ERP session.");
+                        "HR entry stalled; reopening once from the same ERP session.");
                 refreshErpHandoff(erpPage);
-                openWorkspace(erpUrl, before);
+                String reopened = clickHrLink(erpPage, useLinkOrigin, before);
+                openWorkspace(reopened, alternate, before);
             } catch (RuntimeException | AssertionError second) {
                 if (second != first) second.addSuppressed(first);
                 throw second;
@@ -151,7 +180,7 @@ public final class HrWorkspace {
         // Reload the ERP page that supplies the link. Cookies and session storage stay intact.
         driver.navigate().refresh();
         requireOrigin(driver.getCurrentUrl(), erpPage);
-        new WebDriverWait(driver, Duration.ofSeconds(30))
+        new WebDriverWait(driver, entryTimeout)
                 .withMessage("جلسة ERP لم تكتمل بعد تحديث الصفحة لإعادة فتح شؤون الموظفين")
                 .until(
                         d -> {
@@ -163,54 +192,61 @@ public final class HrWorkspace {
                         });
     }
 
-    private void openWorkspace(String erpUrl, Set<String> before) {
-        String[] expected = {PropertyReader.getProperty("hr.application.url")};
-        String alternate =
-                erpUrl == null
-                        ? null
-                        : PropertyReader.getProperty(
-                                PropertyReader.getProperty("Tenant") + ".HrWorkspaceUrl");
-        new WebDriverWait(driver, Duration.ofSeconds(30))
+    private String clickHrLink(String erpPage, boolean useLinkOrigin, Set<String> before) {
+        return new WebDriverWait(driver, entryTimeout)
                 .ignoring(ElementClickInterceptedException.class)
+                .ignoring(StaleElementReferenceException.class)
+                .withMessage("لم يظهر رابط شؤون الموظفين أو تعذر الضغط عليه")
                 .until(
                         d -> {
+                            String current = d.getCurrentUrl();
+                            requireOrigin(current, erpPage);
                             var link =
                                     d.findElements(By.cssSelector("a")).stream()
                                             .filter(WebElement::isDisplayed)
                                             .filter(e -> e.getText().trim().equals("شئون الموظفين"))
                                             .findFirst()
                                             .orElse(null);
-                            if (link == null) return false;
-                            if (erpUrl != null) {
-                                requireOrigin(d.getCurrentUrl(), erpUrl);
-                                expected[0] =
-                                        linkOrigin(d.getCurrentUrl(), link.getDomProperty("href"));
-                            }
+                            if (link == null) return null;
+                            String expected =
+                                    useLinkOrigin
+                                            ? linkOrigin(current, link.getDomProperty("href"))
+                                            : PropertyReader.getProperty("hr.application.url");
+                            if (expected == null || expected.isBlank())
+                                throw new IllegalStateException("HR workspace URL is missing");
+                            if (!before.equals(d.getWindowHandles()))
+                                throw new IllegalStateException(
+                                        "تغيرت النوافذ قبل فتح شؤون الموظفين");
                             link.click();
-                            return true;
+                            return expected;
                         });
-        new WebDriverWait(driver, Duration.ofSeconds(30))
+    }
+
+    private void openWorkspace(String expected, String alternate, Set<String> before) {
+        new WebDriverWait(driver, entryTimeout)
+                .withMessage(
+                        "لم تفتح نافذة شؤون الموظفين ولم يكتمل الدخول في نفس الصفحة بعد الضغط على الرابط")
                 .until(
                         d ->
                                 d.getWindowHandles().stream().anyMatch(h -> !before.contains(h))
-                                        || ready(d, expected[0], alternate));
+                                        || ready(d, expected, alternate));
         var opened = driver.getWindowHandles().stream().filter(h -> !before.contains(h)).toList();
         if (opened.size() > 1) throw new IllegalStateException("أكثر من نافذة فتحت عند دخول HR");
         if (!opened.isEmpty()) driver.switchTo().window(opened.getFirst());
         try {
-            new WebDriverWait(driver, Duration.ofSeconds(30))
+            new WebDriverWait(driver, entryTimeout)
                     .withMessage("لم يفتح تطبيق شئون الموظفين على البيئة المطلوبة")
-                    .until(d -> ready(d, expected[0], alternate));
+                    .until(d -> ready(d, expected, alternate));
         } catch (TimeoutException failure) {
             try {
-                captureEntryReadiness(expected[0], alternate);
+                captureEntryReadiness(expected, alternate);
             } catch (WebDriverException diagnosticFailure) {
                 failure.addSuppressed(diagnosticFailure);
             }
             throw failure;
         }
         String current = driver.getCurrentUrl();
-        if (!trustedEntryOrigin(current, expected[0], alternate))
+        if (!trustedEntryOrigin(current, expected, alternate))
             throw new IllegalStateException("HR workspace origin changed after authentication");
         ENTRY.set(new Entry(driver, origin(java.net.URI.create(current))));
         ensureDashboard();

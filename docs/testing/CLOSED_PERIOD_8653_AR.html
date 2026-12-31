@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إغلاق الفترة المالية | حالات الاختبار اليدوي 8653</title>
+<style>
+:root{font:16px/1.8 "Segoe UI",Tahoma,sans-serif;color:#172f41;background:#ecf2f3}
+body{max-width:960px;margin:2rem auto;padding:0 1rem 2rem}
+main{padding:clamp(1rem,4vw,2.8rem);background:white;border-top:6px solid #00776d;border-radius:.6rem}
+h1,h2{line-height:1.4}h1{margin:.4rem 0 1rem;font-size:1.9rem}h2{margin:1.6rem 0 .7rem;font-size:1.25rem}
+a{color:#036b64}p{margin:.6rem 0}table{width:100%;border-collapse:collapse;text-align:right}
+th,td{padding:.6rem .75rem;border-bottom:1px solid #dae2e6}thead{background:#17384b;color:white}
+tbody tr:nth-child(even){background:#f4f8fa}td[dir=ltr]{font: .88rem Consolas,monospace;text-align:center;white-space:nowrap}
+aside{border-right:4px solid #087969;padding:.65rem 1rem;background:#e7f6f3}section{overflow:auto}
+small{color:#455c6a}strong{color:#086459}b{color:#923b16}
+@media(max-width:620px){body{margin:0;padding:0}table{min-width:565px}}
+@media print{body,main{padding:0;margin:0;background:white}body{font-size:10pt}tr,aside{break-inside:avoid}section{overflow:visible}h2{break-after:avoid}td,th{padding:4px}*{print-color-adjust:exact}}
+</style><main>
+<a href="https://dev.azure.com/maelmahdy86/PluginPlatform/_workitems/edit/8653">بلاغ 8653</a> · حالات الاختبار اليدوي · الإصدار الأول
+<h1>حفظ الحركات عند إغلاق الفترة المالية</h1>
+<aside>يُمنع المستخدم العادي من الحفظ داخل الفترة المغلقة، بما فيها يومَا البداية والنهاية. يستطيع مسؤول النظام الحفظ خلالها. يجب استيفاء شروط المستند في جميع المحاولات.</aside>
+<h2>الإعداد المشترك</h2>
+<p>استخدم فرعًا مستقلًا في بيئة الاختبار وسنة مالية مفتوحة. امنح المستخدم العادي صلاحيات إنشاء المستند دون تجاوز الإغلاق. جهّز حساب مسؤول على الفرع نفسه. فعّل الإغلاق من يوم ١٠ إلى يوم ١٢ من الشهر نفسه، واحفظ ثم أعد فتح الإعدادات وطابق التاريخين.</p>
+<h2>المستندات وبيانات الاختبار</h2>
+<section><table><thead><tr><th>رقم الحالة</th><th>المستند</th><th>البيانات والإجراءات</th></tr></thead><tbody><tr><td dir="ltr">ERP-8653-01</td><th scope="row">فاتورة مبيعات</th><td>عميل ومندوب وصنف متاح في مخزن الفرع. اختر السداد الآجل وأضف ٣ وحدات بسعر ١٠٠ للوحدة.</td></tr><tr><td dir="ltr">ERP-8653-02</td><th scope="row">فاتورة مشتريات</th><td>مورد ومندوب وصنف ومخزن. اختر السداد الآجل وأضف ٣ وحدات بسعر شراء ١٠٠ للوحدة.</td></tr><tr><td dir="ltr">ERP-8653-03</td><th scope="row">سند قبض عميل</th><td>عميل ومندوب وطريقة دفع أخرى متاحة للمستخدم. أدخل مبلغ ١٠٠ دون تخصيص مع توافر صلاحية ذلك.</td></tr><tr><td dir="ltr">ERP-8653-04</td><th scope="row">قيد يومية</th><td>حسابان فرعيان مختلفان. أدخل ١٠٠ مدينًا على الأول و١٠٠ دائنًا على الثاني وتحقق من التوازن.</td></tr><tr><td dir="ltr">ERP-8653-05</td><th scope="row">إذن استلام</th><td>مخزن ومورد وصنف. اختر المورد كنوع للبند وأضف ٣ وحدات من الصنف.</td></tr><tr><td dir="ltr">ERP-8653-06</td><th scope="row">محضر جرد</th><td>مخزن مستقل بلا محضر مفتوح وصنف له رصيد. أدخل ٢ في حقل الرصيد الفعلي. احفظ مسودة دون إقفال أو ترحيل.</td></tr></tbody></table></section>
+<h2>خطوات التنفيذ لكل مستند</h2>
+<p>أدخل البيانات المحددة أعلاه وسجّل علامة فريدة في الملاحظات أو البيان. نفّذ الحفظ عند كل تاريخ في الجدول. استخدم مستندًا مستقلًا لكل عملية ناجحة.</p>
+<section><table><thead><tr><th>الحساب</th><th>اليوم</th><th>خطوة الاختبار</th><th>النتيجة المتوقعة</th></tr></thead><tbody>
+<tr><td>المستخدم</td><td>١١</td><td>احفظ داخل الفترة.</td><td><b>رفض الحفظ</b> بسبب الإغلاق.</td></tr>
+<tr><td>المستخدم نفسه</td><td>١١</td><td>سجّل الدخول من جلسة جديدة وأعد المحاولة بالبيانات نفسها.</td><td><b>استمرار المنع</b> بعد تسجيل الدخول.</td></tr>
+<tr><td>المستخدم</td><td>١٠</td><td>احفظ في أول يوم مغلق.</td><td><b>رفض الحفظ</b> عند حد البداية.</td></tr>
+<tr><td>المستخدم</td><td>١٢</td><td>احفظ في آخر يوم مغلق.</td><td><b>رفض الحفظ</b> عند حد النهاية.</td></tr>
+<tr><td>المستخدم</td><td>٩</td><td>احفظ قبل الإغلاق بيوم.</td><td><strong>حفظ مرة واحدة</strong> يوم ٩.</td></tr>
+<tr><td>المستخدم</td><td>١٣</td><td>احفظ بعد الإغلاق بيوم.</td><td><strong>حفظ مرة واحدة</strong> يوم ١٣.</td></tr>
+<tr><td>مسؤول النظام</td><td>١١</td><td>احفظ داخل الفترة دون إلغاء الإغلاق.</td><td><strong>حفظ مرة واحدة</strong> يوم ١١.</td></tr>
+</tbody></table></section>
+<h2>توثيق النتيجة</h2>
+<p>عند الرفض، تحقّق من ظهور رسالة الإغلاق وابحث عن العلامة في القائمة للتأكد من عدم تسجيل المستند. لا يُقبل الرفض بسبب نقص البيانات أو الصلاحيات. عند النجاح، أعد فتح المستند وطابق رقمه وتاريخه وبيانه. احتفظ بالدليل والفرع وبياناته، وأعد إعدادات الإغلاق الأصلية.</p>
+<p>لم تُنفَّذ هذه الحالات يدويًا.</p>
+<h2>نتائج الاختبار الآلي على بيئة الاختبار في ٣٠ ديسمبر ٢٠٢٦</h2>
+<p>نُفّذت المحاولات الـ٤٢ في الجولة الرابعة. نجحت ١٨ محاولة وفشلت ٢٤. نجح مسؤول النظام في الحفظ أثناء الإغلاق في الشاشات الست، ونجحت اختبارات المبيعات السبعة.</p>
+<p>في المشتريات وسند القبض والقيد، نجح حفظ المستخدم قبل الفترة وبعدها. تعذّر حسم نتائج المنع بسبب طريقة التحقق من الطلب وصلاحيات المستخدم. وفي إذن الاستلام رُفض الحفظ خارج الفترة بسبب الصلاحيات، وتعذّر الضغط على زر الحفظ في الجرد للمستخدم العادي.</p>
+<p>احتُفظ بفروع الاختبار الأربعة. لم تُختبر التعديلات الأخيرة على بيئة الاختبار بعد.</p>
+<a href="evidence/closed-period-8653.json">عرض سجل الجولات الأربع</a>
+</main></html>

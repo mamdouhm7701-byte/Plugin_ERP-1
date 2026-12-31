@@ -44,10 +44,17 @@ public class BusinessLevelSuitePolicy implements IAlterSuiteListener {
 
     @Override
     public void alter(List<XmlSuite> suites) {
+        alter(suites, Plugin_ERP.Util.HesbaProduct.active());
+    }
+
+    void alter(List<XmlSuite> suites, boolean hesba) {
         var selected = selectedBusiness();
         omissions = SuiteOrganization.apply(selected.orElse(null), suites);
-        if (selected.isEmpty()) return;
-        BusinessActivityApplicability.apply(selected.orElseThrow().activity(), suites);
+        if (selected.isEmpty()) {
+            HesbaApplicability.apply(hesba, suites);
+            return;
+        }
+        BusinessActivityApplicability.apply(selected.orElseThrow().activity(), suites, hesba);
         for (var original : new ArrayList<>(suites)) {
             String level = original.getParameter("business.level");
             if (level == null) continue;

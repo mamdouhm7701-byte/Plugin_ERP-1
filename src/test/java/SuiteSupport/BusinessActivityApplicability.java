@@ -9,6 +9,18 @@ final class BusinessActivityApplicability {
     private BusinessActivityApplicability() {}
 
     static List<Map<String, Object>> apply(ActivityType activity, List<XmlSuite> suites) {
+        return apply(activity, suites, Plugin_ERP.Util.HesbaProduct.active());
+    }
+
+    static List<Map<String, Object>> apply(
+            ActivityType activity, List<XmlSuite> suites, boolean hesba) {
+        var omitted = new ArrayList<>(HesbaApplicability.apply(hesba, suites));
+        omitted.addAll(carShowroom(activity, suites));
+        return omitted;
+    }
+
+    private static List<Map<String, Object>> carShowroom(
+            ActivityType activity, List<XmlSuite> suites) {
         var omitted = new ArrayList<Map<String, Object>>();
         if (activity != ActivityType.CAR_SHOWROOM) return omitted;
         for (var suite : suites) {
@@ -36,7 +48,7 @@ final class BusinessActivityApplicability {
                 }
                 test.setXmlClasses(retained);
             }
-            omitted.addAll(apply(activity, suite.getChildSuites()));
+            omitted.addAll(carShowroom(activity, suite.getChildSuites()));
         }
         return omitted;
     }

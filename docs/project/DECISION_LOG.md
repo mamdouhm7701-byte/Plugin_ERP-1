@@ -1,14 +1,88 @@
 # Decisions, risks and open questions
 
+### 2026-12-30 — Closed period (Azure 8653)
+
+Visit 4 showed that the UI can dispatch an attempted save before reporting validation. The revised check requires fresh period-specific feedback and zero successful writes. If a request is submitted it must be a single completed rejection. Permission denials, other errors, duplicate requests and unresolved saves cannot pass. Live qualification is pending.
+
+The owner confirmed that administrators may save during closure. Test ordinary users without `skipClosedPeriod` against both inclusive bounds and the interior. Require the actual period rejection and no captured create, then verify successful saves on either side and for the administrator inside. Verify role and effective permission independently of the save outcome. The Test web client's date guard includes both calendar days. One representative create flow per listed module is in scope. No accounting-year close, posting, edits, deletions or changes to existing users.
+
+Use the standard isolated Test branch with retention selected. Vary the three-day interval around the native document date so a different fiscal year or backdating rule cannot supply the rejection. Send ISO calendar days to branch settings. Read back the saved period and wait for the session's branch options before checking each draft. Restore original options through the owned-branch journal, retaining the branch and fixtures. Keep this Test-only review separate from general regression.
+
+### 2026-12-30 — Concrete reservations (Azure 8630)
+
+The user initially paused live execution after conversion, then authorized running only the four added cases on Test if the workspace was free. The initial check found the workspace busy. The user requested a new check and the free lock permitted visit-05. Preserve the existing manual IDs. Keep one exclusive selection for all 11 methods and a focused XML for 08 through 11. For CR-8630-10 the captured Test client supports selecting ranges and shortcuts but exposes no independent clear action. Reopen the report for a delivery-only request. Preserve the manual requirement to check in-place clearing separately. Do not change branch settings to force date entry.
+
+Use the [story description](https://dev.azure.com/maelmahdy86/PluginPlatform/_workitems/edit/8630) and its numbered acceptance criteria 1, 2, 3 and 5. The separate acceptance field was empty. The title mentions a statistic without a calculation or placement. The description does not specify an override for cement already assigned to an item, a rejection for undated delivery links, or new accounting or permission rules. Keep these open. The Test client defaults a missing delivery date on save. Exercise a deliberately different planned date and check the persisted reservation before linking its permit. The first two runs evaluated the original replacement requirement. The owner then confirmed that delivery and expiry should coexist. The updated description adds delivery, while its embedded criterion 2 still says to replace expiry. Use the owner clarification for CR-8630-01. Select different dates on the booking form, verify expiry remains unchanged after selecting delivery and compare both fields with the saved booking. Preserve the original two run results under their original scope.
+
+### 2026-12-30 — Warehouse vehicle destinations (Azure 8637)
+
+The five acceptance criteria apply across ERP activities. Use a shared inventory selection, independent of the concrete-only maintenance checks and the showroom chassis workflow. Task 8666 supersedes the former hidden destination expectation in ERP-1467. Block exchange orders show the destination type with customers selected by default. The account requirement on a continuous-inventory branch and the open invoice scope of 8685 remain questions. No customer-only rule was extended to all orders. The owner requested Test Public, Concrete and a separate Concrete branch with block mode, retaining all three datasets. Use the normal owned settings restoration for the block flag.
+
+### 2026-12-30 — Concrete car maintenance (Azure 8633)
+
+The owner requested manual and automated coverage with execution from this workstation on Test / TestURL, retaining new branches and fixtures. Scope is the six car cases. Use the native branch owner and retain mode for this request only. Keep the existing cleanup defaults. Test AC8 with a non-admin, branch-bound user holding exactly viewCars and editCars. The actual readback must match the selected car, schedule and completion state after saving and reopening. Treat incomplete input and editing checks as additional regressions. No Azure edits, deployment or production changes.
+
+2026-12-30 — For E2E 52806645532 use the transfer picker for freshly purchased items after the name cache omitted five owned items. Verify stock, IDs and ledgers as before. Only reopen a blank POS or restaurant draft once when both defaults are missing, the capture is untouched and the owned branch still has the expected defaults. Four rejected requests had missing line stores and HTTP 500 responses. No rejected transaction is retried. Keep the HR origin check strict. The final GitHub origin matched the trusted local Test setting, but the corresponding environment secret is absent.
+
+2026-12-30 — The dedicated Test restaurant check confirmed both non-table order types reached the board as capitalized strings. Investigate rendering before changing the order creation contract. Search visibility failed before a filter could be submitted, so provider behavior remains unverified.
+
+2026-12-30 — An empty restaurant draft can lose both initial defaults even after selecting the owned table. Only restart preparation before adding items, with the matching capture, current branch and independently verified defaults. Never reset a populated, held or attempted invoice. Keep both UI failures visible pending the application changes.
+
+2026-12-30 — The nine captured kitchen drafts in run 52746434117 invalidate the assumption that a new line must expose a store before hold. Require the owned header store, table and item, reject any conflicting explicit line store and verify the store on the submitted line. Never replay a rejected hold.
+
+2026-12-30 — Keep visible order type and usable completed-invoice search as user-facing checks. A projected type alone cannot prove a visible label. Do not reveal hidden controls through automation or enable exports for search. Preserve the retained orders from run 52738355434 and avoid repeating successful live cases. Current application source is needed for the authorized frontend fixes.
+
 2026-12-30 — The owner confirmed that the kitchen note below an item is the order line's note. Use the invoice marker for ownership and recovery only. Its absence from the card does not establish a product defect.
 
 2026-12-30 — Kitchen payment and kitchen completion are separate operations. Require an open owned order, verify payment for non-table orders and preserve the existing stock, identity and completion checks. The historical retained branch and its journals are outside this fix.
 
 2026-12-29 — Validate each member of a combined XML selection before honoring explicit retention. Preserve default cleanup, the catalog checks and the existing owned-branch lifecycle. Authorization covers this fix on main and automatic checks only. No live replay or recovery.
 
+2026-12-28 — The user authorized ordinary ERP Test only, creating dedicated branches and leaving them in place. Cloud is excluded. Existing branches are read-only. Each review uses the original managed launch, one worker, retained fixtures and no delivery. Temporary policy changes on a run-owned branch use the existing options owner and restore the prior value. This authorization does not extend to general recovery, deleting retained data, external reporting or CI.
+
+The policy review suites are opt-in because their Test-only origin, ownership and retention checks are incompatible with generic regression selection. Separate the 576 valid launcher combinations, observed policy settings, report selection, preview rows and manual reconciliation. A successful selection does not establish report amounts or accounting correctness.
+
+2026-12-28 HR startup may request one fresh handoff after a delivered link click even if no new tab survives. Require the original ERP window, a trusted return path and an authenticated ERP session. Stop on ambiguous windows, a terminal browser failure or a failed second attempt. A timeout alone does not establish a cache fault or prove subscription status.
+
 2026-12-27 Cost V2 keeps serial execution and the existing GitHub suite allowlist. Explicit retention skips technical deletion on both owned branches without skipping context restoration or business assertions.
 
 2026-12-27 Keep cleanup enabled by default. Explicit retention preserves owned records and branch journals. Only the summary for a newly created branch filters older files. Recovery and deletion guards still inspect all journals.
+
+2026-12-27 Use the same local cleanup choice across levels, modules, activities and HR. Keep existing concurrency limits, sharing boundaries, independent HR setup, ownership checks and remote cleanup. No live Regression run was requested or started.
+
+2026-12-26 HR run-branch selection uses native WebElement.click on the unique visible, enabled menu match. Chrome 159 failed during pointer movement in run 84d8a059-8752-4c10-ad14-6fff968de580. Keep origin checks and exact active branch verification before fixture access.
+
+2026-12-25 When Smoke cleanup is off, treat leftover worker-store fixture journals as intentional retention, release the class borrower, and give the next class a new store scope. Do not reuse a store that still holds retained documents, do not delete those leftovers, and do not change cleanup-on sharing. The earlier live cleanup-off Smoke remains unre-run.
+
+2026-12-25 Keep Smoke cleanup on by default and allow a local Studio opt-out that retains only that run's owned fixtures and branch. Do not disable business deletion, teardown capture, browser close, HR cleanup, or cleanup for Sanity, E2E, Regression or GitHub. Do not treat intentional retention as cleanup failure or as interrupted `CLEANUP_DEFERRED`. Do not auto-delete retained data from a later run or reset a tenant. Inventory stocktaking currently closes each owned draft after the method because a store may have only one open stocktaking; Smoke currently selects one stocktaking method, so later Sanity/E2E extension needs a separate isolation decision. No live run in this update.
+
+2026-12-25 Restore reserved Public catalogue rows that existing automation already covers, add IDs only for the two unreserved sales-dashboard methods, and map existing automation onto the named manual-only rows. Do not full-rebuild the catalogue, do not restore old purchase ERP-1558..ERP-1572 without a later decision, do not add commission-report cases, and do not run live suites in this update. ERP-1715 stays manual while the discount-table source is unresolved. Manual execution remains unchanged.
+
+2026-12-24 Reuse the existing automation for the 26 restored Public manual rows. Do not add duplicate methods, do not add those classes to the worker-store or independent allowlists, and do not run the methods in this update. Manual execution remains unchanged.
+
+2026-12-24 Keep existing Public manual cases and restore only reserved rows for scanned screens that the 1,519 catalogue omitted. Do not full-rebuild the catalogue from the current suite inventory, do not add unreserved sales-dashboard sort/refresh methods in this match, and do not mark scanner observations executed. Commission reports remain deferred. Closing-voucher preview cases stay unsaved-draft checks.
+
+2026-12-24 Complete the Public UI scan only for screens not already captured. Keep the earlier ten Public sales screens and six purchase screens, do not create a replacement Public branch, and do not clean data. Do not treat `#/analytical-reports` redirect, missing analytical customer tabs, or scanner locators as qualified business or report-content behavior. Scanner observations do not update manual execution.
+
+2026-12-24 Run the eight recording methods only where an existing branch can be used without cleanup. Do not create a replacement Restaurant or Concrete branch, and do not recover or delete held branches, while the owner asked for a live check without data deletion. Public recordings passed and do not qualify report content. ERP-1806 and ERP-1807 stay unrun until a selectable Restaurant or Concrete branch is available. The six analytical content methods stay unrun in this no-deletion scope because they create owned documents. Manual execution remains unchanged.
+
+2026-12-24 Automate ERP-1801..ERP-1808 as catalogue recording on the current branch. Do not treat tab presence, menu absence, or analytical-reports redirect as content success. Do not add the new class to the worker-store or independent allowlists. Keep loyalty and tobacco-tax content tests unqualified. Do not run the new methods in this update.
+
+2026-12-24 Keep existing report manual cases and add only scan gaps. Do not duplicate 78 shared titles across five activities, do not mark scanner observations executed, and do not add commission-report cases while that work remains deferred by owner request. Restore reserved analytical report rows that the 1,505 catalogue omitted. Do not full-rebuild the manual catalogue from the current suite inventory in this update, because that would reintroduce 279 selected methods outside this report-match scope. Loyalty content remains unqualified until leftover-point cleanup is resolved; the new loyalty case records tab presence only.
+
+2026-12-24 Treat the activity report scan as catalogue inventory only. Do not infer report-content correctness, permission isolation or menu applicability from a shared tab title. Direct opening of concrete-reports without a menu link is an observation, not proof that the catalogue is available in that activity menu. Keep analytical-concrete-reports unresolved while the page shows no tabs or preview buttons. Restaurant, Construction and Concrete inventory used owned NetBased branches after reference-branch selection failed; do not treat those owned policies as the stored reference profiles.
+
+2026-12-24 Run only the six new CarShowroom methods on the preserved branch 6699cb08b58e1a2d and keep that branch. Do not treat the CS-CARS-002 failure as a confirmed application defect: the assertion looks for input[name=code] without waiting, and the failure screenshot shows the cars form and code field. Do not qualify cars-menu presence or purchase/balance report content from this run; the link and both tabs were recorded absent. Manual execution remains unchanged.
+
+2026-12-24 Automate the six missing CarShowroom manual cases on the existing exclusive catalogue and document-column classes. Record cars-menu and purchase/balance report-tab presence without treating absence as content success. Leave the cars form by reopening the list because no independent close control was observed. Do not add these classes to the worker-store allowlist or change sharing defaults. Do not run the new methods in this update.
+
+2026-12-24 Keep existing CarShowroom manual cases unchanged and add only scan gaps plus catalogue rows that were reserved but missing. Warehouse receipt and issue vouchers without chassis columns are a showroom gap and were added as CS-DOC-004. Scanner observations do not mark any manual case executed. Shared non-showroom screens stay in the general catalogue.
+
+2026-12-24 Keep the CarShowroom scanner branch 6699cb08b58e1a2d and its settings for the next authorized stage. Do not treat missing cars-types/taxs/cars menu links, combobox timeouts, or cars «جديد» heading after Escape as qualified business behavior. Scanner observations do not update manual execution.
+
+2026-12-23 Unpost, convert, and repost can rebuild continuous journals when opening inventory is booked, and the controlled converted branch matched a native continuous branch. Do not offer customer conversion yet: exchange posting failed on both new branches, periodic warehouse posting still fails, purchase returns post document price instead of issue cost, and later cost changes altered historical sale cost on the earlier comparison branches. Customer operational steps do not replace those fixes.
+
+2026-12-23 Do not treat a Cloud Demo stocktaking-method change as a completed accounting conversion. Live evidence on INVCONV-1223 branches showed opening stock outside GL, historical periodic journals unchanged after conversion, and a zero trial balance on a new branch that received quantities and dealer previous balances only. Recommendation remains: no customer conversion until opening inventory is booked, posted history is rebuilt or replaced by balanced opening entries, and warehouse posting failures are resolved. Experiment branches were preserved.
 
 2026-12-22 Concrete review runs only the 26 methods explicitly selected in concrete-manual-review-testng.xml across seven review classes. Their 23 inherited methods remain covered by the original Regression classes. No live suite selection changes.
 

@@ -1,0 +1,2162 @@
+{
+  "intro": "عند الفحص الأول ظهر فرع عام واحد من فرع واحد في القائمة، وأُعيدت قراءة تفاصيله دون تعديل. رُصد ٧٤ رابط قائمة و٢٣٣ تعريف مسار في جلسة الفرع. قد تختلف القائمة باختلاف الصلاحيات والنشاط. في ختام المراجعة بلغ عدد الفروع المقروءة 10. طابقت فروع المراجعة الستة طلبات تجهيزها في الإعدادات الثمانية، ولم يُرصد تغيير في إعدادات الفرع الأصلي المقروءة.",
+  "runs": [
+    {
+      "id": "01-public",
+      "config": [
+        "PUBLIC",
+        "TRANSACTION",
+        "NET_BASED",
+        "PERIODIC",
+        false,
+        true,
+        true,
+        "PricesAverage"
+      ],
+      "results": [
+        [
+          "ERP-1363 arabicName",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1363 englishName",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1364",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1365 activityType",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1365 discountLevel",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1365 taxPolicy",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1365 stocktakingMethod",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1824",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1813",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1811",
+          "خطأ تقني",
+          "تعذر مطابقة الحقل الظاهر"
+        ],
+        [
+          "ERP-1815",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1816",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1817",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1818",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1819",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1820",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1821",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1822",
+          "نجح",
+          ""
+        ],
+        [
+          "sales-reports",
+          "نجح",
+          "اختير 20 من 20 تبويبًا ظاهرًا. "
+        ],
+        [
+          "purchase-reports",
+          "نجح",
+          "اختير 4 من 4 تبويبًا ظاهرًا. "
+        ],
+        [
+          "items-reports",
+          "نجح",
+          "اختير 17 من 17 تبويبًا ظاهرًا. "
+        ],
+        [
+          "customers-and-suppliers",
+          "نجح",
+          "اختير 17 من 17 تبويبًا ظاهرًا. "
+        ],
+        [
+          "accounts-reports",
+          "نجح",
+          "اختير 13 من 13 تبويبًا ظاهرًا. "
+        ],
+        [
+          "analytical-items-reports",
+          "نجح",
+          "اختير 1 من 1 تبويبًا ظاهرًا. "
+        ],
+        [
+          "analytical-customers-and-suppliers",
+          "نجح",
+          "اختير 1 من 1 تبويبًا ظاهرًا. "
+        ],
+        [
+          "analytical-accounts-reports",
+          "نجح",
+          "اختير 1 من 1 تبويبًا ظاهرًا. "
+        ],
+        [
+          "ERP-1814",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1812",
+          "نجح",
+          ""
+        ]
+      ],
+      "selected": [
+        "ERP-1836",
+        "ERP-1842",
+        "ERP-1832",
+        "ERP-1850",
+        "ERP-1834",
+        "ERP-1838",
+        "ERP-1833",
+        "ERP-1844",
+        "ERP-1847",
+        "ERP-1840",
+        "ERP-1835",
+        "ERP-1837",
+        "ERP-1841",
+        "ERP-1831",
+        "ERP-1839",
+        "ERP-1843",
+        "ERP-1846",
+        "ERP-1849",
+        "ERP-1845",
+        "ERP-1848",
+        "ERP-1907",
+        "ERP-1901",
+        "ERP-1896",
+        "ERP-1893",
+        "ERP-1890",
+        "ERP-1898",
+        "ERP-1891",
+        "ERP-1899",
+        "ERP-1897",
+        "ERP-1895",
+        "ERP-1892",
+        "ERP-1889",
+        "ERP-1894",
+        "ERP-1900",
+        "ERP-1854",
+        "ERP-1851",
+        "ERP-1852",
+        "ERP-1853",
+        "ERP-1875",
+        "ERP-1888",
+        "ERP-1883",
+        "ERP-1873",
+        "ERP-1880",
+        "ERP-1882",
+        "ERP-1887",
+        "ERP-1876",
+        "ERP-1874",
+        "ERP-1886",
+        "ERP-1879",
+        "ERP-1878",
+        "ERP-1877",
+        "ERP-1881",
+        "ERP-1885",
+        "ERP-1872",
+        "ERP-1884",
+        "ERP-1908",
+        "ERP-1906",
+        "ERP-1871",
+        "ERP-1864",
+        "ERP-1855",
+        "ERP-1856",
+        "ERP-1870",
+        "ERP-1859",
+        "ERP-1857",
+        "ERP-1860",
+        "ERP-1858",
+        "ERP-1863",
+        "ERP-1867",
+        "ERP-1862",
+        "ERP-1865",
+        "ERP-1861",
+        "ERP-1868",
+        "ERP-1866",
+        "ERP-1869"
+      ],
+      "complete": true,
+      "retained": true,
+      "branch": "QA-BUS-522d25e84def3b1e",
+      "navigation": 73,
+      "visible": {
+        "sales-reports": 20,
+        "analytical-customers-and-suppliers": 1,
+        "accounts-reports": 13,
+        "purchase-reports": 4,
+        "customers-and-suppliers": 17,
+        "analytical-accounts-reports": 1,
+        "analytical-items-reports": 1,
+        "items-reports": 17
+      },
+      "fieldCount": 41,
+      "branches": 2,
+      "passed": 27,
+      "skipped": 0,
+      "failed": 1,
+      "note": "عدد التبويبات التي سُجّل اختيارها في هذه الجولة 74. اختبارات التبويبات لا تطابق قيم المعاينة. أخفقت المطابقة الأولى لسياسة التكلفة بسبب طريقة تحديد الحقل. نجحت إعادة الفحص للقراءة فقط على الفرع نفسه بعد تصحيح الاختبار، قبل التحديث وبعده. بقيت الأعداد الأصلية دون تعديل.",
+      "exitCode": 1,
+      "fixtureErrors": [],
+      "verifiedInFinalList": true,
+      "recheck": {
+        "case": "ERP-1811",
+        "beforeAndAfter": true,
+        "code": "PricesAverage"
+      }
+    },
+    {
+      "id": "02-restaurant",
+      "config": [
+        "RESTAURANT",
+        "ITEMS",
+        "ITEM_BASED",
+        "CONTINUOUS",
+        true,
+        false,
+        true,
+        "LastPrice"
+      ],
+      "results": [
+        [
+          "ERP-1363 arabicName",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1363 englishName",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1364",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1365 activityType",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1365 discountLevel",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1365 taxPolicy",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1365 stocktakingMethod",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1824",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1813",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1811",
+          "خطأ تقني",
+          "تعذر مطابقة الحقل الظاهر"
+        ],
+        [
+          "ERP-1815",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1816",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1817",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1818",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1819",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1820",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1821",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1822",
+          "نجح",
+          ""
+        ],
+        [
+          "sales-reports",
+          "نجح",
+          "اختير 20 من 20 تبويبًا ظاهرًا. "
+        ],
+        [
+          "purchase-reports",
+          "نجح",
+          "اختير 4 من 4 تبويبًا ظاهرًا. "
+        ],
+        [
+          "items-reports",
+          "نجح",
+          "اختير 17 من 17 تبويبًا ظاهرًا. "
+        ],
+        [
+          "customers-and-suppliers",
+          "نجح",
+          "اختير 17 من 17 تبويبًا ظاهرًا. "
+        ],
+        [
+          "accounts-reports",
+          "نجح",
+          "اختير 13 من 13 تبويبًا ظاهرًا. "
+        ],
+        [
+          "analytical-items-reports",
+          "نجح",
+          "اختير 1 من 1 تبويبًا ظاهرًا. "
+        ],
+        [
+          "analytical-customers-and-suppliers",
+          "نجح",
+          "اختير 1 من 1 تبويبًا ظاهرًا. "
+        ],
+        [
+          "analytical-accounts-reports",
+          "نجح",
+          "اختير 1 من 1 تبويبًا ظاهرًا. "
+        ],
+        [
+          "ERP-1814",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1812",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1806",
+          "نجح",
+          ""
+        ]
+      ],
+      "selected": [
+        "ERP-1907",
+        "ERP-1854",
+        "ERP-1851",
+        "ERP-1852",
+        "ERP-1853",
+        "ERP-1836",
+        "ERP-1842",
+        "ERP-1806",
+        "ERP-1832",
+        "ERP-1850",
+        "ERP-1834",
+        "ERP-1838",
+        "ERP-1833",
+        "ERP-1844",
+        "ERP-1847",
+        "ERP-1840",
+        "ERP-1835",
+        "ERP-1837",
+        "ERP-1841",
+        "ERP-1831",
+        "ERP-1839",
+        "ERP-1843",
+        "ERP-1846",
+        "ERP-1845",
+        "ERP-1848",
+        "ERP-1901",
+        "ERP-1896",
+        "ERP-1893",
+        "ERP-1890",
+        "ERP-1898",
+        "ERP-1891",
+        "ERP-1899",
+        "ERP-1897",
+        "ERP-1895",
+        "ERP-1892",
+        "ERP-1889",
+        "ERP-1894",
+        "ERP-1900",
+        "ERP-1875",
+        "ERP-1888",
+        "ERP-1883",
+        "ERP-1873",
+        "ERP-1880",
+        "ERP-1882",
+        "ERP-1887",
+        "ERP-1876",
+        "ERP-1874",
+        "ERP-1886",
+        "ERP-1879",
+        "ERP-1878",
+        "ERP-1877",
+        "ERP-1881",
+        "ERP-1885",
+        "ERP-1872",
+        "ERP-1884",
+        "ERP-1871",
+        "ERP-1864",
+        "ERP-1855",
+        "ERP-1856",
+        "ERP-1870",
+        "ERP-1859",
+        "ERP-1857",
+        "ERP-1860",
+        "ERP-1858",
+        "ERP-1863",
+        "ERP-1867",
+        "ERP-1862",
+        "ERP-1865",
+        "ERP-1861",
+        "ERP-1868",
+        "ERP-1866",
+        "ERP-1869",
+        "ERP-1908",
+        "ERP-1906"
+      ],
+      "complete": true,
+      "retained": true,
+      "branch": "QA-BUS-adeb5076ead21401",
+      "visible": {
+        "analytical-customers-and-suppliers": 1,
+        "purchase-reports": 4,
+        "sales-reports": 20,
+        "accounts-reports": 13,
+        "customers-and-suppliers": 17,
+        "items-reports": 17,
+        "analytical-accounts-reports": 1,
+        "analytical-items-reports": 1
+      },
+      "branches": 3,
+      "fieldCount": 41,
+      "navigation": 77,
+      "passed": 28,
+      "skipped": 0,
+      "failed": 1,
+      "note": "عدد التبويبات التي سُجّل اختيارها في هذه الجولة 74. اختبارات التبويبات لا تطابق قيم المعاينة. أخفقت المطابقة الأولى لسياسة التكلفة بسبب طريقة تحديد الحقل. نجحت إعادة الفحص للقراءة فقط على الفرع نفسه بعد تصحيح الاختبار، قبل التحديث وبعده. بقيت الأعداد الأصلية دون تعديل.",
+      "exitCode": 1,
+      "fixtureErrors": [],
+      "verifiedInFinalList": true,
+      "recheck": {
+        "case": "ERP-1811",
+        "beforeAndAfter": true,
+        "code": "LastPrice"
+      }
+    },
+    {
+      "id": "03-concrete",
+      "config": [
+        "CONCRETE",
+        "TRANSACTION",
+        "PRICE_INCLUDED",
+        "CONTINUOUS",
+        false,
+        true,
+        false,
+        "PricesAverage"
+      ],
+      "results": [
+        [
+          "ERP-1363 arabicName",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1363 englishName",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1364",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1365 activityType",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1365 discountLevel",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1365 taxPolicy",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1365 stocktakingMethod",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1824",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1813",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1811",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1815",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1816",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1817",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1818",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1819",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1820",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1821",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1822",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1823",
+          "نجح",
+          ""
+        ],
+        [
+          "sales-reports",
+          "نجح",
+          "اختير 20 من 20 تبويبًا ظاهرًا. "
+        ],
+        [
+          "purchase-reports",
+          "نجح",
+          "اختير 4 من 4 تبويبًا ظاهرًا. "
+        ],
+        [
+          "items-reports",
+          "نجح",
+          "اختير 17 من 17 تبويبًا ظاهرًا. "
+        ],
+        [
+          "customers-and-suppliers",
+          "نجح",
+          "اختير 17 من 17 تبويبًا ظاهرًا. "
+        ],
+        [
+          "accounts-reports",
+          "نجح",
+          "اختير 13 من 13 تبويبًا ظاهرًا. "
+        ],
+        [
+          "concrete-reports",
+          "نجح",
+          "اختير 4 من 4 تبويبًا ظاهرًا. "
+        ],
+        [
+          "analytical-items-reports",
+          "نجح",
+          "اختير 1 من 1 تبويبًا ظاهرًا. "
+        ],
+        [
+          "analytical-customers-and-suppliers",
+          "نجح",
+          "اختير 1 من 1 تبويبًا ظاهرًا. "
+        ],
+        [
+          "analytical-accounts-reports",
+          "نجح",
+          "اختير 1 من 1 تبويبًا ظاهرًا. "
+        ],
+        [
+          "ERP-1814",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1812",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1807",
+          "نجح",
+          ""
+        ]
+      ],
+      "selected": [
+        "ERP-1907",
+        "ERP-1908",
+        "ERP-1875",
+        "ERP-1888",
+        "ERP-1883",
+        "ERP-1873",
+        "ERP-1880",
+        "ERP-1882",
+        "ERP-1887",
+        "ERP-1876",
+        "ERP-1874",
+        "ERP-1886",
+        "ERP-1879",
+        "ERP-1878",
+        "ERP-1877",
+        "ERP-1881",
+        "ERP-1885",
+        "ERP-1872",
+        "ERP-1884",
+        "ERP-1906",
+        "ERP-1854",
+        "ERP-1851",
+        "ERP-1852",
+        "ERP-1853",
+        "ERP-1903",
+        "ERP-1904",
+        "ERP-1902",
+        "ERP-1905",
+        "ERP-1836",
+        "ERP-1842",
+        "ERP-1832",
+        "ERP-1850",
+        "ERP-1834",
+        "ERP-1838",
+        "ERP-1833",
+        "ERP-1844",
+        "ERP-1847",
+        "ERP-1840",
+        "ERP-1835",
+        "ERP-1837",
+        "ERP-1841",
+        "ERP-1831",
+        "ERP-1839",
+        "ERP-1843",
+        "ERP-1846",
+        "ERP-1849",
+        "ERP-1845",
+        "ERP-1848",
+        "ERP-1871",
+        "ERP-1864",
+        "ERP-1855",
+        "ERP-1856",
+        "ERP-1870",
+        "ERP-1859",
+        "ERP-1857",
+        "ERP-1860",
+        "ERP-1858",
+        "ERP-1863",
+        "ERP-1867",
+        "ERP-1862",
+        "ERP-1865",
+        "ERP-1861",
+        "ERP-1868",
+        "ERP-1866",
+        "ERP-1869",
+        "ERP-1901",
+        "ERP-1896",
+        "ERP-1893",
+        "ERP-1890",
+        "ERP-1898",
+        "ERP-1891",
+        "ERP-1899",
+        "ERP-1897",
+        "ERP-1895",
+        "ERP-1892",
+        "ERP-1889",
+        "ERP-1894",
+        "ERP-1900"
+      ],
+      "complete": true,
+      "retained": true,
+      "branch": "QA-BUS-70da06e3d414d29d",
+      "visible": {
+        "analytical-customers-and-suppliers": 1,
+        "analytical-accounts-reports": 1,
+        "customers-and-suppliers": 17,
+        "analytical-items-reports": 1,
+        "purchase-reports": 4,
+        "concrete-reports": 4,
+        "sales-reports": 20,
+        "items-reports": 17,
+        "accounts-reports": 13
+      },
+      "branches": 4,
+      "navigation": 84,
+      "fieldCount": 41,
+      "passed": 31,
+      "skipped": 0,
+      "failed": 0,
+      "note": "عدد التبويبات التي سُجّل اختيارها في هذه الجولة 78. اختبارات التبويبات لا تطابق قيم المعاينة.",
+      "exitCode": 1,
+      "fixtureErrors": [
+        [
+          "tearDown",
+          "FAIL",
+          "انتهت مهلة إغلاق مشغّل المتصفح بعد الاختبارات."
+        ]
+      ],
+      "verifiedInFinalList": true
+    },
+    {
+      "id": "04-showroom",
+      "config": [
+        "CAR_SHOWROOM",
+        "ITEMS",
+        "NET_BASED",
+        "PERIODIC",
+        false,
+        false,
+        false,
+        "LastPrice"
+      ],
+      "results": [
+        [
+          "ERP-1363 arabicName",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1363 englishName",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1364",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1365 activityType",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1365 discountLevel",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1365 taxPolicy",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1365 stocktakingMethod",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1824",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1813",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1811",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1815",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1816",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1817",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1818",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1819",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1820",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1821",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1822",
+          "نجح",
+          ""
+        ],
+        [
+          "sales-reports",
+          "نجح",
+          "اختير 20 من 20 تبويبًا ظاهرًا. "
+        ],
+        [
+          "purchase-reports",
+          "نجح",
+          "اختير 4 من 4 تبويبًا ظاهرًا. "
+        ],
+        [
+          "items-reports",
+          "نجح",
+          "اختير 17 من 17 تبويبًا ظاهرًا. "
+        ],
+        [
+          "customers-and-suppliers",
+          "نجح",
+          "اختير 17 من 17 تبويبًا ظاهرًا. "
+        ],
+        [
+          "accounts-reports",
+          "نجح",
+          "اختير 13 من 13 تبويبًا ظاهرًا. "
+        ],
+        [
+          "analytical-items-reports",
+          "نجح",
+          "اختير 1 من 1 تبويبًا ظاهرًا. "
+        ],
+        [
+          "analytical-customers-and-suppliers",
+          "نجح",
+          "اختير 1 من 1 تبويبًا ظاهرًا. "
+        ],
+        [
+          "analytical-accounts-reports",
+          "نجح",
+          "اختير 1 من 1 تبويبًا ظاهرًا. "
+        ],
+        [
+          "ERP-1814",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1812",
+          "نجح",
+          ""
+        ]
+      ],
+      "selected": [
+        "ERP-1875",
+        "ERP-1888",
+        "ERP-1883",
+        "ERP-1873",
+        "ERP-1880",
+        "ERP-1882",
+        "ERP-1887",
+        "ERP-1876",
+        "ERP-1874",
+        "ERP-1886",
+        "ERP-1879",
+        "ERP-1878",
+        "ERP-1877",
+        "ERP-1881",
+        "ERP-1885",
+        "ERP-1872",
+        "ERP-1884",
+        "ERP-1908",
+        "ERP-1907",
+        "ERP-1871",
+        "ERP-1864",
+        "ERP-1855",
+        "ERP-1856",
+        "ERP-1870",
+        "ERP-1859",
+        "ERP-1857",
+        "ERP-1860",
+        "ERP-1858",
+        "ERP-1863",
+        "ERP-1867",
+        "ERP-1862",
+        "ERP-1865",
+        "ERP-1861",
+        "ERP-1868",
+        "ERP-1866",
+        "ERP-1869",
+        "ERP-1854",
+        "ERP-1851",
+        "ERP-1852",
+        "ERP-1853",
+        "ERP-1906",
+        "ERP-1901",
+        "ERP-1896",
+        "ERP-1893",
+        "ERP-1890",
+        "ERP-1898",
+        "ERP-1891",
+        "ERP-1899",
+        "ERP-1897",
+        "ERP-1895",
+        "ERP-1892",
+        "ERP-1889",
+        "ERP-1894",
+        "ERP-1900",
+        "ERP-1836",
+        "ERP-1842",
+        "ERP-1832",
+        "ERP-1850",
+        "ERP-1834",
+        "ERP-1838",
+        "ERP-1833",
+        "ERP-1844",
+        "ERP-1847",
+        "ERP-1840",
+        "ERP-1835",
+        "ERP-1837",
+        "ERP-1841",
+        "ERP-1831",
+        "ERP-1839",
+        "ERP-1843",
+        "ERP-1846",
+        "ERP-1849",
+        "ERP-1845",
+        "ERP-1848"
+      ],
+      "complete": true,
+      "retained": true,
+      "branch": "QA-BUS-1fd4965c9244f11e",
+      "navigation": 74,
+      "visible": {
+        "customers-and-suppliers": 17,
+        "analytical-accounts-reports": 1,
+        "analytical-customers-and-suppliers": 1,
+        "items-reports": 17,
+        "purchase-reports": 4,
+        "analytical-items-reports": 1,
+        "accounts-reports": 13,
+        "sales-reports": 20
+      },
+      "branches": 8,
+      "fieldCount": 41,
+      "passed": 28,
+      "skipped": 0,
+      "failed": 0,
+      "note": "عدد التبويبات التي سُجّل اختيارها في هذه الجولة 74. اختبارات التبويبات لا تطابق قيم المعاينة.",
+      "exitCode": 0,
+      "fixtureErrors": [],
+      "verifiedInFinalList": true
+    },
+    {
+      "id": "05-construction",
+      "config": [
+        "CONSTRUCTION",
+        "TRANSACTION",
+        "ITEM_BASED",
+        "PERIODIC",
+        false,
+        true,
+        true,
+        "LastPrice"
+      ],
+      "results": [
+        [
+          "ERP-1363 arabicName",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1363 englishName",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1364",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1365 activityType",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1365 discountLevel",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1365 taxPolicy",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1365 stocktakingMethod",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1824",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1813",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1811",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1815",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1816",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1817",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1818",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1819",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1820",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1821",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1822",
+          "نجح",
+          ""
+        ],
+        [
+          "sales-reports",
+          "نجح",
+          "اختير 20 من 20 تبويبًا ظاهرًا. "
+        ],
+        [
+          "purchase-reports",
+          "نجح",
+          "اختير 4 من 4 تبويبًا ظاهرًا. "
+        ],
+        [
+          "items-reports",
+          "نجح",
+          "اختير 17 من 17 تبويبًا ظاهرًا. "
+        ],
+        [
+          "customers-and-suppliers",
+          "نجح",
+          "اختير 17 من 17 تبويبًا ظاهرًا. "
+        ],
+        [
+          "accounts-reports",
+          "نجح",
+          "اختير 13 من 13 تبويبًا ظاهرًا. "
+        ],
+        [
+          "analytical-items-reports",
+          "نجح",
+          "اختير 1 من 1 تبويبًا ظاهرًا. "
+        ],
+        [
+          "analytical-customers-and-suppliers",
+          "نجح",
+          "اختير 1 من 1 تبويبًا ظاهرًا. "
+        ],
+        [
+          "analytical-accounts-reports",
+          "نجح",
+          "اختير 1 من 1 تبويبًا ظاهرًا. "
+        ],
+        [
+          "ERP-1814",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1812",
+          "نجح",
+          ""
+        ]
+      ],
+      "selected": [
+        "ERP-1908",
+        "ERP-1901",
+        "ERP-1896",
+        "ERP-1893",
+        "ERP-1890",
+        "ERP-1898",
+        "ERP-1891",
+        "ERP-1899",
+        "ERP-1897",
+        "ERP-1895",
+        "ERP-1892",
+        "ERP-1889",
+        "ERP-1894",
+        "ERP-1900",
+        "ERP-1836",
+        "ERP-1842",
+        "ERP-1832",
+        "ERP-1850",
+        "ERP-1834",
+        "ERP-1838",
+        "ERP-1833",
+        "ERP-1844",
+        "ERP-1847",
+        "ERP-1840",
+        "ERP-1835",
+        "ERP-1837",
+        "ERP-1841",
+        "ERP-1831",
+        "ERP-1839",
+        "ERP-1843",
+        "ERP-1846",
+        "ERP-1849",
+        "ERP-1845",
+        "ERP-1848",
+        "ERP-1906",
+        "ERP-1875",
+        "ERP-1888",
+        "ERP-1883",
+        "ERP-1873",
+        "ERP-1880",
+        "ERP-1882",
+        "ERP-1887",
+        "ERP-1876",
+        "ERP-1874",
+        "ERP-1886",
+        "ERP-1879",
+        "ERP-1878",
+        "ERP-1877",
+        "ERP-1881",
+        "ERP-1885",
+        "ERP-1872",
+        "ERP-1884",
+        "ERP-1907",
+        "ERP-1871",
+        "ERP-1864",
+        "ERP-1855",
+        "ERP-1856",
+        "ERP-1870",
+        "ERP-1859",
+        "ERP-1857",
+        "ERP-1860",
+        "ERP-1858",
+        "ERP-1863",
+        "ERP-1867",
+        "ERP-1862",
+        "ERP-1865",
+        "ERP-1861",
+        "ERP-1868",
+        "ERP-1866",
+        "ERP-1869",
+        "ERP-1854",
+        "ERP-1851",
+        "ERP-1852",
+        "ERP-1853"
+      ],
+      "complete": true,
+      "retained": true,
+      "branch": "QA-BUS-39fbea349de75699",
+      "visible": {
+        "analytical-accounts-reports": 1,
+        "accounts-reports": 13,
+        "sales-reports": 20,
+        "analytical-items-reports": 1,
+        "customers-and-suppliers": 17,
+        "analytical-customers-and-suppliers": 1,
+        "items-reports": 17,
+        "purchase-reports": 4
+      },
+      "fieldCount": 41,
+      "navigation": 74,
+      "branches": 9,
+      "passed": 28,
+      "skipped": 0,
+      "failed": 0,
+      "note": "عدد التبويبات التي سُجّل اختيارها في هذه الجولة 74. اختبارات التبويبات لا تطابق قيم المعاينة.",
+      "exitCode": 0,
+      "fixtureErrors": [],
+      "verifiedInFinalList": true
+    },
+    {
+      "id": "06-dining",
+      "config": [
+        "RESTAURANT",
+        "ITEMS",
+        "PRICE_INCLUDED",
+        "CONTINUOUS",
+        false,
+        true,
+        false,
+        "PricesAverage"
+      ],
+      "results": [
+        [
+          "ERP-1363 arabicName",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1363 englishName",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1364",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1365 activityType",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1365 discountLevel",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1365 taxPolicy",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1365 stocktakingMethod",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1824",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1813",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1811",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1815",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1816",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1817",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1818",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1819",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1820",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1821",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1822",
+          "نجح",
+          ""
+        ],
+        [
+          "sales-reports",
+          "نجح",
+          "اختير 20 من 20 تبويبًا ظاهرًا. "
+        ],
+        [
+          "purchase-reports",
+          "نجح",
+          "اختير 4 من 4 تبويبًا ظاهرًا. "
+        ],
+        [
+          "items-reports",
+          "نجح",
+          "اختير 17 من 17 تبويبًا ظاهرًا. "
+        ],
+        [
+          "customers-and-suppliers",
+          "نجح",
+          "اختير 17 من 17 تبويبًا ظاهرًا. "
+        ],
+        [
+          "accounts-reports",
+          "نجح",
+          "اختير 13 من 13 تبويبًا ظاهرًا. "
+        ],
+        [
+          "analytical-items-reports",
+          "نجح",
+          "اختير 1 من 1 تبويبًا ظاهرًا. "
+        ],
+        [
+          "analytical-customers-and-suppliers",
+          "نجح",
+          "اختير 1 من 1 تبويبًا ظاهرًا. "
+        ],
+        [
+          "analytical-accounts-reports",
+          "نجح",
+          "اختير 1 من 1 تبويبًا ظاهرًا. "
+        ],
+        [
+          "ERP-1814",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1812",
+          "نجح",
+          ""
+        ],
+        [
+          "ERP-1806",
+          "نجح",
+          ""
+        ]
+      ],
+      "selected": [
+        "ERP-1908",
+        "ERP-1854",
+        "ERP-1851",
+        "ERP-1852",
+        "ERP-1853",
+        "ERP-1871",
+        "ERP-1864",
+        "ERP-1855",
+        "ERP-1856",
+        "ERP-1870",
+        "ERP-1859",
+        "ERP-1857",
+        "ERP-1860",
+        "ERP-1858",
+        "ERP-1863",
+        "ERP-1867",
+        "ERP-1862",
+        "ERP-1865",
+        "ERP-1861",
+        "ERP-1868",
+        "ERP-1866",
+        "ERP-1869",
+        "ERP-1901",
+        "ERP-1896",
+        "ERP-1893",
+        "ERP-1890",
+        "ERP-1898",
+        "ERP-1891",
+        "ERP-1899",
+        "ERP-1897",
+        "ERP-1895",
+        "ERP-1892",
+        "ERP-1889",
+        "ERP-1894",
+        "ERP-1900",
+        "ERP-1907",
+        "ERP-1836",
+        "ERP-1842",
+        "ERP-1832",
+        "ERP-1850",
+        "ERP-1834",
+        "ERP-1838",
+        "ERP-1833",
+        "ERP-1844",
+        "ERP-1847",
+        "ERP-1840",
+        "ERP-1835",
+        "ERP-1837",
+        "ERP-1841",
+        "ERP-1831",
+        "ERP-1839",
+        "ERP-1843",
+        "ERP-1846",
+        "ERP-1849",
+        "ERP-1845",
+        "ERP-1848",
+        "ERP-1906",
+        "ERP-1875",
+        "ERP-1888",
+        "ERP-1883",
+        "ERP-1873",
+        "ERP-1880",
+        "ERP-1882",
+        "ERP-1887",
+        "ERP-1876",
+        "ERP-1874",
+        "ERP-1886",
+        "ERP-1879",
+        "ERP-1878",
+        "ERP-1877",
+        "ERP-1881",
+        "ERP-1885",
+        "ERP-1872",
+        "ERP-1884"
+      ],
+      "complete": true,
+      "retained": true,
+      "branch": "QA-BUS-bc75608f10110feb",
+      "branches": 10,
+      "visible": {
+        "analytical-accounts-reports": 1,
+        "purchase-reports": 4,
+        "items-reports": 17,
+        "accounts-reports": 13,
+        "analytical-customers-and-suppliers": 1,
+        "sales-reports": 20,
+        "analytical-items-reports": 1,
+        "customers-and-suppliers": 17
+      },
+      "navigation": 77,
+      "fieldCount": 41,
+      "passed": 29,
+      "skipped": 0,
+      "failed": 0,
+      "note": "عدد التبويبات التي سُجّل اختيارها في هذه الجولة 74. اختبارات التبويبات لا تطابق قيم المعاينة.",
+      "exitCode": 0,
+      "fixtureErrors": [],
+      "verifiedInFinalList": true
+    }
+  ],
+  "notes": [
+    "أُجريت جولات الفروع يومي ٢٨ و٢٩ ديسمبر ٢٠٢٦. سُجلت إعادة فحص عرض التكلفة على أول فرعين بصورة منفصلة عن العدّ الأصلي لنتائج التشغيل.",
+    "لوحظ ظهور تقرير حركة مبيعات السيارات في العام والخرسانة والمقاولات والمطعم عند إيقاف الضريبة الإضافية، إلى جانب معرض السيارات. ينبغي تأكيد قواعد الإتاحة مع مالك المنتج. تختلف بعض السياسات الأخرى بين الفرعين، فلا يمكن نسبة الفرق إلى الضريبة وحدها.",
+    "ظهر تقرير ضريبة التبغ ضمن تبويبات المبيعات في المطعم عند تفعيل الضريبة الإضافية. قد تختلف التبويبات المتاحة بين الفروع. نتائج اختيار التبويبات منفصلة عن فحص المعاينات.",
+    "تطابق ١٥٧٦ مرجعًا في حزمة الانحدار مع دليل الحالات، بما في ذلك المراجع الجزئية. لا يدل الربط على تنفيذ يدوي أو نجاح آلي.",
+    "بقيت حالات عزل خصومات الموردين وتجميع كشف الأستاذ وعزل تقرير المبيعات بين فرعين يدوية.",
+    "التركيبات مبنية على القيم التي يقبلها مُشغّل الاختبار. تُحتسب الضريبة الإضافية للمطاعم فقط.",
+    "طابق الفحص المحلي ٥٧٦ تركيبة مدعومة مع قيم المشغّل. رفض ٣٨٤ اختيارًا غير صالح للضريبة الإضافية ورصد ٤٦٠٨ تغييرات مقصودة في حقول السياسات. هذه اختبارات محلية لطلب التجهيز.",
+    "أُعيدت صياغة شرط البيئة في ١٠٤ حالات قديمة لتناسب هذه النسخة. احتفظ المصدر الأصلي بحالات التنفيذ والشروط التاريخية. لا تمنح هذه النسخة إذنًا بحذف بيانات التجربة.",
+    "شهد فحص الخرسانة انتهاء مهلة إغلاق مشغّل المتصفح بعد نجاح ٣١ اختبارًا. تحقّقنا من الاحتفاظ بالفرع والبيانات. فُصل خطأ الإغلاق عن نتائج حالات الاختبار."
+  ],
+  "smoke": [
+    {
+      "case": "ERP-1831",
+      "title": "تقرير المبيعات",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1832",
+      "title": "تقرير المبيعات بتاريخ الاستحقاق",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1833",
+      "title": "تقرير أعمار ديون الفواتير",
+      "status": "failed",
+      "reason": "لا توجد صفوف بيانات"
+    },
+    {
+      "case": "ERP-1834",
+      "title": "تقرير المبيعات بطرق الدفع",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1835",
+      "title": "تقرير مبيعات وتحصيل المندوبين",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1836",
+      "title": "تقرير خصومات المطاعم",
+      "status": "failed",
+      "reason": "لا توجد صفوف بيانات"
+    },
+    {
+      "case": "ERP-1837",
+      "title": "تقرير مبيعات الأصناف",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1838",
+      "title": "تقرير الارباح للفواتير",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1839",
+      "title": "تقرير الارباح للأصناف",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1840",
+      "title": "تقرير الارباح للعملاء",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1841",
+      "title": "تقرير عروض الاسعار المحولة لفاتورة",
+      "status": "failed",
+      "reason": "لا توجد صفوف بيانات"
+    },
+    {
+      "case": "ERP-1842",
+      "title": "تقرير لاوامر البيع والمنفذ منها",
+      "status": "failed",
+      "reason": "لا توجد صفوف بيانات"
+    },
+    {
+      "case": "ERP-1843",
+      "title": "تقرير المندوبين",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1844",
+      "title": "تقرير عمولات الاصناف للمندوبين",
+      "status": "failed",
+      "reason": "لا توجد صفوف بيانات"
+    },
+    {
+      "case": "ERP-1845",
+      "title": "تقرير العمولات الإجمالي للمندوب",
+      "status": "failed",
+      "reason": "لا توجد صفوف بيانات"
+    },
+    {
+      "case": "ERP-1846",
+      "title": "تقرير استهلاك الدفعة المقدمة",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1847",
+      "title": "تقرير الحجوزات والمنفذ منها",
+      "status": "failed",
+      "reason": "لا توجد صفوف بيانات"
+    },
+    {
+      "case": "ERP-1848",
+      "title": "تقرير المبيعات بنوع الدفع",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1849",
+      "title": "تقرير حركة مبيعات السيارات",
+      "status": "failed",
+      "reason": "لا توجد صفوف بيانات"
+    },
+    {
+      "case": "ERP-1850",
+      "title": "تقرير للفواتير المرحلة والفواتير الغير مرحلة للهيئة",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1851",
+      "title": "تقرير المشتريات",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1852",
+      "title": "تقرير المشتريات بطرق الدفع",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1853",
+      "title": "تقرير مشتريات الأصناف",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1854",
+      "title": "تقرير مشتريات الموردين",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1855",
+      "title": "تقرير اجمالي سعر الصنف",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1856",
+      "title": "تقرير الحد الأدني للأصناف",
+      "status": "failed",
+      "reason": "لا توجد صفوف بيانات"
+    },
+    {
+      "case": "ERP-1857",
+      "title": "تقرير الأصناف التي تعدت الحد الأدني",
+      "status": "failed",
+      "reason": "لا توجد صفوف بيانات"
+    },
+    {
+      "case": "ERP-1858",
+      "title": "تقرير اجمالي الحركات علي الأصناف",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1859",
+      "title": "تقرير حركة الأصناف تفصيلي",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1860",
+      "title": "تقرير التحويلات المخزنية",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1861",
+      "title": "تقرير باركود الأصناف",
+      "status": "broken",
+      "reason": "انتهت مهلة الانتظار"
+    },
+    {
+      "case": "ERP-1862",
+      "title": "تقرير رصيد المخزن",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1863",
+      "title": "تقرير تقييم المخزن",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1864",
+      "title": "تقرير اذن الاستلام",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1865",
+      "title": "تقرير اجمالي ارصدة الأصناف بالمخزن",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1866",
+      "title": "تقرير جهات الصرف",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1867",
+      "title": "تقرير QR كود الطاولات",
+      "status": "failed",
+      "reason": "لا توجد خيارات للمرشح"
+    },
+    {
+      "case": "ERP-1868",
+      "title": "تقرير الجرد",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1869",
+      "title": "تقرير تسوية التوالف",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1870",
+      "title": "تقرير ركود الاصناف",
+      "status": "failed",
+      "reason": "لا توجد صفوف بيانات"
+    },
+    {
+      "case": "ERP-1871",
+      "title": "تقرير الاصناف",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1872",
+      "title": "تقرير كشف حساب العملاء",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1874",
+      "title": "تقرير أعمار ديون العملاء",
+      "status": "failed",
+      "reason": "لا توجد صفوف بيانات"
+    },
+    {
+      "case": "ERP-1876",
+      "title": "العملاء اللذين تعدو الحد الإئتماني",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1877",
+      "title": "تقرير سند قبض عميل",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1879",
+      "title": "تقرير سندات القبض المخصصة",
+      "status": "failed",
+      "reason": "لا توجد صفوف بيانات"
+    },
+    {
+      "case": "ERP-1881",
+      "title": "تقرير المبيعات المخصصة",
+      "status": "failed",
+      "reason": "لا توجد صفوف بيانات"
+    },
+    {
+      "case": "ERP-1883",
+      "title": "كشف حساب نقاط ولاء",
+      "status": "failed",
+      "reason": "لا توجد صفوف بيانات"
+    },
+    {
+      "case": "ERP-1884",
+      "title": "بيانات العملاء المضافة بفاتورة نقاط بيع",
+      "status": "failed",
+      "reason": "لا توجد صفوف بيانات"
+    },
+    {
+      "case": "ERP-1885",
+      "title": "تقرير ركود العملاء",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1886",
+      "title": "تقرير كشف حساب العملاء تفصيلي بالاصناف",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1887",
+      "title": "تقرير خطوط السير",
+      "status": "failed",
+      "reason": "لا توجد صفوف بيانات"
+    },
+    {
+      "case": "ERP-1888",
+      "title": "تقرير مبيعات العملاء بالشهور",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1873",
+      "title": "تقرير كشف حساب الموردين",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1875",
+      "title": "تقرير أعمار ديون الموردين",
+      "status": "failed",
+      "reason": "لا توجد صفوف بيانات"
+    },
+    {
+      "case": "ERP-1878",
+      "title": "تقرير سند صرف مورد",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1880",
+      "title": "تقرير سندات الصرف المخصصة",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1882",
+      "title": "تقرير المشتريات المخصصة",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1889",
+      "title": "تقرير الضرائب",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1890",
+      "title": "تقرير كشف حساب الأستاذ",
+      "status": "failed",
+      "reason": "لا توجد صفوف بيانات"
+    },
+    {
+      "case": "ERP-1891",
+      "title": "تقرير كشف حساب الاستاذ بالرئيسي",
+      "status": "failed",
+      "reason": "لا توجد صفوف بيانات"
+    },
+    {
+      "case": "ERP-1892",
+      "title": "تقرير حساب الخزن",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1893",
+      "title": "تقرير حساب البنوك",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1894",
+      "title": "تقرير ميزان المراجعة",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1895",
+      "title": "تقرير مراكز التكلفة",
+      "status": "failed",
+      "reason": "لا توجد صفوف بيانات"
+    },
+    {
+      "case": "ERP-1896",
+      "title": "تقرير حركة الايرادات",
+      "status": "failed",
+      "reason": "لا توجد صفوف بيانات"
+    },
+    {
+      "case": "ERP-1897",
+      "title": "تقرير حركة المصروفات",
+      "status": "failed",
+      "reason": "لا توجد صفوف بيانات"
+    },
+    {
+      "case": "ERP-1898",
+      "title": "تقرير التحويلات والتسويات",
+      "status": "failed",
+      "reason": "لا توجد صفوف بيانات"
+    },
+    {
+      "case": "ERP-1899",
+      "title": "تقرير قائمة الدخل",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1900",
+      "title": "تقرير الميزانية العمومية",
+      "status": "passed",
+      "reason": ""
+    },
+    {
+      "case": "ERP-1901",
+      "title": "تقرير القيود اليومية",
+      "status": "passed",
+      "reason": ""
+    }
+  ],
+  "activityReports": [
+    {
+      "id": "ERP-1806",
+      "route": "sales-reports",
+      "screen": "تقارير المبيعات",
+      "title": "تقرير ضريبة التبغ"
+    }
+  ],
+  "inventory": [
+    {
+      "label": "QA-BUS-bc75608f10110feb",
+      "config": [
+        "RESTAURANT",
+        "ITEMS",
+        "PRICE_INCLUDED",
+        "CONTINUOUS",
+        false,
+        true,
+        false,
+        "PricesAverage"
+      ]
+    },
+    {
+      "label": "QA-BUS-39fbea349de75699",
+      "config": [
+        "CONSTRUCTION",
+        "TRANSACTION",
+        "ITEM_BASED",
+        "PERIODIC",
+        false,
+        true,
+        true,
+        "LastPrice"
+      ]
+    },
+    {
+      "label": "QA-BUS-1fd4965c9244f11e",
+      "config": [
+        "CAR_SHOWROOM",
+        "ITEMS",
+        "NET_BASED",
+        "PERIODIC",
+        false,
+        false,
+        false,
+        "LastPrice"
+      ]
+    },
+    {
+      "label": "فرع آخر للقراءة 1",
+      "config": [
+        "PUBLIC",
+        "TRANSACTION",
+        "NET_BASED",
+        "PERIODIC",
+        false,
+        true,
+        true,
+        "PricesAverage"
+      ]
+    },
+    {
+      "label": "فرع آخر للقراءة 2",
+      "config": [
+        "PUBLIC",
+        "TRANSACTION",
+        "NET_BASED",
+        "PERIODIC",
+        false,
+        true,
+        true,
+        "PricesAverage"
+      ]
+    },
+    {
+      "label": "فرع آخر للقراءة 3",
+      "config": [
+        "PUBLIC",
+        "TRANSACTION",
+        "NET_BASED",
+        "PERIODIC",
+        false,
+        true,
+        true,
+        "PricesAverage"
+      ]
+    },
+    {
+      "label": "QA-BUS-70da06e3d414d29d",
+      "config": [
+        "CONCRETE",
+        "TRANSACTION",
+        "PRICE_INCLUDED",
+        "CONTINUOUS",
+        false,
+        true,
+        false,
+        "PricesAverage"
+      ]
+    },
+    {
+      "label": "QA-BUS-adeb5076ead21401",
+      "config": [
+        "RESTAURANT",
+        "ITEMS",
+        "ITEM_BASED",
+        "CONTINUOUS",
+        true,
+        false,
+        true,
+        "LastPrice"
+      ]
+    },
+    {
+      "label": "QA-BUS-522d25e84def3b1e",
+      "config": [
+        "PUBLIC",
+        "TRANSACTION",
+        "NET_BASED",
+        "PERIODIC",
+        false,
+        true,
+        true,
+        "PricesAverage"
+      ]
+    },
+    {
+      "label": "الفرع الأصلي",
+      "config": [
+        "PUBLIC",
+        "TRANSACTION",
+        "NET_BASED",
+        "PERIODIC",
+        false,
+        true,
+        true,
+        "PricesAverage"
+      ]
+    }
+  ],
+  "verification": {
+    "initial": 1,
+    "final": 10,
+    "retainedAndMatched": 6,
+    "originalPolicyChanges": 0,
+    "otherBranches": 3
+  },
+  "catalogSha256": "2220d2ded271dd0014cc23576bbcce6034aa3df6c11c659710be95ec35ca7880"
+}

@@ -22,15 +22,16 @@ public final class KitchenOrdersCoverageTest extends SpecialSalesScenario {
     @Story("طلب مطبخ مملوك: تحضير ثم تسليم ثم إغلاق دون تكرار خصم المخزون")
     public void preparesDeliversAndClosesOnlyOwnedOrder() {
         var table = data.table();
-        restartPage();
+        openOwnedTable(table);
         var restaurant = (RestaurantInvoicePage) page;
-        restaurant.type("داخلية");
-        restaurant.selectTable(data.read(table).get("code").toString());
         add();
         page.waitTotal("100");
+        restaurant.awaitKitchenLine(data.store(1).id(), table.id(), item.id());
         prepareSave();
         restaurant.hold();
+        restaurant.awaitKitchenHoldResult();
         var invoice = saved();
+        KitchenBoardScenario.requireSubmittedStore(invoice.values(), data.store(1).id(), item.id());
         number(data.balance(item, 1), "999");
         var kitchen = new ScreenPage(driver);
         kitchen.open("restaurant-orders", "طلبات المطبخ");

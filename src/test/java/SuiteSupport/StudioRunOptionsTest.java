@@ -13,7 +13,7 @@ public final class StudioRunOptionsTest {
                 new DesktopGitHubClient() {
                     @Override
                     Connection check(String repository, String branch) {
-                        return new Connection("tester", "main", "commit", false, false);
+                        return new Connection("tester", "main", "commit", false, false, false);
                     }
 
                     @Override
@@ -46,8 +46,10 @@ public final class StudioRunOptionsTest {
             input.put("sendMail", false).put("cleanUpTestData", false);
             Assert.expectThrows(IllegalArgumentException.class, () -> run.start(input));
             Assert.assertFalse(run.active());
-            input.put("cleanUpTestData", true)
-                    .put("rerunSource", "f4dfd7a4-44ae-467e-8dd0-bd0d0614f2a6");
+            input.put("cleanUpTestData", true).put("tenant", "Hesba");
+            Assert.expectThrows(IllegalArgumentException.class, () -> run.start(input));
+            Assert.assertFalse(run.active());
+            input.put("tenant", "Demo").put("rerunSource", "f4dfd7a4-44ae-467e-8dd0-bd0d0614f2a6");
             Assert.expectThrows(IllegalArgumentException.class, () -> run.start(input));
             Assert.assertFalse(run.active());
         } finally {

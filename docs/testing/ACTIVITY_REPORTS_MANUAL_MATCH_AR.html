@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>مطابقة تقارير الأنشطة مع دليل المانويل</title>
+  <style>
+    :root{--ink:#163544;--muted:#5d727b;--accent:#0b7a74;--line:#d7e4e6;--bg:#f3f7f7;--paper:#fff}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Segoe UI",Tahoma,sans-serif}
+    header{background:#123c49;color:#fff;padding:28px 6vw}header p{color:#c9dee2;max-width:860px}
+    main{max-width:1100px;margin:auto;padding:24px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+    .stat,.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+    .stat strong{display:block;font-size:26px}
+    h2{margin:28px 0 10px}table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}
+    th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+    th{background:#eaf3f3} .note{background:#e8f4f3;border-right:4px solid var(--accent);padding:12px 16px;border-radius:10px}
+    .muted{color:var(--muted)} a{color:var(--accent)}
+    @media(max-width:800px){.stats{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div>ERP · MANUAL MATCH</div>
+    <h1>مطابقة حصر تقارير الأنشطة مع دليل المانويل</h1>
+    <p>حصر 2026-12-24 للقراءة فقط. المطابقة لا تنفّذ الحالات ولا تؤهل محتوى التقارير. الحالات الجديدة تبدأ «لم يُنفذ».</p>
+  </header>
+  <main>
+    <section class="stats">
+      <div class="stat"><strong>78</strong><span>تبويبًا مرصودًا</span></div>
+      <div class="stat"><strong>1505</strong><span>حالة قبل الإضافة</span></div>
+      <div class="stat"><strong>14</strong><span>صفًا أُضيف أو أُعيد</span></div>
+      <div class="stat"><strong>1519</strong><span>حالة بعد التحديث</span></div>
+    </section>
+    <p class="note">العناوين المشتركة عبر الأنشطة الخمسة لم تُكرَّر 78×5. المحتوى القائم بقي في الدليل العام. تقارير العمولات بقيت مؤجلة.</p>
+
+    <h2>ما غطاه الدليل القائم</h2>
+    <table>
+      <thead><tr><th>المجموعة</th><th>التغطية في الدليل</th></tr></thead>
+      <tbody>
+        <tr><td>تقارير المبيعات العادية</td><td>حالات محتوى أو عائلات مثل ERP-0862 للاستحقاق وطرق الدفع والأرباح، وحالات التخطيط وأوامر البيع والهيئة والمندوبين.</td></tr>
+        <tr><td>تقارير المشتريات</td><td>عائلة ERP-1042 للتقارير الأربعة. مشتريات وأرصدة السيارات ما زالت غائبة ومسجلة في ERP-1796.</td></tr>
+        <tr><td>تقارير الأصناف</td><td>رصيد وتقييم وإجمالي سعر وحركة وجرد واستلام وتالف وحد أدنى وركود وباركود.</td></tr>
+        <tr><td>العملاء والموردون والحسابات</td><td>كشوف وأعمار وسندات مخصصة وإيراد ومصروف وأستاذ وميزان وقوائم مالية. كشف الولاء ظهر في الحصر وبقي محتواه غير مؤهل.</td></tr>
+        <tr><td>تقارير الخرسانة</td><td>ERP-1768 حتى ERP-1771 للتبويبات الأربعة. ERP-1772 بقيت لمسار التحليلية.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>ما أُضيف بعد المطابقة</h2>
+    <table>
+      <thead><tr><th>الرقم</th><th>الحالة</th><th>سبب الإضافة</th></tr></thead>
+      <tbody>
+        <tr><td>ERP-1442 / ERP-1443</td><td>كشف العملاء التحليلي</td><td>صفوف محجوزة كانت ناقصة من دليل الـ1505، والحصر رصد المسار التحليلي.</td></tr>
+        <tr><td>ERP-1448 / ERP-1449</td><td>كشف الأستاذ التحليلي</td><td>صفوف محجوزة ناقصة لمسار analytical-accounts-reports.</td></tr>
+        <tr><td>ERP-1455 / ERP-1456</td><td>حركة الأصناف التحليلية</td><td>صفوف محجوزة ناقصة لمسار analytical-items-reports.</td></tr>
+        <tr><td>ERP-1801</td><td>عناوين الأنشطة الخمسة</td><td>الحصر رصد 78 تبويبًا مشتركًا دون حالة نشاط مقابلة.</td></tr>
+        <tr><td>ERP-1802 / ERP-1803</td><td>قائمة الخرسانة والمسار المباشر</td><td>الرابط ظهر للخرسانة فقط، والفتح المباشر أظهر التبويبات على الأنشطة الأخرى.</td></tr>
+        <tr><td>ERP-1804</td><td>التقارير التحليلية العامة</td><td>المسار أعاد التوجيه للرئيسية بلا تبويبات.</td></tr>
+        <tr><td>ERP-1805</td><td>كشف نقاط الولاء</td><td>التبويب ظاهر ولا توجد حالة مانويل في الدليل الحالي.</td></tr>
+        <tr><td>ERP-1806</td><td>ضريبة التبغ</td><td>التبويب مشروط بالإعداد ولم يظهر في حصر فرع المطعم المستخدم.</td></tr>
+        <tr><td>ERP-1807</td><td>خرسانة تحليلية</td><td>الشاشة فُتحت بلا تبويبات أو أزرار استعراض.</td></tr>
+        <tr><td>ERP-1808</td><td>تبويبا المطاعم خارج النشاط</td><td>خصومات المطاعم ورمز الطاولات ظهرا على الأنشطة الأخرى.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>ما لم يُضف</h2>
+    <ul>
+      <li>لا حالات تنفيذ لتقارير عمولات المندوبين؛ التأجيل السابق ما زال قائمًا.</li>
+      <li>لا تكرار لحالات المحتوى الموجودة تحت عناوين مطابقة حرفيًا.</li>
+      <li>لا اعتبار لحصر الواجهة تنفيذًا يدويًا أو نجاح محتوى.</li>
+    </ul>
+    <p class="muted">المصدر المعتمد للحالات: docs/testing/ACTIVITY_REPORTS_MANUAL_TEST_CASES_AR.md · دليل التنفيذ بعد التحديث: outputs/erp-manual-20261102/ERP_Manual_Test_Cases_AR.html</p>
+  </main>
+</body>
+</html>

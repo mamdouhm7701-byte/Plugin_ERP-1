@@ -22,5 +22,6 @@ final class StoreFixtureEndpoints {
                     "Agents",
                     "Customers",
                     "Suppliers",
+                    "Cars",
                     "ExchangeDestinations");
 }

@@ -4,6 +4,7 @@ package Plugin_ERP.Util;
 import java.time.*;
 import java.util.*;
 import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 public final class AppDatePicker {
@@ -134,6 +135,26 @@ public final class AppDatePicker {
                 .until(d -> rangeState().equals(List.of(Optional.of(start), Optional.of(end))));
     }
 
+    /** A report may expose independent reservation and delivery periods. */
+    public void selectNamedRange(String name, LocalDate start, LocalDate end) {
+        if (end.isBefore(start)) throw new IllegalArgumentException("Reversed range");
+        var matches = fields(name);
+        if (matches.size() != 1) throw new IllegalStateException("Expected one period: " + name);
+        var picker = matches.getFirst().findElement(RANGE);
+        open(picker);
+        choose(picker, start);
+        choose(picker, end);
+        wait.withMessage("Incorrect displayed range: " + name)
+                .until(
+                        d ->
+                                parseRange(
+                                                picker.findElement(
+                                                                By.cssSelector(
+                                                                        ".app-date-picker__value"))
+                                                        .getText())
+                                        .equals(List.of(start, end)));
+    }
+
     private List<WebElement> fields(String name) {
         return driver.findElements(By.cssSelector("fieldset.app-date-picker-group")).stream()
                 .filter(WebElement::isDisplayed)
@@ -194,6 +215,35 @@ public final class AppDatePicker {
         wait.withMessage("حقل التاريخ لم يحتفظ بالقيمة المطلوبة: " + name)
                 .until(d -> target.toString().equals(fieldValue(name)));
         return true;
+    }
+
+    /** A single date with a clock stays open after the day is chosen. */
+    public void selectDateTime(String name, LocalDateTime value) {
+        if (value.getSecond() != 0 || value.getNano() != 0)
+            throw new IllegalArgumentException("The picker supports whole minutes only");
+        var matches = fields(name);
+        if (matches.size() != 1)
+            throw new IllegalStateException("Expected one date and time field: " + name);
+        var picker = matches.getFirst().findElement(By.cssSelector(".app-date-picker"));
+        open(picker);
+        choose(picker, value.toLocalDate());
+        var clock = picker.findElements(By.cssSelector(".app-date-picker__clock select"));
+        if (clock.size() != 2 || !clock.stream().allMatch(WebElement::isDisplayed))
+            throw new IllegalStateException("Expected visible hour and minute controls: " + name);
+        var time = value.toLocalTime().toString();
+        new Select(clock.getFirst()).selectByValue(time.substring(0, 2));
+        new Select(clock.getLast()).selectByValue(time.substring(3));
+        String expected = value.toLocalDate() + " " + time;
+        wait.withMessage("The picker did not display " + expected)
+                .until(
+                        d ->
+                                picker.findElement(By.cssSelector(".app-date-picker__value"))
+                                        .getText()
+                                        .strip()
+                                        .equals(expected));
+        picker.findElement(By.cssSelector(".app-date-picker__trigger")).click();
+        wait.until(
+                d -> !picker.findElement(By.cssSelector(".app-date-picker__panel")).isDisplayed());
     }
 
     public static boolean selectForLocator(WebDriver driver, By locator, String value) {

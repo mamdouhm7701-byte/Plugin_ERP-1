@@ -139,6 +139,7 @@ for item in source:
     if short == "SalesDashboardContentTest": label = "إحصائيات المبيعات"
     if short == "PurchaseDashboardContentTest": label = "إحصائيات المشتريات"
     if short == "BranchSettingsReadbackTest": label = "الفروع — الإعدادات"
+    if short == "SalesReturnSelectionTest": label = "تحديد أصناف مرتجع المبيعات — 8625"
     if short == "ConcreteBlockSystemTest": label = "تفعيل نظام بلوك"
     if short == "ConcreteReservationDeliveryTest":
         key_name, label = "ConcreteReservationDelivery", "حجوزات الخرسانة ومتابعة التسليم — 8630"

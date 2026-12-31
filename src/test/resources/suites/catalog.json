@@ -7,7 +7,7 @@
       "module": "ملفات التشغيل الرئيسية",
       "kind": "مستوى تشغيل",
       "activities": [],
-      "count": 1543,
+      "count": 1550,
       "methods": [
         "CoverageTest.AccountGroupFilterValuesTest#clearingFilterRestoresBothOwnedGroups",
         "CoverageTest.AccountGroupFilterValuesTest#codeFilterReturnsOnlyMatchingGroup",
@@ -877,6 +877,13 @@
         "Invoice.SalesReportContentTest#profitReportRetainsSaleTimeCostAfterCurrentCostChanges",
         "Invoice.SalesReportContentTest#reselectSalesTypePreservesFilteredDetail",
         "Invoice.SalesReportContentTest#summaryAndDetailAgreeAfterDiscount",
+        "Invoice.SalesReturnSelectionTest#clearAllKeepsLinesAndSelectAllRestores",
+        "Invoice.SalesReturnSelectionTest#clearAllThenPickOneReturnsOnlyIt",
+        "Invoice.SalesReturnSelectionTest#clearAllWithDiscountLeavesZeroNet",
+        "Invoice.SalesReturnSelectionTest#discountFollowsSelectedLines",
+        "Invoice.SalesReturnSelectionTest#excludingOneLineReturnsTheRest",
+        "Invoice.SalesReturnSelectionTest#freeReturnKeepsRemoveButton",
+        "Invoice.SalesReturnSelectionTest#linesOpenSelectedWithSelectionBoxes",
         "Invoice.SalesReturnTest#barcodeIgnoresPendingNameSuggestion",
         "Invoice.SalesReturnTest#cancelAttachmentKeepsDraft",
         "Invoice.SalesReturnTest#cashDocumentUsesOwnedPayment",
@@ -1554,7 +1561,7 @@
         "SuiteSupport.BusinessProfileVerificationTest#selectedBranchRetainsRequestedPolicies"
       ],
       "intentionalNotExecutedCount": 1,
-      "defaultRunnableMethodCount": 1542
+      "defaultRunnableMethodCount": 1549
     },
     {
       "path": "suites/levels/e2e-testng.xml",
@@ -5959,6 +5966,32 @@
       ]
     },
     {
+      "path": "suites/modules/sales/sales-return-selection-testng.xml",
+      "label": "تحديد أصناف مرتجع المبيعات — 8625",
+      "module": "المبيعات",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 7,
+      "methods": [
+        "Invoice.SalesReturnSelectionTest#clearAllKeepsLinesAndSelectAllRestores",
+        "Invoice.SalesReturnSelectionTest#clearAllThenPickOneReturnsOnlyIt",
+        "Invoice.SalesReturnSelectionTest#clearAllWithDiscountLeavesZeroNet",
+        "Invoice.SalesReturnSelectionTest#discountFollowsSelectedLines",
+        "Invoice.SalesReturnSelectionTest#excludingOneLineReturnsTheRest",
+        "Invoice.SalesReturnSelectionTest#freeReturnKeepsRemoveButton",
+        "Invoice.SalesReturnSelectionTest#linesOpenSelectedWithSelectionBoxes"
+      ],
+      "examples": [
+        "إلغاء الكل ثم تحديد الكل",
+        "إلغاء الكل ثم اختيار صنف واحد وحفظ المرتجع",
+        "إلغاء الكل في فاتورة عليها خصم",
+        "خصم الفاتورة على الأصناف المحددة فقط",
+        "تحديد الكل ثم استبعاد صنف وحفظ المرتجع",
+        "المرتجع الحر من غير فاتورة",
+        "ظهور مربعات التحديد عند فتح المرتجع"
+      ]
+    },
+    {
       "path": "suites/modules/sales/sales-return-testng.xml",
       "label": "مرتجع المبيعات",
       "module": "المبيعات",
@@ -7865,7 +7898,7 @@
       "module": "المبيعات",
       "kind": "موديول كامل",
       "activities": [],
-      "count": 279,
+      "count": 286,
       "methods": [
         "Invoice.AccountingReportContentTest#ledgerIncludesPostedInvoiceAndExcludesUnpostedInvoiceOnSameAccount",
         "Invoice.ActionsCoverageTest#copiesOwnedInvoiceIntoUnsavedFormWithoutChangingSource",
@@ -8097,6 +8130,13 @@
         "Invoice.SalesReportContentTest#profitReportRetainsSaleTimeCostAfterCurrentCostChanges",
         "Invoice.SalesReportContentTest#reselectSalesTypePreservesFilteredDetail",
         "Invoice.SalesReportContentTest#summaryAndDetailAgreeAfterDiscount",
+        "Invoice.SalesReturnSelectionTest#clearAllKeepsLinesAndSelectAllRestores",
+        "Invoice.SalesReturnSelectionTest#clearAllThenPickOneReturnsOnlyIt",
+        "Invoice.SalesReturnSelectionTest#clearAllWithDiscountLeavesZeroNet",
+        "Invoice.SalesReturnSelectionTest#discountFollowsSelectedLines",
+        "Invoice.SalesReturnSelectionTest#excludingOneLineReturnsTheRest",
+        "Invoice.SalesReturnSelectionTest#freeReturnKeepsRemoveButton",
+        "Invoice.SalesReturnSelectionTest#linesOpenSelectedWithSelectionBoxes",
         "Invoice.SalesReturnTest#barcodeIgnoresPendingNameSuggestion",
         "Invoice.SalesReturnTest#cancelAttachmentKeepsDraft",
         "Invoice.SalesReturnTest#cashDocumentUsesOwnedPayment",
@@ -8148,7 +8188,7 @@
         "Invoice.UnderReviewCoverageTest#zeroQuantityCannotPersist"
       ],
       "intentionalNotExecutedCount": 1,
-      "defaultRunnableMethodCount": 278
+      "defaultRunnableMethodCount": 285
     },
     {
       "path": "suites/modules/settings/all-testng.xml",
@@ -9022,6 +9062,9 @@
     "Invoice.SalesReportContentTest": {
       "activities": []
     },
+    "Invoice.SalesReturnSelectionTest": {
+      "activities": []
+    },
     "Invoice.SalesReturnTest": {
       "activities": []
     },
@@ -9803,7 +9846,7 @@
       "reason": "مراجعة مستقلة على فروع اختبار مملوكة مع الاحتفاظ بالبيانات في test-branch-policies-testng.xml."
     }
   ],
-  "erpMethods": 1543,
+  "erpMethods": 1550,
   "hrMethods": 154,
   "sourceMethods": 1831,
   "legacyCompatibility": "Former root review paths resolve through path-aliases.json; review XML lives under its module. Advanced mode exposes review tools.",

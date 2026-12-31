@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: تحديد أصناف مرتجع المبيعات — 8625؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="تحديد أصناف مرتجع المبيعات — 8625" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
+    </listeners>
+    <test name="تحديد أصناف مرتجع المبيعات — 8625" preserve-order="true">
+        <classes>
+            <class name="Invoice.SalesReturnSelectionTest">
+                <methods>
+                    <include name="clearAllKeepsLinesAndSelectAllRestores" />
+                    <include name="clearAllThenPickOneReturnsOnlyIt" />
+                    <include name="clearAllWithDiscountLeavesZeroNet" />
+                    <include name="discountFollowsSelectedLines" />
+                    <include name="excludingOneLineReturnsTheRest" />
+                    <include name="freeReturnKeepsRemoveButton" />
+                    <include name="linesOpenSelectedWithSelectionBoxes" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

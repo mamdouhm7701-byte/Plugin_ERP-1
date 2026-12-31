@@ -2,9 +2,12 @@
 
 ### 2026-12-31 — Sprint 30 cards join the Cloud selections
 
-Owner decision: the Sprint 30 cards are approved for the Cloud release. The customer app link (8503, 13 cases) and financial period closure (8653, 6 methods with 7 rows each) are now ordinary screens in Studio, their module suites and regression (ERP catalog 1524 → 1543). Cards 8630, 8633 and 8637 (including 8666) were already there. Card 8625 is handled on `feature/8625-sales-return-selection`.
+Owner decision: the Sprint 30 cards are approved for the Cloud release. The customer app link (8503, 13 cases) and financial period closure (8653, 6 methods with 7 rows each) are now ordinary screens in Studio, their module suites and regression (ERP catalog 1524 → 1543). Cards 8630, 8633 and 8637 (including 8666) were already there. Card 8625 was merged from `feature/8625-sales-return-selection`, which brings the combined ERP catalog to 1550.
 
 `ClosedPeriod` no longer requires the Test environment. The owned-branch, origin and restore checks stay. The 8653 suite moved out of `reviews/`; its old path resolves through `path-aliases.json`. It is limited to Public, the only activity it was qualified on. `AdditionClosedPeriodTest` extends `StoreScenarioTest` directly, so regression does not repeat the 15 `SM_` cases. Offline checks only; neither card has been run on Cloud yet.
+### 2026-12-31 — Azure 8625 sales return line selection
+
+Added seven automated cases and twelve Arabic manual cases for choosing lines on a linked sales return. Owner decision: the suite joins Studio, the sales module suite and regression because the feature is approved for the cloud release (ERP catalog 1524 → 1531). RS-06 stays a known failure until the negative net after clearing all lines is fixed. Run on Test only.
 
 ### 2026-12-31 — Regression de-duplication and business matrix suite removal
 

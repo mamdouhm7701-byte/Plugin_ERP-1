@@ -393,6 +393,17 @@
                     <include name="summaryAndDetailAgreeAfterDiscount" />
                 </methods>
             </class>
+            <class name="Invoice.SalesReturnSelectionTest">
+                <methods>
+                    <include name="clearAllKeepsLinesAndSelectAllRestores" />
+                    <include name="clearAllThenPickOneReturnsOnlyIt" />
+                    <include name="clearAllWithDiscountLeavesZeroNet" />
+                    <include name="discountFollowsSelectedLines" />
+                    <include name="excludingOneLineReturnsTheRest" />
+                    <include name="freeReturnKeepsRemoveButton" />
+                    <include name="linesOpenSelectedWithSelectionBoxes" />
+                </methods>
+            </class>
             <class name="Invoice.SalesReturnTest">
                 <methods>
                     <include name="cashDocumentUsesOwnedPayment" />

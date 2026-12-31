@@ -1,5 +1,11 @@
 # Test coverage and evidence
 
+### Sales return line selection — Azure 8625, 2026-12-31
+
+[Twelve Arabic manual cases](../testing/SALES_RETURN_SELECTION_8625_AR.html) and their [catalogue rows](../testing/manual-sales-return-8625.json). Seven are automated in [SalesReturnSelectionTest](../../src/test/java/Invoice/SalesReturnSelectionTest.java) and selected by their [screen suite](../../src/test/resources/suites/modules/sales/sales-return-selection-testng.xml), the sales module suite and regression. The suite is listed in Studio under المبيعات. The owner confirmed on 2026-12-31 that the feature is approved for the cloud release; it has not been run there yet. Manual cases have not been run by hand.
+
+Test / TestURL, headless Chrome, cleanup off, data retained. The final run passed 6 of 7. RS-06 fails on an application defect: clearing every line of an invoice with a 10% discount keeps the discount, so net shows -80.5 instead of zero while Save is disabled. In the first run RS-06 stopped earlier because the reloaded return opened with zero tax and Save enabled. Delaying only the branch settings response after a reload reproduced it. Delaying the company, invoice, lookup or fiscal year responses did not. Saving in that state was not tried. The test now opens the return from the invoice list, and RS-12 covers the reload manually. Local evidence: `target/evidence-8625`, `target/live-8625-2.log` and `target/probe2.log`.
+
 ### Financial period closure — Azure 8653, 2026-12-30
 
 [Six Arabic manual cases](../testing/CLOSED_PERIOD_8653_AR.html) and their [catalogue rows](../testing/manual-closed-period-8653.json) cover sales and purchase invoices, customer receipt, balanced journal voucher, addition order and stocktaking draft. Each method has seven rows. The [screen suite](../../src/test/resources/suites/modules/settings/closed-period-testng.xml) includes only `saveRespectsClosedPeriod` and excludes inherited warehouse cases. Use the original business runner, Public activity on Test, one browser worker, retention selected, with report delivery disabled. Since 2026-12-31 the suite is listed in Studio and included in the settings module suite and regression for Public runs on Cloud or Test. It has not been run on Cloud. The manual cases have not been run by hand.

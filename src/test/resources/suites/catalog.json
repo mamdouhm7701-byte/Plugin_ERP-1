@@ -7136,6 +7136,34 @@
       ]
     },
     {
+      "path": "suites/modules/dealers/customer-app-link-testng.xml",
+      "label": "ربط العميل بتطبيق العملاء — 8503",
+      "module": "المتعاملون",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 13,
+      "methods": [
+        "DealerModelTest.CustomerAppLinkTest#CAL_01_tabDefaultsForNewCustomerAccount",
+        "DealerModelTest.CustomerAppLinkTest#CAL_02_savedSettingsSurviveReload",
+        "DealerModelTest.CustomerAppLinkTest#CAL_03_duplicateUserNameIsRejected",
+        "DealerModelTest.CustomerAppLinkTest#CAL_04_passwordRequiresUserName",
+        "DealerModelTest.CustomerAppLinkTest#CAL_05_temporaryPasswordOnlyOpensPasswordChange",
+        "DealerModelTest.CustomerAppLinkTest#CAL_06_customerOrderReachesTheCompany",
+        "DealerModelTest.CustomerAppLinkTest#CAL_07_disableRevokesSessionsAndLogin",
+        "DealerModelTest.CustomerAppLinkTest#CAL_08_resetReplacesPasswordAndSession",
+        "DealerModelTest.CustomerAppLinkTest#CAL_09_customerWithAppSettingsCanBeDeleted",
+        "DealerModelTest.CustomerAppLinkTest#CAL_10_whatsAppMessageCarriesTheSignInDetails",
+        "DealerModelTest.CustomerAppLinkTest#CAL_11_customerPriceListComesBeforeTheAgentList",
+        "DealerModelTest.CustomerAppLinkTest#CAL_12_orderGoesToTheAgentStore",
+        "FinancialMovementsTest.CustomerAppStatementTest#CAL_13_statementShowsOwnInvoiceAndReceipt"
+      ],
+      "examples": [
+        "العملاء — تبويب الربط مع تطبيق العملاء والسماح بالدخول",
+        "تطبيق العملاء — الدخول وطلب أمر البيع وكشف الحساب",
+        "تعمل على بيئة الاختبار فقط"
+      ]
+    },
+    {
       "path": "suites/modules/finance/all-testng.xml",
       "label": "الحركات المالية — جميع الاختبارات",
       "module": "الحركات المالية",

@@ -175,6 +175,8 @@ public final class SuiteOrganizationTest {
                 continue;
             }
             var picks = selected(path);
+            // The customer app is deployed to Test only, so it stays out of the Cloud regression.
+            if (path.endsWith("/customer-app-link-testng.xml")) continue;
             if (!path.startsWith("suites/hr/"))
                 Assert.assertTrue(regression.containsAll(picks), path);
             else

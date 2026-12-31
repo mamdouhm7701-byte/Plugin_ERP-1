@@ -23,6 +23,8 @@ modules = {"Plugin_ERP": ("basic-data", "البيانات الأساسية"), "P
            "HumanResourcesTest": ("hr", "شؤون الموظفين"), "SuiteSupport": ("policies", "قواعد البيزنس")}
 activities = {"Restaurant": "المطاعم", "Construction": "المقاولات", "Concrete": "الخرسانة", "CarShowroom": "معرض السيارات"}
 excluded = {
+    "DealerModelTest.CustomerAppLinkTest": "مراجعة مستقلة لربط تطبيق العملاء (8503) على بيئة الاختبار في customer-app-link-testng.xml؛ الميزة غير منشورة على الكلاود بعد.",
+    "FinancialMovementsTest.CustomerAppStatementTest": "مراجعة مستقلة لربط تطبيق العملاء (8503) على بيئة الاختبار في customer-app-link-testng.xml؛ الميزة غير منشورة على الكلاود بعد.",
     "Invoice.SalesClosedPeriodTest": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml.",
     "Purches.PurchaseClosedPeriodTest": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml.",
     "FinancialMovementsTest.ReceiptClosedPeriodTest": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml.",
@@ -462,6 +464,26 @@ report_entries += [("suites/report-smoke/" + key + "-testng.xml", "تقارير 
 for path, label, kind, methods in report_entries:
     entries.append(dict(path=path, label=label, module="التقارير", kind=kind, activities=[],
                         count=len(methods), methods=methods, examples=[]))
+# The customer app exists on the Test environment only, so Studio lists it outside the regression.
+app_cases = [
+                    "DealerModelTest.CustomerAppLinkTest#CAL_01_tabDefaultsForNewCustomerAccount",
+                    "DealerModelTest.CustomerAppLinkTest#CAL_02_savedSettingsSurviveReload",
+                    "DealerModelTest.CustomerAppLinkTest#CAL_03_duplicateUserNameIsRejected",
+                    "DealerModelTest.CustomerAppLinkTest#CAL_04_passwordRequiresUserName",
+                    "DealerModelTest.CustomerAppLinkTest#CAL_05_temporaryPasswordOnlyOpensPasswordChange",
+                    "DealerModelTest.CustomerAppLinkTest#CAL_06_customerOrderReachesTheCompany",
+                    "DealerModelTest.CustomerAppLinkTest#CAL_07_disableRevokesSessionsAndLogin",
+                    "DealerModelTest.CustomerAppLinkTest#CAL_08_resetReplacesPasswordAndSession",
+                    "DealerModelTest.CustomerAppLinkTest#CAL_09_customerWithAppSettingsCanBeDeleted",
+                    "DealerModelTest.CustomerAppLinkTest#CAL_10_whatsAppMessageCarriesTheSignInDetails",
+                    "DealerModelTest.CustomerAppLinkTest#CAL_11_customerPriceListComesBeforeTheAgentList",
+                    "DealerModelTest.CustomerAppLinkTest#CAL_12_orderGoesToTheAgentStore",
+                    "FinancialMovementsTest.CustomerAppStatementTest#CAL_13_statementShowsOwnInvoiceAndReceipt",
+]
+entries.append(dict(path="suites/modules/dealers/customer-app-link-testng.xml",
+                    label="ربط العميل بتطبيق العملاء — 8503", module="المتعاملون", kind="شاشة", activities=[],
+                    count=len(app_cases), methods=app_cases,
+                    examples=["العملاء — تبويب الربط مع تطبيق العملاء والسماح بالدخول", "تطبيق العملاء — الدخول وطلب أمر البيع وكشف الحساب", "تعمل على بيئة الاختبار فقط"]))
 alias_file = OUT / "path-aliases.json"
 aliases = json.loads(alias_file.read_text(encoding="utf8")) if alias_file.exists() else {}
 aliases.update({"suites/" + old: "suites/" + new for old, new in screen_merges.items()})

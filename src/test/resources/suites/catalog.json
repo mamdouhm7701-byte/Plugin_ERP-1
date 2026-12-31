@@ -9741,11 +9741,24 @@
         "CAL_05_temporaryPasswordOnlyOpensPasswordChange",
         "CAL_06_customerOrderReachesTheCompany",
         "CAL_07_disableRevokesSessionsAndLogin",
-        "CAL_08_resetReplacesPasswordAndSession"
+        "CAL_08_resetReplacesPasswordAndSession",
+        "CAL_09_customerWithAppSettingsCanBeDeleted",
+        "CAL_10_whatsAppMessageCarriesTheSignInDetails",
+        "CAL_11_customerPriceListComesBeforeTheAgentList",
+        "CAL_12_orderGoesToTheAgentStore"
       ],
       "alias": false,
       "hr": false,
       "class": "DealerModelTest.CustomerAppLinkTest",
+      "reason": "مراجعة مستقلة لربط تطبيق العملاء (8503) على بيئة الاختبار في customer-app-link-testng.xml؛ الميزة غير منشورة على الكلاود بعد."
+    },
+    {
+      "methods": [
+        "CAL_13_statementShowsOwnInvoiceAndReceipt"
+      ],
+      "alias": false,
+      "hr": false,
+      "class": "FinancialMovementsTest.CustomerAppStatementTest",
       "reason": "مراجعة مستقلة لربط تطبيق العملاء (8503) على بيئة الاختبار في customer-app-link-testng.xml؛ الميزة غير منشورة على الكلاود بعد."
     }
   ],

@@ -17,6 +17,15 @@
                     <include name="CAL_06_customerOrderReachesTheCompany" />
                     <include name="CAL_07_disableRevokesSessionsAndLogin" />
                     <include name="CAL_08_resetReplacesPasswordAndSession" />
+                    <include name="CAL_09_customerWithAppSettingsCanBeDeleted" />
+                    <include name="CAL_10_whatsAppMessageCarriesTheSignInDetails" />
+                    <include name="CAL_11_customerPriceListComesBeforeTheAgentList" />
+                    <include name="CAL_12_orderGoesToTheAgentStore" />
+                </methods>
+            </class>
+            <class name="FinancialMovementsTest.CustomerAppStatementTest">
+                <methods>
+                    <include name="CAL_13_statementShowsOwnInvoiceAndReceipt" />
                 </methods>
             </class>
         </classes>

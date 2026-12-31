@@ -31,6 +31,10 @@ public final class CustomerAppLinkTab {
             By.xpath(
                     "//div[contains(@class,'customer-plugin-trade-actions')]"
                             + "//button[contains(normalize-space(),'إعادة تعيين كلمة المرور')]");
+    private static final By WHATSAPP =
+            By.xpath(
+                    "//div[contains(@class,'customer-plugin-trade-actions')]"
+                            + "//button[contains(normalize-space(),'إرسال البيانات واتساب')]");
     private static final By DISABLE = By.cssSelector("button.customer-plugin-trade-disable");
     private static final By POPUP = By.cssSelector(".swal2-popup");
     private static final By CONFIRM = By.cssSelector(".swal2-popup button.swal2-confirm");
@@ -165,6 +169,22 @@ public final class CustomerAppLinkTab {
 
     public void waitForStatus(String label, String expected) {
         wait.until(d -> expected.equals(statusValue(label)));
+    }
+
+    /** يلتقط رابط واتساب بدل فتحه، فلا تخرج أي رسالة من بيئة الاختبار. */
+    @Step("الضغط على إرسال البيانات واتساب")
+    public String sendByWhatsApp() {
+        dismissPopups();
+        ((JavascriptExecutor) driver)
+                .executeScript(
+                        "window.__qaLinks=[];window.open=u=>{window.__qaLinks.push(String(u));"
+                                + "return null}");
+        click(WHATSAPP);
+        return wait.until(
+                d ->
+                        (String)
+                                ((JavascriptExecutor) d)
+                                        .executeScript("return window.__qaLinks[0]||null"));
     }
 
     private Object linkRequests() {

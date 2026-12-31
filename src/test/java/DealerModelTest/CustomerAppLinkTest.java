@@ -7,9 +7,12 @@ import Plugin_ERP.Enums.Pages;
 import Plugin_ERP.System_Modules.Login.DealerModel.CustomerAppLinkTab;
 import Plugin_ERP.System_Modules.Login.DealerModel.Customers;
 import io.qameta.allure.*;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -21,14 +24,7 @@ import org.testng.annotations.Test;
 @Epic("Web Cloud")
 @Feature("ربط العميل بتطبيق العملاء")
 @Owner("MAMDOUH")
-public class CustomerAppLinkTest extends DealerScenarioTest {
-    private static final String NEW_PASSWORD = "Qa@Customer2026";
-
-    private DealerTestData.Record customer;
-    private CustomerAppLinkTab tab;
-
-    private record Account(String code, String userName, String temporaryPassword) {}
-
+public class CustomerAppLinkTest extends CustomerAppScenario {
     @Test(priority = 1)
     @Severity(SeverityLevel.NORMAL)
     @Story("CAL-01 التبويب وقيمه الافتراضية")
@@ -94,7 +90,7 @@ public class CustomerAppLinkTest extends DealerScenarioTest {
 
     @Test(priority = 5)
     @Severity(SeverityLevel.BLOCKER)
-    @Story("CAL-05 الكلمة المؤقتة تُلزم العميل بتغييرها قبل رؤية الأصناف")
+    @Story("CAL-05 الكلمة المؤقتة تُلزم العميل بتغييرها ثم الدخول من جديد")
     public void CAL_05_temporaryPasswordOnlyOpensPasswordChange() {
         Account account = enabledAccount();
         tab.waitForStatus("كلمة المرور", "يلزم تغييرها عند أول دخول");
@@ -117,7 +113,11 @@ public class CustomerAppLinkTest extends DealerScenarioTest {
                 app.changePassword(token, account.temporaryPassword(), NEW_PASSWORD);
         Assert.assertEquals(changed.status(), 200, changed.body());
 
-        Assert.assertEquals(app.items(token).status(), 200, "التوكن الحالي يبقى صالحًا");
+        Assert.assertEquals(app.items(token).status(), 401, "تغيير الكلمة ينهي الجلسة الحالية");
+        CustomerAppApi.Reply again = app.login(account.code(), account.userName(), NEW_PASSWORD);
+        Assert.assertEquals(again.status(), 200, again.body());
+        Assert.assertFalse(again.json().getBoolean("mustChangePassword"));
+        assertSessionWorks(app, again.json().getString("token"));
         assertRejected(
                 app.login(account.code(), account.userName(), account.temporaryPassword()),
                 "CustomerAppInvalidLogin",
@@ -168,7 +168,7 @@ public class CustomerAppLinkTest extends DealerScenarioTest {
                                                                         item.getInt("mainUnitId"))
                                                                 .put("quantity", 2))));
         Assert.assertEquals(order.status(), 200, order.body());
-        data().adopt("ItemTransactions-SalesOrder", order.json().get("id"), notes);
+        adoptAppOrder(notes);
         Assert.assertEquals(order.json().getDouble("total"), 250d, order.body());
 
         CustomerAppApi.Reply mine = app.orders(token);
@@ -244,67 +244,127 @@ public class CustomerAppLinkTest extends DealerScenarioTest {
         Assert.assertTrue(again.json().getBoolean("mustChangePassword"));
     }
 
-    private static void assertSessionWorks(CustomerAppApi app, String token) {
-        CustomerAppApi.Reply before = app.items(token);
-        Assert.assertEquals(before.status(), 200, "الجلسة تعمل قبل إلغائها: " + before.body());
-    }
-
-    private Account enabledAccount() {
+    @Test(priority = 9)
+    @Severity(SeverityLevel.CRITICAL)
+    @Story("CAL-09 حذف عميل بلا حركات بعد حفظ بيانات التطبيق")
+    public void CAL_09_customerWithAppSettingsCanBeDeleted() {
         openCustomerTab();
-        String userName = uniqueUserName();
-        saveSettings(userName, true);
-        String password = tab.generatePassword();
-        Assert.assertEquals(password.length(), 8, "طول الكلمة المؤقتة");
-        return new Account(tab.companyCode(), userName, password);
+        saveSettings(uniqueUserName(), true);
+        deleteCurrentCustomer();
+
+        data().beginScenario();
+        Account account = enabledAccount();
+        CustomerAppApi app = CustomerAppApi.usedBy(driver);
+        firstLogin(app, account);
+        deleteCurrentCustomer();
+        assertRejected(
+                app.login(account.code(), account.userName(), NEW_PASSWORD),
+                "CustomerAppInvalidLogin",
+                "بيانات الدخول غير صحيحة");
     }
 
-    private JSONObject firstLogin(CustomerAppApi app, Account account) {
-        CustomerAppApi.Reply login =
-                app.login(account.code(), account.userName(), account.temporaryPassword());
-        Assert.assertEquals(login.status(), 200, login.body());
-        String token = login.json().getString("token");
-        CustomerAppApi.Reply changed =
-                app.changePassword(token, account.temporaryPassword(), NEW_PASSWORD);
-        Assert.assertEquals(changed.status(), 200, changed.body());
-        // دخول جديد بعد التغيير: بقاء التوكن الأول صالحًا تغطيه CAL-05 وحدها.
-        CustomerAppApi.Reply fresh = app.login(account.code(), account.userName(), NEW_PASSWORD);
-        Assert.assertEquals(fresh.status(), 200, fresh.body());
-        return fresh.json();
+    @Test(priority = 10)
+    @Severity(SeverityLevel.NORMAL)
+    @Story("CAL-10 إرسال بيانات الدخول عبر واتساب")
+    public void CAL_10_whatsAppMessageCarriesTheSignInDetails() {
+        Account account = enabledAccount();
+        String link = URLDecoder.decode(tab.sendByWhatsApp(), StandardCharsets.UTF_8);
+        String phone = String.valueOf(data().read(customer).get("phone"));
+
+        Assert.assertTrue(link.startsWith("https://wa.me/" + phone + "?text="), link);
+        for (String expected :
+                List.of(account.code(), account.userName(), account.temporaryPassword()))
+            Assert.assertTrue(link.contains(expected), "الرسالة تحمل " + expected + ": " + link);
     }
 
-    private void openCustomerTab() {
-        customer = data().appCustomer();
+    @Test(priority = 11)
+    @Severity(SeverityLevel.CRITICAL)
+    @Story("CAL-11 قائمة أسعار العميل ثم قائمة المندوب")
+    public void CAL_11_customerPriceListComesBeforeTheAgentList() {
+        var agentList = data().appPriceList("price-list-agent", 135);
+        var agent = data().appAgent("agent-priced", data().store(), agentList);
+        CustomerAppApi app;
+
+        customer =
+                data().appCustomer(
+                                "customer-own-list",
+                                data().appPriceList("price-list-own", 125),
+                                agent);
+        var replacement = data().appPriceList("price-list-new", 145);
         reopenCustomerTab();
-    }
+        app = CustomerAppApi.usedBy(driver);
+        Account own = enableCurrentCustomer();
+        String ownToken = firstLogin(app, own).getString("token");
+        Assert.assertEquals(onlyPrice(app, ownToken), 125d, "قائمة العميل أولًا");
 
-    private void reopenCustomerTab() {
-        openRoute("");
-        Customers customers = new Customers(driver);
-        customers.NavigationHelper(Pages.CUSTOMERS);
+        customer = data().appCustomer("customer-agent-list", null, agent);
+        reopenCustomerTab();
+        Account inherited = enableCurrentCustomer();
+        Assert.assertEquals(
+                onlyPrice(app, firstLogin(app, inherited).getString("token")),
+                135d,
+                "قائمة المندوب عند عدم وجود قائمة للعميل");
+
+        customer = data().appCustomer("customer-own-list", null, agent);
+        Customers customers = openCustomers();
         customers.openDealerForEditByName(customer.name());
-        tab = new CustomerAppLinkTab(driver);
-        tab.open();
+        customers.SelectFromDropDawn(replacement.name(), "قائمة الأسعار");
+        customers.ClickSaveButton();
+        new WebDriverWait(driver, Duration.ofSeconds(20))
+                .until(d -> replacement.id().equals(data().read(customer).get("priceListId")));
+        CustomerAppApi.Reply again = app.login(own.code(), own.userName(), NEW_PASSWORD);
+        Assert.assertEquals(again.status(), 200, again.body());
+        Assert.assertEquals(
+                onlyPrice(app, again.json().getString("token")),
+                145d,
+                "تغيير قائمة العميل يظهر في التطبيق دون إعادة حفظ تبويب الربط");
     }
 
-    private void openRoute(String route) {
-        driver.get(driver.getCurrentUrl().replaceAll("#.*$", "") + "#/" + route);
-        driver.navigate().refresh();
-    }
+    @Test(priority = 12)
+    @Severity(SeverityLevel.CRITICAL)
+    @Story("CAL-12 مخزن المندوب وإلا المخزن الافتراضي للفرع")
+    public void CAL_12_orderGoesToTheAgentStore() {
+        Account account = enabledAccount();
+        CustomerAppApi app = CustomerAppApi.usedBy(driver);
+        JSONObject login = firstLogin(app, account);
+        String token = login.getString("token");
+        JSONObject item = onlyItem(app, token);
 
-    private void saveSettings(String userName, boolean allowed) {
-        tab.allowLogin(allowed);
-        tab.userName(userName);
-        tab.save();
-        tab.dismissPopups();
-    }
+        String notes = "QA-APPORDER-" + UUID.randomUUID().toString().substring(0, 8);
+        CustomerAppApi.Reply order =
+                app.createOrder(token, login.getInt("fiscalYear"), orderOf(item, notes));
+        Assert.assertEquals(order.status(), 200, order.body());
+        Assert.assertEquals(
+                data().read(adoptAppOrder(notes)).get("storeId"),
+                data().store().id(),
+                "مخزن المندوب");
 
-    private static void assertRejected(CustomerAppApi.Reply reply, String code, String arabic) {
-        Assert.assertEquals(reply.status(), 400, reply.body());
-        Assert.assertTrue(
-                List.of(code, arabic).stream().anyMatch(reply.body()::contains), reply.body());
-    }
-
-    private static String uniqueUserName() {
-        return "qa." + UUID.randomUUID().toString().substring(0, 10);
+        // مندوب بلا مخزن: التطبيق يختار المخزن الافتراضي لفرع العميل (يظهر في كشف الحساب).
+        String branchStoreId =
+                String.valueOf(
+                        Plugin_ERP.Util.VueComponentAccess.execute(
+                                driver,
+                                "return erpVue.root().$store.getters['app/currentBranch']"
+                                        + ".defaultStoreId"));
+        var branchStore =
+                data().read(new DealerTestData.Record("Stores", branchStoreId, "", Map.of()));
+        customer =
+                data().appCustomer(
+                                "customer-no-store",
+                                null,
+                                data().appAgent("agent-no-store", null, null));
+        reopenCustomerTab();
+        JSONObject second = firstLogin(app, enableCurrentCustomer());
+        CustomerAppApi.Reply statement =
+                app.accountStatement(
+                        second.getString("token"),
+                        LocalDate.now().toString(),
+                        LocalDate.now().toString(),
+                        second.getInt("fiscalYear"));
+        Assert.assertEquals(statement.status(), 200, statement.body());
+        Assert.assertEquals(
+                statement.json().getJSONObject("customer").getString("storeArabicName"),
+                branchStore.get("arabicName"),
+                "المخزن الافتراضي للفرع");
     }
 }

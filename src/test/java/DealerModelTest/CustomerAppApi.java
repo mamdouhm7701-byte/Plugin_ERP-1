@@ -12,9 +12,9 @@ import org.json.JSONObject;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 
-final class CustomerAppApi {
-    record Reply(int status, String body) {
-        JSONObject json() {
+public final class CustomerAppApi {
+    public record Reply(int status, String body) {
+        public JSONObject json() {
             return new JSONObject(body);
         }
     }
@@ -28,7 +28,7 @@ final class CustomerAppApi {
     }
 
     /** عنوان الـ API هو نفسه الذي نادته شاشة العميل، فلا يوجد رابط ثابت في الاختبار. */
-    static CustomerAppApi usedBy(WebDriver driver) {
+    public static CustomerAppApi usedBy(WebDriver driver) {
         String url =
                 String.valueOf(
                         ((JavascriptExecutor) driver)
@@ -41,7 +41,7 @@ final class CustomerAppApi {
         return new CustomerAppApi(url.substring(0, cut));
     }
 
-    Reply login(String companyCode, String userName, String password) {
+    public Reply login(String companyCode, String userName, String password) {
         return send(
                 "POST",
                 "PluginTradeClients/auth",
@@ -54,7 +54,7 @@ final class CustomerAppApi {
                 null);
     }
 
-    Reply changePassword(String token, String current, String next) {
+    public Reply changePassword(String token, String current, String next) {
         return send(
                 "POST",
                 "PluginTradeClients/change-password",
@@ -76,6 +76,15 @@ final class CustomerAppApi {
 
     Reply createOrder(String token, int fiscalYear, JSONObject order) {
         return send("POST", "PluginTradeSalesOrders", token, order, fiscalYear);
+    }
+
+    public Reply accountStatement(String token, String from, String to, int fiscalYear) {
+        return send(
+                "GET",
+                "PluginTradeAccountStatements?fromDate=" + from + "&toDate=" + to,
+                token,
+                null,
+                fiscalYear);
     }
 
     private Reply send(

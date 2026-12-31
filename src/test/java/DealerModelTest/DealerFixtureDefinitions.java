@@ -6,6 +6,7 @@ import static DealerModelTest.DealerTestData.fields;
 
 import DealerModelTest.DealerTestData.Record;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 final class DealerFixtureDefinitions {
@@ -218,33 +219,38 @@ final class DealerFixtureDefinitions {
 
     /** A sales customer with its own price list, used by the customer app link cases. */
     Record appCustomer() {
-        Record priced =
-                data.fixture(
-                        "price-list-app",
-                        "PriceLists",
-                        fields(
-                                "pricelistDate",
-                                java.time.LocalDate.now().toString(),
-                                "code",
-                                Integer.toString(
-                                        java.util.concurrent.ThreadLocalRandom.current()
-                                                .nextInt(10000000, 99999999)),
-                                "items",
-                                List.of(
-                                        fields(
-                                                "itemId",
-                                                item(1).id(),
-                                                "unitId",
-                                                unit().id(),
-                                                "salesPrice",
-                                                125,
-                                                "minSalesPrice",
-                                                100,
-                                                "maxSalesPrice",
-                                                150))));
+        return appCustomer("customer-app", appPriceList("price-list-app", 125), appAgent());
+    }
+
+    Record appPriceList(String key, int salesPrice) {
         return data.fixture(
-                "customer-app",
-                "Customers",
+                key,
+                "PriceLists",
+                fields(
+                        "pricelistDate",
+                        java.time.LocalDate.now().toString(),
+                        "code",
+                        Integer.toString(
+                                java.util.concurrent.ThreadLocalRandom.current()
+                                        .nextInt(10000000, 99999999)),
+                        "items",
+                        List.of(
+                                fields(
+                                        "itemId",
+                                        item(1).id(),
+                                        "unitId",
+                                        unit().id(),
+                                        "salesPrice",
+                                        salesPrice,
+                                        "minSalesPrice",
+                                        100,
+                                        "maxSalesPrice",
+                                        150))));
+    }
+
+    /** A null price list leaves the customer to inherit the agent's list. */
+    Record appCustomer(String key, Record priceList, Record agent) {
+        Map<String, Object> values =
                 fields(
                         "dealerType",
                         "Customer",
@@ -258,26 +264,40 @@ final class DealerFixtureDefinitions {
                         true,
                         "allowanceDays",
                         0,
+                        "phone",
+                        "05"
+                                + java.util.concurrent.ThreadLocalRandom.current()
+                                        .nextInt(10000000, 99999999),
                         "accountId",
                         account().id(),
                         "agentId",
-                        appAgent().id(),
-                        "priceListId",
-                        priced.id()));
+                        agent.id());
+        if (priceList != null) values.put("priceListId", priceList.id());
+        return data.fixture(key, "Customers", values);
     }
 
     /** The app takes the order store from the customer's agent, so the item must live there. */
     private Record appAgent() {
-        return data.fixture(
-                "agent-app",
-                "Agents",
+        return appAgent("agent-app", store(), null);
+    }
+
+    Record appAgent(String key, Record store, Record priceList) {
+        Map<String, Object> values =
                 fields(
-                        "nature", "Sales",
-                        "commissionSlices", List.of(),
-                        "itemCommissions", List.of(),
-                        "isActive", true,
-                        "areaId", area().id(),
-                        "dealersClassificationId", classification("Agents").id(),
-                        "defaultStoreId", store().id()));
+                        "nature",
+                        "Sales",
+                        "commissionSlices",
+                        List.of(),
+                        "itemCommissions",
+                        List.of(),
+                        "isActive",
+                        true,
+                        "areaId",
+                        area().id(),
+                        "dealersClassificationId",
+                        classification("Agents").id());
+        if (store != null) values.put("defaultStoreId", store.id());
+        if (priceList != null) values.put("priceListId", priceList.id());
+        return data.fixture(key, "Agents", values);
     }
 }

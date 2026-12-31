@@ -19,7 +19,8 @@ final class DealerFixtureResume {
                     "Units",
                     "ItemCategories",
                     "Items",
-                    "PriceLists");
+                    "PriceLists",
+                    "ItemTransactions-SalesOrder");
 
     private DealerFixtureResume() {}
 

@@ -86,9 +86,13 @@ review_rows=[]
 merge_test_review(review_rows,ids)
 # The saved inventory can predate the current regression XML. Curated rows take precedence.
 curated=read(ROOT/"docs/purchases/manual-purchases-ar.json")+read(ROOT/"docs/testing/manual-posting-cases.json")
+return_cases=read(ROOT/"docs/testing/manual-sales-return-8625.json")
+curated.extend(return_cases)
 curated.extend(read(ROOT/"docs/testing/manual-vehicle-orders.json"))
 period_cases=read(ROOT/"docs/testing/manual-closed-period-8653.json")
 curated.extend(period_cases)
+app_cases=read(ROOT/"docs/testing/manual-customer-app-8503.json")
+curated.extend(app_cases)
 previous=read(OUT/"cases.json")["cases"] if (OUT/"cases.json").exists() else []
 for row in curated:
  key=row["source"]
@@ -96,7 +100,7 @@ for row in curated:
   raise ValueError("Conflicting source for "+row["id"])
  ids[key]=row["id"]
 used=set(ids.values());number=max([int(x.split("-")[-1]) for x in used if re.fullmatch(r"ERP-\d+",x)]+[0])
-period_methods={row["source"] for row in period_cases}
+period_methods={row["source"] for row in period_cases+app_cases+return_cases}
 selections={}
 for suite in read(ROOT/"target/documentation-suite-inventory.json"):
  file=suite["file"]
@@ -120,6 +124,7 @@ regression=ET.parse(ROOT/"src/test/resources/regression-testng.xml")
 for cls in regression.iter("class"):
  for include in cls.iter("include"):
   key=cls.attrib["name"]+"#"+include.attrib["name"]
+  if key in period_methods:continue
   if key in linked and key not in ids:
    selections.pop(key,None)
    continue

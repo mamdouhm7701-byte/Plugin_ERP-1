@@ -19,11 +19,6 @@ public final class ScenarioCaseDescriptions {
 
     public static String html(String className, String method) {
         CaseDetails details = CASES.get(className + "#" + method);
-        // Both receipt-order classes inherit these unchanged StoreMovementScreenTest cases.
-        if (details == null
-                && className.equals("StoreTest.AdditionClosedPeriodTest")
-                && method.startsWith("SM_"))
-            details = CASES.get("StoreTest.AdditionOrderTest#" + method);
         if (details == null) return null;
         boolean cost =
                 className.startsWith("Purches.CostV2")
@@ -201,6 +196,7 @@ public final class ScenarioCaseDescriptions {
                                 "allure-case-descriptions-transactions.json",
                                 "allure-case-descriptions-remaining.json",
                                 "allure-case-descriptions-business.json",
+                                "allure-case-descriptions-customer-app.json",
                                 "allure-case-descriptions-supplement.json"));
         if (Boolean.getBoolean("costv2.localOnly"))
             resources.add("allure-case-descriptions-cost-v2.json");

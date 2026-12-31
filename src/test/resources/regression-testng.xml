@@ -507,6 +507,22 @@
                     <include name="ExportAgentsToPdf" />
                 </methods>
             </class>
+            <class name="DealerModelTest.CustomerAppLinkTest">
+                <methods>
+                    <include name="CAL_01_tabDefaultsForNewCustomerAccount" />
+                    <include name="CAL_02_savedSettingsSurviveReload" />
+                    <include name="CAL_03_duplicateUserNameIsRejected" />
+                    <include name="CAL_04_passwordRequiresUserName" />
+                    <include name="CAL_05_temporaryPasswordOnlyOpensPasswordChange" />
+                    <include name="CAL_06_customerOrderReachesTheCompany" />
+                    <include name="CAL_07_disableRevokesSessionsAndLogin" />
+                    <include name="CAL_08_resetReplacesPasswordAndSession" />
+                    <include name="CAL_09_customerWithAppSettingsCanBeDeleted" />
+                    <include name="CAL_10_whatsAppMessageCarriesTheSignInDetails" />
+                    <include name="CAL_11_customerPriceListComesBeforeTheAgentList" />
+                    <include name="CAL_12_orderGoesToTheAgentStore" />
+                </methods>
+            </class>
             <class name="DealerModelTest.CustomerClassificationTest">
                 <methods>
                     <include name="AddAgentClassification" />
@@ -628,6 +644,11 @@
                 <methods>
                     <include name="changingCustomerReplacesPreviouslySelectedCustomer" />
                     <include name="selectedCustomerAndOwnedBranchReachAnalyticalReport" />
+                </methods>
+            </class>
+            <class name="FinancialMovementsTest.CustomerAppStatementTest">
+                <methods>
+                    <include name="CAL_13_statementShowsOwnInvoiceAndReceipt" />
                 </methods>
             </class>
             <class name="FinancialMovementsTest.CustomerDiscountNoticeTest">
@@ -792,6 +813,11 @@
                     <include name="FM_RejectZeroAmount" />
                 </methods>
             </class>
+            <class name="FinancialMovementsTest.ReceiptClosedPeriodTest">
+                <methods>
+                    <include name="saveRespectsClosedPeriod" />
+                </methods>
+            </class>
             <class name="FinancialMovementsTest.SupplierBillOfExchangeTest">
                 <methods>
                     <include name="AddOldDate" />
@@ -893,6 +919,11 @@
                     <include name="closingDateUsesLastDayOfSelectedFiscalYear" />
                     <include name="closingDraftReversesKnownIncomeBalanceWithoutSaving" />
                     <include name="reopeningDiscardsUnsavedClosingAmountWithoutChangingLedger" />
+                </methods>
+            </class>
+            <class name="GenralAccountantTest.VoucherClosedPeriodTest">
+                <methods>
+                    <include name="saveRespectsClosedPeriod" />
                 </methods>
             </class>
             <class name="GenralAccountantTest.VoucherContentTest">
@@ -1238,6 +1269,11 @@
                     <include name="unexecutedReservationShowsOriginalTwoAndRemainingTwoWithZeroDelivered" />
                 </methods>
             </class>
+            <class name="Invoice.SalesClosedPeriodTest">
+                <methods>
+                    <include name="saveRespectsClosedPeriod" />
+                </methods>
+            </class>
             <class name="Invoice.SalesCreateBalanceTest">
                 <methods>
                     <include name="convertedQuantityRespectsPreparedBalancePolicy" />
@@ -1440,6 +1476,17 @@
                     <include name="periodShortcutsRestoreSalesReport" />
                     <include name="reselectSalesTypePreservesFilteredDetail" />
                     <include name="summaryAndDetailAgreeAfterDiscount" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesReturnSelectionTest">
+                <methods>
+                    <include name="clearAllKeepsLinesAndSelectAllRestores" />
+                    <include name="clearAllThenPickOneReturnsOnlyIt" />
+                    <include name="clearAllWithDiscountLeavesZeroNet" />
+                    <include name="discountFollowsSelectedLines" />
+                    <include name="excludingOneLineReturnsTheRest" />
+                    <include name="freeReturnKeepsRemoveButton" />
+                    <include name="linesOpenSelectedWithSelectionBoxes" />
                 </methods>
             </class>
             <class name="Invoice.SalesReturnTest">
@@ -1856,6 +1903,11 @@
                     <include name="PR_SearchAndReset" />
                 </methods>
             </class>
+            <class name="Purches.PurchaseClosedPeriodTest">
+                <methods>
+                    <include name="saveRespectsClosedPeriod" />
+                </methods>
+            </class>
             <class name="Purches.PurchaseDashboardContentTest">
                 <methods>
                     <include name="savedInvoiceContributesItsIndependentNetToPurchaseDashboard" />
@@ -2222,6 +2274,11 @@
                     <include name="selectedTableNumberMatchesAndQrElementHasNoRenderingError" />
                 </methods>
             </class>
+            <class name="StoreTest.AdditionClosedPeriodTest">
+                <methods>
+                    <include name="saveRespectsClosedPeriod" />
+                </methods>
+            </class>
             <class name="StoreTest.AdditionOrderTest">
                 <methods>
                     <include name="AddAdditionByBarcode" />
@@ -2383,6 +2440,11 @@
                     <include name="adjustmentScreenDoesNotOfferIndependentCreationOrDeletion" />
                     <include name="generatedFractionalAdjustmentMatchesOwnedItemAndStock" />
                     <include name="reopeningAdjustmentDoesNotPostStockAgain" />
+                </methods>
+            </class>
+            <class name="StoreTest.StocktakingClosedPeriodTest">
+                <methods>
+                    <include name="saveRespectsClosedPeriod" />
                 </methods>
             </class>
             <class name="StoreTest.StocktakingCoverageTest">

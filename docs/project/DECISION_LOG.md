@@ -1,5 +1,9 @@
 # Decisions, risks and open questions
 
+### 2026-12-31 — Sprint 30 cards on Cloud
+
+Owner decision: include every Sprint 30 card in the Cloud selections because the sprint is approved for release. This supersedes the earlier choice to keep 8503 and 8653 on Test and outside regression. The approval covers test selection only. A live Cloud run still needs its own request, and results stay unverified there until then. 8653 stays limited to Public.
+
 ### 2026-12-31 — Regression de-duplication and business matrix suite removal
 
 Owner decision: the 15 inherited `SM_` store cases now run only on the movement screen classes. They moved from `StoreScenarioTest` to `StoreMovementScreenTest`, so the report-content, code-filter and end-to-end classes no longer repeat them (75 cases; ERP catalog 1599 → 1524). Removed `regression-business-matrix-testng.xml`, its IntelliJ entry, Studio description and guide. The shared matrix engine stays because other runners use it. Offline checks only; no live ERP run.

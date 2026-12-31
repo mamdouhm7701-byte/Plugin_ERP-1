@@ -134,6 +134,30 @@ final class DealerTestData implements AutoCloseable {
         return definitions.priceList();
     }
 
+    Record appCustomer() {
+        return definitions.appCustomer();
+    }
+
+    Record appCustomer(String key, Record priceList, Record agent) {
+        return definitions.appCustomer(key, priceList, agent);
+    }
+
+    Record appAgent(String key, Record store, Record priceList) {
+        return definitions.appAgent(key, store, priceList);
+    }
+
+    Record appPriceList(String key, int salesPrice) {
+        return definitions.appPriceList(key, salesPrice);
+    }
+
+    /** Tracks a document the application created for an owned record, so cleanup removes it. */
+    Record adopt(String endpoint, Object id, String marker) {
+        Record record = new Record(endpoint, id, marker, fields("notes", marker));
+        created.add(record);
+        journal();
+        return record;
+    }
+
     @SuppressWarnings("unchecked")
     Map<String, Object> read(Record record) {
         Object entity = call("get", record.endpoint(), fields("id", record.id())).get("entity");

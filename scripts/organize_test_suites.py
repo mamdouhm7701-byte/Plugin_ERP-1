@@ -23,12 +23,6 @@ modules = {"Plugin_ERP": ("basic-data", "البيانات الأساسية"), "P
            "HumanResourcesTest": ("hr", "شؤون الموظفين"), "SuiteSupport": ("policies", "قواعد البيزنس")}
 activities = {"Restaurant": "المطاعم", "Construction": "المقاولات", "Concrete": "الخرسانة", "CarShowroom": "معرض السيارات"}
 excluded = {
-    "Invoice.SalesClosedPeriodTest": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml.",
-    "Purches.PurchaseClosedPeriodTest": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml.",
-    "FinancialMovementsTest.ReceiptClosedPeriodTest": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml.",
-    "GenralAccountantTest.VoucherClosedPeriodTest": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml.",
-    "StoreTest.AdditionClosedPeriodTest": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml.",
-    "StoreTest.StocktakingClosedPeriodTest": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml.",
     "CoverageTest.TestBranchPolicyReviewTest": "مراجعة مستقلة على فروع اختبار مملوكة مع الاحتفاظ بالبيانات في test-branch-policies-testng.xml.",
     "ReportSmoke.SalesReportsSmokeTest": "smoke للقراءة فقط لتقارير الشاشة؛ له ريجريشن منفصل في reports-regression-testng.xml.",
     "ReportSmoke.PurchaseReportsSmokeTest": "smoke للقراءة فقط لتقارير الشاشة؛ له ريجريشن منفصل في reports-regression-testng.xml.",
@@ -145,9 +139,16 @@ for item in source:
     if short == "SalesDashboardContentTest": label = "إحصائيات المبيعات"
     if short == "PurchaseDashboardContentTest": label = "إحصائيات المشتريات"
     if short == "BranchSettingsReadbackTest": label = "الفروع — الإعدادات"
+    if short == "SalesReturnSelectionTest": label = "تحديد أصناف مرتجع المبيعات — 8625"
     if short == "ConcreteBlockSystemTest": label = "تفعيل نظام بلوك"
     if short == "ConcreteReservationDeliveryTest":
         key_name, label = "ConcreteReservationDelivery", "حجوزات الخرسانة ومتابعة التسليم — 8630"
+    if short in ("CustomerAppLinkTest", "CustomerAppStatementTest"):
+        module, module_ar = "dealers", "المتعاملون"
+        key_name, label = "CustomerAppLink", "ربط العميل بتطبيق العملاء — 8503"
+    if short.endswith("ClosedPeriodTest"):
+        module, module_ar = "settings", "الإعدادات والصلاحيات"
+        key_name, label, acts = "ClosedPeriod", "إغلاق الفترة المالية — 8653", ["Public"]
     if short == "VehicleDirectoryTest":
         module, module_ar = "inventory", "المخازن"
         key_name, label = "VehicleOrders", "السيارات والسائقون وأذون الصرف والاستلام — 8637"
@@ -189,7 +190,10 @@ for item in source:
         if short.startswith("HrEmployee"):key_name="Employees";label="الموظفون وتبويبات بياناتهم"
     if short.startswith("ConstructionContract"): key_name="Contracts";label="العقود وتحويلها إلى فواتير"
     folder = "hr/screens" if item["hr"] else "business/"+acts[0].lower() if len(acts)==1 else "business/shared" if acts or module=="policies" else "modules/"+module
-    if short == "ReservationProgressReportContentTest":
+    if key_name == "ClosedPeriod":
+        # Qualified on Public only; it stays under the settings module.
+        folder = "modules/settings"
+    elif short == "ReservationProgressReportContentTest":
         # Retain the published sales-screen path while keeping the Concrete applicability rule.
         folder = "modules/sales"
     elif len(acts)==1:module_ar="بيزنس "+activities[acts[0]]
@@ -218,6 +222,8 @@ for item in source:
     if short in ("SelectedBranchSalesPolicyTest","SelectedRestaurantPolicyTest","BusinessProfileVerificationTest","ActivityMasterLifecycleTest","ActivitySpecificScreenAccessTest"): rule["profile"]=True
     if short in ("AccountPostingTest", "StocktakingAccountingTest"):
         rule.update(activities=["Public"], profile=True)
+    if key_name == "ClosedPeriod":
+        rule["profile"] = True
     rules[name]=rule
     (all_hr if item["hr"] else all_erp)[name]=methods
 

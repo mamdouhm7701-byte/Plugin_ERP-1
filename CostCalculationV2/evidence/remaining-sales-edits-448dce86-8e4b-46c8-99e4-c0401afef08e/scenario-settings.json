@@ -1,0 +1,16 @@
+{
+  "requested": {
+    "immediatelyUpdateItemBalanceOnPurch": true,
+    "immediatelyUpdateItemBalanceOnSales": true,
+    "enableStorageTransferAcceptance": false,
+    "costPricePolicy": "PricesAverage",
+    "enableClosedPeriod": false
+  },
+  "before": {
+    "immediatelyUpdateItemBalanceOnPurch": true,
+    "immediatelyUpdateItemBalanceOnSales": true,
+    "enableStorageTransferAcceptance": false,
+    "costPricePolicy": "PricesAverage",
+    "enableClosedPeriod": false
+  }
+}

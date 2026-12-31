@@ -1,0 +1,20 @@
+{
+  "owner": "QA-BUS-1e7f5bc6a6221408",
+  "retained": true,
+  "branchId": "edb7021b683a3d68",
+  "business": {
+    "stocktakingMethod": "Periodic",
+    "discountLevel": "Transaction",
+    "immediatelyUpdateItemBalanceOnSales": true,
+    "additionalTaxPercentage": 100,
+    "costPricePolicy": "PricesAverage",
+    "immediatelyUpdateItemBalanceOnPurch": true,
+    "enableAdditionalTax": true,
+    "activityType": "Restaurant",
+    "taxPolicy": "NetBased"
+  },
+  "purpose": "AUDIT",
+  "origin": "http://test.plugin-erp.com:15055",
+  "profile": "business-1e7f5bc6a6221408",
+  "status": "RETAINED_BY_USER"
+}

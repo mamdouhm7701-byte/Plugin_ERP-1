@@ -201,6 +201,7 @@ public final class ScenarioCaseDescriptions {
                                 "allure-case-descriptions-transactions.json",
                                 "allure-case-descriptions-remaining.json",
                                 "allure-case-descriptions-business.json",
+                                "allure-case-descriptions-customer-app.json",
                                 "allure-case-descriptions-supplement.json"));
         if (Boolean.getBoolean("costv2.localOnly"))
             resources.add("allure-case-descriptions-cost-v2.json");

@@ -450,3 +450,7 @@ The retained AddComponent failure was at the hidden components tab with RawMater
 2026-12-19 | Sales SL-GAP-01 through SL-GAP-38 implemented, owner-approved v2. 34 sales, 2 POS and 2 POS bulk previews under accounting. 38 unique methods added to regression, ERP catalogue 1557, HR unchanged at 154. Compiled offline with Java 21 and -DskipTests. Source, XML, catalogue, manual and Allure mapping verified statically. No tests executed. Live selector behavior, date fixtures, report layouts and cleanup remain unverified.
 
 2026-12-19 | Demo Public focused sales retest at 090ac5b9 plus local fixes. 13 unique methods, then 6 and 2 targeted retries. Latest 9 passed, 4 failed, none broken. SL-GAP-14/15/16 cancel disabled without file; 08 saved dealerPhone matched UI but zero rows, filter source unresolved. All three branches cleaned and deleted. See target/ui/gap13-1345/review.html.
+
+## Customer app link (Azure 8503)
+
+2026-12-31, Test / TestURL, headless Chrome, cleanup off: 8 automated cases, 7 passed, CAL-05 failed (the token is rejected after the temporary password change, unlike the attached contract). Manual CAL-09..14 not executed. [Arabic cases and results](../testing/CUSTOMER_APP_LINK_8503_AR.html) · [suite](../../src/test/resources/suites/modules/dealers/customer-app-link-testng.xml) · [automation](../../src/test/java/DealerModelTest/CustomerAppLinkTest.java).

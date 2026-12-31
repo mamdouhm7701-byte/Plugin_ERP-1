@@ -89,6 +89,8 @@ curated=read(ROOT/"docs/purchases/manual-purchases-ar.json")+read(ROOT/"docs/tes
 curated.extend(read(ROOT/"docs/testing/manual-vehicle-orders.json"))
 period_cases=read(ROOT/"docs/testing/manual-closed-period-8653.json")
 curated.extend(period_cases)
+app_cases=read(ROOT/"docs/testing/manual-customer-app-8503.json")
+curated.extend(app_cases)
 previous=read(OUT/"cases.json")["cases"] if (OUT/"cases.json").exists() else []
 for row in curated:
  key=row["source"]
@@ -96,7 +98,7 @@ for row in curated:
   raise ValueError("Conflicting source for "+row["id"])
  ids[key]=row["id"]
 used=set(ids.values());number=max([int(x.split("-")[-1]) for x in used if re.fullmatch(r"ERP-\d+",x)]+[0])
-period_methods={row["source"] for row in period_cases}
+period_methods={row["source"] for row in period_cases+app_cases}
 selections={}
 for suite in read(ROOT/"target/documentation-suite-inventory.json"):
  file=suite["file"]

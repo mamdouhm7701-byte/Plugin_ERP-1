@@ -215,4 +215,69 @@ final class DealerFixtureDefinitions {
                                 java.util.concurrent.ThreadLocalRandom.current()
                                         .nextInt(10000000, 99999999))));
     }
+
+    /** A sales customer with its own price list, used by the customer app link cases. */
+    Record appCustomer() {
+        Record priced =
+                data.fixture(
+                        "price-list-app",
+                        "PriceLists",
+                        fields(
+                                "pricelistDate",
+                                java.time.LocalDate.now().toString(),
+                                "code",
+                                Integer.toString(
+                                        java.util.concurrent.ThreadLocalRandom.current()
+                                                .nextInt(10000000, 99999999)),
+                                "items",
+                                List.of(
+                                        fields(
+                                                "itemId",
+                                                item(1).id(),
+                                                "unitId",
+                                                unit().id(),
+                                                "salesPrice",
+                                                125,
+                                                "minSalesPrice",
+                                                100,
+                                                "maxSalesPrice",
+                                                150))));
+        return data.fixture(
+                "customer-app",
+                "Customers",
+                fields(
+                        "dealerType",
+                        "Customer",
+                        "isActive",
+                        true,
+                        "isTaxable",
+                        true,
+                        "salesOrder",
+                        true,
+                        "isSameBranch",
+                        true,
+                        "allowanceDays",
+                        0,
+                        "accountId",
+                        account().id(),
+                        "agentId",
+                        appAgent().id(),
+                        "priceListId",
+                        priced.id()));
+    }
+
+    /** The app takes the order store from the customer's agent, so the item must live there. */
+    private Record appAgent() {
+        return data.fixture(
+                "agent-app",
+                "Agents",
+                fields(
+                        "nature", "Sales",
+                        "commissionSlices", List.of(),
+                        "itemCommissions", List.of(),
+                        "isActive", true,
+                        "areaId", area().id(),
+                        "dealersClassificationId", classification("Agents").id(),
+                        "defaultStoreId", store().id()));
+    }
 }

@@ -9731,6 +9731,22 @@
       "hr": false,
       "class": "CoverageTest.TestBranchPolicyReviewTest",
       "reason": "مراجعة مستقلة على فروع اختبار مملوكة مع الاحتفاظ بالبيانات في test-branch-policies-testng.xml."
+    },
+    {
+      "methods": [
+        "CAL_01_tabDefaultsForNewCustomerAccount",
+        "CAL_02_savedSettingsSurviveReload",
+        "CAL_03_duplicateUserNameIsRejected",
+        "CAL_04_passwordRequiresUserName",
+        "CAL_05_temporaryPasswordOnlyOpensPasswordChange",
+        "CAL_06_customerOrderReachesTheCompany",
+        "CAL_07_disableRevokesSessionsAndLogin",
+        "CAL_08_resetReplacesPasswordAndSession"
+      ],
+      "alias": false,
+      "hr": false,
+      "class": "DealerModelTest.CustomerAppLinkTest",
+      "reason": "مراجعة مستقلة لربط تطبيق العملاء (8503) على بيئة الاختبار في customer-app-link-testng.xml؛ الميزة غير منشورة على الكلاود بعد."
     }
   ],
   "erpMethods": 1524,

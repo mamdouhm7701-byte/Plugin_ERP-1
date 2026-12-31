@@ -25,6 +25,12 @@ final class DealerFixtureDeletion {
                 || failure.status >= 500;
     }
 
+    /** The application appends the requested delivery date after the order's own notes. */
+    private static boolean ownsAppOrder(Record record, Map<String, Object> entity) {
+        return "ItemTransactions-SalesOrder".equals(record.endpoint())
+                && String.valueOf(entity.get("notes")).startsWith(record.name());
+    }
+
     void remove(Record record) {
         if ("Units".equals(record.endpoint())) {
             TestSupport.FixtureRecordDeletion.deleteNamedUnit(
@@ -40,7 +46,8 @@ final class DealerFixtureDeletion {
                 if (owned == null) return;
                 if (!record.name().equals(owned.get("arabicName"))
                         && !record.name().equals(owned.get("englishName"))
-                        && !record.name().equals(owned.get("notes")))
+                        && !record.name().equals(owned.get("notes"))
+                        && !ownsAppOrder(record, owned))
                     throw new AssertionError(
                             "Refusing cleanup: fixture ownership changed for " + record.id());
                 api.call("delete", record.endpoint(), fields("id", record.id()));
@@ -60,7 +67,8 @@ final class DealerFixtureDeletion {
                 if (existing == null) {
                     return;
                 }
-                if (!record.name().equals(existing.get("arabicName"))) {
+                if (!record.name().equals(existing.get("arabicName"))
+                        && !ownsAppOrder(record, existing)) {
                     throw new AssertionError(
                             "Refusing cleanup: fixture ownership changed for " + record.id());
                 }

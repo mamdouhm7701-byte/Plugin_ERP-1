@@ -23,7 +23,6 @@ modules = {"Plugin_ERP": ("basic-data", "البيانات الأساسية"), "P
            "HumanResourcesTest": ("hr", "شؤون الموظفين"), "SuiteSupport": ("policies", "قواعد البيزنس")}
 activities = {"Restaurant": "المطاعم", "Construction": "المقاولات", "Concrete": "الخرسانة", "CarShowroom": "معرض السيارات"}
 excluded = {
-    "Invoice.SalesReturnSelectionTest": "مراجعة مستقلة لتحديد أصناف مرتجع المبيعات (8625) على بيئة الاختبار في sales-return-selection-testng.xml؛ لم يُتحقق من نشر الميزة على الكلاود بعد.",
     "Invoice.SalesClosedPeriodTest": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml.",
     "Purches.PurchaseClosedPeriodTest": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml.",
     "FinancialMovementsTest.ReceiptClosedPeriodTest": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml.",
@@ -146,6 +145,7 @@ for item in source:
     if short == "SalesDashboardContentTest": label = "إحصائيات المبيعات"
     if short == "PurchaseDashboardContentTest": label = "إحصائيات المشتريات"
     if short == "BranchSettingsReadbackTest": label = "الفروع — الإعدادات"
+    if short == "SalesReturnSelectionTest": label = "تحديد أصناف مرتجع المبيعات — 8625"
     if short == "ConcreteBlockSystemTest": label = "تفعيل نظام بلوك"
     if short == "ConcreteReservationDeliveryTest":
         key_name, label = "ConcreteReservationDelivery", "حجوزات الخرسانة ومتابعة التسليم — 8630"

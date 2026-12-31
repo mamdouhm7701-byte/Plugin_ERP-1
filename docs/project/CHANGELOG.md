@@ -1,5 +1,9 @@
 # Project knowledge changelog
 
+### 2026-12-31 — Azure 8625 sales return line selection
+
+Added seven automated cases and twelve Arabic manual cases for choosing lines on a linked sales return. Owner decision: the suite joins Studio, the sales module suite and regression because the feature is approved for the cloud release (ERP catalog 1524 → 1531). RS-06 stays a known failure until the negative net after clearing all lines is fixed. Run on Test only.
+
 ### 2026-12-31 — Regression de-duplication and business matrix suite removal
 
 Owner decision: the 15 inherited `SM_` store cases now run only on the movement screen classes. They moved from `StoreScenarioTest` to `StoreMovementScreenTest`, so the report-content, code-filter and end-to-end classes no longer repeat them (75 cases; ERP catalog 1599 → 1524). Removed `regression-business-matrix-testng.xml`, its IntelliJ entry, Studio description and guide. The shared matrix engine stays because other runners use it. Offline checks only; no live ERP run.

@@ -86,8 +86,7 @@ review_rows=[]
 merge_test_review(review_rows,ids)
 # The saved inventory can predate the current regression XML. Curated rows take precedence.
 curated=read(ROOT/"docs/purchases/manual-purchases-ar.json")+read(ROOT/"docs/testing/manual-posting-cases.json")
-return_cases=read(ROOT/"docs/testing/manual-sales-return-8625.json")
-curated.extend(return_cases)
+curated.extend(read(ROOT/"docs/testing/manual-sales-return-8625.json"))
 curated.extend(read(ROOT/"docs/testing/manual-vehicle-orders.json"))
 period_cases=read(ROOT/"docs/testing/manual-closed-period-8653.json")
 curated.extend(period_cases)
@@ -100,7 +99,6 @@ for row in curated:
 used=set(ids.values());number=max([int(x.split("-")[-1]) for x in used if re.fullmatch(r"ERP-\d+",x)]+[0])
 period_methods={row["source"] for row in period_cases}
 selections={}
-period_methods.update(row["source"] for row in return_cases)
 for suite in read(ROOT/"target/documentation-suite-inventory.json"):
  file=suite["file"]
  if any(x in file for x in ("ci-testng","/internal/","/legacy/","fixture-lifecycle","refactor")): continue

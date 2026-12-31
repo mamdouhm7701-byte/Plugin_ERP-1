@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- شرح الملف: تحديد أصناف مرتجع المبيعات (8625): تحديد الكل وإلغاء الكل وحفظ المحدد فقط. -->
+<!-- شرح الملف: تحديد أصناف مرتجع المبيعات — 8625؛ جميع الحالات المتاحة حاليًا، حسب النشاط والإعدادات المختارة. -->
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="تحديد أصناف مرتجع المبيعات" parallel="none" configfailurepolicy="continue">
+<suite name="تحديد أصناف مرتجع المبيعات — 8625" parallel="none" configfailurepolicy="continue">
     <listeners>
         <listener class-name="SuiteSupport.BusinessLevelSuitePolicy" />
     </listeners>
-    <test name="تحديد أصناف مرتجع المبيعات" preserve-order="true">
+    <test name="تحديد أصناف مرتجع المبيعات — 8625" preserve-order="true">
         <classes>
             <class name="Invoice.SalesReturnSelectionTest">
                 <methods>
-                    <include name="linesOpenSelectedWithSelectionBoxes" />
                     <include name="clearAllKeepsLinesAndSelectAllRestores" />
-                    <include name="excludingOneLineReturnsTheRest" />
                     <include name="clearAllThenPickOneReturnsOnlyIt" />
-                    <include name="discountFollowsSelectedLines" />
                     <include name="clearAllWithDiscountLeavesZeroNet" />
+                    <include name="discountFollowsSelectedLines" />
+                    <include name="excludingOneLineReturnsTheRest" />
                     <include name="freeReturnKeepsRemoveButton" />
+                    <include name="linesOpenSelectedWithSelectionBoxes" />
                 </methods>
             </class>
         </classes>

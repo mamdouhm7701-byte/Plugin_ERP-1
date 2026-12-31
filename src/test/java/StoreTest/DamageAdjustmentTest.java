@@ -10,7 +10,7 @@ import org.testng.annotations.Test;
 
 @Epic("Web Cloud")
 @Feature("المخازن - DAMAGE")
-public class DamageAdjustmentTest extends StoreScenarioTest {
+public class DamageAdjustmentTest extends StoreMovementScreenTest {
     @Override
     protected StoreMovementKind kind() {
         return StoreMovementKind.DAMAGE;

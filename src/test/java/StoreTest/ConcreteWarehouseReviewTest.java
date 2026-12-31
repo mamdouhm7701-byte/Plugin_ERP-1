@@ -11,7 +11,7 @@ import java.util.*;
 import org.testng.Assert;
 import org.testng.annotations.*;
 
-public final class ConcreteWarehouseReviewTest extends StoreScenarioTest {
+public final class ConcreteWarehouseReviewTest extends StoreMovementScreenTest {
     private StoreMovementKind selected;
 
     protected StoreMovementKind kind() {

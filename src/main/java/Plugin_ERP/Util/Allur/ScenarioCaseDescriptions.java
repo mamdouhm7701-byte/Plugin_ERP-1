@@ -19,7 +19,7 @@ public final class ScenarioCaseDescriptions {
 
     public static String html(String className, String method) {
         CaseDetails details = CASES.get(className + "#" + method);
-        // Both receipt-order classes inherit these unchanged StoreScenarioTest cases.
+        // Both receipt-order classes inherit these unchanged StoreMovementScreenTest cases.
         if (details == null
                 && className.equals("StoreTest.AdditionClosedPeriodTest")
                 && method.startsWith("SM_"))

@@ -190,14 +190,14 @@ public class ReportResultMetadataTest {
     public void damageListIssueRequiresItsSpecificPersistedButEmptyNotesEvidence() {
         var issue =
                 ReportResultMetadata.knownIssue(
-                        "StoreTest.StoreScenarioTest.SM_ListStructure",
+                        "StoreTest.StoreMovementScreenTest.SM_ListStructure",
                         "استعراض تسوية التالف يعرض ملاحظات فارغة رغم حفظها وقراءتها صحيحة لنفس كود"
                                 + " السند");
         Assert.assertNotNull(issue);
         Assert.assertEquals(issue.getString("id"), "STORE-LIST-001");
         Assert.assertNull(
                 ReportResultMetadata.knownIssue(
-                        "StoreTest.StoreScenarioTest.SM_ListStructure",
+                        "StoreTest.StoreMovementScreenTest.SM_ListStructure",
                         "يجب ظهور عمود واحد واضح باسم الملاحظات"));
         Assert.assertNull(
                 ReportResultMetadata.knownIssue(

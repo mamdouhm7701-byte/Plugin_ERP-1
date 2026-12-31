@@ -757,7 +757,7 @@
   },
   {
     "id": "STORE-LIST-001",
-    "method": "StoreTest.StoreScenarioTest.SM_ListStructure",
+    "method": "StoreTest.StoreMovementScreenTest.SM_ListStructure",
     "failureContains": [
       "استعراض تسوية التالف يعرض ملاحظات فارغة رغم حفظها وقراءتها صحيحة لنفس كود السند"
     ],

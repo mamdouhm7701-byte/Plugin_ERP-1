@@ -131,7 +131,6 @@ final class XmlSuiteCatalog {
                 && !path.contains("/legacy/")
                 && !path.contains("interactive")
                 && !path.equals("ci-testng.xml")
-                && !path.equals("regression-business-matrix-testng.xml")
                 && !path.equals(SalesListActivityMatrixListener.FILE)
                 && !path.equals("rerun-failed-testng.xml")
                 && !path.equals(SALES_POLICY_MATRIX)

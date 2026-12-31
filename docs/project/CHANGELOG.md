@@ -1,5 +1,9 @@
 # Project knowledge changelog
 
+### 2026-12-31 — Regression de-duplication and business matrix suite removal
+
+Owner decision: the 15 inherited `SM_` store cases now run only on the movement screen classes. They moved from `StoreScenarioTest` to `StoreMovementScreenTest`, so the report-content, code-filter and end-to-end classes no longer repeat them (75 cases; ERP catalog 1599 → 1524). Removed `regression-business-matrix-testng.xml`, its IntelliJ entry, Studio description and guide. The shared matrix engine stays because other runners use it. Offline checks only; no live ERP run.
+
 ### 2026-12-30 — Azure 8637 block completion
 
 Test results: Public 6/6, Concrete 6/6, block 5/6 (18 executions, 17 passed). The block default-destination case (ERP-1467, task 8666) fails: the destination type stayed empty on a loaded form in 2 of 4 observations. Mix fields (ERP-1792) and missing-customer rejection (ERP-1466) pass. The rejection check now selects customers explicitly and expects the field message «العملاء مطلوب»; the earlier «يجب اختيار عميل» expectation did not match the screen. The default case creates its warehouse before opening the form. Evidence: docs/testing/evidence/block-default-8666-20261230.png. Nothing was written to Azure.

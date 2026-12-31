@@ -10,7 +10,7 @@ import org.testng.annotations.Test;
 
 @Epic("Web Cloud")
 @Feature("المخازن - ADDITION")
-public class AdditionOrderTest extends StoreScenarioTest {
+public class AdditionOrderTest extends StoreMovementScreenTest {
     @Override
     protected StoreMovementKind kind() {
         return StoreMovementKind.ADDITION;

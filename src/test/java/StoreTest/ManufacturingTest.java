@@ -10,7 +10,7 @@ import org.testng.annotations.Test;
 
 @Epic("Web Cloud")
 @Feature("المخازن - MANUFACTURING")
-public class ManufacturingTest extends StoreScenarioTest {
+public class ManufacturingTest extends StoreMovementScreenTest {
     @Override
     protected StoreMovementKind kind() {
         return StoreMovementKind.MANUFACTURING;

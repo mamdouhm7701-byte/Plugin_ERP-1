@@ -10,7 +10,7 @@ import org.testng.annotations.Test;
 
 @Epic("Web Cloud")
 @Feature("المخازن - EXCHANGE")
-public class ExchangeOrderTest extends StoreScenarioTest {
+public class ExchangeOrderTest extends StoreMovementScreenTest {
     @Override
     protected StoreMovementKind kind() {
         return StoreMovementKind.EXCHANGE;

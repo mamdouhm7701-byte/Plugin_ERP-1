@@ -10,7 +10,7 @@ import org.testng.annotations.Test;
 
 @Epic("Web Cloud")
 @Feature("المخازن - TRANSFER")
-public class TransBetweenStoreTest extends StoreScenarioTest {
+public class TransBetweenStoreTest extends StoreMovementScreenTest {
     @Override
     protected StoreMovementKind kind() {
         return StoreMovementKind.TRANSFER;

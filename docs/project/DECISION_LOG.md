@@ -1,5 +1,9 @@
 # Decisions, risks and open questions
 
+### 2026-12-31 — Regression de-duplication and business matrix suite removal
+
+Owner decision: the 15 inherited `SM_` store cases now run only on the movement screen classes. They moved from `StoreScenarioTest` to `StoreMovementScreenTest`, so the report-content, code-filter and end-to-end classes no longer repeat them (75 cases; ERP catalog 1599 → 1524). Removed `regression-business-matrix-testng.xml`, its IntelliJ entry, Studio description and guide. The shared matrix engine stays because other runners use it. Offline checks only; no live ERP run.
+
 ### 2026-12-30 — Closed period (Azure 8653)
 
 Visit 4 showed that the UI can dispatch an attempted save before reporting validation. The revised check requires fresh period-specific feedback and zero successful writes. If a request is submitted it must be a single completed rejection. Permission denials, other errors, duplicate requests and unresolved saves cannot pass. Live qualification is pending.

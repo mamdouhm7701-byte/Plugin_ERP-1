@@ -24,8 +24,6 @@ export function suiteBrief(suite?: Suite) {
       "الحزمة الشاملة للحالات المناسبة للنشاط والإعدادات المختارة.",
     "additional/internal/reviews/modules/sales/sales-invoice-policy-review-testng.xml":
       "مراجعة المبيعات ونقاط البيع والمطعم مع السياسات الثلاث ونوعي الخصم في ٦ تركيبات.",
-    "regression-business-matrix-testng.xml":
-      "الريجريشن أولًا، وبعده الحالات المتأثرة بباقي تركيبات البيزنس. تشغيل طويل.",
   };
   return (
     descriptions[suite.path] ||

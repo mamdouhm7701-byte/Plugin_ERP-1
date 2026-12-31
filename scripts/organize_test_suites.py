@@ -23,6 +23,7 @@ modules = {"Plugin_ERP": ("basic-data", "البيانات الأساسية"), "P
            "HumanResourcesTest": ("hr", "شؤون الموظفين"), "SuiteSupport": ("policies", "قواعد البيزنس")}
 activities = {"Restaurant": "المطاعم", "Construction": "المقاولات", "Concrete": "الخرسانة", "CarShowroom": "معرض السيارات"}
 excluded = {
+    "Invoice.SalesReturnSelectionTest": "مراجعة مستقلة لتحديد أصناف مرتجع المبيعات (8625) على بيئة الاختبار في sales-return-selection-testng.xml؛ لم يُتحقق من نشر الميزة على الكلاود بعد.",
     "Invoice.SalesClosedPeriodTest": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml.",
     "Purches.PurchaseClosedPeriodTest": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml.",
     "FinancialMovementsTest.ReceiptClosedPeriodTest": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml.",

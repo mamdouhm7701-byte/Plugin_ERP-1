@@ -9286,6 +9286,21 @@
   "excluded": [
     {
       "methods": [
+        "clearAllKeepsLinesAndSelectAllRestores",
+        "clearAllThenPickOneReturnsOnlyIt",
+        "clearAllWithDiscountLeavesZeroNet",
+        "discountFollowsSelectedLines",
+        "excludingOneLineReturnsTheRest",
+        "freeReturnKeepsRemoveButton",
+        "linesOpenSelectedWithSelectionBoxes"
+      ],
+      "alias": false,
+      "hr": false,
+      "class": "Invoice.SalesReturnSelectionTest",
+      "reason": "مراجعة مستقلة لتحديد أصناف مرتجع المبيعات (8625) على بيئة الاختبار في sales-return-selection-testng.xml؛ لم يُتحقق من نشر الميزة على الكلاود بعد."
+    },
+    {
+      "methods": [
         "saveRespectsClosedPeriod"
       ],
       "alias": false,

@@ -5,7 +5,7 @@ import TestSupport.ClosedPeriod;
 import org.testng.Assert;
 import org.testng.annotations.*;
 
-public final class AdditionClosedPeriodTest extends StoreMovementScreenTest {
+public final class AdditionClosedPeriodTest extends StoreScenarioTest {
     private final ClosedPeriod period =
             new ClosedPeriod(
                     "viewAdditionOrders",

@@ -107,6 +107,36 @@
                     <include name="rendersConfigurationStateWithoutExternalRegistration" />
                 </methods>
             </class>
+            <class name="FinancialMovementsTest.ReceiptClosedPeriodTest">
+                <methods>
+                    <include name="saveRespectsClosedPeriod" />
+                </methods>
+            </class>
+            <class name="GenralAccountantTest.VoucherClosedPeriodTest">
+                <methods>
+                    <include name="saveRespectsClosedPeriod" />
+                </methods>
+            </class>
+            <class name="Invoice.SalesClosedPeriodTest">
+                <methods>
+                    <include name="saveRespectsClosedPeriod" />
+                </methods>
+            </class>
+            <class name="Purches.PurchaseClosedPeriodTest">
+                <methods>
+                    <include name="saveRespectsClosedPeriod" />
+                </methods>
+            </class>
+            <class name="StoreTest.AdditionClosedPeriodTest">
+                <methods>
+                    <include name="saveRespectsClosedPeriod" />
+                </methods>
+            </class>
+            <class name="StoreTest.StocktakingClosedPeriodTest">
+                <methods>
+                    <include name="saveRespectsClosedPeriod" />
+                </methods>
+            </class>
         </classes>
     </test>
 </suite>

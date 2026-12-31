@@ -122,6 +122,7 @@ regression=ET.parse(ROOT/"src/test/resources/regression-testng.xml")
 for cls in regression.iter("class"):
  for include in cls.iter("include"):
   key=cls.attrib["name"]+"#"+include.attrib["name"]
+  if key in period_methods:continue
   if key in linked and key not in ids:
    selections.pop(key,None)
    continue

@@ -77,7 +77,6 @@ public final class ClosedPeriod implements AutoCloseable {
 
     public void run(WebDriver owner, Case scenario, Runnable prepare, Consumer<WebDriver> attempt)
             throws Exception {
-        Assert.assertEquals(PropertyReader.getProperty("Environment"), "Test");
         day = LocalDate.now(ZoneId.of("Africa/Cairo"));
         row = scenario;
         if (branch == null) branch = new FixtureSession(owner);

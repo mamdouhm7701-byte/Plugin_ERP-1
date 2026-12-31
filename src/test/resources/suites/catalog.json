@@ -7,7 +7,7 @@
       "module": "ملفات التشغيل الرئيسية",
       "kind": "مستوى تشغيل",
       "activities": [],
-      "count": 1524,
+      "count": 1543,
       "methods": [
         "CoverageTest.AccountGroupFilterValuesTest#clearingFilterRestoresBothOwnedGroups",
         "CoverageTest.AccountGroupFilterValuesTest#codeFilterReturnsOnlyMatchingGroup",
@@ -292,6 +292,18 @@
         "DealerModelTest.AgentTest#Delete",
         "DealerModelTest.AgentTest#ExportAgentsToExcel",
         "DealerModelTest.AgentTest#ExportAgentsToPdf",
+        "DealerModelTest.CustomerAppLinkTest#CAL_01_tabDefaultsForNewCustomerAccount",
+        "DealerModelTest.CustomerAppLinkTest#CAL_02_savedSettingsSurviveReload",
+        "DealerModelTest.CustomerAppLinkTest#CAL_03_duplicateUserNameIsRejected",
+        "DealerModelTest.CustomerAppLinkTest#CAL_04_passwordRequiresUserName",
+        "DealerModelTest.CustomerAppLinkTest#CAL_05_temporaryPasswordOnlyOpensPasswordChange",
+        "DealerModelTest.CustomerAppLinkTest#CAL_06_customerOrderReachesTheCompany",
+        "DealerModelTest.CustomerAppLinkTest#CAL_07_disableRevokesSessionsAndLogin",
+        "DealerModelTest.CustomerAppLinkTest#CAL_08_resetReplacesPasswordAndSession",
+        "DealerModelTest.CustomerAppLinkTest#CAL_09_customerWithAppSettingsCanBeDeleted",
+        "DealerModelTest.CustomerAppLinkTest#CAL_10_whatsAppMessageCarriesTheSignInDetails",
+        "DealerModelTest.CustomerAppLinkTest#CAL_11_customerPriceListComesBeforeTheAgentList",
+        "DealerModelTest.CustomerAppLinkTest#CAL_12_orderGoesToTheAgentStore",
         "DealerModelTest.CustomerClassificationTest#AddAgentClassification",
         "DealerModelTest.CustomerClassificationTest#AddCustomerClassification",
         "DealerModelTest.CustomerClassificationTest#AddSupplierClassification",
@@ -371,6 +383,7 @@
         "FinancialMovementsTest.AllocationReportContentTest#allocatedReportMatchesExactPaymentInvoiceAmountAndExcludesOtherDealer",
         "FinancialMovementsTest.AnalyticalCustomerReportSelectionTest#changingCustomerReplacesPreviouslySelectedCustomer",
         "FinancialMovementsTest.AnalyticalCustomerReportSelectionTest#selectedCustomerAndOwnedBranchReachAnalyticalReport",
+        "FinancialMovementsTest.CustomerAppStatementTest#CAL_13_statementShowsOwnInvoiceAndReceipt",
         "FinancialMovementsTest.CustomerDiscountNoticeTest#AddCustomerDiscountNoticeAnd_VerifyCalculationsAndCustom",
         "FinancialMovementsTest.CustomerDiscountNoticeTest#AddCustomerDiscountNoticeAnd_VerifyCalculationsAndReport",
         "FinancialMovementsTest.CustomerDiscountNoticeTest#AddCustomerDiscountNoticeAnd_VerifyCalculationsAndSave",
@@ -465,6 +478,7 @@
         "FinancialMovementsTest.OtherRevenueMovementTest#FM_ListStructure",
         "FinancialMovementsTest.OtherRevenueMovementTest#FM_RejectNegativeAmount",
         "FinancialMovementsTest.OtherRevenueMovementTest#FM_RejectZeroAmount",
+        "FinancialMovementsTest.ReceiptClosedPeriodTest#saveRespectsClosedPeriod",
         "FinancialMovementsTest.SupplierBillOfExchangeTest#AddOldDate",
         "FinancialMovementsTest.SupplierBillOfExchangeTest#AddSupplierBillOfExchangeTest",
         "FinancialMovementsTest.SupplierBillOfExchangeTest#AddSupplierBillWithSaveAndPrint",
@@ -540,6 +554,7 @@
         "GenralAccountantTest.ClosedVoucherPreviewTest#closingDateUsesLastDayOfSelectedFiscalYear",
         "GenralAccountantTest.ClosedVoucherPreviewTest#closingDraftReversesKnownIncomeBalanceWithoutSaving",
         "GenralAccountantTest.ClosedVoucherPreviewTest#reopeningDiscardsUnsavedClosingAmountWithoutChangingLedger",
+        "GenralAccountantTest.VoucherClosedPeriodTest#saveRespectsClosedPeriod",
         "GenralAccountantTest.VoucherContentTest#deletingOneVoucherKeepsTheSeparateOwnedComparison",
         "GenralAccountantTest.VoucherContentTest#editingUpdatesTheSameVoucherAndItsVisibleAmount",
         "GenralAccountantTest.VoucherContentTest#printedVoucherMatchesBothAccountsLineNotesAndIndependentTotals",
@@ -733,6 +748,7 @@
         "Invoice.ReservationProgressReportContentTest#fullyDeliveredReservationShowsTwoDeliveredAndZeroRemaining",
         "Invoice.ReservationProgressReportContentTest#partiallyDeliveredReservationShowsOneDeliveredAndOneRemaining",
         "Invoice.ReservationProgressReportContentTest#unexecutedReservationShowsOriginalTwoAndRemainingTwoWithZeroDelivered",
+        "Invoice.SalesClosedPeriodTest#saveRespectsClosedPeriod",
         "Invoice.SalesCreateBalanceTest#convertedQuantityRespectsPreparedBalancePolicy",
         "Invoice.SalesCreateBalanceTest#mixedBaseAndMajorUnitLinesDeductTheirCombinedBaseQuantity",
         "Invoice.SalesCreateBalanceTest#repeatedItemLinesCannotTogetherExceedAvailableStock",
@@ -1155,6 +1171,7 @@
         "ProductsTest.UnitTest#PR_ListStructure",
         "ProductsTest.UnitTest#PR_OptionalEnglish",
         "ProductsTest.UnitTest#PR_SearchAndReset",
+        "Purches.PurchaseClosedPeriodTest#saveRespectsClosedPeriod",
         "Purches.PurchaseDashboardContentTest#savedInvoiceContributesItsIndependentNetToPurchaseDashboard",
         "Purches.PurchaseDashboardContentTest#savedInvoiceDoesNotInflateOtherPurchaseDocumentCards",
         "Purches.PurchaseDashboardReturnContentTest#savedReturnContributesItsIndependentNetToReturnCard",
@@ -1345,6 +1362,7 @@
         "SpecialSalesTest.RestaurantScreenAccessTest#restaurantSpecificScreenMountsForCurrentActivity",
         "SpecialSalesTest.SelectedRestaurantPolicyTest#selectedVatPolicySavesTaxableItemsAndSupportedExemptions",
         "SpecialSalesTest.TableQrReportContentTest#selectedTableNumberMatchesAndQrElementHasNoRenderingError",
+        "StoreTest.AdditionClosedPeriodTest#saveRespectsClosedPeriod",
         "StoreTest.AdditionOrderTest#AddAdditionByBarcode",
         "StoreTest.AdditionOrderTest#AddAdditionOrderTestByName",
         "StoreTest.AdditionOrderTest#AddOldDate",
@@ -1472,6 +1490,7 @@
         "StoreTest.ShortageAdjustmentCoverageTest#adjustmentScreenDoesNotOfferIndependentCreationOrDeletion",
         "StoreTest.ShortageAdjustmentCoverageTest#generatedFractionalAdjustmentMatchesOwnedItemAndStock",
         "StoreTest.ShortageAdjustmentCoverageTest#reopeningAdjustmentDoesNotPostStockAgain",
+        "StoreTest.StocktakingClosedPeriodTest#saveRespectsClosedPeriod",
         "StoreTest.StocktakingCoverageTest#cancelCreationPreservesStock",
         "StoreTest.StocktakingCoverageTest#reopensCapturedInventoryDocument",
         "StoreTest.StocktakingCoverageTest#savesFractionalQuantityAndChecksStockEffect",
@@ -1535,7 +1554,7 @@
         "SuiteSupport.BusinessProfileVerificationTest#selectedBranchRetainsRequestedPolicies"
       ],
       "intentionalNotExecutedCount": 1,
-      "defaultRunnableMethodCount": 1523
+      "defaultRunnableMethodCount": 1542
     },
     {
       "path": "suites/levels/e2e-testng.xml",
@@ -3656,6 +3675,39 @@
       "examples": [
         "التقارير التحليلية — تغيير العميل واستبدال عرض التقرير التحليلي السابق",
         "التقارير التحليلية — اختيار عميل وفرع التشغيل في كشف الحساب التحليلي"
+      ]
+    },
+    {
+      "path": "suites/modules/dealers/customer-app-link-testng.xml",
+      "label": "ربط العميل بتطبيق العملاء — 8503",
+      "module": "المتعاملون",
+      "kind": "شاشة",
+      "activities": [],
+      "count": 13,
+      "methods": [
+        "DealerModelTest.CustomerAppLinkTest#CAL_01_tabDefaultsForNewCustomerAccount",
+        "DealerModelTest.CustomerAppLinkTest#CAL_02_savedSettingsSurviveReload",
+        "DealerModelTest.CustomerAppLinkTest#CAL_03_duplicateUserNameIsRejected",
+        "DealerModelTest.CustomerAppLinkTest#CAL_04_passwordRequiresUserName",
+        "DealerModelTest.CustomerAppLinkTest#CAL_05_temporaryPasswordOnlyOpensPasswordChange",
+        "DealerModelTest.CustomerAppLinkTest#CAL_06_customerOrderReachesTheCompany",
+        "DealerModelTest.CustomerAppLinkTest#CAL_07_disableRevokesSessionsAndLogin",
+        "DealerModelTest.CustomerAppLinkTest#CAL_08_resetReplacesPasswordAndSession",
+        "DealerModelTest.CustomerAppLinkTest#CAL_09_customerWithAppSettingsCanBeDeleted",
+        "DealerModelTest.CustomerAppLinkTest#CAL_10_whatsAppMessageCarriesTheSignInDetails",
+        "DealerModelTest.CustomerAppLinkTest#CAL_11_customerPriceListComesBeforeTheAgentList",
+        "DealerModelTest.CustomerAppLinkTest#CAL_12_orderGoesToTheAgentStore",
+        "FinancialMovementsTest.CustomerAppStatementTest#CAL_13_statementShowsOwnInvoiceAndReceipt"
+      ],
+      "examples": [
+        "ظهور التبويب وقيمه الافتراضية",
+        "حفظ السماح بالدخول واسم المستخدم",
+        "منع تكرار اسم المستخدم داخل الشركة",
+        "طلب كلمة مؤقتة دون اسم مستخدم",
+        "الكلمة المؤقتة تلزم بتغييرها",
+        "طلب العميل يصل إلى الشركة",
+        "إيقاف الدخول من كل الأجهزة",
+        "إعادة تعيين كلمة المرور"
       ]
     },
     {
@@ -6077,6 +6129,32 @@
       ]
     },
     {
+      "path": "suites/modules/settings/closed-period-testng.xml",
+      "label": "إغلاق الفترة المالية — 8653",
+      "module": "الإعدادات والصلاحيات",
+      "kind": "شاشة",
+      "activities": [
+        "Public"
+      ],
+      "count": 6,
+      "methods": [
+        "FinancialMovementsTest.ReceiptClosedPeriodTest#saveRespectsClosedPeriod",
+        "GenralAccountantTest.VoucherClosedPeriodTest#saveRespectsClosedPeriod",
+        "Invoice.SalesClosedPeriodTest#saveRespectsClosedPeriod",
+        "Purches.PurchaseClosedPeriodTest#saveRespectsClosedPeriod",
+        "StoreTest.AdditionClosedPeriodTest#saveRespectsClosedPeriod",
+        "StoreTest.StocktakingClosedPeriodTest#saveRespectsClosedPeriod"
+      ],
+      "examples": [
+        "إغلاق الفترة المالية عند حفظ سند قبض عميل",
+        "إغلاق الفترة المالية عند حفظ قيد يومية",
+        "إغلاق الفترة المالية عند حفظ فاتورة مبيعات",
+        "إغلاق الفترة المالية عند حفظ فاتورة مشتريات",
+        "إغلاق الفترة المالية عند حفظ إذن استلام",
+        "إغلاق الفترة المالية عند حفظ محضر جرد"
+      ]
+    },
+    {
       "path": "suites/modules/settings/company-settings-readback-testng.xml",
       "label": "إعدادات الشركة",
       "module": "الإعدادات والصلاحيات",
@@ -7024,7 +7102,7 @@
       "module": "المتعاملون",
       "kind": "موديول كامل",
       "activities": [],
-      "count": 107,
+      "count": 120,
       "methods": [
         "CoverageTest.MediatorSystemCoverageTest#abandoningEditKeepsAllSavedMediatorDetails",
         "CoverageTest.MediatorSystemCoverageTest#abandoningFormDoesNotSaveMediator",
@@ -7056,6 +7134,18 @@
         "DealerModelTest.AgentTest#Delete",
         "DealerModelTest.AgentTest#ExportAgentsToExcel",
         "DealerModelTest.AgentTest#ExportAgentsToPdf",
+        "DealerModelTest.CustomerAppLinkTest#CAL_01_tabDefaultsForNewCustomerAccount",
+        "DealerModelTest.CustomerAppLinkTest#CAL_02_savedSettingsSurviveReload",
+        "DealerModelTest.CustomerAppLinkTest#CAL_03_duplicateUserNameIsRejected",
+        "DealerModelTest.CustomerAppLinkTest#CAL_04_passwordRequiresUserName",
+        "DealerModelTest.CustomerAppLinkTest#CAL_05_temporaryPasswordOnlyOpensPasswordChange",
+        "DealerModelTest.CustomerAppLinkTest#CAL_06_customerOrderReachesTheCompany",
+        "DealerModelTest.CustomerAppLinkTest#CAL_07_disableRevokesSessionsAndLogin",
+        "DealerModelTest.CustomerAppLinkTest#CAL_08_resetReplacesPasswordAndSession",
+        "DealerModelTest.CustomerAppLinkTest#CAL_09_customerWithAppSettingsCanBeDeleted",
+        "DealerModelTest.CustomerAppLinkTest#CAL_10_whatsAppMessageCarriesTheSignInDetails",
+        "DealerModelTest.CustomerAppLinkTest#CAL_11_customerPriceListComesBeforeTheAgentList",
+        "DealerModelTest.CustomerAppLinkTest#CAL_12_orderGoesToTheAgentStore",
         "DealerModelTest.CustomerClassificationTest#AddAgentClassification",
         "DealerModelTest.CustomerClassificationTest#AddCustomerClassification",
         "DealerModelTest.CustomerClassificationTest#AddSupplierClassification",
@@ -7132,35 +7222,8 @@
         "DealerModelTest.SupplierTest#SU_004_CancelSupplierDelete",
         "DealerModelTest.SupplierTest#SU_005_OwnedSupplierCreateEditDelete",
         "FinancialMovementsTest.AnalyticalCustomerReportSelectionTest#changingCustomerReplacesPreviouslySelectedCustomer",
-        "FinancialMovementsTest.AnalyticalCustomerReportSelectionTest#selectedCustomerAndOwnedBranchReachAnalyticalReport"
-      ]
-    },
-    {
-      "path": "suites/modules/dealers/customer-app-link-testng.xml",
-      "label": "ربط العميل بتطبيق العملاء — 8503",
-      "module": "المتعاملون",
-      "kind": "شاشة",
-      "activities": [],
-      "count": 13,
-      "methods": [
-        "DealerModelTest.CustomerAppLinkTest#CAL_01_tabDefaultsForNewCustomerAccount",
-        "DealerModelTest.CustomerAppLinkTest#CAL_02_savedSettingsSurviveReload",
-        "DealerModelTest.CustomerAppLinkTest#CAL_03_duplicateUserNameIsRejected",
-        "DealerModelTest.CustomerAppLinkTest#CAL_04_passwordRequiresUserName",
-        "DealerModelTest.CustomerAppLinkTest#CAL_05_temporaryPasswordOnlyOpensPasswordChange",
-        "DealerModelTest.CustomerAppLinkTest#CAL_06_customerOrderReachesTheCompany",
-        "DealerModelTest.CustomerAppLinkTest#CAL_07_disableRevokesSessionsAndLogin",
-        "DealerModelTest.CustomerAppLinkTest#CAL_08_resetReplacesPasswordAndSession",
-        "DealerModelTest.CustomerAppLinkTest#CAL_09_customerWithAppSettingsCanBeDeleted",
-        "DealerModelTest.CustomerAppLinkTest#CAL_10_whatsAppMessageCarriesTheSignInDetails",
-        "DealerModelTest.CustomerAppLinkTest#CAL_11_customerPriceListComesBeforeTheAgentList",
-        "DealerModelTest.CustomerAppLinkTest#CAL_12_orderGoesToTheAgentStore",
+        "FinancialMovementsTest.AnalyticalCustomerReportSelectionTest#selectedCustomerAndOwnedBranchReachAnalyticalReport",
         "FinancialMovementsTest.CustomerAppStatementTest#CAL_13_statementShowsOwnInvoiceAndReceipt"
-      ],
-      "examples": [
-        "العملاء — تبويب الربط مع تطبيق العملاء والسماح بالدخول",
-        "تطبيق العملاء — الدخول وطلب أمر البيع وكشف الحساب",
-        "تعمل على بيئة الاختبار فقط"
       ]
     },
     {
@@ -8093,7 +8156,7 @@
       "module": "الإعدادات والصلاحيات",
       "kind": "موديول كامل",
       "activities": [],
-      "count": 48,
+      "count": 54,
       "methods": [
         "CoverageTest.ActivityReportCatalogueTest#analyticalConcreteReportsRecordTabsAndPreviewButtons",
         "CoverageTest.ActivityReportCatalogueTest#analyticalReportsRouteIsRecordedAfterOpen",
@@ -8142,7 +8205,13 @@
         "CoverageTest.UsersListValuesTest#fullNameSearchShowsExactOwnedUserIdentityRoleAndStatus",
         "CoverageTest.UsersListValuesTest#loginNameSearchExcludesTheOtherOwnedUser",
         "CoverageTest.UsersListValuesTest#missingSearchRemovesThePreviouslyDisplayedOwnedUser",
-        "CoverageTest.ZatcaConfigurationCoverageTest#rendersConfigurationStateWithoutExternalRegistration"
+        "CoverageTest.ZatcaConfigurationCoverageTest#rendersConfigurationStateWithoutExternalRegistration",
+        "FinancialMovementsTest.ReceiptClosedPeriodTest#saveRespectsClosedPeriod",
+        "GenralAccountantTest.VoucherClosedPeriodTest#saveRespectsClosedPeriod",
+        "Invoice.SalesClosedPeriodTest#saveRespectsClosedPeriod",
+        "Purches.PurchaseClosedPeriodTest#saveRespectsClosedPeriod",
+        "StoreTest.AdditionClosedPeriodTest#saveRespectsClosedPeriod",
+        "StoreTest.StocktakingClosedPeriodTest#saveRespectsClosedPeriod"
       ]
     },
     {
@@ -8462,6 +8531,9 @@
     "DealerModelTest.AgentTest": {
       "activities": []
     },
+    "DealerModelTest.CustomerAppLinkTest": {
+      "activities": []
+    },
     "DealerModelTest.CustomerClassificationTest": {
       "activities": []
     },
@@ -8493,6 +8565,9 @@
       "activities": []
     },
     "FinancialMovementsTest.AnalyticalCustomerReportSelectionTest": {
+      "activities": []
+    },
+    "FinancialMovementsTest.CustomerAppStatementTest": {
       "activities": []
     },
     "FinancialMovementsTest.CustomerDiscountNoticeTest": {
@@ -8551,6 +8626,12 @@
     "FinancialMovementsTest.OtherRevenueMovementTest": {
       "activities": []
     },
+    "FinancialMovementsTest.ReceiptClosedPeriodTest": {
+      "activities": [
+        "Public"
+      ],
+      "profile": true
+    },
     "FinancialMovementsTest.SupplierBillOfExchangeTest": {
       "activities": []
     },
@@ -8571,6 +8652,12 @@
     },
     "GenralAccountantTest.ClosedVoucherPreviewTest": {
       "activities": []
+    },
+    "GenralAccountantTest.VoucherClosedPeriodTest": {
+      "activities": [
+        "Public"
+      ],
+      "profile": true
     },
     "GenralAccountantTest.VoucherContentTest": {
       "activities": []
@@ -9029,6 +9116,12 @@
     "ProductsTest.UnitTest": {
       "activities": []
     },
+    "Purches.PurchaseClosedPeriodTest": {
+      "activities": [
+        "Public"
+      ],
+      "profile": true
+    },
     "Purches.PurchaseDashboardContentTest": {
       "activities": [],
       "profile": true
@@ -9240,6 +9333,12 @@
       ],
       "additional": false
     },
+    "StoreTest.AdditionClosedPeriodTest": {
+      "activities": [
+        "Public"
+      ],
+      "profile": true
+    },
     "StoreTest.AdditionOrderTest": {
       "activities": []
     },
@@ -9266,6 +9365,12 @@
     },
     "StoreTest.ShortageAdjustmentCoverageTest": {
       "activities": []
+    },
+    "StoreTest.StocktakingClosedPeriodTest": {
+      "activities": [
+        "Public"
+      ],
+      "profile": true
     },
     "StoreTest.StocktakingCoverageTest": {
       "activities": []
@@ -9307,80 +9412,17 @@
       ],
       "profile": true
     },
+    "Invoice.SalesClosedPeriodTest": {
+      "activities": [
+        "Public"
+      ],
+      "profile": true
+    },
     "CoverageTest.VehicleDirectoryTest": {
       "activities": []
     }
   },
   "excluded": [
-    {
-      "methods": [
-        "saveRespectsClosedPeriod"
-      ],
-      "alias": false,
-      "hr": false,
-      "class": "Invoice.SalesClosedPeriodTest",
-      "reason": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml."
-    },
-    {
-      "methods": [
-        "saveRespectsClosedPeriod"
-      ],
-      "alias": false,
-      "hr": false,
-      "class": "Purches.PurchaseClosedPeriodTest",
-      "reason": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml."
-    },
-    {
-      "methods": [
-        "saveRespectsClosedPeriod"
-      ],
-      "alias": false,
-      "hr": false,
-      "class": "FinancialMovementsTest.ReceiptClosedPeriodTest",
-      "reason": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml."
-    },
-    {
-      "methods": [
-        "saveRespectsClosedPeriod"
-      ],
-      "alias": false,
-      "hr": false,
-      "class": "GenralAccountantTest.VoucherClosedPeriodTest",
-      "reason": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml."
-    },
-    {
-      "methods": [
-        "saveRespectsClosedPeriod",
-        "SM_CancelCreation",
-        "SM_CancelDelete",
-        "SM_CancelEdit",
-        "SM_DecimalQuantity",
-        "SM_DuplicateItem",
-        "SM_ExportExcel",
-        "SM_ExportPdf",
-        "SM_LineCalculations",
-        "SM_ListStructure",
-        "SM_NegativeQuantity",
-        "SM_RemoveItem",
-        "SM_RequiredStore",
-        "SM_SearchAndReset",
-        "SM_StockBalanceBoundary",
-        "SM_ZeroQuantity"
-      ],
-      "alias": false,
-      "hr": false,
-      "class": "StoreTest.AdditionClosedPeriodTest",
-      "reason": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml."
-    },
-    {
-      "methods": [
-        "saveRespectsClosedPeriod"
-      ],
-      "alias": false,
-      "hr": false,
-      "class": "StoreTest.StocktakingClosedPeriodTest",
-      "reason": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml."
-    },
     {
       "methods": [
         "reportOpensAndReturnsData"
@@ -9759,40 +9801,11 @@
       "hr": false,
       "class": "CoverageTest.TestBranchPolicyReviewTest",
       "reason": "مراجعة مستقلة على فروع اختبار مملوكة مع الاحتفاظ بالبيانات في test-branch-policies-testng.xml."
-    },
-    {
-      "methods": [
-        "CAL_01_tabDefaultsForNewCustomerAccount",
-        "CAL_02_savedSettingsSurviveReload",
-        "CAL_03_duplicateUserNameIsRejected",
-        "CAL_04_passwordRequiresUserName",
-        "CAL_05_temporaryPasswordOnlyOpensPasswordChange",
-        "CAL_06_customerOrderReachesTheCompany",
-        "CAL_07_disableRevokesSessionsAndLogin",
-        "CAL_08_resetReplacesPasswordAndSession",
-        "CAL_09_customerWithAppSettingsCanBeDeleted",
-        "CAL_10_whatsAppMessageCarriesTheSignInDetails",
-        "CAL_11_customerPriceListComesBeforeTheAgentList",
-        "CAL_12_orderGoesToTheAgentStore"
-      ],
-      "alias": false,
-      "hr": false,
-      "class": "DealerModelTest.CustomerAppLinkTest",
-      "reason": "مراجعة مستقلة لربط تطبيق العملاء (8503) على بيئة الاختبار في customer-app-link-testng.xml؛ الميزة غير منشورة على الكلاود بعد."
-    },
-    {
-      "methods": [
-        "CAL_13_statementShowsOwnInvoiceAndReceipt"
-      ],
-      "alias": false,
-      "hr": false,
-      "class": "FinancialMovementsTest.CustomerAppStatementTest",
-      "reason": "مراجعة مستقلة لربط تطبيق العملاء (8503) على بيئة الاختبار في customer-app-link-testng.xml؛ الميزة غير منشورة على الكلاود بعد."
     }
   ],
-  "erpMethods": 1524,
+  "erpMethods": 1543,
   "hrMethods": 154,
-  "sourceMethods": 1846,
+  "sourceMethods": 1831,
   "legacyCompatibility": "Former root review paths resolve through path-aliases.json; review XML lives under its module. Advanced mode exposes review tools.",
   "intentionalNotExecuted": [
     {

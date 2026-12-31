@@ -256,5 +256,6 @@
   "suites/hr/screens/hr-payroll-output-testng.xml": "suites/hr/screens/hr-payroll-cases-testng.xml",
   "suites/hr/screens/hr-report-parameter-filters-testng.xml": "suites/hr/screens/hr-reports-testng.xml",
   "suites/hr/screens/hr-movement-reports-testng.xml": "suites/hr/screens/hr-reports-testng.xml",
-  "suites/hr/screens/hr-annual-salary-report-testng.xml": "suites/hr/screens/hr-reports-testng.xml"
+  "suites/hr/screens/hr-annual-salary-report-testng.xml": "suites/hr/screens/hr-reports-testng.xml",
+  "suites/modules/settings/reviews/closed-period-8653-testng.xml": "suites/modules/settings/closed-period-testng.xml"
 }

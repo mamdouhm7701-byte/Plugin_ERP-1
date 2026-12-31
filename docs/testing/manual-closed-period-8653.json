@@ -20,7 +20,8 @@
     "source": "Invoice.SalesClosedPeriodTest#saveRespectsClosedPeriod",
     "reference": "Azure 8653",
     "suites": [
-      "closed-period-8653-testng.xml"
+      "closed-period-testng.xml",
+      "regression-testng.xml"
     ],
     "descriptionStatus": "موصوفة"
   },
@@ -45,7 +46,8 @@
     "source": "Purches.PurchaseClosedPeriodTest#saveRespectsClosedPeriod",
     "reference": "Azure 8653",
     "suites": [
-      "closed-period-8653-testng.xml"
+      "closed-period-testng.xml",
+      "regression-testng.xml"
     ],
     "descriptionStatus": "موصوفة"
   },
@@ -70,7 +72,8 @@
     "source": "FinancialMovementsTest.ReceiptClosedPeriodTest#saveRespectsClosedPeriod",
     "reference": "Azure 8653",
     "suites": [
-      "closed-period-8653-testng.xml"
+      "closed-period-testng.xml",
+      "regression-testng.xml"
     ],
     "descriptionStatus": "موصوفة"
   },
@@ -95,7 +98,8 @@
     "source": "GenralAccountantTest.VoucherClosedPeriodTest#saveRespectsClosedPeriod",
     "reference": "Azure 8653",
     "suites": [
-      "closed-period-8653-testng.xml"
+      "closed-period-testng.xml",
+      "regression-testng.xml"
     ],
     "descriptionStatus": "موصوفة"
   },
@@ -120,7 +124,8 @@
     "source": "StoreTest.AdditionClosedPeriodTest#saveRespectsClosedPeriod",
     "reference": "Azure 8653",
     "suites": [
-      "closed-period-8653-testng.xml"
+      "closed-period-testng.xml",
+      "regression-testng.xml"
     ],
     "descriptionStatus": "موصوفة"
   },
@@ -145,7 +150,8 @@
     "source": "StoreTest.StocktakingClosedPeriodTest#saveRespectsClosedPeriod",
     "reference": "Azure 8653",
     "suites": [
-      "closed-period-8653-testng.xml"
+      "closed-period-testng.xml",
+      "regression-testng.xml"
     ],
     "descriptionStatus": "موصوفة"
   }

@@ -1,5 +1,11 @@
 # Project knowledge changelog
 
+### 2026-12-31 — Sprint 30 cards join the Cloud selections
+
+Owner decision: the Sprint 30 cards are approved for the Cloud release. The customer app link (8503, 13 cases) and financial period closure (8653, 6 methods with 7 rows each) are now ordinary screens in Studio, their module suites and regression (ERP catalog 1524 → 1543). Cards 8630, 8633 and 8637 (including 8666) were already there. Card 8625 is handled on `feature/8625-sales-return-selection`.
+
+`ClosedPeriod` no longer requires the Test environment. The owned-branch, origin and restore checks stay. The 8653 suite moved out of `reviews/`; its old path resolves through `path-aliases.json`. It is limited to Public, the only activity it was qualified on. `AdditionClosedPeriodTest` extends `StoreScenarioTest` directly, so regression does not repeat the 15 `SM_` cases. Offline checks only; neither card has been run on Cloud yet.
+
 ### 2026-12-31 — Regression de-duplication and business matrix suite removal
 
 Owner decision: the 15 inherited `SM_` store cases now run only on the movement screen classes. They moved from `StoreScenarioTest` to `StoreMovementScreenTest`, so the report-content, code-filter and end-to-end classes no longer repeat them (75 cases; ERP catalog 1599 → 1524). Removed `regression-business-matrix-testng.xml`, its IntelliJ entry, Studio description and guide. The shared matrix engine stays because other runners use it. Offline checks only; no live ERP run.

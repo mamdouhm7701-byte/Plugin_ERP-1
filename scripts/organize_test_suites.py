@@ -23,14 +23,6 @@ modules = {"Plugin_ERP": ("basic-data", "البيانات الأساسية"), "P
            "HumanResourcesTest": ("hr", "شؤون الموظفين"), "SuiteSupport": ("policies", "قواعد البيزنس")}
 activities = {"Restaurant": "المطاعم", "Construction": "المقاولات", "Concrete": "الخرسانة", "CarShowroom": "معرض السيارات"}
 excluded = {
-    "DealerModelTest.CustomerAppLinkTest": "مراجعة مستقلة لربط تطبيق العملاء (8503) على بيئة الاختبار في customer-app-link-testng.xml؛ الميزة غير منشورة على الكلاود بعد.",
-    "FinancialMovementsTest.CustomerAppStatementTest": "مراجعة مستقلة لربط تطبيق العملاء (8503) على بيئة الاختبار في customer-app-link-testng.xml؛ الميزة غير منشورة على الكلاود بعد.",
-    "Invoice.SalesClosedPeriodTest": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml.",
-    "Purches.PurchaseClosedPeriodTest": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml.",
-    "FinancialMovementsTest.ReceiptClosedPeriodTest": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml.",
-    "GenralAccountantTest.VoucherClosedPeriodTest": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml.",
-    "StoreTest.AdditionClosedPeriodTest": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml.",
-    "StoreTest.StocktakingClosedPeriodTest": "مراجعة مستقلة لإغلاق الفترة على فرع اختبار مملوك في closed-period-8653-testng.xml.",
     "CoverageTest.TestBranchPolicyReviewTest": "مراجعة مستقلة على فروع اختبار مملوكة مع الاحتفاظ بالبيانات في test-branch-policies-testng.xml.",
     "ReportSmoke.SalesReportsSmokeTest": "smoke للقراءة فقط لتقارير الشاشة؛ له ريجريشن منفصل في reports-regression-testng.xml.",
     "ReportSmoke.PurchaseReportsSmokeTest": "smoke للقراءة فقط لتقارير الشاشة؛ له ريجريشن منفصل في reports-regression-testng.xml.",
@@ -150,6 +142,12 @@ for item in source:
     if short == "ConcreteBlockSystemTest": label = "تفعيل نظام بلوك"
     if short == "ConcreteReservationDeliveryTest":
         key_name, label = "ConcreteReservationDelivery", "حجوزات الخرسانة ومتابعة التسليم — 8630"
+    if short in ("CustomerAppLinkTest", "CustomerAppStatementTest"):
+        module, module_ar = "dealers", "المتعاملون"
+        key_name, label = "CustomerAppLink", "ربط العميل بتطبيق العملاء — 8503"
+    if short.endswith("ClosedPeriodTest"):
+        module, module_ar = "settings", "الإعدادات والصلاحيات"
+        key_name, label, acts = "ClosedPeriod", "إغلاق الفترة المالية — 8653", ["Public"]
     if short == "VehicleDirectoryTest":
         module, module_ar = "inventory", "المخازن"
         key_name, label = "VehicleOrders", "السيارات والسائقون وأذون الصرف والاستلام — 8637"
@@ -191,7 +189,10 @@ for item in source:
         if short.startswith("HrEmployee"):key_name="Employees";label="الموظفون وتبويبات بياناتهم"
     if short.startswith("ConstructionContract"): key_name="Contracts";label="العقود وتحويلها إلى فواتير"
     folder = "hr/screens" if item["hr"] else "business/"+acts[0].lower() if len(acts)==1 else "business/shared" if acts or module=="policies" else "modules/"+module
-    if short == "ReservationProgressReportContentTest":
+    if key_name == "ClosedPeriod":
+        # Qualified on Public only; it stays under the settings module.
+        folder = "modules/settings"
+    elif short == "ReservationProgressReportContentTest":
         # Retain the published sales-screen path while keeping the Concrete applicability rule.
         folder = "modules/sales"
     elif len(acts)==1:module_ar="بيزنس "+activities[acts[0]]
@@ -220,6 +221,8 @@ for item in source:
     if short in ("SelectedBranchSalesPolicyTest","SelectedRestaurantPolicyTest","BusinessProfileVerificationTest","ActivityMasterLifecycleTest","ActivitySpecificScreenAccessTest"): rule["profile"]=True
     if short in ("AccountPostingTest", "StocktakingAccountingTest"):
         rule.update(activities=["Public"], profile=True)
+    if key_name == "ClosedPeriod":
+        rule["profile"] = True
     rules[name]=rule
     (all_hr if item["hr"] else all_erp)[name]=methods
 
@@ -464,26 +467,6 @@ report_entries += [("suites/report-smoke/" + key + "-testng.xml", "تقارير 
 for path, label, kind, methods in report_entries:
     entries.append(dict(path=path, label=label, module="التقارير", kind=kind, activities=[],
                         count=len(methods), methods=methods, examples=[]))
-# The customer app exists on the Test environment only, so Studio lists it outside the regression.
-app_cases = [
-                    "DealerModelTest.CustomerAppLinkTest#CAL_01_tabDefaultsForNewCustomerAccount",
-                    "DealerModelTest.CustomerAppLinkTest#CAL_02_savedSettingsSurviveReload",
-                    "DealerModelTest.CustomerAppLinkTest#CAL_03_duplicateUserNameIsRejected",
-                    "DealerModelTest.CustomerAppLinkTest#CAL_04_passwordRequiresUserName",
-                    "DealerModelTest.CustomerAppLinkTest#CAL_05_temporaryPasswordOnlyOpensPasswordChange",
-                    "DealerModelTest.CustomerAppLinkTest#CAL_06_customerOrderReachesTheCompany",
-                    "DealerModelTest.CustomerAppLinkTest#CAL_07_disableRevokesSessionsAndLogin",
-                    "DealerModelTest.CustomerAppLinkTest#CAL_08_resetReplacesPasswordAndSession",
-                    "DealerModelTest.CustomerAppLinkTest#CAL_09_customerWithAppSettingsCanBeDeleted",
-                    "DealerModelTest.CustomerAppLinkTest#CAL_10_whatsAppMessageCarriesTheSignInDetails",
-                    "DealerModelTest.CustomerAppLinkTest#CAL_11_customerPriceListComesBeforeTheAgentList",
-                    "DealerModelTest.CustomerAppLinkTest#CAL_12_orderGoesToTheAgentStore",
-                    "FinancialMovementsTest.CustomerAppStatementTest#CAL_13_statementShowsOwnInvoiceAndReceipt",
-]
-entries.append(dict(path="suites/modules/dealers/customer-app-link-testng.xml",
-                    label="ربط العميل بتطبيق العملاء — 8503", module="المتعاملون", kind="شاشة", activities=[],
-                    count=len(app_cases), methods=app_cases,
-                    examples=["العملاء — تبويب الربط مع تطبيق العملاء والسماح بالدخول", "تطبيق العملاء — الدخول وطلب أمر البيع وكشف الحساب", "تعمل على بيئة الاختبار فقط"]))
 alias_file = OUT / "path-aliases.json"
 aliases = json.loads(alias_file.read_text(encoding="utf8")) if alias_file.exists() else {}
 aliases.update({"suites/" + old: "suites/" + new for old, new in screen_merges.items()})

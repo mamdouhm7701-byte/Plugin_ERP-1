@@ -16,7 +16,7 @@ public final class SuiteOrganizationTest {
     private static final Path ROOT = Path.of("");
 
     @Test
-    public void closedPeriodReviewSelectsOnlyTheSixManualCases() throws Exception {
+    public void closedPeriodScreenSelectsOnlyTheSixManualCases() throws Exception {
         var rows =
                 new JSONArray(
                         Files.readString(
@@ -25,9 +25,7 @@ public final class SuiteOrganizationTest {
         for (Object row : rows) expected.add(((JSONObject) row).getString("source"));
         Assert.assertEquals(rows.length(), 6);
         Assert.assertEquals(expected.size(), 6);
-        Assert.assertEquals(
-                selected("suites/modules/settings/reviews/closed-period-8653-testng.xml"),
-                expected);
+        Assert.assertEquals(selected("suites/modules/settings/closed-period-testng.xml"), expected);
     }
 
     @Test
@@ -175,8 +173,6 @@ public final class SuiteOrganizationTest {
                 continue;
             }
             var picks = selected(path);
-            // The customer app is deployed to Test only, so it stays out of the Cloud regression.
-            if (path.endsWith("/customer-app-link-testng.xml")) continue;
             if (!path.startsWith("suites/hr/"))
                 Assert.assertTrue(regression.containsAll(picks), path);
             else

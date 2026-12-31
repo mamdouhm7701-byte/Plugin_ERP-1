@@ -20,7 +20,8 @@
     "source": "DealerModelTest.CustomerAppLinkTest#CAL_01_tabDefaultsForNewCustomerAccount",
     "reference": "Azure 8503 • DealerModelTest.CustomerAppLinkTest#CAL_01_tabDefaultsForNewCustomerAccount",
     "suites": [
-      "customer-app-link-testng.xml"
+      "customer-app-link-testng.xml",
+      "regression-testng.xml"
     ],
     "descriptionStatus": "موصوفة"
   },
@@ -45,7 +46,8 @@
     "source": "DealerModelTest.CustomerAppLinkTest#CAL_02_savedSettingsSurviveReload",
     "reference": "Azure 8503 • DealerModelTest.CustomerAppLinkTest#CAL_02_savedSettingsSurviveReload",
     "suites": [
-      "customer-app-link-testng.xml"
+      "customer-app-link-testng.xml",
+      "regression-testng.xml"
     ],
     "descriptionStatus": "موصوفة"
   },
@@ -70,7 +72,8 @@
     "source": "DealerModelTest.CustomerAppLinkTest#CAL_03_duplicateUserNameIsRejected",
     "reference": "Azure 8503 • DealerModelTest.CustomerAppLinkTest#CAL_03_duplicateUserNameIsRejected",
     "suites": [
-      "customer-app-link-testng.xml"
+      "customer-app-link-testng.xml",
+      "regression-testng.xml"
     ],
     "descriptionStatus": "موصوفة"
   },
@@ -95,7 +98,8 @@
     "source": "DealerModelTest.CustomerAppLinkTest#CAL_04_passwordRequiresUserName",
     "reference": "Azure 8503 • DealerModelTest.CustomerAppLinkTest#CAL_04_passwordRequiresUserName",
     "suites": [
-      "customer-app-link-testng.xml"
+      "customer-app-link-testng.xml",
+      "regression-testng.xml"
     ],
     "descriptionStatus": "موصوفة"
   },
@@ -120,7 +124,8 @@
     "source": "DealerModelTest.CustomerAppLinkTest#CAL_05_temporaryPasswordOnlyOpensPasswordChange",
     "reference": "Azure 8503 • DealerModelTest.CustomerAppLinkTest#CAL_05_temporaryPasswordOnlyOpensPasswordChange",
     "suites": [
-      "customer-app-link-testng.xml"
+      "customer-app-link-testng.xml",
+      "regression-testng.xml"
     ],
     "descriptionStatus": "موصوفة"
   },
@@ -145,7 +150,8 @@
     "source": "DealerModelTest.CustomerAppLinkTest#CAL_06_customerOrderReachesTheCompany",
     "reference": "Azure 8503 • DealerModelTest.CustomerAppLinkTest#CAL_06_customerOrderReachesTheCompany",
     "suites": [
-      "customer-app-link-testng.xml"
+      "customer-app-link-testng.xml",
+      "regression-testng.xml"
     ],
     "descriptionStatus": "موصوفة"
   },
@@ -170,7 +176,8 @@
     "source": "DealerModelTest.CustomerAppLinkTest#CAL_07_disableRevokesSessionsAndLogin",
     "reference": "Azure 8503 • DealerModelTest.CustomerAppLinkTest#CAL_07_disableRevokesSessionsAndLogin",
     "suites": [
-      "customer-app-link-testng.xml"
+      "customer-app-link-testng.xml",
+      "regression-testng.xml"
     ],
     "descriptionStatus": "موصوفة"
   },
@@ -195,7 +202,8 @@
     "source": "DealerModelTest.CustomerAppLinkTest#CAL_08_resetReplacesPasswordAndSession",
     "reference": "Azure 8503 • DealerModelTest.CustomerAppLinkTest#CAL_08_resetReplacesPasswordAndSession",
     "suites": [
-      "customer-app-link-testng.xml"
+      "customer-app-link-testng.xml",
+      "regression-testng.xml"
     ],
     "descriptionStatus": "موصوفة"
   },
@@ -220,7 +228,8 @@
     "source": "DealerModelTest.CustomerAppLinkTest#CAL_09_customerWithAppSettingsCanBeDeleted",
     "reference": "Azure 8503 • DealerModelTest.CustomerAppLinkTest#CAL_09_customerWithAppSettingsCanBeDeleted",
     "suites": [
-      "customer-app-link-testng.xml"
+      "customer-app-link-testng.xml",
+      "regression-testng.xml"
     ],
     "descriptionStatus": "موصوفة"
   },
@@ -245,7 +254,8 @@
     "source": "DealerModelTest.CustomerAppLinkTest#CAL_10_whatsAppMessageCarriesTheSignInDetails",
     "reference": "Azure 8503 • DealerModelTest.CustomerAppLinkTest#CAL_10_whatsAppMessageCarriesTheSignInDetails",
     "suites": [
-      "customer-app-link-testng.xml"
+      "customer-app-link-testng.xml",
+      "regression-testng.xml"
     ],
     "descriptionStatus": "موصوفة"
   },
@@ -270,7 +280,8 @@
     "source": "DealerModelTest.CustomerAppLinkTest#CAL_11_customerPriceListComesBeforeTheAgentList",
     "reference": "Azure 8503 • DealerModelTest.CustomerAppLinkTest#CAL_11_customerPriceListComesBeforeTheAgentList",
     "suites": [
-      "customer-app-link-testng.xml"
+      "customer-app-link-testng.xml",
+      "regression-testng.xml"
     ],
     "descriptionStatus": "موصوفة"
   },
@@ -295,7 +306,8 @@
     "source": "DealerModelTest.CustomerAppLinkTest#CAL_12_orderGoesToTheAgentStore",
     "reference": "Azure 8503 • DealerModelTest.CustomerAppLinkTest#CAL_12_orderGoesToTheAgentStore",
     "suites": [
-      "customer-app-link-testng.xml"
+      "customer-app-link-testng.xml",
+      "regression-testng.xml"
     ],
     "descriptionStatus": "موصوفة"
   },
@@ -320,7 +332,8 @@
     "source": "FinancialMovementsTest.CustomerAppStatementTest#CAL_13_statementShowsOwnInvoiceAndReceipt",
     "reference": "Azure 8503 • FinancialMovementsTest.CustomerAppStatementTest#CAL_13_statementShowsOwnInvoiceAndReceipt",
     "suites": [
-      "customer-app-link-testng.xml"
+      "customer-app-link-testng.xml",
+      "regression-testng.xml"
     ],
     "descriptionStatus": "موصوفة"
   },

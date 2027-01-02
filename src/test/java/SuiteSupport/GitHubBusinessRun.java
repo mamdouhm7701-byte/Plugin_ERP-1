@@ -35,6 +35,7 @@ public final class GitHubBusinessRun {
         Path project = Path.of("");
         var paths = new LinkedHashSet<>(SuiteOrganization.entries(project).keySet());
         StudioHrRun.entries(project).forEach(entry -> paths.add(entry.path()));
+        SprintMatrixListener.entries(project).forEach(entry -> paths.add(entry.path()));
         var selected = new LinkedHashSet<String>();
         for (String part : input.split("\\|", -1)) {
             String resolved = resolvePath(project, paths, part);
@@ -115,6 +116,8 @@ public final class GitHubBusinessRun {
                         "اترك اسم التننت فارغًا لحسبة أو اختر " + expected);
             if (DesktopGitHubRequest.costSuite(options.optString("xml_path")))
                 throw new IllegalArgumentException("حزم Cost V2 تتطلب بلاجن وCloud/Cost.");
+            if (SprintMatrixListener.isSprint(level.replaceFirst("^XML:", "")))
+                throw new IllegalArgumentException("ملفات الاسبرنت خاصة ببلاجن.");
             if (!HesbaProduct.isHesbaUrl(url)
                     || !url.equals(
                             BusinessRunTarget.normalizeUrl(PropertyReader.getProperty(expected))))
@@ -269,15 +272,31 @@ public final class GitHubBusinessRun {
                     }
                 };
         int exit = 2;
+        String sprint = choice.level().replaceFirst("^XML:", "");
         try {
             // Validate scope before any external branch provisioning.
-            StudioHrRun.planRun(Path.of(""), choice, output.resolve("preflight"), true);
             var engine = BusinessStabilityChild.engine();
             engine.addListener(progress);
-            engine.addListener(listener);
-            engine.addListener(new BranchIsolationListener());
             engine.setOutputDirectory(output.resolve("testng").toString());
-            engine.run();
+            if (SprintMatrixListener.isSprint(sprint)) {
+                SprintMatrixListener.plan(
+                        Path.of("").toAbsolutePath(),
+                        sprint,
+                        choice.business(),
+                        output.resolve("preflight"),
+                        new IdentityHashMap<>());
+                // Each round prepares and settles its own branch.
+                engine.addListener(MatrixSelections.listener(choice, output));
+                // Set first: an incomplete round leaves cleanup unconfirmed and the run red.
+                created.set(true);
+                engine.run();
+                (retain ? retained : cleaned).set(BusinessStabilityChild.matrixCompleted(output));
+            } else {
+                StudioHrRun.planRun(Path.of(""), choice, output.resolve("preflight"), true);
+                engine.addListener(listener);
+                engine.addListener(new BranchIsolationListener());
+                engine.run();
+            }
             exit = engine.getStatus() == 0 ? 0 : 1;
         } catch (Exception | AssertionError failure) {
             String reason = failureReason(failure);

@@ -55,7 +55,8 @@ record DesktopGitHubRequest(
                     "الحزمة دي متاحة محليًا فقط؛ اختار حزمة رئيسية أو شاشة من الأقسام لـGitHub");
         if (hesbaTenant(draft.tenant())
                 && (!draft.tenant().equalsIgnoreCase(hesbaTarget(draft.environment()))
-                        || costSuite(suitePath)))
+                        || costSuite(suitePath)
+                        || SprintMatrixListener.isSprint(suitePath)))
             throw new IllegalArgumentException("راجع بيئة حسبة والحزمة المختارة قبل التشغيل.");
     }
 
@@ -82,6 +83,9 @@ record DesktopGitHubRequest(
                                             && !catalog.get(part).optBoolean("studioHidden"));
         }
         if (costSuite(path)) return true;
+        if (SprintMatrixListener.isSprint(path))
+            return SprintMatrixListener.entries(java.nio.file.Path.of("")).stream()
+                    .anyMatch(entry -> entry.path().equals(path));
         if (StudioHrRun.isHr(path))
             return StudioHrRun.entries(java.nio.file.Path.of("")).stream()
                     .anyMatch(entry -> entry.path().equals(path));

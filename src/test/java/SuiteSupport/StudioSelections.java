@@ -52,6 +52,14 @@ final class StudioSelections {
                             .put("module", entry.module())
                             .put("description", entry.description())
                             .put("remote", true));
+        for (var entry : SprintMatrixListener.entries(project))
+            result.put(
+                    new JSONObject()
+                            .put("path", entry.path())
+                            .put("label", entry.label())
+                            .put("module", entry.module())
+                            .put("description", entry.description())
+                            .put("remote", true));
         return result;
     }
 
@@ -139,6 +147,9 @@ final class StudioSelections {
                 loginUrl.isEmpty()
                         ? BusinessRunTarget.configured(environment, tenant)
                         : new BusinessRunTarget(environment, tenant, loginUrl, "", null);
+        if (SprintMatrixListener.isSprint(suite)
+                && Plugin_ERP.Util.HesbaProduct.isHesbaUrl(target.description().get("url")))
+            throw new IllegalArgumentException("ملفات الاسبرنت خاصة ببلاجن.");
         if (!loginUrl.isEmpty()) {
             if (!configuredTenant
                     && environment.equals("Test")

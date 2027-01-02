@@ -206,6 +206,7 @@ export function supportsRetention(suite: string) {
   if (suite.includes("|")) return suite.split("|").every(combinableScreen);
   if (suite === "reports-regression-testng.xml" ||
       /^suites\/report-smoke\/[a-z]+-testng\.xml$/.test(suite)) return true;
+  if (/^suites\/sprints\/[a-z0-9-]+-testng\.xml$/.test(suite)) return true;
   if (suite === "suites/features/cost-stock-v2-testng.xml" ||
       /^CostCalculationV2\/suites\/[a-z0-9-]+-testng\.xml$/.test(suite)) return true;
   return /^(?:suites\/(?:business|modules|hr)\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+|(?:suites\/levels\/)?(?:smoke|sanity|e2e|regression))-testng\.xml$/.test(suite);

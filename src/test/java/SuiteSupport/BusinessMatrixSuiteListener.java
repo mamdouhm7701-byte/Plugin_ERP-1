@@ -247,6 +247,7 @@ public class BusinessMatrixSuiteListener
         finishActive();
         boolean deferred = roundRun != null && roundRun.cleanupDeferred();
         boolean cleaned = executed && blocked == null && !deferred;
+        boolean retained = cleaned && TestSupport.RunCleanupPolicy.retainOwnedFixtures();
         completed.add(
                 Map.of(
                         "suite",
@@ -266,7 +267,9 @@ public class BusinessMatrixSuiteListener
                                                 ? "CLEANUP_DEFERRED"
                                                 : round.scope().retainedAudit()
                                                         ? "RETAINED_AUDIT"
-                                                        : "CLEANED"));
+                                                        : retained
+                                                                ? "RETAINED_BY_USER"
+                                                                : "CLEANED"));
         try {
             saveSummary();
         } catch (Exception failure) {

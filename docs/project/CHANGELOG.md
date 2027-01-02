@@ -1,5 +1,13 @@
 # Project knowledge changelog
 
+### 2027-01-01 — Sprint run files
+
+Added `suites/sprints/sprint-30-testng.xml` and `SprintMatrixListener`. One selection in Studio or GitHub (Custom XML, `sprint-30-testng.xml`) runs three rounds on separate owned branches: Public (8503, 8625, 8637, 8653), Concrete (8630, 8633) and Concrete block mode (8637). Each round reuses the card suite files, runs with one browser and honours the keep-data option. The sprint folder stays out of the ordinary suite catalogue, level suites and regression.
+
+For a new sprint, copy the file, rename the suite and edit the rounds. Each `<test>` sets `activity`, `discount`, `tax`, `stocktaking` and a comma-separated `suites` list.
+
+Verification: offline CI verify passed (1818 tests, Windows only). A local Windows Chrome run on Test with data kept and mail off completed all three rounds: 87 passed, 3 failed, 0 skipped. Failures: `CAL_09` customer with app settings was not deleted, `CAL_12` store lookup returned HTTP 400, and the known 8625 net after clearing all lines (`clearAllWithDiscountLeavesZeroNet`). The first two are not yet classified. An earlier attempt was stopped because Test had no 2027 fiscal year; the owner opened it. GitHub and Cloud runs are not verified.
+
 ### 2026-12-31 — Sprint 30 cards join the Cloud selections
 
 Owner decision: the Sprint 30 cards are approved for the Cloud release. The customer app link (8503, 13 cases) and financial period closure (8653, 6 methods with 7 rows each) are now ordinary screens in Studio, their module suites and regression (ERP catalog 1524 → 1543). Cards 8630, 8633 and 8637 (including 8666) were already there. Card 8625 was merged from `feature/8625-sales-return-selection`, which brings the combined ERP catalog to 1550.

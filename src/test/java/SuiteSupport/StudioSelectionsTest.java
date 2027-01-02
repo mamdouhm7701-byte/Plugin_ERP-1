@@ -73,11 +73,15 @@ public final class StudioSelectionsTest {
     public void exposesEveryExistingErpSuiteAndSeparateHrPackages() {
         var catalog = StudioSelections.catalog(Path.of(""));
         var organized = SuiteOrganization.entries(Path.of(""));
-        Assert.assertEquals(catalog.length(), organized.size());
+        var sprints =
+                SprintMatrixListener.entries(Path.of("")).stream()
+                        .map(XmlSuiteCatalog.Entry::path)
+                        .toList();
+        Assert.assertEquals(catalog.length(), organized.size() + sprints.size());
         for (Object row : catalog) {
             var entry = (JSONObject) row;
             String path = entry.getString("path");
-            Assert.assertTrue(organized.containsKey(path), path);
+            Assert.assertTrue(organized.containsKey(path) || sprints.contains(path), path);
             Assert.assertFalse(path.contains("/reviews/") || path.contains("/internal/"), path);
             Assert.assertEquals(StudioSelections.suite(input().put("suite", path)), path);
         }

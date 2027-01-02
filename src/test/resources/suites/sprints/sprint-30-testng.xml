@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- شرح الملف: كروت اسبرنت 30. كل test هو جولة بفرع مستقل وإعداداته، وبيشاور على ملفات الكروت الأصلية. -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="اسبرنت 30" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="SuiteSupport.SprintMatrixListener"/>
+    </listeners>
+    <test name="Public — 8503 و8625 و8637 و8653">
+        <parameter name="activity" value="PUBLIC"/>
+        <parameter name="discount" value="TRANSACTION"/>
+        <parameter name="tax" value="NET_BASED"/>
+        <parameter name="stocktaking" value="CONTINUOUS"/>
+        <parameter name="suites" value="
+            suites/modules/dealers/customer-app-link-testng.xml,
+            suites/modules/sales/sales-return-selection-testng.xml,
+            suites/modules/inventory/vehicle-orders-testng.xml,
+            suites/modules/settings/closed-period-testng.xml"/>
+    </test>
+    <test name="خرسانة — 8630 و8633">
+        <parameter name="activity" value="CONCRETE"/>
+        <parameter name="discount" value="TRANSACTION"/>
+        <parameter name="tax" value="NET_BASED"/>
+        <parameter name="stocktaking" value="CONTINUOUS"/>
+        <parameter name="suites" value="
+            suites/business/concrete/concrete-reservation-delivery-testng.xml,
+            suites/business/concrete/reviews/car-maintenance-8633-testng.xml"/>
+    </test>
+    <test name="خرسانة بنظام البلوك — 8637">
+        <parameter name="activity" value="CONCRETE"/>
+        <parameter name="discount" value="TRANSACTION"/>
+        <parameter name="tax" value="NET_BASED"/>
+        <parameter name="stocktaking" value="CONTINUOUS"/>
+        <parameter name="suites" value="suites/business/concrete/reviews/vehicle-block-orders-testng.xml"/>
+    </test>
+</suite>

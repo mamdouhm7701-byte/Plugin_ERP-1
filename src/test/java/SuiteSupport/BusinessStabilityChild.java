@@ -122,22 +122,9 @@ public final class BusinessStabilityChild {
             System.exit(runInvoiceReview(choice, output));
             return;
         }
-        if (choice.level().equals("XML:" + SalesListActivityMatrixListener.FILE)) {
-            System.exit(
-                    executeMatrix(
-                            new SalesListActivityMatrixListener() {
-                                @Override
-                                BusinessRunDialog.Selection choose() {
-                                    return choice;
-                                }
-
-                                @Override
-                                Path outputDirectory() {
-                                    return output;
-                                }
-                            },
-                            choice,
-                            output));
+        var matrix = MatrixSelections.listener(choice, output);
+        if (matrix != null) {
+            System.exit(executeMatrix(matrix, choice, output));
             return;
         }
         if (choice.level().equals("MATRIX")) {

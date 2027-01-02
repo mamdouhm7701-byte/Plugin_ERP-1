@@ -125,6 +125,8 @@ final class XmlSuiteCatalog {
     private static boolean selectable(String path) {
         return !path.startsWith("hr-")
                 && !path.startsWith("suites/hr/")
+                // Sprint files hold rounds, not cases; SprintMatrixListener lists and runs them.
+                && !path.startsWith(SprintMatrixListener.FOLDER)
                 && (!path.contains("/internal/")
                         || path.startsWith("additional/internal/reviews/")
                         || path.equals("additional/internal/sales-list-all-activities-testng.xml"))
